@@ -83,6 +83,9 @@ export const ALLOWED_RPCS = [
     'get_activity_overview',
     // ── Qualidade cadastral ──
     'detect_cnpj_duplicates',
+    // ── Funil e ciclo de vendas ──
+    'get_sales_funnel', 'get_channel_conversion', 'get_sales_cycle_analysis',
+    'get_retention_by_cohort', 'get_ltv_segments',
     // ── Telemetria do gateway de IA (admin) ──
     'get_ai_gateway_health', 'get_ai_gateway_partition_stats',
   ] as const;
