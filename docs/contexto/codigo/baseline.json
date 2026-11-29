@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "99517173b91605469523f5db31ee3bd02d924b52",
+  "commit": "e464c66396592cdda97c4250d8d3a22463242b05",
   "branch": "main",
-  "data_commit": "2026-11-29T03:58:40-03:00",
+  "data_commit": "2026-11-29T03:59:16-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e464c66",
+    "data": "2026-11-29",
+    "assunto": "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)"
+   },
    {
     "sha": "9951717",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "774d2f2",
     "data": "2026-11-25",
     "assunto": "fix(social): para de gravar nome, email e telefone como interesse do cliente (#359)"
-   },
-   {
-    "sha": "8b65e23",
-    "data": "2026-11-25",
-    "assunto": "feat(social): sincronizacao automatica com enqueue e dispatch (#355)"
    }
   ],
-  "arquivos_mudados_7d": 243,
+  "arquivos_mudados_7d": 244,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "package.json",
@@ -211,6 +211,14 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 18
    },
    {
@@ -218,28 +226,20 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 17
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 17
    },
    {
-    "arquivo": "supabase/functions/external-data/index.ts",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 15
-   },
-   {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -247,11 +247,11 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/lib/externalData.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -266,42 +266,42 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 7
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Contatos.tsx",
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/evolution-webhook/messages.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/tests/get_contact_sidebar_by_phone.sql",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 212
+    "commits": 213
    },
    {
     "autor": "devin-ai-integration[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3985,
+  "arquivos_total": 3986,
   "arquivos_codigo": 2303,
   "linhas_codigo": 430299,
   "rotas": 128,
@@ -338,7 +338,7 @@
   "hooks": 426,
   "edge_functions": 110,
   "tabelas": 544,
-  "migrations": 1131,
+  "migrations": 1132,
   "cron_jobs": 47,
   "testes": 289,
   "workflows": 14,
