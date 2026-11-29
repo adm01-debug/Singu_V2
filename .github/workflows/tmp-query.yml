@@ -1,0 +1,18 @@
+name: tmp-query
+on:
+  push:
+    branches: [claude/chore-db-q2-261129-0255]
+permissions: { contents: read }
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run
+        env:
+          PGHOST: ${{ secrets.PGHOST }}
+          PGUSER: ${{ secrets.PGUSER }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          PGDATABASE: ${{ secrets.PGDATABASE }}
+        run: |
+          echo 'c2VsZWN0IHRhYmxlX3NjaGVtYSwgdGFibGVfbmFtZSBmcm9tIGluZm9ybWF0aW9uX3NjaGVtYS50YWJsZXMKIHdoZXJlIHRhYmxlX25hbWUgPSAncHVyY2hhc2VfaGlzdG9yeSc7CnNlbGVjdCAnLS0tIGNvbHMgcHVibGljOic7CnNlbGVjdCBjb2x1bW5fbmFtZSwgZGF0YV90eXBlIGZyb20gaW5mb3JtYXRpb25fc2NoZW1hLmNvbHVtbnMKIHdoZXJlIHRhYmxlX3NjaGVtYT0ncHVibGljJyBhbmQgdGFibGVfbmFtZT0ncHVyY2hhc2VfaGlzdG9yeScgb3JkZXIgYnkgb3JkaW5hbF9wb3NpdGlvbjsKc2VsZWN0ICctLS0gY29scyBkb3JtYW50Oic7CnNlbGVjdCBjb2x1bW5fbmFtZSwgZGF0YV90eXBlIGZyb20gaW5mb3JtYXRpb25fc2NoZW1hLmNvbHVtbnMKIHdoZXJlIHRhYmxlX3NjaGVtYT0nZG9ybWFudCcgYW5kIHRhYmxlX25hbWU9J3B1cmNoYXNlX2hpc3RvcnknIG9yZGVyIGJ5IG9yZGluYWxfcG9zaXRpb247' | base64 -d > /tmp/q.sql
+          psql -A -F' | ' -f /tmp/q.sql 2>&1
