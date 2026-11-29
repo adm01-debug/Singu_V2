@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e77396eacf` · branch `main` · 2026-11-26 23:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9fd739a7a5` · branch `main` · 2026-11-29 06:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -541,10 +541,17 @@ _nenhum item encontrado_
 | coluna | coluna `metadata` usada no código não existe no schema de `competitors` |  |
 | coluna | coluna `claim_expires_at` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `claim_token` usada no código não existe no schema de `notification_logs` |  |
+| coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
 | coluna | coluna `is_active` usada no código não existe no schema de `products` |  |
-| coluna | coluna `metadata` usada no código não existe no schema de `products` |  |
-| coluna | coluna `stock_qty` usada no código não existe no schema de `products` |  |
-| coluna | coluna `unit_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
+| coluna | coluna `key_benefits` usada no código não existe no schema de `products` |  |
+| coluna | coluna `order_count` usada no código não existe no schema de `products` |  |
+| coluna | coluna `sale_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `stock_quantity` usada no código não existe no schema de `products` |  |
+| coluna | coluna `suggested_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `tags` usada no código não existe no schema de `products` |  |
+| coluna | coluna `target_audience` usada no código não existe no schema de `products` |  |
+| coluna | coluna `use_cases` usada no código não existe no schema de `products` |  |
 | tabela | tabela `__proto__` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.test.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `alfa` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
@@ -612,14 +619,7 @@ _nenhum item encontrado_
 | rpc | RPC `sem_args` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
 | rpc | RPC `sobrecarga` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
 | rpc | RPC `soma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/audit-ausentes.mjs` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/audit-ausentes.test.mjs` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-rotas.test.mjs` |
-| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/migration/reset-passwords.ts` |
-| … +64 linhas — lista completa em `context.json` | | |
+| … +71 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

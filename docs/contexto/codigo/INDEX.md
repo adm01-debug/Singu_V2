@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e77396eacf24b447b915cd8ac697790bad3698c5` (2026-11-26T20:21:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9fd739a7a531602c82cbe015d29914a37ed417a2` (2026-11-29T02:58:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 3984 |
 | arquivos_codigo | 2302 |
-| linhas_codigo | 430065 |
+| linhas_codigo | 430108 |
 | rotas | 128 |
 | rotas_http_backend | 8 |
 | vistas_por_id | 0 |
@@ -463,8 +463,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26343 nós · 42092 arestas · 3076 comunidades · grafo do commit `e77396ea`
-- comunidades maiores: ref_lib (722), ref_hooks (509), sonner (353), ref_components (351), vitest (329), react (307), _shared/auth.ts (297), framer-motion (267), react-router-dom (264), 02_tables.sql (259), date-fns (242), withAuth (227)
+- 26345 nós · 42098 arestas · 3136 comunidades · grafo do commit `9fd739a7`
+- comunidades maiores: ref_hooks (408), ref_components (349), sonner (320), ref_lib (299), framer-motion (274), _shared/auth.ts (273), react (267), react-router-dom (263), 02_tables.sql (259), useAuth (257), 📖 Dicionário de Dados — SINGU CRM (224), date-fns (211)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `9fd739a` fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)
 - 2026-11-26 `e77396e` fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)
 - 2026-11-26 `5755b21` feat(performance): coaching do vendedor e comparativo com o time (#380)
 - 2026-11-26 `d49a430` feat(funil): tela de funil e ciclo de vendas em /funil-vendas (#378)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `8f49ae8` feat(clientes): tela Clientes 360 com carteira, hierarquia, cooperativas e histórico (#369)
 - 2026-11-26 `6205952` feat(automacoes): painel de saúde das automações e notificações (#368)
 - 2026-11-26 `c849597` feat(carteira): tela de carteira e ativacao com quem ativou e risco de inativacao (#367)
-- 2026-11-26 `9ca772e` feat(parceiros): tela de fornecedores e transportadoras com ranking, qualidade e homologacao (#366)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

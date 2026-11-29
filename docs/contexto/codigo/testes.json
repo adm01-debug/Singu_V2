@@ -2523,11 +2523,11 @@
   {
    "arquivo": "tests/integration/offer-catalog.test.ts",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 139,
    "testa": [
     "supabase/functions/generate-offer-suggestions/catalog.ts"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "tests/integration/rate-limit.test.ts",

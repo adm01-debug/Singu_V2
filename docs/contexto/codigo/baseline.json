@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e77396eacf24b447b915cd8ac697790bad3698c5",
+  "commit": "9fd739a7a531602c82cbe015d29914a37ed417a2",
   "branch": "main",
-  "data_commit": "2026-11-26T20:21:38-03:00",
+  "data_commit": "2026-11-29T02:58:28-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9fd739a",
+    "data": "2026-11-29",
+    "assunto": "fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)"
+   },
    {
     "sha": "e77396e",
     "data": "2026-11-26",
@@ -126,14 +131,9 @@
     "sha": "7912bb2",
     "data": "2026-11-25",
     "assunto": "chore(ci): desbloquear gate RLS — baseline DEFINER 119 e contadores de produção (#358)"
-   },
-   {
-    "sha": "84d2357",
-    "data": "2026-11-25",
-    "assunto": "fix(ofertas): aceitar chamada service_role e gerar ofertas para toda a base (#356)"
    }
   ],
-  "arquivos_mudados_7d": 1058,
+  "arquivos_mudados_7d": 241,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -164,12 +164,12 @@
     "mudancas": 20
    },
    {
-    "pasta": "scripts/migration/functions",
+    "pasta": "src/components/admin",
     "mudancas": 16
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 16
+    "pasta": "scripts/migration/functions",
+    "mudancas": 15
    },
    {
     "pasta": "src/app/AppRoutes.tsx",
@@ -177,10 +177,6 @@
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/hooks/__tests__",
     "mudancas": 15
    },
    {
@@ -194,6 +190,10 @@
    {
     "pasta": "scripts/migration/tests",
     "mudancas": 14
+   },
+   {
+    "pasta": "src/app/lazyPages.tsx",
+    "mudancas": 13
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,15 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 213
+    "commits": 211
    },
    {
     "autor": "devin-ai-integration[bot]",
-    "commits": 14
+    "commits": 9
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "Copilot App",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 3984,
   "arquivos_codigo": 2302,
-  "linhas_codigo": 430065,
+  "linhas_codigo": 430108,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 178,
-   "linhas": 28206
+   "linhas": 28232
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "tests/integration": {
    "arquivos": 5,
-   "linhas": 361
+   "linhas": 378
   },
   "tests/load": {
    "arquivos": 4,
