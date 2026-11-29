@@ -4,36 +4,9 @@ jobs:
   q:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          REF=pgxfvjmuubtbowutlide
-          echo "ref=$REF"
-          TOK=$(curl -s -X POST "https://$REF.supabase.co/auth/v1/token?grant_type=password" \
-            -H "apikey: $ANON" -H "Content-Type: application/json" \
-            -d "{\"email\":\"$E2E_EMAIL\",\"password\":\"$E2E_PASS\"}")
-          echo "$TOK" | head -c 200
-          echo
-          JWT=$(echo "$TOK" | sed -E 's/.*"access_token":"([^"]+)".*/\1/')
-          if [ "$JWT" = "$TOK" ]; then echo "LOGIN FALHOU"; exit 1; fi
-          echo "login ok, jwt len ${#JWT}"
-          echo "--- POST purchase_history"
-          CREATE=$(curl -s -X POST "https://$REF.supabase.co/rest/v1/purchase_history" \
-            -H "apikey: $ANON" -H "Authorization: Bearer $JWT" \
-            -H "Content-Type: application/json" -H "Prefer: return=representation" \
-            -d "{\"user_id\":\"0b7c504d-b3d9-4144-b6b5-40a57b84feef\",\"contact_id\":\"0002d976-d8b7-4fe6-b8fa-6b7f52383f34\",\"product_name\":\"Smoke test RLS\",\"amount\":123.45,\"quantity\":1,\"purchase_date\":\"2026-11-29\",\"currency\":\"BRL\"}")
-          echo "$CREATE" | head -c 400
-          echo
-          ID=$(echo "$CREATE" | sed -E 's/.*"id":"([^"]+)".*/\1/')
-          echo "--- DELETE id=$ID"
-          curl -s -o /dev/null -w "delete_status=%{http_code}\n" -X DELETE \
-            "https://$REF.supabase.co/rest/v1/purchase_history?id=eq.$ID" \
-            -H "apikey: $ANON" -H "Authorization: Bearer $JWT"
-          echo "--- contagem final"
-          psql -A -t -c "select count(*) from public.purchase_history;"
+      - run: echo 'c2VsZWN0IHBvbGljeW5hbWUsIGNtZCwgcm9sZXM6OnRleHQsIHF1YWwsIHdpdGhfY2hlY2sgZnJvbSBwZ19wb2xpY2llcyB3aGVyZSBzY2hlbWFuYW1lPSdwdWJsaWMnIGFuZCB0YWJsZW5hbWU9J3B1cmNoYXNlX2hpc3RvcnknIG9yZGVyIGJ5IGNtZCwgcG9saWN5bmFtZTs=' | base64 -d | psql -A -F'~' -f - 2>&1
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
-          ANON: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.SUPABASE_ANON_KEY }}
-          E2E_EMAIL: ${{ secrets.E2E_PADRAO_EMAIL }}
-          E2E_PASS: ${{ secrets.E2E_PADRAO_PASSWORD }}
