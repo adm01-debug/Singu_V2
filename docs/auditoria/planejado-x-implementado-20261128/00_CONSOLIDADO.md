@@ -84,7 +84,7 @@ Alguns itens aparecem em mais de um anexo porque cada recorte avalia um risco di
 |---:|---|---|---|
 | 1 | CORE-001 | A Ficha 360 não mostra interações (filtro `user_id` em view sem a coluna) | 🟨 |
 | 2 | CORE-002 | Concluir tarefa: chamada ambígua a `complete_task` (2 assinaturas em produção) | 🟨 |
-| 3 | PLT-043 | Edges publicadas tocam `companies` do Singu sem nunca ter passado pelo repositório (achado novo, fora da contagem dos 840) | ❌ |
+| 3 | PLT-043 | Edge `coop003-executor` dá `UPDATE` em `companies` do Singu sem nunca ter passado pelo repositório (achado novo, fora da contagem dos 840) | ❌ |
 | 4 | CORE-003/010/011 | As abas Comercial, Comportamental e Dados do contato dão erro | 🟨 |
 | 5 | CORE-005–008 | Anexos, áudio, avatar e logo apontam para buckets inexistentes | 🟨 |
 | 6 | CORE-004 | Alertas gerais rejeitados pelo CHECK de `alerts` não chegam ao sino | 🟨 |
@@ -276,7 +276,7 @@ Das 43 publicadas sem fonte no repositório, abri 15 (não só as 4 da primeira 
 
 1. **Um negócio de brindes promocionais, na mesma conta Supabase:** `mcp-query` (comentário cita "PROMO LUX V2" e outro project-ref), `evolution-proxy`/`bitrix24-proxy`/`bling-proxy`/`comtele-proxy`/`leadcontact-proxy`/`lusha-proxy`/`fornecedores-proxy` (todos usam sessões em `uapi_sessions`, portal Bitrix24 próprio em `promobrindes.bitrix24.com.br`, WhatsApp próprio) e `nlp-pipeline` (extrai pedido de canetas/copos/chaveiros/gravação — produto promocional).
 2. **Uma plataforma de agentes de IA genérica, de outro projeto:** `health-monitor` devolve no próprio corpo da resposta `"project":"bancodadosclientes"`; `cost-calculator` e `context-optimizer` leem `model_pricing_v2`/`usage_records`/`workspace_id`/`agent_id` — tabelas que não existem no schema do Singu.
-3. **⚠️ Duas que tocam o Singu de verdade, nunca commitadas:** `coop003-executor` chama a RPC `public.coop003_exec` (existe no banco canônico) e `coop004-pacs-report` lê `public.companies` filtrando por `tipo_cooperativa='PAC'` e `grupo_economico_id` — colunas reais do Singu. `bitrix-extract-companies` fica entre os grupos 1 e 3: importa do Bitrix24 do grupo 1 para `public.staging_bitrix_companies`, uma tabela do Singu.
+3. **⚠️ Duas que tocam e GRAVAM no Singu de verdade, nunca commitadas:** `coop003-executor` chama `public.coop003_exec`, que **dá `UPDATE` em `companies.cnpj`/`companies.merge_notes`** direto no banco canônico (confirmado lendo a definição real da função, não só o nome); `coop004-pacs-report` lê `public.companies` filtrando por `tipo_cooperativa='PAC'` e `grupo_economico_id` — todas colunas reais do Singu. (`bitrix-extract-companies`, a terceira suspeita, gravaria em `public.staging_bitrix_companies`, mas essa tabela **não existe em produção** — a função está quebrada/inativa, não é um achado ativo.)
 
 Isso abre um achado que nenhum documento tinha registrado: há **código de produção que lê e grava dados reais do Singu e nunca passou pelo repositório, por PR, por review ou por CI** — existe só na Management API do Supabase. Registrado como `PLT-043` (fora da contagem dos 840, por não vir de nenhum documento — é um achado novo desta verificação). Não abri as outras 28.
 
