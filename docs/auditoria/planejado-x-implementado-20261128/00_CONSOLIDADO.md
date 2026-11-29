@@ -11,13 +11,15 @@
 | Recorte | Anexo | Planejado | ✅ Implementado | 🟨 Parcial | ❌ Não implementado | ❔ Não verificável |
 |---|---|---:|---:|---:|---:|---:|
 | Núcleo do CRM | [01](01_core_crm.md) | 178 | 115 | 51 | 2 | 10 |
-| IA, comportamental e voz | [02](02_ia_comportamental.md) | 123 | 89 | 26 | 3 | 5 |
+| IA, comportamental e voz | [02](02_ia_comportamental.md) | 123 | 90 | 26 | 4 | 3 |
 | Marketing, automação e integrações | [03](03_marketing_integracoes.md) | 98 | 36 | 40 | 14 | 8 |
 | Vendas, RevOps e CS | [04](04_vendas_revops.md) | 101 | 53 | 32 | 10 | 6 |
-| Segurança, admin, LGPD, observabilidade e DR | [05](05_seguranca_admin_dr.md) | 107 | 53 | 35 | 9 | 10 |
+| Segurança, admin, LGPD, observabilidade e DR | [05](05_seguranca_admin_dr.md) | 107 | 54 | 36 | 10 | 7 |
 | Plataforma: banco, edges, CI e testes | [06](06_plataforma.md) | 69 | 27 | 21 | 15 | 6 |
 | UX e promessas de documentos | [07](07_ux_docs.md) | 164 | 42 | 63 | 31 | 28 |
-| **Total** | | **840** | **415 (49%)** | **268 (32%)** | **84 (10%)** | **73 (9%)** |
+| **Total** | | **840** | **417 (50%)** | **269 (32%)** | **86 (10%)** | **68 (8%)** |
+
+> Números atualizados em 29/11/2026 (ver §6): 4 itens que estavam ❔ foram reverificados por query direta ao banco de produção e deixaram de ser "não verificável" (um deles, `SEG-047`, virou 🟨).
 
 Há **425 itens pendentes** (🟨 + ❌ + ❔). Cada um está listado, com fonte, evidência e o que falta, nas tabelas dos anexos (IDs `CORE-`, `IA-`, `MKT-`, `REV-`, `SEG-`, `PLT-`, `UX-`).
 
@@ -233,7 +235,29 @@ Cada anexo tem uma seção 3 com a evidência do que os documentos antigos davam
   - Tabelas `_dormant` reativadas (#382).
   - Telas novas de RevOps (#363–#380).
 
-## 6. Limites desta auditoria (NÃO VERIFICADO)
+## 6. Verificação runtime de 29/11/2026 (reduz os ❔)
+
+Depois da primeira entrega (28/11, só leitura estática + snapshot), consultei o banco de produção **ao vivo**, só leitura, pelo MCP SINGU (mesmo projeto `pgxfvjmuubtbowutlide`, confirmado por `db_connection_info`/`ping`). Isso resolveu 5 itens que estavam ❔:
+
+| ID | Era | Agora | O que a query mostrou |
+|---|---|---|---|
+| `IA-030` / `SEG-048` | ❔ | ❌ | `public._connection_encryption_key()` **não existe** em produção (0 linhas em `pg_proc` para `%connection%key%` e `%encryption_key%` em qualquer esquema). O gatilho `trg_connection_configs_encrypt` (BEFORE INSERT/UPDATE em `connection_configs`) chama essa função — qualquer gravação real em Conexões vai falhar com `function ... does not exist`. Não disparou ainda porque a tabela tem 0 linhas: é um bug latente, não só o fallback fixo que o código mostrava. |
+| `IA-034` | ❔ | ✅ | `ai_gateway_metrics` tem 8 linhas reais: 5 chamadas `success`/HTTP 200 a `google/gemini-2.5-flash` via OpenRouter (24–25/11) e 3 chamadas `error`/HTTP 401 a `deepseek-flash` (24/11, modelo/chave errados, parou de ocorrer). O gateway de IA funciona de fato em produção, com volume baixo. |
+| `SEG-046` | ❔ | ✅ | O gatilho `trg_valida_dominio_signup` (BEFORE INSERT em `auth.users`) está ativo em produção, ao lado do `on_auth_user_created` padrão. |
+| `SEG-047` | ❔ | 🟨 | `auth.identities` só tem o provedor `email` (18 registros); **zero** identidade `google`. O botão existe no front, mas nunca foi usado com sucesso — ou o provedor Google não está ligado no Auth, ou ninguém tentou. |
+
+Outras consultas feitas, sem mudar classificação mas reforçando achados já publicados:
+- **Crons retornam 200 de verdade:** `net._http_response` mostra 264 chamadas em 48h, **100% HTTP 200, zero erro**; o comando de um dos jobs (`singu-edge-nurturing-runner`) confirma que o `x-cron-secret` vem do `vault.decrypted_secrets` (`singu_cron_secret`), igual ao que a edge espera. Isso prova que os crons chegam às edges e recebem 200 — o problema do `MKT-001`/`MKT-041` é a lógica de negócio dentro da edge/função, não o agendamento.
+- **Ledger:** `supabase_migrations.schema_migrations` tem 761 linhas em produção, confirmando o número usado em `PLT-016`.
+- **`automation_rules`:** 59 linhas em produção, confirmando o número usado em `MKT-041`.
+- **`whatsapp_instances`:** 1 linha (não 0), status `connecting` desde 25/11 — uma tentativa de conexão que nunca terminou. Refina `MKT-003`/`MKT-014` (a causa raiz — webhook recusa por falta de dono inequívoco — continua a mesma).
+- **`email_logs`:** 182 linhas, mas todas de alertas internos (`sdr-consecutive-alerts`, `access-denied-alerts`), nenhuma de março/2026 em diante. Confirma que `email_logs` não é a esteira de marketing/sequências (`MKT-054`/`MKT-055` continuam ❌/❔).
+- **ABM:** `abm_accounts`, `abm_campaigns` e `abm_account_plans` com 0 linhas em produção (confirma `REV-048`).
+- **`metaprogram_analysis`:** 20 colunas em produção, confirmando ao vivo que faltam as 6 que `IA-001` (`useMetaprogramAnalysis.ts:136`) pede.
+
+**Segue ❔ (depende do painel de Auth/GitHub/Vercel, não de SQL):** `disable_signup` do painel de Auth, HIBP, config real do provedor Google no GoTrue, Management API das edges, replay completo do banco do zero, cobertura de testes do CI, proteção da `main` fora da API já consultada em 28/11.
+
+## 7. Limites desta auditoria (NÃO VERIFICADO)
 
 - **Edges publicadas:** não foi verificado se cada edge publicada é igual ao código do HEAD (o snapshot não lista edges).
 - **Crons:** `succeeded` no `cron-runs` só prova que a chamada HTTP foi enfileirada, não que a edge respondeu 200 (`MKT-058`).
