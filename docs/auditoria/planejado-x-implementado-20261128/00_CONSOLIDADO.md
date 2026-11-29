@@ -15,9 +15,9 @@
 | Marketing, automação e integrações | [03](03_marketing_integracoes.md) | 98 | 37 | 40 | 14 | 7 |
 | Vendas, RevOps e CS | [04](04_vendas_revops.md) | 101 | 54 | 32 | 10 | 5 |
 | Segurança, admin, LGPD, observabilidade e DR | [05](05_seguranca_admin_dr.md) | 107 | 55 | 36 | 10 | 6 |
-| Plataforma: banco, edges, CI e testes | [06](06_plataforma.md) | 69 | 27 | 21 | 17 | 4 |
+| Plataforma: banco, edges, CI e testes | [06](06_plataforma.md) | 69 | 28 | 21 | 17 | 3 |
 | UX e promessas de documentos | [07](07_ux_docs.md) | 164 | 42 | 65 | 31 | 26 |
-| **Total** | | **840** | **421 (50%)** | **271 (32%)** | **88 (10%)** | **60 (7%)** |
+| **Total** | | **840** | **422 (50%)** | **271 (32%)** | **88 (10%)** | **59 (7%)** |
 
 > Números atualizados em 29/11/2026 (ver §6): 13 itens que estavam ❔ foram reverificados por query direta ao banco de produção e pela API do GitHub e deixaram de ser "não verificável" (dois deles, `SEG-047`, `UX-121` e `UX-122`, viraram 🟨 em vez de ✅/❌). Dos 73 ❔ originais, restam 60 — a maioria depende de painel (Supabase Auth, Vercel, GitHub Settings) ou de uma janela de tempo que a retenção curta do `net._http_response` (~6h) não alcançou.
 
@@ -251,6 +251,7 @@ Depois da primeira entrega (28/11, só leitura estática + snapshot), consultei 
 | `CORE-055` | ❔ | ✅ (parcial) | `check-notifications` e `check-health-alerts` respondem HTTP 200 com corpo real na janela de retenção de `net._http_response` (`check-health-alerts` chegou a gravar 422–588 alertas por execução). `client-notifications` (1x/dia) ficou fora da janela — continua ❔. |
 | `MKT-058` / `SEG-051` | ❔ | ✅ | Os crons de alta frequência (5–15 min) respondem 100% HTTP 200 na janela de retenção; o `x-cron-secret` do Vault bate com o que a edge espera (senão seria 401/403). |
 | `REV-047` | ❔ | ✅ | `mql-evaluator` roda de hora em hora, HTTP 200, corpo real `{"evaluated":0,"qualified":0,"users":0}` — executa de verdade, o zero é porque `mql_criteria` está vazia (já coberto por `REV-005`). |
+| `PLT-039` | ❔ | ✅ | A Management API do Supabase (não o snapshot do `contexto`, que está sem token) lista 153 funções publicadas, todas `ACTIVE`. As 110 do repositório batem byte a byte com o HEAD. As 43 publicadas sem fonte no repo **não são features do Singu**: abrindo o código de duas delas (`mcp-query`, `evolution-proxy`), ambas se identificam como infraestrutura de outro sistema na mesma conta (`mcp-query` cita no próprio comentário "SUPABASE PROMO LUX V2" e um project-ref diferente; `evolution-proxy` serve a instância de WhatsApp "Promo Brindes", não o Singu). |
 
 **Correção ao primeiro pass:** a consulta inicial a `net._http_response` tinha `WHERE created > now() - interval '48 hours'`, mas a tabela retém só **~6 horas** de dados (confirmado depois: `min(created)`/`max(created)` = 07:31–13:30 de 29/11 ao consultar às 13:30). O resultado de "264 chamadas, 100% HTTP 200" descrito na primeira versão deste documento refletia essa janela de ~6h, não 48h — por isso `REV-043` a `REV-046` (crons que rodam 1x/dia, de madrugada) **não puderam ser confirmados**: já tinham sido removidos da tabela quando consultei, às 13:30.
 
