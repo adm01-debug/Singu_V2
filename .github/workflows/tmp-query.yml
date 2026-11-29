@@ -1,0 +1,20 @@
+name: tmp-query
+on:
+  push:
+    branches: [claude/chore-consulta-db-261129-0245]
+permissions: { contents: read }
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run
+        env:
+          PGHOST: ${{ secrets.PGHOST }}
+          PGUSER: ${{ secrets.PGUSER }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          PGDATABASE: ${{ secrets.PGDATABASE }}
+        run: |
+          set -x
+          echo 'c2VsZWN0ICdzb2NpYWxfYmVoYXZpb3JfYW5hbHlzaXMnIHQsIGNvdW50KCopIG4gZnJvbSBzb2NpYWxfYmVoYXZpb3JfYW5hbHlzaXMKdW5pb24gYWxsIHNlbGVjdCAnc29jaWFsX2luc2lnaHRzJywgY291bnQoKikgZnJvbSBzb2NpYWxfaW5zaWdodHMKdW5pb24gYWxsIHNlbGVjdCAnY29udGFjdHMnLCBjb3VudCgqKSBmcm9tIGNvbnRhY3RzCnVuaW9uIGFsbCBzZWxlY3QgJ3B1cmNoYXNlX2hpc3RvcnknLCBjb3VudCgqKSBmcm9tIHB1cmNoYXNlX2hpc3RvcnkKdW5pb24gYWxsIHNlbGVjdCAnaW50ZXJhY3Rpb25zJywgY291bnQoKikgZnJvbSBpbnRlcmFjdGlvbnMKdW5pb24gYWxsIHNlbGVjdCAnb2ZmZXJfc3VnZ2VzdGlvbnMnLCBjb3VudCgqKSBmcm9tIG9mZmVyX3N1Z2dlc3Rpb25zCnVuaW9uIGFsbCBzZWxlY3QgJ3Byb2R1Y3RzJywgY291bnQoKikgZnJvbSBwcm9kdWN0czsKc2VsZWN0ICctLS0gY3JvbnMgY3JtL3NvY2lhbDonOwpzZWxlY3Qgam9ibmFtZSwgc2NoZWR1bGUsIGFjdGl2ZSBmcm9tIGNyb24uam9iCiB3aGVyZSBqb2JuYW1lIH4gJ3NvY2lhbHxvZmZlcnxpbnNpZ2h0fHJlY29tbWVuZHxjcm18cHVyY2hhc2UnIG9yZGVyIGJ5IGpvYm5hbWU7' | base64 -d > /tmp/q.sql
+          psql -A -F' | ' -f /tmp/q.sql 2>&1 | tee /tmp/out.txt
+          cat /tmp/out.txt
