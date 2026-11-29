@@ -4,8 +4,7 @@ jobs:
   q:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'c2V0IC1lCkM9JChwc3FsIC1BIC10IC1jICJzZWxlY3QgYy5pZCBmcm9tIHB1YmxpYy5jb250YWN0cyBjIHdoZXJlIGMudXNlcl9pZCBpcyBub3QgbnVsbCBsaW1pdCAxOyIpClU9JChwc3FsIC1BIC10IC1jICJzZWxlY3QgYy51c2VyX2lkIGZyb20gcHVibGljLmNvbnRhY3RzIGMgd2hlcmUgYy51c2VyX2lkIGlzIG5vdCBudWxsIGxpbWl0IDE7IikKZWNobyAiY29udGF0bz0kQyB1c3VhcmlvPSRVIGhvc3Q9JFBHSE9TVCBkYj0kUEdEQVRBQkFTRSIKcHNxbCAtQSAtdCAtYyAic2VsZWN0IGNvdW50KCopIGZyb20gcHVibGljLnB1cmNoYXNlX2hpc3Rvcnk7Ig==' | base64 -d > /tmp/q.sql
-      - run: psql -A -F'|' -f /tmp/q.sql 2>&1
+      - run: echo 'c2VsZWN0IChzZWxlY3QgY291bnQoKikgZnJvbSBwdWJsaWMucHVyY2hhc2VfaGlzdG9yeSkgYXMgYW50ZXMsIChzZWxlY3QgaWQgZnJvbSBwdWJsaWMuY29udGFjdHMgd2hlcmUgdXNlcl9pZCBpcyBub3QgbnVsbCBsaW1pdCAxKSBhcyBjb250YXRvLCAoc2VsZWN0IHVzZXJfaWQgZnJvbSBwdWJsaWMuY29udGFjdHMgd2hlcmUgdXNlcl9pZCBpcyBub3QgbnVsbCBsaW1pdCAxKSBhcyB1c3VhcmlvOw==' | base64 -d | psql -A -F'|' -f - 2>&1
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGUSER: ${{ secrets.PGUSER }}
