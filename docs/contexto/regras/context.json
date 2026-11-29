@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "52ac68a4d673b425bcea3e894f1c8d88dcd70cf8",
+  "sha": "c731e92e2fb6ed56ee5450f307bd2d425d8d722a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-29 08:18 UTC",
+  "generated_at": "2026-11-29 16:12 UTC",
   "files_total": 4099,
   "code_files": 3613,
   "code_lines": 489077
@@ -311551,10 +311551,26 @@
   }
  },
  "git": {
-  "sha": "52ac68a4d673b425bcea3e894f1c8d88dcd70cf8",
+  "sha": "c731e92e2fb6ed56ee5450f307bd2d425d8d722a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "c731e92",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: reverifica 5 itens não-verificáveis da auditoria por query direta (#387)",
+    "files": [
+     "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
+     "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
+     "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
+     "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
+     "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
+     "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
+     "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md",
+     "docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md"
+    ]
+   },
    {
     "sha": "52ac68a",
     "date": "2026-11-29",
@@ -311938,15 +311954,6 @@
      "scripts/rls-matrix/rls-baseline.json",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "84d2357",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(ofertas): aceitar chamada service_role e gerar ofertas para toda a base (#356)",
-    "files": [
-     "supabase/functions/generate-offer-suggestions/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -311971,11 +311978,43 @@
     4
    ],
    [
-    "supabase/functions/generate-offer-suggestions/index.ts",
-    3
+    "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md",
+    2
    ],
    [
     "src/lib/routePermissions.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-offer-suggestions/index.ts",
     2
    ],
    [
@@ -311997,38 +312036,6 @@
    [
     "docs/qa/security-definer-audit.md",
     2
-   ],
-   [
-    "tests/rls/security_definer_hardening.sql",
-    2
-   ],
-   [
-    "src/lib/__tests__/routePermissions.test.ts",
-    1
-   ],
-   [
-    "PLANEJADO_NAO_EXECUTADO.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
-    1
    ]
   ]
  }
