@@ -1268,7 +1268,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 340,
+   "usado_por": 341,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -1299,7 +1299,7 @@
     "src/components/crm/behavior/NeuromarketingTimeline.tsx",
     "src/components/crm/behavior/PredictiveRoadmap.tsx",
     "src/components/crm/commercial/OfferSuggestionsElite.tsx",
-    "src/components/crm/consent/ConsentAuditLog.tsx"
+    "src/components/crm/commercial/PurchaseEntryDialog.tsx"
    ],
    "coberto_por_testes": 3
   },

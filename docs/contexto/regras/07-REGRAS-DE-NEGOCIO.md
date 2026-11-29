@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9fd739a7a5` · branch `main` · 2026-11-29 06:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99517173b9` · branch `main` · 2026-11-29 06:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2465,6 +2465,7 @@ _nenhum item encontrado_
 | `contact-task-due` | type=date | `src/components/contact-detail/ContactTasksPanel.tsx` |
 | `date` | type=date | `src/components/contact-detail/LifeEventsTab.tsx` |
 | `completion-date` | type=date | `src/components/contact-detail/NextBestActionCard.tsx` |
+| `purchase-date` | type=date | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
 | `prontidao-target-input` | type=number, min=0, max=100 | `src/components/ficha-360/ProntidaoTrendChart.tsx` |
 | `rel-name` | max | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
 | `rel-desc` | max | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
@@ -4719,6 +4720,10 @@ _nenhum item encontrado_
 | Erro ao atualizar status da oferta | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
 | Não autenticado | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
 | Não foi possível copiar | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
+| Informe o produto. | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
+| Informe um valor maior que zero. | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
+| Sessão expirada. Entre novamente. | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
+| Falha ao remover a compra. | `src/components/crm/commercial/PurchaseHistoryElite.tsx` |
 | Não foi possível copiar | `src/components/crm/copywriting/PersuasionFrameworks.tsx` |
 | Não foi possível copiar | `src/components/crm/copywriting/SalesScriptGenerator.tsx` |
 | Erro ao abrir a impressão:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
@@ -4775,11 +4780,7 @@ _nenhum item encontrado_
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar anexo | `src/components/forms/InteractionForm.tsx` |
-| Erro ao verificar badges | `src/components/gamification/BadgesWidget.tsx` |
-|        className= | `src/components/intel/IntelErrorState.tsx` |
-| Falha ao copiar link. | `src/components/intel/RecentSnapshotsPanel.tsx` |
-| Comando desconhecido: ${cmd} | `src/components/intelligence/AskTab.tsx` |
-| … +813 linhas — lista completa em `context.json` | |
+| … +817 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9fd739a7a531602c82cbe015d29914a37ed417a2",
+  "commit": "99517173b91605469523f5db31ee3bd02d924b52",
   "branch": "main",
-  "data_commit": "2026-11-29T02:58:28-03:00",
+  "data_commit": "2026-11-29T03:58:40-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9951717",
+    "data": "2026-11-29",
+    "assunto": "feat(crm): registrar e remover compras no historico do contato (#385)"
+   },
    {
     "sha": "9fd739a",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "8b65e23",
     "data": "2026-11-25",
     "assunto": "feat(social): sincronizacao automatica com enqueue e dispatch (#355)"
-   },
-   {
-    "sha": "7912bb2",
-    "data": "2026-11-25",
-    "assunto": "chore(ci): desbloquear gate RLS — baseline DEFINER 119 e contadores de produção (#358)"
    }
   ],
-  "arquivos_mudados_7d": 241,
+  "arquivos_mudados_7d": 243,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -164,6 +164,10 @@
     "mudancas": 20
    },
    {
+    "pasta": "src/components/crm",
+    "mudancas": 17
+   },
+   {
     "pasta": "src/components/admin",
     "mudancas": 16
    },
@@ -173,10 +177,6 @@
    },
    {
     "pasta": "src/app/AppRoutes.tsx",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/components/crm",
     "mudancas": 15
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 211
+    "commits": 212
    },
    {
     "autor": "devin-ai-integration[bot]",
@@ -326,15 +326,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3984,
-  "arquivos_codigo": 2302,
-  "linhas_codigo": 430108,
+  "arquivos_total": 3985,
+  "arquivos_codigo": 2303,
+  "linhas_codigo": 430299,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
   "itens_menu": 78,
   "modulos": 144,
-  "componentes": 1094,
+  "componentes": 1095,
   "hooks": 426,
   "edge_functions": 110,
   "tabelas": 544,
@@ -655,8 +655,8 @@
    "linhas": 618
   },
   "src/components": {
-   "arquivos": 1019,
-   "linhas": 152923
+   "arquivos": 1020,
+   "linhas": 153114
   },
   "src/config": {
    "arquivos": 1,

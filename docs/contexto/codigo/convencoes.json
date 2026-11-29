@@ -6,7 +6,7 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (931)",
+   "src/components (932)",
    "src/pages (154)",
    "src/app (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1094)"
+  ".tsx (1095)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(crm): registrar e remover compras no historico do contato (#385)",
    "fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)",
    "fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)",
    "feat(performance): coaching do vendedor e comparativo com o time (#380)",
-   "feat(funil): tela de funil e ciclo de vendas em /funil-vendas (#378)",
-   "feat(ramos): tela de inteligencia por ramo em /inteligencia-ramos (#376)"
+   "feat(funil): tela de funil e ciclo de vendas em /funil-vendas (#378)"
   ]
  },
  "pr_template": null,

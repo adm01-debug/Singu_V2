@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9fd739a7a531602c82cbe015d29914a37ed417a2",
+  "sha": "99517173b91605469523f5db31ee3bd02d924b52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-29 06:04 UTC",
-  "files_total": 4089,
-  "code_files": 3611,
-  "code_lines": 488769
+  "generated_at": "2026-11-29 06:59 UTC",
+  "files_total": 4090,
+  "code_files": 3612,
+  "code_lines": 488960
  },
  "version": "1.3.2",
- "facts_hash": "69b199db0cefde77",
+ "facts_hash": "3807bd179f49c870",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,7 +273,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 1308,
-   ".tsx": 1205,
+   ".tsx": 1206,
    ".ts": 933,
    ".mjs": 123,
    ".py": 22,
@@ -104592,7 +104592,7 @@
      "seed_conversation_topics",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 430
+    "deps_count": 431
    },
    {
     "path": "/survey/:token",
@@ -108649,7 +108649,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1019,
+  "components_count": 1020,
   "hooks": [
    {
     "name": "useContacts",
@@ -112304,8 +112304,8 @@
   },
   {
    "module": "src/components",
-   "files": 1019,
-   "lines": 152923,
+   "files": 1020,
+   "lines": 153114,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -116395,6 +116395,12 @@
      "supabase/functions/client-notifications/index.ts",
      "supabase/functions/generate-offer-suggestions/index.ts",
      "supabase/functions/rfm-analyzer/index.ts"
+    ],
+    "insert": [
+     "src/components/crm/commercial/PurchaseEntryDialog.tsx"
+    ],
+    "delete": [
+     "src/components/crm/commercial/PurchaseHistoryElite.tsx"
     ]
    },
    "push_subscriptions": {
@@ -123961,6 +123967,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+    "field": "purchase-date",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/ficha-360/ProntidaoTrendChart.tsx",
     "field": "prontidao-target-input",
     "rules": "type=number, min=0, max=100"
@@ -126218,6 +126229,22 @@
    {
     "file": "src/components/crm/commercial/OfferSuggestionsElite.tsx",
     "msg": "Não foi possível copiar"
+   },
+   {
+    "file": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+    "msg": "Informe o produto."
+   },
+   {
+    "file": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+    "msg": "Informe um valor maior que zero."
+   },
+   {
+    "file": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+    "msg": "Sessão expirada. Entre novamente."
+   },
+   {
+    "file": "src/components/crm/commercial/PurchaseHistoryElite.tsx",
+    "msg": "Falha ao remover a compra."
    },
    {
     "file": "src/components/crm/copywriting/PersuasionFrameworks.tsx",
@@ -254443,13 +254470,41 @@
     "50"
    ]
   },
+  "src/components/crm/commercial/PurchaseEntryDialog.tsx": {
+   "path": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+   "lines": 145,
+   "exports": [
+    "function PurchaseEntryDialog"
+   ],
+   "tables": [
+    {
+     "table": "purchase_history",
+     "op": "insert"
+    }
+   ],
+   "errors": [
+    "Informe o produto.",
+    "Informe um valor maior que zero.",
+    "Sessão expirada. Entre novamente."
+   ],
+   "html_constraints": [
+    {
+     "field": "purchase-date",
+     "rules": "type=date"
+    }
+   ]
+  },
   "src/components/crm/commercial/PurchaseHistoryElite.tsx": {
    "path": "src/components/crm/commercial/PurchaseHistoryElite.tsx",
-   "lines": 143,
+   "lines": 189,
    "exports": [
     "function PurchaseHistoryElite"
    ],
    "tables": [
+    {
+     "table": "purchase_history",
+     "op": "delete"
+    },
     {
      "table": "purchase_history",
      "op": "select"
@@ -254471,6 +254526,9 @@
      "user_id"
     ]
    },
+   "errors": [
+    "Falha ao remover a compra."
+   ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
    ],
@@ -311422,10 +311480,20 @@
   }
  },
  "git": {
-  "sha": "9fd739a7a531602c82cbe015d29914a37ed417a2",
+  "sha": "99517173b91605469523f5db31ee3bd02d924b52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "9951717",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat(crm): registrar e remover compras no historico do contato (#385)",
+    "files": [
+     "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+     "src/components/crm/commercial/PurchaseHistoryElite.tsx"
+    ]
+   },
    {
     "sha": "9fd739a",
     "date": "2026-11-29",
@@ -311799,15 +311867,6 @@
     "files": [
      "supabase/functions/generate-offer-suggestions/index.ts"
     ]
-   },
-   {
-    "sha": "882db32",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(sync): payload do catalogo respeita a coluna margin_pct gerada pelo banco (#351)",
-    "files": [
-     "supabase/functions/sync-product-catalog/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -311868,6 +311927,14 @@
     2
    ],
    [
+    "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+    1
+   ],
+   [
+    "src/components/crm/commercial/PurchaseHistoryElite.tsx",
+    1
+   ],
+   [
     "supabase/functions/generate-offer-suggestions/catalog.ts",
     1
    ],
@@ -311881,14 +311948,6 @@
    ],
    [
     "supabase/migrations/20261127000000_legado_dormant_reativado.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
-    1
-   ],
-   [
-    "docs/estado/04_REVOPS_VENDAS.md",
     1
    ]
   ]

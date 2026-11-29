@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1094,
+ "total": 1095,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -5924,12 +5924,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+   "exports": [
+    "PurchaseEntryDialog"
+   ],
+   "export_default": null,
+   "linhas": 145,
+   "dominio": "components/crm",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "purchase_history"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/crm/commercial/PurchaseHistoryElite.tsx",
    "exports": [
     "PurchaseHistoryElite"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 189,
    "dominio": "components/crm",
    "hooks_locais": [],
    "tabelas": [
@@ -14339,7 +14357,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 546,
+   "usado_por": 548,
    "orfao": false
   },
   {
@@ -14504,7 +14522,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -14653,7 +14671,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 217,
+   "usado_por": 218,
    "orfao": false
   },
   {
@@ -14695,7 +14713,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 144,
+   "usado_por": 145,
    "orfao": false
   },
   {
@@ -15670,7 +15688,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 340,
+   "usado_por": 341,
    "orfao": false
   },
   {

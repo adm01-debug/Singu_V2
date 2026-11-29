@@ -3331,13 +3331,13 @@
   },
   {
    "modulo": "components/crm",
-   "arquivos": 34,
+   "arquivos": 35,
    "testes": 3,
-   "linhas": 5937,
+   "linhas": 6128,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 34,
+   "componentes": 35,
    "hooks_locais": [
     "useAuth",
     "useContactBehavior",
