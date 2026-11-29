@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e464c66396592cdda97c4250d8d3a22463242b05",
+  "commit": "b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed",
   "branch": "main",
-  "data_commit": "2026-11-29T03:59:16-03:00",
+  "data_commit": "2026-11-29T03:59:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b09c6cf",
+    "data": "2026-11-29",
+    "assunto": "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)"
+   },
    {
     "sha": "e464c66",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "7d2a052",
     "data": "2026-11-26",
     "assunto": "fix: evidencia do match social nas ofertas (coluna inexistente causava perda silenciosa) (#360)"
-   },
-   {
-    "sha": "774d2f2",
-    "data": "2026-11-25",
-    "assunto": "fix(social): para de gravar nome, email e telefone como interesse do cliente (#359)"
    }
   ],
-  "arquivos_mudados_7d": 244,
+  "arquivos_mudados_7d": 252,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 213
+    "commits": 214
    },
    {
     "autor": "devin-ai-integration[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3986,
+  "arquivos_total": 3994,
   "arquivos_codigo": 2303,
   "linhas_codigo": 430299,
   "rotas": 128,
@@ -343,7 +343,7 @@
   "testes": 289,
   "workflows": 14,
   "scripts": 302,
-  "docs_md": 159
+  "docs_md": 167
  },
  "por_pasta": {
   "commitlint.config.cjs": {

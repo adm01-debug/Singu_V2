@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)",
    "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)",
    "feat(crm): registrar e remover compras no historico do contato (#385)",
    "fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)",
-   "fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)",
-   "feat(performance): coaching do vendedor e comparativo com o time (#380)"
+   "fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)"
   ]
  },
  "pr_template": null,

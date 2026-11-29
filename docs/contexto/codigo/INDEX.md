@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e464c66396592cdda97c4250d8d3a22463242b05` (2026-11-29T03:59:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed` (2026-11-29T03:59:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2139), SQL (1309), Markdown (159), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2139), SQL (1309), Markdown (167), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 3986 |
+| arquivos_total | 3994 |
 | arquivos_codigo | 2303 |
 | linhas_codigo | 430299 |
 | rotas | 128 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 289 |
 | workflows | 14 |
 | scripts | 302 |
-| docs_md | 159 |
+| docs_md | 167 |
 
 ## Onde ficam as coisas
 - telas: src/pages (127)
@@ -463,8 +463,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26356 nós · 42120 arestas · 3102 comunidades · grafo do commit `e464c663`
-- comunidades maiores: vitest (365), lucide-react (329), _shared/auth.ts (318), ref_lib (310), ref_types (304), framer-motion (286), 02_tables.sql (259), react-router-dom (254), useAuth (242), react (234), ref_hooks (234), ref_components (229)
+- 26401 nós · 42322 arestas · 3140 comunidades · grafo do commit `b09c6cfa`
+- comunidades maiores: _shared/auth.ts (327), useAuth (289), framer-motion (281), ref_lib (272), 02_tables.sql (259), react (257), ref_hooks (245), react-helmet-async (232), 📖 Dicionário de Dados — SINGU CRM (224), lucide-react (213), react-router-dom (213), date-fns (194)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -554,7 +554,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `FUNCIONALIDADES_SISTEMA.md` — 📋 SINGU CRM — Levantamento Completo de Funcionalidades (434 linhas)
 - `HANDOFF.md` — SINGU CRM — Handoff Document (193 linhas)
 - `PENDENCIAS.md` — PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2) (114 linhas)
-- `PLANEJADO_NAO_EXECUTADO.md` — PLANEJADO × EXECUTADO — SINGU CRM v2 (637 linhas)
+- `PLANEJADO_NAO_EXECUTADO.md` — PLANEJADO × EXECUTADO — SINGU CRM v2 (639 linhas)
 - `README.md` — SINGU CRM (193 linhas)
 - `RELATORIO_CI.md` — RELATORIO_CI.md — Correção dos workflows com falha (Singu_V2) (123 linhas)
 - `audit_report.md` — 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM (88 linhas)
@@ -599,10 +599,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
 - `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (328 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
-- subpastas de docs/: docs/adr (25), docs/lacunas (17), docs/estado (13), docs/auditoria (8), docs/qa (8), docs/agentes (5), docs/contexto (2), docs/dr (2), docs/dr-drills (2), docs/runbooks (2), docs/ci (1), docs/pendencias (1), docs/perf (1)
+- subpastas de docs/: docs/adr (25), docs/lacunas (17), docs/auditoria (16), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (2), docs/dr (2), docs/dr-drills (2), docs/runbooks (2), docs/ci (1), docs/pendencias (1), docs/perf (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `b09c6cf` docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)
 - 2026-11-29 `e464c66` fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)
 - 2026-11-29 `9951717` feat(crm): registrar e remover compras no historico do contato (#385)
 - 2026-11-29 `9fd739a` fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `2e20fce` feat(eventos): linha do tempo de eventos de cliente em /eventos (#372)
 - 2026-11-26 `3a745b6` feat(admin): tela de Governança de IA com catálogo de modelos, reframes e scripts (#371)
 - 2026-11-26 `1c32770` feat(parceiros): controle de homologação com validade, prazo e motivo (#370)
-- 2026-11-26 `8f49ae8` feat(clientes): tela Clientes 360 com carteira, hierarquia, cooperativas e histórico (#369)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

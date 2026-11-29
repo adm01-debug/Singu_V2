@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "e464c66396592cdda97c4250d8d3a22463242b05",
+  "sha": "b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-29 07:01 UTC",
-  "files_total": 4091,
+  "generated_at": "2026-11-29 07:13 UTC",
+  "files_total": 4099,
   "code_files": 3613,
   "code_lines": 489050
  },
@@ -311541,10 +311541,27 @@
   }
  },
  "git": {
-  "sha": "e464c66396592cdda97c4250d8d3a22463242b05",
+  "sha": "b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b09c6cf",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)",
+    "files": [
+     "PLANEJADO_NAO_EXECUTADO.md",
+     "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
+     "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
+     "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
+     "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
+     "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
+     "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
+     "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md",
+     "docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md"
+    ]
+   },
    {
     "sha": "e464c66",
     "date": "2026-11-29",
@@ -311917,17 +311934,6 @@
      "supabase/functions/sync-social-interests/analysis.ts",
      "tests/integration/social-interests.test.ts"
     ]
-   },
-   {
-    "sha": "c619141",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: interesses sociais derivados das interacoes reais (#353)",
-    "files": [
-     "supabase/functions/sync-social-interests/analysis.ts",
-     "supabase/functions/sync-social-interests/index.ts",
-     "tests/integration/social-interests.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -311956,10 +311962,6 @@
     3
    ],
    [
-    "supabase/functions/sync-social-interests/analysis.ts",
-    3
-   ],
-   [
     "src/lib/navigationLabels.ts",
     2
    ],
@@ -311984,31 +311986,35 @@
     2
    ],
    [
-    "tests/integration/social-interests.test.ts",
+    "supabase/functions/sync-social-interests/analysis.ts",
     2
    ],
    [
-    "supabase/migrations/20261126224500_fix_data_quality_metrics_colunas_reais.sql",
+    "PLANEJADO_NAO_EXECUTADO.md",
     1
    ],
    [
-    "src/components/crm/commercial/PurchaseEntryDialog.tsx",
+    "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
     1
    ],
    [
-    "src/components/crm/commercial/PurchaseHistoryElite.tsx",
+    "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
     1
    ],
    [
-    "supabase/functions/generate-offer-suggestions/catalog.ts",
+    "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
     1
    ],
    [
-    "tests/integration/offer-catalog.test.ts",
+    "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
     1
    ],
    [
-    "src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx",
+    "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
+    1
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
     1
    ]
   ]

@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2139)",
    "SQL (1309)",
-   "Markdown (159)",
+   "Markdown (167)",
    "Shell (148)",
    "JavaScript (143)",
    "JSON (22)",
@@ -642,7 +642,7 @@
   {
    "arquivo": "PLANEJADO_NAO_EXECUTADO.md",
    "titulo": "PLANEJADO × EXECUTADO — SINGU CRM v2",
-   "linhas": 637
+   "linhas": 639
   },
   {
    "arquivo": "README.md",
@@ -875,12 +875,12 @@
    "arquivos_md": 17
   },
   {
-   "pasta": "docs/estado",
-   "arquivos_md": 13
+   "pasta": "docs/auditoria",
+   "arquivos_md": 16
   },
   {
-   "pasta": "docs/auditoria",
-   "arquivos_md": 8
+   "pasta": "docs/estado",
+   "arquivos_md": 13
   },
   {
    "pasta": "docs/qa",
