@@ -4,7 +4,7 @@ jobs:
   q:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'c2VsZWN0IGMuaWQgYXMgY29udGFjdF9pZCwgYy5uYW1lLCBjLnVzZXJfaWQKZnJvbSBwdWJsaWMuY29udGFjdHMgYwpvcmRlciBieSBjLnVwZGF0ZWRfYXQgZGVzYyBudWxscyBsYXN0CmxpbWl0IDM7' | base64 -d > /tmp/q.sql
+      - run: echo 'c2VsZWN0IGNvbHVtbl9uYW1lLCBkYXRhX3R5cGUgZnJvbSBpbmZvcm1hdGlvbl9zY2hlbWEuY29sdW1ucyB3aGVyZSB0YWJsZV9zY2hlbWE9J3B1YmxpYycgYW5kIHRhYmxlX25hbWU9J2NvbnRhY3RzJyBvcmRlciBieSBvcmRpbmFsX3Bvc2l0aW9uOw==' | base64 -d > /tmp/q.sql
       - run: psql -A -F'|' -f /tmp/q.sql 2>&1
         env:
           PGHOST: ${{ secrets.PGHOST }}
