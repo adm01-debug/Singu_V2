@@ -4,9 +4,32 @@ jobs:
   q:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'c2VsZWN0IGlkLCBlbWFpbCBmcm9tIGF1dGgudXNlcnMgb3JkZXIgYnkgY3JlYXRlZF9hdCBsaW1pdCAxMDs=' | base64 -d | psql -A -F'~' -f - 2>&1
+      - run: |
+          REF=pgxfvjmuubtbowutlide
+          TOK=$(curl -s -X POST "https://$REF.supabase.co/auth/v1/token?grant_type=password" -H "apikey: $ANON" -H "Content-Type: application/json" -d "{\"email\":\"$E2E_EMAIL\",\"password\":\"$E2E_PASS\"}")
+          JWT=$(echo "$TOK" | sed -E 's/.*"access_token":"([^"]+)".*/\1/')
+          PAY=$(echo "$JWT" | cut -d. -f2); PAD=$(( (4 - ${#PAY} % 4) % 4 ))
+          PAY="$PAY$(printf '=%.0s' $(seq 1 $PAD 2>/dev/null))"
+          UID_JWT=$(echo "$PAY" | tr '_-' '/+' | base64 -d 2>/dev/null | sed -E 's/.*"sub":"([^"]+)".*/\1/')
+          echo "uid_do_jwt=$UID_JWT"
+          BODY="{\"user_id\":\"$UID_JWT\",\"contact_id\":\"0002d976-d8b7-4fe6-b8fa-6b7f52383f34\",\"product_name\":\"Smoke RLS\",\"amount\":10.5,\"quantity\":1,\"purchase_date\":\"2026-11-29\",\"currency\":\"BRL\"}"
+          RESP=$(curl -s -X POST "https://$REF.supabase.co/rest/v1/purchase_history" -H "apikey: $ANON" -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "$BODY")
+          echo "POST=$RESP"
+          ID=$(echo "$RESP" | sed -E 's/.*"id":"([^"]+)".*/\1/')
+          if [ "$ID" != "$RESP" ]; then
+            echo "--- DELETE $ID"
+            curl -s -o /dev/null -w "delete_status=%{http_code}\n" -X DELETE "https://$REF.supabase.co/rest/v1/purchase_history?id=eq.$ID" -H "apikey: $ANON" -H "Authorization: Bearer $JWT"
+          fi
+          echo "--- SELECT do proprio usuario"
+          curl -s "https://$REF.supabase.co/rest/v1/purchase_history?select=product_name&limit=3" -H "apikey: $ANON" -H "Authorization: Bearer $JWT"
+          echo
+          echo "--- total na tabela"
+          psql -A -t -c "select count(*) from public.purchase_history;"
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
+          ANON: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.SUPABASE_ANON_KEY }}
+          E2E_EMAIL: ${{ secrets.E2E_PADRAO_EMAIL }}
+          E2E_PASS: ${{ secrets.E2E_PADRAO_PASSWORD }}
