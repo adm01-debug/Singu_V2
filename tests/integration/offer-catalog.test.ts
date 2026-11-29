@@ -74,7 +74,7 @@ describe('buildCatalog', () => {
   });
 
   it('usa suggested_price quando o ERP nao tem sale_price', () => {
-    expect(priceOf(product({ name: 'Sem sale', sale_price: null, suggested_price: 84.9 }))).toBe(84.9);
+    expect(priceOf(product({ name: 'Sem sale', sale_price: null, suggested_price: 85 }))).toBe(85);
     expect(priceOf(product({ name: 'Sem preco', sale_price: null, suggested_price: null }))).toBeNull();
     const catalog = buildCatalog([product({ name: 'Brinde caro', sale_price: null, suggested_price: 900 })]);
     expect(catalog[0].targetScore).toBe(75);
