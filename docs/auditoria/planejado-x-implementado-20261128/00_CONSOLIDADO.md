@@ -263,7 +263,9 @@ Outras consultas feitas, sem mudar classificação mas reforçando achados já p
 - **ABM:** `abm_accounts`, `abm_campaigns` e `abm_account_plans` com 0 linhas em produção (confirma `REV-048`).
 - **`metaprogram_analysis`:** 20 colunas em produção, confirmando ao vivo que faltam as 6 que `IA-001` (`useMetaprogramAnalysis.ts:136`) pede.
 
-**Segue ❔ (depende de painel — Auth, Vercel, Supabase Backups —, ou de janela de tempo que a retenção curta de `net._http_response` não alcança):** `disable_signup` e HIBP do painel de Auth, config real do provedor Google no GoTrue, Management API das edges, replay completo do banco do zero (`PLT-037`), backups nativos do provedor (`SEG-052`), monitoramento externo (`SEG-053`), e os 4 crons diários de madrugada (`REV-043` a `REV-046`).
+**Dos 59 que seguem ❔, dois grupos diferentes:**
+1. **Exigem o dono ou um painel externo (limite permanente desta auditoria, sem ação de IA que resolva):** `disable_signup` e HIBP do painel de Auth, config real do provedor Google no GoTrue, backups nativos do provedor (`SEG-052`), monitoramento externo (`SEG-053`), replay completo do banco do zero (`PLT-037`), e as auditorias visuais/de acessibilidade que exigem navegador (UX-097 a UX-104 e correlatos).
+2. **Só faltam o horário certo — já tenho um checador agendado:** `REV-043` a `REV-046` (os 4 crons diários de madrugada) ficaram fora da janela de retenção de `net._http_response` (~6h) porque rodam às 04h–06h50 UTC e eu consultei às 13h30. Agendei uma checagem automática para a próxima janela (04h30–07h30 UTC de 30/11) — não é um limite permanente, é só esperar a hora certa.
 
 ### 6.1 Paridade de edges (resolve a ❔ que restava)
 
