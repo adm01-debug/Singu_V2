@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          REF=$(echo "$PGHOST" | cut -d. -f2)
+          REF=pgxfvjmuubtbowutlide
           echo "ref=$REF"
           TOK=$(curl -s -X POST "https://$REF.supabase.co/auth/v1/token?grant_type=password" \
             -H "apikey: $ANON" -H "Content-Type: application/json" \
