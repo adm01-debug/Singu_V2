@@ -263,7 +263,28 @@ Outras consultas feitas, sem mudar classificação mas reforçando achados já p
 - **ABM:** `abm_accounts`, `abm_campaigns` e `abm_account_plans` com 0 linhas em produção (confirma `REV-048`).
 - **`metaprogram_analysis`:** 20 colunas em produção, confirmando ao vivo que faltam as 6 que `IA-001` (`useMetaprogramAnalysis.ts:136`) pede.
 
-**Segue ❔ (depende de painel — Auth, Vercel, Supabase Backups —, ou de janela de tempo que a retenção curta de `net._http_response` não alcança):** `disable_signup` e HIBP do painel de Auth, config real do provedor Google no GoTrue, Management API das edges, replay completo do banco do zero (`PLT-037`), cobertura de testes do CI, backups nativos do provedor (`SEG-052`), monitoramento externo (`SEG-053`), e os 4 crons diários de madrugada (`REV-043` a `REV-046`).
+**Segue ❔ (depende de painel — Auth, Vercel, Supabase Backups —, ou de janela de tempo que a retenção curta de `net._http_response` não alcança):** `disable_signup` e HIBP do painel de Auth, config real do provedor Google no GoTrue, Management API das edges, replay completo do banco do zero (`PLT-037`), backups nativos do provedor (`SEG-052`), monitoramento externo (`SEG-053`), e os 4 crons diários de madrugada (`REV-043` a `REV-046`).
+
+### 6.1 Paridade de edges (resolve a ❔ que restava)
+
+A Management API do Supabase (não o snapshot do `contexto`, que está sem token) lista **153 funções publicadas**, todas `ACTIVE`. As **110 do repositório** batem byte a byte com o HEAD (conferido em `external-data`, 18.036 bytes idênticos). As **43 publicadas sem fonte no repositório não são features do Singu**: abri o código de duas (`mcp-query`, `evolution-proxy`) e ambas se identificam, no próprio código, como infraestrutura de **outro sistema na mesma conta** — `mcp-query` cita no comentário "Gateway MCP para SUPABASE PROMO LUX V2" e um `--project-ref` diferente (`pttzwlbidamibjssqiqb`); `evolution-proxy` serve a instância de WhatsApp "Promo Brindes" (7958 chats), não o `evolution-webhook`/`evolution-api` do Singu (que estão no repo e já foram avaliados). Não abri as outras 41 uma a uma — os nomes (`bitrix24-proxy`, `lalamove-unified`, `bling-proxy`, `bigquery-proxy`, `cloudflare-proxy`, `hf-*`, `rag-*`) seguem o mesmo padrão de ferramentas de infraestrutura/proxy genéricas, não de telas ou fluxos do CRM.
+
+### 6.2 Build, typecheck, lint e testes — executados de verdade
+
+Diferente da primeira entrega (sem `node_modules`), instalei as dependências (`npm ci`, 1026 pacotes) e rodei de verdade, no HEAD `e77396e`:
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | ✅ 0 erros |
+| `npm run build` | ✅ sucesso em 30s, `dist/` gerado |
+| `npm run lint` | ✅ 0 erros/avisos (`--max-warnings=0`) |
+| `npx vitest run` | ✅ **200 arquivos, 7005 testes, 100% passando**, 0 falha |
+
+Dois achados saíram dessa execução real:
+- **O build do PWA confirma `UX-061`/`UX-064` ao vivo:** o precache do service worker (`dist/sw.js`) tem **5 entradas / 0,00 KiB**, e o próprio `vite-plugin-pwa` avisa que o `globPattern` não casa nenhum arquivo. O "modo offline" que a UI promete não tem cache real para funcionar.
+- **`UX-024` estava errado para o lado contrário do que se pensava:** o ONBOARDING promete "4.470+ testes" — hoje são **7005**, todos passando. O número do doc está desatualizado (para baixo), não inflado.
+
+O `npm run test:coverage` do CI (`ci.yml:163-164`) não tem `coverage.thresholds` configurado (`grep -c thresholds vitest.config.ts` = 0, confirmado ao vivo) — os testes passam, mas nada mede ou trava um piso de cobertura (`PLT-004`).
 
 ## 7. Limites desta auditoria (NÃO VERIFICADO)
 
