@@ -45,6 +45,7 @@ const navSections = [
       { title: "Inteligência por ramo", url: "/inteligencia-ramos", icon: Factory },
       { title: "Intelligence", url: "/intelligence", icon: Activity },
       { title: "Auditoria IA", url: "/intelligence/auditoria", icon: Shield },
+      { title: "Auditoria de relacionamento", url: "/intelligence/relacionamento/auditoria", icon: ShieldCheck },
       { title: "Insights", url: "/insights", icon: Lightbulb },
       { title: "Análise PNL", url: "/nlp-analytics", icon: Brain },
       { title: "Analytics", url: "/analytics", icon: BarChart3 },

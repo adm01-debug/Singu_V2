@@ -10,9 +10,12 @@ export const ROUTE_PERMISSIONS: Record<string, string> = {
   '/nlp-analytics': 'view_analytics',
   '/configuracoes': 'view_settings',
   '/intelligence/auditoria': 'view_audit',
+  '/intelligence/relacionamento/auditoria': 'view_audit',
   '/metas': 'view_goals',
   '/sequencias': 'view_cadences',
   '/playbooks': 'view_playbooks',
+  '/playbooks/:id': 'view_playbooks',
+  '/playbooks/battle-cards/:id': 'view_playbooks',
 };
 
 /**
