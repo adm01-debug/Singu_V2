@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { canAccessRoute, ROUTE_PERMISSIONS } from '@/lib/routePermissions';
 
 const comPermissao = (permitidas: string[]) => (p: string) => permitidas.includes(p);
@@ -26,5 +28,24 @@ describe('canAccessRoute', () => {
 
   it('todas as chaves do mapa sao rotas absolutas', () => {
     for (const rota of Object.keys(ROUTE_PERMISSIONS)) expect(rota.startsWith('/')).toBe(true);
+  });
+
+  it('toda rota gateada no router esta no mapa, com a mesma permissao', () => {
+    const router = readFileSync(resolve(__dirname, '../../app/AppRoutes.tsx'), 'utf8');
+    const gateadas = [...router.matchAll(/<Route\s+path="([^"]+)"[^\n]*/g)]
+      .map(([linha, rota]) => [rota, linha.match(/<RequirePermission permission="([^"]+)"/)?.[1]] as const)
+      .filter((par): par is readonly [string, string] => Boolean(par[1]));
+
+    expect(gateadas.length).toBeGreaterThan(0);
+    for (const [rota, permissao] of gateadas) {
+      expect(ROUTE_PERMISSIONS[rota], `rota ${rota} gateada no router mas fora do ROUTE_PERMISSIONS`).toBe(permissao);
+    }
+  });
+
+  it('toda rota do mapa existe no router', () => {
+    const router = readFileSync(resolve(__dirname, '../../app/AppRoutes.tsx'), 'utf8');
+    for (const rota of Object.keys(ROUTE_PERMISSIONS)) {
+      expect(router.includes(`path="${rota}"`), `ROUTE_PERMISSIONS cita ${rota}, ausente no router`).toBe(true);
+    }
   });
 });
