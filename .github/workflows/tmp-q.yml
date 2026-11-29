@@ -12,7 +12,7 @@ jobs:
           curl -s "https://$REF.supabase.co/auth/v1/user" -H "apikey: $ANON" -H "Authorization: Bearer $JWT" | head -c 200
           echo
           echo "--- INSERT"
-          BODY='{"user_id":"0b7c504d-b3d9-4144-b6b5-40a57b84feef","contact_id":"1cb3e36a-f176-424b-b89b-201a6b3434f1","product_name":"Smoke RLS","amount":10.5,"quantity":1,"purchase_date":"2026-11-29","currency":"BRL"}'
+          BODY='{"user_id":"2b7cf6cb-07fd-41ad-a616-a207e208e265","contact_id":"1cb3e36a-f176-424b-b89b-201a6b3434f1","product_name":"Smoke RLS","amount":10.5,"quantity":1,"purchase_date":"2026-11-29","currency":"BRL"}'
           RESP=$(curl -s -X POST "https://$REF.supabase.co/rest/v1/purchase_history" -H "apikey: $ANON" -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "$BODY")
           echo "POST=$RESP"
           ID=$(echo "$RESP" | sed -E 's/.*"id":"([^"]+)".*/\1/')
