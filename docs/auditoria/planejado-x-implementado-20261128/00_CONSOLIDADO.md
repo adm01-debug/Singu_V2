@@ -78,35 +78,36 @@ Alguns itens aparecem em mais de um anexo porque cada recorte avalia um risco di
    - Trabalho não salvo se perde (`UX-032`, `UX-033`).
    - A command bar e os atalhos não fazem nada (`UX-003`, `UX-004`, `UX-034`).
 
-## 3. Os 25 pendentes mais graves (por impacto no negócio)
+## 3. Os 26 pendentes mais graves (por impacto no negócio)
 
 | # | ID | Pendência | Status |
 |---:|---|---|---|
 | 1 | CORE-001 | A Ficha 360 não mostra interações (filtro `user_id` em view sem a coluna) | 🟨 |
 | 2 | CORE-002 | Concluir tarefa: chamada ambígua a `complete_task` (2 assinaturas em produção) | 🟨 |
-| 3 | CORE-003/010/011 | As abas Comercial, Comportamental e Dados do contato dão erro | 🟨 |
-| 4 | CORE-005–008 | Anexos, áudio, avatar e logo apontam para buckets inexistentes | 🟨 |
-| 5 | CORE-004 | Alertas gerais rejeitados pelo CHECK de `alerts` não chegam ao sino | 🟨 |
-| 6 | MKT-041 | O motor de automações não executa nenhuma das 59 regras gravadas | ❌ |
-| 7 | MKT-001 | O nurturing repete a mesma etapa a cada 15 min | 🟨 |
-| 8 | MKT-003/014 | WhatsApp: a entrada responde 403 e o envio pelo CRM não existe | 🟨 |
-| 9 | MKT-042 | Não existe disparo de campanha de e-mail | ❌ |
-| 10 | MKT-002 | A campanha de SMS falha no insert (campos obrigatórios ausentes) | 🟨 |
-| 11 | IA-001 | O perfil de metaprogramas pede colunas que não existem | 🟨 |
-| 12 | IA-002–011 | Sete tabelas comportamentais e o histórico de compras não têm produtor | 🟨 |
-| 13 | IA-009/019 | As filas comportamentais e o detector de anomalias não estão agendados | 🟨 |
-| 14 | REV-001 | A ativação de carteira roda sem compras do ERP (`registrar_pedido_erp` sem chamador) | 🟨 |
-| 15 | REV-002 | Comissões: tabelas e 7 RPCs existem, mas não há tela | 🟨 |
-| 16 | REV-003 | Propostas são só leitura (criar, enviar e responder sem chamador) | 🟨 |
-| 17 | REV-004/005 | Win/Loss não é capturado no Kanban e o topo do funil MQL está vazio | 🟨 |
-| 18 | REV-006/007 | Metas e territórios escondem erros; qualquer usuário edita qualquer território | 🟨 |
-| 19 | SEG-010 | O RBAC libera tudo para quem não tem papel | 🟨 |
-| 20 | SEG-017 / PLT-019 | 11 views SECURITY DEFINER legíveis por qualquer usuário logado | 🟨 |
-| 21 | UX-002 / REV-017 | `/eventos` sem `<Protected>` | ❌ |
-| 22 | SEG-001 | Não há retenção LGPD (função e cron ausentes em produção) | ❌ |
-| 23 | SEG-002/003 | Não há backup externo nem alerta real (Alertmanager com `REPLACE_ME`) | ❌ |
-| 24 | PLT-001/002/016 | `main` sem proteção, Preview vermelho e 370 migrations fora do ledger | ❌ / 🟨 |
-| 25 | UX-001 | 52 telas autenticadas sem sidebar, Ctrl+K e notificações | ❌ |
+| 3 | PLT-043 | Edges publicadas tocam `companies` do Singu sem nunca ter passado pelo repositório (achado novo, fora da contagem dos 840) | ❌ |
+| 4 | CORE-003/010/011 | As abas Comercial, Comportamental e Dados do contato dão erro | 🟨 |
+| 5 | CORE-005–008 | Anexos, áudio, avatar e logo apontam para buckets inexistentes | 🟨 |
+| 6 | CORE-004 | Alertas gerais rejeitados pelo CHECK de `alerts` não chegam ao sino | 🟨 |
+| 7 | MKT-041 | O motor de automações não executa nenhuma das 59 regras gravadas | ❌ |
+| 8 | MKT-001 | O nurturing repete a mesma etapa a cada 15 min | 🟨 |
+| 9 | MKT-003/014 | WhatsApp: a entrada responde 403 e o envio pelo CRM não existe | 🟨 |
+| 10 | MKT-042 | Não existe disparo de campanha de e-mail | ❌ |
+| 11 | MKT-002 | A campanha de SMS falha no insert (campos obrigatórios ausentes) | 🟨 |
+| 12 | IA-001 | O perfil de metaprogramas pede colunas que não existem | 🟨 |
+| 13 | IA-002–011 | Sete tabelas comportamentais e o histórico de compras não têm produtor | 🟨 |
+| 14 | IA-009/019 | As filas comportamentais e o detector de anomalias não estão agendados | 🟨 |
+| 15 | REV-001 | A ativação de carteira roda sem compras do ERP (`registrar_pedido_erp` sem chamador) | 🟨 |
+| 16 | REV-002 | Comissões: tabelas e 7 RPCs existem, mas não há tela | 🟨 |
+| 17 | REV-003 | Propostas são só leitura (criar, enviar e responder sem chamador) | 🟨 |
+| 18 | REV-004/005 | Win/Loss não é capturado no Kanban e o topo do funil MQL está vazio | 🟨 |
+| 19 | REV-006/007 | Metas e territórios escondem erros; qualquer usuário edita qualquer território | 🟨 |
+| 20 | SEG-010 | O RBAC libera tudo para quem não tem papel | 🟨 |
+| 21 | SEG-017 / PLT-019 | 11 views SECURITY DEFINER legíveis por qualquer usuário logado | 🟨 |
+| 22 | UX-002 / REV-017 | `/eventos` sem `<Protected>` | ❌ |
+| 23 | SEG-001 | Não há retenção LGPD (função e cron ausentes em produção) | ❌ |
+| 24 | SEG-002/003 | Não há backup externo nem alerta real (Alertmanager com `REPLACE_ME`) | ❌ |
+| 25 | PLT-001/002/016 | `main` sem proteção, Preview vermelho e 370 migrations fora do ledger | ❌ / 🟨 |
+| 26 | UX-001 | 52 telas autenticadas sem sidebar, Ctrl+K e notificações | ❌ |
 
 ## 4. Tudo o que não foi implementado (❌, 84 itens)
 
@@ -265,11 +266,19 @@ Outras consultas feitas, sem mudar classificação mas reforçando achados já p
 
 **Dos 59 que seguem ❔, dois grupos diferentes:**
 1. **Exigem o dono ou um painel externo (limite permanente desta auditoria, sem ação de IA que resolva):** `disable_signup` e HIBP do painel de Auth, config real do provedor Google no GoTrue, backups nativos do provedor (`SEG-052`), monitoramento externo (`SEG-053`), replay completo do banco do zero (`PLT-037`), e as auditorias visuais/de acessibilidade que exigem navegador (UX-097 a UX-104 e correlatos).
-2. **Só faltam o horário certo — já tenho um checador agendado:** `REV-043` a `REV-046` (os 4 crons diários de madrugada) ficaram fora da janela de retenção de `net._http_response` (~6h) porque rodam às 04h–06h50 UTC e eu consultei às 13h30. Agendei uma checagem automática para a próxima janela (04h30–07h30 UTC de 30/11) — não é um limite permanente, é só esperar a hora certa.
+2. **Só faltam o horário certo, não exigem o dono:** `REV-043` a `REV-046` (os 4 crons diários de madrugada) ficaram fora da janela de retenção de `net._http_response` (~6h) porque rodam às 04h–06h50 UTC e a consulta foi feita às 13h30. Uma tentativa de agendar a checagem automática para a madrugada seguinte foi **bloqueada pelo classificador de permissões** (ação autônoma que commitaria sem supervisão) — por isso continuam ❔ até alguém (humano ou uma nova sessão, com autorização) checar `net._http_response` entre 04h e 08h UTC.
 
-### 6.1 Paridade de edges (resolve a ❔ que restava)
+### 6.1 Paridade de edges — e um achado que a primeira passada errou
 
-A Management API do Supabase (não o snapshot do `contexto`, que está sem token) lista **153 funções publicadas**, todas `ACTIVE`. As **110 do repositório** batem byte a byte com o HEAD (conferido em `external-data`, 18.036 bytes idênticos). As **43 publicadas sem fonte no repositório não são features do Singu**: abri o código de 4 (`mcp-query`, `evolution-proxy`, `bitrix24-proxy`, `bling-proxy`) e **as 4 servem o mesmo outro negócio na mesma conta** — um portal Bitrix24 próprio (`promobrindes.bitrix24.com.br`), 3 contas Bling ERP, uma instância de WhatsApp própria (7958 chats) e um gateway MCP cujo comentário cita outro project-ref (`pttzwlbidamibjssqiqb`, "SUPABASE PROMO LUX V2"). Nenhuma delas é o `evolution-webhook`/`evolution-api` do Singu (que estão no repo e já foram avaliados). Não abri as outras 39 uma a uma — os nomes (`lalamove-unified`, `mapbox-proxy`, `bigquery-proxy`, `cloudflare-proxy`, `hf-*`, `rag-*`) seguem o mesmo padrão de proxy de ferramenta externa, não de tela ou fluxo do CRM.
+A Management API do Supabase (não o snapshot do `contexto`, que está sem token) lista **153 funções publicadas**, todas `ACTIVE`. As **110 do repositório** batem byte a byte com o HEAD (conferido em `external-data`, 18.036 bytes idênticos) — `PLT-039` fica ✅.
+
+Das 43 publicadas sem fonte no repositório, abri 15 (não só as 4 da primeira passada) e a conclusão de que "nenhuma é do Singu" estava **errada em parte** — são **três grupos distintos**, não um:
+
+1. **Um negócio de brindes promocionais, na mesma conta Supabase:** `mcp-query` (comentário cita "PROMO LUX V2" e outro project-ref), `evolution-proxy`/`bitrix24-proxy`/`bling-proxy`/`comtele-proxy`/`leadcontact-proxy`/`lusha-proxy`/`fornecedores-proxy` (todos usam sessões em `uapi_sessions`, portal Bitrix24 próprio em `promobrindes.bitrix24.com.br`, WhatsApp próprio) e `nlp-pipeline` (extrai pedido de canetas/copos/chaveiros/gravação — produto promocional).
+2. **Uma plataforma de agentes de IA genérica, de outro projeto:** `health-monitor` devolve no próprio corpo da resposta `"project":"bancodadosclientes"`; `cost-calculator` e `context-optimizer` leem `model_pricing_v2`/`usage_records`/`workspace_id`/`agent_id` — tabelas que não existem no schema do Singu.
+3. **⚠️ Duas que tocam o Singu de verdade, nunca commitadas:** `coop003-executor` chama a RPC `public.coop003_exec` (existe no banco canônico) e `coop004-pacs-report` lê `public.companies` filtrando por `tipo_cooperativa='PAC'` e `grupo_economico_id` — colunas reais do Singu. `bitrix-extract-companies` fica entre os grupos 1 e 3: importa do Bitrix24 do grupo 1 para `public.staging_bitrix_companies`, uma tabela do Singu.
+
+Isso abre um achado que nenhum documento tinha registrado: há **código de produção que lê e grava dados reais do Singu e nunca passou pelo repositório, por PR, por review ou por CI** — existe só na Management API do Supabase. Registrado como `PLT-043` (fora da contagem dos 840, por não vir de nenhum documento — é um achado novo desta verificação). Não abri as outras 28.
 
 ### 6.2 Build, typecheck, lint e testes — executados de verdade
 
