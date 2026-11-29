@@ -12,10 +12,12 @@
 | Status | Qtde |
 |---|---|
 | **Total planejado avaliado** | **107** |
-| ✅ IMPLEMENTADO | 53 |
-| 🟨 PARCIAL | 35 |
-| ❌ NÃO IMPLEMENTADO | 9 |
-| ❔ NÃO VERIFICÁVEL | 10 |
+| ✅ IMPLEMENTADO | 55 |
+| 🟨 PARCIAL | 36 |
+| ❌ NÃO IMPLEMENTADO | 10 |
+| ❔ NÃO VERIFICÁVEL | 6 |
+
+> **Atualizado em 29/11/2026** por consulta direta à produção (MCP SINGU) e à API do GitHub, ambas só leitura: `SEG-046` ❔→✅, `SEG-047` ❔→🟨, `SEG-048` ❔→❌, `SEG-051` ❔→✅. Ver `00_CONSOLIDADO.md` §6.
 
 ## Itens não entregues (🟨, ❌, ❔)
 
@@ -66,12 +68,12 @@
 | SEG-043 | Guards de banco (regras `db-guards.yml` e baterias `scripts/migration/verify/*`) executados periodicamente | PLANEJADO:392; MATRIZ:100 (MEM-M02) | 🟨 | CI roda só 2 (`ci.yml:107` invalid-indexes, `:187` rls-coverage); `monitoring/prometheus/rules/db-guards.yml` sem runtime; `full-audit.sh` sem agendamento | Agendar a bateria contra o canônico com alerta |
 | SEG-044 | Status de saúde por integração no dashboard admin (sem reaproveitar o status do banco) | MATRIZ:67 (MEM-F03) | 🟨 | `src/pages/AdminDashboard.tsx:148-152` calcula `dbStatus` de `checks.database`; o card "Integrações" (`:193-195`) usa `status={dbStatus}` | Derivar o card de Integrações dos checks de WhatsApp/e-mail/voz do `system-health` |
 | SEG-045 | HIBP / proteção de senha vazada | ADR-004:9; HARDENING_FINAL_10_10.md:107 | ❔ | `origin/contexto:…/auth.md` = "Configuração indisponível (Management API desabilitada)" | Painel Supabase → Auth |
-| SEG-046 | Cadastro fechado / allowlist de domínio (A8) | PLANEJADO:156; MATRIZ:42 | ❔ | Função `fn_valida_dominio_signup` existe em prod (`functions:public.fn_valida_dominio_signup__…sql`); schema `auth` (gatilho) fora da introspecção (`schemas.md`) | Confirmar o trigger em `auth.users` e `disable_signup` no painel |
-| SEG-047 | Login com Google | PLANEJADO:367; ADR-004:9 | ❔ | Botão em `src/pages/Auth.tsx:210` (`lovable.auth.signInWithOAuth("google")`); provedor depende do Auth (indisponível no snapshot) e do broker Lovable | Confirmar provedor no canônico e se o broker Lovable aponta para ele |
-| SEG-048 | Chave de criptografia de Conexões sem fallback fixo (A3) | PLANEJADO:151; MATRIZ:37 | ❔ | Fallback no repo: `supabase/migrations/20260420120250_19397a25-…sql:31` (`digest('singu-connection-default-key-v1')`); prod `encrypt_connection_config` chama `public._connection_encryption_key()`, função que não aparece no snapshot | Ler a definição real da função e o GUC; falhar fechado |
+| SEG-046 | Cadastro fechado / allowlist de domínio (A8) | PLANEJADO:156; MATRIZ:42 | ✅ **CONFIRMADO em 29/11 por query direta**: o gatilho `trg_valida_dominio_signup` (BEFORE INSERT em `auth.users`) está ativo em produção, junto do `on_auth_user_created` padrão | Nenhuma. `disable_signup` do painel de Auth continua ❔ (fora do alcance de SQL) |
+| SEG-047 | Login com Google | PLANEJADO:367; ADR-004:9 | 🟨 **Reclassificado em 29/11**: `auth.identities` em produção só tem o provedor `email` (18 registros); **zero** identidade `google`. Botão existe no front (`src/pages/Auth.tsx:210`), mas nunca foi usado com sucesso — ou o provedor não está configurado no Auth, ou nenhum usuário tentou | Confirmar no painel de Auth se o provedor Google está ligado; se estiver, o botão nunca funcionou na prática |
+| SEG-048 | Chave de criptografia de Conexões sem fallback fixo (A3) | PLANEJADO:151; MATRIZ:37 | ❌ **RECONFIRMADO em 29/11** — mesmo achado de `IA-030`: `public._connection_encryption_key()` não existe em produção (0 ocorrências em `pg_proc`); o trigger que a chama está ativo e falharia no primeiro uso real | Ver `IA-030` |
 | SEG-049 | Revogação dos tokens vazados (PAT Supabase A1; PAT GitHub) | PLANEJADO:149; HARDENING_FINAL_10_10.md:101 | ❔ | Removidos do código (PLANEJADO §0); revogação é no painel | Confirmar nos painéis Supabase/GitHub |
 | SEG-050 | Proteção de `main` e deploy condicionado ao CI (A6) | PLANEJADO:154; MATRIZ:40 | ❔ | Configuração do GitHub/Vercel, fora do repo | Consultar a API (branch protection/rulesets) |
-| SEG-051 | Crons com `CRON_SECRET` efetivo | docs/SECURITY.md (§1); MATRIZ:50 (SEC-4) | ❔ | Prod `cron.md` jobs 2444–2457 enviam `x-cron-secret` do vault `singu_cron_secret`; `cron-runs.md` "succeeded" só prova o `net.http_post`, não o HTTP 2xx | Conferir `net._http_response` ou logs das edges |
+| SEG-051 | Crons com `CRON_SECRET` efetivo | docs/SECURITY.md (§1); MATRIZ:50 (SEC-4) | ✅ **CONFIRMADO em 29/11 por query direta**: os jobs de alta frequência (a cada 5–15 min) retornam 100% HTTP 200 na janela de retenção de `net._http_response` (~6h); se o `x-cron-secret` lido do vault `singu_cron_secret` divergisse do `CRON_SECRET` da edge, o retorno seria 401/403. Os jobs diários únicos (madrugada) ficaram fora da janela de retenção — ver `REV-043` a `REV-046` | Nenhuma para os jobs de alta frequência |
 | SEG-052 | Backups nativos do provedor (diário 7d + PITR, cross-region) | docs/DISASTER_RECOVERY.md (tabela Backups); backup-strategy.md §1 | ❔ | Plano/PITR do projeto não aparece no snapshot | Painel Supabase → Backups |
 | SEG-053 | Monitoramento externo de disponibilidade (UptimeRobot) | docs/DISASTER_RECOVERY.md (cenário 4) | ❔ | Nada no repositório; serviço externo | Confirmar a conta e o alvo (Vercel) |
 | SEG-054 | Deploy de `system-health` acessível sem sessão (`/status` público) | docs/estado/05…:72 | ❔ | Código público (`supabase/functions/system-health/index.ts:138-142`), mas a função não está em `supabase/config.toml` como `verify_jwt=false`; funciona só se a chave do front for JWT legado (anon). `.env.example:15` usa `sb_publishable_…` | Testar `GET /status` sem sessão em produção |

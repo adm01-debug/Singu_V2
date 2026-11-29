@@ -16,10 +16,12 @@
 
 | Status | Qtde |
 |---|---|
-| ✅ IMPLEMENTADO | **89** |
+| ✅ IMPLEMENTADO | **90** |
 | 🟨 PARCIAL | **26** |
-| ❌ NÃO IMPLEMENTADO | **3** |
-| ❔ NÃO VERIFICÁVEL | **5** |
+| ❌ NÃO IMPLEMENTADO | **4** |
+| ❔ NÃO VERIFICÁVEL | **3** |
+
+> **Atualizado em 29/11/2026** por query direta ao banco de produção via MCP SINGU (leitura, sem alteração): `IA-030` ❔→❌ e `IA-034` ❔→✅. Ver `00_CONSOLIDADO.md` §6.
 
 Distribuição dos 89 ✅: DISC 8 · PNL 17 · Neuromarketing 6 · Copywriting 3 · vieses/ofertas/insights/EQ determinístico 4 · catálogo §6.2 (perfil comportamental, retry, painéis montados, CR4, CI, roadmap, digest, busca visual etc.) 27 · voz 4 · Conexões ADR-013..017 18 · índice da fila + roteamento OpenRouter 2.
 
@@ -58,11 +60,11 @@ Ordem: impacto no negócio dentro de cada status.
 | IA-027 | Self-healing por schema drift (IA propõe novo mapping via `smart_notification` canal `mapping_drift`) | `docs/adr/017-connections-ai-self-healing.md:12` | ❌ | `grep -rni "mapping_drift" supabase src` = 0; `incoming-webhook/index.ts` não chama `ai-suggest-mapping` (só DLQ em `:332`) | Implementar o disparo em background no erro de coluna/tipo, com limiar 0,8 e aceite humano |
 | IA-028 | Analytics de comandos de voz | `PLANEJADO_NAO_EXECUTADO.md:261`; `02_INTELIGENCIA_IA.md` (B4) | ❌ | `src/hooks/voice/logVoiceCommand.ts:5` promete "analytics", corpo só `logger.log` (`:18`); nenhuma tabela `voice_command*` em produção (`tables.md`) | Tabela + insert best-effort |
 | IA-029 | Score de Maestria PNL (métrica real) | `PLANEJADO_NAO_EXECUTADO.md:252` | ❌ | Fake 10/10 removido; `NLPMasteryScore.tsx` hoje exibe "Dados indisponíveis… será preenchido somente quando houver telemetria real" (montado em `/nlp-analytics`) | Definir metodologia e fonte; ou tirar o card da tela |
-| IA-030 | Criptografia das credenciais de Conexões (chave) | `docs/adr/013-connections-module-hardening.md:30-31`; `PLANEJADO_NAO_EXECUTADO.md:151` (A3) | ❔ | Fallback fixo continua no repo: `20260420120250_19397a25-…sql:29-31` (`digest('singu-connection-default-key-v1')`); trigger `trg_connection_configs_encrypt` ativo em produção (`tables:public.connection_configs.md`). Se o GUC `app.connection_encryption_key` está definido e se a função `_connection_encryption_key` em produção ainda tem o fallback não é visível no snapshot (lista 0 funções `public._*`) | Confirmar GUC em produção; remover o fallback (falhar fechado) |
+| IA-030 | Criptografia das credenciais de Conexões (chave) | `docs/adr/013-connections-module-hardening.md:30-31`; `PLANEJADO_NAO_EXECUTADO.md:151` (A3) | ❌ **RECONFIRMADO em 29/11 por query direta (MCP SINGU, `pg_proc`/`information_schema.triggers`)**: `public._connection_encryption_key()` **não existe** em produção (0 ocorrências em `pg_proc` para qualquer esquema, buscando por `%connection%key%` e `%encryption_key%`). O trigger `trg_connection_configs_encrypt` (BEFORE INSERT/UPDATE em `connection_configs`) chama exatamente essa função e falharia com `function ... does not exist`. Ainda não disparou porque `connection_configs` tem 0 linhas em produção — é um bug latente, não só "fallback fixo" | Criar a função (sem fallback fixo) antes da primeira gravação real, ou a feature de Conexões quebra no primeiro uso |
 | IA-031 | Lux Intelligence (varredura via n8n, relatório IA, stakeholders) | `FUNCIONALIDADES_SISTEMA.md:210-223` | ❔ | Código completo: `lux-trigger/index.ts:110-117` (lê `lux_webhook_config`, fallback `N8N_LUX_WEBHOOK_URL`), `lux-webhook/index.ts:19` (`requireWebhookSecret`), polling 5 s `useLuxIntelligence.ts:132`, criação de stakeholder `:180`, config em `/admin/lux-config`. Produção: `lux_webhook_config | 0` e `lux_intelligence | 0` (`stats.md`) | Depende de env `N8N_LUX_WEBHOOK_URL`/`LUX_WEBHOOK_SECRET` e do fluxo n8n externo — não verificável estaticamente; sem config gravada, só funciona se o env existir |
 | IA-032 | Voz (STT realtime, TTS, diagnóstico) | `02_INTELIGENCIA_IA.md` linhas 37–40 da tabela | ❔ | Fio completo (`useVoiceAgent.ts:121`, `playTtsAudio.ts:33`, `/admin/voice-diagnostics`); depende de `ELEVENLABS_API_KEY` (`elevenlabs-tts/index.ts:30`) | Secret não verificável (snapshot de edges/secrets vazio) |
 | IA-033 | Detector de eventos sociais (Firecrawl) automático | `PLANEJADO_NAO_EXECUTADO.md:240` | ❔ | Guarda corrigida (`social-events-detector/index.ts:35` `requireCronSecretOrAuth`); chamadores de UI existem; fora do cron (`20261111210500_…sql:9`, "falta FIRECRAWL_API_KEY") | Confirmar `FIRECRAWL_API_KEY`; se existir, agendar |
-| IA-034 | Telemetria de chamadas de IA em produção (`ai_gateway_metrics`) | `02_INTELIGENCIA_IA.md` linha 56 da tabela | ❔ | Código grava (`fetch-utils.ts:194`); crons de alerta/partição ativos (`cron.md` ids 288–291). `stats.md` mostra 0 na tabela-mãe particionada (esperado para tabela particionada) | Contagem real só por query nas partições |
+| IA-034 | Telemetria de chamadas de IA em produção (`ai_gateway_metrics`) | `02_INTELIGENCIA_IA.md` linha 56 da tabela | ✅ **CONFIRMADO em 29/11 por query direta**: 8 linhas reais. 5 chamadas `success`/HTTP 200 a `google/gemini-2.5-flash` via OpenRouter entre 24–25/11, e 3 chamadas `error`/HTTP 401 a um modelo `deepseek-flash` em 24/11 (modelo/chave errados, parou de ocorrer depois). Telemetria funciona e o gateway responde de fato; volume ainda é baixo (8 chamadas em 5 dias) | Nada bloqueante; acompanhar o volume crescer com o uso real |
 
 ## 3. Já resolvido (não reabrir)
 

@@ -20,11 +20,13 @@
 | PLANEJADO §6.9 (só o que não repete o V6; ROT-19 somado a UX-060) | 2 | 0 | 1 | 1 | 0 |
 | PLANEJADO §7 (itens deste recorte) | 6 | 5 | 0 | 0 | 1 |
 | §8 + ONBOARDING/QA/audit_report/AUDITORIA (afirmações em docs) | 12 | 2 | 1 | 9 | 0 |
-| §11 (PRs em andamento/abandonados) | 7 | 5 | 0 | 0 | 2 |
+| §11 (PRs em andamento/abandonados) | 7 | 5 | 2 | 0 | 0 |
 | §12 Onda 6 (itens deste recorte) | 3 | 0 | 1 | 2 | 0 |
 | Navegação, rotas escondidas, shell | 32 | 5 | 23 | 4 | 0 |
 | Transversal (métricas inventadas, tokens, i18n, tour) | 6 | 0 | 3 | 2 | 1 |
-| **Total** | **164** | **42** | **63** | **31** | **28** |
+| **Total** | **164** | **42** | **65** | **31** | **26** |
+
+> **Atualizado em 29/11/2026** (API do GitHub, só leitura): `UX-121` e `UX-122` ❔→🟨 (status real da PR confirmado: fechada sem merge). Ver `00_CONSOLIDADO.md` §6.
 
 Na tabela, cada status vem ordenado do maior para o menor impacto. ✅ só entra na contagem.
 
@@ -55,7 +57,7 @@ Na tabela, cada status vem ordenado do maior para o menor impacto. ✅ só entra
 | UX-021 | Sons de notificação (PD-9.4) | V6.md:535-537 | ❌ | Só TTS (`voice/playTtsAudio.ts`); nenhuma opção de som | Decisão de produto: silenciar/escolher som |
 | UX-022 | Vídeos tutoriais (PD-13.5) | V6.md:750-752 | ❌ | Nenhum conteúdo/embed de tutorial em `src/` (youtube só em `SocialsCard`) | Conteúdo, ou tirar do roadmap |
 | UX-023 | ONBOARDING: porta do dev server (ON-1) | docs/ONBOARDING.md:28 | ❌ | Doc diz `localhost:5173`; AGENTS.md e vite usam 8080 | Corrigir o doc |
-| UX-024 | ONBOARDING: `npm run test:watch` e "4.470+ testes" (ON-3) | docs/ONBOARDING.md:89-90 | ❌ | `package.json:21` só tem `"test": "vitest run"`; não existe `test:watch` | Corrigir o doc ou criar o script |
+| UX-024 | ONBOARDING: `npm run test:watch` e "4.470+ testes" (ON-3) | docs/ONBOARDING.md:89-90 | ❌ | `package.json:21` só tem `"test": "vitest run"`; não existe `test:watch`. **Reconfirmado em 29/11 rodando `npx vitest run` de verdade**: são 7005 testes hoje (não 4.470+), todos passando — o número do ONBOARDING está desatualizado para baixo, não só o script ausente | Corrigir o doc (número e script) ou criar `test:watch` |
 | UX-025 | ONBOARDING: primeira contribuição em `Dashboard.tsx` em `src/pages/` (ON-4) | docs/ONBOARDING.md:108 | ❌ | O arquivo não existe (`ls` falha); o dashboard é `src/pages/Index.tsx` | Corrigir o doc |
 | UX-026 | Diagrama ER (§8) | PLANEJADO:494; docs/er-diagram.md:1-7 | ❌ | `docs/er-diagram.md` tem 7 linhas, com `erDiagram` vazio | Gerar o ER real ou apagar o arquivo |
 | UX-027 | "Máx. 400 linhas por arquivo" (§8; CONTRIBUTING/AGENTS) | PLANEJADO:498; AGENTS.md (Código) | ❌ | 98 arquivos `.ts/.tsx` em `src/` passam de 400 linhas (`wc -l`), por exemplo `GlobalSearch.tsx` (572) e `useKeyboardShortcutsEnhanced.ts` (446) | Ratchet no CI ou rever a regra |
@@ -152,8 +154,8 @@ Na tabela, cada status vem ordenado do maior para o menor impacto. ✅ só entra
 | UX-118 | Graceful degradation (PD-14.3) | V6.md:793-795 | ❔ | `ExternalDataCard` com estados de circuito aberto (Gallery); cobertura por tela é runtime | Simular falhas por módulo |
 | UX-119 | CHANGELOG Keep-a-Changelog estrito (ADR-012 §4) | ADR-012:77-79 | ❔ | `CHANGELOG.md` existe; formato estrito e tag `v2.1.0` não conferidos | Ler o CHANGELOG/tags |
 | UX-120 | SemVer estrito (ADR-012 §5) | ADR-012:81-82 | ❔ | Processo, não código | Conferir as tags/releases |
-| UX-121 | PR #3 (`contacts.length >= 0`, reduce sem seed) fechado sem merge | PLANEJADO:546 | ❔ | `gh api …/pulls/3` → `closed`, `merged_at=null`; não verifiquei se a correção entrou por outro caminho | Grep dos padrões citados no PR |
-| UX-122 | PR #58 (migration t216) fechado sem merge | PLANEJADO:547 | ❔ | `gh api …/pulls/58` → `closed`, sem merge; a paridade ledger↔repo é do auditor de banco | Delegar ao auditor de banco |
+| UX-121 | PR #3 (`contacts.length >= 0`, reduce sem seed) fechado sem merge | PLANEJADO:546 | 🟨 **CONFIRMADO em 29/11 pela API do GitHub**: `state: closed`, `merged: false`, `merged_at: null` (fechado em 20/07/2026). Não verifiquei se as duas correções entraram por outro caminho — fica como risco residual | Grep dos padrões citados no PR para confirmar se foram corrigidos de outra forma |
+| UX-122 | PR #58 (migration t216) fechado sem merge | PLANEJADO:547 | 🟨 **CONFIRMADO em 29/11 pela API do GitHub**: `state: closed`, `merged: false` (fechado em 24/09/2026, ainda `draft: true`). O corpo do PR já registrava que a migration `20260924215142` tinha sido aplicada direto em produção sem passar pelo repo — a paridade ledger×repo é tratada em `PLT-016` | Nenhuma ação nova; ver `PLT-016` |
 
 ## 3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)
 
