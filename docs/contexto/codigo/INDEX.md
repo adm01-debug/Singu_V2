@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed` (2026-11-29T03:59:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `52ac68a4d673b425bcea3e894f1c8d88dcd70cf8` (2026-11-29T05:14:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,11 +36,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 3994 |
 | arquivos_codigo | 2303 |
-| linhas_codigo | 430299 |
+| linhas_codigo | 430326 |
 | rotas | 128 |
 | rotas_http_backend | 8 |
 | vistas_por_id | 0 |
-| itens_menu | 78 |
+| itens_menu | 79 |
 | modulos | 144 |
 | componentes | 1095 |
 | hooks | 426 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 393 | 676 | 57 | 210 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 1 |
 | lib | 0 | 0 | 72 | 17 | 3 | 13 |
-| pages | 64 | 118 | 118 | 679 | 71 | 228 |
+| pages | 65 | 118 | 118 | 679 | 71 | 228 |
 | pages/admin | 7 | 8 | 9 | 363 | 33 | 107 |
 | pages/cadastro | 0 | 0 | 5 | 6 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -463,8 +463,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26401 nós · 42322 arestas · 3140 comunidades · grafo do commit `b09c6cfa`
-- comunidades maiores: _shared/auth.ts (327), useAuth (289), framer-motion (281), ref_lib (272), 02_tables.sql (259), react (257), ref_hooks (245), react-helmet-async (232), 📖 Dicionário de Dados — SINGU CRM (224), lucide-react (213), react-router-dom (213), date-fns (194)
+- 26401 nós · 42324 arestas · 3137 comunidades · grafo do commit `52ac68a4`
+- comunidades maiores: useAuth (291), _shared/auth.ts (289), 02_tables.sql (259), ref_lib (257), react (252), framer-motion (248), ref_hooks (246), 📖 Dicionário de Dados — SINGU CRM (224), react-router-dom (223), date-fns (214), lucide-react (208), ref_components (178)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -472,12 +472,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG.md (49)
 - .github/workflows/ci.yml (24)
 - package.json (22)
-- src/app/AppRoutes.tsx (19)
+- src/app/AppRoutes.tsx (20)
 - docs/qa/security-definer-audit.md (18)
+- src/components/layout/AppSidebar.tsx (18)
 - supabase/functions/external-data/index.ts (18)
 - supabase/functions/external-data/tables.ts (18)
 - package-lock.json (17)
-- src/components/layout/AppSidebar.tsx (17)
 - src/app/lazyPages.tsx (16)
 - tests/rls/security_definer_hardening.sql (16)
 - docs/prod-readiness.md (14)
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `52ac68a` fix(rbac): alinha router e mapa de permissoes das rotas (#386)
 - 2026-11-29 `b09c6cf` docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)
 - 2026-11-29 `e464c66` fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)
 - 2026-11-29 `9951717` feat(crm): registrar e remover compras no historico do contato (#385)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `c040dd3` feat(workspace): tela de contas do Google Workspace e correção da RLS que a zerava (#373)
 - 2026-11-26 `2e20fce` feat(eventos): linha do tempo de eventos de cliente em /eventos (#372)
 - 2026-11-26 `3a745b6` feat(admin): tela de Governança de IA com catálogo de modelos, reframes e scripts (#371)
-- 2026-11-26 `1c32770` feat(parceiros): controle de homologação com validade, prazo e motivo (#370)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

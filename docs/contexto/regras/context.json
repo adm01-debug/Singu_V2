@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed",
+  "sha": "52ac68a4d673b425bcea3e894f1c8d88dcd70cf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-29 07:13 UTC",
+  "generated_at": "2026-11-29 08:18 UTC",
   "files_total": 4099,
   "code_files": 3613,
-  "code_lines": 489050
+  "code_lines": 489077
  },
  "version": "1.3.2",
- "facts_hash": "dd54d1372bd13d96",
+ "facts_hash": "b4a60c6ed33e6f18",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112334,7 +112334,7 @@
   {
    "module": "src/components",
    "files": 1020,
-   "lines": 153114,
+   "lines": 153117,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113186,7 +113186,7 @@
   {
    "module": "src/lib",
    "files": 108,
-   "lines": 9558,
+   "lines": 9582,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -183445,6 +183445,14 @@
    {
     "file": "src/lib/__tests__/routePermissions.test.ts",
     "name": "todas as chaves do mapa sao rotas absolutas"
+   },
+   {
+    "file": "src/lib/__tests__/routePermissions.test.ts",
+    "name": "toda rota gateada no router esta no mapa, com a mesma permissao"
+   },
+   {
+    "file": "src/lib/__tests__/routePermissions.test.ts",
+    "name": "toda rota do mapa existe no router"
    },
    {
     "file": "src/lib/__tests__/rpcChurn.test.ts",
@@ -259124,7 +259132,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 333,
+   "lines": 334,
    "exports": [
     "const AppSidebar"
    ],
@@ -259189,7 +259197,7 @@
   },
   "src/components/layout/MobileSidebarDrawer.tsx": {
    "path": "src/components/layout/MobileSidebarDrawer.tsx",
-   "lines": 238,
+   "lines": 240,
    "exports": [
     "function MobileSidebarDrawer"
    ],
@@ -288238,7 +288246,7 @@
   },
   "src/lib/routePermissions.ts": {
    "path": "src/lib/routePermissions.ts",
-   "lines": 33,
+   "lines": 36,
    "exports": [
     "const ROUTE_PERMISSIONS",
     "function canAccessRoute"
@@ -288763,7 +288771,7 @@
   },
   "src/lib/__tests__/routePermissions.test.ts": {
    "path": "src/lib/__tests__/routePermissions.test.ts",
-   "lines": 31,
+   "lines": 52,
    "is_test": true,
    "tests": [
     "canAccessRoute",
@@ -288772,7 +288780,9 @@
     "libera enquanto o RBAC carrega",
     "bloqueia rota gateada sem a permissao exigida",
     "libera rota gateada com a permissao exigida",
-    "todas as chaves do mapa sao rotas absolutas"
+    "todas as chaves do mapa sao rotas absolutas",
+    "toda rota gateada no router esta no mapa, com a mesma permissao",
+    "toda rota do mapa existe no router"
    ]
   },
   "src/lib/__tests__/rpcChurn.test.ts": {
@@ -311541,10 +311551,23 @@
   }
  },
  "git": {
-  "sha": "b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed",
+  "sha": "52ac68a4d673b425bcea3e894f1c8d88dcd70cf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "52ac68a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix(rbac): alinha router e mapa de permissoes das rotas (#386)",
+    "files": [
+     "src/app/AppRoutes.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/MobileSidebarDrawer.tsx",
+     "src/lib/__tests__/routePermissions.test.ts",
+     "src/lib/routePermissions.ts"
+    ]
+   },
    {
     "sha": "b09c6cf",
     "date": "2026-11-29",
@@ -311924,16 +311947,6 @@
     "files": [
      "supabase/functions/generate-offer-suggestions/index.ts"
     ]
-   },
-   {
-    "sha": "e0b7b01",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: interesse social tambem conta repeticao no mesmo historico (#354)",
-    "files": [
-     "supabase/functions/sync-social-interests/analysis.ts",
-     "tests/integration/social-interests.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -311943,23 +311956,27 @@
    ],
    [
     "src/app/AppRoutes.tsx",
-    12
+    13
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    13
    ],
    [
     "src/app/lazyPages.tsx",
     12
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
-    12
+    "src/components/layout/MobileSidebarDrawer.tsx",
+    4
    ],
    [
     "supabase/functions/generate-offer-suggestions/index.ts",
     3
    ],
    [
-    "src/components/layout/MobileSidebarDrawer.tsx",
-    3
+    "src/lib/routePermissions.ts",
+    2
    ],
    [
     "src/lib/navigationLabels.ts",
@@ -311986,8 +312003,8 @@
     2
    ],
    [
-    "supabase/functions/sync-social-interests/analysis.ts",
-    2
+    "src/lib/__tests__/routePermissions.test.ts",
+    1
    ],
    [
     "PLANEJADO_NAO_EXECUTADO.md",
@@ -312011,10 +312028,6 @@
    ],
    [
     "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
     1
    ]
   ]

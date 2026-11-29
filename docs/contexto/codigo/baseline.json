@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b09c6cfa52c0059cf1d0d3864fc092fce4f4a5ed",
+  "commit": "52ac68a4d673b425bcea3e894f1c8d88dcd70cf8",
   "branch": "main",
-  "data_commit": "2026-11-29T03:59:49-03:00",
+  "data_commit": "2026-11-29T05:14:57-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "52ac68a",
+    "data": "2026-11-29",
+    "assunto": "fix(rbac): alinha router e mapa de permissoes das rotas (#386)"
+   },
    {
     "sha": "b09c6cf",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "8a79216",
     "data": "2026-11-26",
     "assunto": "refactor: monta os cards de touchpoint e contatos estrategicos que ficaram orfaos (#361)"
-   },
-   {
-    "sha": "7d2a052",
-    "data": "2026-11-26",
-    "assunto": "fix: evidencia do match social nas ofertas (coluna inexistente causava perda silenciosa) (#360)"
    }
   ],
   "arquivos_mudados_7d": 252,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 24
+    "mudancas": 26
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,15 +168,15 @@
     "mudancas": 17
    },
    {
+    "pasta": "src/app/AppRoutes.tsx",
+    "mudancas": 16
+   },
+   {
     "pasta": "src/components/admin",
     "mudancas": 16
    },
    {
     "pasta": "scripts/migration/functions",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/app/AppRoutes.tsx",
     "mudancas": 15
    },
    {
@@ -211,10 +211,14 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 18
    },
    {
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 17
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 214
+    "commits": 215
    },
    {
     "autor": "devin-ai-integration[bot]",
@@ -328,11 +328,11 @@
  "contagens": {
   "arquivos_total": 3994,
   "arquivos_codigo": 2303,
-  "linhas_codigo": 430299,
+  "linhas_codigo": 430326,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
-  "itens_menu": 78,
+  "itens_menu": 79,
   "modulos": 144,
   "componentes": 1095,
   "hooks": 426,
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1020,
-   "linhas": 153114
+   "linhas": 153117
   },
   "src/config": {
    "arquivos": 1,
@@ -684,7 +684,7 @@
   },
   "src/lib": {
    "arquivos": 108,
-   "linhas": 9558
+   "linhas": 9582
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -5,7 +5,7 @@
   "urls": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
-  "itens_menu": 78,
+  "itens_menu": 79,
   "lazy": 233
  },
  "urls": [
@@ -33395,7 +33395,8 @@
    "protegida": true,
    "wrappers": [
     "Protected",
-    "AnalyticsPageSkeleton"
+    "AnalyticsPageSkeleton",
+    "RequirePermission"
    ],
    "pai": null,
    "indice": false,
@@ -59750,6 +59751,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/admin/AdminSidebar.tsx",
    "resolve_para": "src/pages/admin/BehavioralRegenAudit.tsx"
+  },
+  {
+   "rotulo": "Auditoria de relacionamento",
+   "destino": "/intelligence/relacionamento/auditoria",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/CRMRelationshipAuditPage.tsx"
   },
   {
    "rotulo": "Auditoria IA",

@@ -1997,11 +1997,11 @@
   {
    "arquivo": "src/lib/__tests__/routePermissions.test.ts",
    "tipo": "unit",
-   "linhas": 31,
+   "linhas": 52,
    "testa": [
     "src/lib/routePermissions.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/lib/__tests__/rpcChurn.test.ts",

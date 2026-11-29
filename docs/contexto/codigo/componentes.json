@@ -10439,7 +10439,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 333,
+   "linhas": 334,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -10505,7 +10505,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 240,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
