@@ -8,16 +8,17 @@ import {
   candidatesFor,
   keywordsFrom,
   normalizeText,
+  priceOf,
   targetScoreForPrice,
   type ProductRow,
 } from '../../supabase/functions/generate-offer-suggestions/catalog';
 
 function product(overrides: Partial<ProductRow> & { name: string }): ProductRow {
   return {
-    category: 'Brindes',
-    unit_price: 100,
-    stock_qty: 10,
-    metadata: null,
+    category_name: 'Brindes',
+    sale_price: 100,
+    stock_quantity: 10,
+    order_count: 0,
     ...overrides,
   };
 }
@@ -39,7 +40,7 @@ describe('normalizeText e keywordsFrom', () => {
 describe('buildCatalog', () => {
   it('mapeia produto real e ignora linha sem nome', () => {
     const catalog = buildCatalog([
-      product({ name: 'Caneca plástica PP 400ml', category: 'Bebidas', unit_price: 11.44 }),
+      product({ name: 'Caneca plástica PP 400ml', category_name: 'Bebidas', sale_price: 11.44 }),
       product({ name: '   ' }),
     ]);
     expect(catalog).toHaveLength(1);
@@ -48,7 +49,7 @@ describe('buildCatalog', () => {
   });
 
   it('usa categoria neutra quando o ERP nao informa categoria', () => {
-    const catalog = buildCatalog([product({ name: 'Squeeze 500ml', category: null })]);
+    const catalog = buildCatalog([product({ name: 'Squeeze 500ml', category_name: null })]);
     expect(catalog[0].category).toBe('Outros');
   });
 
@@ -56,7 +57,8 @@ describe('buildCatalog', () => {
     const catalog = buildCatalog([
       product({
         name: 'Kit Corporativo',
-        metadata: { target_audience: ['eventos corporativos'], use_cases: ['onboarding'] },
+        target_audience: ['eventos corporativos'],
+        use_cases: ['onboarding'],
       }),
     ]);
     expect(catalog[0].keywords).toContain('corporativos');
@@ -70,17 +72,32 @@ describe('buildCatalog', () => {
     expect(targetScoreForPrice(900)).toBe(75);
     expect(targetScoreForPrice(null)).toBe(55);
   });
+
+  it('usa suggested_price quando o ERP nao tem sale_price', () => {
+    expect(priceOf(product({ name: 'Sem sale', sale_price: null, suggested_price: 85 }))).toBe(85);
+    expect(priceOf(product({ name: 'Sem preco', sale_price: null, suggested_price: null }))).toBeNull();
+    const catalog = buildCatalog([product({ name: 'Brinde caro', sale_price: null, suggested_price: 900 })]);
+    expect(catalog[0].targetScore).toBe(75);
+  });
+
+  it('le tags jsonb do ERP como palavra-chave', () => {
+    const catalog = buildCatalog([
+      product({ name: 'Kit Boas-Vindas', tags: [{ name: 'home office' }, 'sustentavel'] }),
+    ]);
+    expect(catalog[0].keywords).toContain('office');
+    expect(catalog[0].keywords).toContain('sustentavel');
+  });
 });
 
 describe('candidatesFor', () => {
   const products = [
-    product({ name: 'Caneca Personalizada', metadata: { order_count: 900 } }),
-    product({ name: 'Garrafa Térmica 500ml', metadata: { order_count: 5 } }),
-    product({ name: 'Camiseta Polo', metadata: { order_count: 400 } }),
-    product({ name: 'Pen Drive 8GB', metadata: { order_count: 300 } }),
-    product({ name: 'Agenda Executiva', metadata: { order_count: 200 } }),
-    product({ name: 'Squeeze 750ml', metadata: { order_count: 100 } }),
-    product({ name: 'Chaveiro Metal', metadata: { order_count: 50 } }),
+    product({ name: 'Caneca Personalizada', order_count: 900 }),
+    product({ name: 'Garrafa Térmica 500ml', order_count: 5 }),
+    product({ name: 'Camiseta Polo', order_count: 400 }),
+    product({ name: 'Pen Drive 8GB', order_count: 300 }),
+    product({ name: 'Agenda Executiva', order_count: 200 }),
+    product({ name: 'Squeeze 750ml', order_count: 100 }),
+    product({ name: 'Chaveiro Metal', order_count: 50 }),
   ];
   const catalog = buildCatalog(products);
   const index = buildKeywordIndex(catalog);
@@ -110,9 +127,9 @@ describe('candidatesFor', () => {
 describe('buildFallbackOrder', () => {
   it('ordena por giro e ignora produto sem preco valido', () => {
     const rows = [
-      product({ name: 'Sem preco', unit_price: null, metadata: { order_count: 9999 } }),
-      product({ name: 'Gira muito', unit_price: 10, metadata: { order_count: 800 } }),
-      product({ name: 'Gira pouco', unit_price: 10, metadata: { order_count: 1 } }),
+      product({ name: 'Sem preco', sale_price: null, suggested_price: null, order_count: 9999 }),
+      product({ name: 'Gira muito', sale_price: 10, order_count: 800 }),
+      product({ name: 'Gira pouco', sale_price: 10, order_count: 1 }),
     ];
     const order = buildFallbackOrder(rows);
     expect(order[0]).toBe(1);
