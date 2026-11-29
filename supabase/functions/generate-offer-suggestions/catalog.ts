@@ -16,12 +16,22 @@ export interface CatalogItem {
   keywords: string[];
 }
 
+// Espelha as colunas reais de public.products (o ERP Promo Gifts). Nomes de
+// coluna diferentes dos usados antes ("category", "unit_price", "stock_qty",
+// "metadata") faziam o select falhar em silencio e o motor caia no catalogo
+// SaaS legado mesmo com 8 mil produtos cadastrados.
 export interface ProductRow {
   name: string | null;
-  category: string | null;
-  unit_price: number | null;
-  stock_qty: number | null;
-  metadata?: Record<string, unknown> | null;
+  category_name: string | null;
+  sale_price: number | null;
+  suggested_price?: number | null;
+  stock_quantity: number | null;
+  order_count?: number | null;
+  is_kit?: boolean | null;
+  target_audience?: string[] | null;
+  use_cases?: string[] | null;
+  key_benefits?: string[] | null;
+  tags?: unknown;
 }
 
 export const MAX_CANDIDATES_PER_CONTACT = 12;
@@ -30,7 +40,21 @@ export const MIN_CANDIDATES_PER_CONTACT = 6;
 const MIN_KEYWORD_LENGTH = 4;
 const MAX_CONTEXT_TOKENS = 500;
 const FALLBACK_CATEGORY = 'Outros';
-const METADATA_KEYWORD_FIELDS = ['target_audience', 'use_cases', 'key_benefits'];
+const METADATA_KEYWORD_FIELDS = ['target_audience', 'use_cases', 'key_benefits'] as const;
+
+function stringList(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((entry): entry is string => typeof entry === 'string');
+  if (typeof value === 'string') return [value];
+  return [];
+}
+
+/** Preco que o cliente paga: sale_price; na falta, suggested_price. */
+export function priceOf(product: ProductRow): number | null {
+  const sale = Number(product.sale_price ?? 0);
+  if (Number.isFinite(sale) && sale > 0) return sale;
+  const suggested = Number(product.suggested_price ?? 0);
+  return Number.isFinite(suggested) && suggested > 0 ? suggested : null;
+}
 
 /** Remove acentos e caixa para que "Cafe" e "café" casem entre si. */
 export function normalizeText(value: string): string {
@@ -57,25 +81,26 @@ export function targetScoreForPrice(price: number | null): number {
   return 75;
 }
 
-function metadataStrings(metadata: Record<string, unknown> | null | undefined): string[] {
-  if (!metadata) return [];
+function metadataStrings(product: ProductRow): string[] {
   const out: string[] = [];
   for (const key of METADATA_KEYWORD_FIELDS) {
-    const value = metadata[key];
-    if (Array.isArray(value)) {
-      for (const entry of value) {
-        if (typeof entry === 'string') out.push(entry);
-      }
-    } else if (typeof value === 'string') {
-      out.push(value);
-    }
+    out.push(...stringList(product[key]));
+  }
+  // tags vem como jsonb: pode ser array de strings ou de objetos {name:string}
+  for (const entry of stringList(product.tags).concat(
+    Array.isArray(product.tags)
+      ? product.tags.filter((t): t is Record<string, unknown> => typeof t === 'object' && t !== null)
+        .map((t) => t.name ?? t.label ?? t.value)
+        .filter((v): v is string => typeof v === 'string')
+      : [],
+  )) {
+    out.push(entry);
   }
   return out;
 }
 
-function metadataOrderCount(metadata: Record<string, unknown> | null | undefined): number {
-  const raw = metadata?.order_count;
-  const parsed = typeof raw === 'number' ? raw : Number(raw ?? 0);
+function metadataOrderCount(product: ProductRow): number {
+  const parsed = Number(product.order_count ?? 0);
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
@@ -84,16 +109,16 @@ export function buildCatalog(products: ProductRow[]): CatalogItem[] {
   for (const product of products) {
     const name = (product.name ?? '').trim();
     if (!name) continue;
-    const category = (product.category ?? '').trim();
+    const category = (product.category_name ?? '').trim();
     const keywords = new Set([
       ...keywordsFrom(name),
       ...keywordsFrom(category),
-      ...keywordsFrom(metadataStrings(product.metadata).join(' ')),
+      ...keywordsFrom(metadataStrings(product).join(' ')),
     ]);
     catalog.push({
       name,
       category: category || FALLBACK_CATEGORY,
-      targetScore: targetScoreForPrice(product.unit_price),
+      targetScore: targetScoreForPrice(priceOf(product)),
       keywords: [...keywords],
     });
   }
@@ -120,9 +145,9 @@ export function buildFallbackOrder(products: ProductRow[]): number[] {
   return products
     .map((product, position) => ({
       position,
-      orders: metadataOrderCount(product.metadata),
-      stock: product.stock_qty ?? 0,
-      price: product.unit_price,
+      orders: metadataOrderCount(product),
+      stock: product.stock_quantity ?? 0,
+      price: priceOf(product),
     }))
     .filter((row): row is { position: number; orders: number; stock: number; price: number } =>
       typeof row.price === 'number' && row.price > 0,
