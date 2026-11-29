@@ -18,7 +18,9 @@
 
 | Total planejado verificado | ✅ | 🟨 | ❌ | ❔ |
 |---|---|---|---|---|
-| **69** | **27** | **21** | **15** | **6** |
+| **69** | **27** | **21** | **17** | **4** |
+
+> **Atualizado em 29/11/2026** (API do GitHub, só leitura): `PLT-038` ❔→❌, `PLT-040` ❔→❌. Ver `00_CONSOLIDADO.md` §6.
 
 ---
 
@@ -65,9 +67,9 @@ Ordenados por impacto dentro de cada status.
 | PLT-035 | Lighthouse bloqueante | PLANEJADO_NAO_EXECUTADO.md:419; MATRIZ H-07 | 🟨 | Roda no CI (`ci.yml:192-194`), mas `lighthouserc.json:13-19` tem só `"warn"` e `upload.target = temporary-public-storage` (relatório público) | Trocar para `error` nas métricas-chave e usar relatório privado |
 | PLT-036 | Artefatos gerados/lixo fora do git | MATRIZ H-52; PLANEJADO_NAO_EXECUTADO.md:427 | 🟨 | `src/integrations/supabase/types.ts.lovable.bak` versionado; `tmp_view_check.js` ainda na raiz (`ls` na raiz) | Remover o `.bak` e o `tmp_view_check.js` |
 | PLT-037 | Banco reproduzível do zero (`supabase db reset` / replay vazio) | PLANEJADO_NAO_EXECUTADO.md:410; :184 (CR9); MATRIZ G07 | ❔ | Precisa de banco descartável. Indício contra: o Preview do HEAD falha logo no primeiro arquivo fora do ledger (PLT-002) | Rodar o replay num branch do Supabase |
-| PLT-038 | Vercel só publica depois do CI verde | PLANEJADO_NAO_EXECUTADO.md:154 (A6); MATRIZ H-03 | ❔ | `vercel.json` não declara dependência do CI; a configuração de "Deployment Checks" fica no painel da Vercel, fora do repo | Conferir no painel da Vercel |
+| PLT-038 | Vercel só publica depois do CI verde | PLANEJADO_NAO_EXECUTADO.md:154 (A6); MATRIZ H-03 | ❌ **CONFIRMADO em 29/11 por evidência direta da API do GitHub**: no PR #387, o check "Vercel Preview Comments" terminou `success` e o preview já estava publicado (`Ready`) enquanto "build-and-test" ainda estava `in_progress`. Consistente com `PLT-001` (sem proteção de branch exigindo checks): nada no repositório impede que a Vercel publique com CI vermelho | Exigir checks do Vercel nas regras de proteção da `main` (depende de `PLT-001`) |
 | PLT-039 | Paridade das 110 edges do repo com as publicadas | MATRIZ H-05, ADR-007-2 | ❔ | `ctx-supabase:edge-functions.md`: "Management API desabilitada: defina SUPABASE_PROJECT_REF e SUPABASE_ACCESS_TOKEN" (0 edges listadas); `inventario/estado/edges.json` está velho (21/11, 109) | Habilitar o token no snapshot do contexto |
-| PLT-040 | Revogação do PAT `sbp_…` e secret scanning ligado (A1) | PLANEJADO_NAO_EXECUTADO.md:149 (A1); MATRIZ H-14 | ❔ | Fora do repo (painel do Supabase e configurações do GitHub) | O dono confirmar a revogação e ligar o secret scanning |
+| PLT-040 | Revogação do PAT `sbp_…` e secret scanning ligado (A1) | PLANEJADO_NAO_EXECUTADO.md:149 (A1); MATRIZ H-14 | ❌ **CONFIRMADO em 29/11 por consulta direta à API do GitHub**: o secret scanning **está ligado** (3 alertas reais), mas o alerta #3 — exatamente o PAT `sbp_5bf0…fe2203` (prefixo/sufixo; valor completo omitido de propósito) de `tmp_view_check.js`, marcado `publicly_leaked: true` — segue **`state: open`, `resolved_at: null`** desde 22/10/2026 (38+ dias). O GitHub não registra a revogação como feita. (Os alertas #1/#2, chaves Stripe em `auth_test.ts`, parecem fixture de teste — sequência alfabética óbvia — mas também estão `open`) | Revogar o PAT no painel do Supabase e marcar o alerta #3 como resolvido no GitHub; fechar (ou confirmar como falso positivo) os alertas #1/#2 |
 | PLT-041 | Testes que testam o código real (não espelho/grep) | PLANEJADO_NAO_EXECUTADO.md:418; MATRIZ H-20 | ❔ | Exige revisão caso a caso dos ~642 casos (ou mutation testing) | Mutation test nos domínios críticos |
 | PLT-042 | Percentual real de cobertura (doc antigo: 9,51%) | PLANEJADO_NAO_EXECUTADO.md:135 | ❔ | `vitest` não foi executado (sem `node_modules`) | Ler o artefato de cobertura do último run do CI |
 

@@ -12,12 +12,12 @@
 | Status | Qtde |
 |---|---|
 | **Total planejado avaliado** | **107** |
-| ✅ IMPLEMENTADO | 54 |
+| ✅ IMPLEMENTADO | 55 |
 | 🟨 PARCIAL | 36 |
 | ❌ NÃO IMPLEMENTADO | 10 |
-| ❔ NÃO VERIFICÁVEL | 7 |
+| ❔ NÃO VERIFICÁVEL | 6 |
 
-> **Atualizado em 29/11/2026** por query direta ao banco de produção via MCP SINGU (leitura, sem alteração): `SEG-046` ❔→✅, `SEG-047` ❔→🟨, `SEG-048` ❔→❌. Ver `00_CONSOLIDADO.md` §6.
+> **Atualizado em 29/11/2026** por consulta direta à produção (MCP SINGU) e à API do GitHub, ambas só leitura: `SEG-046` ❔→✅, `SEG-047` ❔→🟨, `SEG-048` ❔→❌, `SEG-051` ❔→✅. Ver `00_CONSOLIDADO.md` §6.
 
 ## Itens não entregues (🟨, ❌, ❔)
 
@@ -73,7 +73,7 @@
 | SEG-048 | Chave de criptografia de Conexões sem fallback fixo (A3) | PLANEJADO:151; MATRIZ:37 | ❌ **RECONFIRMADO em 29/11** — mesmo achado de `IA-030`: `public._connection_encryption_key()` não existe em produção (0 ocorrências em `pg_proc`); o trigger que a chama está ativo e falharia no primeiro uso real | Ver `IA-030` |
 | SEG-049 | Revogação dos tokens vazados (PAT Supabase A1; PAT GitHub) | PLANEJADO:149; HARDENING_FINAL_10_10.md:101 | ❔ | Removidos do código (PLANEJADO §0); revogação é no painel | Confirmar nos painéis Supabase/GitHub |
 | SEG-050 | Proteção de `main` e deploy condicionado ao CI (A6) | PLANEJADO:154; MATRIZ:40 | ❔ | Configuração do GitHub/Vercel, fora do repo | Consultar a API (branch protection/rulesets) |
-| SEG-051 | Crons com `CRON_SECRET` efetivo | docs/SECURITY.md (§1); MATRIZ:50 (SEC-4) | ❔ | Prod `cron.md` jobs 2444–2457 enviam `x-cron-secret` do vault `singu_cron_secret`; `cron-runs.md` "succeeded" só prova o `net.http_post`, não o HTTP 2xx | Conferir `net._http_response` ou logs das edges |
+| SEG-051 | Crons com `CRON_SECRET` efetivo | docs/SECURITY.md (§1); MATRIZ:50 (SEC-4) | ✅ **CONFIRMADO em 29/11 por query direta**: os jobs de alta frequência (a cada 5–15 min) retornam 100% HTTP 200 na janela de retenção de `net._http_response` (~6h); se o `x-cron-secret` lido do vault `singu_cron_secret` divergisse do `CRON_SECRET` da edge, o retorno seria 401/403. Os jobs diários únicos (madrugada) ficaram fora da janela de retenção — ver `REV-043` a `REV-046` | Nenhuma para os jobs de alta frequência |
 | SEG-052 | Backups nativos do provedor (diário 7d + PITR, cross-region) | docs/DISASTER_RECOVERY.md (tabela Backups); backup-strategy.md §1 | ❔ | Plano/PITR do projeto não aparece no snapshot | Painel Supabase → Backups |
 | SEG-053 | Monitoramento externo de disponibilidade (UptimeRobot) | docs/DISASTER_RECOVERY.md (cenário 4) | ❔ | Nada no repositório; serviço externo | Confirmar a conta e o alvo (Vercel) |
 | SEG-054 | Deploy de `system-health` acessível sem sessão (`/status` público) | docs/estado/05…:72 | ❔ | Código público (`supabase/functions/system-health/index.ts:138-142`), mas a função não está em `supabase/config.toml` como `verify_jwt=false`; funciona só se a chave do front for JWT legado (anon). `.env.example:15` usa `sb_publishable_…` | Testar `GET /status` sem sessão em produção |

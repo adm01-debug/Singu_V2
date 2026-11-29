@@ -10,16 +10,16 @@
 
 | Recorte | Anexo | Planejado | ✅ Implementado | 🟨 Parcial | ❌ Não implementado | ❔ Não verificável |
 |---|---|---:|---:|---:|---:|---:|
-| Núcleo do CRM | [01](01_core_crm.md) | 178 | 115 | 51 | 2 | 10 |
+| Núcleo do CRM | [01](01_core_crm.md) | 178 | 116 | 51 | 2 | 9 |
 | IA, comportamental e voz | [02](02_ia_comportamental.md) | 123 | 90 | 26 | 4 | 3 |
-| Marketing, automação e integrações | [03](03_marketing_integracoes.md) | 98 | 36 | 40 | 14 | 8 |
-| Vendas, RevOps e CS | [04](04_vendas_revops.md) | 101 | 53 | 32 | 10 | 6 |
-| Segurança, admin, LGPD, observabilidade e DR | [05](05_seguranca_admin_dr.md) | 107 | 54 | 36 | 10 | 7 |
-| Plataforma: banco, edges, CI e testes | [06](06_plataforma.md) | 69 | 27 | 21 | 15 | 6 |
-| UX e promessas de documentos | [07](07_ux_docs.md) | 164 | 42 | 63 | 31 | 28 |
-| **Total** | | **840** | **417 (50%)** | **269 (32%)** | **86 (10%)** | **68 (8%)** |
+| Marketing, automação e integrações | [03](03_marketing_integracoes.md) | 98 | 37 | 40 | 14 | 7 |
+| Vendas, RevOps e CS | [04](04_vendas_revops.md) | 101 | 54 | 32 | 10 | 5 |
+| Segurança, admin, LGPD, observabilidade e DR | [05](05_seguranca_admin_dr.md) | 107 | 55 | 36 | 10 | 6 |
+| Plataforma: banco, edges, CI e testes | [06](06_plataforma.md) | 69 | 27 | 21 | 17 | 4 |
+| UX e promessas de documentos | [07](07_ux_docs.md) | 164 | 42 | 65 | 31 | 26 |
+| **Total** | | **840** | **421 (50%)** | **271 (32%)** | **88 (10%)** | **60 (7%)** |
 
-> Números atualizados em 29/11/2026 (ver §6): 4 itens que estavam ❔ foram reverificados por query direta ao banco de produção e deixaram de ser "não verificável" (um deles, `SEG-047`, virou 🟨).
+> Números atualizados em 29/11/2026 (ver §6): 13 itens que estavam ❔ foram reverificados por query direta ao banco de produção e pela API do GitHub e deixaram de ser "não verificável" (dois deles, `SEG-047`, `UX-121` e `UX-122`, viraram 🟨 em vez de ✅/❌). Dos 73 ❔ originais, restam 60 — a maioria depende de painel (Supabase Auth, Vercel, GitHub Settings) ou de uma janela de tempo que a retenção curta do `net._http_response` (~6h) não alcançou.
 
 Há **425 itens pendentes** (🟨 + ❌ + ❔). Cada um está listado, com fonte, evidência e o que falta, nas tabelas dos anexos (IDs `CORE-`, `IA-`, `MKT-`, `REV-`, `SEG-`, `PLT-`, `UX-`).
 
@@ -237,7 +237,7 @@ Cada anexo tem uma seção 3 com a evidência do que os documentos antigos davam
 
 ## 6. Verificação runtime de 29/11/2026 (reduz os ❔)
 
-Depois da primeira entrega (28/11, só leitura estática + snapshot), consultei o banco de produção **ao vivo**, só leitura, pelo MCP SINGU (mesmo projeto `pgxfvjmuubtbowutlide`, confirmado por `db_connection_info`/`ping`). Isso resolveu 5 itens que estavam ❔:
+Depois da primeira entrega (28/11, só leitura estática + snapshot), consultei o banco de produção **ao vivo**, só leitura, pelo MCP SINGU (mesmo projeto `pgxfvjmuubtbowutlide`, confirmado por `db_connection_info`/`ping`) e a API do GitHub. Isso resolveu 13 itens que estavam ❔ (dois passes, 29/11):
 
 | ID | Era | Agora | O que a query mostrou |
 |---|---|---|---|
@@ -245,9 +245,16 @@ Depois da primeira entrega (28/11, só leitura estática + snapshot), consultei 
 | `IA-034` | ❔ | ✅ | `ai_gateway_metrics` tem 8 linhas reais: 5 chamadas `success`/HTTP 200 a `google/gemini-2.5-flash` via OpenRouter (24–25/11) e 3 chamadas `error`/HTTP 401 a `deepseek-flash` (24/11, modelo/chave errados, parou de ocorrer). O gateway de IA funciona de fato em produção, com volume baixo. |
 | `SEG-046` | ❔ | ✅ | O gatilho `trg_valida_dominio_signup` (BEFORE INSERT em `auth.users`) está ativo em produção, ao lado do `on_auth_user_created` padrão. |
 | `SEG-047` | ❔ | 🟨 | `auth.identities` só tem o provedor `email` (18 registros); **zero** identidade `google`. O botão existe no front, mas nunca foi usado com sucesso — ou o provedor Google não está ligado no Auth, ou ninguém tentou. |
+| `PLT-038` | ❔ | ❌ | No PR #387, o check "Vercel Preview Comments" terminou `success` e o preview já estava `Ready` enquanto `build-and-test` ainda estava `in_progress`. Consistente com `PLT-001`: sem proteção de branch, nada impede publicar com CI vermelho. |
+| `PLT-040` | ❔ | ❌ | O secret scanning do GitHub **está ligado** (3 alertas reais), mas o alerta do PAT `sbp_5bf0…fe2203` (prefixo/sufixo; valor completo omitido de propósito) (marcado `publicly_leaked: true`) segue `state: open` desde 22/10/2026 — 38+ dias sem o GitHub registrar a revogação. |
+| `UX-121` / `UX-122` | ❔ | 🟨 | Confirmado pela API: PR #3 e PR #58 estão `closed`, `merged: false`. Não ficou provado se as correções entraram por outro caminho. |
+| `CORE-055` | ❔ | ✅ (parcial) | `check-notifications` e `check-health-alerts` respondem HTTP 200 com corpo real na janela de retenção de `net._http_response` (`check-health-alerts` chegou a gravar 422–588 alertas por execução). `client-notifications` (1x/dia) ficou fora da janela — continua ❔. |
+| `MKT-058` / `SEG-051` | ❔ | ✅ | Os crons de alta frequência (5–15 min) respondem 100% HTTP 200 na janela de retenção; o `x-cron-secret` do Vault bate com o que a edge espera (senão seria 401/403). |
+| `REV-047` | ❔ | ✅ | `mql-evaluator` roda de hora em hora, HTTP 200, corpo real `{"evaluated":0,"qualified":0,"users":0}` — executa de verdade, o zero é porque `mql_criteria` está vazia (já coberto por `REV-005`). |
+
+**Correção ao primeiro pass:** a consulta inicial a `net._http_response` tinha `WHERE created > now() - interval '48 hours'`, mas a tabela retém só **~6 horas** de dados (confirmado depois: `min(created)`/`max(created)` = 07:31–13:30 de 29/11 ao consultar às 13:30). O resultado de "264 chamadas, 100% HTTP 200" descrito na primeira versão deste documento refletia essa janela de ~6h, não 48h — por isso `REV-043` a `REV-046` (crons que rodam 1x/dia, de madrugada) **não puderam ser confirmados**: já tinham sido removidos da tabela quando consultei, às 13:30.
 
 Outras consultas feitas, sem mudar classificação mas reforçando achados já publicados:
-- **Crons retornam 200 de verdade:** `net._http_response` mostra 264 chamadas em 48h, **100% HTTP 200, zero erro**; o comando de um dos jobs (`singu-edge-nurturing-runner`) confirma que o `x-cron-secret` vem do `vault.decrypted_secrets` (`singu_cron_secret`), igual ao que a edge espera. Isso prova que os crons chegam às edges e recebem 200 — o problema do `MKT-001`/`MKT-041` é a lógica de negócio dentro da edge/função, não o agendamento.
 - **Ledger:** `supabase_migrations.schema_migrations` tem 761 linhas em produção, confirmando o número usado em `PLT-016`.
 - **`automation_rules`:** 59 linhas em produção, confirmando o número usado em `MKT-041`.
 - **`whatsapp_instances`:** 1 linha (não 0), status `connecting` desde 25/11 — uma tentativa de conexão que nunca terminou. Refina `MKT-003`/`MKT-014` (a causa raiz — webhook recusa por falta de dono inequívoco — continua a mesma).
@@ -255,7 +262,7 @@ Outras consultas feitas, sem mudar classificação mas reforçando achados já p
 - **ABM:** `abm_accounts`, `abm_campaigns` e `abm_account_plans` com 0 linhas em produção (confirma `REV-048`).
 - **`metaprogram_analysis`:** 20 colunas em produção, confirmando ao vivo que faltam as 6 que `IA-001` (`useMetaprogramAnalysis.ts:136`) pede.
 
-**Segue ❔ (depende do painel de Auth/GitHub/Vercel, não de SQL):** `disable_signup` do painel de Auth, HIBP, config real do provedor Google no GoTrue, Management API das edges, replay completo do banco do zero, cobertura de testes do CI, proteção da `main` fora da API já consultada em 28/11.
+**Segue ❔ (depende de painel — Auth, Vercel, Supabase Backups —, ou de janela de tempo que a retenção curta de `net._http_response` não alcança):** `disable_signup` e HIBP do painel de Auth, config real do provedor Google no GoTrue, Management API das edges, replay completo do banco do zero (`PLT-037`), cobertura de testes do CI, backups nativos do provedor (`SEG-052`), monitoramento externo (`SEG-053`), e os 4 crons diários de madrugada (`REV-043` a `REV-046`).
 
 ## 7. Limites desta auditoria (NÃO VERIFICADO)
 
