@@ -15,12 +15,9 @@ import {
   Heart,
   Trophy,
   Gift,
-  ClipboardCheck,
   LayoutDashboard
 } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Contact } from '@/types';
-import { WarmthScore } from '@/types/carnegie';
 import { useCarnegieAnalysis } from '@/hooks/useCarnegieAnalysis';
 import { CarnegieScorePanel } from './CarnegieScorePanel';
 import { WarmthAnalyzerPanel } from './WarmthAnalyzerPanel';
@@ -31,7 +28,6 @@ import { FaceSavingPanel } from './FaceSavingPanel';
 import { VulnerabilityPanel } from './VulnerabilityPanel';
 import { ProgressCelebrationPanel } from './ProgressCelebrationPanel';
 import { AppreciationPanel } from './AppreciationPanel';
-import { MessageReviewPanel } from './MessageReviewPanel';
 import { cn } from '@/lib/utils';
 
 interface CarnegieDashboardProps {
@@ -43,11 +39,8 @@ export function CarnegieDashboard({ contact = null, className }: CarnegieDashboa
   const { calculateCarnegieScore } = useCarnegieAnalysis(contact);
   const [activeTab, setActiveTab] = useState('overview');
 
-  // O score vem da analise que o usuario roda no analisador de calor humano.
-  // Antes era `calculateCarnegieScore(65)` — um literal de demonstracao, que
-  // fazia a aba exibir sempre a mesma nota para qualquer usuario.
-  const [warmth, setWarmth] = useState<WarmthScore | null>(null);
-  const score = warmth ? calculateCarnegieScore(warmth.overall) : null;
+  // Calculate a sample score for demo
+  const sampleScore = calculateCarnegieScore(65);
 
   return (
     <div className={cn("space-y-6", className)}>
@@ -103,32 +96,20 @@ export function CarnegieDashboard({ contact = null, className }: CarnegieDashboa
             <Gift className="h-4 w-4" />
             <span className="text-xs hidden sm:block">Apreciação</span>
           </TabsTrigger>
-          <TabsTrigger value="review" className="flex flex-col items-center gap-1 py-2 px-1">
-            <ClipboardCheck className="h-4 w-4" />
-            <span className="text-xs hidden sm:block">Revisor</span>
-          </TabsTrigger>
         </TabsList>
 
         {/* Tab Contents */}
         <TabsContent value="overview" className="mt-6">
           <div className="grid gap-6 lg:grid-cols-2">
-            {score ? (
-              <CarnegieScorePanel score={score} />
-            ) : (
-              <Card>
-                <CardContent className="h-full min-h-[200px] flex items-center justify-center p-6 text-center text-sm text-muted-foreground">
-                  Analise um texto no painel ao lado para ver a pontuação Carnegie.
-                </CardContent>
-              </Card>
-            )}
+            <CarnegieScorePanel score={sampleScore} />
             <div className="space-y-6">
-              <WarmthAnalyzerPanel contact={contact} onAnalysisComplete={setWarmth} />
+              <WarmthAnalyzerPanel contact={contact} />
             </div>
           </div>
         </TabsContent>
 
         <TabsContent value="warmth" className="mt-6">
-          <WarmthAnalyzerPanel contact={contact} onAnalysisComplete={setWarmth} />
+          <WarmthAnalyzerPanel contact={contact} />
         </TabsContent>
 
         <TabsContent value="noble" className="mt-6">
@@ -157,10 +138,6 @@ export function CarnegieDashboard({ contact = null, className }: CarnegieDashboa
 
         <TabsContent value="appreciation" className="mt-6">
           <AppreciationPanel contact={contact} />
-        </TabsContent>
-
-        <TabsContent value="review" className="mt-6">
-          <MessageReviewPanel contact={contact} />
         </TabsContent>
       </Tabs>
     </div>

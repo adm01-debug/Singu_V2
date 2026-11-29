@@ -44,7 +44,6 @@ export async function fetchAI(
   opts: RequestInit = {},
   meta: { functionName?: string } = {},
 ): Promise<Response> {
-  [url, opts] = routeToOpenRouter(url, opts);
   const started = performance.now();
   const functionName = meta.functionName ?? detectFunctionName();
   const model = extractModelFromInit(opts);
@@ -94,62 +93,6 @@ export async function fetchAI(
 }
 
 // ---------- internal helpers ----------
-
-/** Provedor de IA: o gateway do Lovable (só existe no Lovable Cloud) foi trocado pelo OpenRouter.
- *  Chamadas ao endereço antigo seguem para o OpenRouter (compatível com OpenAI) com o modelo
- *  OPENROUTER_MODEL (padrão google/gemini-2.5-flash); a chave segue em DEEPSEEK_API_KEY
- *  (nome legado, lido por cada função antes de chamar fetchAI). */
-export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const LOVABLE_AI_URLS = new Set([
-  'https://ai.gateway.lovable.dev/v1/chat/completions',
-  'https://api.lovable.dev/v1/chat/completions',
-]);
-
-/** Lê env sem depender de `--allow-env` (no runtime das Edge Functions a leitura é liberada);
- *  sem isso a negativa de permissão viraria `catch` e o corpo seguiria com o modelo antigo. */
-export function envValue(name: string): string | undefined {
-  try {
-    return Deno.env.get(name) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/** Chave usada nas chamadas ao OpenRouter. As funções legadas montam
- *  `Authorization: Bearer <DEEPSEEK_API_KEY>` antes de chamar `fetchAI`; ao reescrever a URL é
- *  preciso trocar a chave junto, senão o OpenRouter responde 401. O fallback mantém o
- *  comportamento anterior enquanto `OPENROUTER_API_KEY` não estiver configurada. */
-export function openRouterKey(): string | undefined {
-  return envValue('OPENROUTER_API_KEY') ?? envValue('DEEPSEEK_API_KEY');
-}
-
-/** Reescreve o `Authorization` das chamadas de IA para a chave do OpenRouter.
- *  Sem header `Authorization` o init segue intacto — quem não autentica não ganha chave.
- *  A chave entra por parâmetro para o contrato ficar testável sem `--allow-env`. */
-export function applyOpenRouterAuth(opts: RequestInit, key: string | undefined): RequestInit {
-  if (!key) return opts;
-  const headers = new Headers(opts.headers as HeadersInit | undefined);
-  if (!headers.has('authorization')) return opts;
-  headers.set('Authorization', `Bearer ${key}`);
-  return { ...opts, headers };
-}
-
-export function routeToOpenRouter(url: FetchTarget, opts: RequestInit): [FetchTarget, RequestInit] {
-  if (typeof url !== 'string' || !LOVABLE_AI_URLS.has(url)) return [url, opts];
-  const model = envValue('OPENROUTER_MODEL') ?? 'google/gemini-2.5-flash';
-  let body = opts.body;
-  if (typeof body === 'string') {
-    try {
-      const parsed = JSON.parse(body);
-      parsed.model = model;
-      body = JSON.stringify(parsed);
-    } catch {
-      // corpo não-JSON: envia como veio
-    }
-  }
-  const routed = applyOpenRouterAuth(opts, openRouterKey());
-  return [OPENROUTER_CHAT_URL, { ...routed, body }];
-}
 
 function detectFunctionName(): string {
   try {

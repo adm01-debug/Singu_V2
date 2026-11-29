@@ -1,24 +1,13 @@
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import {
   handleCorsAndMethod,
-  withAuthOrServiceRole,
-  isServiceRoleCaller,
+  withAuth,
   jsonError,
   jsonOk,
   guardBody,
 } from "../_shared/auth.ts";
 import { validate } from "../_shared/validate.ts";
-import {
-  buildCatalog,
-  buildFallbackOrder,
-  buildKeywordIndex,
-  candidatesFor,
-  keywordsFrom,
-  normalizeText,
-  type CatalogItem,
-  type ProductRow,
-} from "./catalog.ts";
 
 interface OfferSuggestion {
   contactId: string;
@@ -35,55 +24,6 @@ interface OfferSuggestion {
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
-const LEGACY_OFFER_CATALOG: CatalogItem[] = [
-  { name: 'Upgrade para Plano Premium', category: 'Upgrade', targetScore: 70, keywords: ['crescimento', 'expansão', 'mais recursos'] },
-  { name: 'Treinamento Avançado', category: 'Serviço', targetScore: 60, keywords: ['dificuldade', 'aprender', 'capacitar'] },
-  { name: 'Consultoria Personalizada', category: 'Consultoria', targetScore: 80, keywords: ['estratégia', 'otimização', 'resultados'] },
-  { name: 'Plano Anual com Desconto', category: 'Renovação', targetScore: 50, keywords: ['custo', 'economia', 'orçamento'] },
-  { name: 'Módulo de Integração', category: 'Addon', targetScore: 65, keywords: ['integrar', 'automatizar', 'conectar'] },
-  { name: 'Suporte Premium 24/7', category: 'Suporte', targetScore: 55, keywords: ['urgência', 'problema', 'ajuda'] },
-  { name: 'Licenças Adicionais', category: 'Expansão', targetScore: 60, keywords: ['equipe', 'colaboradores', 'usuários'] },
-  { name: 'Migração de Dados', category: 'Serviço', targetScore: 45, keywords: ['migrar', 'transferir', 'importar'] },
-];
-
-// O catalogo real tem milhares de produtos: reler tudo a cada clique em
-// "sugestoes de oferta" inviabiliza a geracao. O isolate do Deno sobrevive
-// entre invocacoes, entao o catalogo fica em cache curto.
-const CATALOG_TTL_MS = 5 * 60 * 1000;
-const CATALOG_PAGE_SIZE = 1000;
-const CATALOG_MAX_ROWS = 12_000;
-let catalogCache: { loadedAt: number; rows: ProductRow[] } | null = null;
-
-async function loadCatalogRows(supabase: SupabaseClient): Promise<ProductRow[]> {
-  if (catalogCache && Date.now() - catalogCache.loadedAt < CATALOG_TTL_MS) {
-    return catalogCache.rows;
-  }
-
-  const rows: ProductRow[] = [];
-  try {
-    for (let offset = 0; offset < CATALOG_MAX_ROWS; offset += CATALOG_PAGE_SIZE) {
-      const { data, error } = await supabase
-        .from('products')
-        .select('name, category_name, sale_price, suggested_price, stock_quantity, order_count, target_audience, use_cases, key_benefits, tags')
-        .eq('is_active', true)
-        .eq('is_deleted', false)
-        .gt('sale_price', 0)
-        .order('sku', { ascending: true })
-        .range(offset, offset + CATALOG_PAGE_SIZE - 1);
-      if (error) throw error;
-      const page = (data ?? []) as ProductRow[];
-      rows.push(...page);
-      if (page.length < CATALOG_PAGE_SIZE) break;
-    }
-  } catch (error) {
-    console.error('Falha ao carregar o catalogo de produtos:', error);
-    return catalogCache?.rows ?? [];
-  }
-
-  catalogCache = { loadedAt: Date.now(), rows };
-  return rows;
-}
-
 // eslint-disable-next-line sonarjs/cognitive-complexity
 Deno.serve(async (req) => {
   const guard = handleCorsAndMethod(req);
@@ -93,9 +33,9 @@ Deno.serve(async (req) => {
   if (limited) return limited;
 
 
-  const authResult = await withAuthOrServiceRole(req);
+  const authResult = await withAuth(req);
   if (authResult instanceof Response) return authResult;
-  const systemCaller = isServiceRoleCaller(authResult);
+  const userId = authResult;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 256 * 1024);
   if (bodyError) return bodyError;
@@ -111,12 +51,10 @@ Deno.serve(async (req) => {
     if (!vgo.ok) return jsonError(vgo.error, 400, req);
     const { contactId } = vgo.data as { contactId?: string };
 
-    // Generating offer suggestions — user callers scoped to their own contacts
+    // Generating offer suggestions — scoped to authenticated user
 
-    // User callers stay scoped to their own contacts; service-role callers
-    // (cron / internal fan-out from sync-social-interests) run system-wide.
-    let contactsQuery = supabase.from('contacts').select('*');
-    if (!systemCaller) contactsQuery = contactsQuery.eq('user_id', authResult);
+    // Build query for contacts — always scoped to authenticated user
+    let contactsQuery = supabase.from('contacts').select('*').eq('user_id', userId);
     if (contactId) contactsQuery = contactsQuery.eq('id', contactId);
     
     const { data: contacts, error: contactsError } = await contactsQuery;
@@ -128,9 +66,6 @@ Deno.serve(async (req) => {
 
     // Fetch all dependent data in parallel — all 6 queries depend only on contactIds
     const contactIds = contacts.map(c => c.id);
-    const ownerByContact = new Map<string, string>(
-      contacts.map((c: { id: string; user_id: string }) => [c.id, c.user_id]),
-    );
     const [
       { data: purchases },
       { data: interactions },
@@ -138,7 +73,6 @@ Deno.serve(async (req) => {
       { data: socialAnalysis },
       { data: existingOffers },
       { data: allSocialInsights },
-      catalogProducts,
     ] = await Promise.all([
       supabase.from('purchase_history').select('*').in('contact_id', contactIds).order('purchase_date', { ascending: false }),
       supabase.from('interactions').select('*').in('contact_id', contactIds).order('created_at', { ascending: false }).limit(100),
@@ -146,7 +80,6 @@ Deno.serve(async (req) => {
       supabase.from('social_behavior_analysis').select('*').in('contact_id', contactIds),
       supabase.from('offer_suggestions').select('contact_id, offer_name').in('contact_id', contactIds).eq('status', 'pending'),
       supabase.from('social_insights').select('id, contact_id, platform, content').in('contact_id', contactIds),
-      loadCatalogRows(supabase),
     ]);
 
     const socialInsightsByContact = new Map<string, Array<{ id: string; platform: string; content: string }>>();
@@ -160,18 +93,16 @@ Deno.serve(async (req) => {
       (existingOffers || []).map(o => `${o.contact_id}-${o.offer_name}`)
     );
 
-    // Catalogo real de ofertas: produtos que a empresa vende (espelho do ERP).
-    // Sem produto cadastrado o motor cai no catalogo legado para nao ficar mudo.
-    const catalogRows = (catalogProducts ?? []) as ProductRow[];
-    const realCatalog = buildCatalog(catalogRows);
-    const useRealCatalog = realCatalog.length > 0;
-    const keywordIndex = useRealCatalog ? buildKeywordIndex(realCatalog) : new Map<string, number[]>();
-    const fallbackOrder = useRealCatalog ? buildFallbackOrder(catalogRows) : [];
-    const catalogForContext = (context: string): CatalogItem[] =>
-      useRealCatalog
-        ? candidatesFor(context, realCatalog, keywordIndex, fallbackOrder)
-        : LEGACY_OFFER_CATALOG;
-
+    const offerCatalog = [
+      { name: 'Upgrade para Plano Premium', category: 'Upgrade', targetScore: 70, keywords: ['crescimento', 'expansão', 'mais recursos'] },
+      { name: 'Treinamento Avançado', category: 'Serviço', targetScore: 60, keywords: ['dificuldade', 'aprender', 'capacitar'] },
+      { name: 'Consultoria Personalizada', category: 'Consultoria', targetScore: 80, keywords: ['estratégia', 'otimização', 'resultados'] },
+      { name: 'Plano Anual com Desconto', category: 'Renovação', targetScore: 50, keywords: ['custo', 'economia', 'orçamento'] },
+      { name: 'Módulo de Integração', category: 'Addon', targetScore: 65, keywords: ['integrar', 'automatizar', 'conectar'] },
+      { name: 'Suporte Premium 24/7', category: 'Suporte', targetScore: 55, keywords: ['urgência', 'problema', 'ajuda'] },
+      { name: 'Licenças Adicionais', category: 'Expansão', targetScore: 60, keywords: ['equipe', 'colaboradores', 'usuários'] },
+      { name: 'Migração de Dados', category: 'Serviço', targetScore: 45, keywords: ['migrar', 'transferir', 'importar'] },
+    ];
 
     const suggestions: OfferSuggestion[] = [];
 
@@ -191,12 +122,6 @@ Deno.serve(async (req) => {
      const analyticalTopics = (contactAnalytical?.recurrent_topics || []).join(' ').toLowerCase();
      
      const combinedContext = `${interactionText} ${socialInterests} ${socialKeywords} ${analyticalTopics}`;
-     // O indice de produtos e construido com keywords normalizadas (normalizeText
-     // remove acento). Medir o match sobre o texto cru fazia `matchedKeywords`
-     // ficar sempre vazio: o candidato era escolhido pelo texto normalizado e a
-     // evidencia conferida no original, entao "Interesse detectado" e o
-     // metadata nunca apareciam. Mesma base dos dois lados.
-     const normalizedContext = normalizeText(combinedContext);
 
       const now = new Date();
       const upcomingRenewals = contactPurchases.filter(p => {
@@ -205,15 +130,6 @@ Deno.serve(async (req) => {
         const daysUntil = Math.ceil((renewalDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
         return daysUntil > 0 && daysUntil <= 60;
       });
-
-      // Renovacao real vinda de purchase_history entra como oferta antes do catalogo.
-      const renewalOffers: CatalogItem[] = upcomingRenewals.slice(0, 1).map((renewal) => ({
-        name: `Renovação: ${renewal.product_name || 'Produto'}`,
-        category: 'Renovação',
-        targetScore: 50,
-        keywords: keywordsFrom(renewal.product_name),
-      }));
-      const offerCatalog = [...renewalOffers, ...catalogForContext(normalizedContext)];
 
       for (const offer of offerCatalog) {
         const key = `${contact.id}-${offer.name}`;
@@ -231,7 +147,7 @@ Deno.serve(async (req) => {
           reasons.push(`Bom score de relacionamento (${score})`);
         }
 
-        const matchedKeywords = offer.keywords.filter(kw => normalizedContext.includes(normalizeText(kw)));
+        const matchedKeywords = offer.keywords.filter(kw => combinedContext.includes(kw.toLowerCase()));
         if (matchedKeywords.length > 0) {
           confidence += matchedKeywords.length * 10;
           
@@ -298,11 +214,9 @@ Deno.serve(async (req) => {
             offerCategory: offer.category,
             reason: reasons.slice(0, 3).join('. ') + '.',
             confidenceScore: Math.min(100, confidence),
-            // Evidencia do match: sem isso a UI nao consegue mostrar de onde veio a
-            // oferta e cai no aviso "evidencias indisponiveis".
-            metadata: matchedKeywords.length > 0 ? {
+            metadata: matchedInsightIds.length > 0 ? {
               sources: matchedSources,
-              keywords: matchedKeywordsList.length > 0 ? matchedKeywordsList : matchedKeywords,
+              keywords: matchedKeywordsList,
               social_insight_ids: matchedInsightIds
             } : undefined
           });
@@ -312,39 +226,27 @@ Deno.serve(async (req) => {
 
     suggestions.sort((a, b) => b.confidenceScore - a.confidenceScore);
     const topSuggestions = suggestions.slice(0, 50);
-    let inserted = 0;
 
     if (topSuggestions.length > 0) {
-      const insertData = topSuggestions.flatMap((s) => {
-        const owner = systemCaller ? (ownerByContact.get(s.contactId) ?? null) : authResult;
-        if (!owner) return [];
-        return [{
-          user_id: owner,
-          contact_id: s.contactId,
-          offer_name: s.offerName,
-          offer_category: s.offerCategory,
-          reason: s.reason,
-          confidence_score: s.confidenceScore,
-          status: 'pending',
-          // `offer_suggestions.metadata` (migration 20261126090000) guarda a
-          // evidencia que sustentou a oferta: fontes sociais, keywords e ids de
-          // social_insights. Antes desta coluna existir o PostgREST recusava o
-          // insert inteiro quando havia match social, e a resposta ainda dizia
-          // "suggestionsGenerated: N" — perda silenciosa de sugestoes.
-          ...(s.metadata ? { metadata: s.metadata } : {}),
-          expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-        }];
-      });
+      const insertData = topSuggestions.map(s => ({
+        user_id: userId,
+        contact_id: s.contactId,
+        offer_name: s.offerName,
+        offer_category: s.offerCategory,
+        reason: s.reason,
+        confidence_score: s.confidenceScore,
+        status: 'pending',
+        metadata: s.metadata,
+        expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+      }));
 
       const { error: insertError } = await supabase
         .from('offer_suggestions')
         .insert(insertData);
 
       if (insertError) {
-        console.error("Error inserting suggestions:", insertError.message);
-        return jsonError(`Falha ao gravar sugestoes: ${insertError.message}`, 500, req);
+        console.error('Error inserting suggestions:', insertError);
       }
-      inserted = insertData.length;
     }
 
     // Offer suggestions generated
@@ -352,7 +254,6 @@ Deno.serve(async (req) => {
     return jsonOk({ 
       success: true, 
       suggestionsGenerated: topSuggestions.length,
-      suggestionsInserted: inserted,
       suggestions: topSuggestions 
     }, req);
 

@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
      const recentWhatsApp = whatsappRes.data || [];
 
     // 2. Call AI Gateway for Intelligent Suggestion
-    const apiKey = Deno.env.get("DEEPSEEK_API_KEY");
+    const apiKey = Deno.env.get("LOVABLE_API_KEY");
     if (!apiKey) return jsonError("AI Gateway misconfigured", 500, req);
 
     const systemPrompt = `Você é um Estrategista de Vendas e Customer Success de elite.
@@ -123,12 +123,7 @@ Por favor, gere:
     const aiJson = await aiResp.json();
     const toolCall = aiJson.choices?.[0]?.message?.tool_calls?.[0];
     if (!toolCall?.function?.arguments) throw new Error("AI did not return a tool call");
-    let result: Record<string, unknown>;
-    try {
-      result = JSON.parse(toolCall.function.arguments);
-    } catch {
-      throw new Error(`AI returned malformed JSON in tool call arguments: ${String(toolCall.function.arguments).slice(0, 120)}`);
-    }
+    const result = JSON.parse(toolCall.function.arguments);
 
     const nextActionData = {
       user_id: userId,

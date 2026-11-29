@@ -32,7 +32,6 @@ import {
    ContactCommercialTab,
    ContactDataTab,
    LifeEventsTab,
-   ContactTasksPanel,
  } from '@/components/contact-detail';
  import { NeuromarketingTimeline } from '@/components/crm/behavior/NeuromarketingTimeline';
 import { RelationshipTimeline } from '@/components/contact-detail/RelationshipTimeline';
@@ -41,12 +40,9 @@ import { ValidateAllButton } from '@/components/enrichment/ValidateAllButton';
 import { PeopleIntelTimeline } from '@/components/enrichment/PeopleIntelTimeline';
 import { ContactEmailThreadsSection } from '@/components/contact-detail/ContactEmailThreadsSection';
 import { BehavioralInsightsCard } from '@/components/contacts/BehavioralInsightsCard';
-import { FeatureSpotlight } from '@/components/feedback/FeatureSpotlight';
    import { SentimentTrendChart } from '@/components/contact-detail/SentimentTrendChart';
    import { NextBestAction } from '@/components/crm/NextBestAction';
    import { SocialMediaIntelligenceCard } from '@/components/contact-detail/SocialMediaIntelligenceCard';
-   import { SocialIntelligencePanel } from '@/components/contact-detail/SocialIntelligencePanel';
-   import { OfferSuggestionsElite } from '@/components/crm/commercial/OfferSuggestionsElite';
    import { EscalationAutomation } from '@/components/crm/EscalationAutomation';
 
 const ContactTimelineWidget = lazy(() => import('@/components/contact-detail/ContactTimelineWidget'));
@@ -197,21 +193,15 @@ const ContatoDetalhe = () => {
 
         {/* Meeting Mode Button */}
         <div className="flex justify-end">
-          <FeatureSpotlight
-            featureId="contact-meeting-mode"
-            title="Modo Reunião"
-            description="Gravado e transcrito aqui: o Copilot acompanha a conversa em tempo real e sugere respostas."
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setMeetingMode(true)}
+            className="gap-2"
           >
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setMeetingMode(true)}
-              className="gap-2"
-            >
-              <Video className="w-4 h-4" />
-              Modo Reunião
-            </Button>
-          </FeatureSpotlight>
+            <Video className="w-4 h-4" />
+            Modo Reunião
+          </Button>
         </div>
 
         {/* Proactive Intelligence Panel */}
@@ -231,7 +221,6 @@ const ContatoDetalhe = () => {
             <TabsTrigger value="comportamental" className="text-xs sm:text-sm">Comportamental</TabsTrigger>
             <TabsTrigger value="inteligencia" className="text-xs sm:text-sm">Inteligência</TabsTrigger>
             <TabsTrigger value="comercial" className="text-xs sm:text-sm">Comercial</TabsTrigger>
-            <TabsTrigger value="tarefas" className="text-xs sm:text-sm">Tarefas</TabsTrigger>
             <TabsTrigger value="lux" className="text-xs sm:text-sm">Lux Intelligence</TabsTrigger>
             <TabsTrigger value="touchpoints" className="text-xs sm:text-sm">Touchpoints</TabsTrigger>
             <TabsTrigger value="life-events" className="text-xs sm:text-sm">Marcos de Vida</TabsTrigger>
@@ -258,14 +247,14 @@ const ContatoDetalhe = () => {
                   />
                   <SocialMediaIntelligenceCard 
                     contactId={contact.id} 
-                    linkedin={contact.linkedin ?? ''}
-                    instagram={contact.instagram ?? ''}
-                    twitter={contact.twitter ?? ''}
+                    linkedin={contact.linkedin}
+                    instagram={contact.instagram}
+                    twitter={contact.twitter}
                   />
                 </div>
                  <RelationshipTimeline
                    interactions={interactions}
-                   contact={contact as unknown as { relationship_score?: number | null; relationship_stage?: string | null; created_at: string }}
+                   contact={contact}
                  />
                 <BehavioralInsightsCard contactId={contact.id} />
                 <Suspense fallback={<Skeleton className="h-48 rounded-lg" />}>
@@ -307,7 +296,7 @@ const ContatoDetalhe = () => {
            <TabsContent value="comportamental" className="space-y-4">
              <DashboardErrorBoundary sectionName="Comportamental">
                <NeuromarketingTimeline contactId={contact.id} />
-               <ContactBehavioralTab contact={contact} interactions={interactions} />
+               <ContactBehavioralTab contact={contact} />
              </DashboardErrorBoundary>
            </TabsContent>
 
@@ -323,8 +312,6 @@ const ContatoDetalhe = () => {
                  interactions={interactions}
                />
 
-                                <SocialIntelligencePanel contactId={contact.id} />
-
             </DashboardErrorBoundary>
           </TabsContent>
 
@@ -332,16 +319,9 @@ const ContatoDetalhe = () => {
             <DashboardErrorBoundary sectionName="Comercial">
               <div className="space-y-4">
                 <ContactCommercialTab contactId={contact.id} />
-                <OfferSuggestionsElite contactId={contact.id} />
                 <CSATPanel contactId={contact.id} />
                 <VisitCheckinPanel contactId={contact.id} entityType="contact" />
               </div>
-            </DashboardErrorBoundary>
-          </TabsContent>
-
-          <TabsContent value="tarefas">
-            <DashboardErrorBoundary sectionName="Tarefas">
-              <ContactTasksPanel contactId={contact.id} />
             </DashboardErrorBoundary>
           </TabsContent>
 

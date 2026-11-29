@@ -22,7 +22,6 @@ import {
   Trophy,
   Activity,
   Shield,
-  ShieldCheck,
   BrainCircuit,
   LifeBuoy,
   Star,
@@ -32,14 +31,10 @@ import {
   Sparkles,
   Brain,
   BookOpen,
-  Kanban,
-  Layers,
-  Factory
+  Kanban
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
-import { useRBAC } from '@/hooks/useRBAC';
-import { canAccessRoute } from '@/lib/routePermissions';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface MobileSidebarDrawerProps {
@@ -57,14 +52,10 @@ const navItems = [
   { icon: Calendar, label: 'Calendário', path: '/calendario', section: 'Principal' },
 
   { icon: Network, label: 'Network', path: '/network', section: 'Análise' },
-  { icon: Layers, label: 'Grupos Econômicos', path: '/grupos-economicos', section: 'Análise' },
-  { icon: Factory, label: 'Inteligência por ramo', path: '/inteligencia-ramos', section: 'Análise' },
   { icon: Activity, label: 'Intelligence', path: '/intelligence', section: 'Análise' },
   { icon: Shield, label: 'Auditoria IA', path: '/intelligence/auditoria', section: 'Análise' },
-  { icon: ShieldCheck, label: 'Auditoria de relacionamento', path: '/intelligence/relacionamento/auditoria', section: 'Análise' },
   { icon: Lightbulb, label: 'Insights', path: '/insights', section: 'Análise' },
   { icon: BarChart3, label: 'Analytics', path: '/analytics', section: 'Análise' },
-  { icon: Target, label: 'Funil de vendas', path: '/funil-vendas', section: 'Análise' },
   { icon: Zap, label: 'Performance', path: '/performance', section: 'Análise' },
   { icon: BrainCircuit, label: 'BI Avançado', path: '/bi', section: 'Análise' },
   { icon: LifeBuoy, label: 'Suporte', path: '/suporte', section: 'Análise' },
@@ -89,7 +80,6 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { hasPermission, userRoles, isLoading: rbacLoading } = useRBAC();
 
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
@@ -112,10 +102,7 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
   };
 
   // Group items by section
-  const visibleNavItems = navItems.filter((item) =>
-    canAccessRoute(item.path, hasPermission, userRoles, rbacLoading),
-  );
-  const sections = visibleNavItems.reduce((acc, item) => {
+  const sections = navItems.reduce((acc, item) => {
     if (!acc[item.section]) acc[item.section] = [];
     acc[item.section].push(item);
     return acc;

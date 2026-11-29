@@ -191,12 +191,11 @@ export function prepareCompanyRelations(input: CompanyUpdate & CompanyCompositeI
     if (existing) existing.is_primary = true;
     else phones.push({ numero: input.phone, is_primary: true });
   }
-  const emailInput = input.email?.trim();
-  if (emailInput) {
-    const existing = emails.find(email => email.email.toLowerCase() === emailInput.toLowerCase());
+  if (input.email) {
+    const existing = emails.find(email => email.email.toLowerCase() === input.email.trim().toLowerCase());
     emails.forEach(email => { email.is_primary = false; });
     if (existing) existing.is_primary = true;
-    else emails.push({ email: emailInput, is_primary: true });
+    else emails.push({ email: input.email.trim(), is_primary: true });
   }
   const basicAddress = {
     logradouro: input.address, cidade: input.city, estado: input.state,

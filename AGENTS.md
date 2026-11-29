@@ -9,10 +9,9 @@ Sistema ~80% pronto, em manutenção: bugs, hardening (RLS, CI, segredos), infra
 ## Projeto
 
 - Repo `adm01-debug/Singu_V2` (privado, branch `main`). Merge em `main` = deploy automático na Vercel = **produção**.
-- Supabase canônico: `pgxfvjmuubtbowutlide`. `supabase/config.toml` e `supabase/.temp/linked-project.json` apontam para ele; `scripts/check-supabase-project-ref.test.mjs` (CI) impede a divergência.
+- Supabase canônico: `pgxfvjmuubtbowutlide`. `supabase/config.toml` aponta `hjhthvzwtvwgdrochcam` — não é o canônico.
 - Stack: Vite 6 + React 18 + TypeScript 5 + Tailwind 3 + shadcn/ui; TanStack Query 5; Zod 4; Supabase (Postgres, Auth, Storage, Edge Functions/Deno).
 - Onde: `src/` (pages, components, hooks, domain, integrations) · `supabase/functions/` (`_shared/` = auth com CORS, rate-limit, safe-http) · `supabase/migrations/` · `tests/rls/` · `e2e/` · `scripts/` · `docs/`.
-- Pasta canônica do projeto: `~/projetos/Singu_V2` — repo e `_docs/` (bundles de auditoria, relatórios, material importado) na **mesma** pasta. `_docs/` não vai para o git (`.gitignore`). Não crie cópia do projeto nem `_docs` fora dele: trabalho que nasce fora da pasta canônica se perde.
 
 ## Comandos
 
@@ -69,7 +68,6 @@ Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`** (o padrão dá 403 em write;
 ## Ler quando
 
 - Mexer em migration, edge function ou CI vermelho → `docs/agentes/banco-edge-ci.md`.
-- Antes de buscar no repo: `git show origin/contexto:docs/contexto/00-INDEX.md` e `inventario/estado/`. As automações que mantêm isso vivo → `docs/agentes/automacoes-estado-real.md`.
 - Deploy, rollback, incidente → `docs/RUNBOOK.md`. Contrato de edge function → `docs/EDGE_FUNCTIONS_API.md`.
 - Arquitetura → `docs/adr/`. Segurança → `docs/SECURITY.md`. Checklists de PR, hotfix → `CONTRIBUTING.md`.
 - Texto-mestre integral → `docs/agentes/texto-mestre.md`. Histórico → `PENDENCIAS.md`, `ESTADO_ATUAL.md`, `HANDOFF.md`.

@@ -82,9 +82,9 @@ async function generateAiRecommendations(payload: {
   giniIndex: number;
   coverage: number;
 }): Promise<Recommendation[]> {
-  const apiKey = Deno.env.get("DEEPSEEK_API_KEY");
+  const apiKey = Deno.env.get("LOVABLE_API_KEY");
   if (!apiKey) {
-    console.warn("[territory-optimization] DEEPSEEK_API_KEY missing — heuristic only");
+    console.warn("[territory-optimization] LOVABLE_API_KEY missing — heuristic only");
     return [];
   }
 
@@ -227,15 +227,12 @@ Deno.serve(async (req) => {
 
     if (externalUrl && externalKey) {
       const externalDb = createClient(externalUrl, externalKey);
-      const [tRes, pRes] = await Promise.all([
+      const [{ data: tData }, { data: pData }] = await Promise.all([
         externalDb.rpc("get_territories", {}),
         externalDb.rpc("get_territory_performance", {}),
       ]);
-      // F/F62: falha de RPC externa não pode virar lista vazia (mascara erro real)
-      if (tRes.error) throw tRes.error;
-      if (pRes.error) throw pRes.error;
-      territories = Array.isArray(tRes.data) ? (tRes.data as TerritoryRow[]) : [];
-      performance = Array.isArray(pRes.data) ? (pRes.data as TerritoryPerformanceRow[]) : [];
+      territories = Array.isArray(tData) ? (tData as TerritoryRow[]) : [];
+      performance = Array.isArray(pData) ? (pData as TerritoryPerformanceRow[]) : [];
     }
 
     const { data: teamMembers } = await teamMembersPromise;

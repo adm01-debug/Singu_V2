@@ -519,8 +519,8 @@ const Ficha360 = () => {
                   <PerfilComportamentalCard profile={profile} />
                   <NLPAnalysisCard 
                     contactId={id!} 
-                    vakProfile={vakProfile as never} 
-                    metaprogramProfile={metaprogramProfile as never} 
+                    vakProfile={vakProfile} 
+                    metaprogramProfile={metaprogramProfile} 
                     reframings={latestReframings}
                     onRefetch={refetchNLP}
                   />

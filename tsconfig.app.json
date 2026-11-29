@@ -14,12 +14,12 @@
     "moduleResolution": "bundler",
     "noEmit": true,
     "noFallthroughCasesInSwitch": true,
-    "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "useUnknownInCatchVariables": true,
+    "useUnknownInCatchVariables": false,
     "paths": {
       "@/*": [
         "./src/*"

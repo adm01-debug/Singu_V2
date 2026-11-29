@@ -53,10 +53,6 @@ INSERT INTO _definer_auth(sig) VALUES
   ('merge_duplicate_companies(p_keep_id uuid, p_merge_id uuid)'),
   ('merge_contacts(p_keep_contact_id uuid, p_merge_contact_id uuid)'),
   ('merge_duplicate_contacts(p_keep_id uuid, p_merge_id uuid)');
--- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
--- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
--- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:
--- se voltarem a ter EXECUTE para `authenticated`, este teste falha.
 
 CREATE TEMP TABLE _fn AS
 SELECT p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig,

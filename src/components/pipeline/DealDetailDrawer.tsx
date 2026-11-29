@@ -34,9 +34,6 @@ import { toast } from 'sonner';
 import { Loader2, DollarSign, Trash2, Trophy, Frown } from 'lucide-react';
 import { updateExternalData, deleteExternalData } from '@/lib/externalData';
 import { useQueryClient } from '@tanstack/react-query';
-import { WinLossCaptureDialog } from '@/components/win-loss/WinLossCaptureDialog';
-import { PlaybookSuggestionDrawer } from '@/components/playbooks/PlaybookSuggestionDrawer';
-import { BookOpen } from 'lucide-react';
 
 const STAGES = [
   { id: 'lead', name: 'Novo Lead', probability: 10 },
@@ -69,10 +66,6 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [isSaving, setIsSaving] = useState(false);
-  // Captura do motivo de ganho/perda: abre depois que o status e gravado, para
-  // o vendedor registrar o porque enquanto a negociacao esta fresca.
-  const [winLossOutcome, setWinLossOutcome] = useState<'won' | 'lost' | null>(null);
-  const [playbooksOpen, setPlaybooksOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [companies, setCompanies] = useState<{ value: string; label: string }[]>([]);
   const [, setContacts] = useState<{ value: string; label: string }[]>([]);
@@ -181,7 +174,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
     try {
       const { error } = await updateExternalData('deals', deal.id, { 
         status: status === 'won' ? 'ganho' : 'perdido',
-        ...(!['ganho', 'perdido', 'won', 'lost'].includes(deal.status ?? '')
+        ...(!['ganho', 'perdido', 'won', 'lost'].includes(deal.status)
           ? { closed_at: new Date().toISOString() } : {}),
         pipeline_stage: status === 'won' ? 'fechamento' : deal.pipeline_stage,
         probabilidade: status === 'won' ? 100 : 0
@@ -189,10 +182,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
       if (error) throw error;
       toast.success(status === 'won' ? 'Parabéns! Deal Ganho! 🏆' : 'Deal marcado como perdido.');
       invalidateDealQueries();
-      // Fecha a gaveta (contrato de DealDetailDrawer.contract.test.tsx) e abre
-      // a captura do motivo, que vive fora do <Sheet> para sobreviver a ele.
       onOpenChange(false);
-      setWinLossOutcome(status);
     } catch {
       toast.error('Erro ao atualizar status');
     } finally {
@@ -201,8 +191,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
   };
 
   return (
-    <>
-      <Sheet open={open} onOpenChange={onOpenChange}>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="sm:max-w-md overflow-y-auto">
         <SheetHeader>
           <SheetTitle>Editar Deal</SheetTitle>
@@ -304,18 +293,6 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
               </Button>
             </div>
 
-            {deal && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="w-full gap-2 text-xs"
-                onClick={() => setPlaybooksOpen(true)}
-              >
-                <BookOpen className="h-3.5 w-3.5" /> Sugerir playbook para este deal
-              </Button>
-            )}
-
             <div className="flex justify-between items-center pt-6 border-t">
               <Button 
                 type="button" 
@@ -337,31 +314,6 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
           </form>
         </Form>
       </SheetContent>
-      </Sheet>
-
-      {deal && (
-        <WinLossCaptureDialog
-          open={winLossOutcome !== null}
-          onOpenChange={aberto => {
-            if (!aberto) setWinLossOutcome(null);
-          }}
-          dealId={deal.id}
-          initialOutcome={winLossOutcome ?? 'won'}
-          dealValue={deal.valor}
-        />
-      )}
-
-      {deal && (
-        <PlaybookSuggestionDrawer
-          open={playbooksOpen}
-          onOpenChange={setPlaybooksOpen}
-          context={{
-            deal_id: deal.id,
-            contact_id: deal.contact_id ?? undefined,
-            current_stage: deal.pipeline_stage,
-          }}
-        />
-      )}
-    </>
+    </Sheet>
   );
 }

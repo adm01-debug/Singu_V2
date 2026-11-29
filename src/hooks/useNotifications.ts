@@ -7,8 +7,7 @@ import {
   subscribeToPush, 
   unsubscribeFromPush, 
   getSubscriptionStatus,
-  registerServiceWorker,
-  ensureCurrentPushSubscription
+  registerServiceWorker
 } from '@/lib/pushNotifications';
 import { logger } from "@/lib/logger";
 
@@ -46,16 +45,11 @@ export const useNotifications = () => {
     return () => { alive = false; };
   }, []);
 
-  // Register service worker on mount e migra, sem prompt, assinaturas feitas com outra chave VAPID
+  // Register service worker on mount
   useEffect(() => {
-    if (!isPushSupported()) return;
-    registerServiceWorker();
-    void ensureCurrentPushSubscription();
-    const onMessage = (e: MessageEvent) => {
-      if (e.data?.type === 'PUSH_SUBSCRIPTION_CHANGED') void ensureCurrentPushSubscription();
-    };
-    navigator.serviceWorker?.addEventListener('message', onMessage);
-    return () => navigator.serviceWorker?.removeEventListener('message', onMessage);
+    if (isPushSupported()) {
+      registerServiceWorker();
+    }
   }, []);
 
   // Request notification permission and subscribe
@@ -202,7 +196,7 @@ export const useNotifications = () => {
 
       if (interactions && interactions.length > 0) {
         // Get contact names
-        const contactIds = [...new Set(interactions.map(i => i.contact_id).filter((id): id is string => id !== null))];
+        const contactIds = [...new Set(interactions.map(i => i.contact_id))];
         const { data: contacts } = await supabase
           .from('contacts')
           .select('id, first_name, last_name')
@@ -216,7 +210,7 @@ export const useNotifications = () => {
 
         // Show notification for each follow-up
         for (const interaction of interactions) {
-          const contactName = contactMap.get(interaction.contact_id ?? '') || 'Contato';
+          const contactName = contactMap.get(interaction.contact_id) || 'Contato';
           await showNotification(
             `📅 Follow-up: ${interaction.title}`,
             {

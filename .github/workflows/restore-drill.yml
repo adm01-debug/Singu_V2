@@ -1,8 +1,3 @@
-# docs:
-#   gatilho: pull_request que toque o workflow, os scripts de DR ou o teste de integracao; e dispatch
-#   prova: copia logica do banco restaura em PostgreSQL efemero, os bloqueios funcionam e a instancia e removida no fim
-#   falha: o job fica vermelho; a evidencia e preservada inclusive nas falhas de preparacao e a instancia efemera nao removida tambem derruba o run
-#   avisa: ninguem — evidencia fica no artifact do run, sem dados do banco
 name: Teste de restauração lógica
 
 on:
@@ -24,7 +19,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: npm
@@ -53,7 +48,7 @@ jobs:
           mkdir -p scripts/migration/dr/out
           printf '# Teste de restauração lógica\n\nExecução: %s\nCommit: %s\n' \
             "$GITHUB_RUN_ID" "$GITHUB_SHA" > scripts/migration/dr/out/restore-drill-workflow.md
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: npm

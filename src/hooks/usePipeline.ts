@@ -1,6 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callExternalRpc, queryExternalData } from '@/lib/externalData';
-import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 
@@ -102,7 +101,7 @@ export function useDealsPipeline() {
           auditAccess: false,
         });
         if (error) throw error;
-        deals.push(...(data || []).filter(row => !['perdido', 'arquivado', 'lost'].includes(row.status ?? ''))
+        deals.push(...(data || []).filter(row => !['perdido', 'arquivado', 'lost'].includes(row.status))
           .map(({ company, contact, ...row }) => ({
           ...row,
           valor: row.valor ?? 0,
@@ -263,13 +262,12 @@ export function useMoveDeal() {
 export function useCreateDeal() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (params: Database['public']['Functions']['create_deal']['Args']) => {
-      const { data, error } = await callExternalRpc<string>(
+    mutationFn: async (params: Record<string, unknown>) => {
+      const { data, error } = await callExternalRpc<{ id: string }>(
         'create_deal',
         params
       );
       if (error) throw error;
-      if (typeof data !== 'string' || !data) throw new Error('Não foi possível confirmar o negócio criado');
       return data;
     },
     onSuccess: () => {

@@ -3,28 +3,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { MultiStepProgress } from '@/components/ui/multi-step-progress';
 import { Upload, FileSpreadsheet, CheckCircle2, AlertTriangle, X } from 'lucide-react';
 import { useBulkImport, type ImportEntityType } from '@/hooks/useBulkImport';
 import { cn } from '@/lib/utils';
 
 interface BulkImportDialogProps {
   entityType: ImportEntityType;
-  /** `null` nao renderiza gatilho: use com `open`/`onOpenChange`. */
-  trigger?: React.ReactNode | null;
-  /** Controle externo. Omitido, o dialogo gerencia o proprio estado como antes. */
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  trigger?: React.ReactNode;
 }
 
-export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenChange }: BulkImportDialogProps) {
-  const [openInterno, setOpenInterno] = useState(false);
-  const controlado = openProp !== undefined;
-  const open = controlado ? openProp : openInterno;
-  const setOpen = (valor: boolean) => {
-    if (!controlado) setOpenInterno(valor);
-    onOpenChange?.(valor);
-  };
+export function BulkImportDialog({ entityType, trigger }: BulkImportDialogProps) {
+  const [open, setOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const { parseFile, preview, headers, file, validFields, importMutation, reset, isImporting } = useBulkImport(entityType);
 
@@ -52,7 +41,6 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); else setOpen(true); }}>
-      {trigger !== null && (
       <DialogTrigger asChild>
         {trigger ?? (
           <Button variant="outline" size="sm">
@@ -61,7 +49,6 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
           </Button>
         )}
       </DialogTrigger>
-      )}
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
@@ -69,12 +56,6 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
             Importar {label} via CSV
           </DialogTitle>
         </DialogHeader>
-
-        <MultiStepProgress
-          steps={['Arquivo', 'Mapeamento', 'Importação']}
-          currentStep={!file ? 0 : isImporting || importMutation.isSuccess ? 2 : 1}
-          className="mb-2"
-        />
 
         {!file ? (
           <div

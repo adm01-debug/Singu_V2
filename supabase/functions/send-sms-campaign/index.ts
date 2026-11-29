@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, requireCronSecretOrAuth, guardBody } from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronSecret, guardBody } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 
@@ -24,15 +24,25 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
-  const guard = await requireCronSecretOrAuth(req);
-  if (guard instanceof Response) return guard;
+  const cronCheck = await requireCronSecret(req);
+  if (cronCheck) return cronCheck;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 32 * 1024);
   if (bodyError) return bodyError;
 
   try {
-    const userId = guard.userId;
-    if (!userId) {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...cors, "Content-Type": "application/json" } });
+    }
+
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
@@ -49,44 +59,26 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    // Atomic claim: only transition draft/scheduled → sending; prevents concurrent double-send
-    const { data: campaign, error: claimErr } = await admin
-      .from("sms_campaigns")
-      .update({ status: "sending" })
-      .eq("id", campaignId)
-      .eq("user_id", userId)
-      .in("status", ["draft", "scheduled"])
-      .select()
-      .single();
-    if (claimErr || !campaign) {
-      // Not found OR already claimed (sent/sending) — distinguish for callers
-      const { data: existing } = await admin.from("sms_campaigns").select("status").eq("id", campaignId).eq("user_id", userId).maybeSingle();
-      if (!existing) return new Response(JSON.stringify({ error: "Campaign not found" }), { status: 404, headers: { ...cors, "Content-Type": "application/json" } });
+    const { data: campaign, error: cErr } = await admin
+      .from("sms_campaigns").select("*").eq("id", campaignId).eq("user_id", user.id).single();
+    if (cErr || !campaign) {
+      return new Response(JSON.stringify({ error: "Campaign not found" }), { status: 404, headers: { ...cors, "Content-Type": "application/json" } });
+    }
+    if (campaign.status === "sent" || campaign.status === "sending") {
       return new Response(JSON.stringify({ error: "Campaign already processed" }), { status: 409, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
-    // Paginate contacts in batches of 1000 to handle large bases (> default 1000 cap)
-    const contacts: Array<{ id: string; first_name: string | null; last_name: string | null; phone: string | null; whatsapp: string | null }> = [];
-    let contactPage = 0;
-    while (true) {
-      const { data: batch } = await admin.from("contacts")
-        .select("id, first_name, last_name, phone, whatsapp")
-        .eq("user_id", userId)
-        .range(contactPage * 1000, (contactPage + 1) * 1000 - 1);
-      if (!batch || batch.length === 0) break;
-      contacts.push(...batch);
-      if (batch.length < 1000) break;
-      contactPage++;
-    }
-
-    // Materialize opt-outs (parallel with contact pagination is not viable; kept sequential)
-    const { data: optOuts } = await admin.from("sms_opt_outs").select("phone").eq("user_id", userId);
+    // Materialize recipients from contacts with phone, excluding opt-outs (parallel reads)
+    const [{ data: contacts }, { data: optOuts }] = await Promise.all([
+      admin.from("contacts").select("id, first_name, last_name, phone, whatsapp").eq("user_id", user.id),
+      admin.from("sms_opt_outs").select("phone").eq("user_id", user.id),
+    ]);
     const optedOut = new Set((optOuts || []).map(o => o.phone));
 
     const recipientRows: Array<{ campaign_id: string; contact_id: string; phone: string; status: string }> = [];
     const renderedByContact = new Map<string, string>();
 
-    for (const c of contacts) {
+    for (const c of contacts || []) {
       const raw = c.phone || c.whatsapp;
       if (!raw) continue;
       const phone = normalizePhone(raw);

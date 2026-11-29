@@ -8,14 +8,6 @@
 
 Data da varredura: 2026-08-16 · Commit auditado: working tree em `/home/user/singu-v2`
 
-> **Atualização 2026-11-24 (posterior a esta varredura).** O provedor de LLM deixou de ser o gateway
-> do Lovable e passou a ser o **OpenRouter**: `fetchAI()` encaminha as chamadas feitas ao endereço antigo
-> para `https://openrouter.ai/api/v1/chat/completions` (`supabase/functions/_shared/fetch-utils.ts:102`)
-> e fixa o modelo em `OPENROUTER_MODEL`, padrão `google/gemini-2.5-flash` (`:118`). O nome do secret
-> continua legado — `DEEPSEEK_API_KEY` nas 34 EFs que chamam LLM e `LOVABLE_API_KEY` em `send-sms-campaign` —
-> mas **`DEEPSEEK_API_KEY` foi criada no projeto em 2026-11-24** com a chave do OpenRouter (as EFs de LLM passam a encontrar a chave;
-> `LOVABLE_API_KEY` continua inexistente). As tabelas abaixo descrevem a varredura de 2026-08-16 (mudança na PR #327).
-
 ---
 
 ## Resumo
@@ -34,7 +26,7 @@ Números de apoio (contados, não estimados):
 | Métrica | Valor | Como foi medido |
 |---|---|---|
 | Edge Functions no repo | 108 | `ls supabase/functions` menos `_shared` |
-| EFs que mencionam `LOVABLE_API_KEY` | 24 (o valor lido e sempre `DEEPSEEK_API_KEY`) | `grep -rl LOVABLE_API_KEY supabase/functions --include=index.ts | wc -l` (reconferido em 2026-11-25) |
+| EFs que usam `LOVABLE_API_KEY` | 35 | `grep -rl LOVABLE_API_KEY supabase/functions --include=index.ts` |
 | EFs que chamam `ai.gateway.lovable.dev` | 33 | idem, por host |
 | Hosts externos distintos chamados por EF | 6 | `ai.gateway.lovable.dev`, `api.lovable.dev`, `connector-gateway.lovable.dev`, `api.elevenlabs.io`, `api.firecrawl.dev`, `enrichlayer.com` (+ hosts vindos de env/DB: Evolution, n8n, Supabase externo/legado, endpoints Web Push) |
 | Variáveis de ambiente de backend usadas | 22 | `grep -rhoE "Deno\.env\.get\(['\"][A-Z0-9_]+['\"]\)"` + 3 nomes passados como string literal |
@@ -48,13 +40,13 @@ Números de apoio (contados, não estimados):
 
 | # | Integração | Classificação | Direção | Implementada em | Secret (nome) | Gatilho | Persistência | Falha tratada? | Evidência / o que falta |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | **OpenRouter** (LLM — Gemini e outros modelos) | ✅ | saída | 34 EFs via `fetchAI` → `supabase/functions/_shared/fetch-utils.ts:42`, com o destino definido pelo roteador `routeToOpenRouter` (`:118`) | `OPENROUTER_API_KEY` — leitura preferencial (`_shared/fetch-utils.ts:123`), com **fallback** em `DEEPSEEK_API_KEY` (nome legado, 34 EFs de LLM). Ambos contêm a **mesma** chave do OpenRouter (verificado por SHA-256 na Management API em 2026-11-25). `LOVABLE_API_KEY` (24 EFs) **não existe e é irrelevante**: as edges declaram `Deno.env.get("DEEPSEEK_API_KEY")`, então nenhuma leitura de env chega a usá-lo | UI (`supabase.functions.invoke`) + cron | Tabela por domínio (ex.: `conversation_analyses`, `win_loss_insights`) + telemetria em `ai_gateway_metrics` (`_shared/fetch-utils.ts:169`) | **Parcial** — timeout 45s (`fetch-utils.ts:15,52`), telemetria de erro/timeout/429 (`fetch-utils.ts:69-91`). **Sem retry, sem DLQ, sem circuit breaker.** | Ex.: `ask-crm/index.ts:76`, `generate-insights/index.ts:96`, `conversation-analyzer/index.ts:86`. Uso real: `NAO_VERIFICADO` |
-| 2 | **Host divergente do provedor de IA** `api.lovable.dev` | ✅ | saída | `supabase/functions/meeting-summary/index.ts:128` | `LOVABLE_API_KEY` | UI → `src/hooks/useMeetingSummary.ts:51` | `meeting_summaries` (via EF) | Trata 429 (`meeting-summary/index.ts:142`) | **Neutralizado em 2026-11-24:** `routeToOpenRouter` (`_shared/fetch-utils.ts:118`) reescreve `ai.gateway.lovable.dev` e `api.lovable.dev` para o mesmo destino, então a divergência deixou de produzir erro |
+| 1 | **Lovable AI Gateway** (LLM — Gemini/GPT) | ✅ | saída | 33 EFs via `fetchAI` — `supabase/functions/_shared/fetch-utils.ts:42` | `LOVABLE_API_KEY` | UI (`supabase.functions.invoke`) + cron | Tabela por domínio (ex.: `conversation_analyses`, `win_loss_insights`) + telemetria em `ai_gateway_metrics` (`_shared/fetch-utils.ts:137`) | **Parcial** — timeout 45s (`fetch-utils.ts:15,51`), telemetria de erro/timeout/429 (`fetch-utils.ts:68-90`). **Sem retry, sem DLQ, sem circuit breaker.** | Ex.: `ask-crm/index.ts:76`, `generate-insights/index.ts:96`, `conversation-analyzer/index.ts:86`. Uso real: `NAO_VERIFICADO` |
+| 2 | **Lovable AI — host divergente** `api.lovable.dev` | 🟨 | saída | `supabase/functions/meeting-summary/index.ts:128` | `LOVABLE_API_KEY` | UI — `src/hooks/useMeetingSummary.ts:51` | `meeting_summaries` (via EF) | Trata 429 (`meeting-summary/index.ts:142`) | **1 de 35 EFs aponta para host diferente** dos outros 33 (`ai.gateway.lovable.dev`). Nenhum outro arquivo usa esse host. Divergência não documentada — provável endpoint errado |
 | 3 | **ElevenLabs Scribe (STT)** | ✅ | saída | `supabase/functions/elevenlabs-scribe-token/index.ts:30` | `ELEVENLABS_API_KEY` (`:24`) | UI — `src/hooks/useVoiceAgent.ts:121` | Nenhuma (token efêmero devolvido ao browser) | Erro → 500 genérico (`:40,47`); rate limit 5/min (`:10`); **sem retry** | Probe em `voice-ai-health/index.ts:22` e `system-health/index.ts:103`. Uso real: `NAO_VERIFICADO` |
 | 4 | **ElevenLabs TTS** | ✅ | saída | `supabase/functions/elevenlabs-tts/index.ts:47` | `ELEVENLABS_API_KEY` (`:30`) | UI — `src/components/admin/VoiceAITestPanel.tsx:111` | Nenhuma (áudio devolvido ao caller) | Erro → 500 (`:74,87`); rate limit 10/min (`:13`); **sem retry** | Probe em `voice-ai-health/index.ts:55`. Uso real: `NAO_VERIFICADO` |
 | 5 | **Evolution API (WhatsApp) — API genérica** | ⬛ | saída | `supabase/functions/evolution-api/index.ts:53-54,384` — 404 linhas, 44 ações em allowlist (`:24-34`) | `EVOLUTION_API_URL`, `EVOLUTION_API_KEY` | **NENHUM** — zero chamadores em `src/`, `tests/`, `e2e/`, `scripts/`, migrations | Nenhuma (`grep '\.from('` na função: 0 ocorrências) | Erro → 500 genérico (`:400`); timeout 30s via `fetchAPI` | Busca por `evolution-api`, `evolutionApi`, `evolution_api` em `src/` retorna **0 hits**. Só aparece em documentação (`docs/EDGE_FUNCTIONS_API.md:324`, `docs/RUNBOOK.md:198`). Código completo sem caminho de execução no repo |
-| 6 | **Evolution API — envio de lembrete** | 🟨 | saída | `supabase/functions/smart-notify/index.ts:125-133` | `EVOLUTION_API_URL`, `EVOLUTION_API_KEY`, `EVOLUTION_INSTANCE_NAME` (`:129`) | nenhum cron agendado — `cron.job` sem job de notify (verificado em 2026-11-24); `20260512105729_…sql:6-14` não foi aplicada e aponta para outro projeto | `notification_logs` (`smart-notify/index.ts:156`) | `try/catch` com `console.error` (`:139`); **falha silenciosa — não registra o erro em tabela, não retenta, não vai para DLQ** | Nenhum cron existe — Achado A-1 superado em 2026-11-24. O guard é `requireCronSecretOrAuth` (`smart-notify/index.ts:11`) e aceita JWT **ou** `x-cron-secret` |
-| 7 | **Evolution API — webhook de entrada** | 🟡 | entrada-webhook | `supabase/functions/evolution-webhook/` — roteador `index.ts` (82 linhas) + `messages.ts` (308), `helpers.ts` (121), `events.ts` (107), `payload.ts` (80) | `EVOLUTION_API_SECRET` via `Deno.env` (`index.ts:24`) — **criada em 2026-11-24** | Evolution API externa (POST) | `whatsapp_messages` (`messages.ts:102`), `whatsapp_instances` (`helpers.ts:13`), `contacts` (`helpers.ts:43`), `interactions` (`events.ts:92`), `whatsapp_ingestion_logs` (`messages.ts:119`) | **Autenticado** via `requireWebhookSecret(req,'EVOLUTION_API_SECRET','apikey')` (`index.ts:24`); rate limit 200/min/IP (`index.ts:9`); body ≤5 MB (`index.ts:27`). **Sem DLQ e sem retry** — erro devolve 500 e o evento se perde (`index.ts:75-81`) | Roteia 7 tipos de evento (`index.ts:10-11` + switch `:48-73`); evento desconhecido é ignorado (`:43`); instância sem dono único = 403 (`:45`). Uso real **verificado em 2026-11-24**: POST autenticado de `connection.update` devolveu 200 e gravou `whatsapp_instances.status='connected'`; **nenhuma mensagem real ainda** (0 linhas em `whatsapp_messages` e `whatsapp_ingestion_logs`) porque o insert em `whatsapp_messages` saia sem `direction` (NOT NULL, sem default) e devolvia 23502/500 em toda mensagem — corrigido na PR de ingestao do webhook; a instancia externa `wpp2` segue sem webhook apontado nem `EVOLUTION_API_KEY` no projeto |
+| 6 | **Evolution API — envio de lembrete** | 🟨 | saída | `supabase/functions/smart-notify/index.ts:125-133` | `EVOLUTION_API_URL`, `EVOLUTION_API_KEY`, `EVOLUTION_INSTANCE_NAME` (`:129`) | pg_cron a cada 4h — `supabase/migrations/20260512105729_9e0ffd45-400f-45c7-b371-7437029a5de3.sql:6-14` | `notification_logs` (`smart-notify/index.ts:156`) | `try/catch` com `console.error` (`:139`); **falha silenciosa — não registra o erro em tabela, não retenta, não vai para DLQ** | **O cron não envia `x-cron-secret`**, mas a EF exige (`smart-notify/index.ts:10` → `_shared/auth.ts:270-281`). Ver Achado A-1 |
+| 7 | **Evolution API — webhook de entrada** | ✅ | entrada-webhook | `supabase/functions/evolution-webhook/index.ts` (606 linhas) | `EVOLUTION_API_SECRET` (string literal em `:20`) | Evolution API externa (POST) | `whatsapp_messages` (`:314`), `whatsapp_instances` (`:142`), `contacts` (`:106`), `interactions` (`:409`), `whatsapp_ingestion_logs` (`:320,338,358`) | **Autenticado** via `requireWebhookSecret(req,'EVOLUTION_API_SECRET','apikey')` (`:20`); rate limit 200/min/IP (`:5`); body ≤5MB (`:23`). **Sem DLQ e sem retry** — erro devolve 500 e o evento se perde (`:66-71`) | Roteia 7 tipos de evento (`:39-63`); eventos desconhecidos são ignorados silenciosamente (`:65`). Uso real: `NAO_VERIFICADO` |
 | 8 | **Firecrawl (web scraping)** | ✅ | saída | `firecrawl-scrape/index.ts:45`, `social-profile-scraper/index.ts:159`, `social-events-detector/index.ts:113` | `FIRECRAWL_API_KEY` (`firecrawl-scrape:40`, `social-profile-scraper:137`, `social-events-detector:39`) | UI — `src/hooks/useEdgeFunctionActions.ts:50,44`; `social-events-detector` também por cron (`:35`) | `social_profiles` (`social-profile-scraper:221`), `social_life_events` (`:281`), `social_scraping_schedule` (`:169,267`), `suggested_rapport_intel` (`:275`). `firecrawl-scrape` **não persiste** | Falta de chave → 500 explícito (`firecrawl-scrape:41-42`); timeout 90s via `fetchScrape` (`_shared/fetch-utils.ts:163`). **Sem retry, sem DLQ** | Uso real: `NAO_VERIFICADO` |
 | 9 | **EnrichLayer (enriquecimento LinkedIn)** | ✅ | saída | `supabase/functions/enrichlayer-linkedin/index.ts:97` | `ENRICHLAYER_API_KEY` (`:89`) | UI — `src/hooks/useEdgeFunctionActions.ts:47` | `social_profiles` (`:145`) | Falta de chave → 500 (`:90-92`); parse inválido → 500 (`:115`); rate limit 10/min (`:59`). **Upsert de persistência é fire-and-forget: erro só vai para `console.error`** (`:147`) | Uso real: `NAO_VERIFICADO` |
 | 10 | **Twilio (SMS)** — via `connector-gateway.lovable.dev` | 🟨 | saída | `supabase/functions/send-sms-campaign/index.ts:7,138-146` | `TWILIO_API_KEY` (`:108`) + `LOVABLE_API_KEY` (`:107`) | UI — `src/hooks/useSmsCampaigns.ts:106` | `sms_campaign_recipients`, `sms_campaigns` (`:117,176`) | Sem provedor → marca **todos** os destinatários como `failed` (`:120-126`); erro por mensagem → linha `failed` (`:148,155`). **Sem retry, sem DLQ, sem backoff** | `TWILIO_API_KEY` **não está em `.env.example` nem no inventário de secrets do `docs/RUNBOOK.md:402-414`**. Envio é loop sequencial sem paralelismo nem rate-limit do provedor. Uso real: `NAO_VERIFICADO` |
@@ -119,12 +111,12 @@ Backend (Edge Functions):
 | `SUPABASE_SERVICE_ROLE_KEY` | 88 ocorrências | ❌ Não (injetada pela plataforma) |
 | `SUPABASE_ANON_KEY` | 29 ocorrências | ❌ Não (injetada pela plataforma) |
 | `SUPABASE_DB_URL` | `email-pipeline-health` | ❌ Não |
-| `DEEPSEEK_API_KEY` / `LOVABLE_API_KEY` | **34 EFs** leem `DEEPSEEK_API_KEY` (todas as de LLM: `ask-crm`, `ai-assistant`, `generate-insights`, `conversation-analyzer`, `meeting-summary`, ...) e **24** leem `LOVABLE_API_KEY` (`send-sms-campaign` só ele) | `DEEPSEEK_API_KEY` **criada em 2026-11-24** (valor: chave do OpenRouter, ver `_shared/fetch-utils.ts:100`); `LOVABLE_API_KEY` ❌ **não existe** |
+| `LOVABLE_API_KEY` | **35 EFs** (`ask-crm`, `ai-assistant`, `generate-insights`, `conversation-analyzer`, `send-sms-campaign`, `meeting-summary`, … ) | ❌ **Não** |
 | `ELEVENLABS_API_KEY` | `elevenlabs-tts`, `elevenlabs-scribe-token`, `voice-ai-health`, `health-aggregate`, `system-health` | ❌ **Não** |
-| `EVOLUTION_API_URL` | `evolution-api`, `smart-notify`, `health-aggregate`, `system-health` | ✅ **Sim** — `https://evolution.atomicabr.com.br` (criada em 2026-11-24) |
+| `EVOLUTION_API_URL` | `evolution-api`, `smart-notify`, `health-aggregate`, `system-health` | ❌ **Não** |
 | `EVOLUTION_API_KEY` | `evolution-api`, `smart-notify`, `health-aggregate`, `system-health` | ❌ **Não** |
 | `EVOLUTION_INSTANCE_NAME` | `smart-notify` | ❌ **Não** |
-| `EVOLUTION_API_SECRET` *(lida por `Deno.env` em `evolution-webhook/index.ts:24`)* | `evolution-webhook` | ✅ **Sim** — criada em 2026-11-24 (48 chars); era a causa do `500 Server misconfigured` |
+| `EVOLUTION_API_SECRET` *(literal em `evolution-webhook/index.ts:20`)* | `evolution-webhook` | ❌ **Não** |
 | `FIRECRAWL_API_KEY` | `firecrawl-scrape`, `social-profile-scraper`, `social-events-detector` | ❌ **Não** |
 | `ENRICHLAYER_API_KEY` | `enrichlayer-linkedin` | ❌ **Não** |
 | `TWILIO_API_KEY` | `send-sms-campaign` | ❌ **Não** |
@@ -156,7 +148,7 @@ Frontend (build-time):
 ## Achados
 
 ### A-1 · 🔴 CRÍTICO — Cron chama Edge Functions sem o header que elas exigem
-A `20260512105729_...sql:6-14` — única menção ao nome no repositório — **nunca foi aplicada**: `cron.job` tem 40 jobs e nenhum chama `smart-notify` (verificado em 2026-11-24). Logo não há header faltando; o guard atual é `requireCronSecretOrAuth` (`smart-notify/index.ts:11`) e aceita JWT **ou** `x-cron-secret`.
+`supabase/migrations/20260512105729_...sql:6-14` agenda `smart-notify` a cada 4h e envia **apenas** `Authorization: Bearer <service_role>`.
 `supabase/migrations/20260417120721_...sql:14-22` agenda `validation-queue-worker` a cada 5min, idem.
 Mas ambas as funções abortam com 401 se faltar `x-cron-secret`:
 - `supabase/functions/smart-notify/index.ts:10` → `_shared/auth.ts:270-281`
@@ -190,7 +182,7 @@ Três lugares fingem enviar e-mail:
 | Circuit breaker | **Nenhum** — `grep -rn "circuitBreaker\|CircuitBreaker" supabase/functions/` → 0 hits, apesar de `docs/adr/003-circuit-breaker-pattern.md` existir |
 | Timeout | ✅ Universal via `_shared/fetch-utils.ts:15-18,30-36` |
 
-Ou seja: uma indisponibilidade de 30s no OpenRouter (antes o gateway do Lovable), ElevenLabs, Firecrawl, EnrichLayer, Twilio ou Evolution API **perde a operação em definitivo**, sem reprocessamento. O único amortecedor é o timeout, que apenas evita travar o isolate.
+Ou seja: uma indisponibilidade de 30s no Lovable AI Gateway, ElevenLabs, Firecrawl, EnrichLayer, Twilio ou Evolution API **perde a operação em definitivo**, sem reprocessamento. O único amortecedor é o timeout, que apenas evita travar o isolate.
 
 ### A-8 · 🟡 MÉDIO — Web Push implementado sem VAPID nem criptografia
 `supabase/functions/send-push-notification/index.ts:42-50` declara `Content-Encoding: aes128gcm` e envia o corpo **em JSON claro, sem cifrar e sem header `Authorization: vapid t=..., k=...`**. Nenhum arquivo do repo lê `VAPID_PRIVATE_KEY`. A chave pública está hard-coded em `src/lib/pushNotifications.ts:6`. Serviços de push (FCM, Mozilla autopush) rejeitam requisições nesse formato — a integração está sintaticamente presente e funcionalmente inerte.
@@ -202,7 +194,7 @@ Ou seja: uma indisponibilidade de 30s no OpenRouter (antes o gateway do Lovable)
 Ver inventário acima. 22 variáveis exigidas em runtime, 0 declaradas. Onboarding e disaster recovery dependem de conhecimento tácito.
 
 ### A-11 · 🔵 BAIXO — Host divergente no gateway de IA
-`meeting-summary/index.ts:128` usa `api.lovable.dev` enquanto as outras 33 EFs usam `ai.gateway.lovable.dev`. Se o host correto for o segundo, essa função retorna erro em 100% das chamadas — e o usuário vê a mensagem genérica de `:142`. **Atualização 2026-11-24:** `routeToOpenRouter` (`_shared/fetch-utils.ts:118`) unifica os dois hosts no OpenRouter, então nenhuma variante erra por host.
+`meeting-summary/index.ts:128` usa `api.lovable.dev` enquanto as outras 33 EFs usam `ai.gateway.lovable.dev`. Se o host correto for o segundo, essa função retorna erro em 100% das chamadas — e o usuário vê a mensagem genérica de `:142`.
 
 ### A-12 · 🔵 BAIXO — Terceiros no frontend fora de qualquer inventário
 `ipapi.co` (`src/hooks/useIPValidation.ts:16`), `nominatim.openstreetmap.org` (`src/pages/mapa/geocoding.ts:8`) e `cdnjs.cloudflare.com` (`src/pages/MapaEmpresas.tsx:29-31`) recebem tráfego direto do browser do usuário. Nenhum aparece em `HANDOFF.md`, `ARCHITECTURE.md` ou `docs/RUNBOOK.md`. Implicação de LGPD: o IP do usuário vai para `ipapi.co` sem menção em política de privacidade encontrável no repo.

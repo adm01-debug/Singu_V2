@@ -16,17 +16,12 @@ import { useToast } from '@/hooks/use-toast';
    { value: '4Ps', label: '4Ps (Promessa/Prova)' },
    { value: 'Storytelling', label: 'Storytelling' },
  ] as const;
-
+ 
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Contact } from '@/hooks/useContacts';
 
 interface AIMessageGeneratorProps {
-  contact: {
-    first_name?: string | null;
-    last_name?: string | null;
-    role_title?: string | null;
-    hobbies?: string[] | null;
-    interests?: string[] | null;
-  };
+  contact: Contact;
   companyName?: string;
   discProfile?: string | null;
 }
@@ -59,8 +54,8 @@ export function AIMessageGenerator({ contact, companyName, discProfile }: AIMess
   const handleGenerate = async () => {
     await generateSuggestions({
       contact: {
-        firstName: contact.first_name ?? '',
-        lastName: contact.last_name ?? '',
+        firstName: contact.first_name,
+        lastName: contact.last_name,
         roleTitle: contact.role_title || undefined,
         companyName: companyName || undefined,
         discProfile: discProfile || undefined,

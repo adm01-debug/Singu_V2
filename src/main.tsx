@@ -64,13 +64,13 @@ if (import.meta.env.PROD) {
               window.dispatchEvent(new CustomEvent("pwa:update-available"));
             },
 
-            onRegistered(reg: ServiceWorkerRegistration | undefined) {
+            onRegistered(reg) {
               if (reg) {
                 logger.info("[PWA] SW registered — scope:", reg.scope);
               }
             },
 
-            onRegisterError(error: unknown) {
+            onRegisterError(error) {
               logger.error("[PWA] SW registration error:", error);
             },
           });

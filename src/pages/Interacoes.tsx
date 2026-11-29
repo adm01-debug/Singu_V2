@@ -25,8 +25,6 @@ import { useSearchParams } from 'react-router-dom';
 import { List, Activity, Sparkles } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
-import { ErrorState, InlineError } from '@/components/feedback';
-import { parseApiError } from '@/lib/errorMessages';
 
 const InsightsPanel = lazy(() => import('@/components/interactions/insights/InsightsPanel').then(m => ({ default: m.InsightsPanel })));
 
@@ -46,7 +44,7 @@ const sortOptions: SortOption[] = [
 
 const Interacoes = () => {
   usePageTitle('Interações');
-  const { interactions, loading, hasMore, loadMore, isFetchingNextPage, totalCount, createInteraction, updateInteraction, deleteInteraction, fetchInteractions, error: loadError } = useInteractions();
+  const { interactions, loading, hasMore, loadMore, isFetchingNextPage, totalCount, createInteraction, updateInteraction, deleteInteraction } = useInteractions();
   const { contacts } = useContacts(undefined, { fetchAll: true });
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingInteraction, setEditingInteraction] = useState<Interaction | null>(null);
@@ -56,14 +54,14 @@ const Interacoes = () => {
   const { triggerAnalysis } = useNLPAutoAnalysis();
 
   const contactMap = useMemo(() => {
-    const map = new Map<string, { id: string; first_name: string; last_name: string; avatar_url: string | null; role_title: string | null }>();
-    for (const c of contacts) { map.set(c.id, { id: c.id, first_name: c.first_name ?? '', last_name: c.last_name ?? '', avatar_url: c.avatar_url, role_title: c.role_title }); }
+    const map = new Map<string, typeof contacts[0]>();
+    for (const c of contacts) { map.set(c.id, c); }
     return map;
   }, [contacts]);
 
   const stats = useMemo(() => {
     const followUpCount = interactions.filter(i => i.follow_up_required).length;
-    const thisWeek = interactions.filter(i => { const d = new Date(i.created_at ?? 0); return d >= new Date(Date.now() - 7 * 24 * 60 * 60 * 1000); }).length;
+    const thisWeek = interactions.filter(i => { const d = new Date(i.created_at); return d >= new Date(Date.now() - 7 * 24 * 60 * 60 * 1000); }).length;
     return { total: interactions.length, followUp: followUpCount, thisWeek };
   }, [interactions]);
 
@@ -73,7 +71,7 @@ const Interacoes = () => {
     setIsSubmitting(false);
     if (result) {
       setIsFormOpen(false);
-      if (result.id && data.contact_id) triggerAnalysis(data.contact_id, result.id, data.content || null, null, data.type ?? 'note');
+      if (result.id && data.contact_id) triggerAnalysis(data.contact_id, result.id, data.content || null, null, data.type);
       const pos = event || { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
       celebration.trigger(pos, { variant: 'success', message: 'Interação criada!' });
     }
@@ -171,25 +169,7 @@ const Interacoes = () => {
           <TabsTrigger value="insights" className="gap-2"><Sparkles className="w-4 h-4" />Insights</TabsTrigger>
         </TabsList>
         <TabsContent value="lista" className="mt-0">
-          {loadError && interactions.length === 0 && !loading ? (
-            <ErrorState
-              title="Não foi possível carregar as interações"
-              description={parseApiError(loadError)}
-              onRetry={() => { void fetchInteractions(); }}
-            />
-          ) : (
-          <>
-          {loadError && (
-            <div className="mb-3">
-              <InlineError
-                message={`Falha ao atualizar o histórico — ${parseApiError(loadError)} As interações abaixo podem estar desatualizadas.`}
-                onRetry={() => { void fetchInteractions(); }}
-              />
-            </div>
-          )}
           <InteracoesContent interactions={interactions} loading={loading} hasMore={hasMore} loadMore={loadMore} isFetchingNextPage={isFetchingNextPage} totalCount={totalCount} contactMap={contactMap} stats={stats} onSetIsFormOpen={setIsFormOpen} onSetEditingInteraction={setEditingInteraction} onSetDeletingInteraction={setDeletingInteraction} filterConfigs={filterConfigs} sortOptions={sortOptions} />
-          </>
-          )}
         </TabsContent>
         <TabsContent value="timeline" className="mt-0 p-6">
           <UnifiedTimelineView />

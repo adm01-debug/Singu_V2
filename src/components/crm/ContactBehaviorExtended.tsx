@@ -83,22 +83,22 @@ export const ContactBehaviorExtended = ({ contactId }: ContactBehaviorExtendedPr
         </TabsList>
 
         <TabsContent value="disc">
-          <DISCSubTab contactId={contactId} data={behavior ?? undefined} />
+          <DISCSubTab contactId={contactId} data={behavior} />
         </TabsContent>
         <TabsContent value="motivations">
-          <MotivationsSubTab contactId={contactId} data={behavior ?? undefined} />
+          <MotivationsSubTab contactId={contactId} data={behavior} />
         </TabsContent>
         <TabsContent value="communication">
-          <CommunicationSubTab contactId={contactId} data={behavior ?? undefined} />
+          <CommunicationSubTab contactId={contactId} data={behavior} />
         </TabsContent>
         <TabsContent value="decision">
-          <DecisionMakingSubTab contactId={contactId} data={decision ?? undefined} />
+          <DecisionMakingSubTab contactId={contactId} data={decision} />
         </TabsContent>
         <TabsContent value="influence">
-          <InfluencePowerSubTab contactId={contactId} data={influence ?? undefined} />
+          <InfluencePowerSubTab contactId={contactId} data={influence} />
         </TabsContent>
         <TabsContent value="business">
-          <BusinessContextSubTab contactId={contactId} data={businessContext ?? undefined} />
+          <BusinessContextSubTab contactId={contactId} data={businessContext} />
         </TabsContent>
       </Tabs>
     </div>

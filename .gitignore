@@ -57,17 +57,3 @@ docs/contexto/regras/*
 __pycache__/
 *.py[cod]
 .pytest_cache/
-
-# Estado local privado dos novos adaptadores de automação
-/.tools/repo-automation/
-/.tools/graphify/local-state/
-/.tools/graphify/output/
-/.tools/graphify/.venv/
-
-# Supabase CLI — artefatos de link local
-
-# Supabase CLI — artefato de versao local
-supabase/.temp/cli-latest
-
-# Arquivo local do projeto (bundles/relatorios de auditoria) - ver AGENTS.md
-/_docs/

@@ -16,8 +16,8 @@ interface AIOpportunity {
 }
 
 async function callLovableAI(account: Record<string, unknown>, committee: unknown[], traceId: string): Promise<AIOpportunity[]> {
-  const apiKey = Deno.env.get("DEEPSEEK_API_KEY");
-  if (!apiKey) throw new Error("DEEPSEEK_API_KEY not configured");
+  const apiKey = Deno.env.get("LOVABLE_API_KEY");
+  if (!apiKey) throw new Error("LOVABLE_API_KEY not configured");
 
   const prompt = `Analise a conta ABM e gere 3-5 oportunidades de whitespace (cross-sell, up-sell, expansão, renovação).
 
@@ -87,12 +87,7 @@ Para cada oportunidade, retorne tipo, categoria de produto/serviço, valor estim
   const toolCall = data?.choices?.[0]?.message?.tool_calls?.[0];
   if (!toolCall?.function?.arguments) return [];
 
-  let args: Record<string, unknown>;
-  try {
-    args = JSON.parse(toolCall.function.arguments);
-  } catch {
-    return [];
-  }
+  const args = JSON.parse(toolCall.function.arguments);
   return Array.isArray(args.opportunities) ? args.opportunities : [];
 }
 

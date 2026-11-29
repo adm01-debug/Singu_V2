@@ -26,7 +26,7 @@ export async function withHandler(
     globalThis.fetch = (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
       if (url.origin === ${JSON.stringify(base)}) return originalFetch(input, init);
-      if (${mockAI} && (url.href === "https://api.deepseek.com/chat/completions" || url.href === "https://openrouter.ai/api/v1/chat/completions")) {
+      if (${mockAI} && url.href === "https://ai.gateway.lovable.dev/v1/chat/completions") {
         return Promise.resolve(Response.json({ choices: [{ message: { content: "{inválido}" } }] }));
       }
       return Promise.reject(new Error("Acesso externo proibido no teste: " + url.origin));
@@ -41,7 +41,7 @@ export async function withHandler(
       SUPABASE_ANON_KEY: "anon-teste", SUPABASE_SERVICE_ROLE_KEY: "servico-teste",
       CRON_SECRET: "cron-teste", EVOLUTION_API_SECRET: "evolution-teste", LUX_WEBHOOK_SECRET: "lux-teste",
       ...extraEnv?.(base),
-      ...(mockAI ? { DEEPSEEK_API_KEY: "ia-simulada" } : {}),
+      ...(mockAI ? { LOVABLE_API_KEY: "ia-simulada" } : {}),
     },
     stdin: "piped", stdout: "piped", stderr: "piped",
   }).spawn();
@@ -81,19 +81,4 @@ export async function withHandler(
     await stderr;
     await api.shutdown();
   }
-}
-
-export function withEvolutionHandler(
-  backend: (req: Request) => Response | Promise<Response>,
-  check: (submit: (body: unknown, headers?: Record<string, string>) => Promise<Response>) => Promise<void>,
-) {
-  return withHandler("evolution-webhook", req => {
-    const url = new URL(req.url);
-    if (req.method === "GET" && url.pathname === "/rest/v1/whatsapp_instances") {
-      assertEquals(url.searchParams.get("instance_name"), "eq.teste");
-      assertEquals(url.searchParams.get("limit"), "2");
-      return Response.json([{ user_id: owner }]);
-    }
-    return backend(req);
-  }, check);
 }

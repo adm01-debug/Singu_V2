@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
  import { RequireAuth } from '@/hooks/useAuth';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
-import { RequirePermission } from '@/components/auth/RequirePermission';
 import { PageLoadingFallback } from '@/components/feedback/PageLoadingFallback';
 import { useWebVitals } from '@/hooks/useWebVitals';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
@@ -76,7 +75,6 @@ export const AppRoutes = () => {
       {/* Protected — core */}
       <Route path="/" element={<Protected><Index /></Protected>} />
       <Route path="/empresas" element={<Protected fallback={<CompaniesPageSkeleton />}><P.Empresas /></Protected>} />
-      <Route path="/grupos-economicos" element={<Protected><P.GruposEconomicos /></Protected>} />
       <Route path="/cadastro" element={<Protected><P.Cadastro /></Protected>} />
       <Route path="/whatsapp/importar" element={<Protected><P.WhatsAppImport /></Protected>} />
       <Route path="/historico" element={<Protected><P.Historico /></Protected>} />
@@ -90,28 +88,25 @@ export const AppRoutes = () => {
       <Route path="/inbox" element={<Protected><P.Inbox /></Protected>} />
       <Route path="/pipeline" element={<Protected><P.PipelinePage /></Protected>} />
       <Route path="/insights" element={<Protected fallback={<InsightsPageSkeleton />}><P.Insights /></Protected>} />
-      <Route path="/nlp-analytics" element={<Protected fallback={<AnalyticsPageSkeleton />}><RequirePermission permission="view_analytics"><P.NLPAnalytics /></RequirePermission></Protected>} />
-      <Route path="/analytics" element={<Protected fallback={<AnalyticsPageSkeleton />}><RequirePermission permission="view_analytics"><P.Analytics /></RequirePermission></Protected>} />
-      <Route path="/inteligencia-ramos" element={<Protected fallback={<AnalyticsPageSkeleton />}><P.InteligenciaRamos /></Protected>} />
-      <Route path="/funil-vendas" element={<Protected fallback={<AnalyticsPageSkeleton />}><RequirePermission permission="view_analytics"><P.FunilVendas /></RequirePermission></Protected>} />
-      <Route path="/configuracoes" element={<Protected fallback={<SettingsPageSkeleton />}><RequirePermission permission="view_settings"><P.Configuracoes /></RequirePermission></Protected>} />
+      <Route path="/nlp-analytics" element={<Protected fallback={<AnalyticsPageSkeleton />}><P.NLPAnalytics /></Protected>} />
+      <Route path="/analytics" element={<Protected fallback={<AnalyticsPageSkeleton />}><P.Analytics /></Protected>} />
+      <Route path="/configuracoes" element={<Protected fallback={<SettingsPageSkeleton />}><P.Configuracoes /></Protected>} />
       <Route path="/calendario" element={<Protected fallback={<CalendarPageSkeleton />}><P.Calendario /></Protected>} />
       <Route path="/notificacoes" element={<Protected><P.Notificacoes /></Protected>} />
       <Route path="/notificacoes/configuracoes" element={<Protected><P.NotificacoesConfig /></Protected>} />
       <Route path="/network" element={<Protected fallback={<NetworkPageSkeleton />}><P.Network /></Protected>} />
       <Route path="/intelligence" element={<Protected><P.Intelligence /></Protected>} />
-      <Route path="/intelligence/auditoria" element={<Protected><RequirePermission permission="view_audit"><P.RecommendationAudit /></RequirePermission></Protected>} />
-      <Route path="/intelligence/relacionamento/auditoria" element={<Protected><RequirePermission permission="view_audit"><P.CRMRelationshipAudit /></RequirePermission></Protected>} />
+      <Route path="/intelligence/auditoria" element={<Protected><P.RecommendationAudit /></Protected>} />
+      <Route path="/intelligence/relacionamento/auditoria" element={<Protected><P.CRMRelationshipAudit /></Protected>} />
       <Route path="/relatorio/:id" element={<Protected><P.RelatorioContato /></Protected>} />
 
       {/* Protected — automação/marketing */}
       <Route path="/automacoes" element={<Protected><P.Automacoes /></Protected>} />
-      <Route path="/sequencias" element={<Protected><RequirePermission permission="view_cadences"><P.Sequencias /></RequirePermission></Protected>} />
+      <Route path="/sequencias" element={<Protected><P.Sequencias /></Protected>} />
       <Route path="/mapa-empresas" element={<Protected><P.MapaEmpresas /></Protected>} />
-      <Route path="/metas" element={<Protected><RequirePermission permission="view_goals"><P.Metas /></RequirePermission></Protected>} />
+      <Route path="/metas" element={<Protected><P.Metas /></Protected>} />
       <Route path="/performance" element={<Protected><P.Performance /></Protected>} />
       <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
-      <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
       <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />
       <Route path="/abm" element={<Protected><P.ABM /></Protected>} />
       <Route path="/abm/campanhas" element={<Protected><P.ABMCampaigns /></Protected>} />
@@ -133,9 +128,9 @@ export const AppRoutes = () => {
       <Route path="/customer-success/account/:id" element={<Protected><P.CustomerSuccessAccountPage /></Protected>} />
       <Route path="/deal-rooms" element={<Protected><P.DealRoomsPage /></Protected>} />
       <Route path="/deal-rooms/:id" element={<Protected><P.DealRoomDetailPage /></Protected>} />
-      <Route path="/playbooks" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybooksPage /></RequirePermission></Protected>} />
-      <Route path="/playbooks/battle-cards/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardDetailPage /></RequirePermission></Protected>} />
-      <Route path="/playbooks/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookDetailPage /></RequirePermission></Protected>} />
+      <Route path="/playbooks" element={<Protected><P.PlaybooksPage /></Protected>} />
+      <Route path="/playbooks/battle-cards/:id" element={<Protected><P.BattleCardDetailPage /></Protected>} />
+      <Route path="/playbooks/:id" element={<Protected><P.PlaybookDetailPage /></Protected>} />
       <Route path="/rodizio" element={<Admin><P.Rodizio /></Admin>} />
       <Route path="/tarefas" element={<Protected><P.Tarefas /></Protected>} />
       <Route path="/bi" element={<Protected><P.BIAvancado /></Protected>} />
@@ -167,15 +162,6 @@ export const AppRoutes = () => {
       <Route path="/admin/seguranca" element={<Admin><P.AdminSegurancaPage /></Admin>} />
       <Route path="/admin/telemetria" element={<Admin><P.AdminTelemetria /></Admin>} />
       <Route path="/admin/schema-drift" element={<Admin><P.AdminSchemaDrift /></Admin>} />
-      <Route path="/admin/readiness" element={<Admin><P.AdminReadiness /></Admin>} />
-      <Route path="/parceiros" element={<Admin><P.Parceiros /></Admin>} />
-      <Route path="/carteira" element={<Admin><P.Carteira /></Admin>} />
-      <Route path="/admin/automacoes" element={<Admin><P.AdminAutomacoes /></Admin>} />
-      <Route path="/admin/ia" element={<Admin><P.GovernancaIA /></Admin>} />
-      <Route path="/admin/workspaces" element={<Admin><P.Workspaces /></Admin>} />
-      <Route path="/admin/qualidade-cadastral" element={<Admin><P.QualidadeCadastral /></Admin>} />
-      <Route path="/eventos" element={<P.EventosCliente />} />
-      <Route path="/clientes" element={<Protected><P.Clientes /></Protected>} />
       <Route path="/admin/field-mapping" element={<Admin><P.AdminFieldMapping /></Admin>} />
       <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />
       <Route path="/admin/voice-diagnostics" element={<Admin><P.AdminVoiceDiagnostics /></Admin>} />
@@ -186,7 +172,6 @@ export const AppRoutes = () => {
       <Route path="/admin/audit-trail" element={<Admin><P.AdminAuditTrail /></Admin>} />
       <Route path="/admin/knowledge-export" element={<Admin><P.AdminKnowledgeExport /></Admin>} />
       <Route path="/admin/error-logs" element={<Admin><P.AdminErrorLogs /></Admin>} />
-      <Route path="/admin/observabilidade" element={<Admin><P.AdminObservability /></Admin>} />
       <Route path="/admin/component-gallery" element={<Admin><P.AdminComponentGallery /></Admin>} />
       <Route path="/admin/docs" element={<Admin><P.DocsPage /></Admin>} />
       <Route path="/admin/feature-flags" element={<Admin><P.AdminFeatureFlagsPage /></Admin>} />

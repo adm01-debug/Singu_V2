@@ -24,7 +24,7 @@ export function useRoutingMetrics() {
         logger.error('Erro ao carregar KPIs do rodízio:', error);
         throw error;
       }
-      return (data ?? []) as RodizioKpi[];
+      return data ?? [];
     },
     enabled: !!user,
     staleTime: 60_000,

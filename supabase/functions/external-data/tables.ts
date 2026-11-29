@@ -16,8 +16,6 @@ export const ALLOWED_RPCS = [
   'get_contact_effectiveness', 'get_contact_engagement_score',
   'get_contact_statistics', 'get_contact_timeline',
   'persist_rfm_analysis',
-  // ── Inteligência emocional (EQ) ──
-  'calculate_eq_score', 'calculate_emotional_trend',
   // ── Timing ──
   'get_best_contact_time', 'get_best_contact_times',
   'get_days_without_contact', 'get_last_contact_date',
@@ -81,17 +79,6 @@ export const ALLOWED_RPCS = [
     'get_data_quality_report', 'get_incomplete_companies',
     // ── Logs & Approvals ──
     'get_ai_recommendation_logs', 'approve_follow_up', 'reject_follow_up',
-    // ── Agregacao por periodo (analytics, dashboard) ──
-    'get_activity_overview',
-    // ── Qualidade cadastral ──
-    'detect_cnpj_duplicates',
-    // ── Inteligência por ramo ──
-    'get_best_industries', 'get_industry_roi',
-    // ── Funil e ciclo de vendas ──
-    'get_sales_funnel', 'get_channel_conversion', 'get_sales_cycle_analysis',
-    'get_retention_by_cohort', 'get_ltv_segments',
-    // ── Telemetria do gateway de IA (admin) ──
-    'get_ai_gateway_health', 'get_ai_gateway_partition_stats',
   ] as const;
 
 export type AllowedRpc = typeof ALLOWED_RPCS[number];
@@ -144,107 +131,23 @@ export const ALLOWED_TABLES = [
   'vw_singu_contact_360', 'vw_singu_emotional_trend',
   'vw_singu_rapport_intel', 'vw_todays_reminders',
   // ── Extended views ──
-  'vw_grupos_economicos_resumo',
   'vw_companies_completo', 'vw_companies_duplicatas',
   'vw_companies_stats', 'vw_companies_contato', 'vw_companies_cores',
   'v_company_summary', 'vw_company_addresses', 'vw_company_social_media',
   'vw_singu_data_health', 'vw_singu_disc_dashboard', 'vw_singu_usage_kpis',
-  'vw_singu_readiness',
-  // ── Suppliers & carriers ──
-  'vw_supplier_ranking', 'vw_supplier_qualification_dashboard',
-  'vw_supplier_by_state', 'vw_supplier_data_quality',
-  'vw_supplier_homologation_queue', 'vw_supplier_homologation_control',
-  'vw_carrier_ranking', 'vw_carrier_qualification_dashboard',
-  'vw_carrier_by_state', 'vw_carrier_data_quality',
-  'vw_carrier_homologation_queue', 'vw_carrier_homologation_control',
   // ── Company cadences ──
   'company_cadences',
-  // ── Carteira & ativação ──
-  'vw_carteira_vendedores', 'vw_dashboard_vendedor', 'vw_dashboard_vendedor_v2',
-  'vw_resumo_diario_vendedor', 'vw_quem_ativou', 'vw_quem_inativou',
-  'vw_primeiro_ativador', 'vw_ultimo_inativador', 'vw_top_clientes_vendedor',
-  'vw_risco_inativacao', 'vw_clientes_prioridade', 'vw_matriz_filiais',
-  'vw_historico_carteira', 'vw_historico_carteira_empresa',
-  // ── Automações & notificações ──
-  'vw_singu_automation_dashboard', 'vw_notification_dashboard',
-  'vw_apelidos_progresso', 'v_channel_stats',
-  // ── Clientes 360 ──
-  'vw_cliente_completo', 'vw_status_clientes', 'vw_empresas_hierarquia',
-  'vw_cooperativas_estrutura', 'vw_empresa_historico_completo',
-  // ── Governança de IA ──
-  'v_model_catalog', 'vw_reframe_suggestions', 'vw_recommended_scripts',
-  // ── Eventos de cliente ──
-  'vw_timeline_cliente',
-  // Contas do Google Workspace
-  'vw_workspace_overview',
 ] as const;
 
 export type AllowedTable = typeof ALLOWED_TABLES[number];
 
-/**
- * Sem filtro `.eq('user_id')` do servidor: a RLS decide (a tabela/view tem policy própria,
- * ou é uma view security_invoker que herda a RLS da tabela de origem).
- * `companies` está aqui porque a policy `companies_owner_or_admin` dá ao admin a base inteira;
- * as views abaixo não têm coluna `user_id`, então filtrar por ela devolvia 500.
- */
 export const USER_RLS_READ_ONLY_TABLES = new Set<AllowedTable>([
-  'companies',
   'sales_activities',
   'vw_active_alerts',
   'vw_contacts_sem_apelido',
   'vw_pending_followups',
   'vw_interacoes_sem_apelido',
   'vw_singu_data_health',
-  'vw_singu_readiness',
-  'vw_grupos_economicos_resumo',
-  'vw_companies_completo',
-  'vw_companies_contato',
-  'vw_companies_cores',
-  'vw_companies_duplicatas',
-  'vw_companies_stats',
-  'vw_company_addresses',
-  'vw_company_social_media',
-  'vw_supplier_ranking',
-  'vw_supplier_qualification_dashboard',
-  'vw_supplier_by_state',
-  'vw_supplier_data_quality',
-  'vw_supplier_homologation_queue',
-  'vw_supplier_homologation_control',
-  'vw_carrier_ranking',
-  'vw_carrier_qualification_dashboard',
-  'vw_carrier_by_state',
-  'vw_carrier_data_quality',
-  'vw_carrier_homologation_queue',
-  'vw_carrier_homologation_control',
-  'vw_carteira_vendedores',
-  'vw_dashboard_vendedor',
-  'vw_dashboard_vendedor_v2',
-  'vw_resumo_diario_vendedor',
-  'vw_quem_ativou',
-  'vw_quem_inativou',
-  'vw_primeiro_ativador',
-  'vw_ultimo_inativador',
-  'vw_top_clientes_vendedor',
-  'vw_risco_inativacao',
-  'vw_clientes_prioridade',
-  'vw_matriz_filiais',
-  'vw_historico_carteira',
-  'vw_historico_carteira_empresa',
-  'vw_singu_automation_dashboard',
-  'vw_notification_dashboard',
-  'vw_apelidos_progresso',
-  'v_channel_stats',
-  'vw_cliente_completo',
-  'vw_status_clientes',
-  'vw_empresas_hierarquia',
-  'vw_cooperativas_estrutura',
-  'vw_empresa_historico_completo',
-  'v_model_catalog',
-  'vw_reframe_suggestions',
-  'vw_recommended_scripts',
-  'vw_timeline_cliente',
-  'workspace_accounts',
-  'vw_workspace_overview',
 ]);
 
 export const GLOBAL_READ_ONLY_TABLES = new Set<AllowedTable>([
@@ -255,4 +158,3 @@ export const GLOBAL_READ_ONLY_TABLES = new Set<AllowedTable>([
 export function isAllowedTable(table: string): table is AllowedTable {
   return ALLOWED_TABLES.includes(table as AllowedTable);
 }
-
