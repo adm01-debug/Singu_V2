@@ -2,4 +2,6 @@
 
 | seção | erro |
 |---|---|
-| table_stats | canceling statement due to lock timeout |
+| columns | canceling statement due to lock timeout |
+| views | canceling statement due to lock timeout |
+| lints | canceling statement due to lock timeout |

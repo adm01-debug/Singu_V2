@@ -2,7 +2,11 @@
   "api": {
     "enabled": false
   },
-  "carried": [],
+  "carried": [
+    "columns",
+    "views",
+    "lints"
+  ],
   "db": {
     "columns": [
       {
@@ -321382,7 +321386,15 @@
   "errors": [
     {
       "error": "canceling statement due to lock timeout",
-      "section": "table_stats"
+      "section": "columns"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "views"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "lints"
     }
   ],
   "format_version": 2

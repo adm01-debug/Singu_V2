@@ -46,7 +46,7 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | código do repo | coleta atual |
 | cron | coleta atual |
 | triggers | coleta atual |
-| views | coleta atual |
+| views | coleta anterior |
 | outras funções | coleta atual |
 
 
@@ -91,6 +91,10 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 
 ## ⚠️ Problemas na última coleta
 
+Seções reaproveitadas da coleta anterior: `columns`, `views`, `lints`.
+
 | seção | erro |
 |---|---|
-| table_stats | canceling statement due to lock timeout |
+| columns | canceling statement due to lock timeout |
+| views | canceling statement due to lock timeout |
+| lints | canceling statement due to lock timeout |

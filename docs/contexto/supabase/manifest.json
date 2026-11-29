@@ -1,13 +1,25 @@
 {
-  "carried": [],
+  "carried": [
+    "columns",
+    "views",
+    "lints"
+  ],
   "entrada": "README.md",
   "erros": [
     {
       "error": "canceling statement due to lock timeout",
-      "section": "table_stats"
+      "section": "columns"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "views"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "lints"
     }
   ],
-  "gerado_em": "2026-11-29T14:12:45Z",
+  "gerado_em": "2026-11-29T15:12:30Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }
