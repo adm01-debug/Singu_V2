@@ -4,9 +4,32 @@ jobs:
   q:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'c2VsZWN0IGMuaWQgYXMgY29udGFjdF9pZCwgYy51c2VyX2lkLCBjb3VudChwaC5pZCkgYXMgY29tcHJhcyBmcm9tIHB1YmxpYy5jb250YWN0cyBjIGxlZnQgam9pbiBwdWJsaWMucHVyY2hhc2VfaGlzdG9yeSBwaCBvbiBwaC5jb250YWN0X2lkID0gYy5pZCB3aGVyZSBjLnVzZXJfaWQgaXMgbm90IG51bGwgYW5kIGMuZGVsZXRlZF9hdCBpcyBudWxsIGdyb3VwIGJ5IDEsMiBvcmRlciBieSBjb21wcmFzIGRlc2MsIGMudXBkYXRlZF9hdCBkZXNjIG51bGxzIGxhc3QgbGltaXQgNTs=' | base64 -d | psql -A -F'~' -f - 2>&1
+      - run: |
+          REF=pgxfvjmuubtbowutlide
+          TOK=$(curl -s -X POST "https://$REF.supabase.co/auth/v1/token?grant_type=password" -H "apikey: $ANON" -H "Content-Type: application/json" -d "{\"email\":\"$E2E_EMAIL\",\"password\":\"$E2E_PASS\"}")
+          JWT=$(echo "$TOK" | sed -E 's/.*"access_token":"([^"]+)".*/\1/')
+          echo "--- email logado:"
+          curl -s "https://$REF.supabase.co/auth/v1/user" -H "apikey: $ANON" -H "Authorization: Bearer $JWT" | head -c 200
+          echo
+          echo "--- INSERT"
+          BODY='{"user_id":"0b7c504d-b3d9-4144-b6b5-40a57b84feef","contact_id":"1cb3e36a-f176-424b-b89b-201a6b3434f1","product_name":"Smoke RLS","amount":10.5,"quantity":1,"purchase_date":"2026-11-29","currency":"BRL"}'
+          RESP=$(curl -s -X POST "https://$REF.supabase.co/rest/v1/purchase_history" -H "apikey: $ANON" -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" -H "Prefer: return=representation" -d "$BODY")
+          echo "POST=$RESP"
+          ID=$(echo "$RESP" | sed -E 's/.*"id":"([^"]+)".*/\1/')
+          if [ "$ID" != "$RESP" ]; then
+            echo "--- DELETE $ID"
+            curl -s -o /dev/null -w "delete_status=%{http_code}\n" -X DELETE "https://$REF.supabase.co/rest/v1/purchase_history?id=eq.$ID" -H "apikey: $ANON" -H "Authorization: Bearer $JWT"
+          fi
+          echo "--- SELECT"
+          curl -s "https://$REF.supabase.co/rest/v1/purchase_history?select=product_name&limit=3" -H "apikey: $ANON" -H "Authorization: Bearer $JWT"
+          echo
+          echo "--- total"
+          psql -A -t -c "select count(*) from public.purchase_history;"
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
+          ANON: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.SUPABASE_ANON_KEY }}
+          E2E_EMAIL: ${{ secrets.E2E_PADRAO_EMAIL }}
+          E2E_PASS: ${{ secrets.E2E_PADRAO_PASSWORD }}
