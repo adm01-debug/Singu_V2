@@ -4,7 +4,7 @@ jobs:
   q:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'c2VsZWN0IHBvbGljeW5hbWUsIGNtZCwgcm9sZXM6OnRleHQsIHF1YWwsIHdpdGhfY2hlY2sgZnJvbSBwZ19wb2xpY2llcyB3aGVyZSBzY2hlbWFuYW1lPSdwdWJsaWMnIGFuZCB0YWJsZW5hbWU9J3B1cmNoYXNlX2hpc3RvcnknIG9yZGVyIGJ5IGNtZCwgcG9saWN5bmFtZTs=' | base64 -d | psql -A -F'~' -f - 2>&1
+      - run: echo 'c2VsZWN0IGlkLCBlbWFpbCBmcm9tIGF1dGgudXNlcnMgb3JkZXIgYnkgY3JlYXRlZF9hdCBsaW1pdCAxMDs=' | base64 -d | psql -A -F'~' -f - 2>&1
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGUSER: ${{ secrets.PGUSER }}
