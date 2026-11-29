@@ -321379,6 +321379,11 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "table_stats"
+    }
+  ],
   "format_version": 2
 }
