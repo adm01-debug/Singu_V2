@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee4dcb026377ddaa0e8becb6dd82c4773927dd24",
+  "commit": "2e986b312fbabf92659efbc3e5ab7e54e62cf4f9",
   "branch": "main",
-  "data_commit": "2026-11-30T07:30:44-03:00",
+  "data_commit": "2026-11-30T10:29:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2e986b3",
+    "data": "2026-11-30",
+    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)"
+   },
    {
     "sha": "ee4dcb0",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "4288206",
     "data": "2026-11-26",
     "assunto": "fix(empresas): da ao admin a base inteira e remove filtro user_id das views sem essa coluna (#364)"
-   },
-   {
-    "sha": "e6a9b2a",
-    "data": "2026-11-26",
-    "assunto": "feat(grupos): tela de grupos economicos com penetracao e prospects (#363)"
    }
   ],
-  "arquivos_mudados_7d": 250,
+  "arquivos_mudados_7d": 237,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -270,6 +270,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "inventario/estado/banco.json",
     "mudancas": 10
    },
@@ -286,10 +290,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 9
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 217
+    "commits": 218
    },
    {
     "autor": "devin-ai-integration[bot]",

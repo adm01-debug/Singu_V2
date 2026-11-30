@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee4dcb026377ddaa0e8becb6dd82c4773927dd24` (2026-11-30T07:30:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e986b312fbabf92659efbc3e5ab7e54e62cf4f9` (2026-11-30T10:29:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -463,8 +463,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26404 nós · 42326 arestas · 3156 comunidades · grafo do commit `ee4dcb02`
-- comunidades maiores: _shared/auth.ts (292), ref_lib (277), ref_types (271), 02_tables.sql (259), useAuth (257), framer-motion (256), react (237), 📖 Dicionário de Dados — SINGU CRM (229), ref_hooks (225), react-helmet-async (216), react-router-dom (215), date-fns (214)
+- 26405 nós · 42327 arestas · 3106 comunidades · grafo do commit `2e986b31`
+- comunidades maiores: lucide-react (368), _shared/auth.ts (344), ref_lib (296), ref_types (289), 02_tables.sql (259), framer-motion (246), react (240), ref_hooks (226), 📖 Dicionário de Dados — SINGU CRM (224), useAuth (222), date-fns (221), ref_components (213)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -541,7 +541,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Singu_V2 (76 linhas)
+- `AGENTS.md` — AGENTS.md — Singu_V2 (88 linhas)
 - `ARCHITECTURE.md` — Arquitetura do SINGU CRM (150 linhas)
 - `AUDITORIA.md` — Auditoria técnica total — SINGU CRM (209 linhas)
 - `AUDITORIA_COMPLETA_SISTEMA.md` — AUDITORIA COMPLETA DO SISTEMA SINGU CRM v2 (425 linhas)
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `2e986b3` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)
 - 2026-11-30 `ee4dcb0` chore: inventario do estado real [auto] (#389)
 - 2026-11-29 `c731e92` docs: reverifica 5 itens não-verificáveis da auditoria por query direta (#387)
 - 2026-11-29 `52ac68a` fix(rbac): alinha router e mapa de permissoes das rotas (#386)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `cf58aa2` fix(analytics): corrige contrato dos widgets de tendencia e comparativo anual (#377)
 - 2026-11-26 `3cf27ae` feat(qualidade): tela de qualidade cadastral em /admin/qualidade-cadastral (#375)
 - 2026-11-26 `e4a9d17` feat(ia): aba de telemetria do gateway de IA em Governanca de IA (#374)
-- 2026-11-26 `c040dd3` feat(workspace): tela de contas do Google Workspace e correção da RLS que a zerava (#373)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ee4dcb026377ddaa0e8becb6dd82c4773927dd24",
+  "sha": "2e986b312fbabf92659efbc3e5ab7e54e62cf4f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-30 11:13 UTC",
+  "generated_at": "2026-11-30 14:14 UTC",
   "files_total": 4099,
   "code_files": 3613,
   "code_lines": 489077
@@ -311551,10 +311551,19 @@
   }
  },
  "git": {
-  "sha": "ee4dcb026377ddaa0e8becb6dd82c4773927dd24",
+  "sha": "2e986b312fbabf92659efbc3e5ab7e54e62cf4f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2e986b3",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "ee4dcb0",
     "date": "2026-11-30",
@@ -311947,15 +311956,6 @@
     "files": [
      "supabase/functions/sync-social-interests/analysis.ts"
     ]
-   },
-   {
-    "sha": "8b65e23",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat(social): sincronizacao automatica com enqueue e dispatch (#355)",
-    "files": [
-     "supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -312036,7 +312036,7 @@
     2
    ],
    [
-    "inventario/estado/banco.json",
+    "AGENTS.md",
     1
    ]
   ]
