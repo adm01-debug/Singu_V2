@@ -1,5 +1,18 @@
 {
-  "alertas": [],
+  "alertas": [
+    {
+      "detalhe": [
+        "_stg_pac_nums"
+      ],
+      "tipo": "rls_sem_policy"
+    },
+    {
+      "detalhe": [
+        "wpp2: connecting"
+      ],
+      "tipo": "whatsapp_desconectado"
+    }
+  ],
   "cron": {
     "config": {
       "cron.max_running_jobs": "32",
@@ -7,10 +20,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 8134656,
-      "linhas": 29432,
-      "mais_antigo": "2026-11-06T04:37:00Z",
-      "mais_de_7_dias": 1071
+      "bytes": 13090816,
+      "linhas": 21719,
+      "mais_antigo": "2026-11-23T04:37:00Z",
+      "mais_de_7_dias": 1213
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -20,7 +33,7 @@
         "chama": [
           "public.evaluate_ai_gateway_alerts"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 288,
         "execucoes_7d": 2016,
         "falhas_24h": 0,
@@ -102,7 +115,7 @@
         ],
         "duracao_max_s_7d": 2,
         "execucoes_24h": 1,
-        "execucoes_7d": 1,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "check-contact-health-daily",
@@ -118,7 +131,7 @@
         ],
         "duracao_max_s_7d": 1,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup_cron_job_run_details_daily",
@@ -148,9 +161,9 @@
         "chama": [
           "public.cleanup_simulated_alerts"
         ],
-        "duracao_max_s_7d": null,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup-simulated-alerts-weekly",
@@ -166,13 +179,13 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 48,
-        "execucoes_7d": 67,
+        "execucoes_7d": 336,
         "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_7d": 0,
         "nome": "mtta-auto-ack-heartbeat-watchdog",
         "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 1.5,
-        "ultima_falha": "2026-11-12T02:00:00Z"
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "7 * * * *",
@@ -182,7 +195,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 34,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "mtta-sla-breach-auto-ack-hourly",
@@ -198,7 +211,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "revalidate-stale-emails",
@@ -214,7 +227,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 34,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-check-health-alerts",
@@ -230,7 +243,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 34,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-check-notifications",
@@ -246,7 +259,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-client-notifications",
@@ -262,7 +275,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-cs-health-recalc",
@@ -278,7 +291,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-forecast-snapshot-cron",
@@ -294,7 +307,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-lead-score-cron",
@@ -310,7 +323,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 33,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-mql-evaluator",
@@ -326,7 +339,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 96,
-        "execucoes_7d": 135,
+        "execucoes_7d": 672,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-nurturing-runner",
@@ -342,7 +355,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 288,
-        "execucoes_7d": 403,
+        "execucoes_7d": 2016,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-process-webhook-dlq",
@@ -358,7 +371,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-revops-snapshot-builder",
@@ -374,7 +387,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 288,
-        "execucoes_7d": 403,
+        "execucoes_7d": 2016,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-sequence-processor",
@@ -390,7 +403,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 1,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-template-success-notifications",
@@ -406,7 +419,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 288,
-        "execucoes_7d": 404,
+        "execucoes_7d": 2016,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-validation-queue-worker",
@@ -422,7 +435,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 33,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "singu-edge-weekly-digest",
@@ -436,7 +449,7 @@
         "chama": [
           "public.rodizio_expirar_bloqueios"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 2,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
@@ -452,8 +465,8 @@
         "chama": [
           "public.cron_rodizio_closer_tick"
         ],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -469,7 +482,7 @@
           "public.cron_rodizio_sdr_tick"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -495,12 +508,60 @@
         "ultima_falha": null
       },
       {
+        "agenda": "*/5 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.dispatch_social_sync"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 288,
+        "execucoes_7d": 1308,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-social-dispatch",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
         "agenda": "0 5 * * *",
         "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 0,
+        "chama": [
+          "public.enqueue_social_sync"
+        ],
+        "duracao_max_s_7d": 2,
         "execucoes_24h": 1,
-        "execucoes_7d": 7,
+        "execucoes_7d": 5,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-social-enqueue-daily",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "25 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.requeue_social_sync_stuck"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 24,
+        "execucoes_7d": 109,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "singu-social-requeue-stuck",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "0 5 * * *",
+        "ativo": false,
+        "chama": [],
+        "duracao_max_s_7d": null,
+        "execucoes_24h": 0,
+        "execucoes_7d": 0,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "zapp-cleanup-expired-media",
@@ -510,11 +571,11 @@
       },
       {
         "agenda": "0 4 * * 0",
-        "ativo": true,
+        "ativo": false,
         "chama": [],
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": null,
         "execucoes_24h": 0,
-        "execucoes_7d": 1,
+        "execucoes_7d": 0,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "zapp-curate-training-dataset",
@@ -524,11 +585,11 @@
       },
       {
         "agenda": "*/30 * * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [],
-        "duracao_max_s_7d": 1,
-        "execucoes_24h": 48,
-        "execucoes_7d": 336,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 0,
+        "execucoes_7d": 33,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "zapp-embed-pending-messages",
@@ -537,26 +598,12 @@
         "ultima_falha": null
       },
       {
-        "agenda": "*/15 * * * *",
-        "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 96,
-        "execucoes_7d": 672,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "zapp-gc-zombie-messages",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
         "agenda": "0 2 * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
+        "execucoes_24h": 0,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "zapp-generate-daily-summaries",
@@ -566,70 +613,14 @@
       },
       {
         "agenda": "*/15 * * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 96,
-        "execucoes_7d": 672,
+        "execucoes_24h": 0,
+        "execucoes_7d": 66,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "zapp-process-pending-media",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "* * * * *",
-        "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 1,
-        "execucoes_24h": 1440,
-        "execucoes_7d": 10080,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "zapp-reconcile-nlp",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "* * * * *",
-        "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 33,
-        "execucoes_24h": 1440,
-        "execucoes_7d": 10080,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "zapp-reconcile-nlp-30s",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "0 3 * * *",
-        "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 8,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "zapp-refresh-contact-stats",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "30 * * * *",
-        "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 24,
-        "execucoes_7d": 168,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "zapp-sync-pending-summaries",
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
@@ -711,1095 +702,1118 @@
         "xbz-unified"
       ]
     },
-    "no_repo": 109,
+    "no_repo": 110,
     "no_repo_sem_deploy": [],
     "publicadas": [
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "abm-account-scorer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "abm-whitespace-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T14:32Z",
         "slug": "agent-card-generator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "ai-assistant",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
         "atualizada_em": "2026-04-11T14:56Z",
         "slug": "ai-compliance",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "ai-email-refine",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "ai-suggest-mapping",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "ai-writing-assistant",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:24Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "ask-crm",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "attribution-calculator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "audit-analytics",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "auto-rebatch-behavioral",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 10
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "auto-regen-behavioral-profiles",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 10
+        "versao": 24
       },
       {
         "atualizada_em": "2026-04-11T15:00Z",
         "slug": "autotrain-config-generator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T15:27Z",
         "slug": "bigquery-cnpj-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T15:01Z",
         "slug": "bigquery-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 18
+        "versao": 28
       },
       {
         "atualizada_em": "2026-04-11T15:54Z",
         "slug": "bitrix-extract-companies",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T13:48Z",
         "slug": "bitrix24-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "bitrix24-webhook",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T15:51Z",
         "slug": "bling-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "bulk-revalidate",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "check-health-alerts",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "check-notifications",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "clear-must-reset-flag",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "client-notifications",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
         "atualizada_em": "2026-04-11T15:28Z",
         "slug": "cloudflare-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T15:25Z",
         "slug": "comtele-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "connection-anomaly-detector",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "connection-introspect",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "connection-tester",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 23
       },
       {
         "atualizada_em": "2026-04-11T14:37Z",
         "slug": "context-optimizer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 18
+        "versao": 28
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "conversation-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "conversation-coaching-digest",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:14Z",
         "slug": "conversational-search",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T15:53Z",
         "slug": "coop003-executor",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T15:54Z",
         "slug": "coop004-pacs-report",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T14:34Z",
         "slug": "cost-calculator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "crm-automation-monitor",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "cs-health-recalc",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "deal-room-buyer-view",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "deal-room-health",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "deal-room-share",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "demand-forecast",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "detect-churn-risk",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:25Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "detect-new-device",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "disc-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
         "atualizada_em": "2026-04-11T14:36Z",
         "slug": "doc-layout-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 18
+        "versao": 28
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "dual-write-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "elevenlabs-scribe-token",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "elevenlabs-tts",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "email-finder",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "email-pipeline-health",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "email-thread-summary",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "email-verifier",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "enrich-contacts",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "enrichlayer-linkedin",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "error-budget",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T14:34Z",
         "slug": "eval-engine-v2",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "evolution-api",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "evolution-bitrix-connector",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 23
+        "versao": 36
       },
       {
         "atualizada_em": "2026-04-11T13:49Z",
         "slug": "evolution-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-24T20:50Z",
         "slug": "evolution-webhook",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-10-13T16:20Z",
+        "atualizada_em": "2026-11-26T20:22Z",
         "slug": "external-data",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 47
+        "versao": 80
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "ficha360-conversation-summary",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "firecrawl-scrape",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "forecast-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:15Z",
         "slug": "forecast-narrative",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "forecast-snapshot-cron",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "form-submit-handler",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T15:25Z",
         "slug": "fornecedores-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "generate-behavioral-profile",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 11
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-10-13T02:26Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "generate-insights",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-26T10:35Z",
         "slug": "generate-offer-suggestions",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 26
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "get-signature",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T14:31Z",
         "slug": "guardrails-ml",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 19
+        "versao": 29
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "health",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "health-aggregate",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
         "atualizada_em": "2026-04-11T14:35Z",
         "slug": "health-monitor",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 18
+        "versao": 28
       },
       {
         "atualizada_em": "2026-04-11T14:56Z",
         "slug": "hf-space-tool",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T14:59Z",
         "slug": "hf-toolbox",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "incoming-webhook",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "intent-aggregator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "intent-pixel-snippet",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "intent-tracker",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T15:04Z",
         "slug": "lalamove-uapi-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 18
+        "versao": 28
       },
       {
         "atualizada_em": "2026-04-11T15:06Z",
         "slug": "lalamove-unified",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T15:05Z",
         "slug": "lalamove-v3-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "lead-score-cron",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T16:20Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "lead-score-threshold-runner",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "lead-scorer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 23
       },
       {
         "atualizada_em": "2026-04-11T15:53Z",
         "slug": "leadcontact-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 18
+        "versao": 28
       },
       {
         "atualizada_em": "2026-04-11T15:48Z",
         "slug": "lusha-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "lux-trigger",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "lux-webhook",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 24
       },
       {
         "atualizada_em": "2026-04-11T15:48Z",
         "slug": "mapbox-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-09-09T13:17Z",
         "slug": "mcp-query",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 10
+        "versao": 20
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "mcp-server",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
         "atualizada_em": "2026-04-11T14:59Z",
         "slug": "media-pipeline",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "meeting-summary",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "mql-evaluator",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "next-best-action",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 24
       },
       {
         "atualizada_em": "2026-04-11T14:30Z",
         "slug": "nlp-pipeline",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 21
+        "versao": 31
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "nurturing-runner",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "objection-context-summary",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "objection-handler",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 24
       },
       {
         "atualizada_em": "2026-04-11T15:50Z",
         "slug": "phantombuster-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "phone-validator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:27Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "playbook-generator",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "playbook-recommender",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:16Z",
         "slug": "process-behavioral-regen-queue",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 10
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "process-webhook-dlq",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T14:56Z",
         "slug": "product-description-gen",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T14:33Z",
         "slug": "rag-embed-v2",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
         "atualizada_em": "2026-04-11T14:33Z",
         "slug": "rag-rerank-v2",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "retry-behavioral-profile",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 10
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "revops-snapshot-builder",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "rfm-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T15:52Z",
         "slug": "rodonaves-unified",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 18
+        "versao": 28
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "semantic-search",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "send-push-notification",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "send-sms-campaign",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-11-12T00:42Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "send-transactional-email",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 2
+        "versao": 16
       },
       {
         "atualizada_em": "2026-04-11T14:36Z",
         "slug": "sentence-similarity",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 18
+        "versao": 28
       },
       {
-        "atualizada_em": "2026-10-13T16:20Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "sequence-processor",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 11
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "sequence-track",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T14:31Z",
         "slug": "smart-model-router",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 19
+        "versao": 29
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "smart-notify",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "smart-reminders",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 14
+        "versao": 28
       },
       {
         "atualizada_em": "2026-04-11T14:35Z",
         "slug": "smolagent-runtime-v2",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 18
+        "versao": 28
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "social-behavior-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "social-events-detector",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "social-profile-scraper",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 10
+        "versao": 24
       },
       {
         "atualizada_em": "2026-04-11T15:24Z",
         "slug": "spot-unified",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "submit-signature",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "suggest-next-action",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T17:16Z",
+        "slug": "sync-product-catalog",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 3
+      },
+      {
+        "atualizada_em": "2026-11-25T23:44Z",
         "slug": "sync-social-interests",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 24
       },
       {
         "atualizada_em": "2026-04-11T14:58Z",
         "slug": "synthetic-data-gen",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 17
+        "versao": 27
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "system-health",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "template-success-notifications",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "territory-optimization",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:28Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "validate-access",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "validation-queue-worker",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 11
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "visual-search",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "voice-agent",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "voice-ai-health",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "voice-to-text",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-11-12T11:12Z",
+        "atualizada_em": "2026-11-25T11:17Z",
         "slug": "weekly-digest",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 12
+        "versao": 26
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-24T20:50Z",
         "slug": "whatsapp-import",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:18Z",
         "slug": "win-loss-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 8
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-10-13T02:29Z",
+        "atualizada_em": "2026-11-25T11:18Z",
         "slug": "win-loss-record-deal",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 9
+        "versao": 22
       },
       {
         "atualizada_em": "2026-04-11T15:03Z",
         "slug": "xbz-api-proxy",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 18
+        "versao": 28
       },
       {
         "atualizada_em": "2026-04-11T15:07Z",
         "slug": "xbz-unified",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 27
       }
     ],
     "publicadas_sem_codigo_no_repo": []
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-13T11:20:33Z",
+  "medido_em": "2026-11-30T10:28:49Z",
   "resumo": {
-    "cron_ativos": 40,
-    "cron_jobs": 40,
-    "funcoes_public": 1382,
-    "ledger_registros": 682,
-    "ledger_versao_max": "20261112001000",
+    "cron_ativos": 33,
+    "cron_jobs": 38,
+    "funcoes_public": 1388,
+    "ledger_registros": 761,
+    "ledger_versao_max": "20261126210000",
     "max_connections": 60,
-    "policies": 1477,
+    "policies": 1506,
     "postgres": "17.6",
-    "tabelas_public": 406,
+    "tabelas_public": 432,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 3153570963,
-    "triggers_public": 435,
-    "views_public": 139
+    "tamanho_bytes": 3353742483,
+    "triggers_public": 442,
+    "views_public": 137
   },
   "tabelas": [
+    {
+      "bytes": 16384,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "_stg_pac_nums",
+      "particao_de": null,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
     {
       "bytes": 24576,
       "citada_no_banco": false,
@@ -1929,9 +1943,9 @@
       }
     },
     {
-      "bytes": 9732096,
+      "bytes": 10051584,
       "citada_no_banco": true,
-      "linhas": 8441,
+      "linhas": 8442,
       "linhas_exatas": true,
       "nome": "activities",
       "particao_de": null,
@@ -1947,7 +1961,7 @@
     {
       "bytes": 131072,
       "citada_no_banco": true,
-      "linhas": 1,
+      "linhas": 7,
       "linhas_exatas": true,
       "nome": "activity_feed",
       "particao_de": null,
@@ -1995,7 +2009,7 @@
     {
       "bytes": 0,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 8,
       "linhas_exatas": true,
       "nome": "ai_gateway_metrics",
       "particao_de": null,
@@ -2057,9 +2071,9 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 65536,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 8,
       "linhas_exatas": true,
       "nome": "ai_gateway_metrics_2026_11",
       "particao_de": "ai_gateway_metrics",
@@ -2185,13 +2199,13 @@
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 131072,
       "citada_no_banco": true,
       "linhas": 1,
       "linhas_exatas": true,
       "nome": "alerts",
       "particao_de": null,
-      "policies": 8,
+      "policies": 9,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -2265,7 +2279,7 @@
       }
     },
     {
-      "bytes": 1705885696,
+      "bytes": 1819574272,
       "citada_no_banco": true,
       "linhas": 434174,
       "linhas_exatas": false,
@@ -2315,11 +2329,11 @@
     {
       "bytes": 106496,
       "citada_no_banco": true,
-      "linhas": 53,
+      "linhas": 59,
       "linhas_exatas": true,
       "nome": "automation_rules",
       "particao_de": null,
-      "policies": 8,
+      "policies": 9,
       "rls": true,
       "rls_forcado": false,
       "triggers": 3,
@@ -2543,7 +2557,7 @@
       "linhas_exatas": true,
       "nome": "carrier_evaluations",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -2559,7 +2573,7 @@
       "linhas_exatas": true,
       "nome": "carrier_homologations",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 4,
@@ -2575,7 +2589,7 @@
       "linhas_exatas": true,
       "nome": "carrier_qualification_config",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 3,
@@ -2591,7 +2605,7 @@
       "linhas_exatas": true,
       "nome": "carrier_score_history",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2607,7 +2621,7 @@
       "linhas_exatas": true,
       "nome": "carrier_scores",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -2623,7 +2637,7 @@
       "linhas_exatas": true,
       "nome": "carriers",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 3,
@@ -2665,7 +2679,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 40960,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2713,7 +2727,7 @@
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2722,7 +2736,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 0,
         "src": 3
@@ -2736,6 +2750,22 @@
       "nome": "clients",
       "particao_de": null,
       "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "closing_moment_analysis",
+      "particao_de": null,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -2809,7 +2839,7 @@
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2873,23 +2903,23 @@
       }
     },
     {
-      "bytes": 929734656,
+      "bytes": 929751040,
       "citada_no_banco": true,
       "linhas": 57475,
       "linhas_exatas": true,
       "nome": "companies",
       "particao_de": null,
-      "policies": 7,
+      "policies": 10,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 14,
+      "triggers": 13,
       "uso_no_codigo": {
         "edges": 7,
-        "src": 27
+        "src": 28
       }
     },
     {
-      "bytes": 49283072,
+      "bytes": 49307648,
       "citada_no_banco": true,
       "linhas": 91154,
       "linhas_exatas": true,
@@ -2927,7 +2957,7 @@
       "linhas_exatas": false,
       "nome": "company_cnaes",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -2937,7 +2967,7 @@
       }
     },
     {
-      "bytes": 28524544,
+      "bytes": 28835840,
       "citada_no_banco": true,
       "linhas": 56923,
       "linhas_exatas": true,
@@ -2953,7 +2983,7 @@
       }
     },
     {
-      "bytes": 32014336,
+      "bytes": 32022528,
       "citada_no_banco": true,
       "linhas": 87977,
       "linhas_exatas": true,
@@ -2991,7 +3021,7 @@
       "linhas_exatas": true,
       "nome": "company_social_media",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -3051,14 +3081,14 @@
     {
       "bytes": 73728,
       "citada_no_banco": true,
-      "linhas": 20,
+      "linhas": 22,
       "linhas_exatas": true,
       "nome": "compatibility_settings",
       "particao_de": null,
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 0,
         "src": 3
@@ -3199,10 +3229,10 @@
       "linhas_exatas": true,
       "nome": "contact_addresses",
       "particao_de": null,
-      "policies": 1,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 3,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -3225,9 +3255,9 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "contact_analytical_profiles",
       "particao_de": null,
@@ -3298,16 +3328,16 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 6,
+      "triggers": 5,
       "uso_no_codigo": {
         "edges": 0,
         "src": 7
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 98304,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 10,
       "linhas_exatas": true,
       "nome": "contact_cadence_audit",
       "particao_de": null,
@@ -3315,6 +3345,22 @@
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "contact_communication_style",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -3337,16 +3383,32 @@
       }
     },
     {
-      "bytes": 1548288,
+      "bytes": 1646592,
       "citada_no_banco": true,
-      "linhas": 3070,
+      "linhas": 3071,
       "linhas_exatas": true,
       "nome": "contact_emails",
       "particao_de": null,
-      "policies": 5,
+      "policies": 6,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 5,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "contact_eq_scores",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -3359,7 +3421,7 @@
       "linhas_exatas": true,
       "nome": "contact_family_history",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -3465,16 +3527,16 @@
       }
     },
     {
-      "bytes": 1245184,
+      "bytes": 1417216,
       "citada_no_banco": true,
-      "linhas": 3141,
+      "linhas": 3142,
       "linhas_exatas": true,
       "nome": "contact_phones",
       "particao_de": null,
       "policies": 6,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 3,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -3506,7 +3568,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 5,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 0,
         "src": 2
@@ -3554,7 +3616,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 6,
+      "triggers": 5,
       "uso_no_codigo": {
         "edges": 1,
         "src": 7
@@ -3599,10 +3661,10 @@
       "linhas_exatas": true,
       "nome": "contact_social_media",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -3641,19 +3703,51 @@
       }
     },
     {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "contact_trigger_preferences",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "contact_values",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 16605184,
       "citada_no_banco": true,
-      "linhas": 4754,
+      "linhas": 4755,
       "linhas_exatas": true,
       "nome": "contacts",
       "particao_de": null,
       "policies": 10,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 20,
+      "triggers": 19,
       "uso_no_codigo": {
-        "edges": 57,
-        "src": 77
+        "edges": 58,
+        "src": 81
       }
     },
     {
@@ -3823,7 +3917,7 @@
       "linhas_exatas": true,
       "nome": "crm_objection_intelligence",
       "particao_de": null,
-      "policies": 5,
+      "policies": 1,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -3835,7 +3929,7 @@
     {
       "bytes": 90112,
       "citada_no_banco": true,
-      "linhas": 7,
+      "linhas": 9,
       "linhas_exatas": true,
       "nome": "crm_relationship_audit_logs",
       "particao_de": null,
@@ -3945,7 +4039,7 @@
       }
     },
     {
-      "bytes": 73728,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3999,7 +4093,7 @@
       "linhas_exatas": true,
       "nome": "customer_events",
       "particao_de": null,
-      "policies": 3,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -4031,7 +4125,7 @@
       "linhas_exatas": true,
       "nome": "customer_ownership_history",
       "particao_de": null,
-      "policies": 5,
+      "policies": 6,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -4041,7 +4135,7 @@
       }
     },
     {
-      "bytes": 360448,
+      "bytes": 368640,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4079,7 +4173,7 @@
       "linhas_exatas": true,
       "nome": "customer_sdr_history",
       "particao_de": null,
-      "policies": 5,
+      "policies": 6,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -4105,7 +4199,7 @@
       }
     },
     {
-      "bytes": 40886272,
+      "bytes": 40943616,
       "citada_no_banco": true,
       "linhas": 48623,
       "linhas_exatas": true,
@@ -4324,12 +4418,12 @@
       "rls_forcado": false,
       "triggers": 7,
       "uso_no_codigo": {
-        "edges": 3,
-        "src": 1
+        "edges": 4,
+        "src": 2
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4338,7 +4432,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 0,
         "src": 1
@@ -4361,7 +4455,23 @@
       }
     },
     {
-      "bytes": 147456,
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "digest_history",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 114688,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4377,7 +4487,7 @@
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4409,7 +4519,23 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "disc_assessments",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 40960,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4431,7 +4557,7 @@
       "linhas_exatas": true,
       "nome": "disc_conversion_metrics",
       "particao_de": null,
-      "policies": 8,
+      "policies": 9,
       "rls": true,
       "rls_forcado": false,
       "triggers": 4,
@@ -4473,7 +4599,7 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4649,9 +4775,9 @@
       }
     },
     {
-      "bytes": 106496,
+      "bytes": 139264,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "email_verifications",
       "particao_de": null,
@@ -4681,7 +4807,7 @@
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4697,7 +4823,7 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4710,6 +4836,22 @@
       "uso_no_codigo": {
         "edges": 0,
         "src": 5
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "emotional_trend_snapshots",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
       }
     },
     {
@@ -4761,9 +4903,9 @@
       }
     },
     {
-      "bytes": 10985472,
+      "bytes": 18505728,
       "citada_no_banco": false,
-      "linhas": 14252,
+      "linhas": 22926,
       "linhas_exatas": true,
       "nome": "error_logs",
       "particao_de": null,
@@ -4793,7 +4935,23 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 65536,
+      "citada_no_banco": false,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "external_data_audit_log",
+      "particao_de": null,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 40960,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4885,7 +5043,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 1
+        "src": 3
       }
     },
     {
@@ -5051,23 +5209,23 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 20,
+      "linhas": 22,
       "linhas_exatas": true,
       "nome": "health_alert_settings",
       "particao_de": null,
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 1,
         "src": 2
       }
     },
     {
-      "bytes": 1089536,
+      "bytes": 43859968,
       "citada_no_banco": true,
-      "linhas": 2000,
+      "linhas": 92553,
       "linhas_exatas": true,
       "nome": "health_alerts",
       "particao_de": null,
@@ -5081,7 +5239,7 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5162,6 +5320,22 @@
     },
     {
       "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "incoming_webhook_nonces",
+      "particao_de": null,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 4,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5188,8 +5362,8 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 1,
-        "src": 4
+        "edges": 2,
+        "src": 5
       }
     },
     {
@@ -5305,7 +5479,7 @@
       }
     },
     {
-      "bytes": 8232960,
+      "bytes": 8511488,
       "citada_no_banco": true,
       "linhas": 10461,
       "linhas_exatas": true,
@@ -5316,14 +5490,14 @@
       "rls_forcado": false,
       "triggers": 15,
       "uso_no_codigo": {
-        "edges": 35,
-        "src": 58
+        "edges": 37,
+        "src": 64
       }
     },
     {
-      "bytes": 204800,
+      "bytes": 245760,
       "citada_no_banco": true,
-      "linhas": 21,
+      "linhas": 31,
       "linhas_exatas": true,
       "nome": "interactions_audit",
       "particao_de": null,
@@ -5477,7 +5651,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 3
       }
     },
     {
@@ -5497,7 +5671,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5545,7 +5719,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 65536,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5577,7 +5751,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5588,7 +5762,7 @@
       "rls_forcado": false,
       "triggers": 3,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 3,
         "src": 7
       }
     },
@@ -5609,7 +5783,23 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "leads",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 40960,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5865,7 +6055,7 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 24576,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5961,13 +6151,29 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "notification_settings",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "notifications",
       "particao_de": null,
-      "policies": 4,
+      "policies": 5,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -6009,7 +6215,7 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 114688,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6073,9 +6279,25 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 16384,
       "citada_no_banco": true,
       "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "objections",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 147456,
+      "citada_no_banco": true,
+      "linhas": 144,
       "linhas_exatas": true,
       "nome": "offer_suggestions",
       "particao_de": null,
@@ -6137,9 +6359,9 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 139264,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "phone_validations",
       "particao_de": null,
@@ -6201,6 +6423,22 @@
       }
     },
     {
+      "bytes": 65536,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "pix_accounts",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 40960,
       "citada_no_banco": false,
       "linhas": 0,
@@ -6234,6 +6472,22 @@
     },
     {
       "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 1,
+      "linhas_exatas": true,
+      "nome": "pre_contact_briefings",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6249,9 +6503,9 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 7471104,
       "citada_no_banco": true,
-      "linhas": 10,
+      "linhas": 7974,
       "linhas_exatas": true,
       "nome": "products",
       "particao_de": null,
@@ -6260,24 +6514,24 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 3,
         "src": 0
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 147456,
       "citada_no_banco": true,
-      "linhas": 20,
+      "linhas": 22,
       "linhas_exatas": true,
       "nome": "profiles",
       "particao_de": null,
-      "policies": 7,
+      "policies": 8,
       "rls": true,
       "rls_forcado": false,
       "triggers": 4,
       "uso_no_codigo": {
         "edges": 6,
-        "src": 17
+        "src": 19
       }
     },
     {
@@ -6313,9 +6567,9 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 1269760,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 2320,
       "linhas_exatas": true,
       "nome": "psychographic_audit_log",
       "particao_de": null,
@@ -6329,7 +6583,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6341,7 +6595,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 3,
-        "src": 4
+        "src": 6
       }
     },
     {
@@ -6351,10 +6605,10 @@
       "linhas_exatas": true,
       "nome": "push_subscriptions",
       "particao_de": null,
-      "policies": 9,
+      "policies": 10,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 3,
         "src": 2
@@ -6403,6 +6657,22 @@
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "rapport_score_history",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -6479,7 +6749,7 @@
       "linhas_exatas": true,
       "nome": "reminders",
       "particao_de": null,
-      "policies": 4,
+      "policies": 5,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -6562,14 +6832,14 @@
       "policies": 5,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 2
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6585,7 +6855,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 32768,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6635,7 +6905,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": true,
-      "linhas": 7,
+      "linhas": 10,
       "linhas_exatas": true,
       "nome": "rodizio_execucoes",
       "particao_de": null,
@@ -6649,9 +6919,9 @@
       }
     },
     {
-      "bytes": 57344,
+      "bytes": 98304,
       "citada_no_banco": false,
-      "linhas": 63,
+      "linhas": 66,
       "linhas_exatas": true,
       "nome": "role_permissions",
       "particao_de": null,
@@ -6661,13 +6931,13 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 3
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 6,
       "linhas_exatas": true,
       "nome": "rpc_perf_samples",
       "particao_de": null,
@@ -6681,7 +6951,7 @@
       }
     },
     {
-      "bytes": 229376,
+      "bytes": 253952,
       "citada_no_banco": true,
       "linhas": 5,
       "linhas_exatas": true,
@@ -6697,7 +6967,7 @@
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -6713,7 +6983,7 @@
       }
     },
     {
-      "bytes": 147456,
+      "bytes": 114688,
       "citada_no_banco": false,
       "linhas": 5,
       "linhas_exatas": true,
@@ -6857,7 +7127,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 106496,
       "citada_no_banco": true,
       "linhas": 12,
       "linhas_exatas": true,
@@ -6867,6 +7137,22 @@
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "satisfaction_scores",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -6921,7 +7207,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 57344,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7007,7 +7293,7 @@
       "linhas_exatas": true,
       "nome": "secret_rotation_log",
       "particao_de": null,
-      "policies": 4,
+      "policies": 1,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -7097,7 +7383,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 90112,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7158,6 +7444,22 @@
       "uso_no_codigo": {
         "edges": 1,
         "src": 4
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "shared_interests",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
       }
     },
     {
@@ -7257,6 +7559,22 @@
       }
     },
     {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "smart_reminders",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 4,
@@ -7300,7 +7618,7 @@
       "rls_forcado": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 4,
+        "edges": 5,
         "src": 3
       }
     },
@@ -7337,18 +7655,18 @@
       }
     },
     {
-      "bytes": 32768,
-      "citada_no_banco": false,
-      "linhas": 0,
+      "bytes": 770048,
+      "citada_no_banco": true,
+      "linhas": 2318,
       "linhas_exatas": true,
       "nome": "social_behavior_analysis",
       "particao_de": null,
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
-        "edges": 4,
+        "edges": 5,
         "src": 2
       }
     },
@@ -7369,6 +7687,22 @@
       }
     },
     {
+      "bytes": 786432,
+      "citada_no_banco": true,
+      "linhas": 722,
+      "linhas_exatas": true,
+      "nome": "social_insights",
+      "particao_de": null,
+      "policies": 4,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 1
+      }
+    },
+    {
       "bytes": 49152,
       "citada_no_banco": false,
       "linhas": 0,
@@ -7385,7 +7719,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 98304,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7394,7 +7728,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 6,
         "src": 1
@@ -7410,16 +7744,16 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 4,
         "src": 0
       }
     },
     {
-      "bytes": 24576,
-      "citada_no_banco": false,
-      "linhas": 0,
+      "bytes": 499712,
+      "citada_no_banco": true,
+      "linhas": 2320,
       "linhas_exatas": true,
       "nome": "social_sync_queue",
       "particao_de": null,
@@ -7428,7 +7762,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 3,
         "src": 4
       }
     },
@@ -7503,7 +7837,7 @@
       "linhas_exatas": true,
       "nome": "supplier_evaluations",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -7519,7 +7853,7 @@
       "linhas_exatas": true,
       "nome": "supplier_homologations",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 4,
@@ -7535,7 +7869,7 @@
       "linhas_exatas": true,
       "nome": "supplier_qualification_config",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 3,
@@ -7551,7 +7885,7 @@
       "linhas_exatas": true,
       "nome": "supplier_score_history",
       "particao_de": null,
-      "policies": 2,
+      "policies": 3,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -7567,7 +7901,7 @@
       "linhas_exatas": true,
       "nome": "supplier_scores",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -7583,7 +7917,7 @@
       "linhas_exatas": true,
       "nome": "suppliers",
       "particao_de": null,
-      "policies": 4,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 3,
@@ -7657,9 +7991,9 @@
       }
     },
     {
-      "bytes": 106496,
+      "bytes": 212992,
       "citada_no_banco": true,
-      "linhas": 34,
+      "linhas": 443,
       "linhas_exatas": true,
       "nome": "system_health_snapshots",
       "particao_de": null,
@@ -7700,7 +8034,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 0
       }
     },
@@ -7717,7 +8051,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 4
       }
     },
     {
@@ -7762,7 +8096,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 2
@@ -7794,14 +8128,14 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 2
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 40960,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7814,6 +8148,22 @@
       "uso_no_codigo": {
         "edges": 0,
         "src": 1
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "trigger_templates",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
       }
     },
     {
@@ -7833,7 +8183,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 40960,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7846,6 +8196,22 @@
       "uso_no_codigo": {
         "edges": 1,
         "src": 6
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "trigger_usage_log",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
       }
     },
     {
@@ -7881,6 +8247,38 @@
       }
     },
     {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "user_contacts_link",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "user_disc_profile",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 65536,
       "citada_no_banco": true,
       "linhas": 6,
@@ -7897,9 +8295,9 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 4,
       "linhas_exatas": true,
       "nome": "user_known_devices",
       "particao_de": null,
@@ -7915,7 +8313,7 @@
     {
       "bytes": 73728,
       "citada_no_banco": true,
-      "linhas": 1,
+      "linhas": 13,
       "linhas_exatas": true,
       "nome": "user_roles",
       "particao_de": null,
@@ -7925,7 +8323,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 1,
-        "src": 2
+        "src": 4
       }
     },
     {
@@ -7961,7 +8359,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 131072,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -7993,9 +8391,25 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 24576,
       "citada_no_banco": true,
       "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "vak_profiles",
+      "particao_de": null,
+      "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 114688,
+      "citada_no_banco": true,
+      "linhas": 4,
       "linhas_exatas": true,
       "nome": "validation_queue",
       "particao_de": null,
@@ -8098,7 +8512,7 @@
       "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 2,
         "src": 2
@@ -8121,9 +8535,9 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 32768,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "whatsapp_ingestion_logs",
       "particao_de": null,
@@ -8137,9 +8551,9 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 65536,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "whatsapp_instances",
       "particao_de": null,
@@ -8169,7 +8583,7 @@
       }
     },
     {
-      "bytes": 106496,
+      "bytes": 180224,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -8261,7 +8675,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 7
+        "src": 6
       }
     },
     {
@@ -8271,7 +8685,7 @@
       "linhas_exatas": true,
       "nome": "workspace_accounts",
       "particao_de": null,
-      "policies": 4,
+      "policies": 1,
       "rls": true,
       "rls_forcado": false,
       "triggers": 2,
@@ -8300,10 +8714,10 @@
   "tabelas_orfas": {
     "criterio": "0 linhas + nao citada em funcao/view do banco + nenhum .from() em src/ ou supabase/functions/",
     "lista": [
+      "_stg_pac_nums",
       "ai_gateway_metrics_2026_08",
       "ai_gateway_metrics_2026_09",
       "ai_gateway_metrics_2026_10",
-      "ai_gateway_metrics_2026_11",
       "ai_gateway_metrics_2026_12",
       "ai_gateway_metrics_2027_01",
       "ai_recommendation_logs",
@@ -8327,7 +8741,15 @@
     ]
   },
   "whatsapp": {
-    "conexoes": [],
+    "conexoes": [
+      {
+        "atualizada_em": "2026-11-25T10:10:23Z",
+        "nome": "wpp2",
+        "rotulo": "Evolution wpp2 (Singu)",
+        "status": "connecting",
+        "ultima_conexao": null
+      }
+    ],
     "mensagens_7d": 0
   }
 }

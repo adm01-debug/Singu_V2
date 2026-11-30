@@ -3,9 +3,9 @@
   "fonte": "scripts/inventario/gerar-edge-tabela.mjs (le supabase/functions/<funcao>/**/*.ts, sem teste, seguindo _shared/ uma vez)",
   "limites": "leitura estatica: nome de tabela em variavel nao constante, concatenacao e SQL cru ficam de fora; alcance nao prova execucao",
   "resumo": {
-    "funcoes": 109,
+    "funcoes": 110,
     "funcoes_sem_tabela": 5,
-    "tabelas_distintas": 131,
+    "tabelas_distintas": 133,
     "rpcs_distintas": 25
   },
   "funcoes": {
@@ -19,7 +19,9 @@
       ],
       "tabelas": [
         "abm_accounts",
-        "abm_buying_committee"
+        "abm_buying_committee",
+        "deals",
+        "interactions"
       ],
       "rpcs": [],
       "buckets": [],
@@ -688,7 +690,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -720,13 +724,14 @@
       "rpcs": [],
       "buckets": [],
       "invoca_edges": [
+        "crm-automation-monitor",
         "disc-analyzer",
         "social-behavior-analyzer",
         "voice-to-text"
       ]
     },
     "external-data": {
-      "arquivos": 4,
+      "arquivos": 5,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
@@ -739,7 +744,8 @@
         "supabase/functions/_shared/write-error.ts"
       ],
       "tabelas": [
-        "ai_gateway_metrics"
+        "ai_gateway_metrics",
+        "external_data_audit_log"
       ],
       "rpcs": [
         "has_role"
@@ -869,14 +875,15 @@
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
-        "ai_gateway_metrics"
+        "ai_gateway_metrics",
+        "insights"
       ],
       "rpcs": [],
       "buckets": [],
       "invoca_edges": []
     },
     "generate-offer-suggestions": {
-      "arquivos": 1,
+      "arquivos": 2,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts",
@@ -887,6 +894,7 @@
         "contacts",
         "interactions",
         "offer_suggestions",
+        "products",
         "purchase_history",
         "social_behavior_analysis",
         "social_insights"
@@ -1033,7 +1041,8 @@
         "alerts",
         "contacts",
         "lead_score_threshold_automations",
-        "lead_score_threshold_log"
+        "lead_score_threshold_log",
+        "tasks"
       ],
       "rpcs": [
         "enroll_lead_score_contact"
@@ -1071,7 +1080,6 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/best-effort-write.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
@@ -1142,7 +1150,7 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
-        "contacts",
+        "lead_scores",
         "mql_classifications",
         "mql_criteria"
       ],
@@ -1180,6 +1188,7 @@
         "supabase/functions/_shared/best-effort-write.ts"
       ],
       "tabelas": [
+        "contacts",
         "interactions",
         "nurturing_executions",
         "nurturing_workflows",
@@ -1189,7 +1198,9 @@
         "increment_workflow_completed"
       ],
       "buckets": [],
-      "invoca_edges": []
+      "invoca_edges": [
+        "send-transactional-email"
+      ]
     },
     "objection-context-summary": {
       "arquivos": 1,
@@ -1419,7 +1430,9 @@
       ],
       "rpcs": [],
       "buckets": [],
-      "invoca_edges": []
+      "invoca_edges": [
+        "sequence-track"
+      ]
     },
     "sequence-processor": {
       "arquivos": 1,
@@ -1584,13 +1597,28 @@
       "buckets": [],
       "invoca_edges": []
     },
-    "sync-social-interests": {
+    "sync-product-catalog": {
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "products"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "sync-social-interests": {
+      "arquivos": 2,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "contacts",
+        "interactions",
         "psychographic_audit_log",
         "social_behavior_analysis",
         "social_sync_queue"
@@ -1999,8 +2027,8 @@
       "lead-scorer",
       "lux-webhook",
       "mcp-server",
-      "mql-evaluator",
       "next-best-action",
+      "nurturing-runner",
       "objection-handler",
       "phone-validator",
       "revops-snapshot-builder",
@@ -2010,6 +2038,7 @@
       "smart-reminders",
       "social-behavior-analyzer",
       "suggest-next-action",
+      "sync-social-interests",
       "template-success-notifications",
       "weekly-digest",
       "whatsapp-import"
@@ -2056,6 +2085,7 @@
       "deal-room-share"
     ],
     "deals": [
+      "abm-account-scorer",
       "mcp-server"
     ],
     "device_login_notifications": [
@@ -2086,6 +2116,9 @@
     ],
     "email_verifications": [
       "email-verifier"
+    ],
+    "external_data_audit_log": [
+      "external-data"
     ],
     "favorite_templates": [
       "template-success-notifications"
@@ -2130,7 +2163,8 @@
       "process-webhook-dlq"
     ],
     "insights": [
-      "check-notifications"
+      "check-notifications",
+      "generate-insights"
     ],
     "intent_scores": [
       "intent-aggregator"
@@ -2144,6 +2178,7 @@
       "intent-tracker"
     ],
     "interactions": [
+      "abm-account-scorer",
       "bitrix24-webhook",
       "check-health-alerts",
       "check-notifications",
@@ -2166,6 +2201,7 @@
       "smart-reminders",
       "social-behavior-analyzer",
       "suggest-next-action",
+      "sync-social-interests",
       "voice-to-text",
       "weekly-digest"
     ],
@@ -2189,7 +2225,8 @@
       "lead-scorer"
     ],
     "lead_scores": [
-      "lead-scorer"
+      "lead-scorer",
+      "mql-evaluator"
     ],
     "life_events": [
       "check-notifications",
@@ -2242,6 +2279,10 @@
     ],
     "phone_validations": [
       "phone-validator"
+    ],
+    "products": [
+      "generate-offer-suggestions",
+      "sync-product-catalog"
     ],
     "profiles": [
       "health",
@@ -2351,6 +2392,7 @@
       "system-health"
     ],
     "tasks": [
+      "lead-score-threshold-runner",
       "nurturing-runner"
     ],
     "trigger_usage_history": [
@@ -2440,6 +2482,7 @@
     ],
     "has_role": [
       "connection-introspect",
+      "evolution-api",
       "external-data",
       "incoming-webhook",
       "retry-behavioral-profile"
