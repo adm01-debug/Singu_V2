@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c731e92e2fb6ed56ee5450f307bd2d425d8d722a",
+  "sha": "ee4dcb026377ddaa0e8becb6dd82c4773927dd24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-29 16:12 UTC",
+  "generated_at": "2026-11-30 11:13 UTC",
   "files_total": 4099,
   "code_files": 3613,
   "code_lines": 489077
@@ -311551,10 +311551,23 @@
   }
  },
  "git": {
-  "sha": "c731e92e2fb6ed56ee5450f307bd2d425d8d722a",
+  "sha": "ee4dcb026377ddaa0e8becb6dd82c4773927dd24",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ee4dcb0",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "chore: inventario do estado real [auto] (#389)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edge-tabela.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json",
+     "inventario/estado/tabelas-uso.json"
+    ]
+   },
    {
     "sha": "c731e92",
     "date": "2026-11-29",
@@ -311943,17 +311956,6 @@
     "files": [
      "supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql"
     ]
-   },
-   {
-    "sha": "7912bb2",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "chore(ci): desbloquear gate RLS — baseline DEFINER 119 e contadores de produção (#358)",
-    "files": [
-     "docs/qa/security-definer-audit.md",
-     "scripts/rls-matrix/rls-baseline.json",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -312034,8 +312036,8 @@
     2
    ],
    [
-    "docs/qa/security-definer-audit.md",
-    2
+    "inventario/estado/banco.json",
+    1
    ]
   ]
  }

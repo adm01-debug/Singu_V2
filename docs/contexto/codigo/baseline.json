@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c731e92e2fb6ed56ee5450f307bd2d425d8d722a",
+  "commit": "ee4dcb026377ddaa0e8becb6dd82c4773927dd24",
   "branch": "main",
-  "data_commit": "2026-11-29T12:14:14-03:00",
+  "data_commit": "2026-11-30T07:30:44-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee4dcb0",
+    "data": "2026-11-30",
+    "assunto": "chore: inventario do estado real [auto] (#389)"
+   },
    {
     "sha": "c731e92",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "e6a9b2a",
     "data": "2026-11-26",
     "assunto": "feat(grupos): tela de grupos economicos com penetracao e prospects (#363)"
-   },
-   {
-    "sha": "0dd35e1",
-    "data": "2026-11-26",
-    "assunto": "feat(social,ofertas): liga social_insights e monta as duas UIs que nenhuma rota exibia (#362)"
    }
   ],
-  "arquivos_mudados_7d": 245,
+  "arquivos_mudados_7d": 250,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,46 +199,46 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "package.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 18
    },
    {
@@ -247,61 +247,61 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/lib/externalData.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "inventario/estado/banco.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 8
+    "mudancas": 10
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 8
+    "mudancas": 9
+   },
+   {
+    "arquivo": "inventario/estado/tabelas-uso.json",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 216
+    "commits": 217
    },
    {
     "autor": "devin-ai-integration[bot]",

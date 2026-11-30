@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: inventario do estado real [auto] (#389)",
    "docs: reverifica 5 itens não-verificáveis da auditoria por query direta (#387)",
    "fix(rbac): alinha router e mapa de permissoes das rotas (#386)",
    "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)",
-   "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)",
-   "feat(crm): registrar e remover compras no historico do contato (#385)"
+   "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)"
   ]
  },
  "pr_template": null,
