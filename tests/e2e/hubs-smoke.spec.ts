@@ -71,6 +71,9 @@ test.describe('Hubs — smoke E2E (Rodada 50/10)', () => {
   });
 
   test('Ask CRM: evento global open-ask-crm é ouvido pelo AppLayout', async ({ page }) => {
+    // Sem a sessao do projeto `e2e-setup`: este teste depende de estar em /auth, e
+    // `Auth.tsx:40-44` redireciona quem ja esta autenticado.
+    await page.context().clearCookies();
     await page.goto('/auth');
     // Basta que o dispatch não lance — o listener só existe pós-login,
     // então validamos o contrato do evento (nome + payload) sem depender de sessão.

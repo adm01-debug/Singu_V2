@@ -14,10 +14,25 @@ export function requireWritableEnvironment(): void {
   );
 }
 
+/** Onde o projeto `e2e-setup` guarda a sessao reaproveitada pelos demais projetos. */
+export const ESTADO_AUTENTICADO = 'e2e/.auth/user.json';
+
+/**
+ * Garante uma sessao autenticada na pagina.
+ *
+ * O projeto `e2e-setup` do playwright.config.ts ja fez o login e os projetos de navegador
+ * herdam o `storageState`, entao o caminho normal aqui e so navegar e constatar que a
+ * sessao existe — sem bater no Supabase de novo. O login de verdade ficou como fallback,
+ * para quem roda um spec isolado sem o projeto de setup.
+ */
 export async function loginWithTestUser(page: Page): Promise<void> {
-  await page.goto('/auth');
+  await page.goto('/');
+  if (!new URL(page.url()).pathname.startsWith('/auth')) {
+    return;
+  }
+
   await page.getByLabel(/e-?mail/i).fill(EMAIL!);
   await page.getByLabel(/^senha$/i).fill(PASS!);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 30_000 });
 }

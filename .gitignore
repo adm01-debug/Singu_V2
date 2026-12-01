@@ -71,3 +71,4 @@ supabase/.temp/cli-latest
 
 # Arquivo local do projeto (bundles/relatorios de auditoria) - ver AGENTS.md
 /_docs/
+e2e/.auth/

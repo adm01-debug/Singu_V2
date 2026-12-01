@@ -5,32 +5,40 @@ import { loginWithTestUser, requireTestCredentials } from '../../e2e/support/aut
  * E2E tests for Auth flow: login, navigation, and logout.
  */
 test.describe('Autenticação e Navegação E2E', () => {
-  test('deve redirecionar usuário não autenticado para /auth', async ({ page }) => {
-    await page.goto('/');
-    await expect(page).toHaveURL(/\/auth/);
-    await expect(page.getByRole('heading', { name: 'SINGU', exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeVisible();
-  });
+  // Estes tres exercitam a propria tela de login, entao precisam rodar SEM a sessao que o
+  // projeto `e2e-setup` guarda: `Auth.tsx:40-44` redireciona quem ja esta autenticado.
+  test.describe('sem sessao', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('deve alternar entre Login e Cadastro no formulário', async ({ page }) => {
-    await page.goto('/auth');
+    test('deve redirecionar usuário não autenticado para /auth', async ({ page }) => {
+      await page.goto('/');
+      await expect(page).toHaveURL(/\/auth/);
+      await expect(page.getByRole('heading', { name: 'SINGU', exact: true }).first()).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeVisible();
+    });
 
-    await expect(page.getByRole('heading', { name: 'Entrar', exact: true })).toBeVisible();
+    test('deve alternar entre Login e Cadastro no formulário', async ({ page }) => {
+      await page.goto('/auth');
 
-    await page.getByRole('button', { name: 'Criar conta', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Criar conta', exact: true })).toBeVisible();
-    await expect(page.locator('label[for="firstName"]')).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Entrar', exact: true })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Entrar', exact: true })).toBeVisible();
-  });
+      await page.getByRole('button', { name: 'Criar conta', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Criar conta', exact: true })).toBeVisible();
+      await expect(page.locator('label[for="firstName"]')).toBeVisible();
 
-  test('deve validar campos obrigatórios no login', async ({ page }) => {
-    await page.goto('/auth');
-    await page.click('button[type="submit"]');
-    
-    await expect(page.locator('text=Email inválido')).toBeVisible();
-    await expect(page.locator('text=Senha deve ter no mínimo 6 caracteres')).toBeVisible();
+      await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Entrar', exact: true })).toBeVisible();
+    });
+
+    test('deve validar campos obrigatórios no login', async ({ page }) => {
+      await page.goto('/auth');
+      await page.click('button[type="submit"]');
+
+      await expect(page.locator('text=Email inválido')).toBeVisible();
+      // A politica de senha subiu de 6 para 12 caracteres (SEG-004): o schema unico em
+      // src/domain/validationSchemas.ts espelha o que o Supabase Auth exige em producao.
+      await expect(page.locator('text=Senha deve ter no mínimo 12 caracteres')).toBeVisible();
+    });
   });
 
   test('deve permitir navegação entre páginas protegidas após login', async ({ page }) => {
