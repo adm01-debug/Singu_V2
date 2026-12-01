@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d59aa7616` · branch `main` · 2026-12-01 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39c716febb` · branch `main` · 2026-12-01 17:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -453,7 +453,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alerts` | `title` | obrigatório |
 | `alerts` | `dismissed` | default FALSE |
 | `alerts` | `created_at` | default NOW() |
-| `alerts` | `(tabela)` | constraint alerts_type_check CHECK ( type = ANY (ARRAY[ 'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsel … |
+| `alerts` | `(tabela)` | constraint alerts_type_check CHECK (type = ANY (ARRAY[ 'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsell … |
 | `applied_objection_responses` | `id` | PK; default gen_random_uuid() |
 | `applied_objection_responses` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `applied_objection_responses` | `objection` | obrigatório |
@@ -1621,7 +1621,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `answered` | compara, escreve | `src/components/csat/CSATPanel.tsx`<br>`src/hooks/useCSATSurveys.ts`<br>`src/hooks/useNpsSurveys.ts`<br>`src/pages/NPS.tsx`<br>`src/pages/PublicSurvey.tsx` |
 | `status` | `approved` | compara, escreve | `src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
 | `status` | `archived` | compara | `src/components/sequences/SequenceCard.tsx` |
-| `status` | `ativo` | compara | `src/components/company-detail/CompanyProfileCard.tsx` |
+| `status` | `ativo` | compara, filtra | `src/components/company-detail/CompanyProfileCard.tsx`<br>`supabase/functions/coop004-pacs-report/index.ts` |
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
 | `status` | `blocked` | escreve | `src/components/deal-rooms/MilestoneKanban.tsx` |
 | `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
@@ -3842,6 +3842,7 @@ _nenhum item encontrado_
 | `MIN_SAMPLE` | `5` | `supabase/functions/auto-regen-behavioral-profiles/index.ts` |
 | `MAX_BYTES` | `512` | `supabase/functions/bitrix24-webhook/index.ts` |
 | `PAGE` | `1000` | `supabase/functions/bulk-revalidate/index.ts` |
+| `GRUPO_ECONOMICO_COOP` | `'45c6c11e-d898-4d98-a997-d427619d867d'` | `supabase/functions/coop004-pacs-report/index.ts` |
 | `SLO_TARGET` | `99.5` | `supabase/functions/error-budget/index.ts` |
 | `WINDOW_HOURS` | `720` | `supabase/functions/error-budget/index.ts` |
 | `SAMPLE_INTERVAL_MIN` | `5` | `supabase/functions/error-budget/index.ts` |
@@ -4788,7 +4789,7 @@ _nenhum item encontrado_
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +824 linhas — lista completa em `context.json` | |
+| … +825 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5482,6 +5483,7 @@ _nenhum item encontrado_
 | guardBody always calls req.json() so it must not be used for form-urlencoded: | `supabase/functions/bitrix24-webhook/index.ts` |
 | 🔒 Cron secret validation | `supabase/functions/check-notifications/index.ts` |
 | clear-must-reset-flag | `supabase/functions/clear-must-reset-flag/index.ts` |
+| **somente quando `cnpj IS NULL`** — nunca sobrescreve um CNPJ existente. Devolve as | `supabase/functions/coop003-executor/index.ts` |
 | ── Rate limit ── | `supabase/functions/disc-analyzer/index.ts` |
 | F/F19: service-role caller deve fornecer userId no body; JWT caller usa userId do token | `supabase/functions/disc-analyzer/index.ts` |
 | Atualiza somente contatos sem avatar personalizado (IS NULL) | `supabase/functions/evolution-webhook/events.ts` |
@@ -5577,5 +5579,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_proximas_respostas LIMIT 20) pr), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +68 linhas — lista completa em `context.json` | |

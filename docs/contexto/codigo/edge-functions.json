@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 112,
+ "total": 114,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -11,6 +11,8 @@
   "check-health-alerts",
   "check-notifications",
   "client-notifications",
+  "coop003-executor",
+  "coop004-pacs-report",
   "cs-health-recalc",
   "deal-room-buyer-view",
   "dual-write-proxy",
@@ -678,7 +680,7 @@
    "nome": "client-notifications",
    "entrada": "supabase/functions/client-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 268,
+   "linhas": 271,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -935,6 +937,64 @@
    "testes": 0
   },
   {
+   "nome": "coop003-executor",
+   "entrada": "supabase/functions/coop003-executor/index.ts",
+   "arquivos": 1,
+   "linhas": 71,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "coop003_exec"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "coop004-pacs-report",
+   "entrada": "supabase/functions/coop004-pacs-report/index.ts",
+   "arquivos": 1,
+   "linhas": 64,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "companies"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "crm-automation-monitor",
    "entrada": "supabase/functions/crm-automation-monitor/index.ts",
    "arquivos": 1,
@@ -973,7 +1033,7 @@
    "nome": "cs-health-recalc",
    "entrada": "supabase/functions/cs-health-recalc/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 122,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3686,7 +3746,7 @@
    "nome": "template-success-notifications",
    "entrada": "supabase/functions/template-success-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 246,
+   "linhas": 248,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

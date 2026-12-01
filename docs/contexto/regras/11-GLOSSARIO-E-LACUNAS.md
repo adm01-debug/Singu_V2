@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d59aa7616` · branch `main` · 2026-12-01 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39c716febb` · branch `main` · 2026-12-01 17:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -391,14 +391,17 @@ _nenhum item encontrado_
 | status | valor `todas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useParceiros.ts` |
 | status | valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useQualidadeCadastral.ts` |
 | coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
+| coluna | coluna `cnpj_base` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `extra_data_rf` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `grupo_economico_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `intent_score` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_crm` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_fantasia` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `ramo_atividade` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `razao_social` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `status` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `tipo_cooperativa` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `cargo` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `metaprogram_profile` usada no código não existe no schema de `contacts` |  |
@@ -616,10 +619,7 @@ _nenhum item encontrado_
 | rpc | RPC `rpc_fantasma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `sem_args` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| rpc | RPC `sobrecarga` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| rpc | RPC `soma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| … +71 linhas — lista completa em `context.json` | | |
+| … +74 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

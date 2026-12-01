@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d59aa7616` · branch `main` · 2026-12-01 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39c716febb` · branch `main` · 2026-12-01 17:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 440 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 443 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -407,6 +407,8 @@
 - `supabase/functions/conversation-analyzer/index.ts`
 - `supabase/functions/conversation-coaching-digest/index.ts`
 - `supabase/functions/conversational-search/index.ts`
+- `supabase/functions/coop003-executor/index.ts`
+- `supabase/functions/coop004-pacs-report/index.ts`
 - `supabase/functions/crm-automation-monitor/index.ts`
 - `supabase/functions/cs-health-recalc/index.ts`
 - `supabase/functions/deal-room-buyer-view/index.ts`
@@ -470,9 +472,7 @@
 - `supabase/functions/suggest-next-action/index.ts`
 - `supabase/functions/sync-product-catalog/index.ts`
 - `supabase/functions/sync-social-interests/index.ts`
-- `supabase/functions/system-health/index.ts`
-- `supabase/functions/template-success-notifications/index.ts`
-- … +290 (lista completa em `context.json`)
+- … +293 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -735,6 +735,8 @@
 - `check-health-alerts`
 - `check-notifications`
 - `client-notifications`
+- `coop003-executor`
+- `coop004-pacs-report`
 - `cs-health-recalc`
 - `deal-room-buyer-view`
 - `dual-write-proxy`

@@ -11976,6 +11976,12 @@
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
+  "supabase/functions/coop003-executor/index.ts": [
+   "supabase/functions/_shared/auth.ts"
+  ],
+  "supabase/functions/coop004-pacs-report/index.ts": [
+   "supabase/functions/_shared/auth.ts"
+  ],
   "supabase/functions/crm-automation-monitor/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/best-effort-write.ts",

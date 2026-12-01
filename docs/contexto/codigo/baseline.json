@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d59aa761653b60c582ab4e6068cc02ba02c873f",
+  "commit": "39c716febb67dd509305d65c13cf096ed2565a17",
   "branch": "main",
-  "data_commit": "2026-12-01T14:37:40-03:00",
+  "data_commit": "2026-12-01T14:38:02-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "39c716f",
+    "data": "2026-12-01",
+    "assunto": "chore(edges): recupera coop003-executor e coop004-pacs-report para o repositório (#402)"
+   },
+   {
+    "sha": "eda9c5d",
+    "data": "2026-12-01",
+    "assunto": "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)"
+   },
    {
     "sha": "3d59aa7",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "593125b",
     "data": "2026-12-01",
     "assunto": "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)"
-   },
-   {
-    "sha": "79f1014",
-    "data": "2026-12-01",
-    "assunto": "perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)"
-   },
-   {
-    "sha": "5617b0c",
-    "data": "2026-12-01",
-    "assunto": "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)"
    }
   ],
-  "arquivos_mudados_7d": 234,
+  "arquivos_mudados_7d": 241,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 32
+    "mudancas": 30
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -270,7 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/lib/externalData.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 251
+    "commits": 253
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4013,
-  "arquivos_codigo": 2318,
-  "linhas_codigo": 431940,
+  "arquivos_total": 4017,
+  "arquivos_codigo": 2320,
+  "linhas_codigo": 432082,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -336,9 +336,9 @@
   "modulos": 148,
   "componentes": 1097,
   "hooks": 427,
-  "edge_functions": 112,
+  "edge_functions": 114,
   "tabelas": 544,
-  "migrations": 1138,
+  "migrations": 1140,
   "cron_jobs": 47,
   "testes": 296,
   "workflows": 14,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 180,
-   "linhas": 28693
+   "arquivos": 182,
+   "linhas": 28835
   },
   "tailwind.config.ts": {
    "arquivos": 1,

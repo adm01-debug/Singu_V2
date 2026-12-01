@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3d59aa761653b60c582ab4e6068cc02ba02c873f",
+  "sha": "39c716febb67dd509305d65c13cf096ed2565a17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 17:39 UTC",
-  "files_total": 4119,
-  "code_files": 3634,
-  "code_lines": 491013
+  "generated_at": "2026-12-01 17:42 UTC",
+  "files_total": 4123,
+  "code_files": 3638,
+  "code_lines": 491266
  },
  "version": "1.3.2",
- "facts_hash": "620c69679ed22c56",
+ "facts_hash": "131e9c6f98f1a19b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -272,9 +272,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1315,
+   ".sql": 1317,
    ".tsx": 1208,
-   ".ts": 946,
+   ".ts": 948,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -290,6 +290,8 @@
     "check-health-alerts",
     "check-notifications",
     "client-notifications",
+    "coop003-executor",
+    "coop004-pacs-report",
     "cs-health-recalc",
     "deal-room-buyer-view",
     "dual-write-proxy",
@@ -1789,7 +1791,7 @@
      }
     ],
     "constraints": [
-     "constraint alerts_type_check CHECK ( type = ANY (ARRAY[ 'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsel …"
+     "constraint alerts_type_check CHECK (type = ANY (ARRAY[ 'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsell …"
     ],
     "src": "supabase/migrations/20260110000002_baseline_compat_idempotente.sql",
     "comment": "",
@@ -65007,9 +65009,9 @@
     "args": "p_data text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260308184909_coop005_exec_function.sql",
+    "src": "supabase/migrations/20261201023500_registra_coop003_exec.sql",
     "security_definer": false,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE parts text[]; line text; upd int := 0; skp int := 0; dup int := 0; BEGIN FOREACH line IN ARRAY string_to_array(p_data, E'\\n') LOOP IF line = '' OR line IS NULL THEN CONTINUE; END IF; parts := string_to_array(line, '|'); IF array_length(parts, 1) = 3 THEN BEGIN UPDATE companies SET cnpj = parts[2], merge_notes = to_jsonb(CONCAT(COALESCE(merge_notes #>> '{}', ''), '|COOP-005:cnpj=' || parts[2] || '|metodo=' || parts[3])) WHERE id = parts[1]::uuid AND cnpj IS NULL; IF FOUND THEN upd := upd + 1; ELSE skp := skp + 1; END IF; EXCEPTION WHEN unique_violation THEN dup := dup + 1; END; END IF; END LOOP; RETURN jsonb_build_object('updated', upd, 'skipped', skp, 'duplicates', dup); END",
     "raises": [],
     "tables": [
@@ -87794,6 +87796,8 @@
    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
    "supabase/migrations/20261201020401_metaprogram_analysis_12_eixos.sql",
+   "supabase/migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql",
+   "supabase/migrations/20261201023500_registra_coop003_exec.sql",
    "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
    "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
    "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
@@ -105288,6 +105292,48 @@
     "idempotency": false
    },
    {
+    "name": "coop003-executor",
+    "file": "supabase/functions/coop003-executor/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "coop004-pacs-report",
+    "file": "supabase/functions/coop004-pacs-report/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "companies"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "crm-automation-monitor",
     "file": "supabase/functions/crm-automation-monitor/index.ts",
     "methods": [
@@ -113844,8 +113890,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 180,
-   "lines": 28693,
+   "files": 182,
+   "lines": 28835,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114118,20 +114164,20 @@
     "supabase/functions/conversation-analyzer/index.ts",
     "supabase/functions/conversation-coaching-digest/index.ts",
     "supabase/functions/conversational-search/index.ts",
+    "supabase/functions/coop003-executor/index.ts",
+    "supabase/functions/coop004-pacs-report/index.ts",
     "supabase/functions/crm-automation-monitor/index.ts",
     "supabase/functions/cs-health-recalc/index.ts",
     "supabase/functions/deal-room-buyer-view/index.ts",
     "supabase/functions/deal-room-health/index.ts",
     "supabase/functions/deal-room-share/index.ts",
-    "supabase/functions/demand-forecast/index.ts",
-    "supabase/functions/detect-churn-risk/index.ts",
-    "supabase/functions/detect-new-device/index.ts"
+    "supabase/functions/demand-forecast/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1138,
-   "lines": 106065,
+   "files": 1140,
+   "lines": 106176,
    "tables": [
     "users"
    ],
@@ -114749,6 +114795,7 @@
      "src/pages/tarefas/CreateTaskDialog.tsx",
      "src/pages/tarefas/TaskDetailDrawer.tsx",
      "supabase/functions/ai-assistant/index.ts",
+     "supabase/functions/coop004-pacs-report/index.ts",
      "supabase/functions/health-aggregate/index.ts",
      "supabase/functions/health/index.ts",
      "supabase/functions/mcp-server/index.ts",
@@ -117752,14 +117799,17 @@
     "challenges",
     "city",
     "cnpj",
+    "cnpj_base",
     "deleted_at",
     "employee_count",
     "extra_data_rf",
     "financial_health",
+    "grupo_economico_id",
     "id",
     "industry",
     "intent_score",
     "logo_url",
+    "merge_notes",
     "name",
     "nome_crm",
     "nome_fantasia",
@@ -117768,6 +117818,7 @@
     "razao_social",
     "state",
     "status",
+    "tipo_cooperativa",
     "user_id",
     "version",
     "website"
@@ -120600,6 +120651,8 @@
     "supabase/functions/conversation-analyzer/index.ts",
     "supabase/functions/conversation-coaching-digest/index.ts",
     "supabase/functions/conversational-search/index.ts",
+    "supabase/functions/coop003-executor/index.ts",
+    "supabase/functions/coop004-pacs-report/index.ts",
     "supabase/functions/crm-automation-monitor/index.ts",
     "supabase/functions/cs-health-recalc/index.ts",
     "supabase/functions/deal-room-buyer-view/index.ts",
@@ -120699,6 +120752,8 @@
     "supabase/functions/conversation-analyzer/index.ts",
     "supabase/functions/conversation-coaching-digest/index.ts",
     "supabase/functions/conversational-search/index.ts",
+    "supabase/functions/coop003-executor/index.ts",
+    "supabase/functions/coop004-pacs-report/index.ts",
     "supabase/functions/crm-automation-monitor/index.ts",
     "supabase/functions/cs-health-recalc/index.ts",
     "supabase/functions/deal-room-buyer-view/index.ts",
@@ -120916,6 +120971,9 @@
    ],
    "compute_revops_kpis": [
     "src/hooks/useRevOps.ts"
+   ],
+   "coop003_exec": [
+    "supabase/functions/coop003-executor/index.ts"
    ],
    "cs_renewal_pipeline": [
     "src/hooks/useCustomerSuccess.ts"
@@ -122349,11 +122407,19 @@
    },
    {
     "table": "companies",
+    "column": "cnpj_base"
+   },
+   {
+    "table": "companies",
     "column": "deleted_at"
    },
    {
     "table": "companies",
     "column": "extra_data_rf"
+   },
+   {
+    "table": "companies",
+    "column": "grupo_economico_id"
    },
    {
     "table": "companies",
@@ -122378,6 +122444,10 @@
    {
     "table": "companies",
     "column": "status"
+   },
+   {
+    "table": "companies",
+    "column": "tipo_cooperativa"
    },
    {
     "table": "contacts",
@@ -129940,6 +130010,10 @@
     "msg": ",\n    "
    },
    {
+    "file": "supabase/migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql",
+    "msg": "::text,\n  "
+   },
+   {
     "file": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
     "msg": "\n      WHEN NEW.type ILIKE "
    },
@@ -130884,6 +130958,10 @@
     "text": "clear-must-reset-flag"
    },
    {
+    "file": "supabase/functions/coop003-executor/index.ts",
+    "text": "**somente quando `cnpj IS NULL`** — nunca sobrescreve um CNPJ existente. Devolve as"
+   },
+   {
     "file": "supabase/functions/disc-analyzer/index.ts",
     "text": "── Rate limit ──"
    },
@@ -131530,6 +131608,10 @@
    {
     "file": "supabase/migrations/20261126150000_suppliers_carriers_admin_read.sql",
     "text": "_owner_or_admin_mfa` dessas 12 tabelas liberam o admin apenas com"
+   },
+   {
+    "file": "supabase/migrations/20261201023500_registra_coop003_exec.sql",
+    "text": "*somente quando esta nulo** (`AND cnpj IS NULL`), anexando a marca"
    }
   ],
   "db_constraints": [
@@ -132216,7 +132298,7 @@
    {
     "table": "alerts",
     "column": "(tabela)",
-    "rule": "constraint alerts_type_check CHECK ( type = ANY (ARRAY[ 'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsel …"
+    "rule": "constraint alerts_type_check CHECK (type = ANY (ARRAY[ 'relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsell …"
    },
    {
     "table": "applied_objection_responses",
@@ -154896,6 +154978,11 @@
     "value": "1000"
    },
    {
+    "file": "supabase/functions/coop004-pacs-report/index.ts",
+    "name": "GRUPO_ECONOMICO_COOP",
+    "value": "'45c6c11e-d898-4d98-a997-d427619d867d'"
+   },
+   {
     "file": "supabase/functions/error-budget/index.ts",
     "name": "SLO_TARGET",
     "value": "99.5"
@@ -165314,6 +165401,12 @@
     "field": "role",
     "value": "user",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/coop004-pacs-report/index.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/crm-automation-monitor/index.ts",
@@ -204333,9 +204426,9 @@
     "args": "p_data text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260308184909_coop005_exec_function.sql",
+    "src": "supabase/migrations/20261201023500_registra_coop003_exec.sql",
     "security_definer": false,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE parts text[]; line text; upd int := 0; skp int := 0; dup int := 0; BEGIN FOREACH line IN ARRAY string_to_array(p_data, E'\\n') LOOP IF line = '' OR line IS NULL THEN CONTINUE; END IF; parts := string_to_array(line, '|'); IF array_length(parts, 1) = 3 THEN BEGIN UPDATE companies SET cnpj = parts[2], merge_notes = to_jsonb(CONCAT(COALESCE(merge_notes #>> '{}', ''), '|COOP-005:cnpj=' || parts[2] || '|metodo=' || parts[3])) WHERE id = parts[1]::uuid AND cnpj IS NULL; IF FOUND THEN upd := upd + 1; ELSE skp := skp + 1; END IF; EXCEPTION WHEN unique_violation THEN dup := dup + 1; END; END IF; END LOOP; RETURN jsonb_build_object('updated', upd, 'skipped', skp, 'duplicates', dup); END",
     "raises": [],
     "tables": [
@@ -216817,7 +216910,8 @@
       "compara:src/components/company-detail/CompanyCommercialTab.tsx"
      ],
      "ativo": [
-      "compara:src/components/company-detail/CompanyProfileCard.tsx"
+      "compara:src/components/company-detail/CompanyProfileCard.tsx",
+      "filtra:supabase/functions/coop004-pacs-report/index.ts"
      ],
      "good": [
       "compara:src/components/contact-detail/ConsolidatedHealthPanel.tsx",
@@ -224402,6 +224496,8 @@
    "supabase/functions/conversation-analyzer/index.ts",
    "supabase/functions/conversation-coaching-digest/index.ts",
    "supabase/functions/conversational-search/index.ts",
+   "supabase/functions/coop003-executor/index.ts",
+   "supabase/functions/coop004-pacs-report/index.ts",
    "supabase/functions/crm-automation-monitor/index.ts",
    "supabase/functions/cs-health-recalc/index.ts",
    "supabase/functions/deal-room-buyer-view/index.ts",
@@ -224740,6 +224836,7 @@
    "supabase/migrations/20261127000000_legado_dormant_reativado.sql",
    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+   "supabase/migrations/20261201023500_registra_coop003_exec.sql",
    "supabase/tests/get_contact_sidebar_by_phone.sql",
    "tests/rls/ai_gateway_health_mttr.sql",
    "tests/rls/atomic_queue_claims_contract.sql",
@@ -225017,6 +225114,8 @@
    "check-health-alerts",
    "check-notifications",
    "client-notifications",
+   "coop003-executor",
+   "coop004-pacs-report",
    "cs-health-recalc",
    "deal-room-buyer-view",
    "dual-write-proxy",
@@ -241014,12 +241113,22 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `cnpj_base` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `deleted_at` usada no código não existe no schema de `companies`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `extra_data_rf` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `grupo_economico_id` usada no código não existe no schema de `companies`",
     "where": []
    },
    {
@@ -241050,6 +241159,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `status` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `tipo_cooperativa` usada no código não existe no schema de `companies`",
     "where": []
    },
    {
@@ -297497,7 +297611,7 @@
   },
   "supabase/functions/client-notifications/index.ts": {
    "path": "supabase/functions/client-notifications/index.ts",
-   "lines": 268,
+   "lines": 271,
    "tables": [
     {
      "table": "contacts",
@@ -298515,6 +298629,61 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/coop003-executor/index.ts": {
+   "path": "supabase/functions/coop003-executor/index.ts",
+   "lines": 71,
+   "rpc": [
+    "coop003_exec"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "**somente quando `cnpj IS NULL`** — nunca sobrescreve um CNPJ existente. Devolve as"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/coop004-pacs-report/index.ts": {
+   "path": "supabase/functions/coop004-pacs-report/index.ts",
+   "lines": 64,
+   "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "companies": [
+     "cnpj",
+     "cnpj_base",
+     "grupo_economico_id",
+     "id",
+     "merge_notes",
+     "nome_crm",
+     "status",
+     "tipo_cooperativa"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "GRUPO_ECONOMICO_COOP",
+     "value": "'45c6c11e-d898-4d98-a997-d427619d867d'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "filtra"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/crm-automation-monitor/index.ts": {
    "path": "supabase/functions/crm-automation-monitor/index.ts",
    "lines": 85,
@@ -298571,7 +298740,7 @@
   },
   "supabase/functions/cs-health-recalc/index.ts": {
    "path": "supabase/functions/cs-health-recalc/index.ts",
-   "lines": 120,
+   "lines": 122,
    "tables": [
     {
      "table": "cs_accounts",
@@ -305292,7 +305461,7 @@
   },
   "supabase/functions/template-success-notifications/index.ts": {
    "path": "supabase/functions/template-success-notifications/index.ts",
-   "lines": 246,
+   "lines": 248,
    "tables": [
     {
      "table": "profiles",
@@ -311707,6 +311876,21 @@
    "path": "supabase/migrations/20261201020401_metaprogram_analysis_12_eixos.sql",
    "lines": 40
   },
+  "supabase/migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql": {
+   "path": "supabase/migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql",
+   "lines": 58,
+   "errors": [
+    "::text,\n  "
+   ]
+  },
+  "supabase/migrations/20261201023500_registra_coop003_exec.sql": {
+   "path": "supabase/migrations/20261201023500_registra_coop003_exec.sql",
+   "lines": 53,
+   "rule_comments": [
+    "*somente quando esta nulo** (`AND cnpj IS NULL`), anexando a marca"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql": {
    "path": "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
    "lines": 86
@@ -312456,10 +312640,34 @@
   }
  },
  "git": {
-  "sha": "3d59aa761653b60c582ab4e6068cc02ba02c873f",
+  "sha": "39c716febb67dd509305d65c13cf096ed2565a17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "39c716f",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(edges): recupera coop003-executor e coop004-pacs-report para o repositório (#402)",
+    "files": [
+     "supabase/config.toml",
+     "supabase/functions/coop003-executor/index.ts",
+     "supabase/functions/coop004-pacs-report/index.ts",
+     "supabase/migrations/20261201023500_registra_coop003_exec.sql"
+    ]
+   },
+   {
+    "sha": "eda9c5d",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)",
+    "files": [
+     "supabase/functions/client-notifications/index.ts",
+     "supabase/functions/cs-health-recalc/index.ts",
+     "supabase/functions/template-success-notifications/index.ts",
+     "supabase/migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql"
+    ]
+   },
    {
     "sha": "3d59aa7",
     "date": "2026-12-01",
@@ -312798,45 +313006,19 @@
      "src/components/crm/RelationshipKPIsDashboard.tsx",
      "src/components/dashboard/DashboardStatsGrid.tsx"
     ]
-   },
-   {
-    "sha": "2f19ce7",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore: remove a herança de deploy do Lovable (#395)",
-    "files": [
-     "index.html",
-     "package-lock.json",
-     "package.json",
-     "public/_headers",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/_shared/auth_test.ts",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "51bb410",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(db): chave de criptografia de conexões passa a vir do Vault (#398)",
-    "files": [
-     "docs/qa/security-definer-audit.md",
-     "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/config.toml",
+    3
+   ],
    [
     "tests/e2e/navigation.spec.ts",
     3
    ],
    [
     "src/pages/ContatoDetalhe.tsx",
-    2
-   ],
-   [
-    "supabase/config.toml",
     2
    ],
    [
@@ -312896,15 +313078,15 @@
     2
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
-    "src/hooks/useMetaprogramAnalysis.ts",
+    "supabase/functions/coop003-executor/index.ts",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/functions/coop004-pacs-report/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261201023500_registra_coop003_exec.sql",
     1
    ]
   ]

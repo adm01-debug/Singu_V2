@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2154)",
-   "SQL (1315)",
+   "TypeScript (2156)",
+   "SQL (1317)",
    "Markdown (168)",
    "Shell (148)",
    "JavaScript (143)",
@@ -1421,6 +1421,8 @@
    "check-health-alerts",
    "check-notifications",
    "client-notifications",
+   "coop003-executor",
+   "coop004-pacs-report",
    "cs-health-recalc",
    "deal-room-buyer-view",
    "dual-write-proxy",

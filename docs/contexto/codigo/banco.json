@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1138,
+ "migrations": 1140,
  "seeds": [],
  "avisos": [
   "224 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -14843,6 +14843,7 @@
    "usada_no_front": 26,
    "usada_em_edges": [
     "ai-assistant",
+    "coop004-pacs-report",
     "health",
     "health-aggregate",
     "mcp-server",
@@ -78713,6 +78714,11 @@
   },
   {
    "nome": "compute_revops_kpis",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "coop003_exec",
    "definida": true,
    "usada_em": 1
   },
