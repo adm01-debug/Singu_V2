@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "39c716febb67dd509305d65c13cf096ed2565a17",
+  "commit": "894bf4ce8b16eb66973605978d27b68edba6ecfd",
   "branch": "main",
-  "data_commit": "2026-12-01T14:38:02-03:00",
+  "data_commit": "2026-12-01T14:44:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "894bf4c",
+    "data": "2026-12-01",
+    "assunto": "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)"
+   },
    {
     "sha": "39c716f",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "204777a",
     "data": "2026-12-01",
     "assunto": "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)"
-   },
-   {
-    "sha": "593125b",
-    "data": "2026-12-01",
-    "assunto": "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)"
    }
   ],
-  "arquivos_mudados_7d": 241,
+  "arquivos_mudados_7d": 242,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 6
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 253
+    "commits": 254
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4017,
   "arquivos_codigo": 2320,
-  "linhas_codigo": 432082,
+  "linhas_codigo": 432124,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 182,
-   "linhas": 28835
+   "linhas": 28877
   },
   "tailwind.config.ts": {
    "arquivos": 1,

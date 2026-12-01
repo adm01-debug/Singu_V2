@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "39c716febb67dd509305d65c13cf096ed2565a17",
+  "sha": "894bf4ce8b16eb66973605978d27b68edba6ecfd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 17:42 UTC",
+  "generated_at": "2026-12-01 17:46 UTC",
   "files_total": 4123,
   "code_files": 3638,
-  "code_lines": 491266
+  "code_lines": 491308
  },
  "version": "1.3.2",
- "facts_hash": "131e9c6f98f1a19b",
+ "facts_hash": "ee31e578a79f4a5c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113891,7 +113891,7 @@
   {
    "module": "supabase/functions",
    "files": 182,
-   "lines": 28835,
+   "lines": 28877,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -119617,6 +119617,7 @@
     "failed_at",
     "id",
     "phone",
+    "phone_number",
     "provider_message_id",
     "replied_at",
     "sent_at",
@@ -167512,6 +167513,12 @@
     "file": "supabase/functions/send-sms-campaign/index.ts",
     "field": "status",
     "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-sms-campaign/index.ts",
+    "field": "status",
+    "value": "failed",
     "kind": "escreve"
    },
    {
@@ -303749,7 +303756,7 @@
   },
   "supabase/functions/send-sms-campaign/index.ts": {
    "path": "supabase/functions/send-sms-campaign/index.ts",
-   "lines": 194,
+   "lines": 236,
    "tables": [
     {
      "table": "sms_campaigns",
@@ -303774,6 +303781,10 @@
     {
      "table": "sms_campaign_recipients",
      "op": "upsert"
+    },
+    {
+     "table": "sms_campaigns",
+     "op": "update"
     },
     {
      "table": "sms_campaigns",
@@ -303822,7 +303833,7 @@
      "campaign_id",
      "contact_id",
      "id",
-     "phone"
+     "phone_number"
     ]
    },
    "env": [
@@ -303857,6 +303868,11 @@
     {
      "field": "status",
      "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "escreve"
     },
     {
@@ -312640,10 +312656,19 @@
   }
  },
  "git": {
-  "sha": "39c716febb67dd509305d65c13cf096ed2565a17",
+  "sha": "894bf4ce8b16eb66973605978d27b68edba6ecfd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "894bf4c",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)",
+    "files": [
+     "supabase/functions/send-sms-campaign/index.ts"
+    ]
+   },
    {
     "sha": "39c716f",
     "date": "2026-12-01",
@@ -312995,17 +313020,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "e108c5a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(ui): remove os três números inventados das telas (#396)",
-    "files": [
-     "src/components/crm/NextBestAction.tsx",
-     "src/components/crm/RelationshipKPIsDashboard.tsx",
-     "src/components/dashboard/DashboardStatsGrid.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -313078,15 +313092,15 @@
     2
    ],
    [
+    "supabase/functions/send-sms-campaign/index.ts",
+    1
+   ],
+   [
     "supabase/functions/coop003-executor/index.ts",
     1
    ],
    [
     "supabase/functions/coop004-pacs-report/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261201023500_registra_coop003_exec.sql",
     1
    ]
   ]

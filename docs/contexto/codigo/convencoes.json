@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)",
    "chore(edges): recupera coop003-executor e coop004-pacs-report para o repositório (#402)",
    "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)",
    "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)",
-   "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)",
-   "feat(bitrix): saída do Singu para o Bitrix24 (#427)"
+   "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)"
   ]
  },
  "pr_template": null,

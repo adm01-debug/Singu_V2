@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `39c716febb67dd509305d65c13cf096ed2565a17` (2026-12-01T14:38:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `894bf4ce8b16eb66973605978d27b68edba6ecfd` (2026-12-01T14:44:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4017 |
 | arquivos_codigo | 2320 |
-| linhas_codigo | 432082 |
+| linhas_codigo | 432124 |
 | rotas | 128 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -469,14 +469,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26488 nós · 42478 arestas · 3177 comunidades · grafo do commit `39c716fe`
+- 26488 nós · 42478 arestas · 3177 comunidades · grafo do commit `894bf4ce`
 - comunidades maiores: react (701), @tanstack/react-query (597), framer-motion (323), sonner (282), ref_lib (268), ref_components (263), 02_tables.sql (259), ref_types (249), date-fns (248), 📖 Dicionário de Dados — SINGU CRM (224), ref_npm_supabase (214), withAuth (177)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (30)
-- .github/workflows/ci.yml (21)
+- CHANGELOG.md (29)
+- .github/workflows/ci.yml (20)
 - src/app/AppRoutes.tsx (20)
 - src/components/layout/AppSidebar.tsx (19)
 - supabase/functions/external-data/tables.ts (19)
@@ -609,6 +609,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `894bf4c` fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)
 - 2026-12-01 `39c716f` chore(edges): recupera coop003-executor e coop004-pacs-report para o repositório (#402)
 - 2026-12-01 `eda9c5d` fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)
 - 2026-12-01 `3d59aa7` feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)
@@ -623,7 +624,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `f5e4042` fix(dashboard): "Avançar" e "Ver lista completa" eram botões sem ação (#421)
 - 2026-12-01 `33db81b` feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)
 - 2026-12-01 `af7280f` chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)
-- 2026-12-01 `81b23fb` fix(seg): política de senha forte no servidor e no front (#400)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

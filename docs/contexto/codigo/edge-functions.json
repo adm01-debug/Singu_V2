@@ -3179,7 +3179,7 @@
    "nome": "send-sms-campaign",
    "entrada": "supabase/functions/send-sms-campaign/index.ts",
    "arquivos": 1,
-   "linhas": 194,
+   "linhas": 236,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
