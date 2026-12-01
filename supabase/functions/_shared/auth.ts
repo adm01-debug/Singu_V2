@@ -68,8 +68,9 @@ export async function timingSafeStringEqual(a: string, b: string): Promise<boole
 
 // Allowed origins for CORS — restrict to known app domains.
 // ALLOWED_ORIGINS[0] e o padrao devolvido a quem nao esta na lista, entao precisa ser o
-// site canonico de producao (conferido ao vivo em 01/12/2026: singu-v2.vercel.app responde
-// 200; singu-v2-juca1.vercel.app nao resolve).
+// site canonico de producao: https://singu-v2.vercel.app responde 200 com o app
+// (<title>SINGU - CRM Inteligente</title>), conferido ao vivo em 01/12/2026, e e o mesmo
+// valor do campo `homepage` do package.json e da allowlist que ja existia aqui.
 const ALLOWED_ORIGINS = [
   "https://singu-v2.vercel.app",
   "http://localhost:8080",
