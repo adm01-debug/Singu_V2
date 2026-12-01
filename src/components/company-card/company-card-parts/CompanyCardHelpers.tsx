@@ -21,8 +21,7 @@ export function getAvatarInitial(name: string): string {
   return (cleaned || name || 'E')[0].toUpperCase();
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
-export function hashStringToHue(str: string): number {
+function hashStringToHue(str: string): number {
   let hash = 2166136261;
   for (let i = 0; i < str.length; i++) { hash ^= str.charCodeAt(i); hash = Math.imul(hash, 16777619); }
   return Math.abs(hash) % 360;
