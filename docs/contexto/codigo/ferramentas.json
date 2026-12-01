@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2140)",
+   "TypeScript (2141)",
    "SQL (1309)",
    "Markdown (167)",
    "Shell (148)",
@@ -1669,13 +1669,12 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 115,
+  "rotas_protegidas": 116,
   "rotas_publicas": [
    "/*",
    "/auth",
    "/design-system",
    "/dr/:token",
-   "/eventos",
    "/f/:slug",
    "/lm/:slug",
    "/lp/:slug",

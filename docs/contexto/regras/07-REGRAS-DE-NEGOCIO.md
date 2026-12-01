@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45dcbd3181` · branch `main` · 2026-12-01 01:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff3b63b82b` · branch `main` · 2026-12-01 01:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4816,7 +4816,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3330 testes em 265 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3334 testes em 266 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5005,6 +5005,7 @@ _nenhum item encontrado_
 | `tests/e2e/contacts.spec.ts` | 5 | Contatos CRUD & Filtros E2E · deve criar um novo contato e aparecer na lista · deve navegar para ficha 360 e validar rapport e histórico familiar · deve validar fluxo de aprovação de sugestões IA … |
 | `e2e/contacts-rapport.spec.ts` | 4 | Contacts Rapport & Intelligence · CRUD de contatos com Hobbies e Interesses · Filtro por Hobbies e Interesses · Ficha 360: Edição Inline de Família e Histórico |
 | `e2e/smoke.spec.ts` | 4 | SINGU Smoke Tests · jornada A: dashboard → criar contato · jornada B: pipeline → mover deal · jornada C: inbox → completar tarefa → desfazer |
+| `src/app/__tests__/rotas-protegidas.test.ts` | 4 | AppRoutes: guarda de rota · encontra as rotas do arquivo · nenhuma rota autenticada fica sem guarda · /eventos esta protegida |
 | `src/components/analytics/DataHealthWidget.contract.test.tsx` | 4 | Contrato agregado da saúde dos dados · converte a escala de 0 a 10 e mostra os totais reais sem inventar tabelas · distingue pontuação ausente de zero real · distingue ausência de métricas de falha na consulta |
 | `src/components/carnegie/__tests__/MessageReviewPanel.test.tsx` | 4 | MessageReviewPanel · começa vazio, com o botão desabilitado · mensagem sem problema não mostra ponto de atenção nem nota inventada · aponta os problemas e aplica a versão sugerida ao rascunho |
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 4 | GlobalCommandBar RBAC · anuncia as rotas gateadas quando o usuario nao tem papel (fail-open) · esconde a rota gateada quando o papel nao tem a permissao · mantem visiveis as rotas fora do mapa de permissoes |

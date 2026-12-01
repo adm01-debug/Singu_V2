@@ -32243,8 +32243,10 @@
    "arquivos_puxados": 19
   },
   {
-   "protegida": false,
-   "wrappers": [],
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
    "pai": null,
    "indice": false,
    "lazy": true,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "45dcbd3181a060162cb890e4b2271085fc79d5ee",
+  "commit": "ff3b63b82b3b284a49a555fef00c9a3dafb5c0df",
   "branch": "main",
-  "data_commit": "2026-11-30T22:47:43-03:00",
+  "data_commit": "2026-11-30T22:47:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ff3b63b",
+    "data": "2026-11-30",
+    "assunto": "fix(rotas): /eventos passa a exigir login e MFA (#393)"
+   },
    {
     "sha": "45dcbd3",
     "data": "2026-11-30",
@@ -126,11 +131,6 @@
     "sha": "9ca772e",
     "data": "2026-11-26",
     "assunto": "feat(parceiros): tela de fornecedores e transportadoras com ranking, qualidade e homologacao (#366)"
-   },
-   {
-    "sha": "6409ca4",
-    "data": "2026-11-26",
-    "assunto": "feat(admin): tela de readiness dos dados por tabela (#365)"
    }
   ],
   "arquivos_mudados_7d": 149,
@@ -164,11 +164,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "docs/auditoria/planejado-x-implementado-20261128",
-    "mudancas": 16
+    "pasta": "src/app/AppRoutes.tsx",
+    "mudancas": 17
    },
    {
-    "pasta": "src/app/AppRoutes.tsx",
+    "pasta": "docs/auditoria/planejado-x-implementado-20261128",
     "mudancas": 16
    },
    {
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 219
+    "commits": 220
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3995,
-  "arquivos_codigo": 2304,
-  "linhas_codigo": 430427,
+  "arquivos_total": 3996,
+  "arquivos_codigo": 2305,
+  "linhas_codigo": 430487,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
   "itens_menu": 79,
-  "modulos": 144,
+  "modulos": 145,
   "componentes": 1095,
   "hooks": 426,
   "edge_functions": 110,
   "tabelas": 544,
   "migrations": 1132,
   "cron_jobs": 47,
-  "testes": 290,
+  "testes": 291,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 167
@@ -651,8 +651,8 @@
    "linhas": 3069
   },
   "src/app": {
-   "arquivos": 6,
-   "linhas": 618
+   "arquivos": 7,
+   "linhas": 678
   },
   "src/components": {
    "arquivos": 1020,

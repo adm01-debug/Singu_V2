@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 290,
+ "total": 291,
  "por_tipo": {
   "contrato": 42,
   "e2e": 12,
   "pytest": 9,
-  "unit": 225
+  "unit": 226
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 104
+   "arquivos": 105
   },
   {
    "padrao": "tests/",
@@ -639,6 +639,13 @@
    "linhas": 362,
    "testa": [],
    "casos": 71
+  },
+  {
+   "arquivo": "src/app/__tests__/rotas-protegidas.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/components/admin/conexoes/WebhookReplayButton.test.tsx",

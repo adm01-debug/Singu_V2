@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "45dcbd3181a060162cb890e4b2271085fc79d5ee",
+  "sha": "ff3b63b82b3b284a49a555fef00c9a3dafb5c0df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 01:49 UTC",
-  "files_total": 4100,
-  "code_files": 3614,
-  "code_lines": 489178
+  "generated_at": "2026-12-01 01:52 UTC",
+  "files_total": 4101,
+  "code_files": 3615,
+  "code_lines": 489238
  },
  "version": "1.3.2",
- "facts_hash": "72150f070ac909f7",
+ "facts_hash": "4279f06fe038fbf8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1309,
    ".tsx": 1206,
-   ".ts": 934,
+   ".ts": 935,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -108125,8 +108125,8 @@
    },
    {
     "path": "/eventos",
-    "component": "P.EventosCliente",
-    "guard": "",
+    "component": "P",
+    "guard": "Protected",
     "roles": [],
     "file": "src/app/AppRoutes.tsx"
    },
@@ -111930,6 +111930,22 @@
    {
     "guard": "Protected",
     "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/__tests__/rotas-protegidas.test.ts"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/__tests__/rotas-protegidas.test.ts"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/__tests__/rotas-protegidas.test.ts"
    }
   ]
  },
@@ -112296,8 +112312,8 @@
   },
   {
    "module": "src/app",
-   "files": 6,
-   "lines": 618,
+   "files": 7,
+   "lines": 678,
    "tables": [],
    "exports": [
     "AppChrome.tsx: DeferredAppChrome",
@@ -112311,9 +112327,12 @@
    "deps": [
     "@tanstack/react-query",
     "framer-motion",
+    "node:fs",
+    "node:path",
     "react",
     "react-helmet-async",
-    "react-router-dom"
+    "react-router-dom",
+    "vitest"
    ],
    "imports_modules": [
     "src/components",
@@ -112328,7 +112347,8 @@
     "src/app/AppRoutes.tsx",
     "src/app/composeProviders.tsx",
     "src/app/lazyPages.tsx",
-    "src/app/queryClient.ts"
+    "src/app/queryClient.ts",
+    "src/app/__tests__/rotas-protegidas.test.ts"
    ]
   },
   {
@@ -176300,6 +176320,22 @@
     "name": "should produce same result for duplicate requests"
    },
    {
+    "file": "src/app/__tests__/rotas-protegidas.test.ts",
+    "name": "AppRoutes: guarda de rota"
+   },
+   {
+    "file": "src/app/__tests__/rotas-protegidas.test.ts",
+    "name": "encontra as rotas do arquivo"
+   },
+   {
+    "file": "src/app/__tests__/rotas-protegidas.test.ts",
+    "name": "nenhuma rota autenticada fica sem guarda"
+   },
+   {
+    "file": "src/app/__tests__/rotas-protegidas.test.ts",
+    "name": "/eventos esta protegida"
+   },
+   {
     "file": "src/components/admin/RequireAdmin.test.tsx",
     "name": "Banner MFA administrativo"
    },
@@ -236613,6 +236649,22 @@
    {
     "guard": "Protected",
     "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/__tests__/rotas-protegidas.test.ts"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/__tests__/rotas-protegidas.test.ts"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/__tests__/rotas-protegidas.test.ts"
    }
   ],
   "protected_routes": [
@@ -236793,6 +236845,13 @@
    },
    {
     "path": "/erp",
+    "component": "P",
+    "guard": "Protected",
+    "roles": [],
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "path": "/eventos",
     "component": "P",
     "guard": "Protected",
     "roles": [],
@@ -249217,8 +249276,8 @@
     },
     {
      "path": "/eventos",
-     "component": "P.EventosCliente",
-     "guard": "",
+     "component": "P",
+     "guard": "Protected",
      "roles": []
     },
     {
@@ -249424,6 +249483,7 @@
     "Protected",
     "RequireAuth",
     "Protected",
+    "Protected",
     "Protected"
    ]
   },
@@ -249510,6 +249570,22 @@
    "temporal": [
     "gcTime: 30 * 60 * 1000,",
     "staleTime: 5 * 60 * 1000,"
+   ]
+  },
+  "src/app/__tests__/rotas-protegidas.test.ts": {
+   "path": "src/app/__tests__/rotas-protegidas.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "guards": [
+    "Protected",
+    "Protected",
+    "Protected"
+   ],
+   "tests": [
+    "AppRoutes: guarda de rota",
+    "encontra as rotas do arquivo",
+    "nenhuma rota autenticada fica sem guarda",
+    "/eventos esta protegida"
    ]
   },
   "src/components/ScrollToTop.tsx": {
@@ -311579,10 +311655,20 @@
   }
  },
  "git": {
-  "sha": "45dcbd3181a060162cb890e4b2271085fc79d5ee",
+  "sha": "ff3b63b82b3b284a49a555fef00c9a3dafb5c0df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ff3b63b",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(rotas): /eventos passa a exigir login e MFA (#393)",
+    "files": [
+     "src/app/AppRoutes.tsx",
+     "src/app/__tests__/rotas-protegidas.test.ts"
+    ]
+   },
    {
     "sha": "45dcbd3",
     "date": "2026-11-30",
@@ -311971,20 +312057,6 @@
      "src/components/company-detail/CompanyInsightsTab.tsx",
      "src/components/company-detail/insights/KeyContactsStrategicCard.tsx"
     ]
-   },
-   {
-    "sha": "7d2a052",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: evidencia do match social nas ofertas (coluna inexistente causava perda silenciosa) (#360)",
-    "files": [
-     "src/components/crm/commercial/OfferSuggestionsElite.test.tsx",
-     "src/components/crm/commercial/OfferSuggestionsElite.tsx",
-     "src/components/crm/commercial/components/SocialMatchPanel.tsx",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/generate-offer-suggestions/index.ts",
-     "supabase/migrations/20261126090000_offer_suggestions_metadata_social_match.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -311994,7 +312066,7 @@
    ],
    [
     "src/app/AppRoutes.tsx",
-    13
+    14
    ],
    [
     "src/components/layout/AppSidebar.tsx",
@@ -312045,10 +312117,6 @@
     2
    ],
    [
-    "supabase/functions/generate-offer-suggestions/index.ts",
-    2
-   ],
-   [
     "src/lib/navigationLabels.ts",
     2
    ],
@@ -312063,6 +312131,10 @@
    [
     "src/pages/Parceiros.tsx",
     2
+   ],
+   [
+    "src/app/__tests__/rotas-protegidas.test.ts",
+    1
    ],
    [
     "tests/integration/external-data-rls-scope.test.ts",
