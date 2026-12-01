@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { startOfWeek, endOfWeek, subWeeks } from 'date-fns';
 import type { Tables } from '@/integrations/supabase/types';
+import { calcularTopCompanies, type TopCompany } from './dashboard/topCompanies';
 
 type Contact = Tables<'contacts'>;
 type Company = Tables<'companies'>;
@@ -40,6 +41,7 @@ export interface DashboardStats {
   interactionChange: string;
   scoreChange: string;
   topContacts: TopContact[];
+  topCompanies: TopCompany[];
   recentActivities: RecentActivity[];
   interactionSparkline: number[];
   loading: boolean;
@@ -69,6 +71,7 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
         interactionChange: '',
         scoreChange: '',
         topContacts: [],
+        topCompanies: [],
         recentActivities: [],
         interactionSparkline: [],
         loading: true,
@@ -276,6 +279,8 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
         : `${interactionDiff} vs semana anterior`,
       scoreChange: '+0% vs mês anterior',
       topContacts,
+      // CORE-052: ranking de empresas, sobre as mesmas listas ja carregadas.
+      topCompanies: calcularTopCompanies(contacts, companies, interactions),
       recentActivities,
       interactionSparkline,
       loading: false,
