@@ -178,7 +178,8 @@ BEGIN
       SELECT 1 FROM public.contacts
       WHERE (id = primary_id AND email <> 'principal@example.test')
          OR (id = secondary_id AND deleted_at IS NOT NULL)
-    ) OR EXISTS (SELECT 1 FROM public.audit_log WHERE entity_id = primary_id AND old_data ? 'merged_from') THEN
+    ) OR EXISTS (SELECT 1 FROM public.audit_log WHERE entity_id = primary_id
+      AND old_data ? 'merged_from' AND created_at >= date_trunc('month', now())) THEN
     RAISE EXCEPTION 'Falha da auditoria não reverteu os registros';
   END IF;
   PERFORM set_config('rls.merge_fail_audit', 'off', true);
@@ -192,15 +193,18 @@ BEGIN
     OR NOT EXISTS (SELECT 1 FROM public.custom_field_values
       WHERE entity_id = primary_id AND value_text = 'Preservado')
     OR NOT EXISTS (SELECT 1 FROM public.favorites WHERE entity_id = primary_id AND entity_type = 'contact')
-    OR NOT EXISTS (SELECT 1 FROM public.audit_log WHERE entity_id = secondary_id AND action = 'INSERT')
-    OR (SELECT count(*) FROM public.audit_log WHERE entity_id = primary_id AND old_data ? 'merged_from') <> 1 THEN
+    OR NOT EXISTS (SELECT 1 FROM public.audit_log WHERE entity_id = secondary_id
+      AND action = 'INSERT' AND created_at >= date_trunc('month', now()))
+    OR (SELECT count(*) FROM public.audit_log WHERE entity_id = primary_id
+      AND old_data ? 'merged_from' AND created_at >= date_trunc('month', now())) <> 1 THEN
     RAISE EXCEPTION 'Mesclagem de contato incompleta';
   END IF;
   result := public.merge_records_atomically('contacts', primary_id, secondary_id,
     '{"email":"retry@example.test"}');
   IF result->>'already_merged' IS DISTINCT FROM 'true'
     OR EXISTS (SELECT 1 FROM public.contacts WHERE id = primary_id AND email <> 'confirmado@example.test')
-    OR (SELECT count(*) FROM public.audit_log WHERE entity_id = primary_id AND old_data ? 'merged_from') <> 1 THEN
+    OR (SELECT count(*) FROM public.audit_log WHERE entity_id = primary_id
+      AND old_data ? 'merged_from' AND created_at >= date_trunc('month', now())) <> 1 THEN
     RAISE EXCEPTION 'Retry alterou novamente os registros ou duplicou auditoria';
   END IF;
   result := public.merge_contacts(primary_id, secondary_id);
@@ -233,7 +237,7 @@ BEGIN
       AND numero_normalizado = '11900000001')
     OR (SELECT count(*) FROM public.audit_log WHERE
       entity_id = current_setting('rls.merge_company_primary')::uuid
-      AND old_data ? 'merged_from') <> 1 THEN
+      AND old_data ? 'merged_from' AND created_at >= date_trunc('month', now())) <> 1 THEN
     RAISE EXCEPTION 'Mesclagem de empresa perdeu o vínculo do contato';
   END IF;
   result := public.merge_records_atomically('companies',
