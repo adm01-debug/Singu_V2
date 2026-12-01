@@ -59,8 +59,6 @@ export const DashboardStatsGrid = React.memo(function DashboardStatsGrid({ stats
     {
       title: 'Closing Score (Avg)',
       value: `${stats.averageClosingScore}%`,
-      change: '+2% vs ontem',
-      changeType: 'positive' as const,
       icon: Users,
       gradientTone: 'success' as const,
       subtitle: 'Probabilidade de fechamento',
