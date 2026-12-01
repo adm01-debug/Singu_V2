@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 110,
+ "total": 111,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -32,6 +32,7 @@
   "retry-behavioral-profile",
   "revops-snapshot-builder",
   "send-sms-campaign",
+  "send-survey",
   "sequence-processor",
   "sequence-track",
   "smart-notify",
@@ -1564,9 +1565,11 @@
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
-   "chamada_por_edges": [],
+   "chamada_por_edges": [
+    "send-survey"
+   ],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -3116,6 +3119,41 @@
    "chamada_pelo_front": [
     "src/hooks/useSmsCampaigns.ts"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-survey",
+   "entrada": "supabase/functions/send-survey/index.ts",
+   "arquivos": 1,
+   "linhas": 198,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "contacts",
+    "csat_surveys",
+    "whatsapp_instances"
+   ],
+   "rpcs": [],
+   "env": [
+    "APP_PUBLIC_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "evolution-api"
+   ],
+   "hosts_externos": [
+    "singu-v2.vercel.app"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

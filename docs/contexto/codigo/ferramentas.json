@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2151)",
+   "TypeScript (2152)",
    "SQL (1314)",
    "Markdown (168)",
    "Shell (148)",
@@ -936,6 +936,7 @@
    "VITE_VAPID_PUBLIC_KEY"
   ],
   "usadas_nas_edges": [
+   "APP_PUBLIC_URL",
    "BITRIX_APPLICATION_TOKEN",
    "BITRIX_CLIENT_ID",
    "BITRIX_CLIENT_SECRET",
@@ -1094,6 +1095,10 @@
     "arquivos": 4
    },
    {
+    "host": "singu-v2.vercel.app",
+    "arquivos": 4
+   },
+   {
     "host": "test.supabase.co",
     "arquivos": 4
    },
@@ -1111,10 +1116,6 @@
    },
    {
     "host": "api.supabase.com",
-    "arquivos": 3
-   },
-   {
-    "host": "singu-v2.vercel.app",
     "arquivos": 3
    },
    {
@@ -1441,6 +1442,7 @@
    "retry-behavioral-profile",
    "revops-snapshot-builder",
    "send-sms-campaign",
+   "send-survey",
    "sequence-processor",
    "sequence-track",
    "smart-notify",

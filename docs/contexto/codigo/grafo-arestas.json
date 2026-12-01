@@ -12306,6 +12306,10 @@
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/validate.ts"
   ],
+  "supabase/functions/send-survey/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/validate.ts"
+  ],
   "supabase/functions/send-transactional-email/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",

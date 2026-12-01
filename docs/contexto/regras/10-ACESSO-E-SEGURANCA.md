@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc8e19b9f8` · branch `main` · 2026-12-01 15:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07c8a7a598` · branch `main` · 2026-12-01 16:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 438 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 439 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -457,6 +457,7 @@
 - `supabase/functions/rfm-analyzer/index.ts`
 - `supabase/functions/send-push-notification/index.ts`
 - `supabase/functions/send-sms-campaign/index.ts`
+- `supabase/functions/send-survey/index.ts`
 - `supabase/functions/sequence-processor/index.ts`
 - `supabase/functions/sequence-track/index.ts`
 - `supabase/functions/smart-notify/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/system-health/index.ts`
 - `supabase/functions/template-success-notifications/index.ts`
 - `supabase/functions/territory-optimization/index.ts`
-- `supabase/functions/validate-access/index.ts`
-- … +288 (lista completa em `context.json`)
+- … +289 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -757,6 +757,7 @@
 - `revops-snapshot-builder`
 - `send-sms-campaign`
 - `sequence-processor`
+- `send-survey`
 - `sequence-track`
 - `smart-notify`
 - `social-events-detector`

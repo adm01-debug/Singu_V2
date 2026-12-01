@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bc8e19b9f8637987e20632ce78406e76f900c390",
+  "sha": "07c8a7a5982f58e8decd2d8665c58067cb29ad64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 15:33 UTC",
-  "files_total": 4115,
-  "code_files": 3630,
-  "code_lines": 490436
+  "generated_at": "2026-12-01 16:12 UTC",
+  "files_total": 4116,
+  "code_files": 3631,
+  "code_lines": 490690
  },
  "version": "1.3.2",
- "facts_hash": "86b4e776c9a1af53",
+ "facts_hash": "1d3d304040284cc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1314,
    ".tsx": 1207,
-   ".ts": 944,
+   ".ts": 945,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -312,6 +312,7 @@
     "revops-snapshot-builder",
     "send-sms-campaign",
     "sequence-processor",
+    "send-survey",
     "sequence-track",
     "smart-notify",
     "social-events-detector",
@@ -106836,6 +106837,35 @@
     "idempotency": false
    },
    {
+    "name": "send-survey",
+    "file": "supabase/functions/send-survey/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "contacts",
+     "csat_surveys",
+     "whatsapp_instances"
+    ],
+    "env": [
+     "APP_PUBLIC_URL",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [
+     "evolution-api"
+    ],
+    "doc": "MKT-047: despacho da pesquisa de satisfacao pelo canal escolhido. O que ja existia e nao foi tocado: a tabela `csat_surveys` com `public_token`, as RPCs SECURITY DEFINER `get_public_csat_survey` / `submit_public_csat_survey`, a tela publica `/survey/:token` e os hooks de leitura e estatistica. O que …",
+    "errors": [],
+    "side_effects": [
+     "invoke("
+    ],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "send-transactional-email",
     "file": "supabase/functions/send-transactional-email/index.ts",
     "methods": [
@@ -112847,7 +112877,7 @@
   {
    "module": "src/hooks",
    "files": 462,
-   "lines": 60689,
+   "lines": 60745,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113780,8 +113810,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 178,
-   "lines": 28294,
+   "files": 179,
+   "lines": 28492,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -113818,6 +113848,7 @@
     "cron_secrets",
     "cs_accounts",
     "cs_health_signals",
+    "csat_surveys",
     "deal_forecasts",
     "deal_room_milestones",
     "deal_room_stakeholders",
@@ -113951,6 +113982,7 @@
     "mutations.ts: handleMutation",
     "tables.ts: ALLOWED_RPCS, AllowedRpc, isAllowedRpc, ALLOWED_TABLES, AllowedTable, USER_RLS_READ_ONLY_TABLES",
     "catalog.ts: CatalogItem, ProductRow, MAX_CANDIDATES_PER_CONTACT, MIN_CANDIDATES_PER_CONTACT, priceOf, normalizeText",
+    "index.ts: semBarraFinal, montarMensagem, normalizarTelefone",
     "index.ts: buildHtmlBody",
     "analysis.ts: tokenize, rankTokens, deriveKeywords, deriveInterests, mergeUnique"
    ],
@@ -115089,6 +115121,7 @@
      "supabase/functions/revops-snapshot-builder/index.ts",
      "supabase/functions/rfm-analyzer/index.ts",
      "supabase/functions/send-sms-campaign/index.ts",
+     "supabase/functions/send-survey/index.ts",
      "supabase/functions/sequence-processor/index.ts",
      "supabase/functions/smart-reminders/index.ts",
      "supabase/functions/social-behavior-analyzer/index.ts",
@@ -115290,14 +115323,16 @@
     "select": [
      "src/hooks/useCSATSurveys.ts",
      "src/hooks/useNpsSurveys.ts",
-     "src/hooks/useUnifiedNotifications.ts"
+     "src/hooks/useUnifiedNotifications.ts",
+     "supabase/functions/send-survey/index.ts"
     ],
     "insert": [
      "src/hooks/useCSATSurveys.ts"
     ],
     "update": [
      "src/hooks/useCSATSurveys.ts",
-     "src/hooks/useNpsSurveys.ts"
+     "src/hooks/useNpsSurveys.ts",
+     "supabase/functions/send-survey/index.ts"
     ],
     "ref": [
      "src/hooks/useNpsSurveys.ts"
@@ -117244,7 +117279,8 @@
    "whatsapp_instances": {
     "select": [
      "src/hooks/useWhatsAppData.ts",
-     "supabase/functions/evolution-webhook/helpers.ts"
+     "supabase/functions/evolution-webhook/helpers.ts",
+     "supabase/functions/send-survey/index.ts"
     ],
     "update": [
      "supabase/functions/evolution-webhook/events.ts"
@@ -119946,6 +119982,9 @@
    "ANTHROPIC_API_KEY": [
     "scripts/regras_negocio/generate.py"
    ],
+   "APP_PUBLIC_URL": [
+    "supabase/functions/send-survey/index.ts"
+   ],
    "AUT03_ISOLATED": [
     "tests/rls/contact-relation-concurrency.mjs"
    ],
@@ -120565,6 +120604,7 @@
     "supabase/functions/rfm-analyzer/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/send-sms-campaign/index.ts",
+    "supabase/functions/send-survey/index.ts",
     "supabase/functions/sequence-processor/index.ts",
     "supabase/functions/sequence-track/index.ts",
     "supabase/functions/smart-notify/index.ts",
@@ -120673,6 +120713,7 @@
     "supabase/functions/semantic-search/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/send-sms-campaign/index.ts",
+    "supabase/functions/send-survey/index.ts",
     "supabase/functions/send-transactional-email/index.ts",
     "supabase/functions/sequence-processor/index.ts",
     "supabase/functions/sequence-track/index.ts",
@@ -121143,6 +121184,9 @@
    ],
    "error-budget": [
     "src/hooks/useErrorBudget.ts"
+   ],
+   "evolution-api": [
+    "supabase/functions/send-survey/index.ts"
    ],
    "external-data": [
     "src/pages/DocsPage.tsx"
@@ -167330,6 +167374,30 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/send-survey/index.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-survey/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-survey/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/send-survey/index.ts",
+    "field": "status",
+    "value": "connected",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/send-transactional-email/index.ts",
     "field": "type",
     "value": "string",
@@ -181309,7 +181377,15 @@
    },
    {
     "file": "src/hooks/useCSATSurveys.contract.test.tsx",
-    "name": "cria uma pesquisa pendente sem inventar nota ou entrega"
+    "name": "cria a pesquisa e pede o despacho, sem inventar nota nem data de envio"
+   },
+   {
+    "file": "src/hooks/useCSATSurveys.contract.test.tsx",
+    "name": "avisa que a pesquisa ficou sem envio quando o despacho falha"
+   },
+   {
+    "file": "src/hooks/useCSATSurveys.contract.test.tsx",
+    "name": "nao confirma envio quando a function responde sem ok"
    },
    {
     "file": "src/hooks/useCSATSurveys.contract.test.tsx",
@@ -186765,6 +186841,10 @@
    },
    {
     "file": "supabase/functions/lead-scorer/index.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "supabase/functions/send-survey/index.ts",
     "call": "invoke("
    },
    {
@@ -213144,6 +213224,10 @@
     "limit": "20"
    },
    {
+    "file": "supabase/functions/send-survey/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/sequence-processor/index.ts",
     "limit": "1"
    },
@@ -216202,6 +216286,7 @@
       "escreve:supabase/functions/semantic-search/index.ts",
       "escreve:supabase/functions/send-push-notification/index.ts",
       "escreve:supabase/functions/send-sms-campaign/index.ts",
+      "escreve:supabase/functions/send-survey/index.ts",
       "escreve:supabase/functions/send-transactional-email/index.ts",
       "escreve:supabase/functions/smart-reminders/index.ts",
       "escreve:supabase/functions/submit-signature/index.ts",
@@ -216465,6 +216550,7 @@
       "compara:src/pages/admin/AdminSegurancaPage.tsx",
       "compara:supabase/functions/_shared/webhook-dlq-contract_test.ts",
       "compara:supabase/functions/get-signature/index.ts",
+      "compara:supabase/functions/send-survey/index.ts",
       "compara:supabase/functions/validation-queue-worker/index.ts",
       "escreve:src/components/contact-detail/ContactTasksPanel.tsx",
       "escreve:src/components/crm/CRMAutomationAuditLog.tsx",
@@ -216612,6 +216698,7 @@
       "escreve:supabase/functions/clear-must-reset-flag/index.ts",
       "escreve:supabase/functions/evolution-webhook/messages.ts",
       "escreve:supabase/functions/send-sms-campaign/index.ts",
+      "escreve:supabase/functions/send-survey/index.ts",
       "filtra:supabase/functions/sequence-processor/index.ts"
      ],
      "completed": [
@@ -216850,7 +216937,8 @@
       "filtra:supabase/migrations/20260719000002_add_missing_performance_indexes.sql"
      ],
      "connected": [
-      "compara:src/components/whatsapp/WhatsAppDashboard.tsx"
+      "compara:src/components/whatsapp/WhatsAppDashboard.tsx",
+      "filtra:supabase/functions/send-survey/index.ts"
      ],
      "unknown": [
       "escreve:src/domain/leadScoring.ts"
@@ -224271,6 +224359,7 @@
    "supabase/functions/rfm-analyzer/index.ts",
    "supabase/functions/send-push-notification/index.ts",
    "supabase/functions/send-sms-campaign/index.ts",
+   "supabase/functions/send-survey/index.ts",
    "supabase/functions/sequence-processor/index.ts",
    "supabase/functions/sequence-track/index.ts",
    "supabase/functions/smart-notify/index.ts",
@@ -224856,6 +224945,7 @@
    "revops-snapshot-builder",
    "send-sms-campaign",
    "sequence-processor",
+   "send-survey",
    "sequence-track",
    "smart-notify",
    "social-events-detector",
@@ -269962,12 +270052,14 @@
   },
   "src/hooks/useCSATSurveys.contract.test.tsx": {
    "path": "src/hooks/useCSATSurveys.contract.test.tsx",
-   "lines": 92,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "Contrato de pesquisas CSAT",
     "consulta apenas CSAT do dono e contato, mantendo a escala de satisfação",
-    "cria uma pesquisa pendente sem inventar nota ou entrega",
+    "cria a pesquisa e pede o despacho, sem inventar nota nem data de envio",
+    "avisa que a pesquisa ficou sem envio quando o despacho falha",
+    "nao confirma envio quando a function responde sem ok",
     "rejeita a nota inválida %s antes de gravar",
     "não confirma uma resposta que não atualizou uma pesquisa aberta CSAT",
     "confirma a resposta somente após o banco retornar a linha gravada"
@@ -269975,7 +270067,7 @@
   },
   "src/hooks/useCSATSurveys.ts": {
    "path": "src/hooks/useCSATSurveys.ts",
-   "lines": 91,
+   "lines": 116,
    "exports": [
     "interface CSATSurvey",
     "function useCSATSurveys"
@@ -269987,7 +270079,7 @@
     },
     {
      "table": "csat_surveys",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "csat_surveys",
@@ -303478,6 +303570,95 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/send-survey/index.ts": {
+   "path": "supabase/functions/send-survey/index.ts",
+   "lines": 198,
+   "exports": [
+    "function semBarraFinal",
+    "function montarMensagem",
+    "function normalizarTelefone"
+   ],
+   "tables": [
+    {
+     "table": "csat_surveys",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_instances",
+     "op": "select"
+    },
+    {
+     "table": "csat_surveys",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "csat_surveys": [
+     "channel",
+     "contact_id",
+     "expires_at",
+     "id",
+     "public_token",
+     "status",
+     "survey_type",
+     "user_id"
+    ],
+    "contacts": [
+     "email",
+     "first_name",
+     "id",
+     "phone",
+     "whatsapp"
+    ],
+    "whatsapp_instances": [
+     "instance_name",
+     "status",
+     "user_id"
+    ]
+   },
+   "invokes": [
+    "evolution-api"
+   ],
+   "env": [
+    "APP_PUBLIC_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "connected",
+     "kind": "filtra"
+    }
+   ],
+   "doc": "MKT-047: despacho da pesquisa de satisfacao pelo canal escolhido. O que ja existia e nao foi tocado: a tabela `csat_surveys` com `public_token`, as RPCs SECURITY DEFINER `get_public_csat_survey` / `submit_public_csat_survey`, a tela publica `/survey/:token` e os hooks de leitura e estatistica. O que …",
+   "side_effects": [
+    "invoke("
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/send-transactional-email/index.ts": {
    "path": "supabase/functions/send-transactional-email/index.ts",
    "lines": 91,
@@ -312113,10 +312294,22 @@
   }
  },
  "git": {
-  "sha": "bc8e19b9f8637987e20632ce78406e76f900c390",
+  "sha": "07c8a7a5982f58e8decd2d8665c58067cb29ad64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "07c8a7a",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)",
+    "files": [
+     "src/hooks/useCSATSurveys.contract.test.tsx",
+     "src/hooks/useCSATSurveys.ts",
+     "supabase/config.toml",
+     "supabase/functions/send-survey/index.ts"
+    ]
+   },
    {
     "sha": "bc8e19b",
     "date": "2026-12-01",
@@ -312456,15 +312649,6 @@
      "supabase/functions/external-data/tables.ts",
      "tests/integration/external-data-rls-scope.test.ts"
     ]
-   },
-   {
-    "sha": "2e986b3",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -312533,19 +312717,19 @@
     2
    ],
    [
-    "src/pages/ContatoDetalhe.tsx",
+    "src/hooks/useCSATSurveys.contract.test.tsx",
     1
    ],
    [
-    "bun.lockb",
+    "src/hooks/useCSATSurveys.ts",
     1
    ],
    [
-    "src/components/dashboard/TopCompaniesCard.tsx",
+    "supabase/config.toml",
     1
    ],
    [
-    "src/components/dashboard/tabs/OverviewTab.tsx",
+    "supabase/functions/send-survey/index.ts",
     1
    ]
   ]

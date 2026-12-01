@@ -1819,11 +1819,11 @@
   {
    "arquivo": "src/hooks/useCSATSurveys.contract.test.tsx",
    "tipo": "contrato",
-   "linhas": 92,
+   "linhas": 123,
    "testa": [
     "src/hooks/useCSATSurveys.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/useDailyKpis.test.tsx",
@@ -3512,6 +3512,7 @@
    "semantic-search",
    "send-push-notification",
    "send-sms-campaign",
+   "send-survey",
    "send-transactional-email",
    "sequence-processor",
    "sequence-track",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc8e19b9f8637987e20632ce78406e76f900c390",
+  "commit": "07c8a7a5982f58e8decd2d8665c58067cb29ad64",
   "branch": "main",
-  "data_commit": "2026-12-01T12:33:21-03:00",
+  "data_commit": "2026-12-01T13:12:09-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "07c8a7a",
+    "data": "2026-12-01",
+    "assunto": "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)"
+   },
    {
     "sha": "bc8e19b",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "e108c5a",
     "data": "2026-12-01",
     "assunto": "fix(ui): remove os três números inventados das telas (#396)"
-   },
-   {
-    "sha": "2f19ce7",
-    "data": "2026-12-01",
-    "assunto": "chore: remove a herança de deploy do Lovable (#395)"
    }
   ],
-  "arquivos_mudados_7d": 216,
+  "arquivos_mudados_7d": 219,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/evolution-webhook/messages.ts",
     "mudancas": 7
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 247
+    "commits": 248
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4009,
-  "arquivos_codigo": 2315,
-  "linhas_codigo": 431367,
+  "arquivos_total": 4010,
+  "arquivos_codigo": 2316,
+  "linhas_codigo": 431621,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "modulos": 147,
   "componentes": 1096,
   "hooks": 428,
-  "edge_functions": 110,
+  "edge_functions": 111,
   "tabelas": 544,
   "migrations": 1137,
   "cron_jobs": 47,
@@ -676,7 +676,7 @@
   },
   "src/hooks": {
    "arquivos": 462,
-   "linhas": 60689
+   "linhas": 60745
   },
   "src/integrations": {
    "arquivos": 3,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 178,
-   "linhas": 28294
+   "arquivos": 179,
+   "linhas": 28492
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -947,7 +947,6 @@
    "detect-new-device",
    "email-verifier",
    "enrich-contacts",
-   "evolution-api",
    "firecrawl-scrape",
    "health-aggregate",
    "objection-context-summary",
