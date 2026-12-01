@@ -48,6 +48,7 @@
 | audit_log_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX audit_log_pkey ON public.audit_log USING btree (id)` |
 | idx_audit_log_action | btree | action | não | sim |  | `CREATE INDEX idx_audit_log_action ON public.audit_log USING btree (action)` |
 | idx_audit_log_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_audit_log_created_at ON public.audit_log USING btree (created_at DESC)` |
+| idx_audit_log_entity_id | btree | entity_id | não | sim | `(entity_id IS NOT NULL)` | `CREATE INDEX idx_audit_log_entity_id ON public.audit_log USING btree (entity_id) WHERE (entity_id IS NOT NULL)` |
 | idx_audit_log_table_action | btree | table_name, action, created_at | não | sim |  | `CREATE INDEX idx_audit_log_table_action ON public.audit_log USING btree (table_name, action, created_at DESC)` |
 
 

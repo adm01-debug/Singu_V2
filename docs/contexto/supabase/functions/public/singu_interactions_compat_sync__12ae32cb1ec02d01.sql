@@ -8,7 +8,7 @@ BEGIN
   -- Valores válidos: whatsapp, call, email, meeting, note, social, system, commercial, sdr_alert
   -- O sync_interaction_fields do CRM fará type↔channel depois
   IF NEW.type IS NOT NULL THEN
-    NEW.type := CASE 
+    NEW.type := CASE
       WHEN NEW.type = ANY(ARRAY['whatsapp','call','email','meeting','note','social','system','commercial','sdr_alert']) THEN NEW.type
       WHEN NEW.type ILIKE '%whats%' OR NEW.type = 'wa' THEN 'whatsapp'
       WHEN NEW.type ILIKE '%email%' OR NEW.type ILIKE '%e-mail%' OR NEW.type = 'mail' THEN 'email'
@@ -23,7 +23,20 @@ BEGIN
     END;
   END IF;
 
-  -- direction default: se NULL, setar outbound  
+  -- NORMALIZAR sentiment para o contrato do app: positive | neutral | negative.
+  -- Valor irreconhecivel vira NULL em vez de um sentimento inventado; a UI ja trata
+  -- NULL como neutro na exibicao (ex.: ContactInteractionsTab.tsx:259).
+  IF NEW.sentiment IS NOT NULL THEN
+    NEW.sentiment := CASE
+      WHEN NEW.sentiment = ANY(ARRAY['positive','neutral','negative']) THEN NEW.sentiment
+      WHEN NEW.sentiment ILIKE '%positiv%' THEN 'positive'
+      WHEN NEW.sentiment ILIKE '%negativ%' THEN 'negative'
+      WHEN NEW.sentiment ILIKE '%neutr%' THEN 'neutral'
+      ELSE NULL
+    END;
+  END IF;
+
+  -- direction default: se NULL, setar outbound
   -- (sync_interaction_fields vai popular initiated_by depois)
   IF NEW.direction IS NULL THEN
     NEW.direction := 'outbound';

@@ -25,12 +25,12 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | functions | 1473 |
 | triggers | 514 |
 | policies (RLS) | 1737 |
-| índices | 1678 |
+| índices | 1679 |
 | tipos/enums | 37 |
 | extensões | 12 |
 | cron jobs | 38 |
 | filas pgmq | 0 |
-| migrations | 766 |
+| migrations | 768 |
 | buckets | 9 |
 | edge functions | n/d |
 | webhooks | 0 |

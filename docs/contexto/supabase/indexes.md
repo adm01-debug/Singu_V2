@@ -366,6 +366,7 @@ Uso e tamanho em `stats.md`.
 | public.audit_log | audit_log_pkey | btree | id | sim | sim |  |
 | public.audit_log | idx_audit_log_action | btree | action | não | sim |  |
 | public.audit_log | idx_audit_log_created_at | btree | created_at | não | sim |  |
+| public.audit_log | idx_audit_log_entity_id | btree | entity_id | não | sim | `(entity_id IS NOT NULL)` |
 | public.audit_log | idx_audit_log_table_action | btree | table_name, action, created_at | não | sim |  |
 | public.automation_executions | automation_executions_pkey | btree | id | sim | sim |  |
 | public.automation_executions | idx_automation_executions_rule_id | btree | rule_id | não | sim |  |

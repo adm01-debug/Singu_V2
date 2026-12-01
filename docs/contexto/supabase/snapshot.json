@@ -199861,8 +199861,13 @@
       {
         "args": "p_user_id uuid, p_entity_type text, p_days integer, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -227061,7 +227066,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0c8305127c25211a",
+        "definition_sha": "4437bd75bc28d1af",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -254247,6 +254252,20 @@
       },
       {
         "columns": [
+          "entity_id"
+        ],
+        "definition": "CREATE INDEX idx_audit_log_entity_id ON public.audit_log USING btree (entity_id) WHERE (entity_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_audit_log_entity_id",
+        "predicate": "(entity_id IS NOT NULL)",
+        "schema": "public",
+        "table": "audit_log"
+      },
+      {
+        "columns": [
           "table_name",
           "action",
           "created_at"
@@ -281003,6 +281022,18 @@
         "statements": 1,
         "statements_sha": "a8089b34ca447c49",
         "version": "20261201092455"
+      },
+      {
+        "name": "normaliza_sentiment_interactions",
+        "statements": 1,
+        "statements_sha": "9e74992ce70de879",
+        "version": "20261201101740"
+      },
+      {
+        "name": "indice_audit_log_entity_id",
+        "statements": 1,
+        "statements_sha": "3261becb6c9c8bb8",
+        "version": "20261201102144"
       }
     ],
     "policies": [

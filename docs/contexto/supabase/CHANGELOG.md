@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 11:30 UTC
+
+- **functions** alterado (2): `public.get_access_audit_log(p_user_id uuid, p_entity_type text, p_days integer, p_limit integer)`, `public.singu_interactions_compat_sync()`
+- **indexes** adicionado (1): `public.idx_audit_log_entity_id`
+- **migrations** adicionado (2): `20261201101740_normaliza_sentiment_interactions`, `20261201102144_indice_audit_log_entity_id`
+
 ## 2026-12-01 10:17 UTC
 
 - **lints** adicionado (14): `policy_auth_fn_not_wrapped:storage.objects.company-logos_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.company-logos_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.company-logos_owner_update`, `policy_auth_fn_not_wrapped:storage.objects.contact-avatars_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.contact-avatars_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.contact-avatars_owner_update`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_read`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_update`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_read`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_update`
