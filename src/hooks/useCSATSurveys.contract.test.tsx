@@ -4,20 +4,23 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCSATSurveys } from './useCSATSurveys';
 
-const mocks = vi.hoisted(() => ({ from: vi.fn(), success: vi.fn(), error: vi.fn() }));
+const mocks = vi.hoisted(() => ({ from: vi.fn(), invoke: vi.fn(), success: vi.fn(), error: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'dono' } }) }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from } }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from, functions: { invoke: mocks.invoke } } }));
 vi.mock('sonner', () => ({ toast: { success: mocks.success, error: mocks.error } }));
 
 function queryResult(data: unknown, error: Error | null = null) {
   const response = Promise.resolve({ data, error });
   const query = {
     select: vi.fn(), eq: vi.fn(), order: vi.fn(), limit: vi.fn(), in: vi.fn(),
-    insert: vi.fn(), update: vi.fn(), maybeSingle: vi.fn(), then: response.then.bind(response),
+    insert: vi.fn(), update: vi.fn(), maybeSingle: vi.fn(), single: vi.fn(),
+    then: response.then.bind(response),
   };
   for (const method of [query.select, query.eq, query.order, query.limit, query.in, query.insert, query.update, query.maybeSingle]) {
     method.mockReturnValue(query);
   }
+  // MKT-047: o `send` precisa do id da linha criada para pedir o despacho.
+  query.single.mockResolvedValue({ data, error });
   return query;
 }
 
@@ -27,6 +30,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   mocks.from.mockReturnValue(queryResult([]));
+  mocks.invoke.mockResolvedValue({ data: { ok: true, channel: 'email' }, error: null });
 });
 afterEach(() => client.clear());
 
@@ -42,16 +46,43 @@ describe('Contrato de pesquisas CSAT', () => {
     expect(result.current.stats).toMatchObject({ total: 3, answered: 2, avgScore: 3, responseRate: 67 });
   });
 
-  it('cria uma pesquisa pendente sem inventar nota ou entrega', async () => {
+  // MKT-047: antes o hook so inseria a linha e dizia "criada". Agora pede o
+  // despacho; o insert continua sem `score` e sem `sent_at` porque quem escreve
+  // `sent_at` e a edge function, e so quando o provedor confirma.
+  it('cria a pesquisa e pede o despacho, sem inventar nota nem data de envio', async () => {
     const { result } = renderHook(() => useCSATSurveys(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    const query = queryResult(null);
+    const query = queryResult({ id: 'pesquisa-1' });
     mocks.from.mockReturnValueOnce(query);
     await act(async () => { await result.current.send.mutateAsync({ contactId: 'contato' }); });
     expect(query.insert).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'dono', contact_id: 'contato', survey_type: 'csat', status: 'pending' }));
     expect(query.insert.mock.calls[0][0]).not.toHaveProperty('score');
     expect(query.insert.mock.calls[0][0]).not.toHaveProperty('sent_at');
-    expect(mocks.success).toHaveBeenCalledWith('Pesquisa CSAT criada!');
+    expect(mocks.invoke).toHaveBeenCalledWith('send-survey', { body: { surveyId: 'pesquisa-1' } });
+    expect(mocks.success).toHaveBeenCalledWith('Pesquisa enviada por e-mail!');
+  });
+
+  it('avisa que a pesquisa ficou sem envio quando o despacho falha', async () => {
+    const { result } = renderHook(() => useCSATSurveys(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    mocks.from.mockReturnValueOnce(queryResult({ id: 'pesquisa-2' }));
+    mocks.invoke.mockResolvedValueOnce({ data: null, error: new Error('Contato sem e-mail para enviar a pesquisa') });
+    await act(async () => {
+      await expect(result.current.send.mutateAsync({ contactId: 'contato' })).rejects.toThrow('não enviada');
+    });
+    expect(mocks.success).not.toHaveBeenCalled();
+    expect(mocks.error).toHaveBeenCalled();
+  });
+
+  it('nao confirma envio quando a function responde sem ok', async () => {
+    const { result } = renderHook(() => useCSATSurveys(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    mocks.from.mockReturnValueOnce(queryResult({ id: 'pesquisa-3' }));
+    mocks.invoke.mockResolvedValueOnce({ data: { ok: false }, error: null });
+    await act(async () => {
+      await expect(result.current.send.mutateAsync({ contactId: 'contato' })).rejects.toThrow('não foi confirmado');
+    });
+    expect(mocks.success).not.toHaveBeenCalled();
   });
 
   it.each([0, 6, 1.5, NaN])('rejeita a nota inválida %s antes de gravar', async score => {

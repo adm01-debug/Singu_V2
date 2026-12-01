@@ -43,10 +43,19 @@ export function useCSATSurveys(contactId?: string) {
     refetchOnWindowFocus: false,
   });
 
+  /**
+   * MKT-047: antes isto so inseria a linha com status 'pending' e `sent_at`
+   * nulo — a pesquisa nunca chegava ao cliente, apesar de a tela publica
+   * `/survey/:token` e as RPCs publicas ja existirem. Agora cria e manda o
+   * link pelo canal escolhido, via edge function `send-survey`.
+   *
+   * Se a entrega falhar, a pesquisa fica 'pending' de proposito: e o estado
+   * verdadeiro, e da para tentar de novo sem duplicar o registro.
+   */
   const send = useMutation({
     mutationFn: async (input: { contactId: string; interactionId?: string; ticketId?: string; channel?: string }) => {
       if (!user) throw new Error('Não autenticado');
-      const { error } = await supabase.from('csat_surveys').insert({
+      const { data: criada, error } = await supabase.from('csat_surveys').insert({
         user_id: user.id,
         contact_id: input.contactId,
         survey_type: 'csat',
@@ -54,10 +63,26 @@ export function useCSATSurveys(contactId?: string) {
         ticket_id: input.ticketId || null,
         channel: input.channel || 'email',
         status: 'pending',
-      });
+      }).select('id').single();
       if (error) throw error;
+
+      const { data: envio, error: erroEnvio } = await supabase.functions.invoke<{ ok: boolean; channel: string }>(
+        'send-survey',
+        { body: { surveyId: criada.id } },
+      );
+      if (erroEnvio || envio?.ok !== true) {
+        throw new Error(
+          erroEnvio?.message
+            ? `Pesquisa criada, mas não enviada: ${erroEnvio.message}`
+            : 'Pesquisa criada, mas o envio não foi confirmado',
+        );
+      }
+      return envio;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: key }); toast.success('Pesquisa CSAT criada!'); },
+    onSuccess: (envio) => {
+      qc.invalidateQueries({ queryKey: key });
+      toast.success(envio?.channel === 'whatsapp' ? 'Pesquisa enviada por WhatsApp!' : 'Pesquisa enviada por e-mail!');
+    },
     onError: (e: Error) => toast.error(parseApiError(e)),
   });
 
