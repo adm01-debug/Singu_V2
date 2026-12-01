@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e108c5a57bf6298d3eecd87eb47a632f3410299a",
+  "commit": "7201630ed944344cd3187ecd6c6fd9f575c0aed1",
   "branch": "main",
-  "data_commit": "2026-12-01T06:22:46-03:00",
+  "data_commit": "2026-12-01T07:09:59-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7201630",
+    "data": "2026-12-01",
+    "assunto": "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)"
+   },
    {
     "sha": "e108c5a",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "3a745b6",
     "data": "2026-11-26",
     "assunto": "feat(admin): tela de Governança de IA com catálogo de modelos, reframes e scripts (#371)"
-   },
-   {
-    "sha": "1c32770",
-    "data": "2026-11-26",
-    "assunto": "feat(parceiros): controle de homologação com validade, prazo e motivo (#370)"
    }
   ],
-  "arquivos_mudados_7d": 160,
+  "arquivos_mudados_7d": 158,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,10 +199,14 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 26
+   },
+   {
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 25
    },
    {
@@ -210,67 +214,79 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 24
-   },
-   {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 19
    },
    {
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/lib/externalData.ts",
+    "mudancas": 15
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/lib/externalData.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 10
    },
    {
@@ -280,28 +296,12 @@
    {
     "arquivo": "inventario/estado/edges.json",
     "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 224
+    "commits": 225
    },
    {
     "autor": "dependabot[bot]",

@@ -276239,6 +276239,90 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.company-logos_owner_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.company-logos_owner_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.company-logos_owner_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contact-avatars_owner_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contact-avatars_owner_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contact-avatars_owner_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-attachments_owner_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-attachments_owner_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-attachments_owner_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-attachments_owner_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-audios_owner_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-audios_owner_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-audios_owner_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.interaction-audios_owner_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.wm_service_all",
         "severity": "BAIXA"
       },
@@ -280913,6 +280997,12 @@
         "statements": 1,
         "statements_sha": "d0150d3a0cf7812c",
         "version": "20261201023043"
+      },
+      {
+        "name": "cria_buckets_anexo_audio_avatar_logo",
+        "statements": 1,
+        "statements_sha": "a8089b34ca447c49",
+        "version": "20261201092455"
       }
     ],
     "policies": [
@@ -301244,6 +301334,102 @@
       },
       {
         "cmd": "DELETE",
+        "name": "company-logos_owner_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'company-logos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "company-logos_owner_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'company-logos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "company-logos_owner_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'company-logos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": "((bucket_id = 'company-logos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "company-logos_public_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "(bucket_id = 'company-logos'::text)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "contact-avatars_owner_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'contact-avatars'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "contact-avatars_owner_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'contact-avatars'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "contact-avatars_owner_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'contact-avatars'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": "((bucket_id = 'contact-avatars'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "contact-avatars_public_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "(bucket_id = 'contact-avatars'::text)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
         "name": "deal_rooms_owner_delete_docs",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -301277,6 +301463,102 @@
         "table": "objects",
         "using": null,
         "with_check": "((bucket_id = 'documents'::text) AND ((storage.foldername(name))[1] = 'deal-rooms'::text) AND (EXISTS ( SELECT 1\n   FROM deal_rooms r\n  WHERE (((r.id)::text = (storage.foldername(objects.name))[2]) AND (r.user_id = ( SELECT auth.uid() AS uid))))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "interaction-attachments_owner_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "interaction-attachments_owner_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "interaction-attachments_owner_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "interaction-attachments_owner_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": "((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "interaction-audios_owner_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'interaction-audios'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "interaction-audios_owner_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'interaction-audios'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "interaction-audios_owner_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'interaction-audios'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "interaction-audios_owner_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'interaction-audios'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))",
+        "with_check": "((bucket_id = 'interaction-audios'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))"
       },
       {
         "cmd": "INSERT",
@@ -302166,10 +302448,42 @@
       },
       {
         "allowed_mime_types": null,
+        "created_at": "2026-12-01T09:24:55.026501+00:00",
+        "file_size_limit": 2097152,
+        "id": "company-logos",
+        "name": "company-logos",
+        "public": true
+      },
+      {
+        "allowed_mime_types": null,
+        "created_at": "2026-12-01T09:24:55.026501+00:00",
+        "file_size_limit": 2097152,
+        "id": "contact-avatars",
+        "name": "contact-avatars",
+        "public": true
+      },
+      {
+        "allowed_mime_types": null,
         "created_at": "2026-10-06T02:18:51.760555+00:00",
         "file_size_limit": null,
         "id": "documents",
         "name": "documents",
+        "public": false
+      },
+      {
+        "allowed_mime_types": null,
+        "created_at": "2026-12-01T09:24:55.026501+00:00",
+        "file_size_limit": 26214400,
+        "id": "interaction-attachments",
+        "name": "interaction-attachments",
+        "public": false
+      },
+      {
+        "allowed_mime_types": null,
+        "created_at": "2026-12-01T09:24:55.026501+00:00",
+        "file_size_limit": 26214400,
+        "id": "interaction-audios",
+        "name": "interaction-audios",
         "public": false
       },
       {

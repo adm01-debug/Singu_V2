@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e108c5a57bf6298d3eecd87eb47a632f3410299a` (2026-12-01T06:22:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7201630ed944344cd3187ecd6c6fd9f575c0aed1` (2026-12-01T07:09:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -463,27 +463,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26413 nós · 42341 arestas · 3158 comunidades · grafo do commit `e108c5a5`
+- 26413 nós · 42341 arestas · 3158 comunidades · grafo do commit `7201630e`
 - comunidades maiores: react (655), @tanstack/react-query (463), _shared/auth.ts (339), useAuth (328), framer-motion (283), 02_tables.sql (259), ref_lib (258), date-fns (255), ref_components (237), 📖 Dicionário de Dados — SINGU CRM (224), ref_types (213), withAuth (206)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (52)
-- .github/workflows/ci.yml (25)
+- CHANGELOG.md (53)
+- .github/workflows/ci.yml (26)
+- src/app/AppRoutes.tsx (25)
 - package.json (24)
-- src/app/AppRoutes.tsx (24)
-- docs/qa/security-definer-audit.md (22)
-- src/components/layout/AppSidebar.tsx (21)
-- supabase/functions/external-data/index.ts (21)
-- package-lock.json (20)
-- tests/rls/security_definer_hardening.sql (20)
-- src/app/lazyPages.tsx (19)
+- docs/qa/security-definer-audit.md (23)
+- src/components/layout/AppSidebar.tsx (22)
+- supabase/functions/external-data/index.ts (22)
+- package-lock.json (21)
+- tests/rls/security_definer_hardening.sql (21)
+- src/app/lazyPages.tsx (20)
 - supabase/functions/external-data/tables.ts (19)
+- src/hooks/useContacts.ts (15)
+- src/lib/externalData.ts (15)
 - docs/prod-readiness.md (14)
-- src/hooks/useContacts.ts (14)
-- src/lib/externalData.ts (14)
-- docs/qa/functions-authenticated-allowlist.md (11)
+- docs/qa/functions-authenticated-allowlist.md (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `7201630` chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)
 - 2026-12-01 `e108c5a` fix(ui): remove os três números inventados das telas (#396)
 - 2026-12-01 `2f19ce7` chore: remove a herança de deploy do Lovable (#395)
 - 2026-11-30 `51bb410` fix(db): chave de criptografia de conexões passa a vir do Vault (#398)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `e464c66` fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)
 - 2026-11-29 `9951717` feat(crm): registrar e remover compras no historico do contato (#385)
 - 2026-11-29 `9fd739a` fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)
-- 2026-11-26 `e77396e` fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

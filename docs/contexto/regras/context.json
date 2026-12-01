@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e108c5a57bf6298d3eecd87eb47a632f3410299a",
+  "sha": "7201630ed944344cd3187ecd6c6fd9f575c0aed1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 09:27 UTC",
+  "generated_at": "2026-12-01 10:16 UTC",
   "files_total": 4102,
   "code_files": 3617,
   "code_lines": 489304
@@ -311709,10 +311709,19 @@
   }
  },
  "git": {
-  "sha": "e108c5a57bf6298d3eecd87eb47a632f3410299a",
+  "sha": "7201630ed944344cd3187ecd6c6fd9f575c0aed1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7201630",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "e108c5a",
     "date": "2026-12-01",
@@ -312091,42 +312100,32 @@
      "supabase/migrations/20261126150000_suppliers_carriers_admin_read.sql",
      "supabase/migrations/20261126151000_fix_data_quality_division_by_zero.sql"
     ]
-   },
-   {
-    "sha": "6409ca4",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela de readiness dos dados por tabela (#365)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useSinguReadiness.ts",
-     "src/pages/AdminReadiness.tsx",
-     "supabase/functions/external-data/tables.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    15
+    14
    ],
    [
     "src/app/AppRoutes.tsx",
-    13
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
     12
    ],
    [
-    "src/app/lazyPages.tsx",
+    "src/components/layout/AppSidebar.tsx",
     11
+   ],
+   [
+    "src/app/lazyPages.tsx",
+    10
    ],
    [
     "src/components/layout/MobileSidebarDrawer.tsx",
     3
+   ],
+   [
+    "package-lock.json",
+    2
    ],
    [
     "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
@@ -312182,10 +312181,6 @@
    ],
    [
     "src/components/crm/NextBestAction.tsx",
-    1
-   ],
-   [
-    "src/components/crm/RelationshipKPIsDashboard.tsx",
     1
    ]
   ]

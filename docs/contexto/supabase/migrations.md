@@ -769,3 +769,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261201015644 | [connection_encryption_key_via_vault](migrations/20261201015644_connection_encryption_key_via_vault.sql) | 1 |
 | 20261201020401 | [metaprogram_analysis_12_eixos](migrations/20261201020401_metaprogram_analysis_12_eixos.sql) | 1 |
 | 20261201023043 | [alerts_type_check_aceita_tipos_dos_produtores](migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql) | 1 |
+| 20261201092455 | [cria_buckets_anexo_audio_avatar_logo](migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql) | 1 |

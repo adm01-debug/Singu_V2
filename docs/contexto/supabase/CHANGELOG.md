@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 10:17 UTC
+
+- **lints** adicionado (14): `policy_auth_fn_not_wrapped:storage.objects.company-logos_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.company-logos_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.company-logos_owner_update`, `policy_auth_fn_not_wrapped:storage.objects.contact-avatars_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.contact-avatars_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.contact-avatars_owner_update`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_read`, `policy_auth_fn_not_wrapped:storage.objects.interaction-attachments_owner_update`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_delete`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_insert`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_read`, `policy_auth_fn_not_wrapped:storage.objects.interaction-audios_owner_update`
+- **migrations** adicionado (1): `20261201092455_cria_buckets_anexo_audio_avatar_logo`
+- **policies (RLS)** adicionado (16): `storage.objects.company-logos_owner_delete`, `storage.objects.company-logos_owner_insert`, `storage.objects.company-logos_owner_update`, `storage.objects.company-logos_public_read`, `storage.objects.contact-avatars_owner_delete`, `storage.objects.contact-avatars_owner_insert`, `storage.objects.contact-avatars_owner_update`, `storage.objects.contact-avatars_public_read`, `storage.objects.interaction-attachments_owner_delete`, `storage.objects.interaction-attachments_owner_insert`, `storage.objects.interaction-attachments_owner_read`, `storage.objects.interaction-attachments_owner_update`, `storage.objects.interaction-audios_owner_delete`, `storage.objects.interaction-audios_owner_insert`, `storage.objects.interaction-audios_owner_read`, `storage.objects.interaction-audios_owner_update`
+- **storage buckets** adicionado (4): `company-logos`, `contact-avatars`, `interaction-attachments`, `interaction-audios`
+
 ## 2026-12-01 03:22 UTC
 
 - **constraints** alterado (1): `public.alerts.alerts_type_check`
