@@ -9,11 +9,11 @@ import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { toast } from 'sonner';
 import { Lock, Eye, EyeOff, CheckCircle, ShieldAlert } from 'lucide-react';
-import { z } from 'zod';
+import { passwordSchema } from '@/domain/validationSchemas';
 import { logger } from '@/lib/logger';
 import { usePasswordBreachCheck } from '@/hooks/usePasswordBreachCheck';
 
-const pwSchema = z.string().min(6, 'Mínimo 6 caracteres');
+const pwSchema = passwordSchema;
 
 export default function ResetPassword() {
   const [password, setPassword] = useState('');
