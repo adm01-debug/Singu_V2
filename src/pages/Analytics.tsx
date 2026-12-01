@@ -10,7 +10,7 @@ import { Area, Bar,
 } from 'recharts';
 import {
   TrendingUp, BarChart3, Users,
-  MessageSquare, Target, Zap, Calendar, Download, RefreshCw, Brain,
+  MessageSquare, Target, Zap, Calendar, Download, RefreshCw, Brain, Loader2,
 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Header } from '@/components/layout/Header';
@@ -68,6 +68,7 @@ import {
   toMetricsStats, toRelationshipEvolution,
   toSentimentDistribution, toEngagementByChannel, toEngagementRadar,
 } from '@/data/analyticsData';
+import { useAnalyticsActions } from './analytics/useAnalyticsActions';
 import { useActivityOverview, useTopRelationships, type PeriodoAtividade } from '@/hooks/useActivityOverview';
 import { CustomTooltip, StatCard } from '@/components/analytics/AnalyticsShared';
 import { DemoContactNotice } from '@/components/analytics/DemoContactNotice';
@@ -96,6 +97,13 @@ const Analytics = () => {
   const sentimentColors = getSentimentColors();
   const channelData = toEngagementByChannel(atual.data);
   const radarData = toEngagementRadar(atual.data);
+
+  const { atualizando, atualizar, exportar } = useAnalyticsActions({
+    period,
+    refetches: [atual.refetch, anterior.refetch, topContatos.refetch],
+    stats, evolucao: relationshipData, sentimento: sentimentData,
+    canais: channelData, radar: radarData,
+  });
 
   if (loading) {
     return (
@@ -161,11 +169,12 @@ const Analytics = () => {
             </Select>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="gap-2">
+            <Button variant="outline" size="sm" className="gap-2" onClick={exportar}>
               <Download className="w-4 h-4" />Exportar
             </Button>
-            <Button variant="outline" size="sm" className="gap-2">
-              <RefreshCw className="w-4 h-4" />Atualizar
+            <Button variant="outline" size="sm" className="gap-2" onClick={atualizar} disabled={atualizando}>
+              {atualizando ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+              Atualizar
             </Button>
           </div>
         </motion.div>
