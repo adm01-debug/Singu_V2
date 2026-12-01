@@ -26,22 +26,9 @@
  *   E2E_USER_PASS
  */
 import { test, expect, type Page } from '@playwright/test';
+import { loginWithTestUser, requireTestCredentials } from './support/auth';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
-const EMAIL = process.env.E2E_USER_EMAIL;
-const PASS = process.env.E2E_USER_PASS;
-
-/**
- * Login helper compartilhado com smoke.spec.ts. Mantido inline para evitar
- * acoplamento entre specs e permitir rodar este arquivo isoladamente.
- */
-async function login(page: Page): Promise<void> {
-  await page.goto(`${BASE}/auth`);
-  await page.getByLabel(/e-?mail/i).fill(EMAIL!);
-  await page.getByLabel(/^senha$/i).fill(PASS!);
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 15_000 });
-}
 
 /** Lê os query params relevantes da URL atual em um snapshot tipado. */
 async function readPrefsFromUrl(
@@ -57,10 +44,10 @@ async function readPrefsFromUrl(
 }
 
 test.describe('/interacoes — preferências sobrevivem ao botão Voltar', () => {
-  test.skip(!EMAIL || !PASS, 'E2E_USER_EMAIL/E2E_USER_PASS não definidos');
+  requireTestCredentials();
 
   test.beforeEach(async ({ page }) => {
-    await login(page);
+    await loginWithTestUser(page);
   });
 
   test('aplicar prefs → ir pro dashboard → voltar → prefs restauradas', async ({ page }) => {
