@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5617b0cfaf48bde30a102ed3568ffbd5c662e606",
+  "sha": "79f101406c289b3bc549c2d2c13d794301fe57c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 10:47 UTC",
-  "files_total": 4103,
-  "code_files": 3618,
-  "code_lines": 489423
+  "generated_at": "2026-12-01 11:11 UTC",
+  "files_total": 4104,
+  "code_files": 3619,
+  "code_lines": 489448
  },
  "version": "1.3.2",
- "facts_hash": "6f0db9be96d7301e",
+ "facts_hash": "dbb70d008df8b243",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -272,7 +272,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 1312,
+   ".sql": 1313,
    ".tsx": 1206,
    ".ts": 935,
    ".mjs": 123,
@@ -86008,6 +86008,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261124120000_create_social_insights.sql"
+   },
+   {
+    "name": "idx_audit_log_entity_id",
+    "table": "audit_log",
+    "columns": "entity_id",
+    "unique": false,
+    "where": "WHERE entity_id IS NOT NULL",
+    "src": "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
    }
   ],
   "cron_jobs": [
@@ -87776,7 +87784,8 @@
    "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
-   "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql"
+   "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
+   "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -114032,8 +114041,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1135,
-   "lines": 105914,
+   "files": 1136,
+   "lines": 105939,
    "tables": [
     "users"
    ],
@@ -310996,6 +311005,10 @@
     "]) THEN NEW.type\n      WHEN NEW.type ILIKE "
    ]
   },
+  "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql": {
+   "path": "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
+   "lines": 25
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -311726,10 +311739,19 @@
   }
  },
  "git": {
-  "sha": "5617b0cfaf48bde30a102ed3568ffbd5c662e606",
+  "sha": "79f101406c289b3bc549c2d2c13d794301fe57c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "79f1014",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)",
+    "files": [
+     "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
+    ]
+   },
    {
     "sha": "5617b0c",
     "date": "2026-12-01",
@@ -312091,39 +312113,24 @@
      "supabase/functions/external-data/tables.ts",
      "supabase/migrations/20261126180000_clientes_views_read_only.sql"
     ]
-   },
-   {
-    "sha": "6205952",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(automacoes): painel de saúde das automações e notificações (#368)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useAutomacoes.ts",
-     "src/pages/AdminAutomacoes.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126170000_admin_read_automation_notifications.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    12
+    11
    ],
    [
     "src/app/AppRoutes.tsx",
-    10
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
     9
    ],
    [
-    "src/app/lazyPages.tsx",
+    "src/components/layout/AppSidebar.tsx",
     8
+   ],
+   [
+    "src/app/lazyPages.tsx",
+    7
    ],
    [
     "src/components/layout/MobileSidebarDrawer.tsx",
@@ -312178,15 +312185,15 @@
     2
    ],
    [
+    "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
     1
    ],
    [
     "tests/rls/merge_company_name_override.sql",
-    1
-   ],
-   [
-    "tests/rls/merge_records_atomic.sql",
     1
    ]
   ]

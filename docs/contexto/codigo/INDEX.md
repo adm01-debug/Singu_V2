@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5617b0cfaf48bde30a102ed3568ffbd5c662e606` (2026-12-01T07:47:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `79f101406c289b3bc549c2d2c13d794301fe57c2` (2026-12-01T08:09:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2141), SQL (1312), Markdown (167), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2141), SQL (1313), Markdown (167), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 3998 |
+| arquivos_total | 3999 |
 | arquivos_codigo | 2305 |
 | linhas_codigo | 430465 |
 | rotas | 128 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 426 |
 | edge_functions | 110 |
 | tabelas | 544 |
-| migrations | 1135 |
+| migrations | 1136 |
 | cron_jobs | 47 |
 | testes | 291 |
 | workflows | 14 |
@@ -463,27 +463,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26415 nós · 42342 arestas · 3165 comunidades · grafo do commit `5617b0cf`
-- comunidades maiores: @tanstack/react-query (676), ref_hooks (468), ref_components (412), useAuth (362), react (351), _shared/auth.ts (329), ref_lib (289), 02_tables.sql (259), date-fns (245), ref_types (236), 📖 Dicionário de Dados — SINGU CRM (224), recharts (158)
+- 26418 nós · 42344 arestas · 3138 comunidades · grafo do commit `79f10140`
+- comunidades maiores: ref_hooks (416), ref_components (365), framer-motion (328), sonner (316), _shared/auth.ts (300), ref_lib (294), react-router-dom (272), react (267), 02_tables.sql (259), date-fns (249), 📖 Dicionário de Dados — SINGU CRM (224), useAuth (224)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (51)
-- .github/workflows/ci.yml (24)
-- package.json (22)
-- src/app/AppRoutes.tsx (22)
-- docs/qa/security-definer-audit.md (21)
-- src/components/layout/AppSidebar.tsx (20)
-- supabase/functions/external-data/index.ts (20)
-- package-lock.json (19)
+- CHANGELOG.md (50)
+- .github/workflows/ci.yml (23)
+- src/app/AppRoutes.tsx (21)
+- docs/qa/security-definer-audit.md (20)
+- package.json (20)
+- src/components/layout/AppSidebar.tsx (19)
+- supabase/functions/external-data/index.ts (19)
 - supabase/functions/external-data/tables.ts (19)
-- tests/rls/security_definer_hardening.sql (19)
-- src/app/lazyPages.tsx (18)
+- tests/rls/security_definer_hardening.sql (18)
+- package-lock.json (17)
+- src/app/lazyPages.tsx (17)
 - docs/prod-readiness.md (14)
-- src/hooks/useContacts.ts (13)
-- src/lib/externalData.ts (13)
-- docs/qa/functions-authenticated-allowlist.md (10)
+- src/hooks/useContacts.ts (12)
+- src/lib/externalData.ts (12)
+- inventario/estado/banco.json (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `79f1014` perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)
 - 2026-12-01 `5617b0c` fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)
 - 2026-12-01 `9ef9d6b` fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)
 - 2026-12-01 `7201630` chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `c731e92` docs: reverifica 5 itens não-verificáveis da auditoria por query direta (#387)
 - 2026-11-29 `52ac68a` fix(rbac): alinha router e mapa de permissoes das rotas (#386)
 - 2026-11-29 `b09c6cf` docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)
-- 2026-11-29 `e464c66` fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1135,
+ "migrations": 1136,
  "seeds": [],
  "avisos": [
   "223 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -7497,7 +7497,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_audit_log_entity_id",
+     "colunas": "entity_id",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": "20260711152812_6c39e481-8892-4747-9d27-144b71b055e4.sql",
    "colunas_types": {

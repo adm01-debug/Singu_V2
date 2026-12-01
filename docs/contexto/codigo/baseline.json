@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5617b0cfaf48bde30a102ed3568ffbd5c662e606",
+  "commit": "79f101406c289b3bc549c2d2c13d794301fe57c2",
   "branch": "main",
-  "data_commit": "2026-12-01T07:47:10-03:00",
+  "data_commit": "2026-12-01T08:09:33-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "79f1014",
+    "data": "2026-12-01",
+    "assunto": "perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)"
+   },
    {
     "sha": "5617b0c",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "e4a9d17",
     "data": "2026-11-26",
     "assunto": "feat(ia): aba de telemetria do gateway de IA em Governanca de IA (#374)"
-   },
-   {
-    "sha": "c040dd3",
-    "data": "2026-11-26",
-    "assunto": "feat(workspace): tela de contas do Google Workspace e correção da RLS que a zerava (#373)"
    }
   ],
-  "arquivos_mudados_7d": 162,
+  "arquivos_mudados_7d": 163,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,34 +199,30 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 21
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 20
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 19
    },
    {
@@ -235,11 +231,15 @@
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 19
+    "mudancas": 18
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 17
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -247,15 +247,11 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/lib/externalData.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 10
+    "mudancas": 12
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -266,19 +262,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "AGENTS.md",
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 9
    },
    {
@@ -286,22 +270,38 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Empresas.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 9
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/tests/get_contact_sidebar_by_phone.sql",
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 8
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 227
+    "commits": 228
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3998,
+  "arquivos_total": 3999,
   "arquivos_codigo": 2305,
   "linhas_codigo": 430465,
   "rotas": 128,
@@ -338,7 +338,7 @@
   "hooks": 426,
   "edge_functions": 110,
   "tabelas": 544,
-  "migrations": 1135,
+  "migrations": 1136,
   "cron_jobs": 47,
   "testes": 291,
   "workflows": 14,
