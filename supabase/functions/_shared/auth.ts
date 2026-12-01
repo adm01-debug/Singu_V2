@@ -66,26 +66,25 @@ export async function timingSafeStringEqual(a: string, b: string): Promise<boole
   return diff === 0;
 }
 
-// Allowed origins for CORS — restrict to known app domains
+// Allowed origins for CORS — restrict to known app domains.
+// ALLOWED_ORIGINS[0] e o padrao devolvido a quem nao esta na lista, entao precisa ser o
+// site canonico de producao: https://singu-v2.vercel.app responde 200 com o app
+// (<title>SINGU - CRM Inteligente</title>), conferido ao vivo em 01/12/2026, e e o mesmo
+// valor do campo `homepage` do package.json e da allowlist que ja existia aqui.
 const ALLOWED_ORIGINS = [
-  "https://dialogue-diamond.lovable.app",
-  "https://id-preview--08cba815-22fa-42db-9361-0cffd81afd61.lovable.app",
   "https://singu-v2.vercel.app",
   "http://localhost:8080",
   "http://localhost:3000",
-];
-
-const ALLOWED_ORIGIN_SUFFIXES = [
-  ".lovable.app",
-  ".lovableproject.com",
 ];
 
 function getOrigin(req?: Request): string {
   if (!req) return ALLOWED_ORIGINS[0];
   const origin = req.headers.get("Origin") || "";
   const isKnownOrigin = ALLOWED_ORIGINS.includes(origin);
-  const isAllowedPreviewOrigin = ALLOWED_ORIGIN_SUFFIXES.some((suffix) => origin.endsWith(suffix))
-    || /^https:\/\/singu-v2-[a-z0-9-]+-juca1\.vercel\.app$/.test(origin);
+  // So os previews da Vercel do proprio projeto. Os sufixos `.lovable.app` e
+  // `.lovableproject.com` que existiam aqui liberavam qualquer app de terceiro
+  // hospedado naquelas plataformas multi-tenant.
+  const isAllowedPreviewOrigin = /^https:\/\/singu-v2-[a-z0-9-]+-juca1\.vercel\.app$/.test(origin);
 
   if (isKnownOrigin || isAllowedPreviewOrigin) {
     return origin;

@@ -132,10 +132,17 @@ import { logger } from "@/lib/logger";
          if (uploadError) {
            logger.error('Error uploading audio:', uploadError);
          } else if (uploadData) {
-           const { data: urlData } = supabase.storage
+           // `interaction-audios` e bucket privado: getPublicUrl devolveria uma URL que
+           // responde 400. URL assinada de 1 ano, igual ao que useDocuments.ts:65 e
+           // useWhatsAppImport.ts:80 ja fazem nos buckets privados (CORE-006).
+           const { data: urlData, error: signError } = await supabase.storage
              .from('interaction-audios')
-             .getPublicUrl(uploadData.path);
-           audioUrl = urlData.publicUrl;
+             .createSignedUrl(uploadData.path, 60 * 60 * 24 * 365);
+           if (signError) {
+             logger.error('Error signing audio url:', signError);
+           } else {
+             audioUrl = urlData?.signedUrl;
+           }
          }
        }
  
