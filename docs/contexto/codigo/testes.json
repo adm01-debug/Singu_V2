@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 289,
+ "total": 290,
  "por_tipo": {
   "contrato": 42,
   "e2e": 12,
   "pytest": 9,
-  "unit": 224
+  "unit": 225
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "tests/",
-   "arquivos": 25
+   "arquivos": 26
   },
   {
    "padrao": "outro",
@@ -2521,6 +2521,16 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/integration/external-data-rls-scope.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "supabase/functions/_shared/tenant-guard.ts",
+    "supabase/functions/external-data/tables.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/integration/offer-catalog.test.ts",
    "tipo": "unit",
    "linhas": 139,
@@ -2858,7 +2868,8 @@
   "supabase/functions/_shared/push.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 2,
   "supabase/functions/_shared/search-filter.ts": 2,
-  "supabase/functions/_shared/tenant-guard.ts": 1,
+  "supabase/functions/_shared/tenant-guard.ts": 2,
+  "supabase/functions/external-data/tables.ts": 1,
   "supabase/functions/generate-offer-suggestions/catalog.ts": 1,
   "supabase/functions/sync-social-interests/analysis.ts": 1
  },

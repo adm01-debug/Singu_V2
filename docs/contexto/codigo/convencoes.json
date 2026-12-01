@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (*.test) (131)",
    "co-localizado (__tests__) (104)",
-   "tests/ (25)"
+   "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(external-data): isenta do filtro user_id as 24 relações que não têm a coluna (#392)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)",
    "chore: inventario do estado real [auto] (#389)",
    "docs: reverifica 5 itens não-verificáveis da auditoria por query direta (#387)",
-   "fix(rbac): alinha router e mapa de permissoes das rotas (#386)",
-   "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)"
+   "fix(rbac): alinha router e mapa de permissoes das rotas (#386)"
   ]
  },
  "pr_template": null,

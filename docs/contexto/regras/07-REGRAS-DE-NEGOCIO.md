@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2e986b312f` · branch `main` · 2026-11-30 14:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45dcbd3181` · branch `main` · 2026-12-01 01:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4816,7 +4816,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3326 testes em 264 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3330 testes em 265 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5023,6 +5023,7 @@ _nenhum item encontrado_
 | `src/pages/mapa/companyQueries.contract.test.ts` | 4 | carteira completa do mapa · busca mais de mil empresas pelo cursor do último ID e mantém escopo em cada página · não apresenta uma carteira parcial quando uma página falha · rejeita consulta sem usuário e encerra uma carteira vazia |
 | `tests/contacts.spec.ts` | 4 | Contacts Module · should display the contacts list · should load more contacts on scroll · should open contact detail |
 | `tests/contatos-excelencia.spec.ts` | 4 | Contatos e Rapport (Meta 10/10) · Fluxo completo: CRUD, Filtros por Hobbies e Rapport · Sincronização Social e Enriquecimento · Consistência Rapport e Metadata no Supabase |
+| `tests/integration/external-data-rls-scope.test.ts` | 4 | external-data: escopo de relacoes sem coluna user_id · %s nao recebe o filtro user_id do proxy · toda relacao da lista continua na allowlist do proxy · as 9 relacoes filhas de contato/empresa seguem com escopo por FK, nao por user_id |
 | `tests/stress/thousand-scenarios.test.ts` | 4 | Meticulous Audit: Thousands of Scenarios · should handle 1000 unique rate limit keys efficiently · should validate 100 different phone formats · should simulate lead scoring matrix (100 permutations) |
 | `e2e/interacoes-prefs-back-button.spec.ts` | 3 | /interacoes — preferências sobrevivem ao botão Voltar · aplicar prefs → ir pro dashboard → voltar → prefs restauradas · reload da rota com prefs na URL ainda restaura o estado |
 | `src/components/admin/RequireAdmin.test.tsx` | 3 | Banner MFA administrativo · não anuncia ausência de MFA quando a consulta dos fatores está indisponível · mostra o aviso quando a ausência de fatores verificados foi confirmada |

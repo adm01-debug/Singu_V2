@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2e986b312fbabf92659efbc3e5ab7e54e62cf4f9",
+  "sha": "45dcbd3181a060162cb890e4b2271085fc79d5ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-11-30 14:14 UTC",
-  "files_total": 4099,
-  "code_files": 3613,
-  "code_lines": 489077
+  "generated_at": "2026-12-01 01:49 UTC",
+  "files_total": 4100,
+  "code_files": 3614,
+  "code_lines": 489178
  },
  "version": "1.3.2",
- "facts_hash": "b4a60c6ed33e6f18",
+ "facts_hash": "72150f070ac909f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1309,
    ".tsx": 1206,
-   ".ts": 933,
+   ".ts": 934,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -113715,7 +113715,7 @@
   {
    "module": "supabase/functions",
    "files": 178,
-   "lines": 28232,
+   "lines": 28260,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114104,8 +114104,8 @@
   },
   {
    "module": "tests",
-   "files": 73,
-   "lines": 6691,
+   "files": 74,
+   "lines": 6764,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -114149,6 +114149,7 @@
     "tests/e2e/hubs-smoke.spec.ts",
     "tests/e2e/navigation.spec.ts",
     "tests/integration/auth-external-data.test.ts",
+    "tests/integration/external-data-rls-scope.test.ts",
     "tests/integration/offer-catalog.test.ts",
     "tests/integration/rate-limit.test.ts",
     "tests/integration/social-interests.test.ts",
@@ -185725,6 +185726,22 @@
    {
     "file": "tests/integration/auth-external-data.test.ts",
     "name": "should handle concurrent edit errors (409) correctly"
+   },
+   {
+    "file": "tests/integration/external-data-rls-scope.test.ts",
+    "name": "external-data: escopo de relacoes sem coluna user_id"
+   },
+   {
+    "file": "tests/integration/external-data-rls-scope.test.ts",
+    "name": "%s nao recebe o filtro user_id do proxy"
+   },
+   {
+    "file": "tests/integration/external-data-rls-scope.test.ts",
+    "name": "toda relacao da lista continua na allowlist do proxy"
+   },
+   {
+    "file": "tests/integration/external-data-rls-scope.test.ts",
+    "name": "as 9 relacoes filhas de contato/empresa seguem com escopo por FK, nao por user_id"
    },
    {
     "file": "tests/integration/offer-catalog.test.ts",
@@ -299443,7 +299460,7 @@
   },
   "supabase/functions/external-data/tables.ts": {
    "path": "supabase/functions/external-data/tables.ts",
-   "lines": 259,
+   "lines": 287,
    "exports": [
     "const ALLOWED_RPCS",
     "type AllowedRpc",
@@ -310989,6 +311006,17 @@
     "should handle concurrent edit errors (409) correctly"
    ]
   },
+  "tests/integration/external-data-rls-scope.test.ts": {
+   "path": "tests/integration/external-data-rls-scope.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "external-data: escopo de relacoes sem coluna user_id",
+    "%s nao recebe o filtro user_id do proxy",
+    "toda relacao da lista continua na allowlist do proxy",
+    "as 9 relacoes filhas de contato/empresa seguem com escopo por FK, nao por user_id"
+   ]
+  },
   "tests/integration/offer-catalog.test.ts": {
    "path": "tests/integration/offer-catalog.test.ts",
    "lines": 139,
@@ -311551,10 +311579,20 @@
   }
  },
  "git": {
-  "sha": "2e986b312fbabf92659efbc3e5ab7e54e62cf4f9",
+  "sha": "45dcbd3181a060162cb890e4b2271085fc79d5ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "45dcbd3",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(external-data): isenta do filtro user_id as 24 relações que não têm a coluna (#392)",
+    "files": [
+     "supabase/functions/external-data/tables.ts",
+     "tests/integration/external-data-rls-scope.test.ts"
+    ]
+   },
    {
     "sha": "2e986b3",
     "date": "2026-11-30",
@@ -311947,21 +311985,12 @@
      "supabase/functions/generate-offer-suggestions/index.ts",
      "supabase/migrations/20261126090000_offer_suggestions_metadata_social_match.sql"
     ]
-   },
-   {
-    "sha": "774d2f2",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(social): para de gravar nome, email e telefone como interesse do cliente (#359)",
-    "files": [
-     "supabase/functions/sync-social-interests/analysis.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    16
+    17
    ],
    [
     "src/app/AppRoutes.tsx",
@@ -312036,7 +312065,7 @@
     2
    ],
    [
-    "AGENTS.md",
+    "tests/integration/external-data-rls-scope.test.ts",
     1
    ]
   ]
