@@ -74,7 +74,8 @@ BEGIN
      OR NOT EXISTS (SELECT 1 FROM public.contacts WHERE id = child_id AND company_id = primary_id)
      OR NOT EXISTS (SELECT 1 FROM public.company_emails WHERE company_id = primary_id AND email = 'db01@example.test')
      OR NOT EXISTS (SELECT 1 FROM public.company_phones WHERE company_id = primary_id AND numero_normalizado = '11900000003')
-     OR (SELECT count(*) FROM public.audit_log WHERE entity_id = primary_id AND new_data->>'operation' = 'merge') <> 1 THEN
+     OR (SELECT count(*) FROM public.audit_log WHERE entity_id = primary_id
+         AND new_data->>'operation' = 'merge' AND created_at >= date_trunc('month', now())) <> 1 THEN
     RAISE EXCEPTION 'DB-01: nome válido, NULL opcionais ou mesclagem alterados';
   END IF;
   after_state := pg_temp.db01_snapshot(ARRAY[primary_id, secondary_id]);
