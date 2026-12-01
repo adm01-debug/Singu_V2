@@ -242,8 +242,12 @@ export function StrategicNextStepsCard({ contacts, className }: StrategicNextSte
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
-                    <Button size="icon" aria-label="Avançar" variant="ghost" className="h-8 w-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ArrowRight className="h-4 w-4" />
+                    {/* REV-036: a seta nao tinha onClick. Abrir o painel seria repetir o
+                        clique no card, que ja faz isso — entao ela leva ao contato. */}
+                    <Button asChild size="icon" variant="ghost" className="h-8 w-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Link to={`/contatos/${contact.id}`} aria-label={`Abrir ${contact.first_name ?? 'contato'} ${contact.last_name ?? ''}`.trim()}>
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
                     </Button>
                   </div>
                 </motion.div>
@@ -257,9 +261,12 @@ export function StrategicNextStepsCard({ contacts, className }: StrategicNextSte
               </div>
             )}
 
-            <Button variant="outline" className="w-full mt-2 h-9 text-xs gap-2 border-dashed border-primary/30 hover:border-primary/50 hover:bg-primary/5 text-primary">
-              <UserPlus className="h-3.5 w-3.5" />
-              Ver lista completa
+            {/* REV-036: botao sem onClick; leva a lista de contatos. */}
+            <Button asChild variant="outline" className="w-full mt-2 h-9 text-xs gap-2 border-dashed border-primary/30 hover:border-primary/50 hover:bg-primary/5 text-primary">
+              <Link to="/contatos">
+                <UserPlus className="h-3.5 w-3.5" />
+                Ver lista completa
+              </Link>
             </Button>
           </div>
         </CardContent>
