@@ -75,3 +75,10 @@ e2e/.auth/
 # Saida do Playwright: o CI ja publica playwright-report/ como artifact (ci.yml:155-159)
 playwright-report/
 test-results/
+
+# PLT-014: lockfile unico. O CI instala com `npm ci` e o unico lockfile de
+# verdade e o package-lock.json; os do bun eram residuais (nenhum workflow,
+# script ou pin em .github/toolchain.json usa bun) e faziam o inventario de
+# scripts/ai-context/gerar.mjs:121 reportar `gerenciador_pacotes: bun`.
+bun.lock
+bun.lockb
