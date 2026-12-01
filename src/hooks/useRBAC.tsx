@@ -13,7 +13,7 @@ interface Permission {
 export function useRBAC() {
   const { user } = useAuth();
 
-  const { data: userRoles = [], isLoading: rolesLoading } = useQuery({
+  const { data: userRoles = [], isLoading: rolesLoading, isError: rolesError } = useQuery({
     queryKey: ['user-roles', user?.id],
     queryFn: async () => {
       if (!user) return [];
@@ -22,7 +22,9 @@ export function useRBAC() {
         .select('role')
         .eq('user_id', user.id)
         .limit(20);
-      if (error) return [];
+      // Nao devolver [] aqui: lista vazia agora significa "sem papel" e fecha o acesso
+      // (RequirePermission). Engolir o erro faria uma falha de rede parecer ausencia de papel.
+      if (error) throw error;
       return Array.isArray(data) ? data.map(r => r.role) : [];
     },
     enabled: !!user,
@@ -30,7 +32,7 @@ export function useRBAC() {
     refetchOnWindowFocus: false,
   });
 
-  const { data: permissions = [], isLoading: permsLoading } = useQuery({
+  const { data: permissions = [], isLoading: permsLoading, isError: permsError } = useQuery({
     queryKey: ['user-permissions', userRoles],
     queryFn: async () => {
       if (userRoles.length === 0) return [];
@@ -39,7 +41,8 @@ export function useRBAC() {
         .select('permission_id, permissions(id, name, description, module, action)')
         .in('role', userRoles)
         .limit(200);
-      if (error || !Array.isArray(data)) return [];
+      if (error) throw error;
+      if (!Array.isArray(data)) return [];
       const perms: Permission[] = [];
       for (const rp of data) {
         const p = rp.permissions as unknown as Permission | null;
@@ -68,5 +71,7 @@ export function useRBAC() {
     hasRole,
     hasModuleAccess,
     isLoading: rolesLoading || permsLoading,
+    /** Consulta de RBAC falhou. Quem guarda rota trata como indeterminado, nao como "sem papel". */
+    isError: rolesError || permsError,
   };
 }

@@ -19,17 +19,22 @@ export const ROUTE_PERMISSIONS: Record<string, string> = {
 };
 
 /**
- * Fail-open igual ao `RequirePermission`: sem papel atribuido ou RBAC ainda
- * carregando, o item continua visivel (acesso legado preservado).
+ * Mesma decisao do `RequirePermission`, para o menu nao anunciar pagina que o guarda
+ * vai bloquear: quem nao tem papel nao ve rota gateada. Fica visivel so enquanto o
+ * RBAC carrega ou quando a consulta falhou (`isError`) — nenhum dos dois e decisao
+ * de permissao. O parametro `userRoles` segue na assinatura porque o chamador ja o
+ * tem e ele distingue "sem papel" de "ainda carregando".
  */
 export function canAccessRoute(
   url: string,
   hasPermission: (permission: string) => boolean,
   userRoles: readonly string[],
   isLoading: boolean,
+  isError = false,
 ): boolean {
   const required = ROUTE_PERMISSIONS[url];
   if (!required) return true;
-  if (isLoading || userRoles.length === 0) return true;
+  if (isLoading || isError) return true;
+  if (userRoles.length === 0) return false;
   return hasPermission(required);
 }

@@ -89,7 +89,7 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const { hasPermission, userRoles, isLoading: rbacLoading } = useRBAC();
+  const { hasPermission, userRoles, isLoading: rbacLoading, isError: rbacError } = useRBAC();
 
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
@@ -113,7 +113,7 @@ export function MobileSidebarDrawer({ open, onClose, onSearchClick }: MobileSide
 
   // Group items by section
   const visibleNavItems = navItems.filter((item) =>
-    canAccessRoute(item.path, hasPermission, userRoles, rbacLoading),
+    canAccessRoute(item.path, hasPermission, userRoles, rbacLoading, rbacError),
   );
   const sections = visibleNavItems.reduce((acc, item) => {
     if (!acc[item.section]) acc[item.section] = [];

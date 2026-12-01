@@ -7,6 +7,7 @@ const rbac = vi.hoisted(() => ({
   userRoles: [] as string[],
   permissions: [] as string[],
   isLoading: false,
+  isError: false,
 }));
 
 vi.mock('@/hooks/useRBAC', () => ({
@@ -15,6 +16,7 @@ vi.mock('@/hooks/useRBAC', () => ({
     permissions: rbac.permissions,
     hasPermission: (name: string) => rbac.permissions.includes(name),
     isLoading: rbac.isLoading,
+    isError: rbac.isError,
   }),
 }));
 
@@ -38,6 +40,7 @@ describe('GlobalCommandBar RBAC', () => {
     rbac.userRoles = [];
     rbac.permissions = [];
     rbac.isLoading = false;
+    rbac.isError = false;
     window.localStorage.clear();
     // cmdk (CommandDialog) observa o container da lista; jsdom não implementa.
     vi.stubGlobal('ResizeObserver', class {
@@ -52,7 +55,14 @@ describe('GlobalCommandBar RBAC', () => {
     vi.unstubAllGlobals();
   });
 
-  it('anuncia as rotas gateadas quando o usuario nao tem papel (fail-open)', () => {
+  it('esconde as rotas gateadas quando o usuario nao tem papel (SEG-010)', () => {
+    renderBar();
+    expect(screen.queryByText('Analytics')).not.toBeInTheDocument();
+    expect(screen.queryByText('Configurações')).not.toBeInTheDocument();
+  });
+
+  it('anuncia as rotas gateadas quando a consulta de RBAC falhou', () => {
+    rbac.isError = true;
     renderBar();
     expect(screen.getByText('Analytics')).toBeInTheDocument();
     expect(screen.getByText('Configurações')).toBeInTheDocument();

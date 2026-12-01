@@ -7,6 +7,7 @@ const rbac = vi.hoisted(() => ({
   userRoles: [] as string[],
   permissions: [] as string[],
   isLoading: false,
+  isError: false,
 }));
 
 vi.mock('@/hooks/useRBAC', () => ({
@@ -15,6 +16,7 @@ vi.mock('@/hooks/useRBAC', () => ({
     permissions: rbac.permissions,
     hasPermission: (name: string) => rbac.permissions.includes(name),
     isLoading: rbac.isLoading,
+    isError: rbac.isError,
   }),
 }));
 
@@ -45,9 +47,17 @@ describe('MobileBottomNav', () => {
     rbac.userRoles = [];
     rbac.permissions = [];
     rbac.isLoading = false;
+    rbac.isError = false;
   });
 
-  it('anuncia rota gateada quando o usuario nao tem papel (fail-open)', () => {
+  it('esconde rota gateada quando o usuario nao tem papel (SEG-010)', () => {
+    openMoreMenu();
+    expect(screen.queryByText('Analytics')).not.toBeInTheDocument();
+    expect(screen.queryByText('Configurações')).not.toBeInTheDocument();
+  });
+
+  it('anuncia rota gateada quando a consulta de RBAC falhou', () => {
+    rbac.isError = true;
     openMoreMenu();
     expect(screen.getByText('Analytics')).toBeInTheDocument();
     expect(screen.getByText('Configurações')).toBeInTheDocument();
