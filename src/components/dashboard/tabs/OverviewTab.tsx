@@ -10,6 +10,7 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { DashboardStatsGrid } from '@/components/dashboard/DashboardStatsGrid';
 import { RecentActivityCard } from '@/components/dashboard/RecentActivityCard';
 import { TopContactsCard } from '@/components/dashboard/TopContactsCard';
+import { TopCompaniesCard } from '@/components/dashboard/TopCompaniesCard';
 import type { DashboardStats } from '@/hooks/useDashboardStats';
 import { useDashboardMappedData } from '@/hooks/useDashboardMappedData';
 
@@ -134,6 +135,12 @@ export function OverviewTab({
         <DashboardErrorBoundary sectionName="Melhores Contatos">
           <Suspense fallback={<Surface level={1} rounded="lg" className="animate-pulse h-32 w-full" />}>
             <TopContactsCard contacts={stats.topContacts} animations={topContactAnimations} compact />
+          </Suspense>
+        </DashboardErrorBoundary>
+        {/* CORE-052: ranking de empresas, que a tela nao tinha. */}
+        <DashboardErrorBoundary sectionName="Top Empresas">
+          <Suspense fallback={<Surface level={1} rounded="lg" className="animate-pulse h-32 w-full" />}>
+            <TopCompaniesCard companies={stats.topCompanies} compact />
           </Suspense>
         </DashboardErrorBoundary>
         <DashboardErrorBoundary sectionName="Smart Reminders">
