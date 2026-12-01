@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33db81b4ba8c0a62c6f3601322d553e6a1f343c7",
+  "commit": "f5e404240dd98eb7cab337367b802a437b1a3e33",
   "branch": "main",
-  "data_commit": "2026-12-01T10:58:10-03:00",
+  "data_commit": "2026-12-01T11:42:08-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5e4042",
+    "data": "2026-12-01",
+    "assunto": "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)"
+   },
    {
     "sha": "33db81b",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "2e986b3",
     "data": "2026-11-30",
     "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)"
-   },
-   {
-    "sha": "ee4dcb0",
-    "data": "2026-11-30",
-    "assunto": "chore: inventario do estado real [auto] (#389)"
    }
   ],
-  "arquivos_mudados_7d": 203,
+  "arquivos_mudados_7d": 204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
@@ -218,16 +218,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 17
-   },
-   {
     "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 15
+    "arquivo": "package.json",
+    "mudancas": 16
    },
    {
     "arquivo": "package-lock.json",
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "docs/prod-readiness.md",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 14
    },
    {
@@ -250,15 +250,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/lib/externalData.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "arquivo": "src/lib/externalData.ts",
     "mudancas": 9
    },
    {
@@ -278,7 +274,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
@@ -296,12 +292,16 @@
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 241
+    "commits": 242
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4004,
   "arquivos_codigo": 2308,
-  "linhas_codigo": 430859,
+  "linhas_codigo": 430866,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1020,
-   "linhas": 153140
+   "linhas": 153147
   },
   "src/config": {
    "arquivos": 1,
@@ -842,7 +842,7 @@
   },
   {
    "arquivo": "src/components/dashboard/StrategicNextStepsCard.tsx",
-   "linhas": 645
+   "linhas": 652
   },
   {
    "arquivo": "src/data/copywritingData.ts",

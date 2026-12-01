@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `33db81b4ba8c0a62c6f3601322d553e6a1f343c7` (2026-12-01T10:58:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5e404240dd98eb7cab337367b802a437b1a3e33` (2026-12-01T11:42:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4004 |
 | arquivos_codigo | 2308 |
-| linhas_codigo | 430859 |
+| linhas_codigo | 430866 |
 | rotas | 128 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -465,27 +465,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26440 nós · 42377 arestas · 3129 comunidades · grafo do commit `33db81b4`
+- 26440 nós · 42377 arestas · 3129 comunidades · grafo do commit `f5e40424`
 - comunidades maiores: _shared/auth.ts (331), sonner (319), ref_lib (287), 02_tables.sql (259), framer-motion (258), ref_hooks (245), react-router-dom (243), react (238), lucide-react (230), 📖 Dicionário de Dados — SINGU CRM (224), useAuth (217), date-fns (214)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (41)
-- .github/workflows/ci.yml (23)
+- CHANGELOG.md (40)
+- .github/workflows/ci.yml (22)
 - src/app/AppRoutes.tsx (21)
 - src/components/layout/AppSidebar.tsx (20)
 - supabase/functions/external-data/tables.ts (19)
-- package.json (17)
 - src/app/lazyPages.tsx (17)
-- docs/qa/security-definer-audit.md (15)
+- package.json (16)
 - package-lock.json (15)
 - docs/prod-readiness.md (14)
+- docs/qa/security-definer-audit.md (14)
 - tests/rls/security_definer_hardening.sql (13)
 - inventario/estado/banco.json (10)
 - inventario/estado/edges.json (10)
-- src/lib/externalData.ts (10)
 - inventario/estado/tabelas-uso.json (9)
+- src/lib/externalData.ts (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -605,6 +605,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `f5e4042` fix(dashboard): "Avançar" e "Ver lista completa" eram botões sem ação (#421)
 - 2026-12-01 `33db81b` feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)
 - 2026-12-01 `af7280f` chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)
 - 2026-12-01 `81b23fb` fix(seg): política de senha forte no servidor e no front (#400)
@@ -619,7 +620,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `204777a` fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)
 - 2026-12-01 `593125b` docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)
 - 2026-12-01 `79f1014` perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)
-- 2026-12-01 `5617b0c` fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

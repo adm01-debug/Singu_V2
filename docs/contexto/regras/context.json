@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33db81b4ba8c0a62c6f3601322d553e6a1f343c7",
+  "sha": "f5e404240dd98eb7cab337367b802a437b1a3e33",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 14:00 UTC",
+  "generated_at": "2026-12-01 14:43 UTC",
   "files_total": 4109,
   "code_files": 3623,
-  "code_lines": 489928
+  "code_lines": 489935
  },
  "version": "1.3.2",
- "facts_hash": "c17e16a12b450b78",
+ "facts_hash": "68168417dc29f6e7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112384,7 +112384,7 @@
   {
    "module": "src/components",
    "files": 1020,
-   "lines": 153140,
+   "lines": 153147,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -255485,7 +255485,7 @@
   },
   "src/components/dashboard/StrategicNextStepsCard.tsx": {
    "path": "src/components/dashboard/StrategicNextStepsCard.tsx",
-   "lines": 645,
+   "lines": 652,
    "exports": [
     "function StrategicNextStepsCard"
    ],
@@ -311892,10 +311892,19 @@
   }
  },
  "git": {
-  "sha": "33db81b4ba8c0a62c6f3601322d553e6a1f343c7",
+  "sha": "f5e404240dd98eb7cab337367b802a437b1a3e33",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f5e4042",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)",
+    "files": [
+     "src/components/dashboard/StrategicNextStepsCard.tsx"
+    ]
+   },
    {
     "sha": "33db81b",
     "date": "2026-12-01",
@@ -312245,16 +312254,6 @@
     "subject": "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)",
     "files": [
      "supabase/migrations/20261126224500_fix_data_quality_metrics_colunas_reais.sql"
-    ]
-   },
-   {
-    "sha": "9951717",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat(crm): registrar e remover compras no historico do contato (#385)",
-    "files": [
-     "src/components/crm/commercial/PurchaseEntryDialog.tsx",
-     "src/components/crm/commercial/PurchaseHistoryElite.tsx"
     ]
    }
   ],
