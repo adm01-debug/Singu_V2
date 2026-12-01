@@ -31,6 +31,12 @@ verify_jwt = false
 [functions.client-notifications]
 verify_jwt = false
 
+[functions.coop003-executor]
+verify_jwt = false
+
+[functions.coop004-pacs-report]
+verify_jwt = false
+
 [functions.cs-health-recalc]
 verify_jwt = false
 
