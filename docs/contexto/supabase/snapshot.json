@@ -159339,7 +159339,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsell_opportunity'::text, 'referral_opportunity'::text, 'system'::text, 'custom'::text, 'supplier_score_baixo'::text, 'supplier_destaque'::text, 'supplier_homologacao_vencendo'::text, 'supplier_homologacao_vencida'::text, 'supplier_nao_homologado'::text, 'carrier_score_baixo'::text, 'carrier_destaque'::text, 'carrier_homologacao_vencendo'::text, 'carrier_homologacao_vencida'::text, 'carrier_nao_homologado'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['relationship_risk'::text, 'follow_up_due'::text, 'birthday_reminder'::text, 'inactivity_warning'::text, 'sentiment_drop'::text, 'opportunity'::text, 'disc_insight'::text, 'life_event'::text, 'engagement_spike'::text, 'churn_risk'::text, 'upsell_opportunity'::text, 'referral_opportunity'::text, 'system'::text, 'custom'::text, 'supplier_score_baixo'::text, 'supplier_destaque'::text, 'supplier_homologacao_vencendo'::text, 'supplier_homologacao_vencida'::text, 'supplier_nao_homologado'::text, 'carrier_score_baixo'::text, 'carrier_destaque'::text, 'carrier_homologacao_vencendo'::text, 'carrier_homologacao_vencida'::text, 'carrier_nao_homologado'::text, 'communication_gap'::text, 'positive_momentum'::text, 'relationship_score_drop'::text, 'birthday'::text, 'renewal'::text, 'at_risk'::text, 'health_alert'::text, 'template_success'::text, 'cs_health_drop'::text]))",
         "name": "alerts_type_check",
         "on_delete": null,
         "on_update": null,
@@ -186252,9 +186252,13 @@
             {
               "file": "supabase/migrations/20260420120250_19397a25-edf3-4939-854a-9d4fdc534f65.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.connection_configs_encrypt_trigger",
@@ -280903,6 +280907,12 @@
         "statements": 1,
         "statements_sha": "1f04fe01716a9c64",
         "version": "20261201020401"
+      },
+      {
+        "name": "alerts_type_check_aceita_tipos_dos_produtores",
+        "statements": 1,
+        "statements_sha": "d0150d3a0cf7812c",
+        "version": "20261201023043"
       }
     ],
     "policies": [
@@ -301660,11 +301670,6 @@
           "publication": "supabase_realtime",
           "schema": "zapp_history",
           "table": "messages"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_27"
         },
         {
           "publication": "supabase_realtime_messages_publication",

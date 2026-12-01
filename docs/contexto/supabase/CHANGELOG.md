@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 03:22 UTC
+
+- **constraints** alterado (1): `public.alerts.alerts_type_check`
+- **functions** alterado (1): `public._connection_encryption_key()`
+- **migrations** adicionado (1): `20261201023043_alerts_type_check_aceita_tipos_dos_produtores`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_27`
+
 ## 2026-12-01 02:25 UTC
 
 - **colunas** adicionado (12): `public.metaprogram_analysis.difference_score`, `public.metaprogram_analysis.difference_words`, `public.metaprogram_analysis.general_score`, `public.metaprogram_analysis.general_words`, `public.metaprogram_analysis.proactive_score`, `public.metaprogram_analysis.proactive_words`, `public.metaprogram_analysis.reactive_score`, `public.metaprogram_analysis.reactive_words`, `public.metaprogram_analysis.sameness_score`, `public.metaprogram_analysis.sameness_words`, `public.metaprogram_analysis.specific_score`, `public.metaprogram_analysis.specific_words`
