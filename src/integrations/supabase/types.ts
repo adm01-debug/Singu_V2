@@ -31674,8 +31674,12 @@ export type Database = {
           away_from_words: string[] | null
           contact_id: string
           created_at: string
+          difference_score: number
+          difference_words: string[] | null
           external_score: number | null
           external_words: string[] | null
+          general_score: number
+          general_words: string[] | null
           id: string
           interaction_id: string | null
           internal_score: number | null
@@ -31683,8 +31687,16 @@ export type Database = {
           is_validated: boolean | null
           options_score: number | null
           options_words: string[] | null
+          proactive_score: number
+          proactive_words: string[] | null
           procedures_score: number | null
           procedures_words: string[] | null
+          reactive_score: number
+          reactive_words: string[] | null
+          sameness_score: number
+          sameness_words: string[] | null
+          specific_score: number
+          specific_words: string[] | null
           toward_score: number | null
           toward_words: string[] | null
           user_feedback: string | null
@@ -31696,8 +31708,12 @@ export type Database = {
           away_from_words?: string[] | null
           contact_id: string
           created_at?: string
+          difference_score?: number
+          difference_words?: string[] | null
           external_score?: number | null
           external_words?: string[] | null
+          general_score?: number
+          general_words?: string[] | null
           id?: string
           interaction_id?: string | null
           internal_score?: number | null
@@ -31705,8 +31721,16 @@ export type Database = {
           is_validated?: boolean | null
           options_score?: number | null
           options_words?: string[] | null
+          proactive_score?: number
+          proactive_words?: string[] | null
           procedures_score?: number | null
           procedures_words?: string[] | null
+          reactive_score?: number
+          reactive_words?: string[] | null
+          sameness_score?: number
+          sameness_words?: string[] | null
+          specific_score?: number
+          specific_words?: string[] | null
           toward_score?: number | null
           toward_words?: string[] | null
           user_feedback?: string | null
@@ -31718,8 +31742,12 @@ export type Database = {
           away_from_words?: string[] | null
           contact_id?: string
           created_at?: string
+          difference_score?: number
+          difference_words?: string[] | null
           external_score?: number | null
           external_words?: string[] | null
+          general_score?: number
+          general_words?: string[] | null
           id?: string
           interaction_id?: string | null
           internal_score?: number | null
@@ -31727,8 +31755,16 @@ export type Database = {
           is_validated?: boolean | null
           options_score?: number | null
           options_words?: string[] | null
+          proactive_score?: number
+          proactive_words?: string[] | null
           procedures_score?: number | null
           procedures_words?: string[] | null
+          reactive_score?: number
+          reactive_words?: string[] | null
+          sameness_score?: number
+          sameness_words?: string[] | null
+          specific_score?: number
+          specific_words?: string[] | null
           toward_score?: number | null
           toward_words?: string[] | null
           user_feedback?: string | null

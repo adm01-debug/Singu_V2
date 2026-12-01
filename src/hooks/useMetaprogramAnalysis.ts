@@ -109,6 +109,18 @@ export function useMetaprogramAnalysis() {
           procedures_score: analysisResult.scores.procedures,
           options_words: analysisResult.detectedWords.options,
           procedures_words: analysisResult.detectedWords.procedures,
+          general_score: analysisResult.scores.general,
+          specific_score: analysisResult.scores.specific,
+          general_words: analysisResult.detectedWords.general,
+          specific_words: analysisResult.detectedWords.specific,
+          proactive_score: analysisResult.scores.proactive,
+          reactive_score: analysisResult.scores.reactive,
+          proactive_words: analysisResult.detectedWords.proactive,
+          reactive_words: analysisResult.detectedWords.reactive,
+          sameness_score: analysisResult.scores.sameness,
+          difference_score: analysisResult.scores.difference,
+          sameness_words: analysisResult.detectedWords.sameness,
+          difference_words: analysisResult.detectedWords.difference,
           analyzed_text: analyzedText.substring(0, 1000)
         })
         .select()
