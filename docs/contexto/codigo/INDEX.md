@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `51bb410713b84d68ebffcf4d4a47cdbe89f96df4` (2026-11-30T23:27:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2f19ce75e06eefe1384d66807519e6ac21778b8c` (2026-12-01T06:22:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 3998 |
+| arquivos_total | 3997 |
 | arquivos_codigo | 2305 |
-| linhas_codigo | 430487 |
+| linhas_codigo | 430489 |
 | rotas | 128 |
 | rotas_http_backend | 8 |
 | vistas_por_id | 0 |
@@ -463,27 +463,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26416 nós · 42344 arestas · 3107 comunidades · grafo do commit `51bb4107`
-- comunidades maiores: react (388), ref_components (356), framer-motion (318), sonner (308), ref_lib (303), _shared/auth.ts (293), vitest (287), ref_hooks (275), react-router-dom (264), 02_tables.sql (259), useAuth (240), 📖 Dicionário de Dados — SINGU CRM (224)
+- 26413 nós · 42341 arestas · 3158 comunidades · grafo do commit `2f19ce75`
+- comunidades maiores: react (655), @tanstack/react-query (463), _shared/auth.ts (339), useAuth (328), framer-motion (283), 02_tables.sql (259), ref_lib (258), date-fns (255), ref_components (237), 📖 Dicionário de Dados — SINGU CRM (224), ref_types (213), withAuth (206)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (52)
+- CHANGELOG.md (53)
 - .github/workflows/ci.yml (26)
-- package.json (24)
-- src/app/AppRoutes.tsx (24)
-- docs/qa/security-definer-audit.md (22)
-- src/components/layout/AppSidebar.tsx (21)
-- supabase/functions/external-data/index.ts (21)
-- tests/rls/security_definer_hardening.sql (20)
-- package-lock.json (19)
-- src/app/lazyPages.tsx (19)
+- package.json (25)
+- src/app/AppRoutes.tsx (25)
+- docs/qa/security-definer-audit.md (23)
+- src/components/layout/AppSidebar.tsx (22)
+- supabase/functions/external-data/index.ts (22)
+- package-lock.json (21)
+- tests/rls/security_definer_hardening.sql (21)
+- src/app/lazyPages.tsx (20)
 - supabase/functions/external-data/tables.ts (19)
+- src/hooks/useContacts.ts (15)
+- src/lib/externalData.ts (15)
 - docs/prod-readiness.md (14)
-- src/hooks/useContacts.ts (14)
-- src/lib/externalData.ts (14)
-- docs/qa/functions-authenticated-allowlist.md (11)
+- docs/qa/functions-authenticated-allowlist.md (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `2f19ce7` chore: remove a herança de deploy do Lovable (#395)
 - 2026-11-30 `51bb410` fix(db): chave de criptografia de conexões passa a vir do Vault (#398)
 - 2026-11-30 `72284c5` fix(db): complete_task com assinatura única, concluir tarefa volta a funcionar (#394)
 - 2026-11-30 `ff3b63b` fix(rotas): /eventos passa a exigir login e MFA (#393)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `9fd739a` fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)
 - 2026-11-26 `e77396e` fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)
 - 2026-11-26 `5755b21` feat(performance): coaching do vendedor e comparativo com o time (#380)
-- 2026-11-26 `d49a430` feat(funil): tela de funil e ciclo de vendas em /funil-vendas (#378)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

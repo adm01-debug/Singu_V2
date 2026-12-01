@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "51bb410713b84d68ebffcf4d4a47cdbe89f96df4",
+  "sha": "2f19ce75e06eefe1384d66807519e6ac21778b8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 02:37 UTC",
-  "files_total": 4103,
+  "generated_at": "2026-12-01 09:24 UTC",
+  "files_total": 4102,
   "code_files": 3617,
-  "code_lines": 489326
+  "code_lines": 489328
  },
  "version": "1.3.2",
- "facts_hash": "95d3182910d3aeec",
+ "facts_hash": "ffabd81028a507b6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113750,7 +113750,7 @@
   {
    "module": "supabase/functions",
    "files": 178,
-   "lines": 28260,
+   "lines": 28262,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -294556,7 +294556,7 @@
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 344,
+   "lines": 343,
    "exports": [
     "function timingSafeStringEqual",
     "const corsHeaders",
@@ -294598,7 +294598,7 @@
   },
   "supabase/functions/_shared/auth_test.ts": {
    "path": "supabase/functions/_shared/auth_test.ts",
-   "lines": 223,
+   "lines": 226,
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -311709,10 +311709,25 @@
   }
  },
  "git": {
-  "sha": "51bb410713b84d68ebffcf4d4a47cdbe89f96df4",
+  "sha": "2f19ce75e06eefe1384d66807519e6ac21778b8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2f19ce7",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore: remove a herança de deploy do Lovable (#395)",
+    "files": [
+     "index.html",
+     "package-lock.json",
+     "package.json",
+     "public/_headers",
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/_shared/auth_test.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "51bb410",
     "date": "2026-11-30",
@@ -312089,43 +312104,28 @@
      "supabase/functions/external-data/tables.ts",
      "supabase/migrations/20261126120000_companies_owner_or_admin_policy.sql"
     ]
-   },
-   {
-    "sha": "e6a9b2a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(grupos): tela de grupos economicos com penetracao e prospects (#363)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx",
-     "src/hooks/useGruposEconomicos.ts",
-     "src/pages/GruposEconomicos.tsx",
-     "supabase/functions/external-data/tables.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    17
+    16
    ],
    [
     "src/app/AppRoutes.tsx",
-    14
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
     13
    ],
    [
-    "src/app/lazyPages.tsx",
+    "src/components/layout/AppSidebar.tsx",
     12
    ],
    [
+    "src/app/lazyPages.tsx",
+    11
+   ],
+   [
     "src/components/layout/MobileSidebarDrawer.tsx",
-    4
+    3
    ],
    [
     "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
@@ -312180,11 +312180,11 @@
     2
    ],
    [
-    "docs/qa/security-definer-audit.md",
+    "index.html",
     1
    ],
    [
-    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+    "package-lock.json",
     1
    ]
   ]

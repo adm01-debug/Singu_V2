@@ -85,7 +85,7 @@
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencias": 75,
-  "dev_dependencias": 30,
+  "dev_dependencias": 29,
   "principais": {
    "@supabase/supabase-js": "^2.119.2",
    "@tanstack/react-query": "^5.108.1",
@@ -1067,7 +1067,7 @@
   "hosts_externos": [
    {
     "host": "ai.gateway.lovable.dev",
-    "arquivos": 36
+    "arquivos": 35
    },
    {
     "host": "api.elevenlabs.io",
@@ -1127,10 +1127,6 @@
    },
    {
     "host": "cdnjs.cloudflare.com",
-    "arquivos": 2
-   },
-   {
-    "host": "dialogue-diamond.lovable.app",
     "arquivos": 2
    },
    {
@@ -1206,6 +1202,10 @@
     "arquivos": 1
    },
    {
+    "host": "dialogue-diamond.lovable.app",
+    "arquivos": 1
+   },
+   {
     "host": "edge.example.test",
     "arquivos": 1
    },
@@ -1239,10 +1239,6 @@
    },
    {
     "host": "google.com",
-    "arquivos": 1
-   },
-   {
-    "host": "id-preview--08cba815-22fa-42db-9361-0cffd81afd61.lovable.app",
     "arquivos": 1
    },
    {
@@ -1311,6 +1307,14 @@
    },
    {
     "host": "public.test",
+    "arquivos": 1
+   },
+   {
+    "host": "qualquer-coisa.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "qualquer-coisa.lovableproject.com",
     "arquivos": 1
    },
    {
