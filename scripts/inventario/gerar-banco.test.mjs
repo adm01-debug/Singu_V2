@@ -85,6 +85,7 @@ test('extrairInventario: aceita psql, objeto, linhas da API, resposta e envelope
   const d = inventarioBase();
   const texto = JSON.stringify(d);
   for (const forma of [
+    // eslint-disable-next-line no-irregular-whitespace -- BOM (U+FEFF) proposital: este teste valida justamente a remocao do BOM
     d, texto, `﻿  ${texto}\n\n`, [{ inventario: d }], { rows: [{ inventario: d }] }, { inventario: texto },
     { result: { content: [{ type: 'text', text: JSON.stringify({ rows: [{ inventario: d }] }) }] } },
     { content: [{ type: 'text', text: texto }] },

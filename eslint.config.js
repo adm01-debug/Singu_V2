@@ -7,6 +7,27 @@ import sonarjs from "eslint-plugin-sonarjs";
 
 export default tseslint.config(
   { ignores: ["coverage", "dist", "src/integrations/supabase/types.ts"] },
+  // PLT-011: antes daqui `files` cobria so ts/tsx, entao os 126 .mjs/.cjs de scripts/,
+  // e2e/ e da raiz nao eram analisados — apesar de rodarem no CI e na manutencao.
+  // `ignoreRestSiblings` porque `const { a, b, ...resto } = x` e o idioma de OMITIR
+  // chaves, nao variavel esquecida; `argsIgnorePattern: "^_"` para argumento de
+  // callback que a assinatura exige e o corpo nao usa.
+  {
+    ...js.configs.recommended,
+    files: ["**/*.{mjs,cjs}"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: { ...globals.node },
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      "no-unused-vars": [
+        "error",
+        { ignoreRestSiblings: true, argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+    },
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

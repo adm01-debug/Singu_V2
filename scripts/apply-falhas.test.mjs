@@ -3,7 +3,7 @@
 // Rodar: node --test scripts/apply-falhas.test.mjs
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gravarDdlDeTeste, iniciarMock, rodarCli } from './lib/mgmt-mock.test.mjs';
