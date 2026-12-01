@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)",
+   "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)",
    "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)",
    "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)",
-   "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)",
-   "perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)",
-   "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)"
+   "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)"
   ]
  },
  "pr_template": null,

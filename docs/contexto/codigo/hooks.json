@@ -10803,7 +10803,7 @@
    "hooks_exportados": [
     "useErrorReporter"
    ],
-   "linhas": 244,
+   "linhas": 248,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],

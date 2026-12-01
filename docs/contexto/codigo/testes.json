@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 291,
+ "total": 292,
  "por_tipo": {
   "contrato": 42,
-  "e2e": 12,
+  "e2e": 13,
   "pytest": 9,
   "unit": 226
  },
@@ -31,51 +31,58 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 6
+   "arquivos": 7
   }
  ],
  "arquivos": [
   {
    "arquivo": "e2e/contacts-rapport.spec.ts",
    "tipo": "e2e",
-   "linhas": 80,
-   "testa": [],
-   "casos": 5
-  },
-  {
-   "arquivo": "e2e/gap-modules-smoke.spec.ts",
-   "tipo": "e2e",
-   "linhas": 98,
-   "testa": [],
-   "casos": 6
-  },
-  {
-   "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
-   "tipo": "e2e",
-   "linhas": 151,
-   "testa": [],
-   "casos": 3
-  },
-  {
-   "arquivo": "e2e/smoke.spec.ts",
-   "tipo": "e2e",
-   "linhas": 69,
+   "linhas": 74,
    "testa": [],
    "casos": 4
   },
   {
+   "arquivo": "e2e/gap-modules-smoke.spec.ts",
+   "tipo": "e2e",
+   "linhas": 89,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+   "tipo": "e2e",
+   "linhas": 138,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/smoke.spec.ts",
+   "tipo": "e2e",
+   "linhas": 63,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "e2e/support/auth.setup.ts",
+   "tipo": "e2e",
+   "linhas": 43,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "e2e/support/auth.ts",
    "tipo": "e2e",
-   "linhas": 24,
+   "linhas": 61,
    "testa": [],
    "casos": 2
   },
   {
    "arquivo": "e2e/support/contacts.ts",
    "tipo": "e2e",
-   "linhas": 14,
+   "linhas": 40,
    "testa": [],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "scripts/ai-context/gerar.unit.mjs",
@@ -2075,16 +2082,16 @@
   {
    "arquivo": "src/lib/errorReporting.auth.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 63,
    "testa": [
     "src/lib/errorReporting.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/lib/errorReporting.unload.test.ts",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 107,
    "testa": [
     "src/lib/errorReporting.ts"
    ],
@@ -2507,14 +2514,14 @@
   {
    "arquivo": "tests/e2e/hubs-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 87,
+   "linhas": 95,
    "testa": [],
    "casos": 10
   },
   {
    "arquivo": "tests/e2e/navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 82,
+   "linhas": 94,
    "testa": [],
    "casos": 7
   },

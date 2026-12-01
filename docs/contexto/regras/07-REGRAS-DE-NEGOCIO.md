@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36a775520a` · branch `main` · 2026-12-01 11:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cdcf28215f` · branch `main` · 2026-12-01 11:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4817,7 +4817,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3334 testes em 266 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3336 testes em 266 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4923,6 +4923,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
 | `src/pages/mapa/geocoding.test.ts` | 10 | geocode · valida coordenadas e reutiliza apenas resultados válidos do cache · retorna null somente para busca válida sem resultados · propaga falhas HTTP e permite tentar novamente sem cache de falha … |
+| `tests/e2e/navigation.spec.ts` | 10 | Autenticação e Navegação E2E · sem sessao · deve redirecionar usuário não autenticado para /auth · deve alternar entre Login e Cadastro no formulário … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
@@ -4931,7 +4932,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/routePermissions.test.ts` | 9 | canAccessRoute · libera rota fora do mapa de permissoes · libera quando o usuario nao tem papel (fail-open) · libera enquanto o RBAC carrega … |
 | `src/lib/insights/__tests__/extractExcerpts.test.ts` | 9 | extractExcerpts · retorna excerto único quando há 1 keyword e 1 match · ordena por relevância (densidade desc) respeitando maxPerSource · escapa caracteres regex em keywords … |
 | `tests/e2e/hubs-smoke.spec.ts` | 9 | Hubs — smoke E2E (Rodada 50/10) · /abm redireciona anônimo para /auth · /abm/campanhas redireciona anônimo para /auth · /intent redireciona anônimo para /auth … |
-| `tests/e2e/navigation.spec.ts` | 9 | Autenticação e Navegação E2E · deve redirecionar usuário não autenticado para /auth · deve alternar entre Login e Cadastro no formulário · deve validar campos obrigatórios no login … |
 | `scripts/check-publish-gates.test.mjs` | 8 | RLS falha com ${scenario}, preservando baseline${update ?  · RLS aprova coleta completa e distingue negação SQL de JWT inválido · RLS continua detectando aumento de exposição · RLS permite atualizar baseline somente após coleta completa … |
 | `scripts/check-supabase-project-ref.test.mjs` | 8 | AGENTS.md declara o projeto Supabase canônico · supabase/config.toml aponta para o projeto canônico · supabase/.temp/linked-project.json aponta para o projeto canônico · a CSP do vite.config.ts permite conexão ao projeto canônico … |
 | `scripts/ci/sla-code-scanning.test.mjs` | 8 | nível vem de security_severity_level; sem ele, error conta como alto (o defeito de rule.severity) · high vence com 15 dias; medium só depois de 30 · relatório: sem violação diz isso; com violação lista em bloco · CLI: lê o JSON do stdin, sai 1 com violação e 0 sem … |
@@ -4995,6 +4995,7 @@ _nenhum item encontrado_
 | `src/hooks/useRFMAnalysis.persistence.test.tsx` | 5 | Persistência RFM do painel · envia segment_code e salva análise com histórico por uma única RPC · propaga erro da RPC sem invalidar dados como se houvesse sucesso · interrompe a análise quando a leitura de compras falha … |
 | `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
 | `src/hooks/__tests__/dedup-relations.contract.test.ts` | 5 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
+| `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
 | `src/lib/externalData.canonical-rpc.test.ts` | 5 | RPC RFM no banco canônico · envia um lote maior que 128 KiB em uma única chamada autenticada ao banco · propaga a recusa do banco sem confirmar persistência · não envia a chave pública como autenticação de usuário … |
 | `src/lib/externalSearchFilter.contract.test.ts` | 5 | Busca composta pelo proxy externo · preserva a busca legada por frase inteira · exige todas as palavras, aceitando partes distribuídas entre nome e sobrenome · preserva nomes compostos e normaliza espaços, tabulação e quebra de linha … |
 | `src/lib/pushNotifications.vapid.test.ts` | 5 | VAPID próprio · o código não carrega mais a chave de exemplo da web-push · assinatura feita com a chave de exemplo: cancela, reassina com a chave atual, grava a nova e SÓ então apaga a velha · assinatura já com a chave atual não é tocada; navegador que não informa a chave também não … |
@@ -5017,7 +5018,6 @@ _nenhum item encontrado_
 | `src/hooks/useContactDetail.presence.test.tsx` | 4 | presença confirmada na recarga da ficha · retira a ficha anterior do cache quando ambas as fontes confirmam ausência · preserva a ficha se a consulta %s falhar e recupera no retry · mantém o contato da lixeira da fonte %s disponível para restauração |
 | `src/hooks/useDailySummary.contract.test.tsx` | 4 | Contrato do dia e fuso do resumo diário · usa o dia brasileiro no instante %s · preserva a data selecionada ao consultar um dia anterior · expõe a falha da RPC sem apresentar dados de sucesso |
 | `src/hooks/useTrendAnalysis.contract.test.tsx` | 4 | Contrato da tendência mensal · converte a série  · devolve lista vazia quando a RPC não traz a série · expõe a falha da RPC sem apresentar dados de sucesso |
-| `src/lib/errorReporting.auth.test.ts` | 4 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · descarta erros identificados como pertencentes a outra conta |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
 | `src/lib/externalSearchFilter.limits.test.ts` | 4 | Limites da busca composta · rejeita palavras excedentes sem descartar parte da pesquisa · aceita dez palavras e limita a expansão a cem predicados em dez colunas · preserva frases com mais palavras quando a busca composta não foi solicitada |
 | `src/lib/resilientFetch.test.ts` | 4 | resilientFetch · não repete um POST que retornou erro do servidor · não repete um POST cuja resposta de rede foi perdida · mantém a tentativa adicional para consultas seguras |

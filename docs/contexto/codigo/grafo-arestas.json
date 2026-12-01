@@ -2,6 +2,9 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "arestas": {
+  "playwright.config.ts": [
+   "e2e/support/auth.ts"
+  ],
   "scripts/ai-context/cenarios.mjs": [
    "src/types/index.ts"
   ],

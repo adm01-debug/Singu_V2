@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36a775520a1ca03be193f4392bddaacf59074d41",
+  "commit": "cdcf28215f6329531aae51c9c90a464b3a4e2014",
   "branch": "main",
-  "data_commit": "2026-12-01T08:12:21-03:00",
+  "data_commit": "2026-12-01T08:45:29-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "cdcf282",
+    "data": "2026-12-01",
+    "assunto": "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)"
+   },
+   {
+    "sha": "81cfc9f",
+    "data": "2026-12-01",
+    "assunto": "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)"
+   },
    {
     "sha": "36a7755",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "5755b21",
     "data": "2026-11-26",
     "assunto": "feat(performance): coaching do vendedor e comparativo com o time (#380)"
-   },
-   {
-    "sha": "d49a430",
-    "data": "2026-11-26",
-    "assunto": "feat(funil): tela de funil e ciclo de vendas em /funil-vendas (#378)"
-   },
-   {
-    "sha": "18a7e15",
-    "data": "2026-11-26",
-    "assunto": "feat(ramos): tela de inteligencia por ramo em /inteligencia-ramos (#376)"
    }
   ],
-  "arquivos_mudados_7d": 168,
+  "arquivos_mudados_7d": 183,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 51
+    "mudancas": 49
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -214,16 +214,16 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 19
+   },
+   {
+    "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 18
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
@@ -231,14 +231,14 @@
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 17
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 16
    },
    {
@@ -290,18 +290,18 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "src/components/pipeline/DealDetailDrawer.tsx",
     "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 231
+    "commits": 233
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4001,
-  "arquivos_codigo": 2305,
-  "linhas_codigo": 430476,
+  "arquivos_total": 4002,
+  "arquivos_codigo": 2306,
+  "linhas_codigo": 430625,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1137,
   "cron_jobs": 47,
-  "testes": 291,
+  "testes": 292,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -352,23 +352,23 @@
   },
   "e2e/contacts-rapport.spec.ts": {
    "arquivos": 1,
-   "linhas": 80
+   "linhas": 74
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 98
+   "linhas": 89
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "arquivos": 1,
-   "linhas": 151
+   "linhas": 138
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 69
+   "linhas": 63
   },
   "e2e/support": {
-   "arquivos": 2,
-   "linhas": 38
+   "arquivos": 3,
+   "linhas": 144
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 46
+   "linhas": 64
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -684,7 +684,7 @@
   },
   "src/lib": {
    "arquivos": 108,
-   "linhas": 9582
+   "linhas": 9621
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -736,7 +736,7 @@
   },
   "tests/e2e": {
    "arquivos": 6,
-   "linhas": 297
+   "linhas": 317
   },
   "tests/integration": {
    "arquivos": 6,

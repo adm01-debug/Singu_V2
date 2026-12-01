@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "36a775520a1ca03be193f4392bddaacf59074d41",
+  "sha": "cdcf28215f6329531aae51c9c90a464b3a4e2014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 11:16 UTC",
-  "files_total": 4106,
-  "code_files": 3620,
-  "code_lines": 489545
+  "generated_at": "2026-12-01 11:48 UTC",
+  "files_total": 4107,
+  "code_files": 3621,
+  "code_lines": 489694
  },
  "version": "1.3.2",
- "facts_hash": "7158446e4fe4a262",
+ "facts_hash": "0b08f6a4b286cd0b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1314,
    ".tsx": 1206,
-   ".ts": 935,
+   ".ts": 936,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -111979,7 +111979,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 588,
+   "lines": 606,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -112007,6 +112007,7 @@
     "vitest"
    ],
    "imports_modules": [
+    "e2e",
     "src/contexts"
    ],
    "file_list": [
@@ -112023,11 +112024,11 @@
   },
   {
    "module": "e2e",
-   "files": 6,
-   "lines": 436,
+   "files": 7,
+   "lines": 508,
    "tables": [],
    "exports": [
-    "auth.ts: requireTestCredentials, requireWritableEnvironment, loginWithTestUser",
+    "auth.ts: requireTestCredentials, requireWritableEnvironment, ESTADO_AUTENTICADO, loginWithTestUser",
     "contacts.ts: openContactsTable, requireContactRows"
    ],
    "docs": [
@@ -112043,6 +112044,7 @@
     "e2e/gap-modules-smoke.spec.ts",
     "e2e/interacoes-prefs-back-button.spec.ts",
     "e2e/smoke.spec.ts",
+    "e2e/support/auth.setup.ts",
     "e2e/support/auth.ts",
     "e2e/support/contacts.ts"
    ]
@@ -113232,7 +113234,7 @@
   {
    "module": "src/lib",
    "files": 108,
-   "lines": 9582,
+   "lines": 9621,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -113280,7 +113282,7 @@
     "ipMasking.ts: maskIPv6, maskIP",
     "jaccard.ts: JaccardResult, jaccardIndex",
     "keyboardShortcutRegistry.ts: ScopedShortcut, registerShortcut, getRegisteredShortcuts, subscribeShortcuts, useScopedShortcut",
-    "logger.ts: setRequestId, setLogUser, generateRequestId, logger",
+    "logger.ts: isPreviewLocal, setRequestId, setLogUser, generateRequestId, logger",
     "mfaEvents.ts: MFA_STATUS_CHANGED_EVENT, MFA_VERIFIED_EVENT",
     "navigationLabels.ts: getReadableLabel, getSectionFallback, getNavigationDescription"
    ],
@@ -114151,7 +114153,7 @@
   {
    "module": "tests",
    "files": 74,
-   "lines": 6769,
+   "lines": 6789,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -120081,20 +120083,16 @@
     "e2e/contacts-rapport.spec.ts",
     "e2e/gap-modules-smoke.spec.ts",
     "e2e/interacoes-prefs-back-button.spec.ts",
-    "e2e/smoke.spec.ts"
+    "e2e/smoke.spec.ts",
+    "e2e/support/auth.setup.ts",
+    "e2e/support/auth.ts"
    ],
    "E2E_USER_EMAIL": [
-    "e2e/contacts-rapport.spec.ts",
-    "e2e/gap-modules-smoke.spec.ts",
-    "e2e/interacoes-prefs-back-button.spec.ts",
-    "e2e/smoke.spec.ts",
+    "e2e/support/auth.setup.ts",
     "e2e/support/auth.ts"
    ],
    "E2E_USER_PASS": [
-    "e2e/contacts-rapport.spec.ts",
-    "e2e/gap-modules-smoke.spec.ts",
-    "e2e/interacoes-prefs-back-button.spec.ts",
-    "e2e/smoke.spec.ts",
+    "e2e/support/auth.setup.ts",
     "e2e/support/auth.ts"
    ],
    "ELEVENLABS_API_KEY": [
@@ -120332,6 +120330,7 @@
     "scripts/supabase_snapshot/test_snapshot_pg.py"
    ],
    "PROD": [
+    "src/lib/logger.ts",
     "src/lib/pushNotifications.ts",
     "src/main.tsx"
    ],
@@ -182917,6 +182916,10 @@
    },
    {
     "file": "src/lib/errorReporting.auth.test.ts",
+    "name": "nao grava quando o build de producao roda em localhost (preview do E2E)"
+   },
+   {
+    "file": "src/lib/errorReporting.auth.test.ts",
     "name": "descarta erros identificados como pertencentes a outra conta"
    },
    {
@@ -185758,6 +185761,10 @@
    {
     "file": "tests/e2e/navigation.spec.ts",
     "name": "Autenticação e Navegação E2E"
+   },
+   {
+    "file": "tests/e2e/navigation.spec.ts",
+    "name": "sem sessao"
    },
    {
     "file": "tests/e2e/navigation.spec.ts",
@@ -242610,7 +242617,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 46,
+   "lines": 64,
    "exports": [
     "default defineConfig"
    ],
@@ -242664,15 +242671,12 @@
   },
   "e2e/contacts-rapport.spec.ts": {
    "path": "e2e/contacts-rapport.spec.ts",
-   "lines": 80,
+   "lines": 74,
    "is_test": true,
    "env": [
-    "E2E_BASE_URL",
-    "E2E_USER_EMAIL",
-    "E2E_USER_PASS"
+    "E2E_BASE_URL"
    ],
    "temporal": [
-    "await expect(page).toHaveURL(/\\/(dashboard|index|$)/, { timeout: 15_000 });",
     "await expect(page.getByText(/Ficha 360/)).toBeVisible({ timeout: 15_000 });",
     "await expect(page.getByText(firstName)).toBeVisible({ timeout: 10_000 });",
     "const hasOption = await options.first().isVisible({ timeout: 10_000 }).catch(() => false);"
@@ -242686,12 +242690,10 @@
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "path": "e2e/gap-modules-smoke.spec.ts",
-   "lines": 98,
+   "lines": 89,
    "is_test": true,
    "env": [
-    "E2E_BASE_URL",
-    "E2E_USER_EMAIL",
-    "E2E_USER_PASS"
+    "E2E_BASE_URL"
    ],
    "rule_comments": [
     "* Cada teste apenas garante que a rota carrega, não lança runtime error e"
@@ -242699,7 +242701,6 @@
    "doc": "Rodada 28/10 — Onda B: smoke E2E dos módulos com gap de cobertura identificados em docs/qa/findings.md (item #6). Cobre 1 happy-path (navegação + render sem erro fatal) para cada módulo: Ask CRM, ABM, ABM Campaigns, Intent, Intent Setup, Enrichment, Territórios, Nurturing, NPS, Custom Reports, Deal …",
    "temporal": [
     "await expect(input).toBeVisible({ timeout: 5_000 });",
-    "await expect(page).toHaveURL(/\\/(dashboard|index|$)/, { timeout: 15_000 });",
     "timeout: 15_000,"
    ],
    "tests": [
@@ -242712,12 +242713,10 @@
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "path": "e2e/interacoes-prefs-back-button.spec.ts",
-   "lines": 151,
+   "lines": 138,
    "is_test": true,
    "env": [
-    "E2E_BASE_URL",
-    "E2E_USER_EMAIL",
-    "E2E_USER_PASS"
+    "E2E_BASE_URL"
    ],
    "rule_comments": [
     "1) Abre o módulo limpo. URL inicial não deve ter os params de visualização.",
@@ -242725,7 +242724,6 @@
     "Densidade compacta → chip \"Compacta\" deve estar pressionado."
    ],
    "temporal": [
-    "await expect(page).toHaveURL(/\\/(dashboard|index|interacoes|$)/, { timeout: 15_000 });",
     "await expect(page).toHaveURL(/\\/dashboard/, { timeout: 10_000 });",
     "await expect(page).toHaveURL(/\\/interacoes/, { timeout: 10_000 });",
     "await expect(page.getByTestId('view-prefs-summary')).toBeVisible({ timeout: 10_000 });",
@@ -242739,12 +242737,10 @@
   },
   "e2e/smoke.spec.ts": {
    "path": "e2e/smoke.spec.ts",
-   "lines": 69,
+   "lines": 63,
    "is_test": true,
    "env": [
-    "E2E_BASE_URL",
-    "E2E_USER_EMAIL",
-    "E2E_USER_PASS"
+    "E2E_BASE_URL"
    ],
    "rule_comments": [
     "Drag-and-drop entre colunas (smoke — apenas garante que o card é arrastável)"
@@ -242754,7 +242750,6 @@
     "await expect(firstCheckbox).not.toBeChecked({ timeout: 5_000 });",
     "await expect(firstCheckbox).toBeVisible({ timeout: 10_000 });",
     "await expect(firstDeal).toBeVisible({ timeout: 10_000 });",
-    "await expect(page).toHaveURL(/\\/(dashboard|index|$)/, { timeout: 15_000 });",
     "await expect(page.getByText(`Smoke ${ts}`)).toBeVisible({ timeout: 10_000 });",
     "await expect(page.locator('[role=\"status\"]').first()).toBeVisible({ timeout: 5_000 });",
     "await expect(undoBtn).toBeVisible({ timeout: 3_000 });"
@@ -242766,35 +242761,65 @@
     "jornada C: inbox → completar tarefa → desfazer"
    ]
   },
-  "e2e/support/auth.ts": {
-   "path": "e2e/support/auth.ts",
-   "lines": 24,
+  "e2e/support/auth.setup.ts": {
+   "path": "e2e/support/auth.setup.ts",
+   "lines": 43,
    "is_test": true,
-   "exports": [
-    "function requireTestCredentials",
-    "function requireWritableEnvironment",
-    "function loginWithTestUser"
-   ],
    "env": [
-    "E2E_ALLOW_WRITES",
+    "E2E_BASE_URL",
     "E2E_USER_EMAIL",
     "E2E_USER_PASS"
    ],
    "temporal": [
-    "await expect(page).toHaveURL(/\\/(dashboard|index|$)/, { timeout: 15_000 });"
+    "await expect(page).not.toHaveURL(/\\/auth(\\?|$)/, { timeout: 30_000 });",
+    "{ timeout: 15_000 },"
+   ]
+  },
+  "e2e/support/auth.ts": {
+   "path": "e2e/support/auth.ts",
+   "lines": 61,
+   "is_test": true,
+   "exports": [
+    "function requireTestCredentials",
+    "function requireWritableEnvironment",
+    "const ESTADO_AUTENTICADO",
+    "function loginWithTestUser"
+   ],
+   "env": [
+    "E2E_ALLOW_WRITES",
+    "E2E_BASE_URL",
+    "E2E_USER_EMAIL",
+    "E2E_USER_PASS"
+   ],
+   "params": [
+    {
+     "name": "ESTADO_AUTENTICADO",
+     "value": "'e2e/.auth/user.json'"
+    }
+   ],
+   "rule_comments": [
+    "`navigation \"Menu principal\"` que a barreira abaixo espera (ele existe apenas em"
+   ],
+   "temporal": [
+    "await expect(page).not.toHaveURL(/\\/auth(\\?|$)/, { timeout: 30_000 });",
+    "timeout: 30_000,"
    ]
   },
   "e2e/support/contacts.ts": {
    "path": "e2e/support/contacts.ts",
-   "lines": 14,
+   "lines": 40,
    "is_test": true,
    "exports": [
     "function openContactsTable",
     "function requireContactRows"
    ],
+   "rule_comments": [
+    "A pagina pode ficar no skeleton (`loading`) alem do limite; nesse caso nenhum dos tres",
+    "rate limit da edge function — em verde silencioso."
+   ],
    "temporal": [
-    "await expect(page.getByRole('region', { name: 'Tabela de contatos' })).toBeVisible({ timeout: 15_000 });",
-    "await expect(rows.first().or(emptyState)).toBeVisible({ timeout: 15_000 });"
+    "await expect(rows.first().or(emptyState).or(errorState)).toBeVisible({ timeout: 30_000 });",
+    "timeout: 15_000,"
    ]
   },
   "public/sw-push.js": {
@@ -287427,18 +287452,19 @@
   },
   "src/lib/errorReporting.auth.test.ts": {
    "path": "src/lib/errorReporting.auth.test.ts",
-   "lines": 50,
+   "lines": 63,
    "is_test": true,
    "tests": [
     "Relatórios de erros autenticados",
     "envia o JWT e atribui os erros ao usuário da sessão",
     "não tenta gravar com a chave pública quando não há sessão",
+    "nao grava quando o build de producao roda em localhost (preview do E2E)",
     "descarta erros identificados como pertencentes a outra conta"
    ]
   },
   "src/lib/errorReporting.ts": {
    "path": "src/lib/errorReporting.ts",
-   "lines": 244,
+   "lines": 248,
    "exports": [
     "function captureError",
     "function initGlobalErrorHandlers",
@@ -287482,7 +287508,7 @@
   },
   "src/lib/errorReporting.unload.test.ts": {
    "path": "src/lib/errorReporting.unload.test.ts",
-   "lines": 104,
+   "lines": 107,
    "is_test": true,
    "errors": [
     "Handler de fechamento ausente",
@@ -287954,8 +287980,9 @@
   },
   "src/lib/logger.ts": {
    "path": "src/lib/logger.ts",
-   "lines": 103,
+   "lines": 122,
    "exports": [
+    "function isPreviewLocal",
     "function setRequestId",
     "function setLogUser",
     "function generateRequestId",
@@ -287968,7 +287995,8 @@
     }
    ],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "rule_comments": [
     "Em prod, persistimos apenas se for aviso importante ou erro"
@@ -311123,7 +311151,7 @@
   },
   "tests/e2e/hubs-smoke.spec.ts": {
    "path": "tests/e2e/hubs-smoke.spec.ts",
-   "lines": 87,
+   "lines": 95,
    "is_test": true,
    "tests": [
     "Hubs — smoke E2E (Rodada 50/10)",
@@ -311139,11 +311167,15 @@
   },
   "tests/e2e/navigation.spec.ts": {
    "path": "tests/e2e/navigation.spec.ts",
-   "lines": 82,
+   "lines": 94,
    "is_test": true,
    "navigates": [
     "/contatos",
     "/empresas"
+   ],
+   "rule_comments": [
+    "Sem fixar o numero: o minimo vem do schema de senha, que muda em PR propria",
+    "o que este teste precisa provar e que a validacao de senha aparece."
    ],
    "temporal": [
     "await expect(page.getByRole('heading', { name: /Contatos/i }).first()).toBeVisible({ timeout: 15_000 });",
@@ -311151,6 +311183,7 @@
    ],
    "tests": [
     "Autenticação e Navegação E2E",
+    "sem sessao",
     "deve redirecionar usuário não autenticado para /auth",
     "deve alternar entre Login e Cadastro no formulário",
     "deve validar campos obrigatórios no login",
@@ -311744,10 +311777,42 @@
   }
  },
  "git": {
-  "sha": "36a775520a1ca03be193f4392bddaacf59074d41",
+  "sha": "cdcf28215f6329531aae51c9c90a464b3a4e2014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "cdcf282",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)",
+    "files": [
+     "src/lib/errorReporting.auth.test.ts",
+     "src/lib/errorReporting.ts",
+     "src/lib/errorReporting.unload.test.ts",
+     "src/lib/logger.ts"
+    ]
+   },
+   {
+    "sha": "81cfc9f",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)",
+    "files": [
+     ".gitignore",
+     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+     "e2e/contacts-rapport.spec.ts",
+     "e2e/gap-modules-smoke.spec.ts",
+     "e2e/interacoes-prefs-back-button.spec.ts",
+     "e2e/smoke.spec.ts",
+     "e2e/support/auth.setup.ts",
+     "e2e/support/auth.ts",
+     "e2e/support/contacts.ts",
+     "playwright.config.ts",
+     "tests/e2e/hubs-smoke.spec.ts",
+     "tests/e2e/navigation.spec.ts"
+    ]
+   },
    {
     "sha": "36a7755",
     "date": "2026-12-01",
@@ -312074,57 +312139,27 @@
      "src/pages/GovernancaIA.tsx",
      "supabase/functions/external-data/tables.ts"
     ]
-   },
-   {
-    "sha": "c040dd3",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(workspace): tela de contas do Google Workspace e correção da RLS que a zerava (#373)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useWorkspaces.ts",
-     "src/pages/Workspaces.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126210000_workspaces_rls_read_only.sql"
-    ]
-   },
-   {
-    "sha": "2e20fce",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): linha do tempo de eventos de cliente em /eventos (#372)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useEventosCliente.ts",
-     "src/pages/EventosCliente.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126203000_eventos_cliente_read_only.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    8
-   ],
-   [
-    "src/app/AppRoutes.tsx",
-    7
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
     6
    ],
    [
-    "src/app/lazyPages.tsx",
+    "src/app/AppRoutes.tsx",
     5
    ],
    [
+    "src/components/layout/AppSidebar.tsx",
+    4
+   ],
+   [
     "src/components/layout/MobileSidebarDrawer.tsx",
+    3
+   ],
+   [
+    "src/app/lazyPages.tsx",
     3
    ],
    [
@@ -312172,19 +312207,19 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    "src/lib/errorReporting.auth.test.ts",
     1
    ],
    [
-    "src/components/forms/InteractionForm.tsx",
+    "src/lib/errorReporting.ts",
     1
    ],
    [
-    "src/components/voice/VoiceInput.tsx",
+    "src/lib/errorReporting.unload.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
+    "src/lib/logger.ts",
     1
    ]
   ]

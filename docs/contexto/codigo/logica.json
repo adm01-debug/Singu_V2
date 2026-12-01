@@ -2844,7 +2844,7 @@
     "useErrorReporter"
    ],
    "export_default": null,
-   "linhas": 244,
+   "linhas": 248,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3470,19 +3470,21 @@
    "camada": "lib",
    "exports": [
     "generateRequestId",
+    "isPreviewLocal",
     "logger",
     "setLogUser",
     "setRequestId"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 122,
    "tabelas": [
     "error_logs"
    ],
    "rpcs": [],
    "edges": [],
    "env": [
-    "DEV"
+    "DEV",
+    "PROD"
    ],
    "externos": [],
    "zod_schemas": 0,
