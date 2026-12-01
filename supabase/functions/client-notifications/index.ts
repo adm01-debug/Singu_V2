@@ -228,6 +228,9 @@ Deno.serve(async (req) => {
           allAlertRows.push({
             user_id: userId,
             title: a.title,
+            // `message` e NOT NULL em public.alerts; `description` e a coluna nova e
+            // opcional. Gravar so description derrubava o lote inteiro (CORE-004).
+            message: a.body,
             description: a.body,
             type: a.type,
             contact_id: a.contactId ?? null,
