@@ -3,7 +3,11 @@ import { captureError, clearUserContext, useErrorReporter } from './errorReporti
 
 const mocks = vi.hoisted(() => ({ getSession: vi.fn(), fetch: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getSession: mocks.getSession } } }));
-vi.mock('@/lib/logger', () => ({ logger: { group: vi.fn(), error: vi.fn(), groupEnd: vi.fn() } }));
+const mockPreviewLocal = vi.hoisted(() => vi.fn(() => false));
+vi.mock('@/lib/logger', () => ({
+  logger: { group: vi.fn(), error: vi.fn(), groupEnd: vi.fn() },
+  isPreviewLocal: mockPreviewLocal,
+}));
 
 beforeEach(() => {
   clearUserContext();
@@ -37,6 +41,15 @@ describe('Relatórios de erros autenticados', () => {
     fillBuffer();
     await vi.waitFor(() => expect(mocks.getSession).toHaveBeenCalledTimes(1));
     expect(mocks.fetch).not.toHaveBeenCalled();
+  });
+
+  it('nao grava quando o build de producao roda em localhost (preview do E2E)', async () => {
+    mockPreviewLocal.mockReturnValueOnce(true).mockReturnValue(true);
+    mocks.getSession.mockResolvedValue({ data: { session: { access_token: 'jwt', user: { id: 'dono' } } } });
+    fillBuffer();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(mocks.fetch).not.toHaveBeenCalled();
+    mockPreviewLocal.mockReturnValue(false);
   });
 
   it('descarta erros identificados como pertencentes a outra conta', async () => {
