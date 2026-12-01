@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff3b63b82b3b284a49a555fef00c9a3dafb5c0df",
+  "commit": "72284c5f7f11874a57cee38e6843080cf31c640f",
   "branch": "main",
-  "data_commit": "2026-11-30T22:47:49-03:00",
+  "data_commit": "2026-11-30T22:54:18-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "72284c5",
+    "data": "2026-11-30",
+    "assunto": "fix(db): complete_task com assinatura única, concluir tarefa volta a funcionar (#394)"
+   },
    {
     "sha": "ff3b63b",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "c849597",
     "data": "2026-11-26",
     "assunto": "feat(carteira): tela de carteira e ativacao com quem ativou e risco de inativacao (#367)"
-   },
-   {
-    "sha": "9ca772e",
-    "data": "2026-11-26",
-    "assunto": "feat(parceiros): tela de fornecedores e transportadoras com ranking, qualidade e homologacao (#366)"
    }
   ],
-  "arquivos_mudados_7d": 149,
+  "arquivos_mudados_7d": 150,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,47 +199,47 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 19
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 18
+   },
+   {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -247,30 +247,14 @@
    },
    {
     "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/lib/externalData.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "AGENTS.md",
     "mudancas": 10
    },
    {
@@ -282,26 +266,42 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Empresas.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "arquivo": "src/pages/Contatos.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 220
+    "commits": 221
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3996,
+  "arquivos_total": 3997,
   "arquivos_codigo": 2305,
   "linhas_codigo": 430487,
   "rotas": 128,
@@ -338,7 +338,7 @@
   "hooks": 426,
   "edge_functions": 110,
   "tabelas": 544,
-  "migrations": 1132,
+  "migrations": 1133,
   "cron_jobs": 47,
   "testes": 291,
   "workflows": 14,

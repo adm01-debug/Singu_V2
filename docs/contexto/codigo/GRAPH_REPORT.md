@@ -1,17 +1,17 @@
 # Graph Report - Singu_V2  (2026-12-01)
 
 ## Corpus Check
-- 4053 files · ~2,752,669 words
+- 4054 files · ~2,752,864 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: (none) 8, .example 3, .lock 1)
 
 ## Summary
-- 26411 nodes · 42341 edges · 3107 communities (1388 shown, 1719 thin omitted)
+- 26412 nodes · 42341 edges · 3108 communities (1388 shown, 1720 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1819 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ff3b63b8`
+- Built from commit: `72284c5f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2463,7 +2463,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3107 total, 1719 thin omitted)
+## Communities (3108 total, 1720 thin omitted)
 
 ### Community 0 - "ref_components"
 Cohesion: 0.01
@@ -8019,8 +8019,8 @@ Nodes (3): idx_whatsapp_instances_user, public.whatsapp_instances, whatsapp_inst
 
 ## Knowledge Gaps
 - **7363 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+7358 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13572 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1719 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13573 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1720 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
