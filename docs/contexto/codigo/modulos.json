@@ -732,7 +732,6 @@
     "useWeightedForecast",
     "useWhatsAppData",
     "useWhatsAppMessages",
-    "useWhatsNew",
     "useWhatsappMessages",
     "useWhitespaceOpportunities",
     "useWhyScoreDrawerPreference",
@@ -2579,7 +2578,7 @@
    "modulo": "components/company-card",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 559,
+   "linhas": 558,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2887,7 +2886,7 @@
    "modulo": "components/contact-detail",
    "arquivos": 112,
    "testes": 4,
-   "linhas": 15841,
+   "linhas": 15840,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4574,7 +4573,7 @@
    "modulo": "components/features",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 186,
+   "linhas": 185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4582,12 +4581,9 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
-    "useErrorReporter",
-    "useWhatsNew"
+    "useErrorReporter"
    ],
-   "hooks_definidos": [
-    "useWhatsNew"
-   ],
+   "hooks_definidos": [],
    "edges": [
     "validate-access"
    ],
@@ -5171,7 +5167,7 @@
    "modulo": "components/help",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 251,
+   "linhas": 250,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5582,7 +5578,7 @@
    "modulo": "components/interactions",
    "arquivos": 42,
    "testes": 14,
-   "linhas": 11557,
+   "linhas": 11555,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9006,7 +9002,7 @@
    "modulo": "components/stakeholders",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1244,
+   "linhas": 1243,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `840c712068577230aa0b6c53a8dc9bee73ed81c5` (2026-12-01T13:47:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b651d8b37e0e713f0deb17e27868b62ddab1c7e3` (2026-12-01T14:15:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,14 +36,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4012 |
 | arquivos_codigo | 2318 |
-| linhas_codigo | 431899 |
+| linhas_codigo | 431892 |
 | rotas | 128 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 79 |
 | modulos | 148 |
 | componentes | 1097 |
-| hooks | 428 |
+| hooks | 427 |
 | edge_functions | 112 |
 | tabelas | 544 |
 | migrations | 1137 |
@@ -56,7 +56,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (127)
 - componentes: src/components (934), src/pages (154), src/app (4)
-- hooks: src/hooks (395), src/components (20), src/stores (5)
+- hooks: src/hooks (395), src/components (19), src/stores (5)
 - servicos_logica: src/lib (76), src/data (46), src/domain (8)
 - testes: co-localizado (*.test) (131), co-localizado (__tests__) (110), tests/ (26)
 - edge_functions: supabase/functions
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 6 | 704 | 73 | 234 |
+| app | 0 | 0 | 6 | 703 | 73 | 234 |
 | components/abm | 0 | 0 | 9 | 20 | 3 | 6 |
 | components/admin | 0 | 0 | 46 | 37 | 14 | 19 |
 | components/analytics | 0 | 0 | 44 | 92 | 3 | 26 |
@@ -467,13 +467,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26480 nós · 42469 arestas · 3100 comunidades · grafo do commit `840c7120`
+- 26480 nós · 42469 arestas · 3100 comunidades · grafo do commit `b651d8b3`
 - comunidades maiores: _shared/auth.ts (345), ref_lib (280), ref_types (278), react-helmet-async (268), 02_tables.sql (259), lucide-react (258), react-router-dom (245), framer-motion (242), useAuth (238), date-fns (226), 📖 Dicionário de Dados — SINGU CRM (224), ref_domain (224)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (34)
+- CHANGELOG.md (33)
 - .github/workflows/ci.yml (21)
 - src/app/AppRoutes.tsx (20)
 - src/components/layout/AppSidebar.tsx (19)
@@ -607,6 +607,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `b651d8b` chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)
 - 2026-12-01 `840c712` feat(bitrix): saída do Singu para o Bitrix24 (#427)
 - 2026-12-01 `07c8a7a` feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)
 - 2026-12-01 `bc8e19b` feat(contato): card de sinais de intenção na aba Inteligência (#425)
@@ -621,7 +622,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `00823df` fix(rbac): fecha o acesso de quem está logado e não tem papel nenhum (#397)
 - 2026-12-01 `ab536f4` docs: corrige o que os documentos afirmavam de errado (#401)
 - 2026-12-01 `2a33575` fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)
-- 2026-12-01 `f7d5ac8` fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

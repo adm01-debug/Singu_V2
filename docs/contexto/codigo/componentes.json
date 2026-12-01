@@ -3033,7 +3033,7 @@
     "TimeAgo"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 132,
    "dominio": "components/company-card",
    "hooks_locais": [],
    "tabelas": [],
@@ -4745,12 +4745,11 @@
   {
    "arquivo": "src/components/contact-detail/data-tab/RelativeDialog.tsx",
    "exports": [
-    "RELATIONSHIP_TYPES",
     "RelativeDialog",
     "RelativeInput"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 146,
    "dominio": "components/contact-detail",
    "hooks_locais": [],
    "tabelas": [],
@@ -7766,11 +7765,10 @@
     "WhatsNewModal"
    ],
    "export_default": "WhatsNewModal",
-   "linhas": 186,
+   "linhas": 185,
    "dominio": "components/features",
    "hooks_locais": [
-    "useAuth",
-    "useWhatsNew"
+    "useAuth"
    ],
    "tabelas": [],
    "edges": [],
@@ -9061,7 +9059,7 @@
     "ContextualHelpTooltip"
    ],
    "export_default": "ContextualHelpTooltip",
-   "linhas": 251,
+   "linhas": 250,
    "dominio": "components/help",
    "hooks_locais": [
     "useReducedMotion"
@@ -10095,14 +10093,12 @@
   {
    "arquivo": "src/components/interactions/insights/SentimentChartTooltip.tsx",
    "exports": [
-    "SENTIMENT_ORDER",
-    "SENTIMENT_TOKENS",
     "SentimentKey",
     "TooltipExtra",
     "WeeklySentimentTooltip"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 267,
    "dominio": "components/interactions",
    "hooks_locais": [],
    "tabelas": [],
@@ -13535,7 +13531,6 @@
   {
    "arquivo": "src/components/stakeholders/coalition-detection/CoalitionSubComponents.tsx",
    "exports": [
-    "COALITION_TYPE_CONFIG",
     "CoalitionCard",
     "CoalitionDetail",
     "InfluenceClusterCard",
@@ -13543,7 +13538,7 @@
     "RISK_CONFIG"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 184,
    "dominio": "components/stakeholders",
    "hooks_locais": [],
    "tabelas": [],

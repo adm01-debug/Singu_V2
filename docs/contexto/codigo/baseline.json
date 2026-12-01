@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "840c712068577230aa0b6c53a8dc9bee73ed81c5",
+  "commit": "b651d8b37e0e713f0deb17e27868b62ddab1c7e3",
   "branch": "main",
-  "data_commit": "2026-12-01T13:47:08-03:00",
+  "data_commit": "2026-12-01T14:15:51-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b651d8b",
+    "data": "2026-12-01",
+    "assunto": "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)"
+   },
    {
     "sha": "840c712",
     "data": "2026-12-01",
@@ -126,26 +131,21 @@
     "sha": "9ef9d6b",
     "data": "2026-12-01",
     "assunto": "fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)"
-   },
-   {
-    "sha": "7201630",
-    "data": "2026-12-01",
-    "assunto": "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)"
    }
   ],
-  "arquivos_mudados_7d": 222,
+  "arquivos_mudados_7d": 232,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
     "mudancas": 197
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "src/components/contact-detail",
     "mudancas": 30
    },
    {
-    "pasta": "src/components/contact-detail",
-    "mudancas": 29
+    "pasta": "src/components/layout",
+    "mudancas": 30
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 249
+    "commits": 250
    },
    {
     "autor": "dependabot[bot]",
@@ -328,14 +328,14 @@
  "contagens": {
   "arquivos_total": 4012,
   "arquivos_codigo": 2318,
-  "linhas_codigo": 431899,
+  "linhas_codigo": 431892,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
   "modulos": 148,
   "componentes": 1097,
-  "hooks": 428,
+  "hooks": 427,
   "edge_functions": 112,
   "tabelas": 544,
   "migrations": 1137,
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1024,
-   "linhas": 153407
+   "linhas": 153400
   },
   "src/config": {
    "arquivos": 1,

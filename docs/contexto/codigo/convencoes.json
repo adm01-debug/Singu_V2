@@ -12,7 +12,7 @@
   ],
   "hooks": [
    "src/hooks (395)",
-   "src/components (20)",
+   "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)",
    "feat(bitrix): saída do Singu para o Bitrix24 (#427)",
    "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)",
    "feat(contato): card de sinais de intenção na aba Inteligência (#425)",
-   "chore(deps): lockfile único, só package-lock.json (#424)",
-   "feat(dashboard): card \"Top empresas\" (#423)"
+   "chore(deps): lockfile único, só package-lock.json (#424)"
   ]
  },
  "pr_template": null,

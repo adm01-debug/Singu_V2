@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 428,
+ "total": 427,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -118,29 +118,6 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/empresas/EmpresasContent.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/features/WhatsNewModal.tsx",
-   "hooks_exportados": [
-    "useWhatsNew"
-   ],
-   "linhas": 186,
-   "dominio": "components/features",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useAuth",
-    "useEffect",
-    "useMemo",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/app/lazyPages.tsx"
    ],
    "coberto_por_testes": 0
   },

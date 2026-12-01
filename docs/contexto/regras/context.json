@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "840c712068577230aa0b6c53a8dc9bee73ed81c5",
+  "sha": "b651d8b37e0e713f0deb17e27868b62ddab1c7e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 16:48 UTC",
+  "generated_at": "2026-12-01 17:17 UTC",
   "files_total": 4118,
   "code_files": 3633,
-  "code_lines": 490968
+  "code_lines": 490961
  },
  "version": "1.3.2",
- "facts_hash": "e2242bc4f203f339",
+ "facts_hash": "7a40e5b10e01c627",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -108796,10 +108796,6 @@
     "file": "src/components/companies/CompanyGrouping.tsx"
    },
    {
-    "name": "useWhatsNew",
-    "file": "src/components/features/WhatsNewModal.tsx"
-   },
-   {
     "name": "useAriaLiveRegion",
     "file": "src/components/feedback/AriaLiveRegion.tsx"
    },
@@ -112453,7 +112449,7 @@
   {
    "module": "src/components",
    "files": 1024,
-   "lines": 153407,
+   "lines": 153400,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -252296,11 +252292,10 @@
   },
   "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx": {
    "path": "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
-   "lines": 133,
+   "lines": 132,
    "exports": [
     "const industryIcons",
     "function getAvatarInitial",
-    "function hashStringToHue",
     "function getAvatarStyle",
     "function RfStatusDot",
     "function StatusDot",
@@ -254088,9 +254083,8 @@
   },
   "src/components/contact-detail/data-tab/RelativeDialog.tsx": {
    "path": "src/components/contact-detail/data-tab/RelativeDialog.tsx",
-   "lines": 147,
+   "lines": 146,
    "exports": [
-    "const RELATIONSHIP_TYPES",
     "interface RelativeInput",
     "function RelativeDialog"
    ],
@@ -256918,10 +256912,9 @@
   },
   "src/components/features/WhatsNewModal.tsx": {
    "path": "src/components/features/WhatsNewModal.tsx",
-   "lines": 186,
+   "lines": 185,
    "exports": [
-    "function WhatsNewModal",
-    "function useWhatsNew"
+    "function WhatsNewModal"
    ],
    "params": [
     {
@@ -256935,9 +256928,6 @@
      "value": "spring",
      "kind": "escreve"
     }
-   ],
-   "hooks": [
-    "useWhatsNew"
    ]
   },
   "src/components/feedback/AriaLiveRegion.tsx": {
@@ -258088,10 +258078,9 @@
   },
   "src/components/help/ContextualHelpTooltip.tsx": {
    "path": "src/components/help/ContextualHelpTooltip.tsx",
-   "lines": 251,
+   "lines": 250,
    "exports": [
-    "function ContextualHelpTooltip",
-    "const helpContent"
+    "function ContextualHelpTooltip"
    ]
   },
   "src/components/hoc/withProviderCheck.tsx": {
@@ -259417,11 +259406,9 @@
   },
   "src/components/interactions/insights/SentimentChartTooltip.tsx": {
    "path": "src/components/interactions/insights/SentimentChartTooltip.tsx",
-   "lines": 269,
+   "lines": 267,
    "exports": [
     "type SentimentKey",
-    "const SENTIMENT_TOKENS",
-    "const SENTIMENT_ORDER",
     "interface TooltipExtra",
     "function WeeklySentimentTooltip"
    ],
@@ -263724,9 +263711,8 @@
   },
   "src/components/stakeholders/coalition-detection/CoalitionSubComponents.tsx": {
    "path": "src/components/stakeholders/coalition-detection/CoalitionSubComponents.tsx",
-   "lines": 185,
+   "lines": 184,
    "exports": [
-    "const COALITION_TYPE_CONFIG",
     "const RISK_CONFIG",
     "function PowerBalanceIndicator",
     "function CoalitionCard",
@@ -312459,10 +312445,28 @@
   }
  },
  "git": {
-  "sha": "840c712068577230aa0b6c53a8dc9bee73ed81c5",
+  "sha": "b651d8b37e0e713f0deb17e27868b62ddab1c7e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b651d8b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)",
+    "files": [
+     "src/components/celebrations/CelebrationProvider.tsx",
+     "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
+     "src/components/contact-detail/data-tab/RelativeDialog.tsx",
+     "src/components/features/WhatsNewModal.tsx",
+     "src/components/feedback/AriaLiveRegion.tsx",
+     "src/components/help/ContextualHelpTooltip.tsx",
+     "src/components/interactions/insights/SentimentChartTooltip.tsx",
+     "src/components/stakeholders/coalition-detection/CoalitionSubComponents.tsx",
+     "src/components/theme/ThemeProvider.tsx",
+     "src/hooks/useAuth.tsx"
+    ]
+   },
    {
     "sha": "840c712",
     "date": "2026-12-01",
@@ -312807,16 +312811,6 @@
     "files": [
      "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql"
     ]
-   },
-   {
-    "sha": "ff3b63b",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(rotas): /eventos passa a exigir login e MFA (#393)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/__tests__/rotas-protegidas.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -312893,11 +312887,11 @@
     2
    ],
    [
-    "src/components/bitrix/BitrixSyncButton.tsx",
+    "src/components/celebrations/CelebrationProvider.tsx",
     1
    ],
    [
-    "src/pages/EmpresaDetalhe.tsx",
+    "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
     1
    ]
   ]

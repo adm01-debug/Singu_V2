@@ -3058,7 +3058,6 @@
    "src/components/celebrations/index.ts",
    "src/components/celebrations/MiniCelebration.tsx",
    "src/components/companies/CompanyGrouping.tsx",
-   "src/components/features/WhatsNewModal.tsx",
    "src/components/feedback/AriaLiveRegion.tsx",
    "src/components/feedback/index.ts",
    "src/components/feedback/ToastSystem.tsx",
