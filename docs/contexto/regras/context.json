@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7201630ed944344cd3187ecd6c6fd9f575c0aed1",
+  "sha": "5617b0cfaf48bde30a102ed3568ffbd5c662e606",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 10:16 UTC",
-  "files_total": 4102,
-  "code_files": 3617,
-  "code_lines": 489304
+  "generated_at": "2026-12-01 10:47 UTC",
+  "files_total": 4103,
+  "code_files": 3618,
+  "code_lines": 489423
  },
  "version": "1.3.2",
- "facts_hash": "49eebe84a11c075e",
+ "facts_hash": "6f0db9be96d7301e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -272,7 +272,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 1311,
+   ".sql": 1312,
    ".tsx": 1206,
    ".ts": 935,
    ".mjs": 123,
@@ -67413,7 +67413,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417102942_singu_fix_11_interactions_trigger_refactor.sql",
+    "src": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF NEW.type IS NOT NULL THEN NEW.type := CASE WHEN NEW.type = ANY(ARRAY['whatsapp','call','email','meeting','note','social','system','commercial','sdr_alert']) THEN NEW.type WHEN NEW.type ILIKE '%whats%' OR NEW.type = 'wa' THEN 'whatsapp' WHEN NEW.type ILIKE '%email%' OR NEW.type ILIKE '%e-mail%' OR NEW.type = 'mail' THEN 'email' WHEN NEW.type ILIKE '%call%' OR NEW.type ILIKE '%liga%' OR NEW.type ILIKE '%phone%' OR NEW.type ILIKE '%telefone%' THEN 'call' WHEN NEW.type ILIKE '%meet%' OR NEW.type ILIKE '%reun%' THEN 'meeting' WHEN NEW.type ILIKE '%note%' OR NEW.type ILIKE '%nota%' OR NEW.type ILIKE '%obs%' THEN 'note' WHEN NEW.type ILIKE '%social%' OR NEW.type ILIKE '%insta%' OR NEW.type …",
@@ -87775,7 +87775,8 @@
    "supabase/migrations/20261127000000_legado_dormant_reativado.sql",
    "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
-   "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
+   "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+   "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -114031,8 +114032,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1134,
-   "lines": 105800,
+   "files": 1135,
+   "lines": 105914,
    "tables": [
     "users"
    ],
@@ -114140,7 +114141,7 @@
   {
    "module": "tests",
    "files": 74,
-   "lines": 6764,
+   "lines": 6769,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -129802,6 +129803,14 @@
    {
     "file": "supabase/migrations/20260924143556_t202_fase1_revoke_secdef_triggers_and_internal_functions.sql",
     "msg": ",\n    "
+   },
+   {
+    "file": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
+    "msg": "\n      WHEN NEW.type ILIKE "
+   },
+   {
+    "file": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
+    "msg": "]) THEN NEW.type\n      WHEN NEW.type ILIKE "
    }
   ],
   "role_checks": [
@@ -206355,7 +206364,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417102942_singu_fix_11_interactions_trigger_refactor.sql",
+    "src": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF NEW.type IS NOT NULL THEN NEW.type := CASE WHEN NEW.type = ANY(ARRAY['whatsapp','call','email','meeting','note','social','system','commercial','sdr_alert']) THEN NEW.type WHEN NEW.type ILIKE '%whats%' OR NEW.type = 'wa' THEN 'whatsapp' WHEN NEW.type ILIKE '%email%' OR NEW.type ILIKE '%e-mail%' OR NEW.type = 'mail' THEN 'email' WHEN NEW.type ILIKE '%call%' OR NEW.type ILIKE '%liga%' OR NEW.type ILIKE '%phone%' OR NEW.type ILIKE '%telefone%' THEN 'call' WHEN NEW.type ILIKE '%meet%' OR NEW.type ILIKE '%reun%' THEN 'meeting' WHEN NEW.type ILIKE '%note%' OR NEW.type ILIKE '%nota%' OR NEW.type ILIKE '%obs%' THEN 'note' WHEN NEW.type ILIKE '%social%' OR NEW.type ILIKE '%insta%' OR NEW.type …",
@@ -310979,6 +310988,14 @@
    "lines": 59,
    "uses_service_role": true
   },
+  "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql": {
+   "path": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
+   "lines": 114,
+   "errors": [
+    "\n      WHEN NEW.type ILIKE ",
+    "]) THEN NEW.type\n      WHEN NEW.type ILIKE "
+   ]
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -311443,12 +311460,12 @@
   },
   "tests/rls/merge_company_name_override.sql": {
    "path": "tests/rls/merge_company_name_override.sql",
-   "lines": 102,
+   "lines": 103,
    "is_test": true
   },
   "tests/rls/merge_records_atomic.sql": {
    "path": "tests/rls/merge_records_atomic.sql",
-   "lines": 371,
+   "lines": 375,
    "is_test": true,
    "uses_service_role": true
   },
@@ -311709,10 +311726,30 @@
   }
  },
  "git": {
-  "sha": "7201630ed944344cd3187ecd6c6fd9f575c0aed1",
+  "sha": "5617b0cfaf48bde30a102ed3568ffbd5c662e606",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5617b0c",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)",
+    "files": [
+     "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql"
+    ]
+   },
+   {
+    "sha": "9ef9d6b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)",
+    "files": [
+     "tests/rls/merge_company_name_override.sql",
+     "tests/rls/merge_records_atomic.sql",
+     "tests/rls/run.sh"
+    ]
+   },
    {
     "sha": "7201630",
     "date": "2026-12-01",
@@ -312069,55 +312106,24 @@
      "supabase/functions/external-data/tables.ts",
      "supabase/migrations/20261126170000_admin_read_automation_notifications.sql"
     ]
-   },
-   {
-    "sha": "c849597",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(carteira): tela de carteira e ativacao com quem ativou e risco de inativacao (#367)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useCarteira.ts",
-     "src/pages/Carteira.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126160000_admin_read_mfa_locked_tables.sql"
-    ]
-   },
-   {
-    "sha": "9ca772e",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(parceiros): tela de fornecedores e transportadoras com ranking, qualidade e homologacao (#366)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useParceiros.ts",
-     "src/pages/Parceiros.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126150000_suppliers_carriers_admin_read.sql",
-     "supabase/migrations/20261126151000_fix_data_quality_division_by_zero.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    14
-   ],
-   [
-    "src/app/AppRoutes.tsx",
     12
    ],
    [
+    "src/app/AppRoutes.tsx",
+    10
+   ],
+   [
     "src/components/layout/AppSidebar.tsx",
-    11
+    9
    ],
    [
     "src/app/lazyPages.tsx",
-    10
+    8
    ],
    [
     "src/components/layout/MobileSidebarDrawer.tsx",
@@ -312172,15 +312178,15 @@
     2
    ],
    [
-    "src/hooks/useParceiros.ts",
-    2
+    "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
+    1
    ],
    [
-    "src/pages/Parceiros.tsx",
-    2
+    "tests/rls/merge_company_name_override.sql",
+    1
    ],
    [
-    "src/components/crm/NextBestAction.tsx",
+    "tests/rls/merge_records_atomic.sql",
     1
    ]
   ]

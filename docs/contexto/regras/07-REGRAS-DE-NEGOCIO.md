@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7201630ed9` · branch `main` · 2026-12-01 10:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5617b0cfaf` · branch `main` · 2026-12-01 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4781,7 +4781,7 @@ _nenhum item encontrado_
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar anexo | `src/components/forms/InteractionForm.tsx` |
-| … +817 linhas — lista completa em `context.json` | |
+| … +819 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)",
+   "fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)",
    "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)",
    "fix(ui): remove os três números inventados das telas (#396)",
-   "chore: remove a herança de deploy do Lovable (#395)",
-   "fix(db): chave de criptografia de conexões passa a vir do Vault (#398)",
-   "fix(db): complete_task com assinatura única, concluir tarefa volta a funcionar (#394)"
+   "chore: remove a herança de deploy do Lovable (#395)"
   ]
  },
  "pr_template": null,
