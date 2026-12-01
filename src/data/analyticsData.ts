@@ -174,7 +174,12 @@ export const toEngagementRadar = (dados?: ResumoAtividade): EixoEngajamento[] =>
   ];
 };
 
+/**
+ * A assinatura de indice e o que torna o tipo aceitavel para o `exportToCSV`,
+ * cuja entrada e `Record<string, unknown>[]`.
+ */
 export interface LinhaExportacao {
+  [coluna: string]: number | string;
   secao: string;
   metrica: string;
   valor: number | string;
