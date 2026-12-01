@@ -66,6 +66,7 @@
     "useAllTags",
     "useAllTasks",
     "useAllowedIPs",
+    "useAnalyticsActions",
     "useAnalyzeChurnRisk",
     "useAnalyzeConversation",
     "useAnalyzeForecast",
@@ -5722,6 +5723,7 @@
     "useAiGatewayCriticalToast",
     "useAllTags",
     "useAllTasks",
+    "useAnalyticsActions",
     "useAnalyzeConversation",
     "useAppliedResponses",
     "useApplyFoundEmail",
@@ -6768,6 +6770,7 @@
     "useAiGatewayCriticalToast",
     "useAllTags",
     "useAllTasks",
+    "useAnalyticsActions",
     "useAnalyzeConversation",
     "useAppliedResponses",
     "useApplyFoundEmail",
@@ -9972,7 +9975,7 @@
    "modulo": "data",
    "arquivos": 46,
    "testes": 0,
-   "linhas": 17125,
+   "linhas": 17181,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10041,7 +10044,7 @@
   {
    "modulo": "data/__tests__",
    "arquivos": 0,
-   "testes": 28,
+   "testes": 29,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10070,7 +10073,7 @@
    "modulo": "domain",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 1254,
+   "linhas": 1276,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10111,6 +10114,7 @@
     "components/triggers",
     "hooks",
     "lib",
+    "pages",
     "stores"
    ],
    "depende_de_modulos": [
@@ -10121,6 +10125,34 @@
    "pacotes_externos": [
     "zod"
    ]
+  },
+  {
+   "modulo": "domain/__tests__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
   },
   {
    "modulo": "hooks",
@@ -12740,6 +12772,7 @@
     "integrations/supabase",
     "pages",
     "pages/admin",
+    "pages/analytics",
     "pages/cadastro",
     "pages/calendario",
     "pages/contatos",
@@ -12872,7 +12905,7 @@
    "modulo": "pages",
    "arquivos": 118,
    "testes": 6,
-   "linhas": 26227,
+   "linhas": 26237,
    "itens_menu": [
     "ABM",
     "Análise PNL",
@@ -13086,6 +13119,7 @@
     "useAllTags",
     "useAllTasks",
     "useAllowedIPs",
+    "useAnalyticsActions",
     "useAnalyzeChurnRisk",
     "useAnalyzeConversation",
     "useAnalyzeForecast",
@@ -14269,6 +14303,7 @@
     "components/visits",
     "components/win-loss",
     "data",
+    "domain",
     "hooks",
     "integrations/lovable",
     "integrations/supabase",
@@ -14353,6 +14388,7 @@
     "useAiGatewayPartitionStats",
     "useAllTags",
     "useAllTasks",
+    "useAnalyticsActions",
     "useAnalyzeConversation",
     "useAppliedResponses",
     "useApplyFoundEmail",
@@ -14951,21 +14987,24 @@
   },
   {
    "modulo": "pages/analytics",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 213,
+   "linhas": 267,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
     "useActivityOverview",
+    "useAnalyticsActions",
     "useAuth",
     "useDeviceDetection",
     "useErrorReporter",
     "useTopRelationships"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useAnalyticsActions"
+   ],
    "edges": [
     "validate-access"
    ],
@@ -14998,12 +15037,14 @@
    "depende_de_modulos": [
     "components/analytics",
     "components/ui",
-    "data"
+    "data",
+    "lib"
    ],
    "pacotes_externos": [
     "framer-motion",
     "lucide-react",
-    "recharts"
+    "recharts",
+    "sonner"
    ]
   },
   {

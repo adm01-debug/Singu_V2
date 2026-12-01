@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `00823df32a` · branch `main` · 2026-12-01 13:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33db81b4ba` · branch `main` · 2026-12-01 14:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1961,6 +1961,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   
   ```
+- **passwordSchema** (`src/domain/validationSchemas.ts`, z.string):
+  ```ts
+  
+  ```
 - **phoneSchema** (`src/domain/validationSchemas.ts`, z.string, encadeia nullable, optional):
   ```ts
   
@@ -2185,10 +2189,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   
   ```
-- **passwordSchema** (`src/pages/Auth.tsx`, z.string):
-  ```ts
-  
-  ```
 - **nameSchema** (`src/pages/Auth.tsx`, z.string):
   ```ts
   
@@ -2204,10 +2204,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **surveySchema** (`src/pages/PublicSurvey.tsx`, z.object):
   ```ts
   { id: z.string().uuid(), score: z.number().int().nullable(), feedback: z.string().nullable(), status: z.enum(['pending', 'sent', 'answered', 'expired']), channel: z.string().nullable(), expires_at: z.string().nullable(), survey_type: z.enum(['csat', 'nps', 'ces']), rating_min: z.number().int().min(0).max(1), rating_max: z.number().int().min(5).max(10), }
-  ```
-- **pwSchema** (`src/pages/ResetPassword.tsx`, z.string):
-  ```ts
-  
   ```
 - **schema** (`src/pages/cadastro/EmpresaForm.tsx`, z.object):
   ```ts
@@ -3694,6 +3690,7 @@ _nenhum item encontrado_
 | `MAX_STACK_SIZE` | `20` | `src/contexts/NavigationStackContext.tsx` |
 | `TOTAL_CANAIS` | `5` | `src/data/analyticsData.ts` |
 | `DAY_MS` | `86` | `src/domain/forecastSimulation.ts` |
+| `SENHA_MINIMO_CARACTERES` | `12` | `src/domain/validationSchemas.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
@@ -4781,7 +4778,7 @@ _nenhum item encontrado_
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar anexo | `src/components/forms/InteractionForm.tsx` |
-| … +819 linhas — lista completa em `context.json` | |
+| … +821 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4817,7 +4814,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3340 testes em 266 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3350 testes em 268 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4967,6 +4964,7 @@ _nenhum item encontrado_
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
+| `src/domain/__tests__/passwordSchema.test.ts` | 6 | passwordSchema · exige 12 caracteres, como o Supabase Auth · recusa a senha de 6 caracteres que o schema antigo aceitava · exige minuscula, maiuscula e digito … |
 | `src/hooks/useCSATSurveys.contract.test.tsx` | 6 | Contrato de pesquisas CSAT · consulta apenas CSAT do dono e contato, mantendo a escala de satisfação · cria uma pesquisa pendente sem inventar nota ou entrega · rejeita a nota inválida %s antes de gravar … |
 | `src/hooks/useContacts.test.tsx` | 6 | useContacts CRUD & Pagination · should fetch first page of contacts (50 per page) · should fetch every page when the consumer requires the full dataset · should stop the full-dataset loading state when a later page fails … |
 | `src/hooks/useImportantDates.test.tsx` | 6 | datas importantes respeitam o dia local · aniversário em %s ocorre em %s (%i dias) · mantém eventos recorrentes de hoje e distingue ontem e amanhã · preserva o dia do aniversário de um familiar … |
@@ -5015,6 +5013,7 @@ _nenhum item encontrado_
 | `src/components/contact-detail/__tests__/LifeEventsTab.test.tsx` | 4 | LifeEventsTab · renders correctly and shows the title · displays the gap checklist tab · displays the audit trail tab |
 | `src/components/crm/NextBestAction.contract.test.tsx` | 4 | Contrato canônico de conclusão de próxima ação · preserva o tipo permitido %s e informa canal e direção · registra %s como nota sem violar a constraint de tipo · não anuncia conclusão quando a gravação da interação falha |
 | `src/components/sequences/SequenceEnrollDialog.contract.test.tsx` | 4 | Inscrição com busca e cache da carteira · impede fechar pelo X ou Escape durante uma inscrição pendente · repete o mesmo termo depois de falha transitória e oferece o contato recuperado · não inscreve um contato selecionado que desapareceu do cache após arquivamento |
+| `src/data/__tests__/analyticsExport.test.ts` | 4 | toAnalyticsExportRows (REV-034) · monta uma linha por metrica de cada secao · mantem as mesmas chaves em todas as linhas — exportToCSV tira o cabecalho de Object.keys(data[0]) · sem dados, devolve apenas os 4 indicadores |
 | `src/hooks/useContactDetail.presence.test.tsx` | 4 | presença confirmada na recarga da ficha · retira a ficha anterior do cache quando ambas as fontes confirmam ausência · preserva a ficha se a consulta %s falhar e recupera no retry · mantém o contato da lixeira da fonte %s disponível para restauração |
 | `src/hooks/useDailySummary.contract.test.tsx` | 4 | Contrato do dia e fuso do resumo diário · usa o dia brasileiro no instante %s · preserva a data selecionada ao consultar um dia anterior · expõe a falha da RPC sem apresentar dados de sucesso |
 | `src/hooks/useTrendAnalysis.contract.test.tsx` | 4 | Contrato da tendência mensal · converte a série  · devolve lista vazia quando a RPC não traz a série · expõe a falha da RPC sem apresentar dados de sucesso |
@@ -5324,6 +5323,7 @@ _nenhum item encontrado_
 | Mínimo de 44x44px conforme WCAG para melhor touch target mobile | `src/components/ui/button.tsx` |
 | MISSED DEADLINE | `src/data/carnegieFaceSaving.ts` |
 | * Validates if a transition between stages is business-compliant. | `src/domain/dealState.ts` |
+| mesma regra evita o usuario descobrir a politica so no erro cru do servidor. | `src/domain/validationSchemas.ts` |
 | * O painel de Gatilhos Avançados (Analytics) detectava conflito entre apenas | `src/hooks/useAdvancedTriggers.ts` |
 | o acesso (a EF é passiva e devolve apenas is_new/is_trusted). | `src/hooks/useAuth.tsx` |
 | Business hours | `src/hooks/useBestTimeToContact.ts` |
@@ -5564,5 +5564,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| … +63 linhas — lista completa em `context.json` | |
+| … +64 linhas — lista completa em `context.json` | |

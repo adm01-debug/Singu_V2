@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "00823df32a4285c094d4608eff991187eb16fee1",
+  "sha": "33db81b4ba8c0a62c6f3601322d553e6a1f343c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 13:58 UTC",
-  "files_total": 4106,
-  "code_files": 3620,
-  "code_lines": 489671
+  "generated_at": "2026-12-01 14:00 UTC",
+  "files_total": 4109,
+  "code_files": 3623,
+  "code_lines": 489928
  },
  "version": "1.3.2",
- "facts_hash": "7f9cd40d12710de9",
+ "facts_hash": "c17e16a12b450b78",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1314,
    ".tsx": 1206,
-   ".ts": 935,
+   ".ts": 938,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -101595,7 +101595,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 275
+    "deps_count": 277
    },
    {
     "path": "",
@@ -101660,7 +101660,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -104075,7 +104075,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -111543,6 +111543,10 @@
     "file": "src/lib/keyboardShortcutRegistry.ts"
    },
    {
+    "name": "useAnalyticsActions",
+    "file": "src/pages/analytics/useAnalyticsActions.ts"
+   },
+   {
     "name": "useEmailComposerStore",
     "file": "src/store/emailComposerStore.ts"
    },
@@ -111979,7 +111983,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 588,
+   "lines": 609,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -112065,7 +112069,7 @@
   {
    "module": "scripts",
    "files": 314,
-   "lines": 51957,
+   "lines": 51961,
    "tables": [
     "__proto__",
     "a",
@@ -112647,8 +112651,8 @@
   },
   {
    "module": "src/data",
-   "files": 74,
-   "lines": 22016,
+   "files": 75,
+   "lines": 22122,
    "tables": [],
    "exports": [
     "analyticsData.ts: PeriodComparison, calcChange, periodOptions, getSentimentColors, PontoEvolucao, toRelationshipEvolution",
@@ -112755,6 +112759,7 @@
     "src/data/triggersAdvancedRelations.ts",
     "src/data/triggersExtendedData.ts",
     "src/data/vakTemplates.ts",
+    "src/data/__tests__/analyticsExport.test.ts",
     "src/data/__tests__/carnegieAppreciation.test.ts",
     "src/data/__tests__/carnegieCriticismEmpathy.test.ts",
     "src/data/__tests__/carnegieDataIntegrity.test.ts",
@@ -112787,8 +112792,8 @@
   },
   {
    "module": "src/domain",
-   "files": 8,
-   "lines": 1254,
+   "files": 9,
+   "lines": 1314,
    "tables": [],
    "exports": [
     "churnRisk.ts: ProntidaoFactorContribution, ProntidaoTrendPoint, computeProntidaoTrend, computeTrendSlope, TrendDirection, classifyTrend",
@@ -112797,7 +112802,7 @@
     "forecastSimulation.ts: SimulationPreset, SIMULATION_PRESETS, SimulationResult, applySimulation, hasActiveOverrides",
     "leadScoring.ts: ProntidaoStatus, ProntidaoLevel, ProntidaoFactor, ProntidaoBreakdown, ProntidaoResult, ProntidaoWeights",
     "nextStepLogic.ts: ProximoPassoChannel, ProximoPassoPriority, ProximoPasso, PassoFeedbackOutcomeHint, FeedbackHint, ComputeProximosPassosInput",
-    "validationSchemas.ts: uuidSchema, phoneSchema, cnpjSchema, urlSchema, contactFormSchema, ContactFormData"
+    "validationSchemas.ts: uuidSchema, SENHA_MINIMO_CARACTERES, passwordSchema, phoneSchema, cnpjSchema, urlSchema"
    ],
    "docs": [
     "churnRisk.ts: Reconstrução da tendência semanal do Score de Prontidão a partir do histórico de interações já carregado no client. Função pura, zero rede.",
@@ -112807,6 +112812,7 @@
     "nextStepLogic.ts: Próximos Passos — regras determinísticas que combinam sinais já carregados pela Ficha 360 (perfil, intelligence, últimas interações, prontidão). Função pura, sem efeitos colaterais, totalmente testável."
    ],
    "deps": [
+    "vitest",
     "zod"
    ],
    "imports_modules": [
@@ -112822,7 +112828,8 @@
     "src/domain/forecastSimulation.ts",
     "src/domain/leadScoring.ts",
     "src/domain/nextStepLogic.ts",
-    "src/domain/validationSchemas.ts"
+    "src/domain/validationSchemas.ts",
+    "src/domain/__tests__/passwordSchema.test.ts"
    ]
   },
   {
@@ -113402,8 +113409,8 @@
   },
   {
    "module": "src/pages",
-   "files": 168,
-   "lines": 34115,
+   "files": 169,
+   "lines": 34179,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -113504,6 +113511,7 @@
    "imports_modules": [
     "src/components",
     "src/data",
+    "src/domain",
     "src/hooks",
     "src/integrations",
     "src/lib",
@@ -114151,7 +114159,7 @@
   {
    "module": "tests",
    "files": 74,
-   "lines": 6769,
+   "lines": 6771,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -122995,6 +123003,14 @@
    },
    {
     "file": "src/domain/validationSchemas.ts",
+    "name": "passwordSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/domain/validationSchemas.ts",
     "name": "phoneSchema",
     "kind": "string",
     "body": "",
@@ -123473,14 +123489,6 @@
    },
    {
     "file": "src/pages/Auth.tsx",
-    "name": "passwordSchema",
-    "kind": "string",
-    "body": "",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "src/pages/Auth.tsx",
     "name": "nameSchema",
     "kind": "string",
     "body": "",
@@ -123508,14 +123516,6 @@
     "name": "surveySchema",
     "kind": "object",
     "body": "{ id: z.string().uuid(), score: z.number().int().nullable(), feedback: z.string().nullable(), status: z.enum(['pending', 'sent', 'answered', 'expired']), channel: z.string().nullable(), expires_at: z.string().nullable(), survey_type: z.enum(['csat', 'nps', 'ces']), rating_min: z.number().int().min(0).max(1), rating_max: z.number().int().min(5).max(10), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "src/pages/ResetPassword.tsx",
-    "name": "pwSchema",
-    "kind": "string",
-    "body": "",
     "refines": [],
     "chain": []
    },
@@ -129044,6 +129044,14 @@
     "msg": "Reanálise não confirmada"
    },
    {
+    "file": "src/pages/analytics/useAnalyticsActions.ts",
+    "msg": "Nao foi possivel atualizar: ${e instanceof Error ? e.message : "
+   },
+   {
+    "file": "src/pages/analytics/useAnalyticsActions.ts",
+    "msg": "Nenhum dado para exportar"
+   },
+   {
     "file": "src/pages/automacoes/RuleFormDialog.tsx",
     "msg": ", config: { title: "
    },
@@ -130178,6 +130186,10 @@
    {
     "file": "src/domain/dealState.ts",
     "text": "* Validates if a transition between stages is business-compliant."
+   },
+   {
+    "file": "src/domain/validationSchemas.ts",
+    "text": "mesma regra evita o usuario descobrir a politica so no erro cru do servidor."
    },
    {
     "file": "src/hooks/useAdvancedTriggers.ts",
@@ -154040,6 +154052,11 @@
     "value": "86"
    },
    {
+    "file": "src/domain/validationSchemas.ts",
+    "name": "SENHA_MINIMO_CARACTERES",
+    "value": "12"
+   },
+   {
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
@@ -177861,6 +177878,22 @@
     "name": "rejeita destino inseguro: %s"
    },
    {
+    "file": "src/data/__tests__/analyticsExport.test.ts",
+    "name": "toAnalyticsExportRows (REV-034)"
+   },
+   {
+    "file": "src/data/__tests__/analyticsExport.test.ts",
+    "name": "monta uma linha por metrica de cada secao"
+   },
+   {
+    "file": "src/data/__tests__/analyticsExport.test.ts",
+    "name": "mantem as mesmas chaves em todas as linhas — exportToCSV tira o cabecalho de Object.keys(data[0])"
+   },
+   {
+    "file": "src/data/__tests__/analyticsExport.test.ts",
+    "name": "sem dados, devolve apenas os 4 indicadores"
+   },
+   {
     "file": "src/data/__tests__/carnegieAppreciation.test.ts",
     "name": "Carnegie Appreciation Templates"
    },
@@ -181155,6 +181188,30 @@
    {
     "file": "src/data/__tests__/vakTemplates.test.ts",
     "name": "V templates use visual language"
+   },
+   {
+    "file": "src/domain/__tests__/passwordSchema.test.ts",
+    "name": "passwordSchema"
+   },
+   {
+    "file": "src/domain/__tests__/passwordSchema.test.ts",
+    "name": "exige 12 caracteres, como o Supabase Auth"
+   },
+   {
+    "file": "src/domain/__tests__/passwordSchema.test.ts",
+    "name": "recusa a senha de 6 caracteres que o schema antigo aceitava"
+   },
+   {
+    "file": "src/domain/__tests__/passwordSchema.test.ts",
+    "name": "exige minuscula, maiuscula e digito"
+   },
+   {
+    "file": "src/domain/__tests__/passwordSchema.test.ts",
+    "name": "nao passa de 72 caracteres (limite do bcrypt)"
+   },
+   {
+    "file": "src/domain/__tests__/passwordSchema.test.ts",
+    "name": "aceita simbolos, que nao sao obrigatorios"
    },
    {
     "file": "src/hooks/useActivityLogger.test.tsx",
@@ -242632,7 +242689,7 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 125,
+   "lines": 146,
    "exports": [
     "default tseslint"
    ],
@@ -244293,7 +244350,7 @@
   },
   "scripts/ai-context/gerar.mjs": {
    "path": "scripts/ai-context/gerar.mjs",
-   "lines": 969,
+   "lines": 972,
    "env": [
     "AI_CONTEXT_DIR",
     "AI_CONTEXT_PUBLICACAO",
@@ -244742,7 +244799,7 @@
   },
   "scripts/ci/bump-toolchain.mjs": {
    "path": "scripts/ci/bump-toolchain.mjs",
-   "lines": 164,
+   "lines": 163,
    "env": [
     "GH_TOKEN",
     "GITHUB_STEP_SUMMARY",
@@ -244824,7 +244881,7 @@
   },
   "scripts/ci/check-test-inventory.mjs": {
    "path": "scripts/ci/check-test-inventory.mjs",
-   "lines": 258,
+   "lines": 259,
    "exports": [
     "const RAIZ",
     "const ALLOWLIST_NODE",
@@ -245469,7 +245526,7 @@
   },
   "scripts/inventario/gerar-banco.test.mjs": {
    "path": "scripts/inventario/gerar-banco.test.mjs",
-   "lines": 401,
+   "lines": 402,
    "is_test": true,
    "tables": [
     {
@@ -264883,7 +264940,7 @@
   },
   "src/data/analyticsData.ts": {
    "path": "src/data/analyticsData.ts",
-   "lines": 178,
+   "lines": 234,
    "exports": [
     "interface PeriodComparison",
     "const calcChange",
@@ -264900,7 +264957,9 @@
     "interface MetricasPeriodo",
     "const toMetricsStats",
     "interface EixoEngajamento",
-    "const toEngagementRadar"
+    "const toEngagementRadar",
+    "interface LinhaExportacao",
+    "const toAnalyticsExportRows"
    ],
    "params": [
     {
@@ -266294,6 +266353,17 @@
    ],
    "doc": "Templates adaptados para cada Sistema Representacional VAK"
   },
+  "src/data/__tests__/analyticsExport.test.ts": {
+   "path": "src/data/__tests__/analyticsExport.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "toAnalyticsExportRows (REV-034)",
+    "monta uma linha por metrica de cada secao",
+    "mantem as mesmas chaves em todas as linhas — exportToCSV tira o cabecalho de Object.keys(data[0])",
+    "sem dados, devolve apenas os 4 indicadores"
+   ]
+  },
   "src/data/__tests__/carnegieAppreciation.test.ts": {
    "path": "src/data/__tests__/carnegieAppreciation.test.ts",
    "lines": 39,
@@ -267612,9 +267682,11 @@
   },
   "src/domain/validationSchemas.ts": {
    "path": "src/domain/validationSchemas.ts",
-   "lines": 128,
+   "lines": 150,
    "exports": [
     "const uuidSchema",
+    "const SENHA_MINIMO_CARACTERES",
+    "const passwordSchema",
     "const phoneSchema",
     "const cnpjSchema",
     "const urlSchema",
@@ -267628,6 +267700,13 @@
    "zod": [
     {
      "name": "uuidSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "passwordSchema",
      "kind": "string",
      "body": "",
      "refines": [],
@@ -267684,6 +267763,31 @@
      "refines": [],
      "chain": []
     }
+   ],
+   "params": [
+    {
+     "name": "SENHA_MINIMO_CARACTERES",
+     "value": "12"
+    }
+   ],
+   "rule_comments": [
+    "mesma regra evita o usuario descobrir a politica so no erro cru do servidor."
+   ]
+  },
+  "src/domain/__tests__/passwordSchema.test.ts": {
+   "path": "src/domain/__tests__/passwordSchema.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "rule_comments": [
+    "pontas na mesma regra — se alguem afrouxar o schema, reprova aqui."
+   ],
+   "tests": [
+    "passwordSchema",
+    "exige 12 caracteres, como o Supabase Auth",
+    "recusa a senha de 6 caracteres que o schema antigo aceitava",
+    "exige minuscula, maiuscula e digito",
+    "nao passa de 72 caracteres (limite do bcrypt)",
+    "aceita simbolos, que nao sao obrigatorios"
    ]
   },
   "src/hooks/use-mobile.tsx": {
@@ -289940,7 +290044,7 @@
   },
   "src/pages/Analytics.tsx": {
    "path": "src/pages/Analytics.tsx",
-   "lines": 411,
+   "lines": 420,
    "exports": [
     "default Analytics"
    ],
@@ -289986,7 +290090,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 244,
+   "lines": 245,
    "exports": [
     "default Auth"
    ],
@@ -290001,13 +290105,6 @@
    "zod": [
     {
      "name": "emailSchema",
-     "kind": "string",
-     "body": "",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "passwordSchema",
      "kind": "string",
      "body": "",
      "refines": [],
@@ -291813,15 +291910,6 @@
     "Link inválido ou expirado.",
     "Senhas não coincidem."
    ],
-   "zod": [
-    {
-     "name": "pwSchema",
-     "kind": "string",
-     "body": "",
-     "refines": [],
-     "chain": []
-    }
-   ],
    "side_effects": [
     "invoke("
    ]
@@ -292422,6 +292510,20 @@
    "lines": 112,
    "exports": [
     "function AnalyticsSentimentTab"
+   ]
+  },
+  "src/pages/analytics/useAnalyticsActions.ts": {
+   "path": "src/pages/analytics/useAnalyticsActions.ts",
+   "lines": 54,
+   "exports": [
+    "function useAnalyticsActions"
+   ],
+   "errors": [
+    "Nao foi possivel atualizar: ${e instanceof Error ? e.message : ",
+    "Nenhum dado para exportar"
+   ],
+   "hooks": [
+    "useAnalyticsActions"
    ]
   },
   "src/pages/auth/AuthBranding.tsx": {
@@ -311182,11 +311284,14 @@
   },
   "tests/e2e/navigation.spec.ts": {
    "path": "tests/e2e/navigation.spec.ts",
-   "lines": 82,
+   "lines": 84,
    "is_test": true,
    "navigates": [
     "/contatos",
     "/empresas"
+   ],
+   "rule_comments": [
+    "SEG-004 subiu o minimo de 6 para 12; o regex evita que o teste quebre"
    ],
    "temporal": [
     "await expect(page.getByRole('heading', { name: /Contatos/i }).first()).toBeVisible({ timeout: 15_000 });",
@@ -311787,10 +311892,50 @@
   }
  },
  "git": {
-  "sha": "00823df32a4285c094d4608eff991187eb16fee1",
+  "sha": "33db81b4ba8c0a62c6f3601322d553e6a1f343c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "33db81b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)",
+    "files": [
+     "src/data/__tests__/analyticsExport.test.ts",
+     "src/data/analyticsData.ts",
+     "src/pages/Analytics.tsx",
+     "src/pages/analytics/useAnalyticsActions.ts"
+    ]
+   },
+   {
+    "sha": "af7280f",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)",
+    "files": [
+     "eslint.config.js",
+     "scripts/ai-context/cenarios.mjs",
+     "scripts/ai-context/gerar.mjs",
+     "scripts/apply-falhas.test.mjs",
+     "scripts/ci/bump-toolchain.mjs",
+     "scripts/ci/check-test-inventory.mjs",
+     "scripts/inventario/gerar-banco.test.mjs"
+    ]
+   },
+   {
+    "sha": "81b23fb",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(seg): política de senha forte no servidor e no front (#400)",
+    "files": [
+     "src/domain/__tests__/passwordSchema.test.ts",
+     "src/domain/validationSchemas.ts",
+     "src/pages/Auth.tsx",
+     "src/pages/ResetPassword.tsx",
+     "tests/e2e/navigation.spec.ts"
+    ]
+   },
    {
     "sha": "00823df",
     "date": "2026-12-01",
@@ -312111,45 +312256,13 @@
      "src/components/crm/commercial/PurchaseEntryDialog.tsx",
      "src/components/crm/commercial/PurchaseHistoryElite.tsx"
     ]
-   },
-   {
-    "sha": "9fd739a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)",
-    "files": [
-     "supabase/functions/generate-offer-suggestions/catalog.ts",
-     "supabase/functions/generate-offer-suggestions/index.ts",
-     "tests/integration/offer-catalog.test.ts"
-    ]
-   },
-   {
-    "sha": "e77396e",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)",
-    "files": [
-     "src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261127000000_legado_dormant_reativado.sql",
-     "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql"
-    ]
-   },
-   {
-    "sha": "5755b21",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(performance): coaching do vendedor e comparativo com o time (#380)",
-    "files": [
-     "docs/estado/04_REVOPS_VENDAS.md",
-     "scripts/docs/citacoes-baseline.json",
-     "src/components/performance/SellerCoachingPanel.tsx",
-     "src/hooks/useSellerCoaching.ts",
-     "src/pages/Performance.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "tests/e2e/navigation.spec.ts",
+    3
+   ],
    [
     "src/components/layout/AppSidebar.tsx",
     2
@@ -312164,10 +312277,6 @@
    ],
    [
     "src/lib/routePermissions.ts",
-    2
-   ],
-   [
-    "scripts/docs/citacoes-baseline.json",
     2
    ],
    [
@@ -312211,10 +312320,6 @@
     2
    ],
    [
-    "tests/e2e/navigation.spec.ts",
-    2
-   ],
-   [
     "package-lock.json",
     2
    ],
@@ -312223,11 +312328,15 @@
     2
    ],
    [
-    "supabase/functions/external-data/tables.ts",
+    "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
     2
    ],
    [
-    "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
+    "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
     2
    ]
   ]

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "00823df32a4285c094d4608eff991187eb16fee1",
+  "commit": "33db81b4ba8c0a62c6f3601322d553e6a1f343c7",
   "branch": "main",
-  "data_commit": "2026-12-01T10:57:42-03:00",
+  "data_commit": "2026-12-01T10:58:10-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "33db81b",
+    "data": "2026-12-01",
+    "assunto": "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)"
+   },
+   {
+    "sha": "af7280f",
+    "data": "2026-12-01",
+    "assunto": "chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)"
+   },
+   {
+    "sha": "81b23fb",
+    "data": "2026-12-01",
+    "assunto": "fix(seg): política de senha forte no servidor e no front (#400)"
+   },
    {
     "sha": "00823df",
     "data": "2026-12-01",
@@ -116,24 +131,9 @@
     "sha": "ee4dcb0",
     "data": "2026-11-30",
     "assunto": "chore: inventario do estado real [auto] (#389)"
-   },
-   {
-    "sha": "c731e92",
-    "data": "2026-11-29",
-    "assunto": "docs: reverifica 5 itens não-verificáveis da auditoria por query direta (#387)"
-   },
-   {
-    "sha": "52ac68a",
-    "data": "2026-11-29",
-    "assunto": "fix(rbac): alinha router e mapa de permissoes das rotas (#386)"
-   },
-   {
-    "sha": "b09c6cf",
-    "data": "2026-11-29",
-    "assunto": "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)"
    }
   ],
-  "arquivos_mudados_7d": 188,
+  "arquivos_mudados_7d": 203,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 44
+    "mudancas": 41
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -219,19 +219,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -239,15 +239,7 @@
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/lib/externalData.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 11
+    "mudancas": 13
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -258,50 +250,58 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "arquivo": "src/lib/externalData.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
    },
    {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
+    "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 238
+    "commits": 241
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4001,
-  "arquivos_codigo": 2305,
-  "linhas_codigo": 430602,
+  "arquivos_total": 4004,
+  "arquivos_codigo": 2308,
+  "linhas_codigo": 430859,
   "rotas": 128,
-  "rotas_http_backend": 8,
+  "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
-  "modulos": 145,
+  "modulos": 146,
   "componentes": 1095,
-  "hooks": 426,
+  "hooks": 427,
   "edge_functions": 110,
   "tabelas": 544,
   "migrations": 1137,
   "cron_jobs": 47,
-  "testes": 291,
+  "testes": 293,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -372,7 +372,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 125
+   "linhas": 146
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "scripts/ai-context": {
    "arquivos": 3,
-   "linhas": 1683
+   "linhas": 1686
   },
   "scripts/apply-all.js": {
    "arquivos": 1,
@@ -588,7 +588,7 @@
   },
   "scripts/inventario": {
    "arquivos": 12,
-   "linhas": 2459
+   "linhas": 2460
   },
   "scripts/lib": {
    "arquivos": 7,
@@ -667,12 +667,12 @@
    "linhas": 470
   },
   "src/data": {
-   "arquivos": 74,
-   "linhas": 22016
+   "arquivos": 75,
+   "linhas": 22122
   },
   "src/domain": {
-   "arquivos": 8,
-   "linhas": 1254
+   "arquivos": 9,
+   "linhas": 1314
   },
   "src/hooks": {
    "arquivos": 459,
@@ -691,8 +691,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 168,
-   "linhas": 34115
+   "arquivos": 169,
+   "linhas": 34179
   },
   "src/store": {
    "arquivos": 1,
@@ -736,7 +736,7 @@
   },
   "tests/e2e": {
    "arquivos": 6,
-   "linhas": 297
+   "linhas": 299
   },
   "tests/integration": {
    "arquivos": 6,
@@ -790,7 +790,7 @@
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 969
+   "linhas": 972
   },
   {
    "arquivo": "src/components/interactions/InteracoesPresetsMenu.tsx",
@@ -884,19 +884,19 @@
  "todos": [
   {
    "arquivo": "eslint.config.js",
-   "linha": 44,
+   "linha": 65,
    "tipo": "TODO",
    "texto": "tags are expected during active development; treat as warning."
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 203,
+   "linha": 204,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 237,
+   "linha": 239,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
   },
@@ -1312,7 +1312,7 @@
    "scripts/ai-context/gerar.unit.mjs:41",
    "scripts/ai-context/gerar.unit.mjs:42",
    "scripts/inventario/banco.test.mjs:40",
-   "scripts/inventario/gerar-banco.test.mjs:273",
+   "scripts/inventario/gerar-banco.test.mjs:274",
    "supabase/functions/_shared/auth_test.ts:61",
    "supabase/functions/_shared/auth_test.ts:68",
    "supabase/functions/_shared/auth_test.ts:69",

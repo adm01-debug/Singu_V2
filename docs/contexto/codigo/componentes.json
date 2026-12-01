@@ -16145,10 +16145,11 @@
     "Analytics"
    ],
    "export_default": "Analytics",
-   "linhas": 411,
+   "linhas": 420,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityOverview",
+    "useAnalyticsActions",
     "usePageTitle",
     "useTopRelationships"
    ],
@@ -16224,14 +16225,14 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 244,
+   "linhas": 245,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

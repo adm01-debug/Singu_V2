@@ -591,12 +591,14 @@
     "EixoEngajamento",
     "EngajamentoCanal",
     "FatiaSentimento",
+    "LinhaExportacao",
     "MetricasPeriodo",
     "PeriodComparison",
     "PontoEvolucao",
     "calcChange",
     "getSentimentColors",
     "periodOptions",
+    "toAnalyticsExportRows",
     "toEngagementByChannel",
     "toEngagementRadar",
     "toMetricsStats",
@@ -605,7 +607,7 @@
     "toWeekdayActivity"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 234,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -614,14 +616,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/analytics",
     "components/dashboard",
     "pages",
     "pages/analytics"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2131,17 +2133,19 @@
     "CompanyFormData",
     "ContactFormData",
     "InteractionFormData",
+    "SENHA_MINIMO_CARACTERES",
     "cnpjSchema",
     "companyFormSchema",
     "contactFormSchema",
     "emailSchema",
     "interactionFormSchema",
+    "passwordSchema",
     "phoneSchema",
     "urlSchema",
     "uuidSchema"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 150,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2152,11 +2156,12 @@
    "zod_schemas": 3,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "lib"
+    "lib",
+    "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -2885,10 +2890,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/crm",
     "hooks",
+    "pages/analytics",
     "pages/contatos"
    ],
    "coberto_por_testes": 0,
@@ -4356,10 +4362,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "data",
-    "pages"
+    "pages",
+    "pages/analytics"
    ],
    "coberto_por_testes": 0,
    "orfao": false

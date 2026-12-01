@@ -62,7 +62,7 @@
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
    "descricao": "Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório.",
-   "linhas": 969,
+   "linhas": 972,
    "env": [
     "AI_CONTEXT_DIR",
     "AI_CONTEXT_PUBLICACAO",
@@ -389,7 +389,7 @@
   {
    "arquivo": "scripts/ci/bump-toolchain.mjs",
    "descricao": "* W40: Verifica se há versão mais nova das ferramentas em .github/toolchain.json.",
-   "linhas": 164,
+   "linhas": 163,
    "env": [
     "GH_TOKEN",
     "GITHUB_STEP_SUMMARY",
@@ -419,7 +419,7 @@
   {
    "arquivo": "scripts/ci/check-test-inventory.mjs",
    "descricao": "Inventário de testes: todo teste que existe no disco tem de ser executado por algum workflow. Sem este guarda um teste nasce (ou é tirado do CI) e ninguém percebe — foi",
-   "linhas": 258,
+   "linhas": 259,
    "env": [],
    "npm_scripts": [
     "estado:testes"

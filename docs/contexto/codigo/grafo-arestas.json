@@ -3,6 +3,7 @@
  "format_version": 2,
  "arestas": {
   "scripts/ai-context/cenarios.mjs": [
+   "src/pages/Auth.tsx",
    "src/types/index.ts"
   ],
   "scripts/apply-all.js": [
@@ -9976,7 +9977,8 @@
    "src/hooks/usePageTitle.ts",
    "src/lib/tab-utils.ts",
    "src/pages/analytics/AnalyticsEngagementTab.tsx",
-   "src/pages/analytics/AnalyticsSentimentTab.tsx"
+   "src/pages/analytics/AnalyticsSentimentTab.tsx",
+   "src/pages/analytics/useAnalyticsActions.ts"
   ],
   "src/pages/AprovacoesFollowUp.tsx": [
    "src/components/ui/badge.tsx",
@@ -10003,6 +10005,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/domain/validationSchemas.ts",
    "src/hooks/useAuth.tsx",
    "src/integrations/lovable/index.ts",
    "src/lib/errorMessages.ts",
@@ -11141,6 +11144,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/domain/validationSchemas.ts",
    "src/hooks/usePasswordBreachCheck.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
@@ -11437,6 +11441,11 @@
    "src/components/analytics/AnalyticsShared.tsx",
    "src/components/ui/card.tsx",
    "src/data/analyticsData.ts"
+  ],
+  "src/pages/analytics/useAnalyticsActions.ts": [
+   "src/data/analyticsData.ts",
+   "src/lib/export-utils.ts",
+   "src/lib/tab-utils.ts"
   ],
   "src/pages/automacoes/AutomacoesRulesList.tsx": [
    "src/components/ui/alert-dialog.tsx",
