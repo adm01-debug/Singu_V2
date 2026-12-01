@@ -174,4 +174,55 @@ export const toEngagementRadar = (dados?: ResumoAtividade): EixoEngajamento[] =>
   ];
 };
 
+export interface LinhaExportacao {
+  secao: string;
+  metrica: string;
+  valor: number | string;
+  periodo_anterior: number | string;
+  variacao_pct: number | string;
+  periodo: string;
+}
+
+/**
+ * REV-034: linhas do CSV de /analytics. Uma linha por metrica visivel na Visao
+ * Geral, com as mesmas chaves em todas elas — e o que o `exportToCSV` do repo
+ * espera, porque ele tira os cabecalhos de `Object.keys(data[0])`.
+ */
+export const toAnalyticsExportRows = (
+  rotuloPeriodo: string,
+  stats: MetricasPeriodo,
+  evolucao: PontoEvolucao[],
+  sentimento: Array<FatiaSentimento & { prevValue?: number }>,
+  canais: EngajamentoCanal[],
+  radar: EixoEngajamento[],
+): LinhaExportacao[] => [
+  ...(
+    [
+      ['Total de interacoes', stats.totalInteractions],
+      ['Contatos alcancados', stats.contatosAlcancados],
+      ['Taxa positiva (%)', stats.taxaPositiva],
+      ['Recebidas', stats.recebidas],
+    ] as const
+  ).map(([metrica, c]) => ({
+    secao: 'Indicadores', metrica, valor: c.current,
+    periodo_anterior: c.previous, variacao_pct: c.change, periodo: rotuloPeriodo,
+  })),
+  ...evolucao.map(p => ({
+    secao: 'Evolucao', metrica: p.date, valor: p.interactions,
+    periodo_anterior: '', variacao_pct: p.newContacts, periodo: rotuloPeriodo,
+  })),
+  ...sentimento.map(s => ({
+    secao: 'Sentimento', metrica: s.name, valor: s.value,
+    periodo_anterior: s.prevValue ?? '', variacao_pct: '', periodo: rotuloPeriodo,
+  })),
+  ...canais.map(c => ({
+    secao: 'Canal', metrica: c.channel, valor: c.sent,
+    periodo_anterior: c.received, variacao_pct: c.rate, periodo: rotuloPeriodo,
+  })),
+  ...radar.map(r => ({
+    secao: 'Engajamento', metrica: r.metric, valor: r.value,
+    periodo_anterior: '', variacao_pct: '', periodo: rotuloPeriodo,
+  })),
+];
+
 export type { PeriodFilter };
