@@ -1,5 +1,12 @@
 # 📋 Relatório de Análise QA - RelateIQ
 
+> **Reconferido em 01/12/2026.** As linhas abaixo são de uma rodada antiga; as que foram
+> reverificadas estão marcadas no próprio texto. O que mudou nesta reconferência:
+> `Arquivos não utilizados` deixou de ser ZERO (UX-029). Já `TODO/FIXME/HACK` **segue ZERO**
+> de verdade: `grep -rnE "(//|/\*|\*)\s*(TODO|FIXME|HACK|XXX)\b" src/` devolve 0 linhas — a
+> auditoria de 28/11 (UX-030) contou 4, mas eram a palavra portuguesa "TODOS"/"TODO" em
+> rótulo de UI (`GraphTab.tsx:26`, `BehavioralSegmentation.tsx:73`), não marcador de código.
+
 > **Documento legado e não confiável como estado atual.** O nome do produto, o
 > score e as alegações de perfeição abaixo não constituem evidência reproduzível.
 
@@ -47,7 +54,7 @@ Análise QA PhD TURBO v19 concluída. **PERFEIÇÃO TÉCNICA SUPREMA CONFIRMADA!
 | **forwardRef** | ✅ CORRIGIDO | Button usado em DropdownMenuTrigger |
 | **Import React desnecessário** | ✅ CORRIGIDO | Removidos 4 imports obsoletos |
 | **Estilo de export** | ✅ PADRONIZADO | Todos arquivos com `const X; export default X` |
-| **Arquivos não utilizados** | ✅ ZERO | Todos data/lib/types em uso |
+| **Arquivos não utilizados** | ❌ 4 | Reconferido em 01/12/2026: `ContextualHelpTooltip`, `CPFInput`, `CNPJInput` e o hook `useSavedFilters` não têm nenhum consumidor (`grep` = 0 usos cada) — UX-029 |
 | **catch (error: any)** | ✅ CORRIGIDO | Tipagem segura com instanceof Error |
 | **Props any** | ✅ CORRIGIDO | Tipagem explícita com types |
 | **TODO/FIXME/HACK** | ✅ ZERO | Código 100% production-ready |

@@ -25,7 +25,7 @@ git clone <repo-url>
 cd singu-crm
 npm install
 npm run dev
-# Acesse http://localhost:5173
+# Acesse http://localhost:8080
 ```
 
 - O `.env` é gerenciado automaticamente (não precisa configurar)
@@ -86,8 +86,8 @@ Usuário → React App → TanStack Query → Edge Function → DB Externo
 ## 🧪 Testes
 
 ```bash
-npm test              # Roda 4.470+ testes
-npm run test:watch    # Watch mode para desenvolvimento
+npm test              # Roda a suite de unidade (7039 testes em 01/12/2026)
+npx vitest            # Watch mode (nao existe script test:watch)
 npm run typecheck     # Verifica aplicativo e configuração Node (deve dar 0 erros)
 ```
 
@@ -105,7 +105,7 @@ npm run typecheck     # Verifica aplicativo e configuração Node (deve dar 0 er
 
 ## 🔧 Primeira Contribuição (sugestão)
 
-1. Abra `src/pages/Dashboard.tsx`
+1. Abra `src/components/dashboard/tabs/OverviewTab.tsx`
 2. Localize o `DashboardStatsGrid`
 3. Adicione um tooltip explicativo em um dos cards de KPI
 4. Rode os testes para garantir que nada quebrou
