@@ -96,6 +96,10 @@ verify_jwt = false
 [functions.sequence-processor]
 verify_jwt = false
 
+[functions.send-survey]
+# MKT-047: a propria function valida o JWT com withAuth(), como as demais daqui.
+verify_jwt = false
+
 [functions.sequence-track]
 verify_jwt = false
 
