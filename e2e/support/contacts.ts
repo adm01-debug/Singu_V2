@@ -30,9 +30,10 @@ export async function requireContactRows(page: Page): Promise<void> {
     return;
   }
 
-  test.skip(
-    await errorState.isVisible(),
-    'Lista de contatos nao carregou (ErrorState); a jornada exige massa de dados',
-  );
+  // ErrorState NAO e precondicao ausente, e falha de carregamento da lista (loadError em
+  // src/pages/Contatos.tsx:323). Pular aqui transformaria um defeito real — RLS, PostgREST,
+  // rate limit da edge function — em verde silencioso.
+  await expect(errorState, 'a lista de contatos falhou ao carregar (ErrorState)').toBeHidden();
+
   test.skip((await rows.count()) === 0, 'Usuário E2E sem contatos; a jornada exige massa de dados');
 }

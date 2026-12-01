@@ -42,6 +42,13 @@ export async function loginWithTestUser(page: Page): Promise<void> {
     await page.getByLabel(/e-?mail/i).fill(EMAIL!);
     await page.getByLabel(/^senha$/i).fill(PASS!);
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+    // Sem `location.state.from`, src/pages/Auth.tsx:86 manda para /onboarding, e
+    // src/pages/Onboarding.tsx renderiza o wizard FORA do AppLayout — ou seja, sem o
+    // `navigation "Menu principal"` que a barreira abaixo espera (ele existe apenas em
+    // AppSidebar.tsx:207 e MobileBottomNav.tsx:152). Sair de /auth e ir para a raiz deixa
+    // os dois caminhos, storageState e login real, terminando no mesmo shell.
+    await expect(page).not.toHaveURL(/\/auth(\?|$)/, { timeout: 30_000 });
+    await page.goto(process.env.E2E_BASE_URL ?? '/');
   }
 
   // Devolver o controle so com o shell autenticado montado. Sem esta barreira, o boot do
