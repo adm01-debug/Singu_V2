@@ -3,7 +3,10 @@ import { captureError, clearUserContext, initGlobalErrorHandlers } from './error
 
 const mocks = vi.hoisted(() => ({ getSession: vi.fn(), onAuthStateChange: vi.fn(), fetch: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getSession: mocks.getSession, onAuthStateChange: mocks.onAuthStateChange } } }));
-vi.mock('@/lib/logger', () => ({ logger: { group: vi.fn(), error: vi.fn(), groupEnd: vi.fn() } }));
+vi.mock('@/lib/logger', () => ({
+  logger: { group: vi.fn(), error: vi.fn(), groupEnd: vi.fn() },
+  isPreviewLocal: () => false,
+}));
 
 beforeEach(() => {
   clearUserContext();
