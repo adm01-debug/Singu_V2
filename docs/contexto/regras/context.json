@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2a33575975a8514460d3d884636d1967abb4226a",
+  "sha": "ab536f4019de708b6367a57db7ea0b15998f6168",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 13:15 UTC",
+  "generated_at": "2026-12-01 13:18 UTC",
   "files_total": 4106,
   "code_files": 3620,
   "code_lines": 489616
@@ -311752,10 +311752,23 @@
   }
  },
  "git": {
-  "sha": "2a33575975a8514460d3d884636d1967abb4226a",
+  "sha": "ab536f4019de708b6367a57db7ea0b15998f6168",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ab536f4",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs: corrige o que os documentos afirmavam de errado (#401)",
+    "files": [
+     "docs/COMPLETE_SYSTEM_ANALYSIS.md",
+     "docs/ONBOARDING.md",
+     "docs/QA_ANALYSIS_REPORT.md",
+     "docs/er-diagram.md",
+     "scripts/docs/citacoes-baseline.json"
+    ]
+   },
    {
     "sha": "2a33575",
     "date": "2026-12-01",
@@ -312097,40 +312110,20 @@
      "src/pages/FunilVendas.tsx",
      "supabase/functions/external-data/tables.ts"
     ]
-   },
-   {
-    "sha": "18a7e15",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(ramos): tela de inteligencia por ramo em /inteligencia-ramos (#376)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx",
-     "src/hooks/useInteligenciaRamos.ts",
-     "src/lib/navigationLabels.ts",
-     "src/pages/InteligenciaRamos.tsx",
-     "supabase/functions/external-data/tables.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/app/AppRoutes.tsx",
-    4
+    3
    ],
    [
     "supabase/functions/external-data/tables.ts",
-    4
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
     3
    ],
    [
-    "src/components/layout/MobileSidebarDrawer.tsx",
-    3
+    "scripts/docs/citacoes-baseline.json",
+    2
    ],
    [
     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
@@ -312194,6 +312187,10 @@
    ],
    [
     "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
+    2
+   ],
+   [
+    "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
     2
    ]
   ]

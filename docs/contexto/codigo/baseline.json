@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2a33575975a8514460d3d884636d1967abb4226a",
+  "commit": "ab536f4019de708b6367a57db7ea0b15998f6168",
   "branch": "main",
-  "data_commit": "2026-12-01T10:15:14-03:00",
+  "data_commit": "2026-12-01T10:15:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab536f4",
+    "data": "2026-12-01",
+    "assunto": "docs: corrige o que os documentos afirmavam de errado (#401)"
+   },
    {
     "sha": "2a33575",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "e464c66",
     "data": "2026-11-29",
     "assunto": "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)"
-   },
-   {
-    "sha": "9951717",
-    "data": "2026-11-29",
-    "assunto": "feat(crm): registrar e remover compras no historico do contato (#385)"
    }
   ],
-  "arquivos_mudados_7d": 185,
+  "arquivos_mudados_7d": 189,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -238,15 +238,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 15
-   },
-   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
     "arquivo": "src/lib/externalData.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 14
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 236
+    "commits": 237
    },
    {
     "autor": "dependabot[bot]",

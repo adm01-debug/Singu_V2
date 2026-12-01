@@ -687,7 +687,7 @@
   {
    "arquivo": "docs/COMPLETE_SYSTEM_ANALYSIS.md",
    "titulo": "📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM",
-   "linhas": 899
+   "linhas": 906
   },
   {
    "arquivo": "docs/DATABASE_ANALYSIS.md",
@@ -802,7 +802,7 @@
   {
    "arquivo": "docs/QA_ANALYSIS_REPORT.md",
    "titulo": "📋 Relatório de Análise QA - RelateIQ",
-   "linhas": 367
+   "linhas": 374
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -841,8 +841,8 @@
   },
   {
    "arquivo": "docs/er-diagram.md",
-   "titulo": "📊 Diagrama Entidade-Relacionamento (ER)",
-   "linhas": 8
+   "titulo": "📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM",
+   "linhas": 224
   },
   {
    "arquivo": "docs/postmortem-example.md",
