@@ -83,15 +83,39 @@ Deno.serve(async (req) => {
     const { data: optOuts } = await admin.from("sms_opt_outs").select("phone").eq("user_id", userId);
     const optedOut = new Set((optOuts || []).map(o => o.phone));
 
-    const recipientRows: Array<{ campaign_id: string; contact_id: string; phone: string; status: string }> = [];
+    // MKT-002: `user_id` e `phone_number` sao NOT NULL sem default em
+    // sms_campaign_recipients. Sem as duas o insert responde 23502 e NENHUM
+    // destinatario entra — era por isso que a campanha terminava "failed" sem
+    // explicacao. `phone` e a coluna legada, nullable, e segue preenchida
+    // porque outras leituras deste arquivo ainda a usam.
+    const recipientRows: Array<{
+      campaign_id: string;
+      user_id: string;
+      contact_id: string;
+      phone_number: string;
+      phone: string;
+      status: string;
+    }> = [];
     const renderedByContact = new Map<string, string>();
+    // Ha um indice unico (campaign_id, phone_number) alem do
+    // (campaign_id, contact_id): dois contatos com o mesmo telefone
+    // normalizado derrubariam o lote inteiro, entao o primeiro ganha a vaga.
+    const telefonesUsados = new Set<string>();
 
     for (const c of contacts) {
       const raw = c.phone || c.whatsapp;
       if (!raw) continue;
       const phone = normalizePhone(raw);
-      if (!phone || optedOut.has(phone)) continue;
-      recipientRows.push({ campaign_id: campaignId, contact_id: c.id, phone, status: "pending" });
+      if (!phone || optedOut.has(phone) || telefonesUsados.has(phone)) continue;
+      telefonesUsados.add(phone);
+      recipientRows.push({
+        campaign_id: campaignId,
+        user_id: userId,
+        contact_id: c.id,
+        phone_number: phone,
+        phone,
+        status: "pending",
+      });
       renderedByContact.set(c.id, renderTemplate(campaign.message, {
         first_name: c.first_name || "",
         last_name: c.last_name || "",
@@ -104,7 +128,25 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "No valid recipients" }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
-    await admin.from("sms_campaign_recipients").upsert(recipientRows, { onConflict: "campaign_id,contact_id", ignoreDuplicates: true });
+    // O resultado deste upsert era descartado: com o insert falhando, a funcao
+    // seguia, lia 0 destinatarios e marcava a campanha como "failed" sem dizer
+    // por que. Agora o erro para a execucao e aparece no status.
+    const { error: erroDestinatarios } = await admin
+      .from("sms_campaign_recipients")
+      .upsert(recipientRows, { onConflict: "campaign_id,contact_id", ignoreDuplicates: true });
+    if (erroDestinatarios) {
+      console.error("send-sms-campaign: falha ao gravar destinatarios:", erroDestinatarios.message);
+      // `sms_campaigns` nao tem coluna de mensagem de erro (conferido no banco),
+      // entao o motivo vai no log e na resposta — criar a coluna seria migration.
+      await admin.from("sms_campaigns").update({
+        status: "failed",
+        total_recipients: 0,
+      }).eq("id", campaignId);
+      return new Response(
+        JSON.stringify({ error: `Falha ao gravar destinatarios: ${erroDestinatarios.message}` }),
+        { status: 500, headers: { ...cors, "Content-Type": "application/json" } },
+      );
+    }
     await admin.from("sms_campaigns").update({
       status: "sending",
       total_recipients: recipientRows.length,
@@ -120,7 +162,7 @@ Deno.serve(async (req) => {
     let sent = 0, failed = 0;
 
     const { data: storedRecipients } = await admin
-      .from("sms_campaign_recipients").select("id, contact_id, phone").eq("campaign_id", campaignId);
+      .from("sms_campaign_recipients").select("id, contact_id, phone_number").eq("campaign_id", campaignId);
 
     if (!canSend) {
       // One batch update for all recipients — no Twilio provider configured
@@ -128,7 +170,7 @@ Deno.serve(async (req) => {
       if (allIds.length > 0) {
         await admin.from("sms_campaign_recipients").update({
           status: "failed",
-          error_message: "SMS provider not configured (Twilio connector + sender_id required)",
+          error_message: "Provedor de SMS nao configurado: faltam LOVABLE_API_KEY (gateway de conectores que este projeto nao usa mais), TWILIO_API_KEY ou o sender_id da campanha",
           failed_at: new Date().toISOString(),
         }).in("id", allIds);
       }
@@ -140,7 +182,7 @@ Deno.serve(async (req) => {
       const failedRows: FailedRow[] = [];
       const now = new Date().toISOString();
 
-      for (const r of storedRecipients || []) {
+      for (const r of (storedRecipients || []) as Array<{ id: string; contact_id: string; phone_number: string }>) {
         const body = renderedByContact.get(r.contact_id) || campaign.message;
         try {
           const resp = await fetchAPI(`${TWILIO_GATEWAY}/Messages.json`, {
@@ -150,7 +192,7 @@ Deno.serve(async (req) => {
               "X-Connection-Api-Key": TWILIO_API_KEY,
               "Content-Type": "application/x-www-form-urlencoded",
             },
-            body: new URLSearchParams({ To: r.phone, From: fromNumber, Body: body }),
+            body: new URLSearchParams({ To: r.phone_number, From: fromNumber, Body: body }),
           });
           const data = await resp.json();
           if (!resp.ok) {
