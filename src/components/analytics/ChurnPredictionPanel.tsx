@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   AlertTriangle, 
@@ -7,7 +8,8 @@ import {
   ArrowRight,
   Phone,
   Mail,
-  Calendar
+  Calendar,
+  Loader2
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +17,8 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useChurnPrediction } from '@/hooks/useChurnPrediction';
+import { useCreateTask } from '@/hooks/useTasks';
+import { PLANO_POR_RISCO } from './churn/planoPorRisco';
 import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 
@@ -22,6 +26,7 @@ interface ChurnPredictionPanelProps {
   compact?: boolean;
   maxItems?: number;
 }
+
 
 export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPredictionPanelProps) {
   const { 
@@ -31,6 +36,27 @@ export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPre
     averageRiskScore,
     loading 
   } = useChurnPrediction();
+  const criarTarefa = useCreateTask();
+  // Qual contato esta salvando: a mutation e uma so, entao `isPending` sozinho
+  // acenderia o spinner em todos os botoes da lista.
+  const [salvando, setSalvando] = useState<string | null>(null);
+
+  const registrarAcao = (contato: typeof atRiskContacts[number]) => {
+    const plano = PLANO_POR_RISCO[contato.riskLevel] ?? PLANO_POR_RISCO.medium;
+    setSalvando(contato.contactId);
+    criarTarefa.mutate(
+      {
+        title: contato.recommendedAction,
+        description: `Risco de perda em ${contato.riskScore}% · ${contato.daysSinceContact} dias sem contato.`,
+        contact_id: contato.contactId,
+        company_id: contato.companyId ?? undefined,
+        priority: plano.priority,
+        task_type: plano.task_type,
+        due_date: new Date(Date.now() + plano.dias * 24 * 60 * 60 * 1000).toISOString(),
+      },
+      { onSettled: () => setSalvando(null) },
+    );
+  };
 
   if (loading) {
     return (
@@ -158,8 +184,17 @@ export function ChurnPredictionPanel({ compact = false, maxItems = 5 }: ChurnPre
                     )}
 
                     <div className="flex items-center gap-2">
-                      <Button size="sm" variant="outline" className="h-7 text-xs">
-                        {getActionIcon(contact.recommendedAction)}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-xs"
+                        disabled={salvando === contact.contactId}
+                        onClick={() => registrarAcao(contact)}
+                        title="Cria esta acao como tarefa do contato"
+                      >
+                        {salvando === contact.contactId
+                          ? <Loader2 className="h-3 w-3 animate-spin" />
+                          : getActionIcon(contact.recommendedAction)}
                         <span className="ml-1">{contact.recommendedAction}</span>
                       </Button>
                     </div>
