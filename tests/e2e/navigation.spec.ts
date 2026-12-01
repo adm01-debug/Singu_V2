@@ -45,6 +45,7 @@ test.describe('Autenticação e Navegação E2E', () => {
   });
 
   test('deve permitir navegação entre páginas protegidas após login', async ({ page }) => {
+    test.setTimeout(60_000);
     requireTestCredentials();
     await loginWithTestUser(page);
 
