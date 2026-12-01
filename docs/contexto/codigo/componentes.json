@@ -1797,10 +1797,11 @@
     "ChurnPredictionPanel"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 237,
    "dominio": "components/analytics",
    "hooks_locais": [
-    "useChurnPrediction"
+    "useChurnPrediction",
+    "useCreateTask"
    ],
    "tabelas": [],
    "edges": [],

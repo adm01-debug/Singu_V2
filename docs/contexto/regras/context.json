@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0bccb90ad12adce2fa797f37e2eb0e466ff84ed",
+  "sha": "aad94737ab3b8737014756bbec5b701836ad86d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 14:56 UTC",
-  "files_total": 4111,
-  "code_files": 3625,
-  "code_lines": 490082
+  "generated_at": "2026-12-01 14:58 UTC",
+  "files_total": 4113,
+  "code_files": 3627,
+  "code_lines": 490179
  },
  "version": "1.3.2",
- "facts_hash": "351cceebcee0e83c",
+ "facts_hash": "fadd8eba952356e7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1314,
    ".tsx": 1206,
-   ".ts": 940,
+   ".ts": 942,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -101595,7 +101595,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 280
+    "deps_count": 282
    },
    {
     "path": "",
@@ -108704,7 +108704,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1020,
+  "components_count": 1022,
   "hooks": [
    {
     "name": "useContacts",
@@ -112387,8 +112387,8 @@
   },
   {
    "module": "src/components",
-   "files": 1020,
-   "lines": 153147,
+   "files": 1022,
+   "lines": 153244,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -130003,6 +130003,10 @@
    {
     "file": "src/components/admin/conexoes/WebhookSnippetsSheet.tsx",
     "text": "O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente."
+   },
+   {
+    "file": "src/components/analytics/churn/planoPorRisco.ts",
+    "text": "* O prazo acompanha a urgencia que a propria frase de"
    },
    {
     "file": "src/components/auth/RequirePermission.tsx",
@@ -169934,6 +169938,10 @@
     "line": "setTimeout(() => setCopiedItem(null), 2000);"
    },
    {
+    "file": "src/components/analytics/ChurnPredictionPanel.tsx",
+    "line": "due_date: new Date(Date.now() + plano.dias * 24 * 60 * 60 * 1000).toISOString(),"
+   },
+   {
     "file": "src/components/analytics/CognitiveBiasesPanel.tsx",
     "line": "const timer = setTimeout(() => setAutoSaved(false), 3000);"
    },
@@ -176480,6 +176488,22 @@
    {
     "file": "src/components/analytics/DataHealthWidget.contract.test.tsx",
     "name": "distingue ausência de métricas de falha na consulta"
+   },
+   {
+    "file": "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
+    "name": "PLANO_POR_RISCO (REV-035)"
+   },
+   {
+    "file": "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
+    "name": "cobre os quatro niveis de risco que useChurnPrediction produz"
+   },
+   {
+    "file": "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
+    "name": "usa somente prioridades e tipos que as CHECK constraints de tasks aceitam"
+   },
+   {
+    "file": "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
+    "name": "da prazo mais curto para risco maior"
    },
    {
     "file": "src/components/auth/__tests__/RequirePermission.test.tsx",
@@ -250908,9 +250932,12 @@
   },
   "src/components/analytics/ChurnPredictionPanel.tsx": {
    "path": "src/components/analytics/ChurnPredictionPanel.tsx",
-   "lines": 202,
+   "lines": 237,
    "exports": [
     "function ChurnPredictionPanel"
+   ],
+   "temporal": [
+    "due_date: new Date(Date.now() + plano.dias * 24 * 60 * 60 * 1000).toISOString(),"
    ],
    "percents": [
     "transition={{ delay: index * 0.1 }}"
@@ -251209,6 +251236,17 @@
     "const YoyComparisonWidget"
    ]
   },
+  "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts": {
+   "path": "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "PLANO_POR_RISCO (REV-035)",
+    "cobre os quatro niveis de risco que useChurnPrediction produz",
+    "usa somente prioridades e tipos que as CHECK constraints de tasks aceitam",
+    "da prazo mais curto para risco maior"
+   ]
+  },
   "src/components/analytics/approach/ApproachSubComponents.tsx": {
    "path": "src/components/analytics/approach/ApproachSubComponents.tsx",
    "lines": 182,
@@ -251260,6 +251298,17 @@
    "lines": 100,
    "exports": [
     "function ChurnSingleAccountView"
+   ]
+  },
+  "src/components/analytics/churn/planoPorRisco.ts": {
+   "path": "src/components/analytics/churn/planoPorRisco.ts",
+   "lines": 27,
+   "exports": [
+    "interface PlanoDeRisco",
+    "const PLANO_POR_RISCO"
+   ],
+   "rule_comments": [
+    "* O prazo acompanha a urgencia que a propria frase de"
    ]
   },
   "src/components/analytics/cognitive-biases/CognitiveBiasesSubComponents.tsx": {
@@ -311986,10 +312035,21 @@
   }
  },
  "git": {
-  "sha": "c0bccb90ad12adce2fa797f37e2eb0e466ff84ed",
+  "sha": "aad94737ab3b8737014756bbec5b701836ad86d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "aad9473",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(churn): ação recomendada vira tarefa do contato (#422)",
+    "files": [
+     "src/components/analytics/ChurnPredictionPanel.tsx",
+     "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
+     "src/components/analytics/churn/planoPorRisco.ts"
+    ]
+   },
    {
     "sha": "c0bccb9",
     "date": "2026-12-01",
@@ -312336,23 +312396,6 @@
      "src/lib/__tests__/routePermissions.test.ts",
      "src/lib/routePermissions.ts"
     ]
-   },
-   {
-    "sha": "b09c6cf",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: auditoria planejado x implementado reverificada no HEAD e77396e (#383)",
-    "files": [
-     "PLANEJADO_NAO_EXECUTADO.md",
-     "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
-     "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
-     "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
-     "docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md",
-     "docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md",
-     "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
-     "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md",
-     "docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md"
-    ]
    }
   ],
   "hot_files": [
@@ -312433,8 +312476,8 @@
     2
    ],
    [
-    "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
-    2
+    "src/components/analytics/ChurnPredictionPanel.tsx",
+    1
    ]
   ]
  }

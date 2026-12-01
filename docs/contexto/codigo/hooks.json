@@ -9750,8 +9750,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_arquivos": [
+    "src/components/analytics/ChurnPredictionPanel.tsx",
     "src/components/company-detail/QuickFollowUpGenerator.tsx",
     "src/components/contact-detail/ContactTasksPanel.tsx",
     "src/components/contact-detail/NextBestActionCard.tsx",

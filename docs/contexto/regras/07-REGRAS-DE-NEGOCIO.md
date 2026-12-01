@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0bccb90ad` · branch `main` · 2026-12-01 14:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aad94737ab` · branch `main` · 2026-12-01 14:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3892,6 +3892,7 @@ _nenhum item encontrado_
 | `setTimeout(() => setCopiedIdx(null), 2000);` | `src/components/ai/AIMessageGenerator.tsx` |
 | `const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));` | `src/components/analytics/AdvancedAnalyticsTab.tsx` |
 | `setTimeout(() => setCopiedItem(null), 2000);` | `src/components/analytics/ApproachRecommendationPanel.tsx` |
+| `due_date: new Date(Date.now() + plano.dias * 24 * 60 * 60 * 1000).toISOString(),` | `src/components/analytics/ChurnPredictionPanel.tsx` |
 | `const timer = setTimeout(() => setAutoSaved(false), 3000);` | `src/components/analytics/CognitiveBiasesPanel.tsx` |
 | `supabase.from('disc_analysis_history').select('*', { count: 'exact', head: true }).eq('user_id', user.id).gte('analyzed_at', new Date(Date.now() - 7 * 24 * 60 * …` | `src/components/analytics/DISCAnalyticsPanel.tsx` |
 | `setTimeout(() => setCopiedId(null), 2000);` | `src/components/bi/EmbeddableDashboards.tsx` |
@@ -4171,8 +4172,7 @@ _nenhum item encontrado_
 | `}, 60 * 60 * 1000);` | `src/hooks/useNotifications.ts` |
 | `expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/hooks/useNpsSurveys.ts` |
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/useObjectionContextSummary.ts` |
-| `staleTime: 30 * 60 * 1000, // 30 min — resumo estável dentro do período` | `src/hooks/useObjectionContextSummary.ts` |
-| … +244 linhas — lista completa em `context.json` | |
+| … +245 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4820,7 +4820,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3355 testes em 269 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3359 testes em 270 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5016,6 +5016,7 @@ _nenhum item encontrado_
 | `e2e/smoke.spec.ts` | 4 | SINGU Smoke Tests · jornada A: dashboard → criar contato · jornada B: pipeline → mover deal · jornada C: inbox → completar tarefa → desfazer |
 | `src/app/__tests__/rotas-protegidas.test.ts` | 4 | AppRoutes: guarda de rota · encontra as rotas do arquivo · nenhuma rota autenticada fica sem guarda · /eventos esta protegida |
 | `src/components/analytics/DataHealthWidget.contract.test.tsx` | 4 | Contrato agregado da saúde dos dados · converte a escala de 0 a 10 e mostra os totais reais sem inventar tabelas · distingue pontuação ausente de zero real · distingue ausência de métricas de falha na consulta |
+| `src/components/analytics/__tests__/churnAcaoRecomendada.test.ts` | 4 | PLANO_POR_RISCO (REV-035) · cobre os quatro niveis de risco que useChurnPrediction produz · usa somente prioridades e tipos que as CHECK constraints de tasks aceitam · da prazo mais curto para risco maior |
 | `src/components/carnegie/__tests__/MessageReviewPanel.test.tsx` | 4 | MessageReviewPanel · começa vazio, com o botão desabilitado · mensagem sem problema não mostra ponto de atenção nem nota inventada · aponta os problemas e aplica a versão sugerida ao rascunho |
 | `src/components/contact-detail/__tests__/LifeEventsTab.test.tsx` | 4 | LifeEventsTab · renders correctly and shows the title · displays the gap checklist tab · displays the audit trail tab |
 | `src/components/crm/NextBestAction.contract.test.tsx` | 4 | Contrato canônico de conclusão de próxima ação · preserva o tipo permitido %s e informa canal e direção · registra %s como nota sem violar a constraint de tipo · não anuncia conclusão quando a gravação da interação falha |
@@ -5282,6 +5283,7 @@ _nenhum item encontrado_
 | Visível apenas para admins. Atualização propaga em ≤5 min (staleTime do hook). | `src/components/admin/MttaSlaThresholdEditor.tsx` |
 | * Limite de latência aceitável (ms) — alinhado ao alerta RpcPerfDegradation. */ | `src/components/admin/RpcPlanChurnTimelineChart.tsx` |
 | O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente. | `src/components/admin/conexoes/WebhookSnippetsSheet.tsx` |
+| * O prazo acompanha a urgencia que a propria frase de | `src/components/analytics/churn/planoPorRisco.ts` |
 | * Guard de permissão por rota, sobre a matriz `permissions` x `role_permissions`. | `src/components/auth/RequirePermission.tsx` |
 | * Só continua liberando em dois casos, nenhum deles uma decisão de permissão: | `src/components/auth/RequirePermission.tsx` |
 | "usuário sem papel" e não deve derrubar quem tem acesso legítimo. | `src/components/auth/RequirePermission.tsx` |
@@ -5570,5 +5572,4 @@ _nenhum item encontrado_
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| … +65 linhas — lista completa em `context.json` | |
+| … +66 linhas — lista completa em `context.json` | |
