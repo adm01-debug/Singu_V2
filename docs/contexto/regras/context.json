@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "72284c5f7f11874a57cee38e6843080cf31c640f",
+  "sha": "51bb410713b84d68ebffcf4d4a47cdbe89f96df4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 01:56 UTC",
-  "files_total": 4102,
-  "code_files": 3616,
-  "code_lines": 489267
+  "generated_at": "2026-12-01 02:37 UTC",
+  "files_total": 4103,
+  "code_files": 3617,
+  "code_lines": 489326
  },
  "version": "1.3.2",
- "facts_hash": "04f96d9ce75b99fa",
+ "facts_hash": "95d3182910d3aeec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -272,7 +272,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 1310,
+   ".sql": 1311,
    ".tsx": 1206,
    ".ts": 935,
    ".mjs": 123,
@@ -63146,12 +63146,17 @@
     "args": "",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260420120250_19397a25-edf3-4939-854a-9d4fdc534f65.sql",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE k text; BEGIN BEGIN k := current_setting('app.connection_encryption_key', true); EXCEPTION WHEN others THEN k := NULL; END; IF k IS NULL OR length(k) < 16 THEN k := encode(digest('singu-connection-default-key-v1', 'sha256'), 'hex'); END IF; RETURN k; END;",
-    "raises": [],
-    "tables": []
+    "body": "DECLARE k text; BEGIN SELECT decrypted_secret INTO k FROM vault.decrypted_secrets WHERE name = 'connection_encryption_key' LIMIT 1; IF k IS NULL OR length(k) < 32 THEN RAISE EXCEPTION 'Chave de criptografia de conexoes ausente ou curta: cadastre o segredo \"connection_encryption_key\" no Supabase Vault com pelo menos 32 caracteres'; END IF; RETURN k; END;",
+    "raises": [
+     "Chave de criptografia de conexoes ausente ou curta: cadastre o segredo \"connection_encryption_key\" no Supabase Vault com pelo menos 32 caracteres"
+    ],
+    "tables": [
+     "k",
+     "vault"
+    ]
    },
    "aggregate_nlp_to_company": {
     "args": "p_company_id UUID",
@@ -87769,7 +87774,8 @@
    "supabase/migrations/20261126224500_fix_data_quality_metrics_colunas_reais.sql",
    "supabase/migrations/20261127000000_legado_dormant_reativado.sql",
    "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
-   "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql"
+   "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
+   "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -99781,6 +99787,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261127000000_legado_dormant_reativado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_connection_encryption_key",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_connection_encryption_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
    }
   ],
   "raises": [
@@ -100848,6 +100870,11 @@
     "function": "requeue_social_sync_stuck",
     "msg": "requeue_social_sync_stuck: p_stuck_minutes precisa ser >= 1 (recebido %)",
     "src": "supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql"
+   },
+   {
+    "function": "_connection_encryption_key",
+    "msg": "Chave de criptografia de conexoes ausente ou curta: cadastre o segredo \"connection_encryption_key\" no Supabase Vault com pelo menos 32 caracteres",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
    }
   ],
   "seed": [],
@@ -114004,8 +114031,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1133,
-   "lines": 105741,
+   "files": 1134,
+   "lines": 105800,
    "tables": [
     "users"
    ],
@@ -202061,12 +202088,17 @@
     "args": "",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260420120250_19397a25-edf3-4939-854a-9d4fdc534f65.sql",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE k text; BEGIN BEGIN k := current_setting('app.connection_encryption_key', true); EXCEPTION WHEN others THEN k := NULL; END; IF k IS NULL OR length(k) < 16 THEN k := encode(digest('singu-connection-default-key-v1', 'sha256'), 'hex'); END IF; RETURN k; END;",
-    "raises": [],
-    "tables": []
+    "body": "DECLARE k text; BEGIN SELECT decrypted_secret INTO k FROM vault.decrypted_secrets WHERE name = 'connection_encryption_key' LIMIT 1; IF k IS NULL OR length(k) < 32 THEN RAISE EXCEPTION 'Chave de criptografia de conexoes ausente ou curta: cadastre o segredo \"connection_encryption_key\" no Supabase Vault com pelo menos 32 caracteres'; END IF; RETURN k; END;",
+    "raises": [
+     "Chave de criptografia de conexoes ausente ou curta: cadastre o segredo \"connection_encryption_key\" no Supabase Vault com pelo menos 32 caracteres"
+    ],
+    "tables": [
+     "k",
+     "vault"
+    ]
    },
    "aggregate_nlp_to_company": {
     "args": "p_company_id UUID",
@@ -211167,6 +211199,11 @@
     "function": "requeue_social_sync_stuck",
     "msg": "requeue_social_sync_stuck: p_stuck_minutes precisa ser >= 1 (recebido %)",
     "src": "supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql"
+   },
+   {
+    "function": "_connection_encryption_key",
+    "msg": "Chave de criptografia de conexoes ausente ou curta: cadastre o segredo \"connection_encryption_key\" no Supabase Vault com pelo menos 32 caracteres",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
    }
   ],
   "db_generated": [
@@ -224296,6 +224333,7 @@
    "supabase/migrations/20261126210000_workspaces_rls_read_only.sql",
    "supabase/migrations/20261127000000_legado_dormant_reativado.sql",
    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
+   "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
    "supabase/tests/get_contact_sidebar_by_phone.sql",
    "tests/rls/ai_gateway_health_mttr.sql",
    "tests/rls/atomic_queue_claims_contract.sql",
@@ -236246,6 +236284,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261127000000_legado_dormant_reativado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_connection_encryption_key",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_connection_encryption_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql"
    }
   ],
   "guards": [
@@ -310920,6 +310974,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql": {
+   "path": "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+   "lines": 59,
+   "uses_service_role": true
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -311650,10 +311709,21 @@
   }
  },
  "git": {
-  "sha": "72284c5f7f11874a57cee38e6843080cf31c640f",
+  "sha": "51bb410713b84d68ebffcf4d4a47cdbe89f96df4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "51bb410",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(db): chave de criptografia de conexões passa a vir do Vault (#398)",
+    "files": [
+     "docs/qa/security-definer-audit.md",
+     "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+     "tests/rls/security_definer_hardening.sql"
+    ]
+   },
    {
     "sha": "72284c5",
     "date": "2026-11-30",
@@ -312034,22 +312104,6 @@
      "src/pages/GruposEconomicos.tsx",
      "supabase/functions/external-data/tables.ts"
     ]
-   },
-   {
-    "sha": "0dd35e1",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(social,ofertas): liga social_insights e monta as duas UIs que nenhuma rota exibia (#362)",
-    "files": [
-     "docs/qa/security-definer-audit.md",
-     "src/components/contact-detail/SocialIntelligencePanel.tsx",
-     "src/components/crm/commercial/components/SocialMatchDetails.test.tsx",
-     "src/components/crm/commercial/components/SocialMatchDetails.tsx",
-     "src/hooks/useSocialInsights.ts",
-     "src/pages/ContatoDetalhe.tsx",
-     "supabase/migrations/20261126114500_social_insights_from_behavior_analysis.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -312126,11 +312180,11 @@
     2
    ],
    [
-    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
+    "docs/qa/security-definer-audit.md",
     1
    ],
    [
-    "src/app/__tests__/rotas-protegidas.test.ts",
+    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
     1
    ]
   ]

@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(db): chave de criptografia de conexões passa a vir do Vault (#398)",
    "fix(db): complete_task com assinatura única, concluir tarefa volta a funcionar (#394)",
    "fix(rotas): /eventos passa a exigir login e MFA (#393)",
    "fix(external-data): isenta do filtro user_id as 24 relações que não têm a coluna (#392)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)",
-   "chore: inventario do estado real [auto] (#389)"
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#391)"
   ]
  },
  "pr_template": null,

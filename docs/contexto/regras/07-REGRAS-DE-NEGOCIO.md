@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72284c5f7f` · branch `main` · 2026-12-01 01:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51bb410713` · branch `main` · 2026-12-01 02:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1142,6 +1142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dispatch_social_sync` | dispatch_social_sync: p_limit precisa ser >= 1 (recebido %) | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
 | `dispatch_social_sync` | dispatch_social_sync: singu_cron_secret ausente no Vault; a edge function responderia 401 e a fila nao drenaria | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
 | `requeue_social_sync_stuck` | requeue_social_sync_stuck: p_stuck_minutes precisa ser >= 1 (recebido %) | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
+| `_connection_encryption_key` | Chave de criptografia de conexoes ausente ou curta: cadastre o segredo "connection_encryption_key" no Supabase Vault com pelo menos 32 caracteres | `supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
