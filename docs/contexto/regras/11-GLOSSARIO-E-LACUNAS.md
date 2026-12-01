@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b651d8b37e` · branch `main` · 2026-12-01 17:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d59aa7616` · branch `main` · 2026-12-01 17:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -290,7 +290,7 @@
 | `meeting_summaries` | SINGU: Resumos de reuniões gerados por IA. Edge Function meeting-summary extrai decisões, action items, participantes e next steps de transcript/audio/video. | 26 colunas | migration |
 | `meetings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `metaprogram_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `metaprogram_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `mfa_verification_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `migration_password_reset_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `model_pricing_v2` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -405,7 +405,6 @@ _nenhum item encontrado_
 | coluna | coluna `objection_patterns` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `status` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `difference_score` usada no código não existe no schema de `metaprogram_analysis` |  |
-| coluna | coluna `general_score` usada no código não existe no schema de `metaprogram_analysis` |  |
 | coluna | coluna `proactive_score` usada no código não existe no schema de `metaprogram_analysis` |  |
 | coluna | coluna `reactive_score` usada no código não existe no schema de `metaprogram_analysis` |  |
 | coluna | coluna `sameness_score` usada no código não existe no schema de `metaprogram_analysis` |  |
@@ -619,7 +618,8 @@ _nenhum item encontrado_
 | rpc | RPC `sem_args` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
 | rpc | RPC `sobrecarga` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
 | rpc | RPC `soma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| … +72 linhas — lista completa em `context.json` | | |
+| rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| … +71 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -7042,7 +7042,7 @@
    "hooks_exportados": [
     "useMetaprogramAnalysis"
    ],
-   "linhas": 244,
+   "linhas": 256,
    "dominio": "hooks",
    "tabelas": [
     "metaprogram_analysis"

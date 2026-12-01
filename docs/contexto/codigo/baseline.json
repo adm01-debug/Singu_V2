@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b651d8b37e0e713f0deb17e27868b62ddab1c7e3",
+  "commit": "3d59aa761653b60c582ab4e6068cc02ba02c873f",
   "branch": "main",
-  "data_commit": "2026-12-01T14:15:51-03:00",
+  "data_commit": "2026-12-01T14:37:40-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d59aa7",
+    "data": "2026-12-01",
+    "assunto": "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)"
+   },
    {
     "sha": "b651d8b",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "5617b0c",
     "data": "2026-12-01",
     "assunto": "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)"
-   },
-   {
-    "sha": "9ef9d6b",
-    "data": "2026-12-01",
-    "assunto": "fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)"
    }
   ],
-  "arquivos_mudados_7d": 232,
+  "arquivos_mudados_7d": 234,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -258,15 +258,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/lib/externalData.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 8
    },
    {
@@ -278,7 +270,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/lib/externalData.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/evolution-webhook/messages.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 250
+    "commits": 251
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4012,
+  "arquivos_total": 4013,
   "arquivos_codigo": 2318,
-  "linhas_codigo": 431892,
+  "linhas_codigo": 431940,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -338,7 +338,7 @@
   "hooks": 427,
   "edge_functions": 112,
   "tabelas": 544,
-  "migrations": 1137,
+  "migrations": 1138,
   "cron_jobs": 47,
   "testes": 296,
   "workflows": 14,
@@ -676,11 +676,11 @@
   },
   "src/hooks": {
    "arquivos": 462,
-   "linhas": 60745
+   "linhas": 60757
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 69378
+   "linhas": 69414
   },
   "src/lib": {
    "arquivos": 108,
@@ -774,7 +774,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 69316
+   "linhas": 69352
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

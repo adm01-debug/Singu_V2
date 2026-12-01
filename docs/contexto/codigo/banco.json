@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1137,
+ "migrations": 1138,
  "seeds": [],
  "avisos": [
   "224 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -45946,6 +45946,20 @@
      "default": "now()",
      "ref": null
     },
+    "difference_score": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "difference_words": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "external_score": {
      "tipo": "integer",
      "nn": false,
@@ -45958,6 +45972,20 @@
      "nn": false,
      "pk": false,
      "default": "'{}'",
+     "ref": null
+    },
+    "general_score": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "general_words": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "id": {
@@ -46009,6 +46037,20 @@
      "default": "'{}'",
      "ref": null
     },
+    "proactive_score": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "proactive_words": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "procedures_score": {
      "tipo": "integer",
      "nn": false,
@@ -46021,6 +46063,48 @@
      "nn": false,
      "pk": false,
      "default": "'{}'",
+     "ref": null
+    },
+    "reactive_score": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "reactive_words": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sameness_score": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "sameness_words": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "specific_score": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "specific_words": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "toward_score": {
@@ -46111,8 +46195,12 @@
     "away_from_words": "string[] | null",
     "contact_id": "string",
     "created_at": "string",
+    "difference_score": "number",
+    "difference_words": "string[] | null",
     "external_score": "number | null",
     "external_words": "string[] | null",
+    "general_score": "number",
+    "general_words": "string[] | null",
     "id": "string",
     "interaction_id": "string | null",
     "internal_score": "number | null",
@@ -46120,8 +46208,16 @@
     "is_validated": "boolean | null",
     "options_score": "number | null",
     "options_words": "string[] | null",
+    "proactive_score": "number",
+    "proactive_words": "string[] | null",
     "procedures_score": "number | null",
     "procedures_words": "string[] | null",
+    "reactive_score": "number",
+    "reactive_words": "string[] | null",
+    "sameness_score": "number",
+    "sameness_words": "string[] | null",
+    "specific_score": "number",
+    "specific_words": "string[] | null",
     "toward_score": "number | null",
     "toward_words": "string[] | null",
     "user_feedback": "string | null",

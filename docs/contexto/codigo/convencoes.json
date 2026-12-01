@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)",
    "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)",
    "feat(bitrix): saída do Singu para o Bitrix24 (#427)",
    "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)",
-   "feat(contato): card de sinais de intenção na aba Inteligência (#425)",
-   "chore(deps): lockfile único, só package-lock.json (#424)"
+   "feat(contato): card de sinais de intenção na aba Inteligência (#425)"
   ]
  },
  "pr_template": null,
