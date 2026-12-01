@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "79f101406c289b3bc549c2d2c13d794301fe57c2",
+  "commit": "36a775520a1ca03be193f4392bddaacf59074d41",
   "branch": "main",
-  "data_commit": "2026-12-01T08:09:33-03:00",
+  "data_commit": "2026-12-01T08:12:21-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "36a7755",
+    "data": "2026-12-01",
+    "assunto": "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)"
+   },
+   {
+    "sha": "204777a",
+    "data": "2026-12-01",
+    "assunto": "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)"
+   },
+   {
+    "sha": "593125b",
+    "data": "2026-12-01",
+    "assunto": "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)"
+   },
    {
     "sha": "79f1014",
     "data": "2026-12-01",
@@ -116,24 +131,9 @@
     "sha": "18a7e15",
     "data": "2026-11-26",
     "assunto": "feat(ramos): tela de inteligencia por ramo em /inteligencia-ramos (#376)"
-   },
-   {
-    "sha": "cf58aa2",
-    "data": "2026-11-26",
-    "assunto": "fix(analytics): corrige contrato dos widgets de tendencia e comparativo anual (#377)"
-   },
-   {
-    "sha": "3cf27ae",
-    "data": "2026-11-26",
-    "assunto": "feat(qualidade): tela de qualidade cadastral em /admin/qualidade-cadastral (#375)"
-   },
-   {
-    "sha": "e4a9d17",
-    "data": "2026-11-26",
-    "assunto": "feat(ia): aba de telemetria do gateway de IA em Governanca de IA (#374)"
    }
   ],
-  "arquivos_mudados_7d": 163,
+  "arquivos_mudados_7d": 168,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,30 +199,26 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 19
    },
    {
-    "arquivo": "supabase/functions/external-data/index.ts",
+    "arquivo": "package.json",
     "mudancas": 19
    },
    {
@@ -230,28 +226,32 @@
     "mudancas": 19
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "supabase/functions/external-data/index.ts",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 17
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 17
+    "arquivo": "package-lock.json",
+    "mudancas": 16
    },
    {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 12
+    "arquivo": "src/lib/externalData.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/lib/externalData.ts",
-    "mudancas": 12
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -262,7 +262,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
@@ -270,38 +274,34 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/tests/get_contact_sidebar_by_phone.sql",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 7
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 228
+    "commits": 231
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 3999,
+  "arquivos_total": 4001,
   "arquivos_codigo": 2305,
-  "linhas_codigo": 430465,
+  "linhas_codigo": 430476,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
@@ -338,12 +338,12 @@
   "hooks": 426,
   "edge_functions": 110,
   "tabelas": 544,
-  "migrations": 1136,
+  "migrations": 1137,
   "cron_jobs": 47,
   "testes": 291,
   "workflows": 14,
   "scripts": 302,
-  "docs_md": 167
+  "docs_md": 168
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1020,
-   "linhas": 153093
+   "linhas": 153104
   },
   "src/config": {
    "arquivos": 1,
@@ -850,7 +850,7 @@
   },
   {
    "arquivo": "src/components/forms/InteractionForm.tsx",
-   "linhas": 618
+   "linhas": 622
   },
   {
    "arquivo": "src/data/sleightOfMouth.ts",

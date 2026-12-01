@@ -8917,7 +8917,7 @@
     "InteractionForm"
    ],
    "export_default": null,
-   "linhas": 618,
+   "linhas": 622,
    "dominio": "components/forms",
    "hooks_locais": [
     "useAuth",
@@ -15471,7 +15471,7 @@
     "VoiceInput"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 294,
    "dominio": "components/voice",
    "hooks_locais": [
     "useAuth",

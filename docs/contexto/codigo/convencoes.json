@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)",
+   "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)",
+   "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)",
    "perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)",
-   "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)",
-   "fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)",
-   "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)",
-   "fix(ui): remove os três números inventados das telas (#396)"
+   "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)"
   ]
  },
  "pr_template": null,

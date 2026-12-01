@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "79f101406c289b3bc549c2d2c13d794301fe57c2",
+  "sha": "36a775520a1ca03be193f4392bddaacf59074d41",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 11:11 UTC",
-  "files_total": 4104,
-  "code_files": 3619,
-  "code_lines": 489448
+  "generated_at": "2026-12-01 11:16 UTC",
+  "files_total": 4106,
+  "code_files": 3620,
+  "code_lines": 489545
  },
  "version": "1.3.2",
- "facts_hash": "dbb70d008df8b243",
+ "facts_hash": "7158446e4fe4a262",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -272,7 +272,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 1313,
+   ".sql": 1314,
    ".tsx": 1206,
    ".ts": 935,
    ".mjs": 123,
@@ -87784,6 +87784,7 @@
    "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
    "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
+   "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
    "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
    "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
   ],
@@ -112379,7 +112380,7 @@
   {
    "module": "src/components",
    "files": 1020,
-   "lines": 153093,
+   "lines": 153104,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -114041,8 +114042,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1136,
-   "lines": 105939,
+   "files": 1137,
+   "lines": 106025,
    "tables": [
     "users"
    ],
@@ -257399,7 +257400,7 @@
   },
   "src/components/forms/InteractionForm.tsx": {
    "path": "src/components/forms/InteractionForm.tsx",
-   "lines": 618,
+   "lines": 622,
    "exports": [
     "function InteractionForm"
    ],
@@ -264610,7 +264611,7 @@
   },
   "src/components/voice/VoiceInput.tsx": {
    "path": "src/components/voice/VoiceInput.tsx",
-   "lines": 287,
+   "lines": 294,
    "invokes": [
     "voice-to-text"
    ],
@@ -310997,6 +310998,10 @@
    "lines": 59,
    "uses_service_role": true
   },
+  "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql": {
+   "path": "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
+   "lines": 86
+  },
   "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql": {
    "path": "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
    "lines": 114,
@@ -311739,10 +311744,39 @@
   }
  },
  "git": {
-  "sha": "79f101406c289b3bc549c2d2c13d794301fe57c2",
+  "sha": "36a775520a1ca03be193f4392bddaacf59074d41",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "36a7755",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "204777a",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)",
+    "files": [
+     "src/components/forms/InteractionForm.tsx",
+     "src/components/voice/VoiceInput.tsx",
+     "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql"
+    ]
+   },
+   {
+    "sha": "593125b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)",
+    "files": [
+     "docs/auditoria/MKT-041-motor-de-automacoes-medido.md"
+    ]
+   },
    {
     "sha": "79f1014",
     "date": "2026-12-01",
@@ -312070,67 +312104,24 @@
      "supabase/functions/external-data/tables.ts",
      "supabase/migrations/20261126203000_eventos_cliente_read_only.sql"
     ]
-   },
-   {
-    "sha": "3a745b6",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela de Governança de IA com catálogo de modelos, reframes e scripts (#371)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useGovernancaIA.ts",
-     "src/pages/GovernancaIA.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126200000_governanca_ia_read_only.sql"
-    ]
-   },
-   {
-    "sha": "1c32770",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(parceiros): controle de homologação com validade, prazo e motivo (#370)",
-    "files": [
-     "src/hooks/useParceiros.ts",
-     "src/pages/Parceiros.tsx",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126190000_parceiros_controle_read_only.sql"
-    ]
-   },
-   {
-    "sha": "8f49ae8",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(clientes): tela Clientes 360 com carteira, hierarquia, cooperativas e histórico (#369)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useClientes.ts",
-     "src/pages/Clientes.tsx",
-     "supabase/functions/external-data/index.ts",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/migrations/20261126180000_clientes_views_read_only.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-data/tables.ts",
-    11
-   ],
-   [
-    "src/app/AppRoutes.tsx",
-    9
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
     8
    ],
    [
-    "src/app/lazyPages.tsx",
+    "src/app/AppRoutes.tsx",
     7
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    6
+   ],
+   [
+    "src/app/lazyPages.tsx",
+    5
    ],
    [
     "src/components/layout/MobileSidebarDrawer.tsx",
@@ -312181,19 +312172,19 @@
     2
    ],
    [
-    "src/pages/GovernancaIA.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
+    "src/components/forms/InteractionForm.tsx",
     1
    ],
    [
-    "tests/rls/merge_company_name_override.sql",
+    "src/components/voice/VoiceInput.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
     1
    ]
   ]
