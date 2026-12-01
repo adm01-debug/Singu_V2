@@ -30,7 +30,9 @@ test.describe('Autenticação e Navegação E2E', () => {
     await page.click('button[type="submit"]');
     
     await expect(page.locator('text=Email inválido')).toBeVisible();
-    await expect(page.locator('text=Senha deve ter no mínimo 6 caracteres')).toBeVisible();
+    // SEG-004 subiu o minimo de 6 para 12; o regex evita que o teste quebre
+    // de novo se a politica mudar outra vez.
+    await expect(page.getByText(/Senha deve ter no mínimo \d+ caracteres/)).toBeVisible();
   });
 
   test('deve permitir navegação entre páginas protegidas após login', async ({ page }) => {

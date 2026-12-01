@@ -4,6 +4,28 @@ import { z } from "zod";
 
 export const uuidSchema = z.string().uuid("ID inválido");
 
+/**
+ * Politica de senha. Espelha o que o Supabase Auth exige em producao
+ * (projeto `pgxfvjmuubtbowutlide`, config de Auth em 01/12/2026):
+ *   password_min_length = 12
+ *   password_required_characters = minusculas : maiusculas : digitos
+ *   password_hibp_enabled = true (checagem no HaveIBeenPwned, so o servidor faz)
+ *
+ * Antes daqui o front aceitava 6 caracteres (SEG-004). Validar no cliente com a
+ * mesma regra evita o usuario descobrir a politica so no erro cru do servidor.
+ * O HIBP nao tem equivalente no cliente: a recusa por senha vazada continua vindo
+ * do Supabase, com a mensagem tratada por quem chama.
+ */
+export const SENHA_MINIMO_CARACTERES = 12;
+
+export const passwordSchema = z
+  .string()
+  .min(SENHA_MINIMO_CARACTERES, `Senha deve ter no mínimo ${SENHA_MINIMO_CARACTERES} caracteres`)
+  .max(72, "Senha muito longa (máximo 72 caracteres)")
+  .regex(/[a-z]/, "Senha precisa de pelo menos uma letra minúscula")
+  .regex(/[A-Z]/, "Senha precisa de pelo menos uma letra maiúscula")
+  .regex(/\d/, "Senha precisa de pelo menos um número");
+
  export const emailSchema = z
    .preprocess(
      (v) => (typeof v === "string" ? v.trim().toLowerCase() : v),

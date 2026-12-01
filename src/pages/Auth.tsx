@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { z } from 'zod';
+import { passwordSchema } from '@/domain/validationSchemas';
 import { logger } from "@/lib/logger";
 import { checkRateLimit, recordFailedAttempt, recordSuccessfulAttempt, getRemainingAttempts, formatRetryTime } from '@/lib/rateLimiter';
 import { AuthBranding } from './auth/AuthBranding';
@@ -18,7 +19,7 @@ import { parseApiError } from '@/lib/errorMessages';
 import { ForgotPasswordForm } from '@/components/auth/ForgotPasswordForm';
 
 const emailSchema = z.string().email('Email inválido');
-const passwordSchema = z.string().min(6, 'Senha deve ter no mínimo 6 caracteres');
+
 const nameSchema = z.string().min(2, 'Nome deve ter no mínimo 2 caracteres');
 
 type AuthMode = 'login' | 'signup' | 'forgot';
