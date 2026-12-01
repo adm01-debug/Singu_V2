@@ -72,3 +72,6 @@ supabase/.temp/cli-latest
 # Arquivo local do projeto (bundles/relatorios de auditoria) - ver AGENTS.md
 /_docs/
 e2e/.auth/
+# Saida do Playwright: o CI ja publica playwright-report/ como artifact (ci.yml:155-159)
+playwright-report/
+test-results/
