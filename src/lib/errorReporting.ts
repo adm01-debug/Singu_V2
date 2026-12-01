@@ -2,7 +2,7 @@
  * Sistema de Monitoramento de Erros em Produção
  * Captura, agrega e reporta erros para análise
  */
-import { logger } from '@/lib/logger';
+import { isPreviewLocal, logger } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 
@@ -112,6 +112,10 @@ async function flushErrorBuffer(keepalive = false): Promise<void> {
     logger.groupEnd();
     return;
   }
+
+  // Build de producao servido em localhost (preview dos testes E2E): nao poluir o banco de
+  // producao. Ver isPreviewLocal() em logger.ts para a medicao que motivou isto.
+  if (isPreviewLocal()) return;
 
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
