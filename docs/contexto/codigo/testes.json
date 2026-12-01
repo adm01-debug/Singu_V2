@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 292,
+ "total": 291,
  "por_tipo": {
   "contrato": 42,
-  "e2e": 13,
+  "e2e": 12,
   "pytest": 9,
   "unit": 226
  },
@@ -31,58 +31,51 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 7
+   "arquivos": 6
   }
  ],
  "arquivos": [
   {
    "arquivo": "e2e/contacts-rapport.spec.ts",
    "tipo": "e2e",
-   "linhas": 74,
-   "testa": [],
-   "casos": 4
-  },
-  {
-   "arquivo": "e2e/gap-modules-smoke.spec.ts",
-   "tipo": "e2e",
-   "linhas": 89,
+   "linhas": 80,
    "testa": [],
    "casos": 5
   },
   {
-   "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+   "arquivo": "e2e/gap-modules-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 138,
+   "linhas": 98,
    "testa": [],
-   "casos": 2
+   "casos": 6
   },
   {
-   "arquivo": "e2e/smoke.spec.ts",
+   "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
    "tipo": "e2e",
-   "linhas": 63,
+   "linhas": 151,
    "testa": [],
    "casos": 3
   },
   {
-   "arquivo": "e2e/support/auth.setup.ts",
+   "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 43,
+   "linhas": 69,
    "testa": [],
-   "casos": 0
+   "casos": 4
   },
   {
    "arquivo": "e2e/support/auth.ts",
    "tipo": "e2e",
-   "linhas": 61,
+   "linhas": 24,
    "testa": [],
    "casos": 2
   },
   {
    "arquivo": "e2e/support/contacts.ts",
    "tipo": "e2e",
-   "linhas": 40,
+   "linhas": 14,
    "testa": [],
-   "casos": 2
+   "casos": 1
   },
   {
    "arquivo": "scripts/ai-context/gerar.unit.mjs",
@@ -2514,14 +2507,14 @@
   {
    "arquivo": "tests/e2e/hubs-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 95,
+   "linhas": 87,
    "testa": [],
    "casos": 10
   },
   {
    "arquivo": "tests/e2e/navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 94,
+   "linhas": 82,
    "testa": [],
    "casos": 7
   },

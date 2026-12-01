@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)",
+   "fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)",
    "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)",
    "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)",
-   "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)",
-   "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)",
-   "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)"
+   "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)"
   ]
  },
  "pr_template": null,

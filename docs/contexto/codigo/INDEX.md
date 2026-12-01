@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8636f9b62173658f6921fa1fa4e3217bd81ddbb6` (2026-12-01T08:52:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2a33575975a8514460d3d884636d1967abb4226a` (2026-12-01T10:15:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2142), SQL (1314), Markdown (168), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2141), SQL (1314), Markdown (168), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4002 |
-| arquivos_codigo | 2306 |
-| linhas_codigo | 430625 |
+| arquivos_total | 4001 |
+| arquivos_codigo | 2305 |
+| linhas_codigo | 430547 |
 | rotas | 128 |
 | rotas_http_backend | 8 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 544 |
 | migrations | 1137 |
 | cron_jobs | 47 |
-| testes | 292 |
+| testes | 291 |
 | workflows | 14 |
 | scripts | 302 |
 | docs_md | 168 |
@@ -463,27 +463,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26431 nós · 42371 arestas · 3097 comunidades · grafo do commit `8636f9b6`
-- comunidades maiores: ref_hooks (499), react (364), framer-motion (319), vitest (312), ref_types (286), ref_components (280), _shared/auth.ts (277), ref_lib (263), react-router-dom (261), 02_tables.sql (259), useAuth (236), date-fns (232)
+- 26431 nós · 42356 arestas · 3119 comunidades · grafo do commit `2a335759`
+- comunidades maiores: _shared/auth.ts (300), framer-motion (270), ref_types (269), 02_tables.sql (259), ref_lib (258), useAuth (251), react-router-dom (242), ref_hooks (236), date-fns (234), react (226), 📖 Dicionário de Dados — SINGU CRM (224), ref_components (210)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (48)
-- .github/workflows/ci.yml (24)
-- src/app/AppRoutes.tsx (22)
-- src/components/layout/AppSidebar.tsx (20)
+- CHANGELOG.md (47)
+- .github/workflows/ci.yml (25)
+- src/app/AppRoutes.tsx (23)
+- src/components/layout/AppSidebar.tsx (21)
+- package.json (19)
+- src/app/lazyPages.tsx (19)
 - supabase/functions/external-data/tables.ts (19)
-- package.json (18)
-- src/app/lazyPages.tsx (18)
-- docs/qa/security-definer-audit.md (17)
-- package-lock.json (16)
-- supabase/functions/external-data/index.ts (16)
-- tests/rls/security_definer_hardening.sql (15)
+- docs/qa/security-definer-audit.md (18)
+- package-lock.json (17)
+- tests/rls/security_definer_hardening.sql (16)
+- supabase/functions/external-data/index.ts (15)
 - docs/prod-readiness.md (14)
-- src/lib/externalData.ts (13)
-- src/hooks/useContacts.ts (11)
-- inventario/estado/banco.json (10)
+- src/lib/externalData.ts (14)
+- src/pages/ContatoDetalhe.tsx (11)
+- AGENTS.md (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -603,6 +603,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `2a33575` fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)
+- 2026-12-01 `f7d5ac8` fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)
 - 2026-12-01 `8636f9b` fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)
 - 2026-12-01 `cdcf282` fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)
 - 2026-12-01 `81cfc9f` fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)
@@ -616,8 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `e108c5a` fix(ui): remove os três números inventados das telas (#396)
 - 2026-12-01 `2f19ce7` chore: remove a herança de deploy do Lovable (#395)
 - 2026-11-30 `51bb410` fix(db): chave de criptografia de conexões passa a vir do Vault (#398)
-- 2026-11-30 `72284c5` fix(db): complete_task com assinatura única, concluir tarefa volta a funcionar (#394)
-- 2026-11-30 `ff3b63b` fix(rotas): /eventos passa a exigir login e MFA (#393)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

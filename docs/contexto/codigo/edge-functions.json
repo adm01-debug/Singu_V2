@@ -2623,7 +2623,7 @@
    "nome": "nurturing-runner",
    "entrada": "supabase/functions/nurturing-runner/index.ts",
    "arquivos": 1,
-   "linhas": 326,
+   "linhas": 358,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

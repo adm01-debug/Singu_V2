@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8636f9b62173658f6921fa1fa4e3217bd81ddbb6",
+  "commit": "2a33575975a8514460d3d884636d1967abb4226a",
   "branch": "main",
-  "data_commit": "2026-12-01T08:52:53-03:00",
+  "data_commit": "2026-12-01T10:15:14-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2a33575",
+    "data": "2026-12-01",
+    "assunto": "fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)"
+   },
+   {
+    "sha": "f7d5ac8",
+    "data": "2026-12-01",
+    "assunto": "fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)"
+   },
    {
     "sha": "8636f9b",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "9951717",
     "data": "2026-11-29",
     "assunto": "feat(crm): registrar e remover compras no historico do contato (#385)"
-   },
-   {
-    "sha": "9fd739a",
-    "data": "2026-11-29",
-    "assunto": "fix(ofertas): catalogo real do ERP deixa de cair no legado SaaS (#384)"
-   },
-   {
-    "sha": "e77396e",
-    "data": "2026-11-26",
-    "assunto": "fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)"
    }
   ],
-  "arquivos_mudados_7d": 184,
+  "arquivos_mudados_7d": 185,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,46 +199,46 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 20
+    "mudancas": 21
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 18
-   },
-   {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 15
    },
    {
@@ -247,11 +247,15 @@
    },
    {
     "arquivo": "src/lib/externalData.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 11
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 10
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -262,11 +266,23 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "arquivo": "src/hooks/useContacts.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 9
    },
    {
@@ -274,34 +290,18 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/pipeline/DealDetailDrawer.tsx",
-    "mudancas": 8
+    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 234
+    "commits": 236
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4002,
-  "arquivos_codigo": 2306,
-  "linhas_codigo": 430625,
+  "arquivos_total": 4001,
+  "arquivos_codigo": 2305,
+  "linhas_codigo": 430547,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1137,
   "cron_jobs": 47,
-  "testes": 292,
+  "testes": 291,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -352,23 +352,23 @@
   },
   "e2e/contacts-rapport.spec.ts": {
    "arquivos": 1,
-   "linhas": 74
+   "linhas": 80
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 98
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "arquivos": 1,
-   "linhas": 138
+   "linhas": 151
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 63
+   "linhas": 69
   },
   "e2e/support": {
-   "arquivos": 3,
-   "linhas": 144
+   "arquivos": 2,
+   "linhas": 38
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 64
+   "linhas": 46
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 178,
-   "linhas": 28262
+   "linhas": 28294
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -736,7 +736,7 @@
   },
   "tests/e2e": {
    "arquivos": 6,
-   "linhas": 317
+   "linhas": 297
   },
   "tests/integration": {
    "arquivos": 6,
