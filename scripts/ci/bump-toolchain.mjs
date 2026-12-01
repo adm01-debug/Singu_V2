@@ -8,7 +8,6 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 
 const TOKEN = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? '';
 const TOOLCHAIN_PATH = new URL('../../.github/toolchain.json', import.meta.url);
@@ -143,7 +142,7 @@ async function main() {
   console.log(saida);
 
   if (summaryPath) {
-    const { writeFileSync, appendFileSync } = await import('node:fs');
+    const { appendFileSync } = await import('node:fs');
     try {
       appendFileSync(summaryPath, '\n' + saida + '\n');
     } catch {

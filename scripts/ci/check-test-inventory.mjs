@@ -154,6 +154,7 @@ export function casaPadrao(arquivo, padrao) {
     .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
     .replace(/\*\*/g, '\u0000')
     .replace(/\*/g, '[^/]*')
+    // eslint-disable-next-line no-control-regex -- \u0000 e o separador NUL que este script usa como curinga ao montar o padrao
     .replace(/\u0000/g, '.*');
   return new RegExp(`^${expressao}$`).test(arquivo);
 }
