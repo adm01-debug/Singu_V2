@@ -2375,7 +2375,7 @@
     "RequirePermission"
    ],
    "export_default": "RequirePermission",
-   "linhas": 27,
+   "linhas": 33,
    "dominio": "components/auth",
    "hooks_locais": [
     "useRBAC"

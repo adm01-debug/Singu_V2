@@ -8288,7 +8288,7 @@
    "hooks_exportados": [
     "useRBAC"
    ],
-   "linhas": 73,
+   "linhas": 78,
    "dominio": "hooks",
    "tabelas": [
     "role_permissions",

@@ -696,11 +696,11 @@
   {
    "arquivo": "src/components/auth/__tests__/RequirePermission.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 81,
    "testa": [
     "src/components/auth/RequirePermission.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx",
@@ -724,11 +724,11 @@
   {
    "arquivo": "src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx",
    "tipo": "unit",
-   "linhas": 78,
+   "linhas": 88,
    "testa": [
     "src/components/command/GlobalCommandBar.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/company-detail/CompanyCommercialTab.test.tsx",
@@ -1012,11 +1012,11 @@
   {
    "arquivo": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 83,
    "testa": [
     "src/components/layout/MobileBottomNav.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/layout/Header.search.test.tsx",
@@ -2004,11 +2004,11 @@
   {
    "arquivo": "src/lib/__tests__/routePermissions.test.ts",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 61,
    "testa": [
     "src/lib/routePermissions.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/rpcChurn.test.ts",

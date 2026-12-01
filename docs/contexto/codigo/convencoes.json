@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(rbac): fecha o acesso de quem está logado e não tem papel nenhum (#397)",
    "docs: corrige o que os documentos afirmavam de errado (#401)",
    "fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)",
    "fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)",
-   "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)",
-   "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)"
+   "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)"
   ]
  },
  "pr_template": null,

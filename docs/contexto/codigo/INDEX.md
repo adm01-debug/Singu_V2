@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab536f4019de708b6367a57db7ea0b15998f6168` (2026-12-01T10:15:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00823df32a4285c094d4608eff991187eb16fee1` (2026-12-01T10:57:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4001 |
 | arquivos_codigo | 2305 |
-| linhas_codigo | 430547 |
+| linhas_codigo | 430602 |
 | rotas | 128 |
 | rotas_http_backend | 8 |
 | vistas_por_id | 0 |
@@ -463,27 +463,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26432 nós · 42359 arestas · 3166 comunidades · grafo do commit `ab536f40`
+- 26432 nós · 42359 arestas · 3166 comunidades · grafo do commit `00823df3`
 - comunidades maiores: ref_hooks (452), @tanstack/react-query (427), _shared/auth.ts (337), react (317), ref_lib (312), sonner (267), framer-motion (262), 02_tables.sql (259), ref_types (239), ref_components (237), 📖 Dicionário de Dados — SINGU CRM (224), date-fns (215)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (46)
-- .github/workflows/ci.yml (25)
-- src/app/AppRoutes.tsx (23)
+- CHANGELOG.md (44)
+- .github/workflows/ci.yml (24)
+- src/app/AppRoutes.tsx (22)
 - src/components/layout/AppSidebar.tsx (21)
-- package.json (19)
-- src/app/lazyPages.tsx (19)
 - supabase/functions/external-data/tables.ts (19)
-- docs/qa/security-definer-audit.md (18)
-- package-lock.json (17)
-- tests/rls/security_definer_hardening.sql (16)
+- package.json (18)
+- src/app/lazyPages.tsx (18)
+- docs/qa/security-definer-audit.md (16)
+- package-lock.json (16)
 - docs/prod-readiness.md (14)
-- src/lib/externalData.ts (14)
-- supabase/functions/external-data/index.ts (14)
-- src/pages/ContatoDetalhe.tsx (11)
-- AGENTS.md (10)
+- tests/rls/security_definer_hardening.sql (14)
+- src/lib/externalData.ts (12)
+- supabase/functions/external-data/index.ts (11)
+- inventario/estado/banco.json (10)
+- inventario/estado/edges.json (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -603,6 +603,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `00823df` fix(rbac): fecha o acesso de quem está logado e não tem papel nenhum (#397)
 - 2026-12-01 `ab536f4` docs: corrige o que os documentos afirmavam de errado (#401)
 - 2026-12-01 `2a33575` fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)
 - 2026-12-01 `f7d5ac8` fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)
@@ -617,7 +618,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `9ef9d6b` fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)
 - 2026-12-01 `7201630` chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)
 - 2026-12-01 `e108c5a` fix(ui): remove os três números inventados das telas (#396)
-- 2026-12-01 `2f19ce7` chore: remove a herança de deploy do Lovable (#395)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
