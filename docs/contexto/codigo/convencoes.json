@@ -6,7 +6,7 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (932)",
+   "src/components (933)",
    "src/pages (154)",
    "src/app (4)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (131)",
-   "co-localizado (__tests__) (109)",
+   "co-localizado (__tests__) (110)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1095)"
+  ".tsx (1096)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(dashboard): card \"Top empresas\" (#423)",
    "feat(churn): ação recomendada vira tarefa do contato (#422)",
    "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)",
    "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)",
-   "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)",
-   "chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)"
+   "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)"
   ]
  },
  "pr_template": null,

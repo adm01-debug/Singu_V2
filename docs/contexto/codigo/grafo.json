@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2019,
- "arestas": 8865,
+ "nos": 2021,
+ "arestas": 8874,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 604
+   "importado_por": 605
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 567
+   "importado_por": 568
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 549
+   "importado_por": 550
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 112
+   "importado_por": 113
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/hooks/use-toast.ts",
+   "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 25
   },
   {
-   "arquivo": "src/hooks/useCompanies.ts",
+   "arquivo": "src/hooks/use-toast.ts",
    "importado_por": 25
   }
  ],
@@ -256,7 +256,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 15,
+   "depende_de": 16,
    "importado_por": 105
   },
   {
@@ -277,7 +277,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "modulo": "components/contact-detail",

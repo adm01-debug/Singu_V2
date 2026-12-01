@@ -3570,6 +3570,14 @@
    "src/lib/externalData.ts",
    "src/lib/logger.ts"
   ],
+  "src/components/dashboard/TopCompaniesCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/hooks/useDashboardStats.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/dashboard/TopContactsCard.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3666,6 +3674,7 @@
    "src/components/dashboard/PortfolioHealthDashboard.tsx",
    "src/components/dashboard/RecentActivityCard.tsx",
    "src/components/dashboard/StrategicNextStepsCard.tsx",
+   "src/components/dashboard/TopCompaniesCard.tsx",
    "src/components/dashboard/TopContactsCard.tsx",
    "src/components/dashboard/YourDaySection.tsx",
    "src/components/dashboard/widgets/AIApprovalsWidget.tsx",
@@ -7882,6 +7891,9 @@
    "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/dashboard/topCompanies.ts": [
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/use-toast.ts": [
    "src/components/ui/toast.tsx"
   ],
@@ -8491,6 +8503,7 @@
    "src/types/index.ts"
   ],
   "src/hooks/useDashboardStats.ts": [
+   "src/hooks/dashboard/topCompanies.ts",
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useDataHealthView.ts": [

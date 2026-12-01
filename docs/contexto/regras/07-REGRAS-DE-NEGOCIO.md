@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aad94737ab` · branch `main` · 2026-12-01 14:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `045d8d2729` · branch `main` · 2026-12-01 15:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3180,6 +3180,10 @@ _nenhum item encontrado_
   ```
   const accelerators: string[] = []; if (ctx.discProfile === 'D') { accelerators.push('Elimine burocracia', 'Ofereça decisão imediata'); } else if (ctx.discProfile === 'I') { accelerators.push('Torne divertido e social', 'Envolva pessoas importantes'); } else if (ctx.discProfile === 'S') { accelerators.push('Ofereça período de teste', 'Garanta suporte contínuo'); } else if (ctx.discProfile === 'C') { accelerators.push('Forneça documentação completa', 'Dê tempo, mas defina deadline'); } if (ctx.act …
   ```
+- **calcularTopCompanies(contacts: Contact[], companies: Company[], interactions: Interaction[], limite = 5,)** — `src/hooks/dashboard/topCompanies.ts`
+  ```
+  if (!companies.length || !contacts.length) return []; const empresaPorId = new Map(companies.map(c => [c.id, c])); const empresaDoContato = new Map<string, string>(); const acumulado = new Map<string, { contatos: number; interacoes: number; soma: number; comScore: number; ultima: number }>(); for (const contato of contacts) { const empresaId = contato.company_id; if (!empresaId || !empresaPorId.has(empresaId)) continue; empresaDoContato.set(contato.id, empresaId); const atual = acumulado.get(emp …
+  ```
 - **calculateTimeout(textLength: number)** — `src/hooks/voice/playTtsAudio.ts`
   ```
   const base = 10000; const perHundredChars = 2000; const extra = Math.ceil(textLength / 100) * perHundredChars; return Math.min(base + extra, 30000);
@@ -4820,7 +4824,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3359 testes em 270 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3366 testes em 271 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4963,6 +4967,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts` | 7 | união das matrizes de gatilhos · não perde nenhum conflito que já estava em uso · não perde nenhuma sinergia que já estava em uso · amplia de fato a cobertura de conflitos … |
 | `src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts` | 7 | relações dos gatilhos estendidos · todo conflito estendido passa a ser detectado · toda sinergia estendida passa a ser detectada · não perde nem altera nenhuma relação que já estava em uso … |
 | `src/hooks/__tests__/talk-ratio-medicao.test.ts` | 7 | analyzeTalkRatio · não devolve proporção de fala: ela exige os dois lados da conversa · separa pergunta aberta de fechada pelos padrões do módulo · conta escuta ativa e reconhecimento a partir do texto … |
+| `src/hooks/dashboard/__tests__/topCompanies.test.ts` | 7 | calcularTopCompanies (CORE-052) · ordena por interacoes e soma contatos e score por empresa · ignora interacao de contato que nao pertence a nenhuma empresa carregada · ignora contato cuja empresa nao esta na lista carregada … |
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |

@@ -3717,13 +3717,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 46,
+   "arquivos": 47,
    "testes": 1,
-   "linhas": 7299,
+   "linhas": 7396,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 45,
+   "componentes": 46,
    "hooks_locais": [
     "useAIApprovals",
     "useAccountPlan",
@@ -10181,7 +10181,7 @@
    "modulo": "hooks",
    "arquivos": 393,
    "testes": 24,
-   "linhas": 53015,
+   "linhas": 53020,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12305,6 +12305,7 @@
     "data",
     "domain",
     "hooks/approach",
+    "hooks/dashboard",
     "hooks/voice",
     "integrations/supabase",
     "lib",
@@ -12455,6 +12456,38 @@
    ]
   },
   {
+   "modulo": "hooks/dashboard",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 87,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "hooks"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "hooks/voice",
    "arquivos": 9,
    "testes": 1,
@@ -12601,6 +12634,7 @@
     "components/whatsapp",
     "hooks",
     "hooks/commercial",
+    "hooks/dashboard",
     "hooks/voice",
     "integrations/lovable",
     "lib",

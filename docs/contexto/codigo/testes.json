@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 295,
+ "total": 296,
  "por_tipo": {
   "contrato": 42,
   "e2e": 12,
   "pytest": 9,
-  "unit": 230
+  "unit": 231
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 109
+   "arquivos": 110
   },
   {
    "padrao": "tests/",
@@ -1740,6 +1740,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/dashboard/topCompanies.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/hooks/useActivityLogger.test.tsx",
    "tipo": "unit",
    "linhas": 34,
@@ -2818,6 +2827,7 @@
   "src/data/triggersExtendedData.ts": 2,
   "src/data/vakTemplates.ts": 1,
   "src/domain/validationSchemas.ts": 2,
+  "src/hooks/dashboard/topCompanies.ts": 1,
   "src/hooks/use2FA.ts": 2,
   "src/hooks/useActiveAlerts.ts": 1,
   "src/hooks/useActivityLogger.ts": 1,

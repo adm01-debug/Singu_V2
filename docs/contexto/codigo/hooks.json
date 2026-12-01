@@ -3865,7 +3865,7 @@
    "hooks_exportados": [
     "useDashboardStats"
    ],
-   "linhas": 288,
+   "linhas": 293,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3874,10 +3874,11 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/dashboard/DashboardStatsGrid.tsx",
     "src/components/dashboard/RecentActivityCard.tsx",
+    "src/components/dashboard/TopCompaniesCard.tsx",
     "src/components/dashboard/TopContactsCard.tsx",
     "src/components/dashboard/tabs/OverviewTab.tsx",
     "src/pages/Index.tsx"

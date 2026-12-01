@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1095,
+ "total": 1096,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -6823,7 +6823,7 @@
     "OverviewTab"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 303,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardMappedData"
@@ -6840,6 +6840,20 @@
    ],
    "export_default": null,
    "linhas": 107,
+   "dominio": "components/dashboard",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/TopCompaniesCard.tsx",
+   "exports": [
+    "TopCompaniesCard"
+   ],
+   "export_default": null,
+   "linhas": 90,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -14343,7 +14357,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 566,
+   "usado_por": 567,
    "orfao": false
   },
   {
@@ -14358,7 +14372,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 548,
+   "usado_por": 549,
    "orfao": false
   },
   {
@@ -14393,7 +14407,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 604,
+   "usado_por": 605,
    "orfao": false
   },
   {
@@ -14606,7 +14620,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {

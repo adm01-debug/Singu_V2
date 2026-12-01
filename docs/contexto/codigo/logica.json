@@ -2272,7 +2272,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 112,
+   "usado_por": 113,
    "usado_por_modulos": [
     "components/company-detail",
     "components/contact-detail",
@@ -2283,6 +2283,7 @@
     "components/triggers",
     "components/ui",
     "hooks",
+    "hooks/dashboard",
     "integrations/supabase",
     "lib",
     "lib/reports",
@@ -3045,7 +3046,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/companies",
     "components/company-card",
