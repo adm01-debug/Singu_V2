@@ -29,12 +29,25 @@ export async function loginWithTestUser(page: Page): Promise<void> {
   // Mesma origem que os specs usam em `BASE`, senao o login iria para o baseURL do
   // config enquanto os testes navegariam para outro host.
   await page.goto(process.env.E2E_BASE_URL ?? '/');
-  if (!new URL(page.url()).pathname.startsWith('/auth')) {
-    return;
+
+  // Decidir pela sessao, nao pela URL: o storageState injeta o localStorage antes de
+  // qualquer script rodar, enquanto a URL logo apos o `load` e sempre '/' — RequireAuth
+  // mostra loader e so navega para /auth depois de getSession() resolver.
+  const temSessao = await page.evaluate(() =>
+    Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token')),
+  );
+
+  if (!temSessao) {
+    await page.goto(`${process.env.E2E_BASE_URL ?? ''}/auth`);
+    await page.getByLabel(/e-?mail/i).fill(EMAIL!);
+    await page.getByLabel(/^senha$/i).fill(PASS!);
+    await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   }
 
-  await page.getByLabel(/e-?mail/i).fill(EMAIL!);
-  await page.getByLabel(/^senha$/i).fill(PASS!);
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 30_000 });
+  // Devolver o controle so com o shell autenticado montado. Sem esta barreira, o boot do
+  // app (restaurar sessao + montar AppLayout) era cobrado do orcamento de 30s do teste e
+  // estourava num passo sem relacao, mais adiante.
+  await expect(page.getByRole('navigation', { name: 'Menu principal' })).toBeVisible({
+    timeout: 30_000,
+  });
 }

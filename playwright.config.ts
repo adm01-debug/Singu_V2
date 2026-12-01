@@ -15,10 +15,6 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'on-first-retry',
   },
-  // 5s (o padrao) nao cobre o shell autenticado nem o signOut do Supabase sob carga de CI:
-  // era onde navigation.spec.ts:42 e :59 estouravam. Os asserts que ja precisavam de mais
-  // tempo passavam 15_000 na mao; agora e o padrao.
-  expect: { timeout: 15_000 },
   projects: [
     // Faz UM login por execucao e guarda a sessao. Antes, cada teste refazia
     // signInWithPassword real contra o Supabase de producao com o mesmo usuario E2E

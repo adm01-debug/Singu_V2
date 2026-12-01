@@ -26,7 +26,17 @@ setup('autentica uma vez e guarda o estado', async ({ page }) => {
   await page.getByLabel(/e-?mail/i).fill(EMAIL);
   await page.getByLabel(/^senha$/i).fill(PASS);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 30_000 });
+
+  // Nao afirmar a rota de destino: sem `location.state.from` o app manda para /onboarding
+  // (src/pages/Auth.tsx:86-88), que nao casa com /(dashboard|index|$)/. O que importa aqui e
+  // o que o storageState realmente captura — a chave de sessao no localStorage, que o
+  // GoTrueClient grava antes de resolver o signInWithPassword.
+  await expect(page).not.toHaveURL(/\/auth(\?|$)/, { timeout: 30_000 });
+  await page.waitForFunction(
+    () => Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token')),
+    null,
+    { timeout: 15_000 },
+  );
 
   await page.context().storageState({ path: ESTADO_AUTENTICADO });
 });
