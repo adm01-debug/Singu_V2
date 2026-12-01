@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { exportToCSV } from '@/lib/export-utils';
 import {
-  periodOptions, toAnalyticsExportRows,
+  toAnalyticsExportRows,
   type EixoEngajamento, type EngajamentoCanal, type FatiaSentimento,
   type MetricasPeriodo, type PontoEvolucao,
 } from '@/data/analyticsData';
-import type { PeriodFilter } from '@/lib/tab-utils';
 
 interface Params {
-  period: PeriodFilter;
+  /** Periodo em vigor, por extenso — vai na coluna `periodo` do CSV. */
+  rotulo: string;
+  /** Sufixo do nome do arquivo baixado. */
+  sufixo: string;
   /** `refetch` das queries que alimentam a Visao Geral. */
   refetches: Array<() => Promise<unknown>>;
   stats: MetricasPeriodo;
@@ -23,7 +25,7 @@ interface Params {
  * REV-034: os botoes "Exportar" e "Atualizar" da barra de acoes de /analytics
  * existiam sem `onClick` desde que a pagina foi criada.
  */
-export function useAnalyticsActions({ period, refetches, stats, evolucao, sentimento, canais, radar }: Params) {
+export function useAnalyticsActions({ rotulo, sufixo, refetches, stats, evolucao, sentimento, canais, radar }: Params) {
   const [atualizando, setAtualizando] = useState(false);
 
   const atualizar = async () => {
@@ -39,13 +41,12 @@ export function useAnalyticsActions({ period, refetches, stats, evolucao, sentim
   };
 
   const exportar = () => {
-    const rotulo = periodOptions.find(o => o.value === period)?.label ?? period;
     const linhas = toAnalyticsExportRows(rotulo, stats, evolucao, sentimento, canais, radar);
     if (!linhas.length) {
       toast.error('Nenhum dado para exportar');
       return;
     }
-    exportToCSV(linhas, `analytics-${period}`);
+    exportToCSV(linhas, `analytics-${sufixo}`);
     toast.success('Exportacao concluida');
   };
 

@@ -12,6 +12,8 @@ import { useAuth } from '@/hooks/useAuth';
  */
 
 export type PeriodoAtividade = '7d' | '30d' | '90d' | '365d';
+/** Granularidade da serie devolvida pela RPC. */
+export type BucketAtividade = 'day' | 'week' | 'month';
 
 export interface PontoSerie { inicio: string; interacoes: number; contatos: number }
 export interface TotalCanal { canal: string; total: number; enviadas: number; recebidas: number }
@@ -19,7 +21,7 @@ export interface TotalSentimento { sentimento: string; total: number }
 export interface TotalDiaSemana { dia: number; total: number }
 
 export interface ResumoAtividade {
-  periodo: { de: string; ate: string; bucket: 'day' | 'week' | 'month' };
+  periodo: { de: string; ate: string; bucket: BucketAtividade };
   totais: { interacoes: number; contatos_alcancados: number; enviadas: number; recebidas: number };
   serie: PontoSerie[];
   por_canal: TotalCanal[];
@@ -28,15 +30,47 @@ export interface ResumoAtividade {
 }
 
 const DIAS: Record<PeriodoAtividade, number> = { '7d': 7, '30d': 30, '90d': 90, '365d': 365 };
-const BUCKET: Record<PeriodoAtividade, 'day' | 'week' | 'month'> = {
+const BUCKET: Record<PeriodoAtividade, BucketAtividade> = {
   '7d': 'day', '30d': 'week', '90d': 'month', '365d': 'month',
 };
 
-export function janelaDoPeriodo(periodo: PeriodoAtividade, deslocamento = 0) {
+export interface JanelaAtividade {
+  de: string;
+  ate: string;
+  bucket: BucketAtividade;
+}
+
+export function janelaDoPeriodo(periodo: PeriodoAtividade, deslocamento = 0): JanelaAtividade {
   const dias = DIAS[periodo];
   const fim = new Date(Date.now() - deslocamento * dias * 24 * 60 * 60 * 1000);
   const inicio = new Date(fim.getTime() - dias * 24 * 60 * 60 * 1000);
   return { de: inicio.toISOString(), ate: fim.toISOString(), bucket: BUCKET[periodo] };
+}
+
+const UM_DIA = 24 * 60 * 60 * 1000;
+
+/**
+ * REV-041: janela de um intervalo escolhido a mao. A RPC `get_activity_overview`
+ * sempre aceitou `p_from`/`p_to` arbitrarios — o que faltava era a tela deixar
+ * escolher. O bucket segue a mesma faixa dos periodos fixos (7d=day, 30d=week,
+ * 90d/365d=month), para o grafico nao virar uma barra por dia em um ano.
+ */
+export function janelaDeIntervalo(de: Date, ate: Date, deslocamento = 0): JanelaAtividade {
+  const [inicio, bruto] = de <= ate ? [de, ate] : [ate, de];
+  // Duas datas iguais dariam uma janela de duracao zero, e a RPC devolveria
+  // uma serie vazia; o minimo de um dia mantem "escolhi so o dia 5" valido.
+  const fim = bruto.getTime() - inicio.getTime() >= UM_DIA
+    ? bruto
+    : new Date(inicio.getTime() + UM_DIA);
+  const duracao = fim.getTime() - inicio.getTime();
+  const dias = duracao / UM_DIA;
+  const bucket = dias <= 14 ? 'day' : dias <= 60 ? 'week' : 'month';
+  const deslocado = deslocamento * duracao;
+  return {
+    de: new Date(inicio.getTime() - deslocado).toISOString(),
+    ate: new Date(fim.getTime() - deslocado).toISOString(),
+    bucket,
+  };
 }
 
 async function buscar(de: string, ate: string, bucket: string): Promise<ResumoAtividade> {
@@ -65,12 +99,18 @@ async function buscar(de: string, ate: string, bucket: string): Promise<ResumoAt
  * @param deslocamento 0 = período atual, 1 = o período imediatamente anterior,
  * usado para as comparações "vs período anterior" das telas.
  */
-export function useActivityOverview(periodo: PeriodoAtividade, deslocamento = 0) {
+export function useActivityOverview(
+  periodo: PeriodoAtividade | JanelaAtividade,
+  deslocamento = 0,
+) {
   const { user } = useAuth();
-  const { de, ate, bucket } = janelaDoPeriodo(periodo, deslocamento);
+  // Uma janela pronta chega com o deslocamento ja aplicado por quem a montou
+  // (`janelaDeIntervalo`), porque o tamanho dela nao vem de uma tabela fixa.
+  const { de, ate, bucket } =
+    typeof periodo === 'string' ? janelaDoPeriodo(periodo, deslocamento) : periodo;
 
   return useQuery<ResumoAtividade>({
-    queryKey: ['activity-overview', user?.id, periodo, deslocamento],
+    queryKey: ['activity-overview', user?.id, de, ate, bucket],
     enabled: !!user,
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,

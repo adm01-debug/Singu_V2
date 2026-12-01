@@ -69,18 +69,20 @@ import {
   toSentimentDistribution, toEngagementByChannel, toEngagementRadar,
 } from '@/data/analyticsData';
 import { useAnalyticsActions } from './analytics/useAnalyticsActions';
-import { useActivityOverview, useTopRelationships, type PeriodoAtividade } from '@/hooks/useActivityOverview';
+import { useAnalyticsPeriodo } from './analytics/useAnalyticsPeriodo';
+import { DateRangePopover } from '@/components/interactions/DateRangePopover';
+import { useActivityOverview, useTopRelationships } from '@/hooks/useActivityOverview';
 import { CustomTooltip, StatCard } from '@/components/analytics/AnalyticsShared';
 import { DemoContactNotice } from '@/components/analytics/DemoContactNotice';
 
 const Analytics = () => {
   usePageTitle('Analytics');
-  const [period, setPeriod] = useState<PeriodFilter>('30d');
   const [activeTab, setActiveTab] = useState('overview');
+  const periodo = useAnalyticsPeriodo('30d');
 
   // Periodo atual e o imediatamente anterior, para as comparacoes "vs anterior".
-  const atual = useActivityOverview(period as PeriodoAtividade, 0);
-  const anterior = useActivityOverview(period as PeriodoAtividade, 1);
+  const atual = useActivityOverview(periodo.janela(0));
+  const anterior = useActivityOverview(periodo.janela(1));
   const topContatos = useTopRelationships();
 
   const loading = atual.isLoading;
@@ -99,7 +101,8 @@ const Analytics = () => {
   const radarData = toEngagementRadar(atual.data);
 
   const { atualizando, atualizar, exportar } = useAnalyticsActions({
-    period,
+    rotulo: periodo.rotulo,
+    sufixo: periodo.sufixo,
     refetches: [atual.refetch, anterior.refetch, topContatos.refetch],
     stats, evolucao: relationshipData, sentimento: sentimentData,
     canais: channelData, radar: radarData,
@@ -157,8 +160,16 @@ const Analytics = () => {
         >
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-muted-foreground" />
-            <Select value={period} onValueChange={(v) => setPeriod(v as PeriodFilter)}>
-              <SelectTrigger className="w-[180px]">
+            <Select
+              value={periodo.period}
+              onValueChange={(v) => {
+                // Escolher um periodo fixo descarta o intervalo a mao, senao a
+                // tela mostraria um rotulo e consultaria outra janela.
+                periodo.clearDateRange();
+                periodo.setPeriod(v as PeriodFilter);
+              }}
+            >
+              <SelectTrigger className="w-[180px]" disabled={periodo.temIntervalo}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -167,6 +178,13 @@ const Analytics = () => {
                 ))}
               </SelectContent>
             </Select>
+            {/* REV-041: intervalo escolhido a mao, com precedencia sobre o Select. */}
+            <DateRangePopover
+              de={periodo.de}
+              ate={periodo.ate}
+              applyDateRange={periodo.applyDateRange}
+              clearDateRange={periodo.clearDateRange}
+            />
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" className="gap-2" onClick={exportar}>
