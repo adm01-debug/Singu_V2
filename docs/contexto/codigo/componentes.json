@@ -9731,7 +9731,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -16609,7 +16609,7 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 395,
+   "linhas": 403,
    "dominio": "pages",
    "hooks_locais": [
     "useContactDetail",

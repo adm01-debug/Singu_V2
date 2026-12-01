@@ -30,7 +30,7 @@
    "react-query",
    "zustand"
   ],
-  "gerenciador_pacotes": "bun",
+  "gerenciador_pacotes": "npm",
   "node": null,
   "python": null,
   "deploy": [

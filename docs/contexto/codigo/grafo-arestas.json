@@ -10201,6 +10201,7 @@
    "src/components/enrichment/PeopleIntelTimeline.tsx",
    "src/components/enrichment/ValidateAllButton.tsx",
    "src/components/feedback/FeatureSpotlight.tsx",
+   "src/components/intent/IntentSignalCard.tsx",
    "src/components/interactions/UnifiedCommunicationHistory.tsx",
    "src/components/layout/AppLayout.tsx",
    "src/components/lux/LuxButton.tsx",

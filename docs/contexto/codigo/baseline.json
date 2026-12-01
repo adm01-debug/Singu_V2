@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "045d8d2729fab5ef6944fb5b60621219c6fd33d7",
+  "commit": "bc8e19b9f8637987e20632ce78406e76f900c390",
   "branch": "main",
-  "data_commit": "2026-12-01T12:01:49-03:00",
+  "data_commit": "2026-12-01T12:33:21-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc8e19b",
+    "data": "2026-12-01",
+    "assunto": "feat(contato): card de sinais de intenção na aba Inteligência (#425)"
+   },
+   {
+    "sha": "c938874",
+    "data": "2026-12-01",
+    "assunto": "chore(deps): lockfile único, só package-lock.json (#424)"
+   },
    {
     "sha": "045d8d2",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "2f19ce7",
     "data": "2026-12-01",
     "assunto": "chore: remove a herança de deploy do Lovable (#395)"
-   },
-   {
-    "sha": "51bb410",
-    "data": "2026-11-30",
-    "assunto": "fix(db): chave de criptografia de conexões passa a vir do Vault (#398)"
-   },
-   {
-    "sha": "72284c5",
-    "data": "2026-11-30",
-    "assunto": "fix(db): complete_task com assinatura única, concluir tarefa volta a funcionar (#394)"
    }
   ],
-  "arquivos_mudados_7d": 215,
+  "arquivos_mudados_7d": 216,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 37
+    "mudancas": 35
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 245
+    "commits": 247
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4011,
+  "arquivos_total": 4009,
   "arquivos_codigo": 2315,
-  "linhas_codigo": 431359,
+  "linhas_codigo": 431367,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 170,
-   "linhas": 34250
+   "linhas": 34258
   },
   "src/store": {
    "arquivos": 1,

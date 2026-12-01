@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(contato): card de sinais de intenção na aba Inteligência (#425)",
+   "chore(deps): lockfile único, só package-lock.json (#424)",
    "feat(dashboard): card \"Top empresas\" (#423)",
    "feat(churn): ação recomendada vira tarefa do contato (#422)",
-   "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)",
-   "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)",
-   "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)"
+   "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)"
   ]
  },
  "pr_template": null,

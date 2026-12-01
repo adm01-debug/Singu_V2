@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `045d8d2729fab5ef6944fb5b60621219c6fd33d7` (2026-12-01T12:01:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc8e19b9f8637987e20632ce78406e76f900c390` (2026-12-01T12:33:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -24,7 +24,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: vitest, playwright
 - ui: tailwind, radix/shadcn
 - estado: react-query, zustand
-- gerenciador_pacotes: bun
+- gerenciador_pacotes: npm
 - node: n/d
 - python: n/d
 - deploy: vercel
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4011 |
+| arquivos_total | 4009 |
 | arquivos_codigo | 2315 |
-| linhas_codigo | 431359 |
+| linhas_codigo | 431367 |
 | rotas | 128 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -465,13 +465,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26467 nós · 42432 arestas · 3106 comunidades · grafo do commit `045d8d27`
+- 26467 nós · 42432 arestas · 3106 comunidades · grafo do commit `bc8e19b9`
 - comunidades maiores: ref_hooks (367), useAuth (296), ref_lib (288), framer-motion (271), 02_tables.sql (259), _shared/auth.ts (254), react (245), react-router-dom (243), 📖 Dicionário de Dados — SINGU CRM (224), ref_components (211), date-fns (209), ref_types (208)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (37)
+- CHANGELOG.md (35)
 - .github/workflows/ci.yml (21)
 - src/app/AppRoutes.tsx (20)
 - src/components/layout/AppSidebar.tsx (19)
@@ -605,6 +605,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `bc8e19b` feat(contato): card de sinais de intenção na aba Inteligência (#425)
+- 2026-12-01 `c938874` chore(deps): lockfile único, só package-lock.json (#424)
 - 2026-12-01 `045d8d2` feat(dashboard): card "Top empresas" (#423)
 - 2026-12-01 `aad9473` feat(churn): ação recomendada vira tarefa do contato (#422)
 - 2026-12-01 `c0bccb9` feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)
@@ -618,8 +620,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `f7d5ac8` fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)
 - 2026-12-01 `8636f9b` fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)
 - 2026-12-01 `cdcf282` fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)
-- 2026-12-01 `81cfc9f` fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)
-- 2026-12-01 `36a7755` ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
