@@ -12,11 +12,6 @@ import { test, expect } from '@playwright/test';
  * que evita flakes em CI sem seed de usuário.
  */
 test.describe('Hubs — smoke E2E (Rodada 50/10)', () => {
-  // Todo este arquivo foi escrito para rodar sem sessao (ver o cabecalho: "Nao depende de
-  // sessao real"), e quatro dos testes afirmam o redirect do anonimo para /auth. Como o
-  // projeto que os roda herda o storageState do `e2e-setup`, a sessao e descartada aqui.
-  test.use({ storageState: { cookies: [], origins: [] } });
-
   test('/abm redireciona anônimo para /auth', async ({ page }) => {
     await page.goto('/abm');
     await expect(page).toHaveURL(/\/auth/);
@@ -76,9 +71,6 @@ test.describe('Hubs — smoke E2E (Rodada 50/10)', () => {
   });
 
   test('Ask CRM: evento global open-ask-crm é ouvido pelo AppLayout', async ({ page }) => {
-    // Sem a sessao do projeto `e2e-setup`: este teste depende de estar em /auth, e
-    // `Auth.tsx:40-44` redireciona quem ja esta autenticado.
-    await page.context().clearCookies();
     await page.goto('/auth');
     // Basta que o dispatch não lance — o listener só existe pós-login,
     // então validamos o contrato do evento (nome + payload) sem depender de sessão.

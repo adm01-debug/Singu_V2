@@ -7,6 +7,24 @@ import { supabase } from "@/integrations/supabase/client";
 
 const isDev = import.meta.env.DEV;
 
+/**
+ * Verdadeiro quando um build de PRODUCAO esta rodando em localhost — isto e, o preview que
+ * os testes E2E sobem (`npm run preview`, playwright.config.ts).
+ *
+ * Checar `import.meta.env.DEV` nao resolve: o preview e build de producao, entao DEV e false
+ * e o guard nao pegaria. Foi assim que o CI gravou 23.831 das 24.022 linhas de
+ * public.error_logs no banco de PRODUCAO, contra 193 de origem real — 365 para 1. Com a
+ * tabela nesse estado nao se consegue ver a saude do sistema.
+ *
+ * A condicao exige PROD junto com o hostname local, para nao afetar os testes unitarios:
+ * o jsdom do Vitest tambem roda em localhost, mas com PROD = false.
+ */
+export function isPreviewLocal(): boolean {
+  if (!import.meta.env.PROD) return false;
+  if (typeof window === 'undefined') return false;
+  return /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/.test(window.location.hostname);
+}
+
 let _requestId: string | null = null;
 let _userId: string | null = null;
 
@@ -29,6 +47,7 @@ export function generateRequestId(): string {
 async function persistError(message: string, severity: 'info' | 'warning' | 'error' | 'critical', args: unknown[]) {
   const userId = _userId;
   if (!userId) return;
+  if (isPreviewLocal()) return;
   try {
     const errorObj = args.find(a => a instanceof Error) as Error | undefined;
     // Converte para string para garantir compatibilidade com o tipo Json do Supabase

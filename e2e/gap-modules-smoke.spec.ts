@@ -12,13 +12,22 @@
  * Roda com:  npx playwright test e2e/gap-modules-smoke.spec.ts
  */
 import { test, expect, type Page } from '@playwright/test';
-import { loginWithTestUser, requireTestCredentials } from './support/auth';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
+const EMAIL = process.env.E2E_USER_EMAIL;
+const PASS = process.env.E2E_USER_PASS;
 
 // Requisições do documento anterior abortadas durante a navegação (ex.: WebKit) não são erros da rota.
 const NETWORK_FAILURE =
   /Fetch API cannot load|due to access control checks|Failed to fetch|NetworkError when attempting to fetch resource|Load failed/;
+
+async function login(page: Page) {
+  await page.goto(`${BASE}/auth`);
+  await page.getByLabel(/e-?mail/i).fill(EMAIL!);
+  await page.getByLabel(/^senha$/i).fill(PASS!);
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 15_000 });
+}
 
 async function assertRouteLoads(page: Page, path: string) {
   const errors: string[] = [];
@@ -39,10 +48,10 @@ async function assertRouteLoads(page: Page, path: string) {
 }
 
 test.describe('Gap modules smoke (Rodada 28/10)', () => {
-  requireTestCredentials();
+  test.skip(!EMAIL || !PASS, 'E2E_USER_EMAIL/E2E_USER_PASS não definidos');
 
   test.beforeEach(async ({ page }) => {
-    await loginWithTestUser(page);
+    await login(page);
   });
 
   const routes: Array<[string, string]> = [
