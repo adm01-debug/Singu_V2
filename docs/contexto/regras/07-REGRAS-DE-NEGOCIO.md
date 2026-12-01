@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5e404240d` · branch `main` · 2026-12-01 14:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0bccb90ad` · branch `main` · 2026-12-01 14:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1696,6 +1696,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | MessageTone | formal \| casual \| friendly | `src/hooks/useAIWritingAssistant.ts` |
 | PersuasionFramework | AIDA \| PAS \| FAB \| 4Ps \| Storytelling \| None | `src/hooks/useAIWritingAssistant.ts` |
 | PeriodoAtividade | 7d \| 30d \| 90d \| 365d | `src/hooks/useActivityOverview.ts` |
+| BucketAtividade | day \| week \| month | `src/hooks/useActivityOverview.ts` |
 | AttributionModel | first \| last \| linear \| u_shape \| w_shape \| time_decay | `src/hooks/useAttribution.ts` |
 | TriggerType | interaction_created \| contact_stage_changed \| score_changed \| tag_added \| no_contact_days \| sentiment_changed \| follow_up_due | `src/hooks/useAutomationRules.ts` |
 | ActionType | create_alert \| create_task \| update_stage \| add_tag \| send_notification \| update_score \| enroll_in_sequence | `src/hooks/useAutomationRules.ts` |
@@ -3327,6 +3328,10 @@ _nenhum item encontrado_
   ```
   const sorted = useMemo(() => { return [...items].sort((a, b) => { if (sort === 'down') return b.down - a.down || b.total - a.total; return b.up - a.up || b.total - a.total; }).slice(0, 30); }, [items, sort]); if (sorted.length === 0) { return ( <div className="rounded-md border border-dashed p-8 text-center text-sm text-muted-foreground"> Sem dados ainda. Os feedbacks aparecerão aqui conforme os usuários avaliarem insights. </div> ); } return ( <Table> <TableHeader> <TableRow> <TableHead>Rótulo< …
   ```
+- **applyDateRange(novoDe?: Date, novoAte?: Date)** — `src/pages/analytics/useAnalyticsPeriodo.ts`
+  ```
+  if (novoDe === de && novoAte === ate) return false; setDe(novoDe); setAte(novoAte); return true;
+  ```
 - **validate()** — `src/pages/tarefas/CreateTaskDialog.tsx`
   ```
   ok: boolean; data?: z.infer<typeof taskSchema>
@@ -3694,6 +3699,7 @@ _nenhum item encontrado_
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
+| `UM_DIA` | `24` | `src/hooks/useActivityOverview.ts` |
 | `REFRESH_THRESHOLD_MS` | `5` | `src/hooks/useAuth.tsx` |
 | `MIN_ATTEMPTS_TOTAL` | `20` | `src/hooks/useBestTimeHeatmap.ts` |
 | `MIN_ATTEMPTS_PER_SLOT` | `5` | `src/hooks/useBestTimeHeatmap.ts` |
@@ -3981,6 +3987,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useABM.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useActiveAlerts.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useActiveAlerts.ts` |
+| `const UM_DIA = 24 * 60 * 60 * 1000;` | `src/hooks/useActivityOverview.ts` |
 | `const fim = new Date(Date.now() - deslocamento * dias * 24 * 60 * 60 * 1000);` | `src/hooks/useActivityOverview.ts` |
 | `const inicio = new Date(fim.getTime() - dias * 24 * 60 * 60 * 1000);` | `src/hooks/useActivityOverview.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useActivityOverview.ts` |
@@ -4165,8 +4172,7 @@ _nenhum item encontrado_
 | `expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/hooks/useNpsSurveys.ts` |
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/useObjectionContextSummary.ts` |
 | `staleTime: 30 * 60 * 1000, // 30 min — resumo estável dentro do período` | `src/hooks/useObjectionContextSummary.ts` |
-| `staleTime: 15 * 60 * 1000,` | `src/hooks/useOrphanContacts.ts` |
-| … +243 linhas — lista completa em `context.json` | |
+| … +244 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4814,7 +4820,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3350 testes em 268 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3355 testes em 269 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4995,6 +5001,7 @@ _nenhum item encontrado_
 | `src/hooks/useRFMAnalysis.persistence.test.tsx` | 5 | Persistência RFM do painel · envia segment_code e salva análise com histórico por uma única RPC · propaga erro da RPC sem invalidar dados como se houvesse sucesso · interrompe a análise quando a leitura de compras falha … |
 | `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
 | `src/hooks/__tests__/dedup-relations.contract.test.ts` | 5 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
+| `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
 | `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
 | `src/lib/externalData.canonical-rpc.test.ts` | 5 | RPC RFM no banco canônico · envia um lote maior que 128 KiB em uma única chamada autenticada ao banco · propaga a recusa do banco sem confirmar persistência · não envia a chave pública como autenticação de usuário … |
 | `src/lib/externalSearchFilter.contract.test.ts` | 5 | Busca composta pelo proxy externo · preserva a busca legada por frase inteira · exige todas as palavras, aceitando partes distribuídas entre nome e sobrenome · preserva nomes compostos e normaliza espaços, tabulação e quebra de linha … |
@@ -5324,6 +5331,7 @@ _nenhum item encontrado_
 | MISSED DEADLINE | `src/data/carnegieFaceSaving.ts` |
 | * Validates if a transition between stages is business-compliant. | `src/domain/dealState.ts` |
 | mesma regra evita o usuario descobrir a politica so no erro cru do servidor. | `src/domain/validationSchemas.ts` |
+| uma serie vazia; o minimo de um dia mantem "escolhi so o dia 5" valido. | `src/hooks/useActivityOverview.ts` |
 | * O painel de Gatilhos Avançados (Analytics) detectava conflito entre apenas | `src/hooks/useAdvancedTriggers.ts` |
 | o acesso (a EF é passiva e devolve apenas is_new/is_trusted). | `src/hooks/useAuth.tsx` |
 | Business hours | `src/hooks/useBestTimeToContact.ts` |
@@ -5563,5 +5571,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| … +64 linhas — lista completa em `context.json` | |
+| … +65 linhas — lista completa em `context.json` | |

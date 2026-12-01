@@ -9844,7 +9844,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -16145,11 +16145,12 @@
     "Analytics"
    ],
    "export_default": "Analytics",
-   "linhas": 420,
+   "linhas": 438,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityOverview",
     "useAnalyticsActions",
+    "useAnalyticsPeriodo",
     "usePageTitle",
     "useTopRelationships"
    ],

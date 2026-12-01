@@ -9958,6 +9958,7 @@
    "src/components/analytics/UsageKpisWidget.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
    "src/components/disc/index.ts",
+   "src/components/interactions/DateRangePopover.tsx",
    "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/navigation/SmartBreadcrumbs.tsx",
@@ -9978,7 +9979,8 @@
    "src/lib/tab-utils.ts",
    "src/pages/analytics/AnalyticsEngagementTab.tsx",
    "src/pages/analytics/AnalyticsSentimentTab.tsx",
-   "src/pages/analytics/useAnalyticsActions.ts"
+   "src/pages/analytics/useAnalyticsActions.ts",
+   "src/pages/analytics/useAnalyticsPeriodo.ts"
   ],
   "src/pages/AprovacoesFollowUp.tsx": [
    "src/components/ui/badge.tsx",
@@ -11444,7 +11446,11 @@
   ],
   "src/pages/analytics/useAnalyticsActions.ts": [
    "src/data/analyticsData.ts",
-   "src/lib/export-utils.ts",
+   "src/lib/export-utils.ts"
+  ],
+  "src/pages/analytics/useAnalyticsPeriodo.ts": [
+   "src/data/analyticsData.ts",
+   "src/hooks/useActivityOverview.ts",
    "src/lib/tab-utils.ts"
   ],
   "src/pages/automacoes/AutomacoesRulesList.tsx": [

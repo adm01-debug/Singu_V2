@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (131)",
-   "co-localizado (__tests__) (107)",
+   "co-localizado (__tests__) (108)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)",
    "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)",
    "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)",
    "chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)",
-   "fix(seg): política de senha forte no servidor e no front (#400)",
-   "fix(rbac): fecha o acesso de quem está logado e não tem papel nenhum (#397)"
+   "fix(seg): política de senha forte no servidor e no front (#400)"
   ]
  },
  "pr_template": null,

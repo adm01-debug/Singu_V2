@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 293,
+ "total": 294,
  "por_tipo": {
   "contrato": 42,
   "e2e": 12,
   "pytest": 9,
-  "unit": 228
+  "unit": 229
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 107
+   "arquivos": 108
   },
   {
    "padrao": "tests/",
@@ -1672,6 +1672,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/hooks/useActivityOverview.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts",
    "tipo": "unit",
    "linhas": 64,
@@ -2802,6 +2811,7 @@
   "src/hooks/use2FA.ts": 2,
   "src/hooks/useActiveAlerts.ts": 1,
   "src/hooks/useActivityLogger.ts": 1,
+  "src/hooks/useActivityOverview.ts": 1,
   "src/hooks/useAdvancedTriggers.ts": 1,
   "src/hooks/useAuth.tsx": 3,
   "src/hooks/useBIAdvanced.ts": 1,
@@ -3052,7 +3062,6 @@
    "src/hooks/useAccessSecurity.ts",
    "src/hooks/useAccountChurnPrediction.ts",
    "src/hooks/useActionToast.ts",
-   "src/hooks/useActivityOverview.ts",
    "src/hooks/useAIApprovals.ts",
    "src/hooks/useAiAssistant.ts",
    "src/hooks/useAiGatewayCriticalToast.ts",
@@ -3392,6 +3401,7 @@
    "src/hooks/voice/useVoiceState.ts",
    "src/lib/keyboardShortcutRegistry.ts",
    "src/pages/analytics/useAnalyticsActions.ts",
+   "src/pages/analytics/useAnalyticsPeriodo.ts",
    "src/store/emailComposerStore.ts",
    "src/stores/useCustomSimulationPresetsStore.ts",
    "src/stores/useProntidaoTargetStore.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5e404240dd98eb7cab337367b802a437b1a3e33",
+  "sha": "c0bccb90ad12adce2fa797f37e2eb0e466ff84ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 14:43 UTC",
-  "files_total": 4109,
-  "code_files": 3623,
-  "code_lines": 489935
+  "generated_at": "2026-12-01 14:56 UTC",
+  "files_total": 4111,
+  "code_files": 3625,
+  "code_lines": 490082
  },
  "version": "1.3.2",
- "facts_hash": "68168417dc29f6e7",
+ "facts_hash": "351cceebcee0e83c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1314,
    ".tsx": 1206,
-   ".ts": 938,
+   ".ts": 940,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -101595,7 +101595,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 277
+    "deps_count": 280
    },
    {
     "path": "",
@@ -111547,6 +111547,10 @@
     "file": "src/pages/analytics/useAnalyticsActions.ts"
    },
    {
+    "name": "useAnalyticsPeriodo",
+    "file": "src/pages/analytics/useAnalyticsPeriodo.ts"
+   },
+   {
     "name": "useEmailComposerStore",
     "file": "src/store/emailComposerStore.ts"
    },
@@ -112834,8 +112838,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 459,
-   "lines": 60461,
+   "files": 460,
+   "lines": 60537,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113061,7 +113065,7 @@
     "useActionToast.ts: useActionToast",
     "useActiveAlerts.ts: ActiveAlert, useActiveAlerts",
     "useActivityLogger.ts: useActivityLogger",
-    "useActivityOverview.ts: PeriodoAtividade, PontoSerie, TotalCanal, TotalSentimento, TotalDiaSemana, ResumoAtividade",
+    "useActivityOverview.ts: PeriodoAtividade, BucketAtividade, PontoSerie, TotalCanal, TotalSentimento, TotalDiaSemana",
     "useAdvancedTriggers.ts: CONFLITOS, SINERGIAS, ALTERNATIVAS, useAdvancedTriggers",
     "useAiAssistant.ts: ChatThread, ChatMessage, useAiAssistant",
     "useAiGatewayCriticalToast.ts: useAiGatewayCriticalToast",
@@ -113409,8 +113413,8 @@
   },
   {
    "module": "src/pages",
-   "files": 169,
-   "lines": 34179,
+   "files": 170,
+   "lines": 34250,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -124311,6 +124315,11 @@
     "values": "7d | 30d | 90d | 365d"
    },
    {
+    "file": "src/hooks/useActivityOverview.ts",
+    "name": "BucketAtividade",
+    "values": "day | week | month"
+   },
+   {
     "file": "src/hooks/useAttribution.ts",
     "name": "AttributionModel",
     "values": "first | last | linear | u_shape | w_shape | time_decay"
@@ -130190,6 +130199,10 @@
    {
     "file": "src/domain/validationSchemas.ts",
     "text": "mesma regra evita o usuario descobrir a politica so no erro cru do servidor."
+   },
+   {
+    "file": "src/hooks/useActivityOverview.ts",
+    "text": "uma serie vazia; o minimo de um dia mantem \"escolhi so o dia 5\" valido."
    },
    {
     "file": "src/hooks/useAdvancedTriggers.ts",
@@ -154072,6 +154085,11 @@
     "value": "1000000"
    },
    {
+    "file": "src/hooks/useActivityOverview.ts",
+    "name": "UM_DIA",
+    "value": "24"
+   },
+   {
     "file": "src/hooks/useAuth.tsx",
     "name": "REFRESH_THRESHOLD_MS",
     "value": "5"
@@ -169660,6 +169678,12 @@
     "body": "const sorted = useMemo(() => { return [...items].sort((a, b) => { if (sort === 'down') return b.down - a.down || b.total - a.total; return b.up - a.up || b.total - a.total; }).slice(0, 30); }, [items, sort]); if (sorted.length === 0) { return ( <div className=\"rounded-md border border-dashed p-8 text-center text-sm text-muted-foreground\"> Sem dados ainda. Os feedbacks aparecerão aqui conforme os usuários avaliarem insights. </div> ); } return ( <Table> <TableHeader> <TableRow> <TableHead>Rótulo< …"
    },
    {
+    "file": "src/pages/analytics/useAnalyticsPeriodo.ts",
+    "name": "applyDateRange",
+    "params": "novoDe?: Date, novoAte?: Date",
+    "body": "if (novoDe === de && novoAte === ate) return false; setDe(novoDe); setAte(novoAte); return true;"
+   },
+   {
     "file": "src/pages/tarefas/CreateTaskDialog.tsx",
     "name": "validate",
     "params": "",
@@ -170288,6 +170312,10 @@
    {
     "file": "src/hooks/useActiveAlerts.ts",
     "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useActivityOverview.ts",
+    "line": "const UM_DIA = 24 * 60 * 60 * 1000;"
    },
    {
     "file": "src/hooks/useActivityOverview.ts",
@@ -182532,6 +182560,26 @@
    {
     "file": "src/hooks/__tests__/dedup-relations.contract.test.ts",
     "name": "não ignora falha no lote seguinte nem retorna relações incompletas"
+   },
+   {
+    "file": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+    "name": "janelaDeIntervalo (REV-041)"
+   },
+   {
+    "file": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+    "name": "usa bucket diario em intervalo curto, semanal no medio e mensal no longo"
+   },
+   {
+    "file": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+    "name": "aceita as datas invertidas sem devolver janela negativa"
+   },
+   {
+    "file": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+    "name": "o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio"
+   },
+   {
+    "file": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+    "name": "um intervalo de um unico dia nao vira janela de duracao zero"
    },
    {
     "file": "src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts",
@@ -268403,15 +268451,18 @@
   },
   "src/hooks/useActivityOverview.ts": {
    "path": "src/hooks/useActivityOverview.ts",
-   "lines": 114,
+   "lines": 154,
    "exports": [
     "type PeriodoAtividade",
+    "type BucketAtividade",
     "interface PontoSerie",
     "interface TotalCanal",
     "interface TotalSentimento",
     "interface TotalDiaSemana",
     "interface ResumoAtividade",
+    "interface JanelaAtividade",
     "function janelaDoPeriodo",
+    "function janelaDeIntervalo",
     "function useActivityOverview",
     "interface RelacionamentoTopo",
     "function useTopRelationships"
@@ -268438,13 +268489,27 @@
     {
      "name": "PeriodoAtividade",
      "values": "7d | 30d | 90d | 365d"
+    },
+    {
+     "name": "BucketAtividade",
+     "values": "day | week | month"
     }
+   ],
+   "params": [
+    {
+     "name": "UM_DIA",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "uma serie vazia; o minimo de um dia mantem \"escolhi so o dia 5\" valido."
    ],
    "hooks": [
     "useActivityOverview",
     "useTopRelationships"
    ],
    "temporal": [
+    "const UM_DIA = 24 * 60 * 60 * 1000;",
     "const fim = new Date(Date.now() - deslocamento * dias * 24 * 60 * 60 * 1000);",
     "const inicio = new Date(fim.getTime() - dias * 24 * 60 * 60 * 1000);",
     "staleTime: 5 * 60 * 1000,"
@@ -286604,6 +286669,18 @@
     "não ignora falha no lote seguinte nem retorna relações incompletas"
    ]
   },
+  "src/hooks/__tests__/janelaDeIntervalo.test.ts": {
+   "path": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "janelaDeIntervalo (REV-041)",
+    "usa bucket diario em intervalo curto, semanal no medio e mensal no longo",
+    "aceita as datas invertidas sem devolver janela negativa",
+    "o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio",
+    "um intervalo de um unico dia nao vira janela de duracao zero"
+   ]
+  },
   "src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts": {
    "path": "src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts",
    "lines": 64,
@@ -290044,7 +290121,7 @@
   },
   "src/pages/Analytics.tsx": {
    "path": "src/pages/Analytics.tsx",
-   "lines": 420,
+   "lines": 438,
    "exports": [
     "default Analytics"
    ],
@@ -292514,7 +292591,7 @@
   },
   "src/pages/analytics/useAnalyticsActions.ts": {
    "path": "src/pages/analytics/useAnalyticsActions.ts",
-   "lines": 54,
+   "lines": 55,
    "exports": [
     "function useAnalyticsActions"
    ],
@@ -292524,6 +292601,23 @@
    ],
    "hooks": [
     "useAnalyticsActions"
+   ]
+  },
+  "src/pages/analytics/useAnalyticsPeriodo.ts": {
+   "path": "src/pages/analytics/useAnalyticsPeriodo.ts",
+   "lines": 52,
+   "exports": [
+    "function useAnalyticsPeriodo"
+   ],
+   "hooks": [
+    "useAnalyticsPeriodo"
+   ],
+   "calc_fns": [
+    {
+     "name": "applyDateRange",
+     "params": "novoDe?: Date, novoAte?: Date",
+     "body": "if (novoDe === de && novoAte === ate) return false; setDe(novoDe); setAte(novoAte); return true;"
+    }
    ]
   },
   "src/pages/auth/AuthBranding.tsx": {
@@ -311892,10 +311986,23 @@
   }
  },
  "git": {
-  "sha": "f5e404240dd98eb7cab337367b802a437b1a3e33",
+  "sha": "c0bccb90ad12adce2fa797f37e2eb0e466ff84ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "c0bccb9",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)",
+    "files": [
+     "src/hooks/__tests__/janelaDeIntervalo.test.ts",
+     "src/hooks/useActivityOverview.ts",
+     "src/pages/Analytics.tsx",
+     "src/pages/analytics/useAnalyticsActions.ts",
+     "src/pages/analytics/useAnalyticsPeriodo.ts"
+    ]
+   },
    {
     "sha": "f5e4042",
     "date": "2026-12-01",
@@ -312246,21 +312353,20 @@
      "docs/auditoria/planejado-x-implementado-20261128/06_plataforma.md",
      "docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md"
     ]
-   },
-   {
-    "sha": "e464c66",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(db): get_data_quality_metrics le as tabelas reais de contato da empresa (#381)",
-    "files": [
-     "supabase/migrations/20261126224500_fix_data_quality_metrics_colunas_reais.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "tests/e2e/navigation.spec.ts",
     3
+   ],
+   [
+    "src/pages/Analytics.tsx",
+    2
+   ],
+   [
+    "src/pages/analytics/useAnalyticsActions.ts",
+    2
    ],
    [
     "src/components/layout/AppSidebar.tsx",
@@ -312328,14 +312434,6 @@
    ],
    [
     "docs/auditoria/planejado-x-implementado-20261128/00_CONSOLIDADO.md",
-    2
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md",
-    2
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md",
     2
    ]
   ]

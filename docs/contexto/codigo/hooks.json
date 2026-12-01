@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 427,
+ "total": 428,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -857,7 +857,7 @@
     "useActivityOverview",
     "useTopRelationships"
    ],
-   "linhas": 114,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [
     "contacts"
@@ -868,13 +868,14 @@
     "useAuth"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/dashboard/RelationshipStatsPanel.tsx",
     "src/data/analyticsData.ts",
-    "src/pages/Analytics.tsx"
+    "src/pages/Analytics.tsx",
+    "src/pages/analytics/useAnalyticsPeriodo.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAdvancedTriggers.ts",
@@ -10848,7 +10849,7 @@
    "hooks_exportados": [
     "useAnalyticsActions"
    ],
-   "linhas": 54,
+   "linhas": 55,
    "dominio": "pages/analytics",
    "tabelas": [],
    "rpcs": [],
@@ -10856,6 +10857,24 @@
    "hooks_internos": [
     "useState"
    ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Analytics.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/pages/analytics/useAnalyticsPeriodo.ts",
+   "hooks_exportados": [
+    "useAnalyticsPeriodo"
+   ],
+   "linhas": 52,
+   "dominio": "pages/analytics",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
