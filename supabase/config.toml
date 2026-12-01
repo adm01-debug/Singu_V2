@@ -15,6 +15,10 @@ verify_jwt = false
 [functions.auto-regen-behavioral-profiles]
 verify_jwt = false
 
+[functions.bitrix-outbound]
+# MKT-045: a propria function valida o JWT com withAuth(), como as demais daqui.
+verify_jwt = false
+
 [functions.bitrix24-webhook]
 verify_jwt = false
 
