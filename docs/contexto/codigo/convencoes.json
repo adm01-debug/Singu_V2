@@ -6,7 +6,7 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (933)",
+   "src/components (934)",
    "src/pages (154)",
    "src/app (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1096)"
+  ".tsx (1097)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(bitrix): saída do Singu para o Bitrix24 (#427)",
    "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)",
    "feat(contato): card de sinais de intenção na aba Inteligência (#425)",
    "chore(deps): lockfile único, só package-lock.json (#424)",
-   "feat(dashboard): card \"Top empresas\" (#423)",
-   "feat(churn): ação recomendada vira tarefa do contato (#422)"
+   "feat(dashboard): card \"Top empresas\" (#423)"
   ]
  },
  "pr_template": null,

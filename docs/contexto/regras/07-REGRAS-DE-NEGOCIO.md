@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07c8a7a598` · branch `main` · 2026-12-01 16:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840c712068` · branch `main` · 2026-12-01 16:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1566,7 +1566,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `step_completed` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `stimulus` | compara, escreve | `src/components/neuromarketing/NeuroABTracker.tsx`<br>`src/components/neuromarketing/NeuroTooltipSystem.tsx` |
 | `type` | `strategic` | compara | `src/components/neuromarketing/PainClaimGainBuilder.tsx` |
-| `type` | `string` | compara, escreve | `src/pages/CRMRelationshipAuditPage.tsx`<br>`supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/abm-account-scorer/index.ts`<br>`supabase/functions/abm-whitespace-analyzer/index.ts`<br>… +46 |
+| `type` | `string` | compara, escreve | `src/pages/CRMRelationshipAuditPage.tsx`<br>`supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/abm-account-scorer/index.ts`<br>`supabase/functions/abm-whitespace-analyzer/index.ts`<br>… +47 |
 | `type` | `subtle` | compara | `src/hooks/useSuccessCelebration.ts` |
 | `type` | `support` | compara, escreve | `src/data/carnegieEmpathyTemplates.ts`<br>`src/hooks/useCoalitionDetection.ts` |
 | `type` | `supporter` | compara | `src/components/analytics/churn/ChurnHelpers.tsx` |
@@ -4671,6 +4671,7 @@ _nenhum item encontrado_
 | ,     name:  | `src/components/automation/AutomationTemplates.tsx` |
 | , config: { title:  | `src/components/automation/AutomationTemplates.tsx` |
 | Falha ao copiar | `src/components/bi/EmbeddableDashboards.tsx` |
+| O Bitrix não confirmou a gravação | `src/components/bitrix/BitrixSyncButton.tsx` |
 | Não foi possível copiar | `src/components/carnegie/AppreciationPanel.tsx` |
 | Nao foi possivel copiar | `src/components/carnegie/CarnegieExtendedLibrary.tsx` |
 | Não foi possível copiar | `src/components/carnegie/FaceSavingPanel.tsx` |
@@ -4787,8 +4788,7 @@ _nenhum item encontrado_
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
-| Erro ao enviar anexo | `src/components/forms/InteractionForm.tsx` |
-| … +821 linhas — lista completa em `context.json` | |
+| … +824 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -1331,6 +1331,11 @@
    "src/hooks/useBIAdvanced.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/bitrix/BitrixSyncButton.tsx": [
+   "src/components/ui/button.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/components/briefing/PreContactBriefing.tsx": [
    "src/components/briefing/pre-contact/BriefingSections.tsx",
    "src/components/neuromarketing/index.ts",
@@ -10181,6 +10186,7 @@
   ],
   "src/pages/ContatoDetalhe.tsx": [
    "src/components/ai/AIEmailComposerTrigger.tsx",
+   "src/components/bitrix/BitrixSyncButton.tsx",
    "src/components/contact-detail/ContactEmailThreadsSection.tsx",
    "src/components/contact-detail/ContactTimelineWidget.tsx",
    "src/components/contact-detail/MeetingMode.tsx",
@@ -10380,6 +10386,7 @@
    "src/hooks/useDocumentTemplates.ts"
   ],
   "src/pages/EmpresaDetalhe.tsx": [
+   "src/components/bitrix/BitrixSyncButton.tsx",
    "src/components/company-detail/CompanyCommercialTab.tsx",
    "src/components/company-detail/CompanyDataTab.tsx",
    "src/components/company-detail/CompanyDuplicatesPanel.tsx",
@@ -11905,6 +11912,11 @@
   "supabase/functions/auto-regen-behavioral-profiles/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
+  ],
+  "supabase/functions/bitrix-outbound/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/bitrix24-webhook/index.ts": [
    "supabase/functions/_shared/auth.ts",

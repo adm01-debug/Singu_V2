@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1096,
+ "total": 1097,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -2506,6 +2506,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/bitrix/BitrixSyncButton.tsx",
+   "exports": [
+    "BitrixSyncButton"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "dominio": "components/bitrix",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -14372,7 +14386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 549,
+   "usado_por": 550,
    "orfao": false
   },
   {
@@ -16609,7 +16623,7 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 403,
+   "linhas": 406,
    "dominio": "pages",
    "hooks_locais": [
     "useContactDetail",
@@ -16903,7 +16917,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 372,
+   "linhas": 380,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

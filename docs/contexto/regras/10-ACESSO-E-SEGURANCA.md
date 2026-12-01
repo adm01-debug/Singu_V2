@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07c8a7a598` · branch `main` · 2026-12-01 16:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840c712068` · branch `main` · 2026-12-01 16:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 439 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 440 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -393,6 +393,7 @@
 - `supabase/functions/audit-analytics/index.ts`
 - `supabase/functions/auto-rebatch-behavioral/index.ts`
 - `supabase/functions/auto-regen-behavioral-profiles/index.ts`
+- `supabase/functions/bitrix-outbound/index.ts`
 - `supabase/functions/bitrix24-webhook/index.ts`
 - `supabase/functions/bulk-revalidate/index.ts`
 - `supabase/functions/check-health-alerts/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/sync-social-interests/index.ts`
 - `supabase/functions/system-health/index.ts`
 - `supabase/functions/template-success-notifications/index.ts`
-- `supabase/functions/territory-optimization/index.ts`
-- … +289 (lista completa em `context.json`)
+- … +290 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -730,6 +730,7 @@
 
 - `auto-rebatch-behavioral`
 - `auto-regen-behavioral-profiles`
+- `bitrix-outbound`
 - `bitrix24-webhook`
 - `check-health-alerts`
 - `check-notifications`

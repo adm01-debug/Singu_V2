@@ -2,10 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 111,
+ "total": 112,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
+  "bitrix-outbound",
   "bitrix24-webhook",
   "check-health-alerts",
   "check-notifications",
@@ -467,6 +468,36 @@
    "usa_shared": [
     "auth.ts",
     "fetch-utils.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "bitrix-outbound",
+   "entrada": "supabase/functions/bitrix-outbound/index.ts",
+   "arquivos": 1,
+   "linhas": 201,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "sync_log"
+   ],
+   "rpcs": [],
+   "env": [
+    "BITRIX_WEBHOOK_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "fetch-utils.ts",
+    "validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

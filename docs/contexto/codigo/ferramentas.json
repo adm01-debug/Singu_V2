@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2152)",
+   "TypeScript (2154)",
    "SQL (1314)",
    "Markdown (168)",
    "Shell (148)",
@@ -1416,6 +1416,7 @@
   "webhooks_recebidos": [
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
+   "bitrix-outbound",
    "bitrix24-webhook",
    "check-health-alerts",
    "check-notifications",

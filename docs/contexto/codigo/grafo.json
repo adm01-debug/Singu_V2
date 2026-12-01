@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2022,
- "arestas": 8877,
+ "nos": 2024,
+ "arestas": 8885,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 550
+   "importado_por": 551
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 338
+   "importado_por": 339
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "src/types/index.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 115
+   "importado_por": 116
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
-   "importado_por": 55
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validate.ts",
-   "importado_por": 38
+   "importado_por": 39
   },
   {
    "arquivo": "src/types/vak.ts",
@@ -262,22 +262,22 @@
   {
    "modulo": "components/ui",
    "depende_de": 5,
-   "importado_por": 114
+   "importado_por": 115
   },
   {
    "modulo": "pages",
-   "depende_de": 105,
+   "depende_de": 106,
    "importado_por": 3
   },
   {
    "modulo": "lib",
    "depende_de": 7,
-   "importado_por": 98
+   "importado_por": 99
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 41
+   "importado_por": 42
   },
   {
    "modulo": "components/contact-detail",

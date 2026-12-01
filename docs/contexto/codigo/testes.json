@@ -3441,6 +3441,7 @@
    "audit-analytics",
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
+   "bitrix-outbound",
    "bitrix24-webhook",
    "bulk-revalidate",
    "check-health-alerts",

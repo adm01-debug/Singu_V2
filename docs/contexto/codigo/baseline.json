@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "07c8a7a5982f58e8decd2d8665c58067cb29ad64",
+  "commit": "840c712068577230aa0b6c53a8dc9bee73ed81c5",
   "branch": "main",
-  "data_commit": "2026-12-01T13:12:09-03:00",
+  "data_commit": "2026-12-01T13:47:08-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "840c712",
+    "data": "2026-12-01",
+    "assunto": "feat(bitrix): saída do Singu para o Bitrix24 (#427)"
+   },
    {
     "sha": "07c8a7a",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "7201630",
     "data": "2026-12-01",
     "assunto": "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)"
-   },
-   {
-    "sha": "e108c5a",
-    "data": "2026-12-01",
-    "assunto": "fix(ui): remove os três números inventados das telas (#396)"
    }
   ],
-  "arquivos_mudados_7d": 219,
+  "arquivos_mudados_7d": 222,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 8
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 248
+    "commits": 249
    },
    {
     "autor": "dependabot[bot]",
@@ -326,17 +326,17 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4010,
-  "arquivos_codigo": 2316,
-  "linhas_codigo": 431621,
+  "arquivos_total": 4012,
+  "arquivos_codigo": 2318,
+  "linhas_codigo": 431899,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
-  "modulos": 147,
-  "componentes": 1096,
+  "modulos": 148,
+  "componentes": 1097,
   "hooks": 428,
-  "edge_functions": 111,
+  "edge_functions": 112,
   "tabelas": 544,
   "migrations": 1137,
   "cron_jobs": 47,
@@ -655,8 +655,8 @@
    "linhas": 678
   },
   "src/components": {
-   "arquivos": 1023,
-   "linhas": 153341
+   "arquivos": 1024,
+   "linhas": 153407
   },
   "src/config": {
    "arquivos": 1,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 170,
-   "linhas": 34258
+   "linhas": 34269
   },
   "src/store": {
    "arquivos": 1,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 179,
-   "linhas": 28492
+   "arquivos": 180,
+   "linhas": 28693
   },
   "tailwind.config.ts": {
    "arquivos": 1,
