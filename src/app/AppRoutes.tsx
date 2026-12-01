@@ -174,7 +174,7 @@ export const AppRoutes = () => {
       <Route path="/admin/ia" element={<Admin><P.GovernancaIA /></Admin>} />
       <Route path="/admin/workspaces" element={<Admin><P.Workspaces /></Admin>} />
       <Route path="/admin/qualidade-cadastral" element={<Admin><P.QualidadeCadastral /></Admin>} />
-      <Route path="/eventos" element={<P.EventosCliente />} />
+      <Route path="/eventos" element={<Protected><P.EventosCliente /></Protected>} />
       <Route path="/clientes" element={<Protected><P.Clientes /></Protected>} />
       <Route path="/admin/field-mapping" element={<Admin><P.AdminFieldMapping /></Admin>} />
       <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />

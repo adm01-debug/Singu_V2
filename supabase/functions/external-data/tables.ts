@@ -245,6 +245,34 @@ export const USER_RLS_READ_ONLY_TABLES = new Set<AllowedTable>([
   'vw_timeline_cliente',
   'workspace_accounts',
   'vw_workspace_overview',
+  // Conferido em producao (pgxfvjmuubtbowutlide, 01/12/2026): nenhuma destas relacoes tem
+  // coluna `user_id`, entao o filtro `.eq('user_id')` do proxy devolvia erro em toda consulta.
+  // As 20 views sao `security_invoker=true` (herdam a RLS da tabela de origem); as 4 tabelas
+  // tem RLS ligada com policy propria. CORE-001/003/010/011.
+  'disc_profile_config',
+  'email_logs',
+  'inactivity_alerts',
+  'nps_surveys',
+  'v_daily_kpis',
+  'vw_best_closing_moments',
+  'vw_churn_risk_ranking',
+  'vw_closing_score_alerts',
+  'vw_closing_score_ranking',
+  'vw_communication_dashboard',
+  'vw_contact_social_media',
+  'vw_contacts_completo',
+  'vw_contacts_contato',
+  'vw_contacts_full',
+  'vw_deal_velocity_benchmark',
+  'vw_deals_full',
+  'vw_emotional_trend_by_contact',
+  'vw_eq_dashboard',
+  'vw_eq_evolution',
+  'vw_interaction_timeline',
+  'vw_leads_full',
+  'vw_rapport_points',
+  'vw_satisfaction_trend',
+  'vw_search_contacts',
 ]);
 
 export const GLOBAL_READ_ONLY_TABLES = new Set<AllowedTable>([
