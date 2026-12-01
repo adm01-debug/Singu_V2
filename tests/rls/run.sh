@@ -50,6 +50,11 @@ for f in "$TESTS"/*.sql; do
   {
     echo 'BEGIN;'
     echo "SET LOCAL lock_timeout = '180s';"
+    # statement_timeout tem de cobrir os 180s de lock_timeout ANTES do advisory lock:
+    # com o default da role (menor que 180s) a espera pelo lock morria como
+    # "canceling statement due to statement timeout", mensagem que o retry abaixo
+    # não reconhece — a execução falhava em vez de tentar de novo.
+    echo "SET LOCAL statement_timeout = '190s';"
     echo "SELECT pg_advisory_xact_lock(hashtext('singu-rls-gate'));"
     echo "SET LOCAL lock_timeout = '5s';"
     echo "SET LOCAL statement_timeout = '60s';"

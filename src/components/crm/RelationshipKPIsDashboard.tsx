@@ -13,7 +13,6 @@ import {
    ArrowDownRight,
    Bell,
    Sparkles,
-   Brain,
    ShieldCheck,
    CalendarRange,
    MessageSquareWarning
@@ -228,22 +227,8 @@ export function RelationshipKPIsDashboard() {
   return (
     <div className="space-y-6 animate-in fade-in duration-700">
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-       <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-4 gap-4">
+       <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
  
-           <Card className="bg-violet-500/5 border-violet-200/50 hover:shadow-md transition-all">
-             <CardContent className="pt-6">
-               <div className="flex items-center justify-between">
-                 <div>
-                   <p className="text-[10px] font-bold text-muted-foreground uppercase">Precisão IA</p>
-                  <h3 className="text-2xl font-bold text-violet-600 animate-pulse">94.2%</h3>
-                 </div>
-                 <Brain className="h-6 w-6 text-violet-500/40" />
-               </div>
-               <p className="text-[10px] text-violet-600/60 mt-1 flex items-center gap-1">
-                 <Sparkles className="h-3 w-3" /> Auto-ajuste ativo
-               </p>
-             </CardContent>
-           </Card>
           <Card className="bg-primary/5 border-primary/10 hover:shadow-md transition-all">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">

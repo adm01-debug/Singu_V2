@@ -6,6 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+# Sem isto, cada push numa PR deixava o run anterior correndo em paralelo com o novo. Como o
+# gate RLS (tests/rls/run.sh) e os testes E2E batem no MESMO banco de producao e no MESMO
+# usuario E2E, execucoes simultaneas disputavam o advisory lock `singu-rls-gate` e o login,
+# derrubando o job de PRs que nem tocavam no codigo em questao.
+# cancel-in-progress so em PR: um run de push em main nunca e cancelado.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
