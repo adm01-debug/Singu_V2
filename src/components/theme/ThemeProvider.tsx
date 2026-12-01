@@ -91,7 +91,7 @@ export function ThemeProvider({
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// eslint-disable-next-line react-refresh/only-export-components -- `useTheme` consome o ThemeProviderContext, criado na linha 25 deste mesmo arquivo; em arquivo separado o hook ficaria longe do contexto que ele le
 export const useTheme = () => {
   const context = useContext(ThemeProviderContext);
 

@@ -24,7 +24,7 @@ interface CelebrationContextType {
 
 const CelebrationContext = createContext<CelebrationContextType | null>(null);
 
-// eslint-disable-next-line react-refresh/only-export-components
+// eslint-disable-next-line react-refresh/only-export-components -- `useCelebration` consome o CelebrationContext, criado na linha 25 deste mesmo arquivo; em arquivo separado o hook ficaria longe do contexto que ele le
 export const useCelebration = () => {
   const context = useContext(CelebrationContext);
   if (!context) {

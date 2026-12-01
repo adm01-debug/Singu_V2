@@ -351,7 +351,7 @@ const AUTH_FALLBACK: AuthContextType = {
   refreshSession: async () => {},
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
+// eslint-disable-next-line react-refresh/only-export-components -- `useAuth` consome o AuthContext, criado na linha 26 deste mesmo arquivo; em arquivo separado o hook ficaria longe do contexto que ele le
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {

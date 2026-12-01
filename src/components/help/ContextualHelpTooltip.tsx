@@ -179,8 +179,7 @@ export function ContextualHelpTooltip({
 }
 
 // Predefined help content for common features
-// eslint-disable-next-line react-refresh/only-export-components
-export const helpContent = {
+const helpContent = {
   relationshipScore: {
     title: 'Score de Relacionamento',
     description: 'Mede a força do seu relacionamento baseado em frequência de interações, sentimento e engajamento.',

@@ -173,8 +173,7 @@ export function WhatsNewModal({
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
-export function useWhatsNew() {
+function useWhatsNew() {
   const { user } = useAuth();
   const show = () => {
     try { localStorage.removeItem(`${WHATS_NEW_KEY_PREFIX}-${user?.id ?? 'anon'}`); } catch { /* quota/private */ }

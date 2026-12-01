@@ -13,7 +13,7 @@ const AriaLiveContext = createContext<AriaLiveContextValue | null>(null);
 /**
  * Hook to access the aria-live announcement functions
  */
-// eslint-disable-next-line react-refresh/only-export-components
+// eslint-disable-next-line react-refresh/only-export-components -- `useAriaLiveRegion` consome o AriaLiveContext, criado na linha 11 deste mesmo arquivo; em arquivo separado o hook ficaria longe do contexto que ele le
 export function useAriaLiveRegion() {
   const context = useContext(AriaLiveContext);
   if (!context) {
