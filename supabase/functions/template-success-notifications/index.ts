@@ -183,6 +183,8 @@ Deno.serve(async (req) => {
       const alertRows = payloads.map(p => ({
         user_id: p.userId,
         title: p.title,
+        // `message` e NOT NULL em public.alerts (CORE-004)
+        message: p.body + ` Use este template com clientes ${p.discName} para melhores resultados.`,
         description: p.body + ` Use este template com clientes ${p.discName} para melhores resultados.`,
         type: 'template_success',
         priority: 'medium',

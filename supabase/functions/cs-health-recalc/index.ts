@@ -85,6 +85,8 @@ Deno.serve(async (req: Request) => {
           type: "cs_health_drop",
           priority: severity === "critical" ? "high" : "medium",
           title: `Health score caiu: ${account.account_name}`,
+          // `message` e NOT NULL em public.alerts (CORE-004)
+          message: `Score: ${previousScore} → ${newScore} (queda de ${drop} pontos)`,
           description: `Score: ${previousScore} → ${newScore} (queda de ${drop} pontos)`,
           action_url: `/customer-success/account/${account.id}`,
         });
