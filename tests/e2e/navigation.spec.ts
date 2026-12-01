@@ -35,9 +35,12 @@ test.describe('Autenticação e Navegação E2E', () => {
       await page.click('button[type="submit"]');
 
       await expect(page.locator('text=Email inválido')).toBeVisible();
-      // A politica de senha subiu de 6 para 12 caracteres (SEG-004): o schema unico em
-      // src/domain/validationSchemas.ts espelha o que o Supabase Auth exige em producao.
-      await expect(page.locator('text=Senha deve ter no mínimo 12 caracteres')).toBeVisible();
+      // Sem fixar o numero: o minimo vem do schema de senha, que muda em PR propria
+      // (SEG-004 leva 6 -> 12). Prender o E2E a constante fazia uma PR derrubar a outra;
+      // o que este teste precisa provar e que a validacao de senha aparece.
+      await expect(
+        page.getByText(/Senha deve ter no mínimo \d+ caracteres/),
+      ).toBeVisible();
     });
   });
 

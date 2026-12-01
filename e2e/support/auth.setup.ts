@@ -22,7 +22,7 @@ setup('autentica uma vez e guarda o estado', async ({ page }) => {
     return;
   }
 
-  await page.goto('/auth');
+  await page.goto(`${process.env.E2E_BASE_URL ?? ''}/auth`);
   await page.getByLabel(/e-?mail/i).fill(EMAIL);
   await page.getByLabel(/^senha$/i).fill(PASS);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();

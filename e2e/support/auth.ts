@@ -26,7 +26,9 @@ export const ESTADO_AUTENTICADO = 'e2e/.auth/user.json';
  * para quem roda um spec isolado sem o projeto de setup.
  */
 export async function loginWithTestUser(page: Page): Promise<void> {
-  await page.goto('/');
+  // Mesma origem que os specs usam em `BASE`, senao o login iria para o baseURL do
+  // config enquanto os testes navegariam para outro host.
+  await page.goto(process.env.E2E_BASE_URL ?? '/');
   if (!new URL(page.url()).pathname.startsWith('/auth')) {
     return;
   }
