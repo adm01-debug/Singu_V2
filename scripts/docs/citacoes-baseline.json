@@ -1,7 +1,7 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 182,
+  "total": 181,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
@@ -35,7 +35,6 @@
     "docs/LOAD_TESTING.md -> docs/load-results/YYYY-MM-DD.md (arquivo nao existe)",
     "docs/MIGRATION_MASTER_RUNBOOK.md -> monitoring/post-cutover-watch.sh (arquivo nao existe)",
     "docs/MIGRATION_MASTER_RUNBOOK.md -> monitoring/synthetic-checks.ts (arquivo nao existe)",
-    "docs/ONBOARDING.md -> src/pages/Dashboard.tsx (arquivo nao existe)",
     "docs/PR3_CLOSED_REFERENCE.md -> docs/AUDIT_REPORT_2026-04-09.md (arquivo nao existe)",
     "docs/PR3_CLOSED_REFERENCE.md -> src/__tests__/auth-helpers.test.ts (arquivo nao existe)",
     "docs/PR3_CLOSED_REFERENCE.md -> src/pages/DashboardOperacional.tsx (arquivo nao existe)",

@@ -5,6 +5,13 @@
 **Versão:** 1.0  
 **Escopo:** Análise completa de todas as funcionalidades, módulos, hooks, componentes e integrações
 
+> ⚠️ **Documento histórico (reconferido em 01/12/2026).** Descreve o sistema como ele era
+> planejado em 12/01/2026, não como está hoje. Componentes citados aqui que **não existem**
+> no repositório (0 arquivos cada, conferido com `find src -name`): `ClientTriggerPanel`,
+> `MetaprogramProfileCard`, `SleightOfMouthLibrary`, `VAKProfileCard` (UX-028).
+> Para o estado real use `docs/auditoria/planejado-x-implementado-20261128/` e
+> `inventario/estado/`.
+
 ---
 
 ## 🎯 RESUMO EXECUTIVO
