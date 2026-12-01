@@ -34,6 +34,13 @@ interface ExecutionRow {
 
 type AdvanceRow = {
   id: string;
+  // user_id, workflow_id e contact_id sao NOT NULL sem default em nurturing_executions.
+  // O upsert do PostgREST monta um INSERT ... ON CONFLICT, e o Postgres valida NOT NULL
+  // na formacao da tupla, antes de detectar o conflito — sem estas tres colunas ele
+  // responde 23502 e a execucao nunca sai do passo atual (MKT-001).
+  user_id: string;
+  workflow_id: string;
+  contact_id: string;
   current_step: number;
   last_action_at: string;
   next_action_at: string | null;
@@ -116,7 +123,15 @@ Deno.serve(async (req) => {
     const interactionRows: never[] = [];
     const completedExecIds: string[] = [];
     const advanceExecRows: AdvanceRow[] = [];
-    const failedExecRows: Array<{ id: string; status: string; error_message: string }> = [];
+    // As tres colunas NOT NULL vao aqui pelo mesmo motivo do AdvanceRow (MKT-001).
+    const failedExecRows: Array<{
+      id: string;
+      user_id: string;
+      workflow_id: string;
+      contact_id: string;
+      status: string;
+      error_message: string;
+    }> = [];
     const completedWorkflowIds: string[] = [];
 
     const markCompleted = (exec: ExecutionRow): void => {
@@ -134,6 +149,9 @@ Deno.serve(async (req) => {
       const isLastStep = !steps[exec.current_step + 1];
       advanceExecRows.push({
         id: exec.id,
+        user_id: exec.user_id,
+        workflow_id: exec.workflow_id,
+        contact_id: exec.contact_id,
         current_step: exec.current_step + 1,
         last_action_at: now,
         next_action_at: buildNextActionAt(steps, exec.current_step),
@@ -272,6 +290,9 @@ Deno.serve(async (req) => {
         if (msg.startsWith("Contato sem email") || msg.includes("NOT_FOUND")) {
           failedExecRows.push({
             id: exec.id,
+            user_id: exec.user_id,
+            workflow_id: exec.workflow_id,
+            contact_id: exec.contact_id,
             status: "paused",
             error_message: msg,
           });
@@ -297,14 +318,25 @@ Deno.serve(async (req) => {
       interactionRows.length > 0
         ? bestEffortWrite(supabase.from("interactions").insert(interactionRows), "interactions insert error:")
         : Promise.resolve(),
+      // O resultado destas tres gravacoes era descartado: um erro aqui deixava a execucao
+      // parada no mesmo passo em silencio, e o cron reprocessava o passo a cada 15 min.
       completedExecIds.length > 0
-        ? supabase.from("nurturing_executions").update({ status: "completed", completed_at: now }).in("id", completedExecIds)
+        ? bestEffortWrite(
+            supabase.from("nurturing_executions").update({ status: "completed", completed_at: now }).in("id", completedExecIds),
+            "nurturing_executions completed update error:",
+          )
         : Promise.resolve(),
       advanceExecRows.length > 0
-        ? supabase.from("nurturing_executions").upsert(advanceExecRows, { onConflict: "id" })
+        ? bestEffortWrite(
+            supabase.from("nurturing_executions").upsert(advanceExecRows, { onConflict: "id" }),
+            "nurturing_executions advance upsert error:",
+          )
         : Promise.resolve(),
       failedExecRows.length > 0
-        ? supabase.from("nurturing_executions").upsert(failedExecRows, { onConflict: "id" })
+        ? bestEffortWrite(
+            supabase.from("nurturing_executions").upsert(failedExecRows, { onConflict: "id" }),
+            "nurturing_executions failed upsert error:",
+          )
         : Promise.resolve(),
       // Workflow completion RPCs run in parallel (one per completed workflow)
       ...dedupedCompletedWorkflowIds.map(wfId =>
