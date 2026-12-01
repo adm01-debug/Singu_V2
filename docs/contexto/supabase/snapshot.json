@@ -193065,11 +193065,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/coop003-executor/index.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260308171347_coop003_batch0_execute.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -281016,6 +281020,11 @@
         "statements": 1,
         "statements_sha": "d0150d3a0cf7812c",
         "version": "20261201023043"
+      },
+      {
+        "name": "registra_coop003_exec",
+        "statements": null,
+        "version": "20261201023500"
       },
       {
         "name": "cria_buckets_anexo_audio_avatar_logo",

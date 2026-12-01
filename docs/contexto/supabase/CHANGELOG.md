@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 18:21 UTC
+
+- **functions** alterado (1): `public.coop003_exec(p_data text)`
+- **migrations** adicionado (1): `20261201023500_registra_coop003_exec`
+
 ## 2026-12-01 11:30 UTC
 
 - **functions** alterado (2): `public.get_access_audit_log(p_user_id uuid, p_entity_type text, p_days integer, p_limit integer)`, `public.singu_interactions_compat_sync()`
