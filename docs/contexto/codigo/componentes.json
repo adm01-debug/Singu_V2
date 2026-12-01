@@ -6163,7 +6163,7 @@
     "NextBestAction"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 400,
    "dominio": "components/crm",
    "hooks_locais": [
     "useAuth",
@@ -6216,7 +6216,7 @@
     "RelationshipKPIsDashboard"
    ],
    "export_default": null,
-   "linhas": 480,
+   "linhas": 465,
    "dominio": "components/crm",
    "hooks_locais": [
     "useAuth"
@@ -6555,7 +6555,7 @@
     "DashboardStatsGrid"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 82,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],

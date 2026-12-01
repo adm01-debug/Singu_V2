@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2f19ce75e06eefe1384d66807519e6ac21778b8c",
+  "commit": "e108c5a57bf6298d3eecd87eb47a632f3410299a",
   "branch": "main",
-  "data_commit": "2026-12-01T06:22:40-03:00",
+  "data_commit": "2026-12-01T06:22:46-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e108c5a",
+    "data": "2026-12-01",
+    "assunto": "fix(ui): remove os três números inventados das telas (#396)"
+   },
    {
     "sha": "2f19ce7",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "1c32770",
     "data": "2026-11-26",
     "assunto": "feat(parceiros): controle de homologação com validade, prazo e motivo (#370)"
-   },
-   {
-    "sha": "8f49ae8",
-    "data": "2026-11-26",
-    "assunto": "feat(clientes): tela Clientes 360 com carteira, hierarquia, cooperativas e histórico (#369)"
    }
   ],
-  "arquivos_mudados_7d": 157,
+  "arquivos_mudados_7d": 160,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -164,6 +164,10 @@
     "mudancas": 20
    },
    {
+    "pasta": "src/components/crm",
+    "mudancas": 18
+   },
+   {
     "pasta": "src/app/AppRoutes.tsx",
     "mudancas": 17
    },
@@ -173,10 +177,6 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 16
-   },
-   {
-    "pasta": "src/components/crm",
     "mudancas": 16
    },
    {
@@ -199,90 +199,78 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "package.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/external-data/index.ts",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 19
    },
    {
-    "arquivo": "src/hooks/useContacts.ts",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/lib/externalData.ts",
-    "mudancas": 15
-   },
-   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
+    "arquivo": "src/hooks/useContacts.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/lib/externalData.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 10
    },
    {
@@ -294,14 +282,26 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 223
+    "commits": 224
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 3997,
   "arquivos_codigo": 2305,
-  "linhas_codigo": 430489,
+  "linhas_codigo": 430465,
   "rotas": 128,
   "rotas_http_backend": 8,
   "vistas_por_id": 0,
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1020,
-   "linhas": 153117
+   "linhas": 153093
   },
   "src/config": {
    "arquivos": 1,
