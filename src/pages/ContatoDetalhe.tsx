@@ -6,6 +6,7 @@ import { VisitCheckinPanel } from '@/components/visits/VisitCheckinPanel';
 import { Link, useParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Video, LayoutGrid, FileText } from 'lucide-react';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
+import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { formatContactName } from '@/lib/formatters';
 import { PageHeader } from '@/components/navigation/PageHeader';
@@ -312,6 +313,13 @@ const ContatoDetalhe = () => {
            </TabsContent>
 
           <TabsContent value="inteligencia">
+            {/* CORE-053: o IntentSignalCard existia e so era usado em
+                EmpresaDetalhe.tsx:301 (scope "account"); o contato ficou sem o
+                card de intencao. Boundary proprio para que falha nele nao
+                derrube o resto da aba. */}
+            <DashboardErrorBoundary sectionName="Sinais de Intenção">
+              <IntentSignalCard scope="contact" scopeId={contact.id} title="Sinais de Intenção" />
+            </DashboardErrorBoundary>
             <DashboardErrorBoundary sectionName="Inteligência">
                <ContactIntelligenceTab
                  contactId={contact.id}
