@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cdcf28215f6329531aae51c9c90a464b3a4e2014",
+  "commit": "8636f9b62173658f6921fa1fa4e3217bd81ddbb6",
   "branch": "main",
-  "data_commit": "2026-12-01T08:45:29-03:00",
+  "data_commit": "2026-12-01T08:52:53-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8636f9b",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)"
+   },
    {
     "sha": "cdcf282",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "e77396e",
     "data": "2026-11-26",
     "assunto": "fix(legado): reativa tabelas _dormant e corrige as funcoes do modulo EQ (#382)"
-   },
-   {
-    "sha": "5755b21",
-    "data": "2026-11-26",
-    "assunto": "feat(performance): coaching do vendedor e comparativo com o time (#380)"
    }
   ],
-  "arquivos_mudados_7d": 183,
+  "arquivos_mudados_7d": 184,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -218,10 +218,6 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 18
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 18
    },
@@ -230,7 +226,7 @@
     "mudancas": 18
    },
    {
-    "arquivo": "supabase/functions/external-data/index.ts",
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 17
    },
    {
@@ -238,8 +234,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "arquivo": "supabase/functions/external-data/index.ts",
     "mudancas": 16
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 233
+    "commits": 234
    },
    {
     "autor": "dependabot[bot]",

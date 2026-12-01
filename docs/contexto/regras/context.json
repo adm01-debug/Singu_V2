@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "cdcf28215f6329531aae51c9c90a464b3a4e2014",
+  "sha": "8636f9b62173658f6921fa1fa4e3217bd81ddbb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 11:48 UTC",
+  "generated_at": "2026-12-01 12:25 UTC",
   "files_total": 4107,
   "code_files": 3621,
   "code_lines": 489694
@@ -311777,10 +311777,19 @@
   }
  },
  "git": {
-  "sha": "cdcf28215f6329531aae51c9c90a464b3a4e2014",
+  "sha": "8636f9b62173658f6921fa1fa4e3217bd81ddbb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8636f9b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)",
+    "files": [
+     "bun.lock"
+    ]
+   },
    {
     "sha": "cdcf282",
     "date": "2026-12-01",
@@ -312127,27 +312136,15 @@
      "src/pages/QualidadeCadastral.tsx",
      "supabase/functions/external-data/tables.ts"
     ]
-   },
-   {
-    "sha": "e4a9d17",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(ia): aba de telemetria do gateway de IA em Governanca de IA (#374)",
-    "files": [
-     "src/components/governanca-ia/TelemetriaGateway.tsx",
-     "src/hooks/useTelemetriaIA.ts",
-     "src/pages/GovernancaIA.tsx",
-     "supabase/functions/external-data/tables.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/functions/external-data/tables.ts",
-    6
+    "src/app/AppRoutes.tsx",
+    5
    ],
    [
-    "src/app/AppRoutes.tsx",
+    "supabase/functions/external-data/tables.ts",
     5
    ],
    [
@@ -312207,6 +312204,10 @@
     2
    ],
    [
+    "bun.lock",
+    1
+   ],
+   [
     "src/lib/errorReporting.auth.test.ts",
     1
    ],
@@ -312216,10 +312217,6 @@
    ],
    [
     "src/lib/errorReporting.unload.test.ts",
-    1
-   ],
-   [
-    "src/lib/logger.ts",
     1
    ]
   ]
