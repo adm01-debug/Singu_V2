@@ -129,7 +129,7 @@ function AppSidebarInner() {
   const { prefetch } = usePrefetch();
   const { user, signOut } = useAuth();
   const { isAdmin } = useIsAdmin();
-  const { hasPermission, userRoles, isLoading: rbacLoading } = useRBAC();
+  const { hasPermission, userRoles, isLoading: rbacLoading, isError: rbacError } = useRBAC();
   const visibleSections = useMemo(() => (isAdmin ? [...navSections, adminSection] : navSections), [isAdmin]);
   const collapsedKey = `${COLLAPSED_KEY_PREFIX}-${user?.id ?? 'anon'}`;
   const [sectionCollapsed, setSectionCollapsed] = useState<Record<string, boolean>>(() => getInitialCollapsed(user?.id));
@@ -240,7 +240,7 @@ function AppSidebarInner() {
               >
                 <SidebarMenu>
                   {section.items
-                    .filter((item) => canAccessRoute(item.url, hasPermission, userRoles, rbacLoading))
+                    .filter((item) => canAccessRoute(item.url, hasPermission, userRoles, rbacLoading, rbacError))
                     .map((item) => {
                     const isActive = item.url === "/"
                       ? location.pathname === "/"

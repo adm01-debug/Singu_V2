@@ -7,6 +7,7 @@ const rbac = vi.hoisted(() => ({
   userRoles: [] as string[],
   permissions: [] as string[],
   isLoading: false,
+  isError: false,
 }));
 
 vi.mock('@/hooks/useRBAC', () => ({
@@ -15,6 +16,7 @@ vi.mock('@/hooks/useRBAC', () => ({
     permissions: rbac.permissions,
     hasPermission: (name: string) => rbac.permissions.includes(name),
     isLoading: rbac.isLoading,
+    isError: rbac.isError,
   }),
 }));
 
@@ -40,9 +42,17 @@ describe('RequirePermission', () => {
     rbac.userRoles = [];
     rbac.permissions = [];
     rbac.isLoading = false;
+    rbac.isError = false;
   });
 
-  it('libera quando o usuário não tem papel atribuído (fail-open)', () => {
+  it('bloqueia quem não tem papel atribuído (SEG-010: era fail-open)', () => {
+    renderGuarded();
+    expect(screen.queryByText('area-analytics')).toBeNull();
+    expect(screen.getByText('home')).toBeTruthy();
+  });
+
+  it('não bloqueia quando a consulta de RBAC falhou', () => {
+    rbac.isError = true;
     renderGuarded();
     expect(screen.getByText('area-analytics')).toBeTruthy();
   });

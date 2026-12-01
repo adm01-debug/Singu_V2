@@ -40,7 +40,7 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
   const [query, setQuery] = useState('');
   const { toggle: toggleDensity, isCompact } = useGlobalDensity();
   const { user } = useAuth();
-  const { hasPermission, userRoles, isLoading: rbacLoading } = useRBAC();
+  const { hasPermission, userRoles, isLoading: rbacLoading, isError: rbacError } = useRBAC();
 
   const recentIds = useMemo(() => (open ? readRecent(user?.id) : []), [open, user?.id]);
 
@@ -155,8 +155,8 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
   );
 
   const visibleRoutes = useMemo(
-    () => COMMAND_ROUTES.filter((r) => canAccessRoute(r.url, hasPermission, userRoles, rbacLoading)),
-    [hasPermission, userRoles, rbacLoading],
+    () => COMMAND_ROUTES.filter((r) => canAccessRoute(r.url, hasPermission, userRoles, rbacLoading, rbacError)),
+    [hasPermission, userRoles, rbacLoading, rbacError],
   );
 
   const groupedRoutes = useMemo(() => {

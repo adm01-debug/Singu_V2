@@ -10,12 +10,21 @@ describe('canAccessRoute', () => {
     expect(canAccessRoute('/contatos', comPermissao([]), ['vendedor'], false)).toBe(true);
   });
 
-  it('libera quando o usuario nao tem papel (fail-open)', () => {
-    expect(canAccessRoute('/configuracoes', comPermissao([]), [], false)).toBe(true);
+  it('bloqueia quem nao tem papel nenhum (SEG-010: era fail-open)', () => {
+    expect(canAccessRoute('/configuracoes', comPermissao([]), [], false)).toBe(false);
   });
 
   it('libera enquanto o RBAC carrega', () => {
     expect(canAccessRoute('/configuracoes', comPermissao([]), ['vendedor'], true)).toBe(true);
+  });
+
+  it('libera quando a consulta de RBAC falhou, inclusive sem papel', () => {
+    expect(canAccessRoute('/configuracoes', comPermissao([]), [], false, true)).toBe(true);
+    expect(canAccessRoute('/configuracoes', comPermissao([]), ['vendedor'], false, true)).toBe(true);
+  });
+
+  it('rota fora do mapa continua liberada mesmo sem papel', () => {
+    expect(canAccessRoute('/contatos', comPermissao([]), [], false)).toBe(true);
   });
 
   it('bloqueia rota gateada sem a permissao exigida', () => {

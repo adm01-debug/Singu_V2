@@ -45,11 +45,11 @@ function MobileBottomNavInner() {
   const navigate = useNavigate();
   const [showMore, setShowMore] = useState(false);
   const haptic = useHapticFeedback();
-  const { hasPermission, userRoles, isLoading: rbacLoading } = useRBAC();
+  const { hasPermission, userRoles, isLoading: rbacLoading, isError: rbacError } = useRBAC();
 
   // Mesmo filtro do AppSidebar: o menu nao anuncia pagina que o guarda bloqueia.
   const visibleMoreItems = moreNavItems.filter((item) =>
-    canAccessRoute(item.path, hasPermission, userRoles, rbacLoading),
+    canAccessRoute(item.path, hasPermission, userRoles, rbacLoading, rbacError),
   );
 
   // Auto-close "More" overlay on route change (e.g. swipe-back gesture)
