@@ -2,7 +2,18 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 120 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-11-26)
+## Baseline atual — 121 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-01)
+
+O delta de +1 sobre a rodada de 2026-11-26 é `_connection_encryption_key()`
+(migration `20261201015644_connection_encryption_key_via_vault.sql`), que lê a chave simétrica
+de `connection_configs.encrypted_config` do Supabase Vault. `SECURITY DEFINER` justamente para
+que ninguém leia a chave direto: `search_path = public, vault, pg_temp`, `REVOKE ALL` de
+`PUBLIC`/`anon`/`authenticated` e `EXECUTE` só para `service_role`. Sem exposição a `anon`,
+logo fora da invariante 2. A função já era chamada pelo gatilho
+`trg_connection_configs_encrypt` e pelas funções `encrypt_connection_config` /
+`decrypt_connection_config`, mas **não existia** no banco (IA-030 / SEG-048).
+
+### Rodada 2026-11-26 — 120 DEFINERs
 
 O delta de +1 sobre a rodada de 2026-11-25 é `sync_social_insight_from_analysis()`
 (migration `20261126114500_social_insights_from_behavior_analysis.sql`), função de trigger
