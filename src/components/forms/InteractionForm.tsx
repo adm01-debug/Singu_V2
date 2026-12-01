@@ -169,11 +169,15 @@ export function InteractionForm({
        if (uploadError) throw uploadError;
  
        if (uploadData) {
-         const { data: urlData } = supabase.storage
+         // `interaction-attachments` e bucket privado: getPublicUrl devolveria uma URL que
+         // responde 400. URL assinada de 1 ano, igual ao que useDocuments.ts:65 e
+         // useWhatsAppImport.ts:80 ja fazem nos buckets privados (CORE-005).
+         const { data: urlData, error: signError } = await supabase.storage
            .from('interaction-attachments')
-           .getPublicUrl(uploadData.path);
+           .createSignedUrl(uploadData.path, 60 * 60 * 24 * 365);
+         if (signError) throw signError;
          const currentAttachments = form.getValues('attachments') || [];
-         form.setValue('attachments', [...currentAttachments, urlData.publicUrl]);
+         form.setValue('attachments', [...currentAttachments, urlData.signedUrl]);
          toast.success('Anexo enviado com sucesso');
        }
      } catch (error) {
