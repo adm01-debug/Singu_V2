@@ -39,6 +39,18 @@
 | 18 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 19 | `is_validated` | `boolean` | sim | `false` |  |  |
 | 20 | `user_feedback` | `text` | sim |  |  |  |
+| 21 | `general_score` | `integer` | não | `0` |  | Eixo chunk size (general x specific) — IA-001 |
+| 22 | `general_words` | `text[]` | sim |  |  |  |
+| 23 | `specific_score` | `integer` | não | `0` |  |  |
+| 24 | `specific_words` | `text[]` | sim |  |  |  |
+| 25 | `proactive_score` | `integer` | não | `0` |  | Eixo filtro de acao (proactive x reactive) — IA-001 |
+| 26 | `proactive_words` | `text[]` | sim |  |  |  |
+| 27 | `reactive_score` | `integer` | não | `0` |  |  |
+| 28 | `reactive_words` | `text[]` | sim |  |  |  |
+| 29 | `sameness_score` | `integer` | não | `0` |  | Eixo estilo de comparacao (sameness x difference) — IA-001 |
+| 30 | `sameness_words` | `text[]` | sim |  |  |  |
+| 31 | `difference_score` | `integer` | não | `0` |  |  |
+| 32 | `difference_words` | `text[]` | sim |  |  |  |
 
 
 ## Constraints

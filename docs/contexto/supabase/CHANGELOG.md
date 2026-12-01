@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 02:25 UTC
+
+- **colunas** adicionado (12): `public.metaprogram_analysis.difference_score`, `public.metaprogram_analysis.difference_words`, `public.metaprogram_analysis.general_score`, `public.metaprogram_analysis.general_words`, `public.metaprogram_analysis.proactive_score`, `public.metaprogram_analysis.proactive_words`, `public.metaprogram_analysis.reactive_score`, `public.metaprogram_analysis.reactive_words`, `public.metaprogram_analysis.sameness_score`, `public.metaprogram_analysis.sameness_words`, `public.metaprogram_analysis.specific_score`, `public.metaprogram_analysis.specific_words`
+- **functions** adicionado (1): `public._connection_encryption_key()`
+- **functions** removido (1): `public.complete_task(p_task_id uuid)`
+- **functions** alterado (2): `public.assert_task_access(p_task_id uuid)`, `public.complete_task(p_task_id uuid, p_notes text)`
+- **migrations** adicionado (3): `20261201013002_fix_complete_task_assinatura_unica`, `20261201015644_connection_encryption_key_via_vault`, `20261201020401_metaprogram_analysis_12_eixos`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_04`
+- **vault secrets (nomes)** adicionado (1): `connection_encryption_key`
+
 ## 2026-11-30 11:14 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_03`

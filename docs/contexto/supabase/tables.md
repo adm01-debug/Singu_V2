@@ -462,7 +462,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.meeting_summaries](tables/public/meeting_summaries.md) | table | sim | 8 | 29 | não | SINGU: Resumos de reuniões gerados por IA. Edge Function meeting-summary extrai decisões, action items, participantes e next steps de transcript/audio/video. |
 | [public.meetings](tables/public/meetings.md) | table | sim | 4 | 18 | não |  |
 | [public.message_templates](tables/public/message_templates.md) | table | sim | 1 | 12 | não |  |
-| [public.metaprogram_analysis](tables/public/metaprogram_analysis.md) | table | sim | 8 | 20 | não | SINGU: Análise de metaprogramas PNL (Toward/Away, Internal/External, Options/Procedures). |
+| [public.metaprogram_analysis](tables/public/metaprogram_analysis.md) | table | sim | 8 | 32 | não | SINGU: Análise de metaprogramas PNL (Toward/Away, Internal/External, Options/Procedures). |
 | [public.model_pricing_v2](tables/public/model_pricing_v2.md) | table | sim | 1 | 11 | não |  |
 | [public.mql_classifications](tables/public/mql_classifications.md) | table | sim | 1 | 14 | não |  |
 | [public.mql_criteria](tables/public/mql_criteria.md) | table | sim | 1 | 11 | não |  |

@@ -77720,6 +77720,162 @@
         "type": "text"
       },
       {
+        "comment": "Eixo chunk size (general x specific) — IA-001",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "general_score",
+        "nullable": false,
+        "position": 21,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "general_words",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "specific_score",
+        "nullable": false,
+        "position": 23,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "specific_words",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "text[]"
+      },
+      {
+        "comment": "Eixo filtro de acao (proactive x reactive) — IA-001",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "proactive_score",
+        "nullable": false,
+        "position": 25,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "proactive_words",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reactive_score",
+        "nullable": false,
+        "position": 27,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reactive_words",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "text[]"
+      },
+      {
+        "comment": "Eixo estilo de comparacao (sameness x difference) — IA-001",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sameness_score",
+        "nullable": false,
+        "position": 29,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sameness_words",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "difference_score",
+        "nullable": false,
+        "position": 31,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "difference_words",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "metaprogram_analysis",
+        "type": "text[]"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -186086,6 +186242,49 @@
     "foreign_servers": [],
     "functions": [
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/migration/ddl/08_functions.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20260420120250_19397a25-edf3-4939-854a-9d4fdc534f65.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.connection_configs_encrypt_trigger",
+            "public.decrypt_connection_config",
+            "public.encrypt_connection_config"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, vault, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "088cd5f0178d307c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_connection_encryption_key",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_company_id uuid",
         "callers": {
           "code": [],
@@ -187839,9 +188038,13 @@
             {
               "file": "supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.complete_task",
@@ -192440,50 +192643,19 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_task_id uuid",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260721000075_fix_secdef_entity_ownership_guard.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "df20a0e9636a630c",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "complete_task",
-        "owner": "postgres",
-        "returns": "boolean",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_task_id uuid, p_notes text",
         "callers": {
           "code": [
             {
               "file": "supabase/migrations/20260721000075_fix_secdef_entity_ownership_guard.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -280713,6 +280885,24 @@
         "name": "workspaces_rls_read_only",
         "statements": null,
         "version": "20261126210000"
+      },
+      {
+        "name": "fix_complete_task_assinatura_unica",
+        "statements": 1,
+        "statements_sha": "bd381529de477246",
+        "version": "20261201013002"
+      },
+      {
+        "name": "connection_encryption_key_via_vault",
+        "statements": 1,
+        "statements_sha": "b2091c1d03e96675",
+        "version": "20261201015644"
+      },
+      {
+        "name": "metaprogram_analysis_12_eixos",
+        "statements": 1,
+        "statements_sha": "1f04fe01716a9c64",
+        "version": "20261201020401"
       }
     ],
     "policies": [
@@ -301505,6 +301695,11 @@
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages_2026_12_03"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_12_04"
         }
       ]
     },
@@ -317945,6 +318140,11 @@
       }
     ],
     "vault": [
+      {
+        "created_at": "2026-12-01T01:56:44.694107+00:00",
+        "description": "Chave simetrica de pgp_sym_encrypt para connection_configs.encrypted_config (IA-030).",
+        "name": "connection_encryption_key"
+      },
       {
         "created_at": "2026-10-01T18:45:25.125225+00:00",
         "description": "Assinatura do escopo do Multiplix (F22) - gerado pelo Hermes",

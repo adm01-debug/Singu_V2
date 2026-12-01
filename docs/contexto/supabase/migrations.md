@@ -765,3 +765,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126200000 | [governanca_ia_read_only](migrations/20261126200000_governanca_ia_read_only.sql) | 0 |
 | 20261126203000 | [eventos_cliente_read_only](migrations/20261126203000_eventos_cliente_read_only.sql) | 0 |
 | 20261126210000 | [workspaces_rls_read_only](migrations/20261126210000_workspaces_rls_read_only.sql) | 0 |
+| 20261201013002 | [fix_complete_task_assinatura_unica](migrations/20261201013002_fix_complete_task_assinatura_unica.sql) | 1 |
+| 20261201015644 | [connection_encryption_key_via_vault](migrations/20261201015644_connection_encryption_key_via_vault.sql) | 1 |
+| 20261201020401 | [metaprogram_analysis_12_eixos](migrations/20261201020401_metaprogram_analysis_12_eixos.sql) | 1 |
