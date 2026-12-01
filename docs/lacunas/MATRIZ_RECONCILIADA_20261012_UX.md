@@ -196,7 +196,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | DA-1 | AINDA REPRODUZÍVEL | `src/hooks/useRFMSegmentConfig.ts:13-14`; `RFMSegmentDashboard.tsx:9` | Seed/produtor métricas consolidadas | RFM contato corrigido não prova este painel |
 | QF-4, SA-1 | AINDA REPRODUZÍVEL | `.dependency-cruiser.cjs:12-15` warn | Plano de órfãos/ratchet | Módulo novo órfão detectado |
 | QF-P3 | NÃO VERIFICADO NO RUNTIME | `src/lib/formatters.ts` supressões permanecem | Cenário regex concreto | Supressão isolada não comprova bug |
-| SM-1, FX-2 | AINDA REPRODUZÍVEL | `e2e/gap-modules-smoke.spec.ts:57-95`; nenhum teste useFicha360Filters | Jornadas funcionais/URL | Smoke não basta; Ask usa /dashboard inválido |
+| SM-1, FX-2 | AINDA REPRODUZÍVEL | `e2e/gap-modules-smoke.spec.ts:48-89`; nenhum teste useFicha360Filters | Jornadas funcionais/URL | Smoke não basta; Ask usa /dashboard inválido |
 | FX-1 | AINDA REPRODUZÍVEL | AppRoutes:85; doc deep-link usa `/ficha-360/:id` | Corrigir roteiro/alias | Link compartilhado abre ficha |
 | GS-1 | AINDA REPRODUZÍVEL | supabase/tests/get_contact_sidebar_by_phone.sql sem chamada workflow/run.sh | Executar fixture na CI | Contrato RPC protegido |
 
