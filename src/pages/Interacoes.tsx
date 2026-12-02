@@ -102,6 +102,16 @@ const Interacoes = () => {
     setSearchParams(next, { replace: true });
   };
 
+  // Entrada de fora com ?novo=1 (command bar, briefing do dia) abre o
+  // formulario de nova interacao uma unica vez e limpa o parametro da URL.
+  useEffect(() => {
+    if (searchParams.get('novo') !== '1') return;
+    setIsFormOpen(true);
+    const next = new URLSearchParams(searchParams);
+    next.delete('novo');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   // Auto-import via ?preset=<base64url>
   const { importPresets } = useSearchPresets('interactions');
   const [pendingBundle, setPendingBundle] = useState<PresetBundle | null>(null);

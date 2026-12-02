@@ -68,7 +68,9 @@ const Empresas = () => {
   const [localSearch, setLocalSearch] = useState(() => searchParams.get('q') || '');
   const [viewMode, setViewMode] = useState<ViewMode>(() => (searchParams.get('view') as ViewMode) || 'grid');
   const [gridColumns, setGridColumns] = useState<GridColumns>(() => { const c = searchParams.get('cols'); return c ? (Number(c) as GridColumns) : 3; });
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  // Entrada de fora com ?novo=1 (command bar, briefing) abre o formulario de
+  // nova empresa. O efeito que reescreve a querystring limpa o parametro.
+  const [isFormOpen, setIsFormOpen] = useState(() => searchParams.get('novo') === '1');
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [deletingCompany, setDeletingCompany] = useState<Company | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
