@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { callExternalRpc, updateExternalData } from '@/lib/externalData';
 import type { PipelineDeal } from '@/hooks/usePipeline';
@@ -18,6 +19,7 @@ const jaGanho: PipelineDeal = {
 };
 
 const deals: PipelineDeal[] = [aberto, jaGanho];
+const upsertRegistro = vi.hoisted(() => vi.fn());
 
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'dono-pipeline' } }) }));
 vi.mock('@/lib/externalData', () => ({
@@ -38,18 +40,16 @@ vi.mock('@/components/pipeline/DealConfidenceBadge', () => ({ DealConfidenceBadg
 vi.mock('@/components/pipeline/NLPProbabilityBadge', () => ({ NLPProbabilityBadge: () => null }));
 vi.mock('@/components/pipeline/PipelineFilterBar', () => ({ PipelineFilterBar: () => null }));
 vi.mock('@/hooks/useWinLoss', () => ({
-  useWinLossReasons: () => ({ data: [] }),
+  useWinLossReasons: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
   useCompetitors: () => ({ data: [] }),
   useWinLossRecordByDeal: () => ({ data: null }),
-  useUpsertWinLossRecord: () => ({ mutateAsync: vi.fn(), isPending: false }),
-  useSeedReasons: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpsertWinLossRecord: () => ({ mutateAsync: upsertRegistro, isPending: false }),
 }));
 vi.mock('@/hooks/usePipeline', async () => {
   const real = await vi.importActual<typeof import('@/hooks/usePipeline')>('@/hooks/usePipeline');
   return {
     ...real,
     useDealsPipeline: () => ({ data: deals, isLoading: false, error: null }),
-    useWeightedForecast: () => ({ data: undefined }),
     useStageVelocity: () => ({ data: undefined }),
     useStalledDeals: () => ({ data: undefined }),
     useVelocityMetrics: () => ({ data: undefined }),
@@ -57,10 +57,10 @@ vi.mock('@/hooks/usePipeline', async () => {
 });
 
 function renderPipeline() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
-      <TooltipProvider><Pipeline /></TooltipProvider>
+      <MemoryRouter><TooltipProvider><Pipeline /></TooltipProvider></MemoryRouter>
     </QueryClientProvider>,
   );
   return client;
@@ -74,41 +74,68 @@ function arrastarPara(coluna: string, dealId: string) {
   fireEvent.drop(alvo, { dataTransfer: { getData: () => dealId } });
 }
 
+const confirmar = () => fireEvent.click(screen.getByRole('button', { name: 'Fechar negócio e salvar' }));
+
 describe('Fechamento de negócio pelo Kanban do Pipeline', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(updateExternalData).mockResolvedValue({ data: null, error: null });
     vi.mocked(callExternalRpc).mockResolvedValue({ data: null, error: null });
+    upsertRegistro.mockResolvedValue({});
   });
   afterEach(cleanup);
 
-  it('soltar em Ganho grava o fechamento e só então pede o motivo', async () => {
+  it('soltar em Ganho pede o motivo e não grava nada antes de confirmar', async () => {
     renderPipeline();
     arrastarPara('Ganho', aberto.id);
-    await waitFor(() => expect(updateExternalData).toHaveBeenCalled());
+    expect(await screen.findByText('Registrar Win/Loss')).toBeTruthy();
+    expect(screen.getByText(/a empresa passa a constar como cliente/)).toBeTruthy();
+    expect(updateExternalData).not.toHaveBeenCalled();
+    expect(upsertRegistro).not.toHaveBeenCalled();
+  });
+
+  it('cancelar a captura não fecha o negócio', async () => {
+    renderPipeline();
+    arrastarPara('Perdido', aberto.id);
+    await screen.findByText('Registrar Win/Loss');
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    await waitFor(() => expect(screen.queryByText('Registrar Win/Loss')).toBeNull());
+    expect(updateExternalData).not.toHaveBeenCalled();
+    expect(upsertRegistro).not.toHaveBeenCalled();
+  });
+
+  it('confirmar em Ganho grava o fechamento e depois o registro', async () => {
+    renderPipeline();
+    arrastarPara('Ganho', aberto.id);
+    await screen.findByText('Registrar Win/Loss');
+    confirmar();
+    await waitFor(() => expect(upsertRegistro).toHaveBeenCalled());
     const [tabela, id, payload] = vi.mocked(updateExternalData).mock.calls[0];
     expect(tabela).toBe('deals');
     expect(id).toBe(aberto.id);
     expect(payload).toMatchObject({ status: 'ganho', pipeline_stage: 'fechamento', probabilidade: 100 });
-    expect(await screen.findByText('Registrar Win/Loss')).toBeTruthy();
+    expect(upsertRegistro).toHaveBeenCalledWith(expect.objectContaining({ deal_id: aberto.id, outcome: 'won' }));
   });
 
-  it('soltar em Perdido grava a perda preservando o estágio e abre a captura', async () => {
+  it('confirmar em Perdido grava a perda preservando o estágio', async () => {
     renderPipeline();
     arrastarPara('Perdido', aberto.id);
+    await screen.findByText('Registrar Win/Loss');
+    confirmar();
     await waitFor(() => expect(updateExternalData).toHaveBeenCalled());
     const payload = vi.mocked(updateExternalData).mock.calls[0][2];
     expect(payload).toMatchObject({ status: 'perdido', probabilidade: 0, pipeline_stage: 'negociacao' });
-    expect(await screen.findByText('Registrar Win/Loss')).toBeTruthy();
   });
 
-  it('não pede o motivo quando a gravação do fechamento falha', async () => {
+  it('falha ao fechar não grava o registro nem fecha o diálogo', async () => {
     vi.mocked(updateExternalData).mockResolvedValue({ data: null, error: new Error('sem permissão') });
     renderPipeline();
     arrastarPara('Ganho', aberto.id);
+    await screen.findByText('Registrar Win/Loss');
+    confirmar();
     await waitFor(() => expect(updateExternalData).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 0));
-    expect(screen.queryByText('Registrar Win/Loss')).toBeNull();
+    expect(upsertRegistro).not.toHaveBeenCalled();
+    expect(screen.getByText('Registrar Win/Loss')).toBeTruthy();
   });
 
   it('arrastar entre colunas abertas continua usando o RPC de mover, sem fechar', async () => {
@@ -133,5 +160,13 @@ describe('Fechamento de negócio pelo Kanban do Pipeline', () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(callExternalRpc).not.toHaveBeenCalled();
     expect(updateExternalData).not.toHaveBeenCalled();
+  });
+
+  it('os cartões do topo contam só negócio aberto, sem o já ganho', () => {
+    renderPipeline();
+    const abertos = screen.getByText('Deals Abertos').closest('div')?.parentElement;
+    expect(abertos?.textContent).toContain('1');
+    // ponderado = 1500 × 70% = 1.050; o negócio ganho (1500 × 100%) ficaria de fora
+    expect(screen.getByText(/R\$\s?1\.050/)).toBeTruthy();
   });
 });

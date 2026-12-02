@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TrendingUp, DollarSign, Clock, Target, ArrowRight, AlertTriangle, Gauge, Plus } from 'lucide-react';
-import { useDealsPipeline, useWeightedForecast, useMoveDeal, useCloseDeal, useStageVelocity, useStalledDeals, useVelocityMetrics, type PipelineDeal, type WeightedForecast } from '@/hooks/usePipeline';
+import { useDealsPipeline, useMoveDeal, useCloseDeal, useStageVelocity, useStalledDeals, useVelocityMetrics, type PipelineDeal } from '@/hooks/usePipeline';
 import { useDealSlipRisk } from '@/hooks/useDealSlipRisk';
 import { useDealForecastConfidence } from '@/hooks/useDealForecastConfidence';
 import { DealRiskBadge } from '@/components/pipeline/DealRiskBadge';
@@ -157,18 +157,25 @@ function PipelineColumn({
 
 // ── Summary Cards ──────────────────────────────────
 
-function SummaryCards({ forecast }: { forecast: WeightedForecast[] | null | undefined }) {
+/**
+ * Os três cartões somam os negócios ABERTOS. Não usam get_weighted_forecast porque aquele
+ * RPC só exclui os status legados em inglês (`status NOT IN ('won','lost')`), então negócio
+ * com status 'ganho' entra como aberto e ganhar um negócio aumentaria o forecast. A conta é
+ * a mesma do RPC: ponderado = Σ valor × probabilidade / 100.
+ */
+function SummaryCards({ deals }: { deals: PipelineDeal[] | undefined }) {
   const totals = useMemo(() => {
-    if (!forecast) return { total: 0, weighted: 0, count: 0 };
-    return forecast.reduce(
-      (acc, f) => ({
-        total: acc.total + (f.total_value || 0),
-        weighted: acc.weighted + (f.weighted_value || 0),
-        count: acc.count + (f.count || 0),
-      }),
-      { total: 0, weighted: 0, count: 0 }
-    );
-  }, [forecast]);
+    return (deals ?? [])
+      .filter((d) => !colunaDeFechamento(d.status))
+      .reduce(
+        (acc, d) => ({
+          total: acc.total + (d.valor || 0),
+          weighted: acc.weighted + (d.valor || 0) * ((d.probabilidade || 0) / 100),
+          count: acc.count + 1,
+        }),
+        { total: 0, weighted: 0, count: 0 }
+      );
+  }, [deals]);
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -308,7 +315,6 @@ function StalledDealsPanel() {
 
 export default function Pipeline() {
   const { data: deals, isLoading: dealsLoading, error: dealsError } = useDealsPipeline();
-  const { data: forecast } = useWeightedForecast();
   const moveDeal = useMoveDeal();
   const closeDeal = useCloseDeal();
   const [winLoss, setWinLoss] = useState<{ deal: PipelineDeal; outcome: DealOutcome } | null>(null);
@@ -364,24 +370,15 @@ export default function Pipeline() {
       if (!deal) return;
 
       if (stageId === 'ganho' || stageId === 'perdido') {
-        const outcome: DealOutcome = stageId === 'ganho' ? 'won' : 'lost';
-        closeDeal.mutate(
-          { deal, outcome },
-          {
-            // O motivo só é pedido depois que o fechamento foi gravado: não se pergunta
-            // o porquê de um fechamento que não aconteceu.
-            onSuccess: () => {
-              toast.success(outcome === 'won' ? 'Negócio marcado como ganho' : 'Negócio marcado como perdido');
-              setWinLoss({ deal, outcome });
-            },
-            onError: () => toast.error('Erro ao fechar o negócio'),
-          }
-        );
+        // Nada é gravado aqui: o diálogo do motivo é a própria confirmação. Fechar negócio
+        // dispara gatilhos irreversíveis no banco (marcar a empresa como cliente, lançar
+        // interação e notificação), então cancelar precisa não deixar rastro.
+        setWinLoss({ deal, outcome: stageId === 'ganho' ? 'won' : 'lost' });
         return;
       }
 
       if (colunaDeFechamento(deal.status)) {
-        toast.error('Negócio já fechado: reabra pelo editor do negócio');
+        toast.error('Negócio já fechado — não é possível reabrir pela tela');
         return;
       }
 
@@ -393,7 +390,7 @@ export default function Pipeline() {
         }
       );
     },
-    [deals, moveDeal, closeDeal]
+    [deals, moveDeal]
   );
 
   if (dealsLoading) {
@@ -439,7 +436,7 @@ export default function Pipeline() {
         </div>
 
         <DashboardErrorBoundary sectionName="Resumo do Pipeline">
-          <SummaryCards forecast={forecast} />
+          <SummaryCards deals={deals} />
         </DashboardErrorBoundary>
 
         <DashboardErrorBoundary sectionName="Confiança do Forecast">
@@ -499,6 +496,13 @@ export default function Pipeline() {
           dealId={winLoss.deal.id}
           initialOutcome={winLoss.outcome}
           dealValue={winLoss.deal.valor}
+          consequencia={winLoss.outcome === 'won'
+            ? 'Ao salvar, o negócio é fechado como ganho e a empresa passa a constar como cliente.'
+            : 'Ao salvar, o negócio é fechado como perdido e sai do quadro.'}
+          onConfirm={async (outcome) => {
+            const resultado = outcome === 'won' || outcome === 'lost' ? outcome : winLoss.outcome;
+            await closeDeal.mutateAsync({ deal: winLoss.deal, outcome: resultado });
+          }}
         />
       )}
     </AppLayout>

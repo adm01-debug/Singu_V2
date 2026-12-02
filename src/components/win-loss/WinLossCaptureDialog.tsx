@@ -5,8 +5,9 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useWinLossReasons, useCompetitors, useUpsertWinLossRecord, useWinLossRecordByDeal, useSeedReasons } from '@/hooks/useWinLoss';
+import { useWinLossReasons, useCompetitors, useUpsertWinLossRecord, useWinLossRecordByDeal } from '@/hooks/useWinLoss';
 import type { WinLossOutcome } from '@/hooks/useWinLoss';
+import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
 
@@ -16,9 +17,17 @@ interface Props {
   dealId: string;
   initialOutcome?: WinLossOutcome;
   dealValue?: number;
+  /**
+   * Quando informado, roda ANTES de gravar o registro e só então o registro é salvo — é
+   * assim que o Kanban usa este diálogo como confirmação do fechamento: cancelar não
+   * fecha negócio nenhum. Se lançar, nada é gravado e o diálogo continua aberto.
+   */
+  onConfirm?: (outcome: WinLossOutcome) => Promise<unknown>;
+  /** Texto do que vai acontecer ao salvar, mostrado quando há confirmação pendente. */
+  consequencia?: string;
 }
 
-export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcome = 'won', dealValue }: Props) {
+export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcome = 'won', dealValue, onConfirm, consequencia }: Props) {
   const [outcome, setOutcome] = useState<WinLossOutcome>(initialOutcome);
   const [reasonId, setReasonId] = useState<string>('');
   const [competitorId, setCompetitorId] = useState<string>('');
@@ -27,10 +36,10 @@ export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcom
   const [lessons, setLessons] = useState<string>('');
 
   const { data: existing } = useWinLossRecordByDeal(open ? dealId : null);
-  const { data: reasons } = useWinLossReasons(outcome === 'won' || outcome === 'lost' ? outcome : undefined);
+  const { data: reasons, isLoading: reasonsLoading, isError: reasonsError, refetch: refetchReasons } =
+    useWinLossReasons(outcome === 'won' || outcome === 'lost' ? outcome : undefined);
   const { data: competitors } = useCompetitors();
   const upsert = useUpsertWinLossRecord();
-  const seed = useSeedReasons();
 
   useEffect(() => {
     if (existing) {
@@ -45,6 +54,7 @@ export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcom
 
   const handleSave = async () => {
     try {
+      if (onConfirm) await onConfirm(outcome);
       await upsert.mutateAsync({
         deal_id: dealId,
         outcome,
@@ -91,13 +101,18 @@ export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcom
                 ))}
               </SelectContent>
             </Select>
-            {(reasons ?? []).length === 0 && (
+            {reasonsLoading && <p className="text-xs text-muted-foreground mt-1">Carregando motivos...</p>}
+            {reasonsError && (
               <div className="flex flex-wrap items-center gap-2 mt-1">
-                <p className="text-xs text-muted-foreground">Nenhum motivo cadastrado.</p>
-                <Button size="sm" variant="outline" onClick={() => seed.mutate()} disabled={seed.isPending}>
-                  {seed.isPending ? 'Configurando...' : 'Usar motivos padrão'}
-                </Button>
+                <p className="text-xs text-destructive">Não foi possível carregar os motivos.</p>
+                <Button size="sm" variant="outline" onClick={() => void refetchReasons()}>Tentar novamente</Button>
               </div>
+            )}
+            {!reasonsLoading && !reasonsError && (reasons ?? []).length === 0 && (
+              <p className="text-xs text-muted-foreground mt-1">
+                Nenhum motivo cadastrado. Cadastre em{' '}
+                <Link to="/win-loss/setup" className="underline">Configuração de Win/Loss</Link>.
+              </p>
             )}
           </div>
 
@@ -135,10 +150,13 @@ export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcom
             />
           </div>
         </div>
-        <DialogFooter>
+        <DialogFooter className="flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-end">
+          {consequencia && (
+            <p className="text-xs text-muted-foreground sm:mr-auto sm:text-left">{consequencia}</p>
+          )}
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
           <Button onClick={handleSave} disabled={upsert.isPending}>
-            {upsert.isPending ? 'Salvando...' : 'Salvar'}
+            {upsert.isPending ? 'Salvando...' : onConfirm ? 'Fechar negócio e salvar' : 'Salvar'}
           </Button>
         </DialogFooter>
       </DialogContent>
