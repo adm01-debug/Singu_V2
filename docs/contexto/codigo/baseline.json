@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "894bf4ce8b16eb66973605978d27b68edba6ecfd",
+  "commit": "304bd7259d40900b2cf1b73704c05bf09d59e71a",
   "branch": "main",
-  "data_commit": "2026-12-01T14:44:20-03:00",
+  "data_commit": "2026-12-02T09:08:05-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "304bd72",
+    "data": "2026-12-02",
+    "assunto": "chore(deps): fecha o aviso alto do ws que travou o CI (#433)"
+   },
    {
     "sha": "894bf4c",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "36a7755",
     "data": "2026-12-01",
     "assunto": "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)"
-   },
-   {
-    "sha": "204777a",
-    "data": "2026-12-01",
-    "assunto": "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)"
    }
   ],
-  "arquivos_mudados_7d": 242,
+  "arquivos_mudados_7d": 213,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -222,15 +222,15 @@
     "mudancas": 16
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 15
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 15
    },
    {
     "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 14
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 254
+    "commits": 255
    },
    {
     "autor": "dependabot[bot]",

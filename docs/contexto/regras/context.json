@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "894bf4ce8b16eb66973605978d27b68edba6ecfd",
+  "sha": "304bd7259d40900b2cf1b73704c05bf09d59e71a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-01 17:46 UTC",
+  "generated_at": "2026-12-02 12:30 UTC",
   "files_total": 4123,
   "code_files": 3638,
   "code_lines": 491308
@@ -312656,10 +312656,19 @@
   }
  },
  "git": {
-  "sha": "894bf4ce8b16eb66973605978d27b68edba6ecfd",
+  "sha": "304bd7259d40900b2cf1b73704c05bf09d59e71a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "304bd72",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore(deps): fecha o aviso alto do ws que travou o CI (#433)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "894bf4c",
     "date": "2026-12-01",
@@ -313011,15 +313020,6 @@
      "tests/rls/merge_records_atomic.sql",
      "tests/rls/run.sh"
     ]
-   },
-   {
-    "sha": "7201630",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(deps): sobe cross-spawn de 7.0.6 para 7.1.2 (#408)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
@@ -313092,15 +313092,15 @@
     2
    ],
    [
+    "package-lock.json",
+    1
+   ],
+   [
     "supabase/functions/send-sms-campaign/index.ts",
     1
    ],
    [
     "supabase/functions/coop003-executor/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/coop004-pacs-report/index.ts",
     1
    ]
   ]
