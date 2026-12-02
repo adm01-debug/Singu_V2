@@ -66,7 +66,7 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
         icon: Plus,
         description: 'Abrir formulário de novo contato',
         run: () => {
-          navigate('/contatos?new=1');
+          navigate('/contatos?novo=1');
           close();
         },
       },
@@ -76,7 +76,7 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
         icon: Plus,
         description: 'Registrar nova conversa',
         run: () => {
-          navigate('/interacoes?new=1');
+          navigate('/interacoes?novo=1');
           close();
         },
       },
@@ -86,7 +86,7 @@ export function GlobalCommandBar({ open, onOpenChange, onOpenLegacySearch, onOpe
         icon: Plus,
         description: 'Cadastrar empresa',
         run: () => {
-          navigate('/empresas?new=1');
+          navigate('/empresas?novo=1');
           close();
         },
       },

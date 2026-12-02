@@ -97,14 +97,14 @@ export function DailyBriefingCard({
     if (interactionsYesterday > 0 && interactionsToday === 0) {
       priorities.push({
         label: 'Você ainda não registrou conversas hoje — retome o ritmo de ontem',
-        href: '/interacoes?new=1',
+        href: '/interacoes?novo=1',
         tone: 'normal',
       });
     }
     if (newContactsToday === 0) {
       priorities.push({
         label: 'Adicione novos contatos para alimentar o pipeline',
-        href: '/contatos?new=1',
+        href: '/contatos?novo=1',
         tone: 'opportunity',
       });
     }
