@@ -95,6 +95,8 @@ const Ficha360 = () => {
     channelCounts,
     isLoading,
     interactionsFetching,
+    interactionsError,
+    refetchInteractions,
   } = useFicha360(id, { days, channels, interactionsLimit: 50 });
   const {
     counts: potentialChannelCounts,
@@ -546,6 +548,8 @@ const Ficha360 = () => {
                   contactId={id}
                   filtersActive={activeCount > 0}
                   isLoading={interactionsFetching}
+                  isError={interactionsError}
+                  onRetry={() => void refetchInteractions()}
                   days={days}
                   channels={channels}
                   q={q}

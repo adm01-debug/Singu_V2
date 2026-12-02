@@ -13,6 +13,7 @@ import { useReportInfiniteScrollProgress } from '@/hooks/useReportInfiniteScroll
 import { InfiniteScrollSentinel, CompactItemSkeleton } from '@/components/interactions/InfiniteScrollSentinel';
 import { IncrementalLoadStickyBar } from '@/components/interactions/IncrementalLoadStickyBar';
 import type { ExternalInteraction } from '@/hooks/useExternalInteractions';
+import { InlineError } from '@/components/feedback';
 
 interface Props {
   interactions: ExternalInteraction[];
@@ -20,6 +21,9 @@ interface Props {
   headerExtra?: React.ReactNode;
   filtersActive?: boolean;
   isLoading?: boolean;
+  /** Consulta da timeline falhou: mostra aviso em vez do estado de vazio. */
+  isError?: boolean;
+  onRetry?: () => void;
   days?: number;
   channels?: string[];
   q?: string;
@@ -64,7 +68,7 @@ function formatDate(iso?: string | null): string {
   return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
 
-export const UltimasInteracoesCard = memo(({ interactions, contactId, headerExtra, filtersActive, isLoading, days, channels, q }: Props) => {
+export const UltimasInteracoesCard = memo(({ interactions, contactId, headerExtra, filtersActive, isLoading, isError, onRetry, days, channels, q }: Props) => {
   const { setQ, setChannels } = useFicha360Filters();
   const [localSearch, setLocalSearch] = useState(q || '');
   
@@ -205,7 +209,12 @@ export const UltimasInteracoesCard = memo(({ interactions, contactId, headerExtr
         {headerExtra}
       </CardHeader>
       <CardContent>
-        {isLoading ? (
+        {isError ? (
+          <InlineError
+            message="Não foi possível carregar as interações deste contato."
+            onRetry={onRetry}
+          />
+        ) : isLoading ? (
           <div className="space-y-2 py-1" aria-busy="true" aria-live="polite">
             {Array.from({ length: 5 }).map((_, i) => (
               <CompactItemSkeleton
