@@ -171,16 +171,18 @@ const EmpresaDetalhe = () => {
   }, [contacts, hookInteractions]);
 
   const handleEditSubmit = async (data: Record<string, unknown>) => {
-    if (!id) return;
+    if (!id) return false;
     setEditSubmitting(true);
     try {
       const updated = await updateCompany(id, data, company?.version);
-      if (!updated) return;
+      if (!updated) return false;
       setIsEditOpen(false);
       fetchCompanyData();
+      return true;
     } catch (error) {
       logger.error('Error updating company:', error);
       toast({ title: 'Erro ao atualizar', description: 'Verifique os dados e tente novamente.', variant: 'destructive' });
+      return false;
     } finally { setEditSubmitting(false); }
   };
 
@@ -361,6 +363,7 @@ const EmpresaDetalhe = () => {
               normalizeExternalContact(created);
               setIsAddContactOpen(false);
               fetchCompanyData();
+              return true;
             } catch (error) {
               logger.error('Erro ao adicionar contato:', error);
               toast({ title: 'Erro ao adicionar contato', description: parseApiError(error, 'Tente novamente'), variant: 'destructive' });

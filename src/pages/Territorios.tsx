@@ -18,10 +18,11 @@ import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { TerritoryCard } from '@/components/territories/TerritoryCard';
 import { TerritoryForm } from '@/components/territories/TerritoryForm';
 import { TerritoryMap } from '@/components/territories/TerritoryMap';
+import { InlineError } from '@/components/feedback';
 import { BRAZILIAN_STATES } from '@/lib/brazilianStates';
 
 export default function Territorios() {
-  const { data: territories = [], isLoading } = useTerritories();
+  const { data: territories = [], isLoading, isError, refetch } = useTerritories();
   // get_territory_performance e por territorio: uma consulta por item da lista.
   const performances = useTerritoriesPerformance(territories.map(t => t.id));
   const { isAdmin } = useIsAdmin();
@@ -133,7 +134,12 @@ export default function Territorios() {
       </div>
 
       {/* Content */}
-      {isLoading ? (
+      {isError ? (
+        <InlineError
+          message="Não foi possível carregar os territórios."
+          onRetry={() => void refetch()}
+        />
+      ) : isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3].map(i => (
             <div key={i} className="h-40 rounded-lg bg-muted animate-pulse" />

@@ -23,7 +23,12 @@ import { CompanyFormCompositeFields } from './company/CompanyFormCompositeFields
 
 interface CompanyFormProps {
   company?: Company | null;
-  onSubmit: (data: Record<string, unknown>) => Promise<void>;
+  /**
+   * Grava os dados. Devolve `true` quando a gravação deu certo — é isso que
+   * autoriza apagar o rascunho. Devolver `false` (ou lançar) preserva o que o
+   * usuário digitou (UX-033).
+   */
+  onSubmit: (data: Record<string, unknown>) => Promise<boolean>;
   onCancel: () => void;
   isSubmitting?: boolean;
 }
@@ -115,8 +120,8 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
     cleaned.cores_marca = companyBrandColorsSchema.parse(data.cores_marca ?? '');
     cleaned.logo_url = logoUrl;
     delete cleaned.razao_social_fiscal;
-    await onSubmit(cleaned);
-    clearDraft();
+    const gravou = await onSubmit(cleaned);
+    if (gravou) clearDraft();
   };
 
   const allTabs = [

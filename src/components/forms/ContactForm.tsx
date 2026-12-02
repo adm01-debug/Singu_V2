@@ -48,7 +48,12 @@ interface ContactFormProps {
   contact?: Contact | null;
   companies: Company[];
   defaultCompanyId?: string;
-  onSubmit: (data: Record<string, unknown>) => Promise<void>;
+  /**
+   * Grava os dados. Devolve `true` quando a gravação deu certo — é isso que
+   * autoriza apagar o rascunho. Devolver `false` (ou lançar) preserva o que o
+   * usuário digitou (UX-033).
+   */
+  onSubmit: (data: Record<string, unknown>) => Promise<boolean>;
   onCancel: () => void;
   isSubmitting?: boolean;
 }
@@ -120,8 +125,8 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
      cleaned.interests_array = data.interests_array;
      cleaned.hobbies = data.hobbies;
      
-     await onSubmit(cleaned);
-     clearDraft();
+     const gravou = await onSubmit(cleaned);
+     if (gravou) clearDraft();
    };
 
   return (

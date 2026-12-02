@@ -85,8 +85,11 @@ export function useTerritories() {
         supabase.from('territories').select('id, description, cities, manager_id, is_active, metadata').eq('is_active', true),
       ]);
       if (rpcError) {
-        logger.warn('[Territories] RPC error:', rpcError);
-        return [];
+        // REV-007: devolver [] aqui fazia a tela dizer "nenhum território
+        // encontrado" quando a consulta tinha falhado. Propaga para virar
+        // `isError` e a tela poder avisar e oferecer nova tentativa.
+        logger.error('[Territories] RPC error:', { error: rpcError.message });
+        throw rpcError;
       }
       if (tabela.error) logger.warn('[Territories] leitura da tabela falhou:', tabela.error);
 

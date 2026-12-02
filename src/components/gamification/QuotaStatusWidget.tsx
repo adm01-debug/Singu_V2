@@ -4,6 +4,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useQuotaStatus } from '@/hooks/useGamification';
+import { InlineError } from '@/components/feedback';
 import { Gauge } from 'lucide-react';
 
 /**
@@ -19,9 +20,10 @@ const moeda = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 function QuotaStatusWidget() {
-  const { data: quotas, isLoading } = useQuotaStatus();
+  const { data: quotas, isLoading, isError, refetch } = useQuotaStatus();
 
   if (isLoading) return <Skeleton className="h-[200px] rounded-xl" />;
+  if (isError) return <InlineError message="Não foi possível carregar o status da cota." onRetry={() => void refetch()} />;
 
   const cota = quotas?.[0];
 

@@ -77,10 +77,10 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
     setIsSubmitting(true);
     try {
       const result = await createContact(data);
-      if (result) {
-        handleCloseForm();
-        fetchContacts();
-      }
+      if (!result) return false;
+      handleCloseForm();
+      fetchContacts();
+      return true;
     } finally {
       setIsSubmitting(false);
     }
@@ -90,10 +90,10 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
     setIsSubmitting(true);
     try {
       const result = await createCompany(data as Parameters<typeof createCompany>[0]);
-      if (result) {
-        handleCloseForm();
-        fetchCompanies();
-      }
+      if (!result) return false;
+      handleCloseForm();
+      fetchCompanies();
+      return true;
     } finally {
       setIsSubmitting(false);
     }
@@ -103,10 +103,10 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
     setIsSubmitting(true);
     try {
       const result = await createInteraction(data);
-      if (result) {
-        handleCloseForm();
-        fetchInteractions();
-      }
+      if (!result) return false;
+      handleCloseForm();
+      fetchInteractions();
+      return true;
     } finally {
       setIsSubmitting(false);
     }
@@ -118,7 +118,7 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
         return (
           <ContactForm
             companies={companies}
-            onSubmit={async (d) => { await handleCreateContact(d as Parameters<typeof handleCreateContact>[0]); }}
+            onSubmit={(d) => handleCreateContact(d as Parameters<typeof handleCreateContact>[0])}
             onCancel={handleCloseForm}
             isSubmitting={isSubmitting}
           />
@@ -126,7 +126,7 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
       case 'company':
         return (
           <CompanyForm
-            onSubmit={async (d) => { await handleCreateCompany(d as Parameters<typeof handleCreateCompany>[0]); }}
+            onSubmit={(d) => handleCreateCompany(d as Parameters<typeof handleCreateCompany>[0])}
             onCancel={handleCloseForm}
             isSubmitting={isSubmitting}
           />
@@ -135,7 +135,7 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
         return (
           <InteractionForm
             contacts={contacts}
-            onSubmit={async (d) => { await handleCreateInteraction(d as Parameters<typeof handleCreateInteraction>[0]); }}
+            onSubmit={(d) => handleCreateInteraction(d as Parameters<typeof handleCreateInteraction>[0])}
             onCancel={handleCloseForm}
             isSubmitting={isSubmitting}
           />
