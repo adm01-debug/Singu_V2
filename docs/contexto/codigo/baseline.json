@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "304bd7259d40900b2cf1b73704c05bf09d59e71a",
+  "commit": "b60e585f5c25a851c7c9aa9e15a2d7235cce613a",
   "branch": "main",
-  "data_commit": "2026-12-02T09:08:05-03:00",
+  "data_commit": "2026-12-02T09:47:29-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b60e585",
+    "data": "2026-12-02",
+    "assunto": "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)"
+   },
    {
     "sha": "304bd72",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "81cfc9f",
     "data": "2026-12-01",
     "assunto": "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)"
-   },
-   {
-    "sha": "36a7755",
-    "data": "2026-12-01",
-    "assunto": "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)"
    }
   ],
-  "arquivos_mudados_7d": 213,
+  "arquivos_mudados_7d": 214,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 28
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 27
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 20
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 19
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 255
+    "commits": 256
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4017,
-  "arquivos_codigo": 2320,
-  "linhas_codigo": 432124,
+  "arquivos_total": 4018,
+  "arquivos_codigo": 2321,
+  "linhas_codigo": 432272,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 296,
+  "testes": 297,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1024,
-   "linhas": 153400
+   "linhas": 153404
   },
   "src/config": {
    "arquivos": 1,
@@ -667,8 +667,8 @@
    "linhas": 470
   },
   "src/data": {
-   "arquivos": 75,
-   "linhas": 22122
+   "arquivos": 76,
+   "linhas": 22230
   },
   "src/domain": {
    "arquivos": 9,
@@ -676,7 +676,7 @@
   },
   "src/hooks": {
    "arquivos": 462,
-   "linhas": 60757
+   "linhas": 60793
   },
   "src/integrations": {
    "arquivos": 3,

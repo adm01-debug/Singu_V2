@@ -4018,7 +4018,7 @@
    "modulo": "components/data-export",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 163,
+   "linhas": 167,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5248,17 +5248,21 @@
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useActivityLogger",
     "useAuth",
     "useBulkImport",
+    "useCompanies",
     "useDeviceDetection",
-    "useErrorReporter"
+    "useErrorReporter",
+    "useToast"
    ],
    "hooks_definidos": [],
    "edges": [
+    "external-data",
     "validate-access"
    ],
    "tabelas": [
-    "companies",
+    "activities",
     "contacts",
     "error_logs"
    ],
@@ -10040,7 +10044,7 @@
    "modulo": "data",
    "arquivos": 46,
    "testes": 0,
-   "linhas": 17181,
+   "linhas": 17211,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10109,7 +10113,7 @@
   {
    "modulo": "data/__tests__",
    "arquivos": 0,
-   "testes": 29,
+   "testes": 30,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10223,7 +10227,7 @@
    "modulo": "hooks",
    "arquivos": 393,
    "testes": 24,
-   "linhas": 53057,
+   "linhas": 53093,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15420,6 +15424,7 @@
     "useAuth",
     "useBirthdayContacts",
     "useBulkImport",
+    "useCompanies",
     "useContacts",
     "useDebounce",
     "useDeviceDetection",

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 296,
+ "total": 297,
  "por_tipo": {
   "contrato": 42,
   "e2e": 12,
   "pytest": 9,
-  "unit": 231
+  "unit": 232
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 110
+   "arquivos": 111
   },
   {
    "padrao": "tests/",
@@ -1330,6 +1330,15 @@
     "src/data/emotionalIntelligenceData.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/data/__tests__/exporterConfigs.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/data/exporterConfigs.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/data/__tests__/metaprogramTemplates.test.ts",
@@ -2815,6 +2824,7 @@
   "src/data/copywritingData.ts": 1,
   "src/data/discAdvancedData.ts": 1,
   "src/data/emotionalIntelligenceData.ts": 1,
+  "src/data/exporterConfigs.ts": 1,
   "src/data/metaprogramTemplates.ts": 1,
   "src/data/neuromarketingData.ts": 1,
   "src/data/nlpAdvancedData.ts": 1,

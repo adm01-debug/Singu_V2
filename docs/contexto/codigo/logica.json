@@ -1375,10 +1375,12 @@
    "exports": [
     "ColumnConfig",
     "EntityType",
-    "entityConfigs"
+    "buildSelectExpression",
+    "entityConfigs",
+    "extractColumnValue"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 96,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1391,7 +1393,7 @@
    "usado_por_modulos": [
     "components/data-export"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2935,7 +2937,7 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "usado_por_modulos": [
     "components/contact-detail",
     "components/contacts",

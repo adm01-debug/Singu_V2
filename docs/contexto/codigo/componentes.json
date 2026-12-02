@@ -7199,7 +7199,7 @@
     "AdvancedDataExporter"
    ],
    "export_default": "AdvancedDataExporter",
-   "linhas": 163,
+   "linhas": 167,
    "dominio": "components/data-export",
    "hooks_locais": [
     "useAuth"

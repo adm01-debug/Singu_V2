@@ -1621,10 +1621,9 @@
    "hooks_exportados": [
     "useBulkImport"
    ],
-   "linhas": 222,
+   "linhas": 258,
    "dominio": "hooks",
    "tabelas": [
-    "companies",
     "contacts"
    ],
    "rpcs": [],
@@ -2301,7 +2300,7 @@
     "useToast"
    ],
    "canais_realtime": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "usado_por_arquivos": [
     "src/components/analytics/AdvancedAnalyticsTab.tsx",
     "src/components/companies/CompaniesInlineMap.tsx",
@@ -2316,6 +2315,7 @@
     "src/components/forms/contact-form/ContactFormTabs.tsx",
     "src/components/quick-add/QuickAddButton.tsx",
     "src/hooks/useAccountChurnPrediction.ts",
+    "src/hooks/useBulkImport.ts",
     "src/hooks/usePerformanceMetrics.ts",
     "src/pages/Contatos.tsx",
     "src/pages/EmpresaDetalhe.tsx",

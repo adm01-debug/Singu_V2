@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `304bd7259d` · branch `main` · 2026-12-02 12:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b60e585f5c` · branch `main` · 2026-12-02 12:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3594,6 +3594,7 @@ _nenhum item encontrado_
 | `} else if (last30Days < previous30Days * 0.5 && previous30Days > 0) {` | `src/hooks/useAccountChurnPrediction.ts` |
 | `roi_score: Math.round((c.relationship_score \|\| 0) * 0.6 + (stats.count > 0 ? Math.min(stats.count * 5, 40) : 0)),` | `src/hooks/useBIAdvanced.ts` |
 | `score: (slot.positiveRate * 0.6 + slot.responseRate * 0.4) * Math.log(slot.interactionCount + 1)` | `src/hooks/useBestTimeToContact.ts` |
+| `* falhava em 100% das linhas (CORE-009). Reaproveita a mesma traducao de` | `src/hooks/useBulkImport.ts` |
 | `// `acknowledgments * 0.3` e `interruptionIndicators: 0` — nenhum lia o texto.` | `src/hooks/useCarnegieAnalysis.ts` |
 | `// `closedQuestions * 0.7`, `reflectiveStatements * 0.2`,` | `src/hooks/useCarnegieAnalysis.ts` |
 | `// `idealRatio = 35`, `openEndedQuestions = questionCount * 0.3`,` | `src/hooks/useCarnegieAnalysis.ts` |
@@ -4825,7 +4826,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3368 testes em 271 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3377 testes em 272 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4935,6 +4936,7 @@ _nenhum item encontrado_
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
+| `src/data/__tests__/exporterConfigs.test.ts` | 9 | exporterConfigs — empresas · não pede nenhuma coluna escalar que não existe em companies · tira email, telefone, cidade e estado das tabelas relacionais · não repete a mesma relação na expressão de select … |
 | `src/lib/externalData.circuit-isolation.test.ts` | 9 | Isolamento dos circuitos canônico e externo · não abre o circuito de atividades por erro HTTP %i · compartilha a pausa entre tabelas e RPCs externas por falha de %s · preserva a pausa de HTTP %i nos circuitos externo e canônico … |
 | `src/lib/__tests__/behavioralAlertStats.test.ts` | 9 | computeAlertStats · retorna zeros quando não há alertas · separa reais de simulações e conta críticos · calcula MTTA médio apenas de alertas reais reconhecidos … |
 | `src/lib/insights/__tests__/extractExcerpts.test.ts` | 9 | extractExcerpts · retorna excerto único quando há 1 keyword e 1 match · ordena por relevância (densidade desc) respeitando maxPerSource · escapa caracteres regex em keywords … |

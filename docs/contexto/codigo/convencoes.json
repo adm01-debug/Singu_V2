@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (131)",
-   "co-localizado (__tests__) (110)",
+   "co-localizado (__tests__) (111)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)",
    "chore(deps): fecha o aviso alto do ws que travou o CI (#433)",
    "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)",
    "chore(edges): recupera coop003-executor e coop004-pacs-report para o repositório (#402)",
-   "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)",
-   "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)"
+   "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)"
   ]
  },
  "pr_template": null,

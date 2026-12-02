@@ -8083,9 +8083,11 @@
   ],
   "src/hooks/useBulkImport.ts": [
    "src/hooks/useAuth.tsx",
+   "src/hooks/useCompanies.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/errorMessages.ts"
+   "src/lib/errorMessages.ts",
+   "src/lib/externalData.ts"
   ],
   "src/hooks/useBulkRevalidate.ts": [
    "src/hooks/useAuth.tsx",

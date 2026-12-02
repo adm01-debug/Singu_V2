@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "304bd7259d40900b2cf1b73704c05bf09d59e71a",
+  "sha": "b60e585f5c25a851c7c9aa9e15a2d7235cce613a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 12:30 UTC",
-  "files_total": 4123,
-  "code_files": 3638,
-  "code_lines": 491308
+  "generated_at": "2026-12-02 12:49 UTC",
+  "files_total": 4124,
+  "code_files": 3639,
+  "code_lines": 491456
  },
  "version": "1.3.2",
- "facts_hash": "ee31e578a79f4a5c",
+ "facts_hash": "50a0969895210c83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1317,
    ".tsx": 1208,
-   ".ts": 948,
+   ".ts": 949,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -112506,7 +112506,7 @@
   {
    "module": "src/components",
    "files": 1024,
-   "lines": 153400,
+   "lines": 153404,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -112773,8 +112773,8 @@
   },
   {
    "module": "src/data",
-   "files": 75,
-   "lines": 22122,
+   "files": 76,
+   "lines": 22230,
    "tables": [],
    "exports": [
     "analyticsData.ts: PeriodComparison, calcChange, periodOptions, getSentimentColors, PontoEvolucao, toRelationshipEvolution",
@@ -112803,7 +112803,7 @@
     "discAdvancedData.ts: DISCProfileInfo, DISC_PROFILES, BlendProfileInfo, DISC_BLEND_PROFILES, CompatibilityInfo, DISC_COMPATIBILITY_MATRIX",
     "discTemplatesData.ts: DISCTemplate, DISC_TEMPLATES",
     "emotionalIntelligenceData.ts: EQ_PILLAR_INFO, EQ_KEYWORDS, EQ_LEVEL_INFO, EQ_SALES_STRATEGIES, getEQLevel, generatePillarInsights",
-    "exporterConfigs.ts: EntityType, ColumnConfig, entityConfigs",
+    "exporterConfigs.ts: EntityType, ColumnConfig, entityConfigs, extractColumnValue, buildSelectExpression",
     "metaprogramTemplates.ts: MetaprogramTemplate, METAPROGRAM_TEMPLATES, getAdaptedMessage, combineTemplateMessage",
     "neuroObjectionData.ts: ObjectionTemplate, OBJECTION_TEMPLATES",
     "neuroScriptSections.ts: ScriptSection, generateScriptSections",
@@ -112900,6 +112900,7 @@
     "src/data/__tests__/copywritingData.test.ts",
     "src/data/__tests__/discAdvancedData.test.ts",
     "src/data/__tests__/emotionalIntelligence.test.ts",
+    "src/data/__tests__/exporterConfigs.test.ts",
     "src/data/__tests__/metaprogramTemplates.test.ts",
     "src/data/__tests__/neuromarketingData.test.ts",
     "src/data/__tests__/nlpAdvancedCopywritingAdvanced.test.ts",
@@ -112957,7 +112958,7 @@
   {
    "module": "src/hooks",
    "files": 462,
-   "lines": 60757,
+   "lines": 60793,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -114801,9 +114802,6 @@
      "supabase/functions/mcp-server/index.ts",
      "supabase/functions/system-health/index.ts",
      "supabase/functions/whatsapp-import/index.ts"
-    ],
-    "insert": [
-     "src/hooks/useBulkImport.ts"
     ],
     "update": [
      "src/hooks/useNLPAutoAnalysis.ts"
@@ -172876,6 +172874,10 @@
     "line": "score: (slot.positiveRate * 0.6 + slot.responseRate * 0.4) * Math.log(slot.interactionCount + 1)"
    },
    {
+    "file": "src/hooks/useBulkImport.ts",
+    "line": "* falhava em 100% das linhas (CORE-009). Reaproveita a mesma traducao de"
+   },
+   {
     "file": "src/hooks/useCarnegieAnalysis.ts",
     "line": "// `acknowledgments * 0.3` e `interruptionIndicators: 0` — nenhum lia o texto."
    },
@@ -180828,6 +180830,42 @@
    {
     "file": "src/data/__tests__/emotionalIntelligence.test.ts",
     "name": "has development tips"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "exporterConfigs — empresas"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "não pede nenhuma coluna escalar que não existe em companies"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "tira email, telefone, cidade e estado das tabelas relacionais"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "não repete a mesma relação na expressão de select"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "extractColumnValue"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "devolve o valor escalar da própria linha"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "prefere o registro primário da relação"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "cai no primeiro registro quando nenhum é primário"
+   },
+   {
+    "file": "src/data/__tests__/exporterConfigs.test.ts",
+    "name": "devolve null quando a relação vem vazia ou ausente"
    },
    {
     "file": "src/data/__tests__/metaprogramTemplates.test.ts",
@@ -256398,7 +256436,7 @@
   },
   "src/components/data-export/AdvancedDataExporter.tsx": {
    "path": "src/components/data-export/AdvancedDataExporter.tsx",
-   "lines": 163,
+   "lines": 167,
    "exports": [
     "function AdvancedDataExporter"
    ],
@@ -266471,11 +266509,13 @@
   },
   "src/data/exporterConfigs.ts": {
    "path": "src/data/exporterConfigs.ts",
-   "lines": 66,
+   "lines": 96,
    "exports": [
     "type EntityType",
     "interface ColumnConfig",
-    "const entityConfigs"
+    "const entityConfigs",
+    "function extractColumnValue",
+    "function buildSelectExpression"
    ],
    "enums": [
     {
@@ -267605,6 +267645,22 @@
     "has descriptions in EN and PT",
     "has high and low characteristics",
     "has development tips"
+   ]
+  },
+  "src/data/__tests__/exporterConfigs.test.ts": {
+   "path": "src/data/__tests__/exporterConfigs.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "exporterConfigs — empresas",
+    "não pede nenhuma coluna escalar que não existe em companies",
+    "tira email, telefone, cidade e estado das tabelas relacionais",
+    "não repete a mesma relação na expressão de select",
+    "extractColumnValue",
+    "devolve o valor escalar da própria linha",
+    "prefere o registro primário da relação",
+    "cai no primeiro registro quando nenhum é primário",
+    "devolve null quando a relação vem vazia ou ausente"
    ]
   },
   "src/data/__tests__/metaprogramTemplates.test.ts": {
@@ -270121,7 +270177,7 @@
   },
   "src/hooks/useBulkImport.ts": {
    "path": "src/hooks/useBulkImport.ts",
-   "lines": 222,
+   "lines": 258,
    "exports": [
     "type ImportEntityType",
     "function mapImportBatch",
@@ -270130,10 +270186,6 @@
    "tables": [
     {
      "table": "contacts",
-     "op": "insert"
-    },
-    {
-     "table": "companies",
      "op": "insert"
     }
    ],
@@ -270157,6 +270209,9 @@
    ],
    "hooks": [
     "useBulkImport"
+   ],
+   "percents": [
+    "* falhava em 100% das linhas (CORE-009). Reaproveita a mesma traducao de"
    ]
   },
   "src/hooks/useBulkRevalidate.ts": {
@@ -312656,10 +312711,22 @@
   }
  },
  "git": {
-  "sha": "304bd7259d40900b2cf1b73704c05bf09d59e71a",
+  "sha": "b60e585f5c25a851c7c9aa9e15a2d7235cce613a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b60e585",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)",
+    "files": [
+     "src/components/data-export/AdvancedDataExporter.tsx",
+     "src/data/__tests__/exporterConfigs.test.ts",
+     "src/data/exporterConfigs.ts",
+     "src/hooks/useBulkImport.ts"
+    ]
+   },
    {
     "sha": "304bd72",
     "date": "2026-12-02",
@@ -313009,17 +313076,6 @@
     "files": [
      "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql"
     ]
-   },
-   {
-    "sha": "9ef9d6b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: destrava o gate RLS (timeout do advisory lock e 6 varreduras no audit_log) (#409)",
-    "files": [
-     "tests/rls/merge_company_name_override.sql",
-     "tests/rls/merge_records_atomic.sql",
-     "tests/rls/run.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -313092,15 +313148,15 @@
     2
    ],
    [
-    "package-lock.json",
+    "src/components/data-export/AdvancedDataExporter.tsx",
     1
    ],
    [
-    "supabase/functions/send-sms-campaign/index.ts",
+    "src/data/__tests__/exporterConfigs.test.ts",
     1
    ],
    [
-    "supabase/functions/coop003-executor/index.ts",
+    "src/data/exporterConfigs.ts",
     1
    ]
   ]
