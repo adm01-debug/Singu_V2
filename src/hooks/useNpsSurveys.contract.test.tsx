@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { useNpsSurveys } from './useNpsSurveys';
 
-const mocks = vi.hoisted(() => ({ from: vi.fn(), success: vi.fn(), error: vi.fn() }));
+const mocks = vi.hoisted(() => ({ from: vi.fn(), invoke: vi.fn(), success: vi.fn(), error: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'dono' } }) }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from } }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mocks.from, functions: { invoke: mocks.invoke } } }));
 vi.mock('sonner', () => ({ toast: { success: mocks.success, error: mocks.error } }));
 
 function queryResult(data: unknown, error: Error | null = null) {
@@ -26,20 +26,55 @@ beforeEach(() => {
   vi.clearAllMocks();
   client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   mocks.from.mockReturnValue(queryResult([]));
+  mocks.invoke.mockResolvedValue({ data: { ok: true, channel: 'email' }, error: null });
 });
 afterEach(() => client.clear());
 
 describe('Contrato de pesquisas NPS', () => {
-  it('cria um link NPS pendente sem simular entrega', async () => {
+  it('cria a pesquisa pendente e manda a edge enviar — quem entrega é send-survey', async () => {
     const query = queryResult({ id: 'pesquisa', public_token: 'token' });
     const { result } = renderHook(() => useNpsSurveys(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     mocks.from.mockReturnValueOnce(query);
     await act(async () => { await result.current.createSurvey({ contact_id: 'contato' }); });
     expect(query.insert).toHaveBeenCalledWith(expect.objectContaining({ survey_type: 'nps', status: 'pending' }));
+    // O status 'sent' e o sent_at são gravados pela própria edge, nunca pelo front.
     expect(query.insert.mock.calls[0][0]).not.toHaveProperty('sent_at');
     expect(query.insert.mock.calls[0][0]).not.toHaveProperty('score');
-    expect(mocks.success).toHaveBeenCalledWith('Pesquisa criada! Compartilhe o link com o contato.');
+    expect(mocks.invoke).toHaveBeenCalledWith('send-survey', { body: { surveyId: 'pesquisa' } });
+    expect(mocks.success).toHaveBeenCalledWith('Pesquisa NPS enviada por e-mail!');
+  });
+
+  it('avisa o canal real confirmado pela edge', async () => {
+    mocks.invoke.mockResolvedValue({ data: { ok: true, channel: 'whatsapp' }, error: null });
+    const { result } = renderHook(() => useNpsSurveys(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    mocks.from.mockReturnValueOnce(queryResult({ id: 'pesquisa', public_token: 'token' }));
+    await act(async () => { await result.current.createSurvey({ contact_id: 'contato', channel: 'whatsapp' }); });
+    expect(mocks.success).toHaveBeenCalledWith('Pesquisa NPS enviada por WhatsApp!');
+  });
+
+  it('envio não confirmado não é anunciado como enviado', async () => {
+    mocks.invoke.mockResolvedValue({ data: null, error: { message: 'canal indisponível' } });
+    const { result } = renderHook(() => useNpsSurveys(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    mocks.from.mockReturnValueOnce(queryResult({ id: 'pesquisa', public_token: 'token' }));
+    await act(async () => {
+      await expect(result.current.createSurvey({ contact_id: 'contato' })).rejects.toThrow(/não enviada/);
+    });
+    expect(mocks.success).not.toHaveBeenCalled();
+    expect(mocks.error).toHaveBeenCalledWith(expect.stringContaining('não enviada'));
+  });
+
+  it('edge que responde sem ok também não vira sucesso', async () => {
+    mocks.invoke.mockResolvedValue({ data: { ok: false, channel: 'email' }, error: null });
+    const { result } = renderHook(() => useNpsSurveys(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    mocks.from.mockReturnValueOnce(queryResult({ id: 'pesquisa', public_token: 'token' }));
+    await act(async () => {
+      await expect(result.current.createSurvey({ contact_id: 'contato' })).rejects.toThrow(/não foi confirmado/);
+    });
+    expect(mocks.success).not.toHaveBeenCalled();
   });
   it('usa a nota NPS zero nos indicadores e separa a consulta por tipo', async () => {
     const query = queryResult([{ status: 'answered', score: 0 }, { status: 'answered', score: 10 }, { status: 'pending', score: null }]);

@@ -65,10 +65,11 @@ export function SendSurveyDialog({ open, onOpenChange }: Props) {
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-success" />
-                Pesquisa criada!
+                Pesquisa enviada!
               </DialogTitle>
               <DialogDescription>
-                Compartilhe este link com o contato. Ele poderá responder sem precisar fazer login.
+                O contato recebeu o link pelo canal escolhido. Guarde o endereço abaixo caso
+                precise reenviar por outro meio — ele responde sem precisar fazer login.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
@@ -89,7 +90,7 @@ export function SendSurveyDialog({ open, onOpenChange }: Props) {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                💡 Dica: cole este link no email, WhatsApp ou SMS que enviar ao cliente.
+                💡 O envio já foi feito. Use este link só se precisar reenviar por outro meio.
               </p>
             </div>
             <DialogFooter>
@@ -125,15 +126,13 @@ export function SendSurveyDialog({ open, onOpenChange }: Props) {
                   <SelectContent>
                     <SelectItem value="email">Email</SelectItem>
                     <SelectItem value="whatsapp">WhatsApp</SelectItem>
-                    <SelectItem value="sms">SMS</SelectItem>
-                    <SelectItem value="in_app">In-app</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={handleClose}>Cancelar</Button>
-              <Button onClick={handleSend} disabled={!contactId || isCreating}>Gerar link</Button>
+              <Button onClick={handleSend} disabled={!contactId || isCreating}>{isCreating ? 'Enviando...' : 'Enviar pesquisa'}</Button>
             </DialogFooter>
           </>
         )}
