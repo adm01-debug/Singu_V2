@@ -2,7 +2,18 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 121 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-01)
+## Baseline atual — 122 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-02)
+
+O delta de +1 sobre a rodada de 2026-12-01 é `apply_retention_policies()`
+(migration `20261202134740_retencao_lgpd_tabela_funcao_e_cron.sql`), a rotina de retenção LGPD:
+percorre `data_retention_policies` ativas e apaga linhas além do prazo em cada tabela.
+`SECURITY DEFINER` porque precisa apagar em tabelas cuja RLS é por dono e a execução é do
+`pg_cron`, sem usuário logado. `SET search_path = public, pg_temp`, `REVOKE ALL` de
+`PUBLIC`/`anon`/`authenticated` e `EXECUTE` só para `service_role` — sem exposição a `anon`,
+logo fora da invariante 2. O nome da tabela e a coluna de data vêm de `format('%I', ...)` sobre
+`data_retention_policies`, cuja escrita é restrita a `admin` e `service_role`.
+
+### Rodada 2026-12-01 — 121 DEFINERs
 
 O delta de +1 sobre a rodada de 2026-11-26 é `_connection_encryption_key()`
 (migration `20261201015644_connection_encryption_key_via_vault.sql`), que lê a chave simétrica

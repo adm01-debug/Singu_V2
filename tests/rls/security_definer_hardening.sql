@@ -48,11 +48,11 @@ BEGIN
     RAISE EXCEPTION 'DEFINER exposto a anon usando auth.uid() (padrão inseguro): %', uses_authuid;
   END IF;
 
-  IF total <> 121 THEN
-        RAISE EXCEPTION 'baseline DEFINER esperado = 121; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 122 THEN
+        RAISE EXCEPTION 'baseline DEFINER esperado = 122; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-    RAISE NOTICE 'OK — 121/121 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+    RAISE NOTICE 'OK — 122/122 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
