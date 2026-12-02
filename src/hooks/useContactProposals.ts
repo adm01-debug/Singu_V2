@@ -2,21 +2,29 @@ import { useQuery } from '@tanstack/react-query';
 import { queryExternalData } from '@/lib/externalData';
 import { useAuth } from './useAuth';
 
+/** Os 6 valores aceitos por `proposals_status_check`. */
+export type StatusProposta = 'rascunho' | 'enviada' | 'visualizada' | 'aceita' | 'rejeitada' | 'expirada';
+
+/** Colunas reais de public.proposals — o tipo anterior usava nomes em inglês que não existem. */
 export interface ContactProposal {
   id: string;
-  contact_id: string;
-  deal_id?: string;
-  title: string;
-  value?: number;
-  status?: string;
-  sent_at?: string;
-  viewed_at?: string;
-  accepted_at?: string;
-  rejected_at?: string;
-  expires_at?: string;
-  notes?: string;
+  company_id?: string | null;
+  contact_id?: string | null;
+  deal_id?: string | null;
+  user_id?: string;
+  numero?: string | null;
+  titulo: string;
+  descricao?: string | null;
+  valor_total?: number | null;
+  desconto_percentual?: number | null;
+  valor_final?: number | null;
+  status?: StatusProposta | null;
+  validade_dias?: number | null;
+  data_envio?: string | null;
+  data_resposta?: string | null;
+  motivo_rejeicao?: string | null;
   created_at: string;
-  updated_at?: string;
+  updated_at?: string | null;
 }
 
 export function useContactProposals(contactId?: string) {

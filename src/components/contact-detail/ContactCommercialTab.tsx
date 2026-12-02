@@ -30,6 +30,7 @@ import { parseApiError } from '@/lib/errorMessages';
 
 interface Props {
   contactId: string;
+  companyId?: string;
 }
 
 const TREND_ICONS: Record<string, typeof TrendingUp> = {
@@ -38,7 +39,7 @@ const TREND_ICONS: Record<string, typeof TrendingUp> = {
   stable: Minus,
 };
 
-export function ContactCommercialTab({ contactId }: Props) {
+export function ContactCommercialTab({ contactId, companyId }: Props) {
   const { user } = useAuth();
 
   const { data, error, refetch } = useQuery({
@@ -114,7 +115,7 @@ export function ContactCommercialTab({ contactId }: Props) {
 
       {/* New commercial cards */}
       <DealsCard contactId={contactId} />
-      <ProposalsCard contactId={contactId} />
+      <ProposalsCard contactId={contactId} companyId={companyId} />
       <MeetingsCard contactId={contactId} />
       <TasksCard contactId={contactId} />
       <EmailLogsCard contactId={contactId} />

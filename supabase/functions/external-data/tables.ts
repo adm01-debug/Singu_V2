@@ -41,6 +41,10 @@ export const ALLOWED_RPCS = [
   'get_all_tags', 'add_company_tag', 'get_companies_by_tag',
   // ── Company Upserts ──
   'upsert_company_email', 'upsert_company_phone', 'upsert_company_social_media', 'upsert_company_address',
+  // ── Propostas ──
+  // create/send/respond apenas. update_proposal_status e get_proposal_metrics estão quebradas
+  // em produção (gravam colunas que não existem e filtram status em inglês que o CHECK proíbe).
+  'create_proposal', 'send_proposal', 'respond_to_proposal',
   // ── Deals / Pipeline ──
   'create_deal', 'get_deals_pipeline', 'get_pipeline_summary',
   'get_weighted_forecast', 'get_stage_velocity', 'get_stalled_deals',
