@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { MultiStepProgress } from '@/components/ui/multi-step-progress';
+import { Progress } from '@/components/ui/progress';
 import { Upload, FileSpreadsheet, CheckCircle2, AlertTriangle, X } from 'lucide-react';
 import { useBulkImport, type ImportEntityType } from '@/hooks/useBulkImport';
 import { cn } from '@/lib/utils';
@@ -26,7 +27,7 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
     onOpenChange?.(valor);
   };
   const fileRef = useRef<HTMLInputElement>(null);
-  const { parseFile, preview, headers, file, validFields, importMutation, reset, isImporting } = useBulkImport(entityType);
+  const { parseFile, preview, headers, file, validFields, importMutation, reset, progresso, cancelarImportacao, isImporting } = useBulkImport(entityType);
 
   const label = entityType === 'contacts' ? 'Contatos' : 'Empresas';
 
@@ -51,7 +52,16 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
   const unmatchedHeaders = headers.filter(h => !validFields.includes(h) && h !== 'user_id');
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); else setOpen(true); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        // Durante a gravação o diálogo não fecha: esconder a barra deixaria o
+        // usuário sem saber que o CSV continua entrando no banco.
+        if (isImporting) return;
+        if (!v) handleClose();
+        else setOpen(true);
+      }}
+    >
       {trigger !== null && (
       <DialogTrigger asChild>
         {trigger ?? (
@@ -96,7 +106,7 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
                 <FileSpreadsheet className="h-4 w-4 text-primary" />
                 <span className="text-sm font-medium">{file.name}</span>
               </div>
-              <Button variant="ghost" size="icon" aria-label="Fechar" onClick={reset} className="h-8 w-8">
+              <Button variant="ghost" size="icon" aria-label="Fechar" onClick={reset} disabled={isImporting} className="h-8 w-8">
                 <X className="h-4 w-4" />
               </Button>
             </div>
@@ -145,6 +155,22 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
               </div>
             )}
 
+            {/* Progresso da gravação */}
+            {isImporting && (
+              <div className="space-y-2" role="status" aria-live="polite">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium">Gravando registros...</span>
+                  <span className="text-muted-foreground tabular-nums">
+                    {progresso ? `${progresso.processados} de ${progresso.total}` : 'lendo o arquivo'}
+                  </span>
+                </div>
+                <Progress value={progresso && progresso.total > 0 ? (progresso.processados / progresso.total) * 100 : 0} />
+                <p className="text-xs text-muted-foreground">
+                  Cancelar para no fim do lote atual. O que já foi gravado continua gravado.
+                </p>
+              </div>
+            )}
+
             {/* Import result */}
             {importMutation.isSuccess && importMutation.data && (
               <div className={cn(
@@ -152,7 +178,9 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
                 importMutation.data.errors.length === 0 ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
               )}>
                 <p className="font-medium">
-                  {importMutation.data.success}/{importMutation.data.total} importados com sucesso
+                  {importMutation.data.cancelado
+                    ? `Interrompido: ${importMutation.data.success} de ${importMutation.data.total} gravados`
+                    : `${importMutation.data.success}/${importMutation.data.total} importados com sucesso`}
                 </p>
                 {importMutation.data.errors.length > 0 && (
                   <ScrollArea className="max-h-[100px] mt-2">
@@ -166,13 +194,18 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
 
             {/* Actions */}
             <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={handleClose}>Cancelar</Button>
-              <Button
-                onClick={handleImport}
-                disabled={isImporting || matchedHeaders.length === 0}
-              >
-                {isImporting ? 'Importando...' : `Importar ${label}`}
-              </Button>
+              {isImporting ? (
+                <Button variant="destructive" onClick={cancelarImportacao}>
+                  Cancelar importação
+                </Button>
+              ) : (
+                <>
+                  <Button variant="outline" onClick={handleClose}>Cancelar</Button>
+                  <Button onClick={handleImport} disabled={matchedHeaders.length === 0}>
+                    Importar {label}
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         )}
