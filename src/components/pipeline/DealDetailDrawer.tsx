@@ -31,6 +31,7 @@ import { type PipelineDeal } from '@/hooks/usePipeline';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { montarPayloadDeFechamento } from '@/lib/dealClosing';
 import { Loader2, DollarSign, Trash2, Trophy, Frown } from 'lucide-react';
 import { updateExternalData, deleteExternalData } from '@/lib/externalData';
 import { useQueryClient } from '@tanstack/react-query';
@@ -179,13 +180,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
     if (!deal) return;
     setIsSaving(true);
     try {
-      const { error } = await updateExternalData('deals', deal.id, { 
-        status: status === 'won' ? 'ganho' : 'perdido',
-        ...(!['ganho', 'perdido', 'won', 'lost'].includes(deal.status ?? '')
-          ? { closed_at: new Date().toISOString() } : {}),
-        pipeline_stage: status === 'won' ? 'fechamento' : deal.pipeline_stage,
-        probabilidade: status === 'won' ? 100 : 0
-      });
+      const { error } = await updateExternalData('deals', deal.id, montarPayloadDeFechamento(deal, status));
       if (error) throw error;
       toast.success(status === 'won' ? 'Parabéns! Deal Ganho! 🏆' : 'Deal marcado como perdido.');
       invalidateDealQueries();
