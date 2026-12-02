@@ -16,7 +16,7 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
-import { entityConfigs, EntityType, ColumnConfig } from '@/data/exporterConfigs';
+import { entityConfigs, EntityType, ColumnConfig, buildSelectExpression, extractColumnValue } from '@/data/exporterConfigs';
 
 type ExportFormat = 'csv' | 'json';
 
@@ -41,9 +41,10 @@ export function AdvancedDataExporter({ entityType, className }: AdvancedDataExpo
   const handleExport = async () => {
     setIsExporting(true); setExportComplete(false);
     try {
-      const selectedColumns = columns.filter(col => col.selected).map(col => col.key);
+      const selectedConfigs = columns.filter(col => col.selected);
+      const selectedColumns = selectedConfigs.map(col => col.key);
       if (selectedColumns.length === 0) { toast.error('Selecione pelo menos uma coluna para exportar'); setIsExporting(false); return; }
-      let query = supabase.from(entityType).select(selectedColumns.join(',')).eq('user_id', user?.id ?? '');
+      let query = supabase.from(entityType).select(buildSelectExpression(selectedConfigs)).eq('user_id', user?.id ?? '');
       if (dateRange.from) query = query.gte('created_at', dateRange.from.toISOString());
       if (dateRange.to) query = query.lte('created_at', dateRange.to.toISOString());
       const { data, error } = await query;
@@ -52,11 +53,14 @@ export function AdvancedDataExporter({ entityType, className }: AdvancedDataExpo
 
       let content: string, mimeType: string, filename: string;
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      // Achata as relacoes embutidas para que a saida tenha exatamente as colunas escolhidas.
+      const flatRows = (data as unknown as Record<string, unknown>[]).map(row =>
+        Object.fromEntries(selectedConfigs.map(col => [col.key, extractColumnValue(row, col)])));
       if (format === 'json') {
-        content = JSON.stringify(data, null, 2); mimeType = 'application/json'; filename = `${entityType}_${timestamp}.json`;
+        content = JSON.stringify(flatRows, null, 2); mimeType = 'application/json'; filename = `${entityType}_${timestamp}.json`;
       } else {
         const headers = selectedColumns.join(',');
-        const rows = (data as unknown as Record<string, unknown>[]).map(row => selectedColumns.map(col => {
+        const rows = flatRows.map(row => selectedColumns.map(col => {
           const value = row[col];
           if (value === null || value === undefined) { return ''; }
           if (Array.isArray(value)) { return `"${value.join('; ')}"`; }
