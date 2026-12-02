@@ -68,9 +68,7 @@ const Empresas = () => {
   const [localSearch, setLocalSearch] = useState(() => searchParams.get('q') || '');
   const [viewMode, setViewMode] = useState<ViewMode>(() => (searchParams.get('view') as ViewMode) || 'grid');
   const [gridColumns, setGridColumns] = useState<GridColumns>(() => { const c = searchParams.get('cols'); return c ? (Number(c) as GridColumns) : 3; });
-  // Entrada de fora com ?novo=1 (command bar, briefing) abre o formulario de
-  // nova empresa. O efeito que reescreve a querystring limpa o parametro.
-  const [isFormOpen, setIsFormOpen] = useState(() => searchParams.get('novo') === '1');
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [deletingCompany, setDeletingCompany] = useState<Company | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -87,6 +85,15 @@ const Empresas = () => {
       return [{ column: sortBy, order: sortOrder }];
     }
   });
+
+  // Entrada de fora com ?novo=1 (command bar, briefing) abre o formulario de
+  // nova empresa. Tem de ser efeito, nao valor inicial de estado: vindo do
+  // Ctrl+K em /empresas a rota nao remonta, entao um inicializador nunca
+  // rodaria de novo e a acao nao abria nada. Declarado antes do efeito que
+  // reescreve a querystring, que e quem limpa o parametro.
+  useEffect(() => {
+    if (searchParams.get('novo') === '1') setIsFormOpen(true);
+  }, [searchParams]);
 
   useEffect(() => {
     const params = new URLSearchParams();
