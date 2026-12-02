@@ -3881,12 +3881,13 @@
     "RapportCard"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 177,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAIApprovals",
     "useRapportIntel",
-    "useRapportPoints"
+    "useRapportPoints",
+    "useRapportSources"
    ],
    "tabelas": [],
    "edges": [],
@@ -4334,12 +4335,13 @@
     "ContactBehavioralTab"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 475,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAuth",
     "useDashboardMappedData",
-    "useFicha360NLP"
+    "useFicha360NLP",
+    "useRapportSources"
    ],
    "tabelas": [
     "cognitive_bias_history",
@@ -8116,12 +8118,13 @@
     "DadosPessoaisCard"
    ],
    "export_default": null,
-   "linhas": 611,
+   "linhas": 613,
    "dominio": "components/ficha-360",
    "hooks_locais": [
     "useAIApprovals",
     "useFamilyHistory",
-    "useRapportIntelMutation"
+    "useRapportIntelMutation",
+    "useRapportSources"
    ],
    "tabelas": [
     "contacts"
@@ -8552,11 +8555,12 @@
     "TagsInteresseCard"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 166,
    "dominio": "components/ficha-360",
    "hooks_locais": [
     "useAIApprovals",
-    "useFicha360Filters"
+    "useFicha360Filters",
+    "useRapportSources"
    ],
    "tabelas": [],
    "edges": [],
@@ -15727,7 +15731,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 341,
+   "usado_por": 342,
    "orfao": false
   },
   {

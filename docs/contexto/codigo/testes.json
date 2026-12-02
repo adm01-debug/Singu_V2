@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 304,
+ "total": 305,
  "por_tipo": {
   "contrato": 42,
   "e2e": 12,
   "pytest": 9,
-  "unit": 239
+  "unit": 240
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 133
+   "arquivos": 134
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1999,6 +1999,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/useRapportSources.test.tsx",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useRapportSources.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/useRestoreEntity.test.tsx",
    "tipo": "unit",
    "linhas": 35,
@@ -2953,6 +2962,7 @@
   "src/hooks/usePortfolioCompatibility.ts": 1,
   "src/hooks/useProactiveIntelligence.ts": 1,
   "src/hooks/useRFMAnalysis.ts": 2,
+  "src/hooks/useRapportSources.ts": 1,
   "src/hooks/useReportsAnalytics.ts": 1,
   "src/hooks/useRestoreEntity.ts": 3,
   "src/hooks/useSequenceProcessor.ts": 1,

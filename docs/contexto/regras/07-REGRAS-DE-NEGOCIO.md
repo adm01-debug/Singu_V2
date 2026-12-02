@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8e4fe6e41` · branch `main` · 2026-12-02 15:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1735c949e0` · branch `main` · 2026-12-02 15:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1619,7 +1619,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `all` | compara | `src/hooks/useDealRooms.ts`<br>`src/pages/AdminConexoesLogs.tsx` |
 | `status` | `already_complete` | escreve | `supabase/functions/enrich-contacts/index.ts` |
 | `status` | `answered` | compara, escreve | `src/components/csat/CSATPanel.tsx`<br>`src/hooks/useCSATSurveys.ts`<br>`src/hooks/useNpsSurveys.ts`<br>`src/pages/NPS.tsx`<br>`src/pages/PublicSurvey.tsx` |
-| `status` | `approved` | compara, escreve | `src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
+| `status` | `approved` | compara, escreve, filtra | `src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useRapportSources.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
 | `status` | `archived` | compara | `src/components/sequences/SequenceCard.tsx` |
 | `status` | `ativo` | compara, filtra | `src/components/company-detail/CompanyProfileCard.tsx`<br>`supabase/functions/coop004-pacs-report/index.ts` |
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
@@ -4180,7 +4180,7 @@ _nenhum item encontrado_
 | `}, 60 * 60 * 1000);` | `src/hooks/useNotifications.ts` |
 | `expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/hooks/useNpsSurveys.ts` |
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/useObjectionContextSummary.ts` |
-| … +245 linhas — lista completa em `context.json` | |
+| … +246 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4370,6 +4370,7 @@ _nenhum item encontrado_
 | 12 | `src/hooks/useRFMAnalysis.ts` |
 | 1 | `src/hooks/useRFMSegmentConfig.ts` |
 | 20 | `src/hooks/useRFMSegmentConfig.ts` |
+| 500 | `src/hooks/useRapportSources.ts` |
 | 10 | `src/hooks/useRealtimeNotifications.ts` |
 | 20 | `src/hooks/useRealtimeNotifications.ts` |
 | 20 | `src/hooks/useRevOps.ts` |
@@ -4485,8 +4486,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/health/index.ts` |
 | 1 | `supabase/functions/health-aggregate/index.ts` |
 | 5000 | `supabase/functions/intent-aggregator/index.ts` |
-| 1000 | `supabase/functions/mql-evaluator/index.ts` |
-| … +23 linhas — lista completa em `context.json` | |
+| … +24 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -4828,7 +4828,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3401 testes em 279 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3407 testes em 280 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4987,6 +4987,7 @@ _nenhum item encontrado_
 | `src/hooks/useImportantDates.test.tsx` | 6 | datas importantes respeitam o dia local · aniversário em %s ocorre em %s (%i dias) · mantém eventos recorrentes de hoje e distingue ontem e amanhã · preserva o dia do aniversário de um familiar … |
 | `src/hooks/usePipeline.contract.test.tsx` | 6 | Contrato de negócios individuais do Pipeline · consulta registros do dono e preserva o fechamento e os nomes relacionados · preserva status vazio e exclui negócios perdidos e arquivados depois da consulta · carrega todas as páginas quando há mais de mil negócios … |
 | `src/hooks/useProactiveIntelligence.test.tsx` | 6 | aniversários na Inteligência Proativa · não recomenda aniversário fora da janela: %s · prepara amanhã na virada do ano · reflete a data editada sem remontar a ficha … |
+| `src/hooks/useRapportSources.test.tsx` | 6 | Fontes das sugestões aprovadas de rapport · agrupa valor -> fonte por tipo de sugestão · ignora linha sem tipo, sem valor ou sem fonte em vez de criar chave vazia · lê só as sugestões aprovadas do contato e do dono … |
 | `src/hooks/__tests__/canonical-rfm-day-contracts.test.tsx` | 6 | RFM conserva recomendações do produtor e metadados existentes · normaliza IDs locais estáveis e marca o impacto ausente sem inventar uma estimativa · Meu Dia distingue falha, carregamento e ausência de login · encerra carregamento ao falhar e recupera os dados após nova tentativa … |
 | `src/hooks/__tests__/company-composite.contract.test.ts` | 6 | dados compostos da empresa no contrato canônico · converte os três formatos reais do formulário sem perder dados · identifica WhatsApp sem assumir um tipo de aparelho e mantém o enum canônico explícito · deduplica os aliases básicos sem substituir os metadados compostos … |
 | `src/hooks/__tests__/contact-detail-external-retry.test.tsx` | 6 | Consulta do contato disponível apenas na fonte externa · limpa somente a ficha cuja ausência foi confirmada nas duas fontes; cache=%s · limita retries de indisponibilidade sem declarar ausência; cache=%s · Recuperação da ficha com o cliente externo real e transporte simulado … |

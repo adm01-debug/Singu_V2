@@ -23241,6 +23241,7 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRapportPoints",
+    "useRapportSources",
     "useRealtimeNotifications",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -23703,6 +23704,7 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRapportPoints",
+    "useRapportSources",
     "useRealtimeNotifications",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -24077,7 +24079,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1075
+   "arquivos_puxados": 1076
   },
   {
    "protegida": true,
@@ -24398,6 +24400,7 @@
     "useRapportIntelList",
     "useRapportIntelMutation",
     "useRapportPoints",
+    "useRapportSources",
     "useRealtimeNotifications",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -24787,6 +24790,7 @@
     "useRapportIntelList",
     "useRapportIntelMutation",
     "useRapportPoints",
+    "useRapportSources",
     "useRealtimeNotifications",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -25079,7 +25083,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 867
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,

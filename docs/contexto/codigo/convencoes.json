@@ -11,7 +11,7 @@
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (395)",
+   "src/hooks (396)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -21,7 +21,7 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (133)",
+   "co-localizado (*.test) (134)",
    "co-localizado (__tests__) (116)",
    "tests/ (26)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(rapport): origem do hobby/interesse volta a aparecer no perfil (#443)",
    "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)",
    "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)",
    "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)",
-   "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)",
-   "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)"
+   "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)"
   ]
  },
  "pr_template": null,

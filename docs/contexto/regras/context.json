@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8e4fe6e41fcc0cf1b7bff829934defd501a134d",
+  "sha": "1735c949e0317e2f9503aa1ac1d113ef26253add",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 15:01 UTC",
-  "files_total": 4132,
-  "code_files": 3647,
-  "code_lines": 492197
+  "generated_at": "2026-12-02 15:36 UTC",
+  "files_total": 4134,
+  "code_files": 3649,
+  "code_lines": 492332
  },
  "version": "1.3.2",
- "facts_hash": "b2df7cc63bcb7bcd",
+ "facts_hash": "dd1a28eeb61c93d2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,8 +273,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1216,
-   ".ts": 949,
+   ".tsx": 1217,
+   ".ts": 950,
    ".mjs": 123,
    ".py": 22,
    ".js": 18,
@@ -102123,7 +102123,7 @@
      "get_score_explicability",
      "has_role"
     ],
-    "deps_count": 286
+    "deps_count": 287
    },
    {
     "path": "",
@@ -102714,7 +102714,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -104672,7 +104672,7 @@
      "seed_conversation_topics",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 435
+    "deps_count": 436
    },
    {
     "path": "/survey/:token",
@@ -110957,6 +110957,10 @@
     "file": "src/hooks/useRapportPoints.ts"
    },
    {
+    "name": "useRapportSources",
+    "file": "src/hooks/useRapportSources.ts"
+   },
+   {
     "name": "useRealtimeNotifications",
     "file": "src/hooks/useRealtimeNotifications.ts"
    },
@@ -112506,7 +112510,7 @@
   {
    "module": "src/components",
    "files": 1030,
-   "lines": 153961,
+   "lines": 153970,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -112957,8 +112961,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 464,
-   "lines": 60913,
+   "files": 466,
+   "lines": 61039,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -117013,6 +117017,7 @@
    "suggested_rapport_intel": {
     "select": [
      "src/hooks/useAIApprovals.ts",
+     "src/hooks/useRapportSources.ts",
      "src/hooks/useSocialIntelligence.ts"
     ],
     "update": [
@@ -119734,7 +119739,9 @@
    "suggested_rapport_intel": [
     "contact_id",
     "id",
+    "source",
     "status",
+    "type",
     "user_id",
     "value"
    ],
@@ -161552,6 +161559,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useRapportSources.ts",
+    "field": "status",
+    "value": "approved",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useRealtimeNotifications.ts",
     "field": "type",
     "value": "alert",
@@ -171447,6 +171460,10 @@
    },
    {
     "file": "src/hooks/useRapportPoints.ts",
+    "line": "staleTime: 10 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useRapportSources.ts",
     "line": "staleTime: 10 * 60 * 1000,"
    },
    {
@@ -182008,6 +182025,30 @@
    {
     "file": "src/hooks/useRFMAnalysis.persistence.test.tsx",
     "name": "rejeita uma resposta de persistência com contagem incompleta"
+   },
+   {
+    "file": "src/hooks/useRapportSources.test.tsx",
+    "name": "Fontes das sugestões aprovadas de rapport"
+   },
+   {
+    "file": "src/hooks/useRapportSources.test.tsx",
+    "name": "agrupa valor -> fonte por tipo de sugestão"
+   },
+   {
+    "file": "src/hooks/useRapportSources.test.tsx",
+    "name": "ignora linha sem tipo, sem valor ou sem fonte em vez de criar chave vazia"
+   },
+   {
+    "file": "src/hooks/useRapportSources.test.tsx",
+    "name": "lê só as sugestões aprovadas do contato e do dono"
+   },
+   {
+    "file": "src/hooks/useRapportSources.test.tsx",
+    "name": "não consulta sem contato"
+   },
+   {
+    "file": "src/hooks/useRapportSources.test.tsx",
+    "name": "propaga erro da consulta em vez de devolver fontes vazias"
    },
    {
     "file": "src/hooks/useRestoreEntity.test.tsx",
@@ -213066,6 +213107,10 @@
     "limit": "20"
    },
    {
+    "file": "src/hooks/useRapportSources.ts",
+    "limit": "500"
+   },
+   {
     "file": "src/hooks/useRealtimeNotifications.ts",
     "limit": "10"
    },
@@ -217297,7 +217342,8 @@
      "approved": [
       "compara:src/pages/admin/AdminSegurancaPage.tsx",
       "escreve:src/hooks/useAIApprovals.ts",
-      "escreve:src/hooks/usePasswordResetRequests.ts"
+      "escreve:src/hooks/usePasswordResetRequests.ts",
+      "filtra:src/hooks/useRapportSources.ts"
      ],
      "overdue": [
       "escreve:src/hooks/useContactCadence.ts"
@@ -253003,7 +253049,7 @@
   },
   "src/components/contact-detail/ContactBehavioralTab.tsx": {
    "path": "src/components/contact-detail/ContactBehavioralTab.tsx",
-   "lines": 472,
+   "lines": 475,
    "tables": [
     {
      "table": "disc_analysis_history",
@@ -254065,7 +254111,7 @@
   },
   "src/components/contact-detail/behavioral-tab/RapportCard.tsx": {
    "path": "src/components/contact-detail/behavioral-tab/RapportCard.tsx",
-   "lines": 175,
+   "lines": 177,
    "exports": [
     "function RapportCard"
    ],
@@ -257582,7 +257628,7 @@
   },
   "src/components/ficha-360/DadosPessoaisCard.tsx": {
    "path": "src/components/ficha-360/DadosPessoaisCard.tsx",
-   "lines": 611,
+   "lines": 613,
    "exports": [
     "const DadosPessoaisCard"
    ],
@@ -257957,7 +258003,7 @@
   },
   "src/components/ficha-360/TagsInteresseCard.tsx": {
    "path": "src/components/ficha-360/TagsInteresseCard.tsx",
-   "lines": 164,
+   "lines": 166,
    "exports": [
     "const TagsInteresseCard"
    ],
@@ -268865,7 +268911,7 @@
   },
   "src/hooks/useAIApprovals.ts": {
    "path": "src/hooks/useAIApprovals.ts",
-   "lines": 125,
+   "lines": 126,
    "exports": [
     "interface SuggestedRapportIntel",
     "function useAIApprovals"
@@ -282315,7 +282361,7 @@
   },
   "src/hooks/useRapportIntelView.ts": {
    "path": "src/hooks/useRapportIntelView.ts",
-   "lines": 60,
+   "lines": 59,
    "exports": [
     "interface RapportIntel",
     "function useRapportIntel",
@@ -282366,6 +282412,61 @@
    "temporal": [
     "gcTime: 20 * 60 * 1000,",
     "staleTime: 10 * 60 * 1000,"
+   ]
+  },
+  "src/hooks/useRapportSources.test.tsx": {
+   "path": "src/hooks/useRapportSources.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "Fontes das sugestões aprovadas de rapport",
+    "agrupa valor -> fonte por tipo de sugestão",
+    "ignora linha sem tipo, sem valor ou sem fonte em vez de criar chave vazia",
+    "lê só as sugestões aprovadas do contato e do dono",
+    "não consulta sem contato",
+    "propaga erro da consulta em vez de devolver fontes vazias"
+   ]
+  },
+  "src/hooks/useRapportSources.ts": {
+   "path": "src/hooks/useRapportSources.ts",
+   "lines": 45,
+   "exports": [
+    "type FontesDeRapport",
+    "const SEM_FONTES",
+    "function montarFontes",
+    "function useRapportSources"
+   ],
+   "tables": [
+    {
+     "table": "suggested_rapport_intel",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "suggested_rapport_intel": [
+     "contact_id",
+     "source",
+     "status",
+     "type",
+     "user_id",
+     "value"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "useRapportSources"
+   ],
+   "temporal": [
+    "staleTime: 10 * 60 * 1000,"
+   ],
+   "pagination": [
+    "500"
    ]
   },
   "src/hooks/useRealtimeNotifications.ts": {
@@ -312922,10 +313023,26 @@
   }
  },
  "git": {
-  "sha": "a8e4fe6e41fcc0cf1b7bff829934defd501a134d",
+  "sha": "1735c949e0317e2f9503aa1ac1d113ef26253add",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "1735c94",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(rapport): origem do hobby/interesse volta a aparecer no perfil (#443)",
+    "files": [
+     "src/components/contact-detail/ContactBehavioralTab.tsx",
+     "src/components/contact-detail/behavioral-tab/RapportCard.tsx",
+     "src/components/ficha-360/DadosPessoaisCard.tsx",
+     "src/components/ficha-360/TagsInteresseCard.tsx",
+     "src/hooks/useAIApprovals.ts",
+     "src/hooks/useRapportIntelView.ts",
+     "src/hooks/useRapportSources.test.tsx",
+     "src/hooks/useRapportSources.ts"
+    ]
+   },
    {
     "sha": "a8e4fe6",
     "date": "2026-12-02",
@@ -313294,18 +313411,6 @@
     "files": [
      "bun.lock"
     ]
-   },
-   {
-    "sha": "cdcf282",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)",
-    "files": [
-     "src/lib/errorReporting.auth.test.ts",
-     "src/lib/errorReporting.ts",
-     "src/lib/errorReporting.unload.test.ts",
-     "src/lib/logger.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -313350,43 +313455,43 @@
     2
    ],
    [
+    "src/components/contact-detail/ContactBehavioralTab.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/behavioral-tab/RapportCard.tsx",
+    1
+   ],
+   [
+    "src/components/ficha-360/DadosPessoaisCard.tsx",
+    1
+   ],
+   [
+    "src/components/ficha-360/TagsInteresseCard.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAIApprovals.ts",
+    1
+   ],
+   [
+    "src/hooks/useRapportIntelView.ts",
+    1
+   ],
+   [
+    "src/hooks/useRapportSources.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useRapportSources.ts",
+    1
+   ],
+   [
     "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
     1
    ],
    [
     "src/components/crm/marketing/components/MQLManager.tsx",
-    1
-   ],
-   [
-    "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
-    1
-   ],
-   [
-    "src/pages/MarketingHub.tsx",
-    1
-   ],
-   [
-    "src/components/ficha-360/UltimasInteracoesCard.tsx",
-    1
-   ],
-   [
-    "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useFicha360.ts",
-    1
-   ],
-   [
-    "src/pages/Ficha360.tsx",
-    1
-   ],
-   [
-    "src/components/gamification/BadgesWidget.tsx",
-    1
-   ],
-   [
-    "src/components/gamification/GoalsDashboardWidget.tsx",
     1
    ]
   ]

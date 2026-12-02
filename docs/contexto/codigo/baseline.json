@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8e4fe6e41fcc0cf1b7bff829934defd501a134d",
+  "commit": "1735c949e0317e2f9503aa1ac1d113ef26253add",
   "branch": "main",
-  "data_commit": "2026-12-02T11:33:20-03:00",
+  "data_commit": "2026-12-02T12:12:19-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1735c94",
+    "data": "2026-12-02",
+    "assunto": "fix(rapport): origem do hobby/interesse volta a aparecer no perfil (#443)"
+   },
    {
     "sha": "a8e4fe6",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "81b23fb",
     "data": "2026-12-01",
     "assunto": "fix(seg): política de senha forte no servidor e no front (#400)"
-   },
-   {
-    "sha": "00823df",
-    "data": "2026-12-01",
-    "assunto": "fix(rbac): fecha o acesso de quem está logado e não tem papel nenhum (#397)"
    }
   ],
-  "arquivos_mudados_7d": 247,
+  "arquivos_mudados_7d": 255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 31
+    "mudancas": 33
    },
    {
     "pasta": "src/components/layout",
@@ -199,18 +199,14 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
-   },
-   {
-    "arquivo": "CHANGELOG.md",
     "mudancas": 20
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "CHANGELOG.md",
     "mudancas": 19
    },
    {
@@ -218,16 +214,20 @@
     "mudancas": 19
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 17
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 18
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 17
+    "mudancas": 16
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -235,11 +235,11 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -250,35 +250,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 8
    },
    {
@@ -286,22 +266,42 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/Analytics.tsx",
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Analytics.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 8
+    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 262
+    "commits": 263
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4026,
-  "arquivos_codigo": 2329,
-  "linhas_codigo": 433013,
+  "arquivos_total": 4028,
+  "arquivos_codigo": 2331,
+  "linhas_codigo": 433148,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
   "modulos": 148,
   "componentes": 1098,
-  "hooks": 427,
+  "hooks": 428,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 304,
+  "testes": 305,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -656,7 +656,7 @@
   },
   "src/components": {
    "arquivos": 1030,
-   "linhas": 153961
+   "linhas": 153970
   },
   "src/config": {
    "arquivos": 1,
@@ -675,8 +675,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 464,
-   "linhas": 60913
+   "arquivos": 466,
+   "linhas": 61039
   },
   "src/integrations": {
    "arquivos": 3,
@@ -853,12 +853,12 @@
    "linhas": 627
   },
   {
-   "arquivo": "src/data/sleightOfMouth.ts",
-   "linhas": 612
+   "arquivo": "src/components/ficha-360/DadosPessoaisCard.tsx",
+   "linhas": 613
   },
   {
-   "arquivo": "src/components/ficha-360/DadosPessoaisCard.tsx",
-   "linhas": 611
+   "arquivo": "src/data/sleightOfMouth.ts",
+   "linhas": 612
   },
   {
    "arquivo": "src/data/cognitiveBiasesData.ts",

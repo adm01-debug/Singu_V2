@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 427,
+ "total": 428,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -888,7 +888,7 @@
    "hooks_exportados": [
     "useAIApprovals"
    ],
-   "linhas": 125,
+   "linhas": 126,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -1254,7 +1254,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 341,
+   "usado_por": 342,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -8229,7 +8229,7 @@
     "useRapportIntel",
     "useRapportIntelList"
    ],
-   "linhas": 60,
+   "linhas": 59,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8270,6 +8270,32 @@
     "src/hooks/useFicha360.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRapportSources.ts",
+   "hooks_exportados": [
+    "useRapportSources"
+   ],
+   "linhas": 45,
+   "dominio": "hooks",
+   "tabelas": [
+    "suggested_rapport_intel"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/ContactBehavioralTab.tsx",
+    "src/components/contact-detail/behavioral-tab/RapportCard.tsx",
+    "src/components/ficha-360/DadosPessoaisCard.tsx",
+    "src/components/ficha-360/TagsInteresseCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRBAC.tsx",
