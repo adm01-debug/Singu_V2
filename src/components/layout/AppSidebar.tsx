@@ -19,6 +19,8 @@ import { canAccessRoute } from "@/lib/routePermissions";
 import { useEffect, useState, useCallback, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { SIDEBAR_PENDING_BADGES } from "@/components/layout/sidebarPendingBadges";
+import { QuickAddMenuTrigger } from "@/components/quick-add/QuickAddMenuTrigger";
 
 const navSections = [
   {
@@ -191,16 +193,19 @@ function AppSidebarInner() {
     >
       {/* ─── Header ─── */}
       <SidebarHeader className="p-3">
-        <Link to="/" className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary via-nexus-cyan to-accent shadow-[0_12px_24px_-12px_hsl(var(--nexus-glow)/0.8)]">
-            <Zap className="w-4 h-4 text-primary-foreground" />
-          </div>
-          {!collapsed && (
-            <span className="font-heading text-sm font-bold tracking-tight text-foreground">
-              SINGU
-            </span>
-          )}
-        </Link>
+        <div className={cn("flex min-w-0 items-center gap-2", collapsed ? "flex-col" : "justify-between")}>
+          <Link to="/" className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary via-nexus-cyan to-accent shadow-[0_12px_24px_-12px_hsl(var(--nexus-glow)/0.8)]">
+              <Zap className="w-4 h-4 text-primary-foreground" />
+            </div>
+            {!collapsed && (
+              <span className="font-heading text-sm font-bold tracking-tight text-foreground">
+                SINGU
+              </span>
+            )}
+          </Link>
+          <QuickAddMenuTrigger collapsed={collapsed} />
+        </div>
       </SidebarHeader>
 
       {/* ─── Navigation ─── */}
@@ -245,6 +250,7 @@ function AppSidebarInner() {
                     const isActive = item.url === "/"
                       ? location.pathname === "/"
                       : location.pathname.startsWith(item.url);
+                    const PendingBadge = SIDEBAR_PENDING_BADGES[item.url];
                     return (
                       <SidebarMenuItem key={item.url} className="relative">
                         {/* Discord-style active indicator bar */}
@@ -273,6 +279,7 @@ function AppSidebarInner() {
                             <span className="text-sm">{item.title}</span>
                           </Link>
                         </SidebarMenuButton>
+                        {PendingBadge && <PendingBadge />}
                       </SidebarMenuItem>
                     );
                   })}
