@@ -62,6 +62,11 @@ export function useFicha360(contactId: string | undefined, options: UseFicha360O
     channelCounts,
     isLoading,
     interactionsFetching: interactions.isFetching,
+    // CORE-001: o `isError` abaixo e a conjuncao de TODAS as consultas, para o
+    // erro de pagina. Sem este campo, a falha so da timeline de interacoes
+    // ficava invisivel: a lista vinha vazia e a tela dizia "sem interacoes".
+    interactionsError: interactions.isError,
+    refetchInteractions: interactions.refetch,
     isError:
       view360.isError &&
       intelligence.isError &&
