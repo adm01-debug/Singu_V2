@@ -243,8 +243,14 @@ export function useDeleteTerritory() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('territories').delete().eq('id', id);
+      // `.delete()` sem `.select()` nao devolve erro quando a RLS filtra a linha:
+      // o PostgREST responde 204 com zero linhas e a tela dizia "Territorio
+      // excluido" sem ter excluido nada. Pede as linhas afetadas e exige uma.
+      const { data, error } = await supabase.from('territories').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data || data.length === 0) {
+        throw new Error('Território não excluído: sem permissão ou ele já não existe.');
+      }
       return id;
     },
     onSuccess: () => {
