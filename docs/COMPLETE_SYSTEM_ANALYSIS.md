@@ -5,12 +5,28 @@
 **Versão:** 1.0  
 **Escopo:** Análise completa de todas as funcionalidades, módulos, hooks, componentes e integrações
 
-> ⚠️ **Documento histórico (reconferido em 01/12/2026).** Descreve o sistema como ele era
-> planejado em 12/01/2026, não como está hoje. Componentes citados aqui que **não existem**
-> no repositório (0 arquivos cada, conferido com `find src -name`): `ClientTriggerPanel`,
-> `MetaprogramProfileCard`, `SleightOfMouthLibrary`, `VAKProfileCard` (UX-028).
-> Para o estado real use `docs/auditoria/planejado-x-implementado-20261128/` e
-> `inventario/estado/`.
+> ⚠️ **Documento histórico (reconferido em 02/12/2026).** Descreve o sistema como ele era
+> planejado em 12/01/2026, não como está hoje.
+>
+> **Os 10 caminhos `src/...` citados neste documento que não existem no repositório**
+> (conferido um por um com `os.path.exists` sobre todos os caminhos citados — são 24, dos
+> quais 14 existem):
+>
+> | Caminho citado | Situação |
+> | --- | --- |
+> | `src/components/triggers/ClientTriggerPanel.tsx` | não existe |
+> | `src/components/triggers/MetaprogramProfileCard.tsx` | não existe |
+> | `src/components/triggers/MetaprogramTemplateLibrary.tsx` | não existe |
+> | `src/components/triggers/PersuasionTemplates.tsx` | não existe |
+> | `src/components/triggers/SleightOfMouthLibrary.tsx` | não existe |
+> | `src/components/triggers/VAKTemplateLibrary.tsx` | não existe |
+> | `src/components/contacts/VAKProfileCard.tsx` | não existe |
+> | `src/hooks/useClientValuesPersistence.ts` | não existe |
+> | `src/hooks/useEQPersistence.ts` | não existe |
+> | `src/hooks/useEmotionalStatesPersistence.ts` | não existe |
+>
+> A pasta `src/components/triggers/` não existe inteira. Para o estado real use
+> `docs/auditoria/planejado-x-implementado-20261128/` e `inventario/estado/`.
 
 ---
 
