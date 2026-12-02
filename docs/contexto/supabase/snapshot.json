@@ -276892,6 +276892,31 @@
         "version": "20260317190015"
       },
       {
+        "name": "a4e52de8-ce69-4a34-b2aa-3a81dd6305e1",
+        "statements": null,
+        "version": "20260317190144"
+      },
+      {
+        "name": "91a69f5c-0ce8-4b32-be8d-cf6d9ccb9151",
+        "statements": null,
+        "version": "20260317195052"
+      },
+      {
+        "name": "22e14932-8ba7-4c40-9374-6d7c077b4387",
+        "statements": null,
+        "version": "20260317213221"
+      },
+      {
+        "name": "b7db91ad-c01a-4755-b51f-34df9b789799",
+        "statements": null,
+        "version": "20260317213904"
+      },
+      {
+        "name": "73349a79-72fb-4292-892f-fa03b2977368",
+        "statements": null,
+        "version": "20260317221952"
+      },
+      {
         "name": "create_pix_accounts_table",
         "statements": 1,
         "statements_sha": "fe1e663802382319",
@@ -277378,10 +277403,30 @@
         "version": "20260321203218"
       },
       {
+        "name": "a64efbcc-88c7-46fd-b522-372e63edc23d",
+        "statements": null,
+        "version": "20260323120657"
+      },
+      {
+        "name": "4e591bd9-2acd-4735-a4f7-2f6008e560f8",
+        "statements": null,
+        "version": "20260323155106"
+      },
+      {
+        "name": "ensure_company_rfm_scores",
+        "statements": null,
+        "version": "20260326115100"
+      },
+      {
         "name": "add_composite_performance_indices",
         "statements": 1,
         "statements_sha": "37c36f5993c599f8",
         "version": "20260326115101"
+      },
+      {
+        "name": "31c04988-7675-4baa-a736-d18d9911efeb",
+        "statements": null,
+        "version": "20260326234731"
       },
       {
         "name": "create_supplier_homologation_status_enum_and_table",
@@ -277604,6 +277649,11 @@
         "statements": 1,
         "statements_sha": "90c967b8f75ff4d3",
         "version": "20260329204222"
+      },
+      {
+        "name": "garante_disc_conversion_metrics_em_public",
+        "statements": null,
+        "version": "20260330000000"
       },
       {
         "name": "create_carrier_company_sync_trigger",
@@ -277942,6 +277992,51 @@
         "version": "20260401192952"
       },
       {
+        "name": "e6a8efeb-0ec9-4e77-bdec-10966cdc1afa",
+        "statements": null,
+        "version": "20260402123301"
+      },
+      {
+        "name": "25854855-5b34-4fbc-9b6f-bdfa8e950f7e",
+        "statements": null,
+        "version": "20260403144638"
+      },
+      {
+        "name": "53208658-f216-46cf-b6d2-aea745b0bd50",
+        "statements": null,
+        "version": "20260404123624"
+      },
+      {
+        "name": "5a4a6795-2837-45fd-817b-44c9d202c17e",
+        "statements": null,
+        "version": "20260404124138"
+      },
+      {
+        "name": "47ad4509-8ad7-4493-bf9c-36f9b9df4ace",
+        "statements": null,
+        "version": "20260404201550"
+      },
+      {
+        "name": "c35b25cb-437b-4075-9769-e4db0895a925",
+        "statements": null,
+        "version": "20260404204619"
+      },
+      {
+        "name": "2ac22269-ca81-4578-a660-bfacd831c1a5",
+        "statements": null,
+        "version": "20260405111318"
+      },
+      {
+        "name": "79236437-6f2d-4585-97c9-19986a622a6b",
+        "statements": null,
+        "version": "20260405111331"
+      },
+      {
+        "name": "6b232cf1-324d-4c28-88e7-3a339ac2d23e",
+        "statements": null,
+        "version": "20260405164938"
+      },
+      {
         "name": "huggingface_improvements_m01_m40",
         "statements": 1,
         "statements_sha": "9f5b20c785905526",
@@ -277958,6 +278053,11 @@
         "statements": 1,
         "statements_sha": "605e23895ef6a5d6",
         "version": "20260405213923"
+      },
+      {
+        "name": "restaura_tabelas_dormant_para_public",
+        "statements": null,
+        "version": "20260407000000"
       },
       {
         "name": "zapp_history_01_extensions_and_schema",
@@ -279208,6 +279308,11 @@
         "version": "20260409234406"
       },
       {
+        "name": "5dea94f8-196f-4ad2-8f46-b1c7d07e362f",
+        "statements": null,
+        "version": "20260409235353"
+      },
+      {
         "name": "zapp_audit_m16_edge_function_v6_template",
         "statements": 1,
         "statements_sha": "51a9a8a63d07608d",
@@ -279296,6 +279401,186 @@
         "statements": 1,
         "statements_sha": "b6c3789b6d0db5be",
         "version": "20260411012438"
+      },
+      {
+        "name": "09aca5e5-6ada-49f6-930e-916f55f104a3",
+        "statements": null,
+        "version": "20260411210744"
+      },
+      {
+        "name": "c6a8c367-17de-4bf5-b40f-9c435f0288f4",
+        "statements": null,
+        "version": "20260411212046"
+      },
+      {
+        "name": "5e3b71db-9c2a-4886-a09f-795123523359",
+        "statements": null,
+        "version": "20260412151802"
+      },
+      {
+        "name": "058e8eb3-92c6-4d95-ac4a-ed79e57fb503",
+        "statements": null,
+        "version": "20260412172243"
+      },
+      {
+        "name": "d477ce73-5ec8-4e88-93b8-c79303f55956",
+        "statements": null,
+        "version": "20260412231633"
+      },
+      {
+        "name": "e55f2b97-efe3-44bf-8627-f4fb7980a9d0",
+        "statements": null,
+        "version": "20260415120833"
+      },
+      {
+        "name": "cd0e6e2d-0913-4a78-aeba-56acdb32308c",
+        "statements": null,
+        "version": "20260415120848"
+      },
+      {
+        "name": "30dcc732-370f-4502-9f70-69eb4b3c43bb",
+        "statements": null,
+        "version": "20260415123115"
+      },
+      {
+        "name": "043eaf7c-59eb-49a1-b8f2-fe67fa10deba",
+        "statements": null,
+        "version": "20260415123945"
+      },
+      {
+        "name": "bf8ddb84-c73e-4d23-a2b0-c3c0f8fdfcc8",
+        "statements": null,
+        "version": "20260415233816"
+      },
+      {
+        "name": "6d9257c6-3b63-4b05-a35a-384e81da7994",
+        "statements": null,
+        "version": "20260415235103"
+      },
+      {
+        "name": "4b3e9bdb-f907-4460-a16a-ffe6fa89f2c8",
+        "statements": null,
+        "version": "20260415235526"
+      },
+      {
+        "name": "557a4633-8c05-46e2-9b4a-31f1341c9540",
+        "statements": null,
+        "version": "20260416005302"
+      },
+      {
+        "name": "9a3f6954-e1af-452c-88a4-c32d997a2865",
+        "statements": null,
+        "version": "20260416010445"
+      },
+      {
+        "name": "953141e5-cb6c-41fc-b6f3-4d6cd22f434d",
+        "statements": null,
+        "version": "20260416010854"
+      },
+      {
+        "name": "9e847ea5-9b59-4ccf-8b48-631aa6cb2539",
+        "statements": null,
+        "version": "20260416013658"
+      },
+      {
+        "name": "c0179f4c-b812-4504-8844-d344c80d5496",
+        "statements": null,
+        "version": "20260416025140"
+      },
+      {
+        "name": "95605e2c-6ea2-4fb3-a68a-6940936df0d9",
+        "statements": null,
+        "version": "20260416104818"
+      },
+      {
+        "name": "5b9c5d2b-01c4-4835-9445-d798c67a0f5f",
+        "statements": null,
+        "version": "20260416105042"
+      },
+      {
+        "name": "a793748a-fb4a-4903-b69e-2e220cf9070a",
+        "statements": null,
+        "version": "20260416105216"
+      },
+      {
+        "name": "572d12be-d75d-4844-98cb-1ef31eb0677b",
+        "statements": null,
+        "version": "20260416105501"
+      },
+      {
+        "name": "ee42e946-9c48-4f1c-9a43-b2c2c2fdcfa8",
+        "statements": null,
+        "version": "20260416105623"
+      },
+      {
+        "name": "9f65dcc0-4b5c-473d-8e4d-344970052c9b",
+        "statements": null,
+        "version": "20260416105859"
+      },
+      {
+        "name": "c1adf6d7-f6b3-43f6-b96c-cb2ce89a4afd",
+        "statements": null,
+        "version": "20260416110201"
+      },
+      {
+        "name": "13a365f2-2ff1-4015-af55-f845f5c3171d",
+        "statements": null,
+        "version": "20260416110334"
+      },
+      {
+        "name": "2588d10f-f092-4372-b34f-5ba45fbeb833",
+        "statements": null,
+        "version": "20260416110447"
+      },
+      {
+        "name": "39ecceba-43ea-409e-8b70-b83376e9e57f",
+        "statements": null,
+        "version": "20260416110653"
+      },
+      {
+        "name": "f322a48e-3a70-4ae3-a335-c840263904bf",
+        "statements": null,
+        "version": "20260416180426"
+      },
+      {
+        "name": "6d3557ca-038e-4e4c-b64e-bc3a706f929f",
+        "statements": null,
+        "version": "20260416181200"
+      },
+      {
+        "name": "cf783015-8b5c-48a9-8de2-acbf3d4a9fc0",
+        "statements": null,
+        "version": "20260416181618"
+      },
+      {
+        "name": "2dcc95b8-c008-418b-b57a-8356a6b6f6a9",
+        "statements": null,
+        "version": "20260416181640"
+      },
+      {
+        "name": "b06b2575-933a-48e1-ba06-2e7f5c687084",
+        "statements": null,
+        "version": "20260416181701"
+      },
+      {
+        "name": "d2d67858-eca4-40cf-b4ef-ed32abbfb00a",
+        "statements": null,
+        "version": "20260416183013"
+      },
+      {
+        "name": "a98c1594-efe3-4433-b571-a1c4ba2aeb75",
+        "statements": null,
+        "version": "20260416184010"
+      },
+      {
+        "name": "2ab4e7fb-e095-44c9-aad7-00fcff26517d",
+        "statements": null,
+        "version": "20260416193918"
+      },
+      {
+        "name": "1d21f8b8-a860-4bc1-a79b-6bc3f319f128",
+        "statements": null,
+        "version": "20260416200246"
       },
       {
         "name": "create_singu_migration_staging",
@@ -279448,6 +279733,11 @@
         "version": "20260416224009"
       },
       {
+        "name": "94abbf44-14e8-4a42-8402-1899595fe9c2",
+        "statements": null,
+        "version": "20260416224850"
+      },
+      {
         "name": "singu_triggers_batch_a",
         "statements": 1,
         "statements_sha": "01ffb861b4b09816",
@@ -279478,6 +279768,11 @@
         "version": "20260416230644"
       },
       {
+        "name": "3f12de1f-6365-48b0-8a87-461f3968a40d",
+        "statements": null,
+        "version": "20260416231124"
+      },
+      {
         "name": "singu_indexes_batch_4",
         "statements": 1,
         "statements_sha": "2eb8d9298efba8ab",
@@ -279494,6 +279789,46 @@
         "statements": 1,
         "statements_sha": "fdfcab2809d8654f",
         "version": "20260416232258"
+      },
+      {
+        "name": "aca98b93-9185-4f06-99ae-dd1cd5abafff",
+        "statements": null,
+        "version": "20260416232800"
+      },
+      {
+        "name": "14fcc07a-6773-4d98-aada-f86fa6a13e98",
+        "statements": null,
+        "version": "20260416233829"
+      },
+      {
+        "name": "b8308aff-93ad-4104-a929-e8c91d30137c",
+        "statements": null,
+        "version": "20260416234628"
+      },
+      {
+        "name": "dfd48be7-fc61-445f-ab80-f484fa00dc41",
+        "statements": null,
+        "version": "20260416235533"
+      },
+      {
+        "name": "4e28ff77-21ba-433e-8628-55418356e7b7",
+        "statements": null,
+        "version": "20260417000551"
+      },
+      {
+        "name": "e3b9438d-89c9-4f77-a877-8feab6e00231",
+        "statements": null,
+        "version": "20260417001337"
+      },
+      {
+        "name": "4ff2385c-d333-41c5-9f8f-6a640545f215",
+        "statements": null,
+        "version": "20260417003149"
+      },
+      {
+        "name": "55991427-8b13-48b9-a9ac-702dec46887e",
+        "statements": null,
+        "version": "20260417004129"
       },
       {
         "name": "singu_fix_audit_trigger_fn_dual_cols",
@@ -279538,6 +279873,11 @@
         "version": "20260417005015"
       },
       {
+        "name": "6d2d8ea7-c2c8-4caa-88d3-9a3cc518bb31",
+        "statements": null,
+        "version": "20260417005023"
+      },
+      {
         "name": "singu_fix_6b_functional_trigram_indexes",
         "statements": 1,
         "statements_sha": "3dcfebf5da30a19f",
@@ -279548,6 +279888,11 @@
         "statements": 1,
         "statements_sha": "daa87ab0974a9aea",
         "version": "20260417005153"
+      },
+      {
+        "name": "40e57206-6feb-4bd8-a3f0-110e3a2cb8e1",
+        "statements": null,
+        "version": "20260417011613"
       },
       {
         "name": "singu_fix_7_auto_reset_leads_date_aware",
@@ -279622,10 +279967,165 @@
         "version": "20260417105132"
       },
       {
+        "name": "03a1c9e4-218e-4962-a9e5-145c3627b96c",
+        "statements": null,
+        "version": "20260417105530"
+      },
+      {
+        "name": "9365a2d8-59c4-4df0-ae02-81957728485f",
+        "statements": null,
+        "version": "20260417110650"
+      },
+      {
+        "name": "4bb5855a-4b86-464e-bc7f-8618bc3e8a67",
+        "statements": null,
+        "version": "20260417115542"
+      },
+      {
+        "name": "77793804-e251-41ff-9378-c39b06b5145c",
+        "statements": null,
+        "version": "20260417120525"
+      },
+      {
+        "name": "823eaa43-3b8a-4ea7-a046-ad763d7c5f03",
+        "statements": null,
+        "version": "20260417120721"
+      },
+      {
+        "name": "50432a8a-3b4a-448c-b413-4a6854e59406",
+        "statements": null,
+        "version": "20260417162926"
+      },
+      {
+        "name": "13ae67cd-3e29-4bcb-9b52-c045f69cad82",
+        "statements": null,
+        "version": "20260417172946"
+      },
+      {
+        "name": "f801257e-ab8e-472d-a10a-488718c0c4d6",
+        "statements": null,
+        "version": "20260417193714"
+      },
+      {
+        "name": "5cd8905d-b137-47f4-8a00-ad3764f982c3",
+        "statements": null,
+        "version": "20260417194749"
+      },
+      {
+        "name": "b84a83b6-e3b8-4d98-be74-9c37a1bdfc21",
+        "statements": null,
+        "version": "20260417195323"
+      },
+      {
         "name": "fix_rpcs_instant_kpis_and_duplicate_contacts_v2",
         "statements": 1,
         "statements_sha": "dd3db32b631ce849",
         "version": "20260418155258"
+      },
+      {
+        "name": "db3a83d8-00a2-415e-9126-17ba7ba6c80d",
+        "statements": null,
+        "version": "20260420115057"
+      },
+      {
+        "name": "19397a25-edf3-4939-854a-9d4fdc534f65",
+        "statements": null,
+        "version": "20260420120250"
+      },
+      {
+        "name": "b36d3337-3bfe-4477-b87d-9b3a39c72679",
+        "statements": null,
+        "version": "20260420121651"
+      },
+      {
+        "name": "cbe81a51-13f5-42a6-8cd6-d892ca9f2028",
+        "statements": null,
+        "version": "20260420122559"
+      },
+      {
+        "name": "bb83da3a-a9cf-42d0-8a60-d1110c7a999f",
+        "statements": null,
+        "version": "20260420125536"
+      },
+      {
+        "name": "46932a41-732e-4a34-83dc-ec6584ce4631",
+        "statements": null,
+        "version": "20260420131635"
+      },
+      {
+        "name": "838cdcdc-3f02-4be8-8d54-f41f765252ea",
+        "statements": null,
+        "version": "20260420131656"
+      },
+      {
+        "name": "3c2ff3b2-701f-4b80-86e1-7f6e884e504a",
+        "statements": null,
+        "version": "20260420161848"
+      },
+      {
+        "name": "c08b185e-609a-470a-8546-5c93290e3b34",
+        "statements": null,
+        "version": "20260420162044"
+      },
+      {
+        "name": "5af39c4d-bd55-4bd4-963f-2b48aadf5e64",
+        "statements": null,
+        "version": "20260420163323"
+      },
+      {
+        "name": "fd8e7656-6d01-4223-bd56-f51bdc6aabf4",
+        "statements": null,
+        "version": "20260420164301"
+      },
+      {
+        "name": "1bd46e2e-bb94-4aeb-8d7f-5fb6cab85538",
+        "statements": null,
+        "version": "20260420204951"
+      },
+      {
+        "name": "86dd2e38-5985-4465-9f0a-bb770155a426",
+        "statements": null,
+        "version": "20260420211439"
+      },
+      {
+        "name": "8822bf70-0a05-4ea5-afe2-8fc7b2e4af45",
+        "statements": null,
+        "version": "20260421115417"
+      },
+      {
+        "name": "65788b86-514c-4614-95b8-c7fd0d6726c9",
+        "statements": null,
+        "version": "20260421141000"
+      },
+      {
+        "name": "c661667c-ea56-4174-b4c8-fdca4a86093b",
+        "statements": null,
+        "version": "20260421194349"
+      },
+      {
+        "name": "0cef7762-004b-44dd-b43d-fa51b631f00f",
+        "statements": null,
+        "version": "20260422122247"
+      },
+      {
+        "name": "c28b4fde-cb8f-4e41-b247-bdb2e17199de",
+        "statements": null,
+        "version": "20260422165633"
+      },
+      {
+        "name": "07ad5d59-5d01-431c-b43d-94267bf46670",
+        "statements": null,
+        "version": "20260422165656"
+      },
+      {
+        "name": "c82c364c-c465-4a9a-b57c-08ce2baa2e9f",
+        "statements": null,
+        "version": "20260425112649"
+      },
+      {
+        "name": "3c164f23-70c4-454f-a278-2bab6a9aaa0d",
+        "statements": null,
+        "version": "20260425114641"
       },
       {
         "name": "add_status_enum_webhook_events_does_not_apply_here",
@@ -279638,6 +280138,441 @@
         "statements": 1,
         "statements_sha": "528098b95d668962",
         "version": "20260503002114"
+      },
+      {
+        "name": "2c2619d2-100d-4166-8b79-ff93f6f0371d",
+        "statements": null,
+        "version": "20260507194904"
+      },
+      {
+        "name": "8a897147-414a-4dff-ad62-bf627f7d8dad",
+        "statements": null,
+        "version": "20260507194929"
+      },
+      {
+        "name": "7512f767-3ce6-4daa-b9ac-f58967e8bf26",
+        "statements": null,
+        "version": "20260509105231"
+      },
+      {
+        "name": "ad89ac31-a870-47d0-9f1b-3907f579c18f",
+        "statements": null,
+        "version": "20260509113217"
+      },
+      {
+        "name": "a14c5db5-52ef-4ffb-aee0-bb51f051cc7b",
+        "statements": null,
+        "version": "20260509113255"
+      },
+      {
+        "name": "67d10a69-3891-40d4-9e5a-8b859dc50bed",
+        "statements": null,
+        "version": "20260509113316"
+      },
+      {
+        "name": "5e818d63-8fc2-4228-9399-607020ffb190",
+        "statements": null,
+        "version": "20260509114511"
+      },
+      {
+        "name": "0e79749e-7cb2-4dcf-8222-048a4452631f",
+        "statements": null,
+        "version": "20260509114550"
+      },
+      {
+        "name": "40a94b7c-1a20-49cd-b0a7-53f4d35ab3af",
+        "statements": null,
+        "version": "20260509115357"
+      },
+      {
+        "name": "ef006f0a-d94e-43d2-9b73-a1760e17b259",
+        "statements": null,
+        "version": "20260509115734"
+      },
+      {
+        "name": "229eca8e-97fb-4c6a-8a2a-bdc7070c4592",
+        "statements": null,
+        "version": "20260509120024"
+      },
+      {
+        "name": "8d1dd77f-3e2d-412e-8e20-0eff30420cbc",
+        "statements": null,
+        "version": "20260509123119"
+      },
+      {
+        "name": "95a0afe5-d4ce-4cab-8d2a-631b77a66e23",
+        "statements": null,
+        "version": "20260509124633"
+      },
+      {
+        "name": "13228bc0-6d07-41c3-b865-2282092ab32e",
+        "statements": null,
+        "version": "20260509132740"
+      },
+      {
+        "name": "97df1f76-a499-4014-b6d2-0f82bf01e7dd",
+        "statements": null,
+        "version": "20260509150114"
+      },
+      {
+        "name": "96488346-886a-44cc-90bb-48df5bc85660",
+        "statements": null,
+        "version": "20260509152256"
+      },
+      {
+        "name": "75cd6994-1647-4d5d-9160-a321018f1ffa",
+        "statements": null,
+        "version": "20260509152315"
+      },
+      {
+        "name": "b3581ab3-1770-47d0-a2f7-73f0581a78e1",
+        "statements": null,
+        "version": "20260509152638"
+      },
+      {
+        "name": "718149db-b920-48fb-8d2d-677c9f437fa1",
+        "statements": null,
+        "version": "20260509154007"
+      },
+      {
+        "name": "45b95e4b-470c-4067-af3c-7502d9b60532",
+        "statements": null,
+        "version": "20260509170538"
+      },
+      {
+        "name": "b942797e-e913-40cd-8d27-9adb110a2adf",
+        "statements": null,
+        "version": "20260509172946"
+      },
+      {
+        "name": "0804c068-faa0-46de-939b-bd5006dc2ba9",
+        "statements": null,
+        "version": "20260509173046"
+      },
+      {
+        "name": "2513a76f-d0a4-4669-a431-0d8ad7c11ece",
+        "statements": null,
+        "version": "20260509173700"
+      },
+      {
+        "name": "db8abc2a-8b14-4e83-9d4f-09d745d3bcce",
+        "statements": null,
+        "version": "20260509173802"
+      },
+      {
+        "name": "65bf76a7-a29b-4b61-8eb4-7262c11be161",
+        "statements": null,
+        "version": "20260509174024"
+      },
+      {
+        "name": "bc03af22-cc70-44a5-9149-dbfcbc31a350",
+        "statements": null,
+        "version": "20260509174220"
+      },
+      {
+        "name": "1a93f861-94c2-4e08-80c5-0ac7aa631af9",
+        "statements": null,
+        "version": "20260509174414"
+      },
+      {
+        "name": "0768fff6-0a9e-41b2-8042-0f5a6823c284",
+        "statements": null,
+        "version": "20260509175700"
+      },
+      {
+        "name": "b4306156-1d1c-4efd-b41f-571c86e0d338",
+        "statements": null,
+        "version": "20260509180917"
+      },
+      {
+        "name": "1ce9d81b-4945-4553-aba3-535b84fd5841",
+        "statements": null,
+        "version": "20260509181659"
+      },
+      {
+        "name": "a5c2040f-a8c8-4762-98a2-5f52795cff5d",
+        "statements": null,
+        "version": "20260509182655"
+      },
+      {
+        "name": "407cd40a-4165-45a2-804f-cb193bd77b94",
+        "statements": null,
+        "version": "20260509182935"
+      },
+      {
+        "name": "00f06abb-0610-4e38-9083-9d1534ebda7e",
+        "statements": null,
+        "version": "20260509183034"
+      },
+      {
+        "name": "41efba5a-8f2d-4af9-b26f-d633454b3969",
+        "statements": null,
+        "version": "20260509183503"
+      },
+      {
+        "name": "89987358-c50f-4cdb-8bb3-d92c70b6a0c4",
+        "statements": null,
+        "version": "20260509183909"
+      },
+      {
+        "name": "891f643e-bbbf-48fb-bb2d-a52c5f22ab78",
+        "statements": null,
+        "version": "20260509184028"
+      },
+      {
+        "name": "637bda7b-3924-43cf-80cb-cc4d3094c09d",
+        "statements": null,
+        "version": "20260509184111"
+      },
+      {
+        "name": "a64513bc-1ffa-4b71-962c-a34316211387",
+        "statements": null,
+        "version": "20260509184422"
+      },
+      {
+        "name": "f72b06c7-eaaf-4267-98be-3defd15ed223",
+        "statements": null,
+        "version": "20260509184605"
+      },
+      {
+        "name": "f7b0de13-0370-4ec9-bfc4-75dfd4f19eb5",
+        "statements": null,
+        "version": "20260509184703"
+      },
+      {
+        "name": "b75919b1-6cac-4063-9d58-88ac9cfec1e1",
+        "statements": null,
+        "version": "20260509184829"
+      },
+      {
+        "name": "c4f05e17-5aaf-4034-924b-1002fab6643d",
+        "statements": null,
+        "version": "20260510111850"
+      },
+      {
+        "name": "611ae0f0-86ec-4530-afc7-ae325729e024",
+        "statements": null,
+        "version": "20260510112012"
+      },
+      {
+        "name": "d44c166e-7e2b-498b-b7a7-3aa215e298e8",
+        "statements": null,
+        "version": "20260511141721"
+      },
+      {
+        "name": "749cd1e4-b0ad-4c49-8ee8-ed06d34f7cef",
+        "statements": null,
+        "version": "20260511141823"
+      },
+      {
+        "name": "72bfccf7-6f3a-4a44-a83e-2915c3be4c20",
+        "statements": null,
+        "version": "20260511160219"
+      },
+      {
+        "name": "49dbb797-809f-41c0-a69c-83762df523ee",
+        "statements": null,
+        "version": "20260511171829"
+      },
+      {
+        "name": "0b23f30a-e264-4a5d-85c5-2e1bbcd4f576",
+        "statements": null,
+        "version": "20260511172410"
+      },
+      {
+        "name": "76dd53f7-1dfa-48d0-b05b-83c96c1a01ea",
+        "statements": null,
+        "version": "20260511182642"
+      },
+      {
+        "name": "181147dc-5c0b-47cc-a0e1-ee2240046345",
+        "statements": null,
+        "version": "20260511184537"
+      },
+      {
+        "name": "6fcb48d7-fb1b-460e-b8d1-be59fe1babd7",
+        "statements": null,
+        "version": "20260511184817"
+      },
+      {
+        "name": "6a317244-47fb-4f40-bcef-124087073da5",
+        "statements": null,
+        "version": "20260511184933"
+      },
+      {
+        "name": "82ddf7eb-7630-4eec-a42c-a3b38828f0dc",
+        "statements": null,
+        "version": "20260511185007"
+      },
+      {
+        "name": "1b0fce9e-8228-40ff-9451-7273de1d925f",
+        "statements": null,
+        "version": "20260511185111"
+      },
+      {
+        "name": "db922848-ea45-492c-b3f4-f40bf8f2b6db",
+        "statements": null,
+        "version": "20260511185221"
+      },
+      {
+        "name": "36a92af7-3123-4180-b5cd-32b6964463dd",
+        "statements": null,
+        "version": "20260511185450"
+      },
+      {
+        "name": "4c83c69c-de91-439f-9c13-7b92d4c14142",
+        "statements": null,
+        "version": "20260511185757"
+      },
+      {
+        "name": "affdb8bf-798b-4f2b-bf9c-f8c9898717e0",
+        "statements": null,
+        "version": "20260511190139"
+      },
+      {
+        "name": "390b5ee7-617b-489a-a007-6c4e386e4cac",
+        "statements": null,
+        "version": "20260511190722"
+      },
+      {
+        "name": "034a7088-80fd-4c62-8178-664172cc66d2",
+        "statements": null,
+        "version": "20260511190940"
+      },
+      {
+        "name": "b81de04f-8180-4986-b2be-f5d0f9ddfbd0",
+        "statements": null,
+        "version": "20260511191057"
+      },
+      {
+        "name": "8b0d76c4-d9ed-4a6a-9a44-a23f1f423135",
+        "statements": null,
+        "version": "20260511191129"
+      },
+      {
+        "name": "1f25d3f1-d064-4b40-adcf-6e43d6e7c139",
+        "statements": null,
+        "version": "20260511191658"
+      },
+      {
+        "name": "25e75364-3665-458c-af96-599f1900a6b9",
+        "statements": null,
+        "version": "20260511191805"
+      },
+      {
+        "name": "22cbe5ba-0b28-4082-a259-ee1c3f01f321",
+        "statements": null,
+        "version": "20260511193130"
+      },
+      {
+        "name": "d86acef4-cdef-4e40-8420-4610dffa9a89",
+        "statements": null,
+        "version": "20260511200945"
+      },
+      {
+        "name": "6ffd9ae7-4ef1-4244-88ba-babdb95dbba0",
+        "statements": null,
+        "version": "20260511204700"
+      },
+      {
+        "name": "aa50bc4d-c2a8-4cb3-b641-3280c677cd05",
+        "statements": null,
+        "version": "20260511210108"
+      },
+      {
+        "name": "21bdb968-dc70-4e04-9c18-4a69e9551cca",
+        "statements": null,
+        "version": "20260511211501"
+      },
+      {
+        "name": "3651ffbb-f3e3-45ee-8592-a28934e55df6",
+        "statements": null,
+        "version": "20260512103942"
+      },
+      {
+        "name": "27c60b18-b251-47bd-8606-97b9a5d50223",
+        "statements": null,
+        "version": "20260512104213"
+      },
+      {
+        "name": "9e0ffd45-400f-45c7-b371-7437029a5de3",
+        "statements": null,
+        "version": "20260512105729"
+      },
+      {
+        "name": "ab2fa5f9-a65d-4656-801d-8133e7c82653",
+        "statements": null,
+        "version": "20260512110025"
+      },
+      {
+        "name": "a48bd782-ee7b-441a-b62e-83d41a406696",
+        "statements": null,
+        "version": "20260512110834"
+      },
+      {
+        "name": "b41875e6-c8b3-41e4-91e7-3085de33a31d",
+        "statements": null,
+        "version": "20260512121618"
+      },
+      {
+        "name": "0afc1e96-70d1-4cc5-8798-450a489b420c",
+        "statements": null,
+        "version": "20260512121726"
+      },
+      {
+        "name": "69277fab-87fb-40a6-bbec-1f520a0677ce",
+        "statements": null,
+        "version": "20260512122055"
+      },
+      {
+        "name": "c4be5da8-3ce2-4822-90dc-2194d3f8b75a",
+        "statements": null,
+        "version": "20260512124918"
+      },
+      {
+        "name": "7f60209b-d5d6-49bb-80d5-117e8298aea5",
+        "statements": null,
+        "version": "20260512132827"
+      },
+      {
+        "name": "341c8f6d-6067-44ca-8add-d3c167140f53",
+        "statements": null,
+        "version": "20260512135658"
+      },
+      {
+        "name": "371fdb19-5fa5-459c-87d3-7bbac407fd35",
+        "statements": null,
+        "version": "20260512151247"
+      },
+      {
+        "name": "14f1c89e-03c0-4320-85ab-15c199fa3d1a",
+        "statements": null,
+        "version": "20260512162254"
+      },
+      {
+        "name": "9fd59333-5620-4fff-833a-229b5d7278ea",
+        "statements": null,
+        "version": "20260512163314"
+      },
+      {
+        "name": "6853b426-82c7-4ad2-9cde-81c4d6551e21",
+        "statements": null,
+        "version": "20260512174504"
+      },
+      {
+        "name": "60e5a2d8-6ef2-428b-8a15-4a3c550f2003",
+        "statements": null,
+        "version": "20260512175533"
+      },
+      {
+        "name": "fccf5358-81d7-4eae-9083-d92055f150d1",
+        "statements": null,
+        "version": "20260512184042"
+      },
+      {
+        "name": "96ff52b5-472a-4946-b6b1-ff9410297aca",
+        "statements": null,
+        "version": "20260512190151"
       },
       {
         "name": "t30_fix_auth_rls_initplan_all_schemas",
@@ -279686,6 +280621,56 @@
         "statements": 1,
         "statements_sha": "92e5a5f9003cf2a0",
         "version": "20260512223308"
+      },
+      {
+        "name": "c834a03b-5b1e-41c7-a213-eea176782e00",
+        "statements": null,
+        "version": "20260513143103"
+      },
+      {
+        "name": "9983253d-7e38-4999-9527-7c674cb1172c",
+        "statements": null,
+        "version": "20260513143152"
+      },
+      {
+        "name": "29ae388a-6dff-4a07-b25c-8d2b70aec893",
+        "statements": null,
+        "version": "20260513143442"
+      },
+      {
+        "name": "93493cbb-c0c4-4769-ba97-3a33cde1317a",
+        "statements": null,
+        "version": "20260513164309"
+      },
+      {
+        "name": "b8ac0976-420c-47e8-8d8e-bd658c612250",
+        "statements": null,
+        "version": "20260513165148"
+      },
+      {
+        "name": "9acb3115-b7e8-4fc6-97b3-af614794f87a",
+        "statements": null,
+        "version": "20260513175048"
+      },
+      {
+        "name": "6956ba16-ca79-45fc-b2b5-dfcddfb91bfb",
+        "statements": null,
+        "version": "20260513182841"
+      },
+      {
+        "name": "81b336f5-f4c5-4bae-af01-e2d61e04a945",
+        "statements": null,
+        "version": "20260522142751"
+      },
+      {
+        "name": "beb532ac-a0b4-4e84-9ccc-1ddd68b9c080",
+        "statements": null,
+        "version": "20260522142957"
+      },
+      {
+        "name": "758fea13-f74f-474c-80f0-ad05dfcdceca",
+        "statements": null,
+        "version": "20260522202232"
       },
       {
         "name": "fix_asia_hg_batch_int_cast",
@@ -279808,10 +280793,310 @@
         "version": "20260617220700"
       },
       {
+        "name": "97421821-3388-494f-8521-fde35f89aeab",
+        "statements": null,
+        "version": "20260628122401"
+      },
+      {
+        "name": "a6c672b2-a1e2-4298-b169-014a2a13d20d",
+        "statements": null,
+        "version": "20260628122432"
+      },
+      {
         "name": "add_logo_color_mono_urls_to_companies",
         "statements": 1,
         "statements_sha": "11bb57d9332b9e22",
         "version": "20260628181502"
+      },
+      {
+        "name": "f975d6cc-cb77-4466-b7f5-23fff3ca9f06",
+        "statements": null,
+        "version": "20260711145839"
+      },
+      {
+        "name": "2a6e17ce-fe99-4c3b-8753-396c60229448",
+        "statements": null,
+        "version": "20260711145934"
+      },
+      {
+        "name": "aa864969-2403-421d-a2f9-d0bf7dee3dd7",
+        "statements": null,
+        "version": "20260711151001"
+      },
+      {
+        "name": "6c39e481-8892-4747-9d27-144b71b055e4",
+        "statements": null,
+        "version": "20260711152812"
+      },
+      {
+        "name": "4a2451e6-e015-477b-99fc-ea820078259a",
+        "statements": null,
+        "version": "20260711152838"
+      },
+      {
+        "name": "2c56b265-da7b-4c01-85d0-4e1e04306995",
+        "statements": null,
+        "version": "20260712211918"
+      },
+      {
+        "name": "b232442d-1b58-4dc7-b610-25efd0eef9a7",
+        "statements": null,
+        "version": "20260712214843"
+      },
+      {
+        "name": "930fd99a-437f-423c-a6ce-9a3c5c065106",
+        "statements": null,
+        "version": "20260712215719"
+      },
+      {
+        "name": "68e7d807-8006-458b-bd45-99f30a9ad26c",
+        "statements": null,
+        "version": "20260712215737"
+      },
+      {
+        "name": "27f08993-18a2-42f4-b69c-104c5d38b10c",
+        "statements": null,
+        "version": "20260712220209"
+      },
+      {
+        "name": "fb1abcc7-ca42-4d5a-a608-530d93036dbe",
+        "statements": null,
+        "version": "20260712220712"
+      },
+      {
+        "name": "4c6bd7d1-8599-4798-a055-a56e9e3f0f5c",
+        "statements": null,
+        "version": "20260712221610"
+      },
+      {
+        "name": "e2a7b947-777b-4eaf-8ea4-fe2e542d605e",
+        "statements": null,
+        "version": "20260712221944"
+      },
+      {
+        "name": "ee56845c-c59a-4009-9501-0aebddd7412c",
+        "statements": null,
+        "version": "20260712222427"
+      },
+      {
+        "name": "00845b35-c2fa-4378-b2e8-2649a03c4c92",
+        "statements": null,
+        "version": "20260712223208"
+      },
+      {
+        "name": "48270f50-e9ba-483a-ac1d-9b88f4081c0a",
+        "statements": null,
+        "version": "20260712223559"
+      },
+      {
+        "name": "a84b0840-83e9-41b3-ad97-a7c3cbd31c7c",
+        "statements": null,
+        "version": "20260712223938"
+      },
+      {
+        "name": "0a56b8ef-d1d1-43ae-b7f8-52af074e62cf",
+        "statements": null,
+        "version": "20260712224050"
+      },
+      {
+        "name": "c2748807-2473-4e68-bcaa-6c3eaa3bdbcc",
+        "statements": null,
+        "version": "20260712230802"
+      },
+      {
+        "name": "ef4a1bf7-bedb-45d4-af84-81111a75dfef",
+        "statements": null,
+        "version": "20260712230955"
+      },
+      {
+        "name": "e2e3ff09-9a58-4837-940d-82ba1da50f6f",
+        "statements": null,
+        "version": "20260713102011"
+      },
+      {
+        "name": "60372e3b-0254-498a-936b-9da1d6741f8e",
+        "statements": null,
+        "version": "20260713104851"
+      },
+      {
+        "name": "f26185f4-df7c-4f97-b866-a909011939b3",
+        "statements": null,
+        "version": "20260713105030"
+      },
+      {
+        "name": "9cd4c50d-43cf-4e26-8e96-4dd8a3794880",
+        "statements": null,
+        "version": "20260713105306"
+      },
+      {
+        "name": "4c9c3e79-bf88-4c94-857a-651b4ce922ce",
+        "statements": null,
+        "version": "20260713105408"
+      },
+      {
+        "name": "a8825c4a-7fd0-4282-b3dd-54519f4fb717",
+        "statements": null,
+        "version": "20260713124016"
+      },
+      {
+        "name": "449b2996-71fd-45fe-bd67-a73e8f011a72",
+        "statements": null,
+        "version": "20260713124628"
+      },
+      {
+        "name": "181e8ac2-ab71-4108-9f1b-65e9f449f043",
+        "statements": null,
+        "version": "20260715180357"
+      },
+      {
+        "name": "fdd43ab5-2e53-408d-8339-9ce5c749e1d5",
+        "statements": null,
+        "version": "20260715180419"
+      },
+      {
+        "name": "158ce47d-f19e-4371-a652-b6fc4c158271",
+        "statements": null,
+        "version": "20260715184735"
+      },
+      {
+        "name": "5c51ba03-2b4a-4802-9896-a835854471e8",
+        "statements": null,
+        "version": "20260715190421"
+      },
+      {
+        "name": "622b2a1a-0506-4edf-9804-503573980eeb",
+        "statements": null,
+        "version": "20260717133758"
+      },
+      {
+        "name": "7f20a3a3-be27-43dd-9546-4993978d4377",
+        "statements": null,
+        "version": "20260717142132"
+      },
+      {
+        "name": "harden_execute_readonly_query",
+        "statements": null,
+        "version": "20260719000001"
+      },
+      {
+        "name": "add_missing_performance_indexes",
+        "statements": null,
+        "version": "20260719000002"
+      },
+      {
+        "name": "sec1_fix_public_views_token_exposure",
+        "statements": null,
+        "version": "20260720000001"
+      },
+      {
+        "name": "ef6_atomic_queue_claim",
+        "statements": null,
+        "version": "20260720000002"
+      },
+      {
+        "name": "bd1_deal_ownership_checks",
+        "statements": null,
+        "version": "20260720000003"
+      },
+      {
+        "name": "bd1_drop_old_create_deal_overload",
+        "statements": null,
+        "version": "20260720000004"
+      },
+      {
+        "name": "bd2_company_contact_ownership_checks",
+        "statements": null,
+        "version": "20260720000005"
+      },
+      {
+        "name": "db_perf_indexes_rls_cleanup",
+        "statements": null,
+        "version": "20260720000006"
+      },
+      {
+        "name": "composite_indexes_and_updated_at_triggers",
+        "statements": null,
+        "version": "20260720000007"
+      },
+      {
+        "name": "check_constraints_status_columns",
+        "statements": null,
+        "version": "20260720000008"
+      },
+      {
+        "name": "not_null_user_id_owned_tables",
+        "statements": null,
+        "version": "20260720000009"
+      },
+      {
+        "name": "boolean_defaults_not_null",
+        "statements": null,
+        "version": "20260720000010"
+      },
+      {
+        "name": "unique_constraints_enrollment_tables",
+        "statements": null,
+        "version": "20260720000011"
+      },
+      {
+        "name": "security_definer_search_path",
+        "statements": null,
+        "version": "20260720000012"
+      },
+      {
+        "name": "missing_fk_indexes",
+        "statements": null,
+        "version": "20260720000013"
+      },
+      {
+        "name": "missing_updated_at_triggers",
+        "statements": null,
+        "version": "20260720000014"
+      },
+      {
+        "name": "missing_rls_policies",
+        "statements": null,
+        "version": "20260720000015"
+      },
+      {
+        "name": "harden_execute_readonly_query",
+        "statements": null,
+        "version": "20260720000016"
+      },
+      {
+        "name": "add_status_check_constraints",
+        "statements": null,
+        "version": "20260720000017"
+      },
+      {
+        "name": "missing_unique_constraints",
+        "statements": null,
+        "version": "20260720000018"
+      },
+      {
+        "name": "query_performance_indexes",
+        "statements": null,
+        "version": "20260720000021"
+      },
+      {
+        "name": "rls_missing_delete_policies_and_dedup",
+        "statements": null,
+        "version": "20260720000022"
+      },
+      {
+        "name": "create_phantom_tables",
+        "statements": null,
+        "version": "20260720000023"
+      },
+      {
+        "name": "cron_notification_indexes",
+        "statements": null,
+        "version": "20260720000024"
+      },
+      {
+        "name": "missing_user_fk_indexes",
+        "statements": null,
+        "version": "20260720000025"
       },
       {
         "name": "bd1_deal_ownership_checks",
@@ -279830,6 +281115,11 @@
         "statements": 1,
         "statements_sha": "b4282a1d65ee4269",
         "version": "20260720135515"
+      },
+      {
+        "name": "create_production_baseline_tables",
+        "statements": null,
+        "version": "20260720145800"
       },
       {
         "name": "db_perf_indexes_rls_cleanup",
@@ -279872,6 +281162,331 @@
         "statements": 1,
         "statements_sha": "6dff63401fc18d85",
         "version": "20260720153222"
+      },
+      {
+        "name": "missing_indexes_pipeline_notifications",
+        "statements": null,
+        "version": "20260721000026"
+      },
+      {
+        "name": "fix_rls_tasks_deals_notifications",
+        "statements": null,
+        "version": "20260721000027"
+      },
+      {
+        "name": "fix_rls_user_private_tables",
+        "statements": null,
+        "version": "20260721000028"
+      },
+      {
+        "name": "social_tables_user_id_indexes",
+        "statements": null,
+        "version": "20260721000029"
+      },
+      {
+        "name": "tighten_entity_relationships_rls",
+        "statements": null,
+        "version": "20260721000030"
+      },
+      {
+        "name": "fix_functional_bugs_rls",
+        "statements": null,
+        "version": "20260721000031"
+      },
+      {
+        "name": "fix_auth_rls_initplan",
+        "statements": null,
+        "version": "20260721000032"
+      },
+      {
+        "name": "drop_duplicate_indexes",
+        "statements": null,
+        "version": "20260721000033"
+      },
+      {
+        "name": "drop_service_role_full_policies",
+        "statements": null,
+        "version": "20260721000034"
+      },
+      {
+        "name": "fix_auth_rls_initplan_dormant_zapp",
+        "statements": null,
+        "version": "20260721000035"
+      },
+      {
+        "name": "drop_redundant_permissive_policies",
+        "statements": null,
+        "version": "20260721000036"
+      },
+      {
+        "name": "revoke_anon_secdef_execute",
+        "statements": null,
+        "version": "20260721000037"
+      },
+      {
+        "name": "fix_search_path_zapp_history_functions",
+        "statements": null,
+        "version": "20260721000038"
+      },
+      {
+        "name": "explicit_deny_rls_no_policy_tables",
+        "statements": null,
+        "version": "20260721000039"
+      },
+      {
+        "name": "revoke_authenticated_internal_functions",
+        "statements": null,
+        "version": "20260721000040"
+      },
+      {
+        "name": "relocate_extensions_from_public",
+        "statements": null,
+        "version": "20260721000041"
+      },
+      {
+        "name": "revoke_anon_materialized_views",
+        "statements": null,
+        "version": "20260721000042"
+      },
+      {
+        "name": "harden_logos_bucket",
+        "statements": null,
+        "version": "20260721000043"
+      },
+      {
+        "name": "todo_enable_hibp_password_check",
+        "statements": null,
+        "version": "20260721000044"
+      },
+      {
+        "name": "drop_dormant_always_true_policies",
+        "statements": null,
+        "version": "20260721000045"
+      },
+      {
+        "name": "fix_remaining_auth_rls_initplan",
+        "statements": null,
+        "version": "20260721000046"
+      },
+      {
+        "name": "drop_unused_indexes_public",
+        "statements": null,
+        "version": "20260721000047"
+      },
+      {
+        "name": "revoke_authenticated_trigger_functions",
+        "statements": null,
+        "version": "20260721000048"
+      },
+      {
+        "name": "revoke_anon_secdef_all_schemas",
+        "statements": null,
+        "version": "20260721000049"
+      },
+      {
+        "name": "revoke_public_execute_secdef_public_schema",
+        "statements": null,
+        "version": "20260721000050"
+      },
+      {
+        "name": "fix_logos_bucket_listing",
+        "statements": null,
+        "version": "20260721000051"
+      },
+      {
+        "name": "drop_unused_indexes_public_wave2",
+        "statements": null,
+        "version": "20260721000052"
+      },
+      {
+        "name": "drop_unused_indexes_dormant_zapp",
+        "statements": null,
+        "version": "20260721000053"
+      },
+      {
+        "name": "dormant_explicit_deny_all_policies",
+        "statements": null,
+        "version": "20260721000054"
+      },
+      {
+        "name": "materialized_views_to_reporting_schema",
+        "statements": null,
+        "version": "20260721000055"
+      },
+      {
+        "name": "fix_security_definer_views",
+        "statements": null,
+        "version": "20260721000056"
+      },
+      {
+        "name": "zapp_history_phone_to_contact_rls",
+        "statements": null,
+        "version": "20260721000057"
+      },
+      {
+        "name": "index_unindexed_fks_public",
+        "statements": null,
+        "version": "20260721000058"
+      },
+      {
+        "name": "drop_logos_listing_policy",
+        "statements": null,
+        "version": "20260721000059"
+      },
+      {
+        "name": "index_zapp_history_messages_company_id",
+        "statements": null,
+        "version": "20260721000060"
+      },
+      {
+        "name": "fix_mv_refresh_functions",
+        "statements": null,
+        "version": "20260721000061"
+      },
+      {
+        "name": "revoke_net_schema_public_execute",
+        "statements": null,
+        "version": "20260721000062"
+      },
+      {
+        "name": "revoke_sequence_grants_anon",
+        "statements": null,
+        "version": "20260721000063"
+      },
+      {
+        "name": "fix_default_privileges",
+        "statements": null,
+        "version": "20260721000064"
+      },
+      {
+        "name": "restrict_product_novelties_anon_read",
+        "statements": null,
+        "version": "20260721000065"
+      },
+      {
+        "name": "fix_bulk_update_companies_authz",
+        "statements": null,
+        "version": "20260721000066"
+      },
+      {
+        "name": "fix_cleanup_old_data_table_whitelist",
+        "statements": null,
+        "version": "20260721000067"
+      },
+      {
+        "name": "fix_singu_user_impersonation",
+        "statements": null,
+        "version": "20260721000068"
+      },
+      {
+        "name": "fix_secdef_impersonation_guard",
+        "statements": null,
+        "version": "20260721000069"
+      },
+      {
+        "name": "fix_secdef_impersonation_guard_all",
+        "statements": null,
+        "version": "20260721000070"
+      },
+      {
+        "name": "fix_secdef_crlf_unguarded",
+        "statements": null,
+        "version": "20260721000071"
+      },
+      {
+        "name": "fix_secdef_pg_temp_remaining",
+        "statements": null,
+        "version": "20260721000072"
+      },
+      {
+        "name": "fix_secdef_trigger_fn_revoke",
+        "statements": null,
+        "version": "20260721000073"
+      },
+      {
+        "name": "fix_secdef_object_ownership_guard",
+        "statements": null,
+        "version": "20260721000074"
+      },
+      {
+        "name": "fix_secdef_entity_ownership_guard",
+        "statements": null,
+        "version": "20260721000075"
+      },
+      {
+        "name": "fix_secdef_entity_ownership_guard_2",
+        "statements": null,
+        "version": "20260721000076"
+      },
+      {
+        "name": "fix_secdef_remaining_guards",
+        "statements": null,
+        "version": "20260721000077"
+      },
+      {
+        "name": "fix_secdef_final_cleanup",
+        "statements": null,
+        "version": "20260721000078"
+      },
+      {
+        "name": "revoke_assert_helpers_from_authenticated",
+        "statements": null,
+        "version": "20260721000079"
+      },
+      {
+        "name": "rls_missing_user_tables",
+        "statements": null,
+        "version": "20260721000080"
+      },
+      {
+        "name": "fix_push_subscriptions_and_shared_fields",
+        "statements": null,
+        "version": "20260721000081"
+      },
+      {
+        "name": "idx_user_id_rls_tables",
+        "statements": null,
+        "version": "20260721000082"
+      },
+      {
+        "name": "fix_auth_rls_initplan",
+        "statements": null,
+        "version": "20260721000083"
+      },
+      {
+        "name": "drop_unused_fk_indexes",
+        "statements": null,
+        "version": "20260721000084"
+      },
+      {
+        "name": "fix_blanket_isnull_policies",
+        "statements": null,
+        "version": "20260721000085"
+      },
+      {
+        "name": "idx_user_id_missing_tables",
+        "statements": null,
+        "version": "20260721000086"
+      },
+      {
+        "name": "wave173_idx_and_final_isnull_fix",
+        "statements": null,
+        "version": "20260721000087"
+      },
+      {
+        "name": "idx_user_id_wave173_tables",
+        "statements": null,
+        "version": "20260721000088"
+      },
+      {
+        "name": "wave175_secdef_to_invoker",
+        "statements": null,
+        "version": "20260721000089"
+      },
+      {
+        "name": "wave176_fk_indexes_public",
+        "statements": null,
+        "version": "20260721000090"
       },
       {
         "name": "add_missing_indexes_pipeline_notifications",
@@ -280247,6 +281862,21 @@
       },
       {
         "name": "wave177_restore_secdef_trigger_functions",
+        "statements": null,
+        "version": "20260722000091"
+      },
+      {
+        "name": "wave178_idx_remaining_unindexed_fks",
+        "statements": null,
+        "version": "20260722000092"
+      },
+      {
+        "name": "wave179_partial_indexes_followup_alerts_insights",
+        "statements": null,
+        "version": "20260722000093"
+      },
+      {
+        "name": "wave177_restore_secdef_trigger_functions",
         "statements": 1,
         "statements_sha": "56985b63b158d2d0",
         "version": "20260722000915"
@@ -280262,6 +281892,181 @@
         "statements": 1,
         "statements_sha": "442711e0f00ff5d6",
         "version": "20260722005234"
+      },
+      {
+        "name": "b485c6ef-1ff1-4d83-b7d6-c7a043d60dcc",
+        "statements": null,
+        "version": "20260723103825"
+      },
+      {
+        "name": "eb7db141-b328-4d34-9962-78214341bb72",
+        "statements": null,
+        "version": "20260723104220"
+      },
+      {
+        "name": "04c3b77d-d9d6-4d99-bbf5-3840c2f21707",
+        "statements": null,
+        "version": "20260723112943"
+      },
+      {
+        "name": "8d1857f8-929d-453c-9f9b-9ede9fef5d41",
+        "statements": null,
+        "version": "20260723120839"
+      },
+      {
+        "name": "9d1bb7f0-69a6-4197-8656-8dfeb9dfe6bc",
+        "statements": null,
+        "version": "20260723121057"
+      },
+      {
+        "name": "4576ad54-c38d-4259-9e8d-b3b241622eac",
+        "statements": null,
+        "version": "20260723122017"
+      },
+      {
+        "name": "de7fecd3-abb3-4353-be1d-7a20a1f29aee",
+        "statements": null,
+        "version": "20260723122952"
+      },
+      {
+        "name": "399da2e7-1f7c-4a1e-80a8-1031b008bf0a",
+        "statements": null,
+        "version": "20260723123155"
+      },
+      {
+        "name": "20e8aab8-d739-49ad-bc3f-691e7eac539e",
+        "statements": null,
+        "version": "20260723123359"
+      },
+      {
+        "name": "483c5d83-5386-43e5-bef2-6b94cf354fb4",
+        "statements": null,
+        "version": "20260723123740"
+      },
+      {
+        "name": "35e7a45e-dd21-4ae8-8880-f6462f12ff5c",
+        "statements": null,
+        "version": "20260723132318"
+      },
+      {
+        "name": "d9686a7a-cf76-4b84-b9cc-de02244be0aa",
+        "statements": null,
+        "version": "20260723134429"
+      },
+      {
+        "name": "fefcfd9b-b5b4-42ad-8400-7ae3b5f424ef",
+        "statements": null,
+        "version": "20260723142853"
+      },
+      {
+        "name": "f44a2c33-1259-4108-be12-a6a741d30737",
+        "statements": null,
+        "version": "20260723144633"
+      },
+      {
+        "name": "f81c4021-6a86-4fb3-b1a9-d89ee6ddda29",
+        "statements": null,
+        "version": "20260723150429"
+      },
+      {
+        "name": "20640250-694c-4f4e-875c-69f2bcbe51a4",
+        "statements": null,
+        "version": "20260723151654"
+      },
+      {
+        "name": "8bc9afc3-f45a-4520-a892-d019c4d56cc4",
+        "statements": null,
+        "version": "20260723152549"
+      },
+      {
+        "name": "9ebcb761-6420-4de9-8bed-a2faa40d9998",
+        "statements": null,
+        "version": "20260723152932"
+      },
+      {
+        "name": "cfe12cfe-c30a-4cec-b66e-70eba5fe5dc7",
+        "statements": null,
+        "version": "20260723153119"
+      },
+      {
+        "name": "b3712da2-293a-4171-a31a-fc96c83b4051",
+        "statements": null,
+        "version": "20260723153336"
+      },
+      {
+        "name": "7e84aa44-0ad9-4bbb-bbb3-71ecc5df8fe5",
+        "statements": null,
+        "version": "20260723153619"
+      },
+      {
+        "name": "22a09d54-c5a3-4983-aee3-05c66cbf5402",
+        "statements": null,
+        "version": "20260723153813"
+      },
+      {
+        "name": "ad0a12c4-62a1-4a6a-928e-686b828d2fe1",
+        "statements": null,
+        "version": "20260723154109"
+      },
+      {
+        "name": "84c123c8-86ff-430c-9826-42d751223497",
+        "statements": null,
+        "version": "20260723154140"
+      },
+      {
+        "name": "e2ec4e56-0ee4-4d0a-bb07-62901e9799ff",
+        "statements": null,
+        "version": "20260723154312"
+      },
+      {
+        "name": "e54bdf5c-194f-4d5a-b5af-46c786cfc8ac",
+        "statements": null,
+        "version": "20260723154748"
+      },
+      {
+        "name": "ac5c28e5-8ab0-42ff-b379-d3aa3fd34167",
+        "statements": null,
+        "version": "20260723155033"
+      },
+      {
+        "name": "f52d9798-fc9b-413e-b5e1-a7ad92959e38",
+        "statements": null,
+        "version": "20260723155113"
+      },
+      {
+        "name": "4864b9e2-32d8-400b-aeff-69f424d29a68",
+        "statements": null,
+        "version": "20260723155253"
+      },
+      {
+        "name": "79b3bbdc-6f05-4f1c-ab59-d39e85fb1346",
+        "statements": null,
+        "version": "20260726144235"
+      },
+      {
+        "name": "a6bd4ac3-10b1-4e7d-a630-5e05b9b2da19",
+        "statements": null,
+        "version": "20260726144422"
+      },
+      {
+        "name": "c9fbf912-0513-4ccf-8df0-5a5893317b00",
+        "statements": null,
+        "version": "20260726144503"
+      },
+      {
+        "name": "413f82b3-d550-4059-b67f-0da801865dd9",
+        "statements": null,
+        "version": "20260726153004"
+      },
+      {
+        "name": "78f8a8c2-f06f-4ab4-9bd3-fe04c60c3ed5",
+        "statements": null,
+        "version": "20260726154355"
+      },
+      {
+        "name": "20c85ea3-d684-486a-b243-9f17ffd558bd",
+        "statements": null,
+        "version": "20260726154947"
       },
       {
         "name": "t201_fase1_containment_exec_sql_abm_search_path",
@@ -280516,6 +282321,16 @@
         "version": "20260927120000"
       },
       {
+        "name": "harden_incoming_webhooks",
+        "statements": null,
+        "version": "20261002103000"
+      },
+      {
+        "name": "get_contact_sidebar_by_phone",
+        "statements": null,
+        "version": "20261002154500"
+      },
+      {
         "name": "get_contact_sidebar_by_phone",
         "statements": 1,
         "statements_sha": "69d2b8323515790d",
@@ -280689,6 +282504,11 @@
         "version": "20261012234200"
       },
       {
+        "name": "merge_records_atomically",
+        "statements": null,
+        "version": "20261013000821"
+      },
+      {
         "name": "dashboard_source_contract",
         "statements": 1,
         "statements_sha": "5ce31b06eabf6125",
@@ -280737,6 +282557,11 @@
         "version": "20261013033434"
       },
       {
+        "name": "guard_company_merge_name",
+        "statements": null,
+        "version": "20261013033435"
+      },
+      {
         "name": "fix_sidebar_rpc_empresa_influencers",
         "statements": 5,
         "statements_sha": "d58504d649ddbe1a",
@@ -280753,6 +282578,21 @@
         "statements": 1,
         "statements_sha": "21c1d43b866b9d6e",
         "version": "20261022203935"
+      },
+      {
+        "name": "serialize_contact_relation_writes",
+        "statements": null,
+        "version": "20261027220000"
+      },
+      {
+        "name": "contact_quick_interaction",
+        "statements": null,
+        "version": "20261028224000"
+      },
+      {
+        "name": "drop_update_company_fields",
+        "statements": null,
+        "version": "20261029120000"
       },
       {
         "name": "cron_job_run_details_retention",
@@ -280897,7 +282737,7 @@
         "version": "20261123200000"
       },
       {
-        "name": null,
+        "name": "create_social_insights",
         "statements": null,
         "version": "20261124120000"
       },
@@ -280996,6 +282836,21 @@
         "name": "workspaces_rls_read_only",
         "statements": null,
         "version": "20261126210000"
+      },
+      {
+        "name": "fix_data_quality_metrics_colunas_reais",
+        "statements": null,
+        "version": "20261126224500"
+      },
+      {
+        "name": "legado_dormant_reativado",
+        "statements": null,
+        "version": "20261127000000"
+      },
+      {
+        "name": "legado_funcoes_colunas_corrigidas",
+        "statements": null,
+        "version": "20261127001000"
       },
       {
         "name": "fix_complete_task_assinatura_unica",
@@ -321938,6 +323793,11 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "db_stats"
+    }
+  ],
   "format_version": 2
 }
