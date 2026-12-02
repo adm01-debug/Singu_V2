@@ -71,20 +71,24 @@ const Interacoes = () => {
     setIsSubmitting(true);
     const result = await createInteraction(data);
     setIsSubmitting(false);
-    if (result) {
-      setIsFormOpen(false);
-      if (result.id && data.contact_id) triggerAnalysis(data.contact_id, result.id, data.content || null, null, data.type ?? 'note');
-      const pos = event || { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
-      celebration.trigger(pos, { variant: 'success', message: 'Interação criada!' });
-    }
+    if (!result) return false;
+    setIsFormOpen(false);
+    if (result.id && data.contact_id) triggerAnalysis(data.contact_id, result.id, data.content || null, null, data.type ?? 'note');
+    const pos = event || { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
+    celebration.trigger(pos, { variant: 'success', message: 'Interação criada!' });
+    return true;
   };
 
   const handleUpdate = async (data: Parameters<typeof updateInteraction>[1], event?: React.MouseEvent) => {
-    if (!editingInteraction) return;
+    if (!editingInteraction) return false;
     setIsSubmitting(true);
     const result = await updateInteraction(editingInteraction.id, data);
     setIsSubmitting(false);
-    if (result) { setEditingInteraction(null); const pos = event || { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }; celebration.trigger(pos, { variant: 'star', message: 'Atualizado!' }); }
+    if (!result) return false;
+    setEditingInteraction(null);
+    const pos = event || { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
+    celebration.trigger(pos, { variant: 'star', message: 'Atualizado!' });
+    return true;
   };
 
   const handleDelete = async () => {

@@ -230,24 +230,24 @@ const Contatos = () => {
     setIsSubmitting(true);
     const result = await createContact(data);
     setIsSubmitting(false);
-    if (result) {
-      setIsFormOpen(false); hapticSuccess();
-      if (contacts.length === 0) celebrate('confetti');
-      const pos = event ? event : { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
-      celebration.trigger(pos, { variant: 'success', message: 'Contato criado!' });
-    }
+    if (!result) return false;
+    setIsFormOpen(false); hapticSuccess();
+    if (contacts.length === 0) celebrate('confetti');
+    const pos = event ? event : { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
+    celebration.trigger(pos, { variant: 'success', message: 'Contato criado!' });
+    return true;
   };
 
   const handleUpdate = async (data: Parameters<typeof updateContact>[1], event?: React.MouseEvent) => {
-    if (!editingContact) return;
+    if (!editingContact) return false;
     setIsSubmitting(true);
     const result = await updateContact(editingContact.id, data, editingContact.version);
     setIsSubmitting(false);
-    if (result) {
-      setEditingContact(null);
-      const pos = event ? event : { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
-      celebration.trigger(pos, { variant: 'star', message: 'Atualizado!' });
-    }
+    if (!result) return false;
+    setEditingContact(null);
+    const pos = event ? event : { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
+    celebration.trigger(pos, { variant: 'star', message: 'Atualizado!' });
+    return true;
   };
 
   const handleDelete = async () => {
