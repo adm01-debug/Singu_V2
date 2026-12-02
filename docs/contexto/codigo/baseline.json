@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d5d6f29ffaa6ad24a5badc3b92120aeac82abeb",
+  "commit": "1a05754edaa62ea1a5ca6fcbd4da08453d71340c",
   "branch": "main",
-  "data_commit": "2026-12-02T12:55:25-03:00",
+  "data_commit": "2026-12-02T13:55:05-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1a05754",
+    "data": "2026-12-02",
+    "assunto": "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)"
+   },
+   {
+    "sha": "ddd41b1",
+    "data": "2026-12-02",
+    "assunto": "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)"
+   },
+   {
+    "sha": "715e984",
+    "data": "2026-12-02",
+    "assunto": "feat(menu): contador de pendências nos itens do menu e \"+\" de criação rápida (#450)"
+   },
+   {
+    "sha": "4245864",
+    "data": "2026-12-02",
+    "assunto": "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)"
+   },
    {
     "sha": "9d5d6f2",
     "data": "2026-12-02",
@@ -111,29 +131,9 @@
     "sha": "07c8a7a",
     "data": "2026-12-01",
     "assunto": "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)"
-   },
-   {
-    "sha": "bc8e19b",
-    "data": "2026-12-01",
-    "assunto": "feat(contato): card de sinais de intenção na aba Inteligência (#425)"
-   },
-   {
-    "sha": "c938874",
-    "data": "2026-12-01",
-    "assunto": "chore(deps): lockfile único, só package-lock.json (#424)"
-   },
-   {
-    "sha": "045d8d2",
-    "data": "2026-12-01",
-    "assunto": "feat(dashboard): card \"Top empresas\" (#423)"
-   },
-   {
-    "sha": "aad9473",
-    "data": "2026-12-01",
-    "assunto": "feat(churn): ação recomendada vira tarefa do contato (#422)"
    }
   ],
-  "arquivos_mudados_7d": 277,
+  "arquivos_mudados_7d": 288,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 30
+    "mudancas": 36
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/app/AppRoutes.tsx",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "pasta": "docs/auditoria/planejado-x-implementado-20261128",
@@ -198,31 +198,27 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 20
+   },
+   {
     "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 20
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 19
-   },
-   {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "mudancas": 19
    },
    {
     "arquivo": "CHANGELOG.md",
     "mudancas": 16
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 15
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
@@ -232,6 +228,10 @@
    {
     "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 14
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -286,22 +286,22 @@
     "mudancas": 6
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 6
    },
    {
     "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 268
+    "commits": 272
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4039,
-  "arquivos_codigo": 2341,
-  "linhas_codigo": 434150,
+  "arquivos_total": 4049,
+  "arquivos_codigo": 2351,
+  "linhas_codigo": 434793,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
   "modulos": 148,
-  "componentes": 1100,
+  "componentes": 1102,
   "hooks": 429,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 310,
+  "testes": 316,
   "workflows": 14,
   "scripts": 303,
   "docs_md": 169
@@ -356,7 +356,7 @@
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 98
+   "linhas": 102
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "arquivos": 1,
@@ -651,12 +651,12 @@
    "linhas": 3069
   },
   "src/app": {
-   "arquivos": 7,
-   "linhas": 678
+   "arquivos": 9,
+   "linhas": 878
   },
   "src/components": {
-   "arquivos": 1034,
-   "linhas": 154347
+   "arquivos": 1040,
+   "linhas": 154649
   },
   "src/config": {
    "arquivos": 1,
@@ -675,8 +675,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 468,
-   "linhas": 61307
+   "arquivos": 469,
+   "linhas": 61373
   },
   "src/integrations": {
    "arquivos": 3,
@@ -691,8 +691,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 171,
-   "linhas": 34535
+   "arquivos": 172,
+   "linhas": 34606
   },
   "src/store": {
    "arquivos": 1,

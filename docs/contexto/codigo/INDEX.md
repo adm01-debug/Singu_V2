@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9d5d6f29ffaa6ad24a5badc3b92120aeac82abeb` (2026-12-02T12:55:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a05754edaa62ea1a5ca6fcbd4da08453d71340c` (2026-12-02T13:55:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2176), SQL (1317), Markdown (169), Shell (148), JavaScript (144), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2186), SQL (1317), Markdown (169), Shell (148), JavaScript (144), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4039 |
-| arquivos_codigo | 2341 |
-| linhas_codigo | 434150 |
+| arquivos_total | 4049 |
+| arquivos_codigo | 2351 |
+| linhas_codigo | 434793 |
 | rotas | 128 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 79 |
 | modulos | 148 |
-| componentes | 1100 |
+| componentes | 1102 |
 | hooks | 429 |
 | edge_functions | 114 |
 | tabelas | 544 |
 | migrations | 1140 |
 | cron_jobs | 47 |
-| testes | 310 |
+| testes | 316 |
 | workflows | 14 |
 | scripts | 303 |
 | docs_md | 169 |
 
 ## Onde ficam as coisas
 - telas: src/pages (127)
-- componentes: src/components (937), src/pages (154), src/app (4)
+- componentes: src/components (939), src/pages (154), src/app (4)
 - hooks: src/hooks (397), src/components (19), src/stores (5)
 - servicos_logica: src/lib (77), src/data (46), src/domain (8)
-- testes: co-localizado (*.test) (136), co-localizado (__tests__) (119), tests/ (26)
+- testes: co-localizado (*.test) (138), co-localizado (__tests__) (123), tests/ (26)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (178), scripts/maintenance (15), scripts/hardening (10)
@@ -95,12 +95,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/intelligence | 0 | 0 | 5 | 16 | 3 | 7 |
 | components/intent | 0 | 0 | 5 | 12 | 3 | 4 |
 | components/interactions | 0 | 0 | 42 | 46 | 5 | 17 |
-| components/layout | 0 | 0 | 6 | 350 | 31 | 100 |
+| components/layout | 0 | 0 | 9 | 352 | 31 | 101 |
 | components/lead-routing | 0 | 0 | 6 | 17 | 1 | 10 |
 | components/lead-scoring | 0 | 0 | 13 | 18 | 2 | 7 |
 | components/lux | 0 | 0 | 6 | 4 | 2 | 3 |
 | components/micro-interactions | 0 | 0 | 6 | 0 | 0 | 0 |
-| components/navigation | 0 | 0 | 12 | 350 | 31 | 100 |
+| components/navigation | 0 | 0 | 12 | 352 | 31 | 101 |
 | components/neuromarketing | 0 | 0 | 17 | 1 | 0 | 0 |
 | components/nlp | 0 | 0 | 33 | 11 | 3 | 9 |
 | components/onboarding | 0 | 0 | 8 | 6 | 1 | 3 |
@@ -122,7 +122,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 1 |
 | lib | 0 | 0 | 73 | 26 | 3 | 13 |
 | pages | 65 | 118 | 118 | 686 | 71 | 228 |
-| pages/admin | 7 | 8 | 9 | 366 | 33 | 107 |
+| pages/admin | 7 | 8 | 9 | 368 | 33 | 108 |
 | pages/cadastro | 0 | 0 | 5 | 6 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
 | pages/mapa | 0 | 0 | 5 | 6 | 2 | 4 |
@@ -469,21 +469,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26589 nós · 42688 arestas · 3143 comunidades · grafo do commit `9d5d6f29`
-- comunidades maiores: ref_hooks (456), _shared/auth.ts (338), ref_lib (319), ref_types (284), react (272), framer-motion (267), 02_tables.sql (259), react-router-dom (245), useAuth (242), ref_components (233), 📖 Dicionário de Dados — SINGU CRM (224), date-fns (224)
+- 26623 nós · 42766 arestas · 3117 comunidades · grafo do commit `1a05754e`
+- comunidades maiores: _shared/auth.ts (337), sonner (336), ref_lib (324), ref_integrations (304), framer-motion (272), ref_hooks (270), 02_tables.sql (259), react (255), react-router-dom (243), lucide-react (236), ref_components (233), date-fns (225)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- src/components/layout/AppSidebar.tsx (20)
 - supabase/functions/external-data/tables.ts (20)
-- src/components/layout/AppSidebar.tsx (19)
-- src/app/AppRoutes.tsx (18)
-- .github/workflows/ci.yml (17)
+- src/app/AppRoutes.tsx (19)
 - CHANGELOG.md (16)
+- .github/workflows/ci.yml (15)
 - docs/prod-readiness.md (14)
-- package-lock.json (14)
 - package.json (14)
 - src/app/lazyPages.tsx (14)
+- package-lock.json (13)
 - docs/qa/security-definer-audit.md (11)
 - inventario/estado/banco.json (10)
 - inventario/estado/edges.json (10)
@@ -609,6 +609,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `1a05754` fix(empresas): "Nova empresa" do Ctrl+K abre o formulário mesmo já na página (#451)
+- 2026-12-02 `ddd41b1` fix(atalhos): ⌘B deixa de abrir "Nova empresa" junto com recolher o sidebar (#449)
+- 2026-12-02 `715e984` feat(menu): contador de pendências nos itens do menu e "+" de criação rápida (#450)
+- 2026-12-02 `4245864` fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)
 - 2026-12-02 `9d5d6f2` fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)
 - 2026-12-02 `d424bf2` feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)
 - 2026-12-02 `f1bb8cb` feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)
@@ -620,10 +624,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `4530f91` fix(metas): falha de consulta deixa de virar "nenhum resultado" (#436)
 - 2026-12-02 `fe92a4b` fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)
 - 2026-12-02 `3b0770c` fix(ux): atalhos de criação e "Perguntar ao CRM" voltam a funcionar (#432)
-- 2026-12-02 `d66804d` fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)
-- 2026-12-02 `b60e585` fix(empresas): importação e exportação voltam a usar as colunas reais (#430)
-- 2026-12-02 `304bd72` chore(deps): fecha o aviso alto do ws que travou o CI (#433)
-- 2026-12-01 `894bf4c` fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

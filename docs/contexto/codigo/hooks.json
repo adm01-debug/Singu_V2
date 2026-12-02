@@ -445,12 +445,13 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/layout/AppLayout.tsx",
-    "src/components/layout/AppSidebar.tsx"
+    "src/components/layout/AppSidebar.tsx",
+    "src/components/layout/SidebarPendingBadge.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ui/sidebar/sidebar-context.tsx",
@@ -5571,8 +5572,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/layout/SidebarPendingBadge.tsx",
     "src/pages/AprovacoesFollowUp.tsx"
    ],
    "coberto_por_testes": 0
@@ -6635,7 +6637,7 @@
     "useListNavigation",
     "useVimNavigation"
    ],
-   "linhas": 447,
+   "linhas": 450,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -6655,7 +6657,7 @@
     "src/pages/Contatos.tsx",
     "src/pages/Empresas.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useKnowledgeBase.ts",
@@ -9445,9 +9447,10 @@
    "canais_realtime": [
     "smart-notif:${user.id}"
    ],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/dashboard/SmartNotificationsCard.tsx",
+    "src/components/layout/SidebarPendingBadge.tsx",
     "src/components/notifications/SmartNotificationItem.tsx",
     "src/components/notifications/SmartNotificationsBell.tsx"
    ],
@@ -9790,7 +9793,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/components/analytics/ChurnPredictionPanel.tsx",
     "src/components/company-detail/QuickFollowUpGenerator.tsx",
@@ -9798,6 +9801,7 @@
     "src/components/contact-detail/NextBestActionCard.tsx",
     "src/components/ficha-360/ProximaAcaoCTA.tsx",
     "src/components/ficha-360/ProximoPassoQuickForm.tsx",
+    "src/components/layout/SidebarPendingBadge.tsx",
     "src/pages/Inbox.tsx",
     "src/pages/Tarefas.tsx",
     "src/pages/tarefas/CreateTaskDialog.tsx",

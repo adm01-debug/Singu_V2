@@ -6,7 +6,7 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (937)",
+   "src/components (939)",
    "src/pages (154)",
    "src/app (4)"
   ],
@@ -21,8 +21,8 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (136)",
-   "co-localizado (__tests__) (119)",
+   "co-localizado (*.test) (138)",
+   "co-localizado (__tests__) (123)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1100)"
+  ".tsx (1102)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)",
-   "feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)",
-   "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)",
-   "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)",
-   "chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)"
+   "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)",
+   "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)",
+   "feat(menu): contador de pendências nos itens do menu e \"+\" de criação rápida (#450)",
+   "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)",
+   "fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)"
   ]
  },
  "pr_template": null,

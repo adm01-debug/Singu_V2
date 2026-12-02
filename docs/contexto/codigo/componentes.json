@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1100,
+ "total": 1102,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -539,7 +539,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 223,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
@@ -10496,7 +10496,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 317,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAiGatewayCriticalToast",
@@ -10507,7 +10507,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -10516,7 +10516,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 334,
+   "linhas": 341,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -10587,6 +10587,26 @@
    "hooks_locais": [
     "useAuth",
     "useRBAC"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/layout/SidebarPendingBadge.tsx",
+   "exports": [
+    "AprovacoesPendentesBadge",
+    "NotificacoesPendentesBadge",
+    "TarefasAtrasadasBadge"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "dominio": "components/layout",
+   "hooks_locais": [
+    "useFollowUpApprovals",
+    "useOverdueTasks",
+    "useSmartNotifications"
    ],
    "tabelas": [],
    "edges": [],
@@ -12739,6 +12759,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quick-add/QuickAddMenuTrigger.tsx",
+   "exports": [
+    "QuickAddMenuTrigger"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/quick-add",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/recently-viewed/RecentlyViewedSection.tsx",
    "exports": [
     "RecentlyViewedSection"
@@ -14433,7 +14467,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 553,
+   "usado_por": 554,
    "orfao": false
   },
   {
@@ -14665,7 +14699,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -15476,7 +15510,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -16993,7 +17027,7 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 313,
+   "linhas": 320,
    "dominio": "pages",
    "hooks_locais": [
     "useActionToast",

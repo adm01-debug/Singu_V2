@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9d5d6f29ff` · branch `main` · 2026-12-02 16:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a05754eda` · branch `main` · 2026-12-02 17:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4837,7 +4837,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3447 testes em 285 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3474 testes em 291 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4981,6 +4981,7 @@ _nenhum item encontrado_
 | `scripts/maintenance/tests/dependencies.mjs` | 7 | dependências divergentes da referência bloqueiam reutilização · dependência vendor por link idêntico é reutilizada sem instalar pacotes · vendor sujo e referência com vendor diferente bloqueiam antes dos gates · link instalado para outro vendor divergente e file externo são recusados … |
 | `src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx` | 7 | CampaignDetailDrawer · returns null when no campaign provided · renders campaign name, subject and computed metric percentages · shows the send CTA only for drafts and triggers mutation on click … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.density.test.tsx` | 7 | InfiniteScrollSentinel — densidade ambiente · usa  · lê  · DensityProvider tem prioridade sobre localStorage … |
+| `src/components/layout/__tests__/SidebarPendingBadge.test.tsx` | 7 | Badge de pendência do menu lateral · mostra a contagem de tarefas atrasadas · corta em 9+ acima de nove · não mostra nada com zero pendências — nunca um  … |
 | `src/data/__tests__/cognitiveBiasesData.test.ts` | 7 | Cognitive Biases Data Integrity · has at least 4 bias categories · all categories have required fields · all category colors are valid tailwind classes … |
 | `src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts` | 7 | união das matrizes de gatilhos · não perde nenhum conflito que já estava em uso · não perde nenhuma sinergia que já estava em uso · amplia de fato a cobertura de conflitos … |
 | `src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts` | 7 | relações dos gatilhos estendidos · todo conflito estendido passa a ser detectado · toda sinergia estendida passa a ser detectada · não perde nem altera nenhuma relação que já estava em uso … |
@@ -5016,6 +5017,8 @@ _nenhum item encontrado_
 | `scripts/check-rls-profiles.test.mjs` | 5 | RLS rejeita JWT ${jwt ?  · RLS exige também os perfis declarados nos metadados · RLS não ignora perfil desconhecido no baseline · RLS permite coleta anônima quando somente esse perfil é exigido … |
 | `scripts/maintenance/tests/formatting.mjs` | 5 | scan Prettier rejeita ${name} · generated e types.ts ficam fora de candidatos e alterações laterais são rejeitadas · formatter não pode mudar permissões ou remover arquivos rastreados · ESLint não aceita diretivas inline para regras fora da allowlist … |
 | `scripts/migration/ddl/ddl.test.mjs` | 5 | 99_apply_all.sql: inclui 00–11 uma vez cada, na ordem que respeita as dependências, com \\ir; 12 fica de fora · dependências que justificam a ordem existem de fato no dump · fixture supabase-stubs.sql é idempotente · dump COMO ESTÁ: os únicos erros são os defeitos conhecidos do gerador e suas cascatas … |
+| `src/app/__tests__/shell-de-rotas.render.test.tsx` | 5 | AppRoutes: aninhamento do shell · /tarefas renderiza a página dentro do shell · /admin/error-logs (rota de admin) também fica dentro do shell · /relatorio/:id fica fora do shell (view de impressão) … |
+| `src/app/__tests__/shell-de-rotas.test.ts` | 5 | AppRoutes: shell das rotas autenticadas · encontra as rotas e resolve a página de cada uma · nenhuma rota autenticada fica sem shell · nenhuma rota da rota-pai tem AppLayout também na página (shell duplicado) … |
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
@@ -5023,6 +5026,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/pipeline/DealDetailDrawer.contract.test.tsx` | 5 | Fechamento de negócios e atualização dos relatórios · grava o status canônico e uma data válida ao fechar um negócio aberto · preserva o fechamento anterior de um negócio %s · não inventa data para um negócio histórico fechado sem timestamp … |
 | `src/components/sequences/SequenceManualSteps.test.tsx` | 5 | Confirmação manual da sequência · só confirma após declaração explícita da execução e preserva a observação · mantém confirmação e observação disponíveis quando a gravação falha · diferencia falha da consulta de ausência de tarefas e permite nova tentativa … |
+| `src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx` | 5 | Contrato dos atalhos de criação rápida · Ctrl+B não abre  · Ctrl+Shift+B abre  · Ctrl+N e Ctrl+J seguem sem shift … |
 | `src/hooks/useRFMAnalysis.persistence.test.tsx` | 5 | Persistência RFM do painel · envia segment_code e salva análise com histórico por uma única RPC · propaga erro da RPC sem invalidar dados como se houvesse sucesso · interrompe a análise quando a leitura de compras falha … |
 | `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
 | `src/hooks/__tests__/dedup-relations.contract.test.ts` | 5 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
@@ -5085,6 +5089,7 @@ _nenhum item encontrado_
 | `src/lib/externalData.rpc-errors.test.ts` | 3 | Erros de RPC no envelope HTTP 200 · não bloqueia outra RPC após três recusas de contrato (%s) · contabiliza indisponibilidade do banco e interrompe a quarta tentativa |
 | `src/lib/systemHealth.test.ts` | 3 | resolveHealthResponse · preserva a resposta 503 estruturada da Edge Function · propaga erro de transporte em vez de inferir estado saudável |
 | `src/pages/Contatos.search.test.tsx` | 3 | Pesquisa efetiva dos contatos · aplica a URL imediatamente, inclusive após remount e retorno do detalhe · aplica a visualização salva à lista e mantém edição e limpeza funcionais |
+| `src/pages/Empresas.novo.test.tsx` | 3 | Abrir o formulário de nova empresa pela URL · abre entrando de fora com ?novo=1 · abre também quando já se está em /empresas — a rota não remonta |
 | `src/pages/mapa/MapMarkerCluster.security.test.ts` | 3 | popup seguro do mapa · mostra o cadastro como texto literal sem gerar elementos HTML · mantém um link web seguro e distingue score zero de ausência |
 | `supabase/functions/generate-insights/index.test.ts` | 3 | generate-insights: rejects unauthenticated requests · generate-insights: handles OPTIONS preflight · generate-insights: rejects GET method |
 | `supabase/functions/health/index.test.ts` | 3 | health endpoint returns 200 with status · health endpoint handles OPTIONS (CORS preflight) · health endpoint includes database check |
@@ -5105,6 +5110,7 @@ _nenhum item encontrado_
 | `src/components/crm/commercial/components/SocialMatchDetails.test.tsx` | 2 | SocialMatchDetails · mostra o insight vindo de social_behavior_analysis com rotulo legivel |
 | `src/components/csat/CSATPanel.contract.test.tsx` | 2 | Registro manual de satisfação · oferece criar uma pesquisa e mantém a nota selecionada até confirmar a gravação |
 | `src/components/layout/Header.search.test.tsx` | 2 | Pesquisa contextual do cabeçalho · restaura o termo recebido e acompanha mudanças de contexto e limpeza |
+| `src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx` | 2 | Criação rápida no cabeçalho do menu lateral · %s despacha %s |
 | `src/hooks/useBulkImport.test.ts` | 2 | mapImportBatch · preserva o número original das linhas válidas após descartar uma linha inválida |
 | `src/hooks/useContactDetail.sections.test.tsx` | 2 | falha em uma seção preserva a consulta composta da ficha · preserva o snapshot e recupera após falha de %s |
 | `src/hooks/useContacts.pagination-deletion.test.tsx` | 2 | Paginação após excluir o último contato · não pede a página que deixou de existir após exclusão confirmada e refetch |

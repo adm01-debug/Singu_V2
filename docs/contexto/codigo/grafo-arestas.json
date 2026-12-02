@@ -339,6 +339,7 @@
    "src/components/auth/RequirePermission.tsx",
    "src/components/feedback/ErrorBoundary.tsx",
    "src/components/feedback/PageLoadingFallback.tsx",
+   "src/components/layout/AppLayout.tsx",
    "src/components/skeletons/PageSkeletons.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useCircuitBreakerHandler.ts",
@@ -5404,6 +5405,7 @@
    "src/components/layout/AppSidebar.tsx",
    "src/components/layout/MobileBottomNav.tsx",
    "src/components/layout/MobileHeader.tsx",
+   "src/components/layout/pageTitles.ts",
    "src/components/navigation/NavigationPatterns.tsx",
    "src/components/navigation/PageTransition.tsx",
    "src/components/navigation/RouteProgressBar.tsx",
@@ -5424,7 +5426,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/layout/AppSidebar.tsx": [
+   "src/components/layout/sidebarPendingBadges.ts",
    "src/components/navigation/PrefetchLink.tsx",
+   "src/components/quick-add/QuickAddMenuTrigger.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/sidebar.tsx",
@@ -5463,6 +5467,16 @@
    "src/hooks/useRBAC.tsx",
    "src/lib/routePermissions.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/layout/SidebarPendingBadge.tsx": [
+   "src/components/ui/sidebar.tsx",
+   "src/hooks/useFollowUpApprovals.ts",
+   "src/hooks/useSmartNotifications.ts",
+   "src/hooks/useTasks.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/layout/sidebarPendingBadges.ts": [
+   "src/components/layout/SidebarPendingBadge.tsx"
   ],
   "src/components/lead-routing/LeadRoutingModule.tsx": [
    "src/components/dashboard/DashboardErrorBoundary.tsx",
@@ -6583,6 +6597,12 @@
    "src/hooks/useContacts.ts",
    "src/hooks/useInteractions.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/quick-add/QuickAddMenuTrigger.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/recently-viewed/RecentlyViewedSection.tsx": [

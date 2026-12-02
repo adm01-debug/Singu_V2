@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 310,
+ "total": 316,
  "por_tipo": {
-  "contrato": 44,
+  "contrato": 45,
   "e2e": 12,
   "pytest": 9,
-  "unit": 243
+  "unit": 248
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 136
+   "arquivos": 138
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 119
+   "arquivos": 123
   },
   {
    "padrao": "tests/",
@@ -45,7 +45,7 @@
   {
    "arquivo": "e2e/gap-modules-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 98,
+   "linhas": 102,
    "testa": [],
    "casos": 6
   },
@@ -648,6 +648,24 @@
    "casos": 3
   },
   {
+   "arquivo": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/app/AppRoutes.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/app/__tests__/shell-de-rotas.test.ts",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/components/layout/pageTitles.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/admin/conexoes/WebhookReplayButton.test.tsx",
    "tipo": "unit",
    "linhas": 63,
@@ -1085,6 +1103,17 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/layout/SidebarPendingBadge.tsx",
+    "src/components/layout/sidebarPendingBadges.ts",
+    "src/components/ui/sidebar.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/layout/Header.search.test.tsx",
    "tipo": "unit",
    "linhas": 30,
@@ -1141,6 +1170,16 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/components/quick-add/QuickAddMenuTrigger.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/security/TwoFactorSetup.test.tsx",
@@ -1981,6 +2020,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 63,
+   "testa": [
+    "src/hooks/useKeyboardShortcutsEnhanced.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/useMFAGuard.test.tsx",
    "tipo": "unit",
    "linhas": 178,
@@ -2438,6 +2486,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/Empresas.novo.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/pages/Empresas.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/mapa/companyQueries.contract.test.ts",
    "tipo": "contrato",
    "linhas": 56,
@@ -2865,6 +2922,7 @@
   "scripts/maintenance/lib.mjs": 7,
   "scripts/maintenance/run.mjs": 7,
   "scripts/retry-failed.js": 1,
+  "src/app/AppRoutes.tsx": 1,
   "src/app/lazyPages.tsx": 1,
   "src/app/queryClient.ts": 1,
   "src/components/admin/RequireAdmin.tsx": 1,
@@ -2916,12 +2974,16 @@
   "src/components/interactions/insights/weekUtils.ts": 1,
   "src/components/layout/Header.tsx": 2,
   "src/components/layout/MobileBottomNav.tsx": 1,
+  "src/components/layout/SidebarPendingBadge.tsx": 1,
+  "src/components/layout/pageTitles.ts": 1,
+  "src/components/layout/sidebarPendingBadges.ts": 1,
   "src/components/navigation/BackButton.tsx": 1,
   "src/components/navigation/ScrollToTopButton.tsx": 1,
   "src/components/pipeline/CreateDealWidget.tsx": 1,
   "src/components/pipeline/DealDetailDrawer.tsx": 1,
   "src/components/pipeline/ForecastConfidencePanel.tsx": 1,
   "src/components/quick-add/QuickAddButton.tsx": 1,
+  "src/components/quick-add/QuickAddMenuTrigger.tsx": 1,
   "src/components/security/TwoFactorSetup.tsx": 1,
   "src/components/sequences/SequenceEnrollDialog.tsx": 1,
   "src/components/sequences/SequenceManualSteps.tsx": 1,
@@ -2930,8 +2992,9 @@
   "src/components/ui/badge.tsx": 1,
   "src/components/ui/button.tsx": 1,
   "src/components/ui/empty-state.tsx": 1,
+  "src/components/ui/sidebar.tsx": 1,
   "src/components/ui/toaster.tsx": 1,
-  "src/components/ui/tooltip.tsx": 3,
+  "src/components/ui/tooltip.tsx": 4,
   "src/contexts/DensityContext.tsx": 1,
   "src/contexts/NavigationStackContext.tsx": 1,
   "src/data/analyticsData.ts": 1,
@@ -3004,6 +3067,7 @@
   "src/hooks/useInteractionsInsights.ts": 1,
   "src/hooks/useInteractionsRpc.ts": 3,
   "src/hooks/useIsAdmin.ts": 1,
+  "src/hooks/useKeyboardShortcutsEnhanced.ts": 1,
   "src/hooks/useLuxWebhookConfig.ts": 2,
   "src/hooks/useMQL.ts": 1,
   "src/hooks/useMergeRecords.ts": 2,
@@ -3056,7 +3120,7 @@
   "src/lib/triggerPlaybook.ts": 1,
   "src/pages/ContatoDetalhe.tsx": 1,
   "src/pages/Contatos.tsx": 2,
-  "src/pages/Empresas.tsx": 1,
+  "src/pages/Empresas.tsx": 2,
   "src/pages/Index.tsx": 1,
   "src/pages/MapaEmpresas.tsx": 1,
   "src/pages/NPS.tsx": 1,
@@ -3222,7 +3286,6 @@
    "src/components/triggers/template-history/useTemplateHistoryMetrics.ts",
    "src/components/triggers/trigger-analytics/useTriggerAnalyticsData.ts",
    "src/components/ui/form.tsx",
-   "src/components/ui/sidebar.tsx",
    "src/components/ui/sidebar/sidebar-context.tsx",
    "src/hooks/commercial/useSocialSync.ts",
    "src/hooks/use-mobile.tsx",
@@ -3429,7 +3492,6 @@
    "src/hooks/useInteractions.ts",
    "src/hooks/useIPMaskingPreference.ts",
    "src/hooks/useIPValidation.ts",
-   "src/hooks/useKeyboardShortcutsEnhanced.ts",
    "src/hooks/useKnowledgeBase.ts",
    "src/hooks/useLandingPages.ts",
    "src/hooks/useLazySection.ts",

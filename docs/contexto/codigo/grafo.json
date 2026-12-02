@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2033,
- "arestas": 8933,
+ "nos": 2037,
+ "arestas": 8947,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 554
+   "importado_por": 555
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 427
+   "importado_por": 429
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -94,11 +94,11 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 84
+   "importado_por": 86
   },
   {
    "arquivo": "src/components/layout/AppLayout.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
@@ -161,7 +161,7 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 25
   }
  ],
@@ -303,13 +303,13 @@
   },
   {
    "modulo": "app",
-   "depende_de": 19,
+   "depende_de": 20,
    "importado_por": 0
   },
   {
    "modulo": "components/layout",
    "depende_de": 16,
-   "importado_por": 3
+   "importado_por": 4
   },
   {
    "modulo": "data",

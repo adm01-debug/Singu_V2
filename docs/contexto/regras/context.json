@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9d5d6f29ffaa6ad24a5badc3b92120aeac82abeb",
+  "sha": "1a05754edaa62ea1a5ca6fcbd4da08453d71340c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 16:48 UTC",
-  "files_total": 4145,
-  "code_files": 3659,
-  "code_lines": 493334
+  "generated_at": "2026-12-02 17:12 UTC",
+  "files_total": 4155,
+  "code_files": 3669,
+  "code_lines": 493977
  },
  "version": "1.3.2",
- "facts_hash": "5a243e3646082188",
+ "facts_hash": "2ec3b77e4a3aa0a3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,8 +273,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1222,
-   ".ts": 954,
+   ".tsx": 1229,
+   ".ts": 957,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -101172,7 +101172,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 108
+    "deps_count": 112
    },
    {
     "path": "",
@@ -101212,7 +101212,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 115
+    "deps_count": 119
    },
    {
     "path": "",
@@ -101252,7 +101252,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -101302,7 +101302,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -101413,7 +101413,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 102
+    "deps_count": 106
    },
    {
     "path": "",
@@ -101479,7 +101479,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -101546,7 +101546,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -101612,7 +101612,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 282
+    "deps_count": 286
    },
    {
     "path": "",
@@ -101663,7 +101663,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -101721,7 +101721,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 132
+    "deps_count": 136
    },
    {
     "path": "",
@@ -101754,7 +101754,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 102
+    "deps_count": 106
    },
    {
     "path": "",
@@ -101838,7 +101838,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 120
+    "deps_count": 124
    },
    {
     "path": "",
@@ -101874,7 +101874,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 112
+    "deps_count": 116
    },
    {
     "path": "",
@@ -101907,7 +101907,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -101940,7 +101940,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -101978,7 +101978,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 115
+    "deps_count": 119
    },
    {
     "path": "",
@@ -102024,7 +102024,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 159
+    "deps_count": 163
    },
    {
     "path": "",
@@ -102123,7 +102123,7 @@
      "get_score_explicability",
      "has_role"
     ],
-    "deps_count": 287
+    "deps_count": 290
    },
    {
     "path": "",
@@ -102159,7 +102159,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 178
+    "deps_count": 181
    },
    {
     "path": "",
@@ -102198,7 +102198,7 @@
      "has_role",
      "seed_conversation_topics"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -102237,7 +102237,7 @@
      "has_role",
      "seed_conversation_topics"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -102270,7 +102270,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 108
+    "deps_count": 112
    },
    {
     "path": "",
@@ -102422,7 +102422,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 103
+    "deps_count": 107
    },
    {
     "path": "",
@@ -102473,7 +102473,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -102519,7 +102519,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 216
+    "deps_count": 220
    },
    {
     "path": "",
@@ -102556,7 +102556,44 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 175
+    "deps_count": 178
+   },
+   {
+    "path": "",
+    "file": "src/pages/Empresas.novo.test.tsx",
+    "component": "Empresas.novo.test",
+    "tables_transitive": [
+     "activities",
+     "alerts",
+     "audit_log",
+     "churn_risk_scores",
+     "companies",
+     "contacts",
+     "csat_surveys",
+     "emotional_states_history",
+     "error_logs",
+     "health_alerts",
+     "insights",
+     "interactions",
+     "metaprogram_analysis",
+     "role_permissions",
+     "score_history",
+     "smart_notifications",
+     "system_alerts",
+     "user_roles",
+     "vak_analysis_history"
+    ],
+    "invokes_transitive": [
+     "detect-new-device",
+     "disc-analyzer",
+     "smart-notify",
+     "system-health",
+     "validate-access"
+    ],
+    "rpc_transitive": [
+     "has_role"
+    ],
+    "deps_count": 178
    },
    {
     "path": "",
@@ -102595,7 +102632,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 194
+    "deps_count": 198
    },
    {
     "path": "",
@@ -102670,7 +102707,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -102714,7 +102751,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 225
+    "deps_count": 229
    },
    {
     "path": "",
@@ -102791,7 +102828,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -102824,7 +102861,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -102857,7 +102894,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -102914,7 +102951,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 129
+    "deps_count": 133
    },
    {
     "path": "",
@@ -102950,7 +102987,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 169
+    "deps_count": 173
    },
    {
     "path": "",
@@ -102983,7 +103020,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -103018,7 +103055,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 177
+    "deps_count": 181
    },
    {
     "path": "",
@@ -103055,7 +103092,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 108
+    "deps_count": 112
    },
    {
     "path": "",
@@ -103092,7 +103129,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 108
+    "deps_count": 112
    },
    {
     "path": "",
@@ -103131,7 +103168,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 204
+    "deps_count": 208
    },
    {
     "path": "",
@@ -103165,7 +103202,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -103200,7 +103237,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 109
+    "deps_count": 113
    },
    {
     "path": "",
@@ -103292,7 +103329,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 94
+    "deps_count": 97
    },
    {
     "path": "",
@@ -103331,7 +103368,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 124
+    "deps_count": 128
    },
    {
     "path": "",
@@ -103426,7 +103463,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 101
+    "deps_count": 105
    },
    {
     "path": "",
@@ -103465,7 +103502,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 176
+    "deps_count": 180
    },
    {
     "path": "",
@@ -103492,7 +103529,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 81
+    "deps_count": 84
    },
    {
     "path": "",
@@ -103526,7 +103563,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 109
+    "deps_count": 113
    },
    {
     "path": "",
@@ -103564,7 +103601,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 123
+    "deps_count": 127
    },
    {
     "path": "",
@@ -103616,7 +103653,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 126
+    "deps_count": 130
    },
    {
     "path": "",
@@ -103668,7 +103705,7 @@
      "enroll_contact_in_workflow",
      "has_role"
     ],
-    "deps_count": 109
+    "deps_count": 113
    },
    {
     "path": "",
@@ -103717,7 +103754,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -103768,7 +103805,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 112
+    "deps_count": 116
    },
    {
     "path": "",
@@ -103825,7 +103862,7 @@
      "has_role",
      "seed_win_loss_defaults"
     ],
-    "deps_count": 105
+    "deps_count": 108
    },
    {
     "path": "",
@@ -103872,7 +103909,7 @@
      "has_role",
      "seed_win_loss_defaults"
     ],
-    "deps_count": 135
+    "deps_count": 139
    },
    {
     "path": "",
@@ -104035,7 +104072,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "",
@@ -104073,7 +104110,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 114
+    "deps_count": 118
    },
    {
     "path": "",
@@ -104126,7 +104163,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 112
+    "deps_count": 116
    },
    {
     "path": "",
@@ -104278,7 +104315,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 131
+    "deps_count": 135
    },
    {
     "path": "",
@@ -104343,7 +104380,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 111
+    "deps_count": 115
    },
    {
     "path": "",
@@ -104487,7 +104524,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 105
+    "deps_count": 109
    },
    {
     "path": "/",
@@ -104537,7 +104574,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 187
+    "deps_count": 191
    },
    {
     "path": "/contatos",
@@ -104575,7 +104612,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 200
+    "deps_count": 204
    },
    {
     "path": "/contatos/:id",
@@ -104713,7 +104750,7 @@
      "seed_conversation_topics",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 438
+    "deps_count": 442
    },
    {
     "path": "/survey/:token",
@@ -108867,7 +108904,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1034,
+  "components_count": 1040,
   "hooks": [
    {
     "name": "useContacts",
@@ -111813,135 +111850,7 @@
     "file": "src/app/AppRoutes.tsx"
    },
    {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
+    "guard": "RequireAuth",
     "file": "src/app/AppRoutes.tsx"
    },
    {
@@ -112150,6 +112059,138 @@
    },
    {
     "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
@@ -112211,7 +112252,7 @@
   {
    "module": "e2e",
    "files": 6,
-   "lines": 436,
+   "lines": 440,
    "tables": [],
    "exports": [
     "auth.ts: requireTestCredentials, requireWritableEnvironment, loginWithTestUser",
@@ -112525,8 +112566,8 @@
   },
   {
    "module": "src/app",
-   "files": 7,
-   "lines": 678,
+   "files": 9,
+   "lines": 878,
    "tables": [],
    "exports": [
     "AppChrome.tsx: DeferredAppChrome",
@@ -112539,6 +112580,7 @@
    "docs": [],
    "deps": [
     "@tanstack/react-query",
+    "@testing-library/react",
     "framer-motion",
     "node:fs",
     "node:path",
@@ -112561,13 +112603,15 @@
     "src/app/composeProviders.tsx",
     "src/app/lazyPages.tsx",
     "src/app/queryClient.ts",
-    "src/app/__tests__/rotas-protegidas.test.ts"
+    "src/app/__tests__/rotas-protegidas.test.ts",
+    "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    "src/app/__tests__/shell-de-rotas.test.ts"
    ]
   },
   {
    "module": "src/components",
-   "files": 1034,
-   "lines": 154347,
+   "files": 1040,
+   "lines": 154649,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113018,8 +113062,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 468,
-   "lines": 61307,
+   "files": 469,
+   "lines": 61373,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113593,8 +113637,8 @@
   },
   {
    "module": "src/pages",
-   "files": 171,
-   "lines": 34535,
+   "files": 172,
+   "lines": 34606,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -113675,6 +113719,7 @@
     "@hookform/resolvers",
     "@tanstack/react-query",
     "@testing-library/react",
+    "@testing-library/user-event",
     "date-fns",
     "framer-motion",
     "https:",
@@ -113752,6 +113797,7 @@
     "src/pages/Documentos.tsx",
     "src/pages/EmpresaDetalhe.tsx",
     "src/pages/Empresas.errors.test.tsx",
+    "src/pages/Empresas.novo.test.tsx",
     "src/pages/Empresas.tsx",
     "src/pages/Enrichment.tsx",
     "src/pages/ErpViewer.tsx",
@@ -113781,8 +113827,7 @@
     "src/pages/MarketingFormDetail.tsx",
     "src/pages/MarketingHub.tsx",
     "src/pages/MarketingMagnetDetail.tsx",
-    "src/pages/Metas.tsx",
-    "src/pages/NLPAnalytics.tsx"
+    "src/pages/Metas.tsx"
    ]
   },
   {
@@ -176948,6 +176993,46 @@
     "name": "/eventos esta protegida"
    },
    {
+    "file": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    "name": "AppRoutes: aninhamento do shell"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    "name": "/tarefas renderiza a página dentro do shell"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    "name": "/admin/error-logs (rota de admin) também fica dentro do shell"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    "name": "/relatorio/:id fica fora do shell (view de impressão)"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    "name": "/ fica fora da rota-pai — a página traz o próprio shell"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.test.ts",
+    "name": "AppRoutes: shell das rotas autenticadas"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.test.ts",
+    "name": "encontra as rotas e resolve a página de cada uma"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.test.ts",
+    "name": "nenhuma rota autenticada fica sem shell"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.test.ts",
+    "name": "nenhuma rota da rota-pai tem AppLayout também na página (shell duplicado)"
+   },
+   {
+    "file": "src/app/__tests__/shell-de-rotas.test.ts",
+    "name": "toda rota da rota-pai tem título — senão o breadcrumb mostra "
+   },
+   {
     "file": "src/components/admin/RequireAdmin.test.tsx",
     "name": "Banner MFA administrativo"
    },
@@ -178252,6 +178337,34 @@
     "name": "mantem visiveis as rotas fora do mapa de permissoes"
    },
    {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "Badge de pendência do menu lateral"
+   },
+   {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "mostra a contagem de tarefas atrasadas"
+   },
+   {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "corta em 9+ acima de nove"
+   },
+   {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "não mostra nada com zero pendências — nunca um "
+   },
+   {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "não mostra nada enquanto carrega"
+   },
+   {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "o mapa cobre exatamente as 3 rotas que têm contador"
+   },
+   {
+    "file": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+    "name": "as 3 rotas do mapa existem no menu — renomear a URL não some com o badge"
+   },
+   {
     "file": "src/components/navigation/__tests__/ScrollToTopButton.test.tsx",
     "name": "ScrollToTopButton"
    },
@@ -178358,6 +178471,14 @@
    {
     "file": "src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx",
     "name": "não deixa ouvinte para trás ao desmontar"
+   },
+   {
+    "file": "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
+    "name": "Criação rápida no cabeçalho do menu lateral"
+   },
+   {
+    "file": "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
+    "name": "%s despacha %s"
    },
    {
     "file": "src/components/security/TwoFactorSetup.test.tsx",
@@ -182132,6 +182253,26 @@
     "name": "diferencia falha de consulta e permite recuperar a permissão confirmada"
    },
    {
+    "file": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+    "name": "Contrato dos atalhos de criação rápida"
+   },
+   {
+    "file": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+    "name": "Ctrl+B não abre "
+   },
+   {
+    "file": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+    "name": "Ctrl+Shift+B abre "
+   },
+   {
+    "file": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+    "name": "Ctrl+N e Ctrl+J seguem sem shift"
+   },
+   {
+    "file": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+    "name": "o atalho de "
+   },
+   {
     "file": "src/hooks/useMFAGuard.test.tsx",
     "name": "MFA administrativo"
    },
@@ -184818,6 +184959,18 @@
    {
     "file": "src/pages/Empresas.errors.test.tsx",
     "name": "mostra carteira vazia apenas quando a consulta termina sem erro"
+   },
+   {
+    "file": "src/pages/Empresas.novo.test.tsx",
+    "name": "Abrir o formulário de nova empresa pela URL"
+   },
+   {
+    "file": "src/pages/Empresas.novo.test.tsx",
+    "name": "abre entrando de fora com ?novo=1"
+   },
+   {
+    "file": "src/pages/Empresas.novo.test.tsx",
+    "name": "abre também quando já se está em /empresas — a rota não remonta"
    },
    {
     "file": "src/pages/MapaEmpresas.batch.test.tsx",
@@ -237444,135 +237597,7 @@
     "file": "src/app/AppRoutes.tsx"
    },
    {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
-    "file": "src/app/AppRoutes.tsx"
-   },
-   {
-    "guard": "Protected",
+    "guard": "RequireAuth",
     "file": "src/app/AppRoutes.tsx"
    },
    {
@@ -237765,6 +237790,138 @@
    },
    {
     "guard": "RequireAuth",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
     "file": "src/app/AppRoutes.tsx"
    },
    {
@@ -243774,7 +243931,7 @@
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "path": "e2e/gap-modules-smoke.spec.ts",
-   "lines": 98,
+   "lines": 102,
    "is_test": true,
    "env": [
     "E2E_BASE_URL",
@@ -249863,7 +250020,7 @@
   },
   "src/app/AppRoutes.tsx": {
    "path": "src/app/AppRoutes.tsx",
-   "lines": 202,
+   "lines": 223,
    "exports": [
     "const AppRoutes"
    ],
@@ -249956,30 +250113,6 @@
      "roles": []
     },
     {
-     "path": "/cadastro",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/whatsapp/importar",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/historico",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/perfis-comportamentais",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
      "path": "/inbox",
      "component": "P",
      "guard": "Protected",
@@ -249998,12 +250131,6 @@
      "roles": []
     },
     {
-     "path": "/notificacoes/configuracoes",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
      "path": "/intelligence",
      "component": "P",
      "guard": "Protected",
@@ -250011,12 +250138,6 @@
     },
     {
      "path": "/intelligence/auditoria",
-     "component": "RequirePermission",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/intelligence/relacionamento/auditoria",
      "component": "RequirePermission",
      "guard": "Protected",
      "roles": []
@@ -250058,24 +250179,6 @@
      "roles": []
     },
     {
-     "path": "/territorios",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/aprovacoes-follow-up",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/territory-optimization",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
      "path": "/abm",
      "component": "P",
      "guard": "Protected",
@@ -250106,42 +250209,6 @@
      "roles": []
     },
     {
-     "path": "/lead-scoring",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/lead-scoring/config",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/lead-scoring/automations",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/enrichment",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/win-loss",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/win-loss/setup",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
      "path": "/conversation-intelligence",
      "component": "P",
      "guard": "Protected",
@@ -250149,78 +250216,6 @@
     },
     {
      "path": "/conversation-intelligence/setup",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/forecasting",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/forecasting/setup",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/revops",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/customer-success",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/customer-success/account/:id",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/deal-rooms",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/deal-rooms/:id",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/playbooks",
-     "component": "RequirePermission",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/playbooks/battle-cards/:id",
-     "component": "RequirePermission",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/playbooks/:id",
-     "component": "RequirePermission",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/rodizio",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/tarefas",
      "component": "P",
      "guard": "Protected",
      "roles": []
@@ -250268,12 +250263,6 @@
      "roles": []
     },
     {
-     "path": "/sms-marketing",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
      "path": "/knowledge-base",
      "component": "P",
      "guard": "Protected",
@@ -250292,42 +250281,6 @@
      "roles": []
     },
     {
-     "path": "/marketing",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/marketing/forms/:id",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/marketing/lead-magnets/:id",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/crm/copywriting",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/deduplicacao",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/erp",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
      "path": "/documentos",
      "component": "P",
      "guard": "Protected",
@@ -250340,49 +250293,7 @@
      "roles": []
     },
     {
-     "path": "/seguranca",
-     "component": "P",
-     "guard": "Protected",
-     "roles": []
-    },
-    {
-     "path": "/admin",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/roles",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/permissions",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/role-permissions",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/seguranca",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
      "path": "/admin/telemetria",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/schema-drift",
      "component": "Admin",
      "guard": "",
      "roles": []
@@ -250448,6 +250359,264 @@
      "roles": []
     },
     {
+     "path": "/admin/observabilidade",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/component-gallery",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/cadastro",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/whatsapp/importar",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/historico",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/perfis-comportamentais",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/notificacoes/configuracoes",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/intelligence/relacionamento/auditoria",
+     "component": "RequirePermission",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/territorios",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/aprovacoes-follow-up",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/territory-optimization",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/lead-scoring",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/lead-scoring/config",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/lead-scoring/automations",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/enrichment",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/win-loss",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/win-loss/setup",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/forecasting",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/forecasting/setup",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/revops",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/customer-success",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/customer-success/account/:id",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/deal-rooms",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/deal-rooms/:id",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/playbooks",
+     "component": "RequirePermission",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/playbooks/battle-cards/:id",
+     "component": "RequirePermission",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/playbooks/:id",
+     "component": "RequirePermission",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/tarefas",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/sms-marketing",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/marketing",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/marketing/forms/:id",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/marketing/lead-magnets/:id",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/crm/copywriting",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/deduplicacao",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/erp",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/seguranca",
+     "component": "P",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
+     "path": "/rodizio",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/roles",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/permissions",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/role-permissions",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/seguranca",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/schema-drift",
+     "component": "Admin",
+     "guard": "",
+     "roles": []
+    },
+    {
      "path": "/admin/email-diagnostics",
      "component": "Admin",
      "guard": "",
@@ -250502,18 +250671,6 @@
      "roles": []
     },
     {
-     "path": "/admin/observabilidade",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/component-gallery",
-     "component": "Admin",
-     "guard": "",
-     "roles": []
-    },
-    {
      "path": "/admin/docs",
      "component": "Admin",
      "guard": "",
@@ -250556,39 +250713,7 @@
    "guards": [
     "RequireAuth",
     "RequireAuth",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
-    "Protected",
+    "RequireAuth",
     "Protected",
     "Protected",
     "Protected",
@@ -250637,6 +250762,39 @@
     "Protected",
     "Protected",
     "RequireAuth",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
+    "Protected",
     "Protected",
     "Protected",
     "Protected"
@@ -250741,6 +250899,30 @@
     "encontra as rotas do arquivo",
     "nenhuma rota autenticada fica sem guarda",
     "/eventos esta protegida"
+   ]
+  },
+  "src/app/__tests__/shell-de-rotas.render.test.tsx": {
+   "path": "src/app/__tests__/shell-de-rotas.render.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "AppRoutes: aninhamento do shell",
+    "/tarefas renderiza a página dentro do shell",
+    "/admin/error-logs (rota de admin) também fica dentro do shell",
+    "/relatorio/:id fica fora do shell (view de impressão)",
+    "/ fica fora da rota-pai — a página traz o próprio shell"
+   ]
+  },
+  "src/app/__tests__/shell-de-rotas.test.ts": {
+   "path": "src/app/__tests__/shell-de-rotas.test.ts",
+   "lines": 106,
+   "is_test": true,
+   "tests": [
+    "AppRoutes: shell das rotas autenticadas",
+    "encontra as rotas e resolve a página de cada uma",
+    "nenhuma rota autenticada fica sem shell",
+    "nenhuma rota da rota-pai tem AppLayout também na página (shell duplicado)",
+    "toda rota da rota-pai tem título — senão o breadcrumb mostra "
    ]
   },
   "src/components/ScrollToTop.tsx": {
@@ -260551,7 +260733,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 340,
+   "lines": 317,
    "exports": [
     "function AppLayout"
    ],
@@ -260561,7 +260743,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 334,
+   "lines": 341,
    "exports": [
     "const AppSidebar"
    ],
@@ -260638,6 +260820,31 @@
     }
    ]
   },
+  "src/components/layout/SidebarPendingBadge.tsx": {
+   "path": "src/components/layout/SidebarPendingBadge.tsx",
+   "lines": 51,
+   "exports": [
+    "function TarefasAtrasadasBadge",
+    "function AprovacoesPendentesBadge",
+    "function NotificacoesPendentesBadge"
+   ]
+  },
+  "src/components/layout/pageTitles.ts": {
+   "path": "src/components/layout/pageTitles.ts",
+   "lines": 86,
+   "exports": [
+    "const PAGE_TITLES",
+    "function getPageTitle"
+   ],
+   "doc": "Título de cada rota, usado pelo AppLayout no breadcrumb, no aria-label do <main> e no anúncio de troca de rota para leitor de tela. A busca é por caminho exato e, se não houver, pelo prefixo — por isso as rotas de detalhe (`/deal-rooms/:id`, `/marketing/forms/:id`, ...) não precisam de entrada própr …"
+  },
+  "src/components/layout/sidebarPendingBadges.ts": {
+   "path": "src/components/layout/sidebarPendingBadges.ts",
+   "lines": 18,
+   "exports": [
+    "const SIDEBAR_PENDING_BADGES"
+   ]
+  },
   "src/components/layout/__tests__/MobileBottomNav.test.tsx": {
    "path": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
    "lines": 83,
@@ -260651,6 +260858,20 @@
     "anuncia rota gateada quando a consulta de RBAC falhou",
     "esconde a rota gateada quando o papel nao tem a permissao",
     "mantem visiveis as rotas fora do mapa de permissoes"
+   ]
+  },
+  "src/components/layout/__tests__/SidebarPendingBadge.test.tsx": {
+   "path": "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "Badge de pendência do menu lateral",
+    "mostra a contagem de tarefas atrasadas",
+    "corta em 9+ acima de nove",
+    "não mostra nada com zero pendências — nunca um ",
+    "não mostra nada enquanto carrega",
+    "o mapa cobre exatamente as 3 rotas que têm contador",
+    "as 3 rotas do mapa existem no menu — renomear a URL não some com o badge"
    ]
   },
   "src/components/lead-routing/LeadRoutingModule.tsx": {
@@ -263352,6 +263573,13 @@
     "delay: (menuItems.length - 1 - index) * 0.03,"
    ]
   },
+  "src/components/quick-add/QuickAddMenuTrigger.tsx": {
+   "path": "src/components/quick-add/QuickAddMenuTrigger.tsx",
+   "lines": 59,
+   "exports": [
+    "function QuickAddMenuTrigger"
+   ]
+  },
   "src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx": {
    "path": "src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx",
    "lines": 42,
@@ -263360,6 +263588,15 @@
     "Atalhos de criação rápida",
     "%s abre o formulário correspondente",
     "não deixa ouvinte para trás ao desmontar"
+   ]
+  },
+  "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx": {
+   "path": "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "Criação rápida no cabeçalho do menu lateral",
+    "%s despacha %s"
    ]
   },
   "src/components/recently-viewed/RecentlyViewedSection.tsx": {
@@ -279426,9 +279663,21 @@
     "useIsAdmin"
    ]
   },
+  "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx": {
+   "path": "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "Contrato dos atalhos de criação rápida",
+    "Ctrl+B não abre ",
+    "Ctrl+Shift+B abre ",
+    "Ctrl+N e Ctrl+J seguem sem shift",
+    "o atalho de "
+   ]
+  },
   "src/hooks/useKeyboardShortcutsEnhanced.ts": {
    "path": "src/hooks/useKeyboardShortcutsEnhanced.ts",
-   "lines": 447,
+   "lines": 450,
    "exports": [
     "function useKeyboardShortcutsEnhanced",
     "function useListNavigation",
@@ -292098,9 +292347,22 @@
     "mostra carteira vazia apenas quando a consulta termina sem erro"
    ]
   },
+  "src/pages/Empresas.novo.test.tsx": {
+   "path": "src/pages/Empresas.novo.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "navigates": [
+    "/empresas?novo=1"
+   ],
+   "tests": [
+    "Abrir o formulário de nova empresa pela URL",
+    "abre entrando de fora com ?novo=1",
+    "abre também quando já se está em /empresas — a rota não remonta"
+   ]
+  },
   "src/pages/Empresas.tsx": {
    "path": "src/pages/Empresas.tsx",
-   "lines": 313,
+   "lines": 320,
    "exports": [
     "default Empresas"
    ],
@@ -313634,10 +313896,59 @@
   }
  },
  "git": {
-  "sha": "9d5d6f29ffaa6ad24a5badc3b92120aeac82abeb",
+  "sha": "1a05754edaa62ea1a5ca6fcbd4da08453d71340c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "1a05754",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)",
+    "files": [
+     "src/pages/Empresas.novo.test.tsx",
+     "src/pages/Empresas.tsx"
+    ]
+   },
+   {
+    "sha": "ddd41b1",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)",
+    "files": [
+     "src/components/quick-add/QuickAddButton.tsx",
+     "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
+     "src/hooks/useKeyboardShortcutsEnhanced.ts"
+    ]
+   },
+   {
+    "sha": "715e984",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(menu): contador de pendências nos itens do menu e \"+\" de criação rápida (#450)",
+    "files": [
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/SidebarPendingBadge.tsx",
+     "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
+     "src/components/layout/sidebarPendingBadges.ts",
+     "src/components/quick-add/QuickAddMenuTrigger.tsx",
+     "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx"
+    ]
+   },
+   {
+    "sha": "4245864",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)",
+    "files": [
+     "e2e/gap-modules-smoke.spec.ts",
+     "src/app/AppRoutes.tsx",
+     "src/app/__tests__/shell-de-rotas.render.test.tsx",
+     "src/app/__tests__/shell-de-rotas.test.ts",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/pageTitles.ts"
+    ]
+   },
    {
     "sha": "9d5d6f2",
     "date": "2026-12-02",
@@ -313970,58 +314281,17 @@
      "src/pages/analytics/useAnalyticsActions.ts",
      "src/pages/analytics/useAnalyticsPeriodo.ts"
     ]
-   },
-   {
-    "sha": "f5e4042",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)",
-    "files": [
-     "src/components/dashboard/StrategicNextStepsCard.tsx"
-    ]
-   },
-   {
-    "sha": "33db81b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)",
-    "files": [
-     "src/data/__tests__/analyticsExport.test.ts",
-     "src/data/analyticsData.ts",
-     "src/pages/Analytics.tsx",
-     "src/pages/analytics/useAnalyticsActions.ts"
-    ]
-   },
-   {
-    "sha": "af7280f",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)",
-    "files": [
-     "eslint.config.js",
-     "scripts/ai-context/cenarios.mjs",
-     "scripts/ai-context/gerar.mjs",
-     "scripts/apply-falhas.test.mjs",
-     "scripts/ci/bump-toolchain.mjs",
-     "scripts/ci/check-test-inventory.mjs",
-     "scripts/inventario/gerar-banco.test.mjs"
-    ]
-   },
-   {
-    "sha": "81b23fb",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(seg): política de senha forte no servidor e no front (#400)",
-    "files": [
-     "src/domain/__tests__/passwordSchema.test.ts",
-     "src/domain/validationSchemas.ts",
-     "src/pages/Auth.tsx",
-     "src/pages/ResetPassword.tsx",
-     "tests/e2e/navigation.spec.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/Empresas.tsx",
+    3
+   ],
+   [
+    "src/components/quick-add/QuickAddButton.tsx",
+    3
+   ],
    [
     "src/pages/ContatoDetalhe.tsx",
     3
@@ -314031,15 +314301,7 @@
     3
    ],
    [
-    "src/components/quick-add/QuickAddButton.tsx",
-    2
-   ],
-   [
     "src/pages/EmpresaDetalhe.tsx",
-    2
-   ],
-   [
-    "src/pages/Empresas.tsx",
     2
    ],
    [
@@ -314047,59 +314309,59 @@
     2
    ],
    [
-    "src/pages/Analytics.tsx",
-    2
-   ],
-   [
-    "src/pages/analytics/useAnalyticsActions.ts",
-    2
-   ],
-   [
-    "src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx",
+    "src/pages/Empresas.novo.test.tsx",
     1
    ],
    [
-    "src/components/nps/SendSurveyDialog.tsx",
+    "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
     1
    ],
    [
-    "src/hooks/useNpsSurveys.contract.test.tsx",
+    "src/hooks/useKeyboardShortcutsEnhanced.ts",
     1
    ],
    [
-    "src/hooks/useNpsSurveys.ts",
+    "src/components/layout/AppSidebar.tsx",
     1
    ],
    [
-    "src/components/company-detail/CompanyCommercialTab.tsx",
+    "src/components/layout/SidebarPendingBadge.tsx",
     1
    ],
    [
-    "src/components/contact-detail/ContactCommercialTab.tsx",
+    "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
     1
    ],
    [
-    "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+    "src/components/layout/sidebarPendingBadges.ts",
     1
    ],
    [
-    "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+    "src/components/quick-add/QuickAddMenuTrigger.tsx",
     1
    ],
    [
-    "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
+    "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
     1
    ],
    [
-    "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "e2e/gap-modules-smoke.spec.ts",
     1
    ],
    [
-    "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "src/app/AppRoutes.tsx",
     1
    ],
    [
-    "src/hooks/useContactProposals.ts",
+    "src/app/__tests__/shell-de-rotas.render.test.tsx",
+    1
+   ],
+   [
+    "src/app/__tests__/shell-de-rotas.test.ts",
+    1
+   ],
+   [
+    "src/components/layout/AppLayout.tsx",
     1
    ]
   ]
