@@ -85,16 +85,24 @@ export interface UserBadge {
 
 // ── Hooks ──
 
+/**
+ * REV-006: estes hooks devolviam `[]`/`null` quando a RPC falhava, e as telas
+ * mostravam "nenhuma meta" para o que era, na verdade, erro de consulta. Agora
+ * a falha propaga e vira `isError` no TanStack Query, para a tela poder avisar.
+ */
+function falhou(rpc: string, error: Error): never {
+  logger.error(`[Gamification] ${rpc} falhou:`, { error: error.message });
+  throw error;
+}
+
 export function useUserGoals(enabled = true) {
   const { user } = useAuth();
   return useQuery({
     queryKey: ['gamification', 'user-goals', user?.id],
     queryFn: async () => {
-      try {
-        const { data, error } = await callExternalRpc<UserGoal[]>('get_user_goals', {});
-        if (error) { logger.warn('[Gamification] get_user_goals error:', error); return []; }
-        return (Array.isArray(data) ? data : []) as UserGoal[];
-      } catch (e) { logger.warn('[Gamification] get_user_goals failed:', e); return []; }
+      const { data, error } = await callExternalRpc<UserGoal[]>('get_user_goals', {});
+      if (error) falhou('get_user_goals', error);
+      return (Array.isArray(data) ? data : []) as UserGoal[];
     },
     enabled: enabled && !!user,
     staleTime: 5 * 60 * 1000,
@@ -107,11 +115,9 @@ export function useGoalsDashboard(enabled = true) {
   return useQuery({
     queryKey: ['gamification', 'goals-dashboard', user?.id],
     queryFn: async () => {
-      try {
-        const { data, error } = await callExternalRpc<GoalsDashboard>('get_goals_dashboard', {});
-        if (error) { logger.warn('[Gamification] get_goals_dashboard error:', error); return null; }
-        return (data ?? null) as GoalsDashboard | null;
-      } catch (e) { logger.warn('[Gamification] get_goals_dashboard failed:', e); return null; }
+      const { data, error } = await callExternalRpc<GoalsDashboard>('get_goals_dashboard', {});
+      if (error) falhou('get_goals_dashboard', error);
+      return (data ?? null) as GoalsDashboard | null;
     },
     enabled: enabled && !!user,
     staleTime: 5 * 60 * 1000,
@@ -124,14 +130,11 @@ export function useQuotaStatus(enabled = true) {
   return useQuery({
     queryKey: ['gamification', 'quota-status', user?.id],
     queryFn: async () => {
-      try {
-        // get_quota_status(p_user_id uuid) nao tem valor padrao: chamar sem
-        // argumento faz o PostgREST nao encontrar a funcao, e o catch abaixo
-        // devolvia lista vazia — o widget ficava em branco sem erro visivel.
-        const { data, error } = await callExternalRpc<QuotaStatus | QuotaStatus[]>('get_quota_status', { p_user_id: user?.id });
-        if (error) { logger.warn('[Gamification] get_quota_status error:', error); return []; }
-        return (Array.isArray(data) ? data : data ? [data] : []) as QuotaStatus[];
-      } catch (e) { logger.warn('[Gamification] get_quota_status failed:', e); return []; }
+      // get_quota_status(p_user_id uuid) nao tem valor padrao: chamar sem
+      // argumento faz o PostgREST nao encontrar a funcao.
+      const { data, error } = await callExternalRpc<QuotaStatus | QuotaStatus[]>('get_quota_status', { p_user_id: user?.id });
+      if (error) falhou('get_quota_status', error);
+      return (Array.isArray(data) ? data : data ? [data] : []) as QuotaStatus[];
     },
     enabled: enabled && !!user,
     staleTime: 5 * 60 * 1000,
@@ -144,11 +147,9 @@ export function useLeaderboard(enabled = true) {
   return useQuery({
     queryKey: ['gamification', 'leaderboard', user?.id],
     queryFn: async () => {
-      try {
-        const { data, error } = await callExternalRpc<LeaderboardEntry[]>('get_leaderboard', {});
-        if (error) { logger.warn('[Gamification] get_leaderboard error:', error); return []; }
-        return (Array.isArray(data) ? data : []) as LeaderboardEntry[];
-      } catch (e) { logger.warn('[Gamification] get_leaderboard failed:', e); return []; }
+      const { data, error } = await callExternalRpc<LeaderboardEntry[]>('get_leaderboard', {});
+      if (error) falhou('get_leaderboard', error);
+      return (Array.isArray(data) ? data : []) as LeaderboardEntry[];
     },
     enabled: enabled && !!user,
     staleTime: 5 * 60 * 1000,
@@ -161,12 +162,10 @@ export function useUserBadges(enabled = true) {
   return useQuery({
     queryKey: ['gamification', 'user-badges', user?.id],
     queryFn: async () => {
-      try {
-        // get_user_badges(p_user_id uuid) tambem exige o argumento.
-        const { data, error } = await callExternalRpc<UserBadge[]>('get_user_badges', { p_user_id: user?.id });
-        if (error) { logger.warn('[Gamification] get_user_badges error:', error); return []; }
-        return (Array.isArray(data) ? data : []) as UserBadge[];
-      } catch (e) { logger.warn('[Gamification] get_user_badges failed:', e); return []; }
+      // get_user_badges(p_user_id uuid) tambem exige o argumento.
+      const { data, error } = await callExternalRpc<UserBadge[]>('get_user_badges', { p_user_id: user?.id });
+      if (error) falhou('get_user_badges', error);
+      return (Array.isArray(data) ? data : []) as UserBadge[];
     },
     enabled: enabled && !!user,
     staleTime: 5 * 60 * 1000,
