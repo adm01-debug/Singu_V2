@@ -3303,7 +3303,17 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useLeadMagnets.ts"
   ],
+  "src/components/crm/marketing/components/MQLCriteriaDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useMQL.ts"
+  ],
   "src/components/crm/marketing/components/MQLManager.tsx": [
+   "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4497,6 +4507,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ficha-360/UltimasInteracoesCard.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/interactions/IncrementalLoadStickyBar.tsx",
    "src/components/interactions/InfiniteScrollSentinel.tsx",
    "src/components/ui/badge.tsx",

@@ -159,8 +159,9 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_arquivos": [
+    "src/components/ficha-360/UltimasInteracoesCard.tsx",
     "src/components/gamification/BadgesWidget.tsx",
     "src/components/gamification/GoalsDashboardWidget.tsx",
     "src/components/gamification/LeaderboardWidget.tsx",
@@ -5222,7 +5223,7 @@
    "hooks_exportados": [
     "useFicha360"
    ],
-   "linhas": 73,
+   "linhas": 78,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7145,13 +7146,14 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
     "src/components/crm/marketing/components/MQLManager.tsx",
     "src/components/marketing/ContactTouchpointsTab.tsx",
     "src/pages/MarketingHub.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMttaSlaBreachSnapshot.ts",

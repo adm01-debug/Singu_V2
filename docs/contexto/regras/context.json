@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4530f91120a51372e04cdd2202eb241c76b2d811",
+  "sha": "a8e4fe6e41fcc0cf1b7bff829934defd501a134d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 13:55 UTC",
-  "files_total": 4129,
-  "code_files": 3644,
-  "code_lines": 491820
+  "generated_at": "2026-12-02 15:01 UTC",
+  "files_total": 4132,
+  "code_files": 3647,
+  "code_lines": 492197
  },
  "version": "1.3.2",
- "facts_hash": "1a2d7cc2e2970800",
+ "facts_hash": "b2df7cc63bcb7bcd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,7 +273,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1213,
+   ".tsx": 1216,
    ".ts": 949,
    ".mjs": 123,
    ".py": 22,
@@ -102714,7 +102714,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 212
+    "deps_count": 224
    },
    {
     "path": "",
@@ -103378,7 +103378,7 @@
      "evaluate_mql",
      "get_marketing_funnel_stats"
     ],
-    "deps_count": 33
+    "deps_count": 35
    },
    {
     "path": "",
@@ -108826,7 +108826,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1027,
+  "components_count": 1030,
   "hooks": [
    {
     "name": "useContacts",
@@ -112505,8 +112505,8 @@
   },
   {
    "module": "src/components",
-   "files": 1027,
-   "lines": 153596,
+   "files": 1030,
+   "lines": 153961,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -112958,7 +112958,7 @@
   {
    "module": "src/hooks",
    "files": 464,
-   "lines": 60908,
+   "lines": 60913,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113533,7 +113533,7 @@
   {
    "module": "src/pages",
    "files": 170,
-   "lines": 34305,
+   "lines": 34312,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -124215,6 +124215,16 @@
     "file": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
     "field": "purchase-date",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+    "field": "mql-score",
+    "rules": "type=number, min=0, max=100, min"
+   },
+   {
+    "file": "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+    "field": "mql-prioridade",
+    "rules": "type=number, min=0"
    },
    {
     "file": "src/components/ficha-360/ProntidaoTrendChart.tsx",
@@ -176996,6 +177006,30 @@
     "name": "mostra o insight vindo de social_behavior_analysis com rotulo legivel"
    },
    {
+    "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    "name": "MQLManager — critérios"
+   },
+   {
+    "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    "name": "oferece criar o primeiro critério quando a lista está vazia"
+   },
+   {
+    "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    "name": "salva um critério novo com o score mínimo digitado"
+   },
+   {
+    "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    "name": "não salva sem nome"
+   },
+   {
+    "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    "name": "carrega o critério existente na edição e mantém o id"
+   },
+   {
+    "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    "name": "remove o critério pelo id"
+   },
+   {
     "file": "src/components/csat/CSATPanel.contract.test.tsx",
     "name": "Registro manual de satisfação"
    },
@@ -177070,6 +177104,22 @@
    {
     "file": "src/components/ficha-360/ProximaAcaoCTA.contract.test.tsx",
     "name": "uma confirmação atrasada não apaga o rascunho de outro contato"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+    "name": "UltimasInteracoesCard — falha da timeline"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+    "name": "avisa do erro em vez de dizer que não há interações"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+    "name": "oferece nova tentativa"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+    "name": "sem erro, segue mostrando o estado de vazio de sempre"
    },
    {
     "file": "src/components/forms/__tests__/rascunho-preservado.test.tsx",
@@ -255605,9 +255655,27 @@
    "path": "src/components/crm/marketing/components/LeadMagnetList.tsx",
    "lines": 118
   },
+  "src/components/crm/marketing/components/MQLCriteriaDialog.tsx": {
+   "path": "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+   "lines": 157,
+   "exports": [
+    "interface MQLCriteriaDraft",
+    "function MQLCriteriaDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "mql-score",
+     "rules": "type=number, min=0, max=100, min"
+    },
+    {
+     "field": "mql-prioridade",
+     "rules": "type=number, min=0"
+    }
+   ]
+  },
   "src/components/crm/marketing/components/MQLManager.tsx": {
    "path": "src/components/crm/marketing/components/MQLManager.tsx",
-   "lines": 118,
+   "lines": 168,
    "status_values": [
     {
      "field": "status",
@@ -255626,6 +255694,22 @@
    "lines": 56,
    "percents": [
     "transition={{ delay: i * 0.1 }}"
+   ]
+  },
+  "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx": {
+   "path": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "rule_comments": [
+    "chamava — o MQLManager era somente leitura e `mql_criteria` ficava vazia,"
+   ],
+   "tests": [
+    "MQLManager — critérios",
+    "oferece criar o primeiro critério quando a lista está vazia",
+    "salva um critério novo com o score mínimo digitado",
+    "não salva sem nome",
+    "carrega o critério existente na edição e mantém o id",
+    "remove o critério pelo id"
    ]
   },
   "src/components/crm/relationship/RelationshipAuditPanel.tsx": {
@@ -257922,12 +258006,23 @@
   },
   "src/components/ficha-360/UltimasInteracoesCard.tsx": {
    "path": "src/components/ficha-360/UltimasInteracoesCard.tsx",
-   "lines": 305,
+   "lines": 314,
    "exports": [
     "const UltimasInteracoesCard"
    ],
    "temporal": [
     "window.setTimeout(() => setHighlightId(null), 2400);"
+   ]
+  },
+  "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx": {
+   "path": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "UltimasInteracoesCard — falha da timeline",
+    "avisa do erro em vez de dizer que não há interações",
+    "oferece nova tentativa",
+    "sem erro, segue mostrando o estado de vazio de sempre"
    ]
   },
   "src/components/filters/AdvancedFilters.tsx": {
@@ -276943,7 +277038,7 @@
   },
   "src/hooks/useFicha360.ts": {
    "path": "src/hooks/useFicha360.ts",
-   "lines": 73,
+   "lines": 78,
    "exports": [
     "interface UseFicha360Options",
     "function useFicha360"
@@ -291380,7 +291475,7 @@
   },
   "src/pages/Ficha360.tsx": {
    "path": "src/pages/Ficha360.tsx",
-   "lines": 670,
+   "lines": 674,
    "exports": [
     "default Ficha360"
    ],
@@ -291775,7 +291870,7 @@
   },
   "src/pages/MarketingHub.tsx": {
    "path": "src/pages/MarketingHub.tsx",
-   "lines": 571,
+   "lines": 574,
    "exports": [
     "function MarketingHub"
    ],
@@ -312827,10 +312922,34 @@
   }
  },
  "git": {
-  "sha": "4530f91120a51372e04cdd2202eb241c76b2d811",
+  "sha": "a8e4fe6e41fcc0cf1b7bff829934defd501a134d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a8e4fe6",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)",
+    "files": [
+     "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+     "src/components/crm/marketing/components/MQLManager.tsx",
+     "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+     "src/pages/MarketingHub.tsx"
+    ]
+   },
+   {
+    "sha": "0ca2c0a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)",
+    "files": [
+     "src/components/ficha-360/UltimasInteracoesCard.tsx",
+     "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+     "src/hooks/useFicha360.ts",
+     "src/pages/Ficha360.tsx"
+    ]
+   },
    {
     "sha": "4530f91",
     "date": "2026-12-02",
@@ -313187,44 +313306,11 @@
      "src/lib/errorReporting.unload.test.ts",
      "src/lib/logger.ts"
     ]
-   },
-   {
-    "sha": "81cfc9f",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)",
-    "files": [
-     ".gitignore",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-     "e2e/contacts-rapport.spec.ts",
-     "e2e/gap-modules-smoke.spec.ts",
-     "e2e/interacoes-prefs-back-button.spec.ts",
-     "e2e/smoke.spec.ts",
-     "e2e/support/auth.setup.ts",
-     "e2e/support/auth.ts",
-     "e2e/support/contacts.ts",
-     "playwright.config.ts",
-     "tests/e2e/hubs-smoke.spec.ts",
-     "tests/e2e/navigation.spec.ts"
-    ]
-   },
-   {
-    "sha": "36a7755",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "ci: serializa o CI por ref para execuções não disputarem banco e usuário E2E (#412)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/config.toml",
-    3
-   ],
-   [
-    "tests/e2e/navigation.spec.ts",
     3
    ],
    [
@@ -313248,10 +313334,6 @@
     2
    ],
    [
-    ".gitignore",
-    2
-   ],
-   [
     "bun.lock",
     2
    ],
@@ -313264,40 +313346,48 @@
     2
    ],
    [
-    "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "tests/e2e/navigation.spec.ts",
     2
    ],
    [
-    "e2e/contacts-rapport.spec.ts",
-    2
+    "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+    1
    ],
    [
-    "e2e/gap-modules-smoke.spec.ts",
-    2
+    "src/components/crm/marketing/components/MQLManager.tsx",
+    1
    ],
    [
-    "e2e/interacoes-prefs-back-button.spec.ts",
-    2
+    "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
+    1
    ],
    [
-    "e2e/smoke.spec.ts",
-    2
+    "src/pages/MarketingHub.tsx",
+    1
    ],
    [
-    "e2e/support/auth.setup.ts",
-    2
+    "src/components/ficha-360/UltimasInteracoesCard.tsx",
+    1
    ],
    [
-    "e2e/support/auth.ts",
-    2
+    "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
+    1
    ],
    [
-    "e2e/support/contacts.ts",
-    2
+    "src/hooks/useFicha360.ts",
+    1
    ],
    [
-    "playwright.config.ts",
-    2
+    "src/pages/Ficha360.tsx",
+    1
+   ],
+   [
+    "src/components/gamification/BadgesWidget.tsx",
+    1
+   ],
+   [
+    "src/components/gamification/GoalsDashboardWidget.tsx",
+    1
    ]
   ]
  }

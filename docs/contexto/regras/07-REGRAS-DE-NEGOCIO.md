@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4530f91120` · branch `main` · 2026-12-02 13:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8e4fe6e41` · branch `main` · 2026-12-02 15:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2464,6 +2464,8 @@ _nenhum item encontrado_
 | `date` | type=date | `src/components/contact-detail/LifeEventsTab.tsx` |
 | `completion-date` | type=date | `src/components/contact-detail/NextBestActionCard.tsx` |
 | `purchase-date` | type=date | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
+| `mql-score` | type=number, min=0, max=100, min | `src/components/crm/marketing/components/MQLCriteriaDialog.tsx` |
+| `mql-prioridade` | type=number, min=0 | `src/components/crm/marketing/components/MQLCriteriaDialog.tsx` |
 | `prontidao-target-input` | type=number, min=0, max=100 | `src/components/ficha-360/ProntidaoTrendChart.tsx` |
 | `rel-name` | max | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
 | `rel-desc` | max | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
@@ -4826,7 +4828,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3391 testes em 277 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3401 testes em 279 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4976,6 +4978,7 @@ _nenhum item encontrado_
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |
 | `src/components/auth/__tests__/RequirePermission.test.tsx` | 6 | RequirePermission · bloqueia quem não tem papel atribuído (SEG-010: era fail-open) · não bloqueia quando a consulta de RBAC falhou · libera quando o papel tem a permissão … |
+| `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
@@ -5028,6 +5031,7 @@ _nenhum item encontrado_
 | `src/components/carnegie/__tests__/MessageReviewPanel.test.tsx` | 4 | MessageReviewPanel · começa vazio, com o botão desabilitado · mensagem sem problema não mostra ponto de atenção nem nota inventada · aponta os problemas e aplica a versão sugerida ao rascunho |
 | `src/components/contact-detail/__tests__/LifeEventsTab.test.tsx` | 4 | LifeEventsTab · renders correctly and shows the title · displays the gap checklist tab · displays the audit trail tab |
 | `src/components/crm/NextBestAction.contract.test.tsx` | 4 | Contrato canônico de conclusão de próxima ação · preserva o tipo permitido %s e informa canal e direção · registra %s como nota sem violar a constraint de tipo · não anuncia conclusão quando a gravação da interação falha |
+| `src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx` | 4 | UltimasInteracoesCard — falha da timeline · avisa do erro em vez de dizer que não há interações · oferece nova tentativa · sem erro, segue mostrando o estado de vazio de sempre |
 | `src/components/sequences/SequenceEnrollDialog.contract.test.tsx` | 4 | Inscrição com busca e cache da carteira · impede fechar pelo X ou Escape durante uma inscrição pendente · repete o mesmo termo depois de falha transitória e oferece o contato recuperado · não inscreve um contato selecionado que desapareceu do cache após arquivamento |
 | `src/data/__tests__/analyticsExport.test.ts` | 4 | toAnalyticsExportRows (REV-034) · monta uma linha por metrica de cada secao · mantem as mesmas chaves em todas as linhas — exportToCSV tira o cabecalho de Object.keys(data[0]) · sem dados, devolve apenas os 4 indicadores |
 | `src/hooks/useContactDetail.presence.test.tsx` | 4 | presença confirmada na recarga da ficha · retira a ficha anterior do cache quando ambas as fontes confirmam ausência · preserva a ficha se a consulta %s falhar e recupera no retry · mantém o contato da lixeira da fonte %s disponível para restauração |

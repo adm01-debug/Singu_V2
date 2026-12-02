@@ -6,7 +6,7 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (934)",
+   "src/components (935)",
    "src/pages (154)",
    "src/app (4)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (133)",
-   "co-localizado (__tests__) (114)",
+   "co-localizado (__tests__) (116)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1097)"
+  ".tsx (1098)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)",
+   "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)",
    "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)",
    "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)",
-   "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)",
-   "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)",
-   "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)"
+   "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)"
   ]
  },
  "pr_template": null,

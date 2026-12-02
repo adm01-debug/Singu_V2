@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4530f91120a51372e04cdd2202eb241c76b2d811",
+  "commit": "a8e4fe6e41fcc0cf1b7bff829934defd501a134d",
   "branch": "main",
-  "data_commit": "2026-12-02T10:44:30-03:00",
+  "data_commit": "2026-12-02T11:33:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8e4fe6",
+    "data": "2026-12-02",
+    "assunto": "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)"
+   },
+   {
+    "sha": "0ca2c0a",
+    "data": "2026-12-02",
+    "assunto": "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)"
+   },
    {
     "sha": "4530f91",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "00823df",
     "data": "2026-12-01",
     "assunto": "fix(rbac): fecha o acesso de quem está logado e não tem papel nenhum (#397)"
-   },
-   {
-    "sha": "ab536f4",
-    "data": "2026-12-01",
-    "assunto": "docs: corrige o que os documentos afirmavam de errado (#401)"
-   },
-   {
-    "sha": "2a33575",
-    "data": "2026-12-01",
-    "assunto": "fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)"
    }
   ],
-  "arquivos_mudados_7d": 239,
+  "arquivos_mudados_7d": 247,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -156,16 +156,16 @@
     "mudancas": 24
    },
    {
+    "pasta": "src/components/crm",
+    "mudancas": 21
+   },
+   {
     "pasta": "src/components/triggers",
     "mudancas": 21
    },
    {
     "pasta": "scripts/migration/storage",
     "mudancas": 20
-   },
-   {
-    "pasta": "src/components/crm",
-    "mudancas": 18
    },
    {
     "pasta": "src/app/AppRoutes.tsx",
@@ -198,15 +198,19 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 23
-   },
-   {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 19
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 20
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 19
    },
    {
@@ -214,20 +218,16 @@
     "mudancas": 19
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "package-lock.json",
     "mudancas": 17
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 15
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 17
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 15
+    "mudancas": 17
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -235,11 +235,11 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -250,58 +250,58 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "arquivo": "src/pages/Analytics.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
+    "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-    "mudancas": 6
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 260
+    "commits": 262
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4023,
-  "arquivos_codigo": 2326,
-  "linhas_codigo": 432636,
+  "arquivos_total": 4026,
+  "arquivos_codigo": 2329,
+  "linhas_codigo": 433013,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
   "modulos": 148,
-  "componentes": 1097,
+  "componentes": 1098,
   "hooks": 427,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 302,
+  "testes": 304,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -655,8 +655,8 @@
    "linhas": 678
   },
   "src/components": {
-   "arquivos": 1027,
-   "linhas": 153596
+   "arquivos": 1030,
+   "linhas": 153961
   },
   "src/config": {
    "arquivos": 1,
@@ -676,7 +676,7 @@
   },
   "src/hooks": {
    "arquivos": 464,
-   "linhas": 60908
+   "linhas": 60913
   },
   "src/integrations": {
    "arquivos": 3,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 170,
-   "linhas": 34305
+   "linhas": 34312
   },
   "src/store": {
    "arquivos": 1,
@@ -830,7 +830,7 @@
   },
   {
    "arquivo": "src/pages/Ficha360.tsx",
-   "linhas": 670
+   "linhas": 674
   },
   {
    "arquivo": "src/hooks/useInteractionsAdvancedFilter.ts",

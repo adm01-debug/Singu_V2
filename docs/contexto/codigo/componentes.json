@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1097,
+ "total": 1098,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -6158,12 +6158,27 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+   "exports": [
+    "MQLCriteriaDialog",
+    "MQLCriteriaDraft"
+   ],
+   "export_default": null,
+   "linhas": 157,
+   "dominio": "components/crm",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/crm/marketing/components/MQLManager.tsx",
    "exports": [
     "MQLManager"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 168,
    "dominio": "components/crm",
    "hooks_locais": [],
    "tabelas": [],
@@ -8554,7 +8569,7 @@
     "UltimasInteracoesCard"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 314,
    "dominio": "components/ficha-360",
    "hooks_locais": [
     "useFicha360Filters",
@@ -14381,7 +14396,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 550,
+   "usado_por": 551,
    "orfao": false
   },
   {
@@ -14546,7 +14561,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -14695,7 +14710,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 218,
+   "usado_por": 219,
    "orfao": false
   },
   {
@@ -14737,7 +14752,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 145,
+   "usado_por": 146,
    "orfao": false
   },
   {
@@ -15290,7 +15305,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "orfao": false
   },
   {
@@ -15371,7 +15386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -17037,7 +17052,7 @@
     "Ficha360"
    ],
    "export_default": "Ficha360",
-   "linhas": 670,
+   "linhas": 674,
    "dominio": "pages",
    "hooks_locais": [
     "useBestContactTime",
@@ -17507,7 +17522,7 @@
     "MarketingHub"
    ],
    "export_default": "MarketingHub",
-   "linhas": 571,
+   "linhas": 574,
    "dominio": "pages",
    "hooks_locais": [
     "useAttribution",
