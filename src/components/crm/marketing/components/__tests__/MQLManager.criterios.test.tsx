@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MQLManager } from '@/components/crm/marketing/components/MQLManager';
 import type { MQLCriteria } from '@/hooks/useMQL';
+import type { MQLCriteriaDraft } from '@/components/crm/marketing/components/MQLCriteriaDialog';
 
 /**
  * REV-005: `useMQLCriteria` já tinha `upsert`/`remove`, mas nenhuma tela os
@@ -22,9 +23,9 @@ const criterio: MQLCriteria = {
   created_at: '2026-12-01T00:00:00Z',
 };
 
-const montar = (criteria: MQLCriteria[], handlers: { onSaveCriteria?: ReturnType<typeof vi.fn>; onRemoveCriteria?: ReturnType<typeof vi.fn> } = {}) => {
-  const onSaveCriteria = handlers.onSaveCriteria ?? vi.fn();
-  const onRemoveCriteria = handlers.onRemoveCriteria ?? vi.fn();
+const montar = (criteria: MQLCriteria[]) => {
+  const onSaveCriteria = vi.fn<(draft: MQLCriteriaDraft) => void>();
+  const onRemoveCriteria = vi.fn<(id: string) => void>();
   render(
     <MQLManager
       criteria={criteria}
