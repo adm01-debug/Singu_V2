@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, X, User, Building2, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -54,6 +54,25 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
   const [isOpen, setIsOpen] = useState(false);
   const [activeForm, setActiveForm] = useState<QuickAddType>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Os atalhos ⌘N / ⌘B / ⌘J despacham estes eventos em
+  // src/hooks/useKeyboardShortcutsEnhanced.ts:96,103,110 e ninguém os escutava: a tecla
+  // não abria nada e o próprio tooltip deste botão prometia "Criação rápida (⌘+N)".
+  useEffect(() => {
+    const abrir = (tipo: Exclude<QuickAddType, null>) => () => {
+      setIsOpen(false);
+      setActiveForm(tipo);
+    };
+    const ouvintes: Array<[string, () => void]> = [
+      ['quick-add-contact', abrir('contact')],
+      ['quick-add-company', abrir('company')],
+      ['quick-add-interaction', abrir('interaction')],
+    ];
+    for (const [evento, ouvinte] of ouvintes) window.addEventListener(evento, ouvinte);
+    return () => {
+      for (const [evento, ouvinte] of ouvintes) window.removeEventListener(evento, ouvinte);
+    };
+  }, []);
   const isMobile = useIsMobile();
   const interactionFormOpen = activeForm === 'interaction';
 
