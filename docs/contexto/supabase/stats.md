@@ -22,7 +22,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.audit_log | ~404.8k | 1.8 GB | 716.5 MB | 49.8 MB | ~74.5k | ~15.1k | ~3.9k | 2026-12-01 |
 | public.companies | ~75.5k | 886.7 MB | 117.4 MB | 769.3 MB | ~640 | ~322.1k | ~39.1M | 2026-12-01 |
 | public.company_cnaes | ~287.5k | 61.3 MB | 28.5 MB | 32.8 MB | ~160 | ~160 | ~330k | 2026-10-19 |
-| public.health_alerts | ~115.3k | 51.7 MB | 45.4 MB | 6.3 MB | ~350 | ~530 | ~57k | 2026-12-01 |
+| public.health_alerts | ~115.3k | 51.9 MB | 45.6 MB | 6.3 MB | ~350 | ~530 | ~57k | 2026-12-01 |
 | public.company_addresses | ~103.8k | 47.0 MB | 27.0 MB | 20.0 MB | ~750 | ~1.7k | ~4.5M | 2026-11-29 |
 | public.customers | ~78k | 39.0 MB | 24.9 MB | 14.1 MB | ~120 | ~6.2k | ~9.2M | 2026-12-01 |
 | public.company_social_media | ~99.1k | 32.3 MB | 18.0 MB | 14.3 MB | ~390 | ~220 | ~187.6k | 2026-03-21 |
@@ -282,7 +282,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.ai_gateway_metrics_2027_01 | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~53.6k |  |
 | public.automation_executions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~17.9k | ~80 |  |
 | public.campaigns | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~100 |  |
-| public.client_values | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~12.7k |  |
+| public.client_values | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~70 | ~12.7k |  |
 | public.closing_moment_analysis | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 2 | ~9.8k | 0 |  |
 | public.commission_rules | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | ~50 |  |
 | public.communication_preferences | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~10.8k |  |
@@ -719,7 +719,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | service_role | ~13.1k | ~3.6M | 273.56 | `WITH pgrst_source AS ( SELECT "public"."companies".* FROM "public"."companies" WHERE "public"."companies"."is_customer" = $1 AND "public"."companies"."deleted_at" IS NULL ORDER BY "public"."companies"."razao_social" ASC ` |
 | postgres | ~120 | ~3.4M | 29461.80 | `SELECT string_agg( format($1, id, table_name, record_id, action, CASE WHEN old_data IS NULL THEN $2 ELSE quote_literal(old_data::text) \|\|$3 END, CASE WHEN new_data IS NULL THEN $4 ELSE quote_literal(new_data::text) \|\|$5 ` |
 | service_role | ~8k | ~3.1M | 391.17 | `WITH pgrst_source AS ( SELECT "public"."companies".*, row_to_json("companies_customers_1".*)::jsonb AS "customers", COALESCE( "companies_contacts_1"."companies_contacts_1", $9) AS "contacts" FROM "public"."companies" LEF` |
-| postgres | ~84.4k | ~2.7M | 31.49 | `WITH rows AS ( SELECT ctid FROM net._http_response WHERE created < now() - $1 ORDER BY created LIMIT $2 ) DELETE FROM net._http_response r USING rows WHERE r.ctid = rows.ctid` |
+| postgres | ~84.5k | ~2.7M | 31.45 | `WITH rows AS ( SELECT ctid FROM net._http_response WHERE created < now() - $1 ORDER BY created LIMIT $2 ) DELETE FROM net._http_response r USING rows WHERE r.ctid = rows.ctid` |
 | service_role | ~11.2k | ~2.4M | 211.40 | `WITH pgrst_source AS ( SELECT "public"."companies"."id", "public"."companies"."razao_social", "public"."companies"."nome_fantasia", "public"."companies"."ramo_atividade", "public"."companies"."cnpj", "public"."companies"` |
 | service_role | ~64.1M | ~2M | 0.03 | `select set_config('?', $1, true), set_config($2, $3, true), set_config('?', $4, true), set_config('?', $5, true), set_config('?', $6, true), set_config('?', $7, true)` |
 | postgres | ~5.1k | ~1.7M | 340.26 | `with policies as ( select pol.oid :: int8 as id, n.nspname as schema, c.relname as table, c.oid :: int8 as table_id, pol.polname as name, case when pol.polpermissive then $1::text else $2::text end as action, case when p` |
