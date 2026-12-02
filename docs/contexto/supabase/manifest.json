@@ -1,13 +1,8 @@
 {
   "carried": [],
   "entrada": "README.md",
-  "erros": [
-    {
-      "error": "canceling statement due to lock timeout",
-      "section": "db_stats"
-    }
-  ],
-  "gerado_em": "2026-12-02T14:27:01Z",
+  "erros": [],
+  "gerado_em": "2026-12-02T16:48:37Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

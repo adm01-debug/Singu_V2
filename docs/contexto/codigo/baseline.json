@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f1bb8cb493209a60229de857be3a6094593abaf0",
+  "commit": "9d5d6f29ffaa6ad24a5badc3b92120aeac82abeb",
   "branch": "main",
-  "data_commit": "2026-12-02T12:37:54-03:00",
+  "data_commit": "2026-12-02T12:55:25-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d5d6f2",
+    "data": "2026-12-02",
+    "assunto": "fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)"
+   },
+   {
+    "sha": "d424bf2",
+    "data": "2026-12-02",
+    "assunto": "feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)"
+   },
    {
     "sha": "f1bb8cb",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "aad9473",
     "data": "2026-12-01",
     "assunto": "feat(churn): ação recomendada vira tarefa do contato (#422)"
-   },
-   {
-    "sha": "c0bccb9",
-    "data": "2026-12-01",
-    "assunto": "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)"
-   },
-   {
-    "sha": "f5e4042",
-    "data": "2026-12-01",
-    "assunto": "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)"
    }
   ],
-  "arquivos_mudados_7d": 274,
+  "arquivos_mudados_7d": 277,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 266
+    "commits": 268
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4038,
-  "arquivos_codigo": 2340,
-  "linhas_codigo": 434038,
+  "arquivos_total": 4039,
+  "arquivos_codigo": 2341,
+  "linhas_codigo": 434150,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 309,
+  "testes": 310,
   "workflows": 14,
   "scripts": 303,
   "docs_md": 169
@@ -655,8 +655,8 @@
    "linhas": 678
   },
   "src/components": {
-   "arquivos": 1033,
-   "linhas": 154287
+   "arquivos": 1034,
+   "linhas": 154347
   },
   "src/config": {
    "arquivos": 1,
@@ -676,7 +676,7 @@
   },
   "src/hooks": {
    "arquivos": 468,
-   "linhas": 61255
+   "linhas": 61307
   },
   "src/integrations": {
    "arquivos": 3,

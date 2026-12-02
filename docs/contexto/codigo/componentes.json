@@ -12249,7 +12249,7 @@
     "SendSurveyDialog"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 143,
    "dominio": "components/nps",
    "hooks_locais": [
     "useContacts",
@@ -12725,7 +12725,7 @@
     "QuickAddButton"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 282,
    "dominio": "components/quick-add",
    "hooks_locais": [
     "useCompanies",

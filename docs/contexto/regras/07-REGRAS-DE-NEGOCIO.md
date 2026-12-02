@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1bb8cb493` · branch `main` · 2026-12-02 15:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9d5d6f29ff` · branch `main` · 2026-12-02 16:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4801,7 +4801,7 @@ _nenhum item encontrado_
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +833 linhas — lista completa em `context.json` | |
+| … +832 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4837,7 +4837,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3441 testes em 284 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3447 testes em 285 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4971,6 +4971,7 @@ _nenhum item encontrado_
 | `src/data/__tests__/copywritingData.test.ts` | 8 | FAB Templates Integrity · has at least 3 FAB templates · all templates have unique IDs · all templates have required fields … |
 | `src/data/__tests__/neuromarketingData.test.ts` | 8 | Neuromarketing Data Integrity · has exactly 3 brain systems (triune model) · includes reptilian, limbic, and neocortex · all systems have required fields … |
 | `src/hooks/useCSATSurveys.contract.test.tsx` | 8 | Contrato de pesquisas CSAT · consulta apenas CSAT do dono e contato, mantendo a escala de satisfação · cria a pesquisa e pede o despacho, sem inventar nota nem data de envio · avisa que a pesquisa ficou sem envio quando o despacho falha … |
+| `src/hooks/useNpsSurveys.contract.test.tsx` | 8 | Contrato de pesquisas NPS · cria a pesquisa pendente e manda a edge enviar — quem entrega é send-survey · avisa o canal real confirmado pela edge · envio não confirmado não é anunciado como enviado … |
 | `src/hooks/__tests__/canonical-related-recovery-contracts.test.tsx` | 8 | Uploads privados compensam falhas posteriores · remove o mesmo objeto após falhar no %s · preserva a falha original e alerta quando a remoção também falha · Relações não enviam a carteira inteira na URL … |
 | `src/lib/externalData.delete-audit.test.ts` | 8 | Auditoria única após exclusão confirmada · grava somente um evento para %s com contexto do dono · preserva o sucesso se a auditoria lançar uma exceção · não registra exclusão se a mutação falhar … |
 | `src/lib/__tests__/triggerPlaybook.test.ts` | 8 | montarRoteiro · todo cenário tem roteiro, com um passo por gatilho do pacote · todo gatilho dos roteiros tem nome em português no catálogo · sem perfil escolhido não traz modelo de frase por perfil … |
@@ -5022,7 +5023,6 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/pipeline/DealDetailDrawer.contract.test.tsx` | 5 | Fechamento de negócios e atualização dos relatórios · grava o status canônico e uma data válida ao fechar um negócio aberto · preserva o fechamento anterior de um negócio %s · não inventa data para um negócio histórico fechado sem timestamp … |
 | `src/components/sequences/SequenceManualSteps.test.tsx` | 5 | Confirmação manual da sequência · só confirma após declaração explícita da execução e preserva a observação · mantém confirmação e observação disponíveis quando a gravação falha · diferencia falha da consulta de ausência de tarefas e permite nova tentativa … |
-| `src/hooks/useNpsSurveys.contract.test.tsx` | 5 | Contrato de pesquisas NPS · cria um link NPS pendente sem simular entrega · usa a nota NPS zero nos indicadores e separa a consulta por tipo · não confirma resposta quando nenhuma linha é atualizada … |
 | `src/hooks/useRFMAnalysis.persistence.test.tsx` | 5 | Persistência RFM do painel · envia segment_code e salva análise com histórico por uma única RPC · propaga erro da RPC sem invalidar dados como se houvesse sucesso · interrompe a análise quando a leitura de compras falha … |
 | `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
 | `src/hooks/__tests__/dedup-relations.contract.test.ts` | 5 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
@@ -5071,6 +5071,7 @@ _nenhum item encontrado_
 | `src/components/forms/__tests__/rascunho-preservado.test.tsx` | 3 | ContactForm — rascunho · não apaga o rascunho quando a gravação falha · apaga o rascunho quando a gravação dá certo |
 | `src/components/forms/company/CompanyFormSchema.contract.test.ts` | 3 | cores da marca no formulário canônico · valida o texto do formulário e grava o enum em lista · permite limpar as cores e rejeita valores fora do enum antes do envio |
 | `src/components/pipeline/ForecastConfidencePanel.contract.test.tsx` | 3 | Previsão com duração de estágio desconhecida · não inventa duração nem receita prevista quando todos os negócios estão sem histórico · marca a estimativa como parcial e exclui apenas os dados sem duração |
+| `src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx` | 3 | Atalhos de criação rápida · %s abre o formulário correspondente · não deixa ouvinte para trás ao desmontar |
 | `src/hooks/useActivityLogger.test.tsx` | 3 | Eventos canônicos de auditoria · persiste eventos de %s aceitos pelo banco · não transforma uma falha de auditoria em falha da operação principal |
 | `src/hooks/useContacts.cache.test.tsx` | 3 | edição na lista renova o detalhe sem depender de realtime · renova somente a ficha correta, ativa=%s, fora da primeira página · preserva a ficha após %s |
 | `src/hooks/useDailyKpis.test.tsx` | 3 | useDailyKpis · não consulta métricas globais para usuário comum · consulta métricas globais para administrador |

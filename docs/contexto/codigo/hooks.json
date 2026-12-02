@@ -7485,7 +7485,7 @@
    "hooks_exportados": [
     "useNpsSurveys"
    ],
-   "linhas": 169,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [
     "csat_surveys"
