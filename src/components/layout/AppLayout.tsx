@@ -36,34 +36,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
+import { getPageTitle } from './pageTitles';
 
 interface AppLayoutProps {
   children: ReactNode;
   title?: string;
-}
-
-const PAGE_TITLES: Record<string, string> = {
-  '/': 'Dashboard',
-  '/empresas': 'Empresas',
-  '/contatos': 'Contatos',
-  '/interacoes': 'Conversas',
-  '/calendario': 'Calendário',
-  '/network': 'Network',
-  '/insights': 'Insights',
-  '/nlp-analytics': 'Análise PNL',
-  '/analytics': 'Analytics',
-  '/mapa-empresas': 'Mapa',
-  '/automacoes': 'Automações',
-  '/notificacoes': 'Notificações',
-  '/configuracoes': 'Configurações',
-};
-
-function getPageTitle(pathname: string): string {
-  if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
-  for (const [route, title] of Object.entries(PAGE_TITLES)) {
-    if (pathname.startsWith(route + '/')) return title;
-  }
-  return 'Página';
 }
 
 /** Returns breadcrumb segments for detail pages e.g. /contatos/123 → [{label:"Contatos", path:"/contatos"}, {label:"Detalhe"}] */
