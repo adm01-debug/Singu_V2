@@ -35,7 +35,7 @@ export default function MarketingHub() {
   const { workflows } = useNurturingWorkflows();
   const { data: executions = [] } = useNurturingExecutions();
   const runNurturing = useRunNurturing();
-  const { criteria } = useMQLCriteria();
+  const { criteria, upsert: upsertCriteria, remove: removeCriteria } = useMQLCriteria();
   const { data: classifications = [] } = useMQLClassifications();
   const handoff = useHandoffMQL();
 
@@ -519,6 +519,9 @@ export default function MarketingHub() {
               criteria={criteria}
               classifications={classifications}
               onHandoff={(id) => handoff.mutate({ id, status: 'sql' })}
+              onSaveCriteria={(draft) => upsertCriteria.mutate(draft)}
+              onRemoveCriteria={(id) => removeCriteria.mutate(id)}
+              isSavingCriteria={upsertCriteria.isPending}
             />
           </TabsContent>
 

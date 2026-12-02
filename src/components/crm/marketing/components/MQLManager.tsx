@@ -1,19 +1,38 @@
+ import { useState } from 'react';
  import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
  import { Button } from '@/components/ui/button';
  import { Badge } from '@/components/ui/badge';
  import { MQLCriteria, MQLClassification } from '@/hooks/useMQL';
- import { Users, ShieldCheck, Target, ArrowRightLeft, Clock, AlertCircle } from 'lucide-react';
+ import { Users, ShieldCheck, Target, ArrowRightLeft, Clock, AlertCircle, Plus, Pencil, Trash2 } from 'lucide-react';
  import { motion } from 'framer-motion';
+ import { MQLCriteriaDialog, type MQLCriteriaDraft } from './MQLCriteriaDialog';
  
  interface MQLManagerProps {
    criteria: MQLCriteria[];
    classifications: MQLClassification[];
    onHandoff: (id: string) => void;
+   /** Cria ou atualiza um critério. Sem isto a fila de MQL nunca sai de zero. */
+   onSaveCriteria: (draft: MQLCriteriaDraft) => void;
+   onRemoveCriteria: (id: string) => void;
+   isSavingCriteria?: boolean;
  }
  
- export function MQLManager({ criteria, classifications, onHandoff }: MQLManagerProps) {
+ export function MQLManager({
+   criteria,
+   classifications,
+   onHandoff,
+   onSaveCriteria,
+   onRemoveCriteria,
+   isSavingCriteria,
+ }: MQLManagerProps) {
    const mqls = classifications.filter(c => c.status === 'mql');
    const sqls = classifications.filter(c => c.status === 'sql');
+   const [dialogAberto, setDialogAberto] = useState(false);
+   const [emEdicao, setEmEdicao] = useState<MQLCriteria | null>(null);
+ 
+   const abrirNovo = () => { setEmEdicao(null); setDialogAberto(true); };
+   const abrirEdicao = (c: MQLCriteria) => { setEmEdicao(c); setDialogAberto(true); };
+   const salvar = (draft: MQLCriteriaDraft) => { onSaveCriteria(draft); setDialogAberto(false); };
  
    return (
      <div className="space-y-6">
@@ -25,16 +44,39 @@
                  <Target className="w-5 h-5" />
                </div>
                <h3 className="font-semibold">Critérios Ativos</h3>
+               <Button size="sm" variant="ghost" className="ml-auto h-8 gap-1.5 text-xs" onClick={abrirNovo}>
+                 <Plus className="w-3.5 h-3.5" /> Novo
+               </Button>
              </div>
              <div className="space-y-2">
                {criteria.map(c => (
-                 <div key={c.id} className="flex items-center justify-between text-sm p-2 bg-background rounded border border-border/50">
-                   <span className="truncate pr-2">{c.name}</span>
+                 <div key={c.id} className="flex items-center gap-2 text-sm p-2 bg-background rounded border border-border/50">
+                   <span className="truncate flex-1">{c.name}</span>
+                   {!c.is_active && <Badge variant="outline" className="text-[10px] shrink-0">Inativo</Badge>}
                    <Badge variant="secondary" className="text-[10px] shrink-0">Score {c.conditions.min_score || 0}+</Badge>
+                   <Button
+                     size="icon" variant="ghost" className="h-7 w-7 shrink-0"
+                     onClick={() => abrirEdicao(c)} aria-label={`Editar ${c.name}`}
+                   >
+                     <Pencil className="w-3.5 h-3.5" />
+                   </Button>
+                   <Button
+                     size="icon" variant="ghost" className="h-7 w-7 shrink-0 text-destructive hover:text-destructive"
+                     onClick={() => onRemoveCriteria(c.id)} aria-label={`Remover ${c.name}`}
+                   >
+                     <Trash2 className="w-3.5 h-3.5" />
+                   </Button>
                  </div>
                ))}
                {criteria.length === 0 && (
-                 <p className="text-xs text-muted-foreground text-center py-4 italic">Nenhum critério definido.</p>
+                 <div className="text-center py-4 space-y-2">
+                   <p className="text-xs text-muted-foreground italic">
+                     Nenhum critério definido — sem isto nenhum lead é qualificado.
+                   </p>
+                   <Button size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={abrirNovo}>
+                     <Plus className="w-3.5 h-3.5" /> Criar o primeiro critério
+                   </Button>
+                 </div>
                )}
              </div>
            </CardContent>
@@ -113,6 +155,14 @@
            </div>
          </CardContent>
        </Card>
+ 
+       <MQLCriteriaDialog
+         open={dialogAberto}
+         onOpenChange={setDialogAberto}
+         criteria={emEdicao}
+         onSave={salvar}
+         isSaving={isSavingCriteria}
+       />
      </div>
    );
  }
