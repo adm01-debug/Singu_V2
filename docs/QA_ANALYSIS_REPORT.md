@@ -2,7 +2,10 @@
 
 > **Reconferido em 01/12/2026.** As linhas abaixo são de uma rodada antiga; as que foram
 > reverificadas estão marcadas no próprio texto. O que mudou nesta reconferência:
-> `Arquivos não utilizados` deixou de ser ZERO (UX-029). Já `TODO/FIXME/HACK` **segue ZERO**
+> `Arquivos não utilizados` deixou de ser ZERO (UX-029), e em 02/12/2026 `Estilo de export`
+> e `Props any` também deixaram de ser verdade (linhas marcadas com ❌ abaixo).
+> Conferidas e **confirmadas** em 02/12/2026: `eval/Function` (0 ocorrências em `src/`) e
+> `catch (error: any)` (0 ocorrências). Já `TODO/FIXME/HACK` **segue ZERO**
 > de verdade: `grep -rnE "(//|/\*|\*)\s*(TODO|FIXME|HACK|XXX)\b" src/` devolve 0 linhas — a
 > auditoria de 28/11 (UX-030) contou 4, mas eram a palavra portuguesa "TODOS"/"TODO" em
 > rótulo de UI (`GraphTab.tsx:26`, `BehavioralSegmentation.tsx:73`), não marcador de código.
@@ -53,10 +56,10 @@ Análise QA PhD TURBO v19 concluída. **PERFEIÇÃO TÉCNICA SUPREMA CONFIRMADA!
 | **eval/Function** | ✅ ZERO | Nenhum código dinâmico inseguro |
 | **forwardRef** | ✅ CORRIGIDO | Button usado em DropdownMenuTrigger |
 | **Import React desnecessário** | ✅ CORRIGIDO | Removidos 4 imports obsoletos |
-| **Estilo de export** | ✅ PADRONIZADO | Todos arquivos com `const X; export default X` |
-| **Arquivos não utilizados** | ❌ 4 | Reconferido em 01/12/2026: `ContextualHelpTooltip`, `CPFInput`, `CNPJInput` e o hook `useSavedFilters` não têm nenhum consumidor (`grep` = 0 usos cada) — UX-029 |
+| **Estilo de export** | ❌ NÃO PADRONIZADO | Reconferido em 02/12/2026: de 947 componentes em `src/components`, **811 não têm `export default`** — o padrão real é export nomeado. A afirmação original levaria alguém a "padronizar" 811 arquivos sem motivo |
+| **Arquivos não utilizados** | ❌ pelo menos 4 | Reconferido em 02/12/2026: `ContextualHelpTooltip`, `CPFInput`, `CNPJInput` e o hook `useSavedFilters` só aparecem no arquivo que os define. **"Pelo menos"** de propósito: não houve varredura completa de código morto, então o número não é um total — UX-029 |
 | **catch (error: any)** | ✅ CORRIGIDO | Tipagem segura com instanceof Error |
-| **Props any** | ✅ CORRIGIDO | Tipagem explícita com types |
+| **Props any** | ❌ 1 restante | Reconferido em 02/12/2026: `src/components/dashboard/tabs/OverviewTab.tsx` declara `contacts: any[]; companies: any[]; interactions: any[]` no tipo das props |
 | **TODO/FIXME/HACK** | ✅ ZERO | Código 100% production-ready |
 | **== true/false** | ✅ ZERO | Comparações booleanas corretas |
 | **!= null** | ✅ ZERO | Usando !== para comparações estritas |
