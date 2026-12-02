@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 18:24 UTC
+
+- **functions** alterado (1): `public.get_commission_dashboard(p_user_id uuid)`
+
 ## 2026-12-02 16:48 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`
