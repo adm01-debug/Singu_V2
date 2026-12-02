@@ -6,6 +6,8 @@ import { toast } from 'sonner';
 import Papa from 'papaparse';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { parseApiError } from '@/lib/errorMessages';
+import { prepareCompanyWrite, prepareCompanyRelations } from '@/hooks/useCompanies';
+import { callExternalRpc } from '@/lib/externalData';
 
 interface ImportResult {
   total: number;
@@ -104,6 +106,36 @@ export function mapImportBatch(
   return { records, errors };
 }
 
+/**
+ * Grava uma empresa importada.
+ *
+ * `companies` nao tem as colunas `name`, `email`, `phone`, `city` nem `address`:
+ * nome e `nome_crm` e contato/endereco vivem em `company_emails`,
+ * `company_phones` e `company_addresses`. O `insert` direto que existia aqui
+ * falhava em 100% das linhas (CORE-009). Reaproveita a mesma traducao de
+ * aliases e o mesmo RPC composto que o cadastro manual usa.
+ */
+async function persistImportedCompany(
+  row: Record<string, unknown>,
+  userId: string,
+): Promise<{ error?: string }> {
+  try {
+    const aliased = Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'user_id'));
+    // O mapeamento do CSV produz as chaves de alias que estes dois helpers esperam.
+    const input = aliased as Parameters<typeof prepareCompanyRelations>[0];
+    const { phones, emails, addresses } = prepareCompanyRelations(input);
+    const record = { ...prepareCompanyWrite(input), user_id: userId };
+    const { error } = await callExternalRpc<unknown>('persist_company_composite', {
+      _id: crypto.randomUUID(), _record: record, _create: true,
+      _phones: phones, _emails: emails, _addresses: addresses,
+    });
+    if (error) return { error: error.message };
+    return {};
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : 'Erro ao importar empresa' };
+  }
+}
+
 export function useBulkImport(entityType: ImportEntityType) {
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -169,11 +201,9 @@ export function useBulkImport(entityType: ImportEntityType) {
               );
               errors.push(...batch.errors);
 
-              if (batch.records.length > 0) {
+              if (batch.records.length > 0 && entityType === 'contacts') {
                 const payloads = batch.records.map(record => record.data);
-                const { error } = entityType === 'contacts'
-                  ? await supabase.from('contacts').insert(payloads as TablesInsert<'contacts'>[])
-                  : await supabase.from('companies').insert(payloads as TablesInsert<'companies'>[]);
+                const { error } = await supabase.from('contacts').insert(payloads as TablesInsert<'contacts'>[]);
 
                 if (error) {
                   batch.records.forEach(record => {
@@ -181,6 +211,12 @@ export function useBulkImport(entityType: ImportEntityType) {
                   });
                 } else {
                   success += batch.records.length;
+                }
+              } else if (batch.records.length > 0) {
+                for (const record of batch.records) {
+                  const { error } = await persistImportedCompany(record.data, user.id);
+                  if (error) errors.push({ row: record.rowNumber, message: error });
+                  else success += 1;
                 }
               }
             }

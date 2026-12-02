@@ -4,12 +4,14 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useUserGoals } from '@/hooks/useGamification';
+import { InlineError } from '@/components/feedback';
 import { Target, CheckCircle2, Clock } from 'lucide-react';
 
 function UserGoalsWidget() {
-  const { data: goals, isLoading } = useUserGoals();
+  const { data: goals, isLoading, isError, refetch } = useUserGoals();
 
   if (isLoading) return <Skeleton className="h-[200px] rounded-xl" />;
+  if (isError) return <InlineError message="Não foi possível carregar suas metas." onRetry={() => void refetch()} />;
 
   return (
     <Card>

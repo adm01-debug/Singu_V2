@@ -100,6 +100,14 @@ export function AskCrmChat() {
     }
   }, [open]);
 
+  // O AppLayout dispara `open-ask-crm` pela command bar (UX-004); sem este
+  // ouvinte o evento saia e ninguem abria o chat.
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener('open-ask-crm', abrir);
+    return () => window.removeEventListener('open-ask-crm', abrir);
+  }, []);
+
   const handleSend = () => {
     const q = input.trim();
     if (!q || loading) return;

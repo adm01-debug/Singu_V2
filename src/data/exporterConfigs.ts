@@ -4,6 +4,17 @@ export interface ColumnConfig {
   key: string;
   label: string;
   selected: boolean;
+  /**
+   * Expressao PostgREST a pedir quando o valor nao e uma coluna escalar da
+   * propria tabela. Default: `key`.
+   */
+  select?: string;
+  /**
+   * Relacao embutida de onde o valor sai. `companies` nao tem email/telefone/
+   * cidade como coluna: eles vivem em company_emails/company_phones/
+   * company_addresses (CORE-017).
+   */
+  from?: { relation: string; field: string };
 }
 
 export const entityConfigs: Record<EntityType, { label: string; columns: ColumnConfig[] }> = {
@@ -31,16 +42,16 @@ export const entityConfigs: Record<EntityType, { label: string; columns: ColumnC
   companies: {
     label: 'Empresas',
     columns: [
-      { key: 'name', label: 'Nome', selected: true },
+      { key: 'nome_crm', label: 'Nome', selected: true },
       { key: 'industry', label: 'Indústria', selected: true },
       { key: 'website', label: 'Website', selected: true },
-      { key: 'email', label: 'Email', selected: true },
-      { key: 'phone', label: 'Telefone', selected: true },
+      { key: 'email', label: 'Email', selected: true, select: 'company_emails(email,is_primary)', from: { relation: 'company_emails', field: 'email' } },
+      { key: 'phone', label: 'Telefone', selected: true, select: 'company_phones(numero,is_primary)', from: { relation: 'company_phones', field: 'numero' } },
       { key: 'employee_count', label: 'Funcionários', selected: true },
       { key: 'annual_revenue', label: 'Faturamento Anual', selected: true },
       { key: 'financial_health', label: 'Saúde Financeira', selected: true },
-      { key: 'city', label: 'Cidade', selected: true },
-      { key: 'state', label: 'Estado', selected: true },
+      { key: 'city', label: 'Cidade', selected: true, select: 'company_addresses(cidade,estado,is_primary)', from: { relation: 'company_addresses', field: 'cidade' } },
+      { key: 'state', label: 'Estado', selected: true, select: 'company_addresses(cidade,estado,is_primary)', from: { relation: 'company_addresses', field: 'estado' } },
       { key: 'tags', label: 'Tags', selected: true },
       { key: 'notes', label: 'Notas', selected: false },
       { key: 'created_at', label: 'Data de Criação', selected: true },
@@ -63,3 +74,22 @@ export const entityConfigs: Record<EntityType, { label: string; columns: ColumnC
     ],
   },
 };
+
+/**
+ * Valor de uma coluna da exportacao. Colunas escalares saem direto da linha;
+ * as que vem de relacao embutida (CORE-017) saem do registro primario da
+ * relacao, com fallback no primeiro.
+ */
+export function extractColumnValue(row: Record<string, unknown>, column: ColumnConfig): unknown {
+  if (!column.from) return row[column.key];
+  const related = row[column.from.relation];
+  if (!Array.isArray(related) || related.length === 0) return null;
+  const list = related as Record<string, unknown>[];
+  const chosen = list.find(item => item.is_primary === true) ?? list[0];
+  return chosen?.[column.from.field] ?? null;
+}
+
+/** Expressao `select` do PostgREST para as colunas escolhidas, sem repetir relacao. */
+export function buildSelectExpression(selected: ColumnConfig[]): string {
+  return [...new Set(selected.map(column => column.select ?? column.key))].join(',');
+}

@@ -82,7 +82,7 @@ export function ContactInteractionsTab({ interactions, contact, companyId, onInt
   } as unknown as import('@/hooks/useContacts').Contact;
 
   const handleSubmit = useCallback(async (data: Record<string, unknown>) => {
-    if (!user) return;
+    if (!user) return false;
     setIsSubmitting(true);
     try {
       const insertData = {
@@ -141,9 +141,11 @@ export function ContactInteractionsTab({ interactions, contact, companyId, onInt
  
       setShowForm(false);
       onInteractionAdded?.();
+      return true;
     } catch (err) {
       logger.error(err instanceof Error ? err.message : String(err));
       toast.error('Erro ao registrar interação');
+      return false;
     } finally {
       setIsSubmitting(false);
     }

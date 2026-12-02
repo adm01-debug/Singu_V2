@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useLeaderboard } from '@/hooks/useGamification';
+import { InlineError } from '@/components/feedback';
 import { Crown, Medal, Trophy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -13,9 +14,10 @@ const rankIcons: Record<number, React.ReactNode> = {
 };
 
 function LeaderboardWidget() {
-  const { data: entries, isLoading } = useLeaderboard();
+  const { data: entries, isLoading, isError, refetch } = useLeaderboard();
 
   if (isLoading) return <Skeleton className="h-[300px] rounded-xl" />;
+  if (isError) return <InlineError message="Não foi possível carregar o ranking." onRetry={() => void refetch()} />;
 
   return (
     <Card>

@@ -2,12 +2,14 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useGoalsDashboard } from '@/hooks/useGamification';
+import { InlineError } from '@/components/feedback';
 import { Target, Trophy, TrendingUp, Flame } from 'lucide-react';
 
 function GoalsDashboardWidget() {
-  const { data, isLoading } = useGoalsDashboard();
+  const { data, isLoading, isError, refetch } = useGoalsDashboard();
 
   if (isLoading) return <Skeleton className="h-[120px] rounded-xl" />;
+  if (isError) return <InlineError message="Não foi possível carregar o resumo das metas." onRetry={() => void refetch()} />;
 
   const stats = [
     {

@@ -68,7 +68,9 @@ const Empresas = () => {
   const [localSearch, setLocalSearch] = useState(() => searchParams.get('q') || '');
   const [viewMode, setViewMode] = useState<ViewMode>(() => (searchParams.get('view') as ViewMode) || 'grid');
   const [gridColumns, setGridColumns] = useState<GridColumns>(() => { const c = searchParams.get('cols'); return c ? (Number(c) as GridColumns) : 3; });
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  // Entrada de fora com ?novo=1 (command bar, briefing) abre o formulario de
+  // nova empresa. O efeito que reescreve a querystring limpa o parametro.
+  const [isFormOpen, setIsFormOpen] = useState(() => searchParams.get('novo') === '1');
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [deletingCompany, setDeletingCompany] = useState<Company | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -158,13 +160,24 @@ const Empresas = () => {
   useKeyboardShortcutsEnhanced();
   const { celebrate } = useSuccessCelebration();
 
-  const handleCreate = async (data: Parameters<typeof createCompany>[0]) => { setIsSubmitting(true); const result = await createCompany(data); setIsSubmitting(false); if (result) { setIsFormOpen(false); hapticSuccess(); if (companies.length === 0) celebrate('confetti'); } };
+  const handleCreate = async (data: Parameters<typeof createCompany>[0]) => {
+    setIsSubmitting(true);
+    const result = await createCompany(data);
+    setIsSubmitting(false);
+    if (!result) return false;
+    setIsFormOpen(false);
+    hapticSuccess();
+    if (companies.length === 0) celebrate('confetti');
+    return true;
+  };
   const handleUpdate = async (data: Parameters<typeof updateCompany>[1]) => {
-    if (!editingCompany) return;
+    if (!editingCompany) return false;
     setIsSubmitting(true);
     const result = await updateCompany(editingCompany.id, data, editingCompany.version);
     setIsSubmitting(false);
-    if (result) { setEditingCompany(null); }
+    if (!result) return false;
+    setEditingCompany(null);
+    return true;
   };
   const handleDelete = async () => {
     if (!deletingCompany) return;
@@ -261,7 +274,7 @@ const Empresas = () => {
       />}
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={async (d) => { await handleCreate(d as Parameters<typeof createCompany>[0]); }} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></DialogContent>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></DialogContent>
       </Dialog>
       <Dialog open={!!editingCompany} onOpenChange={(open) => !open && setEditingCompany(null)}>
         <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm company={editingCompany} onSubmit={handleUpdate} onCancel={() => setEditingCompany(null)} isSubmitting={isSubmitting} /></DialogContent>
