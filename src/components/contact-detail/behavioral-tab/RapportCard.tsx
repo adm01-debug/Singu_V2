@@ -5,6 +5,7 @@ import { ExternalDataCard } from '@/components/ui/external-data-card';
 import { useRapportPoints } from '@/hooks/useRapportPoints';
 import { useRapportIntel } from '@/hooks/useRapportIntelView';
 import { useAIApprovals } from '@/hooks/useAIApprovals';
+import { SEM_FONTES, useRapportSources } from '@/hooks/useRapportSources';
 import { Button } from '@/components/ui/button';
 import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -21,6 +22,7 @@ export function RapportCard({ contactId }: Props) {
   const { data, isLoading, error, refetch } = useRapportPoints(contactId);
   const { data: rapportIntel } = useRapportIntel(contactId);
   const { suggestions, approve, reject } = useAIApprovals(contactId);
+  const { data: fontes = SEM_FONTES } = useRapportSources(contactId);
   const icon = <Handshake className="h-4 w-4 text-success" />;
 
   const getSourceIcon = (source: string) => {
@@ -114,7 +116,7 @@ export function RapportCard({ contactId }: Props) {
                 <p className="text-xs font-medium text-muted-foreground mb-1">Interesses Compartilhados</p>
                   <div className="flex flex-wrap gap-1">
                     {data.shared_interests.map((i, idx) => {
-                      const source = (rapportIntel?.rapport_metadata as { interests?: Record<string, string>; top_values?: Record<string, string> } | null | undefined)?.interests?.[i];
+                      const source = fontes.interest?.[i];
                       return (
                         <Badge key={idx} variant="outline" className="text-[10px] gap-1">
                           {source && getSourceIcon(source)}
@@ -146,7 +148,7 @@ export function RapportCard({ contactId }: Props) {
                 {rapportIntel.top_values && rapportIntel.top_values.length > 0 && (
                   <div className="flex flex-wrap gap-1">
                     {rapportIntel.top_values.map((v, i) => {
-                      const source = (rapportIntel?.rapport_metadata as { interests?: Record<string, string>; top_values?: Record<string, string> } | null | undefined)?.top_values?.[v];
+                      const source = fontes.top_value?.[v];
                       return (
                         <Badge key={i} variant="secondary" className="text-[10px] gap-1">
                           {source && getSourceIcon(source)}

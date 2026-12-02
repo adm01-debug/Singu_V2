@@ -86,6 +86,7 @@ export function useAIApprovals(contactId?: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suggested-rapport'] });
       queryClient.invalidateQueries({ queryKey: ['rapport-intel'] });
+      queryClient.invalidateQueries({ queryKey: ['rapport-sources'] });
       queryClient.invalidateQueries({ queryKey: ['contact'] });
       toast.success('Sugestão aprovada e adicionada ao perfil');
     },
