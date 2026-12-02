@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
@@ -13,6 +13,13 @@ interface ImportResult {
   total: number;
   success: number;
   errors: { row: number; message: string }[];
+  /** true quando o usuário interrompeu: o que já foi gravado continua gravado. */
+  cancelado: boolean;
+}
+
+export interface ImportProgress {
+  processados: number;
+  total: number;
 }
 
 const CONTACT_FIELDS = [
@@ -142,6 +149,8 @@ export function useBulkImport(entityType: ImportEntityType) {
   const [preview, setPreview] = useState<Record<string, string>[]>([]);
   const [headers, setHeaders] = useState<string[]>([]);
   const [file, setFile] = useState<File | null>(null);
+  const [progresso, setProgresso] = useState<ImportProgress | null>(null);
+  const cancelado = useRef(false);
 
   const validFields = entityType === 'contacts' ? CONTACT_FIELDS : COMPANY_FIELDS;
 
@@ -173,6 +182,8 @@ export function useBulkImport(entityType: ImportEntityType) {
   const importMutation = useMutation({
     mutationFn: async (): Promise<ImportResult> => {
       if (!file) throw new Error('Nenhum arquivo selecionado');
+      cancelado.current = false;
+      setProgresso(null);
 
       return new Promise((resolve, reject) => {
         Papa.parse(file, {
@@ -189,7 +200,14 @@ export function useBulkImport(entityType: ImportEntityType) {
             if (!user) { reject(new Error('Não autenticado')); return; }
 
             const BATCH_SIZE = 50;
+            setProgresso({ processados: 0, total: rows.length });
             for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+              // Interrupção entre lotes: o que já foi gravado fica gravado, e o
+              // resultado diz que parou no meio em vez de posar de concluído.
+              if (cancelado.current) {
+                resolve({ total: rows.length, success, errors, cancelado: true });
+                return;
+              }
               const batch = mapImportBatch(
                 rows.slice(i, i + BATCH_SIZE),
                 i,
@@ -219,9 +237,11 @@ export function useBulkImport(entityType: ImportEntityType) {
                   else success += 1;
                 }
               }
+
+              setProgresso({ processados: Math.min(i + BATCH_SIZE, rows.length), total: rows.length });
             }
 
-            resolve({ total: rows.length, success, errors });
+            resolve({ total: rows.length, success, errors, cancelado: false });
           },
           error: (err) => reject(err),
         });
@@ -230,7 +250,11 @@ export function useBulkImport(entityType: ImportEntityType) {
     onSuccess: (result) => {
       qc.invalidateQueries({ queryKey: [entityType] });
       qc.invalidateQueries({ queryKey: [entityType === 'contacts' ? 'external-contacts' : 'external-companies'] });
-      toast.success(`Importação concluída: ${result.success}/${result.total} registros`);
+      if (result.cancelado) {
+        toast.warning(`Importação interrompida: ${result.success} de ${result.total} registros foram gravados`);
+      } else {
+        toast.success(`Importação concluída: ${result.success}/${result.total} registros`);
+      }
       if (result.errors.length > 0) {
         toast.warning(`${result.errors.length} erros encontrados`);
       }
@@ -242,6 +266,13 @@ export function useBulkImport(entityType: ImportEntityType) {
     setPreview([]);
     setHeaders([]);
     setFile(null);
+    setProgresso(null);
+    cancelado.current = false;
+  }, []);
+
+  /** Pede a parada; ela acontece no fim do lote em andamento. */
+  const cancelarImportacao = useCallback(() => {
+    cancelado.current = true;
   }, []);
 
   return {
@@ -252,6 +283,8 @@ export function useBulkImport(entityType: ImportEntityType) {
     validFields,
     importMutation,
     reset,
+    progresso,
+    cancelarImportacao,
     isImporting: importMutation.isPending,
   };
 }
