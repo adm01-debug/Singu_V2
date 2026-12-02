@@ -40,6 +40,7 @@ import type {
   SentimentType,
 } from '@/types';
 import { ContactFamilyInterestsCard } from './behavioral-tab/ContactFamilyInterestsCard';
+import { SEM_FONTES, useRapportSources } from '@/hooks/useRapportSources';
 import { RapportStrategySubTab } from './behavioral-tab/RapportStrategySubTab';
 import { NeuroDominanceTab } from './behavioral-tab/NeuroDominanceTab';
 import { ConsentAuditLog } from '@/components/crm/consent/ConsentAuditLog';
@@ -84,6 +85,7 @@ import type { Contact } from '@/hooks/useContactDetail';
  export function ContactBehavioralTab({ contact, interactions = [] }: Props) {
    const { user } = useAuth();
    const { vakProfile, metaprogramProfile } = useFicha360NLP(contact.id);
+   const { data: fontesDeRapport = SEM_FONTES } = useRapportSources(contact.id);
   // O painel de Abordagem IA consome o modelo de dominio legado (Contact de @/types),
   // que difere do shape cru de `contacts`. Mapeamos apenas o que os hooks leem,
   // sem validadores que possam lancar durante o render.
@@ -241,6 +243,7 @@ import type { Contact } from '@/hooks/useContactDetail';
         hobbies={contact.hobbies as string[]}
         interests={contact.interests as string[]}
         familyInfo={contact.family_info || undefined}
+        metadata={{ hobbies: fontesDeRapport.hobby, interests: fontesDeRapport.interest }}
         onUpdate={async (data) => {
           if (!user) throw new Error('Não autenticado');
           const { error } = await supabase.from('contacts').update(data).eq('id', contact.id).eq('user_id', user.id);

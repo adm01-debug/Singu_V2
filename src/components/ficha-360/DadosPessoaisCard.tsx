@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import type { RapportIntel } from '@/hooks/useRapportIntelView';
 import { useRapportIntelMutation } from '@/hooks/useRapportIntelMutation';
 import { useAIApprovals } from '@/hooks/useAIApprovals';
+import { SEM_FONTES, useRapportSources } from '@/hooks/useRapportSources';
 import { useFamilyHistory } from '@/hooks/useFamilyHistory';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -50,6 +51,7 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
   const [isSyncing, setIsSyncing] = useState(false);
   const { suggestions, approve, reject } = useAIApprovals(rapportIntel?.contact_id);
   const { history, revert } = useFamilyHistory(rapportIntel?.contact_id);
+  const { data: fontes = SEM_FONTES } = useRapportSources(rapportIntel?.contact_id);
   const [showHistory, setShowHistory] = useState(false);
 
   const getSourceIcon = (source: string) => {
@@ -471,7 +473,7 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {hobbies.length > 0 ? (
                       hobbies.map((hobby, i) => {
-                        const source = (rapportIntel?.rapport_metadata as { hobbies?: Record<string, string> } | null | undefined)?.hobbies?.[hobby];
+                        const source = fontes.hobby?.[hobby];
                         return (
                           <Badge key={i} variant="secondary" className="text-[10px] font-normal bg-amber-50 text-amber-700 border-amber-100/50 gap-1">
                             {source && getSourceIcon(source)}
@@ -528,7 +530,7 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {interests.length > 0 ? (
                       interests.map((interest, i) => {
-                        const source = (rapportIntel?.rapport_metadata as { interests?: Record<string, string> } | null | undefined)?.interests?.[interest];
+                        const source = fontes.interest?.[interest];
                         return (
                           <Badge key={i} variant="secondary" className="text-[10px] font-normal bg-purple-50 text-purple-700 border-purple-100/50 gap-1">
                             {source && getSourceIcon(source)}

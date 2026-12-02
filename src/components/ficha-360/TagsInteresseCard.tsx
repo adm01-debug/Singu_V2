@@ -7,6 +7,7 @@ import type { RapportIntel } from '@/hooks/useRapportIntelView';
 import type { RapportPoints } from '@/hooks/useRapportPoints';
 import { useFicha360Filters } from '@/hooks/useFicha360Filters';
 import { useAIApprovals } from '@/hooks/useAIApprovals';
+import { SEM_FONTES, useRapportSources } from '@/hooks/useRapportSources';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -25,6 +26,7 @@ interface TagGroup {
 export const TagsInteresseCard = memo(({ rapportIntel, rapportPoints }: Props) => {
   const { q, setQ } = useFicha360Filters();
   const { suggestions, approve, reject } = useAIApprovals(rapportIntel?.contact_id);
+  const { data: fontes = SEM_FONTES } = useRapportSources(rapportIntel?.contact_id);
 
   const getSourceIcon = (source: string) => {
     switch (source) {
@@ -128,7 +130,7 @@ export const TagsInteresseCard = memo(({ rapportIntel, rapportPoints }: Props) =
                 <div className="flex flex-wrap gap-1.5">
                   {g.items.slice(0, 12).map((item) => {
                     const isActive = q?.toLowerCase().includes(item.toLowerCase());
-                    const source = (rapportIntel?.rapport_metadata as { hobbies?: Record<string, string>; interests?: Record<string, string> } | null | undefined)?.[g.type === 'hobby' ? 'hobbies' : 'interests']?.[item];
+                    const source = fontes[g.type === 'hobby' ? 'hobby' : 'interest']?.[item];
                     
                     return (
                       <Badge 
