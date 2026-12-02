@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dbcd6171662302d7bc40480a271ebb740c52e5b0",
+  "sha": "5ca186636925e067bca43fd99197f897eb876c1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 19:26 UTC",
-  "files_total": 4162,
-  "code_files": 3676,
-  "code_lines": 494726
+  "generated_at": "2026-12-02 19:28 UTC",
+  "files_total": 4165,
+  "code_files": 3679,
+  "code_lines": 495022
  },
  "version": "1.3.2",
- "facts_hash": "d526bbbd7e5f9fc8",
+ "facts_hash": "77e7d4b704648bad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,8 +273,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1234,
-   ".ts": 959,
+   ".tsx": 1236,
+   ".ts": 960,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -101948,16 +101948,19 @@
     "component": "Comissoes.contract.test",
     "tables_transitive": [
      "commissions",
-     "error_logs"
+     "error_logs",
+     "role_permissions",
+     "user_roles"
     ],
     "invokes_transitive": [
+     "comissoes-gestao",
      "detect-new-device",
      "validate-access"
     ],
     "rpc_transitive": [
      "get_commission_dashboard"
     ],
-    "deps_count": 17
+    "deps_count": 21
    },
    {
     "path": "",
@@ -101965,16 +101968,19 @@
     "component": "Comissoes",
     "tables_transitive": [
      "commissions",
-     "error_logs"
+     "error_logs",
+     "role_permissions",
+     "user_roles"
     ],
     "invokes_transitive": [
+     "comissoes-gestao",
      "detect-new-device",
      "validate-access"
     ],
     "rpc_transitive": [
      "get_commission_dashboard"
     ],
-    "deps_count": 16
+    "deps_count": 20
    },
    {
     "path": "",
@@ -108970,7 +108976,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1041,
+  "components_count": 1043,
   "hooks": [
    {
     "name": "useContacts",
@@ -109455,6 +109461,22 @@
    {
     "name": "useCognitiveBiases",
     "file": "src/hooks/useCognitiveBiases.ts"
+   },
+   {
+    "name": "usePodeGerirComissoes",
+    "file": "src/hooks/useComissoesGestao.ts"
+   },
+   {
+    "name": "useComissoesGestao",
+    "file": "src/hooks/useComissoesGestao.ts"
+   },
+   {
+    "name": "useAprovarComissao",
+    "file": "src/hooks/useComissoesGestao.ts"
+   },
+   {
+    "name": "usePagarComissao",
+    "file": "src/hooks/useComissoesGestao.ts"
    },
    {
     "name": "useCommissionDashboard",
@@ -112688,8 +112710,8 @@
   },
   {
    "module": "src/components",
-   "files": 1041,
-   "lines": 154749,
+   "files": 1043,
+   "lines": 154941,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113140,8 +113162,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 472,
-   "lines": 61646,
+   "files": 473,
+   "lines": 61724,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113508,14 +113530,14 @@
     "src/hooks/useCoalitionDetection.ts",
     "src/hooks/useCognitiveBiasPersistence.ts",
     "src/hooks/useCognitiveBiases.ts",
+    "src/hooks/useComissoesGestao.ts",
     "src/hooks/useCommissions.ts",
     "src/hooks/useCommunicationDashboard.ts",
     "src/hooks/useCommunicationIntelView.ts",
     "src/hooks/useCommunicationPreferences.ts",
     "src/hooks/useCompanies.ts",
     "src/hooks/useCompaniesCompletoView.ts",
-    "src/hooks/useCompaniesDuplicatasView.ts",
-    "src/hooks/useCompanyActions.ts"
+    "src/hooks/useCompaniesDuplicatasView.ts"
    ]
   },
   {
@@ -113717,7 +113739,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 34847,
+   "lines": 34873,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121430,6 +121452,9 @@
    "clear-must-reset-flag": [
     "src/pages/ResetPassword.tsx"
    ],
+   "comissoes-gestao": [
+    "src/hooks/useComissoesGestao.ts"
+   ],
    "connection-anomaly-detector": [
     "src/hooks/useConnectionAnomalies.ts"
    ],
@@ -123467,6 +123492,22 @@
     "name": "surveyStatusSchema",
     "kind": "enum",
     "body": "['pending', 'sent', 'answered', 'expired']",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useComissoesGestao.ts",
+    "name": "comissaoGestaoSchema",
+    "kind": "object",
+    "body": "{ id: z.string(), user_id: z.string(), deal_id: z.string().nullable(), deal_value: z.number(), commission_pct: z.number(), commission_value: z.number(), status: z.string().nullable(), approved_at: z.string().nullable(), paid_at: z.string().nullable(), created_at: z.string().nullable(), vendedor: z.string(), negocio: z.string().nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useComissoesGestao.ts",
+    "name": "respostaListaSchema",
+    "kind": "object",
+    "body": "{ comissoes: z.array(comissaoGestaoSchema) }",
     "refines": [],
     "chain": []
    },
@@ -130370,6 +130411,10 @@
     "value": "contact"
    },
    {
+    "file": "src/hooks/useComissoesGestao.ts",
+    "value": "manage_team"
+   },
+   {
     "file": "src/hooks/useMttaSlaBreachSnapshot.ts",
     "value": "admin"
    },
@@ -130718,6 +130763,14 @@
    {
     "file": "src/hooks/useChannelPerformanceMatrix.ts",
     "text": "Vencedor por estágio (maior taxa, mínimo 3 interações)"
+   },
+   {
+    "file": "src/hooks/useComissoesGestao.ts",
+    "text": "O vendedor dono da comissão vê o próprio painel mudar sem recarregar."
+   },
+   {
+    "file": "src/hooks/useComissoesGestao.ts",
+    "text": "A edge devolve 409 com a frase exata quando a comissão não estava na"
    },
    {
     "file": "src/hooks/useCompanies.ts",
@@ -156087,6 +156140,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/comissoes/ComissoesGestaoTable.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/comissoes/ComissoesGestaoTable.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/company-detail/CompanyCommercialTab.tsx",
     "field": "status",
     "value": "completed",
@@ -169307,6 +169372,12 @@
     "body": "const colors: Record<string, string> = { blue: 'bg-info text-info', green: 'bg-success text-success', amber: 'bg-warning text-warning', }; const TrendIcon = trend === 'improving' ? ArrowUp : trend === 'declining' ? ArrowDown : Minus; const trendColor = trend === 'improving' ? 'text-success' : trend === 'declining' ? 'text-destructive' : 'text-muted-foreground'; return ( <div className={`p-4 rounded-lg ${colors[color]}`}> <div className=\"flex items-center justify-between\"> <span className=\"text-s …"
    },
    {
+    "file": "src/components/comissoes/ComissoesGestaoTable.tsx",
+    "name": "ComissoesGestaoTable",
+    "params": "",
+    "body": "const { data, isLoading, isError, error, refetch } = useComissoesGestao(true); if (isLoading) return <Skeleton className=\"h-48 rounded-xl\" />; if (isError) { return ( <Card> <CardHeader className=\"pb-2\"> <CardTitle className=\"text-sm font-medium\">Comissões da equipe</CardTitle> </CardHeader> <CardContent className=\"flex flex-col items-start gap-3\"> <p className=\"text-sm text-muted-foreground\"> Não foi possível carregar as comissões da equipe. {error instanceof Error && error.message ? ` (${error …"
+   },
+   {
     "file": "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
     "name": "ScorecardTooltip",
     "params": "{ company, children }: { company: Company; children: React.ReactNode }",
@@ -170330,7 +170401,7 @@
     "file": "src/pages/Comissoes.tsx",
     "name": "Comissoes",
     "params": "",
-    "body": "return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name=\"description\" content=\"Acompanhe o valor das suas comissões por situação no SINGU CRM.\" /> </Helmet> <div className=\"container mx-auto py-6 space-y-6 max-w-7xl\"> <div> <h1 className=\"text-2xl font-bold text-foreground\">Comissões</h1> <p className=\"text-sm text-muted-foreground mt-1\"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBoundary sectionName=\"Resumo de comissões\"> <Pain …"
+    "body": "const podeGerir = usePodeGerirComissoes(); return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name=\"description\" content=\"Acompanhe o valor das suas comissões por situação no SINGU CRM.\" /> </Helmet> <div className=\"container mx-auto py-6 space-y-6 max-w-7xl\"> <div> <h1 className=\"text-2xl font-bold text-foreground\">Comissões</h1> <p className=\"text-sm text-muted-foreground mt-1\"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBounda …"
    },
    {
     "file": "src/pages/EventosCliente.tsx",
@@ -177331,6 +177402,30 @@
    {
     "file": "src/components/carnegie/__tests__/MessageReviewPanel.test.tsx",
     "name": "aponta os problemas e aplica a versão sugerida ao rascunho"
+   },
+   {
+    "file": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    "name": "Comissões da equipe"
+   },
+   {
+    "file": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    "name": "mostra vendedor, negócio e valores"
+   },
+   {
+    "file": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    "name": "pendente oferece aprovar, e só aprovar"
+   },
+   {
+    "file": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    "name": "aprovada oferece pagar, e só pagar"
+   },
+   {
+    "file": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    "name": "paga e cancelada não oferecem ação nenhuma"
+   },
+   {
+    "file": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    "name": "erro da edge aparece com a mensagem dela e botão de tentar de novo"
    },
    {
     "file": "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx",
@@ -185145,6 +185240,14 @@
     "name": "não renderiza AppLayout — o shell vem da rota-pai"
    },
    {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "vendedor sem manage_team não vê a seção da equipe"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "gestor com manage_team vê a seção da equipe"
+   },
+   {
     "file": "src/pages/ContatoDetalhe.errors.test.tsx",
     "name": "recuperação da ficha do contato"
    },
@@ -187698,6 +187801,10 @@
    },
    {
     "file": "src/hooks/useChurnRisk.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useComissoesGestao.ts",
     "call": "invoke("
    },
    {
@@ -217679,6 +217786,7 @@
      ],
      "pending": [
       "compara:src/components/admin/PasswordResetApproval.tsx",
+      "compara:src/components/comissoes/ComissoesGestaoTable.tsx",
       "compara:src/components/crm/commercial/OfferSuggestionsElite.tsx",
       "compara:src/components/csat/CSATPanel.tsx",
       "compara:src/components/notifications/SmartNotificationItem.tsx",
@@ -217844,6 +217952,13 @@
       "escreve:supabase/functions/send-sms-campaign/index.ts",
       "escreve:supabase/functions/send-survey/index.ts",
       "filtra:supabase/functions/sequence-processor/index.ts"
+     ],
+     "approved": [
+      "compara:src/components/comissoes/ComissoesGestaoTable.tsx",
+      "compara:src/pages/admin/AdminSegurancaPage.tsx",
+      "escreve:src/hooks/useAIApprovals.ts",
+      "escreve:src/hooks/usePasswordResetRequests.ts",
+      "filtra:src/hooks/useRapportSources.ts"
      ],
      "completed": [
       "compara:src/components/company-detail/CompanyCommercialTab.tsx",
@@ -218107,12 +218222,6 @@
      ],
      "unverified": [
       "compara:src/hooks/use2FA.ts"
-     ],
-     "approved": [
-      "compara:src/pages/admin/AdminSegurancaPage.tsx",
-      "escreve:src/hooks/useAIApprovals.ts",
-      "escreve:src/hooks/usePasswordResetRequests.ts",
-      "filtra:src/hooks/useRapportSources.ts"
      ],
      "overdue": [
       "escreve:src/hooks/useContactCadence.ts"
@@ -218817,6 +218926,7 @@
    "granted",
    "hybrid",
    "influencer",
+   "manage_team",
    "manager",
    "moderator",
    "other",
@@ -253332,6 +253442,45 @@
     "function ChurnRiskPanel"
    ]
   },
+  "src/components/comissoes/ComissoesGestaoTable.tsx": {
+   "path": "src/components/comissoes/ComissoesGestaoTable.tsx",
+   "lines": 108,
+   "exports": [
+    "function ComissoesGestaoTable"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "ComissoesGestaoTable",
+     "params": "",
+     "body": "const { data, isLoading, isError, error, refetch } = useComissoesGestao(true); if (isLoading) return <Skeleton className=\"h-48 rounded-xl\" />; if (isError) { return ( <Card> <CardHeader className=\"pb-2\"> <CardTitle className=\"text-sm font-medium\">Comissões da equipe</CardTitle> </CardHeader> <CardContent className=\"flex flex-col items-start gap-3\"> <p className=\"text-sm text-muted-foreground\"> Não foi possível carregar as comissões da equipe. {error instanceof Error && error.message ? ` (${error …"
+    }
+   ]
+  },
+  "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx": {
+   "path": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "Comissões da equipe",
+    "mostra vendedor, negócio e valores",
+    "pendente oferece aprovar, e só aprovar",
+    "aprovada oferece pagar, e só pagar",
+    "paga e cancelada não oferecem ação nenhuma",
+    "erro da edge aparece com a mensagem dela e botão de tentar de novo"
+   ]
+  },
   "src/components/command/GlobalCommandBar.tsx": {
    "path": "src/components/command/GlobalCommandBar.tsx",
    "lines": 296,
@@ -272497,6 +272646,52 @@
      "params": "contact: Contact, dominantBiases: CognitiveBiasType[], vulnerabilities: { bias: CognitiveBiasType; strength: number }[],",
      "body": "if (dominantBiases.length === 0) { return `Ainda não há dados suficientes para traçar o perfil de vieses cognitivos de ${contact.firstName}.`; } const topBias = dominantBiases[0]; const topBiasInfo = COGNITIVE_BIAS_INFO[topBias]; let summary = `${contact.firstName} demonstra predominantemente ${topBiasInfo.namePt}`; if (dominantBiases.length > 1) { summary += ` combinado com ${COGNITIVE_BIAS_INFO[dominantBiases[1]].namePt}`; } summary += '. '; if (vulnerabilities.length > 0) { const topVuln = CO …"
     }
+   ]
+  },
+  "src/hooks/useComissoesGestao.ts": {
+   "path": "src/hooks/useComissoesGestao.ts",
+   "lines": 78,
+   "exports": [
+    "type ComissaoGestao",
+    "function usePodeGerirComissoes",
+    "function useComissoesGestao",
+    "function useAprovarComissao",
+    "function usePagarComissao"
+   ],
+   "invokes": [
+    "comissoes-gestao"
+   ],
+   "zod": [
+    {
+     "name": "comissaoGestaoSchema",
+     "kind": "object",
+     "body": "{ id: z.string(), user_id: z.string(), deal_id: z.string().nullable(), deal_value: z.number(), commission_pct: z.number(), commission_value: z.number(), status: z.string().nullable(), approved_at: z.string().nullable(), paid_at: z.string().nullable(), created_at: z.string().nullable(), vendedor: z.string(), negocio: z.string().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "respostaListaSchema",
+     "kind": "object",
+     "body": "{ comissoes: z.array(comissaoGestaoSchema) }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "role_checks": [
+    "manage_team"
+   ],
+   "rule_comments": [
+    "O vendedor dono da comissão vê o próprio painel mudar sem recarregar.",
+    "A edge devolve 409 com a frase exata quando a comissão não estava na"
+   ],
+   "hooks": [
+    "usePodeGerirComissoes",
+    "useComissoesGestao",
+    "useAprovarComissao",
+    "usePagarComissao"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useCommissions.ts": {
@@ -292397,7 +292592,7 @@
   },
   "src/pages/Comissoes.contract.test.tsx": {
    "path": "src/pages/Comissoes.contract.test.tsx",
-   "lines": 76,
+   "lines": 92,
    "is_test": true,
    "tests": [
     "Tela de comissões",
@@ -292405,12 +292600,14 @@
     "sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia",
     "erro no resumo oferece tentar de novo em vez de mostrar zero",
     "lista as comissões com situação traduzida",
-    "não renderiza AppLayout — o shell vem da rota-pai"
+    "não renderiza AppLayout — o shell vem da rota-pai",
+    "vendedor sem manage_team não vê a seção da equipe",
+    "gestor com manage_team vê a seção da equipe"
    ]
   },
   "src/pages/Comissoes.tsx": {
    "path": "src/pages/Comissoes.tsx",
-   "lines": 165,
+   "lines": 175,
    "exports": [
     "function Comissoes"
    ],
@@ -292418,7 +292615,7 @@
     {
      "name": "Comissoes",
      "params": "",
-     "body": "return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name=\"description\" content=\"Acompanhe o valor das suas comissões por situação no SINGU CRM.\" /> </Helmet> <div className=\"container mx-auto py-6 space-y-6 max-w-7xl\"> <div> <h1 className=\"text-2xl font-bold text-foreground\">Comissões</h1> <p className=\"text-sm text-muted-foreground mt-1\"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBoundary sectionName=\"Resumo de comissões\"> <Pain …"
+     "body": "const podeGerir = usePodeGerirComissoes(); return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name=\"description\" content=\"Acompanhe o valor das suas comissões por situação no SINGU CRM.\" /> </Helmet> <div className=\"container mx-auto py-6 space-y-6 max-w-7xl\"> <div> <h1 className=\"text-2xl font-bold text-foreground\">Comissões</h1> <p className=\"text-sm text-muted-foreground mt-1\"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBounda …"
     }
    ]
   },
@@ -314372,10 +314569,23 @@
   }
  },
  "git": {
-  "sha": "dbcd6171662302d7bc40480a271ebb740c52e5b0",
+  "sha": "5ca186636925e067bca43fd99197f897eb876c1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5ca1866",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)",
+    "files": [
+     "src/components/comissoes/ComissoesGestaoTable.tsx",
+     "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+     "src/hooks/useComissoesGestao.ts",
+     "src/pages/Comissoes.contract.test.tsx",
+     "src/pages/Comissoes.tsx"
+    ]
+   },
    {
     "sha": "dbcd617",
     "date": "2026-12-02",
@@ -314742,19 +314952,6 @@
      "src/components/theme/ThemeProvider.tsx",
      "src/hooks/useAuth.tsx"
     ]
-   },
-   {
-    "sha": "840c712",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(bitrix): saída do Singu para o Bitrix24 (#427)",
-    "files": [
-     "src/components/bitrix/BitrixSyncButton.tsx",
-     "src/pages/ContatoDetalhe.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "supabase/config.toml",
-     "supabase/functions/bitrix-outbound/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -314765,6 +314962,14 @@
    [
     "src/components/quick-add/QuickAddButton.tsx",
     3
+   ],
+   [
+    "src/pages/Comissoes.contract.test.tsx",
+    2
+   ],
+   [
+    "src/pages/Comissoes.tsx",
+    2
    ],
    [
     "src/hooks/useBulkImport.ts",
@@ -314783,20 +314988,20 @@
     2
    ],
    [
-    "src/pages/ContatoDetalhe.tsx",
-    2
-   ],
-   [
-    "src/pages/EmpresaDetalhe.tsx",
-    2
-   ],
-   [
     "src/pages/Interacoes.tsx",
     2
    ],
    [
-    "supabase/config.toml",
-    2
+    "src/components/comissoes/ComissoesGestaoTable.tsx",
+    1
+   ],
+   [
+    "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useComissoesGestao.ts",
+    1
    ],
    [
     "src/components/import/BulkImportDialog.tsx",
@@ -314828,14 +315033,6 @@
    ],
    [
     "src/hooks/__tests__/useCommissions.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCommissions.ts",
-    1
-   ],
-   [
-    "src/lib/routePermissions.ts",
     1
    ]
   ]

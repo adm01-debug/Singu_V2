@@ -6,12 +6,12 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (939)",
+   "src/components (940)",
    "src/pages (155)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (398)",
+   "src/hooks (399)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (140)",
-   "co-localizado (__tests__) (125)",
+   "co-localizado (__tests__) (126)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1103)"
+  ".tsx (1104)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)",
    "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)",
    "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)",
    "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)",
-   "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)",
-   "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)"
+   "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)"
   ]
  },
  "pr_template": null,

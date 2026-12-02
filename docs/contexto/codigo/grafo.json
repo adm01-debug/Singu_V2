@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2040,
- "arestas": 8962,
+ "nos": 2042,
+ "arestas": 8974,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 607
+   "importado_por": 608
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 569
+   "importado_por": 570
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 556
+   "importado_por": 557
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,14 +26,14 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 341
-  },
-  {
-   "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 220
+   "importado_por": 342
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 221
+  },
+  {
+   "arquivo": "src/components/ui/input.tsx",
    "importado_por": 220
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 122
+   "importado_por": 123
   },
   {
    "arquivo": "src/types/index.ts",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 32
+   "importado_por": 33
   },
   {
    "arquivo": "src/components/ui/external-data-card.tsx",
@@ -264,16 +264,16 @@
   {
    "modulo": "hooks",
    "depende_de": 16,
-   "importado_por": 105
+   "importado_por": 106
   },
   {
    "modulo": "components/ui",
    "depende_de": 5,
-   "importado_por": 115
+   "importado_por": 116
   },
   {
    "modulo": "pages",
-   "depende_de": 106,
+   "depende_de": 107,
    "importado_por": 3
   },
   {

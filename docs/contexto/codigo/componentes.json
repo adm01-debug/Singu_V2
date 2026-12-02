@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1103,
+ "total": 1104,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -2842,6 +2842,24 @@
    "hooks_locais": [
     "useAnalyzeChurnRisk",
     "useLocalChurnRisks"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/comissoes/ComissoesGestaoTable.tsx",
+   "exports": [
+    "ComissoesGestaoTable"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "dominio": "components/comissoes",
+   "hooks_locais": [
+    "useAprovarComissao",
+    "useComissoesGestao",
+    "usePagarComissao"
    ],
    "tabelas": [],
    "edges": [],
@@ -14457,7 +14475,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 568,
+   "usado_por": 569,
    "orfao": false
   },
   {
@@ -14472,7 +14490,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 555,
+   "usado_por": 556,
    "orfao": false
   },
   {
@@ -14507,7 +14525,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 607,
+   "usado_por": 608,
    "orfao": false
   },
   {
@@ -15292,7 +15310,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 221,
    "orfao": false
   },
   {
@@ -15416,7 +15434,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -16643,11 +16661,12 @@
     "Comissoes"
    ],
    "export_default": "Comissoes",
-   "linhas": 165,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [
     "useCommissionDashboard",
-    "useMyCommissions"
+    "useMyCommissions",
+    "usePodeGerirComissoes"
    ],
    "tabelas": [],
    "edges": [],

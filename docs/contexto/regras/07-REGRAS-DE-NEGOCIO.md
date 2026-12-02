@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbcd617166` · branch `main` · 2026-12-02 19:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ca1866369` · branch `main` · 2026-12-02 19:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1619,7 +1619,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `all` | compara | `src/hooks/useDealRooms.ts`<br>`src/pages/AdminConexoesLogs.tsx` |
 | `status` | `already_complete` | escreve | `supabase/functions/enrich-contacts/index.ts` |
 | `status` | `answered` | compara, escreve | `src/components/csat/CSATPanel.tsx`<br>`src/hooks/useCSATSurveys.ts`<br>`src/hooks/useNpsSurveys.ts`<br>`src/pages/NPS.tsx`<br>`src/pages/PublicSurvey.tsx` |
-| `status` | `approved` | compara, escreve, filtra | `src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useRapportSources.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
+| `status` | `approved` | compara, escreve, filtra | `src/components/comissoes/ComissoesGestaoTable.tsx`<br>`src/hooks/useAIApprovals.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useRapportSources.ts`<br>`src/pages/admin/AdminSegurancaPage.tsx` |
 | `status` | `archived` | compara | `src/components/sequences/SequenceCard.tsx` |
 | `status` | `ativo` | compara, filtra | `src/components/company-detail/CompanyProfileCard.tsx`<br>`supabase/functions/coop004-pacs-report/index.ts` |
 | `status` | `bad` | escreve | `src/domain/leadScoring.ts` |
@@ -1999,6 +1999,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **surveyStatusSchema** (`src/hooks/useCSATSurveys.ts`, z.enum):
   ```ts
   ['pending', 'sent', 'answered', 'expired']
+  ```
+- **comissaoGestaoSchema** (`src/hooks/useComissoesGestao.ts`, z.object):
+  ```ts
+  { id: z.string(), user_id: z.string(), deal_id: z.string().nullable(), deal_value: z.number(), commission_pct: z.number(), commission_value: z.number(), status: z.string().nullable(), approved_at: z.string().nullable(), paid_at: z.string().nullable(), created_at: z.string().nullable(), vendedor: z.string(), negocio: z.string().nullable(), }
+  ```
+- **respostaListaSchema** (`src/hooks/useComissoesGestao.ts`, z.object):
+  ```ts
+  { comissoes: z.array(comissaoGestaoSchema) }
   ```
 - **blocoSchema** (`src/hooks/useCommissions.ts`, z.object):
   ```ts
@@ -2642,6 +2650,10 @@ _nenhum item encontrado_
 - **ScoreCard({ label, score, detail, color, trend }: { label: string; score: number; detail: string; color: string; trend?: string | )** — `src/components/analytics/rfm/RFMSubComponents.tsx`
   ```
   const colors: Record<string, string> = { blue: 'bg-info text-info', green: 'bg-success text-success', amber: 'bg-warning text-warning', }; const TrendIcon = trend === 'improving' ? ArrowUp : trend === 'declining' ? ArrowDown : Minus; const trendColor = trend === 'improving' ? 'text-success' : trend === 'declining' ? 'text-destructive' : 'text-muted-foreground'; return ( <div className={`p-4 rounded-lg ${colors[color]}`}> <div className="flex items-center justify-between"> <span className="text-s …
+  ```
+- **ComissoesGestaoTable()** — `src/components/comissoes/ComissoesGestaoTable.tsx`
+  ```
+  const { data, isLoading, isError, error, refetch } = useComissoesGestao(true); if (isLoading) return <Skeleton className="h-48 rounded-xl" />; if (isError) { return ( <Card> <CardHeader className="pb-2"> <CardTitle className="text-sm font-medium">Comissões da equipe</CardTitle> </CardHeader> <CardContent className="flex flex-col items-start gap-3"> <p className="text-sm text-muted-foreground"> Não foi possível carregar as comissões da equipe. {error instanceof Error && error.message ? ` (${error …
   ```
 - **ScorecardTooltip({ company, children }: { company: Company; children: React.ReactNode })** — `src/components/company-card/company-card-parts/CompanyCardHelpers.tsx`
   ```
@@ -3325,7 +3337,7 @@ _nenhum item encontrado_
   ```
 - **Comissoes()** — `src/pages/Comissoes.tsx`
   ```
-  return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name="description" content="Acompanhe o valor das suas comissões por situação no SINGU CRM." /> </Helmet> <div className="container mx-auto py-6 space-y-6 max-w-7xl"> <div> <h1 className="text-2xl font-bold text-foreground">Comissões</h1> <p className="text-sm text-muted-foreground mt-1"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBoundary sectionName="Resumo de comissões"> <Pain …
+  const podeGerir = usePodeGerirComissoes(); return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name="description" content="Acompanhe o valor das suas comissões por situação no SINGU CRM." /> </Helmet> <div className="container mx-auto py-6 space-y-6 max-w-7xl"> <div> <h1 className="text-2xl font-bold text-foreground">Comissões</h1> <p className="text-sm text-muted-foreground mt-1"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBounda …
   ```
 - **formatValor(chave: string, valor: unknown)** — `src/pages/EventosCliente.tsx`
   ```
@@ -4833,6 +4845,7 @@ _nenhum item encontrado_
 | `denied` | `src/components/settings/TourPreferencesPanel.tsx` |
 | `granted` | `src/components/settings/TourPreferencesPanel.tsx` |
 | `contact` | `src/components/ui/role-badge.tsx` |
+| `manage_team` | `src/hooks/useComissoesGestao.ts` |
 | `admin` | `src/hooks/useMttaSlaBreachSnapshot.ts` |
 | `granted` | `src/hooks/useNotifications.ts` |
 | `granted` | `src/hooks/useStakeholderAlerts.ts` |
@@ -4853,7 +4866,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3494 testes em 295 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3502 testes em 296 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4991,6 +5004,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-related-recovery-contracts.test.tsx` | 8 | Uploads privados compensam falhas posteriores · remove o mesmo objeto após falhar no %s · preserva a falha original e alerta quando a remoção também falha · Relações não enviam a carteira inteira na URL … |
 | `src/lib/externalData.delete-audit.test.ts` | 8 | Auditoria única após exclusão confirmada · grava somente um evento para %s com contexto do dono · preserva o sucesso se a auditoria lançar uma exceção · não registra exclusão se a mutação falhar … |
 | `src/lib/__tests__/triggerPlaybook.test.ts` | 8 | montarRoteiro · todo cenário tem roteiro, com um passo por gatilho do pacote · todo gatilho dos roteiros tem nome em português no catálogo · sem perfil escolhido não traz modelo de frase por perfil … |
+| `src/pages/Comissoes.contract.test.tsx` | 8 | Tela de comissões · mostra o valor a receber por situação · sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia · erro no resumo oferece tentar de novo em vez de mostrar zero … |
 | `src/pages/mapa/relationshipScores.contract.test.ts` | 8 | Score real de empresa no mapa · usa a medição mais recente e mantém score zero e ausência de score · não consulta a tabela global quando não há empresas autorizadas · pagina o histórico sem truncar empresas ainda não encontradas … |
 | `scripts/apply-e2e.test.mjs` | 7 | ${script}: banco vazio → aplica tudo; reexecução é idempotente (mesmo banco, saída 0, zero falha) · o SQL impresso por --sql, executado pelo psql (divisor independente), dá o mesmo banco que --apply · fix-enums → retry-failed → apply-missing → apply-remaining reconstroem o banco; cada passo é idempotente · instrução inválida de verdade num lote: as vizinhas entram, a culpada é nomeada, saída 1 — e o resultado é estável … |
 | `scripts/ci/workflow-invariants.test.mjs` | 7 | passa quando test:coverage aparece uma vez e nenhum job usa always() · R3: reprova test:coverage duplicado em dois passos · R5: reprova always() no nível do job de required check · R5: reprova quando o required check desaparece do ci.yml … |
@@ -5007,6 +5021,7 @@ _nenhum item encontrado_
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |
 | `src/components/auth/__tests__/RequirePermission.test.tsx` | 6 | RequirePermission · bloqueia quem não tem papel atribuído (SEG-010: era fail-open) · não bloqueia quando a consulta de RBAC falhou · libera quando o papel tem a permissão … |
+| `src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx` | 6 | Comissões da equipe · mostra vendedor, negócio e valores · pendente oferece aprovar, e só aprovar · aprovada oferece pagar, e só pagar … |
 | `src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx` | 6 | Ações de proposta (máquina de estados das RPCs) · rascunho só oferece Enviar — send_proposal exige status rascunho · Enviar chama send_proposal com o id da proposta · Recusar pede confirmação e manda o motivo digitado … |
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
@@ -5028,7 +5043,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
 | `src/lib/__tests__/providerGuard.test.ts` | 6 | Provider Guard & Hierarchy · deve validar corretamente uma ordem de providers válida · deve detectar violação quando AuthProvider vem antes de BrowserRouter · deve detectar violação quando AuthProvider vem antes de QueryClientProvider … |
 | `src/lib/__tests__/rpcChurn.test.ts` | 6 | parseChurnWindow · aceita janelas válidas · cai no default para valores inválidos, nulos ou maliciosos · churnToCsv … |
-| `src/pages/Comissoes.contract.test.tsx` | 6 | Tela de comissões · mostra o valor a receber por situação · sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia · erro no resumo oferece tentar de novo em vez de mostrar zero … |
 | `src/pages/MapaEmpresas.batch.test.tsx` | 6 | geolocalização do mapa · limita o trabalho automático, conserva as empresas mapeadas e exige continuação manual · cancela a requisição em andamento ao sair do mapa · atualiza inclusões, exclusões e coordenadas no refetch sem iniciar outro lote … |
 | `e2e/gap-modules-smoke.spec.ts` | 5 | Gap modules smoke (Rodada 28/10) · carrega ${label} (${path}) sem runtime error · Ask CRM: abre chat flutuante e envia pergunta · Landing page pública (Rodada 28/10) … |
 | `scripts/apply-ddl-real.test.mjs` | 5 | apply-all.js = aplicação de referência (mesmos objetos, mesmas falhas) e reexecução idempotente · chunk-apply.js chega ao mesmo banco que o apply-all.js com muito menos requisições · o SQL de  · apply-migrations.js: arquivo com instrução inválida não entra pela metade; saída coerente; estável ao repetir … |
@@ -5210,6 +5224,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useBehavioralProfile.ts` |
 | `invoke(` | `src/hooks/useBulkRevalidate.ts` |
 | `invoke(` | `src/hooks/useChurnRisk.ts` |
+| `invoke(` | `src/hooks/useComissoesGestao.ts` |
 | `invoke(` | `src/hooks/useConnectionAnomalies.ts` |
 | `invoke(` | `src/hooks/useConnections.ts` |
 | `invoke(` | `src/hooks/useConversationIntel.ts` |
@@ -5399,6 +5414,8 @@ _nenhum item encontrado_
 | Business hours | `src/hooks/useBestTimeToContact.ts` |
 | Mantém apenas combinações com >=1 canal (vazio == "todos", já é o default). | `src/hooks/useChannelHistory.ts` |
 | Vencedor por estágio (maior taxa, mínimo 3 interações) | `src/hooks/useChannelPerformanceMatrix.ts` |
+| O vendedor dono da comissão vê o próprio painel mudar sem recarregar. | `src/hooks/useComissoesGestao.ts` |
+| A edge devolve 409 com a frase exata quando a comissão não estava na | `src/hooks/useComissoesGestao.ts` |
 | depois da validação de todos os campos e relações, sem confiar no JSON do proxy. | `src/hooks/useCompanies.ts` |
 | ').eq('contact_id', contactId!).eq('user_id', user!.id).order('created_at', { ascending: false }).limit(50), | `src/hooks/useContactDetail.ts` |
 | ').eq('contact_id', contactId!).eq('user_id', user!.id).eq('dismissed', false).order('created_at', { ascending: false }).limit(20), | `src/hooks/useContactDetail.ts` |
@@ -5629,6 +5646,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| … +88 linhas — lista completa em `context.json` | |
+| … +90 linhas — lista completa em `context.json` | |

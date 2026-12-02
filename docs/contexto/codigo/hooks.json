@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 430,
+ "total": 431,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2220,6 +2220,35 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useComissoesGestao.ts",
+   "hooks_exportados": [
+    "useAprovarComissao",
+    "useComissoesGestao",
+    "usePagarComissao",
+    "usePodeGerirComissoes"
+   ],
+   "linhas": 78,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "comissoes-gestao"
+   ],
+   "hooks_internos": [
+    "useAcaoComissao",
+    "useMutation",
+    "useQueryClient",
+    "useRBAC"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/comissoes/ComissoesGestaoTable.tsx",
+    "src/pages/Comissoes.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useCommissions.ts",
    "hooks_exportados": [
     "useCommissionDashboard",
@@ -2238,8 +2267,9 @@
     "useAuth"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/comissoes/ComissoesGestaoTable.tsx",
     "src/pages/Comissoes.tsx"
    ],
    "coberto_por_testes": 2
@@ -8371,13 +8401,14 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/auth/RequirePermission.tsx",
     "src/components/command/GlobalCommandBar.tsx",
     "src/components/layout/AppSidebar.tsx",
     "src/components/layout/MobileBottomNav.tsx",
-    "src/components/layout/MobileSidebarDrawer.tsx"
+    "src/components/layout/MobileSidebarDrawer.tsx",
+    "src/hooks/useComissoesGestao.ts"
    ],
    "coberto_por_testes": 0
   },

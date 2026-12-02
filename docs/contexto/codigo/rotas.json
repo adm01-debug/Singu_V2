@@ -21168,8 +21168,11 @@
    "definida_em": "src/app/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAcaoComissao",
+    "useAprovarComissao",
     "useAuth",
     "useCallback",
+    "useComissoesGestao",
     "useCommissionDashboard",
     "useContext",
     "useDeviceDetection",
@@ -21177,27 +21180,40 @@
     "useErrorReporter",
     "useLocation",
     "useMemo",
+    "useMutation",
     "useMyCommissions",
     "useNavigate",
+    "usePagarComissao",
+    "usePodeGerirComissoes",
+    "useQuery",
     "useQueryClient",
+    "useRBAC",
     "useRef",
     "useState"
    ],
    "hooks_locais": [
+    "useAprovarComissao",
     "useAuth",
+    "useComissoesGestao",
     "useCommissionDashboard",
     "useDeviceDetection",
     "useErrorReporter",
-    "useMyCommissions"
+    "useMyCommissions",
+    "usePagarComissao",
+    "usePodeGerirComissoes",
+    "useRBAC"
    ],
    "tabelas": [
     "commissions",
-    "error_logs"
+    "error_logs",
+    "role_permissions",
+    "user_roles"
    ],
    "rpcs": [
     "get_commission_dashboard"
    ],
    "edges": [
+    "comissoes-gestao",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -21206,7 +21222,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,

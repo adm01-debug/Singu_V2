@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbcd6171662302d7bc40480a271ebb740c52e5b0",
+  "commit": "5ca186636925e067bca43fd99197f897eb876c1e",
   "branch": "main",
-  "data_commit": "2026-12-02T16:23:26-03:00",
+  "data_commit": "2026-12-02T16:23:31-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ca1866",
+    "data": "2026-12-02",
+    "assunto": "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)"
+   },
    {
     "sha": "dbcd617",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "304bd72",
     "data": "2026-12-02",
     "assunto": "chore(deps): fecha o aviso alto do ws que travou o CI (#433)"
-   },
-   {
-    "sha": "894bf4c",
-    "data": "2026-12-01",
-    "assunto": "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)"
    }
   ],
-  "arquivos_mudados_7d": 293,
+  "arquivos_mudados_7d": 296,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -222,12 +222,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "package.json",
     "mudancas": 13
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 13
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 12
    },
    {
     "arquivo": "package-lock.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 279
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4056,
-  "arquivos_codigo": 2358,
-  "linhas_codigo": 435542,
+  "arquivos_total": 4059,
+  "arquivos_codigo": 2361,
+  "linhas_codigo": 435838,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
-  "modulos": 148,
-  "componentes": 1103,
-  "hooks": 430,
+  "modulos": 149,
+  "componentes": 1104,
+  "hooks": 431,
   "edge_functions": 115,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 320,
+  "testes": 321,
   "workflows": 14,
   "scripts": 303,
   "docs_md": 169
@@ -655,8 +655,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1041,
-   "linhas": 154749
+   "arquivos": 1043,
+   "linhas": 154941
   },
   "src/config": {
    "arquivos": 1,
@@ -675,8 +675,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 472,
-   "linhas": 61646
+   "arquivos": 473,
+   "linhas": 61724
   },
   "src/integrations": {
    "arquivos": 3,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 34847
+   "linhas": 34873
   },
   "src/store": {
    "arquivos": 1,
@@ -944,7 +944,6 @@
   ],
   "edges_orfas": [
    "attribution-calculator",
-   "comissoes-gestao",
    "detect-new-device",
    "email-verifier",
    "enrich-contacts",
