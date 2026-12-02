@@ -1446,6 +1446,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: scripts/migration/rollback.sh. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-4dcf9f43ba4e8d1b",
+      "kind": "legacy",
+      "files": ["scripts/migration/verify/ledger-sync.mjs"],
+      "manual": ["node", "scripts/migration/verify/ledger-sync.mjs"],
+      "triggers": ["manual"],
+      "reason": "Guarda de sincronia do ledger de migrations: compara supabase/migrations com supabase_migrations.schema_migrations e falha em divergência. Execução manual com as variáveis PG*; sem PGHOST apenas avisa. Ainda não ligado ao ci.yml (alterar workflow depende de aprovação do dono). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-7b209f24af8f57eb",
       "kind": "legacy",
       "files": [
