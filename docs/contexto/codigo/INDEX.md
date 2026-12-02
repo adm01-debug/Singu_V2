@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe92a4b5da734d9051bbb51795a30d631b413cd1` (2026-12-02T09:47:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4530f91120a51372e04cdd2202eb241c76b2d811` (2026-12-02T10:44:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2160), SQL (1317), Markdown (168), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2162), SQL (1317), Markdown (168), Shell (148), JavaScript (143), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4021 |
-| arquivos_codigo | 2324 |
-| linhas_codigo | 432505 |
+| arquivos_total | 4023 |
+| arquivos_codigo | 2326 |
+| linhas_codigo | 432636 |
 | rotas | 128 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 544 |
 | migrations | 1140 |
 | cron_jobs | 47 |
-| testes | 300 |
+| testes | 302 |
 | workflows | 14 |
 | scripts | 302 |
 | docs_md | 168 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (934), src/pages (154), src/app (4)
 - hooks: src/hooks (395), src/components (19), src/stores (5)
 - servicos_logica: src/lib (76), src/data (46), src/domain (8)
-- testes: co-localizado (*.test) (131), co-localizado (__tests__) (114), tests/ (26)
+- testes: co-localizado (*.test) (133), co-localizado (__tests__) (114), tests/ (26)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (177), scripts/maintenance (15), scripts/hardening (10)
@@ -90,7 +90,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ficha-360 | 0 | 0 | 36 | 51 | 5 | 14 |
 | components/forecasting | 0 | 0 | 9 | 15 | 3 | 5 |
 | components/forms | 0 | 0 | 17 | 24 | 4 | 11 |
-| components/gamification | 0 | 0 | 5 | 9 | 2 | 2 |
+| components/gamification | 0 | 0 | 5 | 14 | 2 | 2 |
 | components/intel | 0 | 0 | 34 | 14 | 2 | 4 |
 | components/intelligence | 0 | 0 | 5 | 16 | 3 | 7 |
 | components/intent | 0 | 0 | 5 | 12 | 3 | 4 |
@@ -469,17 +469,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26501 nós · 42507 arestas · 3129 comunidades · grafo do commit `fe92a4b5`
-- comunidades maiores: ref_components (339), _shared/auth.ts (310), ref_lib (300), ref_types (289), framer-motion (266), 02_tables.sql (259), react-router-dom (253), date-fns (249), lucide-react (244), ref_hooks (236), withAuth (231), react (226)
+- 26506 nós · 42534 arestas · 3115 comunidades · grafo do commit `4530f911`
+- comunidades maiores: react (367), ref_components (358), ref_lib (278), ref_types (270), framer-motion (269), 02_tables.sql (259), lucide-react (229), 📖 Dicionário de Dados — SINGU CRM (224), _shared/auth.ts (223), react-router-dom (222), date-fns (220), ref_hooks (215)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (24)
+- CHANGELOG.md (23)
 - src/app/AppRoutes.tsx (19)
 - src/components/layout/AppSidebar.tsx (19)
 - supabase/functions/external-data/tables.ts (19)
-- .github/workflows/ci.yml (18)
+- .github/workflows/ci.yml (17)
 - package-lock.json (15)
 - package.json (15)
 - src/app/lazyPages.tsx (15)
@@ -609,6 +609,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `4530f91` fix(metas): falha de consulta deixa de virar "nenhum resultado" (#436)
 - 2026-12-02 `fe92a4b` fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)
 - 2026-12-02 `3b0770c` fix(ux): atalhos de criação e "Perguntar ao CRM" voltam a funcionar (#432)
 - 2026-12-02 `d66804d` fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)
@@ -623,7 +624,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `07c8a7a` feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)
 - 2026-12-01 `bc8e19b` feat(contato): card de sinais de intenção na aba Inteligência (#425)
 - 2026-12-01 `c938874` chore(deps): lockfile único, só package-lock.json (#424)
-- 2026-12-01 `045d8d2` feat(dashboard): card "Top empresas" (#423)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

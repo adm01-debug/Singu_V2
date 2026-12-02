@@ -59487,6 +59487,7 @@
    "definida_em": "src/app/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAriaLiveRegion",
     "useAuth",
     "useCallback",
     "useContext",
@@ -59495,29 +59496,38 @@
     "useDeviceDetection",
     "useEffect",
     "useErrorReporter",
+    "useFeatureDiscovery",
     "useIsAdmin",
     "useLocation",
     "useMemo",
+    "useMotionSafe",
     "useMutation",
     "useNavigate",
     "useQueries",
     "useQuery",
     "useQueryClient",
+    "useReducedMotion",
     "useRef",
     "useState",
     "useTerritories",
     "useTerritoriesPerformance",
+    "useToast",
     "useUpdateTerritory"
    ],
    "hooks_locais": [
+    "useAriaLiveRegion",
     "useAuth",
     "useCreateTerritory",
     "useDeleteTerritory",
     "useDeviceDetection",
     "useErrorReporter",
+    "useFeatureDiscovery",
     "useIsAdmin",
+    "useMotionSafe",
+    "useReducedMotion",
     "useTerritories",
     "useTerritoriesPerformance",
+    "useToast",
     "useUpdateTerritory"
    ],
    "tabelas": [
@@ -59535,10 +59545,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "img",
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2026,
- "arestas": 8891,
+ "arestas": 8897,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/lib/externalData.ts",
-   "importado_por": 147
+   "importado_por": 149
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -310,14 +310,14 @@
    "importado_por": 13
   },
   {
+   "modulo": "components/feedback",
+   "depende_de": 3,
+   "importado_por": 11
+  },
+  {
    "modulo": "pages/contatos",
    "depende_de": 13,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/feedback",
-   "depende_de": 3,
-   "importado_por": 10
   },
   {
    "modulo": "pages/empresas",

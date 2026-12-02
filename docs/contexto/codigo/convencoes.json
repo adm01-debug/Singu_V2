@@ -21,7 +21,7 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (131)",
+   "co-localizado (*.test) (133)",
    "co-localizado (__tests__) (114)",
    "tests/ (26)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)",
    "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)",
    "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)",
    "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)",
-   "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)",
-   "chore(deps): fecha o aviso alto do ws que travou o CI (#433)"
+   "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)"
   ]
  },
  "pr_template": null,

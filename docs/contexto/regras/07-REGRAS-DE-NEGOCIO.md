@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe92a4b5da` · branch `main` · 2026-12-02 13:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4530f91120` · branch `main` · 2026-12-02 13:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4826,7 +4826,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3385 testes em 275 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3391 testes em 277 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5056,7 +5056,9 @@ _nenhum item encontrado_
 | `src/hooks/useActivityLogger.test.tsx` | 3 | Eventos canônicos de auditoria · persiste eventos de %s aceitos pelo banco · não transforma uma falha de auditoria em falha da operação principal |
 | `src/hooks/useContacts.cache.test.tsx` | 3 | edição na lista renova o detalhe sem depender de realtime · renova somente a ficha correta, ativa=%s, fora da primeira página · preserva a ficha após %s |
 | `src/hooks/useDailyKpis.test.tsx` | 3 | useDailyKpis · não consulta métricas globais para usuário comum · consulta métricas globais para administrador |
+| `src/hooks/useGamification.erro.test.tsx` | 3 | useGamification — falha de consulta não vira lista vazia · %s expõe isError quando a RPC falha · segue entregando os dados quando a RPC responde |
 | `src/hooks/useImportantDates.midnight.test.tsx` | 3 | calendário com as mesmas referências após mudança de dia · recalcula amanhã, hoje e o próximo ano por timer sem remontar · recalcula ao retomar uma aba suspensa por %s |
+| `src/hooks/useTerritories.erro.test.tsx` | 3 | useTerritories — falha de consulta · expõe isError quando a RPC falha, em vez de devolver lista vazia · entrega os territórios quando a RPC responde |
 | `src/hooks/__tests__/canonical-competitor-save-contract.test.tsx` | 3 | gravação de concorrentes · não grava quando a consulta prévia das métricas falha · confirma a criação sem depender de uma consulta posterior de métricas |
 | `src/hooks/__tests__/merge-company-name-override.test.tsx` | 3 | DB-01: nome obrigatório no override de empresa · rejeita %j antes da RPC · preserva o payload válido %j sem normalização |
 | `src/hooks/__tests__/restore-response-contract.test.tsx` | 3 | Desfazer usa o envelope do wrapper externo real, com transporte simulado · HTTP 200 com data=%j não confirma restauração · HTTP 200 com registro correspondente mantém o sucesso |

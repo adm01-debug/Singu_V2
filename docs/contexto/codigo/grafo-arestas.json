@@ -4708,6 +4708,7 @@
    "src/hooks/useCompanies.ts"
   ],
   "src/components/gamification/BadgesWidget.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4715,11 +4716,13 @@
    "src/hooks/useGamification.ts"
   ],
   "src/components/gamification/GoalsDashboardWidget.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useGamification.ts"
   ],
   "src/components/gamification/LeaderboardWidget.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4727,6 +4730,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/gamification/QuotaStatusWidget.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
@@ -4734,6 +4738,7 @@
    "src/hooks/useGamification.ts"
   ],
   "src/components/gamification/UserGoalsWidget.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
@@ -11293,6 +11298,7 @@
    "src/pages/tarefas/TaskDetailDrawer.tsx"
   ],
   "src/pages/Territorios.tsx": [
+   "src/components/feedback/index.ts",
    "src/components/territories/TerritoryCard.tsx",
    "src/components/territories/TerritoryForm.tsx",
    "src/components/territories/TerritoryMap.tsx",

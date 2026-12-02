@@ -2951,7 +2951,7 @@
     "pages",
     "pages/cadastro"
    ],
-   "coberto_por_testes": 25,
+   "coberto_por_testes": 27,
    "orfao": false
   },
   {

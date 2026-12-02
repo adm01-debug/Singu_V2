@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe92a4b5da734d9051bbb51795a30d631b413cd1",
+  "sha": "4530f91120a51372e04cdd2202eb241c76b2d811",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 13:02 UTC",
-  "files_total": 4127,
-  "code_files": 3642,
-  "code_lines": 491689
+  "generated_at": "2026-12-02 13:55 UTC",
+  "files_total": 4129,
+  "code_files": 3644,
+  "code_lines": 491820
  },
  "version": "1.3.2",
- "facts_hash": "776578d5a658395d",
+ "facts_hash": "1a2d7cc2e2970800",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,7 +273,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1211,
+   ".tsx": 1213,
    ".ts": 949,
    ".mjs": 123,
    ".py": 22,
@@ -104338,7 +104338,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 28
+    "deps_count": 43
    },
    {
     "path": "",
@@ -112506,7 +112506,7 @@
   {
    "module": "src/components",
    "files": 1027,
-   "lines": 153586,
+   "lines": 153596,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -112957,8 +112957,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 462,
-   "lines": 60793,
+   "files": 464,
+   "lines": 60908,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113533,7 +113533,7 @@
   {
    "module": "src/pages",
    "files": 170,
-   "lines": 34299,
+   "lines": 34305,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -181768,6 +181768,18 @@
     "name": "preserva a origem saudável quando %s falha"
    },
    {
+    "file": "src/hooks/useGamification.erro.test.tsx",
+    "name": "useGamification — falha de consulta não vira lista vazia"
+   },
+   {
+    "file": "src/hooks/useGamification.erro.test.tsx",
+    "name": "%s expõe isError quando a RPC falha"
+   },
+   {
+    "file": "src/hooks/useGamification.erro.test.tsx",
+    "name": "segue entregando os dados quando a RPC responde"
+   },
+   {
     "file": "src/hooks/useImportantDates.midnight.test.tsx",
     "name": "calendário com as mesmas referências após mudança de dia"
    },
@@ -182018,6 +182030,18 @@
    {
     "file": "src/hooks/useSocialInsights.test.tsx",
     "name": "mantém o histórico visível e informa a falha parcial na recarga do painel"
+   },
+   {
+    "file": "src/hooks/useTerritories.erro.test.tsx",
+    "name": "useTerritories — falha de consulta"
+   },
+   {
+    "file": "src/hooks/useTerritories.erro.test.tsx",
+    "name": "expõe isError quando a RPC falha, em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/hooks/useTerritories.erro.test.tsx",
+    "name": "entrega os territórios quando a RPC responde"
    },
    {
     "file": "src/hooks/useTrendAnalysis.contract.test.tsx",
@@ -258253,7 +258277,7 @@
   },
   "src/components/gamification/BadgesWidget.tsx": {
    "path": "src/components/gamification/BadgesWidget.tsx",
-   "lines": 106,
+   "lines": 108,
    "exports": [
     "default React"
    ],
@@ -258263,28 +258287,28 @@
   },
   "src/components/gamification/GoalsDashboardWidget.tsx": {
    "path": "src/components/gamification/GoalsDashboardWidget.tsx",
-   "lines": 63,
+   "lines": 65,
    "exports": [
     "default React"
    ]
   },
   "src/components/gamification/LeaderboardWidget.tsx": {
    "path": "src/components/gamification/LeaderboardWidget.tsx",
-   "lines": 76,
+   "lines": 78,
    "exports": [
     "default React"
    ]
   },
   "src/components/gamification/QuotaStatusWidget.tsx": {
    "path": "src/components/gamification/QuotaStatusWidget.tsx",
-   "lines": 84,
+   "lines": 86,
    "exports": [
     "default React"
    ]
   },
   "src/components/gamification/UserGoalsWidget.tsx": {
    "path": "src/components/gamification/UserGoalsWidget.tsx",
-   "lines": 66,
+   "lines": 68,
    "exports": [
     "default React"
    ],
@@ -277566,9 +277590,19 @@
     "useSimpleSearch"
    ]
   },
+  "src/hooks/useGamification.erro.test.tsx": {
+   "path": "src/hooks/useGamification.erro.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "useGamification — falha de consulta não vira lista vazia",
+    "%s expõe isError quando a RPC falha",
+    "segue entregando os dados quando a RPC responde"
+   ]
+  },
   "src/hooks/useGamification.ts": {
    "path": "src/hooks/useGamification.ts",
-   "lines": 200,
+   "lines": 199,
    "exports": [
     "interface UserGoal",
     "interface GoalsDashboard",
@@ -284964,9 +284998,19 @@
     "useTemplatePerformanceData"
    ]
   },
+  "src/hooks/useTerritories.erro.test.tsx": {
+   "path": "src/hooks/useTerritories.erro.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "useTerritories — falha de consulta",
+    "expõe isError quando a RPC falha, em vez de devolver lista vazia",
+    "entrega os territórios quando a RPC responde"
+   ]
+  },
   "src/hooks/useTerritories.ts": {
    "path": "src/hooks/useTerritories.ts",
-   "lines": 261,
+   "lines": 264,
    "exports": [
     "interface Territory",
     "interface TerritoryPerformance",
@@ -292821,7 +292865,7 @@
   },
   "src/pages/Territorios.tsx": {
    "path": "src/pages/Territorios.tsx",
-   "lines": 212,
+   "lines": 218,
    "exports": [
     "function Territorios"
    ]
@@ -312783,10 +312827,28 @@
   }
  },
  "git": {
-  "sha": "fe92a4b5da734d9051bbb51795a30d631b413cd1",
+  "sha": "4530f91120a51372e04cdd2202eb241c76b2d811",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "4530f91",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)",
+    "files": [
+     "src/components/gamification/BadgesWidget.tsx",
+     "src/components/gamification/GoalsDashboardWidget.tsx",
+     "src/components/gamification/LeaderboardWidget.tsx",
+     "src/components/gamification/QuotaStatusWidget.tsx",
+     "src/components/gamification/UserGoalsWidget.tsx",
+     "src/hooks/useGamification.erro.test.tsx",
+     "src/hooks/useGamification.ts",
+     "src/hooks/useTerritories.erro.test.tsx",
+     "src/hooks/useTerritories.ts",
+     "src/pages/Territorios.tsx"
+    ]
+   },
    {
     "sha": "fe92a4b",
     "date": "2026-12-02",
@@ -313154,17 +313216,6 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "204777a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(storage): cria os 4 buckets que faltavam e assina a URL dos privados (#413)",
-    "files": [
-     "src/components/forms/InteractionForm.tsx",
-     "src/components/voice/VoiceInput.tsx",
-     "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -313175,10 +313226,6 @@
    [
     "tests/e2e/navigation.spec.ts",
     3
-   ],
-   [
-    "src/components/forms/InteractionForm.tsx",
-    2
    ],
    [
     "src/pages/EmpresaDetalhe.tsx",
@@ -313246,6 +313293,10 @@
    ],
    [
     "e2e/support/contacts.ts",
+    2
+   ],
+   [
+    "playwright.config.ts",
     2
    ]
   ]

@@ -4681,6 +4681,7 @@
     "app",
     "components/admin",
     "components/auth",
+    "components/gamification",
     "components/intelligence",
     "components/layout",
     "components/lead-scoring",
@@ -5058,19 +5059,24 @@
    "modulo": "components/gamification",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 395,
+   "linhas": 405,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 5,
    "hooks_locais": [
+    "useAriaLiveRegion",
     "useAuth",
     "useCheckAndAwardBadges",
     "useDeviceDetection",
     "useErrorReporter",
+    "useFeatureDiscovery",
     "useGoalsDashboard",
     "useLeaderboard",
+    "useMotionSafe",
     "useQuotaStatus",
+    "useReducedMotion",
+    "useToast",
     "useUserBadges",
     "useUserGoals"
    ],
@@ -5095,6 +5101,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
    "diretos": {
@@ -5106,6 +5113,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/feedback",
     "components/ui",
     "hooks",
     "lib"
@@ -10226,8 +10234,8 @@
   {
    "modulo": "hooks",
    "arquivos": 393,
-   "testes": 24,
-   "linhas": 53093,
+   "testes": 26,
+   "linhas": 53095,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13011,7 +13019,7 @@
    "modulo": "pages",
    "arquivos": 118,
    "testes": 6,
-   "linhas": 26304,
+   "linhas": 26310,
    "itens_menu": [
     "ABM",
     "Análise PNL",

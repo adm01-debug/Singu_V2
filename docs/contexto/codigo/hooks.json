@@ -159,13 +159,19 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 11,
    "usado_por_arquivos": [
+    "src/components/gamification/BadgesWidget.tsx",
+    "src/components/gamification/GoalsDashboardWidget.tsx",
+    "src/components/gamification/LeaderboardWidget.tsx",
+    "src/components/gamification/QuotaStatusWidget.tsx",
+    "src/components/gamification/UserGoalsWidget.tsx",
     "src/pages/Contatos.tsx",
     "src/pages/Deduplicacao.tsx",
     "src/pages/Interacoes.tsx",
     "src/pages/MarketingFormDetail.tsx",
-    "src/pages/Sequencias.tsx"
+    "src/pages/Sequencias.tsx",
+    "src/pages/Territorios.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -5732,7 +5738,7 @@
     "useUserBadges",
     "useUserGoals"
    ],
-   "linhas": 200,
+   "linhas": 199,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5752,7 +5758,7 @@
     "src/components/gamification/QuotaStatusWidget.tsx",
     "src/components/gamification/UserGoalsWidget.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useGeoBlocking.ts",
@@ -9870,7 +9876,7 @@
     "useTerritoriesPerformance",
     "useUpdateTerritory"
    ],
-   "linhas": 261,
+   "linhas": 264,
    "dominio": "hooks",
    "tabelas": [
     "territories"
@@ -9892,7 +9898,7 @@
     "src/components/territories/TerritoryMap.tsx",
     "src/pages/Territorios.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTerritoryOptimization.ts",

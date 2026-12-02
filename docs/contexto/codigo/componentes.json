@@ -8961,7 +8961,7 @@
     "React"
    ],
    "export_default": "React",
-   "linhas": 106,
+   "linhas": 108,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useCheckAndAwardBadges",
@@ -8978,7 +8978,7 @@
     "React"
    ],
    "export_default": "React",
-   "linhas": 63,
+   "linhas": 65,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useGoalsDashboard"
@@ -8994,7 +8994,7 @@
     "React"
    ],
    "export_default": "React",
-   "linhas": 76,
+   "linhas": 78,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useLeaderboard"
@@ -9010,7 +9010,7 @@
     "React"
    ],
    "export_default": "React",
-   "linhas": 84,
+   "linhas": 86,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useQuotaStatus"
@@ -9026,7 +9026,7 @@
     "React"
    ],
    "export_default": "React",
-   "linhas": 66,
+   "linhas": 68,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useUserGoals"
@@ -18307,7 +18307,7 @@
     "Territorios"
    ],
    "export_default": "Territorios",
-   "linhas": 212,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteTerritory",
