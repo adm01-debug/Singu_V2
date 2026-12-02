@@ -2,6 +2,7 @@ import { scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { safeFetch } from "../_shared/safe-http.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10, message: "Rate limit exceeded for Lux Intelligence. Please wait." });
 
@@ -11,12 +12,18 @@ const LuxTriggerSchema = z.object({
   entityData: z.record(z.unknown()).optional(),
 });
 
-/** Fetch with timeout */
+/**
+ * Fetch with timeout.
+ *
+ * Usa `safeFetch` porque a URL de destino sai de `webhook_url` no banco
+ * (configuravel pelo usuario): sem isso a funcao alcancaria endereco interno
+ * ou endpoint de metadata da nuvem (SEG-016).
+ */
 async function fetchWithTimeout(url: string, opts: RequestInit, timeoutMs: number): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(url, { ...opts, signal: controller.signal });
+    return await safeFetch(url, { ...opts, signal: controller.signal }, undefined, timeoutMs);
   } finally {
     clearTimeout(timer);
   }

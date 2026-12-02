@@ -74,9 +74,20 @@ async function readStatus(connection: Deno.Conn): Promise<number> {
   throw new Error("Cabeçalhos HTTP excedem o limite permitido");
 }
 
-export async function safeFetch(rawUrl: string, options: RequestInit = {}, network = transport): Promise<Response> {
-  const deadline = Date.now() + 10_000;
-  const signal = AbortSignal.timeout(10_000);
+/**
+ * `timeoutMs` e opcional e mantem o teto de 10s de antes para quem nao passa
+ * nada; existe para o chamador que tem um limite configurado maior (o webhook
+ * do lux-trigger permite ate 60s) nao perder tempo de resposta ao ganhar a
+ * protecao contra SSRF.
+ */
+export async function safeFetch(
+  rawUrl: string,
+  options: RequestInit = {},
+  network = transport,
+  timeoutMs = 10_000,
+): Promise<Response> {
+  const deadline = Date.now() + timeoutMs;
+  const signal = AbortSignal.timeout(timeoutMs);
   const destination = await resolveDestination(rawUrl, signal, network);
   const request = new Request(destination.url, options);
   if (!["GET", "HEAD", "POST"].includes(request.method)) throw new Error("Método HTTP não permitido");

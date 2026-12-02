@@ -5,6 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { handleCorsAndMethod, withAuthOrServiceRole, isServiceRoleCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
+import { safeFetch } from "../_shared/safe-http.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 120 });
 
@@ -216,7 +217,9 @@ Deno.serve(async (req: Request) => {
           const headers: Record<string, string> = { 'Content-Type': 'application/json' };
           const secret = a.action_config.secret as string | undefined;
           if (secret) headers['X-Webhook-Secret'] = secret;
-          const res = await fetch(url, {
+          // safeFetch resolve o host e recusa endereco interno/metadata (SEG-016):
+          // a URL vem de `action_config.url`, configurada pelo usuario.
+          const res = await safeFetch(url, {
             method: 'POST',
             headers,
             body: JSON.stringify({
