@@ -43,6 +43,10 @@ async function assertRouteLoads(page: Page, path: string) {
   await expect(page.locator('main, [role="main"], h1, h2').first()).toBeVisible({
     timeout: 15_000,
   });
+  // O shell autenticado (AppLayout) fornece <main id="main-content"> em toda rota,
+  // então a asserção acima deixou de provar que o conteúdo da rota renderizou:
+  // erro de render é engolido pelo ErrorBoundary do LazyPage e não emite pageerror.
+  await expect(page.getByText('Ops! Algo deu errado')).toHaveCount(0);
   page.off('pageerror', onPageError);
   expect(errors, `runtime errors em ${path}:\n${errors.join('\n')}`).toEqual([]);
 }
