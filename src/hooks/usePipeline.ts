@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { callExternalRpc, queryExternalData } from '@/lib/externalData';
+import { callExternalRpc, queryExternalData, updateExternalData } from '@/lib/externalData';
+import { montarPayloadDeFechamento, type DealOutcome } from '@/lib/dealClosing';
 import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
@@ -256,6 +257,30 @@ export function useMoveDeal() {
         'stage-velocity', 'stalled-deals', 'company-deals', 'daily-summary', 'channel-analysis', 'seasonality']) {
         queryClient.invalidateQueries({ queryKey: [key] });
       }
+    },
+  });
+}
+
+/**
+ * Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC
+ * só grava pipeline_stage e probabilidade, nunca status nem closed_at — arrastar por ele
+ * não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro
+ * quando o refetch chega, pelo filtro de useDealsPipeline.
+ */
+export function useCloseDeal() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ deal, outcome }: { deal: PipelineDeal; outcome: DealOutcome }) => {
+      const { error } = await updateExternalData('deals', deal.id, montarPayloadDeFechamento(deal, outcome));
+      if (error) throw error;
+      return { dealId: deal.id, outcome };
+    },
+    onSuccess: (_data, { deal }) => {
+      for (const key of ['deals-pipeline', 'pipeline-summary', 'weighted-forecast', 'velocity-metrics',
+        'stage-velocity', 'stalled-deals', 'company-deals', 'daily-summary', 'channel-analysis', 'seasonality']) {
+        queryClient.invalidateQueries({ queryKey: [key] });
+      }
+      queryClient.invalidateQueries({ queryKey: ['company-deals', deal.company_id] });
     },
   });
 }

@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useWinLossReasons, useCompetitors, useUpsertWinLossRecord, useWinLossRecordByDeal } from '@/hooks/useWinLoss';
+import { useWinLossReasons, useCompetitors, useUpsertWinLossRecord, useWinLossRecordByDeal, useSeedReasons } from '@/hooks/useWinLoss';
 import type { WinLossOutcome } from '@/hooks/useWinLoss';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
@@ -30,6 +30,7 @@ export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcom
   const { data: reasons } = useWinLossReasons(outcome === 'won' || outcome === 'lost' ? outcome : undefined);
   const { data: competitors } = useCompetitors();
   const upsert = useUpsertWinLossRecord();
+  const seed = useSeedReasons();
 
   useEffect(() => {
     if (existing) {
@@ -90,6 +91,14 @@ export function WinLossCaptureDialog({ open, onOpenChange, dealId, initialOutcom
                 ))}
               </SelectContent>
             </Select>
+            {(reasons ?? []).length === 0 && (
+              <div className="flex flex-wrap items-center gap-2 mt-1">
+                <p className="text-xs text-muted-foreground">Nenhum motivo cadastrado.</p>
+                <Button size="sm" variant="outline" onClick={() => seed.mutate()} disabled={seed.isPending}>
+                  {seed.isPending ? 'Configurando...' : 'Usar motivos padrão'}
+                </Button>
+              </div>
+            )}
           </div>
 
           <div>

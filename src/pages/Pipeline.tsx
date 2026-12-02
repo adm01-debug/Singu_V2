@@ -6,12 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TrendingUp, DollarSign, Clock, Target, ArrowRight, AlertTriangle, Gauge, Plus } from 'lucide-react';
-import { useDealsPipeline, useWeightedForecast, useMoveDeal, useStageVelocity, useStalledDeals, useVelocityMetrics, type PipelineDeal, type WeightedForecast } from '@/hooks/usePipeline';
+import { useDealsPipeline, useWeightedForecast, useMoveDeal, useCloseDeal, useStageVelocity, useStalledDeals, useVelocityMetrics, type PipelineDeal, type WeightedForecast } from '@/hooks/usePipeline';
 import { useDealSlipRisk } from '@/hooks/useDealSlipRisk';
 import { useDealForecastConfidence } from '@/hooks/useDealForecastConfidence';
 import { DealRiskBadge } from '@/components/pipeline/DealRiskBadge';
 import { DealRiskDrawer } from '@/components/pipeline/DealRiskDrawer';
 import { DealDetailDrawer } from '@/components/pipeline/DealDetailDrawer';
+import { WinLossCaptureDialog } from '@/components/win-loss/WinLossCaptureDialog';
 import { DealDialog } from '@/components/pipeline/DealDialog';
 import { PipelineFilterBar } from '@/components/pipeline/PipelineFilterBar';
 import { EMPTY_PIPELINE_FILTERS, type PipelineFilters } from '@/components/pipeline/pipelineFilters';
@@ -21,6 +22,7 @@ import { ForecastConfidencePanel } from '@/components/pipeline/ForecastConfidenc
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { colunaDeFechamento, type DealOutcome } from '@/lib/dealClosing';
 
 const STAGES = [
   { id: 'lead', name: 'Novo Lead', probability: 10, color: 'bg-muted' },
@@ -29,6 +31,11 @@ const STAGES = [
   { id: 'proposta', name: 'Proposta', probability: 50, color: 'bg-warning/30' },
   { id: 'negociacao', name: 'Negociação', probability: 70, color: 'bg-warning/50' },
   { id: 'fechamento', name: 'Fechamento', probability: 90, color: 'bg-success/30' },
+  // Colunas terminais: arrastar para cá fecha o negócio e pede o motivo. Os ids são os
+  // valores que deals.status aceita, para o mapeamento ficar direto; nada novo é gravado
+  // em deals.pipeline_stage.
+  { id: 'ganho', name: 'Ganho', probability: 100, color: 'bg-success/50' },
+  { id: 'perdido', name: 'Perdido', probability: 0, color: 'bg-destructive/20' },
 ];
 
 const formatCurrency = (value: number) =>
@@ -303,6 +310,8 @@ export default function Pipeline() {
   const { data: deals, isLoading: dealsLoading, error: dealsError } = useDealsPipeline();
   const { data: forecast } = useWeightedForecast();
   const moveDeal = useMoveDeal();
+  const closeDeal = useCloseDeal();
+  const [winLoss, setWinLoss] = useState<{ deal: PipelineDeal; outcome: DealOutcome } | null>(null);
   const [riskDeal, setRiskDeal] = useState<PipelineDeal | null>(null);
   const [editDeal, setEditDeal] = useState<PipelineDeal | null>(null);
   const [isDealDialogOpen, setIsDealDialogOpen] = useState(false);
@@ -340,7 +349,7 @@ export default function Pipeline() {
     const map: Record<string, PipelineDeal[]> = {};
     STAGES.forEach((s) => (map[s.id] = []));
     filteredDeals.forEach((deal) => {
-      const stage = deal.pipeline_stage || 'lead';
+      const stage = colunaDeFechamento(deal.status) ?? deal.pipeline_stage ?? 'lead';
       if (!map[stage]) map[stage] = [];
       map[stage].push(deal);
     });
@@ -351,6 +360,31 @@ export default function Pipeline() {
     (dealId: string, stageId: string) => {
       const stage = STAGES.find((s) => s.id === stageId);
       if (!stage) return;
+      const deal = deals?.find((d) => d.id === dealId);
+      if (!deal) return;
+
+      if (stageId === 'ganho' || stageId === 'perdido') {
+        const outcome: DealOutcome = stageId === 'ganho' ? 'won' : 'lost';
+        closeDeal.mutate(
+          { deal, outcome },
+          {
+            // O motivo só é pedido depois que o fechamento foi gravado: não se pergunta
+            // o porquê de um fechamento que não aconteceu.
+            onSuccess: () => {
+              toast.success(outcome === 'won' ? 'Negócio marcado como ganho' : 'Negócio marcado como perdido');
+              setWinLoss({ deal, outcome });
+            },
+            onError: () => toast.error('Erro ao fechar o negócio'),
+          }
+        );
+        return;
+      }
+
+      if (colunaDeFechamento(deal.status)) {
+        toast.error('Negócio já fechado: reabra pelo editor do negócio');
+        return;
+      }
+
       moveDeal.mutate(
         { dealId, newStageId: stageId, probability: stage.probability },
         {
@@ -359,7 +393,7 @@ export default function Pipeline() {
         }
       );
     },
-    [moveDeal]
+    [deals, moveDeal, closeDeal]
   );
 
   if (dealsLoading) {
@@ -455,6 +489,18 @@ export default function Pipeline() {
         open={!!editDeal}
         onOpenChange={(o) => !o && setEditDeal(null)}
       />
+
+      {winLoss && (
+        <WinLossCaptureDialog
+          open
+          onOpenChange={(aberto) => {
+            if (!aberto) setWinLoss(null);
+          }}
+          dealId={winLoss.deal.id}
+          initialOutcome={winLoss.outcome}
+          dealValue={winLoss.deal.valor}
+        />
+      )}
     </AppLayout>
   );
 }
