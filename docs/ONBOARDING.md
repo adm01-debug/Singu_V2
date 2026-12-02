@@ -22,21 +22,24 @@
 
 ```bash
 git clone <repo-url>
-cd singu-crm
+cd Singu_V2
 npm install
 npm run dev
 # Acesse http://localhost:8080
 ```
 
-- O `.env` é gerenciado automaticamente (não precisa configurar)
-- O banco de dados está na nuvem (Lovable Cloud)
+- O `.env` **tem** de ser criado: `cp .env.example .env` e preencher
+  `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (Supabase Dashboard →
+  Settings → API). O cliente lê as duas sem fallback, então sem isso o app não
+  sobe.
+- O banco é o projeto Supabase `pgxfvjmuubtbowutlide` (ver AGENTS.md)
 
 ---
 
 ## 📚 Leitura Essencial (por ordem)
 
 1. **README.md** — Visão geral, stack, módulos
-2. **docs/adr/** — 10 decisões arquiteturais (15 min de leitura)
+2. **docs/adr/** — 21 decisões arquiteturais (comece pela 001 e pela 002)
 3. **docs/RUNBOOK.md** — Como operar o sistema
 4. **docs/EDGE_FUNCTIONS_API.md** — API reference
 5. **CHANGELOG.md** — Histórico de releases
@@ -69,7 +72,7 @@ Padrão de segurança para todas as Edge Functions:
 
 ```
 Usuário → React App → TanStack Query → Edge Function → DB Externo
-                    → Supabase Client → DB Local (Lovable Cloud)
+                    → Supabase Client → DB Local (Supabase)
 ```
 
 **Regra de ouro:** Dados de CRM (contatos, empresas, deals) vêm do **banco externo** via `queryExternalData()`. Dados do app (perfil, preferências, análises) ficam no **banco local**.
@@ -86,15 +89,18 @@ Usuário → React App → TanStack Query → Edge Function → DB Externo
 ## 🧪 Testes
 
 ```bash
-npm test              # Roda a suite de unidade (7039 testes em 01/12/2026)
+npm test              # Roda a suite de unidade (a contagem sai no fim da execução)
 npx vitest            # Watch mode (nao existe script test:watch)
 npm run typecheck     # Verifica aplicativo e configuração Node (deve dar 0 erros)
 ```
 
 ### Onde estão os testes:
-- `src/data/__tests__/` — Integridade de dados estáticos
-- `src/__tests__/` — E2E, integração, security, stress
-- `src/test/` — Helpers e setup
+Co-locados, ao lado do código que testam. Os maiores grupos hoje: `src/hooks/`,
+`src/components/`, `src/lib/` e `src/data/`. Além deles:
+- `src/__tests__/` — integração, security, stress
+- `src/test/` — helpers e setup
+- `e2e/` e `tests/e2e/` — Playwright
+- `tests/rls/` — matriz de RLS em SQL
 
 ### Convenções:
 - Nomes: `*.test.ts` ou `*.test.tsx`
@@ -116,10 +122,11 @@ npm run typecheck     # Verifica aplicativo e configuração Node (deve dar 0 er
 ## ❓ FAQ
 
 **P: Onde vejo logs de Edge Functions?**
-R: Lovable Cloud → Edge Function Logs (ver RUNBOOK.md)
+R: Supabase Dashboard → Edge Functions → Logs (ver RUNBOOK.md)
 
 **P: Como adiciono uma nova tabela?**
-R: Use a ferramenta de migração do Lovable (nunca SQL manual)
+R: Migration SQL em `supabase/migrations/`, idempotente, com rollback comentado
+e RLS + policy na tabela nova (o CI reprova `public.*` sem RLS). Ver AGENTS.md.
 
 **P: Como chamo uma RPC do banco externo?**
 R: `callExternalRpc('nome_da_funcao', { params })` — ver `src/lib/externalData.ts`
