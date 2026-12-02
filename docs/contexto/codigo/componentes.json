@@ -2330,7 +2330,7 @@
     "AskCrmChat"
    ],
    "export_default": null,
-   "linhas": 207,
+   "linhas": 215,
    "dominio": "components/ask-crm",
    "hooks_locais": [
     "useAskCrm"
@@ -4496,7 +4496,7 @@
     "ContactInteractionsTab"
    ],
    "export_default": null,
-   "linhas": 444,
+   "linhas": 446,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAuth"
@@ -8860,7 +8860,7 @@
     "CompanyForm"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 242,
    "dominio": "components/forms",
    "hooks_locais": [
     "useCompanyAddresses",
@@ -8928,7 +8928,7 @@
     "ContactForm"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 148,
    "dominio": "components/forms",
    "hooks_locais": [
     "useFormDraft"
@@ -8944,7 +8944,7 @@
     "InteractionForm"
    ],
    "export_default": null,
-   "linhas": 622,
+   "linhas": 627,
    "dominio": "components/forms",
    "hooks_locais": [
     "useAuth",
@@ -16912,7 +16912,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 380,
+   "linhas": 383,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -16941,7 +16941,7 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 300,
+   "linhas": 313,
    "dominio": "pages",
    "hooks_locais": [
     "useActionToast",
@@ -17329,7 +17329,7 @@
     "Interacoes"
    ],
    "export_default": "Interacoes",
-   "linhas": 263,
+   "linhas": 277,
    "dominio": "pages",
    "hooks_locais": [
     "useContacts",

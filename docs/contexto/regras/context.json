@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b60e585f5c25a851c7c9aa9e15a2d7235cce613a",
+  "sha": "fe92a4b5da734d9051bbb51795a30d631b413cd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 12:49 UTC",
-  "files_total": 4124,
-  "code_files": 3639,
-  "code_lines": 491456
+  "generated_at": "2026-12-02 13:02 UTC",
+  "files_total": 4127,
+  "code_files": 3642,
+  "code_lines": 491689
  },
  "version": "1.3.2",
- "facts_hash": "50a0969895210c83",
+ "facts_hash": "776578d5a658395d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,7 +273,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1208,
+   ".tsx": 1211,
    ".ts": 949,
    ".mjs": 123,
    ".py": 22,
@@ -108826,7 +108826,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1024,
+  "components_count": 1027,
   "hooks": [
    {
     "name": "useContacts",
@@ -112505,8 +112505,8 @@
   },
   {
    "module": "src/components",
-   "files": 1024,
-   "lines": 153404,
+   "files": 1027,
+   "lines": 153586,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113533,7 +113533,7 @@
   {
    "module": "src/pages",
    "files": 170,
-   "lines": 34269,
+   "lines": 34299,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -113892,7 +113892,7 @@
   {
    "module": "supabase/functions",
    "files": 182,
-   "lines": 28877,
+   "lines": 28898,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -130895,6 +130895,10 @@
    {
     "file": "supabase/functions/_shared/rate-limit_test.ts",
     "text": "CORS headers may or may not echo the origin depending on allowlist, but must not throw"
+   },
+   {
+    "file": "supabase/functions/_shared/safe-http.ts",
+    "text": "nada; existe para o chamador que tem um limite configurado maior (o webhook"
    },
    {
     "file": "supabase/functions/_shared/safe-http.ts",
@@ -176780,6 +176784,18 @@
     "name": "da prazo mais curto para risco maior"
    },
    {
+    "file": "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx",
+    "name": "AskCrmChat — abertura por evento"
+   },
+   {
+    "file": "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx",
+    "name": "começa fechado, mostrando só o botão flutuante"
+   },
+   {
+    "file": "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx",
+    "name": "abre quando o AppLayout dispara open-ask-crm"
+   },
+   {
     "file": "src/components/auth/__tests__/RequirePermission.test.tsx",
     "name": "RequirePermission"
    },
@@ -176846,6 +176862,14 @@
    {
     "file": "src/components/carnegie/__tests__/MessageReviewPanel.test.tsx",
     "name": "aponta os problemas e aplica a versão sugerida ao rascunho"
+   },
+   {
+    "file": "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx",
+    "name": "GlobalCommandBar — atalhos de criação"
+   },
+   {
+    "file": "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx",
+    "name": "%s navega para %s"
    },
    {
     "file": "src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx",
@@ -177046,6 +177070,18 @@
    {
     "file": "src/components/ficha-360/ProximaAcaoCTA.contract.test.tsx",
     "name": "uma confirmação atrasada não apaga o rascunho de outro contato"
+   },
+   {
+    "file": "src/components/forms/__tests__/rascunho-preservado.test.tsx",
+    "name": "ContactForm — rascunho"
+   },
+   {
+    "file": "src/components/forms/__tests__/rascunho-preservado.test.tsx",
+    "name": "não apaga o rascunho quando a gravação falha"
+   },
+   {
+    "file": "src/components/forms/__tests__/rascunho-preservado.test.tsx",
+    "name": "apaga o rascunho quando a gravação dá certo"
    },
    {
     "file": "src/components/forms/company/CompanyFormSchema.contract.test.ts",
@@ -251750,7 +251786,7 @@
   },
   "src/components/ask-crm/AskCrmChat.tsx": {
    "path": "src/components/ask-crm/AskCrmChat.tsx",
-   "lines": 207,
+   "lines": 215,
    "exports": [
     "function AskCrmChat"
    ],
@@ -251763,6 +251799,16 @@
    ],
    "role_checks": [
     "user"
+   ]
+  },
+  "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx": {
+   "path": "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "AskCrmChat — abertura por evento",
+    "começa fechado, mostrando só o botão flutuante",
+    "abre quando o AppLayout dispara open-ask-crm"
    ]
   },
   "src/components/auth/ForgotPasswordForm.tsx": {
@@ -252313,9 +252359,9 @@
     "function GlobalCommandBar"
    ],
    "navigates": [
-    "/contatos?new=1",
-    "/empresas?new=1",
-    "/interacoes?new=1"
+    "/contatos?novo=1",
+    "/empresas?novo=1",
+    "/interacoes?novo=1"
    ]
   },
   "src/components/command/commandRegistry.ts": {
@@ -252337,6 +252383,15 @@
     }
    ],
    "doc": "Catálogo de rotas e ações para a Command Bar global. Mantido fora do componente para facilitar testes e reuso."
+  },
+  "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx": {
+   "path": "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "GlobalCommandBar — atalhos de criação",
+    "%s navega para %s"
+   ]
   },
   "src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx": {
    "path": "src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx",
@@ -253139,7 +253194,7 @@
   },
   "src/components/contact-detail/ContactInteractionsTab.tsx": {
    "path": "src/components/contact-detail/ContactInteractionsTab.tsx",
-   "lines": 444,
+   "lines": 446,
    "exports": [
     "function ContactInteractionsTab"
    ],
@@ -257934,7 +257989,7 @@
   },
   "src/components/forms/CompanyForm.tsx": {
    "path": "src/components/forms/CompanyForm.tsx",
-   "lines": 237,
+   "lines": 242,
    "exports": [
     "function CompanyForm"
    ]
@@ -257973,7 +258028,7 @@
   },
   "src/components/forms/ContactForm.tsx": {
    "path": "src/components/forms/ContactForm.tsx",
-   "lines": 143,
+   "lines": 148,
    "exports": [
     "function ContactForm"
    ],
@@ -257989,7 +258044,7 @@
   },
   "src/components/forms/InteractionForm.tsx": {
    "path": "src/components/forms/InteractionForm.tsx",
-   "lines": 622,
+   "lines": 627,
    "exports": [
     "function InteractionForm"
    ],
@@ -258007,6 +258062,22 @@
      "refines": [],
      "chain": []
     }
+   ]
+  },
+  "src/components/forms/__tests__/rascunho-preservado.test.tsx": {
+   "path": "src/components/forms/__tests__/rascunho-preservado.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "errors": [
+    "campo ${campo} não encontrado"
+   ],
+   "rule_comments": [
+    "é só satisfazer a validação para o submit chegar ao onSubmit."
+   ],
+   "tests": [
+    "ContactForm — rascunho",
+    "não apaga o rascunho quando a gravação falha",
+    "apaga o rascunho quando a gravação dá certo"
    ]
   },
   "src/components/forms/company/CompanyAddressesForm.tsx": {
@@ -291149,7 +291220,7 @@
   },
   "src/pages/EmpresaDetalhe.tsx": {
    "path": "src/pages/EmpresaDetalhe.tsx",
-   "lines": 380,
+   "lines": 383,
    "exports": [
     "default EmpresaDetalhe"
    ],
@@ -291212,7 +291283,7 @@
   },
   "src/pages/Empresas.tsx": {
    "path": "src/pages/Empresas.tsx",
-   "lines": 300,
+   "lines": 313,
    "exports": [
     "default Empresas"
    ],
@@ -291534,7 +291605,7 @@
   },
   "src/pages/Interacoes.tsx": {
    "path": "src/pages/Interacoes.tsx",
-   "lines": 263,
+   "lines": 277,
    "exports": [
     "default Interacoes"
    ],
@@ -295968,7 +296039,7 @@
   },
   "supabase/functions/_shared/safe-http.ts": {
    "path": "supabase/functions/_shared/safe-http.ts",
-   "lines": 153,
+   "lines": 164,
    "exports": [
     "interface HttpTransport",
     "function isPublicAddress",
@@ -295995,6 +296066,7 @@
     }
    ],
    "rule_comments": [
+    "nada; existe para o chamador que tem um limite configurado maior (o webhook",
     "1024) throw new Error(\"Corpo de requisição excede o limite permitido\");"
    ]
   },
@@ -301859,7 +301931,7 @@
   },
   "supabase/functions/lead-score-threshold-runner/index.ts": {
    "path": "supabase/functions/lead-score-threshold-runner/index.ts",
-   "lines": 287,
+   "lines": 290,
    "tables": [
     {
      "table": "contacts",
@@ -302128,7 +302200,7 @@
   },
   "supabase/functions/lux-trigger/index.ts": {
    "path": "supabase/functions/lux-trigger/index.ts",
-   "lines": 202,
+   "lines": 209,
    "tables": [
     {
      "table": "lux_webhook_config",
@@ -312711,10 +312783,54 @@
   }
  },
  "git": {
-  "sha": "b60e585f5c25a851c7c9aa9e15a2d7235cce613a",
+  "sha": "fe92a4b5da734d9051bbb51795a30d631b413cd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "fe92a4b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)",
+    "files": [
+     "src/components/contact-detail/ContactInteractionsTab.tsx",
+     "src/components/forms/CompanyForm.tsx",
+     "src/components/forms/ContactForm.tsx",
+     "src/components/forms/InteractionForm.tsx",
+     "src/components/forms/__tests__/rascunho-preservado.test.tsx",
+     "src/components/quick-add/QuickAddButton.tsx",
+     "src/pages/Contatos.tsx",
+     "src/pages/EmpresaDetalhe.tsx",
+     "src/pages/Empresas.tsx",
+     "src/pages/Interacoes.tsx"
+    ]
+   },
+   {
+    "sha": "3b0770c",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)",
+    "files": [
+     "src/components/ask-crm/AskCrmChat.tsx",
+     "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx",
+     "src/components/command/GlobalCommandBar.tsx",
+     "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx",
+     "src/components/dashboard/DailyBriefingCard.tsx",
+     "src/pages/Empresas.tsx",
+     "src/pages/Interacoes.tsx"
+    ]
+   },
+   {
+    "sha": "d66804d",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)",
+    "files": [
+     "supabase/functions/_shared/safe-http.ts",
+     "supabase/functions/lead-score-threshold-runner/index.ts",
+     "supabase/functions/lux-trigger/index.ts"
+    ]
+   },
    {
     "sha": "b60e585",
     "date": "2026-12-02",
@@ -313049,33 +313165,6 @@
      "src/components/voice/VoiceInput.tsx",
      "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql"
     ]
-   },
-   {
-    "sha": "593125b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "docs(MKT-041): mede o que as 59 regras de automação realmente fariam (#414)",
-    "files": [
-     "docs/auditoria/MKT-041-motor-de-automacoes-medido.md"
-    ]
-   },
-   {
-    "sha": "79f1014",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "perf(audit): índice parcial em audit_log.entity_id (seq scan de 1742 MB → index only scan) (#411)",
-    "files": [
-     "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
-    ]
-   },
-   {
-    "sha": "5617b0c",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: normaliza interactions.sentiment para o contrato em inglês do app (#410)",
-    "files": [
-     "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -313086,6 +313175,26 @@
    [
     "tests/e2e/navigation.spec.ts",
     3
+   ],
+   [
+    "src/components/forms/InteractionForm.tsx",
+    2
+   ],
+   [
+    "src/pages/EmpresaDetalhe.tsx",
+    2
+   ],
+   [
+    "src/pages/Empresas.tsx",
+    2
+   ],
+   [
+    "src/pages/Interacoes.tsx",
+    2
+   ],
+   [
+    "src/components/command/GlobalCommandBar.tsx",
+    2
    ],
    [
     "src/pages/ContatoDetalhe.tsx",
@@ -313138,26 +313247,6 @@
    [
     "e2e/support/contacts.ts",
     2
-   ],
-   [
-    "playwright.config.ts",
-    2
-   ],
-   [
-    "tests/e2e/hubs-smoke.spec.ts",
-    2
-   ],
-   [
-    "src/components/data-export/AdvancedDataExporter.tsx",
-    1
-   ],
-   [
-    "src/data/__tests__/exporterConfigs.test.ts",
-    1
-   ],
-   [
-    "src/data/exporterConfigs.ts",
-    1
    ]
   ]
  }

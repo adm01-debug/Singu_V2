@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b60e585f5c25a851c7c9aa9e15a2d7235cce613a",
+  "commit": "fe92a4b5da734d9051bbb51795a30d631b413cd1",
   "branch": "main",
-  "data_commit": "2026-12-02T09:47:29-03:00",
+  "data_commit": "2026-12-02T09:47:50-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe92a4b",
+    "data": "2026-12-02",
+    "assunto": "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)"
+   },
+   {
+    "sha": "3b0770c",
+    "data": "2026-12-02",
+    "assunto": "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)"
+   },
+   {
+    "sha": "d66804d",
+    "data": "2026-12-02",
+    "assunto": "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)"
+   },
    {
     "sha": "b60e585",
     "data": "2026-12-02",
@@ -116,24 +131,9 @@
     "sha": "f7d5ac8",
     "data": "2026-12-01",
     "assunto": "fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)"
-   },
-   {
-    "sha": "8636f9b",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)"
-   },
-   {
-    "sha": "cdcf282",
-    "data": "2026-12-01",
-    "assunto": "fix(logger): não gravar em error_logs quando o build de produção roda em localhost (#415)"
-   },
-   {
-    "sha": "81cfc9f",
-    "data": "2026-12-01",
-    "assunto": "fix(e2e): um login por execução em vez de ~39, que derrubava o CI de PR alheia (#407)"
    }
   ],
-  "arquivos_mudados_7d": 214,
+  "arquivos_mudados_7d": 229,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "src/components/layout",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "supabase/functions/external-data",
@@ -184,11 +184,11 @@
     "mudancas": 16
    },
    {
-    "pasta": "scripts/migration/functions",
-    "mudancas": 15
+    "pasta": "src/components/dashboard",
+    "mudancas": 16
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "scripts/migration/functions",
     "mudancas": 15
    },
    {
@@ -199,14 +199,10 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 27
+    "mudancas": 24
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 20
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 19
    },
    {
@@ -218,8 +214,8 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 16
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 18
    },
    {
     "arquivo": "package-lock.json",
@@ -230,16 +226,20 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 256
+    "commits": 259
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4018,
-  "arquivos_codigo": 2321,
-  "linhas_codigo": 432272,
+  "arquivos_total": 4021,
+  "arquivos_codigo": 2324,
+  "linhas_codigo": 432505,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 297,
+  "testes": 300,
   "workflows": 14,
   "scripts": 302,
   "docs_md": 168
@@ -655,8 +655,8 @@
    "linhas": 678
   },
   "src/components": {
-   "arquivos": 1024,
-   "linhas": 153404
+   "arquivos": 1027,
+   "linhas": 153586
   },
   "src/config": {
    "arquivos": 1,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 170,
-   "linhas": 34269
+   "linhas": 34299
   },
   "src/store": {
    "arquivos": 1,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 182,
-   "linhas": 28877
+   "linhas": 28898
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -850,7 +850,7 @@
   },
   {
    "arquivo": "src/components/forms/InteractionForm.tsx",
-   "linhas": 622
+   "linhas": 627
   },
   {
    "arquivo": "src/data/sleightOfMouth.ts",

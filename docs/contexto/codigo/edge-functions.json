@@ -342,7 +342,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "attribution-calculator",
@@ -2417,7 +2417,7 @@
    "nome": "lead-score-threshold-runner",
    "entrada": "supabase/functions/lead-score-threshold-runner/index.ts",
    "arquivos": 1,
-   "linhas": 287,
+   "linhas": 290,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2440,6 +2440,7 @@
    "usa_shared": [
     "auth.ts",
     "rate-limit.ts",
+    "safe-http.ts",
     "validate.ts"
    ],
    "chamada_pelo_front": [],
@@ -2496,7 +2497,7 @@
    "nome": "lux-trigger",
    "entrada": "supabase/functions/lux-trigger/index.ts",
    "arquivos": 1,
-   "linhas": 202,
+   "linhas": 209,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2521,7 +2522,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
-    "rate-limit.ts"
+    "rate-limit.ts",
+    "safe-http.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useLuxIntelligence.ts"

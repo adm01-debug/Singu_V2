@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b60e585f5c` · branch `main` · 2026-12-02 12:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe92a4b5da` · branch `main` · 2026-12-02 13:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4826,7 +4826,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3377 testes em 272 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3385 testes em 275 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5044,11 +5044,13 @@ _nenhum item encontrado_
 | `tests/stress/thousand-scenarios.test.ts` | 4 | Meticulous Audit: Thousands of Scenarios · should handle 1000 unique rate limit keys efficiently · should validate 100 different phone formats · should simulate lead scoring matrix (100 permutations) |
 | `e2e/interacoes-prefs-back-button.spec.ts` | 3 | /interacoes — preferências sobrevivem ao botão Voltar · aplicar prefs → ir pro dashboard → voltar → prefs restauradas · reload da rota com prefs na URL ainda restaura o estado |
 | `src/components/admin/RequireAdmin.test.tsx` | 3 | Banner MFA administrativo · não anuncia ausência de MFA quando a consulta dos fatores está indisponível · mostra o aviso quando a ausência de fatores verificados foi confirmada |
+| `src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx` | 3 | AskCrmChat — abertura por evento · começa fechado, mostrando só o botão flutuante · abre quando o AppLayout dispara open-ask-crm |
 | `src/components/contact-detail/ContactDetailHeader.test.tsx` | 3 | confirmação de estágio na ficha · não anuncia sucesso após uma atualização rejeitada e permite nova tentativa · libera o controle e mostra erro se a atualização lançar uma exceção |
 | `src/components/crm/commercial/OfferSuggestionsElite.test.tsx` | 3 | Evidence do match gravada na oferta · mostra fontes e palavras-chave quando a oferta traz metadata · não anuncia evidência quando a oferta não registra nenhuma |
 | `src/components/dashboard/widgets/PendingFollowupsWidget.contract.test.tsx` | 3 | Prioridade canônica das pendências · distingue as quatro prioridades numéricas sem rebaixar as críticas · não apresenta falha de consulta como ausência de pendências |
 | `src/components/enroll/EnrollContactDialog.contract.test.tsx` | 3 | Inscrição com busca e cache da carteira (dialógo genérico) · impede fechar pelo X ou Escape durante uma inscrição pendente · não inscreve um contato selecionado que desapareceu do cache após arquivamento |
 | `src/components/erp/CompanyErpProposalsWidget.test.tsx` | 3 | Propostas ERP da empresa · propaga a falha de todas as origens e recupera os dados ao repetir · confirma ausência somente após uma consulta bem-sucedida, inclusive no fallback |
+| `src/components/forms/__tests__/rascunho-preservado.test.tsx` | 3 | ContactForm — rascunho · não apaga o rascunho quando a gravação falha · apaga o rascunho quando a gravação dá certo |
 | `src/components/forms/company/CompanyFormSchema.contract.test.ts` | 3 | cores da marca no formulário canônico · valida o texto do formulário e grava o enum em lista · permite limpar as cores e rejeita valores fora do enum antes do envio |
 | `src/components/pipeline/ForecastConfidencePanel.contract.test.tsx` | 3 | Previsão com duração de estágio desconhecida · não inventa duração nem receita prevista quando todos os negócios estão sem histórico · marca a estimativa como parcial e exclui apenas os dados sem duração |
 | `src/hooks/useActivityLogger.test.tsx` | 3 | Eventos canônicos de auditoria · persiste eventos de %s aceitos pelo banco · não transforma uma falha de auditoria em falha da operação principal |
@@ -5076,6 +5078,7 @@ _nenhum item encontrado_
 | `src/components/admin/conexoes/WebhookReplayButton.test.tsx` | 2 | WebhookReplayButton · envia replay administrativo autenticado sem expor o segredo HMAC |
 | `src/components/admin/conexoes/webhookSnippetBuilders.test.ts` | 2 | buildPythonWebhookSnippet · carrega booleanos e nulos como JSON antes de serializar |
 | `src/components/analytics/BehaviorAlertsPanel.contract.test.tsx` | 2 | recuperação da detecção de alertas · informa a falha, libera o botão e permite repetir a consulta |
+| `src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx` | 2 | GlobalCommandBar — atalhos de criação · %s navega para %s |
 | `src/components/company-detail/CompanyCommercialTab.test.tsx` | 2 | Contrato comercial de empresa · sinaliza o vínculo ausente sem consultar atividades por coluna inexistente |
 | `src/components/company-detail/CompanyInsightsTab.test.tsx` | 2 | CompanyInsightsTab · mostra o resumo de touchpoints e os contatos estrategicos vindos do RPC |
 | `src/components/crm/commercial/components/SocialMatchDetails.test.tsx` | 2 | SocialMatchDetails · mostra o insight vindo de social_behavior_analysis com rotulo legivel |
@@ -5470,6 +5473,7 @@ _nenhum item encontrado_
 | * Convenience wrapper for third-party REST API calls (30 s deadline). */ | `supabase/functions/_shared/fetch-utils.ts` |
 | * Check if a key has exceeded the rate limit. | `supabase/functions/_shared/rate-limit.ts` |
 | CORS headers may or may not echo the origin depending on allowlist, but must not throw | `supabase/functions/_shared/rate-limit_test.ts` |
+| nada; existe para o chamador que tem um limite configurado maior (o webhook | `supabase/functions/_shared/safe-http.ts` |
 | 1024) throw new Error("Corpo de requisição excede o limite permitido"); | `supabase/functions/_shared/safe-http.ts` |
 | * Lightweight request body validation for Edge Functions. | `supabase/functions/_shared/validate.ts` |
 | title: { type: 'string', required: true, maxLength: 200 }, | `supabase/functions/_shared/validate.ts` |
@@ -5580,5 +5584,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_proximas_respostas LIMIT 20) pr), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| … +68 linhas — lista completa em `context.json` | |
+| … +69 linhas — lista completa em `context.json` | |

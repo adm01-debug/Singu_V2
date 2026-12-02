@@ -12218,6 +12218,7 @@
   "supabase/functions/lead-score-threshold-runner/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/safe-http.ts",
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/lead-scorer/index.ts": [
@@ -12229,7 +12230,8 @@
   ],
   "supabase/functions/lux-trigger/index.ts": [
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/rate-limit.ts"
+   "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/safe-http.ts"
   ],
   "supabase/functions/lux-webhook/index.ts": [
    "supabase/functions/_shared/auth.ts",
