@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a05754edaa62ea1a5ca6fcbd4da08453d71340c",
+  "commit": "94d435f041798c7b2a3faecdf486044958ca09d7",
   "branch": "main",
-  "data_commit": "2026-12-02T13:55:05-03:00",
+  "data_commit": "2026-12-02T14:49:45-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "94d435f",
+    "data": "2026-12-02",
+    "assunto": "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)"
+   },
+   {
+    "sha": "fd762dd",
+    "data": "2026-12-02",
+    "assunto": "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)"
+   },
+   {
+    "sha": "572bdfa",
+    "data": "2026-12-02",
+    "assunto": "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)"
+   },
    {
     "sha": "1a05754",
     "data": "2026-12-02",
@@ -116,36 +131,21 @@
     "sha": "3d59aa7",
     "data": "2026-12-01",
     "assunto": "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)"
-   },
-   {
-    "sha": "b651d8b",
-    "data": "2026-12-01",
-    "assunto": "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)"
-   },
-   {
-    "sha": "840c712",
-    "data": "2026-12-01",
-    "assunto": "feat(bitrix): saída do Singu para o Bitrix24 (#427)"
-   },
-   {
-    "sha": "07c8a7a",
-    "data": "2026-12-01",
-    "assunto": "feat(pesquisas): envio de CSAT/NPS pelo canal escolhido (#426)"
    }
   ],
-  "arquivos_mudados_7d": 288,
+  "arquivos_mudados_7d": 291,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
     "mudancas": 198
    },
    {
-    "pasta": "src/components/contact-detail",
-    "mudancas": 38
+    "pasta": "src/components/layout",
+    "mudancas": 39
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 36
+    "pasta": "src/components/contact-detail",
+    "mudancas": 38
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/app/AppRoutes.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "pasta": "docs/auditoria/planejado-x-implementado-20261128",
@@ -199,6 +199,10 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 20
    },
    {
@@ -206,16 +210,16 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 16
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "mudancas": 14
+   },
+   {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -223,15 +227,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -258,15 +258,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 272
+    "commits": 275
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4049,
-  "arquivos_codigo": 2351,
-  "linhas_codigo": 434793,
-  "rotas": 128,
+  "arquivos_total": 4053,
+  "arquivos_codigo": 2355,
+  "linhas_codigo": 435201,
+  "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 79,
+  "itens_menu": 80,
   "modulos": 148,
-  "componentes": 1102,
-  "hooks": 429,
+  "componentes": 1103,
+  "hooks": 430,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 316,
+  "testes": 318,
   "workflows": 14,
   "scripts": 303,
   "docs_md": 169
@@ -652,11 +652,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 878
+   "linhas": 880
   },
   "src/components": {
    "arquivos": 1040,
-   "linhas": 154649
+   "linhas": 154653
   },
   "src/config": {
    "arquivos": 1,
@@ -675,8 +675,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 469,
-   "linhas": 61373
+   "arquivos": 471,
+   "linhas": 61533
   },
   "src/integrations": {
    "arquivos": 3,
@@ -684,15 +684,15 @@
   },
   "src/lib": {
    "arquivos": 110,
-   "linhas": 9720
+   "linhas": 9721
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 172,
-   "linhas": 34606
+   "arquivos": 174,
+   "linhas": 34847
   },
   "src/store": {
    "arquivos": 1,
@@ -1144,6 +1144,7 @@
    "whatsapp_messages"
   ],
   "rpcs_sem_definicao": [
+   "get_commission_dashboard",
    "get_territories",
    "get_territory_performance"
   ],
@@ -1198,6 +1199,7 @@
    "ChurnRiskWidget",
    "Clientes",
    "CollapsibleSection",
+   "Comissoes",
    "CompanyProfileAnalytics",
    "ComparisonBadge",
    "Configuracoes",

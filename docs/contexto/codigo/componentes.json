@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1102,
+ "total": 1103,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -123,6 +123,10 @@
   "CollapsibleSection": [
    "src/components/briefing/pre-contact/BriefingSections.tsx",
    "src/components/ui/collapsible-section.tsx"
+  ],
+  "Comissoes": [
+   "src/app/lazyPages.tsx",
+   "src/pages/Comissoes.tsx"
   ],
   "CompanyProfileAnalytics": [
    "src/app/lazyPages.tsx",
@@ -539,7 +543,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 224,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
@@ -593,6 +597,7 @@
     "Campanhas",
     "Carteira",
     "Clientes",
+    "Comissoes",
     "CompanyProfileAnalytics",
     "Configuracoes",
     "ContatoDetalhe",
@@ -691,7 +696,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 187,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -6610,7 +6615,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -10516,7 +10521,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 341,
+   "linhas": 342,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -10582,7 +10587,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 242,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -14452,7 +14457,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 567,
+   "usado_por": 568,
    "orfao": false
   },
   {
@@ -14467,7 +14472,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 554,
+   "usado_por": 555,
    "orfao": false
   },
   {
@@ -14502,7 +14507,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 606,
+   "usado_por": 607,
    "orfao": false
   },
   {
@@ -14715,7 +14720,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -15287,7 +15292,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -15411,7 +15416,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "orfao": false
   },
   {
@@ -15798,7 +15803,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 342,
+   "usado_por": 343,
    "orfao": false
   },
   {
@@ -16626,6 +16631,23 @@
     "useCooperativas",
     "useHierarquiaEmpresas",
     "useHistoricoEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/Comissoes.tsx",
+   "exports": [
+    "Comissoes"
+   ],
+   "export_default": "Comissoes",
+   "linhas": 165,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCommissionDashboard",
+    "useMyCommissions"
    ],
    "tabelas": [],
    "edges": [],

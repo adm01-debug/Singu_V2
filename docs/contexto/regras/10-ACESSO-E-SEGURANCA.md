@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a05754eda` · branch `main` · 2026-12-02 17:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94d435f041` · branch `main` · 2026-12-02 17:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -788,6 +788,7 @@
 | /cadastro | Protected |  | `src/app/AppRoutes.tsx` |
 | /campanhas | Protected |  | `src/app/AppRoutes.tsx` |
 | /clientes | Protected |  | `src/app/AppRoutes.tsx` |
+| /comissoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /contatos | Protected |  | `scripts/inventario/gerar-rotas.test.mjs` |
 | /contatos/:id | Protected |  | `scripts/inventario/gerar-rotas.test.mjs` |
 | /conversation-intelligence | Protected |  | `src/app/AppRoutes.tsx` |
@@ -922,6 +923,7 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
+| `commissions` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCommissions.ts` |
 | `config_regras_negocio` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useRodizioEquipe.ts` |
 | `crm_automation_logs` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | `crm_automation_reprocess_queue` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |

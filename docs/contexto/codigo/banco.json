@@ -13729,11 +13729,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": true,
-   "nao_usada": true
+   "nao_usada": false
   },
   "communication_preferences": {
    "colunas": {
@@ -78765,6 +78765,11 @@
   {
    "nome": "get_buyer_document_path",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_commission_dashboard",
+   "definida": false,
    "usada_em": 1
   },
   {

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2186)",
+   "TypeScript (2190)",
    "SQL (1317)",
    "Markdown (169)",
    "Shell (148)",
@@ -687,7 +687,7 @@
   {
    "arquivo": "docs/COMPLETE_SYSTEM_ANALYSIS.md",
    "titulo": "📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM",
-   "linhas": 906
+   "linhas": 922
   },
   {
    "arquivo": "docs/DATABASE_ANALYSIS.md",
@@ -802,7 +802,7 @@
   {
    "arquivo": "docs/QA_ANALYSIS_REPORT.md",
    "titulo": "📋 Relatório de Análise QA - RelateIQ",
-   "linhas": 374
+   "linhas": 377
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -842,7 +842,7 @@
   {
    "arquivo": "docs/er-diagram.md",
    "titulo": "📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM",
-   "linhas": 224
+   "linhas": 226
   },
   {
    "arquivo": "docs/postmortem-example.md",
@@ -1678,7 +1678,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 116,
+  "rotas_protegidas": 117,
   "rotas_publicas": [
    "/*",
    "/auth",

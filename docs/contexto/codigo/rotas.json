@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 128,
+  "urls": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 79,
-  "lazy": 233
+  "itens_menu": 80,
+  "lazy": 234
  },
  "urls": [
   {
@@ -21151,6 +21151,62 @@
     "user"
    ],
    "arquivos_puxados": 797
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected",
+    "RequirePermission"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/comissoes",
+   "componente": "Comissoes",
+   "arquivo": "src/pages/Comissoes.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useCommissionDashboard",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useLocation",
+    "useMemo",
+    "useMyCommissions",
+    "useNavigate",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useCommissionDashboard",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useMyCommissions"
+   ],
+   "tabelas": [
+    "commissions",
+    "error_logs"
+   ],
+   "rpcs": [
+    "get_commission_dashboard"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "img",
+    "status"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -60580,6 +60636,15 @@
    "resolve_para": "src/pages/Clientes.tsx"
   },
   {
+   "rotulo": "Comissões",
+   "destino": "/comissoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/Comissoes.tsx"
+  },
+  {
    "rotulo": "Conexões",
    "destino": "/admin/conexoes",
    "grupo": null,
@@ -61209,6 +61274,7 @@
   "ClosingScoreRanking": "src/components/analytics/ClosingScoreRanking.tsx",
   "CohortAnalysisAdvanced": "src/components/bi/CohortAnalysisAdvanced.tsx",
   "CohortAnalysisWidget": "src/components/analytics/CohortAnalysisWidget.tsx",
+  "Comissoes": "src/pages/Comissoes.tsx",
   "CommunicationIntelWidget": "src/components/contact-detail/CommunicationIntelWidget.tsx",
   "CompanyBenchmarkRadar": "src/components/company-detail/CompanyBenchmarkRadar.tsx",
   "CompanyDuplicatesWidget": "src/components/company-detail/CompanyDuplicatesWidget.tsx",

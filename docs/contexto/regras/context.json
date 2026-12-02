@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a05754edaa62ea1a5ca6fcbd4da08453d71340c",
+  "sha": "94d435f041798c7b2a3faecdf486044958ca09d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 17:12 UTC",
-  "files_total": 4155,
-  "code_files": 3669,
-  "code_lines": 493977
+  "generated_at": "2026-12-02 17:59 UTC",
+  "files_total": 4159,
+  "code_files": 3673,
+  "code_lines": 494385
  },
  "version": "1.3.2",
- "facts_hash": "2ec3b77e4a3aa0a3",
+ "facts_hash": "7860f0d67f72a5f4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,8 +273,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1229,
-   ".ts": 957,
+   ".tsx": 1232,
+   ".ts": 958,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -101944,6 +101944,40 @@
    },
    {
     "path": "",
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "component": "Comissoes.contract.test",
+    "tables_transitive": [
+     "commissions",
+     "error_logs"
+    ],
+    "invokes_transitive": [
+     "detect-new-device",
+     "validate-access"
+    ],
+    "rpc_transitive": [
+     "get_commission_dashboard"
+    ],
+    "deps_count": 17
+   },
+   {
+    "path": "",
+    "file": "src/pages/Comissoes.tsx",
+    "component": "Comissoes",
+    "tables_transitive": [
+     "commissions",
+     "error_logs"
+    ],
+    "invokes_transitive": [
+     "detect-new-device",
+     "validate-access"
+    ],
+    "rpc_transitive": [
+     "get_commission_dashboard"
+    ],
+    "deps_count": 16
+   },
+   {
+    "path": "",
     "file": "src/pages/CompanyProfileAnalytics.tsx",
     "component": "CompanyProfileAnalytics",
     "tables_transitive": [
@@ -108224,6 +108258,13 @@
     "file": "src/app/AppRoutes.tsx"
    },
    {
+    "path": "/comissoes",
+    "component": "RequirePermission",
+    "guard": "Protected",
+    "roles": [],
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
     "path": "/contatos",
     "component": "P",
     "guard": "Protected",
@@ -109389,6 +109430,14 @@
    {
     "name": "useCognitiveBiases",
     "file": "src/hooks/useCognitiveBiases.ts"
+   },
+   {
+    "name": "useCommissionDashboard",
+    "file": "src/hooks/useCommissions.ts"
+   },
+   {
+    "name": "useMyCommissions",
+    "file": "src/hooks/useCommissions.ts"
    },
    {
     "name": "useCommunicationDashboard",
@@ -112191,6 +112240,10 @@
    },
    {
     "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
@@ -112567,7 +112620,7 @@
   {
    "module": "src/app",
    "files": 9,
-   "lines": 878,
+   "lines": 880,
    "tables": [],
    "exports": [
     "AppChrome.tsx: DeferredAppChrome",
@@ -112611,7 +112664,7 @@
   {
    "module": "src/components",
    "files": 1040,
-   "lines": 154649,
+   "lines": 154653,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113062,8 +113115,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 469,
-   "lines": 61373,
+   "files": 471,
+   "lines": 61533,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113091,6 +113144,7 @@
     "client_values",
     "coaching_scorecards",
     "cognitive_bias_history",
+    "commissions",
     "communication_preferences",
     "companies",
     "company_addresses",
@@ -113428,6 +113482,7 @@
     "src/hooks/useCoalitionDetection.ts",
     "src/hooks/useCognitiveBiasPersistence.ts",
     "src/hooks/useCognitiveBiases.ts",
+    "src/hooks/useCommissions.ts",
     "src/hooks/useCommunicationDashboard.ts",
     "src/hooks/useCommunicationIntelView.ts",
     "src/hooks/useCommunicationPreferences.ts",
@@ -113435,8 +113490,7 @@
     "src/hooks/useCompaniesCompletoView.ts",
     "src/hooks/useCompaniesDuplicatasView.ts",
     "src/hooks/useCompanyActions.ts",
-    "src/hooks/useCompanyCommercial.ts",
-    "src/hooks/useCompanyFilterOptions.ts"
+    "src/hooks/useCompanyCommercial.ts"
    ]
   },
   {
@@ -113467,7 +113521,7 @@
   {
    "module": "src/lib",
    "files": 110,
-   "lines": 9720,
+   "lines": 9721,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -113637,8 +113691,8 @@
   },
   {
    "module": "src/pages",
-   "files": 172,
-   "lines": 34606,
+   "files": 174,
+   "lines": 34847,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -113703,6 +113757,7 @@
     "Campanhas.tsx: Campanhas",
     "Carteira.tsx: Carteira",
     "Clientes.tsx: Clientes",
+    "Comissoes.tsx: Comissoes",
     "CompanyProfileAnalytics.tsx: CompanyProfileAnalytics",
     "Configuracoes.tsx: Configuracoes",
     "ContatoDetalhe.tsx: ContatoDetalhe",
@@ -113711,8 +113766,7 @@
     "ConversationIntelligenceSetup.tsx: ConversationIntelligenceSetup",
     "CustomReports.tsx: CustomReports",
     "CustomerSuccess.tsx: CustomerSuccess",
-    "CustomerSuccessAccount.tsx: CustomerSuccessAccount",
-    "DealRoomDetail.tsx: DealRoomDetail"
+    "CustomerSuccessAccount.tsx: CustomerSuccessAccount"
    ],
    "docs": [],
    "deps": [
@@ -113778,6 +113832,8 @@
     "src/pages/Campanhas.tsx",
     "src/pages/Carteira.tsx",
     "src/pages/Clientes.tsx",
+    "src/pages/Comissoes.contract.test.tsx",
+    "src/pages/Comissoes.tsx",
     "src/pages/CompanyProfileAnalytics.tsx",
     "src/pages/Configuracoes.tsx",
     "src/pages/ContatoDetalhe.errors.test.tsx",
@@ -113825,9 +113881,7 @@
     "src/pages/MapaEmpresas.batch.test.tsx",
     "src/pages/MapaEmpresas.tsx",
     "src/pages/MarketingFormDetail.tsx",
-    "src/pages/MarketingHub.tsx",
-    "src/pages/MarketingMagnetDetail.tsx",
-    "src/pages/Metas.tsx"
+    "src/pages/MarketingHub.tsx"
    ]
   },
   {
@@ -114859,6 +114913,11 @@
     ],
     "select": [
      "scripts/inventario/gerar-banco.test.mjs"
+    ]
+   },
+   "commissions": {
+    "select": [
+     "src/hooks/useCommissions.ts"
     ]
    },
    "communication_preferences": {
@@ -117883,6 +117942,17 @@
     "resistances",
     "user_id",
     "vulnerabilities"
+   ],
+   "commissions": [
+    "approved_at",
+    "commission_pct",
+    "commission_value",
+    "created_at",
+    "deal_id",
+    "deal_value",
+    "id",
+    "paid_at",
+    "status"
    ],
    "communication_preferences": [
     "avoid_days",
@@ -121124,6 +121194,9 @@
    "get_buyer_document_path": [
     "src/hooks/useDealRooms.ts"
    ],
+   "get_commission_dashboard": [
+    "src/hooks/useCommissions.ts"
+   ],
    "get_connection_metrics": [
     "src/hooks/useConnectionMetrics.ts"
    ],
@@ -122313,7 +122386,6 @@
    "cnaes",
    "collectible_badges",
    "commission_rules",
-   "commissions",
    "company_cadences",
    "company_cnaes",
    "company_rfm_scores",
@@ -123357,6 +123429,22 @@
     "name": "surveyStatusSchema",
     "kind": "enum",
     "body": "['pending', 'sent', 'answered', 'expired']",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useCommissions.ts",
+    "name": "blocoSchema",
+    "kind": "object",
+    "body": "{ count: z.number(), value: z.number() }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useCommissions.ts",
+    "name": "dashboardSchema",
+    "kind": "object",
+    "body": "{ pending: blocoSchema, approved: blocoSchema, paid_this_month: blocoSchema, paid_total: blocoSchema, }",
     "refines": [],
     "chain": []
    },
@@ -170181,6 +170269,12 @@
     "body": "const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; } if (mode === 'signup') { try { nameSchema.parse(firstName); } catch (e) { if (e instanceof z.ZodError) newErrors.firstName = e.issues[0].message; } try { nameSchema.parse(lastName); } catch (e) { if (e instanceof …"
    },
    {
+    "file": "src/pages/Comissoes.tsx",
+    "name": "Comissoes",
+    "params": "",
+    "body": "return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name=\"description\" content=\"Acompanhe o valor das suas comissões por situação no SINGU CRM.\" /> </Helmet> <div className=\"container mx-auto py-6 space-y-6 max-w-7xl\"> <div> <h1 className=\"text-2xl font-bold text-foreground\">Comissões</h1> <p className=\"text-sm text-muted-foreground mt-1\"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBoundary sectionName=\"Resumo de comissões\"> <Pain …"
+   },
+   {
     "file": "src/pages/EventosCliente.tsx",
     "name": "formatValor",
     "params": "chave: string, valor: unknown",
@@ -183625,6 +183719,30 @@
     "name": "conta afirmações separadas de perguntas"
    },
    {
+    "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    "name": "Contrato do painel de comissões"
+   },
+   {
+    "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    "name": "pede o painel com o próprio uid — outro uid a RPC recusa"
+   },
+   {
+    "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    "name": "falha em vez de somar undefined quando o painel vem fora do contrato"
+   },
+   {
+    "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    "name": "lê só as colunas que existem em commissions, mais recentes primeiro"
+   },
+   {
+    "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    "name": "traduz as 4 situações que o CHECK do banco permite"
+   },
+   {
+    "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    "name": "formata valor em real"
+   },
+   {
     "file": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
     "name": "calcularTopCompanies (CORE-052)"
    },
@@ -184911,6 +185029,30 @@
    {
     "file": "src/lib/insights/__tests__/pickTopPassages.test.ts",
     "name": "ignora fontes inválidas (id vazio, text vazio)"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "Tela de comissões"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "mostra o valor a receber por situação"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "erro no resumo oferece tentar de novo em vez de mostrar zero"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "lista as comissões com situação traduzida"
+   },
+   {
+    "file": "src/pages/Comissoes.contract.test.tsx",
+    "name": "não renderiza AppLayout — o shell vem da rota-pai"
    },
    {
     "file": "src/pages/ContatoDetalhe.errors.test.tsx",
@@ -213205,6 +213347,10 @@
     "limit": "50"
    },
    {
+    "file": "src/hooks/useCommissions.ts",
+    "limit": "200"
+   },
+   {
     "file": "src/hooks/useCommunicationPreferences.ts",
     "limit": "1"
    },
@@ -225092,6 +225238,13 @@
    }
   },
   "risky": [
+   {
+    "table": "commissions",
+    "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "files": [
+     "src/hooks/useCommissions.ts"
+    ]
+   },
    {
     "table": "config_regras_negocio",
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
@@ -237938,6 +238091,10 @@
    },
    {
     "guard": "Protected",
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
    },
    {
@@ -238037,6 +238194,13 @@
    {
     "path": "/clientes",
     "component": "P",
+    "guard": "Protected",
+    "roles": [],
+    "file": "src/app/AppRoutes.tsx"
+   },
+   {
+    "path": "/comissoes",
+    "component": "RequirePermission",
     "guard": "Protected",
     "roles": [],
     "file": "src/app/AppRoutes.tsx"
@@ -242915,6 +243079,13 @@
    },
    {
     "kind": "rls",
+    "msg": "`commissions`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "where": [
+     "src/hooks/useCommissions.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`config_regras_negocio`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/hooks/useRodizioEquipe.ts"
@@ -243067,6 +243238,13 @@
     "msg": "RPC `fn` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/supabase_snapshot/snapshot.py"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_commission_dashboard` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useCommissions.ts"
     ]
    },
    {
@@ -250020,7 +250198,7 @@
   },
   "src/app/AppRoutes.tsx": {
    "path": "src/app/AppRoutes.tsx",
-   "lines": 223,
+   "lines": 224,
    "exports": [
     "const AppRoutes"
    ],
@@ -250527,6 +250705,12 @@
      "roles": []
     },
     {
+     "path": "/comissoes",
+     "component": "RequirePermission",
+     "guard": "Protected",
+     "roles": []
+    },
+    {
      "path": "/sms-marketing",
      "component": "P",
      "guard": "Protected",
@@ -250797,6 +250981,7 @@
     "Protected",
     "Protected",
     "Protected",
+    "Protected",
     "Protected"
    ]
   },
@@ -250810,7 +250995,7 @@
   },
   "src/app/lazyPages.tsx": {
    "path": "src/app/lazyPages.tsx",
-   "lines": 186,
+   "lines": 187,
    "exports": [
     "const AdminObservability",
     "const Analytics",
@@ -250843,6 +251028,7 @@
     "const DesignSystem",
     "const MapaEmpresas",
     "const Metas",
+    "const Comissoes",
     "const Tarefas",
     "const Inbox",
     "const Territorios",
@@ -250870,8 +251056,7 @@
     "const MarketingFormDetail",
     "const MarketingMagnetDetail",
     "const PublicForm",
-    "const PublicLeadMagnet",
-    "const AdminTelemetria"
+    "const PublicLeadMagnet"
    ]
   },
   "src/app/queryClient.ts": {
@@ -260743,7 +260928,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 341,
+   "lines": 342,
    "exports": [
     "const AppSidebar"
    ],
@@ -260808,7 +260993,7 @@
   },
   "src/components/layout/MobileSidebarDrawer.tsx": {
    "path": "src/components/layout/MobileSidebarDrawer.tsx",
-   "lines": 240,
+   "lines": 242,
    "exports": [
     "function MobileSidebarDrawer"
    ],
@@ -260831,7 +261016,7 @@
   },
   "src/components/layout/pageTitles.ts": {
    "path": "src/components/layout/pageTitles.ts",
-   "lines": 86,
+   "lines": 87,
    "exports": [
     "const PAGE_TITLES",
     "function getPageTitle"
@@ -272189,6 +272374,63 @@
      "params": "contact: Contact, dominantBiases: CognitiveBiasType[], vulnerabilities: { bias: CognitiveBiasType; strength: number }[],",
      "body": "if (dominantBiases.length === 0) { return `Ainda não há dados suficientes para traçar o perfil de vieses cognitivos de ${contact.firstName}.`; } const topBias = dominantBiases[0]; const topBiasInfo = COGNITIVE_BIAS_INFO[topBias]; let summary = `${contact.firstName} demonstra predominantemente ${topBiasInfo.namePt}`; if (dominantBiases.length > 1) { summary += ` combinado com ${COGNITIVE_BIAS_INFO[dominantBiases[1]].namePt}`; } summary += '. '; if (vulnerabilities.length > 0) { const topVuln = CO …"
     }
+   ]
+  },
+  "src/hooks/useCommissions.ts": {
+   "path": "src/hooks/useCommissions.ts",
+   "lines": 76,
+   "exports": [
+    "type Commission",
+    "type CommissionDashboard",
+    "function useCommissionDashboard",
+    "function useMyCommissions",
+    "const STATUS_COMISSAO",
+    "function formatarReal"
+   ],
+   "tables": [
+    {
+     "table": "commissions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "commissions": [
+     "approved_at",
+     "commission_pct",
+     "commission_value",
+     "created_at",
+     "deal_id",
+     "deal_value",
+     "id",
+     "paid_at",
+     "status"
+    ]
+   },
+   "rpc": [
+    "get_commission_dashboard"
+   ],
+   "zod": [
+    {
+     "name": "blocoSchema",
+     "kind": "object",
+     "body": "{ count: z.number(), value: z.number() }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "dashboardSchema",
+     "kind": "object",
+     "body": "{ pending: blocoSchema, approved: blocoSchema, paid_this_month: blocoSchema, paid_total: blocoSchema, }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useCommissionDashboard",
+    "useMyCommissions"
+   ],
+   "pagination": [
+    "200"
    ]
   },
   "src/hooks/useCommunicationDashboard.ts": {
@@ -288285,6 +288527,19 @@
     "conta afirmações separadas de perguntas"
    ]
   },
+  "src/hooks/__tests__/useCommissions.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useCommissions.contract.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "Contrato do painel de comissões",
+    "pede o painel com o próprio uid — outro uid a RPC recusa",
+    "falha em vez de somar undefined quando o painel vem fora do contrato",
+    "lê só as colunas que existem em commissions, mais recentes primeiro",
+    "traduz as 4 situações que o CHECK do banco permite",
+    "formata valor em real"
+   ]
+  },
   "src/hooks/approach/approachTypes.ts": {
    "path": "src/hooks/approach/approachTypes.ts",
    "lines": 99,
@@ -290245,7 +290500,7 @@
   },
   "src/lib/routePermissions.ts": {
    "path": "src/lib/routePermissions.ts",
-   "lines": 41,
+   "lines": 42,
    "exports": [
     "const ROUTE_PERMISSIONS",
     "function canAccessRoute"
@@ -292014,6 +292269,33 @@
      "field": "status",
      "value": "todos",
      "kind": "compara"
+    }
+   ]
+  },
+  "src/pages/Comissoes.contract.test.tsx": {
+   "path": "src/pages/Comissoes.contract.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "Tela de comissões",
+    "mostra o valor a receber por situação",
+    "sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia",
+    "erro no resumo oferece tentar de novo em vez de mostrar zero",
+    "lista as comissões com situação traduzida",
+    "não renderiza AppLayout — o shell vem da rota-pai"
+   ]
+  },
+  "src/pages/Comissoes.tsx": {
+   "path": "src/pages/Comissoes.tsx",
+   "lines": 165,
+   "exports": [
+    "function Comissoes"
+   ],
+   "calc_fns": [
+    {
+     "name": "Comissoes",
+     "params": "",
+     "body": "return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name=\"description\" content=\"Acompanhe o valor das suas comissões por situação no SINGU CRM.\" /> </Helmet> <div className=\"container mx-auto py-6 space-y-6 max-w-7xl\"> <div> <h1 className=\"text-2xl font-bold text-foreground\">Comissões</h1> <p className=\"text-sm text-muted-foreground mt-1\"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBoundary sectionName=\"Resumo de comissões\"> <Pain …"
     }
    ]
   },
@@ -313896,10 +314178,47 @@
   }
  },
  "git": {
-  "sha": "1a05754edaa62ea1a5ca6fcbd4da08453d71340c",
+  "sha": "94d435f041798c7b2a3faecdf486044958ca09d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "94d435f",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)",
+    "files": [
+     "src/app/AppRoutes.tsx",
+     "src/app/lazyPages.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/MobileSidebarDrawer.tsx",
+     "src/components/layout/pageTitles.ts",
+     "src/hooks/__tests__/useCommissions.contract.test.tsx",
+     "src/hooks/useCommissions.ts",
+     "src/lib/routePermissions.ts",
+     "src/pages/Comissoes.contract.test.tsx",
+     "src/pages/Comissoes.tsx"
+    ]
+   },
+   {
+    "sha": "fd762dd",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)",
+    "files": [
+     "docs/er-diagram.md"
+    ]
+   },
+   {
+    "sha": "572bdfa",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)",
+    "files": [
+     "docs/COMPLETE_SYSTEM_ANALYSIS.md",
+     "docs/QA_ANALYSIS_REPORT.md"
+    ]
+   },
    {
     "sha": "1a05754",
     "date": "2026-12-02",
@@ -314244,43 +314563,6 @@
      "bun.lock",
      "bun.lockb"
     ]
-   },
-   {
-    "sha": "045d8d2",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): card \"Top empresas\" (#423)",
-    "files": [
-     "src/components/dashboard/TopCompaniesCard.tsx",
-     "src/components/dashboard/tabs/OverviewTab.tsx",
-     "src/hooks/dashboard/__tests__/topCompanies.test.ts",
-     "src/hooks/dashboard/topCompanies.ts",
-     "src/hooks/useDashboardStats.ts"
-    ]
-   },
-   {
-    "sha": "aad9473",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(churn): ação recomendada vira tarefa do contato (#422)",
-    "files": [
-     "src/components/analytics/ChurnPredictionPanel.tsx",
-     "src/components/analytics/__tests__/churnAcaoRecomendada.test.ts",
-     "src/components/analytics/churn/planoPorRisco.ts"
-    ]
-   },
-   {
-    "sha": "c0bccb9",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): intervalo de datas escolhido à mão em /analytics (#420)",
-    "files": [
-     "src/hooks/__tests__/janelaDeIntervalo.test.ts",
-     "src/hooks/useActivityOverview.ts",
-     "src/pages/Analytics.tsx",
-     "src/pages/analytics/useAnalyticsActions.ts",
-     "src/pages/analytics/useAnalyticsPeriodo.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -314301,6 +314583,18 @@
     3
    ],
    [
+    "src/app/AppRoutes.tsx",
+    2
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    2
+   ],
+   [
+    "src/components/layout/pageTitles.ts",
+    2
+   ],
+   [
     "src/pages/EmpresaDetalhe.tsx",
     2
    ],
@@ -314309,59 +314603,47 @@
     2
    ],
    [
+    "src/app/lazyPages.tsx",
+    1
+   ],
+   [
+    "src/components/layout/MobileSidebarDrawer.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCommissions.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCommissions.ts",
+    1
+   ],
+   [
+    "src/lib/routePermissions.ts",
+    1
+   ],
+   [
+    "src/pages/Comissoes.contract.test.tsx",
+    1
+   ],
+   [
+    "src/pages/Comissoes.tsx",
+    1
+   ],
+   [
+    "docs/er-diagram.md",
+    1
+   ],
+   [
+    "docs/COMPLETE_SYSTEM_ANALYSIS.md",
+    1
+   ],
+   [
+    "docs/QA_ANALYSIS_REPORT.md",
+    1
+   ],
+   [
     "src/pages/Empresas.novo.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useKeyboardShortcutsEnhanced.ts",
-    1
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
-    1
-   ],
-   [
-    "src/components/layout/SidebarPendingBadge.tsx",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/sidebarPendingBadges.ts",
-    1
-   ],
-   [
-    "src/components/quick-add/QuickAddMenuTrigger.tsx",
-    1
-   ],
-   [
-    "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
-    1
-   ],
-   [
-    "e2e/gap-modules-smoke.spec.ts",
-    1
-   ],
-   [
-    "src/app/AppRoutes.tsx",
-    1
-   ],
-   [
-    "src/app/__tests__/shell-de-rotas.render.test.tsx",
-    1
-   ],
-   [
-    "src/app/__tests__/shell-de-rotas.test.ts",
-    1
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
     1
    ]
   ]

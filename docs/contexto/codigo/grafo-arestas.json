@@ -387,6 +387,7 @@
    "src/pages/Campanhas.tsx",
    "src/pages/Carteira.tsx",
    "src/pages/Clientes.tsx",
+   "src/pages/Comissoes.tsx",
    "src/pages/CompanyProfileAnalytics.tsx",
    "src/pages/Configuracoes.tsx",
    "src/pages/ContatoDetalhe.tsx",
@@ -8262,6 +8263,11 @@
    "src/types/cognitive-biases.ts",
    "src/types/index.ts"
   ],
+  "src/hooks/useCommissions.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/useCommunicationDashboard.ts": [
    "src/lib/externalData.ts"
   ],
@@ -10213,6 +10219,16 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useClientes.ts"
+  ],
+  "src/pages/Comissoes.tsx": [
+   "src/components/dashboard/DashboardErrorBoundary.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useCommissions.ts"
   ],
   "src/pages/CompanyProfileAnalytics.tsx": [
    "src/components/company-analytics/ActivityTimeline.tsx",

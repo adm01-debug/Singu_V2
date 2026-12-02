@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a05754eda` · branch `main` · 2026-12-02 17:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94d435f041` · branch `main` · 2026-12-02 17:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2000,6 +2000,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   ['pending', 'sent', 'answered', 'expired']
   ```
+- **blocoSchema** (`src/hooks/useCommissions.ts`, z.object):
+  ```ts
+  { count: z.number(), value: z.number() }
+  ```
+- **dashboardSchema** (`src/hooks/useCommissions.ts`, z.object):
+  ```ts
+  { pending: blocoSchema, approved: blocoSchema, paid_this_month: blocoSchema, paid_total: blocoSchema, }
+  ```
 - **text** (`src/hooks/useCompanies.ts`, z.string, encadeia default, nullable):
   ```ts
   
@@ -3311,6 +3319,10 @@ _nenhum item encontrado_
   ```
   const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; } if (mode === 'signup') { try { nameSchema.parse(firstName); } catch (e) { if (e instanceof z.ZodError) newErrors.firstName = e.issues[0].message; } try { nameSchema.parse(lastName); } catch (e) { if (e instanceof …
   ```
+- **Comissoes()** — `src/pages/Comissoes.tsx`
+  ```
+  return ( <> <Helmet> <title>Comissões | SINGU</title> <meta name="description" content="Acompanhe o valor das suas comissões por situação no SINGU CRM." /> </Helmet> <div className="container mx-auto py-6 space-y-6 max-w-7xl"> <div> <h1 className="text-2xl font-bold text-foreground">Comissões</h1> <p className="text-sm text-muted-foreground mt-1"> Quanto você tem a receber, por situação, e o histórico das suas comissões </p> </div> <DashboardErrorBoundary sectionName="Resumo de comissões"> <Pain …
+  ```
 - **formatValor(chave: string, valor: unknown)** — `src/pages/EventosCliente.tsx`
   ```
   if (valor === null || valor === undefined || valor === '') return null; if (chave === 'valor' || chave === 'valor_total') { const numero = Number(valor); if (Number.isFinite(numero)) { return `${chave === 'valor_total' ? 'Total ' : ''}R$ ${numero.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`; } } if (typeof valor === 'object') return null; return `${ROTULO_EXTRA[chave] ?? chave}: ${String(valor)}`;
@@ -4274,6 +4286,7 @@ _nenhum item encontrado_
 | 20 | `src/hooks/useClosingScoreAlerts.ts` |
 | 50 | `src/hooks/useClosingScoreRanking.ts` |
 | 50 | `src/hooks/useCognitiveBiasPersistence.ts` |
+| 200 | `src/hooks/useCommissions.ts` |
 | 1 | `src/hooks/useCommunicationPreferences.ts` |
 | 1000 | `src/hooks/useCompanyProfileAnalytics.ts` |
 | 2000 | `src/hooks/useCompatibilityAlerts.ts` |
@@ -4494,8 +4507,7 @@ _nenhum item encontrado_
 | 100 | `supabase/functions/generate-offer-suggestions/index.ts` |
 | 1 | `supabase/functions/health/index.ts` |
 | 1 | `supabase/functions/health-aggregate/index.ts` |
-| 5000 | `supabase/functions/intent-aggregator/index.ts` |
-| … +24 linhas — lista completa em `context.json` | |
+| … +25 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -4837,7 +4849,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3474 testes em 291 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3486 testes em 293 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5006,11 +5018,13 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/company-composite.contract.test.ts` | 6 | dados compostos da empresa no contrato canônico · converte os três formatos reais do formulário sem perder dados · identifica WhatsApp sem assumir um tipo de aparelho e mantém o enum canônico explícito · deduplica os aliases básicos sem substituir os metadados compostos … |
 | `src/hooks/__tests__/contact-detail-external-retry.test.tsx` | 6 | Consulta do contato disponível apenas na fonte externa · limpa somente a ficha cuja ausência foi confirmada nas duas fontes; cache=%s · limita retries de indisponibilidade sem declarar ausência; cache=%s · Recuperação da ficha com o cliente externo real e transporte simulado … |
 | `src/hooks/__tests__/create-task-contract.test.ts` | 6 | montarArgsCriarTarefa · usa apenas nomes de argumento que a RPC aceita · sempre envia os dois argumentos sem valor padrão · descarta campos do Task que a RPC não recebe … |
+| `src/hooks/__tests__/useCommissions.contract.test.tsx` | 6 | Contrato do painel de comissões · pede o painel com o próprio uid — outro uid a RPC recusa · falha em vez de somar undefined quando o painel vem fora do contrato · lê só as colunas que existem em commissions, mais recentes primeiro … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
 | `src/lib/__tests__/providerGuard.test.ts` | 6 | Provider Guard & Hierarchy · deve validar corretamente uma ordem de providers válida · deve detectar violação quando AuthProvider vem antes de BrowserRouter · deve detectar violação quando AuthProvider vem antes de QueryClientProvider … |
 | `src/lib/__tests__/rpcChurn.test.ts` | 6 | parseChurnWindow · aceita janelas válidas · cai no default para valores inválidos, nulos ou maliciosos · churnToCsv … |
+| `src/pages/Comissoes.contract.test.tsx` | 6 | Tela de comissões · mostra o valor a receber por situação · sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia · erro no resumo oferece tentar de novo em vez de mostrar zero … |
 | `src/pages/MapaEmpresas.batch.test.tsx` | 6 | geolocalização do mapa · limita o trabalho automático, conserva as empresas mapeadas e exige continuação manual · cancela a requisição em andamento ao sair do mapa · atualiza inclusões, exclusões e coordenadas no refetch sem iniciar outro lote … |
 | `e2e/gap-modules-smoke.spec.ts` | 5 | Gap modules smoke (Rodada 28/10) · carrega ${label} (${path}) sem runtime error · Ask CRM: abre chat flutuante e envia pergunta · Landing page pública (Rodada 28/10) … |
 | `scripts/apply-ddl-real.test.mjs` | 5 | apply-all.js = aplicação de referência (mesmos objetos, mesmas falhas) e reexecução idempotente · chunk-apply.js chega ao mesmo banco que o apply-all.js com muito menos requisições · o SQL de  · apply-migrations.js: arquivo com instrução inválida não entra pela metade; saída coerente; estável ao repetir … |

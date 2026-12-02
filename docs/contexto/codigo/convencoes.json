@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (127)"
+   "src/pages (128)"
   ],
   "componentes": [
    "src/components (939)",
-   "src/pages (154)",
+   "src/pages (155)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (397)",
+   "src/hooks (398)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -21,8 +21,8 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (138)",
-   "co-localizado (__tests__) (123)",
+   "co-localizado (*.test) (139)",
+   "co-localizado (__tests__) (124)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1102)"
+  ".tsx (1103)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)",
+   "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)",
+   "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)",
    "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)",
-   "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)",
-   "feat(menu): contador de pendências nos itens do menu e \"+\" de criação rápida (#450)",
-   "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)",
-   "fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)"
+   "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)"
   ]
  },
  "pr_template": null,

@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2037,
- "arestas": 8947,
+ "nos": 2039,
+ "arestas": 8959,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 606
+   "importado_por": 607
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 568
+   "importado_por": 569
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 555
+   "importado_por": 556
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 345
+   "importado_por": 346
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 340
+   "importado_por": 341
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 219
+   "importado_por": 220
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 113
+   "importado_por": 114
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -129,16 +129,16 @@
    "importado_por": 34
   },
   {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 32
+  },
+  {
    "arquivo": "src/components/ui/external-data-card.tsx",
    "importado_por": 31
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 31
-  },
-  {
    "arquivo": "src/components/dashboard/DashboardErrorBoundary.tsx",
-   "importado_por": 27
+   "importado_por": 28
   },
   {
    "arquivo": "src/components/ui/checkbox.tsx",
@@ -147,6 +147,10 @@
   {
    "arquivo": "src/hooks/useIsAdmin.ts",
    "importado_por": 27
+  },
+  {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 26
   },
   {
    "arquivo": "src/hooks/useCompanies.ts",
@@ -159,10 +163,6 @@
   {
    "arquivo": "supabase/functions/_shared/best-effort-write.ts",
    "importado_por": 26
-  },
-  {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 25
   }
  ],
  "ciclos": {

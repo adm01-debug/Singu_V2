@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 429,
+ "total": 430,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1255,7 +1255,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 342,
+   "usado_por": 343,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -2217,6 +2217,31 @@
     "src/components/analytics/CognitiveBiasesPanel.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCommissions.ts",
+   "hooks_exportados": [
+    "useCommissionDashboard",
+    "useMyCommissions"
+   ],
+   "linhas": 76,
+   "dominio": "hooks",
+   "tabelas": [
+    "commissions"
+   ],
+   "rpcs": [
+    "get_commission_dashboard"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Comissoes.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCommunicationDashboard.ts",
