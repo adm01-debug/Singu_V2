@@ -4,11 +4,15 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Comissoes from './Comissoes';
 
-const mocks = vi.hoisted(() => ({ painel: vi.fn(), lista: vi.fn() }));
+const mocks = vi.hoisted(() => ({ painel: vi.fn(), lista: vi.fn(), podeGerir: vi.fn() }));
 vi.mock('@/hooks/useCommissions', async (importOriginal) => {
   const real = await importOriginal<typeof import('@/hooks/useCommissions')>();
   return { ...real, useCommissionDashboard: mocks.painel, useMyCommissions: mocks.lista };
 });
+vi.mock('@/hooks/useComissoesGestao', () => ({ usePodeGerirComissoes: mocks.podeGerir }));
+vi.mock('@/components/comissoes/ComissoesGestaoTable', () => ({
+  ComissoesGestaoTable: () => <div data-testid="tabela-equipe" />,
+}));
 
 function renderPagina() {
   return render(
@@ -27,6 +31,7 @@ beforeEach(() => {
     isLoading: false, isError: false, refetch: vi.fn(),
   });
   mocks.lista.mockReturnValue({ data: [], isLoading: false, isError: false, refetch: vi.fn() });
+  mocks.podeGerir.mockReturnValue(false);
 });
 afterEach(cleanup);
 
@@ -71,5 +76,16 @@ describe('Tela de comissões', () => {
   it('não renderiza AppLayout — o shell vem da rota-pai', () => {
     const { container } = renderPagina();
     expect(container.querySelector('[data-sidebar="sidebar"]')).toBeNull();
+  });
+
+  it('vendedor sem manage_team não vê a seção da equipe', () => {
+    renderPagina();
+    expect(screen.queryByTestId('tabela-equipe')).toBeNull();
+  });
+
+  it('gestor com manage_team vê a seção da equipe', () => {
+    mocks.podeGerir.mockReturnValue(true);
+    renderPagina();
+    expect(screen.getByTestId('tabela-equipe')).toBeInTheDocument();
   });
 });
