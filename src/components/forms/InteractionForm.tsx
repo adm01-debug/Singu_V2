@@ -63,7 +63,12 @@ interface InteractionFormProps {
   contacts: Contact[];
   defaultContactId?: string;
   defaultCompanyId?: string;
-  onSubmit: (data: InteractionFormData) => Promise<void>;
+  /**
+   * Grava os dados. Devolve `true` quando a gravação deu certo — é isso que
+   * autoriza apagar o rascunho. Devolver `false` (ou lançar) preserva o que o
+   * usuário digitou (UX-033).
+   */
+  onSubmit: (data: InteractionFormData) => Promise<boolean>;
   onCancel: () => void;
   isSubmitting?: boolean;
 }
@@ -204,8 +209,8 @@ export function InteractionForm({
       follow_up_date: data.follow_up_required && data.follow_up_date ? data.follow_up_date : null,
       company_id: data.company_id || null,
     };
-    await onSubmit(cleanedData as InteractionFormData);
-    clearDraft();
+    const gravou = await onSubmit(cleanedData as InteractionFormData);
+    if (gravou) clearDraft();
   };
 
   return (

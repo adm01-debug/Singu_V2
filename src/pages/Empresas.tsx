@@ -158,13 +158,24 @@ const Empresas = () => {
   useKeyboardShortcutsEnhanced();
   const { celebrate } = useSuccessCelebration();
 
-  const handleCreate = async (data: Parameters<typeof createCompany>[0]) => { setIsSubmitting(true); const result = await createCompany(data); setIsSubmitting(false); if (result) { setIsFormOpen(false); hapticSuccess(); if (companies.length === 0) celebrate('confetti'); } };
+  const handleCreate = async (data: Parameters<typeof createCompany>[0]) => {
+    setIsSubmitting(true);
+    const result = await createCompany(data);
+    setIsSubmitting(false);
+    if (!result) return false;
+    setIsFormOpen(false);
+    hapticSuccess();
+    if (companies.length === 0) celebrate('confetti');
+    return true;
+  };
   const handleUpdate = async (data: Parameters<typeof updateCompany>[1]) => {
-    if (!editingCompany) return;
+    if (!editingCompany) return false;
     setIsSubmitting(true);
     const result = await updateCompany(editingCompany.id, data, editingCompany.version);
     setIsSubmitting(false);
-    if (result) { setEditingCompany(null); }
+    if (!result) return false;
+    setEditingCompany(null);
+    return true;
   };
   const handleDelete = async () => {
     if (!deletingCompany) return;
@@ -261,7 +272,7 @@ const Empresas = () => {
       />}
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={async (d) => { await handleCreate(d as Parameters<typeof createCompany>[0]); }} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></DialogContent>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></DialogContent>
       </Dialog>
       <Dialog open={!!editingCompany} onOpenChange={(open) => !open && setEditingCompany(null)}>
         <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm company={editingCompany} onSubmit={handleUpdate} onCancel={() => setEditingCompany(null)} isSubmitting={isSubmitting} /></DialogContent>
