@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "268564f0ce02307a2621b6564d6c07ee913697a5",
+  "commit": "dbcd6171662302d7bc40480a271ebb740c52e5b0",
   "branch": "main",
-  "data_commit": "2026-12-02T14:55:21-03:00",
+  "data_commit": "2026-12-02T16:23:26-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "dbcd617",
+    "data": "2026-12-02",
+    "assunto": "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)"
+   },
+   {
+    "sha": "a738812",
+    "data": "2026-12-02",
+    "assunto": "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)"
+   },
    {
     "sha": "268564f",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "894bf4c",
     "data": "2026-12-01",
     "assunto": "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)"
-   },
-   {
-    "sha": "39c716f",
-    "data": "2026-12-01",
-    "assunto": "chore(edges): recupera coop003-executor e coop004-pacs-report para o repositório (#402)"
-   },
-   {
-    "sha": "eda9c5d",
-    "data": "2026-12-01",
-    "assunto": "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)"
    }
   ],
-  "arquivos_mudados_7d": 292,
+  "arquivos_mudados_7d": 293,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -218,12 +218,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 278
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4054,
-  "arquivos_codigo": 2356,
-  "linhas_codigo": 435333,
+  "arquivos_total": 4056,
+  "arquivos_codigo": 2358,
+  "linhas_codigo": 435542,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 318,
+  "testes": 320,
   "workflows": 14,
   "scripts": 303,
   "docs_md": 169
@@ -655,8 +655,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1040,
-   "linhas": 154653
+   "arquivos": 1041,
+   "linhas": 154749
   },
   "src/config": {
    "arquivos": 1,
@@ -675,8 +675,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 471,
-   "linhas": 61533
+   "arquivos": 472,
+   "linhas": 61646
   },
   "src/integrations": {
    "arquivos": 3,

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2191)",
+   "TypeScript (2193)",
    "SQL (1317)",
    "Markdown (169)",
    "Shell (148)",
@@ -787,7 +787,7 @@
   {
    "arquivo": "docs/ONBOARDING.md",
    "titulo": "SINGU CRM — Guia de Onboarding para Desenvolvedores",
-   "linhas": 140
+   "linhas": 147
   },
   {
    "arquivo": "docs/PR3_CLOSED_REFERENCE.md",
@@ -1477,7 +1477,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 30
+    "ocorrencias": 31
    },
    {
     "papel": "alert",

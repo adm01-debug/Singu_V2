@@ -9132,7 +9132,7 @@
     "BulkImportDialog"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 216,
    "dominio": "components/import",
    "hooks_locais": [
     "useBulkImport"
@@ -14962,7 +14962,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 110,
+   "usado_por": 111,
    "orfao": false
   },
   {

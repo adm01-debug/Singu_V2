@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 318,
+ "total": 320,
  "por_tipo": {
   "contrato": 47,
   "e2e": 12,
   "pytest": 9,
-  "unit": 248
+  "unit": 250
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 139
+   "arquivos": 140
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 124
+   "arquivos": 125
   },
   {
    "padrao": "tests/",
@@ -962,6 +962,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/import/__tests__/BulkImportDialog.progresso.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/components/import/BulkImportDialog.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/interactions/__tests__/ActiveFiltersBar.onAfterRemove.test.tsx",
    "tipo": "unit",
    "linhas": 275,
@@ -1888,6 +1897,15 @@
    "linhas": 34,
    "testa": [
     "src/hooks/useActivityLogger.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/useBulkImport.cancelamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/hooks/useBulkImport.ts"
    ],
    "casos": 2
   },
@@ -2979,6 +2997,7 @@
   "src/components/forms/CompanyForm.tsx": 1,
   "src/components/forms/ContactForm.tsx": 1,
   "src/components/forms/company/CompanyFormSchema.ts": 2,
+  "src/components/import/BulkImportDialog.tsx": 1,
   "src/components/interactions/ActiveFiltersBar.tsx": 1,
   "src/components/interactions/CanaisQuickFilter.tsx": 1,
   "src/components/interactions/DateRangePopover.tsx": 2,
@@ -3062,7 +3081,7 @@
   "src/hooks/useAuth.tsx": 3,
   "src/hooks/useBIAdvanced.ts": 1,
   "src/hooks/useBehavioralProfilesList.ts": 2,
-  "src/hooks/useBulkImport.ts": 1,
+  "src/hooks/useBulkImport.ts": 2,
   "src/hooks/useCSATSurveys.ts": 2,
   "src/hooks/useCarnegieAnalysis.ts": 1,
   "src/hooks/useCommissions.ts": 2,

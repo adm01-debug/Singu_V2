@@ -21,8 +21,8 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (139)",
-   "co-localizado (__tests__) (124)",
+   "co-localizado (*.test) (140)",
+   "co-localizado (__tests__) (125)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)",
+   "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)",
    "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)",
    "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)",
-   "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)",
-   "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)",
-   "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)"
+   "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)"
   ]
  },
  "pr_template": null,

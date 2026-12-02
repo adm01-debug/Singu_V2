@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `268564f0ce` · branch `main` · 2026-12-02 18:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbcd617166` · branch `main` · 2026-12-02 19:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4853,7 +4853,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3486 testes em 293 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3494 testes em 295 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5039,6 +5039,7 @@ _nenhum item encontrado_
 | `src/app/__tests__/shell-de-rotas.test.ts` | 5 | AppRoutes: shell das rotas autenticadas · encontra as rotas e resolve a página de cada uma · nenhuma rota autenticada fica sem shell · nenhuma rota da rota-pai tem AppLayout também na página (shell duplicado) … |
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
+| `src/components/import/__tests__/BulkImportDialog.progresso.test.tsx` | 5 | Progresso e cancelamento no diálogo de importação · mostra quantos registros já entraram e oferece parar · não oferece importar de novo nem remover o arquivo durante a gravação · o resultado diz que foi interrompido em vez de posar de concluído … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
 | `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
@@ -5095,6 +5096,7 @@ _nenhum item encontrado_
 | `src/components/pipeline/ForecastConfidencePanel.contract.test.tsx` | 3 | Previsão com duração de estágio desconhecida · não inventa duração nem receita prevista quando todos os negócios estão sem histórico · marca a estimativa como parcial e exclui apenas os dados sem duração |
 | `src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx` | 3 | Atalhos de criação rápida · %s abre o formulário correspondente · não deixa ouvinte para trás ao desmontar |
 | `src/hooks/useActivityLogger.test.tsx` | 3 | Eventos canônicos de auditoria · persiste eventos de %s aceitos pelo banco · não transforma uma falha de auditoria em falha da operação principal |
+| `src/hooks/useBulkImport.cancelamento.test.tsx` | 3 | Cancelamento da importação em massa · para no fim do lote, mantém o que gravou e marca o resultado como interrompido · sem cancelamento grava todos os lotes e informa o progresso |
 | `src/hooks/useContacts.cache.test.tsx` | 3 | edição na lista renova o detalhe sem depender de realtime · renova somente a ficha correta, ativa=%s, fora da primeira página · preserva a ficha após %s |
 | `src/hooks/useDailyKpis.test.tsx` | 3 | useDailyKpis · não consulta métricas globais para usuário comum · consulta métricas globais para administrador |
 | `src/hooks/useGamification.erro.test.tsx` | 3 | useGamification — falha de consulta não vira lista vazia · %s expõe isError quando a RPC falha · segue entregando os dados quando a RPC responde |

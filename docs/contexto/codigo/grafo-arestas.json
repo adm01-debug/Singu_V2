@@ -4805,6 +4805,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/multi-step-progress.tsx",
+   "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useBulkImport.ts",
    "src/lib/utils.ts"

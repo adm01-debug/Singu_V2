@@ -5279,8 +5279,8 @@
   {
    "modulo": "components/import",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 183,
+   "testes": 1,
+   "linhas": 216,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10275,8 +10275,8 @@
   {
    "modulo": "hooks",
    "arquivos": 396,
-   "testes": 28,
-   "linhas": 53386,
+   "testes": 29,
+   "linhas": 53419,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
