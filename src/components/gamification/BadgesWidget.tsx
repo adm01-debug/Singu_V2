@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useUserBadges, useCheckAndAwardBadges } from '@/hooks/useGamification';
+import { InlineError } from '@/components/feedback';
 import { Award, RefreshCw, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -17,7 +18,7 @@ const BADGE_ICONS: Record<string, string> = {
 };
 
 function BadgesWidget() {
-  const { data: badges, isLoading } = useUserBadges();
+  const { data: badges, isLoading, isError, refetch } = useUserBadges();
   const checkBadges = useCheckAndAwardBadges();
 
   const handleCheck = async () => {
@@ -30,6 +31,7 @@ function BadgesWidget() {
   };
 
   if (isLoading) return <Skeleton className="h-[300px] rounded-xl" />;
+  if (isError) return <InlineError message="Não foi possível carregar seus badges." onRetry={() => void refetch()} />;
 
   return (
     <Card>
