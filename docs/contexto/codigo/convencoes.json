@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)",
    "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)",
    "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)",
    "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)",
-   "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)",
-   "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)"
+   "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)"
   ]
  },
  "pr_template": null,

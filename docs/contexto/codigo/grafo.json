@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2039,
- "arestas": 8959,
+ "nos": 2040,
+ "arestas": 8961,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 118
+   "importado_por": 119
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
-   "importado_por": 89
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",

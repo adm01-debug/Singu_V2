@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94d435f041` · branch `main` · 2026-12-02 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `268564f0ce` · branch `main` · 2026-12-02 18:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2261,6 +2261,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { kind: z.enum(["email", "phone", "both"]), statuses: z.array(z.enum(["valid", "invalid", "risky", "unknown", "never"])).min(1).max(5), olderThanDays: z.number().int().min(0).max(365), limit: z.number().int().min(1).max(2000), dryRun: z.boolean().default(false), }
   ```
+- **payloadSchema** (`supabase/functions/comissoes-gestao/index.ts`, z.discriminatedUnion):
+  ```ts
+  "action", [ z.object({ action: z.literal("list") }), z.object({ action: z.literal("approve"), commission_id: z.string().uuid() }), z.object({ action: z.literal("pay"), commission_id: z.string().uuid() }), ]
+  ```
 - **BodySchema** (`supabase/functions/connection-introspect/index.ts`, z.object):
   ```ts
   { connection_id: z.string().uuid(), }
@@ -4485,6 +4489,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/bitrix24-webhook/index.ts` |
 | 100 | `supabase/functions/client-notifications/index.ts` |
 | 2000 | `supabase/functions/client-notifications/index.ts` |
+| 500 | `supabase/functions/comissoes-gestao/index.ts` |
 | 100 | `supabase/functions/connection-anomaly-detector/index.ts` |
 | 100 | `supabase/functions/connection-introspect/index.ts` |
 | 4000 | `supabase/functions/connection-introspect/index.ts` |
@@ -4506,8 +4511,7 @@ _nenhum item encontrado_
 | 80 | `supabase/functions/generate-behavioral-profile/index.ts` |
 | 100 | `supabase/functions/generate-offer-suggestions/index.ts` |
 | 1 | `supabase/functions/health/index.ts` |
-| 1 | `supabase/functions/health-aggregate/index.ts` |
-| … +25 linhas — lista completa em `context.json` | |
+| … +26 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -5545,6 +5549,9 @@ _nenhum item encontrado_
 | guardBody always calls req.json() so it must not be used for form-urlencoded: | `supabase/functions/bitrix24-webhook/index.ts` |
 | 🔒 Cron secret validation | `supabase/functions/check-notifications/index.ts` |
 | clear-must-reset-flag | `supabase/functions/clear-must-reset-flag/index.ts` |
+| Limite por chamador, não por origem: a chave é o uid de quem está logado. | `supabase/functions/comissoes-gestao/index.ts` |
+| Nome e negócio vêm em consultas próprias: `commissions` não tem FK | `supabase/functions/comissoes-gestao/index.ts` |
+| FOUND, então `false` significa que a comissão não estava naquela situação — | `supabase/functions/comissoes-gestao/index.ts` |
 | **somente quando `cnpj IS NULL`** — nunca sobrescreve um CNPJ existente. Devolve as | `supabase/functions/coop003-executor/index.ts` |
 | ── Rate limit ── | `supabase/functions/disc-analyzer/index.ts` |
 | F/F19: service-role caller deve fornecer userId no body; JWT caller usa userId do token | `supabase/functions/disc-analyzer/index.ts` |
@@ -5622,7 +5629,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| … +85 linhas — lista completa em `context.json` | |
+| … +88 linhas — lista completa em `context.json` | |

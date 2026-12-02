@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "94d435f041798c7b2a3faecdf486044958ca09d7",
+  "sha": "268564f0ce02307a2621b6564d6c07ee913697a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 17:59 UTC",
-  "files_total": 4159,
-  "code_files": 3673,
-  "code_lines": 494385
+  "generated_at": "2026-12-02 18:02 UTC",
+  "files_total": 4160,
+  "code_files": 3674,
+  "code_lines": 494517
  },
  "version": "1.3.2",
- "facts_hash": "7860f0d67f72a5f4",
+ "facts_hash": "03e05c5e460a5fd0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1317,
    ".tsx": 1232,
-   ".ts": 958,
+   ".ts": 959,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -105248,6 +105248,31 @@
     "idempotency": false
    },
    {
+    "name": "comissoes-gestao",
+    "file": "supabase/functions/comissoes-gestao/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "commissions",
+     "deals",
+     "profiles",
+     "user_roles"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "REV-002 · proxy service-role para as ações de gestor sobre comissões. Por que uma edge function, e não RPC direto do front: approve_commission e pay_commission NÃO são SECURITY DEFINER e começam com `IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION ... insufficient_privilege`, ou seja recusam qualquer …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "connection-anomaly-detector",
     "file": "supabase/functions/connection-anomaly-detector/index.ts",
     "methods": [
@@ -114051,8 +114076,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 182,
-   "lines": 28902,
+   "files": 183,
+   "lines": 29034,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114069,6 +114094,7 @@
     "behavioral_profile_regen_queue",
     "call_logs",
     "churn_risk_scores",
+    "commissions",
     "companies",
     "connection_anomalies",
     "connection_configs",
@@ -114318,6 +114344,7 @@
     "supabase/functions/check-notifications/index.ts",
     "supabase/functions/clear-must-reset-flag/index.ts",
     "supabase/functions/client-notifications/index.ts",
+    "supabase/functions/comissoes-gestao/index.ts",
     "supabase/functions/connection-anomaly-detector/index.ts",
     "supabase/functions/connection-introspect/index.ts",
     "supabase/functions/connection-tester/index.ts",
@@ -114331,8 +114358,7 @@
     "supabase/functions/cs-health-recalc/index.ts",
     "supabase/functions/deal-room-buyer-view/index.ts",
     "supabase/functions/deal-room-health/index.ts",
-    "supabase/functions/deal-room-share/index.ts",
-    "supabase/functions/demand-forecast/index.ts"
+    "supabase/functions/deal-room-share/index.ts"
    ]
   },
   {
@@ -114917,7 +114943,8 @@
    },
    "commissions": {
     "select": [
-     "src/hooks/useCommissions.ts"
+     "src/hooks/useCommissions.ts",
+     "supabase/functions/comissoes-gestao/index.ts"
     ]
    },
    "communication_preferences": {
@@ -115703,6 +115730,7 @@
     "select": [
      "src/hooks/useReportWidgets.ts",
      "supabase/functions/abm-account-scorer/index.ts",
+     "supabase/functions/comissoes-gestao/index.ts",
      "supabase/functions/mcp-server/index.ts"
     ],
     "update": [
@@ -116726,6 +116754,7 @@
      "src/pages/Configuracoes.tsx",
      "src/pages/Notificacoes.tsx",
      "src/pages/RolesPage.tsx",
+     "supabase/functions/comissoes-gestao/index.ts",
      "supabase/functions/health-aggregate/index.ts",
      "supabase/functions/health/index.ts",
      "supabase/functions/smart-notify/index.ts",
@@ -117370,7 +117399,8 @@
     "select": [
      "src/hooks/useRBAC.tsx",
      "src/pages/RolesPage.tsx",
-     "supabase/functions/ask-crm/index.ts"
+     "supabase/functions/ask-crm/index.ts",
+     "supabase/functions/comissoes-gestao/index.ts"
     ],
     "insert": [
      "src/pages/RolesPage.tsx"
@@ -117952,7 +117982,8 @@
     "deal_value",
     "id",
     "paid_at",
-    "status"
+    "status",
+    "user_id"
    ],
    "communication_preferences": [
     "avoid_days",
@@ -118581,6 +118612,7 @@
     "stage",
     "status",
     "title",
+    "titulo",
     "user_id",
     "valor",
     "value"
@@ -120824,6 +120856,7 @@
     "supabase/functions/check-notifications/index.ts",
     "supabase/functions/clear-must-reset-flag/index.ts",
     "supabase/functions/client-notifications/index.ts",
+    "supabase/functions/comissoes-gestao/index.ts",
     "supabase/functions/connection-anomaly-detector/index.ts",
     "supabase/functions/connection-introspect/index.ts",
     "supabase/functions/connection-tester/index.ts",
@@ -120925,6 +120958,7 @@
     "supabase/functions/check-notifications/index.ts",
     "supabase/functions/clear-must-reset-flag/index.ts",
     "supabase/functions/client-notifications/index.ts",
+    "supabase/functions/comissoes-gestao/index.ts",
     "supabase/functions/connection-anomaly-detector/index.ts",
     "supabase/functions/connection-introspect/index.ts",
     "supabase/functions/connection-tester/index.ts",
@@ -123091,6 +123125,10 @@
     "column": "stage"
    },
    {
+    "table": "deals",
+    "column": "titulo"
+   },
+   {
     "table": "sequence_steps",
     "column": "branch_on_no_step"
    },
@@ -123976,6 +124014,14 @@
     "name": "BodySchema",
     "kind": "object",
     "body": "{ kind: z.enum([\"email\", \"phone\", \"both\"]), statuses: z.array(z.enum([\"valid\", \"invalid\", \"risky\", \"unknown\", \"never\"])).min(1).max(5), olderThanDays: z.number().int().min(0).max(365), limit: z.number().int().min(1).max(2000), dryRun: z.boolean().default(false), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/comissoes-gestao/index.ts",
+    "name": "payloadSchema",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"list\") }), z.object({ action: z.literal(\"approve\"), commission_id: z.string().uuid() }), z.object({ action: z.literal(\"pay\"), commission_id: z.string().uuid() }), ]",
     "refines": [],
     "chain": []
    },
@@ -131280,6 +131326,18 @@
    {
     "file": "supabase/functions/clear-must-reset-flag/index.ts",
     "text": "clear-must-reset-flag"
+   },
+   {
+    "file": "supabase/functions/comissoes-gestao/index.ts",
+    "text": "Limite por chamador, não por origem: a chave é o uid de quem está logado."
+   },
+   {
+    "file": "supabase/functions/comissoes-gestao/index.ts",
+    "text": "Nome e negócio vêm em consultas próprias: `commissions` não tem FK"
+   },
+   {
+    "file": "supabase/functions/comissoes-gestao/index.ts",
+    "text": "FOUND, então `false` significa que a comissão não estava naquela situação —"
    },
    {
     "file": "supabase/functions/coop003-executor/index.ts",
@@ -214143,6 +214201,10 @@
     "limit": "2000"
    },
    {
+    "file": "supabase/functions/comissoes-gestao/index.ts",
+    "limit": "500"
+   },
+   {
     "file": "supabase/functions/connection-anomaly-detector/index.ts",
     "limit": "100"
    },
@@ -225376,6 +225438,7 @@
    "supabase/functions/check-notifications/index.ts",
    "supabase/functions/clear-must-reset-flag/index.ts",
    "supabase/functions/client-notifications/index.ts",
+   "supabase/functions/comissoes-gestao/index.ts",
    "supabase/functions/connection-anomaly-detector/index.ts",
    "supabase/functions/connection-introspect/index.ts",
    "supabase/functions/connection-tester/index.ts",
@@ -242643,6 +242706,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `stage` usada no código não existe no schema de `deals`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `titulo` usada no código não existe no schema de `deals`",
     "where": []
    },
    {
@@ -299267,6 +299335,77 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/comissoes-gestao/index.ts": {
+   "path": "supabase/functions/comissoes-gestao/index.ts",
+   "lines": 132,
+   "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "commissions",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "commissions": [
+     "approved_at",
+     "commission_pct",
+     "commission_value",
+     "created_at",
+     "deal_id",
+     "deal_value",
+     "id",
+     "paid_at",
+     "status",
+     "user_id"
+    ],
+    "profiles": [
+     "full_name",
+     "id"
+    ],
+    "deals": [
+     "id",
+     "titulo"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "payloadSchema",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"list\") }), z.object({ action: z.literal(\"approve\"), commission_id: z.string().uuid() }), z.object({ action: z.literal(\"pay\"), commission_id: z.string().uuid() }), ]",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "Limite por chamador, não por origem: a chave é o uid de quem está logado.",
+    "Nome e negócio vêm em consultas próprias: `commissions` não tem FK",
+    "FOUND, então `false` significa que a comissão não estava naquela situação —"
+   ],
+   "doc": "REV-002 · proxy service-role para as ações de gestor sobre comissões. Por que uma edge function, e não RPC direto do front: approve_commission e pay_commission NÃO são SECURITY DEFINER e começam com `IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION ... insufficient_privilege`, ou seja recusam qualquer …",
+   "pagination": [
+    "500"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/connection-anomaly-detector/index.ts": {
    "path": "supabase/functions/connection-anomaly-detector/index.ts",
    "lines": 205,
@@ -314178,10 +314317,19 @@
   }
  },
  "git": {
-  "sha": "94d435f041798c7b2a3faecdf486044958ca09d7",
+  "sha": "268564f0ce02307a2621b6564d6c07ee913697a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "268564f",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)",
+    "files": [
+     "supabase/functions/comissoes-gestao/index.ts"
+    ]
+   },
    {
     "sha": "94d435f",
     "date": "2026-12-02",
@@ -314552,17 +314700,6 @@
     "files": [
      "src/pages/ContatoDetalhe.tsx"
     ]
-   },
-   {
-    "sha": "c938874",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(deps): lockfile único, só package-lock.json (#424)",
-    "files": [
-     ".gitignore",
-     "bun.lock",
-     "bun.lockb"
-    ]
    }
   ],
   "hot_files": [
@@ -314603,6 +314740,10 @@
     2
    ],
    [
+    "supabase/functions/comissoes-gestao/index.ts",
+    1
+   ],
+   [
     "src/app/lazyPages.tsx",
     1
    ],
@@ -314640,10 +314781,6 @@
    ],
    [
     "docs/QA_ANALYSIS_REPORT.md",
-    1
-   ],
-   [
-    "src/pages/Empresas.novo.test.tsx",
     1
    ]
   ]

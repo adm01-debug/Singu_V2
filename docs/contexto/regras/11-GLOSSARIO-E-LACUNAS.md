@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94d435f041` · branch `main` · 2026-12-02 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `268564f0ce` · branch `main` · 2026-12-02 18:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -517,6 +517,7 @@ _nenhum item encontrado_
 | coluna | coluna `reason` usada no código não existe no schema de `password_reset_requests` |  |
 | coluna | coluna `resolved_at` usada no código não existe no schema de `password_reset_requests` |  |
 | coluna | coluna `stage` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `titulo` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `branch_on_no_step` usada no código não existe no schema de `sequence_steps` |  |
 | coluna | coluna `branch_on_yes_step` usada no código não existe no schema de `sequence_steps` |  |
 | coluna | coluna `condition_wait_hours` usada no código não existe no schema de `sequence_steps` |  |
@@ -618,8 +619,7 @@ _nenhum item encontrado_
 | rpc | RPC `is_admin` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
-| rpc | RPC `rpc_fantasma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| … +76 linhas — lista completa em `context.json` | | |
+| … +77 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

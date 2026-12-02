@@ -3676,6 +3676,7 @@
    "check-notifications",
    "clear-must-reset-flag",
    "client-notifications",
+   "comissoes-gestao",
    "connection-anomaly-detector",
    "connection-introspect",
    "connection-tester",

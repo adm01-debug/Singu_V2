@@ -12032,6 +12032,10 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/tracing.ts"
   ],
+  "supabase/functions/comissoes-gestao/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/rate-limit.ts"
+  ],
   "supabase/functions/connection-anomaly-detector/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",

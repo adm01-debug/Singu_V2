@@ -13730,7 +13730,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "comissoes-gestao"
+   ],
    "triggers": [],
    "sem_rls": true,
    "nao_usada": false
@@ -29369,6 +29371,7 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "abm-account-scorer",
+    "comissoes-gestao",
     "mcp-server"
    ],
    "triggers": [
@@ -50965,6 +50968,7 @@
    },
    "usada_no_front": 14,
    "usada_em_edges": [
+    "comissoes-gestao",
     "health",
     "health-aggregate",
     "smart-notify",
@@ -71202,7 +71206,8 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
-    "ask-crm"
+    "ask-crm",
+    "comissoes-gestao"
    ],
    "triggers": [],
    "sem_rls": false,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `94d435f041798c7b2a3faecdf486044958ca09d7` (2026-12-02T14:49:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `268564f0ce02307a2621b6564d6c07ee913697a5` (2026-12-02T14:55:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2190), SQL (1317), Markdown (169), Shell (148), JavaScript (144), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2191), SQL (1317), Markdown (169), Shell (148), JavaScript (144), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4053 |
-| arquivos_codigo | 2355 |
-| linhas_codigo | 435201 |
+| arquivos_total | 4054 |
+| arquivos_codigo | 2356 |
+| linhas_codigo | 435333 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -44,7 +44,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 148 |
 | componentes | 1103 |
 | hooks | 430 |
-| edge_functions | 114 |
+| edge_functions | 115 |
 | tabelas | 544 |
 | migrations | 1140 |
 | cron_jobs | 47 |
@@ -294,6 +294,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `check-notifications` (verify_jwt=false) — tabelas: contact_relatives, contacts, insights, interactions, life_events; chamada por 0 arquivo(s) do front, por SQL/cron
 - `clear-must-reset-flag` — tabelas: migration_password_reset_log; chamada por 1 arquivo(s) do front
 - `client-notifications` (verify_jwt=false) — tabelas: alerts, contacts, interactions, life_events, purchase_history; chamada por 0 arquivo(s) do front, por SQL/cron
+- `comissoes-gestao` — tabelas: commissions, deals, profiles, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `connection-anomaly-detector` — tabelas: connection_anomalies, incoming_webhook_logs, incoming_webhooks; chamada por 1 arquivo(s) do front
 - `connection-introspect` — tabelas: connection_configs, information_schema.columns, information_schema.tables; chamada por 1 arquivo(s) do front
 - `connection-tester` — tabelas: connection_configs, connection_test_logs; chamada por 1 arquivo(s) do front
@@ -456,7 +457,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 6 — ex.: 1º Contato -> primeiro_contato, Fechamento -> fechamento, Negociação -> negociacao
-- edges_orfas: 12 — ex.: attribution-calculator, detect-new-device, email-verifier
+- edges_orfas: 13 — ex.: attribution-calculator, comissoes-gestao, detect-new-device
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 131 — ex.: _stg_pac_nums, access_denied_logs, active_power_ups
 - tabelas_usadas_sem_definicao: 6 — ex.: information_schema.columns, information_schema.tables, logs
@@ -470,8 +471,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26647 nós · 42811 arestas · 3123 comunidades · grafo do commit `94d435f0`
-- comunidades maiores: _shared/auth.ts (317), ref_types (284), ref_lib (262), 02_tables.sql (259), useAuth (254), ref_hooks (254), framer-motion (251), lucide-react (250), react (237), 📖 Dicionário de Dados — SINGU CRM (224), date-fns (223), react-router-dom (219)
+- 26652 nós · 42825 arestas · 3128 comunidades · grafo do commit `268564f0`
+- comunidades maiores: ref_types (318), _shared/auth.ts (263), ref_lib (261), 02_tables.sql (259), ref_hooks (255), react-router-dom (255), react (252), framer-motion (252), lucide-react (244), useAuth (240), ref_components (234), date-fns (234)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -610,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `268564f` feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)
 - 2026-12-02 `94d435f` feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)
 - 2026-12-02 `fd762dd` chore(docs): diagrama ER passa a bater com o banco de verdade (#456)
 - 2026-12-02 `572bdfa` chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)
@@ -624,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `26eb9a4` chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)
 - 2026-12-02 `1735c94` fix(rapport): origem do hobby/interesse volta a aparecer no perfil (#443)
 - 2026-12-02 `a8e4fe6` feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)
-- 2026-12-02 `0ca2c0a` fix(ficha360): falha da timeline deixa de parecer "sem interações" (#437)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "94d435f041798c7b2a3faecdf486044958ca09d7",
+  "commit": "268564f0ce02307a2621b6564d6c07ee913697a5",
   "branch": "main",
-  "data_commit": "2026-12-02T14:49:45-03:00",
+  "data_commit": "2026-12-02T14:55:21-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "268564f",
+    "data": "2026-12-02",
+    "assunto": "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)"
+   },
    {
     "sha": "94d435f",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "eda9c5d",
     "data": "2026-12-01",
     "assunto": "fix(alertas): aniversário, renovação e risco voltam a chegar ao sino (#403)"
-   },
-   {
-    "sha": "3d59aa7",
-    "data": "2026-12-01",
-    "assunto": "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)"
    }
   ],
-  "arquivos_mudados_7d": 291,
+  "arquivos_mudados_7d": 292,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 275
+    "commits": 276
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4053,
-  "arquivos_codigo": 2355,
-  "linhas_codigo": 435201,
+  "arquivos_total": 4054,
+  "arquivos_codigo": 2356,
+  "linhas_codigo": 435333,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "modulos": 148,
   "componentes": 1103,
   "hooks": 430,
-  "edge_functions": 114,
+  "edge_functions": 115,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 182,
-   "linhas": 28902
+   "arquivos": 183,
+   "linhas": 29034
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -944,6 +944,7 @@
   ],
   "edges_orfas": [
    "attribution-calculator",
+   "comissoes-gestao",
    "detect-new-device",
    "email-verifier",
    "enrich-contacts",
