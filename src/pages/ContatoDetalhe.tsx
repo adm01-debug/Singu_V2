@@ -342,7 +342,7 @@ const ContatoDetalhe = () => {
           <TabsContent value="comercial">
             <DashboardErrorBoundary sectionName="Comercial">
               <div className="space-y-4">
-                <ContactCommercialTab contactId={contact.id} />
+                <ContactCommercialTab contactId={contact.id} companyId={contact.company_id ?? undefined} />
                 <OfferSuggestionsElite contactId={contact.id} />
                 <CSATPanel contactId={contact.id} />
                 <VisitCheckinPanel contactId={contact.id} entityType="contact" />

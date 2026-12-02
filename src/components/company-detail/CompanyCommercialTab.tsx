@@ -3,6 +3,8 @@ import { DollarSign, FileText, CalendarDays, CheckSquare, Activity, TrendingUp, 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ExternalDataCard } from '@/components/ui/external-data-card';
+import { NovaPropostaForm } from '@/components/contact-detail/commercial-tab/NovaPropostaForm';
+import { ProposalActions } from '@/components/contact-detail/commercial-tab/ProposalActions';
 import { useCompanyDeals, useCompanyProposals, useCompanyMeetings, useCompanyTasks } from '@/hooks/useCompanyCommercial';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -30,11 +32,12 @@ const dealStatusConfig: Record<string, { label: string; variant: BadgeVariant }>
 };
 
 const proposalStatusConfig: Record<string, { label: string; variant: BadgeVariant }> = {
-  draft: { label: 'Rascunho', variant: 'outline' },
-  sent: { label: 'Enviada', variant: 'secondary' },
-  viewed: { label: 'Visualizada', variant: 'secondary' },
-  accepted: { label: 'Aceita', variant: 'default' },
-  rejected: { label: 'Rejeitada', variant: 'destructive' },
+  rascunho: { label: 'Rascunho', variant: 'outline' },
+  enviada: { label: 'Enviada', variant: 'secondary' },
+  visualizada: { label: 'Visualizada', variant: 'secondary' },
+  aceita: { label: 'Aceita', variant: 'default' },
+  rejeitada: { label: 'Rejeitada', variant: 'destructive' },
+  expirada: { label: 'Expirada', variant: 'outline' },
 };
 
 const taskStatusConfig: Record<string, { label: string; variant: BadgeVariant }> = {
@@ -134,6 +137,8 @@ export function CompanyCommercialTab({ companyId }: Props) {
         </ExternalDataCard>
 
         {/* Proposals */}
+        <div className="space-y-2">
+        <NovaPropostaForm companyId={companyId} />
         <ExternalDataCard title="Propostas" icon={<FileText className="h-4 w-4" />} isLoading={proposalsLoading} error={proposalsError} onRetry={refetchProposals} hasData={!!proposals.length} emptyMessage="Nenhuma proposta vinculada">
           <Card>
             <CardHeader className="pb-2">
@@ -145,15 +150,18 @@ export function CompanyCommercialTab({ companyId }: Props) {
             <CardContent>
               <div className="space-y-2 max-h-72 overflow-y-auto">
                 {proposals.map(p => {
-                  const cfg = proposalStatusConfig[p.status || ''] || proposalStatusConfig.draft;
+                  const cfg = proposalStatusConfig[p.status || ''] || proposalStatusConfig.rascunho;
                   return (
                     <div key={p.id} className="p-2.5 rounded-md border border-border/50 hover:bg-muted/30 transition-colors">
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium truncate">{p.title}</span>
-                        <Badge variant={cfg.variant} className="text-[10px] ml-2 shrink-0">{cfg.label}</Badge>
+                        <span className="text-sm font-medium truncate">{p.titulo}</span>
+                        <div className="flex items-center gap-2 ml-2 shrink-0">
+                          <ProposalActions proposal={p} />
+                          <Badge variant={cfg.variant} className="text-[10px]">{cfg.label}</Badge>
+                        </div>
                       </div>
                       <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
-                        <span>{formatCurrency(p.value)}</span>
+                        <span>{formatCurrency(p.valor_final ?? p.valor_total ?? undefined)}</span>
                         <span>{formatDate(p.created_at)}</span>
                       </div>
                     </div>
@@ -163,6 +171,7 @@ export function CompanyCommercialTab({ companyId }: Props) {
             </CardContent>
           </Card>
         </ExternalDataCard>
+        </div>
 
         {/* Meetings */}
         <ExternalDataCard title="Reuniões" icon={<CalendarDays className="h-4 w-4" />} isLoading={meetingsLoading} error={meetingsError} onRetry={refetchMeetings} hasData={!!meetings.length} emptyMessage="Nenhuma reunião registrada">
