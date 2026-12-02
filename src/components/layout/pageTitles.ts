@@ -43,6 +43,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/playbooks': 'Playbooks',
   '/rodizio': 'Rodízio de leads',
   '/tarefas': 'Tarefas',
+  '/comissoes': 'Comissões',
   '/sms-marketing': 'SMS marketing',
   '/marketing': 'Marketing e campanhas',
   '/crm/copywriting': 'Copywriting',

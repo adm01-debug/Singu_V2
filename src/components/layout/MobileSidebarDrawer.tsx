@@ -34,7 +34,8 @@ import {
   BookOpen,
   Kanban,
   Layers,
-  Factory
+  Factory,
+  BadgeDollarSign,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
@@ -78,6 +79,7 @@ const navItems = [
   { icon: Brain, label: 'Conversation Intel', path: '/conversation-intelligence', section: 'Operacional' },
   { icon: Workflow, label: 'Automações', path: '/automacoes', section: 'Operacional' },
   { icon: Trophy, label: 'Metas', path: '/metas', section: 'Operacional' },
+  { icon: BadgeDollarSign, label: 'Comissões', path: '/comissoes', section: 'Operacional' },
   { icon: BookOpen, label: 'Documentos', path: '/documentos', section: 'Operacional' },
 
   { icon: Bell, label: 'Notificações', path: '/notificacoes', section: 'Configuração' },
