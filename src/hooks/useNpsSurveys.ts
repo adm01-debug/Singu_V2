@@ -75,15 +75,32 @@ export function useNpsSurveys() {
         .maybeSingle();
       if (error) throw error;
       if (!data) throw new Error('Falha ao criar pesquisa NPS');
-      return data;
+
+      // Mesmo caminho do CSAT (useCSATSurveys.ts): criar a linha não envia nada — quem
+      // envia é a edge send-survey, que já trata NPS (lê csat_surveys e monta o texto da
+      // escala 0 a 10 por survey_type).
+      const { data: envio, error: erroEnvio } = await supabase.functions.invoke<{ ok: boolean; channel: string }>(
+        'send-survey',
+        { body: { surveyId: data.id } },
+      );
+      if (erroEnvio || envio?.ok !== true) {
+        throw new Error(
+          erroEnvio?.message
+            ? `Pesquisa criada, mas não enviada: ${erroEnvio.message}`
+            : 'Pesquisa criada, mas o envio não foi confirmado',
+        );
+      }
+      return { ...data, canal_enviado: envio.channel };
     },
-    onSuccess: () => {
-      toast.success('Pesquisa criada! Compartilhe o link com o contato.');
+    onSuccess: (resultado) => {
+      toast.success(resultado.canal_enviado === 'whatsapp'
+        ? 'Pesquisa NPS enviada por WhatsApp!'
+        : 'Pesquisa NPS enviada por e-mail!');
       qc.invalidateQueries({ queryKey: ['nps-surveys'] });
     },
     onError: (e) => {
-      logger.error('Falha ao criar pesquisa NPS', e);
-      toast.error('Falha ao criar pesquisa');
+      logger.error('Falha ao criar ou enviar pesquisa NPS', e);
+      toast.error(e instanceof Error ? e.message : 'Falha ao criar pesquisa');
     },
   });
 
