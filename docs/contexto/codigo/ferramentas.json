@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2167)",
+   "TypeScript (2175)",
    "SQL (1317)",
-   "Markdown (168)",
+   "Markdown (169)",
    "Shell (148)",
-   "JavaScript (143)",
+   "JavaScript (144)",
    "JSON (22)",
    "Python (22)",
    "YAML (20)"
@@ -872,7 +872,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 17
+   "arquivos_md": 18
   },
   {
    "pasta": "docs/lacunas",

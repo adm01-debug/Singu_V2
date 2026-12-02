@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1098,
+ "total": 1100,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -3112,7 +3112,7 @@
     "CompanyCommercialTab"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 258,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompanyDeals",
@@ -4203,6 +4203,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+   "exports": [
+    "NovaPropostaForm"
+   ],
+   "export_default": null,
+   "linhas": 85,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useCriarProposta"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contact-detail/commercial-tab/NpsCard.tsx",
    "exports": [
     "NpsCard"
@@ -4219,12 +4235,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+   "exports": [
+    "ProposalActions"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useEnviarProposta",
+    "useResponderProposta"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
    "exports": [
     "ProposalsCard"
    ],
    "export_default": null,
-   "linhas": 53,
+   "linhas": 68,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useContactProposals"
@@ -4361,7 +4394,7 @@
     "ContactCommercialTab"
    ],
    "export_default": null,
-   "linhas": 253,
+   "linhas": 254,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAuth"
@@ -12407,7 +12440,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 363,
    "dominio": "components/pipeline",
    "hooks_locais": [
     "useAuth"
@@ -14335,7 +14368,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -14400,7 +14433,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 551,
+   "usado_por": 553,
    "orfao": false
   },
   {
@@ -14435,7 +14468,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 605,
+   "usado_por": 606,
    "orfao": false
   },
   {
@@ -14714,7 +14747,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -14756,7 +14789,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 148,
    "orfao": false
   },
   {
@@ -15390,7 +15423,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -15630,7 +15663,7 @@
     "WinLossCaptureDialog"
    ],
    "export_default": null,
-   "linhas": 139,
+   "linhas": 166,
    "dominio": "components/win-loss",
    "hooks_locais": [
     "useCompetitors",
@@ -15640,7 +15673,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -17822,17 +17855,17 @@
     "Pipeline"
    ],
    "export_default": "Pipeline",
-   "linhas": 461,
+   "linhas": 511,
    "dominio": "pages",
    "hooks_locais": [
+    "useCloseDeal",
     "useDealForecastConfidence",
     "useDealSlipRisk",
     "useDealsPipeline",
     "useMoveDeal",
     "useStageVelocity",
     "useStalledDeals",
-    "useVelocityMetrics",
-    "useWeightedForecast"
+    "useVelocityMetrics"
    ],
    "tabelas": [],
    "edges": [],

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2028,
- "arestas": 8912,
+ "nos": 2033,
+ "arestas": 8933,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 605
+   "importado_por": 606
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 552
+   "importado_por": 554
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 219
+   "importado_por": 220
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -42,11 +42,11 @@
   },
   {
    "arquivo": "src/lib/externalData.ts",
-   "importado_por": 149
+   "importado_por": 151
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 146
+   "importado_por": 148
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "src/components/layout/AppLayout.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 5,
+  "total": 6,
   "maiores": [
    {
     "tamanho": 26,
@@ -206,6 +206,13 @@
     "arquivos": [
      "src/components/onboarding/OnboardingWizard.tsx",
      "src/components/onboarding/steps/CompletionStep.tsx"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/hooks/usePipeline.ts",
+     "src/lib/dealClosing.ts"
     ]
    },
    {
@@ -282,7 +289,7 @@
   {
    "modulo": "components/contact-detail",
    "depende_de": 22,
-   "importado_por": 3
+   "importado_por": 4
   },
   {
    "modulo": "types",
@@ -345,14 +352,14 @@
    "importado_por": 4
   },
   {
+   "modulo": "components/company-detail",
+   "depende_de": 9,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/crm",
    "depende_de": 7,
    "importado_por": 4
-  },
-  {
-   "modulo": "components/ficha-360",
-   "depende_de": 10,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

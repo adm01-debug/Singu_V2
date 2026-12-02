@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1735c949e0317e2f9503aa1ac1d113ef26253add",
+  "sha": "f1bb8cb493209a60229de857be3a6094593abaf0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 15:36 UTC",
-  "files_total": 4134,
-  "code_files": 3649,
-  "code_lines": 492332
+  "generated_at": "2026-12-02 15:55 UTC",
+  "files_total": 4144,
+  "code_files": 3658,
+  "code_lines": 493222
  },
  "version": "1.3.2",
- "facts_hash": "dd1a28eeb61c93d2",
+ "facts_hash": "89b90dffb5d02c6b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,9 +273,9 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1317,
-   ".tsx": 1217,
-   ".ts": 950,
-   ".mjs": 123,
+   ".tsx": 1221,
+   ".ts": 954,
+   ".mjs": 124,
    ".py": 22,
    ".js": 18,
    ".cjs": 3
@@ -102519,7 +102519,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 213
+    "deps_count": 216
    },
    {
     "path": "",
@@ -102556,7 +102556,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 174
+    "deps_count": 175
    },
    {
     "path": "",
@@ -102595,7 +102595,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 193
+    "deps_count": 194
    },
    {
     "path": "",
@@ -103788,6 +103788,47 @@
    },
    {
     "path": "",
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "component": "Pipeline.contract.test",
+    "tables_transitive": [
+     "activities",
+     "alerts",
+     "audit_log",
+     "battle_cards",
+     "companies",
+     "competitors",
+     "contacts",
+     "error_logs",
+     "health_alerts",
+     "insights",
+     "interactions",
+     "playbook_usage_log",
+     "role_permissions",
+     "sales_playbooks",
+     "system_alerts",
+     "user_roles",
+     "vw_communication_dashboard",
+     "win_loss_insights",
+     "win_loss_reasons",
+     "win_loss_records"
+    ],
+    "invokes_transitive": [
+     "detect-new-device",
+     "disc-analyzer",
+     "playbook-generator",
+     "playbook-recommender",
+     "validate-access",
+     "win-loss-analyzer",
+     "win-loss-record-deal"
+    ],
+    "rpc_transitive": [
+     "has_role",
+     "seed_win_loss_defaults"
+    ],
+    "deps_count": 105
+   },
+   {
+    "path": "",
     "file": "src/pages/Pipeline.tsx",
     "component": "Pipeline",
     "tables_transitive": [
@@ -103831,7 +103872,7 @@
      "has_role",
      "seed_win_loss_defaults"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -104496,7 +104537,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 186
+    "deps_count": 187
    },
    {
     "path": "/contatos",
@@ -104672,7 +104713,7 @@
      "seed_conversation_topics",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 436
+    "deps_count": 438
    },
    {
     "path": "/survey/:token",
@@ -108826,7 +108867,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1030,
+  "components_count": 1033,
   "hooks": [
    {
     "name": "useContacts",
@@ -110829,6 +110870,10 @@
     "file": "src/hooks/usePipeline.ts"
    },
    {
+    "name": "useCloseDeal",
+    "file": "src/hooks/usePipeline.ts"
+   },
+   {
     "name": "useCreateDeal",
     "file": "src/hooks/usePipeline.ts"
    },
@@ -110887,6 +110932,18 @@
    {
     "name": "useProactiveIntelligence",
     "file": "src/hooks/useProactiveIntelligence.ts"
+   },
+   {
+    "name": "useCriarProposta",
+    "file": "src/hooks/useProposalActions.ts"
+   },
+   {
+    "name": "useEnviarProposta",
+    "file": "src/hooks/useProposalActions.ts"
+   },
+   {
+    "name": "useResponderProposta",
+    "file": "src/hooks/useProposalActions.ts"
    },
    {
     "name": "useProximoPassoFeedbacks",
@@ -112194,8 +112251,8 @@
   },
   {
    "module": "scripts",
-   "files": 314,
-   "lines": 51961,
+   "files": 315,
+   "lines": 52006,
    "tables": [
     "__proto__",
     "a",
@@ -112509,8 +112566,8 @@
   },
   {
    "module": "src/components",
-   "files": 1030,
-   "lines": 153970,
+   "files": 1033,
+   "lines": 154287,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -112961,8 +113018,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 466,
-   "lines": 61039,
+   "files": 468,
+   "lines": 61255,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113365,8 +113422,8 @@
   },
   {
    "module": "src/lib",
-   "files": 108,
-   "lines": 9635,
+   "files": 110,
+   "lines": 9720,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -113393,6 +113450,7 @@
     "countByChannel.ts: countByChannel",
     "crossRefInsights.ts: InsightEvent, InsightTemporalDay, CrossRefInsight, buildCrossRefInsights",
     "deal-risk-constants.ts: STAGE_BENCHMARK_DAYS, DEAL_RISK_LOOKBACK_DAYS, DEAL_ENGAGEMENT_GAP_DAYS, DEAL_RISK_HIGH_THRESHOLD, DEAL_RISK_ATTENTION_THRESHOLD, sentimentValue",
+    "dealClosing.ts: DealOutcome, colunaDeFechamento, montarPayloadDeFechamento",
     "emailBuilderRenderer.ts: renderBlocksToHtml, renderBlocksToText",
     "entityDiff.ts: DiffStatus, DiffRow, computeMetadataDiff",
     "errorMessages.ts: parseApiError",
@@ -113415,8 +113473,7 @@
     "jaccard.ts: JaccardResult, jaccardIndex",
     "keyboardShortcutRegistry.ts: ScopedShortcut, registerShortcut, getRegisteredShortcuts, subscribeShortcuts, useScopedShortcut",
     "logger.ts: isPreviewLocal, setRequestId, setLogUser, generateRequestId, logger",
-    "mfaEvents.ts: MFA_STATUS_CHANGED_EVENT, MFA_VERIFIED_EVENT",
-    "navigationLabels.ts: getReadableLabel, getSectionFallback, getNavigationDescription"
+    "mfaEvents.ts: MFA_STATUS_CHANGED_EVENT, MFA_VERIFIED_EVENT"
    ],
    "docs": [
     "carnegieMessageReview.ts: Revisor de mensagem pelos principios de Carnegie. Junta os nove detectores de texto de `src/data/carnegie*` (critica, ordens, empatia, encorajamento, interesse genuino, autoria, narrativa, escada do sim e desejos) em um unico laudo. Funcao pura: recebe o texto e devolve so o que foi encontrado nele. …",
@@ -113469,6 +113526,8 @@
     "src/lib/countByChannel.ts",
     "src/lib/crossRefInsights.ts",
     "src/lib/deal-risk-constants.ts",
+    "src/lib/dealClosing.test.ts",
+    "src/lib/dealClosing.ts",
     "src/lib/deployAllScript.test.ts",
     "src/lib/emailBuilderRenderer.ts",
     "src/lib/entityDiff.ts",
@@ -113529,15 +113588,13 @@
     "src/lib/sanitize.ts",
     "src/lib/scriptGenerator.ts",
     "src/lib/searchPresetTransport.ts",
-    "src/lib/secretRotation.ts",
-    "src/lib/sortInteractions.ts",
-    "src/lib/sorting-utils.ts"
+    "src/lib/secretRotation.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 170,
-   "lines": 34312,
+   "files": 171,
+   "lines": 34535,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -113896,7 +113953,7 @@
   {
    "module": "supabase/functions",
    "files": 182,
-   "lines": 28898,
+   "lines": 28902,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -120462,6 +120519,7 @@
     "scripts/migration/_pg_teste.ts",
     "scripts/migration/ddl/ddl.test.mjs",
     "scripts/migration/sql/sql.test.mjs",
+    "scripts/migration/verify/ledger-sync.mjs",
     "scripts/supabase_snapshot/test_snapshot_pg.py",
     "tests/rls/contact-relation-concurrency.mjs"
    ],
@@ -124219,6 +124277,21 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+    "field": "nova-proposta-valor",
+    "rules": "type=number, min=0, step=0.01"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+    "field": "nova-proposta-desconto",
+    "rules": "type=number, min=0, max=100, step=0.01"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+    "field": "nova-proposta-validade",
+    "rules": "type=number, min=1, step=1"
+   },
+   {
     "file": "src/components/crm/commercial/PurchaseEntryDialog.tsx",
     "field": "purchase-date",
     "rules": "type=date"
@@ -124584,6 +124657,11 @@
     "file": "src/hooks/useConnections.ts",
     "name": "ConnectionType",
     "values": "supabase_external | bitrix24 | n8n | mcp_claude | custom"
+   },
+   {
+    "file": "src/hooks/useContactProposals.ts",
+    "name": "StatusProposta",
+    "values": "rascunho | enviada | visualizada | aceita | rejeitada | expirada"
    },
    {
     "file": "src/hooks/useContactSentimentTrend.ts",
@@ -125049,6 +125127,11 @@
     "file": "src/lib/deal-risk-constants.ts",
     "name": "DealRiskLevel",
     "values": "healthy | attention | high"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "name": "DealOutcome",
+    "values": "won | lost"
    },
    {
     "file": "src/lib/entityDiff.ts",
@@ -128458,6 +128541,34 @@
     "msg": "Erro ao carregar dados"
    },
    {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "A proposta não está mais aguardando resposta"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "A proposta não está mais em rascunho"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "Desconto deve ficar entre 0 e 100"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "Informe o título da proposta"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "Não foi possível confirmar a proposta criada"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "Validade deve ser um número de dias maior que zero"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "msg": "Valor da proposta inválido"
+   },
+   {
     "file": "src/hooks/useProximoPassoFeedback.ts",
     "msg": "Erro ao registrar feedback do passo"
    },
@@ -129124,6 +129235,10 @@
    {
     "file": "src/pages/Pipeline.tsx",
     "msg": "Erro ao mover deal"
+   },
+   {
+    "file": "src/pages/Pipeline.tsx",
+    "msg": "Negócio já fechado — não é possível reabrir pela tela"
    },
    {
     "file": "src/pages/PlaybookDetail.tsx",
@@ -130390,6 +130505,10 @@
     "text": "Mínimo de 44x44px conforme WCAG para melhor touch target mobile"
    },
    {
+    "file": "src/components/win-loss/WinLossCaptureDialog.tsx",
+    "text": "fecha negócio nenhum. Se lançar, nada é gravado e o diálogo continua aberto."
+   },
+   {
     "file": "src/data/carnegieFaceSaving.ts",
     "text": "MISSED DEADLINE"
    },
@@ -130594,8 +130713,24 @@
     "text": "- SECURITY: callers that store user-specific state MUST include the user ID in `key`"
    },
    {
+    "file": "src/hooks/usePipeline.ts",
+    "text": "* Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC"
+   },
+   {
+    "file": "src/hooks/usePipeline.ts",
+    "text": "não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro"
+   },
+   {
     "file": "src/hooks/usePreContactBriefing.ts",
     "text": "').in('id', companyIds).limit(200)"
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "text": "aceita -> negócio ganho com o valor final da proposta; rejeitada -> negócio perdido."
+   },
+   {
+    "file": "src/hooks/useProposalActions.ts",
+    "text": "UPDATE (em `deals`) antes do RETURN FOUND, então uma proposta aceita sem negócio"
    },
    {
     "file": "src/hooks/useRFMSegmentConfig.ts",
@@ -130722,6 +130857,30 @@
     "text": "se APENAS aquele filtro estivesse aplicado (microdetalhe \"isolado\")."
    },
    {
+    "file": "src/lib/dealClosing.ts",
+    "text": "* Resultado do fechamento de um negócio, do ponto de vista de quem fecha. */"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "text": "* Valores que significam \"negócio já fechado\" em `deals.status`. 'won'/'lost' são"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "text": "* Coluna terminal do Kanban para um status, ou null se o negócio ainda está aberto. */"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "text": "* Único lugar que define o que é gravado ao fechar um negócio — usado pela gaveta do"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "text": "negócio e pelo Kanban, para os dois gravarem o mesmo. `closed_at` só é gravado quando"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "text": "o negócio ainda não estava fechado: reabrir e fechar de novo não reescreve a data"
+   },
+   {
     "file": "src/lib/errorMessages.ts",
     "text": "Patterns that identify internal technical error messages that must not reach users."
    },
@@ -130800,6 +130959,22 @@
    {
     "file": "src/pages/Notificacoes.tsx",
     "text": "Notification Permission Card */}"
+   },
+   {
+    "file": "src/pages/Pipeline.tsx",
+    "text": "Colunas terminais: arrastar para cá fecha o negócio e pede o motivo. Os ids são os"
+   },
+   {
+    "file": "src/pages/Pipeline.tsx",
+    "text": "RPC só exclui os status legados em inglês (`status NOT IN ('won','lost')`), então negócio"
+   },
+   {
+    "file": "src/pages/Pipeline.tsx",
+    "text": "com status 'ganho' entra como aberto e ganhar um negócio aumentaria o forecast. A conta é"
+   },
+   {
+    "file": "src/pages/Pipeline.tsx",
+    "text": "Nada é gravado aqui: o diálogo do motivo é a própria confirmação. Fechar negócio"
    },
    {
     "file": "src/pages/PublicLandingPage.tsx",
@@ -131008,6 +131183,10 @@
    {
     "file": "supabase/functions/external-data/optimistic-locking_test.ts",
     "text": "o teste valida apenas o contrato de erro 401."
+   },
+   {
+    "file": "supabase/functions/external-data/tables.ts",
+    "text": "create/send/respond apenas. update_proposal_status e get_proposal_metrics estão quebradas"
    },
    {
     "file": "supabase/functions/forecast-narrative/index.ts",
@@ -155943,6 +156122,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+    "field": "status",
+    "value": "rascunho",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+    "field": "status",
+    "value": "enviada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+    "field": "status",
+    "value": "visualizada",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/contact-detail/commercial-tab/TasksCard.tsx",
     "field": "status",
     "value": "completed",
@@ -158011,24 +158208,6 @@
     "field": "status",
     "value": "won",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/pipeline/DealDetailDrawer.tsx",
-    "field": "status",
-    "value": "won",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/pipeline/DealDetailDrawer.tsx",
-    "field": "status",
-    "value": "won",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/pipeline/DealDetailDrawer.tsx",
-    "field": "status",
-    "value": "won",
-    "kind": "compara"
    },
    {
     "file": "src/components/pipeline/DealDetailDrawer.tsx",
@@ -162192,6 +162371,30 @@
     "file": "src/lib/circuitBreaker.ts",
     "field": "state",
     "value": "HALF_OPEN",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "field": "status",
+    "value": "ganho",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "field": "status",
+    "value": "won",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "field": "status",
+    "value": "perdido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/dealClosing.ts",
+    "field": "status",
+    "value": "lost",
     "kind": "compara"
    },
    {
@@ -168963,6 +169166,12 @@
     "name": "formatCurrency",
     "params": "val: number | null",
     "body": "if (val == null) return '—'; return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val);"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
+    "name": "formatarValor",
+    "params": "valor: number",
+    "body": ""
    },
    {
     "file": "src/components/conversation-intel/ScorecardEditor.tsx",
@@ -176987,6 +177196,30 @@
     "name": "displays the audit trail tab"
    },
    {
+    "file": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "name": "Ações de proposta (máquina de estados das RPCs)"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "name": "rascunho só oferece Enviar — send_proposal exige status rascunho"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "name": "Enviar chama send_proposal com o id da proposta"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "name": "Recusar pede confirmação e manda o motivo digitado"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "name": "cancelar a confirmação não responde a proposta"
+   },
+   {
+    "file": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+    "name": "a confirmação diz o efeito no negócio só quando existe negócio vinculado"
+   },
+   {
     "file": "src/components/crm/NextBestAction.contract.test.tsx",
     "name": "Contrato canônico de conclusão de próxima ação"
    },
@@ -183115,6 +183348,54 @@
     "name": "preserva o payload válido %j sem normalização"
    },
    {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "montarArgsCriarProposta"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "usa apenas nomes de argumento que a RPC aceita"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "aplica os padrões da RPC quando o formulário vem vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "corta espaços do título"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "recusa título vazio (%s)"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "recusa valor negativo"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "recusa desconto fora de 0..100 (%s)"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "recusa validade inválida (%s)"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "allowlist do gateway external-data"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "%s está liberada"
+   },
+   {
+    "file": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+    "name": "%s segue fora (quebrada em produção)"
+   },
+   {
     "file": "src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts",
     "name": "relações dos gatilhos estendidos"
    },
@@ -183541,6 +183822,30 @@
    {
     "file": "src/lib/contactBehaviorAudit.test.ts",
     "name": "expõe a falha de %s sem apresentar histórico parcial como completo"
+   },
+   {
+    "file": "src/lib/dealClosing.test.ts",
+    "name": "Fechamento de negócio"
+   },
+   {
+    "file": "src/lib/dealClosing.test.ts",
+    "name": "ganho grava status, estágio de fechamento, 100% e a data de fechamento"
+   },
+   {
+    "file": "src/lib/dealClosing.test.ts",
+    "name": "perda grava 0% e preserva o estágio em que o negócio morreu"
+   },
+   {
+    "file": "src/lib/dealClosing.test.ts",
+    "name": "não reescreve a data de fechamento de um negócio já fechado (status %s)"
+   },
+   {
+    "file": "src/lib/dealClosing.test.ts",
+    "name": "status %s cai na coluna %s"
+   },
+   {
+    "file": "src/lib/dealClosing.test.ts",
+    "name": "status %s não é coluna terminal"
    },
    {
     "file": "src/lib/deployAllScript.test.ts",
@@ -184525,6 +184830,46 @@
    {
     "file": "src/pages/NPS.contract.test.tsx",
     "name": "inclui pending e sent na aba Pendentes e permite registrar uma resposta"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "Fechamento de negócio pelo Kanban do Pipeline"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "soltar em Ganho pede o motivo e não grava nada antes de confirmar"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "cancelar a captura não fecha o negócio"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "confirmar em Ganho grava o fechamento e depois o registro"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "confirmar em Perdido grava a perda preservando o estágio"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "falha ao fechar não grava o registro nem fecha o diálogo"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "arrastar entre colunas abertas continua usando o RPC de mover, sem fechar"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "negócio já ganho aparece na coluna Ganho, não em Fechamento"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "arrastar um negócio já fechado para uma coluna aberta não grava nada"
+   },
+   {
+    "file": "src/pages/Pipeline.contract.test.tsx",
+    "name": "os cartões do topo contam só negócio aberto, sem o já ganho"
    },
    {
     "file": "src/pages/PublicSurvey.test.tsx",
@@ -217149,7 +217494,17 @@
      "ganho": [
       "compara:src/components/contact-detail/commercial-tab/DealsCard.tsx",
       "compara:src/hooks/useDealsAtRisk.ts",
-      "compara:src/hooks/useReportWidgets.ts"
+      "compara:src/hooks/useReportWidgets.ts",
+      "compara:src/lib/dealClosing.ts"
+     ],
+     "rascunho": [
+      "compara:src/components/contact-detail/commercial-tab/ProposalActions.tsx"
+     ],
+     "enviada": [
+      "compara:src/components/contact-detail/commercial-tab/ProposalActions.tsx"
+     ],
+     "visualizada": [
+      "compara:src/components/contact-detail/commercial-tab/ProposalActions.tsx"
      ],
      "reprocessing": [
       "compara:src/components/crm/CRMAutomationAuditLog.tsx",
@@ -217293,6 +217648,7 @@
      ],
      "won": [
       "compara:src/components/pipeline/DealDetailDrawer.tsx",
+      "compara:src/lib/dealClosing.ts",
       "escreve:src/components/pipeline/DealDetailDrawer.tsx"
      ],
      "offline": [
@@ -217362,7 +217718,8 @@
      ],
      "perdido": [
       "compara:src/hooks/useDealsAtRisk.ts",
-      "compara:src/hooks/useReportWidgets.ts"
+      "compara:src/hooks/useReportWidgets.ts",
+      "compara:src/lib/dealClosing.ts"
      ],
      "declined": [
       "compara:src/hooks/useDocumentTemplates.ts",
@@ -217429,6 +217786,9 @@
      "snoozed": [
       "compara:src/hooks/useSmartNotifications.ts",
       "escreve:src/hooks/useSmartNotifications.ts"
+     ],
+     "lost": [
+      "compara:src/lib/dealClosing.ts"
      ],
      "up": [
       "escreve:src/lib/systemHealth.ts",
@@ -240791,7 +241151,8 @@
     "where": [
      "compara:src/components/contact-detail/commercial-tab/DealsCard.tsx",
      "compara:src/hooks/useDealsAtRisk.ts",
-     "compara:src/hooks/useReportWidgets.ts"
+     "compara:src/hooks/useReportWidgets.ts",
+     "compara:src/lib/dealClosing.ts"
     ]
    },
    {
@@ -240909,7 +241270,8 @@
     "msg": "valor `perdido` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useDealsAtRisk.ts",
-     "compara:src/hooks/useReportWidgets.ts"
+     "compara:src/hooks/useReportWidgets.ts",
+     "compara:src/lib/dealClosing.ts"
     ]
    },
    {
@@ -248088,6 +248450,17 @@
    "path": "scripts/migration/verify/jit-checkpoint-audit.sql",
    "lines": 17
   },
+  "scripts/migration/verify/ledger-sync.mjs": {
+   "path": "scripts/migration/verify/ledger-sync.mjs",
+   "lines": 45,
+   "env": [
+    "PGHOST"
+   ],
+   "rule_comments": [
+    "Sem PGHOST, apenas avisa e sai 0 (mesma convencao de tests/rls/run.sh)."
+   ],
+   "doc": "!/usr/bin/env node Guarda de sincronia do ledger de migrations. Compara as versoes dos arquivos em supabase/migrations/ com as linhas de supabase_migrations.schema_migrations no banco apontado pelas variaveis PG*. Sai com 1 se houver divergencia em qualquer direcao: - versao no banco sem arquivo no …"
+  },
   "scripts/migration/verify/lock-wait-duration-guard.sql": {
    "path": "scripts/migration/verify/lock-wait-duration-guard.sql",
    "lines": 41,
@@ -252684,7 +253057,7 @@
   },
   "src/components/company-detail/CompanyCommercialTab.tsx": {
    "path": "src/components/company-detail/CompanyCommercialTab.tsx",
-   "lines": 249,
+   "lines": 258,
    "exports": [
     "function CompanyCommercialTab"
    ],
@@ -253141,7 +253514,7 @@
   },
   "src/components/contact-detail/ContactCommercialTab.tsx": {
    "path": "src/components/contact-detail/ContactCommercialTab.tsx",
-   "lines": 253,
+   "lines": 254,
    "exports": [
     "function ContactCommercialTab"
    ],
@@ -254260,6 +254633,27 @@
     "function MeetingsCard"
    ]
   },
+  "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx": {
+   "path": "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+   "lines": 85,
+   "exports": [
+    "function NovaPropostaForm"
+   ],
+   "html_constraints": [
+    {
+     "field": "nova-proposta-valor",
+     "rules": "type=number, min=0, step=0.01"
+    },
+    {
+     "field": "nova-proposta-desconto",
+     "rules": "type=number, min=0, max=100, step=0.01"
+    },
+    {
+     "field": "nova-proposta-validade",
+     "rules": "type=number, min=1, step=1"
+    }
+   ]
+  },
   "src/components/contact-detail/commercial-tab/NpsCard.tsx": {
    "path": "src/components/contact-detail/commercial-tab/NpsCard.tsx",
    "lines": 59,
@@ -254267,11 +254661,42 @@
     "function NpsCard"
    ]
   },
+  "src/components/contact-detail/commercial-tab/ProposalActions.tsx": {
+   "path": "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+   "lines": 104,
+   "exports": [
+    "function ProposalActions"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "rascunho",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enviada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "visualizada",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/contact-detail/commercial-tab/ProposalsCard.tsx": {
    "path": "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
-   "lines": 53,
+   "lines": 68,
    "exports": [
     "function ProposalsCard"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatarValor",
+     "params": "valor: number",
+     "body": ""
+    }
    ]
   },
   "src/components/contact-detail/commercial-tab/SatisfactionCard.tsx": {
@@ -254308,6 +254733,19 @@
      "value": "done",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx": {
+   "path": "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "Ações de proposta (máquina de estados das RPCs)",
+    "rascunho só oferece Enviar — send_proposal exige status rascunho",
+    "Enviar chama send_proposal com o id da proposta",
+    "Recusar pede confirmação e manda o motivo digitado",
+    "cancelar a confirmação não responde a proposta",
+    "a confirmação diz o efeito no negócio só quando existe negócio vinculado"
    ]
   },
   "src/components/contact-detail/contact-overview/LifeEventsSection.tsx": {
@@ -262461,7 +262899,7 @@
   },
   "src/components/pipeline/DealDetailDrawer.tsx": {
    "path": "src/components/pipeline/DealDetailDrawer.tsx",
-   "lines": 368,
+   "lines": 363,
    "exports": [
     "function DealDetailDrawer"
    ],
@@ -262514,21 +262952,6 @@
      "field": "status",
      "value": "won",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "won",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "won",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "won",
-     "kind": "compara"
     },
     {
      "field": "status",
@@ -265539,12 +265962,15 @@
   },
   "src/components/win-loss/WinLossCaptureDialog.tsx": {
    "path": "src/components/win-loss/WinLossCaptureDialog.tsx",
-   "lines": 139,
+   "lines": 166,
    "exports": [
     "function WinLossCaptureDialog"
    ],
    "errors": [
     "Erro ao salvar"
+   ],
+   "rule_comments": [
+    "fecha negócio nenhum. Se lançar, nada é gravado e o diálogo continua aberto."
    ]
   },
   "src/components/win-loss/WinLossInsightCard.tsx": {
@@ -272979,10 +273405,17 @@
   },
   "src/hooks/useContactProposals.ts": {
    "path": "src/hooks/useContactProposals.ts",
-   "lines": 41,
+   "lines": 49,
    "exports": [
+    "type StatusProposta",
     "interface ContactProposal",
     "function useContactProposals"
+   ],
+   "enums": [
+    {
+     "name": "StatusProposta",
+     "values": "rascunho | enviada | visualizada | aceita | rejeitada | expirada"
+    }
    ],
    "status_values": [
     {
@@ -281385,7 +281818,7 @@
   },
   "src/hooks/usePipeline.ts": {
    "path": "src/hooks/usePipeline.ts",
-   "lines": 284,
+   "lines": 309,
    "exports": [
     "interface PipelineDeal",
     "interface PipelineSummary",
@@ -281400,6 +281833,7 @@
     "function useStalledDeals",
     "function useVelocityMetrics",
     "function useMoveDeal",
+    "function useCloseDeal",
     "function useCreateDeal"
    ],
    "errors": [
@@ -281413,6 +281847,10 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "* Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC",
+    "não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro"
+   ],
    "hooks": [
     "useDealsPipeline",
     "usePipelineSummary",
@@ -281421,6 +281859,7 @@
     "useStalledDeals",
     "useVelocityMetrics",
     "useMoveDeal",
+    "useCloseDeal",
     "useCreateDeal"
    ],
    "temporal": [
@@ -281957,6 +282396,35 @@
    "doc": "============================================== PROACTIVE INTELLIGENCE ENGINE Combines DISC + VAK + Neuro + Carnegie + Interactions to generate Next Best Actions in real-time ==============================================",
    "hooks": [
     "useProactiveIntelligence"
+   ]
+  },
+  "src/hooks/useProposalActions.ts": {
+   "path": "src/hooks/useProposalActions.ts",
+   "lines": 112,
+   "exports": [
+    "interface NovaPropostaInput",
+    "function montarArgsCriarProposta",
+    "function useCriarProposta",
+    "function useEnviarProposta",
+    "function useResponderProposta"
+   ],
+   "errors": [
+    "A proposta não está mais aguardando resposta",
+    "A proposta não está mais em rascunho",
+    "Desconto deve ficar entre 0 e 100",
+    "Informe o título da proposta",
+    "Não foi possível confirmar a proposta criada",
+    "Validade deve ser um número de dias maior que zero",
+    "Valor da proposta inválido"
+   ],
+   "rule_comments": [
+    "aceita -> negócio ganho com o valor final da proposta; rejeitada -> negócio perdido.",
+    "UPDATE (em `deals`) antes do RETURN FOUND, então uma proposta aceita sem negócio"
+   ],
+   "hooks": [
+    "useCriarProposta",
+    "useEnviarProposta",
+    "useResponderProposta"
    ]
   },
   "src/hooks/useProximoPassoFeedback.ts": {
@@ -287479,6 +287947,25 @@
     "preserva o payload válido %j sem normalização"
    ]
   },
+  "src/hooks/__tests__/proposal-actions-contract.test.ts": {
+   "path": "src/hooks/__tests__/proposal-actions-contract.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "montarArgsCriarProposta",
+    "usa apenas nomes de argumento que a RPC aceita",
+    "nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige",
+    "aplica os padrões da RPC quando o formulário vem vazio",
+    "corta espaços do título",
+    "recusa título vazio (%s)",
+    "recusa valor negativo",
+    "recusa desconto fora de 0..100 (%s)",
+    "recusa validade inválida (%s)",
+    "allowlist do gateway external-data",
+    "%s está liberada",
+    "%s segue fora (quebrada em produção)"
+   ]
+  },
   "src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts": {
    "path": "src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts",
    "lines": 69,
@@ -288325,6 +288812,64 @@
      "name": "DEAL_RISK_ATTENTION_THRESHOLD",
      "value": "31"
     }
+   ]
+  },
+  "src/lib/dealClosing.test.ts": {
+   "path": "src/lib/dealClosing.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "Fechamento de negócio",
+    "ganho grava status, estágio de fechamento, 100% e a data de fechamento",
+    "perda grava 0% e preserva o estágio em que o negócio morreu",
+    "não reescreve a data de fechamento de um negócio já fechado (status %s)",
+    "status %s cai na coluna %s",
+    "status %s não é coluna terminal"
+   ]
+  },
+  "src/lib/dealClosing.ts": {
+   "path": "src/lib/dealClosing.ts",
+   "lines": 36,
+   "exports": [
+    "type DealOutcome",
+    "function colunaDeFechamento",
+    "function montarPayloadDeFechamento"
+   ],
+   "enums": [
+    {
+     "name": "DealOutcome",
+     "values": "won | lost"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ganho",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "won",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "perdido",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "lost",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Resultado do fechamento de um negócio, do ponto de vista de quem fecha. */",
+    "* Valores que significam \"negócio já fechado\" em `deals.status`. 'won'/'lost' são",
+    "* Coluna terminal do Kanban para um status, ou null se o negócio ainda está aberto. */",
+    "* Único lugar que define o que é gravado ao fechar um negócio — usado pela gaveta do",
+    "negócio e pelo Kanban, para os dois gravarem o mesmo. `closed_at` só é gravado quando",
+    "o negócio ainda não estava fechado: reabrir e fechar de novo não reescreve a data"
    ]
   },
   "src/lib/deployAllScript.test.ts": {
@@ -292343,14 +292888,45 @@
     "200"
    ]
   },
+  "src/pages/Pipeline.contract.test.tsx": {
+   "path": "src/pages/Pipeline.contract.test.tsx",
+   "lines": 173,
+   "is_test": true,
+   "errors": [
+    "coluna ${coluna} não encontrada"
+   ],
+   "rule_comments": [
+    "* Solta o negócio na coluna cujo título é `coluna`. */",
+    "ponderado = 1500 × 70% = 1.050; o negócio ganho (1500 × 100%) ficaria de fora"
+   ],
+   "tests": [
+    "Fechamento de negócio pelo Kanban do Pipeline",
+    "soltar em Ganho pede o motivo e não grava nada antes de confirmar",
+    "cancelar a captura não fecha o negócio",
+    "confirmar em Ganho grava o fechamento e depois o registro",
+    "confirmar em Perdido grava a perda preservando o estágio",
+    "falha ao fechar não grava o registro nem fecha o diálogo",
+    "arrastar entre colunas abertas continua usando o RPC de mover, sem fechar",
+    "negócio já ganho aparece na coluna Ganho, não em Fechamento",
+    "arrastar um negócio já fechado para uma coluna aberta não grava nada",
+    "os cartões do topo contam só negócio aberto, sem o já ganho"
+   ]
+  },
   "src/pages/Pipeline.tsx": {
    "path": "src/pages/Pipeline.tsx",
-   "lines": 461,
+   "lines": 511,
    "exports": [
     "function Pipeline"
    ],
    "errors": [
-    "Erro ao mover deal"
+    "Erro ao mover deal",
+    "Negócio já fechado — não é possível reabrir pela tela"
+   ],
+   "rule_comments": [
+    "Colunas terminais: arrastar para cá fecha o negócio e pede o motivo. Os ids são os",
+    "RPC só exclui os status legados em inglês (`status NOT IN ('won','lost')`), então negócio",
+    "com status 'ganho' entra como aberto e ganhar um negócio aumentaria o forecast. A conta é",
+    "Nada é gravado aqui: o diálogo do motivo é a própria confirmação. Fechar negócio"
    ],
    "calc_fns": [
     {
@@ -300751,7 +301327,7 @@
   },
   "supabase/functions/external-data/tables.ts": {
    "path": "supabase/functions/external-data/tables.ts",
-   "lines": 287,
+   "lines": 291,
    "exports": [
     "const ALLOWED_RPCS",
     "type AllowedRpc",
@@ -300761,6 +301337,9 @@
     "const USER_RLS_READ_ONLY_TABLES",
     "const GLOBAL_READ_ONLY_TABLES",
     "function isAllowedTable"
+   ],
+   "rule_comments": [
+    "create/send/respond apenas. update_proposal_status e get_proposal_metrics estão quebradas"
    ]
   },
   "supabase/functions/ficha360-conversation-summary/index.ts": {
@@ -313023,10 +313602,55 @@
   }
  },
  "git": {
-  "sha": "1735c949e0317e2f9503aa1ac1d113ef26253add",
+  "sha": "f1bb8cb493209a60229de857be3a6094593abaf0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f1bb8cb",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)",
+    "files": [
+     "src/components/company-detail/CompanyCommercialTab.tsx",
+     "src/components/contact-detail/ContactCommercialTab.tsx",
+     "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+     "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
+     "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
+     "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
+     "src/hooks/__tests__/proposal-actions-contract.test.ts",
+     "src/hooks/useContactProposals.ts",
+     "src/hooks/useProposalActions.ts",
+     "src/pages/ContatoDetalhe.tsx",
+     "supabase/functions/external-data/tables.ts"
+    ]
+   },
+   {
+    "sha": "f6f6650",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)",
+    "files": [
+     "src/components/pipeline/DealDetailDrawer.tsx",
+     "src/components/win-loss/WinLossCaptureDialog.tsx",
+     "src/hooks/usePipeline.ts",
+     "src/lib/dealClosing.test.ts",
+     "src/lib/dealClosing.ts",
+     "src/pages/Pipeline.contract.test.tsx",
+     "src/pages/Pipeline.tsx"
+    ]
+   },
+   {
+    "sha": "26eb9a4",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)",
+    "files": [
+     "docs/auditoria/ledger-20261202/RECONCILIACAO.md",
+     "scripts/automation.config.json",
+     "scripts/migration/verify/ledger-sync.mjs"
+    ]
+   },
    {
     "sha": "1735c94",
     "date": "2026-12-02",
@@ -313374,46 +313998,13 @@
      "docs/er-diagram.md",
      "scripts/docs/citacoes-baseline.json"
     ]
-   },
-   {
-    "sha": "2a33575",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(nurturing): execução avança de etapa em vez de travar no mesmo passo (#404)",
-    "files": [
-     "supabase/functions/nurturing-runner/index.ts"
-    ]
-   },
-   {
-    "sha": "f7d5ac8",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): reverte o storageState compartilhado, que deixou o CI intermitente (#417)",
-    "files": [
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-     "e2e/contacts-rapport.spec.ts",
-     "e2e/gap-modules-smoke.spec.ts",
-     "e2e/interacoes-prefs-back-button.spec.ts",
-     "e2e/smoke.spec.ts",
-     "e2e/support/auth.setup.ts",
-     "e2e/support/auth.ts",
-     "e2e/support/contacts.ts",
-     "playwright.config.ts",
-     "tests/e2e/hubs-smoke.spec.ts",
-     "tests/e2e/navigation.spec.ts"
-    ]
-   },
-   {
-    "sha": "8636f9b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 também no bun.lock (#416)",
-    "files": [
-     "bun.lock"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/ContatoDetalhe.tsx",
+    3
+   ],
    [
     "supabase/config.toml",
     3
@@ -313435,14 +314026,6 @@
     2
    ],
    [
-    "src/pages/ContatoDetalhe.tsx",
-    2
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
     "src/pages/Analytics.tsx",
     2
    ],
@@ -313451,47 +314034,51 @@
     2
    ],
    [
-    "tests/e2e/navigation.spec.ts",
-    2
-   ],
-   [
-    "src/components/contact-detail/ContactBehavioralTab.tsx",
+    "src/components/company-detail/CompanyCommercialTab.tsx",
     1
    ],
    [
-    "src/components/contact-detail/behavioral-tab/RapportCard.tsx",
+    "src/components/contact-detail/ContactCommercialTab.tsx",
     1
    ],
    [
-    "src/components/ficha-360/DadosPessoaisCard.tsx",
+    "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
     1
    ],
    [
-    "src/components/ficha-360/TagsInteresseCard.tsx",
+    "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
     1
    ],
    [
-    "src/hooks/useAIApprovals.ts",
+    "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
     1
    ],
    [
-    "src/hooks/useRapportIntelView.ts",
+    "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
     1
    ],
    [
-    "src/hooks/useRapportSources.test.tsx",
+    "src/hooks/__tests__/proposal-actions-contract.test.ts",
     1
    ],
    [
-    "src/hooks/useRapportSources.ts",
+    "src/hooks/useContactProposals.ts",
     1
    ],
    [
-    "src/components/crm/marketing/components/MQLCriteriaDialog.tsx",
+    "src/hooks/useProposalActions.ts",
     1
    ],
    [
-    "src/components/crm/marketing/components/MQLManager.tsx",
+    "supabase/functions/external-data/tables.ts",
+    1
+   ],
+   [
+    "src/components/pipeline/DealDetailDrawer.tsx",
+    1
+   ],
+   [
+    "src/components/win-loss/WinLossCaptureDialog.tsx",
     1
    ]
   ]

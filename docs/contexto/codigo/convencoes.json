@@ -6,29 +6,29 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (935)",
+   "src/components (937)",
    "src/pages (154)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (396)",
+   "src/hooks (397)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (76)",
+   "src/lib (77)",
    "src/data (46)",
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (134)",
-   "co-localizado (__tests__) (116)",
+   "co-localizado (*.test) (136)",
+   "co-localizado (__tests__) (118)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/migration (177)",
+   "scripts/migration (178)",
    "scripts/maintenance (15)",
    "scripts/hardening (10)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1098)"
+  ".tsx (1100)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)",
+   "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)",
+   "chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)",
    "fix(rapport): origem do hobby/interesse volta a aparecer no perfil (#443)",
-   "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)",
-   "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)",
-   "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)",
-   "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)"
+   "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)"
   ]
  },
  "pr_template": null,

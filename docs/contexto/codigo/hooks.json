@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 428,
+ "total": 429,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3034,7 +3034,7 @@
    "hooks_exportados": [
     "useContactProposals"
    ],
-   "linhas": 41,
+   "linhas": 49,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3044,12 +3044,13 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
     "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
     "src/hooks/useCompanyCommercial.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useContactRelationalData.ts",
@@ -7846,6 +7847,7 @@
   {
    "arquivo": "src/hooks/usePipeline.ts",
    "hooks_exportados": [
+    "useCloseDeal",
     "useCreateDeal",
     "useDealsPipeline",
     "useMoveDeal",
@@ -7855,7 +7857,7 @@
     "useVelocityMetrics",
     "useWeightedForecast"
    ],
-   "linhas": 284,
+   "linhas": 309,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7867,7 +7869,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/companies/PipelineSummaryCard.tsx",
     "src/components/dashboard/DealsAtRiskCard.tsx",
@@ -7881,9 +7883,10 @@
     "src/hooks/useDealSlipRisk.ts",
     "src/hooks/useDealsAtRisk.ts",
     "src/hooks/useNLPClosingProbability.ts",
+    "src/lib/dealClosing.ts",
     "src/pages/Pipeline.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/usePlaybooks.ts",
@@ -8053,6 +8056,31 @@
    "usado_por_arquivos": [
     "src/components/proactive-intelligence/ProactiveIntelligencePanel.tsx",
     "src/pages/ContatoDetalhe.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useProposalActions.ts",
+   "hooks_exportados": [
+    "useCriarProposta",
+    "useEnviarProposta",
+    "useResponderProposta"
+   ],
+   "linhas": 112,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useInvalidarPropostas",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
+    "src/components/contact-detail/commercial-tab/ProposalActions.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 302,
+ "total": 303,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -2203,6 +2203,17 @@
    "descricao": null,
    "linhas": 17,
    "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/migration/verify/ledger-sync.mjs",
+   "descricao": "Guarda de sincronia do ledger de migrations. Compara as versoes dos arquivos em supabase/migrations/ com as linhas de",
+   "linhas": 45,
+   "env": [
+    "PGHOST"
+   ],
    "npm_scripts": [],
    "workflows": [],
    "orfao": false

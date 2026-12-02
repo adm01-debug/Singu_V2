@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1735c949e0317e2f9503aa1ac1d113ef26253add",
+  "commit": "f1bb8cb493209a60229de857be3a6094593abaf0",
   "branch": "main",
-  "data_commit": "2026-12-02T12:12:19-03:00",
+  "data_commit": "2026-12-02T12:37:54-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f1bb8cb",
+    "data": "2026-12-02",
+    "assunto": "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)"
+   },
+   {
+    "sha": "f6f6650",
+    "data": "2026-12-02",
+    "assunto": "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)"
+   },
+   {
+    "sha": "26eb9a4",
+    "data": "2026-12-02",
+    "assunto": "chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)"
+   },
    {
     "sha": "1735c94",
     "data": "2026-12-02",
@@ -116,32 +131,17 @@
     "sha": "f5e4042",
     "data": "2026-12-01",
     "assunto": "fix(dashboard): \"Avançar\" e \"Ver lista completa\" eram botões sem ação (#421)"
-   },
-   {
-    "sha": "33db81b",
-    "data": "2026-12-01",
-    "assunto": "feat(analytics): botões Exportar e Atualizar passam a funcionar (REV-034)"
-   },
-   {
-    "sha": "af7280f",
-    "data": "2026-12-01",
-    "assunto": "chore(lint): cobre .mjs e .cjs no ESLint (PLT-011)"
-   },
-   {
-    "sha": "81b23fb",
-    "data": "2026-12-01",
-    "assunto": "fix(seg): política de senha forte no servidor e no front (#400)"
    }
   ],
-  "arquivos_mudados_7d": 255,
+  "arquivos_mudados_7d": 274,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 197
+    "mudancas": 198
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 33
+    "mudancas": 38
    },
    {
     "pasta": "src/components/layout",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/external-data",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "pasta": "src/components/crm",
@@ -198,47 +198,43 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "src/app/AppRoutes.tsx",
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 20
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "CHANGELOG.md",
     "mudancas": 19
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 19
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "CHANGELOG.md",
     "mudancas": 16
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 15
    },
    {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 12
+    "arquivo": "package-lock.json",
+    "mudancas": 14
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "arquivo": "package.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 11
    },
    {
@@ -250,58 +246,62 @@
     "mudancas": 10
    },
    {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 10
+   },
+   {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Analytics.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Contatos.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/evolution-webhook/messages.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/rls-exposure-guard.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 263
+    "commits": 266
    },
    {
     "autor": "dependabot[bot]",
@@ -326,24 +326,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4028,
-  "arquivos_codigo": 2331,
-  "linhas_codigo": 433148,
+  "arquivos_total": 4038,
+  "arquivos_codigo": 2340,
+  "linhas_codigo": 434038,
   "rotas": 128,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 79,
   "modulos": 148,
-  "componentes": 1098,
-  "hooks": 428,
+  "componentes": 1100,
+  "hooks": 429,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1140,
   "cron_jobs": 47,
-  "testes": 305,
+  "testes": 309,
   "workflows": 14,
-  "scripts": 302,
-  "docs_md": 168
+  "scripts": 303,
+  "docs_md": 169
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -607,8 +607,8 @@
    "linhas": 3292
   },
   "scripts/migration": {
-   "arquivos": 39,
-   "linhas": 5186
+   "arquivos": 40,
+   "linhas": 5231
   },
   "scripts/regras_negocio": {
    "arquivos": 5,
@@ -655,8 +655,8 @@
    "linhas": 678
   },
   "src/components": {
-   "arquivos": 1030,
-   "linhas": 153970
+   "arquivos": 1033,
+   "linhas": 154287
   },
   "src/config": {
    "arquivos": 1,
@@ -675,24 +675,24 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 466,
-   "linhas": 61039
+   "arquivos": 468,
+   "linhas": 61255
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 69414
   },
   "src/lib": {
-   "arquivos": 108,
-   "linhas": 9635
+   "arquivos": 110,
+   "linhas": 9720
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 170,
-   "linhas": 34312
+   "arquivos": 171,
+   "linhas": 34535
   },
   "src/store": {
    "arquivos": 1,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 182,
-   "linhas": 28898
+   "linhas": 28902
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -875,11 +875,11 @@
  ],
  "qualidade": {
   "any": 30,
-  "console_log": 187,
+  "console_log": 195,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 47
+  "arquivos_acima_500_linhas": 48
  },
  "todos": [
   {
@@ -1305,7 +1305,7 @@
    "VITE_APP_VERSION",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 5,
+  "ciclos_de_import": 6,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/gerar.unit.mjs:40",
    "scripts/ai-context/gerar.unit.mjs:41",

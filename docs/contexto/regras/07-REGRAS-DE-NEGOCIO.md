@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1735c949e0` · branch `main` · 2026-12-02 15:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1bb8cb493` · branch `main` · 2026-12-02 15:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1631,7 +1631,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
 | `status` | `closed_won` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +185 linhas — lista completa em `context.json` | | | |
+| … +189 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1714,6 +1714,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AnomalyType | error_spike \| latency_degradation \| suspicious_window \| volume_drop \| volume_spike \| schema_drift | `src/hooks/useConnectionAnomalies.ts` |
 | AnomalySeverity | low \| medium \| high \| critical | `src/hooks/useConnectionAnomalies.ts` |
 | ConnectionType | supabase_external \| bitrix24 \| n8n \| mcp_claude \| custom | `src/hooks/useConnections.ts` |
+| StatusProposta | rascunho \| enviada \| visualizada \| aceita \| rejeitada \| expirada | `src/hooks/useContactProposals.ts` |
 | TrendDirection | up \| stable \| down | `src/hooks/useContactSentimentTrend.ts` |
 | TagCategory | hobbies \| interests | `src/hooks/useContactTagsHistory.ts` |
 | ValidationStatus | valid \| invalid \| risky \| unreachable \| catchall \| unknown | `src/hooks/useContactValidationStatus.ts` |
@@ -1807,6 +1808,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `src/lib/circuitBreaker.ts` |
 | IsolatedFilterKey | q \| contact \| company \| direcao \| canais \| de \| ate \| sentimento | `src/lib/computeIsolatedFilterCounts.ts` |
 | DealRiskLevel | healthy \| attention \| high | `src/lib/deal-risk-constants.ts` |
+| DealOutcome | won \| lost | `src/lib/dealClosing.ts` |
 | DiffStatus | added \| removed \| changed \| equal | `src/lib/entityDiff.ts` |
 | GroupMode | by-contact \| by-company | `src/lib/groupInteractions.ts` |
 | IntelExportFormat | csv \| json \| tsv \| markdown | `src/lib/intelExportUniversal.ts` |
@@ -2463,6 +2465,9 @@ _nenhum item encontrado_
 | `contact-task-due` | type=date | `src/components/contact-detail/ContactTasksPanel.tsx` |
 | `date` | type=date | `src/components/contact-detail/LifeEventsTab.tsx` |
 | `completion-date` | type=date | `src/components/contact-detail/NextBestActionCard.tsx` |
+| `nova-proposta-valor` | type=number, min=0, step=0.01 | `src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx` |
+| `nova-proposta-desconto` | type=number, min=0, max=100, step=0.01 | `src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx` |
+| `nova-proposta-validade` | type=number, min=1, step=1 | `src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx` |
 | `purchase-date` | type=date | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
 | `mql-score` | type=number, min=0, max=100, min | `src/components/crm/marketing/components/MQLCriteriaDialog.tsx` |
 | `mql-prioridade` | type=number, min=0 | `src/components/crm/marketing/components/MQLCriteriaDialog.tsx` |
@@ -2657,6 +2662,10 @@ _nenhum item encontrado_
 - **formatCurrency(val: number | null)** — `src/components/contact-detail/commercial-tab/DealsLeadsPipelineCard.tsx`
   ```
   if (val == null) return '—'; return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val);
+  ```
+- **formatarValor(valor: number)** — `src/components/contact-detail/commercial-tab/ProposalsCard.tsx`
+  ```
+  
   ```
 - **ScorecardEditor()** — `src/components/conversation-intel/ScorecardEditor.tsx`
   ```
@@ -4792,7 +4801,7 @@ _nenhum item encontrado_
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +825 linhas — lista completa em `context.json` | |
+| … +833 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4828,7 +4837,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3407 testes em 280 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3441 testes em 284 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4912,6 +4921,7 @@ _nenhum item encontrado_
 | `scripts/ci/check-claude-md-integrity.test.mjs` | 12 | passa sem alteração nenhuma no working tree · reprova quando AGENTS.md é apagado · reprova quando uma seção obrigatória desaparece (título alterado) · reprova quando o conjunto (AGENTS.md + docs/agentes/) encolhe mais de 30% … |
 | `src/data/__tests__/triggerTemplatesVAK.test.ts` | 12 | VAK Trigger Templates · has at least 20 templates · all templates have unique IDs · all templates have required fields … |
 | `src/hooks/__tests__/contact-contracts.test.ts` | 12 | contrato canônico de contatos · normaliza arrays legados e preserva a versão real · rejeita JSON de array inválido: %s · respeita arrays canônicos vazios em vez de ressuscitar aliases legados … |
+| `src/hooks/__tests__/proposal-actions-contract.test.ts` | 12 | montarArgsCriarProposta · usa apenas nomes de argumento que a RPC aceita · nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige · aplica os padrões da RPC quando o formulário vem vazio … |
 | `src/lib/externalData.contract.test.ts` | 12 | escrita versionada distingue conflito de versão de transação abortada · permite nova tentativa com a mesma versão após %s · preserva metadados do CONCURRENT_EDIT estruturado · preserva o marcador legado sem JSON … |
 | `src/lib/__tests__/validation-schemas.test.ts` | 12 | Validation Schemas Excellence · emailSchema · should validate a valid email · should normalize email to lowercase and trimmed … |
 | `scripts/ci/check-test-inventory.test.mjs` | 11 | padroesDeWorkflow le os blocos run (dobrado, literal e de uma linha) · caminho citado fora de run (nome da etapa, comentario) nao cobre a suite · casaPadrao trata * como um nivel de diretorio e ** como qualquer nivel · suite Node fora dos blocos run vira orfa — e a allowlist a absolve … |
@@ -4934,6 +4944,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/confianca-metaprogramas.test.ts` | 10 | direcaoEConfianca · sem sinal nenhum, confiança é zero · empate técnico fica equilibrado em 50 · margem decidida aponta a direção e eleva a confiança … |
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
+| `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
 | `src/pages/mapa/geocoding.test.ts` | 10 | geocode · valida coordenadas e reutiliza apenas resultados válidos do cache · retorna null somente para busca válida sem resultados · propaga falhas HTTP e permite tentar novamente sem cache de falha … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
@@ -4978,6 +4989,7 @@ _nenhum item encontrado_
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |
 | `src/components/auth/__tests__/RequirePermission.test.tsx` | 6 | RequirePermission · bloqueia quem não tem papel atribuído (SEG-010: era fail-open) · não bloqueia quando a consulta de RBAC falhou · libera quando o papel tem a permissão … |
+| `src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx` | 6 | Ações de proposta (máquina de estados das RPCs) · rascunho só oferece Enviar — send_proposal exige status rascunho · Enviar chama send_proposal com o id da proposta · Recusar pede confirmação e manda o motivo digitado … |
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
@@ -4992,6 +5004,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/company-composite.contract.test.ts` | 6 | dados compostos da empresa no contrato canônico · converte os três formatos reais do formulário sem perder dados · identifica WhatsApp sem assumir um tipo de aparelho e mantém o enum canônico explícito · deduplica os aliases básicos sem substituir os metadados compostos … |
 | `src/hooks/__tests__/contact-detail-external-retry.test.tsx` | 6 | Consulta do contato disponível apenas na fonte externa · limpa somente a ficha cuja ausência foi confirmada nas duas fontes; cache=%s · limita retries de indisponibilidade sem declarar ausência; cache=%s · Recuperação da ficha com o cliente externo real e transporte simulado … |
 | `src/hooks/__tests__/create-task-contract.test.ts` | 6 | montarArgsCriarTarefa · usa apenas nomes de argumento que a RPC aceita · sempre envia os dois argumentos sem valor padrão · descarta campos do Task que a RPC não recebe … |
+| `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
 | `src/lib/__tests__/providerGuard.test.ts` | 6 | Provider Guard & Hierarchy · deve validar corretamente uma ordem de providers válida · deve detectar violação quando AuthProvider vem antes de BrowserRouter · deve detectar violação quando AuthProvider vem antes de QueryClientProvider … |
@@ -5349,6 +5362,7 @@ _nenhum item encontrado_
 | Request permission first | `src/components/settings/TourPreferencesPanel.tsx` |
 | noop: persistência não deve quebrar a troca visual | `src/components/theme/ThemeProvider.tsx` |
 | Mínimo de 44x44px conforme WCAG para melhor touch target mobile | `src/components/ui/button.tsx` |
+| fecha negócio nenhum. Se lançar, nada é gravado e o diálogo continua aberto. | `src/components/win-loss/WinLossCaptureDialog.tsx` |
 | MISSED DEADLINE | `src/data/carnegieFaceSaving.ts` |
 | * Validates if a transition between stages is business-compliant. | `src/domain/dealState.ts` |
 | mesma regra evita o usuario descobrir a politica so no erro cru do servidor. | `src/domain/validationSchemas.ts` |
@@ -5400,7 +5414,11 @@ _nenhum item encontrado_
 | * Situações calculadas pela própria view, na ordem em que o negócio as acompanha. */ | `src/hooks/useParceiros.ts` |
 | * - SSR-safe: lê do storage apenas após o mount (evita mismatch de hidratação). | `src/hooks/usePersistentBoolean.ts` |
 | - SECURITY: callers that store user-specific state MUST include the user ID in `key` | `src/hooks/usePersistentBoolean.ts` |
+| * Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC | `src/hooks/usePipeline.ts` |
+| não fecharia negócio nenhum. Sem atualização otimista: o negócio perdido sai do quadro | `src/hooks/usePipeline.ts` |
 | ').in('id', companyIds).limit(200) | `src/hooks/usePreContactBriefing.ts` |
+| aceita -> negócio ganho com o valor final da proposta; rejeitada -> negócio perdido. | `src/hooks/useProposalActions.ts` |
+| UPDATE (em `deals`) antes do RETURN FOUND, então uma proposta aceita sem negócio | `src/hooks/useProposalActions.ts` |
 | ').eq('user_id', user!.id).order('priority', { ascending: true }).limit(20), | `src/hooks/useRFMSegmentConfig.ts` |
 | ').eq('user_id', user!.id).order('created_at', { ascending: false }).limit(1), | `src/hooks/useRFMSegmentConfig.ts` |
 | tela. Idempotente: dispara apenas quando algum dos valores muda. | `src/hooks/useReportInfiniteScrollProgress.ts` |
@@ -5432,6 +5450,12 @@ _nenhum item encontrado_
 | Caminho rápido: aceita apenas a parte da data se vier ISO completo. | `src/lib/civilDate.ts` |
 | * Quantos itens do dataset bruto sobreviveriam se APENAS este filtro estivesse ativo. */ | `src/lib/computeIsolatedFilterCounts.ts` |
 | se APENAS aquele filtro estivesse aplicado (microdetalhe "isolado"). | `src/lib/computeIsolatedFilterCounts.ts` |
+| * Resultado do fechamento de um negócio, do ponto de vista de quem fecha. */ | `src/lib/dealClosing.ts` |
+| * Valores que significam "negócio já fechado" em `deals.status`. 'won'/'lost' são | `src/lib/dealClosing.ts` |
+| * Coluna terminal do Kanban para um status, ou null se o negócio ainda está aberto. */ | `src/lib/dealClosing.ts` |
+| * Único lugar que define o que é gravado ao fechar um negócio — usado pela gaveta do | `src/lib/dealClosing.ts` |
+| negócio e pelo Kanban, para os dois gravarem o mesmo. `closed_at` só é gravado quando | `src/lib/dealClosing.ts` |
+| o negócio ainda não estava fechado: reabrir e fechar de novo não reescreve a data | `src/lib/dealClosing.ts` |
 | Patterns that identify internal technical error messages that must not reach users. | `src/lib/errorMessages.ts` |
 | * Validação de magic bytes para garantir a integridade dos arquivos enviados. | `src/lib/fileValidation.ts` |
 | Em prod, persistimos apenas se for aviso importante ou erro | `src/lib/logger.ts` |
@@ -5452,6 +5476,10 @@ _nenhum item encontrado_
 | ').eq('user_id', user.id).limit(50), | `src/pages/Insights.tsx` |
 | ').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100), | `src/pages/Insights.tsx` |
 | Notification Permission Card */} | `src/pages/Notificacoes.tsx` |
+| Colunas terminais: arrastar para cá fecha o negócio e pede o motivo. Os ids são os | `src/pages/Pipeline.tsx` |
+| RPC só exclui os status legados em inglês (`status NOT IN ('won','lost')`), então negócio | `src/pages/Pipeline.tsx` |
+| com status 'ganho' entra como aberto e ganhar um negócio aumentaria o forecast. A conta é | `src/pages/Pipeline.tsx` |
+| Nada é gravado aqui: o diálogo do motivo é a própria confirmação. Fechar negócio | `src/pages/Pipeline.tsx` |
 | Registra a visualização pela RPC; acesso anônimo não pode atualizar a tabela diretamente. | `src/pages/PublicLandingPage.tsx` |
 | ").eq("contact_id", id).eq("user_id", user.id).order("analyzed_at", { ascending: false }).limit(50), | `src/pages/RelatorioContato.tsx` |
 | Executa sequencialmente com 600ms entre chamadas para não estourar rate limit. | `src/pages/admin/BehavioralRegenAudit.tsx` |
@@ -5504,6 +5532,7 @@ _nenhum item encontrado_
 | ─── RPC (call external database functions) — must run BEFORE table validation ─── | `supabase/functions/external-data/index.ts` |
 | ─── Table validation (for non-RPC actions) ─── | `supabase/functions/external-data/index.ts` |
 | o teste valida apenas o contrato de erro 401. | `supabase/functions/external-data/optimistic-locking_test.ts` |
+| create/send/respond apenas. update_proposal_status e get_proposal_metrics estão quebradas | `supabase/functions/external-data/tables.ts` |
 | ").eq("period_id", period_id).order("forecasted_amount", { ascending: false }).limit(50); | `supabase/functions/forecast-narrative/index.ts` |
 | ── Rate limit ── | `supabase/functions/generate-insights/index.ts` |
 | retornou). Duplicata de re-geração é evitada pela UI (limite de recentes). | `supabase/functions/generate-insights/index.ts` |
@@ -5575,20 +5604,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409210719_zapp_history_159_master_dashboard_v5.sql` |
-| FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409211613_zapp_history_169_master_dashboard_v6.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409211613_zapp_history_169_master_dashboard_v6.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409211613_zapp_history_169_master_dashboard_v6.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409211613_zapp_history_169_master_dashboard_v6.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409211613_zapp_history_169_master_dashboard_v6.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409211613_zapp_history_169_master_dashboard_v6.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_proximas_respostas LIMIT 20) pr), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409212244_zapp_history_179_master_dashboard_v7.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_proximas_respostas LIMIT 20) pr), | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409221035_zapp_history_189_master_dashboard_v8.sql` |
-| … +69 linhas — lista completa em `context.json` | |
+| … +85 linhas — lista completa em `context.json` | |
