@@ -105,8 +105,11 @@ export function useKeyboardShortcutsEnhanced(options: UseKeyboardShortcutsOption
       category: 'actions'
     },
     { 
+      // Ctrl/⌘+B sozinho recolhe o sidebar (SIDEBAR_KEYBOARD_SHORTCUT em
+      // src/components/ui/sidebar/sidebar-context.tsx:11); com shift não colide.
       key: 'b', 
       ctrl: true, 
+      shift: true, 
       action: () => window.dispatchEvent(new CustomEvent('quick-add-company')),
       description: 'Nova empresa',
       category: 'actions'
