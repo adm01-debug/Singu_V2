@@ -182,6 +182,7 @@ export const AppRoutes = () => {
         <Route path="/playbooks/battle-cards/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardDetailPage /></RequirePermission></Protected>} />
         <Route path="/playbooks/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookDetailPage /></RequirePermission></Protected>} />
         <Route path="/tarefas" element={<Protected><P.Tarefas /></Protected>} />
+        <Route path="/comissoes" element={<Protected><RequirePermission permission="view_sales"><P.Comissoes /></RequirePermission></Protected>} />
         <Route path="/sms-marketing" element={<Protected><P.SmsMarketing /></Protected>} />
         <Route path="/marketing" element={<Protected><P.MarketingHub /></Protected>} />
         <Route path="/marketing/forms/:id" element={<Protected><P.MarketingFormDetail /></Protected>} />

@@ -12,6 +12,7 @@ export const ROUTE_PERMISSIONS: Record<string, string> = {
   '/intelligence/auditoria': 'view_audit',
   '/intelligence/relacionamento/auditoria': 'view_audit',
   '/metas': 'view_goals',
+  '/comissoes': 'view_sales',
   '/sequencias': 'view_cadences',
   '/playbooks': 'view_playbooks',
   '/playbooks/:id': 'view_playbooks',
