@@ -42,7 +42,7 @@ BEGIN
 
   -- Rastro de actor_a, criado fora da RLS.
   INSERT INTO public.audit_log(id, table_name, record_id, action, user_id, entity_type)
-    VALUES (rastro, 'contacts', gen_random_uuid()::text, 'update', actor_a, 'contact');
+    VALUES (rastro, 'contacts', gen_random_uuid()::text, 'UPDATE', actor_a, 'contact');
 
   -- ───────── conta comum: não vê rastro alheio ─────────
   PERFORM set_config('request.jwt.claim.sub', actor_b::text, true);
@@ -84,7 +84,7 @@ BEGIN
 
   recusou := false;
   BEGIN
-    UPDATE public.audit_log SET action = 'adulterado' WHERE id = rastro;
+    UPDATE public.audit_log SET action = 'DELETE' WHERE id = rastro;
     GET DIAGNOSTICS changed = ROW_COUNT;
     IF changed <> 0 THEN
       RAISE EXCEPTION 'Dono adulterou o próprio rastro de auditoria';
