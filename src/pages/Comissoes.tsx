@@ -8,6 +8,8 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
+import { ComissoesGestaoTable } from '@/components/comissoes/ComissoesGestaoTable';
+import { usePodeGerirComissoes } from '@/hooks/useComissoesGestao';
 import {
   STATUS_COMISSAO, formatarReal, useCommissionDashboard, useMyCommissions,
   type CommissionDashboard,
@@ -136,6 +138,8 @@ function MinhasComissoes() {
 }
 
 export default function Comissoes() {
+  const podeGerir = usePodeGerirComissoes();
+
   return (
     <>
       <Helmet>
@@ -158,6 +162,12 @@ export default function Comissoes() {
         <DashboardErrorBoundary sectionName="Minhas comissões">
           <MinhasComissoes />
         </DashboardErrorBoundary>
+
+        {podeGerir && (
+          <DashboardErrorBoundary sectionName="Comissões da equipe">
+            <ComissoesGestaoTable />
+          </DashboardErrorBoundary>
+        )}
       </div>
     </>
   );
