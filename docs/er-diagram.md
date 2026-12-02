@@ -1,8 +1,8 @@
 # 📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM
 
-> Gerado a partir do schema real do banco canônico `pgxfvjmuubtbowutlide` em 01/12/2026
-> (`pg_constraint` + `pg_attribute`). O arquivo anterior tinha um bloco `erDiagram`
-> **vazio** desde 13/05/2026 (UX-026).
+> Gerado a partir do schema real do banco canônico `pgxfvjmuubtbowutlide`, conferido
+> em 02/12/2026 com a consulta de "Como regerar" abaixo. O arquivo anterior tinha um
+> bloco `erDiagram` **vazio** desde 13/05/2026 (UX-026).
 >
 > **Escopo:** as 22 tabelas do núcleo do CRM e as chaves estrangeiras **entre elas**.
 > O banco tem 431 tabelas em `public`; desenhar todas num só diagrama não é legível.
@@ -10,6 +10,13 @@
 >
 > Só as colunas de identidade, de dono e de relacionamento aparecem aqui — o tipo e a
 > lista completa de colunas de cada tabela estão no dicionário de dados.
+>
+> **`FK` aqui só marca a chave estrangeira desenhada no diagrama.** Coluna que aponta
+> para fora deste escopo, ou que não tem chave estrangeira nenhuma, aparece sem o
+> marcador: `user_roles.user_id` referencia `auth.users`; `companies.grupo_economico_id`
+> e `deals.loss_reason_id` referenciam tabelas fora do núcleo; `insights.user_id`,
+> `life_events.user_id`, `interactions.user_id` e os campos `bitrix_*` não têm chave
+> estrangeira para `profiles`.
 
 ```mermaid
 erDiagram
@@ -20,7 +27,7 @@ erDiagram
     }
     user_roles {
         uuid id PK
-        uuid user_id FK
+        uuid user_id
     }
     companies {
         uuid id PK
@@ -95,10 +102,8 @@ erDiagram
     }
     insights {
         uuid id PK
-        uuid user_id FK
+        uuid user_id
         uuid contact_id FK
-        uuid company_id FK
-        uuid interaction_id FK
         text title
     }
     alerts {
@@ -112,7 +117,7 @@ erDiagram
     }
     life_events {
         uuid id PK
-        uuid user_id FK
+        uuid user_id
         uuid contact_id FK
         text title
     }
@@ -157,12 +162,9 @@ erDiagram
         uuid company_id FK
     }
 
-    profiles ||--o{ user_roles : "papel do usuario"
     profiles ||--o{ tasks : "responsavel"
     profiles ||--o{ activities : "autor"
     profiles ||--o{ meetings : "organizador"
-    profiles ||--o{ life_events : "registrou"
-    profiles ||--o{ insights : "dono"
     profiles ||--o{ alerts : "destinatario"
     profiles ||--o{ deals : "dono"
     profiles ||--o{ proposals : "dono"
@@ -175,7 +177,6 @@ erDiagram
     companies ||--o{ proposals : "proposta da empresa"
     companies ||--o{ meetings : "reuniao da empresa"
     companies ||--o{ activities : "atividade da empresa"
-    companies ||--o{ insights : "insight da empresa"
     companies ||--o{ alerts : "alerta da empresa"
     companies ||--o{ company_phones : "telefone"
     companies ||--o{ company_emails : "e-mail"
@@ -198,12 +199,13 @@ erDiagram
     contacts ||--o{ contact_addresses : "endereco"
     contacts ||--o{ contact_social_media : "rede social"
 
+    tasks ||--o{ tasks : "subtarefa"
+
     deals ||--o{ tasks : "tarefa do negocio"
     deals ||--o{ proposals : "proposta do negocio"
     deals ||--o{ meetings : "reuniao do negocio"
 
     interactions ||--o{ activities : "gerou atividade"
-    interactions ||--o{ insights : "gerou insight"
     interactions ||--o{ alerts : "gerou alerta"
 ```
 
