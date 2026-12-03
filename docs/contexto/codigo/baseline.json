@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90be82024afaecc15af3f349293a146861526970",
+  "commit": "77ed3ec24b58bbbc295dde31b75cced5aa6ca18b",
   "branch": "main",
-  "data_commit": "2026-12-03T15:33:50-03:00",
+  "data_commit": "2026-12-03T16:27:59-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "77ed3ec",
+    "data": "2026-12-03",
+    "assunto": "fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)"
+   },
    {
     "sha": "90be820",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "4530f91",
     "data": "2026-12-02",
     "assunto": "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)"
-   },
-   {
-    "sha": "fe92a4b",
-    "data": "2026-12-02",
-    "assunto": "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)"
    }
   ],
-  "arquivos_mudados_7d": 265,
+  "arquivos_mudados_7d": 261,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -223,10 +223,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 12
    },
    {
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4063,
   "arquivos_codigo": 2363,
-  "linhas_codigo": 435998,
+  "linhas_codigo": 436053,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 34929
+   "linhas": 34984
   },
   "src/store": {
    "arquivos": 1,

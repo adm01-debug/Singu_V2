@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "90be82024afaecc15af3f349293a146861526970",
+  "sha": "77ed3ec24b58bbbc295dde31b75cced5aa6ca18b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-03 18:46 UTC",
+  "generated_at": "2026-12-03 19:28 UTC",
   "files_total": 4169,
   "code_files": 3683,
-  "code_lines": 495271
+  "code_lines": 495326
  },
  "version": "1.3.2",
- "facts_hash": "26bdc853a623d71c",
+ "facts_hash": "b1236c535a5b1447",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113752,7 +113752,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 34929,
+   "lines": 34984,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -131241,6 +131241,14 @@
    {
     "file": "src/pages/interacoes/InteracoesContent.tsx",
     "text": "(scrollIntoView usa block:'start' apenas no container, não move o caret)."
+   },
+   {
+    "file": "src/pages/mapa/geocoding.ts",
+    "text": "Política de uso do Nominatim: no máximo 1 requisição por segundo por aplicação."
+   },
+   {
+    "file": "src/pages/mapa/geocoding.ts",
+    "text": "O intervalo é compartilhado entre abas/telas, não apenas entre chamadas do mesmo batch."
    },
    {
     "file": "src/pages/mapa/geocoding.ts",
@@ -155319,6 +155327,11 @@
     "file": "src/pages/mapa/companyQueries.ts",
     "name": "PAGE_SIZE",
     "value": "500"
+   },
+   {
+    "file": "src/pages/mapa/geocoding.ts",
+    "name": "MIN_INTERVAL_MS",
+    "value": "1100"
    },
    {
     "file": "src/pages/mapa/relationshipScores.ts",
@@ -185475,6 +185488,10 @@
    },
    {
     "file": "src/pages/mapa/geocoding.test.ts",
+    "name": "respeita o intervalo global de 1 requisição por segundo entre buscas distintas"
+   },
+   {
+    "file": "src/pages/mapa/geocoding.test.ts",
     "name": "retorna null somente para busca válida sem resultados"
    },
    {
@@ -185488,6 +185505,10 @@
    {
     "file": "src/pages/mapa/geocoding.test.ts",
     "name": "propaga cancelamento em vez de retornar localização ausente"
+   },
+   {
+    "file": "src/pages/mapa/geocoding.test.ts",
+    "name": "não consulta o serviço quando o cancelamento ocorre durante a espera do intervalo"
    },
    {
     "file": "src/pages/mapa/geocoding.test.ts",
@@ -295240,15 +295261,17 @@
   },
   "src/pages/mapa/geocoding.test.ts": {
    "path": "src/pages/mapa/geocoding.test.ts",
-   "lines": 83,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "geocode",
     "valida coordenadas e reutiliza apenas resultados válidos do cache",
+    "respeita o intervalo global de 1 requisição por segundo entre buscas distintas",
     "retorna null somente para busca válida sem resultados",
     "propaga falhas HTTP e permite tentar novamente sem cache de falha",
     "a nova tentativa consulta um resultado ausente e mantém coordenadas já encontradas",
     "propaga cancelamento em vez de retornar localização ausente",
+    "não consulta o serviço quando o cancelamento ocorre durante a espera do intervalo",
     "buildLocationString",
     "prioriza cidade e estado do endereço normalizado",
     "aceita cidade da Receita somente quando é uma string",
@@ -295257,7 +295280,7 @@
   },
   "src/pages/mapa/geocoding.ts": {
    "path": "src/pages/mapa/geocoding.ts",
-   "lines": 45,
+   "lines": 59,
    "exports": [
     "function geocode",
     "function buildLocationString"
@@ -295270,7 +295293,15 @@
     "Falha na geocodificação: HTTP ${res.status}.",
     "Resposta inválida do serviço de geocodificação."
    ],
+   "params": [
+    {
+     "name": "MIN_INTERVAL_MS",
+     "value": "1100"
+    }
+   ],
    "rule_comments": [
+    "Política de uso do Nominatim: no máximo 1 requisição por segundo por aplicação.",
+    "O intervalo é compartilhado entre abas/telas, não apenas entre chamadas do mesmo batch.",
     "nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(location)}`,"
    ]
   },
@@ -314636,10 +314667,20 @@
   }
  },
  "git": {
-  "sha": "90be82024afaecc15af3f349293a146861526970",
+  "sha": "77ed3ec24b58bbbc295dde31b75cced5aa6ca18b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "77ed3ec",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)",
+    "files": [
+     "src/pages/mapa/geocoding.test.ts",
+     "src/pages/mapa/geocoding.ts"
+    ]
+   },
    {
     "sha": "90be820",
     "date": "2026-12-03",
@@ -315000,15 +315041,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "894bf4c",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(sms): destinatários da campanha voltam a ser gravados (MKT-002) (#429)",
-    "files": [
-     "supabase/functions/send-sms-campaign/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315049,6 +315081,14 @@
     2
    ],
    [
+    "src/pages/mapa/geocoding.test.ts",
+    1
+   ],
+   [
+    "src/pages/mapa/geocoding.ts",
+    1
+   ],
+   [
     "src/hooks/useQualidadeCadastral.ts",
     1
    ],
@@ -315082,14 +315122,6 @@
    ],
    [
     "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql",
-    1
-   ],
-   [
-    "tests/rls/commissions_deal_unico.sql",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edge-functions.yml",
     1
    ]
   ]

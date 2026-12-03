@@ -2571,11 +2571,11 @@
   {
    "arquivo": "src/pages/mapa/geocoding.test.ts",
    "tipo": "unit",
-   "linhas": 83,
+   "linhas": 124,
    "testa": [
     "src/pages/mapa/geocoding.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/pages/mapa/MapMarkerCluster.security.test.ts",

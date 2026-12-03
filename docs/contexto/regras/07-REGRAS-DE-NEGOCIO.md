@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `90be82024a` · branch `main` · 2026-12-03 18:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77ed3ec24b` · branch `main` · 2026-12-03 19:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3860,6 +3860,7 @@ _nenhum item encontrado_
 | `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
 | `RENDER_BATCH` | `60` | `src/pages/empresas/EmpresasContent.tsx` |
 | `PAGE_SIZE` | `500` | `src/pages/mapa/companyQueries.ts` |
+| `MIN_INTERVAL_MS` | `1100` | `src/pages/mapa/geocoding.ts` |
 | `PAGE_SIZE` | `500` | `src/pages/mapa/relationshipScores.ts` |
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
@@ -4866,7 +4867,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3508 testes em 298 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3510 testes em 298 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4953,6 +4954,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/proposal-actions-contract.test.ts` | 12 | montarArgsCriarProposta · usa apenas nomes de argumento que a RPC aceita · nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige · aplica os padrões da RPC quando o formulário vem vazio … |
 | `src/lib/externalData.contract.test.ts` | 12 | escrita versionada distingue conflito de versão de transação abortada · permite nova tentativa com a mesma versão após %s · preserva metadados do CONCURRENT_EDIT estruturado · preserva o marcador legado sem JSON … |
 | `src/lib/__tests__/validation-schemas.test.ts` | 12 | Validation Schemas Excellence · emailSchema · should validate a valid email · should normalize email to lowercase and trimmed … |
+| `src/pages/mapa/geocoding.test.ts` | 12 | geocode · valida coordenadas e reutiliza apenas resultados válidos do cache · respeita o intervalo global de 1 requisição por segundo entre buscas distintas · retorna null somente para busca válida sem resultados … |
 | `scripts/ci/check-test-inventory.test.mjs` | 11 | padroesDeWorkflow le os blocos run (dobrado, literal e de uma linha) · caminho citado fora de run (nome da etapa, comentario) nao cobre a suite · casaPadrao trata * como um nivel de diretorio e ** como qualquer nivel · suite Node fora dos blocos run vira orfa — e a allowlist a absolve … |
 | `scripts/hardening/hardening-cluster.test.mjs` | 11 | hardening: veredito coerente com a configuração do servidor de teste · check-replication-config acusa exatamente as configurações divergentes · check-client-tls acusa servidor com ssl desligado · hardening: cluster descartável com TLS e replicação lógica … |
 | `scripts/inventario/gerar-edge-tabela.test.mjs` | 11 | constantesDeString pega const de modulo e ignora const dentro de funcao · constantesDeString nao deixa chave desbalanceada dentro de string cegar os consts seguintes · constantesDeString ignora chave dentro de template literal de uma linha · extrairChamadas separa tabela de bucket e aceita a URL direta … |
@@ -4974,7 +4976,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
 | `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
-| `src/pages/mapa/geocoding.test.ts` | 10 | geocode · valida coordenadas e reutiliza apenas resultados válidos do cache · retorna null somente para busca válida sem resultados · propaga falhas HTTP e permite tentar novamente sem cache de falha … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
@@ -5532,6 +5533,8 @@ _nenhum item encontrado_
 | Pausa entre chamadas para respirar (rate limit + LLM cost). | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | Sequencial + delay pequeno para evitar rate-limit da IA | `src/pages/admin/InsightFeedbackAnalytics.tsx` |
 | (scrollIntoView usa block:'start' apenas no container, não move o caret). | `src/pages/interacoes/InteracoesContent.tsx` |
+| Política de uso do Nominatim: no máximo 1 requisição por segundo por aplicação. | `src/pages/mapa/geocoding.ts` |
+| O intervalo é compartilhado entre abas/telas, não apenas entre chamadas do mesmo batch. | `src/pages/mapa/geocoding.ts` |
 | nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(location)}`, | `src/pages/mapa/geocoding.ts` |
 | - data limite opcional, mas se informada deve ser hoje ou no futuro. | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | Regra do pico-fim | `src/types/cognitive-biases.ts` |
@@ -5646,6 +5649,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| … +90 linhas — lista completa em `context.json` | |
+| … +92 linhas — lista completa em `context.json` | |
