@@ -26,8 +26,14 @@ export async function withHandler(
     globalThis.fetch = (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
       if (url.origin === ${JSON.stringify(base)}) return originalFetch(input, init);
-      if (${mockAI} && (url.href === "https://api.deepseek.com/chat/completions" || url.href === "https://openrouter.ai/api/v1/chat/completions")) {
-        return Promise.resolve(Response.json({ choices: [{ message: { content: "{inválido}" } }] }));
+      if (${mockAI} && (url.href === "https://api.deepseek.com/chat/completions" || url.href === "https://openrouter.ai/api/v1/chat/completions" || url.href === "https://ai.gateway.lovable.dev/v1/chat/completions")) {
+        const analise = {
+          talk_ratio_rep: 60, talk_ratio_customer: 40, longest_monologue_seconds: 30, questions_asked: 2,
+          sentiment_overall: "neutral", sentiment_timeline: [], topics: [], objections: [],
+          action_items: [], key_moments: [], relatives_mentioned: [],
+        };
+        const message = { tool_calls: [{ function: { arguments: JSON.stringify(analise) } }] };
+        return Promise.resolve(Response.json({ choices: [{ message }] }));
       }
       return Promise.reject(new Error("Acesso externo proibido no teste: " + url.origin));
     };

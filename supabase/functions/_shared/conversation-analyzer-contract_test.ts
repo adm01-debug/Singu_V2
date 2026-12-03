@@ -2,7 +2,7 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { withHandler } from "./edge-test-harness.ts";
 
 // O select de interactions so aceita colunas reais: pedir uma inexistente faz o
-// PostgREST responder erro e a analise inteira falhar com 500.
+// PostgREST responder 400 e a analise inteira falhar antes de gerar qualquer IA.
 const interaction = {
   id: "22222222-2222-4222-8222-222222222222",
   user_id: "11111111-1111-4111-8111-111111111111",
@@ -13,34 +13,46 @@ const interaction = {
   title: "Ligacao",
 };
 
-function backend(selected: string[], seen: { value: string | null }) {
-  return async (req: Request): Promise<Response> => {
-    const url = new URL(req.url);
-    const table = url.pathname.split("/").pop();
-    if (req.method === "GET" && table === "interactions") {
-      seen.value = url.searchParams.get("select");
-      return Response.json(interaction);
-    }
-    void selected;
-    return Response.json([]);
-  };
-}
+// Colunas reais de interactions lidas do schema gerado, para o teste acompanhar o banco.
+const typesTs = await Deno.readTextFile(new URL("../../../src/integrations/supabase/types.ts", import.meta.url));
+const blocoInteractions = /interactions: \{\s*Row: \{([\s\S]*?)\}/.exec(typesTs)?.[1] ?? "";
+const COLUNAS_REAIS = new Set(
+  blocoInteractions.split("\n")
+    .map((linha) => /^\s*([a-z0-9_]+)\s*:/.exec(linha)?.[1])
+    .filter((coluna): coluna is string => Boolean(coluna)),
+);
 
-Deno.test("conversation-analyzer le interactions sem a coluna inexistente duration", async () => {
-  const seen: { value: string | null } = { value: null };
-  await withHandler("conversation-analyzer", backend([], seen), async submit => {
+const backend = async (req: Request): Promise<Response> => {
+  const url = new URL(req.url);
+
+  if (req.method === "GET" && url.pathname.endsWith("/interactions")) {
+    const select = url.searchParams.get("select") ?? "";
+    const desconhecidas = select.split(",").map(c => c.trim()).filter(c => c && !COLUNAS_REAIS.has(c));
+    // PostgREST recusa a consulta inteira quando a projecao cita coluna inexistente.
+    if (desconhecidas.length > 0) {
+      return Response.json({ code: "42703", message: `column interactions.${desconhecidas[0]} does not exist` }, { status: 400 });
+    }
+    // maybeSingle() exige Content-Range; sem ele o supabase-js trata 200 como erro.
+    return Response.json(interaction, { headers: { "Content-Range": "0-0/1" } });
+  }
+  return Response.json([]);
+};
+
+Deno.test("conversation-analyzer projeta apenas colunas reais de interactions", async () => {
+  const codigo = await Deno.readTextFile(new URL("../conversation-analyzer/index.ts", import.meta.url));
+  const select = /\.from\("interactions"\)\s*\n\s*\.select\("([^"]+)"\)/.exec(codigo)?.[1];
+  assertEquals(typeof select, "string", "select de interactions não encontrado");
+  const ausentes = select!.split(",").map((c) => c.trim()).filter((c) => c && !COLUNAS_REAIS.has(c));
+  assertEquals(ausentes, [], `colunas fora do schema: ${ausentes.join(", ")}`);
+});
+
+Deno.test("conversation-analyzer consulta interactions com colunas existentes", async () => {
+  await withHandler("conversation-analyzer", backend, async submit => {
     const response = await submit({ interaction_id: interaction.id }, { Authorization: "Bearer token-test" });
-    const columns = (seen.value ?? "").split(",").map(c => c.trim()).filter(Boolean);
-    // Colunas reais de interactions no schema gerado (src/integrations/supabase/types.ts:28486-28530).
-    const reais = new Set([
-      "id", "user_id", "contact_id", "content", "type", "duracao_segundos", "title",
-      "created_at", "channel", "direction", "sentiment", "transcription", "resumo", "assunto",
-    ]);
-    assertEquals(columns.length > 0, true);
-    assertEquals(columns.filter(c => !reais.has(c)), []);
-    void response;
-  }, false, base => ({
-    DEEPSEEK_API_KEY: "ia-simulada",
-    SUPABASE_URL: base,
-  }));
+    // O select inválido faz o PostgREST recusar a consulta; o handler transforma isso
+    // em 500 com a mensagem fixa, que é o sintoma a impedir.
+    const texto = await response.text();
+    assertEquals(response.status >= 500, false, texto);
+    assertEquals(texto.includes("Falha ao consultar interação"), false, texto);
+  }, true, base => ({ SUPABASE_URL: base }));
 });
