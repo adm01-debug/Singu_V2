@@ -147,7 +147,7 @@ export function HealthAlertsPanel() {
                       key={alert.id} 
                       alert={alert} 
                       onDismiss={dismissAlert}
-                      onNavigate={() => navigate(`/contatos/${alert.contact_id}`)}
+                      onNavigate={alert.contact_id ? () => navigate(`/contatos/${alert.contact_id}`) : undefined}
                     />
                   ))}
                 </AnimatePresence>
@@ -287,7 +287,7 @@ export function HealthAlertsPanel() {
 interface AlertCardProps {
   alert: HealthAlert;
   onDismiss: (id: string) => void;
-  onNavigate: () => void;
+  onNavigate?: () => void;
 }
 
 function AlertCard({ alert, onDismiss, onNavigate }: AlertCardProps) {
@@ -360,6 +360,7 @@ function AlertCard({ alert, onDismiss, onNavigate }: AlertCardProps) {
             size="icon" aria-label="Avançar"
             className="h-7 w-7"
             onClick={onNavigate}
+            disabled={!onNavigate}
           >
             <ArrowRight className="h-4 w-4" />
           </Button>
