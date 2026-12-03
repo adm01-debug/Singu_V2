@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "37afcbf3fe7d5aad1e40810e6acdce6f733c2998",
+  "commit": "808f4e8838e901a56b4f89c9486722bfde99e926",
   "branch": "main",
-  "data_commit": "2026-12-03T11:16:37-03:00",
+  "data_commit": "2026-12-03T11:16:55-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "808f4e8",
+    "data": "2026-12-03",
+    "assunto": "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)"
+   },
    {
     "sha": "37afcbf",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "d66804d",
     "data": "2026-12-02",
     "assunto": "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)"
-   },
-   {
-    "sha": "b60e585",
-    "data": "2026-12-02",
-    "assunto": "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)"
    }
   ],
-  "arquivos_mudados_7d": 280,
+  "arquivos_mudados_7d": 282,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 280
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4059,
+  "arquivos_total": 4061,
   "arquivos_codigo": 2361,
   "linhas_codigo": 435838,
   "rotas": 129,
@@ -338,7 +338,7 @@
   "hooks": 431,
   "edge_functions": 115,
   "tabelas": 544,
-  "migrations": 1140,
+  "migrations": 1141,
   "cron_jobs": 47,
   "testes": 321,
   "workflows": 14,

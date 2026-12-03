@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1140,
+ "migrations": 1141,
  "seeds": [],
  "avisos": [
   "224 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -13692,6 +13692,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "commissions_deal_id_unico",
+     "colunas": "deal_id",
+     "unico": true
+    },
     {
      "nome": "idx_commissions_deal_id",
      "colunas": "deal_id",

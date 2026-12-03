@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "37afcbf3fe7d5aad1e40810e6acdce6f733c2998",
+  "sha": "808f4e8838e901a56b4f89c9486722bfde99e926",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-03 14:17 UTC",
-  "files_total": 4165,
-  "code_files": 3679,
-  "code_lines": 495022
+  "generated_at": "2026-12-03 14:20 UTC",
+  "files_total": 4167,
+  "code_files": 3681,
+  "code_lines": 495111
  },
  "version": "1.3.2",
- "facts_hash": "77e7d4b704648bad",
+ "facts_hash": "a0ee077079b176a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -272,7 +272,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1317,
+   ".sql": 1319,
    ".tsx": 1236,
    ".ts": 960,
    ".mjs": 124,
@@ -86027,6 +86027,14 @@
     "unique": false,
     "where": "WHERE entity_id IS NOT NULL",
     "src": "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
+   },
+   {
+    "name": "commissions_deal_id_unico",
+    "table": "commissions",
+    "columns": "deal_id",
+    "unique": true,
+    "where": "WHERE deal_id IS NOT NULL",
+    "src": "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql"
    }
   ],
   "cron_jobs": [
@@ -87800,7 +87808,8 @@
    "supabase/migrations/20261201023500_registra_coop003_exec.sql",
    "supabase/migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql",
    "supabase/migrations/20261201101740_normaliza_sentiment_interactions.sql",
-   "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql"
+   "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
+   "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -114385,8 +114394,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1140,
-   "lines": 106176,
+   "files": 1141,
+   "lines": 106205,
    "tables": [
     "users"
    ],
@@ -114493,8 +114502,8 @@
   },
   {
    "module": "tests",
-   "files": 74,
-   "lines": 6771,
+   "files": 75,
+   "lines": 6831,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -114557,6 +114566,7 @@
     "tests/rls/authenticated_least_privilege.sql",
     "tests/rls/behavioral_sla_claim.sql",
     "tests/rls/canonical_contracts.sql",
+    "tests/rls/commissions_deal_unico.sql",
     "tests/rls/company_composite_contract.sql",
     "tests/rls/company_email_upsert_contract.sql",
     "tests/rls/contact-relation-concurrency.mjs",
@@ -313836,6 +313846,10 @@
    "path": "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
    "lines": 25
   },
+  "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql": {
+   "path": "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql",
+   "lines": 29
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -314216,6 +314230,11 @@
     "(current_setting('rls.contract_owner')::uuid, current_setting('rls.contract_contact')::uuid, 'nps', 'pending', now() + interval '1 day'),"
    ]
   },
+  "tests/rls/commissions_deal_unico.sql": {
+   "path": "tests/rls/commissions_deal_unico.sql",
+   "lines": 60,
+   "is_test": true
+  },
   "tests/rls/company_composite_contract.sql": {
    "path": "tests/rls/company_composite_contract.sql",
    "lines": 98,
@@ -314569,10 +314588,20 @@
   }
  },
  "git": {
-  "sha": "37afcbf3fe7d5aad1e40810e6acdce6f733c2998",
+  "sha": "808f4e8838e901a56b4f89c9486722bfde99e926",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "808f4e8",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)",
+    "files": [
+     "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql",
+     "tests/rls/commissions_deal_unico.sql"
+    ]
+   },
    {
     "sha": "37afcbf",
     "date": "2026-12-03",
@@ -314932,17 +314961,6 @@
      "supabase/functions/template-success-notifications/index.ts",
      "supabase/migrations/20261201023043_alerts_type_check_aceita_tipos_dos_produtores.sql"
     ]
-   },
-   {
-    "sha": "3d59aa7",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(metaprogramas): completa os 12 eixos, perfil do contato volta a carregar (#399)",
-    "files": [
-     "src/hooks/useMetaprogramAnalysis.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261201020401_metaprogram_analysis_12_eixos.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -314983,6 +315001,14 @@
     2
    ],
    [
+    "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql",
+    1
+   ],
+   [
+    "tests/rls/commissions_deal_unico.sql",
+    1
+   ],
+   [
     ".github/workflows/deploy-edge-functions.yml",
     1
    ],
@@ -315016,14 +315042,6 @@
    ],
    [
     "supabase/functions/comissoes-gestao/index.ts",
-    1
-   ],
-   [
-    "src/app/lazyPages.tsx",
-    1
-   ],
-   [
-    "src/components/layout/MobileSidebarDrawer.tsx",
     1
    ]
   ]

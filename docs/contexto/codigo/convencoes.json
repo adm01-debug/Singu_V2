@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)",
    "build(deps): bump supabase/setup-cli from 1 to 3 (#388)",
    "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)",
    "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)",
-   "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)",
-   "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)"
+   "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)"
   ]
  },
  "pr_template": null,
