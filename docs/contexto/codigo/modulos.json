@@ -2970,7 +2970,7 @@
   {
    "modulo": "components/contact-detail",
    "arquivos": 114,
-   "testes": 5,
+   "testes": 6,
    "linhas": 16052,
    "itens_menu": [],
    "telas": [],
@@ -3852,8 +3852,8 @@
   {
    "modulo": "components/dashboard",
    "arquivos": 47,
-   "testes": 1,
-   "linhas": 7396,
+   "testes": 2,
+   "linhas": 7397,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13168,7 +13168,7 @@
    "modulo": "pages",
    "arquivos": 119,
    "testes": 9,
-   "linhas": 26549,
+   "linhas": 26550,
    "itens_menu": [
     "ABM",
     "Análise PNL",

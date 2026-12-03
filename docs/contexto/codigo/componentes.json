@@ -6689,7 +6689,7 @@
     "HealthAlertsPanel"
    ],
    "export_default": null,
-   "linhas": 371,
+   "linhas": 372,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useHealthAlerts"
@@ -16068,7 +16068,7 @@
     "AdminConexoes"
    ],
    "export_default": "AdminConexoes",
-   "linhas": 173,
+   "linhas": 174,
    "dominio": "pages",
    "hooks_locais": [
     "useConnections",

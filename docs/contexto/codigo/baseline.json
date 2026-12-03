@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "808f4e8838e901a56b4f89c9486722bfde99e926",
+  "commit": "46eedc0f00fc8efd2adf9f3e6d09ee84a7ccce4c",
   "branch": "main",
-  "data_commit": "2026-12-03T11:16:55-03:00",
+  "data_commit": "2026-12-03T15:33:27-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "46eedc0",
+    "data": "2026-12-03",
+    "assunto": "fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)"
+   },
    {
     "sha": "808f4e8",
     "data": "2026-12-03",
@@ -126,26 +131,21 @@
     "sha": "3b0770c",
     "data": "2026-12-02",
     "assunto": "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)"
-   },
-   {
-    "sha": "d66804d",
-    "data": "2026-12-02",
-    "assunto": "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)"
    }
   ],
-  "arquivos_mudados_7d": 282,
+  "arquivos_mudados_7d": 265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
     "mudancas": 198
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 39
+    "pasta": "src/components/contact-detail",
+    "mudancas": 40
    },
    {
-    "pasta": "src/components/contact-detail",
-    "mudancas": 38
+    "pasta": "src/components/layout",
+    "mudancas": 39
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -172,6 +172,10 @@
     "mudancas": 19
    },
    {
+    "pasta": "src/components/dashboard",
+    "mudancas": 19
+   },
+   {
     "pasta": "docs/auditoria/planejado-x-implementado-20261128",
     "mudancas": 16
    },
@@ -181,10 +185,6 @@
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 16
-   },
-   {
-    "pasta": "src/components/dashboard",
     "mudancas": 16
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 281
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4061,
-  "arquivos_codigo": 2361,
-  "linhas_codigo": 435838,
+  "arquivos_total": 4063,
+  "arquivos_codigo": 2363,
+  "linhas_codigo": 435915,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1141,
   "cron_jobs": 47,
-  "testes": 321,
+  "testes": 323,
   "workflows": 14,
   "scripts": 303,
   "docs_md": 169
@@ -655,8 +655,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1043,
-   "linhas": 154941
+   "arquivos": 1045,
+   "linhas": 155017
   },
   "src/config": {
    "arquivos": 1,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 34873
+   "linhas": 34874
   },
   "src/store": {
    "arquivos": 1,

@@ -21,8 +21,8 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (140)",
-   "co-localizado (__tests__) (126)",
+   "co-localizado (*.test) (141)",
+   "co-localizado (__tests__) (127)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)",
    "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)",
    "build(deps): bump supabase/setup-cli from 1 to 3 (#388)",
    "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)",
-   "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)",
-   "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)"
+   "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)"
   ]
  },
  "pr_template": null,

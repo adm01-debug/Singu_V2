@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 321,
+ "total": 323,
  "por_tipo": {
   "contrato": 47,
   "e2e": 12,
   "pytest": 9,
-  "unit": 251
+  "unit": 253
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 140
+   "arquivos": 141
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 126
+   "arquivos": 127
   },
   {
    "padrao": "tests/",
@@ -838,6 +838,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "src/components/contact-detail/data-tab/ExtraDataCards.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/contact-detail/SalesActivitiesWidget.test.tsx",
    "tipo": "unit",
    "linhas": 17,
@@ -903,6 +912,15 @@
     "src/components/csat/CSATPanel.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/components/dashboard/HealthAlertsPanel.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/dashboard/widgets/PendingFollowupsWidget.contract.test.tsx",
@@ -2993,12 +3011,14 @@
   "src/components/contact-detail/SocialIntelligencePanel.tsx": 1,
   "src/components/contact-detail/SoftDeletePanel.tsx": 1,
   "src/components/contact-detail/commercial-tab/ProposalActions.tsx": 1,
+  "src/components/contact-detail/data-tab/ExtraDataCards.tsx": 1,
   "src/components/crm/NextBestAction.tsx": 1,
   "src/components/crm/commercial/OfferSuggestionsElite.tsx": 1,
   "src/components/crm/commercial/components/SocialMatchDetails.tsx": 2,
   "src/components/crm/marketing/components/MQLCriteriaDialog.tsx": 1,
   "src/components/crm/marketing/components/MQLManager.tsx": 1,
   "src/components/csat/CSATPanel.tsx": 1,
+  "src/components/dashboard/HealthAlertsPanel.tsx": 1,
   "src/components/dashboard/YourDaySection.tsx": 1,
   "src/components/dashboard/widgets/PendingFollowupsWidget.tsx": 1,
   "src/components/enroll/EnrollContactDialog.tsx": 1,
