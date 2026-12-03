@@ -161,13 +161,11 @@ Deno.serve(async (req) => {
   const hasDown = statuses.some(c => c.status === "down");
   const hasDegraded = statuses.some(c => c.status === "degraded");
   const hasUnavailable = statuses.some(c => c.status === "not_configured");
-  const overallStatus = hasDown
+  const overallStatus: "healthy" | "degraded" | "unhealthy" = hasDown
     ? "unhealthy"
-    : hasUnavailable
-      ? "unavailable"
-      : hasDegraded
-        ? "degraded"
-        : "healthy";
+    : hasDegraded || hasUnavailable
+      ? "degraded"
+      : "healthy";
 
   const response = {
     status: overallStatus,
@@ -183,7 +181,7 @@ Deno.serve(async (req) => {
     Deno.env.get("SUPABASE_URL") ?? "",
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   ).from("system_health_snapshots").insert({
-    status: overallStatus === "unavailable" ? "degraded" : overallStatus,
+    status: overallStatus,
     total_latency_ms: response.total_latency_ms,
     components,
   });
