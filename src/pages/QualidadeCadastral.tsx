@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ClipboardCheck, Copy, ExternalLink, Search, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, ClipboardCheck, Copy, ExternalLink, RefreshCw, Search, ShieldAlert } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,7 @@ import {
   useCnpjsInvalidos,
   useEmpresasIncompletas,
   usePendenciasQualidade,
+  useVinculoBitrix,
 } from '@/hooks/useQualidadeCadastral';
 
 const POR_PAGINA = 25;
@@ -265,6 +266,56 @@ function CnpjDuplicadoTab() {
   );
 }
 
+function VinculoBitrixTab() {
+  const { data, isLoading, error } = useVinculoBitrix();
+  const comVinculo = data?.com_vinculo ?? 0;
+  const semVinculo = data?.sem_vinculo ?? 0;
+  const total = data?.total ?? 0;
+  const pct = total > 0 ? Math.round((comVinculo / total) * 100) : null;
+
+  if (error) {
+    return (
+      <Card className="border-destructive/40">
+        <CardContent className="flex items-start gap-3 py-6">
+          <AlertTriangle className="mt-0.5 h-5 w-5 text-destructive" />
+          <p className="text-sm text-muted-foreground">
+            Nao foi possivel carregar o vinculo com o Bitrix: {error instanceof Error ? error.message : 'erro desconhecido'}
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader className="gap-1">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <RefreshCw className="h-4 w-4 text-muted-foreground" />
+          Vinculo com o Bitrix
+        </CardTitle>
+        <CardDescription>
+          Contatos com e sem bitrix_contact_id. Contato sem vinculo nao recebe atualizacao do CRM.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <p className="text-sm text-muted-foreground">Contatos</p>
+          <p className="text-2xl font-bold tabular-nums">{isLoading ? <Skeleton className="h-7 w-16" /> : formatNumero(total)}</p>
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Com vinculo</p>
+          <p className="text-2xl font-bold tabular-nums">{isLoading ? <Skeleton className="h-7 w-16" /> : formatNumero(comVinculo)}</p>
+          {pct !== null && <p className="mt-1 text-xs text-muted-foreground">{pct}% do total</p>}
+        </div>
+        <div>
+          <p className="text-sm text-muted-foreground">Sem vinculo</p>
+          <p className="text-2xl font-bold tabular-nums">{isLoading ? <Skeleton className="h-7 w-16" /> : formatNumero(semVinculo)}</p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 function IncompletasTab() {
   const { data, isLoading, error } = useEmpresasIncompletas();
   const [busca, setBusca] = useState('');
@@ -444,6 +495,7 @@ export default function QualidadeCadastral() {
             <TabsTrigger value="cnpj-invalido">CNPJ inválido</TabsTrigger>
             <TabsTrigger value="cnpj-duplicado">CNPJ repetido</TabsTrigger>
             <TabsTrigger value="incompletas">Cadastro incompleto</TabsTrigger>
+            <TabsTrigger value="vinculo-bitrix">Vinculo Bitrix</TabsTrigger>
           </TabsList>
 
           <TabsContent value="cnpj-invalido" className="mt-4">
@@ -454,6 +506,9 @@ export default function QualidadeCadastral() {
           </TabsContent>
           <TabsContent value="incompletas" className="mt-4">
             <IncompletasTab />
+          </TabsContent>
+          <TabsContent value="vinculo-bitrix" className="mt-4">
+            <VinculoBitrixTab />
           </TabsContent>
         </Tabs>
       </div>
