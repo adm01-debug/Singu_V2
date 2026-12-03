@@ -40,7 +40,7 @@ const backend = async (req: Request): Promise<Response> => {
 
 Deno.test("conversation-analyzer projeta apenas colunas reais de interactions", async () => {
   const codigo = await Deno.readTextFile(new URL("../conversation-analyzer/index.ts", import.meta.url));
-  const select = /\.from\("interactions"\)\s*\n\s*\.select\("([^"]+)"\)/.exec(codigo)?.[1];
+  const select = codigo.split(`.from("interactions")`)[1]?.split(`.select("`)[1]?.split(`")`)[0];
   assertEquals(typeof select, "string", "select de interactions não encontrado");
   const ausentes = select!.split(",").map((c) => c.trim()).filter((c) => c && !COLUNAS_REAIS.has(c));
   assertEquals(ausentes, [], `colunas fora do schema: ${ausentes.join(", ")}`);
