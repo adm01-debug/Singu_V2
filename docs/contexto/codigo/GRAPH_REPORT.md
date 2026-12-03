@@ -1,4 +1,4 @@
-# Graph Report - Singu_V2  (2026-12-02)
+# Graph Report - Singu_V2  (2026-12-03)
 
 ## Corpus Check
 - 4119 files · ~2,783,756 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5ca18663`
+- Built from commit: `37afcbf3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

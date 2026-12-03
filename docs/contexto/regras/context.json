@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5ca186636925e067bca43fd99197f897eb876c1e",
+  "sha": "37afcbf3fe7d5aad1e40810e6acdce6f733c2998",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-02 19:28 UTC",
+  "generated_at": "2026-12-03 14:17 UTC",
   "files_total": 4165,
   "code_files": 3679,
   "code_lines": 495022
@@ -314569,10 +314569,19 @@
   }
  },
  "git": {
-  "sha": "5ca186636925e067bca43fd99197f897eb876c1e",
+  "sha": "37afcbf3fe7d5aad1e40810e6acdce6f733c2998",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "37afcbf",
+    "date": "2026-12-03",
+    "author": "dependabot[bot]",
+    "subject": "build(deps): bump supabase/setup-cli from 1 to 3 (#388)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
    {
     "sha": "5ca1866",
     "date": "2026-12-02",
@@ -314934,24 +314943,6 @@
      "src/integrations/supabase/types.ts",
      "supabase/migrations/20261201020401_metaprogram_analysis_12_eixos.sql"
     ]
-   },
-   {
-    "sha": "b651d8b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(lint): resolve 11 das 33 supressões de react-refresh (PLT-009)",
-    "files": [
-     "src/components/celebrations/CelebrationProvider.tsx",
-     "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
-     "src/components/contact-detail/data-tab/RelativeDialog.tsx",
-     "src/components/features/WhatsNewModal.tsx",
-     "src/components/feedback/AriaLiveRegion.tsx",
-     "src/components/help/ContextualHelpTooltip.tsx",
-     "src/components/interactions/insights/SentimentChartTooltip.tsx",
-     "src/components/stakeholders/coalition-detection/CoalitionSubComponents.tsx",
-     "src/components/theme/ThemeProvider.tsx",
-     "src/hooks/useAuth.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -314992,6 +314983,10 @@
     2
    ],
    [
+    ".github/workflows/deploy-edge-functions.yml",
+    1
+   ],
+   [
     "src/components/comissoes/ComissoesGestaoTable.tsx",
     1
    ],
@@ -315029,10 +315024,6 @@
    ],
    [
     "src/components/layout/MobileSidebarDrawer.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useCommissions.contract.test.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ca186636925e067bca43fd99197f897eb876c1e",
+  "commit": "37afcbf3fe7d5aad1e40810e6acdce6f733c2998",
   "branch": "main",
-  "data_commit": "2026-12-02T16:23:31-03:00",
+  "data_commit": "2026-12-03T11:16:37-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "37afcbf",
+    "data": "2026-12-03",
+    "assunto": "build(deps): bump supabase/setup-cli from 1 to 3 (#388)"
+   },
    {
     "sha": "5ca1866",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "b60e585",
     "data": "2026-12-02",
     "assunto": "fix(empresas): importação e exportação voltam a usar as colunas reais (#430)"
-   },
-   {
-    "sha": "304bd72",
-    "data": "2026-12-02",
-    "assunto": "chore(deps): fecha o aviso alto do ws que travou o CI (#433)"
    }
   ],
-  "arquivos_mudados_7d": 296,
+  "arquivos_mudados_7d": 280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -214,24 +214,24 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
     "mudancas": 13
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "package-lock.json",
     "mudancas": 12
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/rls-exposure-guard.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Analytics.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "devin-ai-integration[bot]",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ca186636925e067bca43fd99197f897eb876c1e` (2026-12-02T16:23:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37afcbf3fe7d5aad1e40810e6acdce6f733c2998` (2026-12-03T11:16:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -471,7 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26679 nós · 42877 arestas · 3144 comunidades · grafo do commit `5ca18663`
+- 26679 nós · 42877 arestas · 3144 comunidades · grafo do commit `37afcbf3`
 - comunidades maiores: _shared/auth.ts (325), ref_integrations (290), ref_hooks (283), useAuth (282), ref_types (280), ref_lib (278), framer-motion (263), 02_tables.sql (259), react (255), 📖 Dicionário de Dados — SINGU CRM (224), lucide-react (221), react-router-dom (221)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -481,11 +481,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (20)
 - supabase/functions/external-data/tables.ts (20)
 - src/app/lazyPages.tsx (15)
-- .github/workflows/ci.yml (14)
 - docs/prod-readiness.md (14)
+- .github/workflows/ci.yml (13)
 - package.json (13)
-- CHANGELOG.md (12)
 - package-lock.json (12)
+- CHANGELOG.md (11)
 - docs/qa/security-definer-audit.md (11)
 - inventario/estado/banco.json (10)
 - inventario/estado/edges.json (10)
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `37afcbf` build(deps): bump supabase/setup-cli from 1 to 3 (#388)
 - 2026-12-02 `5ca1866` feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)
 - 2026-12-02 `dbcd617` feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)
 - 2026-12-02 `a738812` chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `9d5d6f2` fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)
 - 2026-12-02 `d424bf2` feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)
 - 2026-12-02 `f1bb8cb` feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)
-- 2026-12-02 `f6f6650` feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
