@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -43,7 +44,7 @@ export default function AdminConexoes() {
             </p>
           </div>
           <Button asChild variant="outline" size="sm">
-            <a href="/admin/conexoes/logs">Ver logs unificados</a>
+            <Link to="/admin/conexoes/logs">Ver logs unificados</Link>
           </Button>
         </header>
 

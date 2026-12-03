@@ -66,12 +66,12 @@ export function BitrixIntegrationCard({ contact }: Props) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">
-        {bitrixId && (
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">ID Bitrix</span>
-            <Badge variant="outline" className="tabular-nums">{bitrixId}</Badge>
-          </div>
-        )}
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-muted-foreground">Vínculo com o Bitrix</span>
+          {bitrixId
+            ? <Badge variant="outline" className="tabular-nums">ID {bitrixId}</Badge>
+            : <Badge variant="secondary">Ainda não enviado</Badge>}
+        </div>
         {bitrixCreatedAt && (
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground flex items-center gap-1">
