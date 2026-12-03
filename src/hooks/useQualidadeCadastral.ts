@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { callExternalRpc } from '@/lib/externalData';
+import { callExternalRpc, queryExternalData } from '@/lib/externalData';
 
 export interface PendenciasQualidade {
   generated_at: string | null;
@@ -23,6 +23,13 @@ export interface CnpjDuplicado {
   cnpj: string;
   count: number;
   company_ids: string[];
+}
+
+/** Contagem de contatos com e sem vinculo com o Bitrix (view do banco). */
+export interface VinculoBitrix {
+  total: number | null;
+  com_vinculo: number | null;
+  sem_vinculo: number | null;
 }
 
 export interface EmpresaIncompleta {
@@ -88,6 +95,26 @@ export function useEmpresasIncompletas(limite = 300) {
       const { data, error } = await callExternalRpc<EmpresaIncompleta[]>('get_incomplete_companies', { p_limit: limite });
       if (error) throw error;
       return data ?? [];
+    },
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** Le a view v_bitrix_coverage. A view pode nao existir em ambientes antigos:
+ *  nesse caso o erro e exposto na aba em vez de virar "nenhum resultado". */
+export function useVinculoBitrix() {
+  return useQuery({
+    queryKey: ['qualidade-cadastral-vinculo-bitrix'],
+    // A view nao esta na tipagem gerada do Supabase e o builder nao aceita o nome
+    // dinamico: a consulta passa pelo mesmo caminho externo das demais telas.
+    queryFn: async () => {
+      const { data, error } = await queryExternalData<VinculoBitrix>({
+        table: 'v_bitrix_coverage',
+        select: 'total,com_vinculo,sem_vinculo',
+        auditAccess: false,
+      });
+      if (error) throw error;
+      return data?.[0] ?? { total: 0, com_vinculo: 0, sem_vinculo: 0 };
     },
     staleTime: 5 * 60_000,
   });
