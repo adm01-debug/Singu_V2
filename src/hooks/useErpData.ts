@@ -29,8 +29,10 @@ export interface ErpProposal {
   [k: string]: unknown;
 }
 
-const CANDIDATE_PRODUCT_TABLES = ['vw_produtos', 'produtos', 'vw_products', 'products'];
-const CANDIDATE_PROPOSAL_TABLES = ['vw_propostas', 'propostas', 'vw_proposals'];
+const CANDIDATE_PRODUCT_TABLES = ['vw_produtos', 'vw_products', 'products'];
+// `proposals` é a única candidata na allowlist da external-data (sem filtro user_id); as demais
+// eram recusadas com 400 antes de qualquer consulta ao ERP.
+const CANDIDATE_PROPOSAL_TABLES = ['proposals'];
 
 async function tryFetch<T>(tables: string[], limit: number, filters?: Parameters<typeof queryExternalData>[0]['filters']): Promise<T[]> {
   let lastError = new Error('Não foi possível consultar os dados do ERP.');
