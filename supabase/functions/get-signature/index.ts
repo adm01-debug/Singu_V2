@@ -39,9 +39,10 @@ Deno.serve(async (req) => {
       });
     }
 
+    // user_id e document_id são obrigatórios em document_views (schema gerado).
     const { data: signature, error } = await supabase
       .from("document_signatures")
-      .select("id, signer_name, signer_email, rendered_html, status, viewed_at, signed_at, declined_at, expires_at, created_at")
+      .select("id, user_id, document_id, signer_name, signer_email, rendered_html, status, viewed_at, signed_at, declined_at, expires_at, created_at")
       .eq("signature_token", token)
       .maybeSingle();
 
@@ -81,12 +82,16 @@ Deno.serve(async (req) => {
     // Track view (best-effort)
     const viewerIp = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || null;
     const ua = req.headers.get("user-agent") || null;
-    await bestEffortWrite(supabase.from("document_views").insert({
-      signature_id: signature.id,
-      viewer_ip: viewerIp,
-      viewer_user_agent: ua,
-      viewer_email: signature.signer_email,
-    }), "document_views insert error:");
+    if (signature.user_id && signature.document_id) {
+      await bestEffortWrite(supabase.from("document_views").insert({
+        document_id: signature.document_id,
+        user_id: signature.user_id,
+        signature_id: signature.id,
+        viewer_ip: viewerIp,
+        viewer_user_agent: ua,
+        viewer_email: signature.signer_email,
+      }), "document_views insert error:");
+    }
 
     return new Response(JSON.stringify(signature), {
       headers: { ...cors, "Content-Type": "application/json" },
