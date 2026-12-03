@@ -55,11 +55,18 @@ for f in "$TESTS"/*.sql; do
     # "canceling statement due to statement timeout", mensagem que o retry abaixo
     # não reconhece — a execução falhava em vez de tentar de novo.
     echo "SET LOCAL statement_timeout = '190s';"
+    # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
+    # improvisados: o fixture roda em savepoint revertido, sem deixar tabela temporaria
+    # public.zz_* visivel para a verificacao de cobertura (que falhava com a tabela de
+    # uma execucao anterior da propria matriz).
+    echo 'SAVEPOINT fixture_side_effects;'
+    echo '-- probe:fixture-savepoint'
     echo "SELECT pg_advisory_xact_lock(hashtext('singu-rls-gate'));"
     echo "SET LOCAL lock_timeout = '5s';"
     echo "SET LOCAL statement_timeout = '60s';"
     for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
     echo "\\i '$WORK/body_$name'"
+    echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
     echo 'ROLLBACK;'
   } > "$WORK/run_$name"
 

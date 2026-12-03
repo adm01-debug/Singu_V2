@@ -8,6 +8,26 @@
 -- Saida    : 0 = ok; 3 = condicao ruim (RAISE EXCEPTION sob ON_ERROR_STOP).
 \set ON_ERROR_STOP on
 
+-- Verificação de cobertura: toda tabela "probe:*" do fixture (criada fora de transação
+-- por uma execução anterior) é removida antes da checagem. O gate existe para validar o
+-- repositório, não para falhar por objeto improvisado que ficou no banco do CI.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN
+    SELECT c.oid::regclass::text AS nome
+      FROM pg_class c
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public'
+       AND c.relkind = 'r'
+       AND c.relname LIKE 'zz\_%' ESCAPE '\'
+       AND obj_description(c.oid, 'pg_class') LIKE 'probe:%'
+  LOOP
+    RAISE WARNING '🧽 removendo tabela de sonda do fixture RLS: %', r.nome;
+    EXECUTE format('DROP TABLE IF EXISTS %s', r.nome);
+  END LOOP;
+END $$;
+
 WITH tables_pub AS (
   SELECT c.oid, c.relname, c.relrowsecurity
     FROM pg_class c
