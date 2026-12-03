@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46eedc0f00fc8efd2adf9f3e6d09ee84a7ccce4c",
+  "commit": "90be82024afaecc15af3f349293a146861526970",
   "branch": "main",
-  "data_commit": "2026-12-03T15:33:27-03:00",
+  "data_commit": "2026-12-03T15:33:50-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "90be820",
+    "data": "2026-12-03",
+    "assunto": "feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)"
+   },
    {
     "sha": "46eedc0",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "fe92a4b",
     "data": "2026-12-02",
     "assunto": "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)"
-   },
-   {
-    "sha": "3b0770c",
-    "data": "2026-12-02",
-    "assunto": "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)"
    }
   ],
   "arquivos_mudados_7d": 265,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 282
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4063,
   "arquivos_codigo": 2363,
-  "linhas_codigo": 435915,
+  "linhas_codigo": 435998,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -676,7 +676,7 @@
   },
   "src/hooks": {
    "arquivos": 473,
-   "linhas": 61724
+   "linhas": 61752
   },
   "src/integrations": {
    "arquivos": 3,
@@ -692,7 +692,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 34874
+   "linhas": 34929
   },
   "src/store": {
    "arquivos": 1,
@@ -879,7 +879,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 48
+  "arquivos_acima_500_linhas": 49
  },
  "todos": [
   {

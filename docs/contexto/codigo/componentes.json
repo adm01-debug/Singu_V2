@@ -18084,13 +18084,14 @@
     "QualidadeCadastral"
    ],
    "export_default": "QualidadeCadastral",
-   "linhas": 462,
+   "linhas": 517,
    "dominio": "pages",
    "hooks_locais": [
     "useCnpjsDuplicados",
     "useCnpjsInvalidos",
     "useEmpresasIncompletas",
-    "usePendenciasQualidade"
+    "usePendenciasQualidade",
+    "useVinculoBitrix"
    ],
    "tabelas": [],
    "edges": [],

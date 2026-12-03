@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46eedc0f00fc8efd2adf9f3e6d09ee84a7ccce4c` (2026-12-03T15:33:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90be82024afaecc15af3f349293a146861526970` (2026-12-03T15:33:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4063 |
 | arquivos_codigo | 2363 |
-| linhas_codigo | 435915 |
+| linhas_codigo | 435998 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 6 | 714 | 74 | 235 |
+| app | 0 | 0 | 6 | 715 | 74 | 235 |
 | components/abm | 0 | 0 | 9 | 20 | 3 | 6 |
 | components/admin | 0 | 0 | 46 | 37 | 14 | 19 |
 | components/analytics | 0 | 0 | 44 | 92 | 3 | 26 |
@@ -118,10 +118,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/win-loss | 0 | 0 | 8 | 18 | 3 | 5 |
 | data | 0 | 0 | 46 | 6 | 1 | 6 |
 | domain | 0 | 0 | 8 | 1 | 1 | 2 |
-| hooks | 0 | 0 | 397 | 687 | 58 | 211 |
+| hooks | 0 | 0 | 397 | 688 | 58 | 211 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 1 |
 | lib | 0 | 0 | 73 | 26 | 3 | 13 |
-| pages | 66 | 119 | 119 | 692 | 72 | 229 |
+| pages | 66 | 119 | 119 | 693 | 72 | 229 |
 | pages/admin | 7 | 8 | 9 | 368 | 33 | 108 |
 | pages/cadastro | 0 | 0 | 5 | 6 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -471,8 +471,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26689 nós · 42893 arestas · 3136 comunidades · grafo do commit `46eedc0f`
-- comunidades maiores: _shared/auth.ts (325), ref_lib (292), useAuth (262), 02_tables.sql (259), framer-motion (256), ref_hooks (237), react (236), react-router-dom (234), react-helmet-async (233), 📖 Dicionário de Dados — SINGU CRM (224), date-fns (221), lucide-react (203)
+- 26692 nós · 42897 arestas · 3144 comunidades · grafo do commit `90be8202`
+- comunidades maiores: ref_lib (711), ref_hooks (547), sonner (295), framer-motion (295), _shared/auth.ts (282), react (271), 02_tables.sql (259), react-router-dom (242), 📖 Dicionário de Dados — SINGU CRM (224), date-fns (220), ref_components (215), withAuth (199)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `90be820` feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)
 - 2026-12-03 `46eedc0` fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)
 - 2026-12-03 `808f4e8` fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)
 - 2026-12-03 `37afcbf` build(deps): bump supabase/setup-cli from 1 to 3 (#388)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `ddd41b1` fix(atalhos): ⌘B deixa de abrir "Nova empresa" junto com recolher o sidebar (#449)
 - 2026-12-02 `715e984` feat(menu): contador de pendências nos itens do menu e "+" de criação rápida (#450)
 - 2026-12-02 `4245864` fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)
-- 2026-12-02 `9d5d6f2` fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

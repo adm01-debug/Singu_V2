@@ -8230,9 +8230,10 @@
     "useCnpjsDuplicados",
     "useCnpjsInvalidos",
     "useEmpresasIncompletas",
-    "usePendenciasQualidade"
+    "usePendenciasQualidade",
+    "useVinculoBitrix"
    ],
-   "linhas": 94,
+   "linhas": 122,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
