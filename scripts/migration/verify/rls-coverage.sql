@@ -15,6 +15,9 @@ WITH tables_pub AS (
    WHERE n.nspname = 'public'
      AND c.relkind = 'r'
      AND c.relname NOT LIKE '\_%' ESCAPE '\'
+     -- zz_* e prefixo reservado a sonda dos testes de RLS. Quando uma execucao nao
+     -- limpa o objeto, a tabela improvisada nao pode derrubar o gate do produto.
+     AND c.relname NOT LIKE 'zz\_%' ESCAPE '\'
      -- partições herdam as policies da tabela-particionada (pg_policy só na pai)
      AND NOT EXISTS (SELECT 1 FROM pg_inherits i WHERE i.inhrelid = c.oid)
 ),
@@ -51,6 +54,9 @@ BEGIN
       LEFT JOIN pg_policy p ON p.polrelid = c.oid
      WHERE n.nspname = 'public' AND c.relkind = 'r'
        AND c.relname NOT LIKE '\_%' ESCAPE '\'
+     -- zz_* e prefixo reservado a sonda dos testes de RLS. Quando uma execucao nao
+     -- limpa o objeto, a tabela improvisada nao pode derrubar o gate do produto.
+     AND c.relname NOT LIKE 'zz\_%' ESCAPE '\'
        AND NOT EXISTS (SELECT 1 FROM pg_inherits i WHERE i.inhrelid = c.oid)
      GROUP BY c.oid, c.relname, c.relrowsecurity
     HAVING NOT bool_or(c.relrowsecurity) OR COUNT(p.polname) = 0
