@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildLocationString, geocode } from './geocoding';
 
 const jsonResponse = (payload: unknown, status = 200) => new Response(JSON.stringify(payload), { status });
@@ -6,12 +6,35 @@ const jsonResponse = (payload: unknown, status = 200) => new Response(JSON.strin
 afterEach(() => vi.unstubAllGlobals());
 
 describe('geocode', () => {
+  // O intervalo global do Nominatim é compartilhado entre chamadas de todo o app;
+  // cada teste espera 1,2s para ocupar o próximo espaço após o teste anterior.
+  beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true, advanceTimeDelta: 1200 }));
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('valida coordenadas e reutiliza apenas resultados válidos do cache', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse([{ lat: '-23.5505', lon: '-46.6333' }]));
+    const fetchMock = vi.fn(() => Promise.resolve(jsonResponse([{ lat: '-23.5505', lon: '-46.6333' }])));
     vi.stubGlobal('fetch', fetchMock);
     expect(await geocode('São Paulo, SP')).toEqual({ lat: -23.5505, lng: -46.6333 });
     expect(await geocode('  SÃO PAULO, SP  ')).toEqual({ lat: -23.5505, lng: -46.6333 });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('respeita o intervalo global de 1 requisição por segundo entre buscas distintas', async () => {
+    const urls: string[] = [];
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      urls.push(String(input));
+      return Promise.resolve(jsonResponse([{ lat: '10', lon: '20' }]));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const done = Promise.all([geocode('Cidade Um, Brasil'), geocode('Cidade Dois, Brasil')]);
+    await vi.advanceTimersByTimeAsync(1_200);
+    await done;
+    expect(urls).toHaveLength(2);
+    expect(urls[0]).toContain('Cidade%20Um');
+    expect(urls[1]).toContain('Cidade%20Dois');
   });
 
   it('retorna null somente para busca válida sem resultados', async () => {
@@ -53,11 +76,29 @@ describe('geocode', () => {
 
   it('propaga cancelamento em vez de retornar localização ausente', async () => {
     const controller = new AbortController();
-    controller.abort();
-    const fetchMock = vi.fn().mockRejectedValue(new DOMException('Cancelado', 'AbortError'));
+    const fetchMock = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => {
+      controller.abort();
+      expect(init?.signal).toBe(controller.signal);
+      return Promise.reject(new DOMException('Cancelado', 'AbortError'));
+    });
     vi.stubGlobal('fetch', fetchMock);
-    await expect(geocode('Busca cancelada', controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+    const pending = geocode('Busca cancelada', controller.signal);
+    pending.catch(() => {});
+    await vi.advanceTimersByTimeAsync(1_200);
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
     expect(fetchMock).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ signal: controller.signal }));
+  });
+
+  it('não consulta o serviço quando o cancelamento ocorre durante a espera do intervalo', async () => {
+    const controller = new AbortController();
+    const fetchMock = vi.fn(() => Promise.resolve(jsonResponse([{ lat: '10', lon: '20' }])));
+    vi.stubGlobal('fetch', fetchMock);
+    const pending = geocode('Busca fila cancelada', controller.signal);
+    pending.catch(() => {});
+    controller.abort();
+    await vi.advanceTimersByTimeAsync(1_200);
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
