@@ -261,7 +261,7 @@ ${interaction.content.slice(0, 12000)}`;
       user_id: userId,
       interaction_id: interactionId,
       contact_id: interaction.contact_id,
-      duration_seconds: interaction.duracao_segundos ?? interaction.duration ?? null,
+      duration_seconds: interaction.duracao_segundos ?? null,
       talk_ratio_rep: analysis.talk_ratio_rep,
       talk_ratio_customer: analysis.talk_ratio_customer,
       longest_monologue_seconds: analysis.longest_monologue_seconds ?? null,
