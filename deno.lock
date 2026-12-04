@@ -104,6 +104,7 @@
     "npm:vitest@^5.1.1": "5.1.2_@types+node@25.9.12_@vitest+coverage-v8@5.1.1_jsdom@20.0.3_vite@6.4.6",
     "npm:web-vitals@^5.3.0": "5.3.0",
     "npm:workbox-build@7.4.1": "7.4.1",
+    "npm:zod@3.23.8": "3.23.8",
     "npm:zod@^4.6.7": "4.6.7",
     "npm:zustand@^5.1.0": "5.1.0_@types+react@18.3.32_react@18.3.1"
   },
@@ -1274,11 +1275,11 @@
         "@standard-schema/utils",
         "ajv@8.20.0",
         "react-hook-form",
-        "zod"
+        "zod@4.6.7"
       ],
       "optionalPeers": [
         "ajv@8.20.0",
-        "zod"
+        "zod@4.6.7"
       ]
     },
     "@humanfs/core@0.19.2": {
@@ -3307,7 +3308,7 @@
       "dependencies": [
         "devtools-protocol",
         "mitt",
-        "zod"
+        "zod@4.6.7"
       ]
     },
     "class-variance-authority@0.7.1": {
@@ -7087,6 +7088,9 @@
     },
     "yocto-queue@0.1.0": {
       "integrity": "sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q=="
+    },
+    "zod@3.23.8": {
+      "integrity": "sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g=="
     },
     "zod@4.6.7": {
       "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
