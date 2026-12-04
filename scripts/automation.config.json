@@ -722,6 +722,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-bbb4424394ef4ca1",
+      "kind": "legacy",
+      "files": ["scripts/check-jwt-parity.mjs"],
+      "manual": ["node", "scripts/check-jwt-parity.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-221f5110ed52da22",
+      "kind": "legacy",
+      "files": ["scripts/check-jwt-parity.test.mjs"],
+      "manual": ["node", "--test", "scripts/check-jwt-parity.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-51b9e18f22ee3e3f",
       "kind": "legacy",
       "files": ["scripts/check-publish-gates.test.mjs"],

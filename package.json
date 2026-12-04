@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "preview": "vite preview",
     "check:edge-imports": "node scripts/check-edge-imports.mjs",
+    "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
     "test": "vitest run",
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage --reporter=default",
