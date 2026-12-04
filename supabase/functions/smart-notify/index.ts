@@ -31,6 +31,32 @@ Deno.serve(async (req) => {
 
     if (usersError) throw usersError;
 
+    // F/F54: `contact_automation_settings.escalation_role` estava sendo lido mas nunca usado — o
+    // escalonamento caia no telefone do proprio responsavel. Carregamos user_roles uma vez e
+    // resolvemos, por papel configurado, quem realmente deve receber o aviso de atraso.
+    const { data: roleRows, error: rolesError } = await supabaseClient
+      .from('user_roles')
+      .select('user_id, role');
+    if (rolesError) throw rolesError;
+    const phoneByUserId = new Map<string, string | null>(
+      (users ?? []).map((u: { id: string; phone: string | null }) => [u.id, u.phone])
+    );
+    const userIdsByRole = new Map<string, string[]>();
+    for (const r of (roleRows ?? []) as Array<{ user_id: string; role: string }>) {
+      const lista = userIdsByRole.get(r.role) ?? [];
+      lista.push(r.user_id);
+      userIdsByRole.set(r.role, lista);
+    }
+    // Escalonamento: usuarios com o papel pedido e telefone cadastrado. Vazio = usa o responsavel.
+    const escalationRecipients = (papel: string | null | undefined, responsavelId: string): string[] => {
+      const candidatos = (userIdsByRole.get(papel ?? '') ?? [])
+        .filter((id) => id !== responsavelId && phoneByUserId.get(id))
+        .map((id) => phoneByUserId.get(id)!);
+      if (candidatos.length > 0) return candidatos;
+      const proprio = phoneByUserId.get(responsavelId);
+      return proprio ? [proprio] : [];
+    };
+
     const stats = { usersProcessed: 0, notificationsSent: 0, notificationsFailed: 0, notificationsPending: 0 };
 
     // Pre-batch: fetch all pending next actions for all users in one query
@@ -107,8 +133,10 @@ Deno.serve(async (req) => {
           let message = '';
           let reminderId = '';
           const recipientPhone = user.phone;
+          let escalationPhones: string[] | null = null;
 
           if (isOverdue && settings.escalation_enabled) {
+            escalationPhones = escalationRecipients(settings.escalation_role, user.id);
             reminderId = `nba-esc-${action.id}`;
             message = `Olá, esta é uma notificação de escalonamento.\n\nA ação "${action.action}" para o contato *${contactName}* está atrasada há mais de ${delayHours} horas.\n\nPor favor, verifique o status desta negociação.`;
           } else if (settings.reminder_enabled && (action.urgency === 'high' || now > new Date(generatedAt.getTime() + (delayHours/2 * 60 * 60 * 1000)))) {
@@ -130,8 +158,12 @@ Deno.serve(async (req) => {
             continue;
           }
 
+          // Escalonamento vai para o papel configurado; lembrete vai para o responsavel.
+          const destinatarios = (escalationPhones ?? (recipientPhone ? [recipientPhone] : []))
+            .filter((telefone, indice, lista) => lista.indexOf(telefone) === indice);
+
           // Send WhatsApp
-          if (!notifiedWhatsApp && recipientPhone) {
+          if (!notifiedWhatsApp && destinatarios.length > 0) {
             try {
               const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
               const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
@@ -144,11 +176,20 @@ Deno.serve(async (req) => {
                 const instanceName = Deno.env.get('EVOLUTION_INSTANCE_NAME') || 'main';
                 const delivery = await sendTrackedNotification(supabaseClient, {
                   reminder_id: reminderId, contact_id: action.contact_id, user_id: user.id, channel: 'whatsapp',
-                }, () => fetchAPI(`${baseUrl}/message/sendText/${encodeURIComponent(instanceName)}`, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json', 'apikey': evolutionKey },
-                  body: JSON.stringify({ number: recipientPhone.replace(/\D/g, ''), text: message }),
-                }));
+                }, async () => {
+                  // Todos os destinatarios precisam confirmar; o primeiro erro interrompe e o
+                  // status real fica registrado pelo sendTrackedNotification.
+                  let ultima = new Response(null, { status: 200 });
+                  for (const telefone of destinatarios) {
+                    ultima = await fetchAPI(`${baseUrl}/message/sendText/${encodeURIComponent(instanceName)}`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json', 'apikey': evolutionKey },
+                      body: JSON.stringify({ number: telefone.replace(/\D/g, ''), text: message }),
+                    });
+                    if (!ultima.ok) return ultima;
+                  }
+                  return ultima;
+                });
                 if (delivery === 'sent') {
                   stats.notificationsSent++;
                 } else {
