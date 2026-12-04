@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5d9e27e7112fb619d9e4d66e5890c4dd308c19d` (2026-12-04T00:11:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b25f3d2a2bdd6fdc374ab497921ff551b66894d` (2026-12-04T01:10:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4067 |
 | arquivos_codigo | 2366 |
-| linhas_codigo | 436231 |
+| linhas_codigo | 436409 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -471,8 +471,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26701 nós · 42915 arestas · 3115 comunidades · grafo do commit `f5d9e27e`
-- comunidades maiores: ref_hooks (347), ref_types (317), _shared/auth.ts (315), ref_lib (304), useAuth (270), 02_tables.sql (259), framer-motion (254), ref_components (252), date-fns (249), react (236), react-router-dom (232), 📖 Dicionário de Dados — SINGU CRM (224)
+- 26709 nós · 42941 arestas · 3142 comunidades · grafo do commit `7b25f3d2`
+- comunidades maiores: react (392), _shared/auth.ts (360), ref_hooks (337), ref_types (305), 02_tables.sql (259), framer-motion (257), ref_lib (248), useAuth (238), react-router-dom (233), 📖 Dicionário de Dados — SINGU CRM (224), ref_components (220), withAuth (217)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -481,8 +481,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (20)
 - supabase/functions/external-data/tables.ts (20)
 - src/app/lazyPages.tsx (15)
-- .github/workflows/ci.yml (14)
 - docs/prod-readiness.md (14)
+- .github/workflows/ci.yml (13)
 - package.json (12)
 - package-lock.json (11)
 - docs/qa/security-definer-audit.md (10)
@@ -611,6 +611,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `7b25f3d` fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)
+- 2026-12-04 `0ce7ede` fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)
 - 2026-12-04 `f5d9e27` fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)
 - 2026-12-04 `7b833a0` fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)
 - 2026-12-03 `d4f49b2` fix(check-health-alerts): email de alerta e enviado de verdade, nao "simulado" (F/S6) (#475)
@@ -624,8 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `90be820` feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)
 - 2026-12-03 `46eedc0` fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)
 - 2026-12-03 `808f4e8` fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)
-- 2026-12-03 `37afcbf` build(deps): bump supabase/setup-cli from 1 to 3 (#388)
-- 2026-12-02 `5ca1866` feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

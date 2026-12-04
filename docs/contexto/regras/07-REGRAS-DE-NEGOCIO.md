@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5d9e27e71` · branch `main` · 2026-12-04 03:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b25f3d2a2` · branch `main` · 2026-12-04 04:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1903,6 +1903,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StoredLeadGrade | cold \| warm \| hot \| on_fire | `supabase/functions/_shared/lead-score-contract.ts` |
 | DisplayLeadGrade | A \| B \| C \| D | `supabase/functions/_shared/lead-score-contract.ts` |
 | PushOutcome | sent \| gone \| rejected \| error \| blocked | `supabase/functions/_shared/push.ts` |
+| NativeSignatureProvider | stripe \| github \| lovable | `supabase/functions/_shared/webhook-signature.ts` |
 | AuditOperation | select \| insert \| update \| delete \| distinct \| schema \| list_tables | `supabase/functions/external-data/audit.ts` |
 | AuditOutcome | success \| denied \| error | `supabase/functions/external-data/audit.ts` |
 | UserScopedUnavailableReason | missing_env \| invalid_url \| origin_mismatch | `supabase/functions/external-data/database.ts` |

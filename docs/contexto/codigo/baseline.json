@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5d9e27e7112fb619d9e4d66e5890c4dd308c19d",
+  "commit": "7b25f3d2a2bdd6fdc374ab497921ff551b66894d",
   "branch": "main",
-  "data_commit": "2026-12-04T00:11:17-03:00",
+  "data_commit": "2026-12-04T01:10:32-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b25f3d",
+    "data": "2026-12-04",
+    "assunto": "fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)"
+   },
+   {
+    "sha": "0ce7ede",
+    "data": "2026-12-04",
+    "assunto": "fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)"
+   },
    {
     "sha": "f5d9e27",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "ddd41b1",
     "data": "2026-12-02",
     "assunto": "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)"
-   },
-   {
-    "sha": "715e984",
-    "data": "2026-12-02",
-    "assunto": "feat(menu): contador de pendências nos itens do menu e \"+\" de criação rápida (#450)"
-   },
-   {
-    "sha": "4245864",
-    "data": "2026-12-02",
-    "assunto": "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)"
    }
   ],
-  "arquivos_mudados_7d": 257,
+  "arquivos_mudados_7d": 261,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -144,12 +144,12 @@
     "mudancas": 151
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 73
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 74
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "pasta": "src/components/ui",
+    "mudancas": 73
    },
    {
     "pasta": "src/components/dashboard",
@@ -214,12 +214,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4067,
   "arquivos_codigo": 2366,
-  "linhas_codigo": 436231,
+  "linhas_codigo": 436409,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 186,
-   "linhas": 29211
+   "linhas": 29389
   },
   "tailwind.config.ts": {
    "arquivos": 1,

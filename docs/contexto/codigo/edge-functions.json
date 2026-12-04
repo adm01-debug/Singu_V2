@@ -2282,7 +2282,7 @@
    "nome": "incoming-webhook",
    "entrada": "supabase/functions/incoming-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 400,
+   "linhas": 440,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

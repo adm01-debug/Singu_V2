@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5d9e27e7112fb619d9e4d66e5890c4dd308c19d",
+  "sha": "7b25f3d2a2bdd6fdc374ab497921ff551b66894d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 03:16 UTC",
+  "generated_at": "2026-12-04 04:20 UTC",
   "files_total": 4172,
   "code_files": 3686,
-  "code_lines": 495510
+  "code_lines": 495688
  },
  "version": "1.3.2",
- "facts_hash": "811948b51288c786",
+ "facts_hash": "6642aadf7981ee2c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114112,7 +114112,7 @@
   {
    "module": "supabase/functions",
    "files": 186,
-   "lines": 29211,
+   "lines": 29389,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114273,7 +114273,7 @@
     "validate.ts: FieldRule, Schema, ValidateResult, validate",
     "validation-owner.ts: resolveValidationOwner",
     "version-guard.ts: VersionGuardOptions, assertVersionMatch",
-    "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac",
+    "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac, verifyStripeSignature, verifyGithubSignature, NativeSignatureProvider, detectSignatureProvider",
     "write-error.ts: databaseWriteError",
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
     "index.ts: camposDoContato, camposDaEmpresa",
@@ -125836,6 +125836,11 @@
     "file": "supabase/functions/_shared/push.ts",
     "name": "PushOutcome",
     "values": "sent | gone | rejected | error | blocked"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-signature.ts",
+    "name": "NativeSignatureProvider",
+    "values": "stripe | github | lovable"
    },
    {
     "file": "supabase/functions/external-data/audit.ts",
@@ -298417,15 +298422,25 @@
   },
   "supabase/functions/_shared/webhook-signature.ts": {
    "path": "supabase/functions/_shared/webhook-signature.ts",
-   "lines": 40,
+   "lines": 103,
    "exports": [
     "function isValidIdempotencyKey",
-    "function verifyWebhookHmac"
+    "function verifyWebhookHmac",
+    "function verifyStripeSignature",
+    "function verifyGithubSignature",
+    "type NativeSignatureProvider",
+    "function detectSignatureProvider"
+   ],
+   "enums": [
+    {
+     "name": "NativeSignatureProvider",
+     "values": "stripe | github | lovable"
+    }
    ]
   },
   "supabase/functions/_shared/webhook-signature_test.ts": {
    "path": "supabase/functions/_shared/webhook-signature_test.ts",
-   "lines": 93
+   "lines": 168
   },
   "supabase/functions/_shared/write-error.ts": {
    "path": "supabase/functions/_shared/write-error.ts",
@@ -303629,7 +303644,7 @@
   },
   "supabase/functions/incoming-webhook/index.ts": {
    "path": "supabase/functions/incoming-webhook/index.ts",
-   "lines": 400,
+   "lines": 440,
    "tables": [
     {
      "table": "incoming_webhooks",
@@ -314719,10 +314734,31 @@
   }
  },
  "git": {
-  "sha": "f5d9e27e7112fb619d9e4d66e5890c4dd308c19d",
+  "sha": "7b25f3d2a2bdd6fdc374ab497921ff551b66894d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7b25f3d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)",
+    "files": [
+     "deno.lock",
+     "supabase/functions/_shared/webhook-signature.ts",
+     "supabase/functions/_shared/webhook-signature_test.ts",
+     "supabase/functions/incoming-webhook/index.ts"
+    ]
+   },
+   {
+    "sha": "0ce7ede",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)",
+    "files": [
+     "scripts/migration/functions/deploy-all.sh"
+    ]
+   },
    {
     "sha": "f5d9e27",
     "date": "2026-12-04",
@@ -315034,38 +315070,16 @@
      "src/pages/ContatoDetalhe.tsx",
      "supabase/functions/external-data/tables.ts"
     ]
-   },
-   {
-    "sha": "f6f6650",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)",
-    "files": [
-     "src/components/pipeline/DealDetailDrawer.tsx",
-     "src/components/win-loss/WinLossCaptureDialog.tsx",
-     "src/hooks/usePipeline.ts",
-     "src/lib/dealClosing.test.ts",
-     "src/lib/dealClosing.ts",
-     "src/pages/Pipeline.contract.test.tsx",
-     "src/pages/Pipeline.tsx"
-    ]
-   },
-   {
-    "sha": "26eb9a4",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)",
-    "files": [
-     "docs/auditoria/ledger-20261202/RECONCILIACAO.md",
-     "scripts/automation.config.json",
-     "scripts/migration/verify/ledger-sync.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "deno.lock",
+    2
    ],
    [
     "src/pages/Comissoes.contract.test.tsx",
@@ -315092,11 +315106,23 @@
     2
    ],
    [
-    "supabase/functions/cs-health-recalc/index.ts",
+    "supabase/functions/_shared/webhook-signature.ts",
     1
    ],
    [
-    "deno.lock",
+    "supabase/functions/_shared/webhook-signature_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/incoming-webhook/index.ts",
+    1
+   ],
+   [
+    "scripts/migration/functions/deploy-all.sh",
+    1
+   ],
+   [
+    "supabase/functions/cs-health-recalc/index.ts",
     1
    ],
    [
@@ -315125,22 +315151,6 @@
    ],
    [
     "src/hooks/useErpData.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/system-health-contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/system-health/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/edge-test-harness.ts",
     1
    ]
   ]
