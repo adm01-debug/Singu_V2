@@ -112,6 +112,9 @@ Deno.serve(async (req: Request) => {
     if (r1.error) console.error("cs_accounts upsert (with stage) failed:", r1.error.message);
     if (r2.error) console.error("cs_accounts upsert (without stage) failed:", r2.error.message);
     if (r3.error) console.error("alerts insert failed:", r3.error.message);
+    if (r1.error || r2.error) {
+      return jsonError("Falha ao persistir health score", 500, req);
+    }
 
     return jsonOk({ recalculated: recalcCount, alerts_generated: alertCount }, req);
   } catch (e) {
