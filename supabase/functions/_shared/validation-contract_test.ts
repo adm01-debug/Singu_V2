@@ -144,20 +144,18 @@ Deno.test("geração manual lê com o usuário e confirma pelo serviço após va
 
 Deno.test("fila comportamental aceita x-internal-key sem Authorization e não duplica o Bearer no worker", async () => {
   const claimToken = "66666666-6666-4666-8666-666666666666";
-  let seenAuthorization: string | null = "nao-lido";
-  let seenInternal = "";
+  let serviceAuth: string | null = null;
   let generateCalls = 0;
   const close = await startHandler("process-behavioral-regen-queue", async (req) => {
     const url = new URL(req.url);
     if (url.pathname === "/rest/v1/rpc/claim_regen_batch") {
-      seenAuthorization = req.headers.get("Authorization");
-      seenInternal = req.headers.get("x-internal-key") ?? "";
       return Response.json(generateCalls === 0
         ? [{ contact_id: contactId, user_id: ownerId, attempts: 0, claim_token: claimToken }]
         : []);
     }
     if (url.pathname === "/functions/v1/generate-behavioral-profile") {
       generateCalls++;
+      serviceAuth = req.headers.get("Authorization");
       return Response.json({ profile: { contact_id: contactId, user_id: ownerId } });
     }
     if (url.pathname === "/rest/v1/behavioral_profile_regen_queue") return Response.json([]);
@@ -171,8 +169,9 @@ Deno.test("fila comportamental aceita x-internal-key sem Authorization e não du
     assertEquals(comChaveInterna.status, 200);
     // Sem Authorization na requisição, a leitura do worker não herda credencial
     // de usuário e a função interna é invocada exatamente uma vez por item.
-    assertEquals(seenInternal, "");
     assertEquals(generateCalls, 1);
+    // O worker não repassa a credencial do chamador: a função interna vive com x-internal-key.
+    assertEquals(serviceAuth, null);
     const semCredencial = await fetch("http://127.0.0.1:8000/", { method: "POST" });
     assertEquals(semCredencial.status, 401);
     await semCredencial.body?.cancel();
