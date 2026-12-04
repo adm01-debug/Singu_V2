@@ -23,7 +23,19 @@
        'tests/stress/**/*.{test,spec}.{ts,tsx}',
      ],
      exclude: ['node_modules', 'dist', '.idea', '.git', '.cache', 'e2e/**', 'tests/e2e/**'],
-   },
+     // Piso de não-regressão (B/R11 B/F01..B/F18). Medido em 2026-12-04 na main:
+     // statements 57,07 / branches 48,53 / functions 48,01 / lines 61,33.
+     // Sobe sempre que a cobertura real subir; nunca desce para "destravar" PR.
+     coverage: {
+       provider: 'v8',
+       reporter: ['text', 'text-summary'],
+       thresholds: {
+         statements: 57,
+         branches: 48,
+         functions: 48,
+         lines: 61,
+       },
+     },   },
    resolve: {
      alias: [
        { find: '@', replacement: path.resolve(__dirname, './src') },
