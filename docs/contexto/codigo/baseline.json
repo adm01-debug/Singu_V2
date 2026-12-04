@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "66d2842b1f4fbfaa18ad052e89afba9434a032a8",
+  "commit": "6258b30a328f6a322bbdbe2cb9c04037f889df0e",
   "branch": "main",
-  "data_commit": "2026-12-03T21:41:59-03:00",
+  "data_commit": "2026-12-03T23:14:59-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6258b30",
+    "data": "2026-12-03",
+    "assunto": "fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)"
+   },
    {
     "sha": "66d2842",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "f6f6650",
     "data": "2026-12-02",
     "assunto": "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)"
-   },
-   {
-    "sha": "26eb9a4",
-    "data": "2026-12-02",
-    "assunto": "chore(migrations): reconcilia o ledger com os 1140 arquivos do repositório (#441)"
    }
   ],
   "arquivos_mudados_7d": 253,
@@ -222,11 +222,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "AGENTS.md",
     "mudancas": 6
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "devin-ai-integration[bot]",

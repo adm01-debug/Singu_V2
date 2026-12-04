@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "66d2842b1f4fbfaa18ad052e89afba9434a032a8",
+  "sha": "6258b30a328f6a322bbdbe2cb9c04037f889df0e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 00:52 UTC",
+  "generated_at": "2026-12-04 02:32 UTC",
   "files_total": 4171,
   "code_files": 3685,
   "code_lines": 495419
@@ -314701,10 +314701,20 @@
   }
  },
  "git": {
-  "sha": "66d2842b1f4fbfaa18ad052e89afba9434a032a8",
+  "sha": "6258b30a328f6a322bbdbe2cb9c04037f889df0e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "6258b30",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "66d2842",
     "date": "2026-12-03",
@@ -315052,31 +315062,9 @@
      "src/hooks/useTerritories.ts",
      "src/pages/Territorios.tsx"
     ]
-   },
-   {
-    "sha": "fe92a4b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(forms): rascunho deixa de ser apagado quando o salvamento falha (#435)",
-    "files": [
-     "src/components/contact-detail/ContactInteractionsTab.tsx",
-     "src/components/forms/CompanyForm.tsx",
-     "src/components/forms/ContactForm.tsx",
-     "src/components/forms/InteractionForm.tsx",
-     "src/components/forms/__tests__/rascunho-preservado.test.tsx",
-     "src/components/quick-add/QuickAddButton.tsx",
-     "src/pages/Contatos.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "src/pages/Empresas.tsx",
-     "src/pages/Interacoes.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/components/quick-add/QuickAddButton.tsx",
-    3
-   ],
    [
     ".github/workflows/ci.yml",
     2
@@ -315102,8 +315090,16 @@
     2
    ],
    [
-    "src/pages/Empresas.tsx",
+    "src/components/quick-add/QuickAddButton.tsx",
     2
+   ],
+   [
+    "package-lock.json",
+    1
+   ],
+   [
+    "package.json",
+    1
    ],
    [
     "src/components/erp/CompanyErpProposalsWidget.test.tsx",
@@ -315147,10 +315143,6 @@
    ],
    [
     "src/hooks/useQualidadeCadastral.ts",
-    1
-   ],
-   [
-    "src/pages/QualidadeCadastral.tsx",
     1
    ]
   ]
