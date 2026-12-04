@@ -136,6 +136,15 @@ for (const [tabela, esperado] of Object.entries(baseline.tabelas)) {
   }
 }
 
+// A persona authenticated_sem_role precisa continuar SEM papel (scripts/rls-matrix/README.md): com
+// papel ela mede outra pessoa e user_roles [authenticated_sem_role] 0 -> 1 sai daqui como "regressao
+// de exposicao", mandando procurar policy afrouxada onde o que mudou foi a conta de teste. O JWT
+// dela so enxerga as proprias linhas de user_roles, entao ver linha ali significa exatamente isso.
+if (baseline.tabelas.user_roles?.authenticated_sem_role === 0 && atual.user_roles?.authenticated_sem_role > 0) {
+  console.error(`##[error]PERSONA INVALIDA: a conta de TEST_USER_EMAIL tem ${atual.user_roles.authenticated_sem_role} papel(is) em user_roles; o perfil authenticated_sem_role exige zero. Nao e policy afrouxada (nao se resolve com --update): remova o papel da conta de CI usada pelo job rls-baseline ou use outra conta.`);
+  process.exit(1);
+}
+
 if (falhas.length) {
   console.error(`VERIFICACAO INCOMPLETA (${falhas.length}):\n  ${falhas.join('\n  ')}\n`);
   process.exit(1);

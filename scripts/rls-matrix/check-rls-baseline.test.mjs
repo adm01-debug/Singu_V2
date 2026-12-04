@@ -224,6 +224,21 @@ test('o baseline versionado é válido e passa quando o banco responde exatament
   assert.equal(readFileSync(BASELINE_REAL, 'utf8'), antes);
 });
 
+test('conta de teste com papel: reprova nomeando a persona, nao a policy', async (t) => {
+  const b = base({ user_roles: { anon: -1, authenticated_sem_role: 0 }, suppliers: { anon: -1, authenticated_sem_role: 3 } });
+  const m = await mock(t, (tb, p) => {
+    if (p === 'anon') return negado(401);
+    return linhas(tb === 'user_roles' ? 1 : tb === 'suppliers' ? 4 : 0);
+  });
+  for (const args of [[], ['--update']]) {
+    const r = await rodar(t, { url: m.url, baseline: b, args });
+    assert.equal(r.code, 1, r.out + r.err);
+    assert.match(r.err, /PERSONA INVALIDA: a conta de TEST_USER_EMAIL tem 1 papel/);
+    assert.doesNotMatch(r.err, /REGRESSAO/);
+    assert.doesNotMatch(r.err, /baseline atualizado/);
+  }
+});
+
 test('--help sai 0 sem exigir variáveis', async (t) => {
   const r = await rodar(t, { url: '', baseline: DOIS, args: ['--help'], env: { SUPABASE_ANON_KEY: '' } });
   assert.equal(r.code, 0);
