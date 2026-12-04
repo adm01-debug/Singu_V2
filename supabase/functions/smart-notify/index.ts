@@ -17,6 +17,27 @@ Deno.serve(async (req) => {
     { global: { fetch: fetchAPI }, auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
   );
 
+  // Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete
+  const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
+  const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
+  let whatsappBaseUrl: string | null = null;
+  if (evolutionUrl && evolutionKey) {
+    try {
+      const providerUrl = new URL(evolutionUrl);
+      if (['http:', 'https:'].includes(providerUrl.protocol) && !providerUrl.username && !providerUrl.password && !providerUrl.search && !providerUrl.hash) {
+        whatsappBaseUrl = evolutionUrl.replace(/\/$/, '');
+      }
+    } catch {
+      whatsappBaseUrl = null;
+    }
+  }
+  if (!whatsappBaseUrl) {
+    console.error('smart-notify: provedor de WhatsApp ausente ou invalido; nada foi reservado.');
+    return jsonError('Provedor de WhatsApp nao configurado', 502, req);
+  }
+  const evolutionInstance = Deno.env.get('EVOLUTION_INSTANCE_NAME') || 'main';
+
+
   try {
     const { error: expiryError } = await supabaseClient.from('notification_logs')
       .update({ delivery_status: 'unknown' })
@@ -34,15 +55,22 @@ Deno.serve(async (req) => {
     // F/F54: `contact_automation_settings.escalation_role` estava sendo lido mas nunca usado — o
     // escalonamento caia no telefone do proprio responsavel. Carregamos user_roles uma vez e
     // resolvemos, por papel configurado, quem realmente deve receber o aviso de atraso.
-    const { data: roleRows, error: rolesError } = await supabaseClient
-      .from('user_roles')
-      .select('user_id, role');
-    if (rolesError) throw rolesError;
+    let roleRows: Array<{ user_id: string; role: string }> = [];
+    try {
+      const { data, error: rolesError } = await supabaseClient
+        .from('user_roles')
+        .select('user_id, role');
+      if (rolesError) throw rolesError;
+      roleRows = (data ?? []) as Array<{ user_id: string; role: string }>;
+    } catch (erro) {
+      // Sem os papeis o escalonamento cai no responsavel; nao pode derrubar os lembretes.
+      console.error('smart-notify: falha ao ler user_roles; escalonamento usa o responsavel.', erro);
+    }
     const phoneByUserId = new Map<string, string | null>(
       (users ?? []).map((u: { id: string; phone: string | null }) => [u.id, u.phone])
     );
     const userIdsByRole = new Map<string, string[]>();
-    for (const r of (roleRows ?? []) as Array<{ user_id: string; role: string }>) {
+    for (const r of roleRows) {
       const lista = userIdsByRole.get(r.role) ?? [];
       lista.push(r.user_id);
       userIdsByRole.set(r.role, lista);
@@ -165,44 +193,32 @@ Deno.serve(async (req) => {
           // Send WhatsApp
           if (!notifiedWhatsApp && destinatarios.length > 0) {
             try {
-              const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
-              const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
-              if (evolutionUrl && evolutionKey) {
-                const providerUrl = new URL(evolutionUrl);
-                if (!['http:', 'https:'].includes(providerUrl.protocol) || providerUrl.username || providerUrl.password || providerUrl.search || providerUrl.hash) {
-                  throw new Error('Configuração de URL do WhatsApp inválida');
-                }
-                const baseUrl = evolutionUrl.replace(/\/$/, '');
-                const instanceName = Deno.env.get('EVOLUTION_INSTANCE_NAME') || 'main';
-                const delivery = await sendTrackedNotification(supabaseClient, {
-                  reminder_id: reminderId, contact_id: action.contact_id, user_id: user.id, channel: 'whatsapp',
-                }, async () => {
-                  // Todos os destinatarios precisam confirmar; o primeiro erro interrompe e o
-                  // status real fica registrado pelo sendTrackedNotification.
-                  let ultima = new Response(null, { status: 200 });
-                  for (const telefone of destinatarios) {
-                    ultima = await fetchAPI(`${baseUrl}/message/sendText/${encodeURIComponent(instanceName)}`, {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json', 'apikey': evolutionKey },
-                      body: JSON.stringify({ number: telefone.replace(/\D/g, ''), text: message }),
-                    });
-                    if (!ultima.ok) return ultima;
+              let falhas = 0;
+              for (const telefone of destinatarios) {
+                try {
+                  const delivery = await sendTrackedNotification(supabaseClient, {
+                    reminder_id: reminderId, contact_id: action.contact_id, user_id: user.id, channel: 'whatsapp',
+                  }, () => fetchAPI(`${whatsappBaseUrl}/message/sendText/${encodeURIComponent(evolutionInstance)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'apikey': evolutionKey! },
+                    body: JSON.stringify({ number: telefone.replace(/\D/g, ''), text: message }),
+                  }));
+                  if (delivery === 'sent') {
+                    stats.notificationsSent++;
+                  } else {
+                    const { data: existing, error: existingError } = await supabaseClient.from('notification_logs')
+                      .select('delivery_status').eq('reminder_id', reminderId).eq('channel', 'whatsapp')
+                      .eq('user_id', user.id).maybeSingle();
+                    if (existingError) throw existingError;
+                    if (existing?.delivery_status === 'pending') stats.notificationsPending++;
+                    else if (existing?.delivery_status !== 'sent') throw new Error('A entrega existente nao foi confirmada');
                   }
-                  return ultima;
-                });
-                if (delivery === 'sent') {
-                  stats.notificationsSent++;
-                } else {
-                  const { data: existing, error: existingError } = await supabaseClient.from('notification_logs')
-                    .select('delivery_status').eq('reminder_id', reminderId).eq('channel', 'whatsapp')
-                    .eq('user_id', user.id).maybeSingle();
-                  if (existingError) throw existingError;
-                  if (existing?.delivery_status === 'pending') stats.notificationsPending++;
-                  else if (existing?.delivery_status !== 'sent') throw new Error('A entrega existente não foi confirmada');
+                } catch (erro) {
+                  falhas++;
+                  console.error(`WhatsApp error for ${user.id}:`, erro);
                 }
-              } else {
-                throw new Error('WhatsApp não configurado');
               }
+              if (falhas === destinatarios.length) throw new Error('Nenhum destinatario recebeu o lembrete');
             } catch (err) {
               stats.notificationsFailed++;
               console.error(`WhatsApp error for ${user.id}:`, err);
