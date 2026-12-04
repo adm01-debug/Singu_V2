@@ -27,7 +27,7 @@ describe('Propostas ERP da empresa', () => {
     expect(screen.getByText('Indisponível')).toBeInTheDocument();
     expect(screen.queryByText('Nenhuma proposta no ERP.')).not.toBeInTheDocument();
     expect(vi.mocked(queryExternalData).mock.calls.map(([query]) => query.table))
-      .toEqual(['vw_propostas', 'propostas', 'vw_proposals']);
+      .toEqual(['proposals']);
     expect(vi.mocked(queryExternalData).mock.calls.every(([query]) =>
       query.filters?.[0]?.column === 'cliente_id' && query.filters[0].value === 'empresa-do-usuario',
     )).toBe(true);
@@ -39,14 +39,13 @@ describe('Propostas ERP da empresa', () => {
     client.clear();
   });
 
-  it('confirma ausência somente após uma consulta bem-sucedida, inclusive no fallback', async () => {
+  it('confirma ausência somente após uma consulta bem-sucedida', async () => {
     vi.mocked(queryExternalData)
-      .mockResolvedValueOnce({ data: null, count: null, error: new Error('Invalid table') })
       .mockResolvedValueOnce({ data: [], count: 0, error: null });
     const client = renderWidget();
     expect(await screen.findByText('Nenhuma proposta no ERP.')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(queryExternalData).toHaveBeenCalledTimes(2);
+    expect(queryExternalData).toHaveBeenCalledTimes(1);
     client.clear();
   });
 });
