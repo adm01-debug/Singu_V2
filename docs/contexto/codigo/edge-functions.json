@@ -418,15 +418,14 @@
    "nome": "auto-rebatch-behavioral",
    "entrada": "supabase/functions/auto-rebatch-behavioral/index.ts",
    "arquivos": 1,
-   "linhas": 170,
+   "linhas": 156,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "behavioral_insight_feedback",
-    "contact_analytical_profiles",
-    "cron_secrets"
+    "contact_analytical_profiles"
    ],
    "rpcs": [],
    "env": [
@@ -3376,7 +3375,7 @@
    "nome": "smart-notify",
    "entrada": "supabase/functions/smart-notify/index.ts",
    "arquivos": 3,
-   "linhas": 398,
+   "linhas": 399,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

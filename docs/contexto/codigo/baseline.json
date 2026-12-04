@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab70f6e13ee6c848dcb2b0c1831826eb91fa333e",
+  "commit": "e4b9088602ffaeaded1c943650f6407d7b1b636a",
   "branch": "main",
-  "data_commit": "2026-12-04T06:23:46-03:00",
+  "data_commit": "2026-12-04T06:26:07-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e4b9088",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)"
+   },
+   {
+    "sha": "16c5b6f",
+    "data": "2026-12-04",
+    "assunto": "fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)"
+   },
    {
     "sha": "ab70f6e",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "5ca1866",
     "data": "2026-12-02",
     "assunto": "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)"
-   },
-   {
-    "sha": "dbcd617",
-    "data": "2026-12-02",
-    "assunto": "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)"
-   },
-   {
-    "sha": "a738812",
-    "data": "2026-12-02",
-    "assunto": "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)"
    }
   ],
-  "arquivos_mudados_7d": 280,
+  "arquivos_mudados_7d": 285,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 76
+    "mudancas": 80
    },
    {
     "pasta": "src/components/ui",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "inventario/estado/banco.json",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "inventario/estado/tabelas-uso.json",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4071,
   "arquivos_codigo": 2370,
-  "linhas_codigo": 436584,
+  "linhas_codigo": 436639,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -720,7 +720,7 @@
   },
   "supabase/functions": {
    "arquivos": 188,
-   "linhas": 29289
+   "linhas": 29344
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1322,9 +1322,9 @@
    "scripts/ai-context/gerar.unit.mjs:42",
    "scripts/inventario/banco.test.mjs:40",
    "scripts/inventario/gerar-banco.test.mjs:274",
-   "supabase/functions/_shared/auth_test.ts:61",
-   "supabase/functions/_shared/auth_test.ts:68",
+   "supabase/functions/_shared/auth_test.ts:62",
    "supabase/functions/_shared/auth_test.ts:69",
+   "supabase/functions/_shared/auth_test.ts:70",
    "scripts/regras_negocio/test_generate_fatos.py:200",
    "scripts/supabase_snapshot/test_snapshot_pg.py:67",
    "scripts/supabase_snapshot/test_snapshot_pg.py:68",

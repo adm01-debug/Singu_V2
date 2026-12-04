@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)",
+   "fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)",
    "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)",
    "fix(abm): score deterministico em modulo puro testavel (#489)",
-   "fix(insights): tela avisa quando os insights nao foram salvos (#494)",
-   "fix(auth): aviso antecipado do minimo de senha no reset (#492)",
-   "fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)"
+   "fix(insights): tela avisa quando os insights nao foram salvos (#494)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab70f6e13e` · branch `main` · 2026-12-04 09:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4b9088602` · branch `main` · 2026-12-04 09:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5545,6 +5545,7 @@ _nenhum item encontrado_
 | to enforce the limit regardless of header spoofing. Returns a typed result | `supabase/functions/_shared/auth.ts` |
 | Callers must await this function. | `supabase/functions/_shared/auth.ts` |
 | "\x00" is the NUL byte; "a\x00" must not equal "a" | `supabase/functions/_shared/auth_test.ts` |
+| A CI libera leitura apenas de nomes fixos: simula as credenciais sem tocar no ambiente. | `supabase/functions/_shared/auth_test.ts` |
 | * Deno isolates have a hard 60-second wall-clock limit per invocation, but a | `supabase/functions/_shared/fetch-utils.ts` |
 | for the full duration — starving other requests. Always pass a deadline. | `supabase/functions/_shared/fetch-utils.ts` |
 | * fetch() with a hard deadline via AbortSignal.timeout(). | `supabase/functions/_shared/fetch-utils.ts` |
@@ -5647,5 +5648,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| … +95 linhas — lista completa em `context.json` | |
+| … +96 linhas — lista completa em `context.json` | |
