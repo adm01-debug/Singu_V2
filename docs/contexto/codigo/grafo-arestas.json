@@ -11936,6 +11936,9 @@
   "supabase/functions/_shared/select-projection_test.ts": [
    "supabase/functions/_shared/select-projection.ts"
   ],
+  "supabase/functions/_shared/system-health-contract_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/_shared/tenant-guard_test.ts": [
    "supabase/functions/_shared/tenant-guard.ts"
   ],

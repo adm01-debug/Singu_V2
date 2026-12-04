@@ -82,6 +82,7 @@
   "supabase/functions/_shared/select-projection.ts",
   "supabase/functions/_shared/select-projection_test.ts",
   "supabase/functions/_shared/sequence-contract_test.ts",
+  "supabase/functions/_shared/system-health-contract_test.ts",
   "supabase/functions/_shared/tenant-guard.ts",
   "supabase/functions/_shared/tenant-guard_test.ts",
   "supabase/functions/_shared/tracing.ts",
@@ -3738,7 +3739,7 @@
    "nome": "system-health",
    "entrada": "supabase/functions/system-health/index.ts",
    "arquivos": 1,
-   "linhas": 197,
+   "linhas": 195,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

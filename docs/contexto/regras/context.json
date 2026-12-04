@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "44bc5ea823f7186bb698b8b65ac06c971f4e1fbf",
+  "sha": "66d2842b1f4fbfaa18ad052e89afba9434a032a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 00:47 UTC",
-  "files_total": 4170,
-  "code_files": 3684,
-  "code_lines": 495397
+  "generated_at": "2026-12-04 00:52 UTC",
+  "files_total": 4171,
+  "code_files": 3685,
+  "code_lines": 495419
  },
  "version": "1.3.2",
- "facts_hash": "ede5e0383a52ecd7",
+ "facts_hash": "30c77a9dc421a855",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1319,
    ".tsx": 1238,
-   ".ts": 961,
+   ".ts": 962,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -112724,7 +112724,7 @@
   {
    "module": "src/components",
    "files": 1045,
-   "lines": 155017,
+   "lines": 155016,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113176,7 +113176,7 @@
   {
    "module": "src/hooks",
    "files": 473,
-   "lines": 61752,
+   "lines": 61754,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -114111,8 +114111,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 184,
-   "lines": 29099,
+   "files": 185,
+   "lines": 29120,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114347,6 +114347,7 @@
     "supabase/functions/_shared/select-projection.ts",
     "supabase/functions/_shared/select-projection_test.ts",
     "supabase/functions/_shared/sequence-contract_test.ts",
+    "supabase/functions/_shared/system-health-contract_test.ts",
     "supabase/functions/_shared/tenant-guard.ts",
     "supabase/functions/_shared/tenant-guard_test.ts",
     "supabase/functions/_shared/tracing.ts",
@@ -114392,8 +114393,7 @@
     "supabase/functions/coop004-pacs-report/index.ts",
     "supabase/functions/crm-automation-monitor/index.ts",
     "supabase/functions/cs-health-recalc/index.ts",
-    "supabase/functions/deal-room-buyer-view/index.ts",
-    "supabase/functions/deal-room-health/index.ts"
+    "supabase/functions/deal-room-buyer-view/index.ts"
    ]
   },
   {
@@ -131345,6 +131345,10 @@
    {
     "file": "supabase/functions/_shared/safe-http.ts",
     "text": "1024) throw new Error(\"Corpo de requisição excede o limite permitido\");"
+   },
+   {
+    "file": "supabase/functions/_shared/system-health-contract_test.ts",
+    "text": "system-health responde apenas com valores aceitos por system_health_snapshots"
    },
    {
     "file": "supabase/functions/_shared/validate.ts",
@@ -177706,7 +177710,7 @@
    },
    {
     "file": "src/components/erp/CompanyErpProposalsWidget.test.tsx",
-    "name": "confirma ausência somente após uma consulta bem-sucedida, inclusive no fallback"
+    "name": "confirma ausência somente após uma consulta bem-sucedida"
    },
    {
     "file": "src/components/ficha-360/ProximaAcaoCTA.contract.test.tsx",
@@ -258423,7 +258427,7 @@
   },
   "src/components/erp/CompanyErpProposalsWidget.test.tsx": {
    "path": "src/components/erp/CompanyErpProposalsWidget.test.tsx",
-   "lines": 53,
+   "lines": 52,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument());\n    client.clear();\n  });\n\n  it(",
@@ -258432,7 +258436,7 @@
    "tests": [
     "Propostas ERP da empresa",
     "propaga a falha de todas as origens e recupera os dados ao repetir",
-    "confirma ausência somente após uma consulta bem-sucedida, inclusive no fallback"
+    "confirma ausência somente após uma consulta bem-sucedida"
    ]
   },
   "src/components/erp/CompanyErpProposalsWidget.tsx": {
@@ -278021,7 +278025,7 @@
   },
   "src/hooks/useErpData.ts": {
    "path": "src/hooks/useErpData.ts",
-   "lines": 114,
+   "lines": 116,
    "exports": [
     "interface ErpProduct",
     "interface ErpProposal",
@@ -298046,6 +298050,13 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/system-health-contract_test.ts": {
+   "path": "supabase/functions/_shared/system-health-contract_test.ts",
+   "lines": 23,
+   "rule_comments": [
+    "system-health responde apenas com valores aceitos por system_health_snapshots"
+   ]
+  },
   "supabase/functions/_shared/tenant-guard.ts": {
    "path": "supabase/functions/_shared/tenant-guard.ts",
    "lines": 106,
@@ -307363,7 +307374,7 @@
   },
   "supabase/functions/system-health/index.ts": {
    "path": "supabase/functions/system-health/index.ts",
-   "lines": 197,
+   "lines": 195,
    "tables": [
     {
      "table": "profiles",
@@ -314690,10 +314701,31 @@
   }
  },
  "git": {
-  "sha": "44bc5ea823f7186bb698b8b65ac06c971f4e1fbf",
+  "sha": "66d2842b1f4fbfaa18ad052e89afba9434a032a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "66d2842",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(erp): propostas consultam a tabela aceita pela external-data (#469)",
+    "files": [
+     "src/components/erp/CompanyErpProposalsWidget.test.tsx",
+     "src/hooks/useErpData.ts"
+    ]
+   },
+   {
+    "sha": "72ba426",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(system-health): status geral aceito pelo contrato do snapshot (#466)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/system-health-contract_test.ts",
+     "supabase/functions/system-health/index.ts"
+    ]
+   },
    {
     "sha": "44bc5ea",
     "date": "2026-12-03",
@@ -315038,42 +315070,16 @@
      "src/pages/Empresas.tsx",
      "src/pages/Interacoes.tsx"
     ]
-   },
-   {
-    "sha": "3b0770c",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ux): atalhos de criação e \"Perguntar ao CRM\" voltam a funcionar (#432)",
-    "files": [
-     "src/components/ask-crm/AskCrmChat.tsx",
-     "src/components/ask-crm/__tests__/AskCrmChat.evento.test.tsx",
-     "src/components/command/GlobalCommandBar.tsx",
-     "src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx",
-     "src/components/dashboard/DailyBriefingCard.tsx",
-     "src/pages/Empresas.tsx",
-     "src/pages/Interacoes.tsx"
-    ]
-   },
-   {
-    "sha": "d66804d",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(edges): webhook configurável deixa de alcançar rede interna (SEG-016) (#431)",
-    "files": [
-     "supabase/functions/_shared/safe-http.ts",
-     "supabase/functions/lead-score-threshold-runner/index.ts",
-     "supabase/functions/lux-trigger/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/Empresas.tsx",
+    "src/components/quick-add/QuickAddButton.tsx",
     3
    ],
    [
-    "src/components/quick-add/QuickAddButton.tsx",
-    3
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "src/pages/Comissoes.contract.test.tsx",
@@ -315096,11 +315102,23 @@
     2
    ],
    [
-    "src/pages/Interacoes.tsx",
+    "src/pages/Empresas.tsx",
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    "src/components/erp/CompanyErpProposalsWidget.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useErpData.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/system-health-contract_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/system-health/index.ts",
     1
    ],
    [
@@ -315133,18 +315151,6 @@
    ],
    [
     "src/pages/QualidadeCadastral.tsx",
-    1
-   ],
-   [
-    "src/components/contact-detail/data-tab/ExtraDataCards.test.tsx",
-    1
-   ],
-   [
-    "src/components/contact-detail/data-tab/ExtraDataCards.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/HealthAlertsPanel.tsx",
     1
    ]
   ]

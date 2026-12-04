@@ -5003,7 +5003,7 @@
     "useErpProposals",
     "useErpStats"
    ],
-   "linhas": 114,
+   "linhas": 116,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44bc5ea823` · branch `main` · 2026-12-04 00:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `66d2842b1f` · branch `main` · 2026-12-04 00:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5107,7 +5107,7 @@ _nenhum item encontrado_
 | `src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx` | 3 | alertas do painel de saude · desabilita  · navega para a ficha quando o alerta tem contato |
 | `src/components/dashboard/widgets/PendingFollowupsWidget.contract.test.tsx` | 3 | Prioridade canônica das pendências · distingue as quatro prioridades numéricas sem rebaixar as críticas · não apresenta falha de consulta como ausência de pendências |
 | `src/components/enroll/EnrollContactDialog.contract.test.tsx` | 3 | Inscrição com busca e cache da carteira (dialógo genérico) · impede fechar pelo X ou Escape durante uma inscrição pendente · não inscreve um contato selecionado que desapareceu do cache após arquivamento |
-| `src/components/erp/CompanyErpProposalsWidget.test.tsx` | 3 | Propostas ERP da empresa · propaga a falha de todas as origens e recupera os dados ao repetir · confirma ausência somente após uma consulta bem-sucedida, inclusive no fallback |
+| `src/components/erp/CompanyErpProposalsWidget.test.tsx` | 3 | Propostas ERP da empresa · propaga a falha de todas as origens e recupera os dados ao repetir · confirma ausência somente após uma consulta bem-sucedida |
 | `src/components/forms/__tests__/rascunho-preservado.test.tsx` | 3 | ContactForm — rascunho · não apaga o rascunho quando a gravação falha · apaga o rascunho quando a gravação dá certo |
 | `src/components/forms/company/CompanyFormSchema.contract.test.ts` | 3 | cores da marca no formulário canônico · valida o texto do formulário e grava o enum em lista · permite limpar as cores e rejeita valores fora do enum antes do envio |
 | `src/components/pipeline/ForecastConfidencePanel.contract.test.tsx` | 3 | Previsão com duração de estágio desconhecida · não inventa duração nem receita prevista quando todos os negócios estão sem histórico · marca a estimativa como parcial e exclui apenas os dados sem duração |
@@ -5559,6 +5559,7 @@ _nenhum item encontrado_
 | CORS headers may or may not echo the origin depending on allowlist, but must not throw | `supabase/functions/_shared/rate-limit_test.ts` |
 | nada; existe para o chamador que tem um limite configurado maior (o webhook | `supabase/functions/_shared/safe-http.ts` |
 | 1024) throw new Error("Corpo de requisição excede o limite permitido"); | `supabase/functions/_shared/safe-http.ts` |
+| system-health responde apenas com valores aceitos por system_health_snapshots | `supabase/functions/_shared/system-health-contract_test.ts` |
 | * Lightweight request body validation for Edge Functions. | `supabase/functions/_shared/validate.ts` |
 | title: { type: 'string', required: true, maxLength: 200 }, | `supabase/functions/_shared/validate.ts` |
 | score: { type: 'integer', required: true, min: 0, max: 10 }, | `supabase/functions/_shared/validate.ts` |
@@ -5648,5 +5649,4 @@ _nenhum item encontrado_
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| … +92 linhas — lista completa em `context.json` | |
+| … +93 linhas — lista completa em `context.json` | |

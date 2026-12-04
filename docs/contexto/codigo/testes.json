@@ -945,7 +945,7 @@
   {
    "arquivo": "src/components/erp/CompanyErpProposalsWidget.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 52,
    "testa": [
     "src/components/erp/CompanyErpProposalsWidget.tsx",
     "src/lib/externalData.ts"
