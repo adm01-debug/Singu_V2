@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b25f3d2a2bdd6fdc374ab497921ff551b66894d` (2026-12-04T01:10:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `228be5b14c11a792f9f9421e1df78f9d1bb5bc4f` (2026-12-04T03:57:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2201), SQL (1319), Markdown (169), Shell (148), JavaScript (144), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2200), SQL (1319), Markdown (169), Shell (148), JavaScript (144), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4067 |
-| arquivos_codigo | 2366 |
-| linhas_codigo | 436409 |
+| arquivos_total | 4066 |
+| arquivos_codigo | 2365 |
+| linhas_codigo | 436098 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -44,7 +44,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 149 |
 | componentes | 1104 |
 | hooks | 431 |
-| edge_functions | 115 |
+| edge_functions | 114 |
 | tabelas | 544 |
 | migrations | 1141 |
 | cron_jobs | 47 |
@@ -312,7 +312,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `detect-churn-risk` — tabelas: churn_risk_scores, contacts, interactions; chamada por 1 arquivo(s) do front
 - `detect-new-device` — tabelas: device_login_notifications, user_known_devices; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `disc-analyzer` — tabelas: contacts, disc_analysis_history, disc_communication_logs; chamada por 3 arquivo(s) do front
-- `dual-write-proxy` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `elevenlabs-scribe-token` — tabelas: -; chamada por 1 arquivo(s) do front
 - `elevenlabs-tts` — tabelas: -; chamada por 1 arquivo(s) do front
 - `email-finder` — tabelas: email_finder_results; chamada por 1 arquivo(s) do front
@@ -444,7 +443,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
 - hosts mais citados: ai.gateway.lovable.dev, api.elevenlabs.io, canonical.supabase.co, example.test, x.supabase.co, wa.me, example.invalid, singu-v2.vercel.app, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev, api.supabase.com, api.resend.com, avatar.invalid
-- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest
+- webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
@@ -471,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26709 nós · 42941 arestas · 3142 comunidades · grafo do commit `7b25f3d2`
-- comunidades maiores: react (392), _shared/auth.ts (360), ref_hooks (337), ref_types (305), 02_tables.sql (259), framer-motion (257), ref_lib (248), useAuth (238), react-router-dom (233), 📖 Dicionário de Dados — SINGU CRM (224), ref_components (220), withAuth (217)
+- 26694 nós · 42899 arestas · 3108 comunidades · grafo do commit `228be5b1`
+- comunidades maiores: _shared/auth.ts (319), ref_lib (313), ref_types (291), ref_hooks (279), framer-motion (271), 02_tables.sql (259), date-fns (243), react (242), useAuth (237), withAuth (233), ref_domain (229), 📖 Dicionário de Dados — SINGU CRM (224)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -480,14 +479,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (21)
 - src/app/AppRoutes.tsx (20)
 - supabase/functions/external-data/tables.ts (20)
+- docs/prod-readiness.md (15)
 - src/app/lazyPages.tsx (15)
-- docs/prod-readiness.md (14)
 - .github/workflows/ci.yml (13)
 - package.json (12)
+- inventario/estado/edges.json (11)
 - package-lock.json (11)
 - docs/qa/security-definer-audit.md (10)
 - inventario/estado/banco.json (10)
-- inventario/estado/edges.json (10)
 - inventario/estado/tabelas-uso.json (9)
 - tests/rls/security_definer_hardening.sql (9)
 - scripts/docs/citacoes-baseline.json (8)
@@ -605,14 +604,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/er-diagram.md` — 📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM (226 linhas)
 - `docs/postmortem-example.md` — Post-Mortem — Indisponibilidade parcial do salvamento de contatos (external-data) (99 linhas)
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
-- `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (328 linhas)
+- `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (327 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
 - subpastas de docs/: docs/adr (25), docs/auditoria (18), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (2), docs/dr (2), docs/dr-drills (2), docs/runbooks (2), docs/ci (1), docs/pendencias (1), docs/perf (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
-- 2026-12-04 `7b25f3d` fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)
-- 2026-12-04 `0ce7ede` fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)
+- 2026-12-04 `228be5b` chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)
+- 2026-12-04 `f3a7934` chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)
 - 2026-12-04 `f5d9e27` fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)
 - 2026-12-04 `7b833a0` fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)
 - 2026-12-03 `d4f49b2` fix(check-health-alerts): email de alerta e enviado de verdade, nao "simulado" (F/S6) (#475)

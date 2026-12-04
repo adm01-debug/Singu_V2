@@ -2,20 +2,20 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b25f3d2a2bdd6fdc374ab497921ff551b66894d",
+  "commit": "228be5b14c11a792f9f9421e1df78f9d1bb5bc4f",
   "branch": "main",
-  "data_commit": "2026-12-04T01:10:32-03:00",
+  "data_commit": "2026-12-04T03:57:25-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
    {
-    "sha": "7b25f3d",
+    "sha": "228be5b",
     "data": "2026-12-04",
-    "assunto": "fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)"
+    "assunto": "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)"
    },
    {
-    "sha": "0ce7ede",
+    "sha": "f3a7934",
     "data": "2026-12-04",
-    "assunto": "fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)"
+    "assunto": "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)"
    },
    {
     "sha": "f5d9e27",
@@ -133,7 +133,7 @@
     "assunto": "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)"
    }
   ],
-  "arquivos_mudados_7d": 261,
+  "arquivos_mudados_7d": 270,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -144,11 +144,11 @@
     "mudancas": 151
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 74
+    "pasta": "src/components/ui",
+    "mudancas": 73
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 73
    },
    {
@@ -210,12 +210,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 15
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -224,6 +224,10 @@
    {
     "arquivo": "package.json",
     "mudancas": 12
+   },
+   {
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 11
    },
    {
     "arquivo": "package-lock.json",
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "inventario/estado/banco.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "inventario/estado/edges.json",
     "mudancas": 10
    },
    {
@@ -258,15 +258,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "CHANGELOG.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 7
    },
    {
@@ -278,7 +282,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "arquivo": "inventario/estado/edge-tabela.json",
     "mudancas": 6
    },
    {
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/Analytics.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Contatos.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4067,
-  "arquivos_codigo": 2366,
-  "linhas_codigo": 436409,
+  "arquivos_total": 4066,
+  "arquivos_codigo": 2365,
+  "linhas_codigo": 436098,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "modulos": 149,
   "componentes": 1104,
   "hooks": 431,
-  "edge_functions": 115,
+  "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1141,
   "cron_jobs": 47,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 186,
-   "linhas": 29389
+   "arquivos": 185,
+   "linhas": 29065
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -768,7 +768,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 34
+   "linhas": 47
   }
  },
  "maiores_arquivos": [

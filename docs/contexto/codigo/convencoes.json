@@ -57,8 +57,8 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)",
-   "fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)",
+   "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)",
+   "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)",
    "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)",
    "fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)",
    "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)"

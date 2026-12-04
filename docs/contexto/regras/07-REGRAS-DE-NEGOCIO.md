@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b25f3d2a2` · branch `main` · 2026-12-04 04:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `228be5b14c` · branch `main` · 2026-12-04 07:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1903,7 +1903,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StoredLeadGrade | cold \| warm \| hot \| on_fire | `supabase/functions/_shared/lead-score-contract.ts` |
 | DisplayLeadGrade | A \| B \| C \| D | `supabase/functions/_shared/lead-score-contract.ts` |
 | PushOutcome | sent \| gone \| rejected \| error \| blocked | `supabase/functions/_shared/push.ts` |
-| NativeSignatureProvider | stripe \| github \| lovable | `supabase/functions/_shared/webhook-signature.ts` |
 | AuditOperation | select \| insert \| update \| delete \| distinct \| schema \| list_tables | `supabase/functions/external-data/audit.ts` |
 | AuditOutcome | success \| denied \| error | `supabase/functions/external-data/audit.ts` |
 | UserScopedUnavailableReason | missing_env \| invalid_url \| origin_mismatch | `supabase/functions/external-data/database.ts` |
@@ -2298,11 +2297,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { texts: z.array(z.string().min(1).max(5000)).min(1, 'Pelo menos 1 texto é necessário').max(50), contactId: z.string().uuid('contactId deve ser UUID válido'), interactionId: z.string().uuid().optional(), userId: z.string().uuid().optional(), // F/F19: interno service-role passa userId no body }
   ```
-- **dualWriteSchema** (`supabase/functions/dual-write-proxy/index.ts`, z.object, encadeia superRefine):
-  ```ts
-  { table: z.string().min(1).max(100), op: z.enum(["insert", "update", "upsert", "delete"]), row: z.record(z.unknown()).optional(), match: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(), }
-  ```
-  - Regras cruzadas (refine): “row é obrigatório para insert/upsert”
 - **BodySchema** (`supabase/functions/email-finder/index.ts`, z.object):
   ```ts
   { firstName: z.string().min(1).max(80), lastName: z.string().min(1).max(80), domain: z.string().min(3).max(253), contactId: z.string().uuid().optional().nullable(), }
@@ -4831,7 +4825,7 @@ _nenhum item encontrado_
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +833 linhas — lista completa em `context.json` | |
+| … +831 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

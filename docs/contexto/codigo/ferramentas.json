@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2201)",
+   "TypeScript (2200)",
    "SQL (1319)",
    "Markdown (169)",
    "Shell (148)",
@@ -857,7 +857,7 @@
   {
    "arquivo": "docs/prod-readiness.md",
    "titulo": "Prod Readiness ? Singu_V2",
-   "linhas": 328
+   "linhas": 327
   },
   {
    "arquivo": "docs/ux_improvement_strategy.md",
@@ -944,7 +944,6 @@
    "BITRIX_WEBHOOK_URL",
    "CRON_SECRET",
    "DEEPSEEK_API_KEY",
-   "DUAL_WRITE_TABLES",
    "ELEVENLABS_API_KEY",
    "ENRICHLAYER_API_KEY",
    "ERP_SUPABASE_SERVICE_ROLE_KEY",
@@ -959,8 +958,6 @@
    "EXTERNAL_SUPABASE_URL",
    "FIRECRAWL_API_KEY",
    "HOME",
-   "LEGACY_SERVICE_ROLE_KEY",
-   "LEGACY_SUPABASE_URL",
    "LOVABLE_API_KEY",
    "LUX_WEBHOOK_SECRET",
    "N8N_LUX_WEBHOOK_URL",
@@ -1425,7 +1422,6 @@
    "coop004-pacs-report",
    "cs-health-recalc",
    "deal-room-buyer-view",
-   "dual-write-proxy",
    "evolution-bitrix-connector",
    "evolution-webhook",
    "forecast-snapshot-cron",

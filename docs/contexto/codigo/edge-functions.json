@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 115,
+ "total": 114,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -15,7 +15,6 @@
   "coop004-pacs-report",
   "cs-health-recalc",
   "deal-room-buyer-view",
-  "dual-write-proxy",
   "evolution-bitrix-connector",
   "evolution-webhook",
   "forecast-snapshot-cron",
@@ -1345,32 +1344,6 @@
    "testes": 0
   },
   {
-   "nome": "dual-write-proxy",
-   "entrada": "supabase/functions/dual-write-proxy/index.ts",
-   "arquivos": 1,
-   "linhas": 81,
-   "verify_jwt": false,
-   "metodos": [],
-   "tabelas": [],
-   "rpcs": [],
-   "env": [
-    "DUAL_WRITE_TABLES",
-    "LEGACY_SERVICE_ROLE_KEY",
-    "LEGACY_SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "auth.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
    "nome": "elevenlabs-scribe-token",
    "entrada": "supabase/functions/elevenlabs-scribe-token/index.ts",
    "arquivos": 1,
@@ -2282,7 +2255,7 @@
    "nome": "incoming-webhook",
    "entrada": "supabase/functions/incoming-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 440,
+   "linhas": 400,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

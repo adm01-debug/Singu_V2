@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7b25f3d2a2bdd6fdc374ab497921ff551b66894d",
+  "sha": "228be5b14c11a792f9f9421e1df78f9d1bb5bc4f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 04:20 UTC",
-  "files_total": 4172,
-  "code_files": 3686,
-  "code_lines": 495688
+  "generated_at": "2026-12-04 07:07 UTC",
+  "files_total": 4171,
+  "code_files": 3685,
+  "code_lines": 495377
  },
  "version": "1.3.2",
- "facts_hash": "6642aadf7981ee2c",
+ "facts_hash": "1c3e2aa9438d70a1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1319,
    ".tsx": 1238,
-   ".ts": 963,
+   ".ts": 962,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -294,7 +294,6 @@
     "coop004-pacs-report",
     "cs-health-recalc",
     "deal-room-buyer-view",
-    "dual-write-proxy",
     "evolution-bitrix-connector",
     "evolution-webhook",
     "forecast-snapshot-cron",
@@ -105704,27 +105703,6 @@
     "idempotency": false
    },
    {
-    "name": "dual-write-proxy",
-    "file": "supabase/functions/dual-write-proxy/index.ts",
-    "methods": [
-     "POST?"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
-    "env": [
-     "DUAL_WRITE_TABLES",
-     "LEGACY_SERVICE_ROLE_KEY",
-     "LEGACY_SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "Dual-write proxy — espelha writes críticos no banco LEGADO durante bake.",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "elevenlabs-scribe-token",
     "file": "supabase/functions/elevenlabs-scribe-token/index.ts",
     "methods": [
@@ -112320,7 +112298,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 609,
+   "lines": 622,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -114111,8 +114089,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 186,
-   "lines": 29389,
+   "files": 185,
+   "lines": 29065,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114273,7 +114251,7 @@
     "validate.ts: FieldRule, Schema, ValidateResult, validate",
     "validation-owner.ts: resolveValidationOwner",
     "version-guard.ts: VersionGuardOptions, assertVersionMatch",
-    "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac, verifyStripeSignature, verifyGithubSignature, NativeSignatureProvider, detectSignatureProvider",
+    "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac",
     "write-error.ts: databaseWriteError",
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
     "index.ts: camposDoContato, camposDaEmpresa",
@@ -120466,9 +120444,6 @@
     "scripts/migration/cdc/replay.ts",
     "scripts/migration/verify/dual-write-diverge.ts"
    ],
-   "DUAL_WRITE_TABLES": [
-    "supabase/functions/dual-write-proxy/index.ts"
-   ],
    "DUMP_CONTAINER": [
     "scripts/migration/dr/create-drill-backup.mjs"
    ],
@@ -120630,12 +120605,10 @@
     "scripts/check-publish-gates.test.mjs"
    ],
    "LEGACY_SERVICE_ROLE_KEY": [
-    "scripts/migration/verify/dual-write-diverge.ts",
-    "supabase/functions/dual-write-proxy/index.ts"
+    "scripts/migration/verify/dual-write-diverge.ts"
    ],
    "LEGACY_SUPABASE_URL": [
-    "scripts/migration/verify/dual-write-diverge.ts",
-    "supabase/functions/dual-write-proxy/index.ts"
+    "scripts/migration/verify/dual-write-diverge.ts"
    ],
    "LGPD_MANIFEST_SECRET": [
     "scripts/migration/compliance/lgpd-snapshot.ts"
@@ -121851,10 +121824,6 @@
    {
     "file": "supabase/functions/bulk-revalidate/index.ts",
     "count": 1
-   },
-   {
-    "file": "supabase/functions/dual-write-proxy/index.ts",
-    "count": 4
    },
    {
     "file": "supabase/functions/external-data/database.ts",
@@ -124129,18 +124098,6 @@
     "chain": []
    },
    {
-    "file": "supabase/functions/dual-write-proxy/index.ts",
-    "name": "dualWriteSchema",
-    "kind": "object",
-    "body": "{ table: z.string().min(1).max(100), op: z.enum([\"insert\", \"update\", \"upsert\", \"delete\"]), row: z.record(z.unknown()).optional(), match: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(), }",
-    "refines": [
-     "row é obrigatório para insert/upsert"
-    ],
-    "chain": [
-     "superRefine"
-    ]
-   },
-   {
     "file": "supabase/functions/email-finder/index.ts",
     "name": "BodySchema",
     "kind": "object",
@@ -125836,11 +125793,6 @@
     "file": "supabase/functions/_shared/push.ts",
     "name": "PushOutcome",
     "values": "sent | gone | rejected | error | blocked"
-   },
-   {
-    "file": "supabase/functions/_shared/webhook-signature.ts",
-    "name": "NativeSignatureProvider",
-    "values": "stripe | github | lovable"
    },
    {
     "file": "supabase/functions/external-data/audit.ts",
@@ -129790,14 +129742,6 @@
    {
     "file": "supabase/functions/_shared/safe-http_test.ts",
     "msg": "TLS não deveria ser iniciado"
-   },
-   {
-    "file": "supabase/functions/_shared/sdk-runtime-contract_test.ts",
-    "msg": "Acesso indevido"
-   },
-   {
-    "file": "supabase/functions/_shared/sdk-runtime-contract_test.ts",
-    "msg": "Recusa simulada"
    },
    {
     "file": "supabase/functions/_shared/search-filter.ts",
@@ -225681,7 +225625,6 @@
    "supabase/functions/detect-churn-risk/index.ts",
    "supabase/functions/detect-new-device/index.ts",
    "supabase/functions/disc-analyzer/index.ts",
-   "supabase/functions/dual-write-proxy/index.ts",
    "supabase/functions/email-finder/index.ts",
    "supabase/functions/enrich-contacts/index.ts",
    "supabase/functions/error-budget/index.ts",
@@ -226293,7 +226236,6 @@
    "coop004-pacs-report",
    "cs-health-recalc",
    "deal-room-buyer-view",
-   "dual-write-proxy",
    "evolution-bitrix-connector",
    "evolution-webhook",
    "forecast-snapshot-cron",
@@ -243732,13 +243674,6 @@
    },
    {
     "kind": "dinâmico",
-    "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "supabase/functions/dual-write-proxy/index.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/external-data/database.ts"
@@ -244373,7 +244308,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 34,
+   "lines": 47,
    "rule_comments": [
     "and must not run under vitest. Vitest unit/integration tests live in src/ and"
    ]
@@ -297942,14 +297877,10 @@
   },
   "supabase/functions/_shared/sdk-runtime-contract_test.ts": {
    "path": "supabase/functions/_shared/sdk-runtime-contract_test.ts",
-   "lines": 135,
+   "lines": 70,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "errors": [
-    "Acesso indevido",
-    "Recusa simulada"
    ],
    "status_values": [
     {
@@ -298422,25 +298353,15 @@
   },
   "supabase/functions/_shared/webhook-signature.ts": {
    "path": "supabase/functions/_shared/webhook-signature.ts",
-   "lines": 103,
+   "lines": 40,
    "exports": [
     "function isValidIdempotencyKey",
-    "function verifyWebhookHmac",
-    "function verifyStripeSignature",
-    "function verifyGithubSignature",
-    "type NativeSignatureProvider",
-    "function detectSignatureProvider"
-   ],
-   "enums": [
-    {
-     "name": "NativeSignatureProvider",
-     "values": "stripe | github | lovable"
-    }
+    "function verifyWebhookHmac"
    ]
   },
   "supabase/functions/_shared/webhook-signature_test.ts": {
    "path": "supabase/functions/_shared/webhook-signature_test.ts",
-   "lines": 168
+   "lines": 93
   },
   "supabase/functions/_shared/write-error.ts": {
    "path": "supabase/functions/_shared/write-error.ts",
@@ -301310,31 +301231,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/dual-write-proxy/index.ts": {
-   "path": "supabase/functions/dual-write-proxy/index.ts",
-   "lines": 81,
-   "dyn_from": 4,
-   "env": [
-    "DUAL_WRITE_TABLES",
-    "LEGACY_SERVICE_ROLE_KEY",
-    "LEGACY_SUPABASE_URL"
-   ],
-   "zod": [
-    {
-     "name": "dualWriteSchema",
-     "kind": "object",
-     "body": "{ table: z.string().min(1).max(100), op: z.enum([\"insert\", \"update\", \"upsert\", \"delete\"]), row: z.record(z.unknown()).optional(), match: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional(), }",
-     "refines": [
-      "row é obrigatório para insert/upsert"
-     ],
-     "chain": [
-      "superRefine"
-     ]
-    }
-   ],
-   "doc": "Dual-write proxy — espelha writes críticos no banco LEGADO durante bake.",
-   "uses_service_role": true
-  },
   "supabase/functions/elevenlabs-scribe-token/index.ts": {
    "path": "supabase/functions/elevenlabs-scribe-token/index.ts",
    "lines": 50,
@@ -303644,7 +303540,7 @@
   },
   "supabase/functions/incoming-webhook/index.ts": {
    "path": "supabase/functions/incoming-webhook/index.ts",
-   "lines": 440,
+   "lines": 400,
    "tables": [
     {
      "table": "incoming_webhooks",
@@ -314734,29 +314630,42 @@
   }
  },
  "git": {
-  "sha": "7b25f3d2a2bdd6fdc374ab497921ff551b66894d",
+  "sha": "228be5b14c11a792f9f9421e1df78f9d1bb5bc4f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
    {
-    "sha": "7b25f3d",
+    "sha": "228be5b",
     "date": "2026-12-04",
     "author": "adm01-debug",
-    "subject": "fix(incoming-webhook): aceitar assinatura nativa de Stripe e GitHub (B/I28 B/I29) (#481)",
+    "subject": "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)",
     "files": [
-     "deno.lock",
-     "supabase/functions/_shared/webhook-signature.ts",
-     "supabase/functions/_shared/webhook-signature_test.ts",
-     "supabase/functions/incoming-webhook/index.ts"
+     "docs/MIGRATION_MASTER_RUNBOOK.md",
+     "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
+     "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
+     "docs/estado/06_INTEGRACOES.md",
+     "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
+     "docs/estado/12_VALIDACAO_DA_AUDITORIA.md",
+     "docs/estado/13_AUDITORIA_EDGES_ORFAS_POS_300.md",
+     "docs/lacunas/B2_reverificacao_estado_05_10.md",
+     "docs/lacunas/C2_adrs_migracao_dr_operacao.md",
+     "docs/prod-readiness.md",
+     "inventario/estado/edge-tabela.json",
+     "inventario/estado/edges.json",
+     "scripts/migration/functions/deploy-all.sh",
+     "supabase/config.toml",
+     "supabase/functions/_shared/sdk-runtime-contract_test.ts",
+     "supabase/functions/dual-write-proxy/index.ts"
     ]
    },
    {
-    "sha": "0ce7ede",
+    "sha": "f3a7934",
     "date": "2026-12-04",
     "author": "adm01-debug",
-    "subject": "fix(deploy): lista de funcoes publicas alinha com o config.toml (INV/121) (#474)",
+    "subject": "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)",
     "files": [
-     "scripts/migration/functions/deploy-all.sh"
+     "scripts/migration/functions/deploy-all.sh",
+     "vitest.config.ts"
     ]
    },
    {
@@ -315078,7 +314987,7 @@
     3
    ],
    [
-    "deno.lock",
+    "scripts/migration/functions/deploy-all.sh",
     2
    ],
    [
@@ -315106,51 +315015,51 @@
     2
    ],
    [
-    "supabase/functions/_shared/webhook-signature.ts",
+    "docs/MIGRATION_MASTER_RUNBOOK.md",
     1
    ],
    [
-    "supabase/functions/_shared/webhook-signature_test.ts",
+    "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
     1
    ],
    [
-    "supabase/functions/incoming-webhook/index.ts",
+    "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
     1
    ],
    [
-    "scripts/migration/functions/deploy-all.sh",
+    "docs/estado/06_INTEGRACOES.md",
     1
    ],
    [
-    "supabase/functions/cs-health-recalc/index.ts",
+    "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
     1
    ],
    [
-    "supabase/functions/abm-account-scorer/index.ts",
+    "docs/estado/12_VALIDACAO_DA_AUDITORIA.md",
     1
    ],
    [
-    "supabase/functions/check-health-alerts/index.ts",
+    "docs/estado/13_AUDITORIA_EDGES_ORFAS_POS_300.md",
     1
    ],
    [
-    "supabase/functions/_shared/insert-payload_test.ts",
+    "docs/lacunas/B2_reverificacao_estado_05_10.md",
     1
    ],
    [
-    "package-lock.json",
+    "docs/lacunas/C2_adrs_migracao_dr_operacao.md",
     1
    ],
    [
-    "package.json",
+    "docs/prod-readiness.md",
     1
    ],
    [
-    "src/components/erp/CompanyErpProposalsWidget.test.tsx",
+    "inventario/estado/edge-tabela.json",
     1
    ],
    [
-    "src/hooks/useErpData.ts",
+    "inventario/estado/edges.json",
     1
    ]
   ]

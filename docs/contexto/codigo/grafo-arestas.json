@@ -11930,8 +11930,7 @@
    "supabase/functions/_shared/safe-http.ts"
   ],
   "supabase/functions/_shared/sdk-runtime-contract_test.ts": [
-   "supabase/functions/_shared/aiGatewayLogger.ts",
-   "supabase/functions/_shared/edge-test-harness.ts"
+   "supabase/functions/_shared/aiGatewayLogger.ts"
   ],
   "supabase/functions/_shared/search-filter.ts": [
    "supabase/functions/_shared/tenant-guard.ts"
@@ -12151,9 +12150,6 @@
    "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts"
-  ],
-  "supabase/functions/dual-write-proxy/index.ts": [
-   "supabase/functions/_shared/auth.ts"
   ],
   "supabase/functions/elevenlabs-scribe-token/index.ts": [
    "supabase/functions/_shared/auth.ts",
