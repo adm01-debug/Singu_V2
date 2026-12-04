@@ -116,7 +116,7 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | B/R9b,B/P7,B/S15 | AINDA REPRODUZÍVEL | StatusPage:57 falha fechado;system-health:139 exige JWT | Endpoint público agregado | Visitante distingue indisponível de saudável |
 | B/R10 | AINDA REPRODUZÍVEL | generate-insights:142–143 só retorna; leitores de insights/telemetria | Produtores/consumidores, sem confundir hooks corrigidos com produtores | Ação gera dado novo visível |
 | B/R11,B/F10,B/F13,B/F14,B/F15 | AINDA REPRODUZÍVEL | Testes grep/espelho persistem;auth-flow.test.ts:1;CI sem Deno | Cobertura comportamental real; ordem estranha de import não prova teste inválido | Mutação da regra real quebra teste |
-| B/R12,B/S13,B/S14,B/N04 | AINDA REPRODUZÍVEL | FeatureFlagsPage:42–45;useFeatureFlag sem consumidor;dual-write-diverge:68 usa key, PK=name | Enforcement/seed/coluna | Desligar flag interrompe caminho alvo |
+| B/R12,B/S13,B/S14,B/N04 | CORRIGIDO 2026-12-04 | FeatureFlagsPage:42-45;useFeatureFlag sem consumidor;dual-write-diverge:68 usa key, PK=name | Enforcement/seed/coluna | Desligar flag interrompe caminho alvo |
 | B/R13 | AINDA REPRODUZÍVEL | main.tsx:19–26;vite.config.ts:26;pushNotifications:30 | SWs/documentação divergentes | Um ciclo atualização/subscrição coerente |
 | B/R13b | AINDA REPRODUZÍVEL | config.toml sem functions;deploy-all.sh NO_JWT | =F/S7 | Política reproduzível por função |
 | B/P8,B/S46,B/F30,B/F31,B/F32,B/F33 | AINDA REPRODUZÍVEL | RUNBOOK:466,487–488;README/HANDOFF;dois audit_report/ARCHITECTURE;er-diagram | Documentos/diagramas contraditórios ou vazios | Fonte canônica descreve execução comprovada |
