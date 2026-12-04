@@ -13,6 +13,7 @@ import {
   jsonError,
   scopedCorsHeaders,
   timingSafeStringEqual,
+  requireCronCaller,
   withAuthOrServiceRole,
 } from "./auth.ts";
 
@@ -156,6 +157,45 @@ Deno.test("withAuthOrServiceRole: rejeita JWT forjado com claim service_role", a
   }
 });
 
+Deno.test('requireCronCaller aceita uma unica credencial de cron e recusa as demais', async () => {
+  const valores: Record<string, string> = {};
+  const original = Deno.env.get;
+  // A CI libera leitura apenas de nomes fixos: simula as credenciais sem tocar no ambiente.
+  Object.defineProperty(Deno.env, 'get', { configurable: true, value: (nome: string) => valores[nome] });
+  try {
+    const url = 'https://example.test';
+    // Sem credencial alguma, a chamada de cron e recusada.
+    let resposta = await requireCronCaller(new Request(url));
+    assertInstanceOf(resposta, Response);
+    assertEquals(resposta!.status, 401);
+  
+    valores.CRON_SECRET = 'segredo-cron';
+    valores.SUPABASE_SERVICE_ROLE_KEY = 'chave-servico';
+    // Qualquer uma das credenciais internas, sozinha, autoriza (EF-15).
+    const aceitos: Record<string, string>[] = [
+      { 'x-cron-secret': 'segredo-cron' },
+      { 'x-cron-key': 'segredo-cron' },
+      { 'x-internal-key': 'chave-servico' },
+      { Authorization: 'Bearer chave-servico' },
+    ];
+    for (const headers of aceitos) {
+      assertEquals(await requireCronCaller(new Request(url, { headers })), null);
+    }
+    const recusados: Record<string, string>[] = [
+      { 'x-cron-secret': 'errado' },
+      { 'x-cron-key': 'chave-servico' },
+      { 'x-internal-key': 'segredo-cron' },
+      { Authorization: 'Bearer errado' },
+    ];
+    for (const headers of recusados) {
+      resposta = await requireCronCaller(new Request(url, { headers }));
+      assertEquals(resposta?.status, 401);
+    }
+  } finally {
+    Object.defineProperty(Deno.env, 'get', { configurable: true, value: original });
+  }
+});
+
 Deno.test("withAuthOrServiceRole: rejeita JWT expirado", async () => {
   const previousUrl = Deno.env.get("SUPABASE_URL");
   const previousAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
@@ -171,6 +211,7 @@ Deno.test("withAuthOrServiceRole: rejeita JWT expirado", async () => {
     const result = await withAuthOrServiceRole(request);
     assertInstanceOf(result, Response);
     assertEquals(result.status, 401);
+    await (result as Response).body?.cancel();
   } finally {
     restoreEnv("SUPABASE_URL", previousUrl);
     restoreEnv("SUPABASE_ANON_KEY", previousAnonKey);
@@ -223,3 +264,4 @@ Deno.test("respostas JSON e validação do corpo preservam a origem da requisiç
   }
   assertEquals(jsonOk({ ok: true }).headers.get("Access-Control-Allow-Origin"), "https://singu-v2.vercel.app");
 });
+
