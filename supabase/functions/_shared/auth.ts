@@ -126,7 +126,10 @@ export async function authenticateRequest(req: Request): Promise<string> {
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_ANON_KEY")!,
-    { global: { headers: { Authorization: authHeader } } }
+    {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: { headers: { Authorization: authHeader } },
+    }
   );
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user?.id) throw new Error("UNAUTHORIZED");
