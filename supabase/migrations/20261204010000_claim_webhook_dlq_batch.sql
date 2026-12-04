@@ -51,5 +51,10 @@ BEGIN
 END;
 $function$;
 
+-- A funcao nasce com EXECUTE para PUBLIC/anon pelo grant padrao do schema:
+-- so o worker (service_role) pode reivindicar a fila.
+REVOKE ALL ON FUNCTION public.claim_webhook_dlq_batch(integer, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.claim_webhook_dlq_batch(integer, integer) TO service_role;
+
 COMMENT ON FUNCTION public.claim_webhook_dlq_batch(integer, integer) IS
   'EF-6: reivindica lote da DLQ com lease. Duas chamadas simultaneas recebem linhas disjuntas.';
