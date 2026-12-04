@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "14d6c5e536897a9e7334966d292c18696989b587",
+  "commit": "41f8583482726b8d833ba414603a6bf3ca3168c9",
   "branch": "main",
-  "data_commit": "2026-12-04T08:31:30-03:00",
+  "data_commit": "2026-12-04T19:52:04-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "41f8583",
+    "data": "2026-12-04",
+    "assunto": "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)"
+   },
    {
     "sha": "14d6c5e",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "46eedc0",
     "data": "2026-12-03",
     "assunto": "fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)"
-   },
-   {
-    "sha": "808f4e8",
-    "data": "2026-12-03",
-    "assunto": "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)"
    }
   ],
-  "arquivos_mudados_7d": 294,
+  "arquivos_mudados_7d": 298,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "mudancas": 88
    },
    {
     "pasta": "src/components/ui",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4076,
-  "arquivos_codigo": 2373,
-  "linhas_codigo": 436788,
+  "arquivos_total": 4077,
+  "arquivos_codigo": 2374,
+  "linhas_codigo": 436936,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -719,8 +719,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 191,
-   "linhas": 29493
+   "arquivos": 192,
+   "linhas": 29641
   },
   "tailwind.config.ts": {
    "arquivos": 1,

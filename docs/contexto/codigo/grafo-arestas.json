@@ -11968,6 +11968,9 @@
   "supabase/functions/_shared/webhook-signature_test.ts": [
    "supabase/functions/_shared/webhook-signature.ts"
   ],
+  "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/_shared/write-error.ts": [
    "supabase/functions/_shared/auth.ts"
   ],

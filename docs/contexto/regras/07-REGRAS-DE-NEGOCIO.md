@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `14d6c5e536` · branch `main` · 2026-12-04 11:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41f8583482` · branch `main` · 2026-12-04 22:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4830,7 +4830,7 @@ _nenhum item encontrado_
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +833 linhas — lista completa em `context.json` | |
+| … +834 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5291,6 +5291,7 @@ _nenhum item encontrado_
 | `fcm.` | `supabase/functions/_shared/push_test.ts` |
 | `notify` | `supabase/functions/_shared/push_test.ts` |
 | `sendNotification` | `supabase/functions/_shared/push_test.ts` |
+| `sendEmail` | `supabase/functions/_shared/weekly-digest-delivery-contract_test.ts` |
 | `invoke(` | `supabase/functions/check-health-alerts/index.ts` |
 | `notify_on_critical` | `supabase/functions/check-health-alerts/index.ts` |
 | `notify_on_warning` | `supabase/functions/check-health-alerts/index.ts` |
@@ -5568,6 +5569,7 @@ _nenhum item encontrado_
 | title: { type: 'string', required: true, maxLength: 200 }, | `supabase/functions/_shared/validate.ts` |
 | score: { type: 'integer', required: true, min: 0, max: 10 }, | `supabase/functions/_shared/validate.ts` |
 | A whitespace-only string is functionally empty — reject it as missing for required fields | `supabase/functions/_shared/validate.ts` |
+| F/S5: quando o provedor não confirma, o resumo semanal não pode voltar como | `supabase/functions/_shared/weekly-digest-delivery-contract_test.ts` |
 | ── Rate limit (keyed by userId, not IP — avoids shared-NAT false positives) ── | `supabase/functions/ai-writing-assistant/index.ts` |
 | Must start with SELECT | `supabase/functions/ask-crm/index.ts` |
 | - Limite: BATCH_SIZE contatos por execução (protege budget de IA). | `supabase/functions/auto-rebatch-behavioral/index.ts` |
@@ -5650,5 +5652,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |

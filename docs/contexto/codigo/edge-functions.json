@@ -99,6 +99,7 @@
   "supabase/functions/_shared/webhook-dlq-contract_test.ts",
   "supabase/functions/_shared/webhook-signature.ts",
   "supabase/functions/_shared/webhook-signature_test.ts",
+  "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
   "supabase/functions/_shared/write-error.ts",
   "supabase/functions/_shared/write-error_test.ts"
  ],
@@ -453,7 +454,7 @@
    "nome": "auto-regen-behavioral-profiles",
    "entrada": "supabase/functions/auto-regen-behavioral-profiles/index.ts",
    "arquivos": 1,
-   "linhas": 169,
+   "linhas": 180,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -471,7 +472,9 @@
     "SUPABASE_URL"
    ],
    "buckets": [],
-   "chama_edges": [],
+   "chama_edges": [
+    "generate-behavioral-profile"
+   ],
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
@@ -869,7 +872,7 @@
    "nome": "conversation-analyzer",
    "entrada": "supabase/functions/conversation-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 365,
+   "linhas": 364,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2060,6 +2063,7 @@
    ],
    "chamada_por_edges": [
     "auto-rebatch-behavioral",
+    "auto-regen-behavioral-profiles",
     "process-behavioral-regen-queue",
     "retry-behavioral-profile"
    ],
@@ -2943,7 +2947,7 @@
    "nome": "process-behavioral-regen-queue",
    "entrada": "supabase/functions/process-behavioral-regen-queue/index.ts",
    "arquivos": 1,
-   "linhas": 114,
+   "linhas": 115,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4053,7 +4057,7 @@
    "nome": "weekly-digest",
    "entrada": "supabase/functions/weekly-digest/index.ts",
    "arquivos": 1,
-   "linhas": 344,
+   "linhas": 394,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

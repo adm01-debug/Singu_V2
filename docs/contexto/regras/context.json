@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "14d6c5e536897a9e7334966d292c18696989b587",
+  "sha": "41f8583482726b8d833ba414603a6bf3ca3168c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 11:37 UTC",
-  "files_total": 4181,
-  "code_files": 3695,
-  "code_lines": 496175
+  "generated_at": "2026-12-04 22:58 UTC",
+  "files_total": 4182,
+  "code_files": 3696,
+  "code_lines": 496323
  },
  "version": "1.3.2",
- "facts_hash": "28cbba4c0f50ae13",
+ "facts_hash": "a2d61205e51f7dcf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "languages": {
    ".sql": 1321,
    ".tsx": 1238,
-   ".ts": 968,
+   ".ts": 969,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -105091,7 +105091,8 @@
     "doc": "Cron job: reanalisa perfis comportamentais de contatos com 3+ reprovações SLA: não reprocessa o mesmo contato mais de 1x a cada 24h",
     "errors": [
      "Lote de reservas comportamentais inválido",
-     "Perfil persistido não confirmado"
+     "Perfil persistido não confirmado",
+     "[${response.status}] ${detail}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -114100,8 +114101,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 191,
-   "lines": 29493,
+   "files": 192,
+   "lines": 29641,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114355,6 +114356,7 @@
     "supabase/functions/_shared/webhook-dlq-contract_test.ts",
     "supabase/functions/_shared/webhook-signature.ts",
     "supabase/functions/_shared/webhook-signature_test.ts",
+    "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
     "supabase/functions/_shared/write-error.ts",
     "supabase/functions/_shared/write-error_test.ts",
     "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
@@ -114382,8 +114384,7 @@
     "supabase/functions/connection-tester/index.ts",
     "supabase/functions/connection-tester/index_test.ts",
     "supabase/functions/conversation-analyzer/index.ts",
-    "supabase/functions/conversation-coaching-digest/index.ts",
-    "supabase/functions/conversational-search/index.ts"
+    "supabase/functions/conversation-coaching-digest/index.ts"
    ]
   },
   {
@@ -129829,6 +129830,10 @@
     "msg": "Perfil persistido não confirmado"
    },
    {
+    "file": "supabase/functions/auto-regen-behavioral-profiles/index.ts",
+    "msg": "[${response.status}] ${detail}"
+   },
+   {
     "file": "supabase/functions/bitrix-outbound/index.ts",
     "msg": "Bitrix ${metodo} ${res.status}: ${corpo?.error_description ?? corpo?.error ?? "
    },
@@ -131331,6 +131336,10 @@
    {
     "file": "supabase/functions/_shared/validate.ts",
     "text": "A whitespace-only string is functionally empty — reject it as missing for required fields"
+   },
+   {
+    "file": "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+    "text": "F/S5: quando o provedor não confirma, o resumo semanal não pode voltar como"
    },
    {
     "file": "supabase/functions/ai-writing-assistant/index.ts",
@@ -188174,6 +188183,10 @@
    {
     "file": "supabase/functions/_shared/push_test.ts",
     "call": "sendNotification"
+   },
+   {
+    "file": "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+    "call": "sendEmail"
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
@@ -298468,7 +298481,7 @@
   },
   "supabase/functions/_shared/validation-contract_test.ts": {
    "path": "supabase/functions/_shared/validation-contract_test.ts",
-   "lines": 411,
+   "lines": 450,
    "external_urls": [
     "http://127.0.0.1:8000/"
    ],
@@ -298589,6 +298602,16 @@
   "supabase/functions/_shared/webhook-signature_test.ts": {
    "path": "supabase/functions/_shared/webhook-signature_test.ts",
    "lines": 93
+  },
+  "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts": {
+   "path": "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+   "lines": 48,
+   "rule_comments": [
+    "F/S5: quando o provedor não confirma, o resumo semanal não pode voltar como"
+   ],
+   "side_effects": [
+    "sendEmail"
+   ]
   },
   "supabase/functions/_shared/write-error.ts": {
    "path": "supabase/functions/_shared/write-error.ts",
@@ -299233,7 +299256,7 @@
   },
   "supabase/functions/auto-regen-behavioral-profiles/index.ts": {
    "path": "supabase/functions/auto-regen-behavioral-profiles/index.ts",
-   "lines": 169,
+   "lines": 180,
    "tables": [
     {
      "table": "behavioral_profile_regen_queue",
@@ -299277,7 +299300,8 @@
    ],
    "errors": [
     "Lote de reservas comportamentais inválido",
-    "Perfil persistido não confirmado"
+    "Perfil persistido não confirmado",
+    "[${response.status}] ${detail}"
    ],
    "params": [
     {
@@ -300134,7 +300158,7 @@
   },
   "supabase/functions/conversation-analyzer/index.ts": {
    "path": "supabase/functions/conversation-analyzer/index.ts",
-   "lines": 365,
+   "lines": 364,
    "tables": [
     {
      "table": "interactions",
@@ -300169,7 +300193,6 @@
     "interactions": [
      "contact_id",
      "content",
-     "duracao_segundos",
      "id",
      "title",
      "type",
@@ -305399,7 +305422,7 @@
   },
   "supabase/functions/process-behavioral-regen-queue/index.ts": {
    "path": "supabase/functions/process-behavioral-regen-queue/index.ts",
-   "lines": 114,
+   "lines": 115,
    "tables": [
     {
      "table": "behavioral_profile_regen_queue",
@@ -308407,7 +308430,7 @@
   },
   "supabase/functions/weekly-digest/index.ts": {
    "path": "supabase/functions/weekly-digest/index.ts",
-   "lines": 344,
+   "lines": 394,
    "tables": [
     {
      "table": "weekly_report_settings",
@@ -314868,10 +314891,26 @@
   }
  },
  "git": {
-  "sha": "14d6c5e536897a9e7334966d292c18696989b587",
+  "sha": "41f8583482726b8d833ba414603a6bf3ca3168c9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "41f8583",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
+     "supabase/functions/_shared/validation-contract_test.ts",
+     "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
+     "supabase/functions/conversation-analyzer/index.ts",
+     "supabase/functions/process-behavioral-regen-queue/index.ts",
+     "supabase/functions/weekly-digest/index.ts"
+    ]
+   },
    {
     "sha": "14d6c5e",
     "date": "2026-12-04",
@@ -315205,21 +315244,24 @@
     "files": [
      "docs/ONBOARDING.md"
     ]
-   },
-   {
-    "sha": "268564f",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)",
-    "files": [
-     "supabase/functions/comissoes-gestao/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    9
+    10
+   ],
+   [
+    "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
+    2
+   ],
+   [
+    "supabase/functions/_shared/validation-contract_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/conversation-analyzer/index.ts",
+    2
    ],
    [
     "supabase/functions/_shared/auth.ts",
@@ -315254,7 +315296,19 @@
     2
    ],
    [
-    "supabase/functions/_shared/validation-contract_test.ts",
+    "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/auto-regen-behavioral-profiles/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/process-behavioral-regen-queue/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/weekly-digest/index.ts",
     1
    ],
    [
@@ -315271,30 +315325,6 @@
    ],
    [
     "supabase/functions/process-webhook-dlq/destino.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-webhook-dlq/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261204100000_claim_validation_batch_reclaim_lease.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/notification-delivery_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/auto-rebatch-behavioral/index.ts",
     1
    ]
   ]
