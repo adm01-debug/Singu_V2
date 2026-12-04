@@ -21,6 +21,75 @@ interface WeeklyDigestData {
   recommendations: string[];
 }
 
+type ProfileRow = { id: string; first_name: string | null; last_name: string | null };
+type BirthdayRow = { id: string; user_id: string; birthday: string };
+type RecentRow = { user_id: string; contact_id: string };
+
+/** Leituras pré-lote do digest, indexadas por usuário. */
+interface DigestContext {
+  now: Date;
+  nextWeek: Date;
+  profilesByUser: Map<string, ProfileRow>;
+  authEmailByUser: Map<string, string>;
+  weeklyInteractionsByUser: Map<string, number>;
+  newContactsByUser: Map<string, number>;
+  pendingFollowUpsByUser: Map<string, number>;
+  totalContactsByUser: Map<string, number>;
+  birthdaysByUser: Map<string, BirthdayRow[]>;
+  recentContactsByUser: Map<string, Set<string>>;
+}
+
+/** Monta o digest sem nenhuma chamada de banco: tudo vem do DigestContext. */
+function buildDigest(settings: Record<string, unknown>, ctx: DigestContext): WeeklyDigestData | null {
+  const userId = settings.user_id as string;
+  const profile = ctx.profilesByUser.get(userId);
+  const email = (settings.email_address as string | null) || ctx.authEmailByUser.get(userId);
+  if (!profile || !email) return null;
+
+  const now = ctx.now;
+  const birthdayContacts = ctx.birthdaysByUser.get(userId) ?? [];
+  const upcomingBirthdayCount = birthdayContacts.filter(contact => {
+    const birthday = new Date(contact.birthday);
+    const thisYearBirthday = new Date(now.getFullYear(), birthday.getMonth(), birthday.getDate());
+    return thisYearBirthday >= now && thisYearBirthday <= ctx.nextWeek;
+  }).length;
+
+  const totalContacts = ctx.totalContactsByUser.get(userId) ?? 0;
+  const recentContactSet = ctx.recentContactsByUser.get(userId) ?? new Set<string>();
+  const atRiskCount = Math.max(0, totalContacts - recentContactSet.size);
+
+  const totalInteractions = ctx.weeklyInteractionsByUser.get(userId) ?? 0;
+  const newContactsCount = ctx.newContactsByUser.get(userId) ?? 0;
+  const pendingFollowUpsCount = ctx.pendingFollowUpsByUser.get(userId) ?? 0;
+
+  const highlights: string[] = [];
+  if (settings.include_performance_metrics !== false) {
+    if (totalInteractions > 10) highlights.push(`Semana produtiva! Você teve ${totalInteractions} interações.`);
+    if (newContactsCount > 0) highlights.push(`${newContactsCount} novo(s) contato(s) adicionado(s).`);
+  }
+  if (settings.include_upcoming_dates !== false && upcomingBirthdayCount > 0) {
+    highlights.push(`${upcomingBirthdayCount} aniversário(s) esta semana.`);
+  }
+
+  const recommendations: string[] = [];
+  if (settings.include_at_risk_clients !== false && atRiskCount > 5) {
+    recommendations.push(`Atenção: ${atRiskCount} contatos sem interação há mais de 30 dias.`);
+  }
+  if (settings.include_recommendations !== false) {
+    if (pendingFollowUpsCount > 0) recommendations.push(`Você tem ${pendingFollowUpsCount} follow-up(s) pendente(s).`);
+    if (totalInteractions < 5) recommendations.push('Considere aumentar a frequência de contato esta semana.');
+  }
+
+  return {
+    userId,
+    email,
+    firstName: profile.first_name || 'Usuário',
+    stats: { totalInteractions, newContacts: newContactsCount, upcomingBirthdays: upcomingBirthdayCount, atRiskContacts: atRiskCount, pendingFollowUps: pendingFollowUpsCount },
+    highlights,
+    recommendations,
+  };
+}
+
 function countByUserId(rows: Array<{ user_id: string }> | null): Map<string, number> {
   const m = new Map<string, number>();
   for (const r of rows ?? []) m.set(r.user_id, (m.get(r.user_id) ?? 0) + 1);
@@ -112,7 +181,6 @@ Deno.serve(async (req) => {
       supabase.from('contacts').select('user_id').in('user_id', userIds).limit(100_000),
     ]);
 
-    type ProfileRow = { id: string; first_name: string | null; last_name: string | null };
     const profilesByUser = new Map<string, ProfileRow>();
     for (const p of (profilesResult.data ?? []) as ProfileRow[]) profilesByUser.set(p.id, p);
 
@@ -126,7 +194,6 @@ Deno.serve(async (req) => {
     const pendingFollowUpsByUser = countByUserId(pendingFollowUpsResult.data as Array<{ user_id: string }> | null);
     const totalContactsByUser = countByUserId(totalContactsResult.data as Array<{ user_id: string }> | null);
 
-    type BirthdayRow = { id: string; user_id: string; birthday: string };
     const birthdaysByUser = new Map<string, BirthdayRow[]>();
     for (const c of (birthdayContactsResult.data ?? []) as BirthdayRow[]) {
       const arr = birthdaysByUser.get(c.user_id) ?? [];
@@ -134,7 +201,6 @@ Deno.serve(async (req) => {
       birthdaysByUser.set(c.user_id, arr);
     }
 
-    type RecentRow = { user_id: string; contact_id: string };
     const recentContactsByUser = new Map<string, Set<string>>();
     for (const r of (recentInteractionsResult.data ?? []) as RecentRow[]) {
       const s = recentContactsByUser.get(r.user_id) ?? new Set<string>();
@@ -147,55 +213,24 @@ Deno.serve(async (req) => {
     const reportRows: Array<Record<string, unknown>> = [];
     const successUserIds: string[] = [];
     const deliveryFailures: Array<{ userId: string; error: string }> = [];
+    const ctx: DigestContext = {
+      now,
+      nextWeek,
+      profilesByUser,
+      authEmailByUser,
+      weeklyInteractionsByUser,
+      newContactsByUser,
+      pendingFollowUpsByUser,
+      totalContactsByUser,
+      birthdaysByUser,
+      recentContactsByUser,
+    };
 
     for (const settings of eligibleSettings) {
       const userId = settings.user_id;
       try {
-        const profile = profilesByUser.get(userId);
-        const email = settings.email_address || authEmailByUser.get(userId);
-        if (!profile || !email) continue;
-
-        const birthdayContacts = birthdaysByUser.get(userId) ?? [];
-        const upcomingBirthdayCount = birthdayContacts.filter(contact => {
-          const birthday = new Date(contact.birthday);
-          const thisYearBirthday = new Date(now.getFullYear(), birthday.getMonth(), birthday.getDate());
-          return thisYearBirthday >= now && thisYearBirthday <= nextWeek;
-        }).length;
-
-        const totalContacts = totalContactsByUser.get(userId) ?? 0;
-        const recentContactSet = recentContactsByUser.get(userId) ?? new Set<string>();
-        const atRiskCount = Math.max(0, totalContacts - recentContactSet.size);
-
-        const totalInteractions = weeklyInteractionsByUser.get(userId) ?? 0;
-        const newContactsCount = newContactsByUser.get(userId) ?? 0;
-        const pendingFollowUpsCount = pendingFollowUpsByUser.get(userId) ?? 0;
-
-        const highlights: string[] = [];
-        if (settings.include_performance_metrics !== false) {
-          if (totalInteractions > 10) highlights.push(`Semana produtiva! Você teve ${totalInteractions} interações.`);
-          if (newContactsCount > 0) highlights.push(`${newContactsCount} novo(s) contato(s) adicionado(s).`);
-        }
-        if (settings.include_upcoming_dates !== false && upcomingBirthdayCount > 0) {
-          highlights.push(`${upcomingBirthdayCount} aniversário(s) esta semana.`);
-        }
-
-        const recommendations: string[] = [];
-        if (settings.include_at_risk_clients !== false && atRiskCount > 5) {
-          recommendations.push(`Atenção: ${atRiskCount} contatos sem interação há mais de 30 dias.`);
-        }
-        if (settings.include_recommendations !== false) {
-          if (pendingFollowUpsCount > 0) recommendations.push(`Você tem ${pendingFollowUpsCount} follow-up(s) pendente(s).`);
-          if (totalInteractions < 5) recommendations.push('Considere aumentar a frequência de contato esta semana.');
-        }
-
-        const digestData: WeeklyDigestData = {
-          userId,
-          email,
-          firstName: profile.first_name || 'Usuário',
-          stats: { totalInteractions, newContacts: newContactsCount, upcomingBirthdays: upcomingBirthdayCount, atRiskContacts: atRiskCount, pendingFollowUps: pendingFollowUpsCount },
-          highlights,
-          recommendations,
-        };
+        const digestData = buildDigest(settings, ctx);
+        if (!digestData) continue;
 
         digests.push(digestData);
         // F/S5: só conta como enviado o que o provedor confirmou. 'system' é o
