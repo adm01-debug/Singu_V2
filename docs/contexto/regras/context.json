@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a40629527deaf82b24f443365d132be7cb49abc",
+  "sha": "ab70f6e13ee6c848dcb2b0c1831826eb91fa333e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 08:37 UTC",
+  "generated_at": "2026-12-04 09:31 UTC",
   "files_total": 4176,
   "code_files": 3690,
-  "code_lines": 495862
+  "code_lines": 495863
  },
  "version": "1.3.2",
- "facts_hash": "c10cc1bcfc5955d4",
+ "facts_hash": "4604f6a69de5595f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107948,13 +107948,6 @@
     "file": "src/app/AppRoutes.tsx"
    },
    {
-    "path": "/admin",
-    "component": "MFAGuard",
-    "guard": "",
-    "roles": [],
-    "file": "src/hooks/useMFAGuard.test.tsx"
-   },
-   {
     "path": "/admin/audit-trail",
     "component": "Admin",
     "guard": "",
@@ -113155,7 +113148,7 @@
   {
    "module": "src/hooks",
    "files": 473,
-   "lines": 61754,
+   "lines": 61755,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -281110,16 +281103,8 @@
   },
   "src/hooks/useMFAGuard.test.tsx": {
    "path": "src/hooks/useMFAGuard.test.tsx",
-   "lines": 178,
+   "lines": 179,
    "is_test": true,
-   "routes": [
-    {
-     "path": "/admin",
-     "component": "MFAGuard",
-     "guard": "",
-     "roles": []
-    }
-   ],
    "errors": [
     ")).toHaveTextContent(",
     ");\n    await waitFor(() => expect(mocks.assurance).toHaveBeenCalled());\n    expect(screen.queryByText("
@@ -314775,10 +314760,20 @@
   }
  },
  "git": {
-  "sha": "1a40629527deaf82b24f443365d132be7cb49abc",
+  "sha": "ab70f6e13ee6c848dcb2b0c1831826eb91fa333e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ab70f6e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)",
+    "files": [
+     "src/app/AppRoutes.tsx",
+     "src/hooks/useMFAGuard.test.tsx"
+    ]
+   },
    {
     "sha": "1a40629",
     "date": "2026-12-04",
@@ -315103,23 +315098,16 @@
      "src/pages/Empresas.novo.test.tsx",
      "src/pages/Empresas.tsx"
     ]
-   },
-   {
-    "sha": "ddd41b1",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)",
-    "files": [
-     "src/components/quick-add/QuickAddButton.tsx",
-     "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
-     "src/hooks/useKeyboardShortcutsEnhanced.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     6
+   ],
+   [
+    "src/app/AppRoutes.tsx",
+    2
    ],
    [
     "supabase/functions/abm-account-scorer/index.ts",
@@ -315144,6 +315132,10 @@
    [
     "src/pages/Comissoes.tsx",
     2
+   ],
+   [
+    "src/hooks/useMFAGuard.test.tsx",
+    1
    ],
    [
     "docs/lacunas/F_edge_functions.md",
@@ -315187,14 +315179,6 @@
    ],
    [
     "scripts/ci/check-test-inventory.mjs",
-    1
-   ],
-   [
-    "docs/MIGRATION_MASTER_RUNBOOK.md",
-    1
-   ],
-   [
-    "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a40629527deaf82b24f443365d132be7cb49abc` (2026-12-04T05:19:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab70f6e13ee6c848dcb2b0c1831826eb91fa333e` (2026-12-04T06:23:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4071 |
 | arquivos_codigo | 2370 |
-| linhas_codigo | 436583 |
+| linhas_codigo | 436584 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -470,19 +470,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26724 nós · 42963 arestas · 3138 comunidades · grafo do commit `1a406295`
+- 26724 nós · 42963 arestas · 3138 comunidades · grafo do commit `ab70f6e1`
 - comunidades maiores: lucide-react (332), sonner (314), ref_hooks (305), ref_lib (286), framer-motion (266), 02_tables.sql (259), useAuth (240), react (238), react-router-dom (232), date-fns (226), 📖 Dicionário de Dados — SINGU CRM (224), ref_domain (215)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- src/app/AppRoutes.tsx (21)
 - src/components/layout/AppSidebar.tsx (21)
-- src/app/AppRoutes.tsx (20)
 - supabase/functions/external-data/tables.ts (20)
 - .github/workflows/ci.yml (15)
 - docs/prod-readiness.md (15)
 - src/app/lazyPages.tsx (15)
-- package.json (13)
+- package.json (12)
 - inventario/estado/edges.json (11)
 - package-lock.json (11)
 - docs/qa/security-definer-audit.md (10)
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `ab70f6e` fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)
 - 2026-12-04 `1a40629` fix(abm): score deterministico em modulo puro testavel (#489)
 - 2026-12-04 `82749d4` fix(insights): tela avisa quando os insights nao foram salvos (#494)
 - 2026-12-04 `feb2afb` fix(auth): aviso antecipado do minimo de senha no reset (#492)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `6258b30` fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)
 - 2026-12-03 `66d2842` fix(erp): propostas consultam a tabela aceita pela external-data (#469)
 - 2026-12-03 `72ba426` fix(system-health): status geral aceito pelo contrato do snapshot (#466)
-- 2026-12-03 `44bc5ea` test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

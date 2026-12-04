@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a40629527deaf82b24f443365d132be7cb49abc",
+  "commit": "ab70f6e13ee6c848dcb2b0c1831826eb91fa333e",
   "branch": "main",
-  "data_commit": "2026-12-04T05:19:20-03:00",
+  "data_commit": "2026-12-04T06:23:46-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab70f6e",
+    "data": "2026-12-04",
+    "assunto": "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)"
+   },
    {
     "sha": "1a40629",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "a738812",
     "data": "2026-12-02",
     "assunto": "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)"
-   },
-   {
-    "sha": "268564f",
-    "data": "2026-12-02",
-    "assunto": "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)"
    }
   ],
-  "arquivos_mudados_7d": 279,
+  "arquivos_mudados_7d": 280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 21
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 20
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "inventario/estado/edges.json",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4071,
   "arquivos_codigo": 2370,
-  "linhas_codigo": 436583,
+  "linhas_codigo": 436584,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -684,7 +684,7 @@
   },
   "src/hooks": {
    "arquivos": 473,
-   "linhas": 61754
+   "linhas": 61755
   },
   "src/integrations": {
    "arquivos": 3,

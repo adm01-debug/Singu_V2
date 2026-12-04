@@ -2095,7 +2095,7 @@
   {
    "arquivo": "src/hooks/useMFAGuard.test.tsx",
    "tipo": "unit",
-   "linhas": 178,
+   "linhas": 179,
    "testa": [
     "src/app/lazyPages.tsx",
     "src/components/auth/MFAGuard.tsx",
