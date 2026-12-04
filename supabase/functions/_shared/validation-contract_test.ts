@@ -392,8 +392,8 @@ Deno.test("perfil admite usuário autenticado e exige cron e proprietário nas c
     contactOwner = foreignId;
     assertEquals((await submit(ownerId, { Authorization: "Bearer sessao-teste" })).status, 403);
     contactOwner = ownerId;
-    assertEquals((await submit(ownerId, { Authorization: "Bearer servico-teste", "x-internal-key": "servico-teste" })).status, 422);
     const internalHeaders = { Authorization: "Bearer servico-teste", "x-internal-key": "servico-teste" };
+    assertEquals((await submit(ownerId, internalHeaders)).status, 422);
     assertEquals((await submit(foreignId, internalHeaders)).status, 403);
     contactOwner = ownerId;
     assertEquals((await submit(ownerId, internalHeaders)).status, 422);
