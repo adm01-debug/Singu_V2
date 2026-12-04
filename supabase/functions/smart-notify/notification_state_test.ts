@@ -76,7 +76,7 @@ Deno.test("405, 413 e 415 liberam somente a reserva rejeitada para uma nova tent
     let token: string | null = null;
     let sends = 0;
     const methods: string[] = [];
-    const client = createClient("https://supabase.example.test", "service-test", { global: { fetch: (input, init) => {
+    const client = createClient("https://supabase.example.test", "service-test", { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
       methods.push(init?.method ?? "GET");
       if (init?.method === "GET") {

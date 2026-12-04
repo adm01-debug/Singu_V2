@@ -11,12 +11,32 @@ Deno.serve(async (req) => {
   const guard = await requireCronSecretOrAuth(req);
   if (guard instanceof Response) return guard;
 
+  // A função roda como cron e usa só a service role: sem sessão de usuário não há token a renovar,
+  // e o auto refresh do cliente deixava intervalos abertos.
   const supabaseClient = createClient(
     Deno.env.get('SUPABASE_URL') ?? '',
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+    { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
   );
 
   try {
+    // Configuracao invalida do provedor barra a rodada inteira antes de qualquer reserva:
+    // falhar aqui no envio deixaria o lembrete marcado como pendente sem chance de correcao.
+    const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
+    const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
+    let providerBaseUrl: string | null = null;
+    if (evolutionUrl && evolutionKey) {
+      try {
+        const providerUrl = new URL(evolutionUrl);
+        if (!['http:', 'https:'].includes(providerUrl.protocol) || providerUrl.username || providerUrl.password || providerUrl.search || providerUrl.hash) {
+          throw new Error('Configuração de URL do WhatsApp inválida');
+        }
+        providerBaseUrl = evolutionUrl.replace(/\/$/, '');
+      } catch {
+        return jsonError('Configuração de URL do WhatsApp inválida', 502, req);
+      }
+    }
+
     const { error: expiryError } = await supabaseClient.from('notification_logs')
       .update({ delivery_status: 'unknown' })
       .eq('delivery_status', 'pending')
@@ -164,14 +184,8 @@ Deno.serve(async (req) => {
           // Send WhatsApp
           if (!notifiedWhatsApp && destinatarios.length > 0) {
             try {
-              const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
-              const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
-              if (evolutionUrl && evolutionKey) {
-                const providerUrl = new URL(evolutionUrl);
-                if (!['http:', 'https:'].includes(providerUrl.protocol) || providerUrl.username || providerUrl.password || providerUrl.search || providerUrl.hash) {
-                  throw new Error('Configuração de URL do WhatsApp inválida');
-                }
-                const baseUrl = evolutionUrl.replace(/\/$/, '');
+              if (evolutionKey && providerBaseUrl) {
+                const baseUrl = providerBaseUrl;
                 const instanceName = Deno.env.get('EVOLUTION_INSTANCE_NAME') || 'main';
                 const delivery = await sendTrackedNotification(supabaseClient, {
                   reminder_id: reminderId, contact_id: action.contact_id, user_id: user.id, channel: 'whatsapp',
