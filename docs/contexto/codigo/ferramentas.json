@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2200)",
+   "TypeScript (2201)",
    "SQL (1319)",
    "Markdown (169)",
    "Shell (148)",
-   "JavaScript (144)",
+   "JavaScript (146)",
    "JSON (22)",
    "Python (22)",
    "YAML (20)"
@@ -58,6 +58,7 @@
    "build": "vite build",
    "build:dev": "vite build --mode development",
    "check:edge-imports": "node scripts/check-edge-imports.mjs",
+   "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
    "contexto:banco": "python3 scripts/supabase_snapshot/snapshot.py",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
@@ -182,6 +183,7 @@
    "npm_scripts": [
     "build",
     "check:edge-imports",
+    "check:jwt-parity",
     "test:coverage",
     "typecheck"
    ],
@@ -1116,6 +1118,10 @@
     "arquivos": 3
    },
    {
+    "host": "fcm.googleapis.com",
+    "arquivos": 3
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 2
    },
@@ -1136,10 +1142,6 @@
     "arquivos": 2
    },
    {
-    "host": "fcm.googleapis.com",
-    "arquivos": 2
-   },
-   {
     "host": "fixture.invalid",
     "arquivos": 2
    },
@@ -1157,6 +1159,18 @@
    },
    {
     "host": "supabase.example.test",
+    "arquivos": 2
+   },
+   {
+    "host": "updates.push.services.mozilla.com",
+    "arquivos": 2
+   },
+   {
+    "host": "web.push.apple.com",
+    "arquivos": 2
+   },
+   {
+    "host": "wns2-par02p.notify.windows.com",
     "arquivos": 2
    },
    {
@@ -1304,6 +1318,10 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "public.test",
     "arquivos": 1
    },
@@ -1341,18 +1359,6 @@
    },
    {
     "host": "twitter.com",
-    "arquivos": 1
-   },
-   {
-    "host": "updates.push.services.mozilla.com",
-    "arquivos": 1
-   },
-   {
-    "host": "web.push.apple.com",
-    "arquivos": 1
-   },
-   {
-    "host": "wns2-par02p.notify.windows.com",
     "arquivos": 1
    },
    {

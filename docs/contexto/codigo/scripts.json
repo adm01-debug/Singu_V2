@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 303,
+ "total": 304,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -340,6 +340,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-jwt-parity.mjs",
+   "descricao": "* Guarda de paridade: `supabase/config.toml` (verify_jwt) x `NO_JWT_FUNCTIONS`",
+   "linhas": 129,
+   "env": [],
+   "npm_scripts": [
+    "check:jwt-parity"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check_unified_comm.sql",
    "descricao": null,
    "linhas": 71,
@@ -419,7 +430,7 @@
   {
    "arquivo": "scripts/ci/check-test-inventory.mjs",
    "descricao": "Inventário de testes: todo teste que existe no disco tem de ser executado por algum workflow. Sem este guarda um teste nasce (ou é tirado do CI) e ninguém percebe — foi",
-   "linhas": 259,
+   "linhas": 260,
    "env": [],
    "npm_scripts": [
     "estado:testes"

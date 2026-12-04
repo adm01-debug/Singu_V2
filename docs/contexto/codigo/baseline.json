@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "228be5b14c11a792f9f9421e1df78f9d1bb5bc4f",
+  "commit": "18a056adb1a1484db11cd6ce6e8011a6fb5e8461",
   "branch": "main",
-  "data_commit": "2026-12-04T03:57:25-03:00",
+  "data_commit": "2026-12-04T04:18:40-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "18a056a",
+    "data": "2026-12-04",
+    "assunto": "fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)"
+   },
+   {
+    "sha": "051ce88",
+    "data": "2026-12-04",
+    "assunto": "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)"
+   },
    {
     "sha": "228be5b",
     "data": "2026-12-04",
@@ -121,34 +131,24 @@
     "sha": "572bdfa",
     "data": "2026-12-02",
     "assunto": "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)"
-   },
-   {
-    "sha": "1a05754",
-    "data": "2026-12-02",
-    "assunto": "fix(empresas): \"Nova empresa\" do Ctrl+K abre o formulário mesmo já na página (#451)"
-   },
-   {
-    "sha": "ddd41b1",
-    "data": "2026-12-02",
-    "assunto": "fix(atalhos): ⌘B deixa de abrir \"Nova empresa\" junto com recolher o sidebar (#449)"
    }
   ],
-  "arquivos_mudados_7d": 270,
+  "arquivos_mudados_7d": 274,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 322
+    "mudancas": 320
    },
    {
     "pasta": "src/components/contact-detail",
     "mudancas": 151
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 73
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 74
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/components/ui",
     "mudancas": 73
    },
    {
@@ -210,6 +210,10 @@
     "mudancas": 20
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 15
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 15
    },
@@ -218,12 +222,8 @@
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "inventario/estado/edges.json",
@@ -248,6 +248,10 @@
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 9
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "inventario/estado/edge-tabela.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4066,
-  "arquivos_codigo": 2365,
-  "linhas_codigo": 436098,
+  "arquivos_total": 4069,
+  "arquivos_codigo": 2368,
+  "linhas_codigo": 436506,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,9 +340,9 @@
   "tabelas": 544,
   "migrations": 1141,
   "cron_jobs": 47,
-  "testes": 323,
+  "testes": 324,
   "workflows": 14,
-  "scripts": 303,
+  "scripts": 304,
   "docs_md": 169
  },
  "por_pasta": {
@@ -506,6 +506,14 @@
    "arquivos": 1,
    "linhas": 116
   },
+  "scripts/check-jwt-parity.mjs": {
+   "arquivos": 1,
+   "linhas": 129
+  },
+  "scripts/check-jwt-parity.test.mjs": {
+   "arquivos": 1,
+   "linhas": 117
+  },
   "scripts/check-publish-gates.test.mjs": {
    "arquivos": 1,
    "linhas": 173
@@ -524,7 +532,7 @@
   },
   "scripts/ci": {
    "arquivos": 16,
-   "linhas": 2782
+   "linhas": 2783
   },
   "scripts/diag-sb-inventory.py": {
    "arquivos": 1,
@@ -711,8 +719,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 185,
-   "linhas": 29065
+   "arquivos": 186,
+   "linhas": 29226
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -875,7 +883,7 @@
  ],
  "qualidade": {
   "any": 30,
-  "console_log": 195,
+  "console_log": 196,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,

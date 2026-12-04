@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "228be5b14c11a792f9f9421e1df78f9d1bb5bc4f",
+  "sha": "18a056adb1a1484db11cd6ce6e8011a6fb5e8461",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 07:07 UTC",
-  "files_total": 4171,
-  "code_files": 3685,
-  "code_lines": 495377
+  "generated_at": "2026-12-04 08:31 UTC",
+  "files_total": 4174,
+  "code_files": 3688,
+  "code_lines": 495785
  },
  "version": "1.3.2",
- "facts_hash": "1c3e2aa9438d70a1",
+ "facts_hash": "6426f4c2163cfe5a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -117,6 +117,7 @@
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
    "preview": "vite preview",
    "check:edge-imports": "node scripts/check-edge-imports.mjs",
+   "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
    "test": "vitest run",
    "test:unit": "vitest run",
    "test:coverage": "vitest run --coverage --reporter=default",
@@ -274,8 +275,8 @@
   "languages": {
    ".sql": 1319,
    ".tsx": 1238,
-   ".ts": 962,
-   ".mjs": 124,
+   ".ts": 963,
+   ".mjs": 126,
    ".py": 22,
    ".js": 18,
    ".cjs": 3
@@ -112383,8 +112384,8 @@
   },
   {
    "module": "scripts",
-   "files": 315,
-   "lines": 52012,
+   "files": 317,
+   "lines": 52259,
    "tables": [
     "__proto__",
     "a",
@@ -112438,6 +112439,7 @@
     "automation.mjs: main",
     "check-edge-cors.mjs: semLinhasDeComentario, lerExpressao, acharWildcards, main",
     "check-edge-imports.mjs: acharImportsEsmSh, acharEsmShEmImportMap, main",
+    "check-jwt-parity.mjs: funcoesSemJwtNoConfig, funcoesDeclaradas, funcoesSemJwtNoDeploy, comparar, funcoesDoDisco",
     "chunk-apply.js: ARQUIVOS, definicao, main",
     "diag-sb-inventory.py: get",
     "diff-tables.mjs: funcoesDoTypes, chamadasRpc, sugerir, cruzar, main",
@@ -112461,8 +112463,7 @@
     "inventory.mjs: scan, workflowEvent, workflowRuns, statePath, doctor",
     "process.mjs: execute, git, approved, locate",
     "runtime-copy.mjs: cacheRuntime",
-    "fixture.mjs: kit, text, fixture",
-    "actions-kpi.mjs: duracaoMinutos, runsNaJanela, agregar, paginaTemMais, maisLentos, tabela"
+    "fixture.mjs: kit, text, fixture"
    ],
    "docs": [
     "_pgdocs_catalogo.py: Leitura do catálogo (pg_catalog) e utilitários Mermaid compartilhados pelos geradores de docs. Usa pg_catalog (não information_schema) para enxergar todos os objetos mesmo com role restrita. A sessão fixa `search_path = pg_catalog`: tipos e defaults fora do pg_catalog saem SEMPRE com o schema (ex.: …",
@@ -112540,6 +112541,8 @@
     "scripts/check-edge-cors.mjs",
     "scripts/check-edge-cors.test.mjs",
     "scripts/check-edge-imports.mjs",
+    "scripts/check-jwt-parity.mjs",
+    "scripts/check-jwt-parity.test.mjs",
     "scripts/check-publish-gates.test.mjs",
     "scripts/check-rls-profiles.test.mjs",
     "scripts/check-supabase-project-ref.test.mjs",
@@ -112590,9 +112593,7 @@
     "scripts/ci/actions-kpi.test.mjs",
     "scripts/ci/branch-podaveis.mjs",
     "scripts/ci/branch-podaveis.test.mjs",
-    "scripts/ci/bump-toolchain.mjs",
-    "scripts/ci/check-claude-md-integrity.mjs",
-    "scripts/ci/check-claude-md-integrity.test.mjs"
+    "scripts/ci/bump-toolchain.mjs"
    ]
   },
   {
@@ -114089,8 +114090,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 185,
-   "lines": 29065,
+   "files": 186,
+   "lines": 29226,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114316,6 +114317,7 @@
     "supabase/functions/_shared/pagination.ts",
     "supabase/functions/_shared/pagination_test.ts",
     "supabase/functions/_shared/push.ts",
+    "supabase/functions/_shared/push_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/rate-limit_test.ts",
     "supabase/functions/_shared/resend.ts",
@@ -114370,8 +114372,7 @@
     "supabase/functions/conversational-search/index.ts",
     "supabase/functions/coop003-executor/index.ts",
     "supabase/functions/coop004-pacs-report/index.ts",
-    "supabase/functions/crm-automation-monitor/index.ts",
-    "supabase/functions/cs-health-recalc/index.ts"
+    "supabase/functions/crm-automation-monitor/index.ts"
    ]
   },
   {
@@ -125840,6 +125841,14 @@
     "msg": "nenhuma tabela reconhecida em src/integrations/supabase/types.ts (o formato mudou?)"
    },
    {
+    "file": "scripts/check-jwt-parity.mjs",
+    "msg": "NO_JWT_FUNCTIONS=( ... ) nao encontrado em "
+   },
+   {
+    "file": "scripts/check-jwt-parity.mjs",
+    "msg": "array NO_JWT_FUNCTIONS sem fechamento em "
+   },
+   {
     "file": "scripts/diff-tables.mjs",
     "msg": "${join(raiz, exigido)} não existe (use --raiz)"
    },
@@ -131282,6 +131291,10 @@
    {
     "file": "supabase/functions/_shared/fetch-utils.ts",
     "text": "* Convenience wrapper for third-party REST API calls (30 s deadline). */"
+   },
+   {
+    "file": "supabase/functions/_shared/push_test.ts",
+    "text": "e classificação da entrega (o que pode apagar a assinatura e o que não pode)."
    },
    {
     "file": "supabase/functions/_shared/rate-limit.ts",
@@ -155340,6 +155353,16 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/_shared/push_test.ts",
+    "name": "PUBLICA",
+    "value": "\"B\""
+   },
+   {
+    "file": "supabase/functions/_shared/push_test.ts",
+    "name": "PRIVADA",
+    "value": "\"C\""
+   },
+   {
     "file": "supabase/functions/_shared/rate-limit.ts",
     "name": "CLEANUP_INTERVAL",
     "value": "5"
@@ -174118,6 +174141,42 @@
     "name": "check-edge-imports: não acusa ${nome}"
    },
    {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "listas iguais passam (exit 0)"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "funcao publica no config sem estar no deploy reprova"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "funcao publica no deploy sem estar no config reprova"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "verify_jwt = true no config nao entra na lista de publicas"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "linha comentada com verify_jwt = false e ignorada"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "comentario dentro do array do deploy nao vira nome de funcao"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "deploy-all.sh sem NO_JWT_FUNCTIONS e erro de ambiente (exit 2)"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "comparar separa os dois lados"
+   },
+   {
+    "file": "scripts/check-jwt-parity.test.mjs",
+    "name": "repo real: config.toml e deploy-all.sh estao em paridade"
+   },
+   {
     "file": "scripts/check-publish-gates.test.mjs",
     "name": "RLS falha com ${scenario}, preservando baseline${update ? "
    },
@@ -188075,6 +188134,18 @@
    },
    {
     "file": "supabase/functions/_shared/push.ts",
+    "call": "sendNotification"
+   },
+   {
+    "file": "supabase/functions/_shared/push_test.ts",
+    "call": "fcm."
+   },
+   {
+    "file": "supabase/functions/_shared/push_test.ts",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/functions/_shared/push_test.ts",
     "call": "sendNotification"
    },
    {
@@ -245218,6 +245289,49 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/check-jwt-parity.mjs": {
+   "path": "scripts/check-jwt-parity.mjs",
+   "lines": 129,
+   "exports": [
+    "function funcoesSemJwtNoConfig",
+    "function funcoesDeclaradas",
+    "function funcoesSemJwtNoDeploy",
+    "function comparar",
+    "function funcoesDoDisco"
+   ],
+   "errors": [
+    "NO_JWT_FUNCTIONS=( ... ) nao encontrado em ",
+    "array NO_JWT_FUNCTIONS sem fechamento em "
+   ],
+   "params": [
+    {
+     "name": "CONFIG",
+     "value": "\"supabase/config.toml\""
+    },
+    {
+     "name": "DEPLOY",
+     "value": "\"scripts/migration/functions/deploy-all.sh\""
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-jwt-parity.test.mjs": {
+   "path": "scripts/check-jwt-parity.test.mjs",
+   "lines": 117,
+   "is_test": true,
+   "doc": "Tests for scripts/check-jwt-parity.mjs (F/S7, B/R13b). Roda contra fixtures temporarias para nao depender do repo real. Run with: node --test scripts/check-jwt-parity.test.mjs",
+   "tests": [
+    "listas iguais passam (exit 0)",
+    "funcao publica no config sem estar no deploy reprova",
+    "funcao publica no deploy sem estar no config reprova",
+    "verify_jwt = true no config nao entra na lista de publicas",
+    "linha comentada com verify_jwt = false e ignorada",
+    "comentario dentro do array do deploy nao vira nome de funcao",
+    "deploy-all.sh sem NO_JWT_FUNCTIONS e erro de ambiente (exit 2)",
+    "comparar separa os dois lados",
+    "repo real: config.toml e deploy-all.sh estao em paridade"
+   ]
+  },
   "scripts/check-publish-gates.test.mjs": {
    "path": "scripts/check-publish-gates.test.mjs",
    "lines": 173,
@@ -246442,7 +246556,7 @@
   },
   "scripts/ci/check-test-inventory.mjs": {
    "path": "scripts/ci/check-test-inventory.mjs",
-   "lines": 259,
+   "lines": 260,
    "exports": [
     "const RAIZ",
     "const ALLOWLIST_NODE",
@@ -297784,6 +297898,29 @@
     "sendNotification"
    ]
   },
+  "supabase/functions/_shared/push_test.ts": {
+   "path": "supabase/functions/_shared/push_test.ts",
+   "lines": 161,
+   "params": [
+    {
+     "name": "PUBLICA",
+     "value": "\"B\""
+    },
+    {
+     "name": "PRIVADA",
+     "value": "\"C\""
+    }
+   ],
+   "rule_comments": [
+    "e classificação da entrega (o que pode apagar a assinatura e o que não pode)."
+   ],
+   "doc": "Contratos do Web Push (F/S6): leitura do par VAPID, allowlist de endpoint (o endpoint é gravado pelo próprio usuário — sem allowlist o sender vira SSRF) e classificação da entrega (o que pode apagar a assinatura e o que não pode). Run with: deno test supabase/functions/_shared/push_test.ts",
+   "side_effects": [
+    "fcm.",
+    "notify",
+    "sendNotification"
+   ]
+  },
   "supabase/functions/_shared/rate-limit.ts": {
    "path": "supabase/functions/_shared/rate-limit.ts",
    "lines": 110,
@@ -314630,10 +314767,36 @@
   }
  },
  "git": {
-  "sha": "228be5b14c11a792f9f9421e1df78f9d1bb5bc4f",
+  "sha": "18a056adb1a1484db11cd6ce6e8011a6fb5e8461",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "18a056a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/automation.config.json",
+     "scripts/migration/functions/secrets.template.env",
+     "supabase/functions/_shared/push_test.ts"
+    ]
+   },
+   {
+    "sha": "051ce88",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/check-jwt-parity.mjs",
+     "scripts/check-jwt-parity.test.mjs",
+     "scripts/ci/check-test-inventory.mjs"
+    ]
+   },
    {
     "sha": "228be5b",
     "date": "2026-12-04",
@@ -314949,42 +315112,20 @@
      "src/components/quick-add/QuickAddButton.tsx",
      "src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx"
     ]
-   },
-   {
-    "sha": "d424bf2",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)",
-    "files": [
-     "src/components/nps/SendSurveyDialog.tsx",
-     "src/hooks/useNpsSurveys.contract.test.tsx",
-     "src/hooks/useNpsSurveys.ts"
-    ]
-   },
-   {
-    "sha": "f1bb8cb",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)",
-    "files": [
-     "src/components/company-detail/CompanyCommercialTab.tsx",
-     "src/components/contact-detail/ContactCommercialTab.tsx",
-     "src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx",
-     "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
-     "src/components/contact-detail/commercial-tab/ProposalsCard.tsx",
-     "src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx",
-     "src/hooks/__tests__/proposal-actions-contract.test.ts",
-     "src/hooks/useContactProposals.ts",
-     "src/hooks/useProposalActions.ts",
-     "src/pages/ContatoDetalhe.tsx",
-     "supabase/functions/external-data/tables.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    3
+    5
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "scripts/migration/functions/deploy-all.sh",
@@ -315015,6 +315156,26 @@
     2
    ],
    [
+    "scripts/migration/functions/secrets.template.env",
+    1
+   ],
+   [
+    "supabase/functions/_shared/push_test.ts",
+    1
+   ],
+   [
+    "scripts/check-jwt-parity.mjs",
+    1
+   ],
+   [
+    "scripts/check-jwt-parity.test.mjs",
+    1
+   ],
+   [
+    "scripts/ci/check-test-inventory.mjs",
+    1
+   ],
+   [
     "docs/MIGRATION_MASTER_RUNBOOK.md",
     1
    ],
@@ -315032,34 +315193,6 @@
    ],
    [
     "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
-    1
-   ],
-   [
-    "docs/estado/12_VALIDACAO_DA_AUDITORIA.md",
-    1
-   ],
-   [
-    "docs/estado/13_AUDITORIA_EDGES_ORFAS_POS_300.md",
-    1
-   ],
-   [
-    "docs/lacunas/B2_reverificacao_estado_05_10.md",
-    1
-   ],
-   [
-    "docs/lacunas/C2_adrs_migracao_dr_operacao.md",
-    1
-   ],
-   [
-    "docs/prod-readiness.md",
-    1
-   ],
-   [
-    "inventario/estado/edge-tabela.json",
-    1
-   ],
-   [
-    "inventario/estado/edges.json",
     1
    ]
   ]

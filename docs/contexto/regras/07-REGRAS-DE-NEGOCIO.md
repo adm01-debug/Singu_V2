@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `228be5b14c` · branch `main` · 2026-12-04 07:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18a056adb1` · branch `main` · 2026-12-04 08:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3865,6 +3865,8 @@ _nenhum item encontrado_
 | `SCRAPE_TIMEOUT_MS` | `90` | `supabase/functions/_shared/fetch-utils.ts` |
 | `API_TIMEOUT_MS` | `30` | `supabase/functions/_shared/fetch-utils.ts` |
 | `HEALTH_TIMEOUT_MS` | `10` | `supabase/functions/_shared/fetch-utils.ts` |
+| `PUBLICA` | `"B"` | `supabase/functions/_shared/push_test.ts` |
+| `PRIVADA` | `"C"` | `supabase/functions/_shared/push_test.ts` |
 | `CLEANUP_INTERVAL` | `5` | `supabase/functions/_shared/rate-limit.ts` |
 | `MAX_SEARCH_TERMS` | `10` | `supabase/functions/_shared/search-filter.ts` |
 | `TRACE_HEADER` | `"x-trace-id"` | `supabase/functions/_shared/tracing.ts` |
@@ -4532,6 +4534,8 @@ _nenhum item encontrado_
 | ${flag} exige um caminho | `scripts/audit-ausentes.mjs` |
 | ${join(raiz, exigido)} não existe (use --raiz) | `scripts/audit-ausentes.mjs` |
 | nenhuma tabela reconhecida em src/integrations/supabase/types.ts (o formato mudou?) | `scripts/audit-ausentes.mjs` |
+| NO_JWT_FUNCTIONS=( ... ) nao encontrado em  | `scripts/check-jwt-parity.mjs` |
+| array NO_JWT_FUNCTIONS sem fechamento em  | `scripts/check-jwt-parity.mjs` |
 | ${join(raiz, exigido)} não existe (use --raiz) | `scripts/diff-tables.mjs` |
 | --raiz exige um caminho | `scripts/diff-tables.mjs` |
 | nenhuma tabela reconhecida em src/integrations/supabase/types.ts (o formato mudou?) | `scripts/diff-tables.mjs` |
@@ -4823,9 +4827,7 @@ _nenhum item encontrado_
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| Imagem deve ter no máximo 2MB | `src/components/forms/ContactAvatarUpload.tsx` |
-| Usuário não autenticado | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +831 linhas — lista completa em `context.json` | |
+| … +833 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4862,7 +4864,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3510 testes em 298 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3519 testes em 299 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4971,6 +4973,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
 | `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
+| `scripts/check-jwt-parity.test.mjs` | 9 | listas iguais passam (exit 0) · funcao publica no config sem estar no deploy reprova · funcao publica no deploy sem estar no config reprova · verify_jwt = true no config nao entra na lista de publicas … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
@@ -5284,6 +5287,9 @@ _nenhum item encontrado_
 | `fcm.` | `supabase/functions/_shared/push.ts` |
 | `notify` | `supabase/functions/_shared/push.ts` |
 | `sendNotification` | `supabase/functions/_shared/push.ts` |
+| `fcm.` | `supabase/functions/_shared/push_test.ts` |
+| `notify` | `supabase/functions/_shared/push_test.ts` |
+| `sendNotification` | `supabase/functions/_shared/push_test.ts` |
 | `invoke(` | `supabase/functions/check-health-alerts/index.ts` |
 | `notify_on_critical` | `supabase/functions/check-health-alerts/index.ts` |
 | `notify_on_warning` | `supabase/functions/check-health-alerts/index.ts` |
@@ -5550,6 +5556,7 @@ _nenhum item encontrado_
 | telemetry must never break the caller | `supabase/functions/_shared/fetch-utils.ts` |
 | * Convenience wrapper for external scraping API calls (90 s deadline). */ | `supabase/functions/_shared/fetch-utils.ts` |
 | * Convenience wrapper for third-party REST API calls (30 s deadline). */ | `supabase/functions/_shared/fetch-utils.ts` |
+| e classificação da entrega (o que pode apagar a assinatura e o que não pode). | `supabase/functions/_shared/push_test.ts` |
 | * Check if a key has exceeded the rate limit. | `supabase/functions/_shared/rate-limit.ts` |
 | CORS headers may or may not echo the origin depending on allowlist, but must not throw | `supabase/functions/_shared/rate-limit_test.ts` |
 | nada; existe para o chamador que tem um limite configurado maior (o webhook | `supabase/functions/_shared/safe-http.ts` |
@@ -5643,5 +5650,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| … +94 linhas — lista completa em `context.json` | |
+| … +95 linhas — lista completa em `context.json` | |

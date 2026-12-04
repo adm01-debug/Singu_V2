@@ -21,7 +21,7 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (141)",
+   "co-localizado (*.test) (142)",
    "co-localizado (__tests__) (127)",
    "tests/ (26)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)",
+   "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)",
    "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)",
    "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)",
-   "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)",
-   "fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)",
-   "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)"
+   "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)"
   ]
  },
  "pr_template": null,
