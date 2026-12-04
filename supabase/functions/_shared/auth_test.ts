@@ -14,6 +14,7 @@ import {
   scopedCorsHeaders,
   timingSafeStringEqual,
   requireCronCaller,
+  requireCronSecretOrAuth,
   requireInternalCaller,
   withAuthOrServiceRole,
 } from "./auth.ts";
@@ -194,6 +195,48 @@ Deno.test('requireCronCaller aceita uma unica credencial de cron e recusa as dem
     }
   } finally {
     Object.defineProperty(Deno.env, 'get', { configurable: true, value: original });
+  }
+});
+
+Deno.test("requireCronSecretOrAuth: aceita x-cron-secret valido (execucao agendada)", async () => {
+  const prev = Deno.env.get("CRON_SECRET");
+  Deno.env.set("CRON_SECRET", "cron-secret-teste");
+  try {
+    const req = new Request("https://example.test/fn", {
+      headers: { "x-cron-secret": "cron-secret-teste" },
+    });
+    const result = await requireCronSecretOrAuth(req);
+    assertInstanceOf(result as object, Object);
+    assertEquals("ok" in (result as Record<string, unknown>), true);
+    assertEquals((result as { userId?: string }).userId, undefined);
+  } finally {
+    restoreEnv("CRON_SECRET", prev);
+  }
+});
+
+Deno.test("requireCronSecretOrAuth: sem segredo e sem JWT responde 401", async () => {
+  const prev = Deno.env.get("CRON_SECRET");
+  const prevUrl = Deno.env.get("SUPABASE_URL");
+  const prevAnon = Deno.env.get("SUPABASE_ANON_KEY");
+  Deno.env.set("CRON_SECRET", "cron-secret-teste");
+  Deno.env.set("SUPABASE_URL", "https://invalid.test");
+  Deno.env.set("SUPABASE_ANON_KEY", "anon-key-for-test");
+  try {
+    const respostas = await Promise.all([
+      requireCronSecretOrAuth(new Request("https://example.test/fn")),
+      requireCronSecretOrAuth(
+        new Request("https://example.test/fn", { headers: { "x-cron-secret": "errado" } }),
+      ),
+    ]);
+    for (const result of respostas) {
+      assertInstanceOf(result, Response);
+      assertEquals((result as Response).status, 401);
+      await (result as Response).body?.cancel();
+    }
+  } finally {
+    restoreEnv("CRON_SECRET", prev);
+    restoreEnv("SUPABASE_URL", prevUrl);
+    restoreEnv("SUPABASE_ANON_KEY", prevAnon);
   }
 });
 

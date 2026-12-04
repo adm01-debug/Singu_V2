@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { scopedCorsHeaders, requireCronCaller } from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronSecretOrAuth, timingSafeStringEqual } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 
 
@@ -16,7 +16,7 @@ import { fetchAPI } from "../_shared/fetch-utils.ts";
  *  - Rate limit: DELAY_MS entre chamadas à edge function `generate-behavioral-profile`.
  *
  * Segurança:
- *  - Autenticacao por credencial interna de cron (x-cron-secret, x-cron-key, x-internal-key ou service role).
+ *  - Autenticação: `x-cron-secret` (CRON_SECRET) ou JWT de usuário autenticado.
  *  - Não retorna dados de contato — apenas contagens agregadas.
  */
 
@@ -37,12 +37,16 @@ Deno.serve(async (req) => {
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
     if (!SERVICE_KEY || !SUPABASE_URL) return jsonWithCors({ error: 'Configuração ausente' }, 500);
 
-    // EF-15: a chamada do cron era recusada porque exigia x-cron-secret E x-cron-key na mesma
-    // requisicao. Agora basta uma credencial interna valida (x-cron-secret, x-cron-key,
-    // x-internal-key ou Bearer service role).
+    // Chamada interna (service role) vem da própria stack; as demais exigem
+    // x-cron-secret OU JWT válido, pelo mesmo guard usado pelas outras edges de cron.
+    const internalKey = req.headers.get('x-internal-key') ?? '';
+    const internalKeyValid = Boolean(internalKey) && await timingSafeStringEqual(internalKey, SERVICE_KEY);
+    if (!internalKeyValid) {
+      const guard = await requireCronSecretOrAuth(req);
+      if (guard instanceof Response) return guard;
+    }
+
     const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
-    const cronCheck = await requireCronCaller(req);
-    if (cronCheck) return cronCheck;
 
     // 1) Buscar feedback negativo dos últimos 30 dias
     const cutoff = new Date(Date.now() - 30 * 86400_000).toISOString();
@@ -113,9 +117,9 @@ Deno.serve(async (req) => {
           headers: {
             'Content-Type': 'application/json',
             'x-internal-key': SERVICE_KEY,
+            'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
             'Authorization': 'Bearer ' + SERVICE_KEY,
             'apikey': SERVICE_KEY,
-            'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
           },
           body: JSON.stringify({ contact_id: item.contact_id, user_id: item.userId }),
         });
