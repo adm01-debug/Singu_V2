@@ -87,5 +87,6 @@ Deno.test('Lead score: falha individual não impede outra inscrição nem regist
 Deno.test('Lead score: conta autenticada não executa ações em nome de outra conta', () => withRunner(async (call, operations) => {
   const response = await call('44444444-4444-4444-8444-444444444444');
   assertEquals(response.status, 403);
+  await response.body?.cancel();
   assertEquals(operations.length, 0);
 }));
