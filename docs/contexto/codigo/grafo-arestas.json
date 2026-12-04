@@ -11905,6 +11905,9 @@
   "supabase/functions/_shared/fetch-utils_test.ts": [
    "supabase/functions/_shared/fetch-utils.ts"
   ],
+  "supabase/functions/_shared/insert-payload_test.ts": [
+   "supabase/functions/_shared/best-effort-write.ts"
+  ],
   "supabase/functions/_shared/notification-delivery.ts": [
    "supabase/functions/_shared/best-effort-write.ts"
   ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6258b30a328f6a322bbdbe2cb9c04037f889df0e",
+  "commit": "1eae098e0e10e2721559d501752a3a8bfece5779",
   "branch": "main",
-  "data_commit": "2026-12-03T23:14:59-03:00",
+  "data_commit": "2026-12-03T23:50:48-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1eae098",
+    "data": "2026-12-03",
+    "assunto": "test(edge): contrato do bestEffortWrite protege a resposta principal (#471)"
+   },
    {
     "sha": "6258b30",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "f1bb8cb",
     "data": "2026-12-02",
     "assunto": "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)"
-   },
-   {
-    "sha": "f6f6650",
-    "data": "2026-12-02",
-    "assunto": "feat(pipeline): arrastar para Ganho/Perdido fecha o negócio e pede o motivo (#444)"
    }
   ],
-  "arquivos_mudados_7d": 253,
+  "arquivos_mudados_7d": 254,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/dashboard",
@@ -210,12 +210,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 15
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 8
    },
@@ -262,15 +258,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4065,
-  "arquivos_codigo": 2365,
-  "linhas_codigo": 436140,
+  "arquivos_total": 4066,
+  "arquivos_codigo": 2366,
+  "linhas_codigo": 436194,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 185,
-   "linhas": 29120
+   "arquivos": 186,
+   "linhas": 29174
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -65,6 +65,7 @@
   "supabase/functions/_shared/evolution-ownership-contract_test.ts",
   "supabase/functions/_shared/fetch-utils.ts",
   "supabase/functions/_shared/fetch-utils_test.ts",
+  "supabase/functions/_shared/insert-payload_test.ts",
   "supabase/functions/_shared/lead-score-contract.ts",
   "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
   "supabase/functions/_shared/notification-delivery.ts",

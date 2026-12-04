@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6258b30a328f6a322bbdbe2cb9c04037f889df0e",
+  "sha": "1eae098e0e10e2721559d501752a3a8bfece5779",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 02:32 UTC",
-  "files_total": 4171,
-  "code_files": 3685,
-  "code_lines": 495419
+  "generated_at": "2026-12-04 02:56 UTC",
+  "files_total": 4172,
+  "code_files": 3686,
+  "code_lines": 495473
  },
  "version": "1.3.2",
- "facts_hash": "30c77a9dc421a855",
+ "facts_hash": "beb26b38288d61b1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "languages": {
    ".sql": 1319,
    ".tsx": 1238,
-   ".ts": 962,
+   ".ts": 963,
    ".mjs": 124,
    ".py": 22,
    ".js": 18,
@@ -114111,8 +114111,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 185,
-   "lines": 29120,
+   "files": 186,
+   "lines": 29174,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114330,6 +114330,7 @@
     "supabase/functions/_shared/evolution-ownership-contract_test.ts",
     "supabase/functions/_shared/fetch-utils.ts",
     "supabase/functions/_shared/fetch-utils_test.ts",
+    "supabase/functions/_shared/insert-payload_test.ts",
     "supabase/functions/_shared/lead-score-contract.ts",
     "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
     "supabase/functions/_shared/notification-delivery.ts",
@@ -114392,8 +114393,7 @@
     "supabase/functions/coop003-executor/index.ts",
     "supabase/functions/coop004-pacs-report/index.ts",
     "supabase/functions/crm-automation-monitor/index.ts",
-    "supabase/functions/cs-health-recalc/index.ts",
-    "supabase/functions/deal-room-buyer-view/index.ts"
+    "supabase/functions/cs-health-recalc/index.ts"
    ]
   },
   {
@@ -129685,6 +129685,10 @@
    {
     "file": "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
     "msg": "Gravação indevida"
+   },
+   {
+    "file": "supabase/functions/_shared/insert-payload_test.ts",
+    "msg": "log quebrado"
    },
    {
     "file": "supabase/functions/_shared/lead-score-contract.ts",
@@ -297626,6 +297630,13 @@
    ],
    "doc": "Edge-case tests for fetchWithTimeout — ensures deadlines abort the request. Uses a local Deno.serve that intentionally stalls. Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts"
   },
+  "supabase/functions/_shared/insert-payload_test.ts": {
+   "path": "supabase/functions/_shared/insert-payload_test.ts",
+   "lines": 54,
+   "errors": [
+    "log quebrado"
+   ]
+  },
   "supabase/functions/_shared/lead-score-contract.ts": {
    "path": "supabase/functions/_shared/lead-score-contract.ts",
    "lines": 69,
@@ -314701,10 +314712,20 @@
   }
  },
  "git": {
-  "sha": "6258b30a328f6a322bbdbe2cb9c04037f889df0e",
+  "sha": "1eae098e0e10e2721559d501752a3a8bfece5779",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "1eae098",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "test(edge): contrato do bestEffortWrite protege a resposta principal (#471)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/insert-payload_test.ts"
+    ]
+   },
    {
     "sha": "6258b30",
     "date": "2026-12-03",
@@ -315044,30 +315065,12 @@
      "src/hooks/useFicha360.ts",
      "src/pages/Ficha360.tsx"
     ]
-   },
-   {
-    "sha": "4530f91",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)",
-    "files": [
-     "src/components/gamification/BadgesWidget.tsx",
-     "src/components/gamification/GoalsDashboardWidget.tsx",
-     "src/components/gamification/LeaderboardWidget.tsx",
-     "src/components/gamification/QuotaStatusWidget.tsx",
-     "src/components/gamification/UserGoalsWidget.tsx",
-     "src/hooks/useGamification.erro.test.tsx",
-     "src/hooks/useGamification.ts",
-     "src/hooks/useTerritories.erro.test.tsx",
-     "src/hooks/useTerritories.ts",
-     "src/pages/Territorios.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    2
+    3
    ],
    [
     "src/pages/Comissoes.contract.test.tsx",
@@ -315092,6 +315095,10 @@
    [
     "src/components/quick-add/QuickAddButton.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/insert-payload_test.ts",
+    1
    ],
    [
     "package-lock.json",
@@ -315139,10 +315146,6 @@
    ],
    [
     "src/pages/mapa/geocoding.ts",
-    1
-   ],
-   [
-    "src/hooks/useQualidadeCadastral.ts",
     1
    ]
   ]
