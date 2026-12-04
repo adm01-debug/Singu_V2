@@ -169,6 +169,7 @@ Deno.serve(async (req) => {
         .upsert(upsertRows, { onConflict: "id" });
       if (upsertErr) {
         log.error("bulk_update_accounts_failed", { error: upsertErr.message });
+        return jsonError("Internal server error", 500, req);
       }
     }
 
