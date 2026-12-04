@@ -74,7 +74,6 @@ Deno.serve(async (req) => {
     });
   }
 
-  const rowIds = rows.map(r => r.id);
   const uniqueWebhookIds = [...new Set(rows.map(r => r.webhook_id))];
   const resolvedAt = new Date().toISOString();
 
