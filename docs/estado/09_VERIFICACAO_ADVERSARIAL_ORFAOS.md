@@ -54,7 +54,6 @@ falsos positivos** encontrados â€” e Ã© exatamente o que a bateria origin
 | **`process-behavioral-regen-queue`** | ðŸŸ¨ no doc 02, mas listada como alvo "Ã³rfÃ£/sem cron" (02:96,148,225) | **REFUTADO** | Tem superfÃ­cie de monitoramento **viva e roteada**: `src/components/admin/BehavioralRegenCronHealth.tsx:48` chama a RPC `get_behavioral_regen_cron_health`, cujo corpo filtra `cron.job` pelo jobname `'process-behavioral-regen-queue-5min'` (`supabase/migrations/20260713104851_60372e3b-â€¦sql:26-30`), renderizado em `src/pages/admin/BehavioralRegenAudit.tsx:459`. HÃ¡ ainda `check_behavioral_regen_cron_staleness()` (`20260713105030_â€¦sql:20`) que **gera alerta se o job parar**. Um job monitorado por 2 RPCs e 1 card de admin nÃ£o Ã© "cÃ³digo sem caminho de execuÃ§Ã£o" â€” Ã© um cron agendado fora do versionamento. |
 | **Tabela `insights`** | â¬›/"sem escritor", tratada como Ã³rfÃ£ (02:49,83,211) | **REFUTADO** | Cinco leitores vivos: `src/hooks/useYourDay.ts:78`, `src/hooks/useRealtimeNotifications.ts:185`, `src/hooks/useContactDetail.ts:41` e `:195` (update `dismissed`), `supabase/functions/check-notifications/index.ts:58`. Publicada em realtime (`supabase/migrations/20260111220436_a5d10e89-â€¦sql:7`), com 4 polÃ­ticas RLS incl. INSERT (`20260109144944_â€¦sql:225-227`) e 3 Ã­ndices dedicados (`20260720000007_â€¦sql:37`, `20260721000026_â€¦sql:16`, `20260721000082_â€¦sql:92`). O achado correto Ã© "tabela **sem escritor**", **nÃ£o** "tabela Ã³rfÃ£" â€” apagÃ¡-la quebra 4 telas. |
 | `evolution-api` | â¬› (06:47,190; ESTADO_ATUAL:295 recomenda **deleÃ§Ã£o**) | **INCONCLUSIVO** | Testes 1â€“9: **0 hits** em `src/`, `supabase/functions/` (outros diretÃ³rios), `tests/`, `e2e/`, `scripts/`, migrations, `.github/`, `package.json`, `supabase/config.toml`. Teste 10 **acerta**: `docs/EDGE_FUNCTIONS_API.md:324-334` publica **contrato request/response** dela (`{action, phone, message}` â†’ `{success, messageId}`) e `docs/RUNBOOK.md:198` a classifica no grupo **E â€” Webhooks (segredo de integraÃ§Ã£o)**, ou seja, superfÃ­cie para chamador **externo**. O lado de entrada da integraÃ§Ã£o estÃ¡ vivo (`supabase/functions/evolution-webhook/index.ts:13`). NÃ£o consigo provar que nenhum sistema externo (n8n, Evolution, automaÃ§Ã£o) a chama. |
-| `dual-write-proxy` | â¬› (05:97; 06:57; ESTADO_ATUAL:295 recomenda **deleÃ§Ã£o**) | **INCONCLUSIVO** | Testes 1â€“9: 0 hits. Teste 10 **acerta**: `docs/MIGRATION_MASTER_RUNBOOK.md:161` Ã© um **checklist operacional** ("`dual-write-proxy` deployado com whitelist ativa (bake T+0..T+2h)") e `:174` agenda o monitor companheiro `verify/dual-write-diverge.ts` a cada 5 min â€” script que existe (`scripts/migration/verify/dual-write-diverge.ts:63,68`) e **pausa o dual-write** via `feature_flags.dual_write_enabled`. Ã‰ ferramenta de janela de migraÃ§Ã£o, acionada pelo **app legado**, nÃ£o pelo repo. O defeito de import apontado em 06:57 (`npm:@supabase/supabase-js@2/cors`, `index.ts:2`) **Ã© real e confirmei** â€” mas isso o torna *quebrado*, nÃ£o *nÃ£o-usado*. |
 | `check-notifications` | â¬› (01:106; 05:95) | **INCONCLUSIVO** | Testes 1â€“9: 0 hits (a ocorrÃªncia em `public/sw-push.js:203` Ã© uma tag de `periodicsync` do service worker cujo handler Ã© um stub â€” `checkForNotifications()` sÃ³ faz `console.log`, `:208-210`; **nÃ£o refuta**). Mas: a funÃ§Ã£o exige `requireCronSecret` (`index.ts:15`), `docs/EDGE_FUNCTIONS_API.md:26` e `docs/RUNBOOK.md:189` a listam entre os crons, e `.lovable/plan.md:9` + `docs/TECH_DEBT.md:13` a tratam como uma das 3 EFs crÃ­ticas instrumentadas com `tracedLogger`. Cron agendado no painel Supabase Ã© invisÃ­vel ao repo (a prÃ³pria auditoria admite isso em 01:351). |
 | `client-notifications` | â¬› "zero chamadores executÃ¡veis" (01:107) | **INCONCLUSIVO** | Testes 1â€“9: 0 chamadores. PorÃ©m **insere em `alerts`** (`supabase/functions/client-notifications/index.ts:246`) e atualiza `life_events.last_reminded_at` (`:248`) â€” e `alerts` Ã© lida por 5+ consumidores vivos (`src/hooks/useRealtimeNotifications.ts:184`, `useContactDetail.ts:42`, `useUnifiedNotifications.ts:31`, `useClosingScoreAlerts.ts:28`, `src/pages/AdminDashboard.tsx:134`). AlÃ©m disso, `supabase/migrations/20260720000024_cron_notification_indexes.sql` cria **trÃªs Ã­ndices desenhados linha a linha para as queries dela** (`:9,19,26`, incl. Ã­ndice parcial `WHERE type='at_risk'`). NinguÃ©m escreve migration de Ã­ndice parcial para funÃ§Ã£o que nunca roda. Alta suspeita de cron externo. |
 | `auto-rebatch-behavioral` | â¬› "Zero referÃªncias" (02:95,147) | **INCONCLUSIVO** | Testes 1â€“9: 0 hits. Mas a funÃ§Ã£o **valida `x-cron-key` contra a tabela `cron_secrets`** (`supabase/functions/auto-rebatch-behavioral/index.ts:52`) e chama `generate-behavioral-profile` (`:125`) â€” desenho exclusivo de agendador externo. O prÃ³prio doc 02 reconhece a intenÃ§Ã£o de cron. Mesma classe de risco de `check-notifications`. |
@@ -138,7 +137,6 @@ Dropar a tabela quebraria 4 superfÃ­cies de leitura.
 ### ðŸŸ  E mais seis que **nÃ£o devem ser apagados sem checar o painel Supabase**
 
 `client-notifications`, `check-notifications`, `auto-rebatch-behavioral`, `health-aggregate`,
-`evolution-api`, `dual-write-proxy`.
 
 O padrÃ£o comum: **investimento de infraestrutura que ninguÃ©m faz para cÃ³digo morto.**
 
@@ -148,10 +146,8 @@ O padrÃ£o comum: **investimento de infraestrutura que ninguÃ©m faz para cÃ�
 | `health-aggregate` | 2 Ã­ndices parciais idem (`20260720000021_query_performance_indexes.sql:26,34`) + ADR-013 + entrada de versÃ£o no `CHANGELOG.md:148` |
 | `check-notifications` | `requireCronSecret` (`:15`) + instrumentaÃ§Ã£o `tracedLogger` tratada como crÃ­tica (`.lovable/plan.md:9`, `docs/TECH_DEBT.md:13`) |
 | `auto-rebatch-behavioral` | valida `x-cron-key` contra a tabela `cron_secrets` (`:52`) â€” desenho exclusivo de agendador externo |
-| `dual-write-proxy` | item de checklist operacional (`docs/MIGRATION_MASTER_RUNBOOK.md:161`) + monitor companheiro agendado a cada 5 min (`:174` â†’ `scripts/migration/verify/dual-write-diverge.ts`) |
 | `evolution-api` | contrato request/response publicado (`docs/EDGE_FUNCTIONS_API.md:324-334`) e classificaÃ§Ã£o como **webhook de integraÃ§Ã£o externa** (`docs/RUNBOOK.md:198`) |
 
-**`ESTADO_ATUAL.md:295` recomenda "Remover `evolution-api` e `dual-write-proxy`". Essa
 recomendaÃ§Ã£o nÃ£o estÃ¡ sustentada:** ambos sÃ£o superfÃ­cies para chamadores **externos** ao
 repositÃ³rio, e o critÃ©rio da auditoria ("nenhum chamador no repo") nÃ£o os alcanÃ§a. O problema real
 de `evolution-api` Ã© o apontado em `06:190` â€” 44 aÃ§Ãµes destrutivas atrÃ¡s de JWT de usuÃ¡rio comum,
@@ -167,7 +163,6 @@ de `evolution-api` Ã© o apontado em `06:190` â€” 44 aÃ§Ãµes destrutiv
    `SELECT jobname, schedule, command FROM cron.job` no banco de produÃ§Ã£o, **nenhuma** EF com
    `requireCronSecret` pode ser declarada morta com seguranÃ§a. Isso afeta os 6 INCONCLUSIVOS.
 
-2. **Chamadores externos sÃ£o invisÃ­veis.** `evolution-api`, `dual-write-proxy`, `validate-access`,
    `detect-new-device`, `health-aggregate`, `incoming-webhook` sÃ£o endpoints projetados para trÃ¡fego
    de fora do repositÃ³rio. A prova de morte exigiria logs do gateway (invocaÃ§Ãµes por funÃ§Ã£o, 30/90
    dias), nÃ£o `grep`.
@@ -184,9 +179,8 @@ de `evolution-api` Ã© o apontado em `06:190` â€” 44 aÃ§Ãµes destrutiv
    *apagar* e *religar*.
 
 5. **`node_modules` vazio; nada foi executado.** Todas as afirmaÃ§Ãµes sÃ£o de leitura estÃ¡tica.
-   Comportamento em runtime (ex.: se a RLS de `win_loss_records` de fato permite o upsert direto, ou
-   se o import quebrado de `dual-write-proxy/index.ts:2` realmente impede o deploy) permanece
-   `NAO_VERIFICADO`.
+   Comportamento em runtime (ex.: se a RLS de `win_loss_records` de fato permite o upsert direto) permanece
+   `NAO_VERIFICADO`. O `dual-write-proxy`, antes inconclusivo aqui, foi **aposentado** (F/F20 — ver doc 13).
 
 6. **Os 16 CONFIRMADOS nÃ£o sÃ£o automaticamente deletÃ¡veis.** Sete deles
    (`validate-access`, `detect-new-device`, `WinLossCaptureDialog`, `enrollContact`,

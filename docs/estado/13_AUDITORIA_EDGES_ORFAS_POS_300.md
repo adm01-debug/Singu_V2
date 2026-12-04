@@ -41,9 +41,15 @@ inacabada a religar no escopo do 100%). Nada apagado até prova de obsolescênci
 | win-loss-record-deal | EF completa autenticada; o front grava `win_loss_records` por **upsert direto** (`useWinLoss.ts:125`, religado pela #300 via DealDetailDrawer) | refatorar o hook para usar a EF (padrão do sistema) — hoje a EF existe mas o dado não passa por ela |
 | conversation-coaching-digest | RPC autenticada completa | sem consumidor de negócio ainda |
 
+## APOSENTADA — `dual-write-proxy` (F/F20)
+
+| edge | decisão | evidência |
+|---|---|---|
+| dual-write-proxy | **removida do repo e despublicada** | nenhum `functions.invoke('dual-write-proxy')` em `src/`, nenhuma migration e nenhum outro consumidor; as únicas citações fora de `docs/` eram o próprio teste de contrato e o `supabase/config.toml`. Mantinha `LEGACY_SERVICE_ROLE_KEY` e escrita direta na base legada sem contrapartida. O kill-switch da migração (B/N04) continua existindo em `feature_flags.dual_write_enabled` + `scripts/migration/verify/dual-write-diverge.ts`, que funciona como monitor standalone de divergência. |
+
 ## Resultado
-- `sem_chamador_no_repo`: **14 → 12** na regeneração (4 religadas pela #300); a varredura manual
+- `sem_chamador_no_repo`: **14 → 12** na regeneração pós-#300 (4 religadas pela #300); a varredura manual
   confirma mcp-server e submit-signature **com** chamador (URL literal), que o gerador não detecta.
-- **Nenhuma edge foi removida.** Toda melhoria/religamento anterior está preservado no main.
+- **Uma edge removida, com prova:** `dual-write-proxy` (F/F20, ver seção anterior). As demais continuam preservadas.
 - Pendência aberta real: uso da EF `win-loss-record-deal` no hook (consistência) e religação futura
   de `conversation-coaching-digest` conforme demanda de negócio.

@@ -70,7 +70,7 @@ NO_JWT_FUNCTIONS=(
   auto-rebatch-behavioral auto-regen-behavioral-profiles bitrix-outbound bitrix24-webhook
   check-health-alerts check-notifications client-notifications coop003-executor
   coop004-pacs-report cs-health-recalc
-  deal-room-buyer-view dual-write-proxy evolution-webhook forecast-snapshot-cron
+  deal-room-buyer-view evolution-webhook forecast-snapshot-cron
   evolution-bitrix-connector form-submit-handler generate-behavioral-profile
   get-signature incoming-webhook
   intent-pixel-snippet intent-tracker lead-score-cron lux-webhook mcp-server
