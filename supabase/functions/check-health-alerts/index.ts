@@ -5,6 +5,7 @@ import {
   jsonOk,
 } from "../_shared/auth.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
+import { sendResendEmail } from "../_shared/resend.ts";
 
 interface Contact {
   id: string;
@@ -177,6 +178,10 @@ Deno.serve(async (req) => {
     type PushTarget = { userId: string; title: string; body: string; contactId: string };
     const newAlertRows: NewAlert[] = [];
     const pushTargets: PushTarget[] = [];
+    // E-mail de alerta: antes era apenas logado como simulado e contado como enviado.
+    // Agora entra na fila e só conta em `notificationsSent` quando o provedor confirma.
+    type EmailTarget = { to: string; subject: string; html: string; idempotencyKey: string; contactName: string };
+    const emailTargets: EmailTarget[] = [];
     const alertsCreated: string[] = [];
     const notificationsSent: string[] = [];
 
@@ -223,8 +228,13 @@ Deno.serve(async (req) => {
           pushTargets.push({ userId: userSettings.user_id, title: alertTitle, body: alertDescription, contactId: contact.id });
         }
         if (userSettings.email_notifications && userSettings.email_address) {
-          log.info("email_simulated", { email: userSettings.email_address, contact: healthScore.contactName });
-          notificationsSent.push(`email:${healthScore.contactName}`);
+          emailTargets.push({
+            to: userSettings.email_address,
+            subject: alertTitle,
+            html: `<p>${alertDescription}</p>`,
+            idempotencyKey: `health-alert-${alertKey}-${new Date().toISOString().slice(0, 10)}`,
+            contactName: healthScore.contactName,
+          });
         }
       }
     }
@@ -260,13 +270,36 @@ Deno.serve(async (req) => {
       }
     });
 
-    log.info("check_complete", { alertsCreated: alertsCreated.length, notificationsSent: notificationsSent.length });
+    // E-mail: só conta como enviado quando o provedor confirma. Falha fica registrada e
+    // visível no resultado, nunca some nem vira sucesso.
+    const emailFailures: string[] = [];
+    await Promise.all(emailTargets.map(async (t) => {
+      try {
+        const sent = await sendResendEmail({ to: t.to, subject: t.subject, html: t.html, idempotencyKey: t.idempotencyKey });
+        if (sent.ok) notificationsSent.push(`email:${t.contactName}`);
+        else {
+          emailFailures.push(`${t.contactName}: ${sent.error}`);
+          log.warn("email_notif_failed", { contact: t.contactName, error: sent.error });
+        }
+      } catch (err) {
+        const mensagem = err instanceof Error ? err.message : String(err);
+        emailFailures.push(`${t.contactName}: ${mensagem}`);
+        log.warn("email_notif_error", { contact: t.contactName, error: mensagem });
+      }
+    }));
+
+    log.info("check_complete", {
+      alertsCreated: alertsCreated.length,
+      notificationsSent: notificationsSent.length,
+      emailConfigured: emailTargets.length,
+      emailFailures: emailFailures.length,
+    });
 
     return jsonOk({
       success: true,
       alertsCreated: alertsCreated.length,
       notificationsSent: notificationsSent.length,
-      details: { alerts: alertsCreated, notifications: notificationsSent },
+      details: { alerts: alertsCreated, notifications: notificationsSent, emailFailures },
       traceId
     }, req);
   } catch (error: unknown) {
