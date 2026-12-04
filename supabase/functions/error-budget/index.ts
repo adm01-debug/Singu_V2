@@ -17,7 +17,7 @@ interface Snapshot {
 
 interface DailyPoint {
   date: string; // YYYY-MM-DD
-  uptime_pct: number;
+  uptime_pct: number | null; // null = dia sem nenhuma amostra coletada
   samples: number;
 }
 
@@ -55,7 +55,7 @@ function computeDailySeries(snapshots: Snapshot[]): DailyPoint[] {
     const key = d.toISOString().slice(0, 10);
     const b = buckets.get(key);
     if (!b || b.total === 0) {
-      days.push({ date: key, uptime_pct: 100, samples: 0 });
+      days.push({ date: key, uptime_pct: null, samples: 0 });
     } else {
       const minutesInDay = 24 * 60;
       const downtime = b.down * SAMPLE_INTERVAL_MIN + b.degraded * SAMPLE_INTERVAL_MIN * 0.5;
