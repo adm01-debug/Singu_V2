@@ -1,8 +1,8 @@
 // Cron job: reanalisa perfis comportamentais de contatos com 3+ reprovações
 // SLA: não reprocessa o mesmo contato mais de 1x a cada 24h
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, requireCronSecret} from "../_shared/auth.ts";
-import { AI_TIMEOUT_MS } from "../_shared/fetch-utils.ts";
+import { scopedCorsHeaders, requireCronCaller } from "../_shared/auth.ts";
+import { AI_TIMEOUT_MS, fetchWithTimeout } from "../_shared/fetch-utils.ts";
 
 
 const MAX_BATCH = 5;
@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
-  const cronCheck = await requireCronSecret(req);
+  const cronCheck = await requireCronCaller(req);
   if (cronCheck) return cronCheck;
 
   function json(body: unknown, status = 200) {
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(supabaseUrl, serviceKey, {
-      auth: { persistSession: false },
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     });
 
     const { data, error } = await admin.rpc('claim_behavioral_profile_sla_batch', {
@@ -54,19 +54,30 @@ Deno.serve(async (req) => {
 
     async function processClaim(item: ClaimedContact) {
       try {
-        const { data: receipt, error: invokeError } = await admin.functions.invoke<{ profile?: { contact_id?: string; user_id?: string } }>(
-          "generate-behavioral-profile",
+        // fetchWithTimeout em vez de admin.functions.invoke: o invoke sobrescreve o
+        // header Authorization com a chave anonima, e o generate-behavioral-profile
+        // passava a tratar a chamada como publica (401). A credencial interna vai
+        // explicita em x-internal-key, igual aos demais jobs comportamentais.
+        const response = await fetchWithTimeout(
+          `${supabaseUrl}/functions/v1/generate-behavioral-profile`,
           {
-            signal: AbortSignal.timeout(AI_TIMEOUT_MS + 15_000),
-            body: { contact_id: item.contact_id, user_id: item.user_id,
-              claim_token: item.claim_token, trigger: "auto_regen_sla" },
+            method: "POST",
             headers: {
+              "Content-Type": "application/json",
+              "apikey": serviceKey,
               "x-internal-key": serviceKey,
               "x-cron-secret": Deno.env.get("CRON_SECRET") ?? "",
             },
+            body: JSON.stringify({ contact_id: item.contact_id, user_id: item.user_id,
+              claim_token: item.claim_token, trigger: "auto_regen_sla" }),
           },
+          AI_TIMEOUT_MS + 15_000,
         );
-        if (invokeError) throw invokeError;
+        if (!response.ok) {
+          const detail = (await response.text()).slice(0, 200);
+          throw new Error(`[${response.status}] ${detail}`);
+        }
+        const receipt = await response.json() as { profile?: { contact_id?: string; user_id?: string } };
         if (receipt?.profile?.contact_id !== item.contact_id || receipt.profile.user_id !== item.user_id) {
           throw new Error('Perfil persistido não confirmado');
         }

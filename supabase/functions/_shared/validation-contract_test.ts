@@ -142,6 +142,45 @@ Deno.test("geração manual lê com o usuário e confirma pelo serviço após va
   }
 });
 
+Deno.test("fila comportamental aceita x-internal-key sem Authorization e não duplica o Bearer no worker", async () => {
+  const claimToken = "66666666-6666-4666-8666-666666666666";
+  let seenAuthorization: string | null = "nao-lido";
+  let seenInternal = "";
+  let generateCalls = 0;
+  const close = await startHandler("process-behavioral-regen-queue", async (req) => {
+    const url = new URL(req.url);
+    if (url.pathname === "/rest/v1/rpc/claim_regen_batch") {
+      seenAuthorization = req.headers.get("Authorization");
+      seenInternal = req.headers.get("x-internal-key") ?? "";
+      return Response.json(generateCalls === 0
+        ? [{ contact_id: contactId, user_id: ownerId, attempts: 0, claim_token: claimToken }]
+        : []);
+    }
+    if (url.pathname === "/functions/v1/generate-behavioral-profile") {
+      generateCalls++;
+      return Response.json({ profile: { contact_id: contactId, user_id: ownerId } });
+    }
+    if (url.pathname === "/rest/v1/behavioral_profile_regen_queue") return Response.json([]);
+    if (url.pathname === "/rest/v1/system_alerts") return Response.json([]);
+    return new Response(null, { status: 404 });
+  });
+  try {
+    const comChaveInterna = await fetch("http://127.0.0.1:8000/", {
+      method: "POST", headers: { "x-internal-key": "servico-teste" },
+    });
+    assertEquals(comChaveInterna.status, 200);
+    // Sem Authorization na requisição, a leitura do worker não herda credencial
+    // de usuário e a função interna é invocada exatamente uma vez por item.
+    assertEquals(seenInternal, "");
+    assertEquals(generateCalls, 1);
+    const semCredencial = await fetch("http://127.0.0.1:8000/", { method: "POST" });
+    assertEquals(semCredencial.status, 401);
+    await semCredencial.body?.cancel();
+  } finally {
+    await close();
+  }
+});
+
 Deno.test("cron SLA só invoca com reserva e exige recibo sem recriar a fila concluída", async () => {
   const claimToken = "55555555-5555-4555-8555-555555555555";
   let reserved = false;
@@ -159,6 +198,7 @@ Deno.test("cron SLA só invoca com reserva e exige recibo sem recriar a fila con
       assertEquals(await req.json(), { contact_id: contactId, user_id: ownerId,
         claim_token: claimToken, trigger: "auto_regen_sla" });
       assertEquals(req.headers.get("x-cron-secret"), "cron-teste");
+      assertEquals(req.headers.get("x-internal-key"), "servico-teste");
       return Response.json(missingReceipt ? { ok: true } : { profile: { contact_id: contactId, user_id: ownerId } });
     }
     if (url.pathname === "/rest/v1/behavioral_profile_regen_queue") {
