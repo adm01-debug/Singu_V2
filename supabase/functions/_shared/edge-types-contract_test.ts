@@ -81,7 +81,7 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
   const outcomes: Record<string, unknown> = {};
   await withHandler("process-webhook-dlq", async req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
-    if (req.method === "GET" && table === "incoming_webhook_dlq") {
+    if (req.method === "POST" && table === "claim_webhook_dlq_batch") {
       return Response.json(["ativo", "ausente", "inativo"].map((id, i) => ({ id, webhook_id: id,
         payload: { nome: "Maria" }, attempts: i, max_attempts: 5 })));
     }
@@ -92,10 +92,6 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
     if (table === "incoming_webhook_dlq" && req.method === "PATCH") {
       const params = new URL(req.url).searchParams;
       const body = await req.json();
-      if (body.status === "processing") {
-        assertEquals(params.get("status"), "eq.pending");
-        return Response.json(["ativo", "ausente", "inativo"].map(id => ({ id })));
-      }
       assertEquals(params.get("status"), "eq.processing");
       const id = params.get("id")!.replace(/^eq\./, "");
       outcomes[id] = body.status;
