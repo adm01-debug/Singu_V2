@@ -25,18 +25,19 @@
      exclude: ['node_modules', 'dist', '.idea', '.git', '.cache', 'e2e/**', 'tests/e2e/**'],
      // Piso de não-regressão (B/R11 B/F01..B/F18). Medido em 2026-12-04 na main:
      // statements 57,07 / branches 48,53 / functions 48,01 / lines 61,33.
-     // Margem de 1 ponto porque a cobertura oscila (47,99–48,54) conforme a
+     // Margem de 1 ponto porque a cobertura oscila (47,99-48,54) conforme a
      // ordem dos arquivos. Sobe sempre que a cobertura real subir; nunca desce.
      coverage: {
        provider: 'v8',
        reporter: ['text', 'text-summary'],
        thresholds: {
-         statements: 56,
-         branches: 47,
-         functions: 47,
-         lines: 60,
+         statements: 57,
+         branches: 48,
+         functions: 48,
+         lines: 61,
        },
-     },   },
+     },
+   },
    resolve: {
      alias: [
        { find: '@', replacement: path.resolve(__dirname, './src') },
