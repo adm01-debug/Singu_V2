@@ -4,6 +4,8 @@
 
 ## Baseline atual — 121 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-01)
 
+### Rodada 2026-12-01 — 121 DEFINERs
+
 O delta de +1 sobre a rodada de 2026-11-26 é `_connection_encryption_key()`
 (migration `20261201015644_connection_encryption_key_via_vault.sql`), que lê a chave simétrica
 de `connection_configs.encrypted_config` do Supabase Vault. `SECURITY DEFINER` justamente para

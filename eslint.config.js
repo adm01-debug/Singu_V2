@@ -101,6 +101,9 @@ export default tseslint.config(
     // Regras estilísticas do sonarjs geram ruído em testes sem valor de bug real
     // (assertions triviais em fixtures, regex controlados, pseudo-random em seeds).
     // Rebaixamos para warning nos specs, mantendo o sinal para runtime code.
+    // `sonarjs/pseudo-random` fica OFF (era "rebaixamos para warning"): o plugin 4.2.3
+    // nao sinaliza mais Math.random de UI/animation e as diretivas por linha
+    // viravam "Unused eslint-disable" fatal com --max-warnings=0.
     files: [
       "**/*.test.{ts,tsx}",
       "**/*.spec.{ts,tsx}",

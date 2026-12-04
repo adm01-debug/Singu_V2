@@ -246,8 +246,11 @@ export function useDeleteTerritory() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('territories').delete().eq('id', id);
+      const { data, error } = await supabase.from('territories').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data || data.length === 0) {
+        throw new Error('Território não excluído: sem permissão ou ele já não existe.');
+      }
       return id;
     },
     onSuccess: () => {

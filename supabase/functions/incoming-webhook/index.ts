@@ -4,7 +4,10 @@ import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { scopedCorsHeaders } from "../_shared/auth.ts";
 import {
+  detectSignatureProvider,
   isValidIdempotencyKey,
+  verifyGithubSignature,
+  verifyStripeSignature,
   verifyWebhookHmac,
 } from "../_shared/webhook-signature.ts";
 
@@ -48,6 +51,39 @@ interface SignatureContext {
   idempotencyKey: string;
 }
 
+async function resolveNativeSignature(
+  req: Request,
+  secret: string,
+  rawBody: string,
+  windowMs: number,
+): Promise<SignatureContext | null> {
+  const windowSeconds = Math.floor(windowMs / 1000);
+  const provider = detectSignatureProvider(req.headers);
+  if (provider === "github") {
+    const header = req.headers.get("x-hub-signature-256") ?? "";
+    if (!header || !await verifyGithubSignature(secret, rawBody, header)) return null;
+    const delivery = req.headers.get("x-github-delivery") ?? "";
+    if (!isValidIdempotencyKey(delivery)) return null;
+    return { timestampMs: Date.now(), idempotencyKey: delivery };
+  }
+  if (provider === "stripe") {
+    const header = req.headers.get("stripe-signature") ?? "";
+    const result = await verifyStripeSignature(secret, rawBody, header, windowSeconds);
+    if (!result.valid) return null;
+    const eventId = (() => {
+      try {
+        const event = JSON.parse(rawBody) as { id?: unknown };
+        return typeof event.id === "string" ? event.id : "";
+      } catch {
+        return "";
+      }
+    })();
+    if (!isValidIdempotencyKey(eventId)) return null;
+    return { timestampMs: Number(result.timestamp) * 1000, idempotencyKey: eventId };
+  }
+  return null;
+}
+
 async function resolveSignatureContext(
   req: Request,
   adminReplay: boolean,
@@ -55,6 +91,10 @@ async function resolveSignatureContext(
   rawBody: string,
   windowMs: number,
 ): Promise<SignatureContext | null> {
+  if (!adminReplay) {
+    const native = await resolveNativeSignature(req, secret, rawBody, windowMs);
+    if (native) return native;
+  }
   const signature = adminReplay ? "" : req.headers.get("x-lovable-signature") ?? "";
   const timestamp = adminReplay
     ? Date.now().toString()

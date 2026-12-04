@@ -1,14 +1,13 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 181,
+  "total": 179,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
     "AUDITORIA.md -> src/sw.ts (arquivo nao existe)",
     "AUDITORIA.md -> supabase/functions/migrate-helper/index.ts (arquivo nao existe)",
     "AUDITORIA.md -> supabase/functions/migrate-helper/index.ts:5-29 (arquivo nao existe)",
-    "AUDITORIA.md -> supabase/functions/send-push-notification/index.ts:72-119 (arquivo tem 108 linhas)",
     "AUDITORIA.md -> supabase/migrations/20260512105729_ef6418c0-874e-4693-984f-b720410c6c2c.sql:10 (arquivo nao existe)",
     "AUDITORIA_COMPLETA_SISTEMA.md -> src/lib/queryClient.ts (arquivo nao existe)",
     "ESTADO_ATUAL.md -> src/hooks/useLeadRoutingServer.ts:96 (arquivo nao existe)",
@@ -140,7 +139,6 @@
     "docs/estado/06_INTEGRACOES.md -> supabase/migrations/20260512105729_...sql:11 (arquivo nao existe)",
     "docs/estado/06_INTEGRACOES.md -> supabase/migrations/20260712223208_...sql:1-23 (arquivo nao existe)",
     "docs/estado/08_INFRA_CI_TESTES_DOCS.md -> supabase/functions/lead-routing/index.test.ts (arquivo nao existe)",
-    "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md -> supabase/functions/auto-regen-behavioral-profiles/index.ts:227 (arquivo tem 169 linhas)",
     "docs/estado/11_VERIFICACAO_ADVERSARIAL_MARKETING.md -> supabase/migrations/20260720000025_missing_user_fk_indexes.sql:52 (arquivo tem 50 linhas)",
     "docs/estado/12_VALIDACAO_DA_AUDITORIA.md -> src/sw.ts (arquivo nao existe)",
     "docs/lacunas/A_docs_raiz_e_memoria_lovable.md -> src/lib/graphPath.ts (arquivo nao existe)",
