@@ -33,7 +33,8 @@ function Recovery() {
 function Harness({ start = '/admin?tab=usuarios#permissoes' }: { start?: string } = {}) {
   return <MemoryRouter initialEntries={[start]}>
     <Routes>
-      <Route path="/admin" element={<MFAGuard><div>Conteúdo administrativo</div></MFAGuard>} />
+      {/* Espelha o Protected de AppRoutes: toda rota protegida recebe a tela de configuração em /seguranca. */}
+      <Route path="/admin" element={<MFAGuard setupFallback={<Recovery />}><div>Conteúdo administrativo</div></MFAGuard>} />
       <Route path="/seguranca" element={<MFAGuard setupFallback={<Recovery />}><div>Configurações completas</div></MFAGuard>} />
     </Routes>
   </MemoryRouter>;
