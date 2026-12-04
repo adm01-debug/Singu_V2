@@ -146,6 +146,7 @@ Deno.serve(async (req) => {
     const digests: WeeklyDigestData[] = [];
     const reportRows: Array<Record<string, unknown>> = [];
     const successUserIds: string[] = [];
+    const deliveryFailures: Array<{ userId: string; error: string }> = [];
 
     for (const settings of eligibleSettings) {
       const userId = settings.user_id;
@@ -197,12 +198,19 @@ Deno.serve(async (req) => {
         };
 
         digests.push(digestData);
-        const channel = await deliverDigest(digestData, emailTarget(isCronJob, manualEmailKey, settings.email_address), now, manualEmailKey);
-        if (channel) {
-          reportRows.push({ user_id: userId, report_data: digestData, sent_via: [channel] });
+        // F/S5: só conta como enviado o que o provedor confirmou. 'system' é o
+        // resumo gerado na tela, sem e-mail configurado; qualquer tentativa de
+        // e-mail sem confirmação vira falha explícita e não atualiza last_sent_at.
+        const delivery = await deliverDigest(digestData, emailTarget(isCronJob, manualEmailKey, settings.email_address), now, manualEmailKey);
+        if (delivery.channel) {
+          reportRows.push({ user_id: userId, report_data: digestData, sent_via: [delivery.channel] });
           successUserIds.push(userId);
+        } else if (delivery.error) {
+          deliveryFailures.push({ userId, error: delivery.error });
         }
       } catch (userErr) {
+        const message = userErr instanceof Error ? userErr.message : String(userErr);
+        deliveryFailures.push({ userId, error: message });
         console.error(`weekly-digest error for user ${userId}:`, userErr);
       }
     }
@@ -219,8 +227,14 @@ Deno.serve(async (req) => {
     console.log(`Generated ${digests.length} digests`);
 
     return new Response(
-      JSON.stringify({ success: true, digestsGenerated: digests.length, digests }),
-      { status: 200, headers: { ...scopedCorsHeaders(req), "Content-Type": "application/json" } }
+      JSON.stringify({
+        success: deliveryFailures.length === 0,
+        digestsGenerated: digests.length,
+        digests,
+        deliveryFailures,
+      }),
+      { status: isCronJob && deliveryFailures.length > 0 ? 502 : 200,
+        headers: { ...scopedCorsHeaders(req), "Content-Type": "application/json" } },
     );
 
   } catch (error: unknown) {
@@ -260,8 +274,8 @@ function isDueNow(s: { send_time?: string | null; last_sent_at?: string | null }
 
 /** Canal usado ('email' | 'system') ou null quando o e-mail falhou — aí nada é gravado e a próxima
  *  execução do mesmo dia tenta de novo com a mesma Idempotency-Key. Sem endereço configurado = só no app. */
-async function deliverDigest(digest: WeeklyDigestData, configuredEmail: string | null | undefined, now: Date, idempotencyKey: string | null = null): Promise<'email' | 'system' | null> {
-  if (!configuredEmail) return 'system';
+async function deliverDigest(digest: WeeklyDigestData, configuredEmail: string | null | undefined, now: Date, idempotencyKey: string | null = null): Promise<{ channel: 'email' | 'system' | null; error: string | null }> {
+  if (!configuredEmail) return { channel: 'system', error: null };
   try {
     const sent = await sendResendEmail({
       to: configuredEmail,
@@ -269,12 +283,13 @@ async function deliverDigest(digest: WeeklyDigestData, configuredEmail: string |
       html: generateEmailHtml(digest),
       idempotencyKey: idempotencyKey ?? `weekly-digest-${digest.userId}-${now.toISOString().slice(0, 10)}`,
     });
-    if (sent.ok) return 'email';
+    if (sent.ok) return { channel: 'email', error: null };
     console.error(`weekly-digest e-mail não enviado para ${digest.userId}:`, sent.error);
+    return { channel: null, error: sent.error };
   } catch (err) {
     console.error(`weekly-digest falha de rede no e-mail para ${digest.userId}:`, err);
+    return { channel: null, error: err instanceof Error ? err.message : String(err) };
   }
-  return null;
 }
 
 function generateEmailHtml(digest: WeeklyDigestData): string {
