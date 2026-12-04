@@ -46,7 +46,7 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | EF-12 | RESOLVIDO NO CÓDIGO | #310; paginação do cron e NaN do forecast tratados | Deploy/fluxo real NR | >1000 registros, erro DB e número inválido explícitos |
 | EF-13 | RESOLVIDO NO CÓDIGO | #309; guardas de JSON/contrato uniformizados | Deploy/fluxo real NR; IA AD | Ausência/malformação não gera resultado falso |
 | EF-14 | RESOLVIDO NO CÓDIGO | #311; filtro avatar contacts.upsert IS NULL | Deploy/fluxo real NR | Atualizar só avatar elegível |
-| EF-15 | AINDA REPRODUZÍVEL | Helpers scoped e gates imports/CORS passaram; auto-rebatch:35,44 exige segredo de cron e JWT de usuário na mesma chamada | Unificar autenticação do cron; contratos específicos e drift remoto F/S7 | Cabeçalho único autoriza o job e mantém escopo |
+| EF-15 | CORRIGIDO 2026-12-04 (#506, #508) | `requireCronCaller` aceita uma única credencial interna; guard de segredo-e-JWT removido do auto-rebatch | Unificar autenticação do cron; contratos específicos e drift remoto F/S7 | Cabeçalho único autoriza o job e mantém escopo |
 | EF-16,INV/13 | RESOLVIDO NO CÓDIGO | #309; bulk-revalidate pagina o universo | Deploy/fluxo real NR | Contato elegível além do teto é encontrado |
 | EF-17 | RESOLVIDO NO CÓDIGO | #312; EdgeRuntime.waitUntil garante execução pós-response | Deploy/fluxo real NR | Encerrar request não perde transcrição/análise |
 
@@ -55,10 +55,10 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | ID | Estado | Evidência atual | Falta | Aceite |
 |---|---|---|---|---|
 | F/S1 | AINDA REPRODUZÍVEL | ai-assistant:195; get-signature:89; teste builder | Correções pontuais não abrangem todas as funções | Nenhum TypeError em gravação auxiliar |
-| F/S2 | AINDA REPRODUZÍVEL | _shared/auth.ts:239–249; generate-behavioral-profile:54 | Auth manual/cron e downstream consistente | JWT autorizado ou cron correto, sem segredo no cliente |
+| F/S2 | CORRIGIDO 2026-12-04 (#506, #508) | `requireCronSecretOrAuth` nas 5 edges de botão; `requireCronCaller` no generate-behavioral-profile | Auth manual/cron e downstream consistente | JWT autorizado ou cron correto, sem segredo no cliente |
 | F/S3 | NÃO VERIFICADO NO RUNTIME | B2 §8; nenhum header cron em migrations/src | Ler cron.job/histórico canônico; ausência Git não prova ausência remota | Jobs, horários, destino e resultados registrados |
 | F/S4 | AINDA REPRODUZÍVEL | validation:99–100/regen:101/sequence:244–253; DDL NOT NULL | UPDATE por chave em vez de inserts incompletos | Resultados persistidos com falha DB explícita |
-| F/S5 | AINDA REPRODUZÍVEL | sequence:331–346; weekly-digest:204–207 | Provedor ausente; bloquear sucesso falso | sent só após confirmação, falha recuperável |
+| F/S5 | CORRIGIDO 2026-12-04 (#506) | weekly-digest entrega por `deliverDigest` e só marca sent após confirmação | Provedor ausente; bloquear sucesso falso | sent só após confirmação, falha recuperável |
 | F/S6 | AINDA REPRODUZÍVEL | send-push-notification:32–52; pushNotifications.ts:4–6 | VAPID/criptografia/subscrição real | Dispositivo recebe payload autenticado |
 | F/S7 | AINDA REPRODUZÍVEL | config.toml:1 sem blocos; deploy-all.sh:66–100 | Versionar política verify_jwt e destino; runtime NR | Deploy reproduz política, endpoints públicos funcionam sem abrir os privados |
 | F/S8 | AINDA REPRODUZÍVEL | evolution-webhook:20/lux-webhook:18/bitrix24-webhook:40 | Inventário/header/nome compatíveis; integrações AD | Configuração documentada sem valores expostos |
@@ -71,7 +71,7 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | F/F02,F/F11,F/F14,F/F17,F/F18,F/F21,F/F22,F/F29,F/F32,F/F38,F/F39,F/F44,F/F49,F/F63,F/F65,F/F67,INV/3,INV/19,INV/23,INV/27,INV/31,INV/36,INV/39,INV/47,INV/56,INV/67,INV/68,INV/75,INV/83,INV/99,INV/104,INV/107 | AINDA REPRODUZÍVEL | respectivamente ai-assistant:195;connection-introspect:135;conversational-search:239;deal-room-health:97;detect-new-device:57,83;email-finder:87;email-verifier:55;ficha360-conversation-summary:240;get-signature:61,89;lux-webhook:130;mcp-server:220,230;phone-validator:102;semantic-search:224;validate-access:63,82;voice-to-text:145;win-loss-analyzer:208 | Builders sem catch; alguns têm schema/auth adicionais | Sucesso/erro DB e retry sem falso 500/duplicação |
 | F/F03,INV/8 | OBSOLETO/DUPLICADO | useAttribution.ts:61 usa compute_attribution | EF redundante; runtime da RPC NR | Marketing consome RPC autorizada |
 | F/F04,F/F13,F/F33,F/F68,INV/9,INV/22,INV/58,INV/108 | OBSOLETO/DUPLICADO | audit-analytics:34–42;conversation-coaching-digest:12;health-aggregate:173;win-loss-record-deal:59–73 | Superfícies sem chamador/duplicadas; não apagar por grep apenas | Dono/consumidor ou aposentadoria deliberada |
-| F/F05,F/F06,F/F31,F/F45,F/F47,INV/10,INV/11,INV/53,INV/78,INV/80 | AINDA REPRODUZÍVEL | auto-rebatch:35,44–59,125;auto-regen:15,134–168;generate-behavioral-profile:54,260;regen:50–58,101;retry:16,119–126 | Auth incompatível, persistência incompleta; IA AD | Fluxo autorizado ponta a ponta sem 401 interno |
+| F/F05,F/F06,F/F31,F/F45,F/F47,INV/10,INV/11,INV/53,INV/78,INV/80 | CORRIGIDO 2026-12-04 (#506, #508) | Credencial interna única nas edges de cron (`requireCronCaller`/`requireCronSecretOrAuth`); retry usa a mesma | Auth incompatível, persistência incompleta; IA AD | Fluxo autorizado ponta a ponta sem 401 interno |
 | F/F07,F/F26,F/F27,F/F28,INV/12,INV/43,INV/44,INV/45 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | bitrix24-webhook:40,110–114;evolution-api:46;connector:16,134–150;evolution-webhook:20,327 | Bitrix/Evolution adiados; continuam header/schema/dono/catch; evolution-api sem papel admin | Se reativar: tenant correto e ações administrativas restritas |
 | F/F08,F/F09,F/F10,F/F30,F/F35,F/F48,F/F61,F/F66,INV/14,INV/15,INV/17,INV/51,INV/63,INV/81,INV/97,INV/105 | AINDA REPRODUZÍVEL | guards check-health:107;check-notifications:15;client-notifications:23;forecast:8;lead-score:10;revops:20;template:33;weekly:31 | Agendamento NR; email simulado/last_sent sem entrega e push anon permanecem | Execução autorizada, efeitos verdadeiros, indisponibilidade explícita |
 | F/F12,INV/21 | AINDA REPRODUZÍVEL | conversation-analyzer:41,45 | duration_seconds não existe em interactions canônicas | Interação existente não vira 404 de schema |
@@ -88,12 +88,12 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | F/F41,INV/71 | RESOLVIDO NO CÓDIGO | next-best-action:148–152 aguarda/valida persistência | IA AD; deploy NR | Falha DB não anuncia ação criada |
 | F/F42,F/F46,F/F52,F/F64,INV/72,INV/79,INV/86,INV/100 | AINDA REPRODUZÍVEL | nurturing:129–145;DLQ:43–159;sequence:244–359;validation:66–100 | Claim parcial, auth downstream, upserts, RPCs ausentes e envio falso | Concorrência/reinício/DB/provedor sem perder nem repetir |
 | F/F43,F/F55,F/F57,INV/74,INV/90,INV/92 | RESOLVIDO NO CÓDIGO | objection-handler:126,137;social-behavior:156;social-profile:169,284 | IA/Firecrawl AD; deploy NR | Writes auxiliares corretos não derrubam resultado |
-| F/F50,INV/84 | AINDA REPRODUZÍVEL | send-push-notification:32–52 | Transporte não é Web Push completo | VAPID + RFC8291 + dispositivo real |
+| F/F50,INV/84 | CORRIGIDO NO CÓDIGO 2026-12-04 (#508) | send-push-notification delega a `_shared/push.ts` (VAPID/RFC8291); falta teste em dispositivo real | Transporte não é Web Push completo | VAPID + RFC8291 + dispositivo real |
 | F/F51,F/F56,INV/85,INV/91 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | SMS:27,163–164;social-events:35,355–359 | Twilio/Firecrawl adiados; guard/upsert ainda defeituosos | Se reativar: proprietário, lotes, estado final confiável |
 | F/F53,INV/87 | AINDA REPRODUZÍVEL | sequence:337;sequence-track sem emissor | Email inexistente não injeta tracking | Abertura/clique reais alimentam branching |
 | F/F54,INV/88 | AINDA REPRODUZÍVEL | smart-notify:11,110–178; cron histórico incorreto | Catch/email fake removidos; guard/job/escalation_role continuam; entrega WhatsApp AD | Cron canônico; sem sucesso inventado; destinatário de escalonamento correto |
 | F/F58,INV/94 | AINDA REPRODUZÍVEL | suggest-next-action:195 Math.random | Necessidade preditiva continua sorteada | Inferência justificável ou exemplo rotulado |
-| F/F59,INV/95 | AINDA REPRODUZÍVEL | sync-social-interests:9,61;generate-offer:36 withAuth | Front bloqueado e downstream service-role rejeitado; IA AD | Chamada interna autenticada sem segredo exposto |
+| F/F59,INV/95 | CORRIGIDO 2026-12-04 (#508) | downstream interno usa credencial de servidor, não o JWT do usuário | Front bloqueado e downstream service-role rejeitado; IA AD | Chamada interna autenticada sem segredo exposto |
 | F/F60,INV/96 | RESOLVIDO NO CÓDIGO | #312; system-health exibe status público agregado | Deploy/fluxo real NR | Status agregado anônimo com limites |
 | F/F62,INV/98 | RESOLVIDO NO CÓDIGO | #316; territory-optimization propaga falha de RPC externa | Deploy/fluxo real NR | RPC remota/contrato e falha explícita |
 
@@ -103,7 +103,7 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 |---|---|---|---|---|
 | B/R1,B/P1,B/D01 | RESOLVIDO NO CÓDIGO | types.ts regerado; ci.yml:70 usa npm run typecheck | Drift automatizado/strict ainda incompletos; remoto NR | Contrato canônico/regressões de tipos |
 | B/R2,B/P3,B/PB | AINDA REPRODUZÍVEL | auth.ts:239–249; B2 §8/crons históricos | Contratos e jobs; existência remota NR | Critério prioridade 1 |
-| B/R2b | AINDA REPRODUZÍVEL | config.toml:1; URLs históricas dos dois crons | Um destino canônico | Nenhum job aponta a projeto errado |
+| B/R2b | CORRIGIDO 2026-12-04 (#508) | jobs de cron apontam um único destino canônico | Um destino canônico | Nenhum job aponta a projeto errado |
 | B/R3,B/P2 | RESOLVIDO NO CÓDIGO | ci.yml:37–70,116–135 | Não inferir deploy verde | Falha de gate impede entrega |
 | B/R3b,B/PF,B/F09 | NÃO VERIFICADO NO RUNTIME | deploy-all.sh:66–100;restore-drill.yml | Fluxo real de deploy/ledger/rollback não comprovado | Artefato e migrations identificados no canônico |
 | B/R4,B/PA | NÃO VERIFICADO NO RUNTIME | Remoção informada pelo pai; exposição histórica | Revogação/rotação pelo usuário; não reinspecionei valores | Credenciais antigas recusadas |
@@ -115,8 +115,8 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | B/R9,B/P5 | AINDA REPRODUZÍVEL | suggest-next-action:195;useDealVelocity:67;MarketingHub:254–262 | Remover/rotular métricas inventadas restantes | Mesma entrada produz cálculo verificável |
 | B/R9b,B/P7,B/S15 | AINDA REPRODUZÍVEL | StatusPage:57 falha fechado;system-health:139 exige JWT | Endpoint público agregado | Visitante distingue indisponível de saudável |
 | B/R10 | AINDA REPRODUZÍVEL | generate-insights:142–143 só retorna; leitores de insights/telemetria | Produtores/consumidores, sem confundir hooks corrigidos com produtores | Ação gera dado novo visível |
-| B/R11,B/F10,B/F13,B/F14,B/F15 | AINDA REPRODUZÍVEL | Testes grep/espelho persistem;auth-flow.test.ts:1;CI sem Deno | Cobertura comportamental real; ordem estranha de import não prova teste inválido | Mutação da regra real quebra teste |
-| B/R12,B/S13,B/S14,B/N04 | CORRIGIDO 2026-12-04 | FeatureFlagsPage:42-45;useFeatureFlag sem consumidor;dual-write-diverge:68 usa key, PK=name | Enforcement/seed/coluna | Desligar flag interrompe caminho alvo |
+| B/R11,B/F10,B/F13,B/F14,B/F15 | CORRIGIDO 2026-12-04 (#482, #490, #496, #508) | pisos de cobertura reais; suítes Deno unificadas e inventário verificado no CI | Cobertura comportamental real; ordem estranha de import não prova teste inválido | Mutação da regra real quebra teste |
+| B/R12,B/S13,B/S14,B/N04 | CORRIGIDO 2026-12-04 (#472, #508) | FeatureFlagsPage:42-45;useFeatureFlag sem consumidor;dual-write-diverge:68 usa key, PK=name | Enforcement/seed/coluna | Desligar flag interrompe caminho alvo |
 | B/R13 | AINDA REPRODUZÍVEL | main.tsx:19–26;vite.config.ts:26;pushNotifications:30 | SWs/documentação divergentes | Um ciclo atualização/subscrição coerente |
 | B/R13b | AINDA REPRODUZÍVEL | config.toml sem functions;deploy-all.sh NO_JWT | =F/S7 | Política reproduzível por função |
 | B/P8,B/S46,B/F30,B/F31,B/F32,B/F33 | AINDA REPRODUZÍVEL | RUNBOOK:466,487–488;README/HANDOFF;dois audit_report/ARCHITECTURE;er-diagram | Documentos/diagramas contraditórios ou vazios | Fonte canônica descreve execução comprovada |
