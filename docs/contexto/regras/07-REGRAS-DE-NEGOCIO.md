@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77ed3ec24b` · branch `main` · 2026-12-03 19:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44bc5ea823` · branch `main` · 2026-12-04 00:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1388,7 +1388,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `brain_shift` | escreve | `src/components/neuromarketing/NeuroAlerts.tsx` |
 | `type` | `breakthrough` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `button` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
-| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/interactions/UnifiedCommunicationHistory.tsx`<br>… +5 |
+| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/interactions/UnifiedCommunicationHistory.tsx`<br>… +6 |
 | `type` | `caring` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `celebration` | compara | `public/sw-push.js` |
 | `type` | `challenge_overcome` | escreve | `src/data/carnegieProgressCelebration.ts` |

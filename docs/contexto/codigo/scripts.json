@@ -2455,7 +2455,7 @@
   {
    "arquivo": "scripts/migration/verify/rls-coverage.sql",
    "descricao": null,
-   "linhas": 63,
+   "linhas": 69,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77ed3ec24b58bbbc295dde31b75cced5aa6ca18b",
+  "commit": "44bc5ea823f7186bb698b8b65ac06c971f4e1fbf",
   "branch": "main",
-  "data_commit": "2026-12-03T16:27:59-03:00",
+  "data_commit": "2026-12-03T21:41:42-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "44bc5ea",
+    "data": "2026-12-03",
+    "assunto": "test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)"
+   },
+   {
+    "sha": "2d528ab",
+    "data": "2026-12-03",
+    "assunto": "fix(ci): gate de RLS ignora tabelas de sonda zz_ (#470)"
+   },
    {
     "sha": "77ed3ec",
     "data": "2026-12-03",
@@ -121,23 +131,13 @@
     "sha": "a8e4fe6",
     "data": "2026-12-02",
     "assunto": "feat(mql): critérios de MQL ganham tela para criar, editar e remover (#434)"
-   },
-   {
-    "sha": "0ca2c0a",
-    "data": "2026-12-02",
-    "assunto": "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)"
-   },
-   {
-    "sha": "4530f91",
-    "data": "2026-12-02",
-    "assunto": "fix(metas): falha de consulta deixa de virar \"nenhum resultado\" (#436)"
    }
   ],
-  "arquivos_mudados_7d": 261,
+  "arquivos_mudados_7d": 249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 198
+    "mudancas": 199
    },
    {
     "pasta": "src/components/contact-detail",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 25
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/external-data",
@@ -214,20 +214,16 @@
     "mudancas": 15
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 12
-   },
-   {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 11
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -250,6 +246,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 9
    },
@@ -262,11 +262,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 8
+    "arquivo": "AGENTS.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 7
    },
    {
@@ -286,22 +286,22 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/Analytics.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Contatos.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4063,
-  "arquivos_codigo": 2363,
-  "linhas_codigo": 436053,
+  "arquivos_total": 4064,
+  "arquivos_codigo": 2364,
+  "linhas_codigo": 436118,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -711,8 +711,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 183,
-   "linhas": 29034
+   "arquivos": 184,
+   "linhas": 29099
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -55,6 +55,7 @@
   "supabase/functions/_shared/behavioral-retry-contract_test.ts",
   "supabase/functions/_shared/best-effort-write.ts",
   "supabase/functions/_shared/best-effort-write_test.ts",
+  "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
   "supabase/functions/_shared/edge-test-harness.ts",
   "supabase/functions/_shared/edge-types-contract_test.ts",
   "supabase/functions/_shared/email-templates/password-migration-reset.tsx",

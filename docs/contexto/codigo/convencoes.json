@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)",
+   "fix(ci): gate de RLS ignora tabelas de sonda zz_ (#470)",
    "fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)",
    "feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)",
-   "fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)",
-   "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)",
-   "build(deps): bump supabase/setup-cli from 1 to 3 (#388)"
+   "fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)"
   ]
  },
  "pr_template": null,
