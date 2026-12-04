@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d4f49b2e7a612f802e832d1687de0135a2af3c08` (2026-12-03T23:50:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5d9e27e7112fb619d9e4d66e5890c4dd308c19d` (2026-12-04T00:11:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4066 |
+| arquivos_total | 4067 |
 | arquivos_codigo | 2366 |
-| linhas_codigo | 436227 |
+| linhas_codigo | 436231 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -471,7 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26701 nós · 42915 arestas · 3115 comunidades · grafo do commit `d4f49b2e`
+- 26701 nós · 42915 arestas · 3115 comunidades · grafo do commit `f5d9e27e`
 - comunidades maiores: ref_hooks (347), ref_types (317), _shared/auth.ts (315), ref_lib (304), useAuth (270), 02_tables.sql (259), framer-motion (254), ref_components (252), date-fns (249), react (236), react-router-dom (232), 📖 Dicionário de Dados — SINGU CRM (224)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -480,8 +480,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (21)
 - src/app/AppRoutes.tsx (20)
 - supabase/functions/external-data/tables.ts (20)
-- .github/workflows/ci.yml (15)
 - src/app/lazyPages.tsx (15)
+- .github/workflows/ci.yml (14)
 - docs/prod-readiness.md (14)
 - package.json (12)
 - package-lock.json (11)
@@ -611,6 +611,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `f5d9e27` fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)
+- 2026-12-04 `7b833a0` fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)
 - 2026-12-03 `d4f49b2` fix(check-health-alerts): email de alerta e enviado de verdade, nao "simulado" (F/S6) (#475)
 - 2026-12-03 `1eae098` test(edge): contrato do bestEffortWrite protege a resposta principal (#471)
 - 2026-12-03 `6258b30` fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)
@@ -624,8 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `808f4e8` fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)
 - 2026-12-03 `37afcbf` build(deps): bump supabase/setup-cli from 1 to 3 (#388)
 - 2026-12-02 `5ca1866` feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)
-- 2026-12-02 `dbcd617` feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)
-- 2026-12-02 `a738812` chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

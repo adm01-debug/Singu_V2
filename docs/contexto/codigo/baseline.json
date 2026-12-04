@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d4f49b2e7a612f802e832d1687de0135a2af3c08",
+  "commit": "f5d9e27e7112fb619d9e4d66e5890c4dd308c19d",
   "branch": "main",
-  "data_commit": "2026-12-03T23:50:54-03:00",
+  "data_commit": "2026-12-04T00:11:17-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5d9e27",
+    "data": "2026-12-04",
+    "assunto": "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)"
+   },
+   {
+    "sha": "7b833a0",
+    "data": "2026-12-04",
+    "assunto": "fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)"
+   },
    {
     "sha": "d4f49b2",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "4245864",
     "data": "2026-12-02",
     "assunto": "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)"
-   },
-   {
-    "sha": "9d5d6f2",
-    "data": "2026-12-02",
-    "assunto": "fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)"
-   },
-   {
-    "sha": "d424bf2",
-    "data": "2026-12-02",
-    "assunto": "feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)"
    }
   ],
-  "arquivos_mudados_7d": 255,
+  "arquivos_mudados_7d": 257,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -210,12 +210,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 15
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4066,
+  "arquivos_total": 4067,
   "arquivos_codigo": 2366,
-  "linhas_codigo": 436227,
+  "linhas_codigo": 436231,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 186,
-   "linhas": 29207
+   "linhas": 29211
   },
   "tailwind.config.ts": {
    "arquivos": 1,

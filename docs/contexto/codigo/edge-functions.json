@@ -104,7 +104,7 @@
    "nome": "abm-account-scorer",
    "entrada": "supabase/functions/abm-account-scorer/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 183,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1070,7 +1070,7 @@
    "nome": "cs-health-recalc",
    "entrada": "supabase/functions/cs-health-recalc/index.ts",
    "arquivos": 1,
-   "linhas": 122,
+   "linhas": 125,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
