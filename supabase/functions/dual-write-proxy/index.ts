@@ -52,6 +52,22 @@ Deno.serve(async (req) => {
     return jsonError("Tabela não autorizada", 403, req);
   }
 
+  // Kill-switch: o verificador de divergencia desliga `dual_write_enabled` em feature_flags
+  // quando o espelhamento passa do limite. Consultar a flag aqui e o que faz o desligamento
+  // valer; sem isso o proxy seguiria espelhando para o banco legado durante todo o bake.
+  const canonico = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false },
+  });
+  const { data: flag, error: flagError } = await canonico
+    .from("feature_flags").select("enabled").eq("name", "dual_write_enabled").maybeSingle();
+  if (flagError) {
+    console.error("[dual-write] feature_flags indisponivel:", flagError.message);
+    return jsonError("Kill-switch do dual-write indisponivel", 503, req);
+  }
+  if (!flag?.enabled) {
+    return jsonOk({ ok: true, skipped: "dual_write_disabled" }, req);
+  }
+
   try {
     const legacy = createClient(LEGACY_URL, LEGACY_KEY, { auth: { persistSession: false } });
     let error: { message: string } | null = null;

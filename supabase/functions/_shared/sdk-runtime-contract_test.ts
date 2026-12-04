@@ -70,6 +70,12 @@ Deno.test("logger sem configuração não faz requisição", async () => {
 });
 
 const auth = { "x-dual-write-secret": "proxy-teste" };
+// Kill-switch B/N04: o proxy consulta `dual_write_enabled` antes de espelhar. Os testes de
+// operacao assumem o espelhamento ligado; o desligamento tem casos proprios abaixo.
+const flagsHabilitados = true;
+const flag = (enabled: boolean) => Response.json({ enabled }, {
+  headers: { "Content-Range": "0-0/1" },
+});
 const configured = (base: string) => ({ LEGACY_SUPABASE_URL: base, LEGACY_SERVICE_ROLE_KEY: "legado-teste",
   DUAL_WRITE_SECRET: "proxy-teste", DUAL_WRITE_TABLES: "contacts" });
 
@@ -77,8 +83,9 @@ for (const op of ["insert", "update", "upsert", "delete"] as const) {
   Deno.test(`proxy com SDK exato executa ${op} somente no backend local`, async () => {
     let calls = 0;
     await withHandler("dual-write-proxy", async req => {
-      calls++;
       const url = new URL(req.url);
+      if (url.pathname === "/rest/v1/feature_flags") return flag(flagsHabilitados);
+      calls++;
       assertEquals(url.pathname, "/rest/v1/contacts");
       assertEquals(req.headers.get("apikey"), "legado-teste");
       assertEquals(req.method, op === "update" ? "PATCH" : op === "delete" ? "DELETE" : "POST");
@@ -96,7 +103,8 @@ for (const op of ["insert", "update", "upsert", "delete"] as const) {
 
   Deno.test(`proxy com SDK exato mantém erro502 em recusa de ${op}`, async () => {
     let calls = 0;
-    await withHandler("dual-write-proxy", () => {
+    await withHandler("dual-write-proxy", req => {
+      if (new URL(req.url).pathname === "/rest/v1/feature_flags") return flag(flagsHabilitados);
       calls++;
       return Response.json({ message: "Recusa simulada", code: "42501" }, { status: 403 });
     }, async submit => {
@@ -131,4 +139,36 @@ Deno.test("proxy sem banco legado configurado mantém503 sem acesso externo", as
     assertEquals(response.status, 503);
     await response.body?.cancel();
   }, false, () => ({ DUAL_WRITE_SECRET: "proxy-teste" }));
+});
+
+// B/N04: o verificador de divergencia desliga `dual_write_enabled`; o proxy tem de obedecer.
+Deno.test("proxy com flag desligada nao toca no banco legado", async () => {
+  let chamouLegado = false;
+  await withHandler("dual-write-proxy", req => {
+    if (new URL(req.url).pathname === "/rest/v1/feature_flags") return flag(false);
+    chamouLegado = true;
+    return new Response(null, { status: 204 });
+  }, async submit => {
+    const response = await submit({ table: "contacts", op: "insert", row: { first_name: "Maria" } }, auth);
+    assertEquals(response.status, 200);
+    assertEquals(await response.json(), { ok: true, skipped: "dual_write_disabled" });
+    assertEquals(chamouLegado, false);
+  }, false, configured);
+});
+
+Deno.test("proxy falha fechado quando feature_flags nao responde", async () => {
+  let chamouLegado = false;
+  await withHandler("dual-write-proxy", req => {
+    if (new URL(req.url).pathname === "/rest/v1/feature_flags") {
+      // 401 nao e retentado pelo supabase-js; representa falha definitiva de credencial.
+      return Response.json({ message: "indisponivel", code: "42501" }, { status: 401 });
+    }
+    chamouLegado = true;
+    return new Response(null, { status: 204 });
+  }, async submit => {
+    const response = await submit({ table: "contacts", op: "insert", row: { first_name: "Maria" } }, auth);
+    assertEquals(response.status, 503);
+    await response.body?.cancel();
+    assertEquals(chamouLegado, false);
+  }, false, configured);
 });
