@@ -12416,9 +12416,13 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
   ],
+  "supabase/functions/process-webhook-dlq/dlq-destino_test.ts": [
+   "supabase/functions/process-webhook-dlq/destino.ts"
+  ],
   "supabase/functions/process-webhook-dlq/index.ts": [
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/validate.ts"
+   "supabase/functions/_shared/validate.ts",
+   "supabase/functions/process-webhook-dlq/destino.ts"
   ],
   "supabase/functions/retry-behavioral-profile/index.ts": [
    "supabase/functions/_shared/auth.ts",

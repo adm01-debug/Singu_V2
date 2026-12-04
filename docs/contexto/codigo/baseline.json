@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e4b9088602ffaeaded1c943650f6407d7b1b636a",
+  "commit": "9cc723f82f6c5c718e3421c083d5414138a2be52",
   "branch": "main",
-  "data_commit": "2026-12-04T06:26:07-03:00",
+  "data_commit": "2026-12-04T07:11:07-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9cc723f",
+    "data": "2026-12-04",
+    "assunto": "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)"
+   },
    {
     "sha": "e4b9088",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "37afcbf",
     "data": "2026-12-03",
     "assunto": "build(deps): bump supabase/setup-cli from 1 to 3 (#388)"
-   },
-   {
-    "sha": "5ca1866",
-    "data": "2026-12-02",
-    "assunto": "feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)"
    }
   ],
-  "arquivos_mudados_7d": 285,
+  "arquivos_mudados_7d": 292,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 80
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4071,
-  "arquivos_codigo": 2370,
-  "linhas_codigo": 436639,
+  "arquivos_total": 4076,
+  "arquivos_codigo": 2373,
+  "linhas_codigo": 436715,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -338,7 +338,7 @@
   "hooks": 431,
   "edge_functions": 114,
   "tabelas": 544,
-  "migrations": 1141,
+  "migrations": 1143,
   "cron_jobs": 47,
   "testes": 324,
   "workflows": 14,
@@ -719,8 +719,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 188,
-   "linhas": 29344
+   "arquivos": 191,
+   "linhas": 29420
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4b9088602` · branch `main` · 2026-12-04 09:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9cc723f82f` · branch `main` · 2026-12-04 10:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1052,7 +1052,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `persist_lead_score_results` | Operação reservada ao servidor autenticado | `supabase/migrations/20261011204000_atomic_lead_scores.sql` |
 | `persist_lead_score_results` | Lote inválido | `supabase/migrations/20261011204000_atomic_lead_scores.sql` |
 | `persist_lead_score_results` | Contato indisponível | `supabase/migrations/20261011204000_atomic_lead_scores.sql` |
-| `claim_validation_batch` | Limites inválidos para a fila de validação | `supabase/migrations/20261012194307_recover_atomic_queue_claims.sql` |
 | `complete_validation_queue_item` | Confirmação exclusiva do serviço | `supabase/migrations/20261012194307_recover_atomic_queue_claims.sql` |
 | `complete_validation_queue_item` | Validação incompleta | `supabase/migrations/20261012194307_recover_atomic_queue_claims.sql` |
 | `complete_validation_queue_item` | Proprietário ou alvo da validação divergente | `supabase/migrations/20261012194307_recover_atomic_queue_claims.sql` |
@@ -1143,6 +1142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dispatch_social_sync` | dispatch_social_sync: singu_cron_secret ausente no Vault; a edge function responderia 401 e a fila nao drenaria | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
 | `requeue_social_sync_stuck` | requeue_social_sync_stuck: p_stuck_minutes precisa ser >= 1 (recebido %) | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
 | `_connection_encryption_key` | Chave de criptografia de conexoes ausente ou curta: cadastre o segredo "connection_encryption_key" no Supabase Vault com pelo menos 32 caracteres | `supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql` |
+| `claim_validation_batch` | Limites invalidos para a fila de validacao | `supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3896,6 +3896,9 @@ _nenhum item encontrado_
 | `DAY_MS` | `86` | `supabase/functions/lead-scorer/index.ts` |
 | `MAX_CONTENT_PER_INTERACTION` | `1200` | `supabase/functions/objection-context-summary/index.ts` |
 | `MAX_TOTAL_CONTEXT` | `6000` | `supabase/functions/objection-context-summary/index.ts` |
+| `MOTIVO_DESTINO_INVALIDO` | `"Destino do webhook nao permite reprocessamento"` | `supabase/functions/process-webhook-dlq/destino.ts` |
+| `MOTIVO_SEM_PROPRIETARIO` | `"Webhook sem proprietario definido"` | `supabase/functions/process-webhook-dlq/destino.ts` |
+| `OWNER` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/process-webhook-dlq/dlq-destino_test.ts` |
 | `CACHE_TTL_MINUTES` | `10` | `supabase/functions/semantic-search/index.ts` |
 | `TWILIO_GATEWAY` | `"https://connector-gateway.lovable.dev/twilio"` | `supabase/functions/send-sms-campaign/index.ts` |
 | `ERP_PAGE_SIZE` | `500` | `supabase/functions/sync-product-catalog/index.ts` |
@@ -4215,7 +4218,7 @@ _nenhum item encontrado_
 | `}, 60 * 60 * 1000);` | `src/hooks/useNotifications.ts` |
 | `expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/hooks/useNpsSurveys.ts` |
 | `gcTime: 60 * 60 * 1000,` | `src/hooks/useObjectionContextSummary.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| … +249 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

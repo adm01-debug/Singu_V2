@@ -1,53 +1,53 @@
 # Graph Report - Singu_V2  (2026-12-04)
 
 ## Corpus Check
-- 4130 files · ~2,788,045 words
+- 4135 files · ~2,788,879 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .example 3, .lock 1)
 
 ## Summary
-- 26725 nodes · 42967 edges · 3157 communities (1425 shown, 1732 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1839 edges (avg confidence: 0.93)
+- 26739 nodes · 42984 edges · 3148 communities (1409 shown, 1739 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1840 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e4b90886`
+- Built from commit: `9cc723f8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- react-router-dom
+- ref_components
 - ref_types
 - 📖 Dicionário de Dados — SINGU CRM
 - ref_lib
-- ref_hooks
-- react
+- date-fns
+- 3.8 Hooks de UX/UI
 - useAuth
-- Empresas.tsx
+- CategoryColumn.tsx
 - ref_domain
-- ref_components
+- OfferSuggestionsElite.tsx
 - _shared/auth.ts
-- useContactRelationalData.ts
+- react
 - @tanstack/react-query
 - recharts
 - ref_integrations
-- Componentes (`src/components/intel/`)
+- SectionFrame.tsx
 - 09_triggers.sql
 - ref_pages
-- snapshot.py
+- react-router-dom
 - weekly-digest/index.ts
-- lucide-react
+- ref_hooks
 - framer-motion
 - Tabela de evidências
-- Componentes e features órfãs
+- neuromarketing/index.ts
 - package.json
 - dependencies
 - 02_tables.sql
-- Tabela de evidências
-- lazyPages.tsx
+- useRevOps.ts
+- auto-regen-behavioral-profiles/index.ts
 - withAuth
 - TriggerAnalyticsTabs.tsx
-- jsonError
+- tracedLogger
 - ContactCommercialTab.tsx
 - 03_indexes.sql
 - ContactOverviewTab.tsx
@@ -55,11 +55,11 @@
 - VoiceSearchOverlay.tsx
 - _lib.ts
 - auth.users
-- Hooks (`src/hooks/`)
+- useEntityBookmarks.ts
 - vitest
-- ContactDataTab.tsx
+- PhonesCard.tsx
 - StakeholderMap.tsx
-- gerar.mjs
+- bulk-revalidate/index.ts
 - contacts
 - useCompanies.ts
 - 20261008120000_fix_frontend_rpcs_canonical.sql
@@ -72,46 +72,46 @@
 - CHANGELOG.md
 - useBIAdvanced.ts
 - carnegie-extended.ts
-- 📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM
+- ☁️ MÓDULO 5: EDGE FUNCTIONS (12)
 - useChurnRisk.ts
 - ✅ Resolvidos nesta rodada
 - Hooks mortos
-- useNLPAutoAnalysis.ts
+- useAdvancedTriggers.ts
 - 3.4 Hooks de Analytics
 - Runbooks — DB Guards (Rodada 26/10)
 - 20261006140000_ai_gateway_observability.sql
 - proximoPassoDefaults.ts
 - copywriting.ts
 - TOP 20 ACHADOS CRÍTICOS
-- 20260110000002_baseline_compat_idempotente.sql
+- external-data/index.ts
 - useInteractionsRpc.ts
-- send-push-notification/index.ts
-- CopywritingSalesTools.tsx
+- sequence-processor/index.ts
 - ref_node_path
+- snapshot.py
 - micro-interactions/index.ts
 - types/index.ts
 - lgpd-snapshot_test.ts
-- useHealthAlerts.ts
+- useRealtimeNotifications.ts
 - usePlaybooks.ts
-- lint-providers.cjs
+- design-system-audit.test.ts
 - externalData.ts
 - Verificação adversarial — camada de dados
 - 🔍 AUDITORIA EXAUSTIVA — SINGU CRM
-- Itens 🟨 / ❌ / ❔
+- 3. Riscos estruturais, por gravidade
 - carnegie.ts
 - connection-tester/index.ts
-- branch-podaveis.test.mjs
-- CompanyForm.tsx
+- lazyPages.tsx
+- zod
 - SalesTeamTab.tsx
 - sidebar.tsx
-- BackButton.tsx
+- InfiniteScrollSentinel.tsx
 - WhyScoreDrawer.tsx
 - @playwright/test
 - 📋 SINGU CRM — Levantamento Completo de Funcionalidades
 - PageSkeletons.tsx
 - canonical-delivery-retry-contract.test.tsx
 - 20260417003149_4ff2385c-d333-41c5-9f8f-6a640545f215.sql
-- DISCTrainingMode.tsx
+- AGENTS.md — Singu_V2
 - insights/SentimentTrendChart.tsx
 - devDependencies
 - useCustomSimulationPresetsStore.ts
@@ -138,13 +138,13 @@
 - InsightsPanel.tsx
 - useInteractionsAdvancedFilter.ts
 - tab-utils.ts
-- AppProviders.tsx
+- main.tsx
 - SINGU CRM — Handoff Document
 - useReportsAnalytics.ts
 - ConnectionMetricsSparkline.tsx
-- CarnegieDashboard.tsx
+- WebhookSnippetsSheet
 - check-bundle-size.mjs
-- ContactForm.tsx
+- 🔧 MÓDULO 4: COMPONENTES (150+)
 - company-health-score.tsx
 - ConversationAnalysisCard.tsx
 - nlp-advanced.ts
@@ -153,25 +153,25 @@
 - 📡 Endpoints
 - Achados relevantes
 - CelebrationProvider.tsx
-- 20260110000000_baseline_tabelas_base.sql
+- gerar.mjs
 - useApproachRecommendation.ts
 - useFicha360FilterFavorites.ts
 - useFicha360PreferencesSync.ts
 - 20260719000002_add_missing_performance_indexes.sql
 - compilerOptions
-- supplier_scores
+- 20260110000002_baseline_compat_idempotente.sql
 - useKeyboardShortcutsEnhanced.ts
 - IncomingWebhookCard.tsx
 - 20260417005023_6d2d8ea7-c2c8-4caa-88d3-9a3cc518bb31.sql
 - 20260417001337_e3b9438d-89c9-4f77-a877-8feab6e00231.sql
 - 20260924181919_rodizio_bloco2_motor.sql
-- LuxIntelligencePanel.tsx
+- ref_node_fs
 - usePipeline.ts
 - IncomingWebhookFormDialog.tsx
 - TelemetryTable.tsx
-- canonical-side-effect-contracts.test.tsx
-- canonical-hook-contracts.test.tsx
-- dealState.ts
+- useSequences.ts
+- test_snapshot.py
+- useBehaviorAlerts.ts
 - SentimentChartTooltip.tsx
 - masked-input.tsx
 - 20260125155610_a5f0704f-a377-42c0-8849-bc49b5254e28.sql
@@ -181,11 +181,11 @@
 - CompanyCardWithContext.tsx
 - useCompanyIntelligence.ts
 - searchPresetTransport.ts
-- zod
+- branch-podaveis.test.mjs
 - health-aggregate/index.ts
-- useRestoreEntity.test.tsx
+- useWebVitals
 - 1. A Missão Global dividida em 30 Etapas
-- 4.12 Componentes UI (shadcn + customizados)
+- disc-badge.tsx
 - public.check_behavioral_regen_cron_staleness
 - EmailBuilder.tsx
 - celebrate.ts
@@ -200,11 +200,11 @@
 - 📋 Relatório de Análise QA - RelateIQ
 - PWAComponents.tsx
 - useTouchpointSequences.ts
-- graphify-local.mjs
+- 20260110000000_baseline_tabelas_base.sql
 - ObjectionExamplesModal.tsx
 - ObjectionsSpotlight.tsx
 - useLeadScore.ts
-- .metadata
+- CircuitBreaker
 - contact-utils.ts
 - reportEngine.ts
 - Calendario.tsx
@@ -218,37 +218,37 @@
 - AriaLiveRegion.tsx
 - scripts
 - optimized-avatar.tsx
-- sheet.tsx
+- command.tsx
 - CompanyProfileCard.tsx
 - PortfolioContactCard.tsx
 - carnegieCriticismEmpathy.test.ts
 - carnegieEncouragementFaceSaving.test.ts
-- automation.mjs
+- useLeadScoring.ts
 - useStakeholderAnalysis.ts
 - 20260522142751_81b336f5-f4c5-4bae-af01-e2d61e04a945.sql
 - audit_trigger_fn
 - keyboardShortcutRegistry.ts
-- supplier_homologations
+- 2. Itens 🟨 / ❌ / ❔
 - smoke-tests_test.ts
 - behavior.ts
-- useFicha360Filters.ts
+- Teste manual: Sincronização URL → UI dos filtros da Ficha 360
 - RPCs Disponíveis (Banco Externo)
 - useChannelPerformanceMatrix.ts
 - 20260417004129_55991427-8b13-48b9-a9ac-702dec46887e.sql
-- useVoiceAgent.ts
-- C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado
-- NavigationPatterns.tsx
+- cenarios.mjs
+- supplier_scores
+- graphify-local.mjs
 - carnegieIdentityOwnership.test.ts
 - useCompanyRelatedData.ts
-- mgmt-mock.test.mjs
+- usePreContactBriefing.ts
 - useStakeholderSimulator.ts
 - PessoaForm.tsx
-- Insights.tsx
+- automation.mjs
 - 20260124175308_b3969198-77f8-4de4-abb9-1ef9475dd1d7.sql
 - 20260124180842_985d82f1-0e31-443c-8d84-c7ab79bc4e10.sql
 - compilerOptions
 - 📱 MÓDULO 1: PÁGINAS PRINCIPAIS
-- ContextualHelp.tsx
+- supplier_homologations
 - analyticsData.ts
 - Verificação adversarial — Marketing e Automação
 - 📊 CATÁLOGO DE FUNÇÕES (400 total)
@@ -257,11 +257,11 @@
 - SINGU CRM — Guia de Onboarding para Desenvolvedores
 - 20260721000077_fix_secdef_remaining_guards.sql
 - public.get_contact_sidebar_by_phone
+- mgmt-mock.test.mjs
 - 20260721223121_wave173_idx_and_final_isnull_fix.sql
-- gerar-banco.mjs
 - PreContactBriefing.tsx
-- 20260321133834_create_singu_tables_batch3_of_3.sql
-- EvidenceDrillDownSheet.tsx
+- .metadata
+- C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado
 - SentimentDistributionChart.tsx
 - ThemeExamplesDrawer.tsx
 - lead-score/LeadScoreCard.tsx
@@ -270,21 +270,21 @@
 - use-toast.ts
 - useCompanyFilterOptions.ts
 - company-filters-audit.test.ts
-- sequence-processor/index.ts
+- normalize
 - 20260111183305_a7554561-ed71-4a77-a1b5-2ad2436f5356.sql
 - 20261006130000_frontend_rpcs_authenticated.sql
 - SINGU CRM — Arquitetura Consolidada
-- carrier_homologations
+- useNLPAutoAnalysis.ts
 - Estratégia de Backup e Disaster Recovery
 - Estado — Infraestrutura, CI, Testes e Documentação
 - B1 — "Marketing/Automação é a dimensão mais frágil: apenas 6 de 38 funcionalidades ✅ (16%)"
-- useHapticFeedback
+- 🔴 Oportunidades Críticas
 - 📊 Resumo Executivo - v19.0
 - OnboardingTour.tsx
 - 20260721000071_fix_secdef_crlf_unguarded.sql
 - useIncomingWebhooks.ts
 - error-budget-dashboard.md
-- InteractionForm.tsx
+- gerar-banco.mjs
 - useTelemetryExport.ts
 - pool-saturation.js
 - principal
@@ -292,12 +292,12 @@
 - GlobalCommandBar.tsx
 - ForecastConfidencePanel.tsx
 - PresetFiltersDiff.tsx
-- replay.ts
+- discAdvancedData.ts
 - useCompanyProfileAnalytics.ts
 - useFicha360.ts
-- canonical-related-recovery-contracts.test.tsx
-- Clientes.tsx
-- voice-system-exhaustive.test.ts
+- 20260321133834_create_singu_tables_batch3_of_3.sql
+- carrier_homologations
+- replay.ts
 - errorReporting.ts
 - 20260416181618_cf783015-8b5c-48a9-8de2-acbf3d4a9fc0.sql
 - 20260720000023_create_phantom_tables.sql
@@ -307,15 +307,15 @@
 - resilientFetch
 - Migração das Edge Functions — Runbook
 - 🔧 Troubleshooting
-- carrier_scores
-- gerar-rotas.mjs
+- AdminSidebar.tsx
+- Clientes.tsx
 - reset-passwords_test.ts
 - ResumoConversaIADialog.tsx
 - useCoalitionDetection.ts
 - useContactBehavior.ts
 - formatters.ts
 - InsightFeedbackAnalytics.tsx
-- 20260321133652_create_singu_tables_batch1_of_3.sql
+- InteracoesContent.tsx
 - companyQueries.ts
 - disc.ts
 - 20260416005302_557a4633-8c05-46e2-9b4a-31f1341c9540.sql
@@ -323,29 +323,29 @@
 - public.multiplix_search_audience
 - public.vw_singu_data_health
 - ADR-015 — Connections Governance, HMAC e Quotas
-- zapp_history.master_dashboard
+- carrier_scores
 - Achados
 - 📊 Análise Exaustiva do Banco de Dados - RelateIQ
-- 20260722001941_wave178_idx_remaining_unindexed_fks.sql
-- Achados
+- gerar-rotas.mjs
+- requireCronSecretOrAuth
 - pushNotifications.ts
 - Postmortem — Migração Origem para Destino
 - ✅ Correções Realizadas (v4.0)
-- C1 — Documentos de produto, UX, QA, dívida técnica e auditorias × código real
+- Fatia A — Documentos da raiz + memória Lovable (.lovable/plan.md + 98 arquivos de .lovable/memory) + .devin/.windsurf
 - 🛡️ Camadas de Proteção
 - crossRefInsights.ts
 - 20260712221610_4c6bd7d1-8599-4798-a055-a56e9e3f0f5c.sql
 - SINGU CRM
-- command.tsx
+- 20260321133652_create_singu_tables_batch1_of_3.sql
 - password-migration-reset.tsx
 - useBulkImport.ts
 - order-guard_test.ts
 - zapp_history.master_dashboard
-- O que está BOM (auditado)
+- ErrorBoundary.tsx
 - RelatoriosFixosBar.tsx
-- InfiniteScrollSentinel.tsx
+- 20260722001941_wave178_idx_remaining_unindexed_fks.sql
 - StatusIndicators.tsx
-- sql-raiz.test.mjs
+- zapp_history.master_dashboard
 - form.tsx
 - domain/validationSchemas.ts
 - intelSnapshot.ts
@@ -357,20 +357,20 @@
 - 20260124184935_7462f0ba-52a4-4ded-a9a4-316446a8223f.sql
 - 20260416224850_94abbf44-14e8-4a42-8402-1899595fe9c2.sql
 - public.rodizio_reverter_execucao
-- zapp_history.master_dashboard
-- 20260321133745_create_singu_tables_batch2_of_3.sql
-- 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM
-- 20260720150318_composite_indexes_and_updated_at_triggers.sql
-- Analytics.tsx
 - empty-state.tsx
-- 20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql
+- ADR-014 — Connections Observability & Resilience
+- 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM
+- sql-raiz.test.mjs
+- 🧠 MÓDULO 2: 10 FRAMEWORKS DE COMPORTAMENTO HUMANO
+- SINGU CRM — Disaster Recovery Plan
+- useErpData.ts
 - Estado — Camada de Dados e Backend
 - Migração DDL — Runbook
 - Post-Mortem — Indisponibilidade parcial do salvamento de contatos (external-data)
-- healthy
+- Post-Mortem — {Título do Incidente}
 - Eliminação de `as any` - 12 Correções
 - Signing Key Rotation Runbook
-- 4. 🧠 Módulo DISC Enterprise
+- zapp_history.master_dashboard
 - useValidationQueue.ts
 - 20260509152638_b3581ab3-1770-47d0-a2f7-73f0581a78e1.sql
 - 20260509170538_45b95e4b-470c-4067-af3c-7502d9b60532.sql
@@ -383,16 +383,16 @@
 - ContextualLoader.tsx
 - ProximosPassosCard.tsx
 - AdvancedSearchBar.tsx
-- ReminderCard.tsx
+- 20260321133745_create_singu_tables_batch2_of_3.sql
 - closingScore.ts
 - useAutomationRules.ts
 - useConversationalSearch.ts
-- zapp_history.master_dashboard
+- useFicha360Filters.ts
 - useInboundActivityHeatmap.ts
 - useUnifiedHistory.ts
 - canaisInteracao.ts
 - rateLimiter.ts
-- harness.sh
+- 20260720150318_composite_indexes_and_updated_at_triggers.sql
 - 20260111162422_931d8ea9-50f0-4793-b167-51ddb862bc64.sql
 - 20260416234628_b8308aff-93ad-4104-a929-e8c91d30137c.sql
 - 20260417105530_03a1c9e4-218e-4962-a9e5-145c3627b96c.sql
@@ -407,42 +407,42 @@
 - adr/README.md
 - ADR-012 — Rodada I: Polimento Final & Hardening Profundo
 - Decisão
-- WebhookSnippetsSheet
+- ADR-016 — Federação, Schema Discovery & Developer Experience (Rodada M)
 - ADR-018: Hardening — Strict Mode, Feature Flags e Optimistic Locking
 - Achados
 - Passo a passo
 - 🔴 Oportunidades Críticas
 - useSearchPresets.ts
 - useBestTimeHeatmap.ts
-- test_generate_fatos.py
+- 3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)
 - useVoiceAIHealth.ts
-- Rodada 29/10 — Onda C: Polimento ESLint Runtime & Ratchet CI
+- lead-scorer/index.ts
 - 20261005230000_fix_contacts_companies_write_triggers.sql
-- supplier_evaluations
+- 20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql
 - alert-dialog.tsx
-- SectionFrame.tsx
+- zapp_history.master_dashboard
 - report_schema_compatibility.sql
 - run-all.sh
 - CognitiveBiasesSubComponents.tsx
 - ProviderErrorBoundary
-- useWinLoss.ts
+- AppLayout.tsx
 - ObjectionsTrendChart.tsx
-- responsive-dialog.tsx
-- evolution-webhook/index.ts
+- harness.sh
+- supplier_evaluations
 - NavigationStackContext.tsx
 - carnegieWarmth.ts
 - useAiGatewayHealth.ts
 - E — Camada de dados do front × contratos de backend (SINGU CRM v2)
-- zapp_history.master_dashboard
+- useFicha360Domain.ts
 - useContactSentimentTrend.ts
-- useContactDetail.presence.test.tsx
+- send-push-notification/index.ts
 - useNLPAnalyticsData.ts
 - useScoreAutomations.ts
 - deal-risk-constants.ts
 - intelExportUniversal.ts
 - sortInteractions.ts
 - BehavioralRegenAudit.tsx
-- fixture-schema.sql
+- .write
 - telemetry-helpers.test.ts
 - 20260305204447_d9a65b36-83ab-434e-9699-aac2341f11e1.sql
 - 20260416181200_6d3557ca-038e-4e4c-b64e-bc3a706f929f.sql
@@ -453,7 +453,7 @@
 - public.get_deal_room_by_token
 - public.multiplix_search_audience
 - public.multiplix_search_audience
-- 20260109144945_baseline_tabelas_fundadoras.sql
+- evolution-webhook/index.ts
 - SINGU CRM — Dicionário de Dados
 - Detalhamento por Categoria
 - Passo-a-passo (janela de cutover)
@@ -470,47 +470,47 @@
 - 🔴 Oportunidades Críticas
 - log_behavioral_change
 - useEmailPipelineHealth.ts
-- 20260408195933_zapp_history_02_base_tables.sql
+- zapp_history.master_dashboard
 - useSmsCampaigns.ts
-- .lovable/memory/features/*.md (57 arquivos)
+- useUnifiedNotifications.ts
 - 20260509180917_b4306156-1d1c-4efd-b41f-571c86e0d338.sql
 - fuzzyDedup.ts
 - select.tsx
 - drawer.tsx
-- 20260416230430_singu_triggers_batch_b.sql
-- 3. Riscos estruturais, por gravidade
-- zapp_history.master_dashboard
+- useContactDetail.presence.test.tsx
+- contact-detail-partial-failures.test.tsx
+- .source
 - public.whatsapp_messages
 - AiGatewayHealthCard.tsx
 - CompanyCommercialTab.tsx
 - sortArray
-- 20260416230402_singu_triggers_batch_a.sql
-- cenarios.mjs
-- OfferSuggestionsElite.tsx
-- AppLayout.tsx
+- DailyBriefingCard.tsx
+- O que está BOM (auditado)
+- fixture-schema.sql
+- 20260109144945_baseline_tabelas_fundadoras.sql
 - AutomationWizard.tsx
-- Auditoria técnica total — SINGU CRM
-- carnegieEagerWant.ts
+- 20260408195933_zapp_history_02_base_tables.sql
+- 20260416230430_singu_triggers_batch_b.sql
 - communicationTrainingData.ts
 - sleightOfMouth.ts
 - triggerConflictsMatrix.ts
-- supabase-mgmt.mjs
+- zapp_history.master_dashboard
 - useContactTagsHistory.ts
-- useDailyKpis.test.tsx
+- 20260416230402_singu_triggers_batch_a.sql
 - useDealForecastConfidence.ts
 - useEntity360.ts
 - useFicha360ConversationSummary.ts
-- .source
+- 4.4 Componentes de Analytics
 - useNextPagePrefetch.ts
 - useProximoPassoFeedback.ts
-- lead-scorer/index.ts
+- lacunas/README.md
 - channelCountsCache.ts
 - excerptWindow.ts
 - rpcChurn.ts
-- dados.sql
+- ContactDataTab.tsx
 - Inbox.tsx
 - external-data-telemetry.test.ts
-- check-test-inventory.mjs
+- Componentes e features órfãs
 - 20260411212046_c6a8c367-17de-4bf5-b40f-9c435f0288f4.sql
 - 20260416193918_2ab4e7fb-e095-44c9-aad7-00fcff26517d.sql
 - 20260420162044_c08b185e-609a-470a-8546-5c93290e3b34.sql
@@ -522,22 +522,22 @@
 - 20260723104220_eb7db141-b328-4d34-9962-78214341bb72.sql
 - 20260723154109_ad0a12c4-62a1-4a6a-928e-686b828d2fe1.sql
 - public.registrar_pedido_erp
-- 20260321125738_salespro_mig_004_playbooks_cadences_leads.sql
+- supabase-mgmt.mjs
 - restore-drill.integration.sh
-- AGENTS.md — Singu_V2
+- dados.sql
 - useExternalLookup.ts
 - incoming_webhooks
-- SnapshotAgainstPostgres
+- ADR 017: IA nas Conexões, Self-Healing & Detecção de Anomalias
 - Reauditoria de implementação — 2026-10-02
 - Estado dos testes
 - RPC `get_contact_sidebar_by_phone(p_phone text)`
 - Migração Supabase — Brief Executivo
 - Migration Master Runbook — Supabase → Supabase
 - 🔴 Oportunidades Críticas
-- 20260405205155_huggingface_improvements_m01_m40.sql
+- 3. Cenários complementares
 - 🛠️ Melhorias Implementadas (Rodada Final)
 - 2. 👤 Gestão de Contatos (Contacts)
-- zapp_history.master_dashboard
+- check-test-inventory.mjs
 - Arquitetura
 - Lead Scoring Server-Side
 - useSmartNotifications.ts
@@ -547,30 +547,30 @@
 - 20260417120525_77793804-e251-41ff-9378-c39b06b5145c.sql
 - create-reset-log.sql
 - channelPersistence.ts
-- useRealtimeNotifications.ts
-- zapp_history.master_dashboard
+- @supabase/supabase-js
+- 20260321125738_salespro_mig_004_playbooks_cadences_leads.sql
 - public.interactions
 - row-diff_test.ts
+- 20260405205155_huggingface_improvements_m01_m40.sql
+- zapp_history.master_dashboard
+- zapp_history.master_dashboard
+- ProximaAcaoCTA.tsx
+- ActiveFiltersBar.tsx
 - 20260720135515_bd2_company_contact_ownership_checks.sql
 - 20260720145939_db_perf_indexes_rls_cleanup.sql
 - 20261011195900_company_relations_baseline.sql
-- ProximaAcaoCTA.tsx
-- ActiveFiltersBar.tsx
-- SortChips.tsx
-- G — Camada de banco: funcionalidades planejadas e não executadas
-- PLANEJADO × EXECUTADO — SINGU CRM v2
-- SequenceFormDialog.tsx
+- TelemetriaGateway.tsx
 - generate-offer-suggestions/index.ts
-- view-mode-switcher.tsx
-- DensityContext.tsx
-- useChannelHistory.ts
+- 20260321125922_salespro_mig_007_security_bi_supply_remaining.sql
+- _sqlseguro.py
+- SnapshotAgainstPostgres
 - useDocumentTemplates.ts
 - behavioralAlertStats.ts
 - groupInteractions.ts
 - intelHealth.ts
 - AdminKnowledgeExport.tsx
-- 20260321125922_salespro_mig_007_security_bi_supply_remaining.sql
-- telemetry-data-integrity.test.ts
+- G — Camada de banco: funcionalidades planejadas e não executadas
+- Componentes (`src/components/intel/`)
 - emotional-intelligence.ts
 - error-budget/index.ts
 - public.score_history
@@ -584,23 +584,23 @@
 - 20260511190722_390b5ee7-617b-489a-a007-6c4e386e4cac.sql
 - 20260512151247_371fdb19-5fa5-459c-87d3-7bbac407fd35.sql
 - 20260726154355_78f8a8c2-f06f-4ab4-9bd3-fe04c60c3ed5.sql
-- UX, navegação e acessibilidade
+- 5. `docs/TECH_DEBT.md`
 - ADR-009: Rate Limiting em Múltiplas Camadas
 - useFicha360DeeplinkToast.ts
-- contact-detail-partial-failures.test.tsx
+- PLANEJADO × EXECUTADO — SINGU CRM v2
 - DR Drills & Game Days — Índice
 - B3 — "Envio de e-mail é encenado em 3 lugares"
 - 🛡️ Hardening Phase 2 — BD Físico pgxfvjmuubtbowutlide
-- RUNBOOK.md
+- Load Testing — k6
 - QA Findings — Rodada 27/10
 - Auditoria SECURITY DEFINER — Rodada 01/11
 - Testes E2E (Playwright)
 - 5. 🧬 Módulo PNL/NLP Enterprise
 - Singu_V2 — Regras da Casa (Hermes) — suplemento
 - ReportWidgets.tsx
-- 20260110000001_compat_colunas_producao.sql
+- useDuplicateContacts.ts
 - intent-data-module.md
-- carrier_evaluations
+- 20260110000001_compat_colunas_producao.sql
 - RpcPlanDiffDialog.tsx
 - Rodada 33/10 — Onda G Bucket B (parcial): DEFINER → INVOKER
 - 20260511185111_1b0fce9e-8228-40ff-9451-7273de1d925f.sql
@@ -608,39 +608,39 @@
 - 20260509184703_f7b0de13-0370-4ec9-bfc4-75dfd4f19eb5.sql
 - 20260416231124_3f12de1f-6365-48b0-8a87-461f3968a40d.sql
 - 20260422165633_c28b4fde-cb8f-4e41-b247-bdb2e17199de.sql
-- lovable/index.ts
+- carrier_evaluations
 - gen-supabase-types.test.mjs
 - zapp_history.master_dashboard
 - 20260416221418_singu_create_security_auth_module.sql
 - sequences
 - synthetic-checks.ts
 - 20261013033433_sequence_write_fences.sql
-- _mock_supabase.ts
-- LifeEventsTab.tsx
-- TimelineGroupCard.tsx
+- ContactTimeHeatmap.tsx
 - 20260321123232_salespro_batch3_security_quotes_competitive.sql
 - zapp_history.master_dashboard
-- TopContactsCard.tsx
 - 20261012194307_recover_atomic_queue_claims.sql
 - mudou-conteudo.test.mjs
+- parseEnv
 - FunilVendas.tsx
+- ErrorState.tsx
+- FrequenciaContatoCard.tsx
+- CommonEventsTimeline.tsx
 - 20260321123053_salespro_batch1b_playbooks_cadences_achievements.sql
 - 20260321123133_salespro_batch2_bi_chat_challenges_supply.sql
 - 20260321123201_salespro_batch2b_supply_security.sql
-- zapp_history.master_dashboard
 - ChannelShortcutsHelpOverlay.tsx
 - PrefetchLink.tsx
-- disc-badge.tsx
+- zapp_history.master_dashboard
 - emotionalIntelligenceData.ts
 - triggerBundles.ts
 - useBehavioralProfileVersions.ts
 - useNotificationPreferences.ts
-- useDealVelocity.ts
-- useSentimentAnnotations.ts
-- computeIsolatedFilterCounts.ts
-- AdminFieldMapping.tsx
-- auth-flow.test.ts
+- Pipeline.contract.test.tsx
 - useDashboardStats.ts
+- computeIsolatedFilterCounts.ts
+- useParceiros.ts
+- public.contacts
+- big-five.ts
 - cognitive-biases.ts
 - 20260111191156_64673555-e916-4e23-8303-a4c31c5fe62a.sql
 - 20260317190144_a4e52de8-ce69-4a34-b2aa-3a81dd6305e1.sql
@@ -677,15 +677,15 @@
 - 📊 OUTRAS TABELAS
 - 🧠 NLP - Programação Neurolinguística
 - 🧪 TRIGGERS - Gatilhos Mentais
-- useParceiros.ts
+- RUNBOOK.md
 - Drift: repo × tipos gerados — quantificado
 - Reconstruibilidade do ambiente a partir do repositório
-- public.contacts
 - 20260321123026_salespro_batch1_core_sales.sql
-- 📊 Monitoramento, Tracing & SLOs
+- 💰 Error Budget Policy
+- healthy
 - forecasting-revenue-intelligence.md
 - revops-dashboard.md
-- requireCronSecretOrAuth
+- 20260321125846_salespro_mig_006_competitive_security_supply.sql
 - Rodada 13/10 — Excelência Sustentada
 - Rodada 27/10 — QA Exaustivo & Hardening Funcional
 - Rodada 31/10 — Onda E: Global Zero-Warning Ratchet
@@ -694,41 +694,41 @@
 - 20260511190139_affdb8bf-798b-4f2b-bf9c-f8c9898717e0.sql
 - 20260715190421_5c51ba03-2b4a-4802-9896-a835854471e8.sql
 - 20260511191129_8b0d76c4-d9ed-4a6a-9a44-a23f1f423135.sql
-- ref_node_fs
-- 20260321125846_salespro_mig_006_competitive_security_supply.sql
+- create-drill-backup.mjs
+- zapp_history.health_check
 - DNS Flip — Checklist da Janela de Cutover
 - public.score_history
 - public.system_alerts
 - public.vak_analysis_history
 - post-cutover-watch.sh
 - zapp_history.health_check
-- zapp_history.health_check
+- .lovable/memory/features/*.md (57 arquivos)
 - BehavioralRegenAlertsTrend.tsx
+- ContactEmailThreadsSection.tsx
 - ReportsTab.tsx
 - 20260721214918_fix_secdef_remaining_guards.sql
-- 3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)
 - CopiarLinkFiltrosButton.tsx
-- Fatia H — CI/CD, testes, infra, observabilidade e tooling
-- Contatos.tsx
+- IntelStatusBar.tsx
 - useClientes.ts
 - 20260409230707_audit_fix_02_fk_indexes.sql
 - zapp_history.audit_dashboard_v13
 - 20260416221307_singu_create_email_sms_campaigns.sql
-- DealConfidenceBadge.tsx
 - Histórico de versões 1.0.0 a 1.5.0
-- channelPersistence.config.ts
+- DealConfidenceBadge.tsx
 - SnapshotDBStatsTests
+- channelPersistence.config.ts
+- useBehavioralProfile.ts
 - modulos
 - contact-relation-concurrency.mjs
-- useDeviceDetection.ts
-- useEmailThreadSummary.ts
 - supabase-stubs.sql
+- useEmailThreadSummary.ts
 - useActivityOverview.ts
+- zapp_history.audit_dashboard_v13
 - contactBehaviorAudit.test.ts
 - secretRotation.ts
-- CRMRelationshipAuditPage.tsx
-- zapp_history.audit_dashboard_v13
 - Detalhe
+- uniq
+- 20260321123300_salespro_batch3b_gamification_competitive.sql
 - public.vak_analysis_history
 - 20260111024043_59300762-e425-469a-9e34-35f8ba7ca1e3.sql
 - public.stakeholder_alerts
@@ -751,7 +751,7 @@
 - 20260726144235_79b3bbdc-6f05-4f1c-ab59-d39e85fb1346.sql
 - public.incoming_webhook_nonces
 - abm_accounts
-- uniq
+- 20260321125811_salespro_mig_005_gamification.sql
 - ADR-008: Logger Estruturado com Supressão em Produção
 - ADR-010: Validação com Zod em Dupla Camada
 - ADR 019 — Observabilidade Externa e Alerting (Rodada 26/10)
@@ -761,12 +761,12 @@
 - 👤 CORE - Entidades Principais
 - 🎯 DISC - Análise Comportamental
 - 📂 Disaster Recovery Drill — 2026 Q2
-- check-claude-md-integrity.test.mjs
+- 20260326115100_ensure_company_rfm_scores.sql
 - Gates de CI
 - Graphify
 - ⚡ EXPLAIN — consultas centrais
 - Certificação QA 10/10 — Rodada 27/10
-- SnapshotCallerFreshnessTests
+- 🚀 Deploy
 - handle_updated_at
 - linter-baseline.md
 - Rodada 14/10 — Hardening Contínuo
@@ -785,7 +785,7 @@
 - 20260511191057_b81de04f-8180-4986-b2be-f5d0f9ddfbd0.sql
 - accordion.tsx
 - tabs.tsx
-- sql-split.test.mjs
+- apply-cli.test.mjs
 - CDC / Replay Layer — RPO=0
 - public.abm_accounts
 - public.attribution_touchpoints
@@ -822,25 +822,25 @@
 - 26-runbook-coverage.sh
 - 26-silence-template.sh
 - Suíte de exposição RLS (etapa 84 do plano banco-único)
-- 20260321123300_salespro_batch3b_gamification_competitive.sql
-- DailySummaryWidget.tsx
-- 20260321125811_salespro_mig_005_gamification.sql
-- 20260326115100_ensure_company_rfm_scores.sql
 - vw_supplier_homologation_queue
+- Itens que os docs antigos davam como faltando e que JÁ estão resolvidos no HEAD
 - gerar.unit.mjs
-- CompanyPhonesForm.tsx
-- CompanySocialMediaForm.tsx
-- _sqlseguro.py
 - MATRIZ_RECONCILIADA_20261012.md
-- Categorias
 - readText
+- check-jwt-parity.test.mjs
+- verificar-citacoes.mjs
+- GeradoresComBanco
+- table.tsx
+- useReportWidgets.ts
+- 20260326115101_add_composite_performance_indices.sql
+- 20260330122025_create_carrier_triggers.sql
 - nlpTrainingScenarios.ts
 - useAppliedResponses.ts
 - useMarkObjectionHandled.ts
-- check-jwt-parity.test.mjs
+- 20260408200032_zapp_history_05_links_and_embeddings.sql
 - ipMasking.ts
 - requestId.ts
-- telemetry-charts.test.ts
+- zapp_history.health_check
 - 20260111010914_d0b0ab7c-31d9-4a05-99c5-bbd77320bdd8.sql
 - 20260111182124_be853165-a33d-4677-93dd-3ea9ebd15b45.sql
 - 20260317195052_91a69f5c-0ce8-4b32-be8d-cf6d9ccb9151.sql
@@ -868,22 +868,22 @@
 - public.rodizio_reverter_execucao
 - public.rodizio_aplicar_onda
 - 20261006120000_least_privilege_canonical.sql
-- verificar-citacoes.mjs
+- zapp_history.master_dashboard
 - 20261011150000_restore_canonical_contracts.sql
-- GeradoresComBanco
-- useInteractionsInsights.ts
-- useReportWidgets.ts
-- 20260326115101_add_composite_performance_indices.sql
-- 20260330122025_create_carrier_triggers.sql
-- 20260408200032_zapp_history_05_links_and_embeddings.sql
-- 🧪 Achados — Testes, Build, Config, CI & Docs-vs-Realidade
+- Contexto para agentes de IA — como ler o estado real do Singu V2
+- Fatia H — CI/CD, testes, infra, observabilidade e tooling
+- 20260611130820_create_product_novelties_table_v2.sql
+- check-rls-baseline.test.mjs
+- BaseOffline
+- ADR-007: CORS Scoped por Origem
+- GlobalSearch.tsx
 - Gaps e Problemas
 - Funções do Banco
 - Recomendações
 - Backup Encryption Verification
-- zapp_history.health_check
-- zapp_history.master_dashboard
-- Monitoring
+- contact-cache-revalidation.test.tsx
+- useGamification.ts
+- zapp_history.message_audio
 - 🚨 Procedimento de Hotfix
 - Auditoria Estática — Rodada 27/10
 - Superfície do Sistema — Rodada 27/10
@@ -900,10 +900,10 @@
 - 20260925102411_t219_restringe_signup_por_dominio.sql
 - 20260421115417_8822bf70-0a05-4ea5-afe2-8fc7b2e4af45.sql
 - progress.tsx
-- Contexto para agentes de IA — como ler o estado real do Singu V2
-- scroll-area.tsx
-- 20260611130820_create_product_novelties_table_v2.sql
-- fix-enums.js
+- radio-group.tsx
+- zapp_history.conversation_daily_summaries
+- 20260408200248_zapp_history_09_observability.sql
+- sql-split.test.mjs
 - dry-run.sh
 - public.behavioral_insight_feedback
 - public.churn_risk_scores
@@ -937,13 +937,13 @@
 - restore-drill.sh
 - _lib.sh
 - rollback.sh
-- BaseOffline
-- EntityMonthlyTimeline.tsx
-- GlobalSearch.tsx
-- StakeholderInfluenceNetwork.tsx
-- contact-cache-revalidation.test.tsx
-- zapp_history.message_audio
-- zapp_history.conversation_daily_summaries
+- 20260416224009_singu_create_missing_functions_fixed.sql
+- 20260721222911_idx_user_id_missing_tables.sql
+- public.get_contact_sidebar_by_phone
+- public.get_contact_sidebar_by_phone
+- Itens 🟨 / ❌ / ❔
+- RELATORIO_CI.md — Correção dos workflows com falha (Singu_V2)
+- ddl.test.mjs
 - anchorTrackingData.ts
 - exporterConfigs.ts
 - brazilianStates.ts
@@ -981,9 +981,9 @@
 - Políticas RLS
 - forecast_periods
 - increment_version_column
-- 20260408200248_zapp_history_09_observability.sql
+- 20260321123327_salespro_batch4_tournaments_territories_final.sql
 - public.slow_queries_audit
-- 20260416224009_singu_create_missing_functions_fixed.sql
+- 20260321125638_salespro_mig_002_core_sales_complete.sql
 - public.audit_log_2026_07
 - public.audit_log_2026_08
 - public.audit_log_2026_09
@@ -995,7 +995,7 @@
 - rotate-jwt.sh
 - lag-watch.sh
 - inject.sh
-- 20260721222911_idx_user_id_missing_tables.sql
+- 20260416221150_singu_create_helpdesk_module.sql
 - freeze-origin.sh
 - applied_objection_responses_user_applied_at_idx
 - idx_abm_campaigns_status
@@ -1055,13 +1055,13 @@
 - public.validate_behavioral_consistency
 - tr_sync_meta_to_contact
 - wal-archive-check.sh
-- public.get_contact_sidebar_by_phone
-- public.get_contact_sidebar_by_phone
+- 20260721210234_fix_secdef_crlf_unguarded.sql
+- public.vw_contacts_sem_apelido
 - secrets-leak-scan.sh
-- RELATORIO_CI.md — Correção dos workflows com falha (Singu_V2)
-- ddl.test.mjs
+- 📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM
+- PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2)
 - full-restore.sh
-- 20260321123327_salespro_batch4_tournaments_territories_final.sql
+- check-edge-cors.mjs
 - dns-multi-region.sh
 - full-audit.sh
 - grants-parity.sh
@@ -1069,7 +1069,7 @@
 - triggers-parity.sh
 - check-runbook-coverage.sh
 - Tabelas/views ausentes no Singu (referenciadas pelo código do Lovable)
-- 20260321125638_salespro_mig_002_core_sales_complete.sql
+- contact-cache-concurrency.test.tsx
 - neuroTrainingQuestions.ts
 - stateElicitationData.ts
 - fileValidation.ts
@@ -1095,7 +1095,7 @@
 - public.contact_objection_scripts
 - public.crm_objection_intelligence
 - idx_social_sync_queue_status
-- 20260416221150_singu_create_helpdesk_module.sql
+- useCommissions.ts
 - public.get_ai_gateway_health
 - public.get_rpc_plan_diff
 - tsconfig.json
@@ -1112,7 +1112,7 @@
 - deal_forecasts
 - trg_detect_contact_intel
 - 📊 Diagrama Entidade-Relacionamento (ER) — núcleo do CRM
-- 20260721210234_fix_secdef_crlf_unguarded.sql
+- useCarteira.ts
 - trg_enqueue_contact_validation
 - tr_validate_deal_stage_transition
 - tr_handle_recurring_life_event
@@ -1148,7 +1148,7 @@
 - import-identities.sh
 - checkpoint.sql
 - drain.sh
-- public.vw_contacts_sem_apelido
+- zapp_history.master_dashboard
 - contact_analytical_profiles_contact_unique
 - csat_surveys_public_token_key
 - idx_ai_chat_messages_thread
@@ -1208,7 +1208,7 @@
 - automation_rules
 - document_signatures
 - landing_pages
-- ☁️ MÓDULO 5: EDGE FUNCTIONS (12)
+- 20260416221043_singu_create_lead_scoring_tables.sql
 - public.whatsapp_transcriptions
 - public.get_contact_behavior_gaps
 - public.get_contact_framework_gaps
@@ -1230,12 +1230,12 @@
 - trg_sequence_pause_on_reply
 - trg_user_ui_preferences_updated_at
 - trg_validate_entity_relationship
-- PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2)
+- 20260416221116_singu_create_sequences_nurturing.sql
 - preflight-secrets.sh
-- check-edge-cors.mjs
-- contact-cache-concurrency.test.tsx
-- useCommissions.ts
-- useCarteira.ts
+- 20260721213727_fix_secdef_entity_ownership_guard_2.sql
+- 20260721221440_idx_user_id_rls_tables.sql
+- public.get_contact_360_by_phone
+- Fila de desvio (o que a produção realmente não tem)
 - connection-pool-exhaustion-canary.sh
 - dns-propagation.sh
 - full-audit-exporter.sh
@@ -1248,51 +1248,51 @@
 - ai-gateway-partitions-exporter.sh
 - rpc-perf-exporter.sh
 - rpc-plan-exporter.sh
-- useEntityBookmarks.ts
+- Como ler a matriz
 - 20260309024746_83988e36-095a-4f11-8875-1992bccce2c2.sql
 - 20260415123115_30dcc732-370f-4502-9f70-69eb4b3c43bb.sql
 - 20260417115542_4bb5855a-4b86-464e-bc7f-8618bc3e8a67.sql
 - 20260511185221_db922848-ea45-492c-b3f4-f40bf8f2b6db.sql
 - 20260712223208_00845b35-c2fa-4378-b2e8-2649a03c4c92.sql
 - rls/run.sh
-- zapp_history.master_dashboard
-- 20260416221043_singu_create_lead_scoring_tables.sql
-- 20260416221116_singu_create_sequences_nurturing.sql
-- MockSupabase
+- Categorias
+- Intelligence Hub (`/intelligence`)
+- destino.ts
+- _mock_supabase.ts
 - public.ai_recommendation_audit_logs_v2
-- 20260721213727_fix_secdef_entity_ownership_guard_2.sql
-- 20260721221440_idx_user_id_rls_tables.sql
-- public.get_contact_360_by_phone
+- render-workflow-docs.mjs
+- workflow-invariants.mjs
+- gerar-repo.mjs
 - public.contact_cadence_audit
 - public.contact_preferences_audit
 - public.contact_relatives_audit
 - public.contact_time_analysis_audit
 - public.cron_secrets
-- Fila de desvio (o que a produção realmente não tem)
-- Como ler a matriz
+- lint-providers.cjs
+- dr.test.sh
 - public.disc_analysis_history_audit
-- Intelligence Hub (`/intelligence`)
+- dual-write-diverge.ts
 - public.feature_flags
 - public.follow_up_approvals_v2
-- Next-Best-Action (NBA) por Contato
-- render-workflow-docs.mjs
-- workflow-invariants.mjs
-- public.lead_score_thresholds
-- public.lux_intelligence
-- gerar-repo.mjs
-- dr.test.sh
 - exporters.test.sh
-- public.pipeline_stage_transitions
-- public.reframing_analysis_audit
 - CurrentSqlSourcesTests
 - ExplainComBanco
+- public.lead_score_thresholds
+- public.lux_intelligence
 - contact-detail-external-retry.test.tsx
 - useQualidadeCadastral.ts
 - useRapportSources.test.tsx
+- public.pipeline_stage_transitions
+- public.reframing_analysis_audit
 - roleAssignment.ts
 - MapaEmpresas.tsx
-- test_snapshot.py
-- incoming-webhook/index.ts
+- 20260321125705_salespro_mig_003_teams_clients_products.sql
+- vw_carrier_data_quality
+- zapp_history.message_media
+- 20260408200123_zapp_history_07_training_dataset_and_pii.sql
+- 20260409110014_zapp_history_38_integrate_singu_pipelines.sql
+- 20260416221224_singu_create_ai_chat_and_meetings.sql
+- 20260416230608_singu_indexes_batch_2.sql
 - public.abm_account_plans
 - public.abm_accounts
 - public.abm_buying_committee
@@ -1530,9 +1530,9 @@
 - fk-integrity.sql
 - sequences-gap-check.sql
 - public.profiles
-- 20260321125705_salespro_mig_003_teams_clients_products.sql
-- vw_carrier_data_quality
-- zapp_history.message_media
+- 20260417005040_singu_fix_6b_functional_trigram_indexes.sql
+- public.vw_singu_data_health
+- Regras de negócio — preencha o que o código não diz
 - public.companies
 - public.push_subscriptions_safe
 - public.lead_scores
@@ -1543,17 +1543,17 @@
 - public.contacts
 - public.interactions
 - public.crm_cadence_rules
-- 20260408200123_zapp_history_07_training_dataset_and_pii.sql
+- useHapticFeedback
 - public.life_events
 - public.life_events
 - public.life_events_history
-- 20260409110014_zapp_history_38_integrate_singu_pipelines.sql
+- Banco, migrations, CI e operação
 - public.reframing_analysis
 - public.contacts
 - public.companies
 - public.objection_example_feedback
 - public.reframing_analysis
-- 20260416221224_singu_create_ai_chat_and_meetings.sql
+- Prod Readiness ? Singu_V2
 - public.contact_next_actions
 - public.contact_automation_settings
 - public.companies
@@ -1569,45 +1569,38 @@
 - public.competitors
 - public.contacts
 - public.interactions_audit
-- 20260416230608_singu_indexes_batch_2.sql
-- 20260417005040_singu_fix_6b_functional_trigram_indexes.sql
+- Next-Best-Action (NBA) por Contato
+- exists
 - public.deals
 - public.interactions
 - public.metaprogram_analysis
 - public.rfm_analysis
 - public.sequence_steps
 - public.vak_analysis_history
-- public.vw_singu_data_health
-- 3.8 Hooks de UX/UI
-- Regras de negócio — preencha o que o código não diz
-- Banco, migrations, CI e operação
-- Prod Readiness ? Singu_V2
-- exists
 - sql.test.mjs
 - SnapshotFunctionCallerTests
+- RelativesSection.tsx
 - SidebarPendingBadge.test.tsx
-- BundlesTab.tsx
+- carnegieTalkRatio.ts
 - useGruposEconomicos.ts
 - proactiveIntelligence.ts
 - 20260309231822_create_lalamove_plus_tables.sql
 - zapp_history.master_dashboard
 - 20260721002547_add_missing_indexes_pipeline_notifications.sql
 - 20260721212539_fix_secdef_entity_ownership_guard.sql
-- HealthAlertsPanel.test.tsx
+- Infra, deploy e configuração
 - Texto-mestre adm01-debug (2026-11-02) — íntegra
 - MKT-041 — o que as 59 regras de automação realmente fariam
-- 5. `docs/TECH_DEBT.md`
 - bump-toolchain.mjs
 - 20260319185913_create_pix_accounts_table.sql
 - fix_triggers.sql
 - cutover-cdc.test.sh
 - FailureModeTests
 - shell-de-rotas.test.ts
-- TelemetriaGateway.tsx
-- carnegieAppreciation.ts
-- useAdvancedTriggers.ts
 - useComissoesGestao.ts
+- useContactRelationalData.ts
 - useSemanticSearch.ts
+- useSocialInsights.test.tsx
 - useTelemetriaIA.ts
 - useTerritories.ts
 - 20260321184838_create_indexes_fk_high_volume.sql
@@ -1616,16 +1609,12 @@
 - 20260409133917_zapp_history_49_auto_invoke_triggers.sql
 - zapp_history.v_dashboard_atendimento
 - 20260416232129_singu_indexes_batch_4.sql
-- headers
 - 13 — Auditoria de edges órfãs consolidada (pós-#300)
 - Linha de base do estado real — Singu_V2
 - pg_temp.db01_snapshot
 - merge_records_atomic.sql
 - 20260417004914_singu_fix_5_sync_contact_emails_phones.sql
-- deployAllScript.test.ts
 - ProntidaoFactorBreakdownChart.tsx
-- table.tsx
-- neuromarketingData.ts
 - useAIWritingAssistant.ts
 - useEventosCliente.ts
 - useProposalActions.ts
@@ -1643,21 +1632,23 @@
 - 20261012040000_legacy_sales_owner_scope.sql
 - public.get_contact_intelligence_by_phone
 - Automação local — Singu_V2
+- CI — jobs e gates (prometido × real)
 - gap-modules-smoke.spec.ts
+- temperament.ts
+- Hooks (`src/hooks/`)
 - 20261013033427_dashboard_source_contract.sql
 - 20260411012403_harden_pks_policies_fk_indexes.sql
 - 20260417103206_singu_fix_14_sync_company_address_to_city_state.sql
 - 52-subscription-lag-guard.sh
+- run
+- AppChrome.tsx
 - SearchLocalGroups.tsx
-- SequenceEnrollDialog.contract.test.tsx
 - forecastSimulation.ts
 - useAutomacoes.ts
 - useFunilVendas.ts
 - DesignSystem.tsx
 - EventosCliente.tsx
 - InteligenciaRamos.tsx
-- Pipeline.tsx
-- Pipeline.contract.test.tsx
 - sequence-contract_test.ts
 - public.company_addresses
 - public.customers
@@ -1674,8 +1665,11 @@
 - 20260720145800_create_production_baseline_tables.sql
 - public.social_insights
 - public.vw_carrier_data_quality
+- Auditoria técnica total — SINGU CRM
+- Backend e integrações
 - Automações de estado real
 - value
+- Contratos frontend/backend
 - Inscrições e reservas de email
 - useLandingPages.ts
 - functions.test.sh
@@ -1683,17 +1677,13 @@
 - 50-replication-slots-guard.sh
 - 51-replication-lag-guard.sh
 - 55-pg-stat-statements-reset-guard.sh
-- ValidadorSql
-- SentimentQuickFilter.tsx
-- PipelineFilterBar.tsx
+- EntityMonthlyTimeline.tsx
 - priority-indicator.tsx
-- useActivityLogger.ts
-- useClosingScoreRanking.ts
+- useGovernancaIA.ts
 - useReducedMotion.ts
 - useTerritoryOptimization.ts
-- useWorkspaces.ts
-- dealClosing.ts
 - logger.ts
+- architecture-compliance.test.ts
 - public.search_contacts_advanced
 - 20260408200918_zapp_history_14_contact_stats_mat_view.sql
 - 20260409143212_zapp_history_75_lead_scoring.sql
@@ -1708,9 +1698,7 @@
 - public.confirm_sequence_manual_step
 - check-backend-linter-baseline.mjs
 - 🗄️ MÓDULO 6: BANCO DE DADOS (25+ tabelas)
-- Lacunas: o que NÃO verifiquei e por quê
 - 17. 🔔 Sistema de Alertas
-- conversation-intelligence.md
 - public.singu_reverse_sync_contact
 - useFuzzySearch.ts
 - `scripts/diag/` — ferramentas de diagnóstico do banco
@@ -1725,17 +1713,15 @@
 - 72-fumaca-papel-sem-privilegio.sh
 - 88-wrappers-paridade.sh
 - alerts.test.sh
+- ScrubTests
 - churnAcaoRecomendada.test.ts
-- ChurnRiskPanel.tsx
-- IntelBookmarksNotesBadge.tsx
 - SellerCoachingPanel.tsx
 - FloatingParticles.tsx
-- SequenceManualSteps.test.tsx
 - useEnrichSocialProfiles.ts
+- useRodizioEquipe.ts
 - useSellerCoaching.ts
-- useWeeklyReport.ts
+- useTimelineByEntity.ts
 - carnegieMessageReview.ts
-- AdminConexoesLogs.tsx
 - public.campaign_members
 - public.company_rfm_scores
 - public.proposals
@@ -1765,10 +1751,9 @@
 - public.assert_contact_access
 - fn_cf_collect_sm_legacy_harvest
 - ADR 023: Serialização de relações e transferência de contato
-- A2 — Statements sem `CREATE TABLE` correspondente
-- Testes — inventário, skips, fora do CI
+- 🎨 MÓDULO 8: DESIGN SYSTEM
+- e2e-regression-suite.test.ts
 - 7. ✍️ Copywriting & Sales Tools (Enterprise)
-- Plano — Estado atual: 10/10 sustentado
 - public.fn_sm_promote_images_to_gold
 - CompaniesInlineMap.tsx
 - migrations-preamble.sql
@@ -1787,18 +1772,18 @@
 - 65-ssl-conexao-sem-tls.sh
 - 66-archive-falhando.sh
 - 78-audits-com-achados.sh
-- BehavioralRegenCronHealth.tsx
-- CompanyInsightsTab.test.tsx
-- CompanyEmailsForm.tsx
-- MultiDiffPanel.tsx
-- ActiveFiltersBar.onAfterRemove.test.tsx
+- RpcPerfCard.tsx
+- ChannelPreferencesCard.tsx
+- ActivityHeatmapChart.tsx
 - ReportResultView.tsx
 - useEntityNotes.ts
 - useGraphLayout.ts
 - useInfiniteList.ts
+- useIntelTelemetry.ts
 - useIntelTheme.ts
 - useIntelTour.ts
 - useSavedAskViews.ts
+- deployAllScript.test.ts
 - navigationLabels.ts
 - prontidaoWeightsHealth.ts
 - Observability.tsx
@@ -1854,12 +1839,12 @@
 - 20261108200000_fix_contact_phones_trigger_primary_indexes.sql
 - 20261108203932_fix_contact_phones_trigger_primary_indexes.sql
 - public.external_data_audit_log
-- Scripts — inventário por finalidade
-- A3 — Materialized views e schemas nunca criados
-- A4 — Órfãos
+- 📊 MÓDULO 7: INTEGRAÇÕES
+- 📱 MÓDULO 9: RECURSOS MOBILE
+- useSequences
 - Reconciliação do histórico de pesquisas
-- 🚩 TECH DEBT BACKLOG — SINGU CRM
 - inventario/estado — o que existe de verdade, medido
+- overrides
 - validation_delivery_atomic.sql
 - sequence_legacy_email_retry.sql
 - sequence_manual_confirmation.sql
@@ -1895,6 +1880,7 @@
 - ExportFormatMenu.tsx
 - GraphLegend.tsx
 - RevOpsPeriodSelector.tsx
+- useIntelDensity.ts
 - public.company_emails
 - public.contact_addresses
 - public.churn_predictions
@@ -2009,6 +1995,7 @@
 - public.check_mtta_auto_ack_heartbeat
 - public.incoming_webhook_nonces
 - public.ai_recommendation_audit_logs_v2
+- Correções que devem entrar no `ESTADO_ATUAL.md`
 - public.fn_promote_kit_components_batch
 - log
 - tname
@@ -2029,6 +2016,8 @@
 - 90-pitr-window-verifier.sh
 - 93-contrato-estatico-detecta.sh
 - 94-monitoring-tests.sh
+- IntelSkeleton.tsx
+- MetricMono.tsx
 - mfaEvents.ts
 - public.company_cnaes
 - public.contact_emails
@@ -2116,7 +2105,6 @@
 - idx_audit_log_entity_id
 - commissions_deal_id_unico
 - manual/README.md
-- settings
 - idx_achievements_salesperson_id
 - idx_contact_notes_user_id
 - idx_coop_sistemas_grupo_economico_id
@@ -2130,7 +2118,7 @@
 - env-reads.sh
 - tests/run.sh
 - valida-prom.sh
-- normalize
+- flatten
 - on_auth_user_created
 - 20260313143911_create_staging_bitrix_companies.sql
 - 20260314153642_create_stg_site_sicoob_pacs.sql
@@ -2506,15 +2494,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3157 total, 1732 thin omitted)
+## Communities (3148 total, 1739 thin omitted)
 
-### Community 0 - "react-router-dom"
+### Community 0 - "ref_components"
 Cohesion: 0.01
-Nodes (139): Tabela (só 🟨, ❌ e ❔), 7. Descoberta e navegação, ✅ Resultados da Análise Exaustiva FINAL v19, react-helmet-async, react-router-dom, RequireAdminProps, ChurnItem, ChurnRow() (+131 more)
+Nodes (185): Tabela (só 🟨, ❌ e ❔), 7. Descoberta e navegação, ✅ Resultados da Análise Exaustiva FINAL v19, ref_components, react-helmet-async, ActivityChart, AnalyticsTabProps, BestTimeToContactPanel (+177 more)
 
 ### Community 1 - "ref_types"
 Cohesion: 0.01
-Nodes (183): ref_types, ContactsTab(), ContactWithDISC, DISC_BG_COLORS, DISC_COLORS, DistributionTab(), InsightsTab(), PerformanceTab() (+175 more)
+Nodes (202): ref_types, EQPanelProps, Interaction, NeuroPortfolioTabs(), Props, DiscProfile, NeuroPortfolioDashboard(), AppreciationPanel() (+194 more)
 
 ### Community 2 - "📖 Dicionário de Dados — SINGU CRM"
 Cohesion: 0.01
@@ -2522,55 +2510,55 @@ Nodes (223): 📖 Dicionário de Dados — SINGU CRM, 📋 Tabela: `abm_account_
 
 ### Community 3 - "ref_lib"
 Cohesion: 0.01
-Nodes (168): ref_lib, @radix-ui/react-checkbox, @radix-ui/react-radio-group, react-day-picker, AccountHierarchyTree(), buildTree(), TreeNode, AccountTierBadge() (+160 more)
+Nodes (161): ref_lib, @radix-ui/react-checkbox, react-day-picker, LazyPage(), AccountHierarchyTree(), buildTree(), TreeNode, AccountTierBadge() (+153 more)
 
-### Community 4 - "ref_hooks"
+### Community 4 - "date-fns"
 Cohesion: 0.01
-Nodes (191): date-fns, ref_hooks, SEVERITY_VARIANT, TYPE_META, Props, ConnectionTestHistory(), Props, ColumnInfo (+183 more)
+Nodes (141): date-fns, SEVERITY_VARIANT, TYPE_META, Props, ConnectionTestHistory(), Props, ColumnInfo, DiscoveredSchema (+133 more)
 
-### Community 5 - "react"
-Cohesion: 0.01
-Nodes (194): Edge functions invocadas e ausentes, Env vars (código × `.env.example`), qrcode.react, react, sonner, channelOptions, AlertRow, FIELDS (+186 more)
+### Community 5 - "3.8 Hooks de UX/UI"
+Cohesion: 0.14
+Nodes (10): 3.8 Hooks de UX/UI, 🔎 Busca full-text (authenticated) — 4, useDebounce(), useDebouncedCallback(), useGlobalSearch(), LazyOptions, useLazySection(), useOnlineStatus() (+2 more)
 
 ### Community 6 - "useAuth"
 Cohesion: 0.01
-Nodes (165): 3.7 Hooks de Templates, 3.9 Hooks de Notificações, ðŸ”´ 1. `attribution-calculator` â€” a auditoria inverteu produtor e substituto, SuggestedRapportIntel, useAIApprovals(), Allocation, AttributionModel, Touchpoint (+157 more)
+Nodes (197): Tabela de evidências, ðŸ”´ 1. `attribution-calculator` â€” a auditoria inverteu produtor e substituto, mocks, renderMutation(), saved, ABMAccount, ABMAccountPlan, ABMCampaign (+189 more)
 
-### Community 7 - "Empresas.tsx"
-Cohesion: 0.19
-Nodes (6): Empresas(), EmpresasContent(), Props, EmpresasSavedViewsProps, EmpresasViewState, state
+### Community 7 - "CategoryColumn.tsx"
+Cohesion: 0.31
+Nodes (4): CategoryBadge(), CONFIG, COLUMNS, HealthScoreIndicator()
 
 ### Community 8 - "ref_domain"
 Cohesion: 0.02
-Nodes (87): ref_domain, ref_stores, makeTooltipContent(), MILESTONE_META, ProntidaoTrendChart, Props, trendMeta, TrendWeeks (+79 more)
+Nodes (80): ref_domain, ref_stores, makeTooltipContent(), MILESTONE_META, ProntidaoTrendChart, Props, trendMeta, TrendWeeks (+72 more)
 
-### Community 9 - "ref_components"
-Cohesion: 0.01
-Nodes (123): Itens que os docs antigos davam como faltando e que JÁ estão resolvidos no HEAD, 4.10 Componentes de Navegação, ref_components, ABMAccountEditDialog(), Props, STATUS_LABEL, TIER_LABEL, RecordSignalDialog() (+115 more)
+### Community 9 - "OfferSuggestionsElite.tsx"
+Cohesion: 0.09
+Nodes (19): Hooks stub/mock/incompletos, Props, SocialInsightsError(), PLATFORM_ICONS, Props, SocialIntelligencePanel(), AuditLogDrawer(), AuditLogEntry (+11 more)
 
 ### Community 10 - "_shared/auth.ts"
 Cohesion: 0.02
-Nodes (190): ref_npm_supabase, ref_npm_zod_3_23_8, InputSchema, limiter, INSTRUCTION_HINTS, limiter, RefineInput, ContactProfile (+182 more)
+Nodes (210): Decisão, ref_npm_supabase, ref_npm_zod_3_23_8, AIOpportunity, callLovableAI(), limiter, InputSchema, limiter (+202 more)
 
-### Community 11 - "useContactRelationalData.ts"
-Cohesion: 0.20
-Nodes (5): ContactRelationalData, ExternalAddress, ExternalEmail, ExternalPhone, ExternalSocialMedia
+### Community 11 - "react"
+Cohesion: 0.01
+Nodes (196): react, sonner, AlertRow, FIELDS, Props, McpInstructionsCard(), BreachRow, formatCurrency() (+188 more)
 
 ### Community 12 - "@tanstack/react-query"
 Cohesion: 0.01
-Nodes (73): @tanstack/react-query, ContactOption, contact, EnrollContactDialog(), Props, mocks, ActiveAlert, CriticalAlertRow (+65 more)
+Nodes (61): @tanstack/react-query, mocks, ActiveAlert, ClosingMoment, BestContactTime, BirthdayContact, BusinessAlert, SEVERITY_MAP (+53 more)
 
 ### Community 13 - "recharts"
 Cohesion: 0.02
-Nodes (87): recharts, AuditAnalyticsPanel(), ROTULO_ACAO, rotuloAcao(), RpcPlanChurnTimelineChartProps, formatBucketTime(), getBucketMs(), TelemetryCharts() (+79 more)
+Nodes (67): recharts, AuditAnalyticsPanel(), ROTULO_ACAO, rotuloAcao(), RpcPlanChurnTimelineChartProps, formatBucketTime(), getBucketMs(), TelemetryCharts() (+59 more)
 
 ### Community 14 - "ref_integrations"
 Cohesion: 0.01
-Nodes (67): ref_integrations, HeartbeatRow, ContactEmailThreadsSection(), EmailRow, normalizeSubject(), Props, ThreadGroup, DEFAULTS (+59 more)
+Nodes (81): ref_integrations, BehavioralRegenCronHealth(), CronHealthRow, formatAgo(), minutesSince(), HeartbeatRow, DEFAULTS, SecuritySettings (+73 more)
 
-### Community 15 - "Componentes (`src/components/intel/`)"
-Cohesion: 0.07
-Nodes (23): Componentes (`src/components/intel/`), Página (`src/pages/Intelligence.tsx`), Column, DataGrid(), DataGridProps, IntelDensityToggle(), IntelErrorState(), IntelErrorStateProps (+15 more)
+### Community 15 - "SectionFrame.tsx"
+Cohesion: 0.11
+Nodes (16): EntityNotesPanel(), EntityNotesPanelProps, formatRelative(), HOOKS_TRACKED, HookStatus, MetadataDiffPanel(), MetadataDiffPanelProps, MultiDiffEntity (+8 more)
 
 ### Community 16 - "09_triggers.sql"
 Cohesion: 0.03
@@ -2580,33 +2568,33 @@ Nodes (128): process_contact_relatives_audit, abm_accounts_updated_at, abm_campa
 Cohesion: 0.02
 Nodes (126): ref_pages, ABM, ABMAccountDetail, ABMCampaigns, AdminAuditTrail, AdminAutomacoes, AdminBehavioralRegenAudit, AdminComponentGallery (+118 more)
 
-### Community 18 - "snapshot.py"
-Cohesion: 0.05
-Nodes (110): Any, Connection, decimal, 📋 Tabela: `forms`, 📋 Tabela: `forms_public`, 📋 Tabela: `landing_pages`, 📋 Tabela: `landing_pages_public`, 📋 Tabela: `lead_magnets` (+102 more)
+### Community 18 - "react-router-dom"
+Cohesion: 0.01
+Nodes (148): react-router-dom, react-window, DeferredAppChrome(), queryClient, renderRota(), RequireAdminProps, factors, ChurnItem (+140 more)
 
 ### Community 19 - "weekly-digest/index.ts"
 Cohesion: 0.06
-Nodes (27): Agg, Contact, EmailTarget, HealthAlertSettings, HealthScore, Interaction, NewAlert, PushTarget (+19 more)
+Nodes (23): EXTERNAL_KEY, limiter, Body, FailedRow, SentRow, fetchAPI(), ResendEmail, sendResendEmail() (+15 more)
 
-### Community 20 - "lucide-react"
+### Community 20 - "ref_hooks"
 Cohesion: 0.01
-Nodes (165): TanStack Query (Estado do Servidor), 19. `docs/DATABASE_ANALYSIS.md` (gaps e recomendações, `:1144-1234`), lucide-react, roleConfig, roleOrder, AiGatewayPartitionsCard(), formatBytes(), partitionBadge() (+157 more)
+Nodes (237): TanStack Query (Estado do Servidor), 4.10 Componentes de Navegação, 19. `docs/DATABASE_ANALYSIS.md` (gaps e recomendações, `:1144-1234`), Env vars (código × `.env.example`), ref_hooks, lucide-react, channelOptions, roleConfig (+229 more)
 
 ### Community 21 - "framer-motion"
 Cohesion: 0.01
-Nodes (157): framer-motion, react-force-graph-2d, typeConfig, CustomTooltip, CustomTooltipProps, PieTooltip, TooltipPayloadItem, DealVelocityPanelProps (+149 more)
+Nodes (159): framer-motion, react-force-graph-2d, typeConfig, CustomTooltip, CustomTooltipProps, PieTooltip, TooltipPayloadItem, channelIcons (+151 more)
 
 ### Community 22 - "Tabela de evidências"
 Cohesion: 0.02
-Nodes (115): 1. Cabeçalho, 2. Itens 🟨 / ❌ / ❔, 3. Já resolvido (não reabrir), Auditoria 02 — Inteligência comportamental, IA e voz, B. Fios quebrados (funcionalidade que não fecha o ciclo), Tabela de evidências, Inteligência / IA (doc 02), Fluxos de Setup / Públicos / Marketing (+107 more)
+Nodes (101): Tabela de evidências, Inteligência / IA (doc 02), Fluxos de Setup / Públicos / Marketing, ref_store, MESSAGE_TYPES, MessageType, REFINE_CHIPS, SuggestionState (+93 more)
 
-### Community 24 - "Componentes e features órfãs"
-Cohesion: 0.02
-Nodes (103): 6. 🧪 Neuromarketing Enterprise — ✅ IMPLEMENTADO, 4.4 Componentes de Analytics, 4.5 Componentes de Gatilhos/Templates, AUDITORIA_SISTEMA.md (2026-03-15), Componentes e features órfãs, BestTimeToContactPanel(), BestTimeToContactPanelProps, ChurnPredictionPanel() (+95 more)
+### Community 24 - "neuromarketing/index.ts"
+Cohesion: 0.03
+Nodes (48): ApproachResult, ApproachStats, NeuroABTrackerProps, TrendDirection, NeuroAlert, NeuroAlertsProps, NeuroBriefingCardProps, CHEMICAL_DATA (+40 more)
 
 ### Community 25 - "package.json"
 Cohesion: 0.03
-Nodes (60): ADR-0020, name, overrides, minimatch@^10, postcss-selector-parser@^6.0.10, serialize-javascript, private, type (+52 more)
+Nodes (61): ADR-0020, name, private, type, version, autoprefixer, axe-core, canvas-confetti (+53 more)
 
 ### Community 26 - "dependencies"
 Cohesion: 0.03
@@ -2616,29 +2604,29 @@ Nodes (76): dependencies, axe-core, canvas-confetti, class-variance-authority, c
 Cohesion: 0.01
 Nodes (258): public.abm_account_plans, public.abm_accounts, public.abm_buying_committee, public.abm_campaigns, public.abm_whitespace_opportunities, public.access_blocked_log, public.access_security_settings, public.activities (+250 more)
 
-### Community 28 - "Tabela de evidências"
-Cohesion: 0.03
-Nodes (65): 4. Código morto no frontend do escopo, Tabela de evidências, ABMAccount, ABMAccountPlan, ABMCampaign, AccountStatus, AccountTier, BuyingCommitteeMember (+57 more)
+### Community 28 - "useRevOps.ts"
+Cohesion: 0.14
+Nodes (10): 4. Código morto no frontend do escopo, FunnelStage, RevOpsAlert, RevOpsBenchmark, RevOpsKPIs, RevOpsSnapshot, useRevOpsAlerts(), useRevOpsBenchmarks() (+2 more)
 
-### Community 29 - "lazyPages.tsx"
-Cohesion: 0.02
-Nodes (4): ErpViewer, MFAGuardLazy, Onboarding, RequireAdminLazy
+### Community 29 - "auto-regen-behavioral-profiles/index.ts"
+Cohesion: 0.20
+Nodes (4): ClaimedContact, QueueRow, AI_TIMEOUT_MS, fetchWithTimeout()
 
 ### Community 30 - "withAuth"
 Cohesion: 0.02
-Nodes (192): Banco, Edge Functions, CI e código, Decision, Edge Functions (`supabase/functions/`), [ALTA] SEC-4. Crons sensíveis (envio de mensagens / massa) sem `CRON_SECRET`, com service_role, Controles que realmente funcionam (verificados), 🎯 Matriz de Risco Consolidada — Auditoria SINGU CRM v2, Placar por severidade, Sequência de remediação recomendada (Fase V — NÃO executada nesta entrega) (+184 more)
+Nodes (183): Banco, Edge Functions, CI e código, Decision, Edge Functions (`supabase/functions/`), 6. Observabilidade, [ALTA] SEC-4. Crons sensíveis (envio de mensagens / massa) sem `CRON_SECRET`, com service_role, Controles que realmente funcionam (verificados), 🎯 Matriz de Risco Consolidada — Auditoria SINGU CRM v2, Placar por severidade (+175 more)
 
 ### Community 31 - "TriggerAnalyticsTabs.tsx"
 Cohesion: 0.22
 Nodes (12): Props, TriggerAnalyticsTabs(), DISC_BG_COLORS, DISC_COLORS, DISC_NAMES, DISCProfile, DISCTriggerStats, RESULT_COLORS (+4 more)
 
-### Community 32 - "jsonError"
-Cohesion: 0.03
-Nodes (111): Added, ADR-007: CORS Scoped por Origem, Consequências, Contexto, Decisão, ADR-008 — Logger estruturado, ref_jsr_std, status() (+103 more)
+### Community 32 - "tracedLogger"
+Cohesion: 0.04
+Nodes (51): Added, ADR-008 — Logger estruturado, ✅ Itens concluídos e validados, 📊 Métricas objetivas, Plano — Estado atual: 10/10 sustentado, 🎯 Próxima ação, setRequestId(), limiter (+43 more)
 
 ### Community 33 - "ContactCommercialTab.tsx"
-Cohesion: 0.04
-Nodes (51): BestClosingMomentsCard(), Props, STATUS_CONFIG, CadenceEnrollmentsCard(), Props, statusIcons, ChurnRiskCard(), Props (+43 more)
+Cohesion: 0.03
+Nodes (53): BestClosingMomentsCard(), Props, STATUS_CONFIG, CadenceEnrollmentsCard(), Props, statusIcons, ChurnRiskCard(), Props (+45 more)
 
 ### Community 34 - "03_indexes.sql"
 Cohesion: 0.05
@@ -2646,7 +2634,7 @@ Nodes (60): public.audit_log_2026_12, audit_log_2026_12_entity_type_entity_id_id
 
 ### Community 35 - "ContactOverviewTab.tsx"
 Cohesion: 0.02
-Nodes (99): Integração, BestContactTimeWidget(), CHANNEL_ICONS, DAYS_OF_WEEK, Props, ChurnPredictionsWidget, ChurnRiskWidget, RISK_CONFIG (+91 more)
+Nodes (102): Integração, BestContactTimeWidget(), CHANNEL_ICONS, DAYS_OF_WEEK, Props, ChurnPredictionsWidget, ChurnRiskWidget, RISK_CONFIG (+94 more)
 
 ### Community 36 - "Achados"
 Cohesion: 0.09
@@ -2657,60 +2645,60 @@ Cohesion: 0.18
 Nodes (13): LazyVoiceOverlay, getThemeHSL(), hsl(), hsla(), PhaseColors, usePhaseColors(), VoiceOrb(), PHASE_META (+5 more)
 
 ### Community 38 - "_lib.ts"
-Cohesion: 0.07
-Nodes (70): Ckpt, copiarGrande(), infoOrigem, nomeCkpt(), OpcoesLarge, pontoDeRetomada(), cena(), dados (+62 more)
+Cohesion: 0.08
+Nodes (64): Ckpt, copiarGrande(), infoOrigem, nomeCkpt(), OpcoesLarge, pontoDeRetomada(), dados, base64Utf8() (+56 more)
 
 ### Community 39 - "auth.users"
 Cohesion: 0.03
 Nodes (75): custom_fields, lead_routing_rules, nurturing_workflows, pipelines, sales_team_members, auth.users, pipeline_stages, public.access_blocked_log (+67 more)
 
-### Community 40 - "Hooks (`src/hooks/`)"
-Cohesion: 0.15
-Nodes (13): Hooks (`src/hooks/`), IntelDensity, read(), useIntelDensity(), TAB_BY_KEY, useIntelHotkeys(), read(), useIntelPresentation() (+5 more)
+### Community 40 - "useEntityBookmarks.ts"
+Cohesion: 0.22
+Nodes (9): GENERIC, BookmarkType, EntityBookmark, read(), useEntityBookmarks(), write(), HistoryEntry, State (+1 more)
 
 ### Community 41 - "vitest"
-Cohesion: 0.02
-Nodes (47): ref_data, dompurify, @testing-library/react, vitest, vitest-axe, factors, query, DataHealthWidget() (+39 more)
+Cohesion: 0.01
+Nodes (149): ref_app, ref_data, qrcode.react, @testing-library/react, @testing-library/user-event, vitest, vitest-axe, query (+141 more)
 
-### Community 42 - "ContactDataTab.tsx"
-Cohesion: 0.05
-Nodes (43): RelativesSection(), RelativesSectionProps, Props, ADDRESS_TYPES, AddressesCard, Props, ConsentAuditCard(), ContactEnrichedCard() (+35 more)
+### Community 42 - "PhonesCard.tsx"
+Cohesion: 0.13
+Nodes (17): ADDRESS_TYPES, AddressesCard, Props, Props, EMAIL_TYPE_LABELS, formatPhoneDisplay(), PHONE_TYPE_LABELS, PHONE_TYPES (+9 more)
 
 ### Community 43 - "StakeholderMap.tsx"
-Cohesion: 0.16
-Nodes (17): 4.7 Componentes de Stakeholders, CoalitionDetectionPanel(), getSupportType(), PowerInterestGrid(), QUADRANT_CONFIG, RISK_COLORS, safeInitial(), StakeholderCard() (+9 more)
+Cohesion: 0.09
+Nodes (36): 4.7 Componentes de Stakeholders, COALITION_TYPE_CONFIG, CoalitionCard(), CoalitionDetail(), InfluenceClusterCard(), PowerBalanceIndicator(), RISK_CONFIG, CoalitionDetectionPanel() (+28 more)
 
-### Community 44 - "gerar.mjs"
-Cohesion: 0.03
-Nodes (67): AGG_KEYS, aliasesByBase, ALL, allDocs, ambiguos, apiHttp, args, banco (+59 more)
+### Community 44 - "bulk-revalidate/index.ts"
+Cohesion: 0.25
+Nodes (4): BodySchema, ContactRow, limiter, VerificationRow
 
 ### Community 45 - "contacts"
 Cohesion: 0.02
 Nodes (90): contact_analytical_profiles, cs_accounts, email_campaigns, public.behavioral_profile_regen_queue, public.brain_dominance_analysis, public.campaign_recipients, public.churn_risk_scores, public.client_values (+82 more)
 
 ### Community 46 - "useCompanies.ts"
-Cohesion: 0.04
-Nodes (58): FIELD_MAPPING.md, Arquitetura do Proxy, Campos EXTERNO-ONLY (não existem no local), Campos LOCAL-ONLY (não existem no externo), Fluxo de dados:, Mapeamento Campo-a-Campo: Banco Local ↔ Banco Externo, Tabela: companies, Tabela: contacts (+50 more)
+Cohesion: 0.05
+Nodes (52): FIELD_MAPPING.md, Campos EXTERNO-ONLY (não existem no local), Campos LOCAL-ONLY (não existem no externo), Fluxo de dados:, Tabela: companies, OverviewTab(), api, Page (+44 more)
 
 ### Community 47 - "20261008120000_fix_frontend_rpcs_canonical.sql"
 Cohesion: 0.06
 Nodes (19): ai_recommendation_audit_logs, public.assign_territory(), public.check_relationship_consistency(), public.export_companies_csv(), public.export_contacts_csv(), public.get_ai_recommendation_logs(), public.get_company_timeline(), public.get_contacts_by_role() (+11 more)
 
 ### Community 48 - "useConversationIntel.ts"
-Cohesion: 0.09
-Nodes (26): Hooks (`src/hooks/useConversationIntel.ts`), analysis, mocks, actionItemsSchema, analysisResponseSchema, CoachingDigest, CoachingScorecard, ConversationTopic (+18 more)
+Cohesion: 0.05
+Nodes (46): Coexistência com meeting-summary, Edge Functions (verify_jwt=false em config.toml, JWT validado em código), Hooks (`src/hooks/useConversationIntel.ts`), Não fazer, Schema, UI, analysis, mocks (+38 more)
 
 ### Community 49 - "leadScoring.ts"
 Cohesion: 0.06
 Nodes (47): computeProntidaoTrend(), ComputeTrendArgs, endOfWeek(), fmtIso(), fmtLabel(), IntelligenceLike, ProfileLike, ProntidaoFactorContribution (+39 more)
 
 ### Community 50 - "CompanyInsightsTab.tsx"
-Cohesion: 0.05
-Nodes (38): AccountPlanWidget, CompanyBenchmarkRadar(), corDaFaixa(), Indicador, CompanyDuplicatesWidget, CompanyHealthScoreWidget, LEVEL_CONFIG, AccountPlanWidget (+30 more)
+Cohesion: 0.04
+Nodes (41): AccountPlanWidget, CompanyBenchmarkRadar(), corDaFaixa(), Indicador, CompanyDuplicatesWidget, CompanyHealthScoreWidget, LEVEL_CONFIG, AccountPlanWidget (+33 more)
 
 ### Community 51 - "company-form-exhaustive.test.tsx"
-Cohesion: 0.06
-Nodes (19): @testing-library/user-event, sendMutate, ComissoesGestaoTable(), mocks, insight, { useSocialInsightsMock }, BulkImportDialog(), BulkImportDialogProps (+11 more)
+Cohesion: 0.20
+Nodes (5): fullExternalCompany, minimalCompany, mockCancel, mockSubmit, nullFieldsCompany
 
 ### Community 52 - "triggers-advanced.ts"
 Cohesion: 0.05
@@ -2722,7 +2710,7 @@ Nodes (42): idx_amc_user_deal, idx_atp_contact, idx_atp_deal, idx_atp_occurred, 
 
 ### Community 54 - "CHANGELOG.md"
 Cohesion: 0.06
-Nodes (33): [1.6.0] - 2026-04-10, [1.7.0] - 2026-04-11, [1.8.0] - 2026-04-12, [1.9.0] - 2026-04-12, [2.2.0] - 2026-04-20 — Rodada J: Connections Hardening (50/50), [2.7.1] - 2026-04-20 — Rodada P: Re-auditoria & Fechamento 10/10, [2.7.3] - 2026-04-20 — Rodada R: Tracing nas Edge Functions, Split Sidebar, ESLint warn, [2.7.4] - 2026-04-20 — Rodada S: Optimistic Locking End-to-End (+25 more)
+Nodes (35): [1.6.0] - 2026-04-10, [1.7.0] - 2026-04-11, [1.8.0] - 2026-04-12, [1.9.0] - 2026-04-12, [2.2.0] - 2026-04-20 — Rodada J: Connections Hardening (50/50), [2.6.0] - 2026-04-20 — Rodada N: Connections AI & Self-Healing (70/70), [2.7.1] - 2026-04-20 — Rodada P: Re-auditoria & Fechamento 10/10, [2.7.3] - 2026-04-20 — Rodada R: Tracing nas Edge Functions, Split Sidebar, ESLint warn (+27 more)
 
 ### Community 55 - "useBIAdvanced.ts"
 Cohesion: 0.12
@@ -2732,29 +2720,29 @@ Nodes (13): Address, baseAddresses, mocks, countGeoRelations(), DemandForecast, 
 Cohesion: 0.04
 Nodes (44): ArgumentAvoidanceTechnique, ArgumentIndicator, ArgumentRisk, ChallengeTechnique, CriticalLanguageType, CriticalPhrase, CriticismAnalysis, DesireCategory (+36 more)
 
-### Community 57 - "📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM"
-Cohesion: 0.05
-Nodes (36): 11.1 Autenticação, 11.2 RLS (Row Level Security), 11.3 Edge Functions, 2.10 Rapport & Espelhamento, 2.1 DISC Profile, 2.2 VAK/D (Visual, Auditivo, Cinestésico), 2.3 Metaprogramas, 2.4 Gatilhos Mentais (+28 more)
+### Community 57 - "☁️ MÓDULO 5: EDGE FUNCTIONS (12)"
+Cohesion: 0.15
+Nodes (13): 5.10 template-success-notifications, 5.11 voice-to-text, 5.12 weekly-digest, 5.1 ai-writing-assistant, 5.2 check-health-alerts, 5.3 check-notifications, 5.4 client-notifications, 5.5 generate-insights (+5 more)
 
 ### Community 58 - "useChurnRisk.ts"
-Cohesion: 0.22
-Nodes (6): ChurnRiskPanel(), ChurnPrediction, ChurnRiskData, LocalChurnRisk, useAnalyzeChurnRisk(), useLocalChurnRisks()
+Cohesion: 0.13
+Nodes (9): ChurnRiskPanel(), ChurnRiskPanelProps, RISK_CONFIG, TREND_ICONS, ChurnPrediction, ChurnRiskData, LocalChurnRisk, useAnalyzeChurnRisk() (+1 more)
 
 ### Community 59 - "✅ Resolvidos nesta rodada"
-Cohesion: 0.10
-Nodes (20): ✅ Resolvidos nesta rodada, TimelineEvent, useContactTimeline(), calculateRFMScore(), CommunicationPriority, determineRFMSegment(), RFM_SCORE_LABELS, RFM_SEGMENTS (+12 more)
+Cohesion: 0.08
+Nodes (23): ⏳ Pendentes (exigem decisão fora deste sandbox), ✅ Resolvidos nesta rodada, 📊 Score de excelência, 🚩 TECH DEBT BACKLOG — SINGU CRM, TimelineEvent, useContactTimeline(), calculateRFMScore(), CommunicationPriority (+15 more)
 
 ### Community 60 - "Hooks mortos"
-Cohesion: 0.04
-Nodes (54): Hooks mortos, PipelineSummaryCard(), QBRTimeline(), STATUS_COLOR, STATUS_ICON, useDeleteABMAccount(), useUpdateABMAccount(), useCommunicationPreferences() (+46 more)
+Cohesion: 0.03
+Nodes (69): Hooks mortos, PipelineSummaryCard(), QBRTimeline(), STATUS_COLOR, STATUS_ICON, useDeleteABMAccount(), useUpdateABMAccount(), useCommunicationPreferences() (+61 more)
 
-### Community 61 - "useNLPAutoAnalysis.ts"
+### Community 61 - "useAdvancedTriggers.ts"
 Cohesion: 0.05
-Nodes (41): 3.2 Hooks de Análise Comportamental, 3.3 Hooks de Persistência, 3.5 Hooks de Stakeholders, 🎣 MÓDULO 3: HOOKS CUSTOMIZADOS (75 hooks), zerado, useAdvancedTriggers(), BiasEvolutionData, BiasHistoryRecord (+33 more)
+Nodes (40): 3.3 Hooks de Persistência, 3.5 Hooks de Stakeholders, 3.7 Hooks de Templates, 🎣 MÓDULO 3: HOOKS CUSTOMIZADOS (75 hooks), chaveDoPar(), chaves(), ALTERNATIVAS, chaveDoPar() (+32 more)
 
 ### Community 62 - "3.4 Hooks de Analytics"
-Cohesion: 0.06
-Nodes (29): 3.4 Hooks de Analytics, AccountChurnRisk, AccountRiskFactor, ContactRiskSummary, StakeholderHealthMetrics, useAccountChurnPrediction(), ContactTimeAnalysis, dayNames (+21 more)
+Cohesion: 0.05
+Nodes (35): 3.4 Hooks de Analytics, AccountChurnRisk, AccountRiskFactor, ContactRiskSummary, StakeholderHealthMetrics, useAccountChurnPrediction(), ContactTimeAnalysis, dayNames (+27 more)
 
 ### Community 63 - "Runbooks — DB Guards (Rodada 26/10)"
 Cohesion: 0.05
@@ -2776,81 +2764,81 @@ Nodes (41): AIDAScript, AIDASection, AIDAStage, AIDATemplate, ChannelPreview, Co
 Cohesion: 0.05
 Nodes (40): #10 — CRÍTICA: Modo strict do TypeScript desabilitado, #11 — CRÍTICA: Zero cobertura de testes para 107 edge functions, #12 — CRÍTICA: Nenhum pipeline de deployment, #13 — ALTA: Error reporting em produção é código morto, #14 — ALTA: Módulo resilientFetch definido mas nunca importado, #15 — CRÍTICA: Bootstrap do PWA destrói todos os Service Workers e caches, #16 — ALTA: Rate limiting client-side trivialmente burlável, #17 — ALTA: 59 Edge Functions usam Service Role Key sem necessidade (+32 more)
 
-### Community 68 - "20260110000002_baseline_compat_idempotente.sql"
-Cohesion: 0.03
-Nodes (59): idx_activity_feed_user_id, idx_automations_created_by, idx_cadence_enrollments_cadence_id, idx_cadence_enrollments_company_id_fk, idx_cadence_enrollments_contact_id_fk, idx_cadence_enrollments_user_id, idx_company_phones_created_at, idx_company_phones_e164 (+51 more)
+### Community 68 - "external-data/index.ts"
+Cohesion: 0.06
+Nodes (51): ARGS_DA_RPC, base, auditClient, AuditOperation, AuditOutcome, logAudit(), getExternalClient(), getRelationIdForRecord() (+43 more)
 
 ### Community 69 - "useInteractionsRpc.ts"
+Cohesion: 0.05
+Nodes (34): Fixed, AnswerSurveyDialog(), SendSurveyDialog(), message, mocks, profile, configuration, mocks (+26 more)
+
+### Community 70 - "sequence-processor/index.ts"
 Cohesion: 0.06
-Nodes (27): AnswerSurveyDialog(), SendSurveyDialog(), message, mocks, profile, mocks, ActivityHeatmapData, InteractionHistoryItem (+19 more)
+Nodes (25): ref_npm_libphonenumber_js_1_11_7, Agg, BodySchema, limiter, PhoneValidationResult, ContactMetrics, limiter, RfmInput (+17 more)
 
-### Community 70 - "send-push-notification/index.ts"
-Cohesion: 0.10
-Nodes (22): RFC-8030, ref_npm_web_push_3_6_7, limiter, SendPayload, buildPayload(), deliver(), isAllowedPushEndpoint(), PUSH_HOST_SUFFIXES (+14 more)
+### Community 71 - "ref_node_path"
+Cohesion: 0.03
+Nodes (78): ref_node_assert, ref_node_child_process, ref_node_http, ref_node_module, ref_node_os, ref_node_path, ref_node_test, ./app/Chrome (+70 more)
 
-### Community 71 - "CopywritingSalesTools.tsx"
-Cohesion: 0.06
-Nodes (27): AiSuggestion, CopywritingAiGeneratorTab(), Props, AnalysisResult, CopywritingAnalyzerTab(), getScoreColor(), Props, CopywritingEmojiTab() (+19 more)
-
-### Community 72 - "ref_node_path"
-Cohesion: 0.12
-Nodes (55): ref_node_events, ref_node_path, ref_node_string_decoder, changed(), commitWithHooks(), digest(), exists(), fail() (+47 more)
+### Community 72 - "snapshot.py"
+Cohesion: 0.05
+Nodes (110): Any, Connection, decimal, 📋 Tabela: `forms`, 📋 Tabela: `forms_public`, 📋 Tabela: `landing_pages`, 📋 Tabela: `landing_pages_public`, 📋 Tabela: `lead_magnets` (+102 more)
 
 ### Community 73 - "micro-interactions/index.ts"
 Cohesion: 0.08
 Nodes (29): 4.9 Componentes de Microinterações, AnimatedBadge(), AnimatedBadgeProps, AnimatedCounterProps, CountUp(), CountUpProps, FlipCounter(), FlipDigitProps (+21 more)
 
 ### Community 74 - "types/index.ts"
-Cohesion: 0.06
-Nodes (34): 2.3 Frameworks de Personalidade, Activity, Alert, BigFiveProfile, CAREER_STAGE_LABELS, CareerStage, CommunicationStyle, Company (+26 more)
+Cohesion: 0.07
+Nodes (28): Activity, Alert, BigFiveProfile, CAREER_STAGE_LABELS, CareerStage, CommunicationStyle, Company, Contact (+20 more)
 
 ### Community 75 - "lgpd-snapshot_test.ts"
 Cohesion: 0.24
 Nodes (11): assinar(), canonico(), Entry, hashTabela(), LeitorPagina, Manifesto, montarManifesto(), sha256() (+3 more)
 
-### Community 76 - "useHealthAlerts.ts"
-Cohesion: 0.38
-Nodes (6): DEFAULT_SETTINGS, HealthAlert, HealthAlertSettings, useHealthAlerts(), useHealthAlertSettingsFetch(), useHealthAlertsFetch()
+### Community 76 - "useRealtimeNotifications.ts"
+Cohesion: 0.07
+Nodes (27): 3.9 Hooks de Notificações, CompatibilitySettings, DISC_COMPATIBILITY, SalespersonProfile, useCompatibilityAlerts(), VAK_COMPATIBILITY, DEFAULT_SETTINGS, HealthAlert (+19 more)
 
 ### Community 77 - "usePlaybooks.ts"
 Cohesion: 0.07
 Nodes (32): Edge Functions, Hooks, Sales Playbooks & Battle Cards, Schema, Sidebar, UI, BattleCard, BattleCardInsert (+24 more)
 
-### Community 78 - "lint-providers.cjs"
-Cohesion: 0.06
-Nodes (30): ref_fs, ref_path, analisar(), DEPENDENCIES, fimDaTag(), fs, importsLocais(), main() (+22 more)
+### Community 78 - "design-system-audit.test.ts"
+Cohesion: 0.12
+Nodes (12): ref_fs, ref_path, allFiles, auditableFiles, componentFiles, COMPONENTS_DIR, EXCLUDED_FILES, findTsxFiles() (+4 more)
 
 ### Community 79 - "externalData.ts"
-Cohesion: 0.06
-Nodes (39): Tabela de evidências, RPCs chamadas pelo front e ausentes, { queryExternalData, callExternalRpc, from }, renderPipeline(), useDealsPipeline(), useDeleteTerritory(), useUpdateTerritory(), CircuitBreaker (+31 more)
+Cohesion: 0.07
+Nodes (39): 2. 👤 Gestão de Contatos — ✅ IMPLEMENTADO, Tabela de evidências, ADR-003 — Circuit Breaker, RPCs chamadas pelo front e ausentes, 5. As 14 causas-raiz, ThemeCustomizer(), useDeleteTerritory(), useUpdateTerritory() (+31 more)
 
 ### Community 80 - "Verificação adversarial — camada de dados"
-Cohesion: 0.15
-Nodes (12): A1 — Inventário quantitativo, A5 — Cobertura de RLS, Afirmação original, Afirmação original, Itens em divergência — nominalmente, Método desta verificação, Placar: 3 confirmados / 3 corrigidos / 0 refutados de 6, Quem está certo, e por quê (+4 more)
+Cohesion: 0.06
+Nodes (33): 📋 Tabela: `lux_webhook_config`, A1 — Inventário quantitativo, A2 — Statements sem `CREATE TABLE` correspondente, A3 — Materialized views e schemas nunca criados, A4 — Órfãos, A5 — Cobertura de RLS, A6 — Jobs pg_cron, Afirmação original (+25 more)
 
 ### Community 81 - "🔍 AUDITORIA EXAUSTIVA — SINGU CRM"
 Cohesion: 0.06
-Nodes (34): 10. 📊 Análise RFM — ✅ IMPLEMENTADO, 11. 🎯 Inteligência Emocional — ✅ IMPLEMENTADO, 12. 🚫 Objeções Ocultas — ✅ IMPLEMENTADO, 13. 💰 Histórico de Compras — ✅ IMPLEMENTADO, 14. 🎁 Sugestões de Oferta — ✅ IMPLEMENTADO, 15. 📋 Critérios de Decisão — ✅ IMPLEMENTADO, 16. 💎 Valores do Cliente — ✅ IMPLEMENTADO, 17. 🔔 Sistema de Alertas — ✅ IMPLEMENTADO (+26 more)
+Nodes (33): 10. 📊 Análise RFM — ✅ IMPLEMENTADO, 11. 🎯 Inteligência Emocional — ✅ IMPLEMENTADO, 12. 🚫 Objeções Ocultas — ✅ IMPLEMENTADO, 13. 💰 Histórico de Compras — ✅ IMPLEMENTADO, 14. 🎁 Sugestões de Oferta — ✅ IMPLEMENTADO, 15. 📋 Critérios de Decisão — ✅ IMPLEMENTADO, 16. 💎 Valores do Cliente — ✅ IMPLEMENTADO, 17. 🔔 Sistema de Alertas — ✅ IMPLEMENTADO (+25 more)
 
-### Community 82 - "Itens 🟨 / ❌ / ❔"
-Cohesion: 0.14
-Nodes (8): Auditoria planejado × HEAD — Núcleo do CRM (01_core_crm), Contagem, Itens 🟨 / ❌ / ❔, checkForNotifications(), useFicha360Domain(), SearchContact, useSearchContactsView(), useSnoozeReminder()
+### Community 82 - "3. Riscos estruturais, por gravidade"
+Cohesion: 0.04
+Nodes (39): Arquivos que inspecionei, Contradições com a documentação existente, Estado — Inteligência, IA e Voz, Inventário das Edge Functions do escopo, Resumo, Falsos positivos encontrados (o que **NÃƒO** pode ser apagado), MÃ©todo (os 10 testes), Placar: 5 REFUTADOS / 16 CONFIRMADOS / 6 INCONCLUSIVOS de 27 alvos (+31 more)
 
 ### Community 83 - "carnegie.ts"
 Cohesion: 0.06
 Nodes (33): Appreciation, AppreciationMetrics, AppreciationSuggestion, AppreciationType, CarnegieAnalysisResult, CarnegieRecommendation, CarnegieScore, ClientProgress (+25 more)
 
 ### Community 84 - "connection-tester/index.ts"
-Cohesion: 0.05
-Nodes (48): 1. Números, 2. Leitura para decisão: as causas que explicam a maior parte dos pendentes, 3. Os 26 pendentes mais graves (por impacto no negócio), 4. Tudo o que não foi implementado (❌, 84 itens), 5. Já resolvidos (não reabrir), 6.1 Paridade de edges — e um achado que a primeira passada errou, 6.2 Build, typecheck, lint e testes — executados de verdade, 6. Verificação runtime de 29/11/2026 (reduz os ❔) (+40 more)
+Cohesion: 0.08
+Nodes (31): Integrações apenas PLANEJADAS ou SUGERIDAS (sem código), 4. Integrações (doc 06), ref_npm_ipaddr_js_2_5_0, limiter, recordTest(), testBitrix(), testCustom(), testMcpClaude() (+23 more)
 
-### Community 85 - "branch-podaveis.test.mjs"
-Cohesion: 0.06
-Nodes (59): agregar(), CABECALHOS(), CANCELADOS, celulaSegura(), coletarJobs(), coletarRuns(), corpoDoKpi(), duracaoMinutos() (+51 more)
+### Community 85 - "lazyPages.tsx"
+Cohesion: 0.02
+Nodes (4): AdminObservability, MFAGuardLazy, RequireAdminLazy, WhatsAppImport
 
-### Community 86 - "CompanyForm.tsx"
-Cohesion: 0.14
-Nodes (24): react-hook-form, CompanyFormBasicTab(), CompanyFormBasicTabProps, CompanyFormClassificationTab(), CompanyFormClassificationTabProps, CompanyFormCompositeFields(), Props, CompanyFormFiscalTab() (+16 more)
+### Community 86 - "zod"
+Cohesion: 0.02
+Nodes (101): @hookform/resolvers, react-hook-form, zod, emailSchema, ForgotPasswordFormProps, CompanyFormBasicTab(), CompanyFormBasicTabProps, CompanyFormClassificationTab() (+93 more)
 
 ### Community 87 - "SalesTeamTab.tsx"
 Cohesion: 0.08
@@ -2858,15 +2846,15 @@ Nodes (12): HandoffQueueTab, RoutingMetricsTab, RoutingRulesTab, SalesTeamTab, B
 
 ### Community 88 - "sidebar.tsx"
 Cohesion: 0.10
-Nodes (33): SIDEBAR_COOKIE_MAX_AGE, SIDEBAR_COOKIE_NAME, SIDEBAR_KEYBOARD_SHORTCUT, SIDEBAR_WIDTH, SIDEBAR_WIDTH_ICON, SIDEBAR_WIDTH_MOBILE, SidebarContext, SidebarContextValue (+25 more)
+Nodes (34): @radix-ui/react-slot, SIDEBAR_COOKIE_MAX_AGE, SIDEBAR_COOKIE_NAME, SIDEBAR_KEYBOARD_SHORTCUT, SIDEBAR_WIDTH, SIDEBAR_WIDTH_ICON, SIDEBAR_WIDTH_MOBILE, SidebarContext (+26 more)
 
-### Community 89 - "BackButton.tsx"
-Cohesion: 0.08
-Nodes (11): ref_contexts, BackButton(), BackButtonProps, BreadcrumbSegment, PageHeaderProps, PageTransition(), PageTransitionProps, ScrollToTopButton() (+3 more)
+### Community 89 - "InfiniteScrollSentinel.tsx"
+Cohesion: 0.06
+Nodes (16): ref_contexts, ComfortableItemSkeletonProps, CompactItemSkeletonProps, InfiniteScrollSentinel, Props, SKELETON_VARIANTS, BackButton(), BackButtonProps (+8 more)
 
 ### Community 90 - "WhyScoreDrawer.tsx"
-Cohesion: 0.16
-Nodes (16): BAND_META, deriveBand(), DIRECTION_META, ExplanationFeedbackEntry, ExplanationFeedbackValue, FACTOR_BAND_META, getFactorBand(), inferDirection() (+8 more)
+Cohesion: 0.15
+Nodes (17): 📊 Analytics/KPIs por usuário (authenticated) — 6, BAND_META, deriveBand(), DIRECTION_META, ExplanationFeedbackEntry, ExplanationFeedbackValue, FACTOR_BAND_META, getFactorBand() (+9 more)
 
 ### Community 91 - "@playwright/test"
 Cohesion: 0.26
@@ -2877,20 +2865,20 @@ Cohesion: 0.10
 Nodes (20): 10. 📊 Análise RFM (`rfm_analysis`), 11. 🎯 Inteligência Emocional (`eq_analysis_history`), 12. 🚫 Objeções Ocultas (`hidden_objections`), 13. 💰 Histórico de Compras (`purchase_history`), 14. 🎁 Sugestões de Oferta (`offer_suggestions`), 15. 📋 Critérios de Decisão (`decision_criteria`), 16. 💎 Valores do Cliente (`client_values`), 18. 📈 Atividades (`activities`) (+12 more)
 
 ### Community 93 - "PageSkeletons.tsx"
-Cohesion: 0.12
-Nodes (30): ActivitySkeleton(), CalendarSkeleton(), CompaniesGridSkeleton(), CompanyCardSkeleton, ContactCardSkeleton(), ContactsGridSkeleton(), ContactsListSkeleton(), DetailHeaderSkeleton() (+22 more)
+Cohesion: 0.11
+Nodes (31): ActivitySkeleton(), CalendarSkeleton(), CompaniesGridSkeleton(), CompanyCardSkeleton, ContactCardSkeleton(), ContactsGridSkeleton(), ContactsListSkeleton(), DetailHeaderSkeleton() (+23 more)
 
 ### Community 94 - "canonical-delivery-retry-contract.test.tsx"
-Cohesion: 0.08
-Nodes (24): action, campaignQueries(), complete(), loadAction(), mocks, queryResult(), queryWithResponse(), Response (+16 more)
+Cohesion: 0.04
+Nodes (47): Troubleshooting, CampaignDetailDrawer(), action, campaignQueries(), complete(), loadAction(), mocks, queryResult() (+39 more)
 
 ### Community 95 - "20260417003149_4ff2385c-d333-41c5-9f8f-6a640545f215.sql"
 Cohesion: 0.12
 Nodes (31): idx_deal_rooms_company, idx_deal_rooms_status, idx_deal_rooms_token, idx_deal_rooms_user, idx_dr_activities_room, idx_dr_comments_room, idx_dr_docs_room, idx_dr_docs_user (+23 more)
 
-### Community 96 - "DISCTrainingMode.tsx"
-Cohesion: 0.18
-Nodes (10): Lacunas: o que NÃO verifiquei e por quê, canvas-confetti, TRAINING_SCENARIOS, TrainingProgress, TrainingScenario, DISCSalesScriptGenerator(), DISCTemplateLibrary(), DISCTrainingMode() (+2 more)
+### Community 96 - "AGENTS.md — Singu_V2"
+Cohesion: 0.12
+Nodes (15): AGENTS.md — Singu_V2, Bugs e funcionalidades, Comandos, Como trabalhar, Comunicação, Contexto, Fluxo Git (vários agentes ao mesmo tempo), Ler quando (+7 more)
 
 ### Community 97 - "insights/SentimentTrendChart.tsx"
 Cohesion: 0.11
@@ -2909,16 +2897,16 @@ Cohesion: 0.13
 Nodes (26): idx_activities_created_at, idx_activities_user_id, idx_alerts_dismissed, idx_alerts_user_id, idx_companies_user_id, idx_contacts_company_id, idx_contacts_user_id, idx_insights_contact_id (+18 more)
 
 ### Community 101 - "ref_https"
-Cohesion: 0.04
-Nodes (35): ref_https, messageUpsertData, jwt, PrevSnapRow, STAGES, calcEngagementScore(), calcFitScore(), calcInfluenceScore() (+27 more)
+Cohesion: 0.05
+Nodes (24): ref_https, messageUpsertData, jwt, COLUNAS_REAIS, interaction, withEvolutionHandler(), withHandler(), checkMx() (+16 more)
 
 ### Community 102 - "MapMarkerCluster.tsx"
 Cohesion: 0.22
 Nodes (10): leaflet.markercluster, createCompanyPopup(), blueIcon, getIcon(), goldIcon, greenIcon, MappableCompany, MarkerClusterLayer() (+2 more)
 
 ### Community 103 - "useCompanyCommercial.ts"
-Cohesion: 0.10
-Nodes (17): ContactDeal, ContactMeeting, useContactMeetings(), ContactProposal, StatusProposta, ContactTask, useContactTasks(), fetchInteractionsPage() (+9 more)
+Cohesion: 0.08
+Nodes (20): Tabela (só 🟨, ❌, ❔), ContactDeal, ContactMeeting, useContactMeetings(), ContactProposal, StatusProposta, ContactTask, useContactTasks() (+12 more)
 
 ### Community 104 - "20260315200326_43c901a9-2094-422f-b504-df2c4f11b3ea.sql"
 Cohesion: 0.13
@@ -2929,16 +2917,16 @@ Cohesion: 0.13
 Nodes (28): idx_assignments_assigned_to, idx_assignments_contact, idx_assignments_created, idx_assignments_status, idx_assignments_type, idx_handoff_created, idx_handoff_from, idx_handoff_status (+20 more)
 
 ### Community 106 - "SINGU CRM — Runbook Operacional"
-Cohesion: 0.05
-Nodes (40): Alertas automáticos de Error Budget, 💾 Backup Verification, 🗄️ Banco de Dados, Canais oficiais, 📈 Capacity Planning, 📜 Changelog, 🎲 Chaos Engineering & Game Days, Checklist anti-regressão de Edge Functions (+32 more)
+Cohesion: 0.07
+Nodes (29): 💾 Backup Verification, 🗄️ Banco de Dados, Canais oficiais, 📈 Capacity Planning, 📜 Changelog, 🎲 Chaos Engineering & Game Days, Checklist trimestral de segurança, Definição dos papéis (+21 more)
 
 ### Community 107 - "evolution-bitrix-connector/index.ts"
 Cohesion: 0.12
 Nodes (27): ref_jsr_supabase, b24(), BitrixAuth, BitrixContact, BitrixProfile, callBitrixAsUser(), ConnectorData, ConnectorPayload (+19 more)
 
 ### Community 108 - "feedback/index.ts"
-Cohesion: 0.08
-Nodes (35): AnalyticsIllustration(), CompaniesIllustration(), ContactsIllustration(), IllustrationProps, Illustrations, InteractionsIllustration(), NoDataIllustration(), SearchIllustration() (+27 more)
+Cohesion: 0.10
+Nodes (29): AnalyticsIllustration(), CompaniesIllustration(), ContactsIllustration(), IllustrationProps, Illustrations, InteractionsIllustration(), NoDataIllustration(), SearchIllustration() (+21 more)
 
 ### Community 109 - "carnegieProgressStorytellingQuestions.test.ts"
 Cohesion: 0.13
@@ -2953,8 +2941,8 @@ Cohesion: 0.13
 Nodes (26): abm_accounts_audit, abm_accounts_updated_at, abm_campaigns_updated_at, abm_committee_updated_at, abm_plans_audit, abm_plans_updated_at, abm_whitespace_updated_at, idx_abm_accounts_external (+18 more)
 
 ### Community 112 - "WeeklyReportPanel.tsx"
-Cohesion: 0.13
-Nodes (7): StatRow(), toneForP95(), ContentToggleProps, LocalSettings, WeeklyReportSettingsTab(), WeeklyReportSettingsTabProps, ReportPreviewData
+Cohesion: 0.20
+Nodes (5): ContentToggleProps, LocalSettings, WeeklyReportSettingsTab(), WeeklyReportSettingsTabProps, ReportPreviewData
 
 ### Community 113 - "10_views.sql"
 Cohesion: 0.09
@@ -2969,8 +2957,8 @@ Cohesion: 0.12
 Nodes (21): calculateInterestScore(), countInterestIndicators(), GENUINE_INTEREST_PATTERNS, getInterestLevel(), getInterestSuggestions(), INTEREST_INDICATORS, INTEREST_SCORING, INTEREST_SUGGESTIONS (+13 more)
 
 ### Community 116 - "useContacts.ts"
-Cohesion: 0.05
-Nodes (34): 26. 🗄️ Comunicação com Banco Externo, Componentes, Fluxo, EmailFinderDialog(), api, Page, queryKey, raw (+26 more)
+Cohesion: 0.07
+Nodes (28): 26. 🗄️ Comunicação com Banco Externo, api, Page, queryKey, raw, detail, detailKey, oldContact (+20 more)
 
 ### Community 117 - "20260417110650_9365a2d8-59c4-4df0-ae02-81957728485f.sql"
 Cohesion: 0.14
@@ -2996,37 +2984,37 @@ Nodes (25): AdvancedFilters, DEFAULT_PER_PAGE, DensityMode, DirecaoFilter, KEYS,
 Cohesion: 0.10
 Nodes (25): createEITabHandler(), createEITabWithHistoryHandler(), createFocusTypeHandler(), createMetaprogramFocusHandler(), createPeriodFilterHandler(), createTabHandler(), createTriggerAnalyticsTabHandler(), createTriggerCategoryHandler() (+17 more)
 
-### Community 123 - "AppProviders.tsx"
-Cohesion: 0.08
-Nodes (14): [ALTO] FE-4. 87 arquivos com `useQuery` sem `staleTime`, react-dom, App(), DeferredAppChrome(), AppProviders(), EasterEggsProvider, KeyboardShortcutsDialogEnhanced, PWAShell (+6 more)
+### Community 123 - "main.tsx"
+Cohesion: 0.20
+Nodes (7): A-007 · [P1] · PWA — contrato de atualização/Web Push não é gerado pela configuração real, [ALTO] FE-4. 87 arquivos com `useQuery` sem `staleTime`, react-dom, App(), AppProviders(), src_index, onNeedRefresh()
 
 ### Community 124 - "SINGU CRM — Handoff Document"
 Cohesion: 0.08
-Nodes (25): Administração, 🏗 Arquitetura, 📊 Banco de Dados Local (Principais Tabelas), Core CRM, Dados não aparecem no Dashboard, Edge Function retorna 401, 🔌 Integrações Externas, Inteligência (+17 more)
+Nodes (24): Administração, 🏗 Arquitetura, 📊 Banco de Dados Local (Principais Tabelas), Core CRM, Dados não aparecem no Dashboard, Edge Function retorna 401, 🔌 Integrações Externas, Inteligência (+16 more)
 
 ### Community 125 - "useReportsAnalytics.ts"
-Cohesion: 0.08
-Nodes (14): ChannelAnalysis, CohortData, ConversionFunnel, IndustryAnalysis, LossReasonData, ParetoCustomer, PeriodComparison, RfmDashboard (+6 more)
+Cohesion: 0.05
+Nodes (16): ResponsiveDialog(), ResponsiveDialogProps, ChannelAnalysis, CohortData, ConversionFunnel, IndustryAnalysis, LossReasonData, ParetoCustomer (+8 more)
 
 ### Community 126 - "ConnectionMetricsSparkline.tsx"
-Cohesion: 0.09
-Nodes (22): [2.3.0] - 2026-04-20 — Rodada K: Connections Observability (55/55), Added, SLO, 1. Dead-Letter Queue com retry exponencial, 2. Métricas percentiladas via RPC, 3. Alertas proativos via triggers DB, 4. SLO formal, ADR-014 — Connections Observability & Resilience (+14 more)
+Cohesion: 0.18
+Nodes (12): [2.3.0] - 2026-04-20 — Rodada K: Connections Observability (55/55), Added, SLO, 2. Métricas percentiladas via RPC, 2. Métricas P50/P95/P99 + sparkline, ConnectionCard(), ConnectionMetricsSparkline(), healthTone() (+4 more)
 
-### Community 127 - "CarnegieDashboard.tsx"
-Cohesion: 0.05
-Nodes (48): AppreciationPanel(), AppreciationPanelProps, TYPE_COLORS, TYPE_ICONS, CarnegieDashboard(), CarnegieDashboardProps, CarnegieExtendedLibrary(), LIBRARIES (+40 more)
+### Community 127 - "WebhookSnippetsSheet"
+Cohesion: 0.13
+Nodes (15): [2.5.0] - 2026-04-20 — Rodada M: Connections Federation & DX (65/65), Added, Notes, A-2 · 🔴 CRÍTICO — Webhook de entrada genérico aceita payload sem assinatura por padrão, ADR-016 — Federação e DX, MCP Server v1.2.0, Playground (cURL/Snippets), Schema Discovery (+7 more)
 
 ### Community 128 - "check-bundle-size.mjs"
 Cohesion: 0.18
 Nodes (9): ref_node_zlib, argv, DIST_DIR, entries, files, iDist, listJavaScriptFiles(), report (+1 more)
 
-### Community 129 - "ContactForm.tsx"
-Cohesion: 0.13
-Nodes (17): 4.11 Componentes de Formulário, 4.2 Componentes de Contato, 4.3 Componentes de Empresa, 🔧 MÓDULO 4: COMPONENTES (150+), getCompanyField(), CompanyForm(), ContactFormTabs(), Props (+9 more)
+### Community 129 - "🔧 MÓDULO 4: COMPONENTES (150+)"
+Cohesion: 0.27
+Nodes (11): 27. 📊 Dashboard — ✅ IMPLEMENTADO, 4.11 Componentes de Formulário, 4.2 Componentes de Contato, 4.6 Componentes de Dashboard, 🔧 MÓDULO 4: COMPONENTES (150+), HealthAlertsPanel(), PortfolioHealthDashboard(), WeeklyReportPanel() (+3 more)
 
 ### Community 130 - "company-health-score.tsx"
 Cohesion: 0.07
-Nodes (28): @radix-ui/react-tooltip, Badge, BadgeGroupProps, BadgeProps, badgeVariants, NotificationBadgeProps, StatusBadgeProps, statusConfig (+20 more)
+Nodes (29): 4.3 Componentes de Empresa, @radix-ui/react-tooltip, Badge, BadgeGroupProps, BadgeProps, badgeVariants, NotificationBadgeProps, StatusBadgeProps (+21 more)
 
 ### Community 131 - "ConversationAnalysisCard.tsx"
 Cohesion: 0.12
@@ -3049,20 +3037,20 @@ Cohesion: 0.09
 Nodes (22): `ai-writing-assistant`, `disc-analyzer`, `elevenlabs-scribe-token`, `elevenlabs-tts`, 📡 Endpoints, `enrich-contacts`, `enrichlayer-linkedin`, `evolution-api` (+14 more)
 
 ### Community 136 - "Achados relevantes"
-Cohesion: 0.08
-Nodes (26): 12. Merge de duplicatas sem transação, 1. Split-brain de persistência: o mesmo domínio em dois bancos, 2. Pipeline: mover deal escreve em colunas que não existem, 3. `deals` tem duas migrations `CREATE TABLE` conflitantes, sem `IF NOT EXISTS`, 4. ERP: nenhuma das tabelas consultadas está liberada no proxy, 5. `types.ts` está dessincronizado das migrations e usa um tipo não declarado, 6. Três stores paralelos e concorrentes de preferência de notificação, 7. Quatro edge functions sem nenhum caminho de execução (+18 more)
+Cohesion: 0.12
+Nodes (16): 12. Merge de duplicatas sem transação, 1. Split-brain de persistência: o mesmo domínio em dois bancos, 2. Pipeline: mover deal escreve em colunas que não existem, 3. `deals` tem duas migrations `CREATE TABLE` conflitantes, sem `IF NOT EXISTS`, 5. `types.ts` está dessincronizado das migrations e usa um tipo não declarado, 6. Três stores paralelos e concorrentes de preferência de notificação, 7. Quatro edge functions sem nenhum caminho de execução, 8. Auditoria de leitura grava uma linha em `activities` a cada consulta (+8 more)
 
 ### Community 137 - "CelebrationProvider.tsx"
 Cohesion: 0.11
 Nodes (17): CelebrationConfig, CelebrationContext, CelebrationContextType, CelebrationOverlayProps, CelebrationProvider(), CelebrationProviderProps, celebrationStyles, CelebrationType (+9 more)
 
-### Community 138 - "20260110000000_baseline_tabelas_base.sql"
-Cohesion: 0.05
-Nodes (57): idx_activity_feed_user_id, idx_automations_created_by, idx_cadence_enrollments_cadence_id, idx_cadence_enrollments_company_id_fk, idx_cadence_enrollments_contact_id_fk, idx_cadence_enrollments_user_id, idx_campaigns_created_by, idx_campaigns_status (+49 more)
+### Community 138 - "gerar.mjs"
+Cohesion: 0.03
+Nodes (67): AGG_KEYS, aliasesByBase, ALL, allDocs, ambiguos, apiHttp, args, banco (+59 more)
 
 ### Community 139 - "useApproachRecommendation.ts"
-Cohesion: 0.08
-Nodes (42): 3.6 Hooks de Comunicação, ApproachContext, ApproachPhase, ApproachRecommendation, CommunicationChannel, PersonalizedMessage, UseApproachRecommendationProps, calculateRiskLevel() (+34 more)
+Cohesion: 0.24
+Nodes (20): ApproachContext, ApproachPhase, ApproachRecommendation, CommunicationChannel, PersonalizedMessage, UseApproachRecommendationProps, calculateRiskLevel(), calculateSuccessRate() (+12 more)
 
 ### Community 140 - "useFicha360FilterFavorites.ts"
 Cohesion: 0.21
@@ -3080,9 +3068,9 @@ Nodes (22): idx_activities_user_created, idx_bpr_queue_next_run, idx_contact_ana
 Cohesion: 0.09
 Nodes (22): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleDetection, moduleResolution (+14 more)
 
-### Community 144 - "supplier_scores"
-Cohesion: 0.05
-Nodes (41): idx_supplier_scores_score_geral, idx_supplier_scores_segment, idx_supplier_scores_trend, suppliers, update_updated_at_column, supplier_qualification_config, supplier_scores, trg_supplier_qualification_config_updated_at (+33 more)
+### Community 144 - "20260110000002_baseline_compat_idempotente.sql"
+Cohesion: 0.03
+Nodes (59): idx_activity_feed_user_id, idx_automations_created_by, idx_cadence_enrollments_cadence_id, idx_cadence_enrollments_company_id_fk, idx_cadence_enrollments_contact_id_fk, idx_cadence_enrollments_user_id, idx_company_phones_created_at, idx_company_phones_e164 (+51 more)
 
 ### Community 145 - "useKeyboardShortcutsEnhanced.ts"
 Cohesion: 0.08
@@ -3104,33 +3092,33 @@ Nodes (20): public.log_deal_forecast_category_change, idx_deal_forecasts_period,
 Cohesion: 0.17
 Nodes (18): public.fn_carga_atual_closer(), public.fn_proximo_closer(), public.fn_proximo_sdr(), public.fn_segmento_cliente(), public.rodizio_bloquear_cliente(), public.rodizio_closer_rotacionar_cliente(), public.rodizio_expirar_bloqueios(), public.rodizio_sdr_executar() (+10 more)
 
-### Community 150 - "LuxIntelligencePanel.tsx"
-Cohesion: 0.14
-Nodes (15): CompanyIntelligence(), LuxAudienceData, ContactIntelligence(), LuxProfileData, LuxSocialData, LuxButton(), LuxButtonProps, LuxHistoryTimeline() (+7 more)
+### Community 150 - "ref_node_fs"
+Cohesion: 0.12
+Nodes (55): ref_node_events, ref_node_fs, ref_node_string_decoder, changed(), commitWithHooks(), digest(), exists(), fail() (+47 more)
 
 ### Community 151 - "usePipeline.ts"
-Cohesion: 0.10
-Nodes (17): LeituraComportamental, montarFatores(), NLPProbabilityFactor, NLPProbabilityResult, useNLPClosingProbability(), PipelineDeal, PipelineDealRow, PipelineSummary (+9 more)
+Cohesion: 0.09
+Nodes (20): LeituraComportamental, montarFatores(), NLPProbabilityFactor, NLPProbabilityResult, useNLPClosingProbability(), { queryExternalData, callExternalRpc, from }, renderPipeline(), PipelineDeal (+12 more)
 
 ### Community 152 - "IncomingWebhookFormDialog.tsx"
-Cohesion: 0.09
-Nodes (25): [2.5.0] - 2026-04-20 — Rodada M: Connections Federation & DX (65/65), [2.6.0] - 2026-04-20 — Rodada N: Connections AI & Self-Healing (70/70), Added, Added, Notes, Notes, ADR-017 — IA nas Conexões e self-healing, Páginas órfãs / rotas inacessíveis / links quebrados (+17 more)
+Cohesion: 0.18
+Nodes (12): Added, Capacidades, Contratos IA, Hooks/Componentes, ENTITIES, genWebhookSecret(), IncomingWebhookFormDialog(), Props (+4 more)
 
 ### Community 153 - "TelemetryTable.tsx"
 Cohesion: 0.53
 Nodes (5): formatDuration(), formatTime(), getSeverityBadge(), TelemetryTable(), TelemetryTableProps
 
-### Community 154 - "canonical-side-effect-contracts.test.tsx"
-Cohesion: 0.10
-Nodes (17): B5 — "`enrollContact` (`useSequences.ts:167-190`) é código morto: nenhum .tsx chama", O que fiz para derrubar, Parte confirmada — o objeto é morto, configuration, mocks, DbCompany, DbContact, DbInteraction (+9 more)
-
-### Community 155 - "canonical-hook-contracts.test.tsx"
-Cohesion: 0.17
-Nodes (9): Fixed, configuration, mocks, Company360, useInteractionHistory(), LuxWebhookConfig, useLuxWebhookConfig(), useOverdueTasks() (+1 more)
-
-### Community 156 - "dealState.ts"
+### Community 154 - "useSequences.ts"
 Cohesion: 0.25
-Nodes (5): DealStage, dealStageSchema, ForecastConfidenceInput, ForecastConfidenceResult, forecastConfidenceSchema
+Nodes (5): CreateSequenceData, pendingManualStepSchema, Sequence, SequenceEnrollment, SequenceStep
+
+### Community 155 - "test_snapshot.py"
+Cohesion: 0.06
+Nodes (52): contextlib, copy, datetime, fcntl, importlib_util, io, json, os (+44 more)
+
+### Community 156 - "useBehaviorAlerts.ts"
+Cohesion: 0.25
+Nodes (7): 3.6 Hooks de Comunicação, ALERT_TYPE_CONFIG, AlertSeverity, AlertType, BehaviorAlert, useBehaviorAlerts(), useContactCadence()
 
 ### Community 157 - "SentimentChartTooltip.tsx"
 Cohesion: 0.20
@@ -3149,8 +3137,8 @@ Cohesion: 0.15
 Nodes (12): Edge function `bulk-revalidate`, Hooks, Restrições, Revalidação em massa, UI, BulkRevalidateCard(), BulkRevalidateFilters, BulkRevalidateKind (+4 more)
 
 ### Community 161 - "ref_node_url"
-Cohesion: 0.07
-Nodes (42): ref_node_process, ref_node_url, auditar(), chamadasFrom(), csvCampo(), listarFontes(), main(), paraCsv() (+34 more)
+Cohesion: 0.08
+Nodes (37): ref_node_process, ref_node_url, auditar(), chamadasFrom(), csvCampo(), listarFontes(), main(), paraCsv() (+29 more)
 
 ### Community 162 - "public.contacts"
 Cohesion: 0.13
@@ -3168,25 +3156,25 @@ Nodes (5): AccountPlan, CompanyStatistics, CompanyTimelineEvent, NextBestAction,
 Cohesion: 0.15
 Nodes (18): base64ToUtf8(), base64UrlToBundle(), bundleToBase64Url(), dedupeNameAgainst(), downloadBundleAsFile(), ExportablePreset, findSimilarPresetName(), isFiltersShape() (+10 more)
 
-### Community 166 - "zod"
-Cohesion: 0.13
-Nodes (12): zod, emailSchema, ForgotPasswordFormProps, BLOQUEIOS_KEY_BASE, addDaysIso(), CHANNEL_NOTE_SUGGESTIONS, composeDescription(), CreateTaskDialog() (+4 more)
+### Community 166 - "branch-podaveis.test.mjs"
+Cohesion: 0.06
+Nodes (59): agregar(), CABECALHOS(), CANCELADOS, celulaSegura(), coletarJobs(), coletarRuns(), corpoDoKpi(), duracaoMinutos() (+51 more)
 
 ### Community 167 - "health-aggregate/index.ts"
 Cohesion: 0.18
 Nodes (3): Check, ConnectionsHealth, limiter
 
-### Community 168 - "useRestoreEntity.test.tsx"
-Cohesion: 0.17
-Nodes (9): ADR-010: Excelência Sustentada — 35/35 Melhorias (Rodadas A–G), Consequências, Contexto, Decisão, Marco, Rodada G — entregues, ExternalTable, LOCAL_ONLY_BY_TABLE (+1 more)
+### Community 168 - "useWebVitals"
+Cohesion: 0.12
+Nodes (14): ADR-010: Excelência Sustentada — 35/35 Melhorias (Rodadas A–G), Consequências, Contexto, Decisão, Marco, Rodada G — entregues, README.md, ADR-010 (Rodada G) — Excelência sustentada (+6 more)
 
 ### Community 169 - "1. A Missão Global dividida em 30 Etapas"
 Cohesion: 0.11
 Nodes (18): 0. Contexto do Sistema (ground truth medido), 1. A Missão Global dividida em 30 Etapas, 2. Plano de Execução em 50 Etapas, 3. Critérios de Severidade, 4. Artefatos desta Auditoria — ✅ CONCLUÍDOS (fase de descoberta), 5. Status de Execução, Bloco A — Fundações e Verdade Estrutural (1–6), Bloco B — Segurança (7–13) (+10 more)
 
-### Community 170 - "4.12 Componentes UI (shadcn + customizados)"
-Cohesion: 0.18
-Nodes (12): 4.12 Componentes UI (shadcn + customizados), DISCBadge(), OptimizedAvatar(), getScoreBg(), getScoreLabel(), getTrend(), RelationshipScore(), RelationshipScoreProps (+4 more)
+### Community 170 - "disc-badge.tsx"
+Cohesion: 0.11
+Nodes (16): 4.12 Componentes UI (shadcn + customizados), DISC_TYPICAL_SCORES, DISCBadge(), DISCBadgeProps, DISCChartProps, DISCSelectorProps, OptimizedAvatar(), getScoreBg() (+8 more)
 
 ### Community 171 - "public.check_behavioral_regen_cron_staleness"
 Cohesion: 0.33
@@ -3221,12 +3209,12 @@ Cohesion: 0.11
 Nodes (17): Branches, 📬 Canais, Checklist do revisor, 🔍 Code Review, 📝 Convenção de Commits, Exemplos, 🌳 Git Flow — Trunk-Based Development, Guia de Contribuição — SINGU CRM (+9 more)
 
 ### Community 179 - "useEnrichmentExport.ts"
-Cohesion: 0.13
-Nodes (16): [MÉDIO] FE-6. 5 mutations sem invalidação de cache, refineEmail(), RefineParams, RefineResult, useEmailRefine(), ContactRow, csvEscape(), downloadBlob() (+8 more)
+Cohesion: 0.16
+Nodes (14): [MÉDIO] FE-6. 5 mutations sem invalidação de cache, refineEmail(), RefineParams, RefineResult, useEmailRefine(), ContactRow, csvEscape(), downloadBlob() (+6 more)
 
 ### Community 180 - "Validação da auditoria — o que quebrou quando testei meu próprio trabalho"
-Cohesion: 0.12
-Nodes (16): 1. Os números de capa estavam errados, 2.1 Achado invertido — o mais grave desta validação, 2.2 Outras quatro refutações, 2.3 Seis inconclusivos — não apagar sem checar runtime, 2. A classificação de código morto é a menos confiável, 3. Lacuna de escopo: a camada PWA nunca foi auditada, 4-bis. R5 remedido pelo autor, e um achado novo que quase inverteu R1, 5. O que a validação CONFIRMOU (+8 more)
+Cohesion: 0.11
+Nodes (18): 1. Os números de capa estavam errados, 2.1 Achado invertido — o mais grave desta validação, 2.2 Outras quatro refutações, 2.3 Seis inconclusivos — não apagar sem checar runtime, 2. A classificação de código morto é a menos confiável, 3. Lacuna de escopo: a camada PWA nunca foi auditada, 4-bis. R5 remedido pelo autor, e um achado novo que quase inverteu R1, 4. Números que eu publiquei sem ter medido (+10 more)
 
 ### Community 181 - "🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM"
 Cohesion: 0.11
@@ -3244,9 +3232,9 @@ Nodes (13): PWA, 7. src/components/pwa/PWAComponents.tsx - Navigator Connection 
 Cohesion: 0.18
 Nodes (11): TouchpointSequenceCard(), dealOutcome(), normalizeChannel(), RawDeal, RawInteraction, SEQ_CHANNEL_LABELS, SEQ_CHANNELS, SeqChannel (+3 more)
 
-### Community 185 - "graphify-local.mjs"
-Cohesion: 0.18
-Nodes (37): ref_node_crypto, runtime(), status(), validateGraph(), adoptInitial(), generate(), atomic(), canonical() (+29 more)
+### Community 185 - "20260110000000_baseline_tabelas_base.sql"
+Cohesion: 0.05
+Nodes (57): idx_activity_feed_user_id, idx_automations_created_by, idx_cadence_enrollments_cadence_id, idx_cadence_enrollments_company_id_fk, idx_cadence_enrollments_contact_id_fk, idx_cadence_enrollments_user_id, idx_campaigns_created_by, idx_campaigns_status (+49 more)
 
 ### Community 186 - "ObjectionExamplesModal.tsx"
 Cohesion: 0.18
@@ -3259,10 +3247,6 @@ Nodes (12): ObjectionExamplesModal, getSeverity(), ObjectionCard, ObjectionCardP
 ### Community 188 - "useLeadScore.ts"
 Cohesion: 0.15
 Nodes (17): calculateEngagement(), calculateFit(), calculateIntent(), calculateRelationship(), computeLeadScore(), ContactData, getGrade(), GRADE_CONFIG (+9 more)
-
-### Community 189 - ".metadata"
-Cohesion: 0.10
-Nodes (22): 📋 Tabela: `ai_chat_messages`, 📋 Tabela: `attribution_touchpoints`, 📋 Tabela: `crm_consent_audit_logs`, 📋 Tabela: `cs_health_signals`, 📋 Tabela: `life_events`, 📋 Tabela: `offer_suggestions`, 📋 Tabela: `people_intelligence_events`, 📋 Tabela: `score_history` (+14 more)
 
 ### Community 190 - "contact-utils.ts"
 Cohesion: 0.18
@@ -3297,8 +3281,8 @@ Cohesion: 0.03
 Nodes (48): document_templates, public.ai_tone_preferences, public.call_logs, public.contacts, public.cs_accounts, public.document_signatures, public.intent_signals, public.interactions (+40 more)
 
 ### Community 198 - "useEnrichmentSuite.ts"
-Cohesion: 0.17
-Nodes (8): Restrições, EmailVerificationRow, EmailVerifyResult, PhoneValidateResult, PhoneValidationRow, useEmailFinder(), useEmailFinderResults(), useEmailVerifier()
+Cohesion: 0.12
+Nodes (11): Componentes, Fluxo, Restrições, EmailFinderDialog(), EmailVerificationRow, EmailVerifyResult, PhoneValidateResult, PhoneValidationRow (+3 more)
 
 ### Community 199 - "rpcPlanDiff.ts"
 Cohesion: 0.20
@@ -3316,9 +3300,9 @@ Nodes (39): scripts, automation:check, automation:doctor, automation:graph, auto
 Cohesion: 0.15
 Nodes (8): @radix-ui/react-avatar, Avatar, AvatarFallback, AvatarImage, OptimizedAvatarProps, sizeMap, Skeleton, SkeletonProps
 
-### Community 203 - "sheet.tsx"
-Cohesion: 0.12
-Nodes (15): class-variance-authority, @radix-ui/react-slot, Alert, AlertDescription, AlertTitle, alertVariants, Button, ButtonProps (+7 more)
+### Community 203 - "command.tsx"
+Cohesion: 0.07
+Nodes (21): cmdk, @radix-ui/react-dialog, Command, CommandDialog, CommandDialogProps, CommandEmpty, CommandGroup, CommandInput (+13 more)
 
 ### Community 204 - "CompanyProfileCard.tsx"
 Cohesion: 0.14
@@ -3336,9 +3320,9 @@ Nodes (14): calculateCriticismScore(), CRITICAL_PATTERNS, CRITICISM_PRINCIPLES, 
 Cohesion: 0.20
 Nodes (12): calculateEncouragementScore(), CONFIDENCE_BOOSTERS, detectDiscouragement(), DISCOURAGEMENT_PATTERNS, ENCOURAGEMENT_TEMPLATES, generateEncouragementScript(), getEncouragementForContext(), MINIMIZATION_PHRASES (+4 more)
 
-### Community 208 - "automation.mjs"
-Cohesion: 0.18
-Nodes (39): APPROVED, atomic(), command(), digest(), EVENTS, fail(), json(), nonempty() (+31 more)
+### Community 208 - "useLeadScoring.ts"
+Cohesion: 0.15
+Nodes (14): LeadScoreGrade, LeadScoreHistoryRow, LeadScoreRow, LeadScoreRule, LeadScoreThreshold, useLeadScore(), useLeadScoreDistribution(), useLeadScoreHistory() (+6 more)
 
 ### Community 209 - "useStakeholderAnalysis.ts"
 Cohesion: 0.19
@@ -3356,25 +3340,25 @@ Nodes (16): audit_trigger_fn, abm_accounts_audit, abm_plans_audit, audit_battle_
 Cohesion: 0.11
 Nodes (18): [2.1.0] - 2026-04-20 — Rodada I: Polimento Final (45/45), Added, Changed, Security, 2. Shortcut registry público, Coexistência, Edge Function, Hooks `src/hooks/useScoreAutomations.ts` (+10 more)
 
-### Community 213 - "supplier_homologations"
-Cohesion: 0.05
-Nodes (40): idx_supplier_homologations_avaliador, idx_supplier_homologations_status, idx_supplier_homologations_supplier, idx_supplier_homologations_validade, suppliers, update_updated_at_column, users, supplier_homologations (+32 more)
+### Community 213 - "2. Itens 🟨 / ❌ / ❔"
+Cohesion: 0.06
+Nodes (35): 1. Cabeçalho, 2. Itens 🟨 / ❌ / ❔, Auditoria 02 — Inteligência comportamental, IA e voz, A. Dado fictício apresentado como métrica, Achados, C. Funções órfãs (nenhum caminho de execução), D. Provedores de IA e secrets — mapa consolidado, E. Boas práticas observadas (contraponto) (+27 more)
 
 ### Community 214 - "smoke-tests_test.ts"
-Cohesion: 0.33
-Nodes (9): Check, Config, ErroConfig, executar(), lerConfig(), montarChecks(), Resultado, mudo (+1 more)
+Cohesion: 0.29
+Nodes (10): Check, Config, ErroConfig, executar(), lerConfig(), montarChecks(), Resultado, cena() (+2 more)
 
 ### Community 215 - "behavior.ts"
 Cohesion: 0.23
 Nodes (14): src/types/behavior.ts - CRIADO, BehaviorJson, getBehavior(), getDISCProfile(), getVAKConfidence(), getVAKPrimary(), getVAKSecondary(), isBehaviorJson() (+6 more)
 
-### Community 216 - "useFicha360Filters.ts"
-Cohesion: 0.06
-Nodes (29): 20. `docs/qa/*.md`, 1. Pré-requisitos, 2. Roteiro principal (caminho feliz), 3.1 Recarregar a página (F5), 3.2 Voltar/avançar do navegador, 3.3 Compartilhar o link (aba anônima logada), 3.4 Remover chip pela UI, 3.5 Clicar "Limpar tudo" (+21 more)
+### Community 216 - "Teste manual: Sincronização URL → UI dos filtros da Ficha 360"
+Cohesion: 0.12
+Nodes (16): 1. Pré-requisitos, 2. Roteiro principal (caminho feliz), 4.1 Período inválido, 4.2 Canais vazios, 4.3 Case misto, 4.4 Canal desconhecido, 4. Casos de borda, 5. Checklist de aprovação (+8 more)
 
 ### Community 217 - "RPCs Disponíveis (Banco Externo)"
-Cohesion: 0.22
-Nodes (9): Analytics & Reports, Contatos, Dashboard & KPIs, Empresas, Metas & Gamificação, Pipeline & Deals, RPCs Disponíveis (Banco Externo), Tarefas & Lembretes (+1 more)
+Cohesion: 0.12
+Nodes (15): Analytics & Reports, Arquitetura do Proxy, Contatos, Dashboard & KPIs, Empresas, Mapeamento Campo-a-Campo: Banco Local ↔ Banco Externo, Metas & Gamificação, Pipeline & Deals (+7 more)
 
 ### Community 218 - "useChannelPerformanceMatrix.ts"
 Cohesion: 0.14
@@ -3384,17 +3368,17 @@ Nodes (14): Channel, CHANNEL_LABELS, CHANNELS, MatrixCell, MatrixResult, normali
 Cohesion: 0.17
 Nodes (14): public.sequence_event_to_intent_signal, idx_lsta_user_active, idx_lstl_automation, idx_lstl_contact, idx_lstl_user_fired, public.lead_score_threshold_automations, public.lead_score_threshold_log, public.sequence_event_to_intent_signal() (+6 more)
 
-### Community 220 - "useVoiceAgent.ts"
-Cohesion: 0.21
-Nodes (15): @elevenlabs/react, SCRIBE_CONNECT_OPTIONS, useVoiceAgent(), logVoiceCommand(), processVoiceTranscript(), VALID_ACTIONS, validateAction(), friendlyErrorMessage() (+7 more)
+### Community 220 - "cenarios.mjs"
+Cohesion: 0.06
+Nodes (40): @elevenlabs/react, base(), comp(), fails, GERADOR, JS, KEEP, lazyNs() (+32 more)
 
-### Community 221 - "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado"
+### Community 221 - "supplier_scores"
 Cohesion: 0.05
-Nodes (44): ADR-001 — Feature-Sliced Design, ADR-002 — Proxy de banco externo (`external-data`), ADR-003 — Circuit Breaker, ADR-005 — Gateway de IA (Lovable), ADR-006 — Políticas de canal Realtime, ADR-007 — CORS escopado, ADR-009 — Rate limiting em camadas, ADR-010 — Validação Zod em dupla camada (+36 more)
+Nodes (41): idx_supplier_scores_score_geral, idx_supplier_scores_segment, idx_supplier_scores_trend, suppliers, update_updated_at_column, supplier_qualification_config, supplier_scores, trg_supplier_qualification_config_updated_at (+33 more)
 
-### Community 222 - "NavigationPatterns.tsx"
-Cohesion: 0.12
-Nodes (8): AnimatedTabsProps, BreadcrumbDisplayItem, BreadcrumbItem, EllipsisItem, LiveRegionProps, MotionWrapperProps, SmartBreadcrumbsProps, TabItem
+### Community 222 - "graphify-local.mjs"
+Cohesion: 0.18
+Nodes (37): ref_node_crypto, runtime(), status(), validateGraph(), adoptInitial(), generate(), atomic(), canonical() (+29 more)
 
 ### Community 223 - "carnegieIdentityOwnership.test.ts"
 Cohesion: 0.21
@@ -3404,9 +3388,9 @@ Nodes (9): IDENTITY_DETECTION_PATTERNS, IDENTITY_LABELS, IDENTITY_REINFORCEMENT_
 Cohesion: 0.18
 Nodes (15): CompanyAddress, CompanyCnae, CompanyEmail, CompanyPhone, CompanyRfmScore, CompanySocialMedia, CompanyStakeholder, useCompanyAddresses() (+7 more)
 
-### Community 225 - "mgmt-mock.test.mjs"
-Cohesion: 0.09
-Nodes (32): ref_node_net, aplicar(), bancos, ctx, novoBanco(), opcoes, tmp, aplicar() (+24 more)
+### Community 225 - "usePreContactBriefing.ts"
+Cohesion: 0.17
+Nodes (15): analyzeEmotionalState(), analyzeVAK(), BriefingInteraction, Company, Contact, DISCProfileData, EmotionalProfile, generateOpeningTips() (+7 more)
 
 ### Community 226 - "useStakeholderSimulator.ts"
 Cohesion: 0.22
@@ -3416,9 +3400,9 @@ Nodes (15): StakeholderMetrics, applyChangesToStakeholders(), calculateEffort(),
 Cohesion: 0.04
 Nodes (43): 11. Nove páginas do escopo renderizam sem `AppLayout`, Cadastro(), EmpresaForm(), empty, FormValues, Props, schema, EntityPicker() (+35 more)
 
-### Community 228 - "Insights.tsx"
-Cohesion: 0.13
-Nodes (13): AIInsight, Company, Contact, AIInsight, categoryColors, categoryIcons, categoryLabels, Contact (+5 more)
+### Community 228 - "automation.mjs"
+Cohesion: 0.18
+Nodes (39): APPROVED, atomic(), command(), digest(), EVENTS, fail(), json(), nonempty() (+31 more)
 
 ### Community 229 - "20260124175308_b3969198-77f8-4de4-abb9-1ef9475dd1d7.sql"
 Cohesion: 0.22
@@ -3436,17 +3420,17 @@ Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, m
 Cohesion: 0.13
 Nodes (15): 1.10 Network (Network.tsx), 1.11 Configurações (Configuracoes.tsx), 1.12 Notificações (Notificacoes.tsx), 1.13 Auth (Auth.tsx), 1.14 Onboarding (Onboarding.tsx), 1.1 Dashboard (Index.tsx), 1.2 Contatos (Contatos.tsx), 1.3 Detalhe do Contato (ContatoDetalhe.tsx) (+7 more)
 
-### Community 233 - "ContextualHelp.tsx"
-Cohesion: 0.20
-Nodes (9): 4.8 Componentes de Feedback/UX, Placeholders e "em breve", ContextualHelp(), ContextualHelpProps, FeatureHighlight(), InlineHelp(), sizeClasses, ContextualLoader() (+1 more)
+### Community 233 - "supplier_homologations"
+Cohesion: 0.05
+Nodes (40): idx_supplier_homologations_avaliador, idx_supplier_homologations_status, idx_supplier_homologations_supplier, idx_supplier_homologations_validade, suppliers, update_updated_at_column, users, supplier_homologations (+32 more)
 
 ### Community 234 - "analyticsData.ts"
 Cohesion: 0.09
 Nodes (21): AtividadeDiaSemana, calcChange(), DIA_CURTO, EixoEngajamento, EngajamentoCanal, FatiaSentimento, LinhaExportacao, MES_CURTO (+13 more)
 
 ### Community 235 - "Verificação adversarial — Marketing e Automação"
-Cohesion: 0.13
-Nodes (13): B2 — "Não existe motor de automação: nenhum trigger, EF ou cron consome `automation_rules`", B4 — "`send-transactional-email` é invocada mas não existe entre as 109 Edge Functions", B7 — "Métricas hardcoded em `MarketingHub.tsx:254,258,262` (CPL/CAC/LTV)", Correções que devem entrar no `ESTADO_ATUAL.md`, Evidência, Evidência — nenhum consumidor de `automation_rules`, Evidência (`src/pages/MarketingHub.tsx:244-265`), O que fiz para derrubar (+5 more)
+Cohesion: 0.17
+Nodes (11): B2 — "Não existe motor de automação: nenhum trigger, EF ou cron consome `automation_rules`", B4 — "`send-transactional-email` é invocada mas não existe entre as 109 Edge Functions", B7 — "Métricas hardcoded em `MarketingHub.tsx:254,258,262` (CPL/CAC/LTV)", Evidência, Evidência — nenhum consumidor de `automation_rules`, Evidência (`src/pages/MarketingHub.tsx:244-265`), O que fiz para derrubar, O que fiz para derrubar (+3 more)
 
 ### Community 236 - "📊 CATÁLOGO DE FUNÇÕES (400 total)"
 Cohesion: 0.13
@@ -3472,25 +3456,25 @@ Nodes (3): public.resolve_alerts_batch(), public.upsert_company(), nps_surveys
 Cohesion: 0.13
 Nodes (14): public.get_contact_sidebar_by_phone(), public.companies, public.contact_behavior, public.contact_business_context, public.contact_decision_making, public.contact_emails, public.contact_influence, public.contact_metaprograms (+6 more)
 
-### Community 242 - "20260721223121_wave173_idx_and_final_isnull_fix.sql"
+### Community 242 - "mgmt-mock.test.mjs"
+Cohesion: 0.09
+Nodes (32): ref_node_net, aplicar(), bancos, ctx, novoBanco(), opcoes, tmp, aplicar() (+24 more)
+
+### Community 243 - "20260721223121_wave173_idx_and_final_isnull_fix.sql"
 Cohesion: 0.04
 Nodes (46): public.interaction_templates, idx_activity_feed_user_id, idx_cadence_enrollments_user_id, idx_commissions_user_id, idx_company_cadences_user_id, idx_company_stakeholder_map_user_id, idx_interaction_templates_user_id, idx_query_telemetry_user_id (+38 more)
-
-### Community 243 - "gerar-banco.mjs"
-Cohesion: 0.07
-Nodes (40): AQUI, CAMPO_TODO, chamarApi(), compararEdges(), conferirOrigem(), contarUsoNoCodigo(), edgesExternasCatalogadas(), edgesNoRepo() (+32 more)
 
 ### Community 244 - "PreContactBriefing.tsx"
 Cohesion: 0.19
 Nodes (11): ClosingReadiness(), CollapsibleSectionProps, DISCStrategiesSection(), ObjectionsWarning(), OpeningTipsSection(), ValuesSection(), WordsSection(), interactionTypeIcons (+3 more)
 
-### Community 245 - "20260321133834_create_singu_tables_batch3_of_3.sql"
-Cohesion: 0.08
-Nodes (44): idx_contact_relatives_contact_id, idx_contact_relatives_user_id, idx_trigger_ab_tests_active, idx_trigger_ab_tests_disc, idx_trigger_ab_tests_user_contact, idx_trigger_channel_effectiveness_trigger_channel, idx_trigger_channel_effectiveness_user_contact, idx_trigger_intensity_history_trigger (+36 more)
+### Community 245 - ".metadata"
+Cohesion: 0.11
+Nodes (18): 📋 Tabela: `ai_chat_messages`, 📋 Tabela: `life_events`, 📋 Tabela: `offer_suggestions`, 📋 Tabela: `score_history`, 📋 Tabela: `search_products_cache`, 📋 Tabela: `sequence_events`, 📋 Tabela: `social_life_events`, 📋 Tabela: `suggested_life_events` (+10 more)
 
-### Community 246 - "EvidenceDrillDownSheet.tsx"
-Cohesion: 0.17
-Nodes (10): EvidenceContext, EvidenceDrillDownSheet(), EvidenceKind, highlightTerm(), HitCard(), KIND_LABEL, Props, SOURCE_LABEL (+2 more)
+### Community 246 - "C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado"
+Cohesion: 0.05
+Nodes (43): ADR-001 — Feature-Sliced Design, ADR-002 — Proxy de banco externo (`external-data`), ADR-005 — Gateway de IA (Lovable), ADR-006 — Políticas de canal Realtime, ADR-007 — CORS escopado, ADR-009 — Rate limiting em camadas, ADR-010 — Validação Zod em dupla camada, ADR-011 — Rodada H (a11y/DX) (+35 more)
 
 ### Community 247 - "SentimentDistributionChart.tsx"
 Cohesion: 0.15
@@ -3509,8 +3493,8 @@ Cohesion: 0.23
 Nodes (12): ACTIVE_THEME_STORAGE_KEY, applyThemeToDocument(), bootstrapTheme(), getStoredTheme(), isThemeValue(), resolveTheme(), Theme, initialState (+4 more)
 
 ### Community 251 - "canonical-mutation-contracts.test.tsx"
-Cohesion: 0.09
-Nodes (17): Atualização local de E-R03 — 28/10/2026, Base e limites, Contratos frontend/backend, Contratos — reconciliação E + B1, Lacunas graves e tarefas concretas, Matriz B1 — 117 IDs, Matriz E — 101 IDs, Pendências não verificadas (+9 more)
+Cohesion: 0.14
+Nodes (10): Lacunas graves e tarefas concretas, mocks, mocks, useExportCompaniesCsv(), useMergeCompanies(), companyOverridesSchema, contactOverridesSchema, MergeArgs (+2 more)
 
 ### Community 252 - "use-toast.ts"
 Cohesion: 0.19
@@ -3524,10 +3508,6 @@ Nodes (14): buildLookupOptions(), companySortOptions, employeeCountFallback, fin
 Cohesion: 0.14
 Nodes (8): BOOLEAN_FIELDS, buildLookupOptions(), FilterOption, MockCompany, normalizeLookupValues(), Preset, Row, testCompanies
 
-### Community 255 - "sequence-processor/index.ts"
-Cohesion: 0.06
-Nodes (30): ref_npm_libphonenumber_js_1_11_7, BodySchema, limiter, BodySchema, limiter, PhoneValidationResult, ContactMetrics, limiter (+22 more)
-
 ### Community 256 - "20260111183305_a7554561-ed71-4a77-a1b5-2ad2436f5356.sql"
 Cohesion: 0.25
 Nodes (14): idx_communication_preferences_contact, idx_contact_time_analysis_contact, idx_life_events_contact, idx_life_events_date, idx_offer_suggestions_contact, idx_offer_suggestions_status, idx_purchase_history_contact, idx_purchase_history_user (+6 more)
@@ -3540,33 +3520,33 @@ Nodes (8): public.compute_revops_kpis(), public.enroll_contact_in_workflow(), pu
 Cohesion: 0.13
 Nodes (13): 10. Padrões obrigatórios, 11. Estrutura de diretórios, 1. Visão Geral, 2. Stack, 3. Fluxo de dados, 4. Resiliência, 5. Segurança, 7. Rotas críticas (+5 more)
 
-### Community 259 - "carrier_homologations"
-Cohesion: 0.05
-Nodes (38): carrier_homologations, idx_carrier_homologations_avaliador, idx_carrier_homologations_carrier, idx_carrier_homologations_carrier_created, idx_carrier_homologations_status, idx_carrier_homologations_validade, carriers, users (+30 more)
+### Community 259 - "useNLPAutoAnalysis.ts"
+Cohesion: 0.21
+Nodes (13): 3.2 Hooks de Análise Comportamental, zerado, Interaction, useEmotionalStates(), useFicha360NLP(), confiancaDosMetaprogramas(), direcaoEConfianca(), useMetaprogramAnalysis() (+5 more)
 
 ### Community 260 - "Estratégia de Backup e Disaster Recovery"
 Cohesion: 0.14
 Nodes (13): 1. Snapshots automáticos do Supabase (nativo), 2. pg_dump agendado (defesa em profundidade), 3. Storage cross-region, 4. Secrets, Camadas de proteção, Cenário A — Corrupção lógica (DROP acidental), Cenário B — Perda de região, Cenário C — Ransomware / comprometimento (+5 more)
 
 ### Community 261 - "Estado — Infraestrutura, CI, Testes e Documentação"
-Cohesion: 0.20
-Nodes (9): Declaração explícita, Doc afirma × eu medi, Docs obsoletos ou duplicados, Estado — Infraestrutura, CI, Testes e Documentação, Itens marcados `NAO_VERIFICADO` e o motivo, Lacunas: o que NÃO verifiquei e por quê, Limites metodológicos assumidos, Resumo (contagem por classificação com denominador) (+1 more)
+Cohesion: 0.11
+Nodes (17): Declaração explícita, Doc afirma × eu medi, Docs obsoletos ou duplicados, Estado — Infraestrutura, CI, Testes e Documentação, Estão conectados a algo real? **Não.**, Itens marcados `NAO_VERIFICADO` e o motivo, Lacunas: o que NÃO verifiquei e por quê, Limites metodológicos assumidos (+9 more)
 
 ### Community 262 - "B1 — "Marketing/Automação é a dimensão mais frágil: apenas 6 de 38 funcionalidades ✅ (16%)""
 Cohesion: 0.33
 Nodes (6): Achado 1 — a contagem publicada não bate com a tabela que ela resume, Achado 2 — duas linhas classificadas de forma errada ou injusta, Achado 3 — o terceiro "achado que domina o módulo" está errado, B1 — "Marketing/Automação é a dimensão mais frágil: apenas 6 de 38 funcionalidades ✅ (16%)", O que fiz para derrubar, Observação de método
 
-### Community 263 - "useHapticFeedback"
-Cohesion: 0.15
-Nodes (13): 3.1 Loading States Inconsistentes, 3.2 Falta de Feedback Tátil (Haptic), 3.3 Progress Indicators Ausentes, 3.4 Transições de Página Uniformes mas Simples, 3.5 Empty States Sem Call-to-Action Contextual, 🔴 Oportunidades Críticas, 🟠 Oportunidades Importantes, 🎭 PILAR 3: MICROINTERAÇÕES & FEEDBACK (+5 more)
+### Community 263 - "🔴 Oportunidades Críticas"
+Cohesion: 0.22
+Nodes (9): 3.1 Loading States Inconsistentes, 3.2 Falta de Feedback Tátil (Haptic), 3.3 Progress Indicators Ausentes, 3.4 Transições de Página Uniformes mas Simples, 3.5 Empty States Sem Call-to-Action Contextual, 🔴 Oportunidades Críticas, 🟠 Oportunidades Importantes, 🎭 PILAR 3: MICROINTERAÇÕES & FEEDBACK (+1 more)
 
 ### Community 264 - "📊 Resumo Executivo - v19.0"
 Cohesion: 0.15
 Nodes (13): 1. Padronização de Export Style, 1. Tipagem Segura em catch blocks, 2. Props com any → Tipos Explícitos, 2. Remoção de Imports Desnecessários, ✅ Correções v13, ✅ Correções v15, ✅ Correções v16, ✅ Correções v19 (+5 more)
 
 ### Community 265 - "OnboardingTour.tsx"
-Cohesion: 0.24
-Nodes (9): 21.1 AppLayout, 21.2 Engajamento & Retenção, 21. 🎨 Layout & UX, DEFAULT_TOUR_STEPS, OnboardingTour(), OnboardingTourProps, TourStep, useOnboardingTour() (+1 more)
+Cohesion: 0.36
+Nodes (6): DEFAULT_TOUR_STEPS, OnboardingTour(), OnboardingTourProps, TourStep, useOnboardingTour(), OnboardingTourWrapper()
 
 ### Community 266 - "20260721000071_fix_secdef_crlf_unguarded.sql"
 Cohesion: 0.14
@@ -3577,12 +3557,12 @@ Cohesion: 0.16
 Nodes (12): Hooks, ConnectionConfig, ConnectionTestLog, ConnectionType, useConnections(), useConnectionTestLogs(), genToken(), IncomingWebhook (+4 more)
 
 ### Community 268 - "error-budget-dashboard.md"
-Cohesion: 0.10
-Nodes (18): Edge Functions, Roteamento, Tabelas, AdminLayoutProps, ADMIN_LINKS, AdminMobileNav(), AdminSidebar(), formatDate() (+10 more)
+Cohesion: 0.19
+Nodes (10): formatDate(), UptimeSparkline(), UptimeSparklineProps, AccessibleChart(), AccessibleChartProps, ChartDataRow, ActiveErrorBudgetAlert, DailyUptimePoint (+2 more)
 
-### Community 269 - "InteractionForm.tsx"
+### Community 269 - "gerar-banco.mjs"
 Cohesion: 0.07
-Nodes (26): @hookform/resolvers, initiatedByOptions, InteractionFormData, InteractionFormProps, interactionSchema, sentimentOptions, typeOptions, originalDeal (+18 more)
+Nodes (39): AQUI, CAMPO_TODO, chamarApi(), compararEdges(), conferirOrigem(), contarUsoNoCodigo(), edgesExternasCatalogadas(), edgesNoRepo() (+31 more)
 
 ### Community 270 - "useTelemetryExport.ts"
 Cohesion: 0.24
@@ -3609,36 +3589,36 @@ Cohesion: 0.20
 Nodes (11): Bucket, clamp(), computeConfidence(), deal, mocks, ForecastConfidencePanel(), formatCurrency(), InteractionRow (+3 more)
 
 ### Community 276 - "PresetFiltersDiff.tsx"
-Cohesion: 0.24
-Nodes (7): arraysEqual(), defaultLabel(), DiffRow, FilterMap, normalize(), PresetFiltersDiff, Props
+Cohesion: 0.19
+Nodes (9): arraysEqual(), defaultLabel(), DiffRow, FilterMap, normalize(), PresetFiltersDiff, Props, SearchPresetsMenu() (+1 more)
 
-### Community 277 - "replay.ts"
-Cohesion: 0.08
-Nodes (31): 12. `docs/COMPLETE_SYSTEM_ANALYSIS.md` (95 referências a arquivos/hooks + 8 alegações funcionais), Top 10 lacunas de maior impacto, Agrupador, aplicar(), ColV2, converter(), deColunas(), deListas() (+23 more)
+### Community 277 - "discAdvancedData.ts"
+Cohesion: 0.14
+Nodes (9): BlendProfileInfo, CompatibilityInfo, DetectionPattern, DISC_BLEND_PROFILES, DISC_COMPATIBILITY_MATRIX, DISC_DETECTION_PATTERNS, DISC_PROFILES, DISC_STRESS_SHIFTS (+1 more)
 
 ### Community 278 - "useCompanyProfileAnalytics.ts"
 Cohesion: 0.16
 Nodes (13): AnalyticsContact, AnalyticsInteraction, AnalyticsPreference, AnalyticsProfile, CHANNEL_BUCKETS, ChannelStat, CompanyProfileAnalyticsResult, InterestBucket (+5 more)
 
 ### Community 279 - "useFicha360.ts"
-Cohesion: 0.14
-Nodes (18): ContactIntelligence, useContactIntelligence(), ContactView360, useContactView360(), ExternalInteraction, Options, useExternalInteractions(), useFicha360() (+10 more)
+Cohesion: 0.26
+Nodes (8): useContactIntelligence(), useContactView360(), useFicha360(), UseFicha360Options, RapportIntel, useRapportIntel(), RapportPoints, useRapportPoints()
 
-### Community 280 - "canonical-related-recovery-contracts.test.tsx"
-Cohesion: 0.07
-Nodes (23): Troubleshooting, CampaignDetailDrawer(), mocks, applyBehavioralFilters(), BehavioralProfileListItem, BehavioralProfilesFilters, BehavioralProfilesListResult, insightItemsSchema (+15 more)
+### Community 280 - "20260321133834_create_singu_tables_batch3_of_3.sql"
+Cohesion: 0.08
+Nodes (44): idx_contact_relatives_contact_id, idx_contact_relatives_user_id, idx_trigger_ab_tests_active, idx_trigger_ab_tests_disc, idx_trigger_ab_tests_user_contact, idx_trigger_channel_effectiveness_trigger_channel, idx_trigger_channel_effectiveness_user_contact, idx_trigger_intensity_history_trigger (+36 more)
 
-### Community 281 - "Clientes.tsx"
-Cohesion: 0.07
-Nodes (32): JsonLdProps, Carteira(), formatData(), formatMoeda(), formatNumber(), formatPct(), variantePrioridade(), Clientes() (+24 more)
+### Community 281 - "carrier_homologations"
+Cohesion: 0.05
+Nodes (38): carrier_homologations, idx_carrier_homologations_avaliador, idx_carrier_homologations_carrier, idx_carrier_homologations_carrier_created, idx_carrier_homologations_status, idx_carrier_homologations_validade, carriers, users (+30 more)
 
-### Community 282 - "voice-system-exhaustive.test.ts"
-Cohesion: 0.25
-Nodes (8): route(), getAuthToken(), refreshAuthToken(), calculateTimeout(), playTtsAudio(), cleanup(), stop(), voiceFetch()
+### Community 282 - "replay.ts"
+Cohesion: 0.08
+Nodes (31): 12. `docs/COMPLETE_SYSTEM_ANALYSIS.md` (95 referências a arquivos/hooks + 8 alegações funcionais), Top 10 lacunas de maior impacto, Agrupador, aplicar(), ColV2, converter(), deColunas(), deListas() (+23 more)
 
 ### Community 283 - "errorReporting.ts"
-Cohesion: 0.17
-Nodes (17): fillBuffer(), mockPreviewLocal, mocks, captureError(), clearUserContext(), createErrorReport(), determineSeverity(), ErrorBatch (+9 more)
+Cohesion: 0.16
+Nodes (18): Observabilidade (Prometheus/Alertmanager/SLO), fillBuffer(), mockPreviewLocal, mocks, captureError(), clearUserContext(), createErrorReport(), determineSeverity() (+10 more)
 
 ### Community 284 - "20260416181618_cf783015-8b5c-48a9-8de2-acbf3d4a9fc0.sql"
 Cohesion: 0.23
@@ -3653,16 +3633,16 @@ Cohesion: 0.12
 Nodes (16): 1. Dados Locais (CRUD direto), 2. Dados Externos (via proxy), 3. Análises Automáticas, Arquitetura do SINGU CRM, Decisões de Design e Trade-offs, Diagrama de Arquitetura, Estrutura de Diretórios, Fluxo de Dados (+8 more)
 
 ### Community 287 - "sanitize.ts"
-Cohesion: 0.31
-Nodes (7): 🔐 Achados — Segurança, O que está BOM (controles reais e verificados), Resumo de severidade, sanitizeDocumentHtml(), sanitizeHtml(), sanitizeText(), sanitizeUrl()
+Cohesion: 0.22
+Nodes (8): 🔐 Achados — Segurança, O que está BOM (controles reais e verificados), Resumo de severidade, dompurify, sanitizeDocumentHtml(), sanitizeHtml(), sanitizeText(), sanitizeUrl()
 
 ### Community 288 - "Achados"
-Cohesion: 0.15
-Nodes (13): Achados, [ALTO] TQ-10. O workflow de CI referencia versões de actions inexistentes → falha no startup (0 jobs), [ALTO] TQ-1. ESLint quebra com 1.306 erros — o gate de qualidade da CI reprovaria, [ALTO] TQ-2. "Zero any" é falso — 108 usos de `any` (regra marcada como `error`), [ALTO] TQ-3. "0 erros TypeScript" com asterisco: o compilador está desligado, [ALTO] TQ-4. Documentação auto-contraditória com números fabricados, [BAIXO] TQ-11. Higiene de dependências: 3 lockfiles e classificação errada, [BAIXO] TQ-12. `sonarjs/dompurify-unsafe-config` em `src/lib/sanitize.ts` (+5 more)
+Cohesion: 0.12
+Nodes (16): Achados, 🧪 Achados — Testes, Build, Config, CI & Docs-vs-Realidade, [ALTO] TQ-10. O workflow de CI referencia versões de actions inexistentes → falha no startup (0 jobs), [ALTO] TQ-1. ESLint quebra com 1.306 erros — o gate de qualidade da CI reprovaria, [ALTO] TQ-2. "Zero any" é falso — 108 usos de `any` (regra marcada como `error`), [ALTO] TQ-3. "0 erros TypeScript" com asterisco: o compilador está desligado, [ALTO] TQ-4. Documentação auto-contraditória com números fabricados, [BAIXO] TQ-11. Higiene de dependências: 3 lockfiles e classificação errada (+8 more)
 
 ### Community 289 - "resilientFetch"
-Cohesion: 0.27
-Nodes (8): B6 — "`sequence-processor` tem chamador que não envia `x-cron-secret`, então retorna 401", Evidência — nenhuma camada injeta o header, O que fiz para derrubar, Precisão sobre o status devolvido, DEFAULT_RETRY_STATUSES, resilientFetch(), RetryOptions, sleep()
+Cohesion: 0.11
+Nodes (19): B6 — "`sequence-processor` tem chamador que não envia `x-cron-secret`, então retorna 401", Evidência — nenhuma camada injeta o header, O que fiz para derrubar, Precisão sobre o status devolvido, ARCHITECTURE.md (raiz), AUDITORIA_COMPLETA_SISTEMA.md (2026-07-19, plano de remediação em 50 etapas), 4.1 Análise Automática (`useDISCAutoAnalysis`), 4.2 Histórico de Análises (`disc_analysis_history`) (+11 more)
 
 ### Community 290 - "Migração das Edge Functions — Runbook"
 Cohesion: 0.15
@@ -3672,13 +3652,13 @@ Nodes (13): 1. Pré-requisitos, 2. Preparar `secrets.env`, 3. Ajustar `supabase/
 Cohesion: 0.15
 Nodes (13): 10. Drift de mapping de campos, 11. ElevenLabs 401 (Voice AI down), 12. Evolution API instance offline, 1. Edição concorrente — HTTP 409 `CONCURRENT_EDIT`, 2. Upstream gateway 502/503/504 (Cloudflare no banco externo), 3. Rate limit — HTTP 429, 4. Empresa demora para carregar, 5. Edge Function 401 (+5 more)
 
-### Community 292 - "carrier_scores"
-Cohesion: 0.05
-Nodes (35): carrier_qualification_config, carrier_scores, idx_carrier_scores_score_geral, idx_carrier_scores_segment, idx_carrier_scores_trend, carriers, fn_recalcular_carrier_score(), config_regras_negocio (+27 more)
+### Community 292 - "AdminSidebar.tsx"
+Cohesion: 0.22
+Nodes (8): Edge Functions, Roteamento, Tabelas, AdminLayoutProps, ADMIN_LINKS, AdminMobileNav(), AdminSidebar(), AdminDashboard()
 
-### Community 293 - "gerar-rotas.mjs"
-Cohesion: 0.10
-Nodes (33): constantesDeString(), extrairChamadas(), semLiteraisDeString(), ehTeste(), gerarEdgeTabela(), listarTs(), main(), RAIZ_PADRAO (+25 more)
+### Community 293 - "Clientes.tsx"
+Cohesion: 0.07
+Nodes (32): JsonLdProps, Carteira(), formatData(), formatMoeda(), formatNumber(), formatPct(), variantePrioridade(), Clientes() (+24 more)
 
 ### Community 294 - "reset-passwords_test.ts"
 Cohesion: 0.14
@@ -3689,8 +3669,8 @@ Cohesion: 0.19
 Nodes (9): Ficha360DialogsProps, Ficha360Interaction, Ficha360Profile, buildContextLabel(), churnClass, Props, ResumoConversaIADialog(), signalClass (+1 more)
 
 ### Community 296 - "useCoalitionDetection.ts"
-Cohesion: 0.29
-Nodes (12): calculatePowerBalance(), calculateSimilarity(), clusterStakeholders(), Coalition, CoalitionAnalysis, detectInfluenceClusters(), detectInfluenceRelationships(), detectKeyConnections() (+4 more)
+Cohesion: 0.22
+Nodes (15): B. Fios quebrados (funcionalidade que não fecha o ciclo), CopyAnalyzer(), PersuasionFrameworks(), calculatePowerBalance(), calculateSimilarity(), clusterStakeholders(), Coalition, CoalitionAnalysis (+7 more)
 
 ### Community 297 - "useContactBehavior.ts"
 Cohesion: 0.15
@@ -3704,9 +3684,9 @@ Nodes (6): formatContactName(), formatPhoneDisplay(), LOWERCASE_WORDS, normalize
 Cohesion: 0.18
 Nodes (8): aggregateByLabel(), ContactsWithMostDownvotes(), InsightFeedbackAnalytics(), Kind, KIND_LABEL, LabelAgg, Row, useFeedbackData()
 
-### Community 300 - "20260321133652_create_singu_tables_batch1_of_3.sql"
-Cohesion: 0.09
-Nodes (41): idx_client_values_contact, idx_cognitive_bias_history_analyzed_at, idx_cognitive_bias_history_contact_id, idx_cognitive_bias_history_user_id, idx_contact_time_analysis_contact, idx_emotional_states_contact, idx_emotional_states_created, idx_eq_analysis_history_analyzed_at (+33 more)
+### Community 300 - "InteracoesContent.tsx"
+Cohesion: 0.15
+Nodes (10): filterConfigs, InsightsPanel, ActivityHeatmapChart, InteracoesContent(), interactionColors, interactionIcons, interactionLabels, normalize() (+2 more)
 
 ### Community 301 - "companyQueries.ts"
 Cohesion: 0.23
@@ -3736,9 +3716,9 @@ Nodes (11): public.vw_singu_data_health, pg_catalog.pg_constraint, pg_catalog.pg
 Cohesion: 0.17
 Nodes (11): 1. Auditoria com mascaramento, 2. Assinatura HMAC SHA-256 + anti-replay, 3. Quotas mensais por webhook, 4. Dry-run e Replay, ADR-015 — Connections Governance, HMAC e Quotas, Consequências, Contexto, Decisão (+3 more)
 
-### Community 308 - "zapp_history.master_dashboard"
+### Community 308 - "carrier_scores"
 Cohesion: 0.05
-Nodes (42): zapp_history.async_request_log, zapp_history.v_budget_sensitivity, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_competitor_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento (+34 more)
+Nodes (35): carrier_qualification_config, carrier_scores, idx_carrier_scores_score_geral, idx_carrier_scores_segment, idx_carrier_scores_trend, carriers, fn_recalcular_carrier_score(), config_regras_negocio (+27 more)
 
 ### Community 309 - "Achados"
 Cohesion: 0.12
@@ -3748,13 +3728,13 @@ Nodes (16): Achados, 🗄️ Achados — Banco de Dados & Migrations, [ALTA] BD-
 Cohesion: 0.17
 Nodes (11): 📊 Análise Exaustiva do Banco de Dados - RelateIQ, Changelog, Contagem de Registros, Diagrama ER (Simplificado), Inventário de Tabelas, Resumo Executivo, Status Atual, 📋 Sumário (+3 more)
 
-### Community 311 - "20260722001941_wave178_idx_remaining_unindexed_fks.sql"
-Cohesion: 0.05
-Nodes (40): public.carrier_evaluations, public.carrier_homologations, public.economic_group_members, public.supplier_evaluations, idx_cadence_enrollments_cadence_id, idx_campaign_members_campaign_id, idx_carrier_evaluations_carrier_id, idx_carrier_homologations_carrier_id (+32 more)
+### Community 311 - "gerar-rotas.mjs"
+Cohesion: 0.10
+Nodes (33): constantesDeString(), extrairChamadas(), semLiteraisDeString(), ehTeste(), gerarEdgeTabela(), listarTs(), main(), RAIZ_PADRAO (+25 more)
 
-### Community 312 - "Achados"
-Cohesion: 0.08
-Nodes (27): A. Dado fictício apresentado como métrica, Achados, Arquivos que inspecionei, C. Funções órfãs (nenhum caminho de execução), Contradições com a documentação existente, D. Provedores de IA e secrets — mapa consolidado, E. Boas práticas observadas (contraponto), Estado — Inteligência, IA e Voz (+19 more)
+### Community 312 - "requireCronSecretOrAuth"
+Cohesion: 0.04
+Nodes (55): Auditoria 03 — Marketing, automação e canais/integrações (HEAD e77396e), Contagem, Itens não implementados ou parciais, Já resolvido desde os docs antigos (com evidência), Leitura de negócio que muda decisão, A-10 · 🟡 MÉDIO — Zero secrets de backend documentados no `.env.example`, A-11 · 🔵 BAIXO — Host divergente no gateway de IA, A-12 · 🔵 BAIXO — Terceiros no frontend fora de qualquer inventário (+47 more)
 
 ### Community 313 - "pushNotifications.ts"
 Cohesion: 0.16
@@ -3768,9 +3748,9 @@ Nodes (11): 10. Anexos, 1. Resumo executivo, 2. Timeline (UTC), 3. O que foi bem
 Cohesion: 0.17
 Nodes (12): Arquivos Removidos - Fase 1, Arquivos Removidos - Fase 2, Arquivos Removidos - Fase 3, Componentes Não Utilizados, Componentes Não Utilizados, Correções de Tipagem, ✅ Correções Realizadas (v4.0), Documentação Obsoleta (+4 more)
 
-### Community 316 - "C1 — Documentos de produto, UX, QA, dívida técnica e auditorias × código real"
-Cohesion: 0.04
-Nodes (50): 6. Observabilidade, 05 — Segurança, acesso, LGPD, administração, observabilidade, SRE e DR, Contagem, Itens não entregues (🟨, ❌, ❔), Contradições com a documentação existente, audit_report.md (2026-05-14), AUDITORIA_COMPLETA_SISTEMA.md (2026-07-19, plano de remediação em 50 etapas), CHANGELOG.md (+42 more)
+### Community 316 - "Fatia A — Documentos da raiz + memória Lovable (.lovable/plan.md + 98 arquivos de .lovable/memory) + .devin/.windsurf"
+Cohesion: 0.10
+Nodes (17): audit_report.md (2026-05-14), CHANGELOG.md, CONTRIBUTING.md, .devin/skills/graphify + .windsurf/rules/graphify.md, Fatia A — Documentos da raiz + memória Lovable (.lovable/plan.md + 98 arquivos de .lovable/memory) + .devin/.windsurf, HANDOFF.md, .hermes.md / tmp_view_check.js, Itens NÃO VERIFICADOS (dependem do banco/infra remotos) (+9 more)
 
 ### Community 317 - "🛡️ Camadas de Proteção"
 Cohesion: 0.17
@@ -3788,9 +3768,9 @@ Nodes (9): public.enqueue_behavioral_profile_regen, public.update_bpr_queue_upda
 Cohesion: 0.13
 Nodes (15): 🤖 Agentes de IA, 🏗️ Arquitetura, 🚀 Como rodar localmente, 🤝 Contribuindo, Credencial dos scripts administrativos, Gate RLS com rollback, 📄 Licença, 🧩 Módulos principais (+7 more)
 
-### Community 321 - "command.tsx"
-Cohesion: 0.10
-Nodes (15): cmdk, @radix-ui/react-dialog, Command, CommandDialog, CommandDialogProps, CommandEmpty, CommandGroup, CommandInput (+7 more)
+### Community 321 - "20260321133652_create_singu_tables_batch1_of_3.sql"
+Cohesion: 0.09
+Nodes (41): idx_client_values_contact, idx_cognitive_bias_history_analyzed_at, idx_cognitive_bias_history_contact_id, idx_cognitive_bias_history_user_id, idx_contact_time_analysis_contact, idx_emotional_states_contact, idx_emotional_states_created, idx_eq_analysis_history_analyzed_at (+33 more)
 
 ### Community 322 - "password-migration-reset.tsx"
 Cohesion: 0.17
@@ -3806,35 +3786,35 @@ Nodes (40): ref_npm_postgres_3_4_4, avaliar(), Ciclo, cmpLsn(), criarColetor(), 
 
 ### Community 325 - "zapp_history.master_dashboard"
 Cohesion: 0.05
-Nodes (39): zapp_history.async_request_log, zapp_history.v_budget_sensitivity, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_competitor_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento (+31 more)
+Nodes (42): zapp_history.async_request_log, zapp_history.v_budget_sensitivity, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_competitor_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento (+34 more)
 
-### Community 326 - "O que está BOM (auditado)"
-Cohesion: 0.10
-Nodes (8): O que está BOM (auditado), ConversationAnalysisCard(), RelationshipKPIsDashboard(), DashboardErrorBoundary, ErrorBoundary, ErrorBoundaryWrapperProps, Props, State
+### Community 326 - "ErrorBoundary.tsx"
+Cohesion: 0.17
+Nodes (4): ErrorBoundary, ErrorBoundaryWrapperProps, Props, State
 
 ### Community 327 - "RelatoriosFixosBar.tsx"
 Cohesion: 0.23
 Nodes (10): buildSummary(), CHANNEL_LABELS, ChipProps, PresetChip(), Props, RelatoriosFixosBar, buildPreview(), CHANNEL_LABELS (+2 more)
 
-### Community 328 - "InfiniteScrollSentinel.tsx"
-Cohesion: 0.20
-Nodes (5): ComfortableItemSkeletonProps, CompactItemSkeletonProps, InfiniteScrollSentinel, Props, SKELETON_VARIANTS
+### Community 328 - "20260722001941_wave178_idx_remaining_unindexed_fks.sql"
+Cohesion: 0.05
+Nodes (40): public.carrier_evaluations, public.carrier_homologations, public.economic_group_members, public.supplier_evaluations, idx_cadence_enrollments_cadence_id, idx_campaign_members_campaign_id, idx_carrier_evaluations_carrier_id, idx_carrier_homologations_carrier_id (+32 more)
 
 ### Community 329 - "StatusIndicators.tsx"
 Cohesion: 0.17
 Nodes (10): colorClasses, ConnectionStatusProps, LiveIndicator(), LiveIndicatorProps, PulsingDot(), PulsingDotProps, sizeClasses, statusColors (+2 more)
 
-### Community 330 - "sql-raiz.test.mjs"
-Cohesion: 0.10
-Nodes (30): AQUI, efemero, padrao, sessao(), alvo(), AQUI, CATALOGO, check() (+22 more)
+### Community 330 - "zapp_history.master_dashboard"
+Cohesion: 0.05
+Nodes (39): zapp_history.async_request_log, zapp_history.v_budget_sensitivity, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_competitor_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento (+31 more)
 
 ### Community 331 - "form.tsx"
-Cohesion: 0.17
-Nodes (13): @radix-ui/react-label, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext, FormItemContextValue (+5 more)
+Cohesion: 0.23
+Nodes (10): FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext, FormItemContextValue, FormLabel (+2 more)
 
 ### Community 332 - "domain/validationSchemas.ts"
-Cohesion: 0.14
-Nodes (13): cnpjSchema, CompanyFormData, companyFormSchema, ContactFormData, contactFormSchema, emailSchema, InteractionFormData, interactionFormSchema (+5 more)
+Cohesion: 0.08
+Nodes (23): PipelineFilterBar(), Props, countActiveFilters(), EMPTY_PIPELINE_FILTERS, PipelineFilters, DealStage, dealStageSchema, ForecastConfidenceInput (+15 more)
 
 ### Community 333 - "intelSnapshot.ts"
 Cohesion: 0.21
@@ -3853,8 +3833,8 @@ Cohesion: 0.24
 Nodes (11): emptyStateMessages, errorMessages, getEmptyStateMessage(), getErrorMessage(), getGreeting(), getLoadingMessage(), getRandomMessage(), getSuccessMessage() (+3 more)
 
 ### Community 337 - "enneagram.ts"
-Cohesion: 0.07
-Nodes (24): BIG_FIVE_TRAITS, BigFiveProfile, BigFiveScore, BigFiveTrait, BigFiveTraitInfo, getBigFiveDescription(), ENNEAGRAM_TRIADS, ENNEAGRAM_TYPES (+16 more)
+Cohesion: 0.17
+Nodes (10): ENNEAGRAM_TRIADS, ENNEAGRAM_TYPES, EnneagramCenter, EnneagramHealthLevel, EnneagramProfile, EnneagramTriad, EnneagramType, EnneagramTypeInfo (+2 more)
 
 ### Community 338 - "metaprograms.ts"
 Cohesion: 0.17
@@ -3872,33 +3852,33 @@ Nodes (11): idx_seq_events_contact, idx_seq_events_enrollment, idx_seq_events_us
 Cohesion: 0.24
 Nodes (11): public.rodizio_aplicar_onda(), public.rodizio_closer_executar(), public.rodizio_reverter_execucao(), public.rodizio_sdr_executar(), public.customer_events, public.customer_ownership_history, public.customer_rotation_state, public.customers (+3 more)
 
-### Community 342 - "zapp_history.master_dashboard"
-Cohesion: 0.05
-Nodes (37): zapp_history.async_request_log, zapp_history.v_budget_sensitivity, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_competitor_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento (+29 more)
+### Community 342 - "empty-state.tsx"
+Cohesion: 0.12
+Nodes (13): ✅ Checklist do PR (autor), Banco, Edge Functions e CI — referência para agentes, CI (`.github/workflows/ci.yml`), Código (front), Migrations (`supabase/migrations/`), 14. `docs/ARCHITECTURE.md`, EmptyState(), EmptyStateAction (+5 more)
 
-### Community 343 - "20260321133745_create_singu_tables_batch2_of_3.sql"
-Cohesion: 0.10
-Nodes (36): idx_disc_analysis_history_analyzed_at, idx_disc_analysis_history_contact, idx_disc_analysis_history_user, idx_disc_communication_logs_contact, idx_disc_conversion_metrics_user, idx_rfm_analysis_contact, idx_rfm_analysis_scores, idx_rfm_analysis_segment (+28 more)
+### Community 343 - "ADR-014 — Connections Observability & Resilience"
+Cohesion: 0.18
+Nodes (10): 1. Dead-Letter Queue com retry exponencial, 3. Alertas proativos via triggers DB, 4. SLO formal, ADR-014 — Connections Observability & Resilience, Consequências, Contexto, Decisão, Negativas (+2 more)
 
 ### Community 344 - "🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM"
 Cohesion: 0.18
 Nodes (10): 1. 📑 RESUMO EXECUTIVO, 2.1 Módulos Implementados (Core & Intel), 2.2 Módulos a Implementar / Em Evolução, 2. 🏗️ INVENTÁRIO DE MÓDULOS E FUNCIONALIDADES, 3. 🔍 EVIDÊNCIAS TÉCNICAS RASTREÁVEIS, 4. ⚖️ MATRIZ DE RISCO (AUDITORIA), 5. ✅ CHECKLIST OPERACIONAL DE AUDITORIA CONTÍNUA, 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM (+2 more)
 
-### Community 345 - "20260720150318_composite_indexes_and_updated_at_triggers.sql"
-Cohesion: 0.09
-Nodes (35): idx_deals_user_created, idx_insights_contact_created, idx_notifications_user_created, idx_relationship_score_history_contact_measured, idx_tasks_user_created, public.deals, public.insights, public.notifications (+27 more)
-
-### Community 346 - "Analytics.tsx"
-Cohesion: 0.07
-Nodes (19): AdvancedAnalyticsTab, Analytics(), AnalyticsEngagementTab(), AnalyticsEngagementTabProps, AnalyticsSentimentTab(), AnalyticsSentimentTabProps, SentimentItem, BehavioralIntelSummaryWidget (+11 more)
-
-### Community 347 - "empty-state.tsx"
-Cohesion: 0.08
-Nodes (23): ✅ Checklist do PR (autor), Banco, Edge Functions e CI — referência para agentes, CI (`.github/workflows/ci.yml`), Código (front), Migrations (`supabase/migrations/`), 1. Banco de dados corrompido / drop acidental, 2. Edge Function quebrada após deploy, 3. Vazamento de secret / credencial comprometida (+15 more)
-
-### Community 348 - "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql"
+### Community 345 - "sql-raiz.test.mjs"
 Cohesion: 0.10
-Nodes (33): public.bitrix24_sync_logs, public.chat_conversations, public.chat_messages, public.client_portfolio, public.dashboard_layouts, public.demand_forecasts, public.digital_signatures, public.document_signers (+25 more)
+Nodes (30): AQUI, efemero, padrao, sessao(), alvo(), AQUI, CATALOGO, check() (+22 more)
+
+### Community 346 - "🧠 MÓDULO 2: 10 FRAMEWORKS DE COMPORTAMENTO HUMANO"
+Cohesion: 0.18
+Nodes (11): 2.10 Rapport & Espelhamento, 2.1 DISC Profile, 2.2 VAK/D (Visual, Auditivo, Cinestésico), 2.3 Metaprogramas, 2.4 Gatilhos Mentais, 2.5 Sleight of Mouth, 2.6 Estados Emocionais & Âncoras, 2.7 Valores & Critérios de Decisão (+3 more)
+
+### Community 347 - "SINGU CRM — Disaster Recovery Plan"
+Cohesion: 0.17
+Nodes (12): 1. Banco de dados corrompido / drop acidental, 2. Edge Function quebrada após deploy, 3. Vazamento de secret / credencial comprometida, 4. Frontend completamente inacessível, 5. Banco externo (Supabase legado) inacessível, 🗂️ Backups, 📞 Cadeia de escalation, 🔥 Cenários cobertos (+4 more)
+
+### Community 348 - "useErpData.ts"
+Cohesion: 0.21
+Nodes (11): 4. ERP: nenhuma das tabelas consultadas está liberada no proxy, Core CRM (doc 01), CANDIDATE_PRODUCT_TABLES, CANDIDATE_PROPOSAL_TABLES, ErpProduct, ErpProposal, ErpStats, tryFetch() (+3 more)
 
 ### Community 349 - "Estado — Camada de Dados e Backend"
 Cohesion: 0.10
@@ -3912,9 +3892,9 @@ Nodes (11): Checklist de validação pós-aplicação, Conteúdo do pacote (`scr
 Cohesion: 0.20
 Nodes (10): 1. Resumo Executivo, 2. Impacto, 4. Análise de Causa Raiz (5-Whys), 5. Fatores Contribuintes, 6. O que funcionou bem, 7. Action Items, 8. Lessons Learned, 9. Declaração Blameless (+2 more)
 
-### Community 352 - "healthy"
-Cohesion: 0.11
-Nodes (20): docs/RUNBOOK.md, 3. Timeline (BRT), 1. Resumo Executivo, 2. Impacto, 3. Timeline (BRT), 4. Análise de Causa Raiz (5-Whys), 5. Fatores Contribuintes, 6. O que funcionou bem (+12 more)
+### Community 352 - "Post-Mortem — {Título do Incidente}"
+Cohesion: 0.20
+Nodes (10): 1. Resumo Executivo, 2. Impacto, 4. Análise de Causa Raiz (5-Whys), 5. Fatores Contribuintes, 6. O que funcionou bem, 7. Action Items, 8. Lessons Learned, 9. Declaração Blameless (+2 more)
 
 ### Community 353 - "Eliminação de `as any` - 12 Correções"
 Cohesion: 0.18
@@ -3924,9 +3904,9 @@ Nodes (11): 1. src/pages/Index.tsx - JSONB Tipado, 2. src/hooks/usePersonalizedO
 Cohesion: 0.18
 Nodes (10): 1. Prepare (T+0h), 2. Activate (T+24h), 3. Grace period (T+24h → T+48h), 4. Retire (T+48h), Fluxo (T = timeline), Princípios, Quando rotacionar, Referências (+2 more)
 
-### Community 355 - "4. 🧠 Módulo DISC Enterprise"
-Cohesion: 0.22
-Nodes (9): ARCHITECTURE.md (raiz), 4.1 Análise Automática (`useDISCAutoAnalysis`), 4.2 Histórico de Análises (`disc_analysis_history`), 4.3 Componentes UI, 4.4 Configuração de Perfil (`disc_profile_config`), 4.5 Logs de Comunicação (`disc_communication_logs`), 4.6 Métricas de Conversão (`disc_conversion_metrics`), 4. 🧠 Módulo DISC Enterprise (+1 more)
+### Community 355 - "zapp_history.master_dashboard"
+Cohesion: 0.05
+Nodes (37): zapp_history.async_request_log, zapp_history.v_budget_sensitivity, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_competitor_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento (+29 more)
 
 ### Community 356 - "useValidationQueue.ts"
 Cohesion: 0.20
@@ -3949,8 +3929,8 @@ Cohesion: 0.18
 Nodes (9): @radix-ui/react-dropdown-menu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSubContent (+1 more)
 
 ### Community 361 - "toast.tsx"
-Cohesion: 0.20
-Nodes (10): @radix-ui/react-toast, Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle (+2 more)
+Cohesion: 0.09
+Nodes (21): class-variance-authority, @radix-ui/react-label, @radix-ui/react-toast, Alert, AlertDescription, AlertTitle, alertVariants, Button (+13 more)
 
 ### Community 362 - "public.get_deal_room_by_token"
 Cohesion: 0.17
@@ -3965,8 +3945,8 @@ Cohesion: 0.35
 Nodes (9): EventCard(), EventCardProps, getCardEventColor(), getCardEventIcon(), getEventColor(), getEventIcon(), getUrgencyColor(), ImportantDatesCalendar (+1 more)
 
 ### Community 365 - "ContextualLoader.tsx"
-Cohesion: 0.18
-Nodes (10): contextColors, contextIcons, ContextualLoaderProps, LoaderContext, OverlayLoader(), OverlayLoaderProps, PageLoader(), sizeClasses (+2 more)
+Cohesion: 0.10
+Nodes (19): 4.8 Componentes de Feedback/UX, Placeholders e "em breve", ContextualHelp(), ContextualHelpProps, FeatureHighlight(), InlineHelp(), sizeClasses, contextColors (+11 more)
 
 ### Community 366 - "ProximosPassosCard.tsx"
 Cohesion: 0.05
@@ -3976,9 +3956,9 @@ Nodes (42): AgendarReuniaoForm, AgendarReuniaoFormComponent(), DURATION_OPTIONS,
 Cohesion: 0.07
 Nodes (29): AdvancedSearchBar, CHANNEL_ICON_META, CompanyOption, ContactOption, EntityPickerProps, Props, arraysEqual(), CanaisQuickFilter (+21 more)
 
-### Community 368 - "ReminderCard.tsx"
-Cohesion: 0.20
-Nodes (8): priorityBadgeColors, priorityColors, ReminderCard(), ReminderCardProps, typeColors, typeIcons, SmartRemindersPanelProps, typeLabels
+### Community 368 - "20260321133745_create_singu_tables_batch2_of_3.sql"
+Cohesion: 0.10
+Nodes (36): idx_disc_analysis_history_analyzed_at, idx_disc_analysis_history_contact, idx_disc_analysis_history_user, idx_disc_communication_logs_contact, idx_disc_conversion_metrics_user, idx_rfm_analysis_contact, idx_rfm_analysis_scores, idx_rfm_analysis_segment (+28 more)
 
 ### Community 370 - "useAutomationRules.ts"
 Cohesion: 0.18
@@ -3988,9 +3968,9 @@ Nodes (9): ACTION_OPTIONS, ActionType, AutomationAction, AutomationCondition, Au
 Cohesion: 0.29
 Nodes (10): ConvEntity, ConvFilters, ConvInterpretation, ConvResultItem, executeFilters(), InteractionRow, loadHistory(), pushHistory() (+2 more)
 
-### Community 372 - "zapp_history.master_dashboard"
-Cohesion: 0.06
-Nodes (33): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade (+25 more)
+### Community 372 - "useFicha360Filters.ts"
+Cohesion: 0.22
+Nodes (8): Options, useExternalInteractions(), normalize(), useFicha360ChannelCounts(), Ficha360Period, KNOWN_TAGS_SET, SetterOptions, VALID_PERIODS
 
 ### Community 373 - "useInboundActivityHeatmap.ts"
 Cohesion: 0.22
@@ -4008,9 +3988,9 @@ Nodes (10): FICHA360_CHANNELS, FICHA360_CHANNELS_SET, Ficha360Channel, findIgnor
 Cohesion: 0.25
 Nodes (8): AttemptRecord, attempts, checkRateLimit(), getLockoutDuration(), getRecord(), getRemainingAttempts(), LOCKOUT_DURATIONS_MS, recordFailedAttempt()
 
-### Community 377 - "harness.sh"
+### Community 377 - "20260720150318_composite_indexes_and_updated_at_triggers.sql"
 Cohesion: 0.09
-Nodes (19): as_pg(), eph(), eph_mkdb(), fail(), FAKE_LOG, falsy(), finish(), has() (+11 more)
+Nodes (35): idx_deals_user_created, idx_insights_contact_created, idx_notifications_user_created, idx_relationship_score_history_contact_measured, idx_tasks_user_created, public.deals, public.insights, public.notifications (+27 more)
 
 ### Community 378 - "20260111162422_931d8ea9-50f0-4793-b167-51ddb862bc64.sql"
 Cohesion: 0.33
@@ -4053,7 +4033,7 @@ Cohesion: 0.18
 Nodes (10): public.rodizio_reverter_execucao(), public.rodizio_sugerir_distribuicao(), public.companies, public.customer_events, public.customer_ownership_history, public.customer_rotation_state, public.customers, public.rodizio_distribuicao_staging (+2 more)
 
 ### Community 388 - "🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM"
-Cohesion: 0.20
+Cohesion: 0.17
 Nodes (10): 1. 📑 RESUMO EXECUTIVO, 2.1 Módulos Implementados (Core & Intel), 2.2 Módulos a Implementar / Em Evolução, 2. 🏗️ INVENTÁRIO DE MÓDULOS E FUNCIONALIDADES, 3. 🔍 EVIDÊNCIAS TÉCNICAS RASTREÁVEIS, 4. ⚖️ MATRIZ DE RISCO (AUDITORIA), 5. ✅ CHECKLIST OPERACIONAL DE AUDITORIA CONTÍNUA, 🔍 RELATÓRIO DE AUDITORIA ENTERPRISE — SINGU CRM (+2 more)
 
 ### Community 389 - "adr/README.md"
@@ -4068,9 +4048,9 @@ Nodes (11): 1. Gate a11y no CI via vitest-axe, 3. Component Gallery v2, 4. CHANG
 Cohesion: 0.20
 Nodes (9): 1. Rate limiting + validação Zod nos endpoints públicos, 2. Criptografia simétrica (AES via `pgcrypto`), 3. Health check integrado, 4. Logs unificados, 5. Documentação, ADR-013: Hardening do Módulo de Conexões (Rodada J), Consequências, Contexto (+1 more)
 
-### Community 392 - "WebhookSnippetsSheet"
-Cohesion: 0.13
-Nodes (14): 1. Schema Discovery via `information_schema`, 2. Templates de Webhook, 3. Snippets generators, 4. MCP server v1.2.0, ADR-016 — Federação, Schema Discovery & Developer Experience (Rodada M), Alternativas descartadas, Consequências, Contexto (+6 more)
+### Community 392 - "ADR-016 — Federação, Schema Discovery & Developer Experience (Rodada M)"
+Cohesion: 0.20
+Nodes (9): 1. Schema Discovery via `information_schema`, 2. Templates de Webhook, 3. Snippets generators, 4. MCP server v1.2.0, ADR-016 — Federação, Schema Discovery & Developer Experience (Rodada M), Alternativas descartadas, Consequências, Contexto (+1 more)
 
 ### Community 393 - "ADR-018: Hardening — Strict Mode, Feature Flags e Optimistic Locking"
 Cohesion: 0.20
@@ -4096,33 +4076,33 @@ Nodes (9): 20.1 Busca Global (`GlobalSearch`), 20.2 Predefinições de Busca (`u
 Cohesion: 0.22
 Nodes (8): BestTimeHeatmapResult, buildEmpty(), DAY_LABELS, HEATMAP_CONSTANTS, HeatmapCell, InteractionRow, TopSlot, useBestTimeHeatmap()
 
-### Community 399 - "test_generate_fatos.py"
-Cohesion: 0.13
-Nodes (10): CliRobustnessTests, DoBlockTests, HostileSqlTests, PolicyLifecycleTests, CompletedProcess, Path, skipUnless, Fatos extraídos do SQL e robustez do gerador de regras (offline: sem banco, sem… (+2 more)
+### Community 399 - "3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)"
+Cohesion: 0.08
+Nodes (32): Itens que docs antigos davam como faltando e que JÁ estão resolvidos (não reabrir), 07 — Experiência de uso e promessas dos documentos de produto/raiz × código (HEAD `e77396e`, 2026-11-26), 3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência), Contagem, 10. Dados fictícios (`Math.random`) em hooks de inteligência, Erro de precisão em R9, Dados sem produtor ou sem consumidor, 9. O que foi resolvido desde a auditoria de 16/08 (+24 more)
 
 ### Community 400 - "useVoiceAIHealth.ts"
 Cohesion: 0.24
 Nodes (8): Arquitetura, Intenções Testadas, Serviços Verificados, fetchVoiceHealth(), useRefreshVoiceHealth(), useVoiceAIHealth(), VoiceAIHealth, VoiceServiceCheck
 
-### Community 401 - "Rodada 29/10 — Onda C: Polimento ESLint Runtime & Ratchet CI"
-Cohesion: 0.25
-Nodes (7): Arquivos tocados (10), Estado final (10/10), Inventário inicial (baseline), Próxima onda, Ratchet CI ativado, ReDoS — veredicto das 21 regex super-linear, Rodada 29/10 — Onda C: Polimento ESLint Runtime & Ratchet CI
+### Community 401 - "lead-scorer/index.ts"
+Cohesion: 0.06
+Nodes (45): Achados, [ALTA] SEC-2. `external-data` concede CRUD total na base externa a qualquer autenticado (RLS 100% contornado), [ALTA] SEC-3. Webhooks com service_role e SEM verificação de assinatura/segredo, [BAIXA] SEC-7. Injeção de filtro PostgREST no `mcp-server`, [CRÍTICA] SEC-1. Views `*_public` expõem tokens-segredo a `anon` → enumerar e assinar documentos de terceiros, [MÉDIA] SEC-5. CORS aberto a qualquer subdomínio `*.lovable.app`/`*.lovableproject.com`, e `*` literal em ~35 funções, [MÉDIA] SEC-6. SSRF autenticado em `connection-tester`, `external-data` (+37 more)
 
 ### Community 402 - "20261005230000_fix_contacts_companies_write_triggers.sql"
 Cohesion: 0.24
 Nodes (4): public.audit_trigger_func(), public.trigger_log_interaction_activity(), pg_attribute, pg_index
 
-### Community 403 - "supplier_evaluations"
-Cohesion: 0.07
-Nodes (26): idx_supplier_evaluations_avaliador, idx_supplier_evaluations_data, idx_supplier_evaluations_supplier, idx_supplier_evaluations_supplier_data, suppliers, users, supplier_evaluations, idx_supplier_score_history_supplier (+18 more)
+### Community 403 - "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql"
+Cohesion: 0.10
+Nodes (33): public.bitrix24_sync_logs, public.chat_conversations, public.chat_messages, public.client_portfolio, public.dashboard_layouts, public.demand_forecasts, public.digital_signatures, public.document_signers (+25 more)
 
 ### Community 404 - "alert-dialog.tsx"
 Cohesion: 0.20
 Nodes (7): @radix-ui/react-alert-dialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogOverlay, AlertDialogTitle
 
-### Community 405 - "SectionFrame.tsx"
-Cohesion: 0.10
-Nodes (20): CommonEventsTimeline(), CommonEventsTimelineProps, InteractionLite, CrossRefInsightsPanel(), CrossRefInsightsPanelProps, SEV_LABEL, EntityNotesPanel(), EntityNotesPanelProps (+12 more)
+### Community 405 - "zapp_history.master_dashboard"
+Cohesion: 0.06
+Nodes (33): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_company_sizes, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade (+25 more)
 
 ### Community 406 - "report_schema_compatibility.sql"
 Cohesion: 0.22
@@ -4140,17 +4120,21 @@ Nodes (8): BiasCard(), getPolarityColor(), getPolarityIcon(), HistoryRecord, His
 Cohesion: 0.09
 Nodes (11): .lovable/memory/architecture/*.md (4) + standards (1) + technical (1), ProviderErrorBoundary, KNOWN_CONTEXTS, withProviderCheck(), RouteAnnouncer(), routeTitles, SkipNav(), assertProviderOrder() (+3 more)
 
-### Community 410 - "useWinLoss.ts"
-Cohesion: 0.07
-Nodes (27): mocks, renderMutation(), saved, Competitor, competitorMetadataSchema, InsightSeverity, InsightType, normalizeCompetitor() (+19 more)
+### Community 410 - "AppLayout.tsx"
+Cohesion: 0.08
+Nodes (23): 4.1 Componentes de Layout, Header(), AIEmailComposer, AppLayout(), AppLayoutInner(), AppLayoutProps, AskCrmChat, getBreadcrumbs() (+15 more)
 
 ### Community 411 - "ObjectionsTrendChart.tsx"
 Cohesion: 0.27
 Nodes (9): DIRECTION_CLASS, DIRECTION_ICON, DIRECTION_LABEL, formatWeek(), formatWeekRange(), ObjectionsTrendChart, ObjectionsTrendChartImpl(), ObjectionsTrendTooltip() (+1 more)
 
-### Community 413 - "evolution-webhook/index.ts"
-Cohesion: 0.17
-Nodes (26): handleCall(), handleConnectionUpdate(), handleContactsUpsert(), handlePresenceUpdate(), findContactByPhone(), jsonResponse(), resolveInstanceOwner(), SupabaseAdminClient (+18 more)
+### Community 412 - "harness.sh"
+Cohesion: 0.09
+Nodes (19): as_pg(), eph(), eph_mkdb(), fail(), FAKE_LOG, falsy(), finish(), has() (+11 more)
+
+### Community 413 - "supplier_evaluations"
+Cohesion: 0.07
+Nodes (26): idx_supplier_evaluations_avaliador, idx_supplier_evaluations_data, idx_supplier_evaluations_supplier, idx_supplier_evaluations_supplier_data, suppliers, users, supplier_evaluations, idx_supplier_score_history_supplier (+18 more)
 
 ### Community 414 - "NavigationStackContext.tsx"
 Cohesion: 0.18
@@ -4165,20 +4149,20 @@ Cohesion: 0.20
 Nodes (8): AiGatewayActiveAlert, AiGatewayFunctionRow, AiGatewayHealth, AiGatewayHeatmapCell, AiGatewayModelRow, AiGatewayMttrRow, AiGatewayResolvedRow, AiGatewayWorstWindow
 
 ### Community 417 - "E — Camada de dados do front × contratos de backend (SINGU CRM v2)"
-Cohesion: 0.11
-Nodes (20): Drift types.ts × migrations, E — Camada de dados do front × contratos de backend (SINGU CRM v2), Fontes de verdade usadas e como interpretar, Observações fora do escopo (registradas por relevância), Resumo numérico, Tabelas/views chamadas pelo front e ausentes no backend, Top 10 lacunas de maior impacto, CompanyContato (+12 more)
+Cohesion: 0.09
+Nodes (24): Drift types.ts × migrations, E — Camada de dados do front × contratos de backend (SINGU CRM v2), Edge functions invocadas e ausentes, Fontes de verdade usadas e como interpretar, Observações fora do escopo (registradas por relevância), Resumo numérico, Tabelas/views chamadas pelo front e ausentes no backend, Top 10 lacunas de maior impacto (+16 more)
 
-### Community 418 - "zapp_history.master_dashboard"
-Cohesion: 0.06
-Nodes (30): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution (+22 more)
+### Community 418 - "useFicha360Domain.ts"
+Cohesion: 0.36
+Nodes (6): ContactIntelligence, ContactView360, ExternalInteraction, PassoFeedback, TrendWeeks, UseFicha360DomainProps
 
 ### Community 419 - "useContactSentimentTrend.ts"
 Cohesion: 0.29
 Nodes (9): formatLabel(), linearSlope(), SentimentPoint, SentimentStats, sentimentToValue(), SentimentTrendResult, startOfWeek(), TrendDirection (+1 more)
 
-### Community 420 - "useContactDetail.presence.test.tsx"
-Cohesion: 0.08
-Nodes (17): 3.1 Hooks de Dados Core, Alert, Company, Contact, ContactDetailData, Insight, Interaction, contact (+9 more)
+### Community 420 - "send-push-notification/index.ts"
+Cohesion: 0.10
+Nodes (22): RFC-8030, ref_npm_web_push_3_6_7, limiter, SendPayload, buildPayload(), deliver(), isAllowedPushEndpoint(), PUSH_HOST_SUFFIXES (+14 more)
 
 ### Community 421 - "useNLPAnalyticsData.ts"
 Cohesion: 0.29
@@ -4204,9 +4188,9 @@ Nodes (9): channelKey(), countOccurrences(), DateLike, entityKey(), getTime(), r
 Cohesion: 0.24
 Nodes (8): BehavioralRegenAudit(), exportCsv(), csvEscape(), formatDate(), PeriodKey, PERIODS, QueueRow, StatusFilter
 
-### Community 427 - "fixture-schema.sql"
-Cohesion: 0.10
-Nodes (24): public.touch, auth.identities, auth.users, contacts_touch, cron.job, public.audit_log, public.audit_log_2026_01, public.behavioral_profile_regen_queue (+16 more)
+### Community 427 - ".write"
+Cohesion: 0.14
+Nodes (9): CliRobustnessTests, DoBlockTests, HostileSqlTests, PolicyLifecycleTests, CompletedProcess, Path, skipUnless, RepoCase (+1 more)
 
 ### Community 428 - "telemetry-helpers.test.ts"
 Cohesion: 0.20
@@ -4248,9 +4232,9 @@ Nodes (8): public.multiplix_search_audience(), com_endereco, contato_principal, 
 Cohesion: 0.20
 Nodes (8): public.multiplix_search_audience(), com_endereco, contato_principal, filtrado, public.company_addresses, public.company_phones, public.contact_phones, public.contacts
 
-### Community 438 - "20260109144945_baseline_tabelas_fundadoras.sql"
-Cohesion: 0.13
-Nodes (26): idx_activities_created_at, idx_activities_user_id, idx_alerts_dismissed, idx_alerts_user_id, idx_companies_user_id, idx_contacts_company_id, idx_contacts_user_id, idx_insights_contact_id (+18 more)
+### Community 438 - "evolution-webhook/index.ts"
+Cohesion: 0.17
+Nodes (26): handleCall(), handleConnectionUpdate(), handleContactsUpsert(), handlePresenceUpdate(), findContactByPhone(), jsonResponse(), resolveInstanceOwner(), SupabaseAdminClient (+18 more)
 
 ### Community 439 - "SINGU CRM — Dicionário de Dados"
 Cohesion: 0.20
@@ -4316,17 +4300,17 @@ Nodes (9): log_behavioral_change, log_contact_behavior_change, log_contact_busin
 Cohesion: 0.28
 Nodes (7): Anomalias Detectadas, Arquitetura, Status, EmailPipelineHealth, fetchPipelineHealth(), useEmailPipelineHealth(), useRefreshPipelineHealth()
 
-### Community 455 - "20260408195933_zapp_history_02_base_tables.sql"
-Cohesion: 0.12
-Nodes (27): idx_conversations_assigned, idx_conversations_company, idx_conversations_contact, idx_conversations_remote_jid, idx_conversations_status, idx_messages_contact_created, idx_messages_content_fts, idx_messages_conversation (+19 more)
+### Community 455 - "zapp_history.master_dashboard"
+Cohesion: 0.06
+Nodes (30): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution (+22 more)
 
 ### Community 456 - "useSmsCampaigns.ts"
 Cohesion: 0.28
 Nodes (7): CreateSmsCampaignInput, SmsCampaign, SmsCampaignRecipient, SmsTemplate, useSmsCampaignRecipients(), useSmsCampaigns(), useSmsTemplates()
 
-### Community 457 - ".lovable/memory/features/*.md (57 arquivos)"
-Cohesion: 0.09
-Nodes (18): .lovable/memory/features/*.md (57 arquivos), Playground (cURL/Snippets), AuditDiffViewer(), AuditDiffViewerProps, formatValue(), getChangedFields(), CodeExample(), TechTooltip() (+10 more)
+### Community 457 - "useUnifiedNotifications.ts"
+Cohesion: 0.33
+Nodes (4): UnifiedNotificationsBell(), PRIORITY_RANK, UnifiedNotification, useUnifiedNotifications()
 
 ### Community 458 - "20260509180917_b4306156-1d1c-4efd-b41f-571c86e0d338.sql"
 Cohesion: 0.25
@@ -4344,17 +4328,17 @@ Nodes (8): @radix-ui/react-select, SelectContent, SelectItem, SelectLabel, Selec
 Cohesion: 0.22
 Nodes (5): vaul, DrawerContent, DrawerDescription, DrawerOverlay, DrawerTitle
 
-### Community 462 - "20260416230430_singu_triggers_batch_b.sql"
-Cohesion: 0.13
-Nodes (28): set_updated_at_life_events, set_updated_at_lux_intelligence, set_updated_at_purchase_history, set_updated_at_push_subscriptions, set_updated_at_rfm_analysis, set_updated_at_rfm_segment_config, set_updated_at_social_profiles, set_updated_at_social_scraping_schedule (+20 more)
+### Community 462 - "useContactDetail.presence.test.tsx"
+Cohesion: 0.08
+Nodes (17): 3.1 Hooks de Dados Core, Alert, Company, Contact, ContactDetailData, Insight, Interaction, contact (+9 more)
 
-### Community 463 - "3. Riscos estruturais, por gravidade"
+### Community 463 - "contact-detail-partial-failures.test.tsx"
 Cohesion: 0.07
-Nodes (28): 1. Veredito em uma tela, 2. Contagem honesta, 3. Riscos estruturais, por gravidade, 4. Integrações — estado consolidado, 5. O que está bom, 6. O que esta auditoria NÃO cobriu, 7. Correções feitas durante o trabalho, 8. Próximos passos (+20 more)
+Nodes (20): status(), company, contact, fresh, key, otherKey, populated, ReadError (+12 more)
 
-### Community 464 - "zapp_history.master_dashboard"
-Cohesion: 0.07
-Nodes (27): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution (+19 more)
+### Community 464 - ".source"
+Cohesion: 0.15
+Nodes (12): 📋 Tabela: `attribution_touchpoints`, 📋 Tabela: `crm_consent_audit_logs`, 📋 Tabela: `cs_health_signals`, 📋 Tabela: `insights`, 📋 Tabela: `people_intelligence_events`, ContractTests, FailureModeTests, IndiceCase (+4 more)
 
 ### Community 465 - "public.whatsapp_messages"
 Cohesion: 0.22
@@ -4372,33 +4356,33 @@ Nodes (8): BadgeVariant, CompanyCommercialTab(), dealStatusConfig, formatCurrenc
 Cohesion: 0.70
 Nodes (4): compareDates(), compareValues(), getSortValue(), sortArray()
 
-### Community 469 - "20260416230402_singu_triggers_batch_a.sql"
-Cohesion: 0.14
-Nodes (27): set_landing_pages_updated_at, set_updated_at_client_values, set_updated_at_communication_preferences, set_updated_at_compatibility_settings, set_updated_at_contact_cadence, set_updated_at_contact_preferences, set_updated_at_contact_relatives, set_updated_at_decision_criteria (+19 more)
+### Community 469 - "DailyBriefingCard.tsx"
+Cohesion: 0.36
+Nodes (8): Contact, DailyBriefingCard(), getGreeting(), Interaction, isToday(), isYesterday(), Props, todayKey()
 
-### Community 470 - "cenarios.mjs"
-Cohesion: 0.09
-Nodes (17): base(), comp(), fails, GERADOR, JS, KEEP, lazyNs(), PKG() (+9 more)
+### Community 470 - "O que está BOM (auditado)"
+Cohesion: 0.22
+Nodes (4): O que está BOM (auditado), ConversationAnalysisCard(), RelationshipKPIsDashboard(), DashboardErrorBoundary
 
-### Community 471 - "OfferSuggestionsElite.tsx"
-Cohesion: 0.09
-Nodes (19): Hooks stub/mock/incompletos, Props, SocialInsightsError(), PLATFORM_ICONS, Props, SocialIntelligencePanel(), AuditLogDrawer(), AuditLogEntry (+11 more)
-
-### Community 472 - "AppLayout.tsx"
+### Community 471 - "fixture-schema.sql"
 Cohesion: 0.10
-Nodes (18): 4.1 Componentes de Layout, Header(), AIEmailComposer, AppLayout(), AppLayoutInner(), AppLayoutProps, AskCrmChat, getBreadcrumbs() (+10 more)
+Nodes (24): public.touch, auth.identities, auth.users, contacts_touch, cron.job, public.audit_log, public.audit_log_2026_01, public.behavioral_profile_regen_queue (+16 more)
+
+### Community 472 - "20260109144945_baseline_tabelas_fundadoras.sql"
+Cohesion: 0.13
+Nodes (26): idx_activities_created_at, idx_activities_user_id, idx_alerts_dismissed, idx_alerts_user_id, idx_companies_user_id, idx_contacts_company_id, idx_contacts_user_id, idx_insights_contact_id (+18 more)
 
 ### Community 473 - "AutomationWizard.tsx"
 Cohesion: 0.31
 Nodes (6): AUTOMATION_TEMPLATES, AutomationTemplate, Props, GradeTarget, Props, WIZARD_STEPS
 
-### Community 474 - "Auditoria técnica total — SINGU CRM"
-Cohesion: 0.08
-Nodes (25): 1. Estado geral, 2. Contexto e escopo observado, 3. Mapa de conexões, 4. Achados, 5. Não verificado, 6. Reprodutibilidade, A-001 · [P1] · segurança/backend — `migrate-helper` pode devolver credenciais administrativas, A-002 · [P1] · infra — CI da `main` falha antes de criar jobs (+17 more)
+### Community 474 - "20260408195933_zapp_history_02_base_tables.sql"
+Cohesion: 0.12
+Nodes (27): idx_conversations_assigned, idx_conversations_company, idx_conversations_contact, idx_conversations_remote_jid, idx_conversations_status, idx_messages_contact_created, idx_messages_content_fts, idx_messages_conversation (+19 more)
 
-### Community 475 - "carnegieEagerWant.ts"
-Cohesion: 0.28
-Nodes (6): ALL_EAGER_WANT_KEYWORDS, CONTEXTUAL_KEYWORDS, EAGER_WANTS, generateEagerWantScript(), getEagerWantByCategory(), getTechniquesForWant()
+### Community 475 - "20260416230430_singu_triggers_batch_b.sql"
+Cohesion: 0.13
+Nodes (28): set_updated_at_life_events, set_updated_at_lux_intelligence, set_updated_at_purchase_history, set_updated_at_push_subscriptions, set_updated_at_rfm_analysis, set_updated_at_rfm_segment_config, set_updated_at_social_profiles, set_updated_at_social_scraping_schedule (+20 more)
 
 ### Community 476 - "communicationTrainingData.ts"
 Cohesion: 0.28
@@ -4412,17 +4396,17 @@ Nodes (7): getRecommendedPatterns(), getTemplatesByObjection(), SLEIGHT_OF_MOUTH
 Cohesion: 0.28
 Nodes (6): checkConflict(), COMPLETE_TRIGGER_CONFLICTS, COMPLETE_TRIGGER_SYNERGIES, getConflictSeverity(), getRecommendedCombos(), getSynergiesForTrigger()
 
-### Community 479 - "supabase-mgmt.mjs"
-Cohesion: 0.15
-Nodes (21): juntarInstrucoes(), classificarErro(), criarCliente(), consultar(), dormirPadrao(), ErroDeUso, executarPlano(), inteiro() (+13 more)
+### Community 479 - "zapp_history.master_dashboard"
+Cohesion: 0.07
+Nodes (27): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution (+19 more)
 
 ### Community 480 - "useContactTagsHistory.ts"
 Cohesion: 0.28
 Nodes (8): AuditRow, CATEGORIES, diffArrays(), TagCategory, TagDiff, TagHistoryEvent, toStringArray(), useContactTagsHistory()
 
-### Community 481 - "useDailyKpis.test.tsx"
-Cohesion: 0.25
-Nodes (5): DailyKpi, DailyStats, mocks, queryClient, useDailyKpis()
+### Community 481 - "20260416230402_singu_triggers_batch_a.sql"
+Cohesion: 0.14
+Nodes (27): set_landing_pages_updated_at, set_updated_at_client_values, set_updated_at_communication_preferences, set_updated_at_compatibility_settings, set_updated_at_contact_cadence, set_updated_at_contact_preferences, set_updated_at_contact_relatives, set_updated_at_decision_criteria (+19 more)
 
 ### Community 482 - "useDealForecastConfidence.ts"
 Cohesion: 0.28
@@ -4436,9 +4420,9 @@ Nodes (8): Entity360Related, Entity360Result, Entity360TimelineEvent, Entity360T
 Cohesion: 0.22
 Nodes (7): ConversationSummary, ConversationSummaryPendency, ConversationSummaryResult, ConversationSummarySignal, GenerateSummaryParams, InteractionPayload, SummaryHistoryItem
 
-### Community 485 - ".source"
-Cohesion: 0.19
-Nodes (8): 📋 Tabela: `insights`, ContractTests, FailureModeTests, IndiceCase, InvalidManifestTests, Path, skipUnless, stamp()
+### Community 485 - "4.4 Componentes de Analytics"
+Cohesion: 0.09
+Nodes (20): 3. Já resolvido (não reabrir), 4.4 Componentes de Analytics, AUDITORIA_SISTEMA.md (2026-03-15), ApproachRecommendationPanel(), ClientHealthPanel(), ClientHealthPanelProps, riskColors, statusColors (+12 more)
 
 ### Community 486 - "useNextPagePrefetch.ts"
 Cohesion: 0.28
@@ -4448,9 +4432,9 @@ Nodes (8): cancelIdle(), IdleCallback, IdleDeadline, IdleWindow, Options, Prefet
 Cohesion: 0.28
 Nodes (6): FEEDBACK_KEY(), PassoFeedback, PassoOutcome, RegisterFeedbackPayload, useProximoPassoFeedbacks(), useRegisterPassoFeedback()
 
-### Community 488 - "lead-scorer/index.ts"
-Cohesion: 0.08
-Nodes (38): Achados, [ALTA] SEC-2. `external-data` concede CRUD total na base externa a qualquer autenticado (RLS 100% contornado), [ALTA] SEC-3. Webhooks com service_role e SEM verificação de assinatura/segredo, [BAIXA] SEC-7. Injeção de filtro PostgREST no `mcp-server`, [CRÍTICA] SEC-1. Views `*_public` expõem tokens-segredo a `anon` → enumerar e assinar documentos de terceiros, [MÉDIA] SEC-5. CORS aberto a qualquer subdomínio `*.lovable.app`/`*.lovableproject.com`, e `*` literal em ~35 funções, [MÉDIA] SEC-6. SSRF autenticado em `connection-tester`, `external-data` (+30 more)
+### Community 488 - "lacunas/README.md"
+Cohesion: 0.10
+Nodes (11): 1. Números, 2. Leitura para decisão: as causas que explicam a maior parte dos pendentes, 3. Os 26 pendentes mais graves (por impacto no negócio), 4. Tudo o que não foi implementado (❌, 84 itens), 5. Já resolvidos (não reabrir), 6.1 Paridade de edges — e um achado que a primeira passada errou, 6.2 Build, typecheck, lint e testes — executados de verdade, 6. Verificação runtime de 29/11/2026 (reduz os ❔) (+3 more)
 
 ### Community 489 - "channelCountsCache.ts"
 Cohesion: 0.31
@@ -4464,9 +4448,9 @@ Nodes (5): DEFAULT_EXCERPT_PRESET, EXCERPT_PRESET_STORAGE_KEY, EXCERPT_WINDOW_PR
 Cohesion: 0.25
 Nodes (7): CHURN_WINDOW_VALUES, ChurnCsvRow, churnToCsv(), ChurnWindow, csvCell(), DEFAULT_CHURN_WINDOW, RFC-4180
 
-### Community 492 - "dados.sql"
+### Community 492 - "ContactDataTab.tsx"
 Cohesion: 0.10
-Nodes (20): public.mv_totais, public.tg_toca, clientes_nome_norm_idx, clientes_toca, mv_totais_pk, pedidos_abertos_idx, pedidos_cliente_dup_idx, pedidos_cliente_idx (+12 more)
+Nodes (18): Props, ConsentAuditCard(), ContactEnrichedCard(), Props, DataSummaryStrip, Props, EmailsCard, BitrixIntegrationCard() (+10 more)
 
 ### Community 493 - "Inbox.tsx"
 Cohesion: 0.25
@@ -4476,9 +4460,9 @@ Nodes (6): CHANNEL_META, ChannelFilter, channelFromInteractionType(), Inbox(), I
 Cohesion: 0.25
 Nodes (5): ALLOWED_TABLES, classifyDuration(), createTelemetryEntry(), ExternalDataRequest, TelemetryEntry
 
-### Community 495 - "check-test-inventory.mjs"
-Cohesion: 0.17
-Nodes (22): ref_child_process, ref_url, ALLOWLIST_DENO, ALLOWLIST_NODE, casaPadrao(), gitLsFilesOuDisco(), listarArquivosNoDisco(), visitar() (+14 more)
+### Community 495 - "Componentes e features órfãs"
+Cohesion: 0.13
+Nodes (19): 6. 🧪 Neuromarketing Enterprise — ✅ IMPLEMENTADO, 4.5 Componentes de Gatilhos/Templates, Componentes e features órfãs, NeuroBriefingCard(), NeurochemicalInfluenceMap(), NeuroCompatibilityAnalysis(), NeuroDecisionPath(), NeuroEnrichedTriggers() (+11 more)
 
 ### Community 496 - "20260411212046_c6a8c367-17de-4bf5-b40f-9c435f0288f4.sql"
 Cohesion: 0.33
@@ -4524,17 +4508,17 @@ Nodes (8): idx_ai_gateway_metrics_created, idx_ai_gateway_metrics_fn_created, pu
 Cohesion: 0.22
 Nodes (7): public.registrar_pedido_erp(), public.companies, public.config_regras_negocio, public.customer_ownership_history, public.customer_sdr_history, public.customers, public.interactions
 
-### Community 508 - "20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
-Cohesion: 0.16
-Nodes (24): idx_sales_activities_sale, idx_sales_activities_sp, idx_sales_activities_type, idx_sales_tasks_due, idx_sales_tasks_sp, idx_sales_tasks_status, public.activity_goals, public.cadence_steps (+16 more)
+### Community 508 - "supabase-mgmt.mjs"
+Cohesion: 0.15
+Nodes (21): juntarInstrucoes(), classificarErro(), criarCliente(), consultar(), dormirPadrao(), ErroDeUso, executarPlano(), inteiro() (+13 more)
 
 ### Community 509 - "restore-drill.integration.sh"
 Cohesion: 0.25
 Nodes (7): CRITICAL_TABLES, DRILL_DB_URL, PGPASSWORD, POSTGRES_PASSWORD, PROD_DB_URL, run_restore(), restore-drill.integration.sh script
 
-### Community 510 - "AGENTS.md — Singu_V2"
-Cohesion: 0.18
-Nodes (10): AGENTS.md — Singu_V2, Bugs e funcionalidades, Comandos, Como trabalhar, Comunicação, Contexto, Fluxo Git (vários agentes ao mesmo tempo), Ler quando (+2 more)
+### Community 510 - "dados.sql"
+Cohesion: 0.10
+Nodes (20): public.mv_totais, public.tg_toca, clientes_nome_norm_idx, clientes_toca, mv_totais_pk, pedidos_abertos_idx, pedidos_cliente_dup_idx, pedidos_cliente_idx (+12 more)
 
 ### Community 511 - "useExternalLookup.ts"
 Cohesion: 0.27
@@ -4544,17 +4528,17 @@ Nodes (10): [2.7.2] - 2026-04-20 — Rodada Q: Tracing E2E nos Hooks Críticos, 
 Cohesion: 0.25
 Nodes (8): connection_configs, incoming_webhooks, public.connection_anomalies, public.connection_quotas, public.connection_test_logs, public.incoming_webhook_dlq, public.incoming_webhook_logs, public.mcp_tool_calls
 
-### Community 513 - "SnapshotAgainstPostgres"
-Cohesion: 0.13
-Nodes (11): ADR 017: IA nas Conexões, Self-Healing & Detecção de Anomalias, Chat conversacional, Consequências, Decisão, Política human-in-the-loop, Tabelas extras, Thresholds, admin() (+3 more)
+### Community 513 - "ADR 017: IA nas Conexões, Self-Healing & Detecção de Anomalias"
+Cohesion: 0.25
+Nodes (7): ADR 017: IA nas Conexões, Self-Healing & Detecção de Anomalias, Chat conversacional, Consequências, Decisão, Política human-in-the-loop, Tabelas extras, Thresholds
 
 ### Community 514 - "Reauditoria de implementação — 2026-10-02"
 Cohesion: 0.25
 Nodes (7): Cenários adversariais cobertos, Controles comprovados localmente, Critério honesto para 10/10, Melhorias entregues, Pendências externas e riscos residuais, Reauditoria de implementação — 2026-10-02, Veredito
 
 ### Community 515 - "Estado dos testes"
-Cohesion: 0.18
-Nodes (11): Estado dos testes, Fragilidades adicionais dos testes, Números com denominador, Patologia 1 — Teste-espelho (reimplementa o alvo localmente), Patologia 1b — Teste-grep (asserção sobre o *texto* do fonte, não sobre comportamento), Patologia 2 — Suíte desligada, Patologia 4 — Sem runner (o achado mais grave dos testes), Patologia 5 — Alvo inexistente (+3 more)
+Cohesion: 0.22
+Nodes (9): Estado dos testes, Fragilidades adicionais dos testes, Números com denominador, Patologia 1 — Teste-espelho (reimplementa o alvo localmente), Patologia 2 — Suíte desligada, Patologia 4 — Sem runner (o achado mais grave dos testes), Patologia 5 — Alvo inexistente, AdminTelemetriaPage() (+1 more)
 
 ### Community 516 - "RPC `get_contact_sidebar_by_phone(p_phone text)`"
 Cohesion: 0.22
@@ -4572,9 +4556,9 @@ Nodes (8): Checklist final (10/10), Checklist final (11/10 — Rodada Final++), 
 Cohesion: 0.22
 Nodes (9): 7.1 Hierarquia Visual Fraca em Algumas Telas, 7.2 Falta de Ilustrações Personalizadas, 7.3 Inconsistência em Badge Colors, 7.4 Falta de Microanimações em Números, 7.5 Gradientes Underutilized, 🔴 Oportunidades Críticas, 🟠 Oportunidades Importantes, 🎨 PILAR 7: VISUAL DESIGN & BRANDING (+1 more)
 
-### Community 520 - "20260405205155_huggingface_improvements_m01_m40.sql"
-Cohesion: 0.13
-Nodes (20): embedding_configs, guardrail_ml_logs, idx_embedding_configs_ws, idx_guardrail_ml_blocked, idx_guardrail_ml_date, idx_guardrail_ml_ws, idx_nlp_extractions_entities, idx_nlp_extractions_sentiment (+12 more)
+### Community 520 - "3. Cenários complementares"
+Cohesion: 0.22
+Nodes (9): 20. `docs/qa/*.md`, 3.1 Recarregar a página (F5), 3.2 Voltar/avançar do navegador, 3.3 Compartilhar o link (aba anônima logada), 3.4 Remover chip pela UI, 3.5 Clicar "Limpar tudo", 3.6 Comportamento esperado de "Limpar" / "Limpar tudo" (referência consolidada), 3. Cenários complementares (+1 more)
 
 ### Community 521 - "🛠️ Melhorias Implementadas (Rodada Final)"
 Cohesion: 0.25
@@ -4584,9 +4568,9 @@ Nodes (7): 1. Segurança e Hardening (Infraestrutura), 2. Integridade de Dados e
 Cohesion: 0.25
 Nodes (8): 2.1 Relacionamento, 2.2 Perfil Comportamental Estendido (`ContactBehavior`), 2.4 Eventos de Vida (`LifeEvent`), 2.5 Parentes/Relacionados (`contact_relatives`), 2.6 Preferências de Contato (`contact_preferences`), 2.7 Cadência de Contato (`contact_cadence`), 2.8 Análise Temporal (`contact_time_analysis`), 2. 👤 Gestão de Contatos (Contacts)
 
-### Community 523 - "zapp_history.master_dashboard"
-Cohesion: 0.08
-Nodes (24): public.companies, public.contacts, zapp_history.async_request_log, zapp_history.conversations, zapp_history.messages, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_dashboard_atendimento (+16 more)
+### Community 523 - "check-test-inventory.mjs"
+Cohesion: 0.17
+Nodes (22): ref_child_process, ref_url, ALLOWLIST_DENO, ALLOWLIST_NODE, casaPadrao(), gitLsFilesOuDisco(), listarArquivosNoDisco(), visitar() (+14 more)
 
 ### Community 524 - "Arquitetura"
 Cohesion: 0.22
@@ -4624,13 +4608,13 @@ Nodes (6): public.tg_mprl_touch_updated_at, idx_mprl_completed, idx_mprl_sent_at
 Cohesion: 0.36
 Nodes (7): ref_config, clearAppliedCanais(), readAppliedCanais(), scopedKey(), Stored, VALID, writeAppliedCanais()
 
-### Community 533 - "useRealtimeNotifications.ts"
-Cohesion: 0.18
-Nodes (11): @supabase/supabase-js, AlertPayload, HealthAlertPayload, InsightPayload, RealtimeNotification, StakeholderAlertPayload, ComponentCheck, HealthResponse (+3 more)
+### Community 533 - "@supabase/supabase-js"
+Cohesion: 0.17
+Nodes (11): @lovable.dev/cloud-auth-js, @supabase/supabase-js, lovable, lovableAuth, SignInOptions, supabase, ComponentCheck, HealthResponse (+3 more)
 
-### Community 534 - "zapp_history.master_dashboard"
-Cohesion: 0.08
-Nodes (24): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution (+16 more)
+### Community 534 - "20260321125738_salespro_mig_004_playbooks_cadences_leads.sql"
+Cohesion: 0.16
+Nodes (24): idx_sales_activities_sale, idx_sales_activities_sp, idx_sales_activities_type, idx_sales_tasks_due, idx_sales_tasks_sp, idx_sales_tasks_status, public.activity_goals, public.cadence_steps (+16 more)
 
 ### Community 535 - "public.interactions"
 Cohesion: 0.25
@@ -4640,17 +4624,17 @@ Nodes (8): idx_interactions_company_id, idx_interactions_contact_id, idx_interac
 Cohesion: 0.19
 Nodes (23): Amostra, caminhos, carregarTabelas(), comparar(), esc(), relatorioHtml(), ErroEntrada, gerarSql() (+15 more)
 
-### Community 537 - "20260720135515_bd2_company_contact_ownership_checks.sql"
-Cohesion: 0.08
-Nodes (7): public.bulk_reassign_companies(), public.definir_como_filial(), public.move_to_pipeline_stage(), public.respond_to_proposal(), pipeline_stages, proposals, user_roles
+### Community 537 - "20260405205155_huggingface_improvements_m01_m40.sql"
+Cohesion: 0.13
+Nodes (20): embedding_configs, guardrail_ml_logs, idx_embedding_configs_ws, idx_guardrail_ml_blocked, idx_guardrail_ml_date, idx_guardrail_ml_ws, idx_nlp_extractions_entities, idx_nlp_extractions_sentiment (+12 more)
 
-### Community 538 - "20260720145939_db_perf_indexes_rls_cleanup.sql"
+### Community 538 - "zapp_history.master_dashboard"
 Cohesion: 0.08
-Nodes (24): idx_cadence_enrollments_cadence_id, idx_carrier_score_history_carrier_id, idx_deal_competitors_deal_id, idx_lead_score_history_company_id, idx_pipeline_stages_pipeline_id, idx_product_novelties_supplier_id, idx_reminders_user_id, idx_sales_opportunities_assigned_to (+16 more)
+Nodes (24): public.companies, public.contacts, zapp_history.async_request_log, zapp_history.conversations, zapp_history.messages, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_dashboard_atendimento (+16 more)
 
-### Community 539 - "20261011195900_company_relations_baseline.sql"
-Cohesion: 0.14
-Nodes (20): company_emails_company_id_email_ci_unique, idx_company_addresses_cep, idx_company_addresses_cidade, idx_company_addresses_cidade_ibge, idx_company_addresses_company, idx_company_addresses_created_at, idx_company_addresses_primary, idx_company_addresses_tipo_logradouro (+12 more)
+### Community 539 - "zapp_history.master_dashboard"
+Cohesion: 0.08
+Nodes (24): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_complexity_distribution, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution (+16 more)
 
 ### Community 540 - "ProximaAcaoCTA.tsx"
 Cohesion: 0.16
@@ -4660,37 +4644,37 @@ Nodes (11): resposta(), channelMeta, channelToTipo(), ContactProximaAcaoCTA(), g
 Cohesion: 0.36
 Nodes (7): ActiveFiltersBar, CHANNEL_META, fmtDate(), pad2(), prettifyChannel(), Props, SENTIMENTO_META
 
-### Community 542 - "SortChips.tsx"
-Cohesion: 0.29
-Nodes (4): Props, SORT_CONFIG, SortChips, SortConfigItem
-
-### Community 543 - "G — Camada de banco: funcionalidades planejadas e não executadas"
+### Community 542 - "20260720135515_bd2_company_contact_ownership_checks.sql"
 Cohesion: 0.08
-Nodes (24): A. Sem nenhum leitor nem escritor (⬛ MORTO) — 15, B. Lidas por tela viva, mas sem nenhum produtor no repositório (🔌 painel sem produtor) — 26, C. Lidas por tela viva, produtor só em caminho morto (⏰ edge com gate de cron sem agendador / hook morto) — 9, Cobertura de testes SQL, D. Só leitura/escrita em caminho morto (⬛) — 10, E. Escritas em produção, sem leitor vivo (dado coletado e nunca exibido) — 29, Edge functions de "cron" sem agendador, Funções sem chamador (+16 more)
+Nodes (7): public.bulk_reassign_companies(), public.definir_como_filial(), public.move_to_pipeline_stage(), public.respond_to_proposal(), pipeline_stages, proposals, user_roles
 
-### Community 544 - "PLANEJADO × EXECUTADO — SINGU CRM v2"
+### Community 543 - "20260720145939_db_perf_indexes_rls_cleanup.sql"
 Cohesion: 0.08
-Nodes (24): 0. Atualização de 12/10/2026 (o que mudou durante a auditoria), 11. Trabalho em andamento e abandonado, 12. Plano de ataque recomendado, 13. O que não foi possível verificar, 14.1 Anexos (evidência completa, `arquivo:linha`), 14.2 Método, 14. Anexos e método, 1. Veredito em uma tela (+16 more)
+Nodes (24): idx_cadence_enrollments_cadence_id, idx_carrier_score_history_carrier_id, idx_deal_competitors_deal_id, idx_lead_score_history_company_id, idx_pipeline_stages_pipeline_id, idx_product_novelties_supplier_id, idx_reminders_user_id, idx_sales_opportunities_assigned_to (+16 more)
 
-### Community 545 - "SequenceFormDialog.tsx"
-Cohesion: 0.32
-Nodes (7): CHANNELS, CONDITION_OPTIONS, emptyStep(), nextSeqStepId(), Props, SequenceFormDialog(), StepDraft
+### Community 544 - "20261011195900_company_relations_baseline.sql"
+Cohesion: 0.14
+Nodes (20): company_emails_company_id_email_ci_unique, idx_company_addresses_cep, idx_company_addresses_cidade, idx_company_addresses_cidade_ibge, idx_company_addresses_company, idx_company_addresses_created_at, idx_company_addresses_primary, idx_company_addresses_tipo_logradouro (+12 more)
+
+### Community 545 - "TelemetriaGateway.tsx"
+Cohesion: 0.06
+Nodes (37): CelulaHeatmap(), corDaTaxa(), DIAS_SEMANA, formatBytes(), formatDataHora(), formatMs(), formatNumero(), formatPct() (+29 more)
 
 ### Community 546 - "generate-offer-suggestions/index.ts"
 Cohesion: 0.18
 Nodes (19): buildCatalog(), buildFallbackOrder(), buildKeywordIndex(), candidatesFor(), CatalogItem, keywordsFrom(), MAX_CANDIDATES_PER_CONTACT, METADATA_KEYWORD_FIELDS (+11 more)
 
-### Community 547 - "view-mode-switcher.tsx"
-Cohesion: 0.25
-Nodes (5): columnOptions, GridColumns, modes, ViewMode, ViewModeSwitcherProps
+### Community 547 - "20260321125922_salespro_mig_007_security_bi_supply_remaining.sql"
+Cohesion: 0.14
+Nodes (23): public.access_denied_logs, public.active_sessions, public.blocked_ips, public.circuit_breaker_events, public.ip_whitelist, public.known_devices, public.login_alerts, public.login_attempts (+15 more)
 
-### Community 548 - "DensityContext.tsx"
-Cohesion: 0.29
-Nodes (5): BASE_TABLE_DENSITY_KEY, DensityContext, ListDensity, readFromStorage(), useListDensity()
+### Community 548 - "_sqlseguro.py"
+Cohesion: 0.13
+Nodes (16): dataclasses, carregar(), Comando, dividir(), fechar(), _ler(), Divisão e validação de SQL somente-leitura para o run_explain_analyze.py.…, Separa o texto em comandos (ignora comandos vazios). Levanta SqlInvalido se… (+8 more)
 
-### Community 549 - "useChannelHistory.ts"
-Cohesion: 0.43
-Nodes (7): read(), sameCombo(), sanitize(), __test__, useChannelHistory(), VALID, write()
+### Community 549 - "SnapshotAgainstPostgres"
+Cohesion: 0.17
+Nodes (8): 📋 Tabela: `whatsapp_instances`, 🚀 Setup para Desenvolvimento, admin(), available(), Path, skipIf, SnapshotAgainstPostgres, settings()
 
 ### Community 550 - "useDocumentTemplates.ts"
 Cohesion: 0.29
@@ -4712,9 +4696,13 @@ Nodes (4): INTEL_NOTES_PREFIX, INTEL_STORAGE_KEYS, INTEL_TELEMETRY_KEY, IntelSto
 Cohesion: 0.32
 Nodes (7): AdminKnowledgeExport(), CATEGORIES, CATEGORY_LABELS, generateJSON(), generateMarkdown(), KNOWLEDGE_SECTIONS, KnowledgeSection
 
-### Community 555 - "20260321125922_salespro_mig_007_security_bi_supply_remaining.sql"
-Cohesion: 0.14
-Nodes (23): public.access_denied_logs, public.active_sessions, public.blocked_ips, public.circuit_breaker_events, public.ip_whitelist, public.known_devices, public.login_alerts, public.login_attempts (+15 more)
+### Community 555 - "G — Camada de banco: funcionalidades planejadas e não executadas"
+Cohesion: 0.09
+Nodes (23): A. Sem nenhum leitor nem escritor (⬛ MORTO) — 15, B. Lidas por tela viva, mas sem nenhum produtor no repositório (🔌 painel sem produtor) — 26, C. Lidas por tela viva, produtor só em caminho morto (⏰ edge com gate de cron sem agendador / hook morto) — 9, Cobertura de testes SQL, D. Só leitura/escrita em caminho morto (⬛) — 10, E. Escritas em produção, sem leitor vivo (dado coletado e nunca exibido) — 29, Edge functions de "cron" sem agendador, Funções sem chamador (+15 more)
+
+### Community 556 - "Componentes (`src/components/intel/`)"
+Cohesion: 0.10
+Nodes (17): Componentes (`src/components/intel/`), Página (`src/pages/Intelligence.tsx`), Column, DataGrid(), DataGridProps, IntelDensityToggle(), IntelErrorState(), IntelErrorStateProps (+9 more)
 
 ### Community 557 - "emotional-intelligence.ts"
 Cohesion: 0.25
@@ -4768,9 +4756,9 @@ Nodes (6): public.psychographic_audit_log, public.social_sync_queue, auth.users,
 Cohesion: 0.36
 Nodes (7): idx_rpc_plan_snapshots_changed, public.get_rpc_plan_change_counts(), public.get_rpc_plan_snapshots(), public.set_rpc_plan_changed(), public.rpc_plan_snapshots, public.set_rpc_plan_changed, trg_rpc_plan_changed
 
-### Community 570 - "UX, navegação e acessibilidade"
-Cohesion: 0.15
-Nodes (8): Limites e diferenças posteriores, Matriz C1 restante — produto, documentação e limites cruzados, Matriz D, frontend e duplicações C1, Primeiro: lacunas graves e tarefas concretas, Singu V2 — reconciliação UX/frontend, UX, navegação e acessibilidade, useRageClickDetector(), useUnsavedChangesGuard()
+### Community 570 - "5. `docs/TECH_DEBT.md`"
+Cohesion: 0.10
+Nodes (16): 10. `docs/ux_improvement_strategy.md`, 5. `docs/TECH_DEBT.md`, Limites e diferenças posteriores, Matriz C1 restante — produto, documentação e limites cruzados, Matriz D, frontend e duplicações C1, Primeiro: lacunas graves e tarefas concretas, Singu V2 — reconciliação UX/frontend, UX, navegação e acessibilidade (+8 more)
 
 ### Community 571 - "ADR-009: Rate Limiting em Múltiplas Camadas"
 Cohesion: 0.29
@@ -4780,9 +4768,9 @@ Nodes (6): ADR-009: Rate Limiting em Múltiplas Camadas, Backend (Edge Functions
 Cohesion: 0.33
 Nodes (6): [MÉDIO] TQ-5. Testes: suíte REAL e verde — número da doc desatualizado, Patologia 3 — Asserção vacuamente verdadeira, CHANNEL_LABELS, describe(), Options, useFicha360DeeplinkToast()
 
-### Community 573 - "contact-detail-partial-failures.test.tsx"
+### Community 573 - "PLANEJADO × EXECUTADO — SINGU CRM v2"
 Cohesion: 0.09
-Nodes (12): ref_app, company, contact, fresh, key, otherKey, populated, ReadError (+4 more)
+Nodes (23): 0. Atualização de 12/10/2026 (o que mudou durante a auditoria), 11. Trabalho em andamento e abandonado, 12. Plano de ataque recomendado, 13. O que não foi possível verificar, 14.1 Anexos (evidência completa, `arquivo:linha`), 14.2 Método, 14. Anexos e método, 1. Veredito em uma tela (+15 more)
 
 ### Community 574 - "DR Drills & Game Days — Índice"
 Cohesion: 0.29
@@ -4796,9 +4784,9 @@ Nodes (7): B3 — "Envio de e-mail é encenado em 3 lugares", Evidência — nã
 Cohesion: 0.29
 Nodes (6): Estado pós-hardening, 🛡️ Hardening Phase 2 — BD Físico pgxfvjmuubtbowutlide, Itens fora deste hardening (manual Pink), Migrations aplicadas (ordem cronológica), Reversão (se necessário), TL;DR
 
-### Community 577 - "RUNBOOK.md"
-Cohesion: 0.15
-Nodes (11): 🔐 Autenticação, 🔄 Códigos de Resposta, ⚠️ Rate Limiting, SINGU CRM — Edge Functions API Reference, Boas práticas, Cenários, Execução, Interpretação de resultados (+3 more)
+### Community 577 - "Load Testing — k6"
+Cohesion: 0.29
+Nodes (7): Boas práticas, Cenários, Execução, Interpretação de resultados, Load Testing — k6, Setup, Variáveis de ambiente
 
 ### Community 578 - "QA Findings — Rodada 27/10"
 Cohesion: 0.29
@@ -4824,17 +4812,17 @@ Nodes (6): Barreiras (cadeado físico), Comandos usuais, Identidade, Padrão de 
 Cohesion: 0.14
 Nodes (20): WIDGET_COMPONENTS, WidgetComponentId, BestTimeWidget(), ChurnRiskWidget(), CompaniesCountWidget(), ContactsCountWidget(), DealsByStageWidget(), DIAS (+12 more)
 
-### Community 584 - "20260110000001_compat_colunas_producao.sql"
-Cohesion: 0.09
-Nodes (8): idx_companies_search, public.alert_rules, public.config_regras_negocio, public.pipeline_stages, public.pipelines, public.companies, _stg_pac_nums, storage.buckets
+### Community 584 - "useDuplicateContacts.ts"
+Cohesion: 0.29
+Nodes (4): DuplicateContact, useDuplicateContacts(), OrphanContact, useOrphanContacts()
 
 ### Community 585 - "intent-data-module.md"
 Cohesion: 0.29
 Nodes (6): Edge Functions, Hooks (`src/hooks/useIntent.ts`), Navegação, Snippet de uso, Tabelas, UI
 
-### Community 586 - "carrier_evaluations"
-Cohesion: 0.11
-Nodes (18): carrier_evaluations, idx_carrier_evaluations_avaliador, idx_carrier_evaluations_carrier, idx_carrier_evaluations_carrier_data, idx_carrier_evaluations_data, carriers, users, carrier_score_history (+10 more)
+### Community 586 - "20260110000001_compat_colunas_producao.sql"
+Cohesion: 0.09
+Nodes (8): idx_companies_search, public.alert_rules, public.config_regras_negocio, public.pipeline_stages, public.pipelines, public.companies, _stg_pac_nums, storage.buckets
 
 ### Community 587 - "RpcPlanDiffDialog.tsx"
 Cohesion: 0.29
@@ -4864,13 +4852,13 @@ Nodes (6): public.sequence_pause_on_interaction_reply, idx_sequence_enrollments_
 Cohesion: 0.33
 Nodes (5): public.set_user_ui_preferences_updated_at, idx_user_ui_preferences_user_scope, public.user_ui_preferences, auth.users, trg_user_ui_preferences_updated_at
 
-### Community 594 - "lovable/index.ts"
-Cohesion: 0.33
-Nodes (5): @lovable.dev/cloud-auth-js, lovable, lovableAuth, SignInOptions, supabase
+### Community 594 - "carrier_evaluations"
+Cohesion: 0.11
+Nodes (18): carrier_evaluations, idx_carrier_evaluations_avaliador, idx_carrier_evaluations_carrier, idx_carrier_evaluations_carrier_data, idx_carrier_evaluations_data, carriers, users, carrier_score_history (+10 more)
 
 ### Community 595 - "gen-supabase-types.test.mjs"
-Cohesion: 0.10
-Nodes (22): ref_node_dns, ref_node_https, argumentos(), chaveTs(), destino(), ehView(), ErroDeUso, extractColumnTypes() (+14 more)
+Cohesion: 0.12
+Nodes (21): ref_node_dns, ref_node_https, argumentos(), chaveTs(), destino(), ehView(), ErroDeUso, extractColumnTypes() (+13 more)
 
 ### Community 596 - "zapp_history.master_dashboard"
 Cohesion: 0.09
@@ -4892,57 +4880,57 @@ Nodes (10): CheckResult, Config, ErroConfig, imprimir(), laco(), lerConfig(), re
 Cohesion: 0.11
 Nodes (17): public.guard_contact_sequence_archive, public.guard_sequence_enrollment_write, public.guard_sequence_status_while_send, public.sequence_email_reservations, public.settle_sequence_email_reservation, contact_sequence_archive_guard, public.enroll_lead_score_contact(), public.guard_sequence_enrollment_write() (+9 more)
 
-### Community 601 - "_mock_supabase.ts"
-Cohesion: 0.11
-Nodes (17): dec, enc, Falha, MockBucket, MockObjeto, MockReq, MockTabela, MockUsuario (+9 more)
+### Community 601 - "ContactTimeHeatmap.tsx"
+Cohesion: 0.38
+Nodes (6): ContactTimeHeatmap(), DAYS, formatHour(), getIntensityClass(), HOURS_DISPLAY, Props
 
-### Community 602 - "LifeEventsTab.tsx"
-Cohesion: 0.11
-Nodes (15): LifeEventsAuditTrail(), LifeEventsAuditTrailProps, LifeEventsGapChecklist(), LifeEventsGapChecklistProps, LifeEventsTimeline(), LifeEventsTimelineProps, LifeEventsVisualSummary(), LifeEventsVisualSummaryProps (+7 more)
-
-### Community 603 - "TimelineGroupCard.tsx"
-Cohesion: 0.11
-Nodes (15): MQLCriteriaDialog(), MQLCriteriaDialogProps, MQLCriteriaDraft, PADRAO, MQLManagerProps, CHANNEL_OPTIONS, Props, TimelineFilterBar (+7 more)
-
-### Community 604 - "20260321123232_salespro_batch3_security_quotes_competitive.sql"
+### Community 602 - "20260321123232_salespro_batch3_security_quotes_competitive.sql"
 Cohesion: 0.16
 Nodes (21): public.dashboard_layouts, public.email_tracking_events, public.feed_comments, public.feed_reactions, public.known_devices, public.login_alerts, public.mfa_verification_attempts, public.password_reset_requests (+13 more)
 
-### Community 605 - "zapp_history.master_dashboard"
+### Community 603 - "zapp_history.master_dashboard"
 Cohesion: 0.10
 Nodes (21): public.companies, public.contacts, zapp_history.async_request_log, zapp_history.conversations, zapp_history.messages, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_dashboard_atendimento (+13 more)
 
-### Community 606 - "TopContactsCard.tsx"
-Cohesion: 0.38
-Nodes (5): getAvatarRing(), getScoreVisual(), StaggerAnimation, TopContactsCard(), TopContactsCardProps
-
-### Community 607 - "20261012194307_recover_atomic_queue_claims.sql"
+### Community 604 - "20261012194307_recover_atomic_queue_claims.sql"
 Cohesion: 0.13
 Nodes (15): anon, authenticated, public.claim_behavioral_profile_retry(), public.claim_behavioral_profile_sla_batch(), public.claim_regen_batch(), public.complete_validation_queue_item(), PUBLIC, public.behavioral_insight_feedback (+7 more)
 
-### Community 608 - "mudou-conteudo.test.mjs"
+### Community 605 - "mudou-conteudo.test.mjs"
 Cohesion: 0.15
 Nodes (17): CARIMBOS, IGNORADOS, limparHistoricoCron(), mudou(), normalizarAlerta(), PADRAO, semCarimbos(), TELEMETRIA (+9 more)
 
-### Community 609 - "FunilVendas.tsx"
+### Community 606 - "parseEnv"
+Cohesion: 0.15
+Nodes (14): cena(), cena(), par(), par(), parseEnv(), M1, M2, par() (+6 more)
+
+### Community 607 - "FunilVendas.tsx"
 Cohesion: 0.12
 Nodes (16): buildWeeks(), InsightFeedbackTrendChart(), Row, startOfWeekISO(), WeekPoint, CATEGORY_COLORS, CORES, formatDias() (+8 more)
 
-### Community 610 - "20260321123053_salespro_batch1b_playbooks_cadences_achievements.sql"
+### Community 608 - "ErrorState.tsx"
+Cohesion: 0.29
+Nodes (6): errorConfigs, ErrorState(), ErrorStateProps, ErrorType, InlineError(), LoadingWithError()
+
+### Community 609 - "FrequenciaContatoCard.tsx"
+Cohesion: 0.48
+Nodes (6): daysBetween(), formatDate(), formatRelative(), FrequenciaContatoCard, Intelligence, Props
+
+### Community 610 - "CommonEventsTimeline.tsx"
+Cohesion: 0.14
+Nodes (15): CommonEventsTimeline(), CommonEventsTimelineProps, InteractionLite, CrossRefInsightsPanel(), CrossRefInsightsPanelProps, SEV_LABEL, EntityCard(), EntityCardProps (+7 more)
+
+### Community 611 - "20260321123053_salespro_batch1b_playbooks_cadences_achievements.sql"
 Cohesion: 0.17
 Nodes (20): public.achievements, public.activity_goals, public.cadence_steps, public.cadence_tasks, public.cadences, public.icp_data, public.lead_routing_log, public.lead_scores (+12 more)
 
-### Community 611 - "20260321123133_salespro_batch2_bi_chat_challenges_supply.sql"
+### Community 612 - "20260321123133_salespro_batch2_bi_chat_challenges_supply.sql"
 Cohesion: 0.14
 Nodes (20): public.bitrix24_sync_logs, public.challenge_progress, public.chat_conversations, public.chat_messages, public.client_portfolio, public.daily_challenge_progress, public.daily_challenges, public.daily_streak_achievements (+12 more)
 
-### Community 612 - "20260321123201_salespro_batch2b_supply_security.sql"
+### Community 613 - "20260321123201_salespro_batch2b_supply_security.sql"
 Cohesion: 0.16
 Nodes (20): public.active_sessions, public.blocked_ips, public.digital_signatures, public.document_signers, public.ip_whitelist, public.login_attempts, public.price_alerts, public.price_history (+12 more)
-
-### Community 613 - "zapp_history.master_dashboard"
-Cohesion: 0.10
-Nodes (20): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution, zapp_history.v_disc_funnel_matrix (+12 more)
 
 ### Community 614 - "ChannelShortcutsHelpOverlay.tsx"
 Cohesion: 0.33
@@ -4952,9 +4940,9 @@ Nodes (5): CHANNELS, ChannelShortcutsHelpOverlay, KeyChipProps, Props, readPendi
 Cohesion: 0.07
 Nodes (6): prefetched, PrefetchLink(), PrefetchLinkProps, prefetchRoute(), routeChunks, usePrefetch()
 
-### Community 616 - "disc-badge.tsx"
-Cohesion: 0.29
-Nodes (4): DISC_TYPICAL_SCORES, DISCBadgeProps, DISCChartProps, DISCSelectorProps
+### Community 616 - "zapp_history.master_dashboard"
+Cohesion: 0.10
+Nodes (20): zapp_history.async_request_log, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_disc_distribution, zapp_history.v_disc_funnel_matrix (+12 more)
 
 ### Community 617 - "emotionalIntelligenceData.ts"
 Cohesion: 0.33
@@ -4972,29 +4960,29 @@ Nodes (4): asArr(), BehavioralProfileVersion, normalize(), useBehavioralProfileV
 Cohesion: 0.29
 Nodes (5): Channel, DEFAULTS, DigestMode, NotificationPreferences, Urgency
 
-### Community 621 - "useDealVelocity.ts"
-Cohesion: 0.12
-Nodes (18): 10. Dados fictícios (`Math.random`) em hooks de inteligência, 4. Números que eu publiquei sem ter medido, Erro de precisão em R9, O fato mais forte de R1, que eu tinha perdido, 9. O que foi resolvido desde a auditoria de 16/08, CommunicationCoherencePanel(), generateProfileSummary(), Interaction (+10 more)
+### Community 621 - "Pipeline.contract.test.tsx"
+Cohesion: 0.13
+Nodes (14): Lacunas: o que NÃO verifiquei e por quê, Automacoes(), NLPAnalytics(), aberto, jaGanho, upsertRegistro, DealCard, formatCurrency() (+6 more)
 
-### Community 622 - "useSentimentAnnotations.ts"
-Cohesion: 0.33
-Nodes (6): AnnotationCategory, CreateAnnotationInput, QK(), SentimentAnnotation, UpdateAnnotationInput, useSentimentAnnotations()
+### Community 622 - "useDashboardStats.ts"
+Cohesion: 0.13
+Nodes (14): Qualquer, calcularTopCompanies(), Company, Contact, Interaction, TopCompany, Company, Contact (+6 more)
 
 ### Community 623 - "computeIsolatedFilterCounts.ts"
 Cohesion: 0.33
 Nodes (5): CHANNEL_LABELS, computeIsolatedFilterCounts(), IsolatedFilterCount, IsolatedFilterKey, normalize()
 
-### Community 624 - "AdminFieldMapping.tsx"
-Cohesion: 0.29
-Nodes (5): COMPANY_MAPPINGS, Discrepancy, FieldMapping, RPC_LIST, SchemaResult
+### Community 624 - "useParceiros.ts"
+Cohesion: 0.10
+Nodes (13): PARCEIRO_CONFIG, ParceiroConfig, ParceiroControleRow, ParceiroDashboardRow, ParceiroEstadoRow, ParceiroFilaRow, ParceiroQualidadeRow, ParceiroRankingRow (+5 more)
 
-### Community 625 - "auth-flow.test.ts"
-Cohesion: 0.25
-Nodes (6): mockGetSession, mockGetUser, mockOnAuthStateChange, mockRefreshSession, mockSignInWithPassword, mockSignOut
-
-### Community 626 - "useDashboardStats.ts"
+### Community 625 - "public.contacts"
 Cohesion: 0.13
-Nodes (14): Qualquer, calcularTopCompanies(), Company, Contact, Interaction, TopCompany, Company, Contact (+6 more)
+Nodes (20): idx_activities_created_at, idx_activities_user_id, idx_alerts_dismissed, idx_alerts_user_id, idx_companies_search, idx_companies_user_id, idx_contacts_company_id, idx_contacts_user_id (+12 more)
+
+### Community 626 - "big-five.ts"
+Cohesion: 0.29
+Nodes (6): BIG_FIVE_TRAITS, BigFiveProfile, BigFiveScore, BigFiveTrait, BigFiveTraitInfo, getBigFiveDescription()
 
 ### Community 627 - "cognitive-biases.ts"
 Cohesion: 0.29
@@ -5136,9 +5124,9 @@ Nodes (6): `cognitive_bias_history` (13 colunas), `emotional_anchors` (10 coluna
 Cohesion: 0.33
 Nodes (6): `trigger_ab_tests` (22 colunas), `trigger_bundles` (15 colunas), `trigger_channel_effectiveness` (11 colunas), `trigger_intensity_history` (9 colunas), `trigger_usage_history` (14 colunas), 🧪 TRIGGERS - Gatilhos Mentais
 
-### Community 664 - "useParceiros.ts"
-Cohesion: 0.10
-Nodes (13): PARCEIRO_CONFIG, ParceiroConfig, ParceiroControleRow, ParceiroDashboardRow, ParceiroEstadoRow, ParceiroFilaRow, ParceiroQualidadeRow, ParceiroRankingRow (+5 more)
+### Community 664 - "RUNBOOK.md"
+Cohesion: 0.29
+Nodes (4): 🔐 Autenticação, 🔄 Códigos de Resposta, ⚠️ Rate Limiting, SINGU CRM — Edge Functions API Reference
 
 ### Community 665 - "Drift: repo × tipos gerados — quantificado"
 Cohesion: 0.33
@@ -5148,17 +5136,17 @@ Nodes (6): 📋 Tabela: `contact_relatives`, A explicação, com evidência, Con
 Cohesion: 0.33
 Nodes (6): Prova 1 — statements não-guardados contra tabelas que nenhuma migration cria, Prova 2 — objetos referenciados que nada cria, Prova 3 — ordenação destrutiva no histórico, Prova 4 — o próprio repositório admite o problema, Reconstruibilidade do ambiente a partir do repositório, Veredito
 
-### Community 667 - "public.contacts"
-Cohesion: 0.13
-Nodes (20): idx_activities_created_at, idx_activities_user_id, idx_alerts_dismissed, idx_alerts_user_id, idx_companies_search, idx_companies_user_id, idx_contacts_company_id, idx_contacts_user_id (+12 more)
-
-### Community 669 - "20260321123026_salespro_batch1_core_sales.sql"
+### Community 667 - "20260321123026_salespro_batch1_core_sales.sql"
 Cohesion: 0.17
 Nodes (19): public.category_metrics, public.clients, public.daily_metrics, public.deal_chat_history, public.deal_outcomes, public.deal_stage_history, public.entity_versions, public.permissions (+11 more)
 
-### Community 670 - "📊 Monitoramento, Tracing & SLOs"
+### Community 669 - "💰 Error Budget Policy"
 Cohesion: 0.33
-Nodes (6): Circuit Breaker, Comandos SQL de diagnóstico, 📊 Monitoramento, Tracing & SLOs, SLOs, Tracing distribuído, Web Vitals (frontend)
+Nodes (6): Alertas automáticos de Error Budget, Cálculo, 💰 Error Budget Policy, Política de Freeze, Retenção e cleanup, Tracking
+
+### Community 670 - "healthy"
+Cohesion: 0.13
+Nodes (16): docs/RUNBOOK.md, 3. Timeline (BRT), 3. Timeline (BRT), Circuit Breaker, Comandos SQL de diagnóstico, Componentes verificados (5), Endpoint, 🏥 Health Check (+8 more)
 
 ### Community 671 - "forecasting-revenue-intelligence.md"
 Cohesion: 0.33
@@ -5168,9 +5156,9 @@ Nodes (5): Edge Functions, Hooks, Navegação, Schema, UI
 Cohesion: 0.33
 Nodes (5): Edge Function, Hooks, Navegação, Schema, UI
 
-### Community 673 - "requireCronSecretOrAuth"
-Cohesion: 0.04
-Nodes (41): Auditoria 03 — Marketing, automação e canais/integrações (HEAD e77396e), Contagem, Itens não implementados ou parciais, Já resolvido desde os docs antigos (com evidência), Leitura de negócio que muda decisão, Auditoria planejado × HEAD — Vendas, RevOps e Customer Success, Contagem, Tabela (só 🟨, ❌, ❔) (+33 more)
+### Community 673 - "20260321125846_salespro_mig_006_competitive_security_supply.sql"
+Cohesion: 0.20
+Nodes (19): public.active_power_ups, public.available_spins, public.battle_participants, public.competitive_chat_messages, public.competitive_seasons, public.kudos, public.performance_bets, public.prize_wheel_spins (+11 more)
 
 ### Community 674 - "Rodada 13/10 — Excelência Sustentada"
 Cohesion: 0.33
@@ -5204,13 +5192,9 @@ Nodes (4): public.touch_system_config, public.get_system_config_num(), public.sy
 Cohesion: 0.33
 Nodes (4): public.trigger_aggregate_nlp_to_company, public.aggregate_nlp_to_company(), public.contacts, tr_aggregate_nlp_on_contact_change
 
-### Community 682 - "ref_node_fs"
-Cohesion: 0.03
-Nodes (79): ref_node_assert, ref_node_child_process, ref_node_fs, ref_node_http, ref_node_module, ref_node_os, ref_node_test, ./app/Chrome (+71 more)
-
-### Community 683 - "20260321125846_salespro_mig_006_competitive_security_supply.sql"
-Cohesion: 0.20
-Nodes (19): public.active_power_ups, public.available_spins, public.battle_participants, public.competitive_chat_messages, public.competitive_seasons, public.kudos, public.performance_bets, public.prize_wheel_spins (+11 more)
+### Community 683 - "zapp_history.health_check"
+Cohesion: 0.10
+Nodes (19): cron.job, pg_extension, public.connector_log, public.embedding_configs, storage.buckets, zapp_history.admin_grants, zapp_history.ai_cost_log, zapp_history.ai_training_dataset (+11 more)
 
 ### Community 684 - "DNS Flip — Checklist da Janela de Cutover"
 Cohesion: 0.33
@@ -5236,69 +5220,69 @@ Nodes (4): check(), finish(), http_code(), post-cutover-watch.sh script
 Cohesion: 0.10
 Nodes (19): cron.job, pg_extension, public.connector_log, public.embedding_configs, storage.buckets, zapp_history.admin_grants, zapp_history.ai_cost_log, zapp_history.ai_training_dataset (+11 more)
 
-### Community 690 - "zapp_history.health_check"
+### Community 690 - ".lovable/memory/features/*.md (57 arquivos)"
 Cohesion: 0.10
-Nodes (19): cron.job, pg_extension, public.connector_log, public.embedding_configs, storage.buckets, zapp_history.admin_grants, zapp_history.ai_cost_log, zapp_history.ai_training_dataset (+11 more)
+Nodes (16): .lovable/memory/features/*.md (57 arquivos), AuditDiffViewer(), AuditDiffViewerProps, formatValue(), getChangedFields(), PHASE_LABELS, TestPhase, TestResult (+8 more)
 
 ### Community 691 - "BehavioralRegenAlertsTrend.tsx"
 Cohesion: 0.40
 Nodes (5): BehavioralRegenAlertsTrend(), dayKey(), DayPoint, Props, Row
 
-### Community 692 - "ReportsTab.tsx"
+### Community 692 - "ContactEmailThreadsSection.tsx"
+Cohesion: 0.40
+Nodes (5): ContactEmailThreadsSection(), EmailRow, normalizeSubject(), Props, ThreadGroup
+
+### Community 693 - "ReportsTab.tsx"
 Cohesion: 0.12
 Nodes (7): CohortAnalysisWidget, COLORS, formatCurrency(), MonthlyReportWidget, ParetoList(), PeriodComparisonCards(), YoyComparisonWidget
 
-### Community 693 - "20260721214918_fix_secdef_remaining_guards.sql"
+### Community 694 - "20260721214918_fix_secdef_remaining_guards.sql"
 Cohesion: 0.13
 Nodes (10): company_cadences, sales_opportunities, public.assert_cadence_access(), public.assert_opportunity_access(), public.resolve_alerts_batch(), public.upsert_company(), nps_surveys, pg_language (+2 more)
-
-### Community 694 - "3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)"
-Cohesion: 0.15
-Nodes (17): Itens que docs antigos davam como faltando e que JÁ estão resolvidos (não reabrir), 07 — Experiência de uso e promessas dos documentos de produto/raiz × código (HEAD `e77396e`, 2026-11-26), 3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência), Contagem, Dados sem produtor ou sem consumidor, IntentSignalCard(), useCompany360(), forcaPorEvidencia() (+9 more)
 
 ### Community 695 - "CopiarLinkFiltrosButton.tsx"
 Cohesion: 0.47
 Nodes (5): CHANNEL_LABELS, CopiarLinkFiltrosButton(), copyText(), describeFilters(), Props
 
-### Community 696 - "Fatia H — CI/CD, testes, infra, observabilidade e tooling"
-Cohesion: 0.11
-Nodes (19): Check externo "Supabase Preview" (integração GitHub do Supabase, projeto `pgxfvjmuubtbowutlide`), CI — jobs e gates (prometido × real), `ci.yml` — job único `build-and-test` (gatilho: push/PR em `main`, `ci.yml:3-7`), Deploy (front, edge functions, migrations), DR, Edge Functions — sem pipeline, Estado real do CI em `main`, Fatia H — CI/CD, testes, infra, observabilidade e tooling (+11 more)
+### Community 696 - "IntelStatusBar.tsx"
+Cohesion: 0.15
+Nodes (11): countBookmarks(), countNotes(), IntelBookmarksNotesBadge(), IntelDataSourceBadge(), Source, IntelInflightBadge(), IntelLatencyBadge(), percentile() (+3 more)
 
-### Community 697 - "Contatos.tsx"
-Cohesion: 0.13
-Nodes (11): react-window, Contatos(), ContatosContent(), DuplicateContactsPanel, ExternalContactLookupDialog, Props, ContatosSavedViewsProps, ContatosViewState (+3 more)
-
-### Community 698 - "useClientes.ts"
+### Community 697 - "useClientes.ts"
 Cohesion: 0.11
 Nodes (14): CAMPOS_CLIENTE, CAMPOS_HIERARQUIA, CAMPOS_HISTORICO, ClienteRow, ClienteStatusKpis, contarLinhas(), CooperativaRow, FiltrosListaClientes (+6 more)
 
-### Community 699 - "20260409230707_audit_fix_02_fk_indexes.sql"
+### Community 698 - "20260409230707_audit_fix_02_fk_indexes.sql"
 Cohesion: 0.13
 Nodes (18): idx_ai_cost_contact, idx_ai_training_contact, idx_ai_training_conv, idx_audio_conv, idx_conv_wpp_conn, idx_daily_summaries_company, idx_daily_summaries_conv, idx_daily_summaries_interaction (+10 more)
 
-### Community 700 - "zapp_history.audit_dashboard_v13"
+### Community 699 - "zapp_history.audit_dashboard_v13"
 Cohesion: 0.11
 Nodes (18): cron.job, cron.job_run_details, information_schema.role_table_grants, pg_class, pg_constraint, pg_indexes, pg_policies, pg_proc (+10 more)
 
-### Community 701 - "20260416221307_singu_create_email_sms_campaigns.sql"
+### Community 700 - "20260416221307_singu_create_email_sms_campaigns.sql"
 Cohesion: 0.16
 Nodes (18): idx_campaign_recipients_campaign, idx_campaign_recipients_contact, idx_email_campaigns_scheduled, idx_email_campaigns_user_status, idx_landing_pages_slug_public, idx_landing_pages_user_status, idx_lp_submissions_lp, idx_sms_campaign_recipients_campaign (+10 more)
+
+### Community 701 - "Histórico de versões 1.0.0 a 1.5.0"
+Cohesion: 0.11
+Nodes (17): [1.0.0] - 2026-03-15, [1.1.0] - 2026-03-22, [1.2.0] - 2026-03-28, [1.3.0] - 2026-04-02, [1.4.0] - 2026-04-05, [1.5.0] - 2026-04-08, Adicionado, Adicionado (+9 more)
 
 ### Community 702 - "DealConfidenceBadge.tsx"
 Cohesion: 0.40
 Nodes (5): DealConfidenceBadge(), formatCurrency(), LEVEL_LABEL, LEVEL_STYLES, Props
 
-### Community 703 - "Histórico de versões 1.0.0 a 1.5.0"
-Cohesion: 0.11
-Nodes (17): [1.0.0] - 2026-03-15, [1.1.0] - 2026-03-22, [1.2.0] - 2026-03-28, [1.3.0] - 2026-04-02, [1.4.0] - 2026-04-05, [1.5.0] - 2026-04-08, Adicionado, Adicionado (+9 more)
+### Community 703 - "SnapshotDBStatsTests"
+Cohesion: 0.20
+Nodes (5): 📋 Tabela: `slow_queries_audit`, OfflineConnection, Catálogo e resultados sintéticos; nenhum driver, socket ou banco real., SnapshotDBStatsTests, query()
 
 ### Community 704 - "channelPersistence.config.ts"
 Cohesion: 0.33
 Nodes (5): CHANNEL_PERSISTENCE_KEY, CHANNEL_PERSISTENCE_TTL_DAYS, CHANNEL_PERSISTENCE_TTL_MS, CHANNEL_PERSISTENCE_VALID_VALUES, PersistedChannel
 
-### Community 705 - "SnapshotDBStatsTests"
-Cohesion: 0.20
-Nodes (5): 📋 Tabela: `slow_queries_audit`, OfflineConnection, Catálogo e resultados sintéticos; nenhum driver, socket ou banco real., SnapshotDBStatsTests, query()
+### Community 705 - "useBehavioralProfile.ts"
+Cohesion: 0.47
+Nodes (5): BehavioralInsightItem, BehavioralProfile, normalize(), useBehavioralProfile(), useGenerateBehavioralProfile()
 
 ### Community 706 - "modulos"
 Cohesion: 0.18
@@ -5308,37 +5292,37 @@ Nodes (18): aggregate(), anyFile(), camadaDe(), cap(), closure(), componentes, d
 Cohesion: 0.07
 Nodes (21): 📋 Tabela: `proximo_passo_feedback`, 📋 Tabela: `win_loss_records`, Colunas inexistentes (amostra), pg, CrossRefInput, CrossRefInteraction, CrossRefInteractionWithMatches, CrossRefResult (+13 more)
 
-### Community 708 - "useDeviceDetection.ts"
-Cohesion: 0.53
-Nodes (5): DeviceInfo, generateFingerprint(), getBrowser(), getOS(), useDeviceDetection()
+### Community 708 - "supabase-stubs.sql"
+Cohesion: 0.13
+Nodes (9): auth.identities, auth.refresh_tokens, auth.users, cron.job, cron.job_run_details, storage.buckets, storage.objects, vault.decrypted_secrets (+1 more)
 
 ### Community 709 - "useEmailThreadSummary.ts"
 Cohesion: 0.40
 Nodes (5): computeThreadKey(), EmailThreadSummary, GenerateInput, ThreadActionItem, useEmailThreadSummary()
 
-### Community 710 - "supabase-stubs.sql"
-Cohesion: 0.13
-Nodes (9): auth.identities, auth.refresh_tokens, auth.users, cron.job, cron.job_run_details, storage.buckets, storage.objects, vault.decrypted_secrets (+1 more)
-
-### Community 711 - "useActivityOverview.ts"
+### Community 710 - "useActivityOverview.ts"
 Cohesion: 0.13
 Nodes (16): d(), BUCKET, BucketAtividade, buscar(), DIAS, JanelaAtividade, janelaDeIntervalo(), janelaDoPeriodo() (+8 more)
+
+### Community 711 - "zapp_history.audit_dashboard_v13"
+Cohesion: 0.11
+Nodes (17): cron.job, cron.job_run_details, information_schema.role_table_grants, pg_class, pg_constraint, pg_indexes, pg_policies, pg_proc (+9 more)
 
 ### Community 712 - "contactBehaviorAudit.test.ts"
 Cohesion: 0.40
 Nodes (3): BehavioralAuditLog, fetchContactBehaviorAudit(), mocks
 
-### Community 715 - "CRMRelationshipAuditPage.tsx"
-Cohesion: 0.47
-Nodes (5): AuditIssue, AuditResult, CRMRelationshipAuditPage(), isAuditIssue(), parseAuditResult()
-
-### Community 716 - "zapp_history.audit_dashboard_v13"
-Cohesion: 0.11
-Nodes (17): cron.job, cron.job_run_details, information_schema.role_table_grants, pg_class, pg_constraint, pg_indexes, pg_policies, pg_proc (+9 more)
-
-### Community 717 - "Detalhe"
+### Community 715 - "Detalhe"
 Cohesion: 0.12
 Nodes (16): Automação local (`automation-local.yml`), Contexto para agentes de IA (10 min) (`contexto.yml`), Deploy edge functions (`deploy-edge-functions.yml`), Detalhe, Documentação sem drift (`docs-ci.yml`), Estado real do repositório (`estado-real.yml`), Fix JWT proxies externas (`fix-jwt-proxies-externas.yml`), Higiene semanal do repositório (`higiene-semanal.yml`) (+8 more)
+
+### Community 716 - "uniq"
+Cohesion: 0.20
+Nodes (17): baseOf(), byCount(), convencoes, flags, git(), gitInfo, gitInfoCommit(), graphify (+9 more)
+
+### Community 717 - "20260321123300_salespro_batch3b_gamification_competitive.sql"
+Cohesion: 0.22
+Nodes (16): public.active_power_ups, public.available_spins, public.battle_participants, public.collectible_badges, public.competitive_chat_messages, public.competitive_seasons, public.kudos, public.prize_wheel_spins (+8 more)
 
 ### Community 718 - "public.vak_analysis_history"
 Cohesion: 0.47
@@ -5424,9 +5408,9 @@ Nodes (4): idx_incoming_webhook_nonces_expires_at, public.incoming_webhook_nonce
 Cohesion: 0.40
 Nodes (5): abm_accounts, public.abm_account_plans, public.abm_accounts, public.abm_buying_committee, public.abm_whitespace_opportunities
 
-### Community 740 - "uniq"
-Cohesion: 0.20
-Nodes (17): baseOf(), byCount(), convencoes, flags, git(), gitInfo, gitInfoCommit(), graphify (+9 more)
+### Community 740 - "20260321125811_salespro_mig_005_gamification.sql"
+Cohesion: 0.23
+Nodes (16): public.achievements, public.challenge_progress, public.collectible_badges, public.daily_challenge_progress, public.daily_challenges, public.daily_streak_achievements, public.feed_comments, public.feed_reactions (+8 more)
 
 ### Community 741 - "ADR-008: Logger Estruturado com Supressão em Produção"
 Cohesion: 0.40
@@ -5464,9 +5448,9 @@ Nodes (5): `disc_analysis_history` (23 colunas), 🎯 DISC - Análise Comportame
 Cohesion: 0.40
 Nodes (4): Cenário, Conclusão, 📂 Disaster Recovery Drill — 2026 Q2, Procedimentos Realizados
 
-### Community 750 - "check-claude-md-integrity.test.mjs"
-Cohesion: 0.14
-Nodes (10): atual, CONJUNTO_RAIZ, missing, REQUIRED_SECTIONS, secoesPorTitulo(), comRepo(), DOC_REFERENCIA, git() (+2 more)
+### Community 750 - "20260326115100_ensure_company_rfm_scores.sql"
+Cohesion: 0.21
+Nodes (16): idx_alerts_user_status_created, idx_company_addresses_cep, idx_company_addresses_cidade, idx_company_addresses_cidade_ibge, idx_company_addresses_company, idx_company_addresses_created_at, idx_company_addresses_primary, idx_company_addresses_tipo_logradouro (+8 more)
 
 ### Community 751 - "Gates de CI"
 Cohesion: 0.40
@@ -5484,9 +5468,9 @@ Nodes (4): 1. Listagem de contatos (busca por nome), 2. Pipeline Kanban (negóci
 Cohesion: 0.40
 Nodes (4): Certificação QA 10/10 — Rodada 27/10, Dashboard, Deliverables desta rodada, Próximas rodadas
 
-### Community 755 - "SnapshotCallerFreshnessTests"
-Cohesion: 0.20
-Nodes (7): db_stats_case(), recovery_case(), run(), SnapshotCallerFreshnessTests, section(), source_freshness_case(), run()
+### Community 755 - "🚀 Deploy"
+Cohesion: 0.40
+Nodes (5): Checklist anti-regressão de Edge Functions, 🚀 Deploy, Edge Functions, Frontend (Lovable), Migrations
 
 ### Community 756 - "handle_updated_at"
 Cohesion: 0.40
@@ -5556,9 +5540,9 @@ Nodes (4): @radix-ui/react-accordion, AccordionContent, AccordionItem, Accordion
 Cohesion: 0.40
 Nodes (4): @radix-ui/react-tabs, TabsContent, TabsList, TabsTrigger
 
-### Community 774 - "sql-split.test.mjs"
-Cohesion: 0.08
-Nodes (35): AQUI, SCRIPTS, TAMANHO_DO_LOTE, aplicarReferencia(), ARQUIVOS, definicao, faltantes(), main() (+27 more)
+### Community 774 - "apply-cli.test.mjs"
+Cohesion: 0.11
+Nodes (21): AQUI, SCRIPTS, TAMANHO_DO_LOTE, aplicarReferencia(), ARQUIVOS, definicao, faltantes(), main() (+13 more)
 
 ### Community 775 - "CDC / Replay Layer — RPO=0"
 Cohesion: 0.29
@@ -5620,53 +5604,53 @@ Nodes (8): public.ensure_audit_log_partition(), public.get_marketing_funnel_stat
 Cohesion: 0.33
 Nodes (5): Como ler o baseline, Códigos de saída e ajustes, Estado medido em 2026-09-24 (antes da Fase 3), Rodar, Suíte de exposição RLS (etapa 84 do plano banco-único)
 
-### Community 811 - "20260321123300_salespro_batch3b_gamification_competitive.sql"
-Cohesion: 0.22
-Nodes (16): public.active_power_ups, public.available_spins, public.battle_participants, public.collectible_badges, public.competitive_chat_messages, public.competitive_seasons, public.kudos, public.prize_wheel_spins (+8 more)
-
-### Community 812 - "DailySummaryWidget.tsx"
-Cohesion: 0.50
-Nodes (4): DailySummaryWidget, formatCurrency(), MetricRow, MetricRowProps
-
-### Community 813 - "20260321125811_salespro_mig_005_gamification.sql"
-Cohesion: 0.23
-Nodes (16): public.achievements, public.challenge_progress, public.collectible_badges, public.daily_challenge_progress, public.daily_challenges, public.daily_streak_achievements, public.feed_comments, public.feed_reactions (+8 more)
-
-### Community 814 - "20260326115100_ensure_company_rfm_scores.sql"
-Cohesion: 0.21
-Nodes (16): idx_alerts_user_status_created, idx_company_addresses_cep, idx_company_addresses_cidade, idx_company_addresses_cidade_ibge, idx_company_addresses_company, idx_company_addresses_created_at, idx_company_addresses_primary, idx_company_addresses_tipo_logradouro (+8 more)
-
-### Community 815 - "vw_supplier_homologation_queue"
+### Community 811 - "vw_supplier_homologation_queue"
 Cohesion: 0.12
 Nodes (13): suppliers, vw_supplier_qualification_dashboard, company_addresses, company_emails, company_phones, suppliers, vw_supplier_homologation_queue, company_addresses (+5 more)
 
-### Community 816 - "gerar.unit.mjs"
+### Community 812 - "Itens que os docs antigos davam como faltando e que JÁ estão resolvidos no HEAD"
+Cohesion: 0.04
+Nodes (36): Auditoria planejado × HEAD — Vendas, RevOps e Customer Success, Contagem, Itens que os docs antigos davam como faltando e que JÁ estão resolvidos no HEAD, ABMAccountEditDialog(), Props, STATUS_LABEL, TIER_LABEL, MQLCriteriaDialog() (+28 more)
+
+### Community 813 - "gerar.unit.mjs"
 Cohesion: 0.16
 Nodes (9): fixture(), GERADOR, isolatedFixture(), miniRepo(), out, root, ROTAS_NAMESPACE, spawnGerador() (+1 more)
 
-### Community 817 - "CompanyPhonesForm.tsx"
-Cohesion: 0.50
-Nodes (4): CompanyPhonesForm(), emptyPhone(), phoneTypes, Props
-
-### Community 818 - "CompanySocialMediaForm.tsx"
-Cohesion: 0.50
-Nodes (4): CompanySocialMediaForm(), emptyItem(), platforms, Props
-
-### Community 819 - "_sqlseguro.py"
-Cohesion: 0.22
-Nodes (15): dataclasses, carregar(), Comando, dividir(), fechar(), _ler(), Divisão e validação de SQL somente-leitura para o run_explain_analyze.py.…, Separa o texto em comandos (ignora comandos vazios). Levanta SqlInvalido se… (+7 more)
-
-### Community 820 - "MATRIZ_RECONCILIADA_20261012.md"
+### Community 814 - "MATRIZ_RECONCILIADA_20261012.md"
 Cohesion: 0.12
 Nodes (12): Atualização após as revisões — 12/10/2026, Escopo e evidência, Matriz de execução reconciliada — Singu V2, Matrizes por área, Ordem de execução, Documentos raiz e memória Lovable: matriz completa, Evidências e limites, Prioridades confirmadas para o pai (+4 more)
 
-### Community 821 - "Categorias"
-Cohesion: 0.12
-Nodes (14): Allowlist — Funções `public.*` executáveis por `authenticated`, 📊 Analytics/KPIs por usuário (authenticated) — 6, 🔐 Auth helper (authenticated) — 1, 🔎 Busca full-text (authenticated) — 4, Categorias, 🌐 Endpoints públicos (anon + authenticated) — 9, 🧠 Gaps comportamentais (authenticated) — 4, Governança (+6 more)
-
-### Community 822 - "readText"
+### Community 815 - "readText"
 Cohesion: 0.15
 Nodes (16): allMatches(), changelogTopo, composes, countLines(), dockerfiles, docsRaiz, docTitle(), envExample (+8 more)
+
+### Community 816 - "check-jwt-parity.test.mjs"
+Cohesion: 0.20
+Nodes (11): comparar(), funcoesDeclaradas(), funcoesDoDisco(), funcoesSemJwtNoConfig(), funcoesSemJwtNoDeploy(), lerBlocos(), main(), FUNCOES (+3 more)
+
+### Community 817 - "verificar-citacoes.mjs"
+Cohesion: 0.24
+Nodes (13): BASELINE_REL, CITACAO, comparar(), conferir(), EXT_CITADA, extrairCitacoes(), IGNORAR_DIR, lerBaseline() (+5 more)
+
+### Community 818 - "GeradoresComBanco"
+Cohesion: 0.20
+Nodes (5): blocos_mermaid(), celulas(), GeradoresComBanco, skipIf, Divide uma linha de tabela GFM nos `|` não escapados.
+
+### Community 819 - "table.tsx"
+Cohesion: 0.12
+Nodes (14): Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow (+6 more)
+
+### Community 820 - "useReportWidgets.ts"
+Cohesion: 0.12
+Nodes (7): AtividadeRecente, ContatoEmRisco, ContatoPorScore, DistribuicaoSentimento, GRUPOS_SENTIMENTO, InteracoesSemana, ResumoPipeline
+
+### Community 821 - "20260326115101_add_composite_performance_indices.sql"
+Cohesion: 0.15
+Nodes (15): idx_activities_user_created, idx_alerts_user_status_created, idx_company_addresses_primary, idx_company_rfm_user_company, idx_contacts_company_user, idx_contacts_user_created, idx_interactions_company_created, idx_interactions_contact_created (+7 more)
+
+### Community 822 - "20260330122025_create_carrier_triggers.sql"
+Cohesion: 0.17
+Nodes (15): config_regras_negocio, update_updated_at_column, trg_carrier_evaluation_recalc_score, trg_carrier_homologation_insert_update_flag, trg_carrier_homologation_update_update_flag, trg_carrier_homologations_updated_at, trg_carrier_qualification_config_updated_at, trg_carrier_scores_updated_at (+7 more)
 
 ### Community 823 - "nlpTrainingScenarios.ts"
 Cohesion: 0.40
@@ -5680,9 +5664,9 @@ Nodes (4): AppliedResponse, normalizeObjection(), QUERY_KEY, useAppliedResponses
 Cohesion: 0.50
 Nodes (4): AnalysisObjection, normalize(), useMarkObjectionHandled(), Vars
 
-### Community 826 - "check-jwt-parity.test.mjs"
+### Community 826 - "20260408200032_zapp_history_05_links_and_embeddings.sql"
 Cohesion: 0.20
-Nodes (11): comparar(), funcoesDeclaradas(), funcoesDoDisco(), funcoesSemJwtNoConfig(), funcoesSemJwtNoDeploy(), lerBlocos(), main(), FUNCOES (+3 more)
+Nodes (15): idx_me_contact, idx_me_vector, idx_ml_contact, idx_ml_domain, idx_ml_message, idx_ml_pending, idx_ml_url_hash, public (+7 more)
 
 ### Community 827 - "ipMasking.ts"
 Cohesion: 0.60
@@ -5691,6 +5675,10 @@ Nodes (3): maskIP(), maskIPv4(), maskIPv6()
 ### Community 828 - "requestId.ts"
 Cohesion: 0.60
 Nodes (4): newTraceId(), TRACE_HEADER_NAME, uuid(), withTraceHeaders()
+
+### Community 829 - "zapp_history.health_check"
+Cohesion: 0.12
+Nodes (14): cron.job, pg_extension, public.connector_log, zapp_history.admin_grants, zapp_history.async_request_log, zapp_history.conversations, zapp_history.message_audio, zapp_history.message_links (+6 more)
 
 ### Community 830 - "20260111010914_d0b0ab7c-31d9-4a05-99c5-bbd77320bdd8.sql"
 Cohesion: 0.70
@@ -5792,37 +5780,33 @@ Nodes (4): public.rodizio_reverter_execucao(), public.customer_events, public.ro
 Cohesion: 0.40
 Nodes (4): public.rodizio_aplicar_onda(), public.customers, public.rodizio_distribuicao_staging, public.users
 
-### Community 858 - "verificar-citacoes.mjs"
-Cohesion: 0.24
-Nodes (13): BASELINE_REL, CITACAO, comparar(), conferir(), EXT_CITADA, extrairCitacoes(), IGNORAR_DIR, lerBaseline() (+5 more)
-
-### Community 860 - "GeradoresComBanco"
-Cohesion: 0.20
-Nodes (5): blocos_mermaid(), celulas(), GeradoresComBanco, skipIf, Divide uma linha de tabela GFM nos `|` não escapados.
-
-### Community 861 - "useInteractionsInsights.ts"
-Cohesion: 0.15
-Nodes (15): ConversationAnalysis, SentimentOverall, InsightsKpis, normalize(), ObjectionAggregate, ObjectionsTrendPoint, ObjectionsTrendSummary, Period (+7 more)
-
-### Community 862 - "useReportWidgets.ts"
+### Community 858 - "zapp_history.master_dashboard"
 Cohesion: 0.12
-Nodes (7): AtividadeRecente, ContatoEmRisco, ContatoPorScore, DistribuicaoSentimento, GRUPOS_SENTIMENTO, InteracoesSemana, ResumoPipeline
+Nodes (15): zapp_history.async_request_log, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_eventos_demanda, zapp_history.v_funil_origem, zapp_history.v_funil_vendas, zapp_history.v_intelligence_360 (+7 more)
 
-### Community 863 - "20260326115101_add_composite_performance_indices.sql"
-Cohesion: 0.15
-Nodes (15): idx_activities_user_created, idx_alerts_user_status_created, idx_company_addresses_primary, idx_company_rfm_user_company, idx_contacts_company_user, idx_contacts_user_created, idx_interactions_company_created, idx_interactions_contact_created (+7 more)
+### Community 860 - "Contexto para agentes de IA — como ler o estado real do Singu V2"
+Cohesion: 0.13
+Nodes (13): Antes de qualquer tarefa, Contexto para agentes de IA — como ler o estado real do Singu V2, Edge functions de outro sistema no mesmo projeto, Quem é dono de cada fato, Regras de uso, Rodar local, Secrets, 1. Vinte e três aceitam chamada sem autenticação (+5 more)
 
-### Community 864 - "20260330122025_create_carrier_triggers.sql"
+### Community 861 - "Fatia H — CI/CD, testes, infra, observabilidade e tooling"
+Cohesion: 0.13
+Nodes (15): Deploy (front, edge functions, migrations), DR, Edge Functions — sem pipeline, Fatia H — CI/CD, testes, infra, observabilidade e tooling, Fora do CI / ambiente de teste, Front-end — **dois** produtos em produção, divergentes, Inventário por tipo (HEAD), Lacunas detalhadas (+7 more)
+
+### Community 862 - "20260611130820_create_product_novelties_table_v2.sql"
 Cohesion: 0.17
-Nodes (15): config_regras_negocio, update_updated_at_column, trg_carrier_evaluation_recalc_score, trg_carrier_homologation_insert_update_flag, trg_carrier_homologation_update_update_flag, trg_carrier_homologations_updated_at, trg_carrier_qualification_config_updated_at, trg_carrier_scores_updated_at (+7 more)
+Nodes (12): public.fn_set_novelty_updated_at, public.fn_sync_novelty_to_product, idx_pn_detected_at, idx_pn_expires_at, idx_pn_is_active, idx_pn_supplier_code, public.product_novelties, public (+4 more)
 
-### Community 865 - "20260408200032_zapp_history_05_links_and_embeddings.sql"
-Cohesion: 0.20
-Nodes (15): idx_me_contact, idx_me_vector, idx_ml_contact, idx_ml_domain, idx_ml_message, idx_ml_pending, idx_ml_url_hash, public (+7 more)
+### Community 863 - "check-rls-baseline.test.mjs"
+Cohesion: 0.15
+Nodes (12): env(), AQUI, BASELINE_REAL, BASELINES_RUINS, DOIS, fiel(), INCOMPLETAS, linhas() (+4 more)
 
-### Community 866 - "🧪 Achados — Testes, Build, Config, CI & Docs-vs-Realidade"
+### Community 865 - "ADR-007: CORS Scoped por Origem"
 Cohesion: 0.50
-Nodes (3): 🧪 Achados — Testes, Build, Config, CI & Docs-vs-Realidade, Ponto mais importante, Resumo dos veredictos
+Nodes (3): ADR-007: CORS Scoped por Origem, Consequências, Contexto
+
+### Community 866 - "GlobalSearch.tsx"
+Cohesion: 0.19
+Nodes (13): Props, SearchResult, SearchResultGroups(), addRecentItem(), getRecentItems(), GlobalSearch, GlobalSearchProps, navigationItems (+5 more)
 
 ### Community 867 - "Gaps e Problemas"
 Cohesion: 0.50
@@ -5840,17 +5824,17 @@ Nodes (4): Prioridade 1 - Urgente, Prioridade 2 - Importante, Prioridade 3 - Mel
 Cohesion: 0.50
 Nodes (3): Backup Encryption Verification, Frequência, Script de verificação
 
-### Community 871 - "zapp_history.health_check"
-Cohesion: 0.12
-Nodes (14): cron.job, pg_extension, public.connector_log, zapp_history.admin_grants, zapp_history.async_request_log, zapp_history.conversations, zapp_history.message_audio, zapp_history.message_links (+6 more)
+### Community 871 - "contact-cache-revalidation.test.tsx"
+Cohesion: 0.13
+Nodes (6): created, key, listKey, old, saved, state
 
-### Community 872 - "zapp_history.master_dashboard"
-Cohesion: 0.12
-Nodes (15): zapp_history.async_request_log, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_eventos_demanda, zapp_history.v_funil_origem, zapp_history.v_funil_vendas, zapp_history.v_intelligence_360 (+7 more)
+### Community 872 - "useGamification.ts"
+Cohesion: 0.23
+Nodes (12): falhou(), GoalsDashboard, LeaderboardEntry, QuotaStatus, useCheckAndAwardBadges(), useGoalsDashboard(), useLeaderboard(), useQuotaStatus() (+4 more)
 
-### Community 873 - "Monitoring"
-Cohesion: 0.50
-Nodes (4): Estão conectados a algo real? **Não.**, Monitoring, O que existe, Veredito
+### Community 873 - "zapp_history.message_audio"
+Cohesion: 0.19
+Nodes (14): idx_ma_contact_created, idx_ma_embedding, idx_ma_pending_transcription, idx_ma_speaker, idx_ma_training_eligible, idx_ma_transcription_fts, public, public.contacts (+6 more)
 
 ### Community 874 - "🚨 Procedimento de Hotfix"
 Cohesion: 0.50
@@ -5874,7 +5858,7 @@ Nodes (3): information_schema.columns, public._migration_schema_fingerprint(), p
 
 ### Community 879 - "_pgdocs.py"
 Cohesion: 0.04
-Nodes (98): argparse, ArgumentParser, csv, difflib, errno, Namespace, principal(), renderizar() (+90 more)
+Nodes (100): argparse, ArgumentParser, csv, difflib, errno, Namespace, principal(), Dicionário de dados — RESUMO por tabela (seção "Resumo por tabela" de… (+92 more)
 
 ### Community 880 - "security.md"
 Cohesion: 0.50
@@ -5904,21 +5888,21 @@ Nodes (3): Escopo, Impacto, Riscos mitigados
 Cohesion: 0.50
 Nodes (3): @radix-ui/react-progress, Progress, ProgressProps
 
-### Community 890 - "Contexto para agentes de IA — como ler o estado real do Singu V2"
-Cohesion: 0.13
-Nodes (13): Antes de qualquer tarefa, Contexto para agentes de IA — como ler o estado real do Singu V2, Edge functions de outro sistema no mesmo projeto, Quem é dono de cada fato, Regras de uso, Rodar local, Secrets, 1. Vinte e três aceitam chamada sem autenticação (+5 more)
-
-### Community 891 - "scroll-area.tsx"
+### Community 890 - "radio-group.tsx"
 Cohesion: 0.50
-Nodes (3): @radix-ui/react-scroll-area, ScrollArea, ScrollBar
+Nodes (3): @radix-ui/react-radio-group, RadioGroup, RadioGroupItem
 
-### Community 892 - "20260611130820_create_product_novelties_table_v2.sql"
-Cohesion: 0.17
-Nodes (12): public.fn_set_novelty_updated_at, public.fn_sync_novelty_to_product, idx_pn_detected_at, idx_pn_expires_at, idx_pn_is_active, idx_pn_supplier_code, public.product_novelties, public (+4 more)
+### Community 891 - "zapp_history.conversation_daily_summaries"
+Cohesion: 0.19
+Nodes (14): idx_cds_contact_date, idx_cds_date, idx_cds_embedding, idx_cds_high_intent, idx_cds_pending_sync, idx_cds_sentiment, public, public.companies (+6 more)
 
-### Community 893 - "fix-enums.js"
-Cohesion: 0.28
-Nodes (8): definicao, ENUMS, main(), montarEtapas(), SQL_SYSTEM_ALERTS, sqlCriarEnum(), emUnidades(), etapa()
+### Community 892 - "20260408200248_zapp_history_09_observability.sql"
+Cohesion: 0.19
+Nodes (14): idx_acl_function_date, idx_acl_occurred, idx_acl_reference, public.companies, public.contacts, zapp_history.conversation_daily_summaries, zapp_history.message_audio, zapp_history.message_links (+6 more)
+
+### Community 893 - "sql-split.test.mjs"
+Cohesion: 0.11
+Nodes (22): definicao, ENUMS, main(), montarEtapas(), SQL_SYSTEM_ALERTS, comGuardaDeDuplicado(), dividirInstrucoes(), dividirSql() (+14 more)
 
 ### Community 894 - "dry-run.sh"
 Cohesion: 0.62
@@ -6048,29 +6032,33 @@ Nodes (5): cleanup(), load_env(), log(), pgc(), restore-drill.sh script
 Cohesion: 0.08
 Nodes (53): compare-counts.sh script, skip_match(), draw(), section(), dashboard.sh script, verify-extensions.sh script, cols_of(), export_one() (+45 more)
 
-### Community 928 - "EntityMonthlyTimeline.tsx"
-Cohesion: 0.16
-Nodes (12): EntityCard(), EntityCardProps, EntityMonthlyTimeline(), EntityMonthlyTimelineProps, FILTERS, KindFilter, matchesKind(), MonthGroup (+4 more)
-
-### Community 929 - "GlobalSearch.tsx"
-Cohesion: 0.19
-Nodes (13): Props, SearchResult, SearchResultGroups(), addRecentItem(), getRecentItems(), GlobalSearch, GlobalSearchProps, navigationItems (+5 more)
-
-### Community 930 - "StakeholderInfluenceNetwork.tsx"
-Cohesion: 0.32
-Nodes (12): getQuadrantIcon(), getQuadrantLabel(), getSupportIcon(), getSupportLabel(), getSupportType(), NetworkLink, NetworkNode, QUADRANT_COLORS (+4 more)
-
-### Community 931 - "contact-cache-revalidation.test.tsx"
+### Community 927 - "20260416224009_singu_create_missing_functions_fixed.sql"
 Cohesion: 0.13
-Nodes (6): created, key, listKey, old, saved, state
+Nodes (10): public.execute_readonly_query(), public.search_companies_unaccent(), public.search_contacts_unaccent(), public.search_interactions_unaccent(), public.search_products_semantic(), public.companies, public.contacts, public.interactions (+2 more)
 
-### Community 932 - "zapp_history.message_audio"
-Cohesion: 0.19
-Nodes (14): idx_ma_contact_created, idx_ma_embedding, idx_ma_pending_transcription, idx_ma_speaker, idx_ma_training_eligible, idx_ma_transcription_fts, public, public.contacts (+6 more)
+### Community 928 - "20260721222911_idx_user_id_missing_tables.sql"
+Cohesion: 0.13
+Nodes (14): idx_activities_user_id, idx_alerts_user_id, idx_documents_user_id, idx_meetings_user_id, idx_proposals_user_id, idx_quick_notes_user_id, idx_user_goals_user_id, public.activities (+6 more)
 
-### Community 933 - "zapp_history.conversation_daily_summaries"
-Cohesion: 0.19
-Nodes (14): idx_cds_contact_date, idx_cds_date, idx_cds_embedding, idx_cds_high_intent, idx_cds_pending_sync, idx_cds_sentiment, public, public.companies (+6 more)
+### Community 929 - "public.get_contact_sidebar_by_phone"
+Cohesion: 0.13
+Nodes (14): public.get_contact_sidebar_by_phone(), public.companies, public.contact_behavior, public.contact_business_context, public.contact_decision_making, public.contact_emails, public.contact_influence, public.contact_metaprograms (+6 more)
+
+### Community 930 - "public.get_contact_sidebar_by_phone"
+Cohesion: 0.13
+Nodes (14): public.get_contact_sidebar_by_phone(), public.companies, public.contact_behavior, public.contact_business_context, public.contact_decision_making, public.contact_emails, public.contact_influence, public.contact_metaprograms (+6 more)
+
+### Community 931 - "Itens 🟨 / ❌ / ❔"
+Cohesion: 0.14
+Nodes (8): Auditoria planejado × HEAD — Núcleo do CRM (01_core_crm), Contagem, Itens 🟨 / ❌ / ❔, checkForNotifications(), useFicha360Domain(), SearchContact, useSearchContactsView(), useSnoozeReminder()
+
+### Community 932 - "RELATORIO_CI.md — Correção dos workflows com falha (Singu_V2)"
+Cohesion: 0.14
+Nodes (13): 1. Inventário (última execução de cada workflow na `main`), 2. Baseline pré-correção, 3. Diagnóstico — causa raiz, 4. Correção aplicada — PR #136, 5. Comparação baseline × final (anti-regressão), 6. Prova de conclusão, 7. Workflows antes verdes — seguem verdes, Baseline CI pré-PR #136 (run 39838063160, SHA pré-merge PR #134) (+5 more)
+
+### Community 933 - "ddl.test.mjs"
+Cohesion: 0.20
+Nodes (12): AQUI, bancoLimpo(), contar(), copiaDoDdl(), DEFEITOS_DO_DUMP, ORDEM, PG, psql() (+4 more)
 
 ### Community 934 - "anchorTrackingData.ts"
 Cohesion: 0.50
@@ -6200,13 +6188,13 @@ Nodes (3): forecast_periods, public.deal_forecasts, public.forecast_snapshots
 Cohesion: 0.67
 Nodes (3): increment_version_column, companies_increment_version, contacts_increment_version
 
-### Community 973 - "20260408200248_zapp_history_09_observability.sql"
-Cohesion: 0.19
-Nodes (14): idx_acl_function_date, idx_acl_occurred, idx_acl_reference, public.companies, public.contacts, zapp_history.conversation_daily_summaries, zapp_history.message_audio, zapp_history.message_links (+6 more)
+### Community 973 - "20260321123327_salespro_batch4_tournaments_territories_final.sql"
+Cohesion: 0.24
+Nodes (13): public.access_denied_logs, public.circuit_breaker_events, public.migration_log, public.performance_bets, public.sales_territories, public.security_alert_history, public.security_alert_settings, public.territory_history (+5 more)
 
-### Community 975 - "20260416224009_singu_create_missing_functions_fixed.sql"
-Cohesion: 0.13
-Nodes (10): public.execute_readonly_query(), public.search_companies_unaccent(), public.search_contacts_unaccent(), public.search_interactions_unaccent(), public.search_products_semantic(), public.companies, public.contacts, public.interactions (+2 more)
+### Community 975 - "20260321125638_salespro_mig_002_core_sales_complete.sql"
+Cohesion: 0.23
+Nodes (13): idx_sales_created, idx_sales_salesperson, idx_sales_source, idx_sales_status, idx_salespeople_active, idx_salespeople_auth_user, idx_salespeople_role, public.category_metrics (+5 more)
 
 ### Community 976 - "public.audit_log_2026_07"
 Cohesion: 0.67
@@ -6240,9 +6228,9 @@ Nodes (7): hours_since(), jwks_kids(), log(), read_stamp(), rotate-jwt.sh script
 Cohesion: 0.83
 Nodes (3): dry(), log(), inject.sh script
 
-### Community 987 - "20260721222911_idx_user_id_missing_tables.sql"
-Cohesion: 0.13
-Nodes (14): idx_activities_user_id, idx_alerts_user_id, idx_documents_user_id, idx_meetings_user_id, idx_proposals_user_id, idx_quick_notes_user_id, idx_user_goals_user_id, public.activities (+6 more)
+### Community 987 - "20260416221150_singu_create_helpdesk_module.sql"
+Cohesion: 0.23
+Nodes (13): idx_canned_responses_user, idx_csat_surveys_ticket, idx_kb_articles_search, idx_kb_articles_status, idx_support_tickets_assigned, idx_support_tickets_sla, idx_support_tickets_user_status, idx_ticket_comments_ticket (+5 more)
 
 ### Community 988 - "freeze-origin.sh"
 Cohesion: 0.47
@@ -6476,25 +6464,25 @@ Nodes (3): public.validate_behavioral_consistency(), public.contact_behavior, pu
 Cohesion: 0.67
 Nodes (3): tr_sync_meta_to_contact, tr_sync_vak_to_contact, sync_nlp_to_contact
 
-### Community 1047 - "public.get_contact_sidebar_by_phone"
-Cohesion: 0.13
-Nodes (14): public.get_contact_sidebar_by_phone(), public.companies, public.contact_behavior, public.contact_business_context, public.contact_decision_making, public.contact_emails, public.contact_influence, public.contact_metaprograms (+6 more)
-
-### Community 1048 - "public.get_contact_sidebar_by_phone"
-Cohesion: 0.13
-Nodes (14): public.get_contact_sidebar_by_phone(), public.companies, public.contact_behavior, public.contact_business_context, public.contact_decision_making, public.contact_emails, public.contact_influence, public.contact_metaprograms (+6 more)
-
-### Community 1050 - "RELATORIO_CI.md — Correção dos workflows com falha (Singu_V2)"
+### Community 1047 - "20260721210234_fix_secdef_crlf_unguarded.sql"
 Cohesion: 0.14
-Nodes (13): 1. Inventário (última execução de cada workflow na `main`), 2. Baseline pré-correção, 3. Diagnóstico — causa raiz, 4. Correção aplicada — PR #136, 5. Comparação baseline × final (anti-regressão), 6. Prova de conclusão, 7. Workflows antes verdes — seguem verdes, Baseline CI pré-PR #136 (run 39838063160, SHA pré-merge PR #134) (+5 more)
+Nodes (8): public.create_notification(), public.log_activity(), inactivity_alerts, notifications, pg_language, pg_namespace, pg_proc, smart_reminders
 
-### Community 1051 - "ddl.test.mjs"
-Cohesion: 0.20
-Nodes (12): AQUI, bancoLimpo(), contar(), copiaDoDdl(), DEFEITOS_DO_DUMP, ORDEM, PG, psql() (+4 more)
+### Community 1048 - "public.vw_contacts_sem_apelido"
+Cohesion: 0.29
+Nodes (13): _dormant.inactivity_alerts, public.vw_active_alerts, public.vw_contacts_sem_apelido, public.vw_interacoes_sem_apelido, public.vw_pending_followups, public.companies, public.company_addresses, public.contact_emails (+5 more)
 
-### Community 1053 - "20260321123327_salespro_batch4_tournaments_territories_final.sql"
-Cohesion: 0.24
-Nodes (13): public.access_denied_logs, public.circuit_breaker_events, public.migration_log, public.performance_bets, public.sales_territories, public.security_alert_history, public.security_alert_settings, public.territory_history (+5 more)
+### Community 1050 - "📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM"
+Cohesion: 0.15
+Nodes (12): 11.1 Autenticação, 11.2 RLS (Row Level Security), 11.3 Edge Functions, 📊 ANÁLISE COMPLETA DO SISTEMA RelateIQ CRM, 📈 CONCLUSÃO, Diferenciais Competitivos:, Documento de Funcionalidades Exaustivo e Detalhado, Estatísticas do Sistema (+4 more)
+
+### Community 1051 - "PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2)"
+Cohesion: 0.15
+Nodes (12): Lição para o próximo agente, O que estava escondido atrás disso, P0 — RESOLVIDO (2026-11-18) — PR `fix/ci-workflows` foi mergeada, P1 — react-router-dom 6 → 7 (2 vulnerabilidades moderadas), P2 — zod 3.23.8 pinado nas edge functions (Deno), P3 — Vulnerabilidades em devDependencies (vitest/tinypool crítica, @vitest/mocker, postcss-selector-parser), P4 — Tokens Supabase da org inválidos, P5 — RESOLVIDO (2026-11-18) — projeto canônico travado por teste de CI (+4 more)
+
+### Community 1053 - "check-edge-cors.mjs"
+Cohesion: 0.28
+Nodes (12): acharWildcards(), ehWildcard(), escapar(), fimDoBloco(), lerAllowlist(), lerExpressao(), listarArquivos(), main() (+4 more)
 
 ### Community 1054 - "dns-multi-region.sh"
 Cohesion: 0.80
@@ -6516,9 +6504,9 @@ Nodes (4): LC_ALL, log(), PGCONNECT_TIMEOUT, planner-stats-freshness.sh script
 Cohesion: 0.60
 Nodes (4): extrai(), log(), PGCONNECT_TIMEOUT, triggers-parity.sh script
 
-### Community 1061 - "20260321125638_salespro_mig_002_core_sales_complete.sql"
-Cohesion: 0.23
-Nodes (13): idx_sales_created, idx_sales_salesperson, idx_sales_source, idx_sales_status, idx_salespeople_active, idx_salespeople_auth_user, idx_salespeople_role, public.category_metrics (+5 more)
+### Community 1061 - "contact-cache-concurrency.test.tsx"
+Cohesion: 0.15
+Nodes (5): key, listKey, old, saved, state
 
 ### Community 1072 - "public.sequence_enrollments"
 Cohesion: 0.53
@@ -6532,45 +6520,45 @@ Nodes (12): public.access_blocked_log, public.access_security_settings, public.c
 Cohesion: 0.60
 Nodes (4): idx_ppf_user_contact_passo, idx_ppf_user_contact_recent, public.proximo_passo_feedback, auth.users
 
-### Community 1089 - "20260416221150_singu_create_helpdesk_module.sql"
-Cohesion: 0.23
-Nodes (13): idx_canned_responses_user, idx_csat_surveys_ticket, idx_kb_articles_search, idx_kb_articles_status, idx_support_tickets_assigned, idx_support_tickets_sla, idx_support_tickets_user_status, idx_ticket_comments_ticket (+5 more)
+### Community 1089 - "useCommissions.ts"
+Cohesion: 0.21
+Nodes (10): mocks, PAINEL, blocoSchema, Commission, CommissionDashboard, dashboardSchema, formatarReal(), STATUS_COMISSAO (+2 more)
 
 ### Community 1105 - "generate.py"
 Cohesion: 0.07
 Nodes (81): collections, hashlib, alter_policy(), analyze_code_file(), balanced(), build_access(), build_audit(), build_dataflow() (+73 more)
 
-### Community 1111 - "20260721210234_fix_secdef_crlf_unguarded.sql"
-Cohesion: 0.14
-Nodes (8): public.create_notification(), public.log_activity(), inactivity_alerts, notifications, pg_language, pg_namespace, pg_proc, smart_reminders
-
-### Community 1147 - "public.vw_contacts_sem_apelido"
-Cohesion: 0.29
-Nodes (13): _dormant.inactivity_alerts, public.vw_active_alerts, public.vw_contacts_sem_apelido, public.vw_interacoes_sem_apelido, public.vw_pending_followups, public.companies, public.company_addresses, public.contact_emails (+5 more)
-
-### Community 1207 - "☁️ MÓDULO 5: EDGE FUNCTIONS (12)"
-Cohesion: 0.15
-Nodes (13): 5.10 template-success-notifications, 5.11 voice-to-text, 5.12 weekly-digest, 5.1 ai-writing-assistant, 5.2 check-health-alerts, 5.3 check-notifications, 5.4 client-notifications, 5.5 generate-insights (+5 more)
-
-### Community 1229 - "PENDENCIAS.md — Bloqueios e itens fora do escopo (Singu_V2)"
-Cohesion: 0.15
-Nodes (12): Lição para o próximo agente, O que estava escondido atrás disso, P0 — RESOLVIDO (2026-11-18) — PR `fix/ci-workflows` foi mergeada, P1 — react-router-dom 6 → 7 (2 vulnerabilidades moderadas), P2 — zod 3.23.8 pinado nas edge functions (Deno), P3 — Vulnerabilidades em devDependencies (vitest/tinypool crítica, @vitest/mocker, postcss-selector-parser), P4 — Tokens Supabase da org inválidos, P5 — RESOLVIDO (2026-11-18) — projeto canônico travado por teste de CI (+4 more)
-
-### Community 1231 - "check-edge-cors.mjs"
-Cohesion: 0.28
-Nodes (12): acharWildcards(), ehWildcard(), escapar(), fimDoBloco(), lerAllowlist(), lerExpressao(), listarArquivos(), main() (+4 more)
-
-### Community 1232 - "contact-cache-concurrency.test.tsx"
-Cohesion: 0.15
-Nodes (5): key, listKey, old, saved, state
-
-### Community 1233 - "useCommissions.ts"
-Cohesion: 0.21
-Nodes (10): mocks, PAINEL, blocoSchema, Commission, CommissionDashboard, dashboardSchema, formatarReal(), STATUS_COMISSAO (+2 more)
-
-### Community 1234 - "useCarteira.ts"
+### Community 1111 - "useCarteira.ts"
 Cohesion: 0.17
 Nodes (12): CarteiraEventoRow, CarteiraHistoricoRow, CarteiraPrioridadeRow, CarteiraResumoDiaRow, CarteiraRiscoRow, CarteiraVendedorRow, consultar(), MatrizFiliaisRow (+4 more)
+
+### Community 1147 - "zapp_history.master_dashboard"
+Cohesion: 0.15
+Nodes (12): zapp_history.async_request_log, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_funil_origem, zapp_history.v_funil_vendas, zapp_history.v_intelligence_360, zapp_history.v_objecoes_recorrentes (+4 more)
+
+### Community 1207 - "20260416221043_singu_create_lead_scoring_tables.sql"
+Cohesion: 0.27
+Nodes (12): idx_churn_risk_company, idx_churn_risk_contact, idx_churn_risk_level, idx_churn_risk_user_current, idx_lead_score_config_user, idx_lead_scores_contact, idx_lead_scores_total_desc, idx_lead_scores_trend (+4 more)
+
+### Community 1229 - "20260416221116_singu_create_sequences_nurturing.sql"
+Cohesion: 0.24
+Nodes (12): idx_nurturing_enrollments_active, idx_nurturing_workflows_user_active, idx_sequence_enrollments_contact, idx_sequence_enrollments_next_step, idx_sequence_enrollments_user_status, idx_sequence_steps_seq, idx_sequences_user_active, public.nurturing_enrollments (+4 more)
+
+### Community 1231 - "20260721213727_fix_secdef_entity_ownership_guard_2.sql"
+Cohesion: 0.15
+Nodes (5): public.assert_customer_access(), customers, pg_language, pg_namespace, pg_proc
+
+### Community 1232 - "20260721221440_idx_user_id_rls_tables.sql"
+Cohesion: 0.15
+Nodes (12): idx_ai_chat_threads_user_id, idx_csat_surveys_user_id, idx_disc_analysis_history_user_id, idx_lead_score_history_user_id, idx_meeting_summaries_user_id, idx_purchase_history_user_id, public.ai_chat_threads, public.csat_surveys (+4 more)
+
+### Community 1233 - "public.get_contact_360_by_phone"
+Cohesion: 0.17
+Nodes (11): company_stakeholder_map, public.get_contact_360_by_phone(), company_addresses, company_emails, company_phones, company_rfm_scores, company_social_media, contact_emails (+3 more)
+
+### Community 1234 - "Fila de desvio (o que a produção realmente não tem)"
+Cohesion: 0.17
+Nodes (11): Classificação das 371 (evidência: objeto declarado existe na produção?), Colunas declaradas e ausentes — 16, Como reproduzir / impedir que volte a divergir, Fila de desvio (o que a produção realmente não tem), Pendências de hardening medidas direto na produção, Por que isso estava quebrado, Reconciliação do ledger de migrations — 2026-12-02, Resultado (+3 more)
 
 ### Community 1237 - "full-audit-exporter.sh"
 Cohesion: 0.40
@@ -6596,9 +6584,9 @@ Nodes (3): gera(), LC_ALL, rpc-perf-exporter.sh script
 Cohesion: 0.60
 Nodes (4): escapa(), gera(), LC_ALL, rpc-plan-exporter.sh script
 
-### Community 1248 - "useEntityBookmarks.ts"
-Cohesion: 0.22
-Nodes (9): GENERIC, BookmarkType, EntityBookmark, read(), useEntityBookmarks(), write(), HistoryEntry, State (+1 more)
+### Community 1248 - "Como ler a matriz"
+Cohesion: 0.17
+Nodes (11): Auditoria EF-1–EF-17, B2: administração, integração, dados, infraestrutura e reverificação, B2: riscos e plano, sem duplicar causas, Como ler a matriz, Edge Functions, Inventário completo e cron sem novos IDs, Lacunas F01–F68 e inventário correspondente, Lacunas F: causas sistêmicas (+3 more)
 
 ### Community 1254 - "20260415123115_30dcc732-370f-4502-9f70-69eb4b3c43bb.sql"
 Cohesion: 0.50
@@ -6612,1621 +6600,1557 @@ Nodes (26): public.detect_contact_intel_changes, idx_efr_contact, idx_efr_domain
 Cohesion: 0.40
 Nodes (3): public.process_interactions_audit, on_interaction_change, public.interactions_audit
 
-### Community 1290 - "zapp_history.master_dashboard"
-Cohesion: 0.15
-Nodes (12): zapp_history.async_request_log, zapp_history.v_dashboard_atendimento, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade, zapp_history.v_funil_origem, zapp_history.v_funil_vendas, zapp_history.v_intelligence_360, zapp_history.v_objecoes_recorrentes (+4 more)
-
-### Community 1291 - "20260416221043_singu_create_lead_scoring_tables.sql"
-Cohesion: 0.27
-Nodes (12): idx_churn_risk_company, idx_churn_risk_contact, idx_churn_risk_level, idx_churn_risk_user_current, idx_lead_score_config_user, idx_lead_scores_contact, idx_lead_scores_total_desc, idx_lead_scores_trend (+4 more)
-
-### Community 1292 - "20260416221116_singu_create_sequences_nurturing.sql"
-Cohesion: 0.24
-Nodes (12): idx_nurturing_enrollments_active, idx_nurturing_workflows_user_active, idx_sequence_enrollments_contact, idx_sequence_enrollments_next_step, idx_sequence_enrollments_user_status, idx_sequence_steps_seq, idx_sequences_user_active, public.nurturing_enrollments (+4 more)
-
-### Community 1300 - "MockSupabase"
-Cohesion: 0.08
-Nodes (21): 📋 Tabela: `push_subscriptions`, cena(), erros(), md5Hex(), MockSupabase, cena(), par(), par() (+13 more)
-
-### Community 1310 - "20260721213727_fix_secdef_entity_ownership_guard_2.sql"
-Cohesion: 0.15
-Nodes (5): public.assert_customer_access(), customers, pg_language, pg_namespace, pg_proc
-
-### Community 1311 - "20260721221440_idx_user_id_rls_tables.sql"
-Cohesion: 0.15
-Nodes (12): idx_ai_chat_threads_user_id, idx_csat_surveys_user_id, idx_disc_analysis_history_user_id, idx_lead_score_history_user_id, idx_meeting_summaries_user_id, idx_purchase_history_user_id, public.ai_chat_threads, public.csat_surveys (+4 more)
-
-### Community 1312 - "public.get_contact_360_by_phone"
+### Community 1290 - "Categorias"
 Cohesion: 0.17
-Nodes (11): company_stakeholder_map, public.get_contact_360_by_phone(), company_addresses, company_emails, company_phones, company_rfm_scores, company_social_media, contact_emails (+3 more)
+Nodes (11): Allowlist — Funções `public.*` executáveis por `authenticated`, 🔐 Auth helper (authenticated) — 1, Categorias, 🌐 Endpoints públicos (anon + authenticated) — 9, 🧠 Gaps comportamentais (authenticated) — 4, Governança, Mesclagem transacional — atualização autorizada em 2026-10-13, ⚙️ Mutações de negócio (authenticated) — 5 (+3 more)
 
-### Community 1318 - "Fila de desvio (o que a produção realmente não tem)"
-Cohesion: 0.17
-Nodes (11): Classificação das 371 (evidência: objeto declarado existe na produção?), Colunas declaradas e ausentes — 16, Como reproduzir / impedir que volte a divergir, Fila de desvio (o que a produção realmente não tem), Pendências de hardening medidas direto na produção, Por que isso estava quebrado, Reconciliação do ledger de migrations — 2026-12-02, Resultado (+3 more)
-
-### Community 1319 - "Como ler a matriz"
-Cohesion: 0.17
-Nodes (11): Auditoria EF-1–EF-17, B2: administração, integração, dados, infraestrutura e reverificação, B2: riscos e plano, sem duplicar causas, Como ler a matriz, Edge Functions, Inventário completo e cron sem novos IDs, Lacunas F01–F68 e inventário correspondente, Lacunas F: causas sistêmicas (+3 more)
-
-### Community 1321 - "Intelligence Hub (`/intelligence`)"
+### Community 1291 - "Intelligence Hub (`/intelligence`)"
 Cohesion: 0.17
 Nodes (10): Acessibilidade, Constraints, Intelligence Hub (`/intelligence`), Persistência, Tabs (`src/components/intelligence/`), Tokens (`src/index.css`), NetworkVisualization(), AskCrmMessage (+2 more)
 
-### Community 1324 - "Next-Best-Action (NBA) por Contato"
-Cohesion: 0.18
-Nodes (10): Arquitetura, Backend, Frontend, Next-Best-Action (NBA) por Contato, Sinais agregados, Tabela `contact_next_actions`, UX, ARGS_DA_RPC (+2 more)
+### Community 1292 - "destino.ts"
+Cohesion: 0.21
+Nodes (8): ref_jsr_std, classificarDestino(), MOTIVO_DESTINO_INVALIDO, MOTIVO_SEM_PROPRIETARIO, TABLE_MAP, ANTERIOR, MIGRACAO, MIGRACOES
 
-### Community 1325 - "render-workflow-docs.mjs"
+### Community 1300 - "_mock_supabase.ts"
+Cohesion: 0.07
+Nodes (26): 📋 Tabela: `push_subscriptions`, Inventário, erros(), dec, enc, Falha, md5Hex(), MockBucket (+18 more)
+
+### Community 1310 - "render-workflow-docs.mjs"
 Cohesion: 0.36
 Nodes (9): CAMPOS, desencapar(), extrairDocs(), extrairNaoEBug(), lerWorkflows(), main(), nomeDe(), RAIZ_PADRAO (+1 more)
 
-### Community 1326 - "workflow-invariants.mjs"
+### Community 1311 - "workflow-invariants.mjs"
 Cohesion: 0.18
 Nodes (8): CI_YML, coverageMatches, distArtifactGuard, distArtifactStepHasIf(), jobs, missingRequiredJobs, REQUIRED_JOBS, workflowStepBlocks()
 
-### Community 1329 - "gerar-repo.mjs"
+### Community 1312 - "gerar-repo.mjs"
 Cohesion: 0.32
 Nodes (11): esc(), executarRg(), FDIR, inventariarEdges(), inventariarTabelas(), lerStdin(), main(), RAIZ (+3 more)
 
-### Community 1330 - "dr.test.sh"
+### Community 1318 - "lint-providers.cjs"
+Cohesion: 0.24
+Nodes (11): analisar(), DEPENDENCIES, fimDaTag(), fs, importsLocais(), main(), OBRIGATORIOS, path (+3 more)
+
+### Community 1319 - "dr.test.sh"
 Cohesion: 0.26
 Nodes (11): ago(), alvo(), call(), chk(), CRITICAL_TABLES, drill(), GNUPGHOME, prod() (+3 more)
 
-### Community 1331 - "exporters.test.sh"
+### Community 1321 - "dual-write-diverge.ts"
+Cohesion: 0.24
+Nodes (8): comparar(), Deteccao, detectar(), Leitor, lerRecentes(), LinhaResumo, normalizarTs(), par()
+
+### Community 1324 - "exporters.test.sh"
 Cohesion: 0.42
 Nodes (10): afirma(), falha(), nao_tem(), ok(), PGDATABASE, sai(), exporters.test.sh script, tem() (+2 more)
 
-### Community 1336 - "contact-detail-external-retry.test.tsx"
+### Community 1329 - "contact-detail-external-retry.test.tsx"
 Cohesion: 0.18
 Nodes (8): company, contact, key, load(), mocks, otherKey, saved, wrapper()
 
-### Community 1337 - "useQualidadeCadastral.ts"
+### Community 1330 - "useQualidadeCadastral.ts"
 Cohesion: 0.17
 Nodes (6): CnpjDuplicado, CnpjInvalido, EmpresaIncompleta, PendenciasQualidade, ROTULO_CAMPO, VinculoBitrix
 
-### Community 1338 - "useRapportSources.test.tsx"
+### Community 1331 - "useRapportSources.test.tsx"
 Cohesion: 0.21
 Nodes (8): FontesDeRapport, montarFontes(), SEM_FONTES, eq, from, limit, select, useRapportSources()
 
-### Community 1339 - "roleAssignment.ts"
+### Community 1334 - "roleAssignment.ts"
 Cohesion: 0.18
 Nodes (7): APP_ROLES, AppRole, isAppRole(), ROLE_LABELS, RoleAssignment, ROLES_WITHOUT_PERMISSIONS, rolesOfUser()
 
-### Community 1340 - "MapaEmpresas.tsx"
+### Community 1335 - "MapaEmpresas.tsx"
 Cohesion: 0.32
 Nodes (8): buildLocationString(), geocode(), geocodeCache, throttle(), CompanyWithScore, MapaEmpresas(), syncMappedCompanies(), toMappable()
 
-### Community 1344 - "test_snapshot.py"
-Cohesion: 0.05
-Nodes (54): contextlib, copy, datetime, fcntl, importlib_util, io, json, os (+46 more)
-
-### Community 1345 - "incoming-webhook/index.ts"
-Cohesion: 0.26
-Nodes (7): limiter, PayloadSchema, resolveSignatureContext(), SignatureContext, isValidIdempotencyKey(), sign(), verifyWebhookHmac()
-
-### Community 1678 - "20260321125705_salespro_mig_003_teams_clients_products.sql"
+### Community 1336 - "20260321125705_salespro_mig_003_teams_clients_products.sql"
 Cohesion: 0.27
 Nodes (11): public.clients, public.deal_chat_history, public.deal_outcomes, public.deal_stage_history, public.products, public.sales_goals, public.team_closers, public.teams (+3 more)
 
-### Community 1679 - "vw_carrier_data_quality"
+### Community 1337 - "vw_carrier_data_quality"
 Cohesion: 0.21
 Nodes (9): alerts, carriers, company_addresses, company_emails, company_phones, vw_carrier_alerts, vw_carrier_by_state, vw_carrier_data_quality (+1 more)
 
-### Community 1680 - "zapp_history.message_media"
+### Community 1338 - "zapp_history.message_media"
 Cohesion: 0.24
 Nodes (11): idx_mm_contact_created, idx_mm_hash, idx_mm_message, idx_mm_pending_download, idx_mm_type, public.contacts, zapp_history.conversations, zapp_history.messages (+3 more)
 
-### Community 1730 - "20260408200123_zapp_history_07_training_dataset_and_pii.sql"
+### Community 1339 - "20260408200123_zapp_history_07_training_dataset_and_pii.sql"
 Cohesion: 0.24
 Nodes (10): idx_atd_pii, idx_atd_quality, idx_atd_source, idx_atd_unreviewed, idx_atd_unused, public.contacts, zapp_history.conversations, zapp_history.update_updated_at_column (+2 more)
 
-### Community 1735 - "20260409110014_zapp_history_38_integrate_singu_pipelines.sql"
+### Community 1340 - "20260409110014_zapp_history_38_integrate_singu_pipelines.sql"
 Cohesion: 0.18
 Nodes (8): idx_cds_embedding_1024, idx_ma_embedding_1024, idx_me_vector_1024, zapp_history.conversation_daily_summaries, zapp_history.message_audio, zapp_history.message_embeddings, zapp_history.messages, zapp_history.search_messages_hybrid_v2()
 
-### Community 1743 - "20260416221224_singu_create_ai_chat_and_meetings.sql"
+### Community 1344 - "20260416221224_singu_create_ai_chat_and_meetings.sql"
 Cohesion: 0.27
 Nodes (11): idx_ai_chat_messages_thread, idx_ai_chat_threads_user, idx_meeting_summaries_company, idx_meeting_summaries_contact, idx_meeting_summaries_user_date, idx_visit_checkins_company, idx_visit_checkins_user_date, public.ai_chat_messages (+3 more)
 
-### Community 1887 - "20260416230608_singu_indexes_batch_2.sql"
+### Community 1345 - "20260416230608_singu_indexes_batch_2.sql"
 Cohesion: 0.27
 Nodes (11): document_signatures_signature_token_key, idx_assignments_assigned_to, idx_assignments_contact, idx_assignments_created, idx_assignments_status, idx_assignments_type, idx_document_signatures_status, idx_document_signatures_token (+3 more)
 
-### Community 1888 - "20260417005040_singu_fix_6b_functional_trigram_indexes.sql"
+### Community 1678 - "20260417005040_singu_fix_6b_functional_trigram_indexes.sql"
 Cohesion: 0.24
 Nodes (11): idx_companies_city_unaccent_trgm, idx_companies_industry_unaccent_trgm, idx_companies_name_unaccent_trgm, idx_contacts_email_unaccent_trgm, idx_contacts_first_name_unaccent_trgm, idx_contacts_last_name_unaccent_trgm, idx_interactions_content_unaccent_trgm, idx_interactions_title_unaccent_trgm (+3 more)
 
-### Community 1916 - "public.vw_singu_data_health"
+### Community 1679 - "public.vw_singu_data_health"
 Cohesion: 0.17
 Nodes (11): public.vw_singu_data_health, pg_catalog.pg_constraint, pg_catalog.pg_namespace, pg_catalog.pg_tables, pg_catalog.pg_views, public.automation_rules, public.companies, public.compatibility_settings (+3 more)
 
-### Community 1917 - "3.8 Hooks de UX/UI"
-Cohesion: 0.18
-Nodes (8): 3.8 Hooks de UX/UI, useDebounce(), useDebouncedCallback(), LazyOptions, useLazySection(), useOnlineStatus(), UseOnlineStatusOptions, UseOnlineStatusReturn
-
-### Community 1918 - "Regras de negócio — preencha o que o código não diz"
+### Community 1680 - "Regras de negócio — preencha o que o código não diz"
 Cohesion: 0.18
 Nodes (10): 1. O que o sistema faz e para quem (1 parágrafo), 2. Atores / perfis e o que cada um pode fazer, 3. Entidades principais e o que significam (glossário do negócio), 4. Ciclo de vida / estados e transições permitidas, 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos), 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano), 7. Integrações: o que entra, o que sai, o que acontece se falhar, 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê) (+2 more)
 
-### Community 1919 - "Banco, migrations, CI e operação"
+### Community 1730 - "useHapticFeedback"
+Cohesion: 0.20
+Nodes (10): FUNCIONALIDADES_SISTEMA.md, 11. `docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md` (76 itens: 66 numerados + 9 subproblemas do pilar 12 + métricas), 21.1 AppLayout, 21.2 Engajamento & Retenção, 21. 🎨 Layout & UX, useFormDraft(), HapticPattern, hapticPatterns (+2 more)
+
+### Community 1735 - "Banco, migrations, CI e operação"
 Cohesion: 0.18
 Nodes (10): ADRs, migração e recuperação: complementos sem duplicação, Auditoria de banco e testes, Banco, contratos e produtores, Banco, migrations, CI e operação, Base e significado dos estados, CI, deploy e experiência operacional, Lacunas graves e tarefas concretas, Limites finais (+2 more)
 
-### Community 1920 - "Prod Readiness ? Singu_V2"
+### Community 1743 - "Prod Readiness ? Singu_V2"
 Cohesion: 0.18
 Nodes (10): 1. Qualidade t?cnica (build / typecheck / lint / testes), 2. Banco de dados, 3. Rotas (App) ? 114 rotas em src/app/AppRoutes.tsx, 4. Edge Functions ? 109 slugs no repo (152 deployed em prod, todas ACTIVE), 5. Workflows GitHub Actions, 6. Produ??o ? logs e deploy, 7. Sem perda / sem pela-metade, 8. Corre??es desta sess?o (+2 more)
 
-### Community 1921 - "exists"
+### Community 1887 - "Next-Best-Action (NBA) por Contato"
+Cohesion: 0.20
+Nodes (10): Arquitetura, Backend, Frontend, Next-Best-Action (NBA) por Contato, Sinais agregados, Tabela `contact_next_actions`, UX, Visão geral (+2 more)
+
+### Community 1888 - "exists"
 Cohesion: 0.18
 Nodes (11): aliasesFor(), componentFile(), dirOf(), edges, exists(), isAliasSpec(), isCurrentSql(), migDir (+3 more)
 
-### Community 1922 - "sql.test.mjs"
+### Community 1916 - "sql.test.mjs"
 Cohesion: 0.27
 Nodes (8): AQUI, arquivo(), comBanco(), PG, prox(), psql(), sql(), STUBS
 
-### Community 1924 - "SidebarPendingBadge.test.tsx"
+### Community 1918 - "RelativesSection.tsx"
+Cohesion: 0.25
+Nodes (8): RelativesSection(), RelativesSectionProps, RELATIONSHIP_TYPES, RelativeDialog(), RelativeDialogProps, RelativeInput, Props, RelativesCard()
+
+### Community 1919 - "SidebarPendingBadge.test.tsx"
 Cohesion: 0.33
 Nodes (5): AprovacoesPendentesBadge(), NotificacoesPendentesBadge(), TarefasAtrasadasBadge(), SIDEBAR_PENDING_BADGES, mocks
 
-### Community 1925 - "BundlesTab.tsx"
-Cohesion: 0.20
-Nodes (7): BundlesTab(), BundlesTabProps, DIFICULDADE, METAPROGRAMAS, PERFIS_DISC, PERFIS_VAK, precoObjecao
+### Community 1920 - "carnegieTalkRatio.ts"
+Cohesion: 0.18
+Nodes (7): IDEAL_TALK_RATIOS, INTERRUPTION_INDICATORS, LISTENING_INDICATORS, QUESTION_PATTERNS, SILENCE_TECHNIQUES, TALK_RATIO_QUALITY, TALK_RATIO_RECOMMENDATIONS
 
-### Community 1926 - "useGruposEconomicos.ts"
+### Community 1921 - "useGruposEconomicos.ts"
 Cohesion: 0.24
 Nodes (10): Filtro, filtrosComuns(), filtrosDaPagina(), GrupoEconomicoResumo, GruposEconomicosParams, GruposEconomicosTotais, GrupoSortKey, SORT_COLUMN (+2 more)
 
-### Community 1927 - "proactiveIntelligence.ts"
+### Community 1922 - "proactiveIntelligence.ts"
 Cohesion: 0.18
 Nodes (10): ActionCategory, ActionPriority, ApproachScript, CARNEGIE_PRINCIPLES, DISC_APPROACH_STYLE, IntelligenceInsight, NEURO_BRAIN_HOOKS, NextBestAction (+2 more)
 
-### Community 1928 - "20260309231822_create_lalamove_plus_tables.sql"
+### Community 1923 - "20260309231822_create_lalamove_plus_tables.sql"
 Cohesion: 0.33
 Nodes (10): idx_deadletter_unresolved, idx_drivers_banned, idx_drivers_service_times, idx_position_order, idx_position_recent, lalamove_dead_letter, lalamove_drivers, lalamove_position_log (+2 more)
 
-### Community 1929 - "zapp_history.master_dashboard"
+### Community 1924 - "zapp_history.master_dashboard"
 Cohesion: 0.18
 Nodes (10): zapp_history.async_request_log, zapp_history.v_dashboard_atendimento, zapp_history.v_funil_origem, zapp_history.v_funil_vendas, zapp_history.v_intelligence_360, zapp_history.v_objecoes_recorrentes, zapp_history.v_sla_atendimento, zapp_history.v_top_contatos_potencial (+2 more)
 
-### Community 1930 - "20260721002547_add_missing_indexes_pipeline_notifications.sql"
+### Community 1925 - "20260721002547_add_missing_indexes_pipeline_notifications.sql"
 Cohesion: 0.18
 Nodes (10): idx_alerts_user_not_dismissed, idx_deals_pipeline_stage, idx_health_alerts_not_dismissed, idx_insights_not_dismissed, idx_stakeholder_alerts_company_id, public.alerts, public.deals, public.health_alerts (+2 more)
 
-### Community 1931 - "20260721212539_fix_secdef_entity_ownership_guard.sql"
+### Community 1926 - "20260721212539_fix_secdef_entity_ownership_guard.sql"
 Cohesion: 0.18
 Nodes (5): public.assert_task_access(), pg_language, pg_namespace, pg_proc, tasks
 
-### Community 1932 - "HealthAlertsPanel.test.tsx"
-Cohesion: 0.27
-Nodes (8): 27. 📊 Dashboard — ✅ IMPLEMENTADO, 4.6 Componentes de Dashboard, HealthAlertsPanel(), PortfolioHealthDashboard(), alertas, estado, WeeklyReportPanel(), YourDaySection()
+### Community 1927 - "Infra, deploy e configuração"
+Cohesion: 0.20
+Nodes (10): 4. Achados, A-001 · [P1] · segurança/backend — `migrate-helper` pode devolver credenciais administrativas, A-002 · [P1] · infra — CI da `main` falha antes de criar jobs, A-003 · [P1] · infra/backend — deploy em massa desabilita JWT para todas as Edge Functions, A-004 · [P1] · configuração — referência Supabase versionada diverge do banco canônico, A-005 · [P1] · infra — pipeline não contém deploy versionado nem prova de produção, A-006 · [P1] · frontend/UX — MFA de administrador bloqueia a própria tela de habilitação, A-008 · [P1] · observabilidade/frontend — relator de erros usa variável inexistente e descarta falhas (+2 more)
 
-### Community 1933 - "Texto-mestre adm01-debug (2026-11-02) — íntegra"
+### Community 1928 - "Texto-mestre adm01-debug (2026-11-02) — íntegra"
 Cohesion: 0.20
 Nodes (9): 1. Contexto, 2. Como trabalhar, 3. Bugs, 4. Funcionalidades, 5. Comunicação, 6. Nunca, 7. Fluxo Git (vários agentes nos mesmos repos ao mesmo tempo), Sempre feche com 3 próximos passos (+1 more)
 
-### Community 1934 - "MKT-041 — o que as 59 regras de automação realmente fariam"
+### Community 1929 - "MKT-041 — o que as 59 regras de automação realmente fariam"
 Cohesion: 0.20
 Nodes (9): 1. O estado das regras, 2. Quantos candidatos cada gatilho tem hoje, 3.1 `health_score_drop` viraria enxurrada no sino, 3.2 `interaction_sentiment` não tem como disparar — nunca, 3.3 `cadence_overdue`, `disc_high_compatibility` e `objection_keywords` estão sem dado, 3. Por que ligar o motor hoje seria um erro, 4. Decisão que falta, e é do dono, 5. Como reproduzir estes números (+1 more)
 
-### Community 1935 - "5. `docs/TECH_DEBT.md`"
-Cohesion: 0.22
-Nodes (8): 10. `docs/ux_improvement_strategy.md`, 5. `docs/TECH_DEBT.md`, composeProviders(), ProviderEntry, ProgressStep, ProgressStepper(), ProgressStepperProps, SmartBackButton()
-
-### Community 1936 - "bump-toolchain.mjs"
+### Community 1930 - "bump-toolchain.mjs"
 Cohesion: 0.29
 Nodes (8): FERRAMENTAS, headers, latestRelease(), main(), maisNova(), semver(), toolchain, TOOLCHAIN_PATH
 
-### Community 1937 - "20260319185913_create_pix_accounts_table.sql"
+### Community 1931 - "20260319185913_create_pix_accounts_table.sql"
 Cohesion: 0.31
 Nodes (8): public.trg_pix_accounts_updated_at, idx_pix_active, idx_pix_company, pix_accounts_set_updated_at, public.pix_accounts, public.vw_pix_accounts, public.companies, uq_pix_chave_ativa
 
-### Community 1938 - "fix_triggers.sql"
+### Community 1932 - "fix_triggers.sql"
 Cohesion: 0.24
 Nodes (4): public.audit_trigger_func(), public.trigger_log_interaction_activity(), pg_attribute, pg_index
 
-### Community 1939 - "cutover-cdc.test.sh"
+### Community 1933 - "cutover-cdc.test.sh"
 Cohesion: 0.27
 Nodes (7): can(), CDC_OUT_DIR, dry(), FREEZE_STATE_DIR, o(), cutover-cdc.test.sh script, STAGING_CONFIRM
 
-### Community 1941 - "shell-de-rotas.test.ts"
+### Community 1935 - "shell-de-rotas.test.ts"
 Cohesion: 0.22
 Nodes (8): autenticadas, lerRotas(), paginaDaRota(), RAIZ, Rota, rotas, ROTAS_PUBLICAS, SEM_SHELL_PROPOSITAL
 
-### Community 1942 - "TelemetriaGateway.tsx"
-Cohesion: 0.36
-Nodes (9): CelulaHeatmap(), corDaTaxa(), DIAS_SEMANA, formatBytes(), formatDataHora(), formatMs(), formatNumero(), formatPct() (+1 more)
-
-### Community 1943 - "carnegieAppreciation.ts"
-Cohesion: 0.20
-Nodes (6): APPRECIATION_BY_DISC, APPRECIATION_FORMULAS, APPRECIATION_GAP_THRESHOLDS, APPRECIATION_TEMPLATES, APPRECIATION_TIMING, RECIPROCITY_INDICATORS
-
-### Community 1944 - "useAdvancedTriggers.ts"
-Cohesion: 0.31
-Nodes (8): chaveDoPar(), chaves(), ALTERNATIVAS, chaveDoPar(), CONFLITOS, SATURATION_CONFIG, SINERGIAS, unir()
-
-### Community 1945 - "useComissoesGestao.ts"
+### Community 1936 - "useComissoesGestao.ts"
 Cohesion: 0.29
 Nodes (8): chamarEdge(), ComissaoGestao, comissaoGestaoSchema, respostaListaSchema, useAcaoComissao(), useAprovarComissao(), useComissoesGestao(), usePagarComissao()
 
-### Community 1946 - "useSemanticSearch.ts"
+### Community 1937 - "useContactRelationalData.ts"
+Cohesion: 0.20
+Nodes (5): ContactRelationalData, ExternalAddress, ExternalEmail, ExternalPhone, ExternalSocialMedia
+
+### Community 1938 - "useSemanticSearch.ts"
 Cohesion: 0.20
 Nodes (8): EMPTY, SearchOpts, SemanticCompanyRow, SemanticContactRow, SemanticEntity, SemanticInteractionRow, SemanticProductRow, SemanticSearchResults
 
-### Community 1947 - "useTelemetriaIA.ts"
+### Community 1939 - "useSocialInsights.test.tsx"
+Cohesion: 0.24
+Nodes (7): SocialInsight, SocialInsightsQuery, SupabaseWithDynamicTables, denied, insight, mocks, useSocialInsights()
+
+### Community 1940 - "useTelemetriaIA.ts"
 Cohesion: 0.20
 Nodes (7): CelulaHeatmapGateway, JANELAS_TELEMETRIA, LinhaFuncaoGateway, LinhaModeloGateway, ParticaoGateway, SaudeGateway, TotaisGateway
 
-### Community 1948 - "useTerritories.ts"
+### Community 1941 - "useTerritories.ts"
 Cohesion: 0.24
 Nodes (8): render(), LinhaRpcTerritorio, LinhaTabelaTerritorio, Territory, TerritoryPerformance, useCreateTerritory(), useTerritories(), useTerritoriesPerformance()
 
-### Community 1949 - "20260321184838_create_indexes_fk_high_volume.sql"
+### Community 1942 - "20260321184838_create_indexes_fk_high_volume.sql"
 Cohesion: 0.22
 Nodes (9): idx_companies_created_by_id, idx_company_rfm_scores_segment_id, idx_contacts_assigned_by_id, idx_contacts_duplicate_of, idx_customers_sdr_id, public.companies, public.company_rfm_scores, public.contacts (+1 more)
 
-### Community 1950 - "20260330173636_fix_audit_gaps_g1_g2_g3_g4.sql"
+### Community 1943 - "20260330173636_fix_audit_gaps_g1_g2_g3_g4.sql"
 Cohesion: 0.24
 Nodes (9): idx_carriers_homologado_score, idx_carriers_score_geral, alerts, carriers, suppliers, update_updated_at_column, trg_carriers_updated_at, trg_suppliers_updated_at (+1 more)
 
-### Community 1951 - "20260408200858_zapp_history_13_auto_flag_messages.sql"
+### Community 1944 - "20260408200858_zapp_history_13_auto_flag_messages.sql"
 Cohesion: 0.20
 Nodes (6): trg_ma_set_flag, trg_ml_increment, trg_mm_set_flag, zapp_history.trg_increment_link_count, zapp_history.trg_set_has_audio, zapp_history.trg_set_has_media
 
-### Community 1952 - "20260409133917_zapp_history_49_auto_invoke_triggers.sql"
+### Community 1945 - "20260409133917_zapp_history_49_auto_invoke_triggers.sql"
 Cohesion: 0.24
 Nodes (7): idx_arl_entity, idx_arl_kind_time, trg_auto_embed_message, trg_auto_enqueue_audio, zapp_history.async_request_log, zapp_history.trg_auto_enqueue_transcription, zapp_history.trg_auto_request_embedding
 
-### Community 1953 - "zapp_history.v_dashboard_atendimento"
+### Community 1946 - "zapp_history.v_dashboard_atendimento"
 Cohesion: 0.24
 Nodes (9): public.connector_log, zapp_history.async_request_log, zapp_history.conversations, zapp_history.message_audio, zapp_history.message_media, zapp_history.messages, zapp_history.v_pedidos_detectados, zapp_history.dashboard_summary() (+1 more)
 
-### Community 1954 - "20260416232129_singu_indexes_batch_4.sql"
+### Community 1947 - "20260416232129_singu_indexes_batch_4.sql"
 Cohesion: 0.31
 Nodes (9): idx_social_life_events_contact, idx_social_life_events_date, idx_social_life_events_type, idx_whatsapp_messages_instance, idx_whatsapp_messages_remote_jid, idx_whatsapp_messages_timestamp, idx_whatsapp_messages_user_contact, public.social_life_events (+1 more)
 
-### Community 1955 - "headers"
-Cohesion: 0.22
-Nodes (8): 📋 Tabela: `lux_webhook_config`, A6 — Jobs pg_cron, Afirmação original, Headers — ✅ CONFIRMADO, Lista completa reproduzida — 15/15, Números que devem ser corrigidos no `ESTADO_ATUAL.md`, headers(), TEST_JWT
-
-### Community 1956 - "13 — Auditoria de edges órfãs consolidada (pós-#300)"
+### Community 1948 - "13 — Auditoria de edges órfãs consolidada (pós-#300)"
 Cohesion: 0.22
 Nodes (8): 13 — Auditoria de edges órfãs consolidada (pós-#300), AMARELO — legítimas, sem chamador no repo por natureza (5), APOSENTADA — `dual-write-proxy` (F/F20), INCONCLUSIVO (1), LARANJA — backend pronto, sem UI (2 a religar; não deletar), Regra de decisão, Resultado, VERDE — religadas / com chamador vivo (4)
 
-### Community 1957 - "Linha de base do estado real — Singu_V2"
+### Community 1949 - "Linha de base do estado real — Singu_V2"
 Cohesion: 0.22
 Nodes (8): Banco (produção / preview do main), Classificação das 14 edges sem chamador no repo (auditoria 2026-11), Edge functions, Front, Linha de base do estado real — Singu_V2, Pendências registradas nesta rodada, Problema de rota conhecido, Regras de negócio — fonte
 
-### Community 1958 - "pg_temp.db01_snapshot"
+### Community 1950 - "pg_temp.db01_snapshot"
 Cohesion: 0.22
 Nodes (7): pg_temp.db01_company_compat, a_db01_company_compat, pg_temp.db01_snapshot(), public.companies, public.company_emails, public.company_phones, public.contacts
 
-### Community 1959 - "merge_records_atomic.sql"
+### Community 1951 - "merge_records_atomic.sql"
 Cohesion: 0.22
 Nodes (7): pg_temp.reject_merge_audit, merge_contract_reject_audit, public.merge_contract_conflicts, public.merge_nullable_scope_polymorph, public.merge_unscoped_polymorph, public.companies, public.contacts
 
-### Community 1960 - "20260417004914_singu_fix_5_sync_contact_emails_phones.sql"
+### Community 1952 - "20260417004914_singu_fix_5_sync_contact_emails_phones.sql"
 Cohesion: 0.22
 Nodes (8): public.singu_sync_contact_email, public.singu_sync_contact_phone, public.singu_sync_contact_email(), public.singu_sync_contact_phone(), public.contact_emails, public.contact_phones, trg_singu_sync_contact_email, trg_singu_sync_contact_phone
 
-### Community 1961 - "deployAllScript.test.ts"
-Cohesion: 0.19
-Nodes (6): GUARDAS, ROTAS_PUBLICAS, blockEnd, blockStart, deployScript, noJwtFunctions
-
-### Community 1962 - "ProntidaoFactorBreakdownChart.tsx"
+### Community 1953 - "ProntidaoFactorBreakdownChart.tsx"
 Cohesion: 0.25
 Nodes (7): buildRows(), ChartRow, FACTOR_META, FactorKey, ProntidaoFactorBreakdownChart, ProntidaoFactorBreakdownChartImpl(), Props
 
-### Community 1963 - "table.tsx"
-Cohesion: 0.22
-Nodes (8): Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow
-
-### Community 1964 - "neuromarketingData.ts"
-Cohesion: 0.22
-Nodes (8): BIAS_BRAIN_MAPPING, BRAIN_SYSTEM_INFO, DISC_BRAIN_CORRELATION, GAIN_KEYWORDS, NEUROCHEMICAL_INFO, PAIN_KEYWORDS, PRIMAL_STIMULUS_INFO, TRIGGER_BRAIN_MAPPING
-
-### Community 1965 - "useAIWritingAssistant.ts"
+### Community 1954 - "useAIWritingAssistant.ts"
 Cohesion: 0.22
 Nodes (8): AISuggestion, ContactProfile, InteractionSummary, MessageTone, MessageType, PersuasionFramework, useAIWritingAssistant(), UseAIWritingAssistantResult
 
-### Community 1966 - "useEventosCliente.ts"
+### Community 1955 - "useEventosCliente.ts"
 Cohesion: 0.25
 Nodes (6): contarEventos(), EventoClienteRow, ParametrosEventos, TAMANHO_PAGINA, TIPOS_EVENTO, useResumoEventos()
 
-### Community 1967 - "useProposalActions.ts"
+### Community 1956 - "useProposalActions.ts"
 Cohesion: 0.33
 Nodes (8): CHAVES_DE_NEGOCIO, CHAVES_DE_PROPOSTA, montarArgsCriarProposta(), NovaPropostaInput, useCriarProposta(), useEnviarProposta(), useInvalidarPropostas(), useResponderProposta()
 
-### Community 1969 - "filterProximosPassos.ts"
+### Community 1958 - "filterProximosPassos.ts"
 Cohesion: 0.31
 Nodes (8): filterAndSortPassos(), FilterOpts, normalizeChannel(), OUTCOME_PENALTY, PRIORITY_RANK, PRIORITY_SCORE, RecommendationContext, scorePasso()
 
-### Community 1970 - "prontidaoTrendMilestones.ts"
+### Community 1959 - "prontidaoTrendMilestones.ts"
 Cohesion: 0.28
 Nodes (7): CHANNEL_TO_KIND, computeTrendMilestones(), findWeekPoint(), KIND_LABEL, MilestoneKind, refDate(), TrendMilestone
 
-### Community 1971 - "triggerPlaybook.ts"
+### Community 1960 - "triggerPlaybook.ts"
 Cohesion: 0.31
 Nodes (7): montarRoteiro(), nomeDoGatilho(), PassoDoRoteiro, PerfilDisc, PerfilDoCliente, PerfilVak, RoteiroDeGatilhos
 
-### Community 1972 - "GovernancaIA.tsx"
+### Community 1961 - "GovernancaIA.tsx"
 Cohesion: 0.36
 Nodes (7): CUSTO_TIER_CLASSE, formatContexto(), formatCusto(), formatNumber(), formatPct(), GovernancaIA(), TIER_LABEL
 
-### Community 1974 - "public.vw_suppliers"
+### Community 1963 - "public.vw_suppliers"
 Cohesion: 0.31
 Nodes (8): public.vw_carriers, public.vw_suppliers, carriers, company_addresses, company_emails, company_phones, pix_accounts, suppliers
 
-### Community 1975 - "20260321125604_salespro_mig_001_saved_filters.sql"
+### Community 1964 - "20260321125604_salespro_mig_001_saved_filters.sql"
 Cohesion: 0.39
 Nodes (8): idx_saved_filters_entity_type, idx_saved_filters_user_entity, idx_saved_filters_user_id, idx_versions_entity, public.entity_versions, public.saved_filters, auth, auth.users
 
-### Community 1976 - "zapp_history.v_contact_360"
+### Community 1965 - "zapp_history.v_contact_360"
 Cohesion: 0.22
 Nodes (8): public.companies, public.contacts, public.disc_analysis_history, public.eq_analysis_history, zapp_history.contact_message_stats, zapp_history.conversation_daily_summaries, zapp_history.conversations, zapp_history.v_contact_360
 
-### Community 1977 - "20260409135049_zapp_history_53_nlp_pipeline_integration.sql"
+### Community 1966 - "20260409135049_zapp_history_53_nlp_pipeline_integration.sql"
 Cohesion: 0.31
 Nodes (6): idx_messages_nlp_entities, idx_messages_nlp_order, idx_messages_nlp_sentiment, net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 1978 - "20260416230539_singu_indexes_batch_1.sql"
+### Community 1967 - "20260416230539_singu_indexes_batch_1.sql"
 Cohesion: 0.39
 Nodes (8): idx_companies_cnpj, idx_companies_cnpj_base, idx_companies_coords, idx_companies_grupo_economico, idx_companies_search_vector, idx_companies_status, idx_companies_user_id, public.companies
 
-### Community 1979 - "20261012040000_legacy_sales_owner_scope.sql"
+### Community 1968 - "20261012040000_legacy_sales_owner_scope.sql"
 Cohesion: 0.44
 Nodes (8): legacy_sales_activities_sale_scope_idx, legacy_sales_activities_salesperson_scope_idx, legacy_sales_salesperson_scope_idx, public.sales, public.sales_activities, public.salespeople, salespeople_auth_user_id_key, auth.users
 
-### Community 1980 - "public.get_contact_intelligence_by_phone"
+### Community 1969 - "public.get_contact_intelligence_by_phone"
 Cohesion: 0.25
 Nodes (7): contact_time_analysis, disc_profile_config, public.get_contact_intelligence_by_phone(), company_rfm_scores, contact_phones, customers, trigger_types
 
-### Community 1981 - "Automação local — Singu_V2"
+### Community 1970 - "Automação local — Singu_V2"
 Cohesion: 0.25
 Nodes (7): Automação local — Singu_V2, Comandos, Gatilhos e ativação, Hooks e workflows anteriores, Módulos dos kits e seus chamadores, Registro exato dos demais scripts, Suites efetivamente executadas
 
-### Community 1982 - "gap-modules-smoke.spec.ts"
+### Community 1971 - "CI — jobs e gates (prometido × real)"
+Cohesion: 0.25
+Nodes (8): Check externo "Supabase Preview" (integração GitHub do Supabase, projeto `pgxfvjmuubtbowutlide`), CI — jobs e gates (prometido × real), `ci.yml` — job único `build-and-test` (gatilho: push/PR em `main`, `ci.yml:3-7`), Estado real do CI em `main`, Gates prometidos em docs × realidade, `monitoring-lint.yml`, `rls-exposure-guard.yml`, Workflows existentes em `main`
+
+### Community 1972 - "gap-modules-smoke.spec.ts"
 Cohesion: 0.25
 Nodes (5): assertRouteLoads(), Entregas, Métricas, Próximas ondas, Rodada 28/10 — Onda B: Gap Coverage & ESLint Test Hygiene
 
-### Community 1983 - "20261013033427_dashboard_source_contract.sql"
+### Community 1973 - "temperament.ts"
+Cohesion: 0.25
+Nodes (6): 2.3 Frameworks de Personalidade, ContactBehavior, TEMPERAMENT_TYPES, TemperamentInfo, TemperamentProfile, TemperamentType
+
+### Community 1974 - "Hooks (`src/hooks/`)"
+Cohesion: 0.29
+Nodes (6): Hooks (`src/hooks/`), TAB_BY_KEY, useIntelHotkeys(), read(), useIntelPresentation(), useIntelTabView()
+
+### Community 1975 - "20261013033427_dashboard_source_contract.sql"
 Cohesion: 0.29
 Nodes (6): public.dashboard_normalize_contact_phone, contact_phones_contact_id_idx, dashboard_normalize_contact_phone, public.contact_phones, public, public.contacts
 
-### Community 1984 - "20260411012403_harden_pks_policies_fk_indexes.sql"
+### Community 1976 - "20260411012403_harden_pks_policies_fk_indexes.sql"
 Cohesion: 0.36
 Nodes (7): public.sales_tasks, idx_contact_addresses_created_by, idx_contact_addresses_updated_by, idx_sales_tasks_client_id, idx_sales_tasks_deleted_by, idx_sales_tasks_sale_id, public.contact_addresses
 
-### Community 1985 - "20260417103206_singu_fix_14_sync_company_address_to_city_state.sql"
+### Community 1977 - "20260417103206_singu_fix_14_sync_company_address_to_city_state.sql"
 Cohesion: 0.29
 Nodes (7): public.singu_reverse_sync_company_address, public.singu_sync_company_address, public.singu_reverse_sync_company_address(), public.singu_sync_company_address(), public.company_addresses, trg_singu_reverse_sync_company_address, trg_singu_sync_company_address
 
-### Community 1987 - "SearchLocalGroups.tsx"
+### Community 1979 - "run"
+Cohesion: 0.25
+Nodes (6): db_stats_case(), recovery_case(), run(), section(), source_freshness_case(), run()
+
+### Community 1980 - "AppChrome.tsx"
+Cohesion: 0.25
+Nodes (6): EasterEggsProvider, KeyboardShortcutsDialogEnhanced, PWAShell, SchemaDriftBannerLazy, SessionExpiryHandler, WhatsNewModal
+
+### Community 1981 - "SearchLocalGroups.tsx"
 Cohesion: 0.32
 Nodes (7): getColorClass(), getTypeIcon(), NavItem, Props, QuickAction, RecentItem, SearchLocalGroups()
 
-### Community 1988 - "SequenceEnrollDialog.contract.test.tsx"
-Cohesion: 0.29
-Nodes (5): ContactOption, contact, sequence, Props, SequenceEnrollDialog()
-
-### Community 1989 - "forecastSimulation.ts"
+### Community 1982 - "forecastSimulation.ts"
 Cohesion: 0.25
 Nodes (5): IntelligenceShape, ProfileShape, SIMULATION_PRESETS, SimulationPreset, SimulationResult
 
-### Community 1990 - "useAutomacoes.ts"
+### Community 1983 - "useAutomacoes.ts"
 Cohesion: 0.29
 Nodes (7): ApelidoProgressoRow, CanalStatsRow, consultar(), NotificacaoUsuarioRow, Percentual, RegraAutomacaoRow, useAutomacoesPainel()
 
-### Community 1991 - "useFunilVendas.ts"
+### Community 1984 - "useFunilVendas.ts"
 Cohesion: 0.25
 Nodes (6): CanalConversao, CoorteRetencao, EstagioFunil, FunilVendas, MetricaCiclo, SegmentoLtv
 
-### Community 1992 - "DesignSystem.tsx"
+### Community 1985 - "DesignSystem.tsx"
 Cohesion: 0.25
 Nodes (5): entityTokens, motionCards, nexusPalette, surfaceLevels, utilityCards
 
-### Community 1993 - "EventosCliente.tsx"
+### Community 1986 - "EventosCliente.tsx"
 Cohesion: 0.36
 Nodes (7): DetalhesEvento(), EventosCliente(), formatData(), formatNumber(), formatValor(), ROTULO_EXTRA, TIPO_CLASSE
 
-### Community 1994 - "InteligenciaRamos.tsx"
+### Community 1987 - "InteligenciaRamos.tsx"
 Cohesion: 0.43
 Nodes (7): EmpresasDoRamo(), formatMoeda(), formatNumero(), formatPct(), InteligenciaRamos(), nomeEmpresa(), Ordem
 
-### Community 1995 - "Pipeline.tsx"
-Cohesion: 0.43
-Nodes (7): DealCard, formatCurrency(), PipelineColumn(), STAGES, StalledDealsPanel(), SummaryCards(), VelocityPanel()
-
-### Community 1996 - "Pipeline.contract.test.tsx"
-Cohesion: 0.25
-Nodes (3): aberto, jaGanho, upsertRegistro
-
-### Community 1997 - "sequence-contract_test.ts"
+### Community 1988 - "sequence-contract_test.ts"
 Cohesion: 0.39
 Nodes (7): atomicResponse(), json(), mockRead(), Operation, pendingReservations, Scenario, withProcessor()
 
-### Community 1998 - "public.company_addresses"
+### Community 1989 - "public.company_addresses"
 Cohesion: 0.25
 Nodes (8): idx_company_addresses_cep, idx_company_addresses_cidade, idx_company_addresses_cidade_ibge, idx_company_addresses_company, idx_company_addresses_created_at, idx_company_addresses_primary, idx_company_addresses_tipo_logradouro, public.company_addresses
 
-### Community 1999 - "public.customers"
+### Community 1990 - "public.customers"
 Cohesion: 0.25
 Nodes (8): idx_customers_active, idx_customers_ativado, idx_customers_ja_comprou, idx_customers_sdr_id, idx_customers_updated_at, idx_customers_vendedor, idx_customers_vendedor_ativo, public.customers
 
-### Community 2000 - "public.company_addresses"
+### Community 1991 - "public.company_addresses"
 Cohesion: 0.25
 Nodes (8): idx_company_addresses_cep, idx_company_addresses_cidade, idx_company_addresses_cidade_ibge, idx_company_addresses_company, idx_company_addresses_created_at, idx_company_addresses_primary, idx_company_addresses_tipo_logradouro, public.company_addresses
 
-### Community 2001 - "public.customers"
+### Community 1992 - "public.customers"
 Cohesion: 0.25
 Nodes (8): idx_customers_active, idx_customers_ativado, idx_customers_ja_comprou, idx_customers_sdr_id, idx_customers_updated_at, idx_customers_vendedor, idx_customers_vendedor_ativo, public.customers
 
-### Community 2002 - "20260409133339_zapp_history_45b_runtime_config_table.sql"
+### Community 1993 - "20260409133339_zapp_history_45b_runtime_config_table.sql"
 Cohesion: 0.32
 Nodes (3): zapp_history.get_config(), zapp_history.runtime_config, zapp_history.v_runtime_config_safe
 
-### Community 2003 - "zapp_history.v_dashboard_atendimento"
+### Community 1994 - "zapp_history.v_dashboard_atendimento"
 Cohesion: 0.25
 Nodes (7): public.connector_log, zapp_history.conversations, zapp_history.message_audio, zapp_history.message_media, zapp_history.messages, zapp_history.v_pedidos_detectados, zapp_history.v_dashboard_atendimento
 
-### Community 2004 - "20260409211334_zapp_history_165_priority_matrix.sql"
+### Community 1995 - "20260409211334_zapp_history_165_priority_matrix.sql"
 Cohesion: 0.29
 Nodes (5): idx_messages_priority_quad, zapp_history.messages, trg_priority_quadrant, zapp_history.v_priority_matrix, zapp_history.trg_set_priority_quadrant
 
-### Community 2005 - "20260409234406_zapp_audit_m13_partial_indexes_dashboard.sql"
+### Community 1996 - "20260409234406_zapp_audit_m13_partial_indexes_dashboard.sql"
 Cohesion: 0.43
 Nodes (7): idx_msg_bant_classification, idx_msg_churn_risk, idx_msg_primary_intent, idx_msg_quarantined, idx_msg_sql_qualified_recent, idx_msg_unprocessed, zapp_history.messages
 
-### Community 2006 - "20260416221330_singu_create_documents_module.sql"
+### Community 1997 - "20260416221330_singu_create_documents_module.sql"
 Cohesion: 0.39
 Nodes (7): idx_doc_signatures_doc, idx_doc_signatures_pending, idx_doc_templates_user_active, idx_doc_views_doc, public.document_signatures, public.document_templates, public.document_views
 
-### Community 2007 - "20260417005015_singu_fix_6_trigram_indexes_search.sql"
+### Community 1998 - "20260417005015_singu_fix_6_trigram_indexes_search.sql"
 Cohesion: 0.36
 Nodes (7): idx_contacts_email_trgm, idx_contacts_first_name_trgm, idx_contacts_last_name_trgm, idx_interactions_content_trgm, idx_interactions_title_trgm, public.contacts, public.interactions
 
-### Community 2008 - "20260503002114_create_contact_notes_for_zapp_web.sql"
+### Community 1999 - "20260503002114_create_contact_notes_for_zapp_web.sql"
 Cohesion: 0.39
 Nodes (7): fn_update_contact_notes_updated_at(), idx_contact_notes_contact_id, idx_contact_notes_created_at, idx_contact_notes_user_id, public.contact_notes, public.contacts, trg_contact_notes_updated_at
 
-### Community 2009 - "20260609124546_create_xbz_asia_upload_mapping_tables.sql"
+### Community 2000 - "20260609124546_create_xbz_asia_upload_mapping_tables.sql"
 Cohesion: 0.43
 Nodes (7): idx_asia_upload_mapping_request_id, idx_asia_upload_mapping_status, idx_xbz_upload_mapping_created_at, idx_xbz_upload_mapping_request_id, idx_xbz_upload_mapping_status, public.asia_upload_mapping, public.xbz_upload_mapping
 
-### Community 2010 - "20260720145800_create_production_baseline_tables.sql"
+### Community 2001 - "20260720145800_create_production_baseline_tables.sql"
 Cohesion: 0.25
 Nodes (7): public.automation_executions, public.inactivity_alerts, public.integrations, public.message_templates, public.sales_forecasts, public.sales_opportunities, public.smart_segments
 
-### Community 2011 - "public.social_insights"
+### Community 2002 - "public.social_insights"
 Cohesion: 0.39
 Nodes (7): public.social_insights, social_insights_contact_id_idx, social_insights_contact_id_platform_idx, social_insights_created_at_idx, social_insights_user_id_idx, auth.users, public.contacts
 
-### Community 2012 - "public.vw_carrier_data_quality"
+### Community 2003 - "public.vw_carrier_data_quality"
 Cohesion: 0.36
 Nodes (7): public.vw_carrier_data_quality, public.vw_supplier_data_quality, carriers, company_addresses, company_emails, company_phones, suppliers
 
-### Community 2013 - "Automações de estado real"
+### Community 2004 - "Auditoria técnica total — SINGU CRM"
+Cohesion: 0.29
+Nodes (6): 1. Estado geral, 2. Contexto e escopo observado, 3. Mapa de conexões, 5. Não verificado, 6. Reprodutibilidade, Auditoria técnica total — SINGU CRM
+
+### Community 2005 - "Backend e integrações"
+Cohesion: 0.29
+Nodes (7): A-009 · [P1] · segurança/integrações — assinatura HMAC de webhook é opcional por registro, A-010 · [P1] · segurança/integrações — pixel de intenção permite forjar sinais e atribuir e-mail sem prova de origem, A-011 · [P2] · observabilidade/backend — health check converte falha interna em zero alertas, A-012 · [P1] · frontend/observabilidade — página pública de status fica verde quando não há resposta, A-013 · [P0] · segurança/backend — JWT forjado assume `service_role` na função `external-data` implantada, A-014 · [P1] · segurança/backend — proxy externo permite mass assignment de `user_id` em updates, Backend e integrações
+
+### Community 2006 - "Automações de estado real"
 Cohesion: 0.29
 Nodes (6): Automações de estado real, `estado-real.yml` — na PR e no push em `main`, `higiene-semanal.yml` — segunda 08:41 UTC, O que este conjunto acrescenta, O que já existia neste repo, Rodar na mão
 
-### Community 2014 - "value"
+### Community 2007 - "value"
 Cohesion: 0.29
 Nodes (7): [BAIXA] BD-10. Inconsistência de precisão monetária, 📋 Tabela: `custom_field_values`, 📋 Tabela: `deals`, 📋 Tabela: `suggested_rapport_intel`, 📋 Tabela: `validation_queue`, Verificação de tabelas, RPCs e colunas (functions críticas), value()
 
-### Community 2015 - "Inscrições e reservas de email"
+### Community 2008 - "Contratos frontend/backend"
+Cohesion: 0.29
+Nodes (7): Atualização local de E-R03 — 28/10/2026, Base e limites, Contratos frontend/backend, Contratos — reconciliação E + B1, Matriz B1 — 117 IDs, Matriz E — 101 IDs, Pendências não verificadas
+
+### Community 2009 - "Inscrições e reservas de email"
 Cohesion: 0.29
 Nodes (6): Confirmação e falhas, Diagnóstico e reconciliação, Envio e arquivamento, Inscrição, Inscrições e reservas de email, Validação e rollback
 
-### Community 2016 - "useLandingPages.ts"
+### Community 2010 - "useLandingPages.ts"
 Cohesion: 0.29
 Nodes (5): LandingPage, LandingPageBlock, LandingPageSubmission, useLandingPages(), useLandingPageSubmissions()
 
-### Community 2017 - "functions.test.sh"
+### Community 2011 - "functions.test.sh"
 Cohesion: 0.33
 Nodes (6): DEPLOY_LOG, DEPLOY_SLEEP_SEC, FUNCTIONS_DIR, leak(), functions.test.sh script, STORAGE_ENV_FILE
 
-### Community 2023 - "SentimentQuickFilter.tsx"
+### Community 2016 - "EntityMonthlyTimeline.tsx"
 Cohesion: 0.33
-Nodes (4): ItemConfig, ITEMS, Props, SentimentQuickFilter
+Nodes (6): EntityMonthlyTimeline(), EntityMonthlyTimelineProps, FILTERS, KindFilter, matchesKind(), MonthGroup
 
-### Community 2024 - "PipelineFilterBar.tsx"
-Cohesion: 0.52
-Nodes (5): PipelineFilterBar(), Props, countActiveFilters(), EMPTY_PIPELINE_FILTERS, PipelineFilters
-
-### Community 2025 - "priority-indicator.tsx"
+### Community 2017 - "priority-indicator.tsx"
 Cohesion: 0.38
 Nodes (6): calculatePriority(), PriorityBar(), PriorityConfig, PriorityIndicator(), PriorityIndicatorProps, PriorityLevel
 
-### Community 2026 - "useActivityLogger.ts"
-Cohesion: 0.33
-Nodes (5): ActivityType, EntityType, LogActivityParams, mocks, useActivityLogger()
+### Community 2018 - "useGovernancaIA.ts"
+Cohesion: 0.29
+Nodes (3): ModeloIA, ReframeRow, ScriptRow
 
-### Community 2027 - "useClosingScoreRanking.ts"
-Cohesion: 0.38
-Nodes (6): defaultStats(), getScoreProbability(), PeriodFilter, ProbabilityFilter, RankingItem, useClosingScoreRanking()
-
-### Community 2028 - "useReducedMotion.ts"
+### Community 2019 - "useReducedMotion.ts"
 Cohesion: 0.43
 Nodes (4): useMotionSafe(), useReducedMotion(), StaggerConfig, useStaggerAnimation()
 
-### Community 2029 - "useTerritoryOptimization.ts"
+### Community 2020 - "useTerritoryOptimization.ts"
 Cohesion: 0.29
 Nodes (5): EMPTY, TerritoryChartPoint, TerritoryOptimizationResult, TerritoryRecommendation, TerritoryStatusRow
 
-### Community 2030 - "useWorkspaces.ts"
-Cohesion: 0.29
-Nodes (5): ContaWorkspaceRow, ParametrosWorkspaces, ROTULO_SITUACAO, situacaoConta, TIPOS_CONTA_WORKSPACE
-
-### Community 2031 - "dealClosing.ts"
-Cohesion: 0.38
-Nodes (5): colunaDeFechamento(), DealOutcome, montarPayloadDeFechamento(), STATUS_FECHADOS, aberto
-
-### Community 2032 - "logger.ts"
+### Community 2021 - "logger.ts"
 Cohesion: 0.33
 Nodes (3): isPreviewLocal(), logger, persistError()
 
-### Community 2033 - "public.search_contacts_advanced"
+### Community 2022 - "architecture-compliance.test.ts"
+Cohesion: 0.29
+Nodes (5): allFiles, allTs, allTsx, getFilesRecursive(), srcRoot
+
+### Community 2023 - "public.search_contacts_advanced"
 Cohesion: 0.29
 Nodes (6): public.search_contacts_advanced(), company_addresses, company_rfm_scores, contact_emails, contact_phones, customers
 
-### Community 2034 - "20260408200918_zapp_history_14_contact_stats_mat_view.sql"
+### Community 2024 - "20260408200918_zapp_history_14_contact_stats_mat_view.sql"
 Cohesion: 0.43
 Nodes (5): idx_cms_company, idx_cms_contact_id, idx_cms_last_message, idx_cms_total_messages, zapp_history.contact_message_stats
 
-### Community 2035 - "20260409143212_zapp_history_75_lead_scoring.sql"
+### Community 2025 - "20260409143212_zapp_history_75_lead_scoring.sql"
 Cohesion: 0.33
 Nodes (5): idx_messages_lead_score, zapp_history.messages, trg_lead_score_calc, zapp_history.calculate_lead_score(), zapp_history.trg_calculate_lead_score
 
-### Community 2036 - "zapp_history.v_churn_alerts"
+### Community 2026 - "zapp_history.v_churn_alerts"
 Cohesion: 0.33
 Nodes (6): public.companies, public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.v_buying_triggers, zapp_history.v_churn_alerts
 
-### Community 2037 - "zapp_history.v_competitor_alerts"
+### Community 2027 - "zapp_history.v_competitor_alerts"
 Cohesion: 0.38
 Nodes (6): public.companies, public.contacts, zapp_history.messages, zapp_history.v_budget_sensitivity, zapp_history.v_competitor_alerts, zapp_history.v_payment_preferences
 
-### Community 2038 - "20260416221435_singu_create_cache_tables.sql"
+### Community 2028 - "20260416221435_singu_create_cache_tables.sql"
 Cohesion: 0.48
 Nodes (6): idx_search_products_cache_expires, idx_search_products_cache_hash, idx_semantic_cache_expires, idx_semantic_cache_hash, public.search_products_cache, public.semantic_search_cache
 
-### Community 2039 - "20260416230644_singu_indexes_batch_3.sql"
+### Community 2029 - "20260416230644_singu_indexes_batch_3.sql"
 Cohesion: 0.48
 Nodes (6): idx_rfm_analysis_contact, idx_rfm_analysis_scores, idx_rfm_analysis_segment, idx_rfm_analysis_user, rfm_analysis_user_id_contact_id_key, public.rfm_analysis
 
-### Community 2040 - "20260417005153_singu_fix_6c_search_drop_recreate.sql"
+### Community 2030 - "20260417005153_singu_fix_6c_search_drop_recreate.sql"
 Cohesion: 0.29
 Nodes (6): public.search_companies_unaccent(), public.search_contacts_unaccent(), public.search_interactions_unaccent(), public.companies, public.contacts, public.interactions
 
-### Community 2041 - "20260721223203_idx_user_id_wave173_tables.sql"
+### Community 2031 - "20260721223203_idx_user_id_wave173_tables.sql"
 Cohesion: 0.29
 Nodes (6): idx_churn_predictions_user_id, idx_deal_velocity_analysis_user_id, idx_search_products_cache_user_id, public.churn_predictions, public.deal_velocity_analysis, public.search_products_cache
 
-### Community 2042 - "20260722005234_wave179_partial_indexes_followup_alerts_insights.sql"
+### Community 2032 - "20260722005234_wave179_partial_indexes_followup_alerts_insights.sql"
 Cohesion: 0.29
 Nodes (6): idx_alerts_active, idx_insights_active, idx_interactions_followup_required_modern, public.alerts, public.insights, public.interactions
 
-### Community 2043 - "public.rodizio_sugerir_distribuicao"
+### Community 2033 - "public.rodizio_sugerir_distribuicao"
 Cohesion: 0.29
 Nodes (5): public.rodizio_sugerir_distribuicao(), public.company_addresses, public.customer_rotation_state, public.customers, public.rodizio_distribuicao_staging
 
-### Community 2044 - "public.confirm_sequence_manual_step"
+### Community 2034 - "public.confirm_sequence_manual_step"
 Cohesion: 0.29
 Nodes (6): public.confirm_sequence_manual_step(), public.contacts, public.sequence_enrollments, public.sequence_events, public.sequence_steps, public.sequences
 
-### Community 2045 - "check-backend-linter-baseline.mjs"
+### Community 2035 - "check-backend-linter-baseline.mjs"
 Cohesion: 0.33
 Nodes (5): ADR-0022, args, contagens, current, strict
 
-### Community 2046 - "🗄️ MÓDULO 6: BANCO DE DADOS (25+ tabelas)"
+### Community 2036 - "🗄️ MÓDULO 6: BANCO DE DADOS (25+ tabelas)"
 Cohesion: 0.33
 Nodes (6): 6.1 Tabelas Core, 6.2 Tabelas de Comportamento, 6.3 Tabelas de Preferências, 6.4 Tabelas de Alertas/Saúde, 6.5 Tabelas de Suporte, 🗄️ MÓDULO 6: BANCO DE DADOS (25+ tabelas)
 
-### Community 2047 - "Lacunas: o que NÃO verifiquei e por quê"
-Cohesion: 0.33
-Nodes (6): Lacunas: o que NÃO verifiquei e por quê, Visão geral, Automacoes(), ContatoDetalhe(), NLPAnalytics(), Pipeline()
-
-### Community 2048 - "17. 🔔 Sistema de Alertas"
+### Community 2037 - "17. 🔔 Sistema de Alertas"
 Cohesion: 0.33
 Nodes (6): 17.1 Alertas Gerais (`alerts`), 17.2 Alertas de Compatibilidade (`compatibility_alerts`), 17.3 Alertas de Saúde (`health_alerts`), 17.4 Configurações de Alerta de Saúde (`health_alert_settings`), 17.5 Configurações de Compatibilidade (`compatibility_settings`), 17. 🔔 Sistema de Alertas
 
-### Community 2049 - "conversation-intelligence.md"
-Cohesion: 0.33
-Nodes (5): Coexistência com meeting-summary, Edge Functions (verify_jwt=false em config.toml, JWT validado em código), Não fazer, Schema, UI
-
-### Community 2050 - "public.singu_reverse_sync_contact"
+### Community 2038 - "public.singu_reverse_sync_contact"
 Cohesion: 0.33
 Nodes (5): public.singu_reverse_sync_contact, public.singu_reverse_sync_contact(), public.contact_emails, public.contact_phones, trg_singu_reverse_sync_contact
 
-### Community 2051 - "useFuzzySearch.ts"
+### Community 2039 - "useFuzzySearch.ts"
 Cohesion: 0.33
 Nodes (4): fuse.js, UseFuzzySearchOptions, UseFuzzySearchReturn, useSimpleSearch()
 
-### Community 2052 - "`scripts/diag/` — ferramentas de diagnóstico do banco"
+### Community 2040 - "`scripts/diag/` — ferramentas de diagnóstico do banco"
 Cohesion: 0.33
 Nodes (5): Arquivos, Como rodar, Estado em produção (verificado em 25/11/2026), Rastreabilidade — nada foi perdido, `scripts/diag/` — ferramentas de diagnóstico do banco
 
-### Community 2063 - "alerts.test.sh"
+### Community 2051 - "alerts.test.sh"
 Cohesion: 0.80
 Nodes (5): afirma(), falha(), ok(), alerts.test.sh script, veredito()
 
-### Community 2064 - "churnAcaoRecomendada.test.ts"
+### Community 2053 - "churnAcaoRecomendada.test.ts"
 Cohesion: 0.40
 Nodes (4): PLANO_POR_RISCO, PlanoDeRisco, PRIORIDADES_ACEITAS, TIPOS_ACEITOS
 
-### Community 2065 - "ChurnRiskPanel.tsx"
-Cohesion: 0.33
-Nodes (3): ChurnRiskPanelProps, RISK_CONFIG, TREND_ICONS
-
-### Community 2066 - "IntelBookmarksNotesBadge.tsx"
-Cohesion: 0.47
-Nodes (3): countBookmarks(), countNotes(), IntelBookmarksNotesBadge()
-
-### Community 2067 - "SellerCoachingPanel.tsx"
+### Community 2054 - "SellerCoachingPanel.tsx"
 Cohesion: 0.40
 Nodes (4): fmtNumber(), PRIORITY_STYLES, ROWS, SellerCoachingPanel()
 
-### Community 2068 - "FloatingParticles.tsx"
+### Community 2055 - "FloatingParticles.tsx"
 Cohesion: 0.40
 Nodes (5): FloatingParticles, FloatingParticlesProps, lerp(), Particle, PHASE_CONFIG
 
-### Community 2069 - "SequenceManualSteps.test.tsx"
-Cohesion: 0.33
-Nodes (3): SequenceManualSteps(), mocks, task
-
-### Community 2070 - "useEnrichSocialProfiles.ts"
+### Community 2056 - "useEnrichSocialProfiles.ts"
 Cohesion: 0.47
 Nodes (5): buildUrl(), EnrichResult, normalizePlatform(), Platform, useEnrichSocialProfiles()
 
-### Community 2071 - "useSellerCoaching.ts"
+### Community 2058 - "useSellerCoaching.ts"
 Cohesion: 0.33
 Nodes (3): BenchmarkSide, CoachingSuggestion, PerformanceBenchmark
 
-### Community 2072 - "useWeeklyReport.ts"
+### Community 2059 - "useTimelineByEntity.ts"
 Cohesion: 0.33
-Nodes (5): DAY_OPTIONS, DEFAULT_SETTINGS, useWeeklyReport(), WeeklyReportData, WeeklyReportSettings
+Nodes (4): GroupBy, TimelineEventItem, TimelineGroup, UseTimelineByEntityParams
 
-### Community 2073 - "carnegieMessageReview.ts"
+### Community 2060 - "carnegieMessageReview.ts"
 Cohesion: 0.40
 Nodes (4): ELEMENTOS_NARRATIVA, PerfilDisc, RevisaoMensagem, revisarMensagemCarnegie()
 
-### Community 2074 - "AdminConexoesLogs.tsx"
-Cohesion: 0.33
-Nodes (3): LogSource, LogStatus, UnifiedLog
-
-### Community 2075 - "public.campaign_members"
+### Community 2061 - "public.campaign_members"
 Cohesion: 0.33
 Nodes (6): idx_campaign_members_campaign_id, idx_campaign_members_company_id_fk, idx_campaign_members_contact_id_fk, idx_campaign_members_status, public.campaign_members, uq_campaign_members_campaign_contact
 
-### Community 2076 - "public.company_rfm_scores"
+### Community 2062 - "public.company_rfm_scores"
 Cohesion: 0.33
 Nodes (6): idx_company_rfm_scores_created_at, idx_company_rfm_scores_segment_id, idx_company_rfm_segment, idx_company_rfm_unique, idx_company_rfm_user, public.company_rfm_scores
 
-### Community 2077 - "public.proposals"
+### Community 2063 - "public.proposals"
 Cohesion: 0.33
 Nodes (6): idx_proposals_company_id, idx_proposals_contact_id, idx_proposals_deal, idx_proposals_status, idx_proposals_user_id, public.proposals
 
-### Community 2078 - "public.campaign_members"
+### Community 2064 - "public.campaign_members"
 Cohesion: 0.33
 Nodes (6): idx_campaign_members_campaign_id, idx_campaign_members_company_id_fk, idx_campaign_members_contact_id_fk, idx_campaign_members_status, public.campaign_members, uq_campaign_members_campaign_contact
 
-### Community 2079 - "public.company_rfm_scores"
+### Community 2065 - "public.company_rfm_scores"
 Cohesion: 0.33
 Nodes (6): idx_company_rfm_scores_created_at, idx_company_rfm_scores_segment_id, idx_company_rfm_segment, idx_company_rfm_unique, idx_company_rfm_user, public.company_rfm_scores
 
-### Community 2080 - "public.proposals"
+### Community 2066 - "public.proposals"
 Cohesion: 0.33
 Nodes (6): idx_proposals_company_id, idx_proposals_contact_id, idx_proposals_deal, idx_proposals_status, idx_proposals_user_id, public.proposals
 
-### Community 2081 - "public.get_companies_by_phones_batch"
+### Community 2067 - "public.get_companies_by_phones_batch"
 Cohesion: 0.33
 Nodes (5): public.get_companies_by_phones_batch(), company_phones, company_rfm_scores, contact_phones, customers
 
-### Community 2083 - "20260408205105_zapp_history_31_connector_log_bridge.sql"
+### Community 2069 - "20260408205105_zapp_history_31_connector_log_bridge.sql"
 Cohesion: 0.60
 Nodes (5): idx_cl_created, idx_cl_direction, idx_cl_phone, idx_cl_unprocessed, public.connector_log
 
-### Community 2084 - "20260408205750_zapp_history_34_phone_lookup_atomic.sql"
+### Community 2070 - "20260408205750_zapp_history_34_phone_lookup_atomic.sql"
 Cohesion: 0.40
 Nodes (5): idx_ptc_contact, public.contacts, zapp_history.messages, zapp_history.parse_connector_log_to_messages(), zapp_history.phone_to_contact
 
-### Community 2085 - "zapp_history.v_pedidos_detectados"
+### Community 2071 - "zapp_history.v_pedidos_detectados"
 Cohesion: 0.33
 Nodes (5): public.companies, public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.v_pedidos_detectados
 
-### Community 2086 - "20260409141648_zapp_history_67_product_dictionary_postprocessor.sql"
+### Community 2072 - "20260409141648_zapp_history_67_product_dictionary_postprocessor.sql"
 Cohesion: 0.40
 Nodes (5): net._http_response, zapp_history.messages, zapp_history.extract_product_from_text(), zapp_history.product_dictionary, zapp_history.reconcile_nlp_responses()
 
-### Community 2087 - "zapp_history.v_pedidos_detectados"
+### Community 2073 - "zapp_history.v_pedidos_detectados"
 Cohesion: 0.33
 Nodes (5): public.companies, public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.v_pedidos_detectados
 
-### Community 2088 - "zapp_history.v_conversas_aguardando"
+### Community 2074 - "zapp_history.v_conversas_aguardando"
 Cohesion: 0.40
 Nodes (5): public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.get_priority_queue(), zapp_history.v_conversas_aguardando
 
-### Community 2089 - "20260409174431_zapp_history_104_business_hours.sql"
+### Community 2075 - "20260409174431_zapp_history_104_business_hours.sql"
 Cohesion: 0.33
 Nodes (4): idx_messages_business_hours, zapp_history.messages, trg_set_business_hours, zapp_history.trg_set_business_hours
 
-### Community 2090 - "zapp_history.v_top_contatos_potencial"
+### Community 2076 - "zapp_history.v_top_contatos_potencial"
 Cohesion: 0.33
 Nodes (5): public.companies, public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.v_top_contatos_potencial
 
-### Community 2091 - "zapp_history.v_intelligence_360"
+### Community 2077 - "zapp_history.v_intelligence_360"
 Cohesion: 0.33
 Nodes (5): public.companies, public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.v_intelligence_360
 
-### Community 2092 - "zapp_history.get_conversation_intelligence"
+### Community 2078 - "zapp_history.get_conversation_intelligence"
 Cohesion: 0.33
 Nodes (5): public.companies, public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.get_conversation_intelligence()
 
-### Community 2093 - "20260409221006_zapp_history_188_language_spam_views.sql"
+### Community 2079 - "20260409221006_zapp_history_188_language_spam_views.sql"
 Cohesion: 0.47
 Nodes (5): zapp_history.conversations, zapp_history.messages, zapp_history.v_hesitation_funnel, zapp_history.v_language_distribution, zapp_history.v_spam_log
 
-### Community 2094 - "20260416220523_singu_create_lead_assignments.sql"
+### Community 2080 - "20260416220523_singu_create_lead_assignments.sql"
 Cohesion: 0.60
 Nodes (5): idx_lead_assignments_assigned_to_active, idx_lead_assignments_rule, idx_lead_assignments_sla, idx_lead_assignments_user_contact, public.lead_assignments
 
-### Community 2095 - "20260416220539_singu_create_handoff_requests.sql"
+### Community 2081 - "20260416220539_singu_create_handoff_requests.sql"
 Cohesion: 0.60
 Nodes (5): idx_handoff_requests_contact, idx_handoff_requests_sla, idx_handoff_requests_to_user_pending, idx_handoff_requests_user_status, public.handoff_requests
 
-### Community 2096 - "20260416220553_singu_create_redistribution_log.sql"
+### Community 2082 - "20260416220553_singu_create_redistribution_log.sql"
 Cohesion: 0.60
 Nodes (5): idx_redistribution_log_contact, idx_redistribution_log_from_to, idx_redistribution_log_reason, idx_redistribution_log_user_created, public.redistribution_log
 
-### Community 2097 - "20260416220628_singu_create_trigger_intensity_history.sql"
+### Community 2083 - "20260416220628_singu_create_trigger_intensity_history.sql"
 Cohesion: 0.60
 Nodes (5): idx_trigger_intensity_contact, idx_trigger_intensity_conversions, idx_trigger_intensity_type, idx_trigger_intensity_user, public.trigger_intensity_history
 
-### Community 2098 - "20260416220648_singu_create_rfm_analysis.sql"
+### Community 2084 - "20260416220648_singu_create_rfm_analysis.sql"
 Cohesion: 0.60
 Nodes (5): idx_rfm_analysis_churn_risk, idx_rfm_analysis_company, idx_rfm_analysis_score_total, idx_rfm_analysis_user_segment, public.rfm_analysis
 
-### Community 2099 - "public.score_history"
+### Community 2085 - "public.score_history"
 Cohesion: 0.33
 Nodes (6): idx_score_history_calculated_at, idx_score_history_composite, idx_score_history_contact_id, idx_score_history_score_type, idx_score_history_user_id, public.score_history
 
-### Community 2100 - "20260417004419_singu_fix_1_companies_compat_retry.sql"
+### Community 2086 - "20260417004419_singu_fix_1_companies_compat_retry.sql"
 Cohesion: 0.33
 Nodes (4): idx_companies_name_trgm, public.companies, public.singu_companies_compat_sync, trg_singu_companies_compat
 
-### Community 2101 - "public.assert_contact_access"
+### Community 2087 - "public.assert_contact_access"
 Cohesion: 0.33
 Nodes (4): public.assert_contact_access(), pg_language, pg_namespace, pg_proc
 
-### Community 2104 - "fn_cf_collect_sm_legacy_harvest"
+### Community 2090 - "fn_cf_collect_sm_legacy_harvest"
 Cohesion: 0.40
 Nodes (3): cf_sm_legacy, fn_cf_collect_sm_legacy_harvest(), net._http_response
 
-### Community 2105 - "ADR 023: Serialização de relações e transferência de contato"
+### Community 2091 - "ADR 023: Serialização de relações e transferência de contato"
 Cohesion: 0.40
 Nodes (4): ADR 023: Serialização de relações e transferência de contato, Consequências e validação, Contexto, Decisão
 
-### Community 2106 - "A2 — Statements sem `CREATE TABLE` correspondente"
+### Community 2092 - "🎨 MÓDULO 8: DESIGN SYSTEM"
 Cohesion: 0.40
-Nodes (5): A2 — Statements sem `CREATE TABLE` correspondente, Afirmação original, Correção material: o ponto de falha está errado, Recontagem, Teste de falsos positivos — cada caso sobreviveu ao escrutínio
+Nodes (5): 8.1 Tokens de Cor, 8.2 Tipografia, 8.3 Animações, 8.4 Componentes shadcn/ui, 🎨 MÓDULO 8: DESIGN SYSTEM
 
-### Community 2107 - "Testes — inventário, skips, fora do CI"
-Cohesion: 0.40
-Nodes (5): Fora do CI / ambiente de teste, Inventário por tipo (HEAD), Skips / only / todo / asserções vazias, Testes — inventário, skips, fora do CI, Testes que não testam produção
+### Community 2093 - "e2e-regression-suite.test.ts"
+Cohesion: 0.50
+Nodes (4): Patologia 1b — Teste-grep (asserção sobre o *texto* do fonte, não sobre comportamento), getFiles(), getFilesFromAbs(), readSrcFile()
 
-### Community 2108 - "7. ✍️ Copywriting & Sales Tools (Enterprise)"
+### Community 2094 - "7. ✍️ Copywriting & Sales Tools (Enterprise)"
 Cohesion: 0.40
 Nodes (5): 7.1 Frameworks de Persuasão, 7.2 Analisador de Copy, 7.3 Previews Multi-Canal, 7.4 Gerador de Scripts de Vendas com IA, 7. ✍️ Copywriting & Sales Tools (Enterprise)
 
-### Community 2109 - "Plano — Estado atual: 10/10 sustentado"
-Cohesion: 0.40
-Nodes (4): ✅ Itens concluídos e validados, 📊 Métricas objetivas, Plano — Estado atual: 10/10 sustentado, 🎯 Próxima ação
-
-### Community 2110 - "public.fn_sm_promote_images_to_gold"
+### Community 2095 - "public.fn_sm_promote_images_to_gold"
 Cohesion: 0.40
 Nodes (4): product_images, product_variants, sm_images_staging, public.fn_sm_promote_images_to_gold()
 
-### Community 2111 - "CompaniesInlineMap.tsx"
+### Community 2096 - "CompaniesInlineMap.tsx"
 Cohesion: 0.40
 Nodes (3): leaflet, react-leaflet, CompaniesInlineMapProps
 
-### Community 2128 - "BehavioralRegenCronHealth.tsx"
-Cohesion: 0.60
-Nodes (4): BehavioralRegenCronHealth(), CronHealthRow, formatAgo(), minutesSince()
-
-### Community 2129 - "CompanyInsightsTab.test.tsx"
-Cohesion: 0.40
-Nodes (3): CompanyInsightsTab(), safeInitial(), { widget }
-
-### Community 2130 - "CompanyEmailsForm.tsx"
+### Community 2114 - "ChannelPreferencesCard.tsx"
 Cohesion: 0.50
-Nodes (4): CompanyEmailsForm(), emailTypes, emptyEmail(), Props
+Nodes (4): CHANNEL_META, ChannelPreferencesCard(), formatWindow(), Props
 
-### Community 2131 - "MultiDiffPanel.tsx"
+### Community 2115 - "ActivityHeatmapChart.tsx"
 Cohesion: 0.50
-Nodes (4): MultiDiffEntity, MultiDiffPanel(), MultiDiffPanelProps, normalize()
+Nodes (4): ActivityHeatmapChart, DAYS, HOURS, intensityClass()
 
-### Community 2132 - "ActiveFiltersBar.onAfterRemove.test.tsx"
-Cohesion: 0.50
-Nodes (3): baseFilters(), renderBar(), RenderOpts
-
-### Community 2133 - "ReportResultView.tsx"
+### Community 2116 - "ReportResultView.tsx"
 Cohesion: 0.50
 Nodes (3): DataTable(), formatCell(), Props
 
-### Community 2134 - "useEntityNotes.ts"
+### Community 2117 - "useEntityNotes.ts"
 Cohesion: 0.60
 Nodes (4): EntityNote, readNote(), useEntityNotes(), writeNote()
 
-### Community 2135 - "useGraphLayout.ts"
+### Community 2118 - "useGraphLayout.ts"
 Cohesion: 0.60
 Nodes (4): GraphLayoutState, read(), useGraphLayout(), write()
 
-### Community 2136 - "useInfiniteList.ts"
+### Community 2119 - "useInfiniteList.ts"
 Cohesion: 0.50
 Nodes (4): readPersistedCount(), useInfiniteList(), UseInfiniteListOptions, UseInfiniteListResult
 
-### Community 2137 - "useIntelTheme.ts"
+### Community 2120 - "useIntelTelemetry.ts"
+Cohesion: 0.60
+Nodes (4): IntelTelemetryEvent, readEvents(), useIntelTelemetry(), writeEvents()
+
+### Community 2121 - "useIntelTheme.ts"
 Cohesion: 0.60
 Nodes (4): applyClass(), IntelTheme, read(), useIntelTheme()
 
-### Community 2138 - "useIntelTour.ts"
+### Community 2122 - "useIntelTour.ts"
 Cohesion: 0.60
 Nodes (4): read(), StoredTour, useIntelTour(), write()
 
-### Community 2139 - "useSavedAskViews.ts"
+### Community 2123 - "useSavedAskViews.ts"
 Cohesion: 0.60
 Nodes (4): read(), SavedView, useSavedAskViews(), write()
 
-### Community 2141 - "prontidaoWeightsHealth.ts"
+### Community 2124 - "deployAllScript.test.ts"
+Cohesion: 0.40
+Nodes (4): blockEnd, blockStart, deployScript, noJwtFunctions
+
+### Community 2126 - "prontidaoWeightsHealth.ts"
 Cohesion: 0.50
 Nodes (4): evaluateWeightsHealth(), round1(), WeightsHealth, WeightsHealthInfo
 
-### Community 2142 - "Observability.tsx"
+### Community 2127 - "Observability.tsx"
 Cohesion: 0.50
 Nodes (4): diaCurto(), Observability(), SlowQuery, Snapshot
 
-### Community 2144 - "public.calendar_events"
+### Community 2129 - "public.calendar_events"
 Cohesion: 0.40
 Nodes (5): idx_calendar_company, idx_calendar_events_contact_id_fk, idx_calendar_events_deal_id, idx_calendar_events_user_id, public.calendar_events
 
-### Community 2145 - "public.company_cadences"
+### Community 2130 - "public.company_cadences"
 Cohesion: 0.40
 Nodes (5): idx_company_cadences_cadence_id, idx_company_cadences_company, idx_company_cadences_status, idx_company_cadences_user_id, public.company_cadences
 
-### Community 2146 - "public.company_phones"
+### Community 2131 - "public.company_phones"
 Cohesion: 0.40
 Nodes (5): idx_company_phones_created_at, idx_company_phones_e164, idx_company_phones_normalizado, idx_company_phones_whatsapp, public.company_phones
 
-### Community 2147 - "public.company_social_media"
+### Community 2132 - "public.company_social_media"
 Cohesion: 0.40
 Nodes (5): idx_company_social_active, idx_company_social_company, idx_company_social_media_created_at, idx_company_social_plataforma, public.company_social_media
 
-### Community 2148 - "public.company_stakeholder_map"
+### Community 2133 - "public.company_stakeholder_map"
 Cohesion: 0.40
 Nodes (5): idx_company_stakeholder_map_access_via_contact_id, idx_company_stakeholder_map_company_id, idx_company_stakeholder_map_contact_id, idx_company_stakeholder_map_user_id, public.company_stakeholder_map
 
-### Community 2149 - "public.customer_ownership_history"
+### Community 2134 - "public.customer_ownership_history"
 Cohesion: 0.40
 Nodes (5): idx_customer_ownership_history_company_id, idx_customer_ownership_history_customer_id, idx_customer_ownership_history_registrado_por_id, idx_customer_ownership_history_vendedor_id, public.customer_ownership_history
 
-### Community 2150 - "public.customer_sdr_history"
+### Community 2135 - "public.customer_sdr_history"
 Cohesion: 0.40
 Nodes (5): idx_customer_sdr_history_closer_destino_id, idx_customer_sdr_history_customer_id, idx_customer_sdr_history_sdr_id, idx_sdr_history_company, public.customer_sdr_history
 
-### Community 2151 - "public.meetings"
+### Community 2136 - "public.meetings"
 Cohesion: 0.40
 Nodes (5): idx_meetings_company, idx_meetings_contact_id_fk, idx_meetings_deal_id, idx_meetings_user_id, public.meetings
 
-### Community 2152 - "public.calendar_events"
+### Community 2137 - "public.calendar_events"
 Cohesion: 0.40
 Nodes (5): idx_calendar_company, idx_calendar_events_contact_id_fk, idx_calendar_events_deal_id, idx_calendar_events_user_id, public.calendar_events
 
-### Community 2153 - "public.company_cadences"
+### Community 2138 - "public.company_cadences"
 Cohesion: 0.40
 Nodes (5): idx_company_cadences_cadence_id, idx_company_cadences_company, idx_company_cadences_status, idx_company_cadences_user_id, public.company_cadences
 
-### Community 2154 - "public.company_social_media"
+### Community 2139 - "public.company_social_media"
 Cohesion: 0.40
 Nodes (5): idx_company_social_active, idx_company_social_company, idx_company_social_media_created_at, idx_company_social_plataforma, public.company_social_media
 
-### Community 2155 - "public.company_stakeholder_map"
+### Community 2140 - "public.company_stakeholder_map"
 Cohesion: 0.40
 Nodes (5): idx_company_stakeholder_map_access_via_contact_id, idx_company_stakeholder_map_company_id, idx_company_stakeholder_map_contact_id, idx_company_stakeholder_map_user_id, public.company_stakeholder_map
 
-### Community 2156 - "public.customer_ownership_history"
+### Community 2141 - "public.customer_ownership_history"
 Cohesion: 0.40
 Nodes (5): idx_customer_ownership_history_company_id, idx_customer_ownership_history_customer_id, idx_customer_ownership_history_registrado_por_id, idx_customer_ownership_history_vendedor_id, public.customer_ownership_history
 
-### Community 2157 - "public.customer_sdr_history"
+### Community 2142 - "public.customer_sdr_history"
 Cohesion: 0.40
 Nodes (5): idx_customer_sdr_history_closer_destino_id, idx_customer_sdr_history_customer_id, idx_customer_sdr_history_sdr_id, idx_sdr_history_company, public.customer_sdr_history
 
-### Community 2158 - "public.meetings"
+### Community 2143 - "public.meetings"
 Cohesion: 0.40
 Nodes (5): idx_meetings_company, idx_meetings_contact_id_fk, idx_meetings_deal_id, idx_meetings_user_id, public.meetings
 
-### Community 2159 - "20260315172339_create_uapi_sessions.sql"
+### Community 2144 - "20260315172339_create_uapi_sessions.sql"
 Cohesion: 0.60
 Nodes (4): idx_uapi_sessions_active, public.uapi_sessions, trg_uapi_sessions_updated_at, update_uapi_sessions_updated_at()
 
-### Community 2160 - "20260321172813_fix_unique_constraints_and_not_null.sql"
+### Community 2145 - "20260321172813_fix_unique_constraints_and_not_null.sql"
 Cohesion: 0.40
 Nodes (4): company_emails_company_id_email_ci_unique, contact_emails_contact_id_email_ci_unique, public.company_emails, public.contact_emails
 
-### Community 2162 - "20260408195848_zapp_history_01_extensions_and_schema.sql"
+### Community 2147 - "20260408195848_zapp_history_01_extensions_and_schema.sql"
 Cohesion: 0.50
 Nodes (3): public.contacts, zapp_history.admin_grants, zapp_history.user_can_access_contact()
 
-### Community 2163 - "20260408205204_zapp_history_32_connector_log_parser_trigger.sql"
+### Community 2148 - "20260408205204_zapp_history_32_connector_log_parser_trigger.sql"
 Cohesion: 0.40
 Nodes (4): public.profiles, zapp_history.parse_connector_log_to_messages, trg_parse_connector_log, zapp_history.parse_connector_log_to_messages()
 
-### Community 2164 - "20260409133202_zapp_history_42_propagate_raw_payload_from_bitrix_response.sql"
+### Community 2149 - "20260409133202_zapp_history_42_propagate_raw_payload_from_bitrix_response.sql"
 Cohesion: 0.50
 Nodes (3): idx_cl_effective_payload, idx_cl_message_text_fts, public.connector_log
 
-### Community 2166 - "zapp_history.dashboard_summary"
+### Community 2151 - "zapp_history.dashboard_summary"
 Cohesion: 0.40
 Nodes (4): zapp_history.async_request_log, zapp_history.v_dashboard_atendimento, zapp_history.v_pedidos_detectados, zapp_history.dashboard_summary()
 
-### Community 2167 - "20260409144048_zapp_history_82_discovery_channel_detector.sql"
+### Community 2152 - "20260409144048_zapp_history_82_discovery_channel_detector.sql"
 Cohesion: 0.50
 Nodes (3): idx_messages_budget, idx_messages_discovery, zapp_history.messages
 
-### Community 2168 - "zapp_history.v_top_produtos_demanda"
+### Community 2153 - "zapp_history.v_top_produtos_demanda"
 Cohesion: 0.50
 Nodes (4): zapp_history.messages, zapp_history.product_dictionary, zapp_history.normalize_product_name(), zapp_history.v_top_produtos_demanda
 
-### Community 2169 - "20260409174349_zapp_history_101_response_time_sla.sql"
+### Community 2154 - "20260409174349_zapp_history_101_response_time_sla.sql"
 Cohesion: 0.50
 Nodes (3): idx_conv_first_response, idx_conv_sla_status, zapp_history.conversations
 
-### Community 2170 - "20260409180819_zapp_history_112_location_extractor.sql"
+### Community 2155 - "20260409180819_zapp_history_112_location_extractor.sql"
 Cohesion: 0.40
 Nodes (3): idx_messages_location_gin, zapp_history.messages, zapp_history.location_dictionary
 
-### Community 2171 - "20260409183312_zapp_history_125_segmentacao_clientes.sql"
+### Community 2156 - "20260409183312_zapp_history_125_segmentacao_clientes.sql"
 Cohesion: 0.60
 Nodes (4): zapp_history.messages, zapp_history.v_eventos_demanda, zapp_history.v_segmentacao_clientes, zapp_history.v_tom_comunicacao
 
-### Community 2172 - "20260409205351_zapp_history_145_disc_payment_custom_views.sql"
+### Community 2157 - "20260409205351_zapp_history_145_disc_payment_custom_views.sql"
 Cohesion: 0.60
 Nodes (4): zapp_history.messages, zapp_history.v_customization_demand, zapp_history.v_disc_distribution, zapp_history.v_payment_preferences
 
-### Community 2173 - "20260409205720_zapp_history_144_disc_journey_views_v2.sql"
+### Community 2158 - "20260409205720_zapp_history_144_disc_journey_views_v2.sql"
 Cohesion: 0.60
 Nodes (4): zapp_history.messages, zapp_history.v_disc_distribution, zapp_history.v_disc_funnel_matrix, zapp_history.v_journey_funnel
 
-### Community 2174 - "zapp_history.v_proximas_respostas"
+### Community 2159 - "zapp_history.v_proximas_respostas"
 Cohesion: 0.40
 Nodes (4): public.contacts, zapp_history.conversations, zapp_history.messages, zapp_history.v_proximas_respostas
 
-### Community 2175 - "zapp_history.reconcile_nlp_responses"
+### Community 2160 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.40
 Nodes (4): net._http_response, zapp_history.conversations, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2176 - "zapp_history.reconcile_nlp_responses"
+### Community 2161 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.40
 Nodes (4): net._http_response, zapp_history.conversations, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2177 - "20260409222328_zapp_history_195_new_views.sql"
+### Community 2162 - "20260409222328_zapp_history_195_new_views.sql"
 Cohesion: 0.60
 Nodes (4): zapp_history.messages, zapp_history.v_company_sizes, zapp_history.v_relationship_funnel, zapp_history.v_seasonality_demand
 
-### Community 2178 - "zapp_history.reconcile_nlp_responses"
+### Community 2163 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.40
 Nodes (4): net._http_response, zapp_history.conversations, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2179 - "zapp_history.v_full_intelligence_stream"
+### Community 2164 - "zapp_history.v_full_intelligence_stream"
 Cohesion: 0.40
 Nodes (4): public.companies, public.contacts, zapp_history.messages, zapp_history.v_full_intelligence_stream
 
-### Community 2180 - "zapp_history.reconcile_nlp_responses"
+### Community 2165 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.40
 Nodes (4): net._http_response, zapp_history.conversations, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2181 - "20260409225140_zapp_history_215_new_views.sql"
+### Community 2166 - "20260409225140_zapp_history_215_new_views.sql"
 Cohesion: 0.60
 Nodes (4): zapp_history.messages, zapp_history.v_delivery_distribution, zapp_history.v_referral_sources, zapp_history.v_units_distribution
 
-### Community 2182 - "zapp_history.reconcile_nlp_responses"
+### Community 2167 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.40
 Nodes (4): net._http_response, zapp_history.conversations, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2183 - "zapp_history.v_routing_queue"
+### Community 2168 - "zapp_history.v_routing_queue"
 Cohesion: 0.40
 Nodes (4): public.companies, public.contacts, zapp_history.messages, zapp_history.v_routing_queue
 
-### Community 2184 - "20260409234045_zapp_audit_m03_dedup_evolution_msg_id.sql"
+### Community 2169 - "20260409234045_zapp_audit_m03_dedup_evolution_msg_id.sql"
 Cohesion: 0.40
 Nodes (4): public.connector_log, trg_dedup_connector_log, zapp_history.trg_connector_log_dedup(), zapp_history.trg_connector_log_dedup
 
-### Community 2185 - "20260409234102_zapp_audit_m04_webhook_secret_validation.sql"
+### Community 2170 - "20260409234102_zapp_audit_m04_webhook_secret_validation.sql"
 Cohesion: 0.40
 Nodes (4): zapp_history.runtime_config, trg_validate_secret_connector_log, zapp_history.trg_connector_log_validate_secret(), zapp_history.trg_connector_log_validate_secret
 
-### Community 2187 - "20260416220453_singu_create_sales_team_members.sql"
+### Community 2172 - "20260416220453_singu_create_sales_team_members.sql"
 Cohesion: 0.70
 Nodes (4): idx_sales_team_members_last_assigned, idx_sales_team_members_role, idx_sales_team_members_user_active, public.sales_team_members
 
-### Community 2188 - "20260416220612_singu_create_vak_analysis_history.sql"
+### Community 2173 - "20260416220612_singu_create_vak_analysis_history.sql"
 Cohesion: 0.70
 Nodes (4): idx_vak_analysis_history_contact, idx_vak_analysis_history_interaction, idx_vak_analysis_history_user, public.vak_analysis_history
 
-### Community 2189 - "public.handoff_requests"
+### Community 2174 - "public.handoff_requests"
 Cohesion: 0.40
 Nodes (5): idx_handoff_created, idx_handoff_from, idx_handoff_status, idx_handoff_to, public.handoff_requests
 
-### Community 2190 - "public.lead_scores"
+### Community 2175 - "public.lead_scores"
 Cohesion: 0.40
 Nodes (5): idx_lead_scores_contact, idx_lead_scores_grade, idx_lead_scores_total, idx_lead_scores_user, public.lead_scores
 
-### Community 2192 - "public.assert_self_user_id"
+### Community 2177 - "public.assert_self_user_id"
 Cohesion: 0.40
 Nodes (4): public.assert_self_user_id(), pg_language, pg_namespace, pg_proc
 
-### Community 2193 - "public.assert_self_user_id"
+### Community 2178 - "public.assert_self_user_id"
 Cohesion: 0.40
 Nodes (4): public.assert_self_user_id(), pg_language, pg_namespace, pg_proc
 
-### Community 2194 - "public.resume_sequence_email"
+### Community 2179 - "public.resume_sequence_email"
 Cohesion: 0.40
 Nodes (4): public.resume_sequence_email(), public.contacts, public.sequence_enrollments, public.sequences
 
-### Community 2195 - "20261108200000_fix_contact_phones_trigger_primary_indexes.sql"
+### Community 2180 - "20261108200000_fix_contact_phones_trigger_primary_indexes.sql"
 Cohesion: 0.40
 Nodes (4): idx_contact_emails_primary, idx_contact_phones_primary, public.contact_emails, public.contact_phones
 
-### Community 2196 - "20261108203932_fix_contact_phones_trigger_primary_indexes.sql"
+### Community 2181 - "20261108203932_fix_contact_phones_trigger_primary_indexes.sql"
 Cohesion: 0.40
 Nodes (4): idx_contact_emails_primary, idx_contact_phones_primary, public.contact_emails, public.contact_phones
 
-### Community 2197 - "public.external_data_audit_log"
+### Community 2182 - "public.external_data_audit_log"
 Cohesion: 0.60
 Nodes (4): idx_external_data_audit_outcome, idx_external_data_audit_user, public.external_data_audit_log, auth.users
 
-### Community 2198 - "Scripts — inventário por finalidade"
+### Community 2183 - "📊 MÓDULO 7: INTEGRAÇÕES"
 Cohesion: 0.50
-Nodes (4): Os 7 scripts VIVOS (invocados por package.json ou CI), Por pasta e finalidade, Scripts — inventário por finalidade, Órfãos — 40 scripts com ZERO referência em todo o repositório
+Nodes (4): 7.1 Supabase (Lovable Cloud), 7.2 Lovable AI Gateway, 7.3 PWA, 📊 MÓDULO 7: INTEGRAÇÕES
 
-### Community 2199 - "A3 — Materialized views e schemas nunca criados"
+### Community 2184 - "📱 MÓDULO 9: RECURSOS MOBILE"
 Cohesion: 0.50
-Nodes (4): A3 — Materialized views e schemas nunca criados, Afirmação original, Parte 1 — materialized views: ✅ CONFIRMADO, com precisão sobre o que falha, Parte 2 — schemas: 🟡 PARCIALMENTE REFUTADO
+Nodes (4): 9.1 Navegação, 9.2 Gestos, 9.3 Feedback, 📱 MÓDULO 9: RECURSOS MOBILE
 
-### Community 2200 - "A4 — Órfãos"
-Cohesion: 0.50
-Nodes (4): A4 — Órfãos, Afirmação original, Funções — 75 é 70; 56 é 52, Tabelas — 24 reproduz, mas o rótulo "sem qualquer consumidor" não
+### Community 2185 - "useSequences"
+Cohesion: 0.67
+Nodes (4): B5 — "`enrollContact` (`useSequences.ts:167-190`) é código morto: nenhum .tsx chama", O que fiz para derrubar, Parte confirmada — o objeto é morto, useSequences()
 
-### Community 2201 - "Reconciliação do histórico de pesquisas"
+### Community 2186 - "Reconciliação do histórico de pesquisas"
 Cohesion: 0.50
 Nodes (3): Banco canônico, Pré-condição da primeira aplicação, Reconciliação do histórico de pesquisas
 
-### Community 2202 - "🚩 TECH DEBT BACKLOG — SINGU CRM"
-Cohesion: 0.50
-Nodes (3): ⏳ Pendentes (exigem decisão fora deste sandbox), 📊 Score de excelência, 🚩 TECH DEBT BACKLOG — SINGU CRM
-
-### Community 2203 - "inventario/estado — o que existe de verdade, medido"
+### Community 2187 - "inventario/estado — o que existe de verdade, medido"
 Cohesion: 0.50
 Nodes (3): inventario/estado — o que existe de verdade, medido, Limites, Rodar na mão
 
-### Community 2209 - "public.fn_spot_gold_enrich"
+### Community 2188 - "overrides"
+Cohesion: 0.50
+Nodes (4): overrides, minimatch@^10, postcss-selector-parser@^6.0.10, serialize-javascript
+
+### Community 2194 - "public.fn_spot_gold_enrich"
 Cohesion: 0.50
 Nodes (3): public.produtos_padronizacao, public.supplier_subtype_category_map, public.fn_spot_gold_enrich()
 
-### Community 2211 - "public.fn_spot_silver_enrich"
+### Community 2196 - "public.fn_spot_silver_enrich"
 Cohesion: 0.50
 Nodes (3): public.spot_typecode_map, public.supplier_products_raw, public.fn_spot_silver_enrich()
 
-### Community 2213 - "isSrc"
+### Community 2198 - "isSrc"
 Cohesion: 0.50
 Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 
-### Community 2214 - "public.validate_entity_relationship"
+### Community 2199 - "public.validate_entity_relationship"
 Cohesion: 0.50
 Nodes (4): public.search_companies_semantic(), public.search_companies_unaccent(), public.validate_entity_relationship(), public.companies
 
-### Community 2235 - "check-runbook-coverage.test.sh"
+### Community 2220 - "check-runbook-coverage.test.sh"
 Cohesion: 0.83
 Nodes (3): caso(), monta(), check-runbook-coverage.test.sh script
 
-### Community 2236 - "ExportFormatMenu.tsx"
+### Community 2221 - "ExportFormatMenu.tsx"
 Cohesion: 0.50
 Nodes (3): ExportFormatMenu(), ExportFormatMenuProps, FORMATS
 
-### Community 2237 - "GraphLegend.tsx"
+### Community 2222 - "GraphLegend.tsx"
 Cohesion: 0.50
 Nodes (3): GraphLegend(), GraphLegendProps, LegendItem
 
-### Community 2239 - "public.company_emails"
+### Community 2224 - "useIntelDensity.ts"
+Cohesion: 0.67
+Nodes (3): IntelDensity, read(), useIntelDensity()
+
+### Community 2225 - "public.company_emails"
 Cohesion: 0.50
 Nodes (4): company_emails_company_id_lower_email_unique, idx_company_emails_company_id, idx_company_emails_email_lower, public.company_emails
 
-### Community 2240 - "public.contact_addresses"
+### Community 2226 - "public.contact_addresses"
 Cohesion: 0.50
 Nodes (4): idx_ca_contact, idx_contact_addresses_created_by, idx_contact_addresses_updated_by, public.contact_addresses
 
-### Community 2241 - "public.churn_predictions"
+### Community 2227 - "public.churn_predictions"
 Cohesion: 0.50
 Nodes (4): idx_churn_predictions_company_id, idx_churn_predictions_contact, idx_churn_predictions_user_id, public.churn_predictions
 
-### Community 2242 - "public.commissions"
+### Community 2228 - "public.commissions"
 Cohesion: 0.50
 Nodes (4): idx_commissions_deal_id, idx_commissions_rule_id, idx_commissions_user_id, public.commissions
 
-### Community 2243 - "public.deal_velocity_analysis"
+### Community 2229 - "public.deal_velocity_analysis"
 Cohesion: 0.50
 Nodes (4): idx_deal_velocity_analysis_company_id, idx_deal_velocity_analysis_contact_id, idx_deal_velocity_analysis_user_id, public.deal_velocity_analysis
 
-### Community 2244 - "public.relationship_score_history"
+### Community 2230 - "public.relationship_score_history"
 Cohesion: 0.50
 Nodes (4): idx_relationship_score_history_contact_id, idx_relationship_score_history_contact_measured, idx_relationship_score_history_user_id, public.relationship_score_history
 
-### Community 2245 - "public.reminders"
+### Community 2231 - "public.reminders"
 Cohesion: 0.50
 Nodes (4): idx_reminders_company, idx_reminders_user_date, idx_reminders_user_id, public.reminders
 
-### Community 2246 - "public.scheduled_visits"
+### Community 2232 - "public.scheduled_visits"
 Cohesion: 0.50
 Nodes (4): idx_scheduled_visits_company_id, idx_scheduled_visits_user_id, idx_visits_user_date, public.scheduled_visits
 
-### Community 2247 - "public.sdr_closer_assignments"
+### Community 2233 - "public.sdr_closer_assignments"
 Cohesion: 0.50
 Nodes (4): idx_sdr_closer_assignments_criado_por_id, idx_sdr_closer_closer, idx_sdr_closer_sdr, public.sdr_closer_assignments
 
-### Community 2248 - "public.sync_log"
+### Community 2234 - "public.sync_log"
 Cohesion: 0.50
 Nodes (4): idx_sync_log_created, idx_sync_log_status, idx_sync_log_type, public.sync_log
 
-### Community 2249 - "public.company_emails"
+### Community 2235 - "public.company_emails"
 Cohesion: 0.50
 Nodes (4): company_emails_company_id_lower_email_unique, idx_company_emails_company_id, idx_company_emails_email_lower, public.company_emails
 
-### Community 2250 - "public.contact_addresses"
+### Community 2236 - "public.contact_addresses"
 Cohesion: 0.50
 Nodes (4): idx_ca_contact, idx_contact_addresses_created_by, idx_contact_addresses_updated_by, public.contact_addresses
 
-### Community 2251 - "public.churn_predictions"
+### Community 2237 - "public.churn_predictions"
 Cohesion: 0.50
 Nodes (4): idx_churn_predictions_company_id, idx_churn_predictions_contact, idx_churn_predictions_user_id, public.churn_predictions
 
-### Community 2252 - "public.commissions"
+### Community 2238 - "public.commissions"
 Cohesion: 0.50
 Nodes (4): idx_commissions_deal_id, idx_commissions_rule_id, idx_commissions_user_id, public.commissions
 
-### Community 2253 - "public.deal_velocity_analysis"
+### Community 2239 - "public.deal_velocity_analysis"
 Cohesion: 0.50
 Nodes (4): idx_deal_velocity_analysis_company_id, idx_deal_velocity_analysis_contact_id, idx_deal_velocity_analysis_user_id, public.deal_velocity_analysis
 
-### Community 2254 - "public.relationship_score_history"
+### Community 2240 - "public.relationship_score_history"
 Cohesion: 0.50
 Nodes (4): idx_relationship_score_history_contact_id, idx_relationship_score_history_contact_measured, idx_relationship_score_history_user_id, public.relationship_score_history
 
-### Community 2255 - "public.reminders"
+### Community 2241 - "public.reminders"
 Cohesion: 0.50
 Nodes (4): idx_reminders_company, idx_reminders_user_date, idx_reminders_user_id, public.reminders
 
-### Community 2256 - "public.scheduled_visits"
+### Community 2242 - "public.scheduled_visits"
 Cohesion: 0.50
 Nodes (4): idx_scheduled_visits_company_id, idx_scheduled_visits_user_id, idx_visits_user_date, public.scheduled_visits
 
-### Community 2257 - "public.sdr_closer_assignments"
+### Community 2243 - "public.sdr_closer_assignments"
 Cohesion: 0.50
 Nodes (4): idx_sdr_closer_assignments_criado_por_id, idx_sdr_closer_closer, idx_sdr_closer_sdr, public.sdr_closer_assignments
 
-### Community 2258 - "public.sync_log"
+### Community 2244 - "public.sync_log"
 Cohesion: 0.50
 Nodes (4): idx_sync_log_created, idx_sync_log_status, idx_sync_log_type, public.sync_log
 
-### Community 2259 - "public.update_updated_at_column"
+### Community 2245 - "public.update_updated_at_column"
 Cohesion: 0.50
 Nodes (4): public.update_updated_at_column, update_companies_updated_at, update_contacts_updated_at, update_profiles_updated_at
 
-### Community 2261 - "public.companies"
+### Community 2247 - "public.companies"
 Cohesion: 0.50
 Nodes (4): public.companies, public.company_addresses, public.company_emails, public.company_phones
 
-### Community 2262 - "public.companies"
+### Community 2248 - "public.companies"
 Cohesion: 0.50
 Nodes (4): public.carriers, public.companies, public.customers, public.suppliers
 
-### Community 2263 - "20260329175449_alter_suppliers_add_homologation_fields_and_config.sql"
+### Community 2249 - "20260329175449_alter_suppliers_add_homologation_fields_and_config.sql"
 Cohesion: 0.67
 Nodes (3): idx_suppliers_homologado, idx_suppliers_score_geral, suppliers
 
-### Community 2264 - "fn_homologar_fornecedor"
+### Community 2250 - "fn_homologar_fornecedor"
 Cohesion: 0.50
 Nodes (3): fn_homologar_fornecedor(), suppliers, users
 
-### Community 2265 - "20260329203616_create_trigger_auto_sync_company_supplier.sql"
+### Community 2251 - "20260329203616_create_trigger_auto_sync_company_supplier.sql"
 Cohesion: 0.83
 Nodes (3): trg_company_insert_sync_supplier, trg_company_sync_supplier, trg_fn_sync_company_supplier()
 
-### Community 2266 - "20260330120931_create_carrier_company_sync_trigger.sql"
+### Community 2252 - "20260330120931_create_carrier_company_sync_trigger.sql"
 Cohesion: 0.83
 Nodes (3): trg_company_insert_sync_carrier, trg_company_sync_carrier, trg_fn_sync_company_carrier()
 
-### Community 2267 - "20260330121409_alter_carriers_add_qualification_fields.sql"
+### Community 2253 - "20260330121409_alter_carriers_add_qualification_fields.sql"
 Cohesion: 0.67
 Nodes (3): idx_carriers_homologado, idx_carriers_score_geral, carriers
 
-### Community 2268 - "fn_homologar_carrier"
+### Community 2254 - "fn_homologar_carrier"
 Cohesion: 0.50
 Nodes (3): fn_homologar_carrier(), carriers, users
 
-### Community 2270 - "zapp_history.search_messages_hybrid"
+### Community 2256 - "zapp_history.search_messages_hybrid"
 Cohesion: 0.50
 Nodes (3): zapp_history.message_embeddings, zapp_history.messages, zapp_history.search_messages_hybrid()
 
-### Community 2271 - "zapp_history.search_messages_hybrid"
+### Community 2257 - "zapp_history.search_messages_hybrid"
 Cohesion: 0.50
 Nodes (3): zapp_history.message_embeddings, zapp_history.messages, zapp_history.search_messages_hybrid()
+
+### Community 2261 - "zapp_history.reconcile_nlp_responses"
+Cohesion: 0.50
+Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
+
+### Community 2262 - "zapp_history.reconcile_nlp_responses"
+Cohesion: 0.50
+Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
+
+### Community 2263 - "zapp_history.v_top_produtos_demanda"
+Cohesion: 0.50
+Nodes (3): zapp_history.messages, zapp_history.product_dictionary, zapp_history.v_top_produtos_demanda
+
+### Community 2266 - "zapp_history.reconcile_nlp_responses"
+Cohesion: 0.50
+Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
+
+### Community 2268 - "20260409174444_zapp_history_105_volume_heatmap.sql"
+Cohesion: 0.67
+Nodes (3): zapp_history.messages, zapp_history.v_melhores_horarios, zapp_history.v_volume_por_hora
+
+### Community 2270 - "zapp_history.reconcile_nlp_responses"
+Cohesion: 0.50
+Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
+
+### Community 2271 - "20260409180909_zapp_history_115_geographic_demand.sql"
+Cohesion: 0.67
+Nodes (3): zapp_history.messages, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade
 
 ### Community 2275 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2276 - "zapp_history.reconcile_nlp_responses"
+### Community 2278 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2277 - "zapp_history.v_top_produtos_demanda"
-Cohesion: 0.50
-Nodes (3): zapp_history.messages, zapp_history.product_dictionary, zapp_history.v_top_produtos_demanda
-
-### Community 2280 - "zapp_history.reconcile_nlp_responses"
+### Community 2282 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2282 - "20260409174444_zapp_history_105_volume_heatmap.sql"
-Cohesion: 0.67
-Nodes (3): zapp_history.messages, zapp_history.v_melhores_horarios, zapp_history.v_volume_por_hora
-
-### Community 2284 - "zapp_history.reconcile_nlp_responses"
+### Community 2285 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2285 - "20260409180909_zapp_history_115_geographic_demand.sql"
-Cohesion: 0.67
-Nodes (3): zapp_history.messages, zapp_history.v_demanda_geografica, zapp_history.v_demanda_por_cidade
+### Community 2286 - "20260409205757_zapp_history_145_disc_playbook.sql"
+Cohesion: 0.50
+Nodes (3): zapp_history.messages, zapp_history.disc_playbook, zapp_history.get_playbook_for_message()
 
 ### Community 2289 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2292 - "zapp_history.reconcile_nlp_responses"
-Cohesion: 0.50
-Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
-
-### Community 2296 - "zapp_history.reconcile_nlp_responses"
-Cohesion: 0.50
-Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
-
-### Community 2299 - "zapp_history.reconcile_nlp_responses"
-Cohesion: 0.50
-Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
-
-### Community 2300 - "20260409205757_zapp_history_145_disc_playbook.sql"
-Cohesion: 0.50
-Nodes (3): zapp_history.messages, zapp_history.disc_playbook, zapp_history.get_playbook_for_message()
-
-### Community 2303 - "zapp_history.reconcile_nlp_responses"
-Cohesion: 0.50
-Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
-
-### Community 2304 - "20260409210523_zapp_history_154_topics_intents_views.sql"
+### Community 2290 - "20260409210523_zapp_history_154_topics_intents_views.sql"
 Cohesion: 0.67
 Nodes (3): zapp_history.messages, zapp_history.v_intents_distribution, zapp_history.v_topicos_recorrentes
 
-### Community 2307 - "zapp_history.reconcile_nlp_responses"
+### Community 2293 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2308 - "20260409211312_zapp_history_164_speaker_complexity_views.sql"
+### Community 2294 - "20260409211312_zapp_history_164_speaker_complexity_views.sql"
 Cohesion: 0.67
 Nodes (3): zapp_history.messages, zapp_history.v_complexity_distribution, zapp_history.v_speaker_roles
 
-### Community 2311 - "zapp_history.reconcile_nlp_responses"
+### Community 2297 - "zapp_history.reconcile_nlp_responses"
 Cohesion: 0.50
 Nodes (3): net._http_response, zapp_history.messages, zapp_history.reconcile_nlp_responses()
 
-### Community 2312 - "20260409212043_zapp_history_174_emotional_question_views.sql"
+### Community 2298 - "20260409212043_zapp_history_174_emotional_question_views.sql"
 Cohesion: 0.67
 Nodes (3): zapp_history.messages, zapp_history.v_emotional_states, zapp_history.v_question_topics
 
-### Community 2320 - "zapp_history.get_full_intelligence_report"
+### Community 2306 - "zapp_history.get_full_intelligence_report"
 Cohesion: 0.50
 Nodes (3): zapp_history.disc_playbook, zapp_history.messages, zapp_history.get_full_intelligence_report()
 
-### Community 2328 - "20260409225658_zapp_history_222_bant_score.sql"
+### Community 2314 - "20260409225658_zapp_history_222_bant_score.sql"
 Cohesion: 0.67
 Nodes (3): idx_messages_bant, zapp_history.messages, zapp_history.calculate_bant_score()
 
-### Community 2329 - "20260409225800_zapp_history_224_bant_views.sql"
+### Community 2315 - "20260409225800_zapp_history_224_bant_views.sql"
 Cohesion: 0.67
 Nodes (3): zapp_history.messages, zapp_history.v_authority_funnel, zapp_history.v_bant_distribution
 
-### Community 2331 - "20260409230953_audit_fix_07_smart_routing_and_bant.sql"
+### Community 2317 - "20260409230953_audit_fix_07_smart_routing_and_bant.sql"
 Cohesion: 0.67
 Nodes (3): zapp_history.messages, zapp_history.calculate_bant_score(), zapp_history.smart_routing()
 
-### Community 2332 - "20260416213501_create_singu_migration_staging.sql"
+### Community 2318 - "20260416213501_create_singu_migration_staging.sql"
 Cohesion: 0.50
 Nodes (3): singu_migration._checklist, singu_migration._errors, singu_migration._source_schema
 
-### Community 2333 - "20260416220708_singu_create_lux_webhook_config.sql"
+### Community 2319 - "20260416220708_singu_create_lux_webhook_config.sql"
 Cohesion: 0.83
 Nodes (3): idx_lux_webhook_config_one_default_per_user, idx_lux_webhook_config_user_active, public.lux_webhook_config
 
-### Community 2334 - "public.churn_risk_scores"
+### Community 2320 - "public.churn_risk_scores"
 Cohesion: 0.50
 Nodes (4): idx_churn_risk_contact, idx_churn_risk_level, idx_churn_risk_user, public.churn_risk_scores
 
-### Community 2335 - "public.cognitive_bias_history"
+### Community 2321 - "public.cognitive_bias_history"
 Cohesion: 0.50
 Nodes (4): idx_cognitive_bias_history_analyzed_at, idx_cognitive_bias_history_contact_id, idx_cognitive_bias_history_user_id, public.cognitive_bias_history
 
-### Community 2336 - "public.disc_analysis_history"
+### Community 2322 - "public.disc_analysis_history"
 Cohesion: 0.50
 Nodes (4): idx_disc_analysis_history_analyzed_at, idx_disc_analysis_history_contact, idx_disc_analysis_history_user, public.disc_analysis_history
 
-### Community 2337 - "public.favorite_templates"
+### Community 2323 - "public.favorite_templates"
 Cohesion: 0.50
 Nodes (4): favorite_templates_user_id_template_id_key, idx_favorite_templates_template_id, idx_favorite_templates_user_id, public.favorite_templates
 
-### Community 2338 - "public.eq_analysis_history"
+### Community 2324 - "public.eq_analysis_history"
 Cohesion: 0.50
 Nodes (4): idx_eq_analysis_history_analyzed_at, idx_eq_analysis_history_contact_id, idx_eq_analysis_history_user_id, public.eq_analysis_history
 
-### Community 2339 - "public.interactions"
+### Community 2325 - "public.interactions"
 Cohesion: 0.50
 Nodes (4): idx_interactions_contact_id, idx_interactions_created_at, idx_interactions_user_id, public.interactions
 
-### Community 2340 - "public.landing_pages"
+### Community 2326 - "public.landing_pages"
 Cohesion: 0.50
 Nodes (4): idx_landing_pages_slug, idx_landing_pages_user, landing_pages_slug_key, public.landing_pages
 
-### Community 2341 - "public.query_telemetry"
+### Community 2327 - "public.query_telemetry"
 Cohesion: 0.50
 Nodes (4): idx_query_telemetry_created_at, idx_query_telemetry_severity, idx_query_telemetry_user_id, public.query_telemetry
 
-### Community 2342 - "public.sales_team_members"
+### Community 2328 - "public.sales_team_members"
 Cohesion: 0.50
 Nodes (4): idx_sales_team_active, idx_sales_team_role, idx_sales_team_user, public.sales_team_members
 
-### Community 2343 - "public.search_products_cache"
+### Community 2329 - "public.search_products_cache"
 Cohesion: 0.50
 Nodes (4): idx_search_products_desc_trgm, idx_search_products_name_trgm, idx_search_products_user, public.search_products_cache
 
-### Community 2344 - "public.trigger_ab_tests"
+### Community 2330 - "public.trigger_ab_tests"
 Cohesion: 0.50
 Nodes (4): idx_trigger_ab_tests_active, idx_trigger_ab_tests_disc, idx_trigger_ab_tests_user_contact, public.trigger_ab_tests
 
-### Community 2345 - "public.trigger_channel_effectiveness"
+### Community 2331 - "public.trigger_channel_effectiveness"
 Cohesion: 0.50
 Nodes (4): idx_trigger_channel_effectiveness_trigger_channel, idx_trigger_channel_effectiveness_user_contact, public.trigger_channel_effectiveness, trigger_channel_effectiveness_user_id_contact_id_trigger_ty_key
 
-### Community 2346 - "public.trigger_usage_history"
+### Community 2332 - "public.trigger_usage_history"
 Cohesion: 0.50
 Nodes (4): idx_trigger_usage_history_contact_id, idx_trigger_usage_history_used_at, idx_trigger_usage_history_user_id, public.trigger_usage_history
 
-### Community 2350 - "20260607214628_sm_upload_pipeline_v1.sql"
+### Community 2336 - "20260607214628_sm_upload_pipeline_v1.sql"
 Cohesion: 0.83
 Nodes (3): idx_sm_upload_mapping_staging, idx_sm_upload_mapping_status, sm_upload_mapping
 
-### Community 2351 - "public.check_mtta_auto_ack_heartbeat"
+### Community 2337 - "public.check_mtta_auto_ack_heartbeat"
 Cohesion: 0.50
 Nodes (3): public.check_mtta_auto_ack_heartbeat(), public.system_alerts, public.system_health_snapshots
 
-### Community 2352 - "public.incoming_webhook_nonces"
+### Community 2338 - "public.incoming_webhook_nonces"
 Cohesion: 0.67
 Nodes (3): idx_incoming_webhook_nonces_expires_at, public.incoming_webhook_nonces, public.incoming_webhooks
 
-### Community 2353 - "public.ai_recommendation_audit_logs_v2"
+### Community 2339 - "public.ai_recommendation_audit_logs_v2"
 Cohesion: 0.50
 Nodes (3): public.ai_recommendation_audit_logs_v2, auth.users, public.contacts
 
-### Community 2358 - "log"
+### Community 2345 - "log"
 Cohesion: 0.67
 Nodes (3): CFG, log(), secao()
 
-### Community 2359 - "tname"
+### Community 2346 - "tname"
 Cohesion: 0.67
 Nodes (3): parseCols(), T(), tname()
 
-### Community 2362 - "public.compute_account_health"
+### Community 2349 - "public.compute_account_health"
 Cohesion: 0.67
 Nodes (3): public.compute_account_health(), public.cs_accounts, public.cs_health_signals
 
-### Community 2378 - "public.company_cnaes"
+### Community 2367 - "public.company_cnaes"
 Cohesion: 0.67
 Nodes (3): idx_company_cnaes_cnae, idx_company_cnaes_company, public.company_cnaes
 
-### Community 2379 - "public.contact_emails"
+### Community 2368 - "public.contact_emails"
 Cohesion: 0.67
 Nodes (3): idx_contact_emails_contact_id, idx_contact_emails_primary, public.contact_emails
 
-### Community 2380 - "public.deal_competitors"
+### Community 2369 - "public.deal_competitors"
 Cohesion: 0.67
 Nodes (3): idx_deal_competitors_competitor_id, idx_deal_competitors_deal_id, public.deal_competitors
 
-### Community 2381 - "public.user_badges"
+### Community 2370 - "public.user_badges"
 Cohesion: 0.67
 Nodes (3): idx_user_badges_badge_id, idx_user_badges_user, public.user_badges
 
-### Community 2382 - "public.user_goals"
+### Community 2371 - "public.user_goals"
 Cohesion: 0.67
 Nodes (3): idx_user_goals_period, idx_user_goals_user_id, public.user_goals
 
-### Community 2383 - "public.campaigns"
+### Community 2372 - "public.campaigns"
 Cohesion: 0.67
 Nodes (3): idx_campaigns_created_by, idx_campaigns_status, public.campaigns
 
-### Community 2384 - "public.company_cnaes"
+### Community 2373 - "public.company_cnaes"
 Cohesion: 0.67
 Nodes (3): idx_company_cnaes_cnae, idx_company_cnaes_company, public.company_cnaes
 
-### Community 2385 - "public.contact_emails"
+### Community 2374 - "public.contact_emails"
 Cohesion: 0.67
 Nodes (3): idx_contact_emails_contact_id, idx_contact_emails_primary, public.contact_emails
 
-### Community 2386 - "public.economic_group_members"
+### Community 2375 - "public.economic_group_members"
 Cohesion: 0.67
 Nodes (3): idx_econ_group_members_company, idx_economic_group_members_group_id, public.economic_group_members
 
-### Community 2387 - "public.quick_notes"
+### Community 2376 - "public.quick_notes"
 Cohesion: 0.67
 Nodes (3): idx_quick_notes_company, idx_quick_notes_user_id, public.quick_notes
 
-### Community 2388 - "public.sla_violations"
+### Community 2377 - "public.sla_violations"
 Cohesion: 0.67
 Nodes (3): idx_sla_violations_sla_rule_id, idx_sla_violations_user_id, public.sla_violations
 
-### Community 2389 - "public.user_badges"
+### Community 2378 - "public.user_badges"
 Cohesion: 0.67
 Nodes (3): idx_user_badges_badge_id, idx_user_badges_user, public.user_badges
 
-### Community 2390 - "public.user_goals"
+### Community 2379 - "public.user_goals"
 Cohesion: 0.67
 Nodes (3): idx_user_goals_period, idx_user_goals_user_id, public.user_goals
 
-### Community 2394 - "public.contacts"
+### Community 2383 - "public.contacts"
 Cohesion: 0.67
 Nodes (3): public.contact_emails, public.contact_phones, public.contacts
 
-### Community 2430 - "client_values_user_id_contact_id_category_value_name_key"
+### Community 2419 - "client_values_user_id_contact_id_category_value_name_key"
 Cohesion: 0.67
 Nodes (3): client_values_user_id_contact_id_category_value_name_key, idx_client_values_contact, public.client_values
 
-### Community 2431 - "communication_preferences_user_id_contact_id_key"
+### Community 2420 - "communication_preferences_user_id_contact_id_key"
 Cohesion: 0.67
 Nodes (3): communication_preferences_user_id_contact_id_key, idx_communication_preferences_contact, public.communication_preferences
 
-### Community 2432 - "contact_time_analysis_user_id_contact_id_day_of_week_hour_o_key"
+### Community 2421 - "contact_time_analysis_user_id_contact_id_day_of_week_hour_o_key"
 Cohesion: 0.67
 Nodes (3): contact_time_analysis_user_id_contact_id_day_of_week_hour_o_key, idx_contact_time_analysis_contact, public.contact_time_analysis
 
-### Community 2433 - "disc_conversion_metrics_user_id_disc_profile_period_start_p_key"
+### Community 2422 - "disc_conversion_metrics_user_id_disc_profile_period_start_p_key"
 Cohesion: 0.67
 Nodes (3): disc_conversion_metrics_user_id_disc_profile_period_start_p_key, idx_disc_conversion_metrics_user, public.disc_conversion_metrics
 
-### Community 2434 - "idx_activities_created_at"
+### Community 2423 - "idx_activities_created_at"
 Cohesion: 0.67
 Nodes (3): idx_activities_created_at, idx_activities_user_id, public.activities
 
-### Community 2435 - "idx_alerts_dismissed"
+### Community 2424 - "idx_alerts_dismissed"
 Cohesion: 0.67
 Nodes (3): idx_alerts_dismissed, idx_alerts_user_id, public.alerts
 
-### Community 2436 - "idx_audit_log_entity"
+### Community 2425 - "idx_audit_log_entity"
 Cohesion: 0.67
 Nodes (3): idx_audit_log_entity, idx_audit_log_user, public.audit_log
 
-### Community 2437 - "idx_contact_relatives_contact_id"
+### Community 2426 - "idx_contact_relatives_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_contact_relatives_contact_id, idx_contact_relatives_user_id, public.contact_relatives
 
-### Community 2438 - "idx_contacts_company_id"
+### Community 2427 - "idx_contacts_company_id"
 Cohesion: 0.67
 Nodes (3): idx_contacts_company_id, idx_contacts_user_id, public.contacts
 
-### Community 2439 - "idx_emotional_states_contact"
+### Community 2428 - "idx_emotional_states_contact"
 Cohesion: 0.67
 Nodes (3): idx_emotional_states_contact, idx_emotional_states_created, public.emotional_states_history
 
-### Community 2440 - "idx_hidden_objections_contact"
+### Community 2429 - "idx_hidden_objections_contact"
 Cohesion: 0.67
 Nodes (3): idx_hidden_objections_contact, idx_hidden_objections_resolved, public.hidden_objections
 
-### Community 2441 - "idx_insights_contact_id"
+### Community 2430 - "idx_insights_contact_id"
 Cohesion: 0.67
 Nodes (3): idx_insights_contact_id, idx_insights_user_id, public.insights
 
-### Community 2442 - "idx_lp_submissions_lp"
+### Community 2431 - "idx_lp_submissions_lp"
 Cohesion: 0.67
 Nodes (3): idx_lp_submissions_lp, idx_lp_submissions_user, public.landing_page_submissions
 
-### Community 2443 - "idx_routing_rules_active"
+### Community 2432 - "idx_routing_rules_active"
 Cohesion: 0.67
 Nodes (3): idx_routing_rules_active, idx_routing_rules_priority, public.lead_routing_rules
 
-### Community 2444 - "idx_life_events_contact"
+### Community 2433 - "idx_life_events_contact"
 Cohesion: 0.67
 Nodes (3): idx_life_events_contact, idx_life_events_date, public.life_events
 
-### Community 2445 - "idx_metaprogram_analysis_contact"
+### Community 2434 - "idx_metaprogram_analysis_contact"
 Cohesion: 0.67
 Nodes (3): idx_metaprogram_analysis_contact, idx_metaprogram_analysis_user, public.metaprogram_analysis
 
-### Community 2446 - "idx_offer_suggestions_contact"
+### Community 2435 - "idx_offer_suggestions_contact"
 Cohesion: 0.67
 Nodes (3): idx_offer_suggestions_contact, idx_offer_suggestions_status, public.offer_suggestions
 
-### Community 2447 - "idx_purchase_history_contact"
+### Community 2436 - "idx_purchase_history_contact"
 Cohesion: 0.67
 Nodes (3): idx_purchase_history_contact, idx_purchase_history_user, public.purchase_history
 
-### Community 2448 - "idx_rfm_history_contact"
+### Community 2437 - "idx_rfm_history_contact"
 Cohesion: 0.67
 Nodes (3): idx_rfm_history_contact, idx_rfm_history_recorded, public.rfm_history
 
-### Community 2449 - "idx_semantic_cache_lookup"
+### Community 2438 - "idx_semantic_cache_lookup"
 Cohesion: 0.67
 Nodes (3): idx_semantic_cache_lookup, semantic_search_cache_user_id_query_hash_key, public.semantic_search_cache
 
-### Community 2450 - "idx_sms_opt_outs_user_phone"
+### Community 2439 - "idx_sms_opt_outs_user_phone"
 Cohesion: 0.67
 Nodes (3): idx_sms_opt_outs_user_phone, sms_opt_outs_user_id_phone_key, public.sms_opt_outs
 
-### Community 2451 - "idx_sms_recipients_campaign"
+### Community 2440 - "idx_sms_recipients_campaign"
 Cohesion: 0.67
 Nodes (3): idx_sms_recipients_campaign, sms_campaign_recipients_campaign_id_contact_id_key, public.sms_campaign_recipients
 
-### Community 2452 - "idx_social_profiles_contact"
+### Community 2441 - "idx_social_profiles_contact"
 Cohesion: 0.67
 Nodes (3): idx_social_profiles_contact, idx_social_profiles_platform, public.social_profiles
 
-### Community 2453 - "idx_social_scraping_schedule_next"
+### Community 2442 - "idx_social_scraping_schedule_next"
 Cohesion: 0.67
 Nodes (3): idx_social_scraping_schedule_next, social_scraping_schedule_contact_id_platform_key, public.social_scraping_schedule
 
-### Community 2454 - "idx_stakeholder_alerts_dismissed"
+### Community 2443 - "idx_stakeholder_alerts_dismissed"
 Cohesion: 0.67
 Nodes (3): idx_stakeholder_alerts_dismissed, idx_stakeholder_alerts_user_contact, public.stakeholder_alerts
 
-### Community 2455 - "idx_trigger_bundles_scenario"
+### Community 2444 - "idx_trigger_bundles_scenario"
 Cohesion: 0.67
 Nodes (3): idx_trigger_bundles_scenario, idx_trigger_bundles_system, public.trigger_bundles
 
-### Community 2456 - "idx_trigger_intensity_history_trigger"
+### Community 2445 - "idx_trigger_intensity_history_trigger"
 Cohesion: 0.67
 Nodes (3): idx_trigger_intensity_history_trigger, idx_trigger_intensity_history_user_contact, public.trigger_intensity_history
 
-### Community 2457 - "idx_vak_analysis_contact"
+### Community 2446 - "idx_vak_analysis_contact"
 Cohesion: 0.67
 Nodes (3): idx_vak_analysis_contact, idx_vak_analysis_user, public.vak_analysis_history
 
-### Community 2458 - "idx_whatsapp_instances_user"
+### Community 2447 - "idx_whatsapp_instances_user"
 Cohesion: 0.67
 Nodes (3): idx_whatsapp_instances_user, public.whatsapp_instances, whatsapp_instances_user_id_instance_name_key
 
 ## Knowledge Gaps
-- **7462 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+7457 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13740 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1732 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7465 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+7460 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 13748 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1739 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `react-router-dom`, `ref_types`, `useIntelTheme.ts`, `ref_lib`, `ref_hooks`, `useFuzzySearch.ts`, `useAuth`, `Empresas.tsx`, `ref_domain`, `ref_components`, `@tanstack/react-query`, `recharts`, `ref_integrations`, `Componentes (`src/components/intel/`)`, `useSmartNotifications.ts`, `ChurnRiskPanel.tsx`, `IntelBookmarksNotesBadge.tsx`, `lucide-react`, `framer-motion`, `Tabela de evidências`, `FloatingParticles.tsx`, `Componentes e features órfãs`, `package.json`, `useRealtimeNotifications.ts`, `useWeeklyReport.ts`, `ProximaAcaoCTA.tsx`, `lazyPages.tsx`, `ActiveFiltersBar.tsx`, `SortChips.tsx`, `TriggerAnalyticsTabs.tsx`, `ContactCommercialTab.tsx`, `SequenceFormDialog.tsx`, `ContactOverviewTab.tsx`, `DensityContext.tsx`, `VoiceSearchOverlay.tsx`, `useChannelHistory.ts`, `Hooks (`src/hooks/`)`, `vitest`, `ContactDataTab.tsx`, `StakeholderMap.tsx`, `AdminKnowledgeExport.tsx`, `useCompanies.ts`, `useConversationIntel.ts`, `CompanyInsightsTab.tsx`, `company-form-exhaustive.test.tsx`, `useBIAdvanced.ts`, `UX, navegação e acessibilidade`, `Hooks mortos`, `contact-detail-partial-failures.test.tsx`, `3.4 Hooks de Analytics`, `CompaniesInlineMap.tsx`, `useNLPAutoAnalysis.ts`, `useFicha360DeeplinkToast.ts`, `useInteractionsRpc.ts`, `CopywritingSalesTools.tsx`, `ReportWidgets.tsx`, `micro-interactions/index.ts`, `useTerritories.ts`, `RpcPlanDiffDialog.tsx`, `useHealthAlerts.ts`, `externalData.ts`, `CompanyEmailsForm.tsx`, `MultiDiffPanel.tsx`, `CompanyForm.tsx`, `SalesTeamTab.tsx`, `sidebar.tsx`, `BackButton.tsx`, `LifeEventsTab.tsx`, `TimelineGroupCard.tsx`, `WhyScoreDrawer.tsx`, `PageSkeletons.tsx`, `canonical-delivery-retry-contract.test.tsx`, `useEntityNotes.ts`, `DISCTrainingMode.tsx`, `FunilVendas.tsx`, `insights/SentimentTrendChart.tsx`, `useIntelTour.ts`, `useSavedAskViews.ts`, `MapaEmpresas.batch.test.tsx`, `ChannelShortcutsHelpOverlay.tsx`, `PrefetchLink.tsx`, `useCompanyCommercial.ts`, `MapMarkerCluster.tsx`, `feedback/index.ts`, `useDealVelocity.ts`, `useRFMAnalysis.ts`, `useSentimentAnnotations.ts`, `WeeklyReportPanel.tsx`, `AdminFieldMapping.tsx`, `DashboardCharts.tsx`, `useDashboardStats.ts`, `useContacts.ts`, `InsightsPanel.tsx`, `useInteractionsAdvancedFilter.ts`, `AppProviders.tsx`, `useReportsAnalytics.ts`, `CarnegieDashboard.tsx`, `ContactForm.tsx`, `company-health-score.tsx`, `Achados relevantes`, `CelebrationProvider.tsx`, `useApproachRecommendation.ts`, `useFicha360FilterFavorites.ts`, `useFicha360PreferencesSync.ts`, `Tabela de evidências`, `useKeyboardShortcutsEnhanced.ts`, `IncomingWebhookCard.tsx`, `LuxIntelligencePanel.tsx`, `IncomingWebhookFormDialog.tsx`, `canonical-side-effect-contracts.test.tsx`, `canonical-hook-contracts.test.tsx`, `SentimentChartTooltip.tsx`, `masked-input.tsx`, `CompanyCardWithContext.tsx`, `zod`, `useRestoreEntity.test.tsx`, `EmailBuilder.tsx`, `celebrate.ts`, `BehavioralRegenAlertsTrend.tsx`, `ReportsTab.tsx`, `3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)`, `PWAComponents.tsx`, `Contatos.tsx`, `ObjectionExamplesModal.tsx`, `ObjectionsSpotlight.tsx`, `ExportFormatMenu.tsx`, `DealConfidenceBadge.tsx`, `Calendario.tsx`, `AdminConexoesLogs.tsx`, `useDeviceDetection.ts`, `AriaLiveRegion.tsx`, `optimized-avatar.tsx`, `sheet.tsx`, `CRMRelationshipAuditPage.tsx`, `contact-cache-concurrency.test.tsx`, `useCommissions.ts`, `useStakeholderAnalysis.ts`, `keyboardShortcutRegistry.ts`, `useFicha360Filters.ts`, `useVoiceAgent.ts`, `NavigationPatterns.tsx`, `useEntityBookmarks.ts`, `useStakeholderSimulator.ts`, `PessoaForm.tsx`, `Insights.tsx`, `ContextualHelp.tsx`, `PreContactBriefing.tsx`, `EvidenceDrillDownSheet.tsx`, `SentimentDistributionChart.tsx`, `ThemeExamplesDrawer.tsx`, `lead-score/LeadScoreCard.tsx`, `ThemeProvider.tsx`, `canonical-mutation-contracts.test.tsx`, `use-toast.ts`, `useCompanyFilterOptions.ts`, `accordion.tsx`, `tabs.tsx`, `useHapticFeedback`, `OnboardingTour.tsx`, `error-budget-dashboard.md`, `InteractionForm.tsx`, `AccountChurnPredictionPanel.tsx`, `GlobalCommandBar.tsx`, `ForecastConfidencePanel.tsx`, `PresetFiltersDiff.tsx`, `useCompanyProfileAnalytics.ts`, `useFicha360.ts`, `canonical-related-recovery-contracts.test.tsx`, `Clientes.tsx`, `ResumoConversaIADialog.tsx`, `useCoalitionDetection.ts`, `Intelligence Hub (`/intelligence`)`, `InsightFeedbackAnalytics.tsx`, `DailySummaryWidget.tsx`, `CompanyPhonesForm.tsx`, `CompanySocialMediaForm.tsx`, `Categorias`, `contact-detail-external-retry.test.tsx`, `useAppliedResponses.ts`, `useRapportSources.test.tsx`, `C1 — Documentos de produto, UX, QA, dívida técnica e auditorias × código real`, `MapaEmpresas.tsx`, `command.tsx`, `useBulkImport.ts`, `O que está BOM (auditado)`, `RelatoriosFixosBar.tsx`, `InfiniteScrollSentinel.tsx`, `form.tsx`, `Analytics.tsx`, `empty-state.tsx`, `useInteractionsInsights.ts`, `context-menu.tsx`, `dropdown-menu.tsx`, `toast.tsx`, `ImportantDatesCalendar.tsx`, `ContextualLoader.tsx`, `ProximosPassosCard.tsx`, `AdvancedSearchBar.tsx`, `ReminderCard.tsx`, `useAutomationRules.ts`, `useConversationalSearch.ts`, `progress.tsx`, `scroll-area.tsx`, `3.8 Hooks de UX/UI`, `SidebarPendingBadge.test.tsx`, `BundlesTab.tsx`, `HealthAlertsPanel.test.tsx`, `useSearchPresets.ts`, `5. `docs/TECH_DEBT.md``, `alert-dialog.tsx`, `SectionFrame.tsx`, `TelemetriaGateway.tsx`, `CognitiveBiasesSubComponents.tsx`, `ProviderErrorBoundary`, `useWinLoss.ts`, `ObjectionsTrendChart.tsx`, `responsive-dialog.tsx`, `useAdvancedTriggers.ts`, `NavigationStackContext.tsx`, `useSemanticSearch.ts`, `EntityMonthlyTimeline.tsx`, `GlobalSearch.tsx`, `StakeholderInfluenceNetwork.tsx`, `contact-cache-revalidation.test.tsx`, `useContactDetail.presence.test.tsx`, `useNLPAnalyticsData.ts`, `ProntidaoFactorBreakdownChart.tsx`, `table.tsx`, `BehavioralRegenAudit.tsx`, `useAIWritingAssistant.ts`, `GovernancaIA.tsx`, `SequenceEnrollDialog.contract.test.tsx`, `.lovable/memory/features/*.md (57 arquivos)`, `EventosCliente.tsx`, `InteligenciaRamos.tsx`, `select.tsx`, `drawer.tsx`, `Pipeline.tsx`, `AiGatewayHealthCard.tsx`, `OfferSuggestionsElite.tsx`, `AppLayout.tsx`, `AutomationWizard.tsx`, `useDailyKpis.test.tsx`, `useDealForecastConfidence.ts`, `useNextPagePrefetch.ts`, `SentimentQuickFilter.tsx`, `useActivityLogger.ts`, `useClosingScoreRanking.ts`, `useReducedMotion.ts`, `Inbox.tsx`, `useGraphLayout.ts`, `useInfiniteList.ts`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
-- **Why does `vitest` connect `vitest` to `react-router-dom`, `ref_types`, `ref_hooks`, `react`, `useAuth`, `Empresas.tsx`, `ref_domain`, `ref_components`, `_shared/auth.ts`, `@tanstack/react-query`, `churnAcaoRecomendada.test.ts`, `SequenceManualSteps.test.tsx`, `useRealtimeNotifications.ts`, `package.json`, `carnegieMessageReview.ts`, `ProximaAcaoCTA.tsx`, `SortChips.tsx`, `jsonError`, `generate-offer-suggestions/index.ts`, `ContactOverviewTab.tsx`, `behavioralAlertStats.ts`, `ContactDataTab.tsx`, `telemetry-data-integrity.test.ts`, `useCompanies.ts`, `useConversationIntel.ts`, `company-form-exhaustive.test.tsx`, `useBIAdvanced.ts`, `✅ Resolvidos nesta rodada`, `useNLPAutoAnalysis.ts`, `contact-detail-partial-failures.test.tsx`, `useInteractionsRpc.ts`, `send-push-notification/index.ts`, `lint-providers.cjs`, `externalData.ts`, `CompanyInsightsTab.test.tsx`, `gen-supabase-types.test.mjs`, `ActiveFiltersBar.onAfterRemove.test.tsx`, `CompanyForm.tsx`, `BackButton.tsx`, `LifeEventsTab.tsx`, `canonical-delivery-retry-contract.test.tsx`, `MapaEmpresas.batch.test.tsx`, `MapMarkerCluster.tsx`, `carnegieProgressStorytellingQuestions.test.ts`, `useRFMAnalysis.ts`, `auth-flow.test.ts`, `useDashboardStats.ts`, `carnegieVulnerabilityYesLadderInterest.test.ts`, `useContacts.ts`, `AppProviders.tsx`, `useReportsAnalytics.ts`, `Achados relevantes`, `useKeyboardShortcutsEnhanced.ts`, `IncomingWebhookCard.tsx`, `canonical-side-effect-contracts.test.tsx`, `canonical-hook-contracts.test.tsx`, `SentimentChartTooltip.tsx`, `requireCronSecretOrAuth`, `useRestoreEntity.test.tsx`, `ref_node_fs`, `extractExcerpts.ts`, `useEnrichmentExport.ts`, `Contatos.tsx`, `useActivityOverview.ts`, `contactBehaviorAudit.test.ts`, `carnegieCriticismEmpathy.test.ts`, `carnegieEncouragementFaceSaving.test.ts`, `contact-cache-concurrency.test.tsx`, `useCommissions.ts`, `carnegieIdentityOwnership.test.ts`, `analyticsData.ts`, `SentimentDistributionChart.tsx`, `canonical-mutation-contracts.test.tsx`, `company-filters-audit.test.ts`, `InteractionForm.tsx`, `ForecastConfidencePanel.tsx`, `canonical-related-recovery-contracts.test.tsx`, `voice-system-exhaustive.test.ts`, `errorReporting.ts`, `sanitize.ts`, `resilientFetch`, `Next-Best-Action (NBA) por Contato`, `companyQueries.ts`, `contact-detail-external-retry.test.tsx`, `pushNotifications.ts`, `useRapportSources.test.tsx`, `MapaEmpresas.tsx`, `telemetry-charts.test.ts`, `useBulkImport.ts`, `InfiniteScrollSentinel.tsx`, `SidebarPendingBadge.test.tsx`, `BundlesTab.tsx`, `WebhookSnippetsSheet`, `HealthAlertsPanel.test.tsx`, `shell-de-rotas.test.ts`, `useAdvancedTriggers.ts`, `useWinLoss.ts`, `useTerritories.ts`, `NavigationStackContext.tsx`, `contact-cache-revalidation.test.tsx`, `useContactDetail.presence.test.tsx`, `deployAllScript.test.ts`, `telemetry-helpers.test.ts`, `triggerPlaybook.ts`, `SequenceEnrollDialog.contract.test.tsx`, `Pipeline.contract.test.tsx`, `CompanyCommercialTab.tsx`, `OfferSuggestionsElite.tsx`, `useDailyKpis.test.tsx`, `SentimentQuickFilter.tsx`, `lead-scorer/index.ts`, `useActivityLogger.ts`, `external-data-telemetry.test.ts`, `dealClosing.ts`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
-- **Why does `companies` connect `companies` to `carrier_homologations`, `deals`, `vw_carrier_data_quality`, `supplier_scores`, `supplier_evaluations`, `20260720135515_bd2_company_contact_ownership_checks.sql`, `20260330173636_fix_audit_gaps_g1_g2_g3_g4.sql`, `20260721213727_fix_secdef_entity_ownership_guard_2.sql`, `public.get_contact_360_by_phone`, `public.get_companies_by_phones_batch`, `carrier_scores`, `auth.users`, `contacts`, `vw_supplier_homologation_queue`, `20261008120000_fix_frontend_rpcs_canonical.sql`, `20260721214918_fix_secdef_remaining_guards.sql`, `public.vw_suppliers`, `useBIAdvanced.ts`, `public.get_contact_intelligence_by_phone`, `carrier_evaluations`, `supplier_homologations`, `public.vw_carrier_data_quality`, `20260721000077_fix_secdef_remaining_guards.sql`, `10_views.sql`, `public.search_contacts_advanced`, `20260720000005_bd2_company_contact_ownership_checks.sql`?**
+- **Why does `react` connect `react` to `ref_components`, `ref_types`, `ref_lib`, `date-fns`, `3.8 Hooks de UX/UI`, `useAuth`, `FloatingParticles.tsx`, `ref_domain`, `OfferSuggestionsElite.tsx`, `@tanstack/react-query`, `recharts`, `ref_integrations`, `SectionFrame.tsx`, `useSmartNotifications.ts`, `react-router-dom`, `ref_hooks`, `framer-motion`, `Tabela de evidências`, `neuromarketing/index.ts`, `package.json`, `ProximaAcaoCTA.tsx`, `ActiveFiltersBar.tsx`, `TriggerAnalyticsTabs.tsx`, `ContactCommercialTab.tsx`, `TelemetriaGateway.tsx`, `ContactOverviewTab.tsx`, `VoiceSearchOverlay.tsx`, `contact-cache-concurrency.test.tsx`, `useEntityBookmarks.ts`, `vitest`, `PhonesCard.tsx`, `StakeholderMap.tsx`, `Componentes (`src/components/intel/`)`, `AdminKnowledgeExport.tsx`, `useCompanies.ts`, `CompaniesInlineMap.tsx`, `useConversationIntel.ts`, `CompanyInsightsTab.tsx`, `useBIAdvanced.ts`, `5. `docs/TECH_DEBT.md``, `useChurnRisk.ts`, `Hooks mortos`, `useAdvancedTriggers.ts`, `3.4 Hooks de Analytics`, `useFicha360DeeplinkToast.ts`, `useCommissions.ts`, `ActivityHeatmapChart.tsx`, `useInteractionsRpc.ts`, `useEntityNotes.ts`, `ReportWidgets.tsx`, `useGraphLayout.ts`, `micro-interactions/index.ts`, `useInfiniteList.ts`, `RpcPlanDiffDialog.tsx`, `useRealtimeNotifications.ts`, `useIntelTelemetry.ts`, `useIntelTheme.ts`, `useIntelTour.ts`, `useSavedAskViews.ts`, `MapaEmpresas.batch.test.tsx`, `lazyPages.tsx`, `zod`, `SalesTeamTab.tsx`, `sidebar.tsx`, `ContactTimeHeatmap.tsx`, `WhyScoreDrawer.tsx`, `InfiniteScrollSentinel.tsx`, `PageSkeletons.tsx`, `canonical-delivery-retry-contract.test.tsx`, `FunilVendas.tsx`, `FrequenciaContatoCard.tsx`, `CommonEventsTimeline.tsx`, `insights/SentimentTrendChart.tsx`, `ChannelShortcutsHelpOverlay.tsx`, `PrefetchLink.tsx`, `useCompanyCommercial.ts`, `MapMarkerCluster.tsx`, `feedback/index.ts`, `Pipeline.contract.test.tsx`, `useRFMAnalysis.ts`, `useDashboardStats.ts`, `WeeklyReportPanel.tsx`, `DashboardCharts.tsx`, `useContacts.ts`, `InsightsPanel.tsx`, `useInteractionsAdvancedFilter.ts`, `useReportsAnalytics.ts`, `company-health-score.tsx`, `CelebrationProvider.tsx`, `useApproachRecommendation.ts`, `useFicha360FilterFavorites.ts`, `useFicha360PreferencesSync.ts`, `useKeyboardShortcutsEnhanced.ts`, `IncomingWebhookCard.tsx`, `usePipeline.ts`, `IncomingWebhookFormDialog.tsx`, `useBehaviorAlerts.ts`, `SentimentChartTooltip.tsx`, `masked-input.tsx`, `CompanyCardWithContext.tsx`, `useWebVitals`, `EmailBuilder.tsx`, `ExportFormatMenu.tsx`, `celebrate.ts`, `useIntelDensity.ts`, `.lovable/memory/features/*.md (57 arquivos)`, `BehavioralRegenAlertsTrend.tsx`, `ContactEmailThreadsSection.tsx`, `ReportsTab.tsx`, `PWAComponents.tsx`, `IntelStatusBar.tsx`, `ObjectionExamplesModal.tsx`, `ObjectionsSpotlight.tsx`, `DealConfidenceBadge.tsx`, `Calendario.tsx`, `useHapticFeedback`, `AriaLiveRegion.tsx`, `optimized-avatar.tsx`, `command.tsx`, `useStakeholderAnalysis.ts`, `keyboardShortcutRegistry.ts`, `cenarios.mjs`, `usePreContactBriefing.ts`, `useStakeholderSimulator.ts`, `PessoaForm.tsx`, `PreContactBriefing.tsx`, `SentimentDistributionChart.tsx`, `ThemeExamplesDrawer.tsx`, `lead-score/LeadScoreCard.tsx`, `ThemeProvider.tsx`, `canonical-mutation-contracts.test.tsx`, `use-toast.ts`, `useCompanyFilterOptions.ts`, `useNLPAutoAnalysis.ts`, `accordion.tsx`, `tabs.tsx`, `OnboardingTour.tsx`, `Intelligence Hub (`/intelligence`)`, `error-budget-dashboard.md`, `AccountChurnPredictionPanel.tsx`, `GlobalCommandBar.tsx`, `ForecastConfidencePanel.tsx`, `PresetFiltersDiff.tsx`, `useCompanyProfileAnalytics.ts`, `useFicha360.ts`, `AdminSidebar.tsx`, `Clientes.tsx`, `ResumoConversaIADialog.tsx`, `useCoalitionDetection.ts`, `InsightFeedbackAnalytics.tsx`, `Itens que os docs antigos davam como faltando e que JÁ estão resolvidos no HEAD`, `InteracoesContent.tsx`, `contact-detail-external-retry.test.tsx`, `table.tsx`, `useRapportSources.test.tsx`, `MapaEmpresas.tsx`, `useAppliedResponses.ts`, `useBulkImport.ts`, `ErrorBoundary.tsx`, `RelatoriosFixosBar.tsx`, `form.tsx`, `empty-state.tsx`, `useErpData.ts`, `GlobalSearch.tsx`, `context-menu.tsx`, `dropdown-menu.tsx`, `toast.tsx`, `contact-cache-revalidation.test.tsx`, `useGamification.ts`, `ImportantDatesCalendar.tsx`, `ContextualLoader.tsx`, `ProximosPassosCard.tsx`, `AdvancedSearchBar.tsx`, `useAutomationRules.ts`, `useConversationalSearch.ts`, `useFicha360Filters.ts`, `progress.tsx`, `radio-group.tsx`, `RelativesSection.tsx`, `SidebarPendingBadge.test.tsx`, `useSearchPresets.ts`, `3. Itens que os docs antigos davam como faltando e que já foram resolvidos (com evidência)`, `useSemanticSearch.ts`, `useSocialInsights.test.tsx`, `alert-dialog.tsx`, `useTerritories.ts`, `CognitiveBiasesSubComponents.tsx`, `ProviderErrorBoundary`, `AppLayout.tsx`, `ObjectionsTrendChart.tsx`, `NavigationStackContext.tsx`, `ProntidaoFactorBreakdownChart.tsx`, `useAIWritingAssistant.ts`, `useFicha360Domain.ts`, `useNLPAnalyticsData.ts`, `GovernancaIA.tsx`, `BehavioralRegenAudit.tsx`, `Hooks (`src/hooks/`)`, `AppChrome.tsx`, `EventosCliente.tsx`, `InteligenciaRamos.tsx`, `select.tsx`, `drawer.tsx`, `useContactDetail.presence.test.tsx`, `contact-detail-partial-failures.test.tsx`, `AiGatewayHealthCard.tsx`, `DailyBriefingCard.tsx`, `AutomationWizard.tsx`, `EntityMonthlyTimeline.tsx`, `useDealForecastConfidence.ts`, `useReducedMotion.ts`, `4.4 Componentes de Analytics`, `useNextPagePrefetch.ts`, `ContactDataTab.tsx`, `Inbox.tsx`, `useFuzzySearch.ts`?**
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+- **Why does `companies` connect `companies` to `deals`, `public.get_companies_by_phones_batch`, `20260330173636_fix_audit_gaps_g1_g2_g3_g4.sql`, `carrier_homologations`, `supplier_evaluations`, `20260720135515_bd2_company_contact_ownership_checks.sql`, `auth.users`, `public.vw_suppliers`, `vw_supplier_homologation_queue`, `contacts`, `20261008120000_fix_frontend_rpcs_canonical.sql`, `public.get_contact_intelligence_by_phone`, `carrier_scores`, `20260721214918_fix_secdef_remaining_guards.sql`, `useBIAdvanced.ts`, `vw_carrier_data_quality`, `20260721213727_fix_secdef_entity_ownership_guard_2.sql`, `public.get_contact_360_by_phone`, `carrier_evaluations`, `public.vw_carrier_data_quality`, `supplier_scores`, `public.search_contacts_advanced`, `supplier_homologations`, `20260721000077_fix_secdef_remaining_guards.sql`, `10_views.sql`, `20260720000005_bd2_company_contact_ownership_checks.sql`?**
   _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `ref_lib`, `date-fns`, `churnAcaoRecomendada.test.ts`, `useAuth`, `ref_domain`, `OfferSuggestionsElite.tsx`, `_shared/auth.ts`, `react`, `@tanstack/react-query`, `carnegieMessageReview.ts`, `ref_integrations`, `react-router-dom`, `@supabase/supabase-js`, `package.json`, `ProximaAcaoCTA.tsx`, `ContactCommercialTab.tsx`, `generate-offer-suggestions/index.ts`, `ContactOverviewTab.tsx`, `contact-cache-concurrency.test.tsx`, `behavioralAlertStats.ts`, `e2e-regression-suite.test.ts`, `useCompanies.ts`, `useConversationIntel.ts`, `CompanyInsightsTab.tsx`, `company-form-exhaustive.test.tsx`, `useBIAdvanced.ts`, `✅ Resolvidos nesta rodada`, `useAdvancedTriggers.ts`, `useCommissions.ts`, `external-data/index.ts`, `useInteractionsRpc.ts`, `ref_node_path`, `deployAllScript.test.ts`, `design-system-audit.test.ts`, `externalData.ts`, `MapaEmpresas.batch.test.tsx`, `zod`, `InfiniteScrollSentinel.tsx`, `canonical-delivery-retry-contract.test.tsx`, `MapMarkerCluster.tsx`, `carnegieProgressStorytellingQuestions.test.ts`, `useDashboardStats.ts`, `useRFMAnalysis.ts`, `Pipeline.contract.test.tsx`, `carnegieVulnerabilityYesLadderInterest.test.ts`, `useContacts.ts`, `useReportsAnalytics.ts`, `WebhookSnippetsSheet`, `useKeyboardShortcutsEnhanced.ts`, `IncomingWebhookCard.tsx`, `usePipeline.ts`, `SentimentChartTooltip.tsx`, `extractExcerpts.ts`, `useActivityOverview.ts`, `contactBehaviorAudit.test.ts`, `carnegieCriticismEmpathy.test.ts`, `carnegieEncouragementFaceSaving.test.ts`, `cenarios.mjs`, `carnegieIdentityOwnership.test.ts`, `analyticsData.ts`, `SentimentDistributionChart.tsx`, `canonical-mutation-contracts.test.tsx`, `company-filters-audit.test.ts`, `useNLPAutoAnalysis.ts`, `ForecastConfidencePanel.tsx`, `errorReporting.ts`, `sanitize.ts`, `resilientFetch`, `companyQueries.ts`, `contact-detail-external-retry.test.tsx`, `useRapportSources.test.tsx`, `MapaEmpresas.tsx`, `requireCronSecretOrAuth`, `pushNotifications.ts`, `useBulkImport.ts`, `useErpData.ts`, `contact-cache-revalidation.test.tsx`, `useGamification.ts`, `SidebarPendingBadge.test.tsx`, `shell-de-rotas.test.ts`, `lead-scorer/index.ts`, `useSocialInsights.test.tsx`, `useTerritories.ts`, `NavigationStackContext.tsx`, `send-push-notification/index.ts`, `triggerPlaybook.ts`, `telemetry-helpers.test.ts`, `useContactDetail.presence.test.tsx`, `contact-detail-partial-failures.test.tsx`, `CompanyCommercialTab.tsx`, `architecture-compliance.test.ts`, `ContactDataTab.tsx`, `external-data-telemetry.test.ts`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _7462 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `react-router-dom` be split into smaller, more focused modules?**
-  _Cohesion score 0.008579176212071625 - nodes in this community are weakly interconnected._
+  _7465 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `ref_components` be split into smaller, more focused modules?**
+  _Cohesion score 0.008013404239819335 - nodes in this community are weakly interconnected._
 - **Should `ref_types` be split into smaller, more focused modules?**
-  _Cohesion score 0.00844548028970253 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.009436701509872242 - nodes in this community are weakly interconnected._
 - **Should `📖 Dicionário de Dados — SINGU CRM` be split into smaller, more focused modules?**
   _Cohesion score 0.008928571428571428 - nodes in this community are weakly interconnected._

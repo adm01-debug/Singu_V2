@@ -92,6 +92,7 @@
   "supabase/functions/_shared/validate.ts",
   "supabase/functions/_shared/validate_test.ts",
   "supabase/functions/_shared/validation-contract_test.ts",
+  "supabase/functions/_shared/validation-lease-contract_test.ts",
   "supabase/functions/_shared/validation-owner.ts",
   "supabase/functions/_shared/version-guard.ts",
   "supabase/functions/_shared/version-guard_test.ts",
@@ -2976,8 +2977,8 @@
   {
    "nome": "process-webhook-dlq",
    "entrada": "supabase/functions/process-webhook-dlq/index.ts",
-   "arquivos": 1,
-   "linhas": 181,
+   "arquivos": 3,
+   "linhas": 225,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
