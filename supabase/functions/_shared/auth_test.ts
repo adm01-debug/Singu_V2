@@ -11,6 +11,7 @@ import {
   guardBody,
   jsonOk,
   jsonError,
+  requireCronSecretOrAuth,
   scopedCorsHeaders,
   timingSafeStringEqual,
   withAuthOrServiceRole,
@@ -222,4 +223,69 @@ Deno.test("respostas JSON e validação do corpo preservam a origem da requisiç
     assertEquals(result.error.headers.get("Access-Control-Allow-Origin"), origin);
   }
   assertEquals(jsonOk({ ok: true }).headers.get("Access-Control-Allow-Origin"), "https://singu-v2.vercel.app");
+});
+
+// ─── requireCronSecretOrAuth (F/S2: botão do painel x cron) ───────────────────
+
+Deno.test("requireCronSecretOrAuth: aceita x-cron-secret válido (execução agendada)", async () => {
+  const previous = Deno.env.get("CRON_SECRET");
+  Deno.env.set("CRON_SECRET", "cron-secret-test");
+  try {
+    const req = new Request("https://example.test", {
+      method: "POST",
+      headers: { "x-cron-secret": "cron-secret-test" },
+    });
+    const result = await requireCronSecretOrAuth(req);
+    assertEquals("ok" in (result as { ok?: boolean }), true);
+    assertEquals((result as { userId?: string }).userId, undefined);
+  } finally {
+    restoreEnv("CRON_SECRET", previous);
+  }
+});
+
+Deno.test("requireCronSecretOrAuth: 401 sem segredo de cron e sem JWT (botão anônimo)", async () => {
+  const previousSecret = Deno.env.get("CRON_SECRET");
+  const previousUrl = Deno.env.get("SUPABASE_URL");
+  const previousAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  try {
+    Deno.env.set("CRON_SECRET", "cron-secret-test");
+    Deno.env.set("SUPABASE_URL", "https://invalid.test");
+    Deno.env.set("SUPABASE_ANON_KEY", "anon-key-for-test");
+    const result = await requireCronSecretOrAuth(new Request("https://example.test", { method: "POST" }));
+    assertInstanceOf(result, Response);
+    assertEquals(result.status, 401);
+  } finally {
+    restoreEnv("CRON_SECRET", previousSecret);
+    restoreEnv("SUPABASE_URL", previousUrl);
+    restoreEnv("SUPABASE_ANON_KEY", previousAnonKey);
+  }
+});
+
+Deno.test("requireCronSecretOrAuth: 401 com segredo de cron errado e JWT forjado", async () => {
+  const previousSecret = Deno.env.get("CRON_SECRET");
+  const previousUrl = Deno.env.get("SUPABASE_URL");
+  const previousAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const previousServiceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  try {
+    Deno.env.set("CRON_SECRET", "cron-secret-test");
+    Deno.env.set("SUPABASE_URL", "https://invalid.test");
+    Deno.env.set("SUPABASE_ANON_KEY", "anon-key-for-test");
+    Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "service-role-for-test");
+    const payload = btoa(JSON.stringify({ sub: "user-1", exp: 1 }));
+    const req = new Request("https://example.test", {
+      method: "POST",
+      headers: {
+        "x-cron-secret": "errado",
+        Authorization: `Bearer header.${payload}.signature`,
+      },
+    });
+    const result = await requireCronSecretOrAuth(req);
+    assertInstanceOf(result, Response);
+    assertEquals(result.status, 401);
+  } finally {
+    restoreEnv("CRON_SECRET", previousSecret);
+    restoreEnv("SUPABASE_URL", previousUrl);
+    restoreEnv("SUPABASE_ANON_KEY", previousAnonKey);
+    restoreEnv("SUPABASE_SERVICE_ROLE_KEY", previousServiceRole);
+  }
 });

@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { scopedCorsHeaders, requireCronSecret} from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronSecretOrAuth, timingSafeStringEqual } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 
 
@@ -16,7 +16,7 @@ import { fetchAPI } from "../_shared/fetch-utils.ts";
  *  - Rate limit: DELAY_MS entre chamadas à edge function `generate-behavioral-profile`.
  *
  * Segurança:
- *  - Autenticação via `x-cron-key` (compartilhado com pg_cron) OU service role.
+ *  - Autenticação: `x-cron-secret` (CRON_SECRET) ou JWT de usuário autenticado.
  *  - Não retorna dados de contato — apenas contagens agregadas.
  */
 
@@ -32,31 +32,21 @@ Deno.serve(async (req) => {
   // Capture cors for the json() helper defined at module scope
   const jsonWithCors = (body: unknown, status = 200) => json(body, status, cors);
 
-  const cronCheck = await requireCronSecret(req);
-  if (cronCheck) return cronCheck;
-
   try {
     const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
     if (!SERVICE_KEY || !SUPABASE_URL) return jsonWithCors({ error: 'Configuração ausente' }, 500);
 
-    // Autorização: service role no header interno OU chave de cron
-    const cronKey = req.headers.get('x-cron-key') ?? '';
+    // Chamada interna (service role) vem da própria stack; as demais exigem
+    // x-cron-secret OU JWT válido, pelo mesmo guard usado pelas outras edges de cron.
     const internalKey = req.headers.get('x-internal-key') ?? '';
-    let authorized = internalKey === SERVICE_KEY;
+    const internalKeyValid = Boolean(internalKey) && await timingSafeStringEqual(internalKey, SERVICE_KEY);
+    if (!internalKeyValid) {
+      const guard = await requireCronSecretOrAuth(req);
+      if (guard instanceof Response) return guard;
+    }
 
     const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
-
-    if (!authorized && cronKey) {
-      const { data: sec } = await supabase
-        .from('cron_secrets')
-        .select('value')
-        .eq('name', 'behavioral_rebatch')
-        .maybeSingle();
-      const expected = (sec as { value?: string } | null)?.value;
-      if (expected && cronKey === expected) authorized = true;
-    }
-    if (!authorized) return jsonWithCors({ error: 'Não autorizado' }, 401);
 
     // 1) Buscar feedback negativo dos últimos 30 dias
     const cutoff = new Date(Date.now() - 30 * 86400_000).toISOString();
@@ -127,9 +117,9 @@ Deno.serve(async (req) => {
           headers: {
             'Content-Type': 'application/json',
             'x-internal-key': SERVICE_KEY,
+            'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
             'Authorization': 'Bearer ' + SERVICE_KEY,
             'apikey': SERVICE_KEY,
-            'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
           },
           body: JSON.stringify({ contact_id: item.contact_id, user_id: item.userId }),
         });
