@@ -14,6 +14,7 @@ import {
   scopedCorsHeaders,
   timingSafeStringEqual,
   requireCronCaller,
+  requireInternalCaller,
   withAuthOrServiceRole,
 } from "./auth.ts";
 
@@ -265,3 +266,54 @@ Deno.test("respostas JSON e validação do corpo preservam a origem da requisiç
   assertEquals(jsonOk({ ok: true }).headers.get("Access-Control-Allow-Origin"), "https://singu-v2.vercel.app");
 });
 
+Deno.test("requireInternalCaller aceita x-internal-key igual ao service role", async () => {
+  const prevService = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "svc-key-123");
+  try {
+    const req = new Request("https://example.test/fn", {
+      headers: { "x-internal-key": "svc-key-123" },
+    });
+    assertEquals(await requireInternalCaller(req), null);
+  } finally {
+    restoreEnv("SUPABASE_SERVICE_ROLE_KEY", prevService);
+  }
+});
+
+Deno.test("requireInternalCaller aceita x-cron-secret quando nao ha chave interna", async () => {
+  const prevService = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const prevCron = Deno.env.get("CRON_SECRET");
+  Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+  Deno.env.set("CRON_SECRET", "cron-456");
+  try {
+    const req = new Request("https://example.test/fn", {
+      headers: { "x-cron-secret": "cron-456" },
+    });
+    assertEquals(await requireInternalCaller(req), null);
+  } finally {
+    restoreEnv("SUPABASE_SERVICE_ROLE_KEY", prevService);
+    restoreEnv("CRON_SECRET", prevCron);
+  }
+});
+
+Deno.test("requireInternalCaller recusa chamada sem credencial interna", async () => {
+  const prevService = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const prevCron = Deno.env.get("CRON_SECRET");
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "svc-key-123");
+  Deno.env.set("CRON_SECRET", "cron-456");
+  try {
+    const semHeader = new Request("https://example.test/fn");
+    const respostaSemHeader = await requireInternalCaller(semHeader);
+    assertInstanceOf(respostaSemHeader, Response);
+    assertEquals(respostaSemHeader!.status, 401);
+
+    const errada = new Request("https://example.test/fn", {
+      headers: { "x-internal-key": "outra-chave" },
+    });
+    const respostaErrada = await requireInternalCaller(errada);
+    assertInstanceOf(respostaErrada, Response);
+    assertEquals(respostaErrada!.status, 401);
+  } finally {
+    restoreEnv("SUPABASE_SERVICE_ROLE_KEY", prevService);
+    restoreEnv("CRON_SECRET", prevCron);
+  }
+});
