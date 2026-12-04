@@ -181,7 +181,6 @@
 | `detect-churn-risk` | OK | supabase/functions/detect-churn-risk/index.ts ? deployed ACTIVE (152 functions em prod) |
 | `detect-new-device` | OK | supabase/functions/detect-new-device/index.ts ? deployed ACTIVE (152 functions em prod) |
 | `disc-analyzer` | OK | supabase/functions/disc-analyzer/index.ts ? deployed ACTIVE (152 functions em prod) |
-| `dual-write-proxy` | OK | supabase/functions/dual-write-proxy/index.ts ? deployed ACTIVE (152 functions em prod) |
 | `elevenlabs-scribe-token` | OK | supabase/functions/elevenlabs-scribe-token/index.ts ? deployed ACTIVE (152 functions em prod) |
 | `elevenlabs-tts` | OK | supabase/functions/elevenlabs-tts/index.ts ? deployed ACTIVE (152 functions em prod) |
 | `email-finder` | OK | supabase/functions/email-finder/index.ts ? deployed ACTIVE (152 functions em prod) |

@@ -43,9 +43,6 @@ verify_jwt = false
 [functions.deal-room-buyer-view]
 verify_jwt = false
 
-[functions.dual-write-proxy]
-verify_jwt = false
-
 [functions.evolution-bitrix-connector]
 verify_jwt = false
 

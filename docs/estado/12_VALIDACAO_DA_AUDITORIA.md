@@ -82,11 +82,12 @@ A auditoria apontou a Edge Function como morta e o hook como vivo. É o inverso.
 
 ### 2.3 Seis inconclusivos — não apagar sem checar runtime
 
-`client-notifications`, `health-aggregate`, `check-notifications`, `auto-rebatch-behavioral`, `dual-write-proxy`, `evolution-api`.
+`client-notifications`, `health-aggregate`, `check-notifications`, `auto-rebatch-behavioral`, `evolution-api`
+(+ `dual-write-proxy`, depois **aposentado** por F/F20 — ver doc 13).
 
 Casos como `client-notifications` têm **3 índices criados especificamente para as queries dela** (`20260720000024_...sql:9,19,26`) — sinal forte de uso pretendido que a análise estática não fecha. `evolution-api` tem contrato público documentado em `docs/EDGE_FUNCTIONS_API.md:324`.
 
-> **Consequência prática:** o item **E** da lista "toca produção" do `ESTADO_ATUAL.md` — *"Remover `evolution-api` e `dual-write-proxy`"* — **não deve ser executado** com base nesta auditoria. Rebaixado a "investigar com acesso a runtime".
+> **Consequência prática:** o item **E** da lista "toca produção" do `ESTADO_ATUAL.md` — *"Remover `evolution-api` e `dual-write-proxy`"* — **não deve ser executado** com base nesta auditoria. Rebaixado a "investigar com acesso a runtime". O `dual-write-proxy` foi removido depois, com prova de ausência de consumidor (F/F20, doc 13); `evolution-api` segue preservado.
 
 ---
 
