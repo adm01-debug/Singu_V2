@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth, guardBody } from "../_shared/auth.ts";
 import { validate } from "../_shared/validate.ts";
+import { classificarDestino } from "./destino.ts";
 
 
 interface DlqRow {
@@ -10,11 +11,6 @@ interface DlqRow {
   attempts: number;
   max_attempts: number;
 }
-
-const TABLE_MAP: Record<string, string> = {
-  contact: "contacts", company: "companies", deal: "deals",
-  interaction: "interactions", note: "notes",
-};
 
 /**
  * Reprocessa entradas pendentes da DLQ com backoff exponencial (2^n minutos).
@@ -123,15 +119,15 @@ Deno.serve(async (req) => {
       if (v !== undefined) mapped[target] = v;
     }
     const finalRow = Object.keys(mapped).length ? mapped : row.payload;
-    const targetTable = Object.hasOwn(TABLE_MAP, webhook.target_entity) ? TABLE_MAP[webhook.target_entity] : undefined;
+    const destino = classificarDestino(webhook.target_entity, webhook.created_by);
 
     // Accumulate payload for bulk insert after the loop
-    if (targetTable) {
-      const tableInserts = pendingTableInserts.get(targetTable) ?? [];
+    if ("tabela" in destino) {
+      const tableInserts = pendingTableInserts.get(destino.tabela) ?? [];
       tableInserts.push({ rowId: row.id, attempts: row.attempts, payload: { ...finalRow, user_id: webhook.created_by } });
-      pendingTableInserts.set(targetTable, tableInserts);
+      pendingTableInserts.set(destino.tabela, tableInserts);
     } else {
-      failedRows.push({ id: row.id, status: "failed", attempts: row.attempts + 1, resolved_at: resolvedAt, last_error: "Destino do webhook não permite reprocessamento" });
+      failedRows.push({ id: row.id, status: "failed", attempts: row.attempts + 1, resolved_at: resolvedAt, last_error: destino.motivo });
       results.push({ id: row.id, status: "failed" });
     }
   }
