@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(abm): score deterministico em modulo puro testavel (#489)",
+   "fix(insights): tela avisa quando os insights nao foram salvos (#494)",
+   "fix(auth): aviso antecipado do minimo de senha no reset (#492)",
    "fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)",
-   "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)",
-   "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)",
-   "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)",
-   "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)"
+   "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)"
   ]
  },
  "pr_template": null,

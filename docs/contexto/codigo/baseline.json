@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18a056adb1a1484db11cd6ce6e8011a6fb5e8461",
+  "commit": "1a40629527deaf82b24f443365d132be7cb49abc",
   "branch": "main",
-  "data_commit": "2026-12-04T04:18:40-03:00",
+  "data_commit": "2026-12-04T05:19:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1a40629",
+    "data": "2026-12-04",
+    "assunto": "fix(abm): score deterministico em modulo puro testavel (#489)"
+   },
+   {
+    "sha": "82749d4",
+    "data": "2026-12-04",
+    "assunto": "fix(insights): tela avisa quando os insights nao foram salvos (#494)"
+   },
+   {
+    "sha": "feb2afb",
+    "data": "2026-12-04",
+    "assunto": "fix(auth): aviso antecipado do minimo de senha no reset (#492)"
+   },
    {
     "sha": "18a056a",
     "data": "2026-12-04",
@@ -116,24 +131,9 @@
     "sha": "268564f",
     "data": "2026-12-02",
     "assunto": "feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)"
-   },
-   {
-    "sha": "94d435f",
-    "data": "2026-12-02",
-    "assunto": "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)"
-   },
-   {
-    "sha": "fd762dd",
-    "data": "2026-12-02",
-    "assunto": "chore(docs): diagrama ER passa a bater com o banco de verdade (#456)"
-   },
-   {
-    "sha": "572bdfa",
-    "data": "2026-12-02",
-    "assunto": "chore(docs): relatórios históricos param de afirmar o que já não é verdade (#457)"
    }
   ],
-  "arquivos_mudados_7d": 274,
+  "arquivos_mudados_7d": 279,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 74
+    "mudancas": 76
    },
    {
     "pasta": "src/components/ui",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4069,
-  "arquivos_codigo": 2368,
-  "linhas_codigo": 436506,
+  "arquivos_total": 4071,
+  "arquivos_codigo": 2370,
+  "linhas_codigo": 436583,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 34984
+   "linhas": 34998
   },
   "src/store": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 186,
-   "linhas": 29226
+   "arquivos": 188,
+   "linhas": 29289
   },
   "tailwind.config.ts": {
    "arquivos": 1,

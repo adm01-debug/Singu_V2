@@ -17346,7 +17346,7 @@
     "Insights"
    ],
    "export_default": "Insights",
-   "linhas": 208,
+   "linhas": 214,
    "dominio": "pages",
    "hooks_locais": [
     "useAccessibleToast",
@@ -18174,7 +18174,7 @@
     "ResetPassword"
    ],
    "export_default": "ResetPassword",
-   "linhas": 133,
+   "linhas": 141,
    "dominio": "pages",
    "hooks_locais": [
     "usePasswordBreachCheck"

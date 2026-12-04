@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18a056adb1a1484db11cd6ce6e8011a6fb5e8461` (2026-12-04T04:18:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a40629527deaf82b24f443365d132be7cb49abc` (2026-12-04T05:19:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2201), SQL (1319), Markdown (169), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2203), SQL (1319), Markdown (169), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4069 |
-| arquivos_codigo | 2368 |
-| linhas_codigo | 436506 |
+| arquivos_total | 4071 |
+| arquivos_codigo | 2370 |
+| linhas_codigo | 436583 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -447,7 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
-- papéis no código: user (39), system (32), status (31), alert (28), group (20), button (10), img (7), contact (5), region (5), dialog (4), assistant (3), decision_maker (3), meter (3), radio (3), radiogroup (3), admin (2), authenticated (2), combobox (2), menuitem (2), menuitemcheckbox (2), navigation (2), note (2), owner (2), service_role (2), a (1), anon (1), b (1), banner (1), figure (1), legado (1), link (1), list (1), main (1), manager (1), menu (1), presentation (1), progressbar (1), salesperson (1), tab (1), tablist (1)
+- papéis no código: user (39), system (32), status (31), alert (28), group (20), button (10), img (7), contact (5), region (5), decision_maker (4), dialog (4), assistant (3), meter (3), radio (3), radiogroup (3), admin (2), authenticated (2), combobox (2), menuitem (2), menuitemcheckbox (2), navigation (2), note (2), owner (2), service_role (2), a (1), anon (1), b (1), banner (1), champion (1), figure (1), legado (1), link (1), list (1), main (1), manager (1), menu (1), presentation (1), progressbar (1), salesperson (1), tab (1), tablist (1)
 - enums de papel: salesperson_role: sdr|closer|hybrid; app_role: admin|manager|salesperson|moderator|user|moderator|user|moderator|user; entity_relationship_role: buyer|manager|owner|decision_maker|influencer|user|sponsor|partner|supplier|subsidiary|parent|employee_of|other
 - guards: src/app/lazyPages.tsx, src/components/auth/MFAGuard.tsx, src/hooks/useAuth.tsx · rotas protegidas: 117 · públicas: /*, /auth, /design-system, /dr/:token, /f/:slug, /lm/:slug, /lp/:slug, /reset-password, /signature/:token, /sso/callback, /status, /survey/:token
 - feature flags: nenhuma
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26718 nós · 42948 arestas · 3103 comunidades · grafo do commit `18a056ad`
-- comunidades maiores: ref_lib (304), ref_types (280), _shared/auth.ts (270), framer-motion (260), 02_tables.sql (259), date-fns (253), react-helmet-async (247), useAuth (247), react (227), 📖 Dicionário de Dados — SINGU CRM (224), lucide-react (224), react-router-dom (223)
+- 26724 nós · 42963 arestas · 3138 comunidades · grafo do commit `1a406295`
+- comunidades maiores: lucide-react (332), sonner (314), ref_hooks (305), ref_lib (286), framer-motion (266), 02_tables.sql (259), useAuth (240), react (238), react-router-dom (232), date-fns (226), 📖 Dicionário de Dados — SINGU CRM (224), ref_domain (215)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -611,6 +611,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `1a40629` fix(abm): score deterministico em modulo puro testavel (#489)
+- 2026-12-04 `82749d4` fix(insights): tela avisa quando os insights nao foram salvos (#494)
+- 2026-12-04 `feb2afb` fix(auth): aviso antecipado do minimo de senha no reset (#492)
 - 2026-12-04 `18a056a` fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)
 - 2026-12-04 `051ce88` chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)
 - 2026-12-04 `228be5b` chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)
@@ -623,9 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `66d2842` fix(erp): propostas consultam a tabela aceita pela external-data (#469)
 - 2026-12-03 `72ba426` fix(system-health): status geral aceito pelo contrato do snapshot (#466)
 - 2026-12-03 `44bc5ea` test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)
-- 2026-12-03 `2d528ab` fix(ci): gate de RLS ignora tabelas de sonda zz_ (#470)
-- 2026-12-03 `77ed3ec` fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)
-- 2026-12-03 `90be820` feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "18a056adb1a1484db11cd6ce6e8011a6fb5e8461",
+  "sha": "1a40629527deaf82b24f443365d132be7cb49abc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 08:31 UTC",
-  "files_total": 4174,
-  "code_files": 3688,
-  "code_lines": 495785
+  "generated_at": "2026-12-04 08:37 UTC",
+  "files_total": 4176,
+  "code_files": 3690,
+  "code_lines": 495862
  },
  "version": "1.3.2",
- "facts_hash": "6426f4c2163cfe5a",
+ "facts_hash": "c10cc1bcfc5955d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "languages": {
    ".sql": 1319,
    ".tsx": 1238,
-   ".ts": 963,
+   ".ts": 965,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -113731,7 +113731,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 34984,
+   "lines": 34998,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -114090,8 +114090,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 186,
-   "lines": 29226,
+   "files": 188,
+   "lines": 29289,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114232,6 +114232,7 @@
     "win_loss_records"
    ],
    "exports": [
+    "abm-scoring.ts: ScoreBreakdown, CommitteeMember, DealsResumo, calcFitScore, calcEngagementScore, calcIntentScore",
     "aiGatewayLogger.ts: AiGatewayStatus, LogAiGatewayCallInput, logAiGatewayCall, withAiGatewayMetrics",
     "auth.ts: timingSafeStringEqual, corsHeaders, scopedCorsHeaders, authenticateRequest, jsonError, jsonConflict",
     "best-effort-write.ts: bestEffortWrite",
@@ -114270,12 +114271,12 @@
     "analysis.ts: tokenize, rankTokens, deriveKeywords, deriveInterests, mergeUnique"
    ],
    "docs": [
+    "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
+    "abm-scoring_test.ts: F/F01 — o score da conta precisa ser reproduzível a partir dos mesmos dados: mesmas entradas → mesmo total, sem dimensão sorteada nem default fixo.",
     "aiGatewayLogger.ts: Shared helper for edge functions to record Lovable AI Gateway calls into public.ai_gateway_metrics. Best-effort — never throws.",
     "auth_test.ts: Tests for timingSafeStringEqual (crypto.subtle HMAC-based implementation). Run with: deno test supabase/functions/_shared/auth_test.ts",
     "email-verify.ts: Shared email verification logic. Used by `email-verifier` and `email-finder`.",
-    "email-verify_test.ts: Edge-case tests for the shared email verifier heuristics. MX checks are network-dependent; we assert only the deterministic branches (malformed / disposable / role / free) and the score/status envelope. Run with: deno test --allow-net supabase/functions/_shared/email-verify_test.ts",
-    "fetch-utils.ts: Shared fetch helpers for Supabase edge functions. Deno isolates have a hard 60-second wall-clock limit per invocation, but a stalled fetch() still blocks the event loop and consumes a concurrency slot for the full duration — starving other requests. Always pass a deadline. Recommended timeouts by ca …",
-    "fetch-utils_test.ts: Edge-case tests for fetchWithTimeout — ensures deadlines abort the request. Uses a local Deno.serve that intentionally stalls. Run with: deno test --allow-net supabase/functions/_shared/fetch-utils_test.ts"
+    "email-verify_test.ts: Edge-case tests for the shared email verifier heuristics. MX checks are network-dependent; we assert only the deterministic branches (malformed / disposable / role / free) and the score/status envelope. Run with: deno test --allow-net supabase/functions/_shared/email-verify_test.ts"
    ],
    "deps": [
     "https:",
@@ -114293,6 +114294,8 @@
     "src/integrations"
    ],
    "file_list": [
+    "supabase/functions/_shared/abm-scoring.ts",
+    "supabase/functions/_shared/abm-scoring_test.ts",
     "supabase/functions/_shared/aiGatewayLogger.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
@@ -114370,9 +114373,7 @@
     "supabase/functions/conversation-analyzer/index.ts",
     "supabase/functions/conversation-coaching-digest/index.ts",
     "supabase/functions/conversational-search/index.ts",
-    "supabase/functions/coop003-executor/index.ts",
-    "supabase/functions/coop004-pacs-report/index.ts",
-    "supabase/functions/crm-automation-monitor/index.ts"
+    "supabase/functions/coop003-executor/index.ts"
    ]
   },
   {
@@ -123928,7 +123929,7 @@
     "file": "src/pages/Insights.tsx",
     "name": "insightsResponseSchema",
     "kind": "object",
-    "body": "{ insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), }",
+    "body": "{ insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), // Quando o insert no banco falha a function ainda devolve os insights (para não // sumir com o resultado pago), mas marca a falha: a tela precisa avisar que o // insight NAO foi salvo, senao o usuario acredita que ele esta no historico. persistError: z.string().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -130429,14 +130430,6 @@
    {
     "file": "src/pages/RolesPage.tsx",
     "value": "papel"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "value": "champion"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "value": "decision_maker"
    },
    {
     "file": "supabase/functions/generate-offer-suggestions/index.ts",
@@ -170487,6 +170480,30 @@
     "body": "// For recency, lower is better (more recent) if (isRecency) { if (value <= percentiles[0]) return 5; if (value <= percentiles[1]) return 4; if (value <= percentiles[2]) return 3; if (value <= percentiles[3]) return 2; return 1; } // For frequency and monetary, higher is better if (value >= percentiles[3]) return 5; if (value >= percentiles[2]) return 4; if (value >= percentiles[1]) return 3; if (value >= percentiles[0]) return 2; return 1;"
    },
    {
+    "file": "supabase/functions/_shared/abm-scoring.ts",
+    "name": "calcFitScore",
+    "params": "tier: string, hasRevenue: boolean",
+    "body": "const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 }; return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));"
+   },
+   {
+    "file": "supabase/functions/_shared/abm-scoring.ts",
+    "name": "calcEngagementScore",
+    "params": "committeeSize: number, dealsCount: number, interactionsCount: number",
+    "body": "const committeePts = Math.min(10, committeeSize * 2); const dealsPts = Math.min(10, dealsCount * 3); const interactionPts = Math.min(10, Math.floor(interactionsCount / 5)); return committeePts + dealsPts + interactionPts;"
+   },
+   {
+    "file": "supabase/functions/_shared/abm-scoring.ts",
+    "name": "calcIntentScore",
+    "params": "recentInteractions: number, hasOpenDeal: boolean",
+    "body": "const recencyPts = Math.min(15, recentInteractions * 2); const dealPts = hasOpenDeal ? 10 : 0; return recencyPts + dealPts;"
+   },
+   {
+    "file": "supabase/functions/_shared/abm-scoring.ts",
+    "name": "calcInfluenceScore",
+    "params": "committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean",
+    "body": "const sizePts = Math.min(10, committeeSize * 2); return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));"
+   },
+   {
     "file": "supabase/functions/_shared/fetch-utils.ts",
     "name": "applyOpenRouterAuth",
     "params": "opts: RequestInit, key: string | undefined",
@@ -170521,30 +170538,6 @@
     "name": "resolveValidationOwner",
     "params": "req: Request, requestedUserId: string | undefined, contactId: string | null | undefined,",
     "body": "userId: string; admin: SupabaseClient; internal: boolean"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "name": "calcFitScore",
-    "params": "tier: string, hasRevenue: boolean",
-    "body": "const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 }; return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "name": "calcEngagementScore",
-    "params": "committeeSize: number, dealsCount: number, interactionsCount: number",
-    "body": "const committeePts = Math.min(10, committeeSize * 2); const dealsPts = Math.min(10, dealsCount * 3); const interactionPts = Math.min(10, Math.floor(interactionsCount / 5)); return committeePts + dealsPts + interactionPts;"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "name": "calcIntentScore",
-    "params": "recentInteractions: number, hasOpenDeal: boolean",
-    "body": "const recencyPts = Math.min(15, recentInteractions * 2); const dealPts = hasOpenDeal ? 10 : 0; return recencyPts + dealPts;"
-   },
-   {
-    "file": "supabase/functions/abm-account-scorer/index.ts",
-    "name": "calcInfluenceScore",
-    "params": "committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean",
-    "body": "const sizePts = Math.min(10, committeeSize * 2); return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));"
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
@@ -219012,7 +219005,6 @@
    "admin",
    "assistant",
    "buyer",
-   "champion",
    "closer",
    "comprador",
    "contact",
@@ -293291,7 +293283,7 @@
   },
   "src/pages/Insights.tsx": {
    "path": "src/pages/Insights.tsx",
-   "lines": 208,
+   "lines": 214,
    "exports": [
     "default Insights"
    ],
@@ -293368,7 +293360,7 @@
     {
      "name": "insightsResponseSchema",
      "kind": "object",
-     "body": "{ insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), }",
+     "body": "{ insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), // Quando o insert no banco falha a function ainda devolve os insights (para não // sumir com o resultado pago), mas marca a falha: a tela precisa avisar que o // insight NAO foi salvo, senao o usuario acredita que ele esta no historico. persistError: z.string().optional(), }",
      "refines": [],
      "chain": []
     },
@@ -294397,7 +294389,7 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 133,
+   "lines": 141,
    "exports": [
     "function ResetPassword"
    ],
@@ -297218,6 +297210,48 @@
    "path": "supabase/migration_template.sql",
    "lines": 33
   },
+  "supabase/functions/_shared/abm-scoring.ts": {
+   "path": "supabase/functions/_shared/abm-scoring.ts",
+   "lines": 60,
+   "exports": [
+    "interface ScoreBreakdown",
+    "type CommitteeMember",
+    "type DealsResumo",
+    "function calcFitScore",
+    "function calcEngagementScore",
+    "function calcIntentScore",
+    "function calcInfluenceScore",
+    "function pontuarConta"
+   ],
+   "doc": "F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
+   "calc_fns": [
+    {
+     "name": "calcFitScore",
+     "params": "tier: string, hasRevenue: boolean",
+     "body": "const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 }; return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));"
+    },
+    {
+     "name": "calcEngagementScore",
+     "params": "committeeSize: number, dealsCount: number, interactionsCount: number",
+     "body": "const committeePts = Math.min(10, committeeSize * 2); const dealsPts = Math.min(10, dealsCount * 3); const interactionPts = Math.min(10, Math.floor(interactionsCount / 5)); return committeePts + dealsPts + interactionPts;"
+    },
+    {
+     "name": "calcIntentScore",
+     "params": "recentInteractions: number, hasOpenDeal: boolean",
+     "body": "const recencyPts = Math.min(15, recentInteractions * 2); const dealPts = hasOpenDeal ? 10 : 0; return recencyPts + dealPts;"
+    },
+    {
+     "name": "calcInfluenceScore",
+     "params": "committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean",
+     "body": "const sizePts = Math.min(10, committeeSize * 2); return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));"
+    }
+   ]
+  },
+  "supabase/functions/_shared/abm-scoring_test.ts": {
+   "path": "supabase/functions/_shared/abm-scoring_test.ts",
+   "lines": 48,
+   "doc": "F/F01 — o score da conta precisa ser reproduzível a partir dos mesmos dados: mesmas entradas → mesmo total, sem dimensão sorteada nem default fixo."
+  },
   "supabase/functions/_shared/aiGatewayLogger.ts": {
    "path": "supabase/functions/_shared/aiGatewayLogger.ts",
    "lines": 73,
@@ -298527,7 +298561,7 @@
   },
   "supabase/functions/abm-account-scorer/index.ts": {
    "path": "supabase/functions/abm-account-scorer/index.ts",
-   "lines": 183,
+   "lines": 138,
    "tables": [
     {
      "table": "abm_accounts",
@@ -298593,32 +298627,6 @@
      "field": "status",
      "value": "fechado",
      "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "champion",
-    "decision_maker"
-   ],
-   "calc_fns": [
-    {
-     "name": "calcFitScore",
-     "params": "tier: string, hasRevenue: boolean",
-     "body": "const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 }; return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));"
-    },
-    {
-     "name": "calcEngagementScore",
-     "params": "committeeSize: number, dealsCount: number, interactionsCount: number",
-     "body": "const committeePts = Math.min(10, committeeSize * 2); const dealsPts = Math.min(10, dealsCount * 3); const interactionPts = Math.min(10, Math.floor(interactionsCount / 5)); return committeePts + dealsPts + interactionPts;"
-    },
-    {
-     "name": "calcIntentScore",
-     "params": "recentInteractions: number, hasOpenDeal: boolean",
-     "body": "const recencyPts = Math.min(15, recentInteractions * 2); const dealPts = hasOpenDeal ? 10 : 0; return recencyPts + dealPts;"
-    },
-    {
-     "name": "calcInfluenceScore",
-     "params": "committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean",
-     "body": "const sizePts = Math.min(10, committeeSize * 2); return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));"
     }
    ],
    "uses_service_role": true
@@ -314767,10 +314775,42 @@
   }
  },
  "git": {
-  "sha": "18a056adb1a1484db11cd6ce6e8011a6fb5e8461",
+  "sha": "1a40629527deaf82b24f443365d132be7cb49abc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "1a40629",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(abm): score deterministico em modulo puro testavel (#489)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/lacunas/F_edge_functions.md",
+     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md",
+     "supabase/functions/_shared/abm-scoring.ts",
+     "supabase/functions/_shared/abm-scoring_test.ts",
+     "supabase/functions/abm-account-scorer/index.ts"
+    ]
+   },
+   {
+    "sha": "82749d4",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(insights): tela avisa quando os insights nao foram salvos (#494)",
+    "files": [
+     "src/pages/Insights.tsx"
+    ]
+   },
+   {
+    "sha": "feb2afb",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(auth): aviso antecipado do minimo de senha no reset (#492)",
+    "files": [
+     "src/pages/ResetPassword.tsx"
+    ]
+   },
    {
     "sha": "18a056a",
     "date": "2026-12-04",
@@ -315074,50 +315114,16 @@
      "src/hooks/useKeyboardShortcutsEnhanced.contract.test.tsx",
      "src/hooks/useKeyboardShortcutsEnhanced.ts"
     ]
-   },
-   {
-    "sha": "715e984",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(menu): contador de pendências nos itens do menu e \"+\" de criação rápida (#450)",
-    "files": [
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/SidebarPendingBadge.tsx",
-     "src/components/layout/__tests__/SidebarPendingBadge.test.tsx",
-     "src/components/layout/sidebarPendingBadges.ts",
-     "src/components/quick-add/QuickAddMenuTrigger.tsx",
-     "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx"
-    ]
-   },
-   {
-    "sha": "4245864",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(rotas): sidebar e header voltam a aparecer em 55 rotas autenticadas (#448)",
-    "files": [
-     "e2e/gap-modules-smoke.spec.ts",
-     "src/app/AppRoutes.tsx",
-     "src/app/__tests__/shell-de-rotas.render.test.tsx",
-     "src/app/__tests__/shell-de-rotas.test.ts",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/pageTitles.ts"
-    ]
-   },
-   {
-    "sha": "9d5d6f2",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(atalhos): ⌘N, ⌘B e ⌘J voltam a abrir o formulário de criação rápida (#447)",
-    "files": [
-     "src/components/quick-add/QuickAddButton.tsx",
-     "src/components/quick-add/__tests__/QuickAddButton.atalhos.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    5
+    6
+   ],
+   [
+    "supabase/functions/abm-account-scorer/index.ts",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -315140,20 +315146,28 @@
     2
    ],
    [
-    "src/app/AppRoutes.tsx",
-    2
+    "docs/lacunas/F_edge_functions.md",
+    1
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
-    2
+    "docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md",
+    1
    ],
    [
-    "src/components/layout/pageTitles.ts",
-    2
+    "supabase/functions/_shared/abm-scoring.ts",
+    1
    ],
    [
-    "src/components/quick-add/QuickAddButton.tsx",
-    2
+    "supabase/functions/_shared/abm-scoring_test.ts",
+    1
+   ],
+   [
+    "src/pages/Insights.tsx",
+    1
+   ],
+   [
+    "src/pages/ResetPassword.tsx",
+    1
    ],
    [
     "scripts/migration/functions/secrets.template.env",
@@ -315181,18 +315195,6 @@
    ],
    [
     "docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md",
-    1
-   ],
-   [
-    "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
-    1
-   ],
-   [
-    "docs/estado/06_INTEGRACOES.md",
-    1
-   ],
-   [
-    "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
     1
    ]
   ]

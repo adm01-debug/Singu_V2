@@ -47,6 +47,8 @@
   "weekly-digest"
  ],
  "shared": [
+  "supabase/functions/_shared/abm-scoring.ts",
+  "supabase/functions/_shared/abm-scoring_test.ts",
   "supabase/functions/_shared/aiGatewayLogger.ts",
   "supabase/functions/_shared/auth.ts",
   "supabase/functions/_shared/auth_test.ts",
@@ -104,7 +106,7 @@
    "nome": "abm-account-scorer",
    "entrada": "supabase/functions/abm-account-scorer/index.ts",
    "arquivos": 1,
-   "linhas": 183,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -122,6 +124,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "abm-scoring.ts",
     "auth.ts",
     "rate-limit.ts",
     "tracing.ts",

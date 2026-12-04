@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `18a056adb1` · branch `main` · 2026-12-04 08:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a40629527` · branch `main` · 2026-12-04 08:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2214,7 +2214,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **insightsResponseSchema** (`src/pages/Insights.tsx`, z.object):
   ```ts
-  { insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), }
+  { insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), // Quando o insert no banco falha a function ainda devolve os insights (para não // sumir com o resultado pago), mas marca a falha: a tela precisa avisar que o // insight NAO foi salvo, senao o usuario acredita que ele esta no historico. persistError: z.string().optional(), }
   ```
 - **parsedError** (`src/pages/Insights.tsx`, z.object):
   ```ts
@@ -3378,6 +3378,22 @@ _nenhum item encontrado_
   ```
   // For recency, lower is better (more recent) if (isRecency) { if (value <= percentiles[0]) return 5; if (value <= percentiles[1]) return 4; if (value <= percentiles[2]) return 3; if (value <= percentiles[3]) return 2; return 1; } // For frequency and monetary, higher is better if (value >= percentiles[3]) return 5; if (value >= percentiles[2]) return 4; if (value >= percentiles[1]) return 3; if (value >= percentiles[0]) return 2; return 1;
   ```
+- **calcFitScore(tier: string, hasRevenue: boolean)** — `supabase/functions/_shared/abm-scoring.ts`
+  ```
+  const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 }; return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));
+  ```
+- **calcEngagementScore(committeeSize: number, dealsCount: number, interactionsCount: number)** — `supabase/functions/_shared/abm-scoring.ts`
+  ```
+  const committeePts = Math.min(10, committeeSize * 2); const dealsPts = Math.min(10, dealsCount * 3); const interactionPts = Math.min(10, Math.floor(interactionsCount / 5)); return committeePts + dealsPts + interactionPts;
+  ```
+- **calcIntentScore(recentInteractions: number, hasOpenDeal: boolean)** — `supabase/functions/_shared/abm-scoring.ts`
+  ```
+  const recencyPts = Math.min(15, recentInteractions * 2); const dealPts = hasOpenDeal ? 10 : 0; return recencyPts + dealPts;
+  ```
+- **calcInfluenceScore(committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean)** — `supabase/functions/_shared/abm-scoring.ts`
+  ```
+  const sizePts = Math.min(10, committeeSize * 2); return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));
+  ```
 - **applyOpenRouterAuth(opts: RequestInit, key: string | undefined)** — `supabase/functions/_shared/fetch-utils.ts`
   ```
   if (!key) return opts; const headers = new Headers(opts.headers as HeadersInit | undefined); if (!headers.has('authorization')) return opts; headers.set('Authorization', `Bearer ${key}`); return { ...opts, headers };
@@ -3401,22 +3417,6 @@ _nenhum item encontrado_
 - **resolveValidationOwner(req: Request, requestedUserId: string | undefined, contactId: string | null | undefined,)** — `supabase/functions/_shared/validation-owner.ts`
   ```
   userId: string; admin: SupabaseClient; internal: boolean
-  ```
-- **calcFitScore(tier: string, hasRevenue: boolean)** — `supabase/functions/abm-account-scorer/index.ts`
-  ```
-  const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 }; return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));
-  ```
-- **calcEngagementScore(committeeSize: number, dealsCount: number, interactionsCount: number)** — `supabase/functions/abm-account-scorer/index.ts`
-  ```
-  const committeePts = Math.min(10, committeeSize * 2); const dealsPts = Math.min(10, dealsCount * 3); const interactionPts = Math.min(10, Math.floor(interactionsCount / 5)); return committeePts + dealsPts + interactionPts;
-  ```
-- **calcIntentScore(recentInteractions: number, hasOpenDeal: boolean)** — `supabase/functions/abm-account-scorer/index.ts`
-  ```
-  const recencyPts = Math.min(15, recentInteractions * 2); const dealPts = hasOpenDeal ? 10 : 0; return recencyPts + dealPts;
-  ```
-- **calcInfluenceScore(committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean)** — `supabase/functions/abm-account-scorer/index.ts`
-  ```
-  const sizePts = Math.min(10, committeeSize * 2); return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));
   ```
 - **calculateHealthScore(contact: Contact, interactions: Interaction[])** — `supabase/functions/check-health-alerts/index.ts`
   ```
@@ -4854,8 +4854,6 @@ _nenhum item encontrado_
 | `user` | `src/pages/Assistente.tsx` |
 | `denied` | `src/pages/Notificacoes.tsx` |
 | `papel` | `src/pages/RolesPage.tsx` |
-| `champion` | `supabase/functions/abm-account-scorer/index.ts` |
-| `decision_maker` | `supabase/functions/abm-account-scorer/index.ts` |
 | `decision_maker` | `supabase/functions/generate-offer-suggestions/index.ts` |
 | `owner` | `supabase/functions/generate-offer-suggestions/index.ts` |
 | `admin` | `supabase/migrations/20260513143442_29ae388a-6dff-4a07-b25c-8d2b70aec893.sql` |

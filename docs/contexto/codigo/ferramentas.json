@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2201)",
+   "TypeScript (2203)",
    "SQL (1319)",
    "Markdown (169)",
    "Shell (148)",
@@ -1506,15 +1506,15 @@
     "ocorrencias": 5
    },
    {
+    "papel": "decision_maker",
+    "ocorrencias": 4
+   },
+   {
     "papel": "dialog",
     "ocorrencias": 4
    },
    {
     "papel": "assistant",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "decision_maker",
     "ocorrencias": 3
    },
    {
@@ -1579,6 +1579,10 @@
    },
    {
     "papel": "banner",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "champion",
     "ocorrencias": 1
    },
    {
