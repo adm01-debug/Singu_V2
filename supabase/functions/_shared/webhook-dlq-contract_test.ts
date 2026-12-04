@@ -7,8 +7,6 @@ type Row = Record<string, unknown>;
 type Failure = "query" | "webhooks" | "claim" | "outcome" | "outcome-empty" | "insert" | "claim-empty";
 
 function fixture(options: { target?: string; attempts?: number; inactive?: boolean; empty?: boolean; failure?: Failure; concurrent?: boolean } = {}) {
-  // EF-6: a reserva e um RPC atomico (claim_webhook_dlq_batch) que ja devolve a
-  // linha reivindicada, em `processing` e com as tentativas ja incrementadas.
   const row: Row = {
     id: "fila-1", webhook_id: "webhook-1", payload: { name: "Contato", user_id: "outro-dono" },
     max_attempts: 2, attempts: options.attempts ?? 0, status: "processing", resolved_at: null,
@@ -21,30 +19,36 @@ function fixture(options: { target?: string; attempts?: number; inactive?: boole
   let arrived = 0;
   let release: () => void = () => {};
   const barrier = new Promise<void>(resolve => { release = resolve; });
-  const backend = async (req: Request): Promise<Response> => {
-    const url = new URL(req.url);
-    const table = url.pathname.split("/").pop();
-    const fail = () => Response.json({ code: "XX000", message: "Falha simulada" }, { status: 400 });
-    if (req.method === "POST" && url.pathname.includes("/rpc/claim_webhook_dlq_batch")) {
+  const rendezvous = async () => {
+    if (!options.concurrent) return;
+    if (++arrived === 2) release();
+    await barrier;
+  };
+  // EF-6: a reserva e um RPC atomico (claim_webhook_dlq_batch) que ja devolve a
+  // linha reivindicada, em `processing` e com as tentativas ja incrementadas.
+  const rpcClaim = (req: Request, url: URL, fail: () => Response) => {
+    if (req.method !== "POST" || !url.pathname.includes("/rpc/claim_webhook_dlq_batch")) return null;
+    return async () => {
       rpcs.push("claim");
       if (options.failure === "query" || options.failure === "claim") return fail();
-      if (options.concurrent) {
-        if (++arrived === 2) release();
-        await barrier;
-      }
+      await rendezvous();
       // Sem reserva confirmada (claim_empty) ou fila vazia: o RPC nao devolve linha.
       if (options.failure === "claim-empty" || options.empty) return Response.json([]);
       if (!options.concurrent) return Response.json([structuredClone(row)]);
       return Response.json(concurrentArrivals++ === 0 ? [structuredClone(row)] : []);
-    }
+    };
+  };
+  const backend = async (req: Request): Promise<Response> => {
+    const url = new URL(req.url);
+    const table = url.pathname.split("/").pop();
+    const fail = () => Response.json({ code: "XX000", message: "Falha simulada" }, { status: 400 });
+    const claim = rpcClaim(req, url, fail);
+    if (claim) return claim();
     if (req.method === "GET" && table === "incoming_webhook_dlq") {
       queries++;
       if (options.failure === "query") return fail();
       const selected = options.empty ? [] : [structuredClone(row)];
-      if (options.concurrent) {
-        if (++arrived === 2) release();
-        await barrier;
-      }
+      await rendezvous();
       return Response.json(selected);
     }
     if (req.method === "GET" && table === "incoming_webhooks") {
