@@ -126,7 +126,10 @@ export async function authenticateRequest(req: Request): Promise<string> {
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_ANON_KEY")!,
-    { global: { headers: { Authorization: authHeader } } }
+    {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: { headers: { Authorization: authHeader } },
+    }
   );
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user?.id) throw new Error("UNAUTHORIZED");
@@ -226,6 +229,29 @@ export async function withAuthOrServiceRole(req: Request): Promise<string | Resp
   } catch {
     return jsonError("Unauthorized", 401, req);
   }
+}
+
+/**
+ * requireCronCaller - aceita qualquer uma das credenciais internas de cron usadas pelas funcoes:
+ * o segredo agendado (x-cron-secret), a chave de servico (x-internal-key ou
+ * Authorization Bearer service role) e a chave legada de pg_cron (x-cron-key). Todas por
+ * comparacao de tempo constante. EF-15: exigir dois headers na mesma chamada recusava o proprio cron.
+ */
+export async function requireCronCaller(req: Request): Promise<Response | null> {
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const cronSecret = Deno.env.get('CRON_SECRET') ?? '';
+  const authHeader = req.headers.get('Authorization') ?? '';
+  const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice('Bearer '.length) : '';
+  const candidatos = [
+    [req.headers.get('x-cron-secret') ?? '', cronSecret],
+    [req.headers.get('x-internal-key') ?? '', serviceRoleKey],
+    [bearer, serviceRoleKey],
+    [req.headers.get('x-cron-key') ?? '', cronSecret],
+  ] as const;
+  for (const [enviado, esperado] of candidatos) {
+    if (enviado && esperado && await timingSafeStringEqual(enviado, esperado)) return null;
+  }
+  return jsonError('Unauthorized', 401, req);
 }
 
 /**

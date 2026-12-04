@@ -30,6 +30,10 @@ const insightsResponseSchema = z.object({
     category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(),
     confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(),
   })),
+  // Quando o insert no banco falha a function ainda devolve os insights (para não
+  // sumir com o resultado pago), mas marca a falha: a tela precisa avisar que o
+  // insight NAO foi salvo, senao o usuario acredita que ele esta no historico.
+  persistError: z.string().optional(),
 });
 interface AIInsight {
   category: string; title: string; description: string; action_suggestion: string;
@@ -139,7 +143,9 @@ const Insights = () => {
         action_suggestion: insight.action_suggestion, confidence: insight.confidence,
         actionable: insight.actionable, contact_id: insight.contact_id, priority: insight.priority,
       })));
-      if (data.insights?.length > 0) accessibleToast.success(`${data.insights.length} insights gerados com IA!`);
+      if (data.persistError) {
+        accessibleToast.error(`Insights gerados, mas NAO foram salvos no historico (${data.persistError}).`);
+      } else if (data.insights?.length > 0) accessibleToast.success(`${data.insights.length} insights gerados com IA!`);
       else accessibleToast.info('Adicione mais dados para gerar insights personalizados');
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return;

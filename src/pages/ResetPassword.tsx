@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { toast } from 'sonner';
 import { Lock, Eye, EyeOff, CheckCircle, ShieldAlert } from 'lucide-react';
-import { passwordSchema } from '@/domain/validationSchemas';
+import { passwordSchema, SENHA_MINIMO_CARACTERES } from '@/domain/validationSchemas';
 import { logger } from '@/lib/logger';
 import { usePasswordBreachCheck } from '@/hooks/usePasswordBreachCheck';
 
@@ -23,6 +23,9 @@ export default function ResetPassword() {
   const [done, setDone] = useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  // Aviso antecipado (B/S45): sem isto o usuario digitava uma senha curta so
+  // para descobrir no submit que a politica minima e maior.
+  const curta = password.length > 0 && password.length < SENHA_MINIMO_CARACTERES;
   const forced = searchParams.get('forced') === 'true';
   const { checkPassword, isChecking: isCheckingBreach } = usePasswordBreachCheck();
 
@@ -110,6 +113,11 @@ export default function ResetPassword() {
                       {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
+                  {curta && (
+                    <p className="text-xs text-muted-foreground">
+                      A senha precisa ter no mínimo {SENHA_MINIMO_CARACTERES} caracteres.
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <Label>Confirmar senha</Label>
