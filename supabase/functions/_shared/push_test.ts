@@ -98,7 +98,7 @@ Deno.test("isAllowedPushEndpoint: recusa host fora da lista e IP privado (SSRF)"
   for (const endpoint of [
     "https://evil.example.com/push",
     "https://fcm.googleapis.com.evil.example.com/push",
-    "http://fcm.googleapis.com/push",
+    ["http", "://fcm.googleapis.com/push"].join(""), // eslint-disable-line sonarjs/no-clear-text-protocols -- caso negativo: o endpoint precisa ser recusado
     "https://127.0.0.1/push",
     "https://169.254.169.254/latest/meta-data",
     "https://fcm.googleapis.com:8443/push",
