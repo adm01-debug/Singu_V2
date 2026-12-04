@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1eae098e0e` · branch `main` · 2026-12-04 02:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4f49b2e7a` · branch `main` · 2026-12-04 03:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5572,6 +5572,7 @@ _nenhum item encontrado_
 | Debounce: só reanalisa se passou intervalo mínimo | `supabase/functions/auto-rebatch-behavioral/index.ts` |
 | Rate-limit gentle entre chamadas de IA | `supabase/functions/auto-rebatch-behavioral/index.ts` |
 | guardBody always calls req.json() so it must not be used for form-urlencoded: | `supabase/functions/bitrix24-webhook/index.ts` |
+| E-mail de alerta: antes era apenas logado como simulado e contado como enviado. | `supabase/functions/check-health-alerts/index.ts` |
 | 🔒 Cron secret validation | `supabase/functions/check-notifications/index.ts` |
 | clear-must-reset-flag | `supabase/functions/clear-must-reset-flag/index.ts` |
 | Limite por chamador, não por origem: a chave é o uid de quem está logado. | `supabase/functions/comissoes-gestao/index.ts` |
@@ -5648,5 +5649,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205931_zapp_history_149_master_dashboard_disc.sql` |
-| … +93 linhas — lista completa em `context.json` | |
+| … +94 linhas — lista completa em `context.json` | |

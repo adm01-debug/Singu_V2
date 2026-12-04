@@ -474,6 +474,7 @@ Uso e tamanho em `stats.md`.
 | public.cognitive_bias_history | idx_cognitive_bias_history_interaction_id | btree | interaction_id | não | sim |  |
 | public.cognitive_bias_history | idx_cognitive_bias_history_user_id | btree | user_id | não | sim |  |
 | public.commission_rules | commission_rules_pkey | btree | id | sim | sim |  |
+| public.commissions | commissions_deal_id_unico | btree | deal_id | sim | sim | `(deal_id IS NOT NULL)` |
 | public.commissions | commissions_pkey | btree | id | sim | sim |  |
 | public.commissions | idx_commissions_deal_id | btree | deal_id | não | sim |  |
 | public.commissions | idx_commissions_rule_id | btree | rule_id | não | sim |  |
@@ -1563,6 +1564,7 @@ Uso e tamanho em `stats.md`.
 | public.workspace_accounts | workspace_accounts_google_id_key | btree | google_id | sim | sim |  |
 | public.workspace_accounts | workspace_accounts_pkey | btree | id | sim | sim |  |
 | public.xbz_upload_mapping | xbz_upload_mapping_pkey | btree | id | sim | sim |  |
+| public.zz_rt_pol | zz_rt_pol_pkey | btree | id | sim | sim |  |
 | reporting.mv_daily_kpis | idx_mv_daily_kpis_date | btree | snapshot_date | sim | sim |  |
 | reporting.mv_daily_stats | idx_mv_daily_stats_date | btree | stats_date | sim | sim |  |
 | singu_migration._checklist | _checklist_pkey | btree | id | sim | sim |  |

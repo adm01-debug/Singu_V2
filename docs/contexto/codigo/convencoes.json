@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)",
    "test(edge): contrato do bestEffortWrite protege a resposta principal (#471)",
    "fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)",
    "fix(erp): propostas consultam a tabela aceita pela external-data (#469)",
-   "fix(system-health): status geral aceito pelo contrato do snapshot (#466)",
-   "test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)"
+   "fix(system-health): status geral aceito pelo contrato do snapshot (#466)"
   ]
  },
  "pr_template": null,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1eae098e0e10e2721559d501752a3a8bfece5779` (2026-12-03T23:50:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d4f49b2e7a612f802e832d1687de0135a2af3c08` (2026-12-03T23:50:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4066 |
 | arquivos_codigo | 2366 |
-| linhas_codigo | 436194 |
+| linhas_codigo | 436227 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -471,8 +471,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26700 nós · 42912 arestas · 3117 comunidades · grafo do commit `1eae098e`
-- comunidades maiores: _shared/auth.ts (335), ref_types (296), ref_lib (293), lucide-react (276), useAuth (261), 02_tables.sql (259), framer-motion (256), ref_hooks (239), react-router-dom (238), react (235), react-helmet-async (225), 📖 Dicionário de Dados — SINGU CRM (224)
+- 26701 nós · 42915 arestas · 3115 comunidades · grafo do commit `d4f49b2e`
+- comunidades maiores: ref_hooks (347), ref_types (317), _shared/auth.ts (315), ref_lib (304), useAuth (270), 02_tables.sql (259), framer-motion (254), ref_components (252), date-fns (249), react (236), react-router-dom (232), 📖 Dicionário de Dados — SINGU CRM (224)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -484,12 +484,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/lazyPages.tsx (15)
 - docs/prod-readiness.md (14)
 - package.json (12)
-- docs/qa/security-definer-audit.md (11)
 - package-lock.json (11)
+- docs/qa/security-definer-audit.md (10)
 - inventario/estado/banco.json (10)
 - inventario/estado/edges.json (10)
-- tests/rls/security_definer_hardening.sql (10)
 - inventario/estado/tabelas-uso.json (9)
+- tests/rls/security_definer_hardening.sql (9)
 - scripts/docs/citacoes-baseline.json (8)
 - src/components/layout/MobileSidebarDrawer.tsx (8)
 
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `d4f49b2` fix(check-health-alerts): email de alerta e enviado de verdade, nao "simulado" (F/S6) (#475)
 - 2026-12-03 `1eae098` test(edge): contrato do bestEffortWrite protege a resposta principal (#471)
 - 2026-12-03 `6258b30` fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)
 - 2026-12-03 `66d2842` fix(erp): propostas consultam a tabela aceita pela external-data (#469)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `5ca1866` feat(comissoes): gestor libera e paga a comissão da equipe pela tela (#459)
 - 2026-12-02 `dbcd617` feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)
 - 2026-12-02 `a738812` chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)
-- 2026-12-02 `268564f` feat(comissoes): edge function de gestão para aprovar e pagar comissão (#458)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

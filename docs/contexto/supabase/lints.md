@@ -4,6 +4,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 
 | severidade | código | objeto | detalhe |
 |---|---|---|---|
+| ALTA | rls_disabled | public.zz_rt_pol | Tabela exposta pela API sem RLS: qualquer chave anon lê/escreve tudo. |
 | ALTA | view_security_definer | public.document_signatures_public | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | ALTA | view_security_definer | public.forms_public | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | ALTA | view_security_definer | public.landing_pages_public | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |

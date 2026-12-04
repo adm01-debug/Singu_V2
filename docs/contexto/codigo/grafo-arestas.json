@@ -12047,6 +12047,7 @@
   ],
   "supabase/functions/check-health-alerts/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/resend.ts",
    "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/check-notifications/index.ts": [

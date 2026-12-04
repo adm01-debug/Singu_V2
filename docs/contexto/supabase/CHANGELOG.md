@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 03:12 UTC
+
+- **colunas** adicionado (11): `public.zz_rt_pol.created_at`, `public.zz_rt_pol.date_column`, `public.zz_rt_pol.description`, `public.zz_rt_pol.extra_where`, `public.zz_rt_pol.id`, `public.zz_rt_pol.is_active`, `public.zz_rt_pol.last_deleted_count`, `public.zz_rt_pol.last_run_at`, `public.zz_rt_pol.retention_days`, `public.zz_rt_pol.table_name`, `public.zz_rt_pol.updated_at`
+- **constraints** adicionado (1): `public.zz_rt_pol.zz_rt_pol_pkey`
+- **functions** alterado (2): `public.calculate_commission(p_deal_id uuid)`, `public.calculate_commission(p_vendedor_id integer, p_start_date date, p_end_date date, p_taxa_comissao numeric)`
+- **grants** adicionado (2): `public.zz_rt_pol:authenticated`, `public.zz_rt_pol:service_role`
+- **indexes** adicionado (2): `public.commissions_deal_id_unico`, `public.zz_rt_pol_pkey`
+- **lints** adicionado (1): `rls_disabled:public.zz_rt_pol`
+- **migrations** adicionado (1): `20261202165327_comissoes_indice_unico_por_negocio`
+- **tabelas** adicionado (1): `public.zz_rt_pol`
+
 ## 2026-12-02 18:24 UTC
 
 - **functions** alterado (1): `public.get_commission_dashboard(p_user_id uuid)`

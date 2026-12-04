@@ -578,7 +578,7 @@
    "nome": "check-health-alerts",
    "entrada": "supabase/functions/check-health-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 277,
+   "linhas": 310,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -601,6 +601,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "resend.ts",
     "tracing.ts"
    ],
    "chamada_pelo_front": [

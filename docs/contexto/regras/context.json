@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1eae098e0e10e2721559d501752a3a8bfece5779",
+  "sha": "d4f49b2e7a612f802e832d1687de0135a2af3c08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 02:56 UTC",
+  "generated_at": "2026-12-04 03:11 UTC",
   "files_total": 4172,
   "code_files": 3686,
-  "code_lines": 495473
+  "code_lines": 495506
  },
  "version": "1.3.2",
- "facts_hash": "beb26b38288d61b1",
+ "facts_hash": "faa96134a9b93339",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -105184,7 +105184,7 @@
      "notify_on_warning"
     ],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "check-notifications",
@@ -114112,7 +114112,7 @@
   {
    "module": "supabase/functions",
    "files": 186,
-   "lines": 29174,
+   "lines": 29207,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -131401,6 +131401,10 @@
    {
     "file": "supabase/functions/bitrix24-webhook/index.ts",
     "text": "guardBody always calls req.json() so it must not be used for form-urlencoded:"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "text": "E-mail de alerta: antes era apenas logado como simulado e contado como enviado."
    },
    {
     "file": "supabase/functions/check-notifications/index.ts",
@@ -299353,7 +299357,7 @@
   },
   "supabase/functions/check-health-alerts/index.ts": {
    "path": "supabase/functions/check-health-alerts/index.ts",
-   "lines": 277,
+   "lines": 310,
    "tables": [
     {
      "table": "health_alert_settings",
@@ -299429,6 +299433,9 @@
      "value": "rejected",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "E-mail de alerta: antes era apenas logado como simulado e contado como enviado."
    ],
    "calc_fns": [
     {
@@ -314712,10 +314719,19 @@
   }
  },
  "git": {
-  "sha": "1eae098e0e10e2721559d501752a3a8bfece5779",
+  "sha": "d4f49b2e7a612f802e832d1687de0135a2af3c08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "d4f49b2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)",
+    "files": [
+     "supabase/functions/check-health-alerts/index.ts"
+    ]
+   },
    {
     "sha": "1eae098",
     "date": "2026-12-03",
@@ -315053,18 +315069,6 @@
      "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
      "src/pages/MarketingHub.tsx"
     ]
-   },
-   {
-    "sha": "0ca2c0a",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ficha360): falha da timeline deixa de parecer \"sem interações\" (#437)",
-    "files": [
-     "src/components/ficha-360/UltimasInteracoesCard.tsx",
-     "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
-     "src/hooks/useFicha360.ts",
-     "src/pages/Ficha360.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315095,6 +315099,10 @@
    [
     "src/components/quick-add/QuickAddButton.tsx",
     2
+   ],
+   [
+    "supabase/functions/check-health-alerts/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/insert-payload_test.ts",
@@ -315142,10 +315150,6 @@
    ],
    [
     "src/pages/mapa/geocoding.test.ts",
-    1
-   ],
-   [
-    "src/pages/mapa/geocoding.ts",
     1
    ]
   ]

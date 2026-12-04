@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1eae098e0e10e2721559d501752a3a8bfece5779",
+  "commit": "d4f49b2e7a612f802e832d1687de0135a2af3c08",
   "branch": "main",
-  "data_commit": "2026-12-03T23:50:48-03:00",
+  "data_commit": "2026-12-03T23:50:54-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "d4f49b2",
+    "data": "2026-12-03",
+    "assunto": "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)"
+   },
    {
     "sha": "1eae098",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "d424bf2",
     "data": "2026-12-02",
     "assunto": "feat(nps): pesquisa NPS passa a ser enviada, não só gerada (#446)"
-   },
-   {
-    "sha": "f1bb8cb",
-    "data": "2026-12-02",
-    "assunto": "feat(propostas): criar, enviar, aceitar e recusar proposta pela ficha (#445)"
    }
   ],
-  "arquivos_mudados_7d": 254,
+  "arquivos_mudados_7d": 255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -226,12 +226,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
+    "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 10
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -242,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 10
+    "arquivo": "inventario/estado/tabelas-uso.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "inventario/estado/tabelas-uso.json",
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 9
    },
    {
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4066,
   "arquivos_codigo": 2366,
-  "linhas_codigo": 436194,
+  "linhas_codigo": 436227,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -712,7 +712,7 @@
   },
   "supabase/functions": {
    "arquivos": 186,
-   "linhas": 29174
+   "linhas": 29207
   },
   "tailwind.config.ts": {
    "arquivos": 1,

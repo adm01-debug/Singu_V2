@@ -44,6 +44,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| commissions_deal_id_unico | btree | deal_id | sim | sim | `(deal_id IS NOT NULL)` | `CREATE UNIQUE INDEX commissions_deal_id_unico ON public.commissions USING btree (deal_id) WHERE (deal_id IS NOT NULL)` |
 | commissions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX commissions_pkey ON public.commissions USING btree (id)` |
 | idx_commissions_deal_id | btree | deal_id | não | sim |  | `CREATE INDEX idx_commissions_deal_id ON public.commissions USING btree (deal_id)` |
 | idx_commissions_rule_id | btree | rule_id | não | sim |  | `CREATE INDEX idx_commissions_rule_id ON public.commissions USING btree (rule_id)` |

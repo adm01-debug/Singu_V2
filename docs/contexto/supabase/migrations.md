@@ -1144,3 +1144,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261201092455 | [cria_buckets_anexo_audio_avatar_logo](migrations/20261201092455_cria_buckets_anexo_audio_avatar_logo.sql) | 1 |
 | 20261201101740 | [normaliza_sentiment_interactions](migrations/20261201101740_normaliza_sentiment_interactions.sql) | 1 |
 | 20261201102144 | [indice_audit_log_entity_id](migrations/20261201102144_indice_audit_log_entity_id.sql) | 1 |
+| 20261202165327 | [comissoes_indice_unico_por_negocio](migrations/20261202165327_comissoes_indice_unico_por_negocio.sql) | 2 |
