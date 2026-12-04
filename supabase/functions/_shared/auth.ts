@@ -235,6 +235,27 @@ export async function withAuthOrServiceRole(req: Request): Promise<string | Resp
  * Async because the underlying secret comparison uses crypto.subtle.
  * Callers must await this function.
  */
+/**
+ * requireInternalCaller — aceita chamada de confiança entre funcoes.
+ *
+ * Uma funcao interna (cron, worker, orquestrador) pode se autenticar de duas
+ * formas, ambas com segredo guardado no servidor:
+ *   - `x-internal-key` igual a `SUPABASE_SERVICE_ROLE_KEY`;
+ *   - `x-cron-secret` igual a `CRON_SECRET`.
+ *
+ * Nenhuma delas expõe o segredo no cliente: a chave so existe no ambiente das
+ * Edge Functions. Retorna `null` quando a chamada e interna e um `Response`
+ * 401/500 caso contrario — mesmo contrato de `requireCronSecret`.
+ */
+export async function requireInternalCaller(req: Request): Promise<Response | null> {
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const internalKey = req.headers.get("x-internal-key") ?? "";
+  if (serviceKey && internalKey && await timingSafeStringEqual(internalKey, serviceKey)) {
+    return null;
+  }
+  return await requireCronSecret(req);
+}
+
 export async function requireCronSecret(req: Request): Promise<Response | null> {
   const secret = Deno.env.get("CRON_SECRET");
   if (!secret) {
