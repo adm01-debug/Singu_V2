@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)",
    "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)",
    "fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)",
    "fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)",
-   "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)",
-   "fix(abm): score deterministico em modulo puro testavel (#489)"
+   "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)"
   ]
  },
  "pr_template": null,

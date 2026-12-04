@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9cc723f82f6c5c718e3421c083d5414138a2be52` (2026-12-04T07:11:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `14d6c5e536897a9e7334966d292c18696989b587` (2026-12-04T08:31:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4076 |
 | arquivos_codigo | 2373 |
-| linhas_codigo | 436715 |
+| linhas_codigo | 436788 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26739 nós · 42984 arestas · 3148 comunidades · grafo do commit `9cc723f8`
-- comunidades maiores: ref_hooks (414), react (376), ref_components (371), vitest (340), _shared/auth.ts (323), react-router-dom (292), ref_types (288), ref_lib (281), framer-motion (269), 02_tables.sql (259), useAuth (255), date-fns (244)
+- 26740 nós · 42988 arestas · 3163 comunidades · grafo do commit `14d6c5e5`
+- comunidades maiores: ref_lib (303), _shared/auth.ts (302), sonner (294), framer-motion (265), 02_tables.sql (259), react-router-dom (247), date-fns (233), react (229), ref_hooks (229), useAuth (228), ref_components (224), 📖 Dicionário de Dados — SINGU CRM (224)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -479,7 +479,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (21)
 - src/components/layout/AppSidebar.tsx (21)
 - supabase/functions/external-data/tables.ts (20)
-- .github/workflows/ci.yml (17)
+- .github/workflows/ci.yml (18)
 - docs/prod-readiness.md (15)
 - src/app/lazyPages.tsx (15)
 - package.json (12)
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `14d6c5e` fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)
 - 2026-12-04 `9cc723f` fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)
 - 2026-12-04 `e4b9088` fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)
 - 2026-12-04 `16c5b6f` fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `f5d9e27` fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)
 - 2026-12-04 `7b833a0` fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)
 - 2026-12-03 `d4f49b2` fix(check-health-alerts): email de alerta e enviado de verdade, nao "simulado" (F/S6) (#475)
-- 2026-12-03 `1eae098` test(edge): contrato do bestEffortWrite protege a resposta principal (#471)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

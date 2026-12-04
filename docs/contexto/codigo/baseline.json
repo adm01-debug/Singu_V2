@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9cc723f82f6c5c718e3421c083d5414138a2be52",
+  "commit": "14d6c5e536897a9e7334966d292c18696989b587",
   "branch": "main",
-  "data_commit": "2026-12-04T07:11:07-03:00",
+  "data_commit": "2026-12-04T08:31:30-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "14d6c5e",
+    "data": "2026-12-04",
+    "assunto": "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)"
+   },
    {
     "sha": "9cc723f",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "808f4e8",
     "data": "2026-12-03",
     "assunto": "fix(comissoes): índice único impede duas comissões do mesmo negócio (#454)"
-   },
-   {
-    "sha": "37afcbf",
-    "data": "2026-12-03",
-    "assunto": "build(deps): bump supabase/setup-cli from 1 to 3 (#388)"
    }
   ],
-  "arquivos_mudados_7d": 292,
+  "arquivos_mudados_7d": 294,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 83
+    "mudancas": 86
    },
    {
     "pasta": "src/components/ui",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/Analytics.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Contatos.tsx",
     "mudancas": 6
    }
   ],
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4076,
   "arquivos_codigo": 2373,
-  "linhas_codigo": 436715,
+  "linhas_codigo": 436788,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -720,7 +720,7 @@
   },
   "supabase/functions": {
    "arquivos": 191,
-   "linhas": 29420
+   "linhas": 29493
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1322,9 +1322,9 @@
    "scripts/ai-context/gerar.unit.mjs:42",
    "scripts/inventario/banco.test.mjs:40",
    "scripts/inventario/gerar-banco.test.mjs:274",
-   "supabase/functions/_shared/auth_test.ts:62",
-   "supabase/functions/_shared/auth_test.ts:69",
+   "supabase/functions/_shared/auth_test.ts:63",
    "supabase/functions/_shared/auth_test.ts:70",
+   "supabase/functions/_shared/auth_test.ts:71",
    "scripts/regras_negocio/test_generate_fatos.py:200",
    "scripts/supabase_snapshot/test_snapshot_pg.py:67",
    "scripts/supabase_snapshot/test_snapshot_pg.py:68",

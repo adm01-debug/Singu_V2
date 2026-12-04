@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9cc723f82f6c5c718e3421c083d5414138a2be52",
+  "sha": "14d6c5e536897a9e7334966d292c18696989b587",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 10:15 UTC",
+  "generated_at": "2026-12-04 11:37 UTC",
   "files_total": 4181,
   "code_files": 3695,
-  "code_lines": 496102
+  "code_lines": 496175
  },
  "version": "1.3.2",
- "facts_hash": "6546529bfa956e04",
+ "facts_hash": "28cbba4c0f50ae13",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114101,7 +114101,7 @@
   {
    "module": "supabase/functions",
    "files": 191,
-   "lines": 29420,
+   "lines": 29493,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -120359,6 +120359,7 @@
    ],
    "CRON_SECRET": [
     "supabase/functions/_shared/auth.ts",
+    "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/auto-rebatch-behavioral/index.ts",
     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
     "supabase/functions/connection-anomaly-detector/index.ts",
@@ -297328,7 +297329,7 @@
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 369,
+   "lines": 390,
    "exports": [
     "function timingSafeStringEqual",
     "const corsHeaders",
@@ -297342,6 +297343,7 @@
     "function isServiceRoleCaller",
     "function withAuthOrServiceRole",
     "function requireCronCaller",
+    "function requireInternalCaller",
     "function requireCronSecret",
     "function guardBody",
     "function requireCronSecretOrAuth",
@@ -297371,8 +297373,9 @@
   },
   "supabase/functions/_shared/auth_test.ts": {
    "path": "supabase/functions/_shared/auth_test.ts",
-   "lines": 268,
+   "lines": 320,
    "env": [
+    "CRON_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -314865,10 +314868,23 @@
   }
  },
  "git": {
-  "sha": "9cc723f82f6c5c718e3421c083d5414138a2be52",
+  "sha": "14d6c5e536897a9e7334966d292c18696989b587",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "14d6c5e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/_shared/auth_test.ts",
+     "supabase/functions/_shared/validation-contract_test.ts",
+     "supabase/functions/generate-behavioral-profile/index.ts"
+    ]
+   },
    {
     "sha": "9cc723f",
     "date": "2026-12-04",
@@ -315198,30 +315214,20 @@
     "files": [
      "supabase/functions/comissoes-gestao/index.ts"
     ]
-   },
-   {
-    "sha": "94d435f",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(comissoes): tela de comissões do vendedor, com valor por situação (#453)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx",
-     "src/components/layout/pageTitles.ts",
-     "src/hooks/__tests__/useCommissions.contract.test.tsx",
-     "src/hooks/useCommissions.ts",
-     "src/lib/routePermissions.ts",
-     "src/pages/Comissoes.contract.test.tsx",
-     "src/pages/Comissoes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    8
+    9
+   ],
+   [
+    "supabase/functions/_shared/auth.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/auth_test.ts",
+    2
    ],
    [
     "supabase/functions/_shared/best-effort-write_test.ts",
@@ -315229,10 +315235,6 @@
    ],
    [
     "supabase/functions/smart-notify/index.ts",
-    2
-   ],
-   [
-    "src/app/AppRoutes.tsx",
     2
    ],
    [
@@ -315252,12 +315254,12 @@
     2
    ],
    [
-    "src/pages/Comissoes.contract.test.tsx",
-    2
+    "supabase/functions/_shared/validation-contract_test.ts",
+    1
    ],
    [
-    "src/pages/Comissoes.tsx",
-    2
+    "supabase/functions/generate-behavioral-profile/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
@@ -315288,15 +315290,11 @@
     1
    ],
    [
-    "supabase/functions/_shared/auth.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/auth_test.ts",
-    1
-   ],
-   [
     "supabase/functions/_shared/notification-delivery_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/auto-rebatch-behavioral/index.ts",
     1
    ]
   ]
