@@ -1,6 +1,5 @@
 import { assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { logAiGatewayCall, withAiGatewayMetrics } from "./aiGatewayLogger.ts";
-import { withHandler } from "./edge-test-harness.ts";
 
 async function withLogger(check: (rows: Array<Record<string, unknown>>) => Promise<void>, status = 201) {
   const rows: Array<Record<string, unknown>> = [];
