@@ -67,7 +67,7 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 
 | ID | Estado | Evidência atual | Falta | Aceite |
 |---|---|---|---|---|
-| F/F01,INV/1 | AINDA REPRODUZÍVEL | abm-account-scorer:111–129 | Dimensões fixas/upsert incompleto | Score calculado e persistido |
+| F/F01,INV/1 | RESOLVIDO NO CÓDIGO | `_shared/abm-scoring.ts` (extraído de abm-account-scorer); upsert por `id` com todas as NOT NULL | Deploy real NR | Score determinístico: mesma entrada → mesmo total (`abm-scoring_test.ts`) |
 | F/F02,F/F11,F/F14,F/F17,F/F18,F/F21,F/F22,F/F29,F/F32,F/F38,F/F39,F/F44,F/F49,F/F63,F/F65,F/F67,INV/3,INV/19,INV/23,INV/27,INV/31,INV/36,INV/39,INV/47,INV/56,INV/67,INV/68,INV/75,INV/83,INV/99,INV/104,INV/107 | AINDA REPRODUZÍVEL | respectivamente ai-assistant:195;connection-introspect:135;conversational-search:239;deal-room-health:97;detect-new-device:57,83;email-finder:87;email-verifier:55;ficha360-conversation-summary:240;get-signature:61,89;lux-webhook:130;mcp-server:220,230;phone-validator:102;semantic-search:224;validate-access:63,82;voice-to-text:145;win-loss-analyzer:208 | Builders sem catch; alguns têm schema/auth adicionais | Sucesso/erro DB e retry sem falso 500/duplicação |
 | F/F03,INV/8 | OBSOLETO/DUPLICADO | useAttribution.ts:61 usa compute_attribution | EF redundante; runtime da RPC NR | Marketing consome RPC autorizada |
 | F/F04,F/F13,F/F33,F/F68,INV/9,INV/22,INV/58,INV/108 | OBSOLETO/DUPLICADO | audit-analytics:34–42;conversation-coaching-digest:12;health-aggregate:173;win-loss-record-deal:59–73 | Superfícies sem chamador/duplicadas; não apagar por grep apenas | Dono/consumidor ou aposentadoria deliberada |
@@ -78,7 +78,7 @@ Heads [108](https://github.com/adm01-debug/Singu_V2/pull/108)/[109](https://gith
 | F/F15,INV/24 | RESOLVIDO NO CÓDIGO | #312; evolution-webhook aciona crm-automation-monitor via EdgeRuntime.waitUntil | Deploy/fluxo real NR | Gravação auxiliar sem TypeError e widget alimentado |
 | F/F16,F/F23,INV/25,INV/40 | AINDA REPRODUZÍVEL | cs-health-recalc:99–105;enrich-contacts:152–155 | Upsert omite campos obrigatórios; enriquecimento ainda órfão | Atualizar existente sem inserir linha incompleta |
 | F/F19,INV/32 | RESOLVIDO NO CÓDIGO | #312; disc-analyzer aceita service-role via withAuthOrServiceRole | Deploy/fluxo real NR; IA AD | Chamada interna autorizada sem acesso cruzado |
-| F/F20,INV/33 | AINDA REPRODUZÍVEL | dual-write-proxy:2,37–41 falha fechado, mas não existe consumidor de x-dual-write-secret | Ligar produtor comprovado; reparar kill-switch B/N04 | Escrita canônica espelhada no cutover autorizado |
+| F/F20,INV/33 | RESOLVIDO NO CÓDIGO | EF sem consumidor em nenhuma camada — **aposentada e removida** (#488) | — | Superfície de escrita no legado fechada; kill-switch B/N04 segue em `feature_flags` + `dual-write-diverge.ts` |
 | F/F24,INV/41 | RESOLVIDO NO CÓDIGO | enrichlayer-linkedin:146 aguarda builder | Deploy/provedor NR | Perfil persiste ou erro explícito |
 | F/F25,INV/42 | RESOLVIDO NO CÓDIGO | #313; error-budget trata uptimePct null como desconhecido | Deploy/fluxo real NR | Falta de amostra exibida como desconhecida |
 | F/F34,INV/62 | RESOLVIDO NO CÓDIGO | #313; intent-tracker valida origem/assinatura | Deploy/fluxo real NR | Cliente permitido envia; origem não autorizada não forja sinais |
