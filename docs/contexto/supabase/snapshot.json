@@ -191790,12 +191790,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Reivindica lote da fila de validacao incluindo itens com lease vencido (EF-10).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8dbf49d49c2392b0",
+        "definition_sha": "8b4513bd52ae5f17",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -283125,6 +283125,18 @@
         "statements": 2,
         "statements_sha": "9b5ee5eb2699dd5a",
         "version": "20261202165327"
+      },
+      {
+        "name": "claim_validation_batch_reclaim_lease",
+        "statements": 2,
+        "statements_sha": "287cbfa894b13f41",
+        "version": "20261204100000"
+      },
+      {
+        "name": "claim_validation_batch_motivo_prazo",
+        "statements": 3,
+        "statements_sha": "6e52ab47c9a84905",
+        "version": "20261204100100"
       }
     ],
     "policies": [

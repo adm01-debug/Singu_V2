@@ -1145,3 +1145,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261201101740 | [normaliza_sentiment_interactions](migrations/20261201101740_normaliza_sentiment_interactions.sql) | 1 |
 | 20261201102144 | [indice_audit_log_entity_id](migrations/20261201102144_indice_audit_log_entity_id.sql) | 1 |
 | 20261202165327 | [comissoes_indice_unico_por_negocio](migrations/20261202165327_comissoes_indice_unico_por_negocio.sql) | 2 |
+| 20261204100000 | [claim_validation_batch_reclaim_lease](migrations/20261204100000_claim_validation_batch_reclaim_lease.sql) | 2 |
+| 20261204100100 | [claim_validation_batch_motivo_prazo](migrations/20261204100100_claim_validation_batch_motivo_prazo.sql) | 3 |

@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 13:56 UTC
+
+- **functions** alterado (1): `public.claim_validation_batch(p_batch_size integer, p_max_attempts integer)`
+- **migrations** adicionado (2): `20261204100000_claim_validation_batch_reclaim_lease`, `20261204100100_claim_validation_batch_motivo_prazo`
+
 ## 2026-12-04 03:12 UTC
 
 - **colunas** adicionado (11): `public.zz_rt_pol.created_at`, `public.zz_rt_pol.date_column`, `public.zz_rt_pol.description`, `public.zz_rt_pol.extra_where`, `public.zz_rt_pol.id`, `public.zz_rt_pol.is_active`, `public.zz_rt_pol.last_deleted_count`, `public.zz_rt_pol.last_run_at`, `public.zz_rt_pol.retention_days`, `public.zz_rt_pol.table_name`, `public.zz_rt_pol.updated_at`
