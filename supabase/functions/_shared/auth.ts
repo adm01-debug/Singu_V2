@@ -126,7 +126,10 @@ export async function authenticateRequest(req: Request): Promise<string> {
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_ANON_KEY")!,
-    { global: { headers: { Authorization: authHeader } } }
+    {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: { headers: { Authorization: authHeader } },
+    }
   );
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user?.id) throw new Error("UNAUTHORIZED");
@@ -229,12 +232,56 @@ export async function withAuthOrServiceRole(req: Request): Promise<string | Resp
 }
 
 /**
+ * requireCronCaller - aceita qualquer uma das credenciais internas de cron usadas pelas funcoes:
+ * o segredo agendado (x-cron-secret), a chave de servico (x-internal-key ou
+ * Authorization Bearer service role) e a chave legada de pg_cron (x-cron-key). Todas por
+ * comparacao de tempo constante. EF-15: exigir dois headers na mesma chamada recusava o proprio cron.
+ */
+export async function requireCronCaller(req: Request): Promise<Response | null> {
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const cronSecret = Deno.env.get('CRON_SECRET') ?? '';
+  const authHeader = req.headers.get('Authorization') ?? '';
+  const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice('Bearer '.length) : '';
+  const candidatos = [
+    [req.headers.get('x-cron-secret') ?? '', cronSecret],
+    [req.headers.get('x-internal-key') ?? '', serviceRoleKey],
+    [bearer, serviceRoleKey],
+    [req.headers.get('x-cron-key') ?? '', cronSecret],
+  ] as const;
+  for (const [enviado, esperado] of candidatos) {
+    if (enviado && esperado && await timingSafeStringEqual(enviado, esperado)) return null;
+  }
+  return jsonError('Unauthorized', 401, req);
+}
+
+/**
  * requireCronSecret — Validates `x-cron-secret` header against CRON_SECRET env.
  * Returns a 401 Response on failure, or null to continue.
  *
  * Async because the underlying secret comparison uses crypto.subtle.
  * Callers must await this function.
  */
+/**
+ * requireInternalCaller — aceita chamada de confiança entre funcoes.
+ *
+ * Uma funcao interna (cron, worker, orquestrador) pode se autenticar de duas
+ * formas, ambas com segredo guardado no servidor:
+ *   - `x-internal-key` igual a `SUPABASE_SERVICE_ROLE_KEY`;
+ *   - `x-cron-secret` igual a `CRON_SECRET`.
+ *
+ * Nenhuma delas expõe o segredo no cliente: a chave so existe no ambiente das
+ * Edge Functions. Retorna `null` quando a chamada e interna e um `Response`
+ * 401/500 caso contrario — mesmo contrato de `requireCronSecret`.
+ */
+export async function requireInternalCaller(req: Request): Promise<Response | null> {
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const internalKey = req.headers.get("x-internal-key") ?? "";
+  if (serviceKey && internalKey && await timingSafeStringEqual(internalKey, serviceKey)) {
+    return null;
+  }
+  return await requireCronSecret(req);
+}
+
 export async function requireCronSecret(req: Request): Promise<Response | null> {
   const secret = Deno.env.get("CRON_SECRET");
   if (!secret) {

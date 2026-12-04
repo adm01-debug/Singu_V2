@@ -163,7 +163,7 @@ SNAPSHOT_DIR=/backups/pre-cutover ./rollback/full-restore.sh --confirm --i-know-
 
 - [ ] `cdc/drain.sh` rodando desde freeze até flip (RPO=0)
 - [ ] `cdc/replay.ts` aplicado com `applied>0 mismatch=0`
-- [ ] `dual-write-proxy` deployado com whitelist ativa (bake T+0..T+2h)
+- [x] ~~`dual-write-proxy` deployado com whitelist ativa~~ — **aposentado** (F/F20): a Edge foi removida do repo e despublicada; o espelhamento da janela de bake foi abandonado. O detector de divergência continua útil como monitor standalone.
 - [ ] `verify/row-diff-deep.ts --compare` — 0 divergências
 - [ ] `verify/storage-bytes.ts` — 0 mismatches SHA-256
 - [ ] `diff src-ext.txt dest-ext.txt` vazio (versão exata)

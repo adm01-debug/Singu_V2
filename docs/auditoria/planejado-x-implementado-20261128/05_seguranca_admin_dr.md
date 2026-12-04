@@ -93,7 +93,7 @@
 - **RBAC sem seed**: `supabase/migrations/20261125091000_rbac_popula_papeis_e_completa_matriz_rotas.sql:12-25`; prod `user_roles` ~10 e `role_permissions` ~60 (stats.md:150,105). O fail-open residual está em SEG-010.
 - **Validate-access / detect-new-device nunca chamadas**: agora chamadas no login (`src/hooks/useAuth.tsx:105`, `:309`). O enforcement é parcial (SEG-014).
 - **"Esqueci minha senha" escondido**: `src/pages/Auth.tsx:18,140` monta `ForgotPasswordForm`.
-- **`dual-write-proxy` sem autenticação**: `supabase/functions/dual-write-proxy/index.ts:37` `requireWebhookSecret(…"DUAL_WRITE_SECRET")`.
+- **`dual-write-proxy` sem autenticação**: (última versão do handler) — última versão do handler usava `requireWebhookSecret(…"DUAL_WRITE_SECRET")`; **removida** em F/F20 (ver `docs/estado/13_AUDITORIA_EDGES_ORFAS_POS_300.md`).
 - **Strict mode (ADR-018 fase 2/3)**: `tsconfig.app.json:17,19` `strict: true`, `strictNullChecks: true`.
 - **Optimistic locking (ADR-018 §3)**: `src/hooks/useContactDetail.ts:173` `eq('version', …)`, `src/lib/concurrentEditToast.ts`; prod triggers `contacts_increment_version`/`companies_increment_version`. Observação: `contacts` tem 2 triggers de incremento (`tr_increment_contact_version` também) — incrementa 2× por update. Não quebra a trava.
 - **Log de consentimento não montado**: montado em `ContactBehavioralTab.tsx:433`. Falta o produtor (SEG-033).

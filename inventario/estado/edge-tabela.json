@@ -3,10 +3,10 @@
   "fonte": "scripts/inventario/gerar-edge-tabela.mjs (le supabase/functions/<funcao>/**/*.ts, sem teste, seguindo _shared/ uma vez)",
   "limites": "leitura estatica: nome de tabela em variavel nao constante, concatenacao e SQL cru ficam de fora; alcance nao prova execucao",
   "resumo": {
-    "funcoes": 110,
+    "funcoes": 114,
     "funcoes_sem_tabela": 5,
-    "tabelas_distintas": 133,
-    "rpcs_distintas": 25
+    "tabelas_distintas": 136,
+    "rpcs_distintas": 26
   },
   "funcoes": {
     "abm-account-scorer": {
@@ -194,6 +194,21 @@
         "generate-behavioral-profile"
       ]
     },
+    "bitrix-outbound": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "ai_gateway_metrics",
+        "sync_log"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": []
+    },
     "bitrix24-webhook": {
       "arquivos": 1,
       "compartilhados": [
@@ -227,6 +242,7 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/resend.ts",
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
@@ -284,6 +300,22 @@
         "interactions",
         "life_events",
         "purchase_history"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "comissoes-gestao": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/rate-limit.ts"
+      ],
+      "tabelas": [
+        "commissions",
+        "deals",
+        "profiles",
+        "user_roles"
       ],
       "rpcs": [],
       "buckets": [],
@@ -386,6 +418,30 @@
       "tabelas": [
         "ai_gateway_metrics",
         "conversational_search_cache"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "coop003-executor": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts"
+      ],
+      "tabelas": [],
+      "rpcs": [
+        "coop003_exec"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "coop004-pacs-report": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts"
+      ],
+      "tabelas": [
+        "companies"
       ],
       "rpcs": [],
       "buckets": [],
@@ -530,16 +586,6 @@
         "disc_analysis_history",
         "disc_communication_logs"
       ],
-      "rpcs": [],
-      "buckets": [],
-      "invoca_edges": []
-    },
-    "dual-write-proxy": {
-      "arquivos": 1,
-      "compartilhados": [
-        "supabase/functions/_shared/auth.ts"
-      ],
-      "tabelas": [],
       "rpcs": [],
       "buckets": [],
       "invoca_edges": []
@@ -1035,6 +1081,7 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts",
+        "supabase/functions/_shared/safe-http.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
@@ -1080,7 +1127,8 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/rate-limit.ts"
+        "supabase/functions/_shared/rate-limit.ts",
+        "supabase/functions/_shared/safe-http.ts"
       ],
       "tabelas": [
         "lux_intelligence",
@@ -1417,6 +1465,24 @@
       "rpcs": [],
       "buckets": [],
       "invoca_edges": []
+    },
+    "send-survey": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "contacts",
+        "csat_surveys",
+        "whatsapp_instances"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": [
+        "evolution-api",
+        "send-transactional-email"
+      ]
     },
     "send-transactional-email": {
       "arquivos": 1,
@@ -1884,6 +1950,7 @@
       "ask-crm",
       "auto-rebatch-behavioral",
       "auto-regen-behavioral-profiles",
+      "bitrix-outbound",
       "check-notifications",
       "connection-anomaly-detector",
       "conversation-analyzer",
@@ -1959,8 +2026,12 @@
     "churn_risk_scores": [
       "detect-churn-risk"
     ],
+    "commissions": [
+      "comissoes-gestao"
+    ],
     "companies": [
       "ai-assistant",
+      "coop004-pacs-report",
       "health",
       "health-aggregate",
       "mcp-server",
@@ -2034,6 +2105,7 @@
       "revops-snapshot-builder",
       "rfm-analyzer",
       "send-sms-campaign",
+      "send-survey",
       "sequence-processor",
       "smart-reminders",
       "social-behavior-analyzer",
@@ -2068,6 +2140,9 @@
     "cs_health_signals": [
       "cs-health-recalc"
     ],
+    "csat_surveys": [
+      "send-survey"
+    ],
     "deal_forecasts": [
       "forecast-analyzer",
       "forecast-narrative",
@@ -2086,6 +2161,7 @@
     ],
     "deals": [
       "abm-account-scorer",
+      "comissoes-gestao",
       "mcp-server"
     ],
     "device_login_notifications": [
@@ -2285,6 +2361,7 @@
       "sync-product-catalog"
     ],
     "profiles": [
+      "comissoes-gestao",
       "health",
       "health-aggregate",
       "smart-notify",
@@ -2383,6 +2460,9 @@
     "suggested_rapport_intel": [
       "social-profile-scraper"
     ],
+    "sync_log": [
+      "bitrix-outbound"
+    ],
     "system_alerts": [
       "auto-regen-behavioral-profiles",
       "error-budget"
@@ -2402,7 +2482,8 @@
       "detect-new-device"
     ],
     "user_roles": [
-      "ask-crm"
+      "ask-crm",
+      "comissoes-gestao"
     ],
     "validation_queue": [
       "bulk-revalidate",
@@ -2419,7 +2500,8 @@
       "whatsapp-import"
     ],
     "whatsapp_instances": [
-      "evolution-webhook"
+      "evolution-webhook",
+      "send-survey"
     ],
     "whatsapp_messages": [
       "evolution-webhook",
@@ -2464,6 +2546,9 @@
     ],
     "compute_attribution": [
       "attribution-calculator"
+    ],
+    "coop003_exec": [
+      "coop003-executor"
     ],
     "enroll_lead_score_contact": [
       "lead-score-threshold-runner"

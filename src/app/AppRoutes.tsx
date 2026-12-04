@@ -29,10 +29,10 @@ const LazyPage = ({ children, fallback }: { children: React.ReactNode; fallback?
   </ErrorBoundary>
 );
 
- const Protected = ({ children, fallback, allowMfaSetup = false }: { children: React.ReactNode; fallback?: React.ReactNode; allowMfaSetup?: boolean }) => (
+ const Protected = ({ children, fallback }: { children: React.ReactNode; fallback?: React.ReactNode }) => (
    <RequireAuth>
      <LazyPage fallback={fallback}>
-       <P.MFAGuardLazy setupFallback={allowMfaSetup ? <P.SecurityPage recoveryOnly /> : undefined}>
+       <P.MFAGuardLazy setupFallback={<P.SecurityPage recoveryOnly />}>
          {children}
        </P.MFAGuardLazy>
      </LazyPage>
@@ -190,7 +190,7 @@ export const AppRoutes = () => {
         <Route path="/crm/copywriting" element={<Protected><P.CopywritingEnterprise /></Protected>} />
         <Route path="/deduplicacao" element={<Protected><P.Deduplicacao /></Protected>} />
         <Route path="/erp" element={<Protected><P.ErpViewer /></Protected>} />
-        <Route path="/seguranca" element={<Protected allowMfaSetup><P.SecurityPage /></Protected>} />
+        <Route path="/seguranca" element={<Protected><P.SecurityPage /></Protected>} />
 
         {/* Admin */}
         <Route path="/rodizio" element={<Admin><P.Rodizio /></Admin>} />

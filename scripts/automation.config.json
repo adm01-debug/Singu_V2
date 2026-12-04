@@ -494,6 +494,14 @@
       "callers": ["scripts/maintenance/maintenance.unit.mjs"]
     },
     {
+      "id": "legacy-745d44d3601d5728",
+      "kind": "legacy",
+      "files": ["supabase/functions/_shared/push_test.ts"],
+      "manual": ["deno", "test", "supabase/functions/_shared/push_test.ts"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-057b3e7a0e2cff3e",
       "kind": "legacy",
       "files": ["scripts/_pgdocs.py"],
@@ -718,6 +726,22 @@
       "kind": "legacy",
       "files": ["scripts/check-edge-imports.mjs"],
       "manual": ["node", "scripts/check-edge-imports.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-bbb4424394ef4ca1",
+      "kind": "legacy",
+      "files": ["scripts/check-jwt-parity.mjs"],
+      "manual": ["node", "scripts/check-jwt-parity.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-221f5110ed52da22",
+      "kind": "legacy",
+      "files": ["scripts/check-jwt-parity.test.mjs"],
+      "manual": ["node", "--test", "scripts/check-jwt-parity.test.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },

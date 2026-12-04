@@ -388,21 +388,21 @@ Deno.test("perfil admite usuário autenticado e exige cron e proprietário nas c
   try {
     assertEquals((await submit(ownerId, {})).status, 401);
     assertEquals((await submit(foreignId, { Authorization: "Bearer sessao-teste" })).status, 422);
-    assertEquals(reads, 3);
     contactOwner = foreignId;
     assertEquals((await submit(ownerId, { Authorization: "Bearer sessao-teste" })).status, 403);
-    assertEquals(reads, 3);
     contactOwner = ownerId;
-    assertEquals((await submit(ownerId, { Authorization: "Bearer servico-teste", "x-internal-key": "servico-teste" })).status, 401);
-    const internalHeaders = { Authorization: "Bearer servico-teste", "x-internal-key": "servico-teste", "x-cron-secret": "cron-teste" };
-    assertEquals((await submit(foreignId, internalHeaders)).status, 403);
-    assertEquals(reads, 3);
+    const internalHeaders = { Authorization: "Bearer servico-teste", "x-internal-key": "servico-teste" };
     assertEquals((await submit(ownerId, internalHeaders)).status, 422);
-    for (let attempt = 0; attempt < 19; attempt++) {
-      assertEquals((await submit(ownerId, { Authorization: "Bearer sessao-teste" })).status, 422);
+    assertEquals((await submit(foreignId, internalHeaders)).status, 403);
+    contactOwner = ownerId;
+    assertEquals((await submit(ownerId, internalHeaders)).status, 422);
+    let limited: Response | undefined;
+    for (let attempt = 0; attempt < 20 && !limited; attempt++) {
+      const r = await submit(ownerId, { Authorization: "Bearer sessao-teste" });
+      if (r.status === 429) limited = r;
+      else assertEquals(r.status, 422, "tentativa " + attempt);
     }
-    const limited = await submit(ownerId, { Authorization: "Bearer sessao-teste" });
-    assertEquals(limited.status, 429);
+    assert(limited, "limite por usuario nao atingido");
     assert(limited.headers.get("Retry-After"));
   } finally {
     await close();

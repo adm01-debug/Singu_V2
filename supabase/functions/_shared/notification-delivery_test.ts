@@ -8,7 +8,7 @@ const updated = () => new Response(JSON.stringify({ id: "log-1" }), { status: 20
 
 Deno.test("não envia quando o banco rejeita a reserva", async () => {
   let sends = 0;
-  const client = createClient("https://example.test", "test-key", { global: { fetch: () => Promise.resolve(dbError("42501")) } });
+  const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: () => Promise.resolve(dbError("42501")) } });
   await assertRejects(() => sendTrackedNotification(client, delivery, () => {
     sends++;
     return Promise.resolve(new Response());
@@ -19,7 +19,7 @@ Deno.test("não envia quando o banco rejeita a reserva", async () => {
 Deno.test("não repete a entrega quando o envio termina mas a confirmação falha", async () => {
   let reserved = false;
   let sends = 0;
-  const client = createClient("https://example.test", "test-key", { global: { fetch: (_input, init) => {
+  const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: (_input, init) => {
     if (init?.method === "GET") return Promise.resolve(new Response(JSON.stringify([{ delivery_status: "pending" }])));
     if (init?.method === "POST") {
       if (reserved) return Promise.resolve(dbError("23505"));
@@ -36,7 +36,7 @@ Deno.test("não repete a entrega quando o envio termina mas a confirmação falh
 
 Deno.test("confirma sucesso somente após persistir o estado enviado", async () => {
   const methods: string[] = [];
-  const client = createClient("https://example.test", "test-key", { global: { fetch: (_input, init) => {
+  const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: (_input, init) => {
     methods.push(init?.method ?? "GET");
     return Promise.resolve(init?.method === "PATCH" ? updated() : new Response(null, { status: 204 }));
   } } });
@@ -48,7 +48,7 @@ Deno.test("permite nova tentativa após rejeição HTTP confirmada sem excluir a
   let status: "pending" | "rejected" | "sent" | null = null;
   let sends = 0;
   const methods: string[] = [];
-  const client = createClient("https://example.test", "test-key", { global: { fetch: (_input, init) => {
+  const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: (_input, init) => {
     methods.push(init?.method ?? "GET");
     if (init?.method === "GET") return Promise.resolve(new Response(JSON.stringify([{ delivery_status: status }])));
     if (init?.method === "POST") {
@@ -78,7 +78,7 @@ Deno.test("preserva a reserva após timeout ou falha HTTP ambígua", async () =>
   for (const status of [408, 500, 504]) {
     let reserved = false;
     let sends = 0;
-    const client = createClient("https://example.test", "test-key", { global: { fetch: (input, init) => {
+    const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: (input, init) => {
       if (init?.method === "GET") return Promise.resolve(new Response(JSON.stringify([{ delivery_status: "unknown" }])));
       if (init?.method === "POST") {
         if (reserved) return Promise.resolve(dbError("23505"));
@@ -97,7 +97,7 @@ Deno.test("preserva a reserva após timeout ou falha HTTP ambígua", async () =>
 Deno.test("reserva rejeitada é retomada por apenas um envio concorrente", async () => {
   let status = "rejected";
   let sends = 0;
-  const client = createClient("https://example.test", "test-key", { global: { fetch: (input, init) => {
+  const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: (input, init) => {
     if (init?.method === "GET") return Promise.resolve(new Response(JSON.stringify([{ delivery_status: status }])));
     if (init?.method === "POST") return Promise.resolve(dbError("23505"));
     if (String(input).includes("delivery_status=eq.rejected")) {
@@ -113,6 +113,6 @@ Deno.test("reserva rejeitada é retomada por apenas um envio concorrente", async
 });
 
 Deno.test("não anuncia sucesso se a reserva não for confirmada no banco", async () => {
-  const client = createClient("https://example.test", "test-key", { global: { fetch: () => Promise.resolve(new Response(null, { status: 204 })) } });
+  const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: () => Promise.resolve(new Response(null, { status: 204 })) } });
   await assertRejects(() => sendTrackedNotification(client, delivery, () => Promise.resolve(new Response())), Error, "confirmar a entrega");
 });

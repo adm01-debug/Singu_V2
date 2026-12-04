@@ -76,6 +76,7 @@ export const ALLOWLIST_NODE = new Set([
   'scripts/automation.unit.mjs',
   'scripts/check-backend-linter-baseline.test.mjs',
   'scripts/check-bundle-size.test.mjs',
+  'scripts/check-jwt-parity.test.mjs',
   'scripts/gen-supabase-types.test.mjs',
   'scripts/graphify-local.unit.mjs',
   'scripts/hardening/hardening-cluster.test.mjs',
