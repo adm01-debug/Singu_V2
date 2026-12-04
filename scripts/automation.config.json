@@ -494,6 +494,14 @@
       "callers": ["scripts/maintenance/maintenance.unit.mjs"]
     },
     {
+      "id": "legacy-745d44d3601d5728",
+      "kind": "legacy",
+      "files": ["supabase/functions/_shared/push_test.ts"],
+      "manual": ["deno", "test", "supabase/functions/_shared/push_test.ts"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-057b3e7a0e2cff3e",
       "kind": "legacy",
       "files": ["scripts/_pgdocs.py"],
