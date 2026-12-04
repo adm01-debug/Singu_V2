@@ -44,6 +44,8 @@ export interface PushPayload {
   data?: Record<string, unknown>;
   tag?: string;
   requireInteraction?: boolean;
+  /** Tipo gravado em `notifications.type` (alert, info, reminder, ...). Ausente = "info". */
+  type?: string;
 }
 
 export function buildPayload(p: PushPayload): string {
@@ -56,6 +58,49 @@ export function buildPayload(p: PushPayload): string {
     tag: p.tag || 'notification',
     requireInteraction: p.requireInteraction || false,
   });
+}
+
+/**
+ * Espelho no painel: o push só existe enquanto o navegador está aberto; a linha em
+ * `notifications` mantém o aviso no app e permite abrir a tela certa pelo clique.
+ * Falha ao gravar NÃO bloqueia o push (o aviso é mais importante que o histórico).
+ */
+/**
+ * Forma mínima do cliente Supabase usada no espelho do painel. `createClient()` do
+ * sender não recebe o genérico <Database>, então a query é tipada aqui.
+ */
+export interface NotificationInsertClient {
+  from(table: "notifications"): {
+    insert(row: {
+      user_id: string;
+      title: string;
+      message: string;
+      type: string;
+      action_url: string;
+    }): {
+      select(columns: "id"): {
+        single(): PromiseLike<{ data?: { id?: string } | null; error: unknown }>;
+      };
+    };
+  };
+}
+
+export async function registrarNoPainelInterno(
+  write: () => PromiseLike<{ data?: { id?: string } | null; error: unknown }>,
+  label: string,
+): Promise<string | null> {
+  try {
+    const { data, error } = await write();
+    if (error) {
+      console.error(label, error);
+      return null;
+    }
+    const id = data?.id;
+    return typeof id === "string" && id.length > 0 ? id : null;
+  } catch (error) {
+    console.error(label, error);
+    return null;
+  }
 }
 
 export interface PushSubscriptionRow { endpoint: string; p256dh: string; auth: string }

@@ -10,7 +10,7 @@ import {
 import { validate } from "../_shared/validate.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import webpush from "npm:web-push@3.6.7";
-import { buildPayload, deliver, readVapidConfig, type PushPayload } from "../_shared/push.ts";
+import { buildPayload, deliver, readVapidConfig, registrarNoPainelInterno, type PushPayload, type NotificationInsertClient } from "../_shared/push.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
@@ -45,6 +45,7 @@ Deno.serve(async (req) => {
     body:  { type: 'string', required: true, maxLength: 1000 },
     userId: { type: 'string', maxLength: 36 },
     tag:  { type: 'string', maxLength: 64 },
+    type: { type: 'string', maxLength: 32 },
   });
   if (!v.ok) return jsonError(v.error, 400, req);
 
@@ -80,7 +81,29 @@ Deno.serve(async (req) => {
       return jsonOk({ success: true, message: 'No subscriptions found', sent: 0 }, req);
     }
 
-    const body = buildPayload(payload);
+    const notificationId = await registrarNoPainelInterno(
+      () => (supabaseClient as unknown as NotificationInsertClient)
+        .from("notifications")
+        .insert({
+          user_id: targetUserId,
+          title: payload.title,
+          message: payload.body,
+          type: payload.type ?? "info",
+          action_url: "/notificacoes",
+        })
+        .select("id")
+        .single(),
+      "push notification log error:",
+    );
+    // notificationId vai no data do push: o service worker abre a rota e o painel
+    // destaca a linha mesmo que ela ainda não estivesse carregada.
+    const body = buildPayload({
+      ...payload,
+      data: {
+        ...(payload.data ?? {}),
+        ...(notificationId ? { notificationId } : {}),
+      },
+    });
     const results = await Promise.all(subscriptions.map((sub) => deliver(webpush, sub, body, vapid)));
 
     // 404/410 = assinatura morta: remove SÓ essas linhas (e só do usuário alvo). 401/403/5xx não apagam nada.
@@ -94,6 +117,7 @@ Deno.serve(async (req) => {
     return jsonOk({
       success: true,
       sent: count('sent'),
+      notificationId,
       total: subscriptions.length,
       removed: gone.length,
       rejected: count('rejected'),
