@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { scopedCorsHeaders, requireCronSecret} from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronCaller } from "../_shared/auth.ts";
 import { AI_TIMEOUT_MS, fetchWithTimeout } from "../_shared/fetch-utils.ts";
 
 
@@ -14,12 +14,14 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
-  const cronCheck = await requireCronSecret(req);
+  const cronCheck = await requireCronCaller(req);
   if (cronCheck) return cronCheck;
 
   const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
   const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const admin = createClient(SUPABASE_URL, SERVICE_KEY);
+  const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
 
   const batchSize = 10;
 
@@ -44,7 +46,6 @@ Deno.serve(async (req) => {
         headers: {
           'Content-Type': 'application/json',
           'x-internal-key': SERVICE_KEY,
-          'Authorization': `Bearer ${SERVICE_KEY}`,
           'apikey': SERVICE_KEY,
           'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
         },
