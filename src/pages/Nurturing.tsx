@@ -26,6 +26,7 @@ export default function NurturingPage() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [triggerType, setTriggerType] = useState('manual');
+  const [triggerValue, setTriggerValue] = useState('');
   const [steps, setSteps] = useState<NurturingStep[]>([]);
 
   const addStep = (type: NurturingStep['type']) => {
@@ -34,10 +35,23 @@ export default function NurturingPage() {
 
   const removeStep = (idx: number) => setSteps(prev => prev.filter((_, i) => i !== idx));
 
+  const emptyContent = steps.some(s => s.type !== 'wait' && !(s.content ?? '').trim());
+
+  const buildTriggerConfig = (): Record<string, unknown> => {
+    const raw = triggerValue.trim();
+    if (!raw) return {};
+    if (triggerType === 'tag_added') return { tags: raw.split(',').map(t => t.trim()).filter(Boolean) };
+    if (triggerType === 'stage_changed') return { to_stage: raw };
+    return { threshold: Number(raw) };
+  };
+
+  const numericTrigger = triggerType === 'score_below' || triggerType === 'score_above';
+  const invalidTrigger = numericTrigger && triggerValue.trim() !== '' && !Number.isFinite(Number(triggerValue));
+
   const handleCreate = () => {
-    if (!name.trim()) return;
-    create.mutate({ name, description, trigger_type: triggerType, steps });
-    setName(''); setDescription(''); setSteps([]); setShowNew(false);
+    if (!name.trim() || emptyContent || invalidTrigger) return;
+    create.mutate({ name, description, trigger_type: triggerType, trigger_config: buildTriggerConfig(), steps });
+    setName(''); setDescription(''); setSteps([]); setTriggerType('manual'); setTriggerValue(''); setShowNew(false);
   };
 
   return (
@@ -136,13 +150,33 @@ export default function NurturingPage() {
               </div>
               <div>
                 <Label className="text-xs">Gatilho</Label>
-                <Select value={triggerType} onValueChange={setTriggerType}>
+                <Select value={triggerType} onValueChange={v => { setTriggerType(v); setTriggerValue(''); }}>
                   <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {Object.entries(TRIGGER_LABELS).map(([k, v]) => <SelectItem key={k} value={k} className="text-xs">{v}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
+              {(triggerType === 'tag_added' || triggerType === 'stage_changed' || numericTrigger) && (
+                <div>
+                  <Label className="text-xs">
+                    {triggerType === 'tag_added' ? 'Tags (separadas por v?rgula; vazio = qualquer tag)'
+                      : triggerType === 'stage_changed' ? 'Est?gio de destino (vazio = qualquer mudan?a)'
+                      : 'Score limite'}
+                  </Label>
+                  <Input
+                    value={triggerValue}
+                    onChange={e => setTriggerValue(e.target.value)}
+                    className="h-8 text-xs"
+                    inputMode={numericTrigger ? 'numeric' : 'text'}
+                    placeholder={triggerType === 'tag_added' ? 'vip, lead-quente' : triggerType === 'stage_changed' ? 'qualified_lead' : '70'}
+                  />
+                  {!triggerValue.trim() && numericTrigger && (
+                    <p className="text-[10px] text-destructive mt-1">Sem o score limite o gatilho n?o dispara.</p>
+                  )}
+                  {invalidTrigger && <p className="text-[10px] text-destructive mt-1">Informe um n?mero.</p>}
+                </div>
+              )}
 
               {/* Steps builder */}
               <div>
@@ -165,6 +199,26 @@ export default function NurturingPage() {
                         <Button variant="ghost" size="sm" className="h-5 w-5 p-0 ml-auto" onClick={() => removeStep(i)}>
                           <Trash2 className="h-3 w-3" />
                         </Button>
+                        {step.type !== 'wait' && (
+                          <div className="basis-full space-y-1 pl-6">
+                            {step.type === 'email' && (
+                              <Input
+                                value={step.subject ?? ''}
+                                placeholder="Assunto do e-mail"
+                                aria-label={`Assunto da etapa ${i + 1}`}
+                                className="h-6 text-[10px]"
+                                onChange={e => setSteps(prev => prev.map((s, j) => j === i ? { ...s, subject: e.target.value } : s))}
+                              />
+                            )}
+                            <Textarea
+                              value={step.content ?? ''}
+                              placeholder={step.type === 'task' ? 'O que o vendedor deve fazer' : `Conteudo da mensagem (${'{{first_name}}'} e ${'{{last_name}}'} sao substituidos)`}
+                              aria-label={`Conteudo da etapa ${i + 1}`}
+                              className="text-[10px] min-h-[46px]"
+                              onChange={e => setSteps(prev => prev.map((s, j) => j === i ? { ...s, content: e.target.value } : s))}
+                            />
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -181,9 +235,14 @@ export default function NurturingPage() {
                 </div>
               </div>
             </div>
+            {emptyContent && (
+              <p className="text-[11px] text-destructive">
+                Toda etapa de e-mail, WhatsApp ou tarefa precisa de conte?do ? sem isso o fluxo n?o nutre ningu?m.
+              </p>
+            )}
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowNew(false)} className="text-xs">Cancelar</Button>
-              <Button onClick={handleCreate} disabled={!name.trim() || create.isPending} className="text-xs">Criar Workflow</Button>
+              <Button onClick={handleCreate} disabled={!name.trim() || emptyContent || invalidTrigger || create.isPending} className="text-xs">Criar Workflow</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
