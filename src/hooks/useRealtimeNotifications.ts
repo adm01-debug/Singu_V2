@@ -14,6 +14,8 @@ interface RealtimeNotification {
   entityId?: string;
   entityType?: string;
   createdAt: string;
+  /** Severidade original do alerta; insumo das preferências de entrega. */
+  severity?: string | null;
 }
 
 interface AlertPayload {
@@ -149,6 +151,7 @@ export function useRealtimeNotifications() {
       entityId: alert.contact_id,
       entityType: 'contact',
       createdAt: alert.created_at,
+      severity: alert.severity,
     };
 
     setNotifications(prev => [notification, ...prev].slice(0, 50));
