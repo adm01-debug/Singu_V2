@@ -1,6 +1,7 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient, FunctionsHttpError } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 
 interface Step {
   type: "email" | "whatsapp" | "task" | "wait";
@@ -96,15 +97,16 @@ Deno.serve(async (req) => {
   const stats = { processed: 0, advanced: 0, completed: 0, failed: 0 };
 
   try {
-    const { data: execs, error } = await supabase
+    const { data: candidates, error } = await supabase
       .from("nurturing_executions")
-      .select("id, user_id, workflow_id, contact_id, current_step, context")
+      .select("id, user_id, workflow_id, contact_id, current_step, context, next_action_at")
       .eq("status", "active")
       .lte("next_action_at", new Date().toISOString())
       .limit(100);
 
     if (error) throw error;
-    if (!execs || execs.length === 0) {
+    const execs = await claimDueRows(supabase, "nurturing_executions", candidates ?? []);
+    if (execs.length === 0) {
       return new Response(JSON.stringify({ ok: true, stats }), {
         headers: { ...cors, "Content-Type": "application/json" },
       });
@@ -429,6 +431,13 @@ Deno.serve(async (req) => {
         bestEffortWrite(supabase.rpc("increment_workflow_completed", { _id: wfId }), "workflow completion error:")
       ),
     ]);
+
+    // EF-6: quem nao concluiu nem avancou volta para a fila neste mesmo tick.
+    await releaseClaim(supabase, "nurturing_executions", execs, new Set<string>([
+      ...completedExecIds,
+      ...advanceExecRows.map((row) => row.id),
+      ...failedExecRows.map((row) => row.id),
+    ]));
 
     return new Response(JSON.stringify({ ok: true, stats }), {
       headers: { ...cors, "Content-Type": "application/json" },

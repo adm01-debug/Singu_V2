@@ -2,6 +2,7 @@
 // Avança enrollments, avalia branching condicional, envia emails e respeita pause-on-reply
 import { createClient, FunctionsHttpError, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { scopedCorsHeaders, requireCronSecret, withAuthOrServiceRole, isServiceRoleCaller } from "../_shared/auth.ts";
+import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 
 interface Step {
   id: string;
@@ -122,8 +123,19 @@ Deno.serve(async (req) => {
       });
     }
 
+    // EF-6: claim exclusivo. Duas execucoes concorrentes (cron + retry manual) liam as
+    // mesmas linhas e enviavam o mesmo e-mail duas vezes. O UPDATE condicional abaixo
+    // move `next_action_at` para daqui a CLAIM_PREFIX_MINUTES; so entra no lote quem
+    // conseguiu o update. O CAS de `current_step` no fim do loop continua valendo.
+    const claimed = await claimDueRows(supabase, 'sequence_enrollments', enrollments as Enrollment[]);
+    if (claimed.length === 0) {
+      return new Response(JSON.stringify({ ok: true, message: 'Nada a processar', stats }), {
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Pre-batch: eliminate N+1 — fetch all needed data in 5 queries instead of up to 500
-    const enrList = enrollments as Enrollment[];
+    const enrList = claimed;
     const enrollmentIds = enrList.map(e => e.id);
     const sequenceIds = [...new Set(enrList.map(e => e.sequence_id))];
     const contactIds = [...new Set(enrList.map(e => e.contact_id))];
@@ -316,6 +328,15 @@ Deno.serve(async (req) => {
         }
       }
     }
+
+    const claimedIds = new Set<string>([
+      ...repliedRows.map(r => r.id),
+      ...pausedRows.map(r => r.id),
+      ...completedRows.map(r => r.id),
+      ...waitRows.map(r => r.id),
+      ...emailJobs.map(j => j.enr.id),
+    ]);
+    await releaseClaim(supabase, 'sequence_enrollments', enrList, claimedIds);
 
     return new Response(JSON.stringify({ ok: stats.errors === 0, stats }), {
       headers: { ...cors, 'Content-Type': 'application/json' },
