@@ -60,13 +60,17 @@ function useCompanyView<T>(viewName: string, companyId?: string) {
           range: { from: 0, to: 0 },
         });
         if (error) {
-          logger.warn(`[useCompanyView] ${viewName} not available:`, error.message);
-          return null;
+          // Só "view inexistente" é ausência de dado; o resto é falha real (E-H08).
+          if (error.code === 'PGRST205' || error.code === '42P01') {
+            logger.warn(`[useCompanyView] ${viewName} not available:`, error.message);
+            return null;
+          }
+          throw error;
         }
         return (data?.[0] as T) || null;
       } catch (err) {
         logger.warn(`[useCompanyView] ${viewName} failed:`, err);
-        return null;
+        throw err;
       }
     },
     enabled: !!companyId,

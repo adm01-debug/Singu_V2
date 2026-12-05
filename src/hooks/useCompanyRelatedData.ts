@@ -89,14 +89,18 @@ function useCompanyRelated<T extends { id?: string; company_id: string }>(
           range: { from: 0, to: 99 },
         });
         if (error) {
-          // Gracefully handle missing tables in external DB (404/406)
-          logger.warn(`[useCompanyRelated] Table "${table}" not available:`, error.message);
-          return [];
+          // Tabela ausente no banco externo é "sem dado"; qualquer outra falha
+          // (rede, permissão, timeout) precisa subir para a tela mostrar erro (E-H08).
+          if (error.code === 'PGRST205' || error.code === '42P01') {
+            logger.warn(`[useCompanyRelated] Table "${table}" not available:`, error.message);
+            return [];
+          }
+          throw error;
         }
         return data || [];
       } catch (err) {
         logger.warn(`[useCompanyRelated] Failed to fetch "${table}":`, err);
-        return [];
+        throw err;
       }
     },
     enabled: !!companyId,
