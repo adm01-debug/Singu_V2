@@ -1,13 +1,8 @@
 // Cron job: reanalisa perfis comportamentais de contatos com 3+ reprovações
 // SLA: não reprocessa o mesmo contato mais de 1x a cada 24h
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-<<<<<<< HEAD
-import { scopedCorsHeaders, requireCronCaller } from "../_shared/auth.ts";
-import { AI_TIMEOUT_MS, fetchWithTimeout } from "../_shared/fetch-utils.ts";
-=======
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
-import { AI_TIMEOUT_MS } from "../_shared/fetch-utils.ts";
->>>>>>> bd6b5d984 (fix(cron): botao do painel deixa de tomar 401 nas funcoes de cron (F/S2 EF-15))
+import { AI_TIMEOUT_MS, fetchWithTimeout } from "../_shared/fetch-utils.ts";
 
 
 const MAX_BATCH = 5;
@@ -22,14 +17,9 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
-<<<<<<< HEAD
-  const cronCheck = await requireCronCaller(req);
-  if (cronCheck) return cronCheck;
-=======
   // Cron (x-cron-secret) ou usuário autenticado disparando a reanálise.
   const guard = await requireCronSecretOrAuth(req);
   if (guard instanceof Response) return guard;
->>>>>>> bd6b5d984 (fix(cron): botao do painel deixa de tomar 401 nas funcoes de cron (F/S2 EF-15))
 
   function json(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), {
