@@ -6,14 +6,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Eye, Users, TrendingUp, Workflow, Target, BarChart3, Megaphone, Layout, ListFilter, Sparkles, Filter } from 'lucide-react';
+import { Plus, Eye, Users, TrendingUp, Workflow, Target, BarChart3, Megaphone, Layout, ListFilter, Sparkles, Filter, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useForms } from '@/hooks/useForms';
 import { useLeadMagnets } from '@/hooks/useLeadMagnets';
 import { useNurturingWorkflows } from '@/hooks/useNurturingWorkflows';
 import { useNurturingExecutions, useRunNurturing } from '@/hooks/useNurturingExecutions';
 import { useMQLCriteria, useMQLClassifications, useHandoffMQL } from '@/hooks/useMQL';
- import { useAttribution, type AttributionModel } from '@/hooks/useAttribution';
+ import { useAttribution, useServerAttribution, type AttributionModel } from '@/hooks/useAttribution';
   import { useMarketingFunnel, useMarketingBehavioralInsights, useMarketingCampaignStats } from '@/hooks/useMarketingInsights';
  import { AttributionBreakdownChart } from '@/components/marketing/AttributionBreakdownChart';
  import { MarketingStats } from '@/components/crm/marketing/components/MarketingStats';
@@ -46,7 +46,9 @@ export default function MarketingHub() {
   const [attDealId, setAttDealId] = useState('');
   const [attModel, setAttModel] = useState<AttributionModel>('linear');
   const [attValue, setAttValue] = useState(10000);
-   const { data: attribution } = useAttribution(attDealId || undefined, attModel, attValue);
+   const [attSubmitted, setAttSubmitted] = useState('');
+   const { data: attribution } = useAttribution(attSubmitted || undefined, attModel, attValue);
+   const serverAttribution = useServerAttribution();
     const { data: funnel = [] } = useMarketingFunnel();
     const { data: behaviorInsights } = useMarketingBehavioralInsights();
     const { data: campaignStats = [] } = useMarketingCampaignStats();
@@ -565,8 +567,29 @@ export default function MarketingHub() {
                   <Input type="number" value={attValue} onChange={(e) => setAttValue(Number(e.target.value))} />
                 </div>
               </div>
-              {attribution && (
-                <AttributionBreakdownChart allocations={attribution.allocations} totalValue={attribution.total_value} />
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  disabled={!attDealId.trim() || serverAttribution.isPending}
+                  onClick={() => serverAttribution.mutate({ deal_id: attDealId.trim(), model: attModel, deal_value: attValue })}
+                >
+                  {serverAttribution.isPending ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <BarChart3 className="w-4 h-4 mr-1" />}
+                  Calcular pela API
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!attDealId.trim()}
+                  onClick={() => setAttSubmitted(attDealId.trim())}
+                >
+                  Consultar direto
+                </Button>
+              </div>
+              {(serverAttribution.data ?? attribution) && (
+                <AttributionBreakdownChart
+                  allocations={(serverAttribution.data ?? attribution)!.allocations}
+                  totalValue={(serverAttribution.data ?? attribution)!.total_value}
+                />
               )}
               {!attDealId && (
                 <p className="text-xs text-muted-foreground italic">
