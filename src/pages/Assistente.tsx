@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Plus, Send, Sparkles, Pin, Trash2, MessageSquare, Loader2 } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -59,7 +58,7 @@ export default function Assistente() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Assistente IA | SINGU</title>
         <meta name="description" content="Converse com seu assistente IA: insights, redação, próximos passos e análise de relacionamentos." />
@@ -177,6 +176,6 @@ export default function Assistente() {
           </Card>
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 }

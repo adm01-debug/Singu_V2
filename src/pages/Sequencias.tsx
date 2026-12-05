@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { ListFilter, Play, Users, Zap, RefreshCw, BarChart3, Plus } from 'lucide-react';
  import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
@@ -40,7 +39,7 @@ export default function Sequencias() {
   ];
 
   return (
-    <AppLayout title="Sequências">
+    <>
       <SEOHead title="Sequências Multi-canal" description="Cadências automáticas: Email → WhatsApp → Ligação com pause-on-reply" />
        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/40 pb-6 p-4 md:p-6 mb-2">
          <div className="space-y-1">
@@ -172,6 +171,6 @@ export default function Sequencias() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </AppLayout>
+    </>
   );
 }

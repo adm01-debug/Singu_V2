@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { FileText, Plus, Edit, Trash2, Send, Copy, Eye, CheckCircle2, Clock, XCircle, Search } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -150,7 +149,7 @@ export default function Documentos() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Documentos & Assinaturas | SINGU CRM</title>
         <meta name="description" content="Gerencie templates de contratos, NDAs e propostas com assinatura eletrônica integrada." />
@@ -438,7 +437,7 @@ export default function Documentos() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </AppLayout>
+    </>
   );
 }
 

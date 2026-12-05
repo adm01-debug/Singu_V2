@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Header } from '@/components/layout/Header';
 import { Zap, Power, History, LayoutDashboard, Search, CalendarClock } from 'lucide-react';
 
@@ -44,7 +43,7 @@ export default function Automacoes() {
   const totalExecutions = rules.reduce((sum, r) => sum + r.execution_count, 0);
 
   return (
-    <AppLayout title="Automações">
+    <>
       <SEOHead title="Automações" description="Regras e fluxos automáticos para seu CRM" />
       <Header title="Automações & Workflows" subtitle="Crie regras automáticas: Se X acontecer → Faça Y" hideBack showAddButton addButtonLabel="Nova Automação" onAddClick={() => setFormOpen(true)} />
       <div className="p-4 md:p-6 space-y-6">
@@ -120,6 +119,6 @@ export default function Automacoes() {
         onSubmit={handleEdit}
         initialData={editingRule ?? undefined}
       />
-    </AppLayout>
+    </>
   );
 }

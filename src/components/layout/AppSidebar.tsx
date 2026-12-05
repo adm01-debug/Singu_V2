@@ -68,6 +68,8 @@ const navSections = [
     items: [
       { title: "Mapa", url: "/mapa-empresas", icon: MapPin },
       { title: "Territórios", url: "/territorios", icon: Globe },
+      { title: "Otimização de territórios", url: "/territory-optimization", icon: MapPin },
+      { title: "Rodízio", url: "/rodizio", icon: Users },
       { title: "Aprovações Follow-up", url: "/aprovacoes-follow-up", icon: MessageSquareCheck },
       { title: "ABM", url: "/abm", icon: Target },
       { title: "Lead Scoring", url: "/lead-scoring", icon: Gauge },
@@ -81,6 +83,8 @@ const navSections = [
        { title: "Landing Pages", url: "/landing-pages", icon: Globe },
        { title: "Sequências", url: "/sequencias", icon: ListFilter },
        { title: "Documentos", url: "/documentos", icon: BookOpen },
+       { title: "Campanhas", url: "/campanhas", icon: Megaphone },
+       { title: "SMS Marketing", url: "/sms-marketing", icon: MessageSquare },
        { title: "Assistente IA", url: "/assistente", icon: Bot },
     ],
   },

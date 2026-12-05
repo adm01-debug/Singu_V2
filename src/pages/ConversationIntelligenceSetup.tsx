@@ -1,4 +1,3 @@
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -8,7 +7,7 @@ import { ScorecardEditor } from "@/components/conversation-intel/ScorecardEditor
 export default function ConversationIntelligenceSetup() {
   const nav = useNavigate();
   return (
-    <AppLayout>
+    <>
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" aria-label="Voltar" onClick={() => nav("/conversation-intelligence")}><ArrowLeft className="h-4 w-4" /></Button>
@@ -23,6 +22,6 @@ export default function ConversationIntelligenceSetup() {
           <ScorecardEditor />
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 }

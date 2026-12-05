@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
  import { Mail, Plus, Send, FileEdit, Trash2, Eye, Clock, CheckCircle2, Search, BarChart3, Megaphone } from 'lucide-react';
  import { Link } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -62,7 +61,7 @@ export default function Campanhas() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Campanhas | SINGU</title>
         <meta name="description" content="Gerencie campanhas de email marketing com segmentação e métricas." />
@@ -244,6 +243,6 @@ export default function Campanhas() {
           onOpenChange={(o) => { if (!o) setSelectedCampaign(null); }}
         />
       </div>
-    </AppLayout>
+    </>
   );
 }

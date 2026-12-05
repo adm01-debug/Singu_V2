@@ -64,9 +64,9 @@ describe('AppRoutes: aninhamento do shell', () => {
     expect(screen.queryByTestId('shell')).toBeNull();
   });
 
-  it('/ fica fora da rota-pai — a página traz o próprio shell', async () => {
+  it('/ entra na rota-pai e a pagina nao monta shell proprio', async () => {
     await renderRota('/');
     expect(await screen.findByText('pagina:Index')).toBeInTheDocument();
-    expect(screen.queryByTestId('shell')).toBeNull();
+    expect(screen.getAllByTestId('shell')).toHaveLength(1);
   });
 });

@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -142,7 +141,7 @@ export default function FieldMappingDocs() {
   );
 
   return (
-    <AppLayout title="Mapeamento de Campos">
+    <>
       <div className="p-4 md:p-6 space-y-5 max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -294,6 +293,6 @@ export default function FieldMappingDocs() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }

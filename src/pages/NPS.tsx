@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Plus, Star, TrendingUp, MessageCircle, Trash2, CheckCircle2, Clock } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -39,7 +38,7 @@ export default function NPS() {
   const npsLabel = metrics.npsScore >= 75 ? 'Excelente' : metrics.npsScore >= 50 ? 'Ótimo' : metrics.npsScore >= 0 ? 'Bom' : 'Crítico';
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>NPS & CSAT | SINGU</title>
         <meta name="description" content="Pesquisas de satisfação NPS e CSAT, análise de promotores, detratores e feedback de clientes." />
@@ -203,6 +202,6 @@ export default function NPS() {
 
       <SendSurveyDialog open={sendOpen} onOpenChange={setSendOpen} />
       <AnswerSurveyDialog survey={answering} onOpenChange={(o) => !o && setAnswering(null)} />
-    </AppLayout>
+    </>
   );
 }

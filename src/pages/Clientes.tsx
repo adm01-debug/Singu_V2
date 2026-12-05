@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowDown, ArrowUp, Building2, Layers, Network, RefreshCw, Search, ShoppingCart, UserCheck, Users } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -162,7 +161,7 @@ export default function Clientes() {
   ], [dadosKpis]);
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Clientes 360 | SINGU</title>
         <meta name="description" content="Carteira de clientes, hierarquia de empresas e cooperativas, histórico de compras e ativação." />
@@ -447,6 +446,6 @@ export default function Clientes() {
           Dados vindos das views do CRM (clientes, hierarquia, cooperativas e histórico) com as permissões do seu usuário.
         </p>
       </div>
-    </AppLayout>
+    </>
   );
 }

@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { LayoutGrid } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -70,7 +69,7 @@ export default function BIAvancado() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>BI Avan\u00e7ado | SINGU</title>
         <meta name="description" content="Business Intelligence avan\u00e7ado com cohort, forecasting, rentabilidade e heat maps geogr\u00e1ficos." />
@@ -127,6 +126,6 @@ export default function BIAvancado() {
           </Tabs>
         )}
       </div>
-    </AppLayout>
+    </>
   );
 }

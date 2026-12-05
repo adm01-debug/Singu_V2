@@ -1,7 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 
 const GoalsDashboardWidget = lazy(() => import('@/components/gamification/GoalsDashboardWidget'));
@@ -14,7 +13,7 @@ const WidgetSkeleton = () => <Skeleton className="h-[200px] rounded-xl" />;
 
 export default function Metas() {
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Metas & Gamificação | SINGU</title>
         <meta name="description" content="Acompanhe suas metas, conquistas e ranking no SINGU CRM." />
@@ -63,6 +62,6 @@ export default function Metas() {
           </DashboardErrorBoundary>
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 }

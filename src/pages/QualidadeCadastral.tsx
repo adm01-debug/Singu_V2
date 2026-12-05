@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ClipboardCheck, Copy, ExternalLink, RefreshCw, Search, ShieldAlert } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -447,7 +446,7 @@ export default function QualidadeCadastral() {
   const carregandoKpis = pendencias.isLoading;
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Qualidade cadastral | SINGU</title>
         <meta
@@ -512,6 +511,6 @@ export default function QualidadeCadastral() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }

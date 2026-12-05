@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { BookOpen, Plus, Search, Tag, Trash2, Edit, Eye, ThumbsUp, ChevronDown } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -69,7 +68,7 @@ export default function KnowledgeBase() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Knowledge Base | SINGU</title>
         <meta name="description" content="Base de conhecimento interna — artigos, processos e FAQs para a equipe." />
@@ -212,6 +211,6 @@ export default function KnowledgeBase() {
           </DialogContent>
         </Dialog>
       </div>
-    </AppLayout>
+    </>
   );
 }

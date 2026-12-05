@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { Helmet } from 'react-helmet-async';
 import { LayoutGrid, Plus, X, BarChart3, Users, Building2, TrendingUp, Clock, Target, Activity, PieChart } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -100,7 +99,7 @@ export default function ReportBuilder() {
   const availableToAdd = AVAILABLE_WIDGETS.filter(w => !currentLayout.widgets.includes(w.id));
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Report Builder | SINGU</title>
         <meta name="description" content="Crie dashboards personalizados com widgets arrastáveis." />
@@ -188,6 +187,6 @@ export default function ReportBuilder() {
           </div>
         )}
       </div>
-    </AppLayout>
+    </>
   );
 }
