@@ -134,7 +134,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | AUDC-12 | OBSOLETO/DUPLICADO | 456 migrations; política forward-only | Não squash destrutivo; baseline futura opcional | Recriação limpa sem alterar ledger publicado |
 | AUDC-13 | AINDA REPRODUZÍVEL | ci.yml:10 job build-and-test sequencial | Paralelização do job principal | Gates independentes em paralelo sem perder dependências |
 | AR-01 | NÃO VERIFICADO NO RUNTIME | vitest.config.ts sem thresholds; percentual antigo não reexecutado | Medir cobertura core e definir gate | Relatório atual comprova meta, não só contagem de testes |
-| AR-02 | AINDA REPRODUZÍVEL | `src/pages/BIAvancado.tsx:9–35` tabs fixas; A:355 | Editor drag-and-drop prometido | Layout customizado salva e restaura |
+| AR-02 | RESOLVIDO NO CODIGO | .lovable/memory/index.md; src/pages/BIAvancado.tsx agora le a ordem/visibilidade salvas em dashboard_layouts; C/bi/BiLayoutEditor + H/useDashboardLayout salvam na conta; M/20261205170000 adiciona RLS e policy por usuario (aguardando aprovacao) | Editor drag-and-drop prometido | Layout customizado salva e restaura |
 | CT-02 | AINDA REPRODUZÍVEL | lighthouserc.json:13–19 usa warn; main desprotegida | Gate conforme CONTRIBUTING | Abaixo do orçamento falha check requerido |
 | TMP-01 | OBSOLETO/DUPLICADO | Script diagnóstico raiz sem integração; leak já coberto A1/HER-01 | Arquivar/remover sem executar | Build/CI não dependem de script ad-hoc |
 | GR-01 | AINDA REPRODUZÍVEL | Grafo existe; package.json:12 tem graphify:update, sem workflow automático | Atualização reproduzível e vínculo SHA | Grafo/index identificam revisão corrente |
