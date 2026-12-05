@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 export interface FeatureFlag {
   name: string;
@@ -10,9 +11,11 @@ export interface FeatureFlag {
 
 /**
  * Hook para consumir uma feature flag.
- * Retorna `true` apenas se a flag existir e estiver ativa.
+ * Sem `roles` na flag, vale para todos; com `roles`, só para quem tem algum dos papéis (FF-01).
  */
 export function useFeatureFlag(name: string) {
+  const { user } = useAuth();
+
   const { data, isLoading } = useQuery({
     queryKey: ["feature-flag", name],
     queryFn: async () => {
@@ -28,10 +31,29 @@ export function useFeatureFlag(name: string) {
     refetchOnWindowFocus: false,
   });
 
+  const roles = data?.roles ?? [];
+  const { data: hasAnyRole, isLoading: rolesLoading } = useQuery({
+    queryKey: ["feature-flag-roles", name, user?.id, roles],
+    queryFn: async () => {
+      if (!user) return false;
+      const checks = await Promise.all(
+        roles.map((role) => supabase.rpc("has_role", { _user_id: user.id, _role: role })),
+      );
+      const failed = checks.find((r) => r.error);
+      if (failed?.error) throw failed.error;
+      return checks.some((r) => !!r.data);
+    },
+    enabled: !!data?.enabled && !!user && roles.length > 0,
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+
+  const roleAllowed = roles.length === 0 ? true : !!hasAnyRole;
+
   return {
-    enabled: !!data?.enabled,
+    enabled: !!data?.enabled && roleAllowed,
     flag: data,
-    isLoading,
+    isLoading: isLoading || (roles.length > 0 && rolesLoading),
   };
 }
 
