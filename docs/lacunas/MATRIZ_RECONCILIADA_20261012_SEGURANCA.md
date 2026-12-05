@@ -95,8 +95,8 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | MEM-F36; CL-01 | AINDA REPRODUZÍVEL | F/process-webhook-dlq:27 exige cron; chamada manual documentada A:160 | Autorização manual e agenda | Replay autorizado/idempotente; sem secret não executa |
 | MEM-F37; CL-02 | AINDA REPRODUZÍVEL | F/incoming-webhook:95–331 sem chamada ai-suggest-mapping/mapping_drift | Pipeline de drift; IA segue adiada | Drift sinalizado, sem remapeamento silencioso |
 | MEM-F39 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | F/ask-crm:64–65 exige LOVABLE_API_KEY; hardening parcial:117–182 | Ver AUDC-01 antes de habilitar | Sem chave indisponível explícito; sem dados cruzados |
-| MEM-A01 | AINDA REPRODUZÍVEL | `scripts/lint-providers.cjs` existe; sem hook/workflow versionado ligado | Integração de validação | Violação de provider bloqueia check executado |
-| MEM-M01 | AINDA REPRODUZÍVEL | `scripts/migration/verify/full-audit.sh:14–80` lista diferente da promessa | Corrigir contagem/escopo | Inventário gerado corresponde aos checks executados |
+| MEM-A01 | RESOLVIDO NO CODIGO | package.json script check:providers; .github/workflows/ci.yml passo Provider order guard; scripts/lint-providers.test.mjs 3/3 (valida, ordem invertida, arvore vazia) | Integração de validação | Violação de provider bloqueia check executado |
+| MEM-M01 | RESOLVIDO NO CODIGO | scripts/migration/verify/full-audit.sh --verificar-lista -> rc=0: 26 FATAL + 43 WARN + 10 FORA = 79 = todos os *.sql; --listar tambem devolve 79 linhas | Corrigir contagem/escopo | Inventário gerado corresponde aos checks executados |
 | MEM-M02 | NÃO VERIFICADO NO RUNTIME | full-audit.sh:10 exige DEST_DB_URL; workflows não agendam bateria | Scheduler externo | Execução periódica datada e falha alertada |
 | MEM-M03; NV-07 | NÃO VERIFICADO NO RUNTIME | Configs em monitoring; A:191,407 | Deployment/exporters/canais | Métrica coletada e alerta entregue ao canal real |
 | MEM-M04; NV-09 | NÃO VERIFICADO NO RUNTIME | Revokes históricos e grants posteriores M/20261011195900*:130–133 | ACL efetiva por tabela/coluna | Cliente legítimo funciona; usuário alheio negado |
