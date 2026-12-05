@@ -66,3 +66,39 @@ Deno.test("rateLimit: scoped CORS headers use request origin when Request provid
   // CORS headers may or may not echo the origin depending on allowlist, but must not throw
   assertEquals(res!.status, 429);
 });
+Deno.test("rateLimit.checkAsync: cai para memoria quando nao ha SUPABASE_URL", async () => {
+  const savedUrl = Deno.env.get("SUPABASE_URL");
+  const savedKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  Deno.env.delete("SUPABASE_URL");
+  Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+  try {
+    const limiter = rateLimit({ windowMs: 60_000, max: 1 });
+    assertEquals(await limiter.checkAsync("cs6-a"), null);
+    const res = await limiter.checkAsync("cs6-a");
+    assert(res instanceof Response, "memoria deve barrar a segunda chamada");
+    assertEquals(res!.status, 429);
+  } finally {
+    if (savedUrl) Deno.env.set("SUPABASE_URL", savedUrl);
+    if (savedKey) Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", savedKey);
+  }
+});
+
+Deno.test("rateLimit.checkAsync: banco fora do ar nao libera nem quebra o handler", async () => {
+  const savedUrl = Deno.env.get("SUPABASE_URL");
+  const savedKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  // Host inexistente: a chamada falha rapido e o helper tem que cair para memoria.
+  Deno.env.set("SUPABASE_URL", "http://127.0.0.1:9");
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-service-key");
+  try {
+    const limiter = rateLimit({ windowMs: 60_000, max: 2 });
+    assertEquals(await limiter.checkAsync("cs6-b"), null);
+    assertEquals(await limiter.checkAsync("cs6-b"), null);
+    const res = await limiter.checkAsync("cs6-b");
+    assert(res instanceof Response, "deve barrar no fallback");
+    assertEquals(res!.status, 429);
+  } finally {
+    if (savedUrl) Deno.env.set("SUPABASE_URL", savedUrl); else Deno.env.delete("SUPABASE_URL");
+    if (savedKey) Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", savedKey);
+    else Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+  }
+});
