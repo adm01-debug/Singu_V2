@@ -3,7 +3,7 @@ import { rateLimit } from "../_shared/rate-limit.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 30 });
 
-Deno.serve((req) => {
+Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "GET") {
@@ -11,7 +11,7 @@ Deno.serve((req) => {
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const limited = limiter.check(ip, req);
+  const limited = await limiter.checkAsync(ip, req);
   if (limited) return limited;
 
   const url = new URL(req.url);

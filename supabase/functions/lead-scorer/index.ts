@@ -173,7 +173,7 @@ async function handleRequest(req: Request) {
   const serviceCaller = isServiceRoleCaller(auth);
   const userId = serviceCaller ? undefined : auth;
 
-  const limited = userId ? limiter.check(userId, req) : null;
+  const limited = userId ? await limiter.checkAsync(userId, req) : null;
   if (limited) return limited;
 
   const supabase = createClient<ScoringDatabase>(

@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
     serviceRoleCaller = isServiceRoleCaller(auth);
     callerUserId = serviceRoleCaller ? "" : auth;
     if (callerUserId) {
-      const rl = limiter.check(callerUserId, req);
+      const rl = await limiter.checkAsync(callerUserId, req);
       if (rl) return rl;
     }
   }

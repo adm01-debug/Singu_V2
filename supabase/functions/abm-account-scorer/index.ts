@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
   if (typeof authResult !== "string") return authResult;
   const userId = authResult;
 
-  const limited = limiter.check(userId, req);
+  const limited = await limiter.checkAsync(userId, req);
   if (limited) {
     log.warn("rate_limit_exceeded", { userId });
     return limited;

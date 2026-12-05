@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
   const userId = authResult;
 
   // ── Rate limit (keyed by userId, not IP — avoids shared-NAT false positives) ──
-  const limited = limiter.check(userId, req);
+  const limited = await limiter.checkAsync(userId, req);
   if (limited) return limited;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 256 * 1024);

@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
   if (auth instanceof Response) return auth;
 
   if (!isServiceRoleCaller(auth)) {
-    const rl = limiter.check(auth, req);
+    const rl = await limiter.checkAsync(auth, req);
     if (rl) return rl;
   }
 

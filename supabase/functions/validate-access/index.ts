@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
   if (authResult instanceof Response) return authResult;
   const userId = authResult;
 
-  const rl = limiter.check(userId, req);
+  const rl = await limiter.checkAsync(userId, req);
   if (rl) return rl;
 
   const { body: raw, error: bodyError } = await guardBody(req, 16 * 1024);

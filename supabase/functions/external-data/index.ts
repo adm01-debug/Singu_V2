@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
 
   const isSvc = isServiceRoleCaller(userId);
   if (!isSvc) {
-    const limited = limiter.check(userId, req);
+    const limited = await limiter.checkAsync(userId, req);
     if (limited) return limited;
   }
 

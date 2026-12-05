@@ -303,7 +303,7 @@ async function authorizeCaller(req: Request): Promise<{ userId: string | null } 
   if (req.headers.has('x-cron-secret')) return (await requireCronSecret(req)) ?? { userId: null };
   let userId: string;
   try { userId = await authenticateRequest(req); } catch { return jsonError('Unauthorized', 401, req); }
-  return userLimiter.check(userId, req) ?? { userId };
+  return (await userLimiter.checkAsync(userId, req)) ?? { userId };
 }
 
 /** Agendamento envia ao endereço configurado; pela tela, só quando o usuário pediu o e-mail de teste. */

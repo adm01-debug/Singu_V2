@@ -189,7 +189,7 @@ Deno.serve(async (req) => {
 
   // F/F60: página de status pública — rate limit por IP, sem exigência de autenticação
   const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const rl = limiter.check(clientIp, req);
+  const rl = await limiter.checkAsync(clientIp, req);
   if (rl) return rl;
 
   const startTime = Date.now();

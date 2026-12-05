@@ -183,7 +183,7 @@ Deno.serve(async (req) => {
   // RUNBOOK secao C: endpoint publico de monitoramento, sem JWT.
   // Rate limit por IP, como em system-health, para nao expor scraping livre.
   const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const limited = limiter.check(clientIp, req);
+  const limited = await limiter.checkAsync(clientIp, req);
   if (limited) return limited;
 
   const start = Date.now();

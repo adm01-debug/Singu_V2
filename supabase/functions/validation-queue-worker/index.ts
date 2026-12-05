@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
   if (guard instanceof Response) return guard;
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "worker";
-  const limited = limiter.check(ip, req);
+  const limited = await limiter.checkAsync(ip, req);
   if (limited) return limited;
 
   try {

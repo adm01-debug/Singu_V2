@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   if (caller instanceof Response) return caller;
   const { userId, email: userEmail } = caller;
 
-  const limited = limiter.check(userId, req);
+  const limited = await limiter.checkAsync(userId, req);
   if (limited) return limited;
 
   log.info("request_received", { method: req.method, userId });

@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
     }
     userId = contact.user_id;
     if (!isInternal) {
-      const limited = limiter.check(userId, req);
+      const limited = await limiter.checkAsync(userId, req);
       if (limited) return limited;
     }
 
