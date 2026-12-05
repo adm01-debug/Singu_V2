@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "41f8583482726b8d833ba414603a6bf3ca3168c9",
+  "sha": "7e3ca88d77fffbda9e8549ac63cff909e91d7e7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-04 22:58 UTC",
-  "files_total": 4182,
+  "generated_at": "2026-12-05 13:01 UTC",
+  "files_total": 4183,
   "code_files": 3696,
   "code_lines": 496323
  },
@@ -314891,10 +314891,19 @@
   }
  },
  "git": {
-  "sha": "41f8583482726b8d833ba414603a6bf3ca3168c9",
+  "sha": "7e3ca88d77fffbda9e8549ac63cff909e91d7e7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7e3ca88",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)",
+    "files": [
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
+    ]
+   },
    {
     "sha": "41f8583",
     "date": "2026-12-04",
@@ -315235,15 +315244,6 @@
      "src/hooks/useBulkImport.cancelamento.test.tsx",
      "src/hooks/useBulkImport.ts"
     ]
-   },
-   {
-    "sha": "a738812",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore(docs): guia de onboarding deixa de ensinar o que não funciona (#455)",
-    "files": [
-     "docs/ONBOARDING.md"
-    ]
    }
   ],
   "hot_files": [
@@ -315296,6 +315296,10 @@
     2
    ],
    [
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    1
+   ],
+   [
     "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
     1
    ],
@@ -315321,10 +315325,6 @@
    ],
    [
     "supabase/functions/_shared/validation-lease-contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-webhook-dlq/destino.ts",
     1
    ]
   ]

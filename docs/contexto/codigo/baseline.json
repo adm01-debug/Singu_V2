@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41f8583482726b8d833ba414603a6bf3ca3168c9",
+  "commit": "7e3ca88d77fffbda9e8549ac63cff909e91d7e7e",
   "branch": "main",
-  "data_commit": "2026-12-04T19:52:04-03:00",
+  "data_commit": "2026-12-05T11:38:50Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e3ca88",
+    "data": "2026-12-05",
+    "assunto": "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)"
+   },
    {
     "sha": "41f8583",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "90be820",
     "data": "2026-12-03",
     "assunto": "feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)"
-   },
-   {
-    "sha": "46eedc0",
-    "data": "2026-12-03",
-    "assunto": "fix(ux): links do painel, datas importantes e admin viram navegacao interna (ROT-01, ROT-04) (#462)"
    }
   ],
-  "arquivos_mudados_7d": 298,
+  "arquivos_mudados_7d": 299,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": "inventario/estado/tabelas-uso.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 9
    },
    {
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 8
    },
    {
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4077,
+  "arquivos_total": 4078,
   "arquivos_codigo": 2374,
   "linhas_codigo": 436936,
   "rotas": 129,
@@ -343,7 +343,7 @@
   "testes": 324,
   "workflows": 14,
   "scripts": 304,
-  "docs_md": 169
+  "docs_md": 170
  },
  "por_pasta": {
   "commitlint.config.cjs": {

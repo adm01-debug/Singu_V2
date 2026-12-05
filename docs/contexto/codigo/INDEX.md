@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41f8583482726b8d833ba414603a6bf3ca3168c9` (2026-12-04T19:52:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7e3ca88d77fffbda9e8549ac63cff909e91d7e7e` (2026-12-05T11:38:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2207), SQL (1321), Markdown (169), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2207), SQL (1321), Markdown (170), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4077 |
+| arquivos_total | 4078 |
 | arquivos_codigo | 2374 |
 | linhas_codigo | 436936 |
 | rotas | 129 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 324 |
 | workflows | 14 |
 | scripts | 304 |
-| docs_md | 169 |
+| docs_md | 170 |
 
 ## Onde ficam as coisas
 - telas: src/pages (128)
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 26745 nós · 42998 arestas · 3123 comunidades · grafo do commit `41f85834`
-- comunidades maiores: @tanstack/react-query (348), useAuth (333), react (297), _shared/auth.ts (292), 02_tables.sql (259), ref_types (235), ref_lib (226), 📖 Dicionário de Dados — SINGU CRM (224), lucide-react (221), ref_hooks (217), react-router-dom (213), withAuth (212)
+- 28519 nós · 44773 arestas · 3183 comunidades · grafo do commit `7e3ca88d`
+- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (528), Iniciado e parado no meio (360) (361), ref_lib (336), lucide-react (315), framer-motion (297), _shared/auth.ts (293), react (280), Planejado, nunca iniciado (263) (264), ref_types (262), 02_tables.sql (259), ref_components (245)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -485,12 +485,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (12)
 - inventario/estado/edges.json (11)
 - package-lock.json (11)
-- docs/qa/security-definer-audit.md (10)
+- docs/qa/security-definer-audit.md (9)
 - inventario/estado/banco.json (9)
 - inventario/estado/tabelas-uso.json (9)
-- tests/rls/security_definer_hardening.sql (9)
 - scripts/automation.config.json (8)
 - scripts/docs/citacoes-baseline.json (8)
+- src/components/layout/MobileSidebarDrawer.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -607,10 +607,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
 - `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (327 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
-- subpastas de docs/: docs/adr (25), docs/auditoria (18), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (2), docs/dr (2), docs/dr-drills (2), docs/runbooks (2), docs/ci (1), docs/pendencias (1), docs/perf (1)
+- subpastas de docs/: docs/adr (25), docs/auditoria (19), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (2), docs/dr (2), docs/dr-drills (2), docs/runbooks (2), docs/ci (1), docs/pendencias (1), docs/perf (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `7e3ca88` docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)
 - 2026-12-04 `41f8583` fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)
 - 2026-12-04 `14d6c5e` fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)
 - 2026-12-04 `9cc723f` fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `228be5b` chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)
 - 2026-12-04 `f3a7934` chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)
 - 2026-12-04 `f5d9e27` fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)
-- 2026-12-04 `7b833a0` fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
