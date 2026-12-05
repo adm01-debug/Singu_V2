@@ -20,8 +20,10 @@ import { useEffect, useState, useCallback, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { SIDEBAR_PENDING_BADGES } from "@/components/layout/sidebarPendingBadges";
+import { SectionPendingTotalBadge } from "@/components/layout/SidebarPendingBadge";
 import { QuickAddMenuTrigger } from "@/components/quick-add/QuickAddMenuTrigger";
 import { VersionBadge } from "@/components/docs/VersionBadge";
+import { SidebarQuickAccess } from "@/components/layout/SidebarQuickAccess";
 
 const navSections = [
   {
@@ -216,6 +218,7 @@ function AppSidebarInner() {
 
       {/* ─── Navigation ─── */}
       <SidebarContent className="px-2" role="navigation" aria-label="Menu principal">
+        {!collapsed && <SidebarQuickAccess userId={user?.id} enabled={!rbacLoading && !rbacError} />}
         {visibleSections.map((section, sectionIdx) => {
           const isCollapsedSection = sectionCollapsed[section.key] && !collapsed;
           return (
@@ -231,6 +234,15 @@ function AppSidebarInner() {
                   <SidebarGroupLabel className="text-[10px] uppercase tracking-widest text-muted-foreground/70 pointer-events-none p-0 h-auto font-medium">
                     {section.label}
                   </SidebarGroupLabel>
+                  {(() => {
+                    const urls = section.items.map(i => i.url).filter(u => SIDEBAR_PENDING_BADGES[u]);
+                    if (urls.length === 0) return null;
+                    return (
+                      <span className="ml-auto mr-1">
+                        <SectionPendingTotalBadge urls={urls} tone={section.key === "principal" ? "alerta" : "neutro"} />
+                      </span>
+                    );
+                  })()}
                   <ChevronDown
                     className={cn(
                       "h-3 w-3 text-muted-foreground/30 transition-transform duration-200",

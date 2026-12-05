@@ -6,9 +6,9 @@ import { useModalHistory } from '@/hooks/useModalHistory';
 import {
   Building2, Users, MessageSquare, Search, Zap, Mic, Sparkles, MessageCircleQuestion, ArrowRight,
   LayoutDashboard, CalendarDays, Lightbulb, Bell, Settings,
-  UserPlus, Building, MessagesSquare,
+  UserPlus, Building, MessagesSquare, Filter,
 } from 'lucide-react';
-import { CommandDialog, CommandEmpty, CommandInput, CommandList } from '@/components/ui/command';
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { supabase } from '@/integrations/supabase/client';
 import { toTitleCase } from '@/lib/formatters';
 import { useAuth } from '@/hooks/useAuth';
@@ -23,6 +23,8 @@ import { SearchResultGroups } from './global-search/SearchResultGroups';
 import { SearchLocalGroups } from './global-search/SearchLocalGroups';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { parseSearchQuery, suggestPrefixes, suggestTerms, type SearchScope } from '@/lib/searchPrefixes';
+import { addRecentItem, getRecentItems, type RecentEntityItem } from '@/lib/recentItems';
 
 const LazyVoiceOverlay = lazy(() => import('./VoiceSearchOverlayConnected'));
 
@@ -34,13 +36,7 @@ interface SearchResult {
   meta?: string;
 }
 
-interface RecentItem {
-  id: string;
-  type: 'contact' | 'company' | 'interaction' | 'page';
-  title: string;
-  path: string;
-  timestamp: number;
-}
+type RecentItem = RecentEntityItem;
 
 interface GlobalSearchProps {
   open: boolean;
@@ -66,25 +62,6 @@ const quickActions = [
   { id: 'new-interaction', label: 'Nova Interação', description: 'Registrar uma nova interação', icon: MessagesSquare, shortcut: 'I', color: 'warning', path: '/interacoes?new=true' },
 ];
 
-const MAX_RECENT_ITEMS = 5;
-
-function recentItemsKey(userId?: string) {
-  return `command-palette-recent-${userId ?? 'anon'}`;
-}
-
-function getRecentItems(key: string): RecentItem[] {
-  try {
-    const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : [];
-  } catch { return []; }
-}
-
-function addRecentItem(key: string, item: Omit<RecentItem, 'timestamp'>) {
-  const recent = getRecentItems(key);
-  const filtered = recent.filter(r => !(r.id === item.id && r.type === item.type));
-  try { localStorage.setItem(key, JSON.stringify([{ ...item, timestamp: Date.now() }, ...filtered].slice(0, MAX_RECENT_ITEMS))); } catch { /* quota/private */ }
-}
-
 function normalizeText(text: string): string {
   return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -97,6 +74,9 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
   const setVoiceOpen = useCallback((v: boolean) => { setVoiceOpenInternal(v); onVoiceModeChange?.(v); }, [onVoiceModeChange]);
   const [isLoading, setIsLoading] = useState(false);
   const [recentItems, setRecentItems] = useState<RecentItem[]>([]);
+  // PD-2.3: `@empresa`, `@contato`, `@interação` restringem o tipo pesquisado.
+  const parsedQuery = useMemo(() => parseSearchQuery(query), [query]);
+  const searchScope: SearchScope = parsedQuery.scope;
   const searchGenRef = useRef(0);
   const [semanticMode, setSemanticMode] = useState(false);
   const [conversationalMode, setConversationalMode] = useState(false);
@@ -156,12 +136,31 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     },
   }), []);
 
-  const filteredNavigation = useMemo(() => query.trim() ? navigationFuse.search(normalizeText(query)).map(r => r.item) : navigationItems, [query, navigationFuse]);
-  const filteredQuickActions = useMemo(() => query.trim() ? quickActionsFuse.search(normalizeText(query)).map(r => r.item) : quickActions, [query, quickActionsFuse]);
+  // Navegação e ações rápidas ignoram o prefixo `@` (é escopo de entidade, não texto).
+  const localQuery = parsedQuery.rawPrefix ? parsedQuery.term : query;
+  const filteredNavigation = useMemo(() => localQuery.trim() ? navigationFuse.search(normalizeText(localQuery)).map(r => r.item) : navigationItems, [localQuery, navigationFuse]);
+  const filteredQuickActions = useMemo(() => localQuery.trim() ? quickActionsFuse.search(normalizeText(localQuery)).map(r => r.item) : quickActions, [localQuery, quickActionsFuse]);
   const filteredRecent = useMemo(() => {
-    if (!query.trim()) return recentItems;
-    return new Fuse(recentItems, { keys: ['title'], threshold: 0.4, ignoreLocation: true }).search(query).map(r => r.item);
-  }, [query, recentItems]);
+    if (!localQuery.trim()) return recentItems;
+    return new Fuse(recentItems, { keys: ['title'], threshold: 0.4, ignoreLocation: true }).search(localQuery).map(r => r.item);
+  }, [localQuery, recentItems]);
+
+  // PD-10.4: sugestões enquanto digita — prefixos (`@`) e termos já conhecidos.
+  const prefixSuggestions = useMemo(() => suggestPrefixes(query), [query]);
+  const termSuggestions = useMemo(() => {
+    if (prefixSuggestions.length > 0 || parsedQuery.invalidPrefix) return [];
+    const candidates = [
+      ...recentItems.map(r => r.title),
+      ...results.contacts.map(r => r.title),
+      ...results.companies.map(r => r.title),
+      ...results.interactions.map(r => r.title),
+    ];
+    return suggestTerms(parsedQuery.term, candidates);
+  }, [prefixSuggestions.length, parsedQuery.invalidPrefix, parsedQuery.term, recentItems, results]);
+
+  const applyPrefix = useCallback((token: string) => {
+    setQuery(`${token} `);
+  }, []);
 
   // Read ?q= from URL only when palette opens (deep-link entry). No reactive sync to avoid infinite loops.
   useEffect(() => {
@@ -169,13 +168,13 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     const params = new URLSearchParams(window.location.search);
     const urlQuery = params.get('q') ?? '';
     setQuery((prev) => (prev === urlQuery ? prev : urlQuery));
-    setRecentItems(getRecentItems(recentItemsKey(user?.id)));
+    setRecentItems(getRecentItems(user?.id));
   // eslint-disable-next-line react-hooks/exhaustive-deps -- deps estáveis (storage keys/user id/refs) — adicionar causaria re-execução desnecessária ou loop
   }, [open]);
 
   const handleNavigate = useCallback((path: string, label: string) => {
     onOpenChange(false);
-    addRecentItem(recentItemsKey(user?.id), { id: path, type: 'page', title: label, path });
+    addRecentItem(user?.id, { id: path, type: 'page', title: label, path });
     navigate(path);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- deps estáveis (storage keys/user id/refs) — adicionar causaria re-execução desnecessária ou loop
   }, [onOpenChange, navigate]);
@@ -199,8 +198,9 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [open, handleQuickAction, handleNavigate]);
 
-  const performSearch = useCallback(async (searchQuery: string) => {
+  const performSearch = useCallback(async (searchQuery: string, scope: SearchScope = 'all') => {
     if (!searchQuery.trim() || !user) { setResults({ contacts: [], companies: [], interactions: [] }); return; }
+    const empty = { contacts: [], companies: [], interactions: [] };
 
     const gen = ++searchGenRef.current;
 
@@ -212,19 +212,19 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
       });
       if (gen !== searchGenRef.current) return;
       setResults({
-        contacts: sem.contacts.map(c => ({
+        contacts: scope !== 'all' && scope !== 'contacts' ? [] : sem.contacts.map(c => ({
           id: c.id, type: 'contact' as const,
           title: `${c.first_name ?? ''} ${c.last_name ?? ''}`.trim() || 'Contato',
           subtitle: c.role_title || c.email || undefined,
           meta: c.phone || undefined,
         })),
-        companies: sem.companies.map(c => ({
+        companies: scope !== 'all' && scope !== 'companies' ? [] : sem.companies.map(c => ({
           id: c.id, type: 'company' as const,
           title: toTitleCase(c.name),
           subtitle: c.industry || undefined,
           meta: c.city && c.state ? `${c.city}, ${c.state}` : undefined,
         })),
-        interactions: sem.interactions.map(i => ({
+        interactions: scope !== 'all' && scope !== 'interactions' ? [] : sem.interactions.map(i => ({
           id: i.id, type: 'interaction' as const,
           title: i.title || 'Interação',
           subtitle: i.type,
@@ -235,11 +235,14 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     }
 
     setIsLoading(true);
+    const wantsContacts = scope === 'all' || scope === 'contacts';
+    const wantsCompanies = scope === 'all' || scope === 'companies';
+    const wantsInteractions = scope === 'all' || scope === 'interactions';
     try {
       const [contactsResponse, companiesResponse, interactionsResponse] = await Promise.all([
-        supabase.rpc('search_contacts_unaccent', { p_user_id: user.id, p_query: searchQuery.trim(), p_limit: 5 }),
-        supabase.rpc('search_companies_unaccent', { p_user_id: user.id, p_query: searchQuery.trim(), p_limit: 5 }),
-        supabase.rpc('search_interactions_unaccent', { p_user_id: user.id, p_query: searchQuery.trim(), p_limit: 5 }),
+        wantsContacts ? supabase.rpc('search_contacts_unaccent', { p_user_id: user.id, p_query: searchQuery.trim(), p_limit: 5 }) : Promise.resolve({ data: [], error: null }),
+        wantsCompanies ? supabase.rpc('search_companies_unaccent', { p_user_id: user.id, p_query: searchQuery.trim(), p_limit: 5 }) : Promise.resolve({ data: [], error: null }),
+        wantsInteractions ? supabase.rpc('search_interactions_unaccent', { p_user_id: user.id, p_query: searchQuery.trim(), p_limit: 5 }) : Promise.resolve({ data: [], error: null }),
       ]);
       if (gen !== searchGenRef.current) return;
       if (contactsResponse.error || companiesResponse.error || interactionsResponse.error) throw contactsResponse.error || companiesResponse.error || interactionsResponse.error;
@@ -255,7 +258,7 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
 
       let externalContacts: SearchResult[] = [];
       try {
-        const { data: extResults } = await queryExternalData<SearchContact>({ table: 'vw_search_contacts', filters: [{ type: 'eq', column: 'user_id', value: user?.id ?? '' }], search: { term: searchQuery.trim(), columns: ['full_name', 'nome_tratamento', 'email', 'phone'] }, range: { from: 0, to: 4 } });
+        const { data: extResults } = wantsContacts ? await queryExternalData<SearchContact>({ table: 'vw_search_contacts', filters: [{ type: 'eq', column: 'user_id', value: user?.id ?? '' }], search: { term: searchQuery.trim(), columns: ['full_name', 'nome_tratamento', 'email', 'phone'] }, range: { from: 0, to: 4 } }) : { data: [] as SearchContact[] };
         if (extResults?.length) {
           const localIdSet = new Set(localIds);
           externalContacts = extResults.filter(e => !localIdSet.has(e.id)).map(e => ({ id: e.id, type: 'contact' as const, title: e.full_name, subtitle: e.company || e.email || undefined, meta: e.phone || undefined }));
@@ -273,15 +276,18 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
       const msg = error instanceof Error ? error.message : 'Não foi possível completar a busca agora.';
       logger.error('Search error:', { error: msg });
       toast.error(parseApiError(error, 'Não foi possível completar a busca agora.'));
-      setResults({ contacts: [], companies: [], interactions: [] });
+      setResults({ ...empty });
     } finally { if (gen === searchGenRef.current) setIsLoading(false); }
   }, [user, semanticMode, semanticSearch]);
 
   useEffect(() => {
     if (conversationalMode) return; // não disparar lexical/semântica em modo conversacional
-    const timer = setTimeout(() => performSearch(query), semanticMode ? 450 : 300);
+    // Só o texto depois do prefixo vai para a busca; `@` sozinho abre as opções.
+    const term = parsedQuery.term;
+    if (parsedQuery.invalidPrefix || !term.trim()) { setResults({ contacts: [], companies: [], interactions: [] }); return; }
+    const timer = setTimeout(() => performSearch(term, searchScope), semanticMode ? 450 : 300);
     return () => clearTimeout(timer);
-  }, [query, performSearch, semanticMode, conversationalMode]);
+  }, [query, parsedQuery, searchScope, performSearch, semanticMode, conversationalMode]);
   useEffect(() => {
     if (open) return;
     setQuery('');
@@ -334,11 +340,12 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     else if (item.entity === 'deals') navigate('/pipeline');
   }, [navigate, onOpenChange]);
 
-  const handleSelect = (result: SearchResult) => { onOpenChange(false); const path = result.type === 'contact' ? `/contatos/${result.id}` : result.type === 'company' ? `/empresas/${result.id}` : '/interacoes'; addRecentItem(recentItemsKey(user?.id), { id: result.id, type: result.type, title: result.title, path }); navigate(path); };
+  const handleSelect = (result: SearchResult) => { onOpenChange(false); const path = result.type === 'contact' ? `/contatos/${result.id}` : result.type === 'company' ? `/empresas/${result.id}` : '/interacoes'; addRecentItem(user?.id, { id: result.id, type: result.type, title: result.title, path }); navigate(path); };
   const handleRecentSelect = (item: RecentItem) => { onOpenChange(false); navigate(item.path); };
 
   const hasResults = results.contacts.length > 0 || results.companies.length > 0 || results.interactions.length > 0;
-  const hasLocalResults = filteredNavigation.length > 0 || filteredQuickActions.length > 0 || filteredRecent.length > 0;
+  const hasLocalResults = filteredNavigation.length > 0 || filteredQuickActions.length > 0 || filteredRecent.length > 0
+    || prefixSuggestions.length > 0 || termSuggestions.length > 0;
   const isMac = typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
   const modKey = isMac ? '⌘' : 'Ctrl';
   const effectiveLoading = semanticMode ? semantic.loading : isLoading;
@@ -430,7 +437,7 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
             )}
           </div>
         ) : (
-          <CommandInput placeholder={semanticMode ? 'Busca semântica: descreva o que procura…' : 'Buscar contatos, empresas, navegar ou executar ações...'} value={query} onValueChange={setQuery} />
+          <CommandInput placeholder={semanticMode ? 'Busca semântica: descreva o que procura…' : 'Buscar contatos, empresas, navegar ou executar ações... (@empresa, @contato)'} value={query} onValueChange={setQuery} />
         )}
 
         <CommandList className="max-h-[400px]">
@@ -504,6 +511,18 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
             </div>
           ) : (
             <>
+              {parsedQuery.scope !== 'all' && (
+                <div className="px-4 py-1.5 text-[11px] text-muted-foreground border-b border-border/50 flex items-center gap-1.5">
+                  <Filter className="w-3 h-3 text-primary" />
+                  <span>Filtrando por: <strong className="text-foreground">{parsedQuery.rawPrefix}</strong></span>
+                  <button type="button" onClick={() => setQuery(parsedQuery.term)} className="ml-auto text-primary hover:underline">remover filtro</button>
+                </div>
+              )}
+              {parsedQuery.invalidPrefix && (
+                <div className="px-4 py-1.5 text-[11px] text-muted-foreground border-b border-border/50">
+                  Prefixo <strong className="text-foreground">{parsedQuery.invalidPrefix}</strong> desconhecido. Use <span className="font-mono">@empresa</span>, <span className="font-mono">@contato</span> ou <span className="font-mono">@interação</span>.
+                </div>
+              )}
               {query && !effectiveLoading && <div className="sr-only" aria-live="polite" aria-atomic="true">{hasResults ? `${results.contacts.length + results.companies.length + results.interactions.length} resultados encontrados` : 'Nenhum resultado encontrado'}</div>}
               {query && effectiveLoading && <div className="flex items-center justify-center py-8"><div className="flex flex-col items-center gap-3"><div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" /><p className="text-sm text-muted-foreground">{semanticMode ? 'Buscando com IA...' : 'Buscando...'}</p></div></div>}
               {semanticMode && hasResults && semantic.variations.length > 1 && (
@@ -515,6 +534,23 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
                   ))}
                   {semantic.cached && <span className="ml-auto text-[10px] opacity-60">cache</span>}
                 </div>
+              )}
+
+              {(prefixSuggestions.length > 0 || termSuggestions.length > 0) && (
+                <CommandGroup heading={<div className="flex items-center gap-2"><Sparkles className="w-3 h-3" /><span>{prefixSuggestions.length > 0 ? 'Filtrar por' : 'Sugestões'}</span></div>}>
+                  {prefixSuggestions.map(p => (
+                    <CommandItem key={p.token} value={`prefix-${p.scope}`} onSelect={() => applyPrefix(p.token)} className="gap-3">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary"><Filter className="w-4 h-4" /></div>
+                      <div className="flex-1"><p className="font-medium">{p.token}</p><p className="text-xs text-muted-foreground">Buscar só em {p.label.toLowerCase()} — ex.: {p.hint}</p></div>
+                    </CommandItem>
+                  ))}
+                  {termSuggestions.map(term => (
+                    <CommandItem key={`term-${term}`} value={`term-${term}`} onSelect={() => setQuery(parsedQuery.rawPrefix ? `${parsedQuery.rawPrefix} ${term}` : term)} className="gap-3">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-muted"><Search className="w-4 h-4" /></div>
+                      <div className="flex-1"><p className="font-medium truncate">{term}</p></div>
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
               )}
 
               <SearchResultGroups results={results} onSelect={handleSelect} />
