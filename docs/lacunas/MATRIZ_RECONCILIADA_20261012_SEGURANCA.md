@@ -106,7 +106,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | README-01; HO-01; AR-03 | RESOLVIDO NO CODIGO | README.md:116 conta 116 edge functions (conferido contra supabase/functions); migrations e demais paths conferidos | Gerar números/paths atuais | Docs batem com artefato do SHA |
 | README-02 | RESOLVIDO NO CODIGO | Link para audit_report.pdf removido; o arquivo nao existe no repo (so audit_report.md) | Corrigir link/gerar artefato | Link abre relatório correto |
 | README-03; HO-02 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | F/evolution-api; integração sem chaves por decisão | WhatsApp adiado; A10 antes de reabrir | Não prometer envio/reconexão disponível |
-| README-04; AUDC-05 | AINDA REPRODUZÍVEL | F/send-push-notification:44–51 envia JSON com header aes128gcm; `src/lib/pushNotifications.ts:4–6` exemplo | VAPID/criptografia Web Push | Push entregue em navegador real; payload corretamente cifrado |
+| README-04; AUDC-05 | RESOLVIDO NO CODIGO | FALSO POSITIVO: o envio usa web-push sendNotification (_shared/push.ts:133), que cifra aes128gcm e assina VAPID; header nao e escrito a mao | VAPID/criptografia Web Push | Push entregue em navegador real; payload corretamente cifrado |
 | FUNC-01 | NÃO VERIFICADO NO RUNTIME | C/contact-detail/behavioral-tab/PersonalitySubTab:32–51 permite edição manual | Produtores e dados legados | Separar perfil manual de inferência automática |
 | FUNC-02 | NÃO VERIFICADO NO RUNTIME | C/contact-detail/ContactBehavioralTab:78–79 consulta histórico EQ; A:237 | Produtores/dados/contratos de cada recurso | Ausência de dado não vira métrica fabricada |
 | FUNC-03 | AINDA REPRODUZÍVEL | `disc_profile_config` aparece em allowlist/tipos; A:238 | Consumidor configurável | Alterar configuração modifica análise real |
@@ -127,7 +127,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | AUDC-04 | NÃO VERIFICADO NO RUNTIME | Workflows de gates/restauração existem; deploy Edge não comprovado | Staging/aprovação/publicação | Revisão bloqueia deploy inválido e registra versão aplicada |
 | AUDC-06 | AINDA REPRODUZÍVEL | F/form-submit-handler:5 usa rateLimit; sem CAPTCHA/honeypot | Controle antiabuso real | Bot/replay recusados sem quebrar formulário público |
 | AUDC-07 | NÃO VERIFICADO NO RUNTIME | Proxy reduziu service role em leituras/RPC; mutações/jobs ainda utilizam | Autorizações específicas por função | JWT comum não inicia operação global nem grava dado alheio |
-| AUDC-08 | AINDA REPRODUZÍVEL | index.html:9 permite unsafe-inline; CSP HTTP presente no Vercel | Política efetiva estrita/nonce | Script inline não autorizado bloqueado |
+| AUDC-08 | RESOLVIDO NO CODIGO | script-src sem unsafe-inline com hash sha256 do JSON-LD em index.html, vite.config.ts e vercel.json; hash conferido no dist/index.html apos build | Política efetiva estrita/nonce | Script inline não autorizado bloqueado |
 | AUDC-09 | OBSOLETO/DUPLICADO | Error reporter próprio autenticado, ver MEM-F34; nenhuma dependência Sentry/Bugsnag | Validar retenção/alerta, não exigir marca | Erro real rastreável no painel com notificação necessária |
 | AUDC-10 | RESOLVIDO NO CODIGO | useAuth.tsx:337-343 value em useMemo por dependencia real; typecheck rc=0; providers.test 15/15 | Memoizar valor | Render não relacionado não altera identidade do contexto |
 | AUDC-11 | AINDA REPRODUZÍVEL | vite.config.ts:81: sourcemap:false | Mapas privados/observabilidade | Stack produção resolve sem publicar código sensível |
