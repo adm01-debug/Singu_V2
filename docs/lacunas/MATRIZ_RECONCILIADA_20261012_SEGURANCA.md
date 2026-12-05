@@ -82,7 +82,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | MEM-F21 | RESOLVIDO NO CÓDIGO (verificado 05/12/2026) | C/playbooks/PlaybookSuggestionDrawer.tsx:25 sem consumidor | Entrada contextual | Pipeline/contato abrem sugestões acionáveis |
 | MEM-F22 | RESOLVIDO NO CÓDIGO (verificado 05/12/2026) | Busca src/F sem seed_playbook_defaults; M/20260924144037*:45 revoga EXECUTE | Entrada de onboarding e autorização | Usuário autorizado popula playbooks, sem duplicar |
 | MEM-F23 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | F/send-sms-campaign exige Twilio; decisão explícita do usuário | Nenhuma chave solicitada | Reabrir somente após decisão e teste de entrega |
-| MEM-F24; MEM-F25 | AINDA REPRODUZÍVEL | C/admin/SystemHealthWidget:61; C/docs/TechTooltip,VersionBadge sem montagem | Header/tooltips/badge ou atualizar docs | Componentes visíveis com dados/versão corretos |
+| MEM-F24; MEM-F25 | RESOLVIDO NO CODIGO | Header.tsx:11,102 monta SystemHealthWidget; AppSidebar.tsx:321 monta VersionBadge; stat-card.tsx:109 usa TechTooltip | Header/tooltips/badge ou atualizar docs | Componentes visíveis com dados/versão corretos |
 | MEM-F26 | RESOLVIDO NO CODIGO | F/_shared/auth.ts:359-372 requireCronSecretOrAuth: cron secret OU JWT; worker usa a guarda | Corrigir ação manual; agenda real | Autorizado processa; comum não dispara job global |
 | MEM-F27 | RESOLVIDO NO CÓDIGO (verificado 05/12/2026) | C/win-loss/WinLossCaptureDialog.tsx:21 sem consumidor no Kanban | Captura ligada à conclusão | Ganho/perda gera registro, sem duplicação |
 | MEM-F28 | NÃO VERIFICADO NO RUNTIME | C/win-loss/ReasonsEditor.tsx:36–51 chama seed; H/useWinLoss.ts:225 chama RPC | EXECUTE/contrato remoto | “Popular padrões” funciona e é idempotente |
@@ -129,7 +129,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | AUDC-07 | NÃO VERIFICADO NO RUNTIME | Proxy reduziu service role em leituras/RPC; mutações/jobs ainda utilizam | Autorizações específicas por função | JWT comum não inicia operação global nem grava dado alheio |
 | AUDC-08 | AINDA REPRODUZÍVEL | index.html:9 permite unsafe-inline; CSP HTTP presente no Vercel | Política efetiva estrita/nonce | Script inline não autorizado bloqueado |
 | AUDC-09 | OBSOLETO/DUPLICADO | Error reporter próprio autenticado, ver MEM-F34; nenhuma dependência Sentry/Bugsnag | Validar retenção/alerta, não exigir marca | Erro real rastreável no painel com notificação necessária |
-| AUDC-10 | AINDA REPRODUZÍVEL | H/useAuth.tsx:290 passa objeto literal ao Provider | Memoizar valor | Render não relacionado não altera identidade do contexto |
+| AUDC-10 | RESOLVIDO NO CODIGO | useAuth.tsx:337-343 value em useMemo por dependencia real; typecheck rc=0; providers.test 15/15 | Memoizar valor | Render não relacionado não altera identidade do contexto |
 | AUDC-11 | AINDA REPRODUZÍVEL | vite.config.ts:81: sourcemap:false | Mapas privados/observabilidade | Stack produção resolve sem publicar código sensível |
 | AUDC-12 | OBSOLETO/DUPLICADO | 456 migrations; política forward-only | Não squash destrutivo; baseline futura opcional | Recriação limpa sem alterar ledger publicado |
 | AUDC-13 | AINDA REPRODUZÍVEL | ci.yml:10 job build-and-test sequencial | Paralelização do job principal | Gates independentes em paralelo sem perder dependências |
