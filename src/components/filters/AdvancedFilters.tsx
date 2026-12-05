@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Save } from 'lucide-react';
-import { saveCurrentFilter, SAVED_FILTERS_KEY, type SavedFilter } from '@/hooks/useSavedFilters';
+import { saveCurrentFilter, listSavedFilters, type SavedFilter } from '@/hooks/useSavedFilters';
+import { useAuth } from '@/hooks/useAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Filter, 
@@ -81,21 +82,20 @@ export function AdvancedFilters({
   const [sortOpen, setSortOpen] = useState(false);
   const [presets, setPresets] = useState<SavedFilter[]>([]);
 
+  const { user } = useAuth();
   // Presets salvos pelo usuário (localStorage) — reaplicáveis com um clique (PD-10.3).
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(SAVED_FILTERS_KEY);
-      const all: SavedFilter[] = stored ? JSON.parse(stored) : [];
-      setPresets(all.filter(f => f.type === 'contacts'));
+      setPresets(listSavedFilters('contacts', user?.id));
     } catch {
       setPresets([]);
     }
-  }, []);
+  }, [user?.id]);
 
   const salvarComoPreset = () => {
     const nome = window.prompt('Nome do filtro salvo:');
     if (!nome?.trim()) return;
-    const novo = saveCurrentFilter(nome.trim(), activeFilters, 'contacts');
+    const novo = saveCurrentFilter(nome.trim(), activeFilters, 'contacts', user?.id);
     if (!novo) {
       toast.error('Não foi possível salvar o filtro neste navegador.');
       return;
