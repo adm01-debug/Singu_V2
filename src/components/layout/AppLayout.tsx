@@ -20,6 +20,7 @@ const GlobalCommandBar = lazy(() => import('@/components/command/GlobalCommandBa
 const GlobalSearch = lazy(() => import('@/components/search/GlobalSearch').then(m => ({ default: m.GlobalSearch })));
 
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
+import { useTheme } from '@/components/theme/ThemeProvider';
 import { useKeyboardShortcutsEnhanced } from '@/hooks/useKeyboardShortcutsEnhanced';
 import { useAiGatewayCriticalToast } from '@/hooks/useAiGatewayCriticalToast';
 import { SkipToContent, SmartBreadcrumbs } from '@/components/navigation/NavigationPatterns';
@@ -27,7 +28,7 @@ import { PageTransition } from '@/components/navigation/PageTransition';
 import { SwipeBackIndicator } from '@/components/navigation/SwipeBackIndicator';
 import { RouteProgressBar } from '@/components/navigation/RouteProgressBar';
 import { ScrollToTopButton } from '@/components/navigation/ScrollToTopButton';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarProvider, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import {
@@ -81,6 +82,44 @@ function AppLayoutInner({ children, title }: AppLayoutProps) {
   const { user, signOut } = useAuth();
 
   useKeyboardShortcutsEnhanced();
+
+  // Atalhos globais de useKeyboardShortcutsEnhanced que nao tinham ouvinte.
+  // Sem isto o atalho dispara o CustomEvent e nada acontece.
+  const { toggleSidebar } = useSidebar();
+  const { theme, setTheme } = useTheme();
+  useEffect(() => {
+    const alternarSidebar = () => toggleSidebar();
+    const alternarTema = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+    // Formularios marcados com data-shortcut-save respondem a Ctrl+S.
+    const salvarAtual = () => {
+      document.querySelector<HTMLFormElement>('form[data-shortcut-save]')?.requestSubmit();
+    };
+    const desfazer = () => document.execCommand?.('undo');
+    const refazer = () => document.execCommand?.('redo');
+
+    window.addEventListener('toggle-sidebar', alternarSidebar);
+    window.addEventListener('toggle-dark-mode', alternarTema);
+    window.addEventListener('save-current', salvarAtual);
+    window.addEventListener('undo', desfazer);
+    window.addEventListener('redo', refazer);
+    return () => {
+      window.removeEventListener('toggle-sidebar', alternarSidebar);
+      window.removeEventListener('toggle-dark-mode', alternarTema);
+      window.removeEventListener('save-current', salvarAtual);
+      window.removeEventListener('undo', desfazer);
+      window.removeEventListener('redo', refazer);
+    };
+  }, [toggleSidebar, theme, setTheme]);
+
+  // Esc fecha sobreposicoes abertas (dialog, popover, command bar) quando nada mais trata o evento.
+  useEffect(() => {
+    const fechar = () => {
+      setCmdBarOpen(false);
+      setLegacySearchOpen(false);
+    };
+    window.addEventListener('close-all-modals', fechar);
+    return () => window.removeEventListener('close-all-modals', fechar);
+  }, []);
 
   // Track Request ID per route change for correlation
   useEffect(() => {
