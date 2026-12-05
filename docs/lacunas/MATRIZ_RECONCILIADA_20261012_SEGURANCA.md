@@ -40,7 +40,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | A6; NV-03 | AINDA REPRODUZÍVEL | API GitHub protection/main:404; branch_rules/rulesets:[] | Proteção e gate Vercel | Merge inválido bloqueado; deploy aguarda checks |
 | A7 | NÃO VERIFICADO NO RUNTIME | Preview verde informado pelo pai para PRs posteriores | Ledger/migrations permanentes | Preview e banco canônico alinhados, sem inferir aplicação do rollback |
 | A8 | NÃO VERIFICADO NO RUNTIME | M/20260925102411*:20–56: signup por domínio; F/external-data:184–195,521–533: JWT/RLS corrigidos | Trigger/allowlist/ACL reais; alcance por papel | E-mail externo recusado; usuário sem papel não lê dados alheios |
-| A9 | AINDA REPRODUZÍVEL | R:31–35,154; H/useMFAGuard.ts:30–39; C/security/TwoFactorSetup.tsx:33–46 | Enrollment/challenge navegável | Admin novo e existente elevam AAL1→AAL2; código errado bloqueia |
+| A9 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | R:31–35,154; H/useMFAGuard.ts:30–39; C/security/TwoFactorSetup.tsx:33–46 | Enrollment/challenge navegável | `MFAGuard` aceita `setupFallback` e `/seguranca` recebe a tela de configura??o dentro da guarda (sem redirect circular); `useMFAGuard.test.tsx` 10/10 passando |
 | A10 | AINDA REPRODUZÍVEL | F/evolution-api/index.ts:24–47: ações destrutivas após withAuth | Admin; integração segue adiada | Usuário comum recebe 403 antes de qualquer ação externa |
 | SEC-1 | RESOLVIDO NO CÓDIGO | M/20260720000001*:18–68; M/20261006120000*:61–108 revoga anon/policies; RPC pública por token | ACL/policies publicadas | Anon não enumera tokens; token específico permite resposta válida |
 | SEC-2 | RESOLVIDO NO CÓDIGO | F/external-data:184–195,455–475,495–534,602–655: RLS nas leituras/RPC e ownership nas mutações | Confirmar RLS no remoto | Dois usuários reais não cruzam dados ou identidade |
@@ -49,7 +49,7 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | SEC-3 | RESOLVIDO NO CÓDIGO | F/bitrix24-webhook:40; evolution-webhook:20; lux-webhook:18 exigem secrets | Deploy; Bitrix/Evolution adiadas | Header ausente/errado recusado antes de mutação |
 | SEC-4 | RESOLVIDO NO CÓDIGO | F/_shared/auth.ts:239–249; guards em nurturing:22, DLQ:27, validation:24 e demais crons citados | Secret/agendamentos efetivos; X-02 | Sem segredo não executa; job autorizado só uma vez |
 | SEC-5 | AINDA REPRODUZÍVEL | F/_shared/auth.ts:78–88 aceita qualquer sufixo Lovable; checker passou sem wildcard fora de exceções | Restringir previews ao projeto necessário | Origem Lovable arbitrária não recebe autorização CORS |
-| SEC-6 | AINDA REPRODUZÍVEL | F/connection-tester:71–73; reprodução local falhou em três faixas; redirects bloqueados:163–170 | CIDR uint32, IPv6/egress e ownership dos logs | Todos destinos privados/link-local recusados; logs de outra conta impossíveis |
+| SEC-6 | RESOLVIDO NO C?DIGO (PR #508) | F/connection-tester:71–73; reprodução local falhou em três faixas; redirects bloqueados:163–170 | CIDR uint32, IPv6/egress e ownership dos logs | `_shared/safe-http.ts` usa `ipaddr.range()` (cobre faixas especiais, mapeadas IPv4-em-IPv6, NAT64, 6to4) e pin o endereco validado; 9 testes Deno passaram com `deno test --allow-net` |
 | SEC-7 | RESOLVIDO NO CÓDIGO | F/mcp-server:42–60 remove delimitadores e filtra owner | Deploy/regressão | Busca com separadores não amplia resultados além do proprietário |
 
 ## Documentos raiz e memória Lovable: matriz completa
