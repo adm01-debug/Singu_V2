@@ -1,7 +1,7 @@
 import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, isAllowedRpc, isAllowedTable } from "./tables.ts";
 import { getExternalClient, getUserScopedClient, hasAdminRole, hasRelationAccess, userScopedUnavailableReason } from "./database.ts";
 import { handleMutation } from "./mutations.ts";
-import { withAuthOrServiceRole, jsonError, jsonOk, handleCorsAndMethod, guardBody, isServiceRoleCaller } from "../_shared/auth.ts";
+import { withAuthOrServiceRole, jsonError, jsonOk, handleCorsAndMethod, guardBody, isServiceRoleCaller, resolveCors } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import {
@@ -402,6 +402,17 @@ Deno.serve(async (req) => {
     if (error instanceof SearchFilterInputError) return jsonError(error.message, 400, req);
     const elapsed = Math.round(performance.now() - startTime);
     const message = error instanceof Error ? error.message : String(error);
+    // EF-11: nunca responder 200 num erro real. Falha de leitura do banco externo sai
+    // como 502 com o formato de fallback que o cliente j? sabe interpretar (e que
+    // aciona o circuit breaker); o resto continua 500.
+    const isUpstream = /fetch failed|ECONN|ETIMEDOUT|ENOTFOUND|network|socket hang up|terminated|timeout/i.test(message);
+    if (isUpstream) {
+      return new Response(JSON.stringify({
+        error: `Fonte externa indispon?vel: ${message} [t=${elapsed}ms]`,
+        errorCode: 'UPSTREAM_UNAVAILABLE',
+        fallback: true,
+      }), { status: 502, headers: { ...resolveCors(req), 'Content-Type': 'application/json' } });
+    }
     return jsonError(`Handler error: ${message} [t=${elapsed}ms]`, 500, req);
   }
 });

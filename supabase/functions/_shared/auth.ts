@@ -109,7 +109,7 @@ export function scopedCorsHeaders(req: Request) {
 }
 
 /** Resolve CORS headers — scoped when req is provided, static fallback otherwise */
-function resolveCors(req?: Request) {
+export function resolveCors(req?: Request) {
   if (req) return scopedCorsHeaders(req);
   return corsHeaders;
 }
