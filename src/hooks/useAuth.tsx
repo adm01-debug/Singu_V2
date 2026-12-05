@@ -109,9 +109,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         logger.warn('validate-access indisponível (fail-open):', error);
         return;
       }
-      const result = data as { allowed?: boolean } | null;
+      const result = data as { allowed?: boolean; message?: string } | null;
       if (result?.allowed === false) {
-        toast.error('Acesso bloqueado pela política de segurança desta conta.');
+        toast.error(result.message || 'Acesso bloqueado pela política de segurança desta conta.');
         // Fora do callback de auth para não travar o lock do supabase-js.
         setTimeout(() => { void supabase.auth.signOut(); }, 0);
       }
