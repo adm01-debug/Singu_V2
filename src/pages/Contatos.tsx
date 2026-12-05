@@ -7,7 +7,7 @@ import { Crown, Briefcase, ShoppingCart, User } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { FloatingQuickActions } from '@/components/quick-actions/FloatingQuickActions';
 import { Header } from '@/components/layout/Header';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { ResponsiveDialog, ResponsiveDialogContent } from '@/components/ui/responsive-dialog';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -363,17 +363,17 @@ const Contatos = () => {
         </>
         )}
 
-        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <ResponsiveDialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+          <ResponsiveDialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <ContactForm companies={companies} onSubmit={handleCreate} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} />
-          </DialogContent>
-        </Dialog>
+          </ResponsiveDialogContent>
+        </ResponsiveDialog>
 
-        <Dialog open={!!editingContact} onOpenChange={(open) => !open && setEditingContact(null)}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <ResponsiveDialog open={!!editingContact} onOpenChange={(open) => !open && setEditingContact(null)}>
+          <ResponsiveDialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <ContactForm contact={editingContact} companies={companies} onSubmit={handleUpdate} onCancel={() => setEditingContact(null)} isSubmitting={isSubmitting} />
-          </DialogContent>
-        </Dialog>
+          </ResponsiveDialogContent>
+        </ResponsiveDialog>
 
         <AlertDialog open={!!deletingContact} onOpenChange={(open) => !open && setDeletingContact(null)}>
           <AlertDialogContent>

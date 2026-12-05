@@ -9,7 +9,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { FloatingQuickActions } from '@/components/quick-actions/FloatingQuickActions';
 import { Header } from '@/components/layout/Header';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { ResponsiveDialog, ResponsiveDialogContent } from '@/components/ui/responsive-dialog';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -280,12 +280,12 @@ const Empresas = () => {
         totalCount={totalCount}
       />}
 
-      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></DialogContent>
-      </Dialog>
-      <Dialog open={!!editingCompany} onOpenChange={(open) => !open && setEditingCompany(null)}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm company={editingCompany} onSubmit={handleUpdate} onCancel={() => setEditingCompany(null)} isSubmitting={isSubmitting} /></DialogContent>
-      </Dialog>
+      <ResponsiveDialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+        <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm onSubmit={(d) => handleCreate(d as Parameters<typeof createCompany>[0])} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
+      </ResponsiveDialog>
+      <ResponsiveDialog open={!!editingCompany} onOpenChange={(open) => !open && setEditingCompany(null)}>
+        <ResponsiveDialogContent className="max-w-5xl max-h-[90vh] overflow-hidden"><CompanyForm company={editingCompany} onSubmit={handleUpdate} onCancel={() => setEditingCompany(null)} isSubmitting={isSubmitting} /></ResponsiveDialogContent>
+      </ResponsiveDialog>
       <AlertDialog open={!!deletingCompany} onOpenChange={(open) => !open && setDeletingCompany(null)}>
         <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Excluir empresa?</AlertDialogTitle><AlertDialogDescription>Tem certeza que deseja excluir <strong>{deletingCompany?.name}</strong>? Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Excluir</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
       </AlertDialog>
