@@ -29,6 +29,7 @@ import { ConfigNotificationsTab } from './configuracoes/ConfigNotificationsTab';
 import { ConfigSecurityTab } from './configuracoes/ConfigSecurityTab';
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
+import { validateFileUpload } from '@/lib/fileValidation';
 
 interface ProfileData {
   first_name: string;
@@ -114,6 +115,12 @@ const Configuracoes = () => {
     if (!file || !user) return;
     if (!file.type.startsWith('image/')) { accessibleToast.error('Escolha um arquivo de imagem'); return; }
     if (file.size > 2 * 1024 * 1024) { accessibleToast.error('A imagem deve ter no maximo 2 MB'); return; }
+    const validation = await validateFileUpload(file, { maxSizeMB: 2 });
+    if (!validation.valid) {
+      accessibleToast.error(validation.error ?? 'Arquivo inválido');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
     setLoading(true);
     try {
       const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';

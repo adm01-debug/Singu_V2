@@ -182,7 +182,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | TD-P1, AR-6 | AINDA REPRODUZÍVEL | `src/hooks/useMFAGuard.ts:18,30-34`; Auth sem challenge | Política por papel/desafio/enforcement | Admin AAL1 conclui desafio; RLS validada |
 | TD-P3, TD-P6 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | TECH_DEBT:32,35 propõe worker/RSC condicionais | Decisão arquitetural, não hotfix | Benefício mensurado antes migração |
 | TD-P9, AR-5 | AINDA REPRODUZÍVEL | `src/pages/BIAvancado.tsx` sem drag/drop | Grid persistido | Arrastar/reabrir preserva layout |
-| SE-1 | AINDA REPRODUZÍVEL | fileValidation só useDealRooms; CompanyLogoUpload/ContactAvatarUpload/InteractionForm sem magic bytes | Validar demais uploads | MIME falso rejeitado |
+| SE-1 | ✅ RESOLVIDO (2026-12-05) | `validateFileUpload` (`src/lib/fileValidation.ts`) agora é chamado em `CompanyLogoUpload`, `ContactAvatarUpload`, `InteractionForm` e `VisualSearchButton` (e no avatar de `Configuracoes`), antes do upload para o Storage, além de `useDealRooms` | Validar demais uploads | MIME falso rejeitado | fileValidation só useDealRooms; CompanyLogoUpload/ContactAvatarUpload/InteractionForm sem magic bytes | Validar demais uploads | MIME falso rejeitado |
 | SE-4, ER-1 | AINDA REPRODUZÍVEL | `docs/er-diagram.md:5-7` vazio | Gerar ER real | FKs presentes/atualizadas |
 | AV-F5, AV-F6, AV-F7 | AINDA REPRODUZÍVEL | `scripts/migration/verify/index-corruption-amcheck.sql:20`; `invalid-indexes-guard.sql:12,23`; `deadlock-frequency-monitor.sql:4` | Skips/schemas/janela | >100 índices; não-public; janela curta |
 | AV-S, AV-CI | AINDA REPRODUZÍVEL | 21 scripts de cenário; run-all.sh sem chamador workflow | Completar/automatizar; runtime não executado | Cenários prometidos executados |

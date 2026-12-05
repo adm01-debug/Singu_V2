@@ -36,6 +36,7 @@ import {
  import type { Interaction } from '@/hooks/useInteractions';
 import type { Contact } from '@/hooks/useContacts';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { validateFileUpload } from '@/lib/fileValidation';
 
 const interactionSchema = z.object({
   contact_id: z.string().uuid('Selecione um contato'),
@@ -166,7 +167,14 @@ export function InteractionForm({
    const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
      const file = e.target.files?.[0];
      if (!file) return;
- 
+
+     const validation = await validateFileUpload(file, { maxSizeMB: 20 });
+     if (!validation.valid) {
+       toast.error(validation.error ?? 'Arquivo inválido');
+       e.target.value = '';
+       return;
+     }
+
      try {
        const fileName = `${Date.now()}-${file.name}`;
        const { data: uploadData, error: uploadError } = await supabase.storage
