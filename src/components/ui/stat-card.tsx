@@ -103,7 +103,7 @@ export function StatCard({
       transition={{ duration: 0.25, delay: delay * 0.04 }}
       onClick={onClick}
       className={cn(
-        'group relative rounded-xl border border-border bg-card p-5 transition-colors duration-200 hover:bg-muted/30 hover:border-border/80',
+        'group relative rounded-card border border-border bg-card p-5 transition-colors duration-200 hover:bg-muted/30 hover:border-border/80',
         onClick && 'cursor-pointer',
         className
       )}
