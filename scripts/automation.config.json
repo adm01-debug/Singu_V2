@@ -3173,6 +3173,21 @@
       "reason": "Su?te adicionada pelo kit de migra??o; sem chamador literal no invent?rio. Execu??o manual controlada ap?s revisar par?metros e ambiente. O dispatcher n?o executa esta opera??o."
     },
     {
+      "id": "legacy-scan-hardcoded-secrets-mem-m07",
+      "kind": "legacy",
+      "files": [
+        "scripts/monitoring/scan-hardcoded-secrets.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/monitoring/scan-hardcoded-secrets.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Chamado pelo job monitoring-lint do GitHub Actions, nao pelo dispatcher local. MEM-M07."
+    },
+    {
       "id": "legacy-b0ab33ae027bffd4",
       "kind": "legacy",
       "files": ["scripts/supabase_snapshot/test_snapshot_pg.py"],
