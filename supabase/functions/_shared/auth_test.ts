@@ -267,9 +267,10 @@ Deno.test("scopedCorsHeaders: autoriza os headers assinados de webhook", () => {
   const headers = scopedCorsHeaders(new Request("https://example.test"));
   const allowedHeaders = headers["Access-Control-Allow-Headers"];
 
-  assertEquals(allowedHeaders.includes("x-lovable-timestamp"), true);
+  // SEC-5: nenhum header da plataforma antiga entra no preflight.
+  assertEquals(allowedHeaders.includes("x-lovable-timestamp"), false);
   assertEquals(allowedHeaders.includes("x-webhook-idempotency-key"), true);
-  assertEquals(allowedHeaders.includes("x-lovable-signature"), true);
+  assertEquals(allowedHeaders.includes("x-lovable-signature"), false);
 });
 
 Deno.test("scopedCorsHeaders: permite o site canônico e seus previews, sem aceitar domínios alheios", () => {

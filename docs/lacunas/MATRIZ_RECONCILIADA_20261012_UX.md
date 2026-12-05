@@ -155,7 +155,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | N-1, EA-3 | AINDA REPRODUZÍVEL | `useSequenceProcessor.ts:9`; sequence-processor:54; nurturing-runner:22; process-webhook-dlq:27 | JWT autorizado ou retirar botões | Sem segredo cron no navegador |
 | N-2 | NÃO VERIFICADO NO RUNTIME | Migrations HTTP históricas sem header; cron real não consultado | Validar agenda canônica | Logs/execução autorizada sem escrita nesta etapa |
 | N-5, TQ-7 | AINDA REPRODUZÍVEL | `supabase/config.toml:1`; CSP index.html/public/_headers divergentes | Config/CSP canônicos | Bundle conecta só destinos permitidos |
-| SEC-5 | AINDA REPRODUZÍVEL | `supabase/functions/_shared/auth.ts:78-86` mantém sufixos Lovable | Allowlist exata | Origem de terceiro rejeitada |
+| SEC-5 | RESOLVIDO NO C?DIGO | `supabase/functions/_shared/auth.ts:75-92`: allowlist exata de origens (can?nica + previews do projeto + localhost) e `Access-Control-Allow-Headers` sem os headers da plataforma antiga | Allowlist exata | Origem de terceiro rejeitada (teste em `auth_test.ts`) |
 | EF-3, MR-8, EF-4, EF-14, EF-17, EA-5 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | evolution-bitrix-connector/evolution-webhook e contrato webhook | Evolution/Bitrix adiados; riscos não validados | Timeout/dono/avatar/waitUntil/header ao retomar |
 | EF-5 | AINDA REPRODUZÍVEL | nurturing-runner:145 chama increment_workflow_completed sem DDL | RPC/erro explícito | Contagem atômica correta |
 | EF-6, MR-6, PM-43 | AINDA REPRODUZÍVEL | sequence-processor:67-72; nurturing-runner:33-38; DLQ:43-45 | Claim exclusivo das três filas | Duas execuções não duplicam efeito |
