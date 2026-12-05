@@ -15,7 +15,7 @@ import {
 import { ContactForm } from '@/components/forms/ContactForm';
 import { KeyboardShortcutsCheatsheet } from '@/components/keyboard/KeyboardShortcutsCheatsheet';
 import { useAccessibleToast } from '@/hooks/useAccessibleToast';
-import { useFuzzySearch } from '@/hooks/useFuzzySearch';
+import { useDebounce } from '@/hooks/useDebounce';
 import { useContacts, type Contact } from '@/hooks/useContacts';
 import { useCompanies } from '@/hooks/useCompanies';
 import { useInteractions } from '@/hooks/useInteractions';
@@ -93,7 +93,10 @@ const Contatos = () => {
   usePageTitle('Contatos');
   const [searchParams, setSearchParams] = useSearchParams();
   const { pathname: ownPathname } = useLocation();
-  const { contacts, loading, createContact, updateContact, deleteContact, fetchContacts, hasMore, loadMore, totalCount, error: loadError, isFetching } = useContacts();
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '');
+  // PD-10.1: o termo vai ao servidor (debounce) para achar contatos fora das paginas carregadas.
+  const debouncedSearchTerm = useDebounce(searchTerm.trim(), 300);
+  const { contacts, loading, createContact, updateContact, deleteContact, fetchContacts, hasMore, loadMore, totalCount, error: loadError, isFetching } = useContacts(undefined, { searchTerm: debouncedSearchTerm });
 
   const dynamicFilterConfigs = useMemo(() => {
     const configs = [...filterConfigs];
@@ -142,7 +145,6 @@ const Contatos = () => {
   const { companies } = useCompanies({ enabled: secondaryReady });
   const { interactions } = useInteractions(undefined, undefined, { enabled: secondaryReady });
 
-  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '');
   const [viewMode, setViewMode] = useState<ViewMode>(() => (searchParams.get('view') as ViewMode) || 'grid');
   const [gridColumns, setGridColumns] = useState<GridColumns>(() => { const c = searchParams.get('cols'); return c ? (Number(c) as GridColumns) : 3; });
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -190,12 +192,11 @@ const Contatos = () => {
     setSearchParams(params, { replace: true });
   }, [ownPathname, searchTerm, viewMode, activeFilters, sortBy, sortOrder, gridColumns, multiSort, setSearchParams]);
 
-  const { results: fuzzyResults, setQuery: setFuzzyQuery } = useFuzzySearch(contacts, { keys: ['first_name', 'last_name', 'email', 'role_title', 'hobbies', 'interests'], threshold: 0.4, initialQuery: searchTerm });
-  useEffect(() => { setFuzzyQuery(searchTerm); }, [searchTerm, setFuzzyQuery]);
   const handleSearchChange = useCallback((value: string) => { setSearchTerm(value); }, []);
 
   const filteredAndSortedContacts = useMemo(() => {
-    let result = searchTerm ? fuzzyResults : contacts;
+    // PD-10.1: com termo ativo o servidor ja devolve apenas os contatos que casam.
+    let result = contacts;
     result = result.filter(contact => { 
       for (const [key, values] of Object.entries(activeFilters)) { 
         if (values.length === 0) continue; 
@@ -213,7 +214,7 @@ const Contatos = () => {
       return true; 
     });
     return sortArray(result, multiSort as Array<{ column: keyof Contact, order: 'asc' | 'desc' }>, undefined, { dateFields: ['created_at', 'updated_at', 'birthday'], numericFields: ['relationship_score'] });
-  }, [contacts, fuzzyResults, searchTerm, activeFilters, multiSort]);
+  }, [contacts, activeFilters, multiSort]);
 
   useKeyboardShortcutsEnhanced();
 
