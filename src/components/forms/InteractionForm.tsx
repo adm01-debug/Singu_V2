@@ -34,6 +34,7 @@ import {
  import { VoiceInput } from '@/components/voice/VoiceInput';
  import type { Interaction } from '@/hooks/useInteractions';
 import type { Contact } from '@/hooks/useContacts';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 
 const interactionSchema = z.object({
   contact_id: z.string().uuid('Selecione um contato'),
@@ -212,6 +213,7 @@ export function InteractionForm({
     const gravou = await onSubmit(cleanedData as InteractionFormData);
     if (gravou) clearDraft();
   };
+  useUnsavedChangesGuard(Boolean(form.formState.isDirty) && !isSubmitting);
 
   return (
     <Form {...form}>

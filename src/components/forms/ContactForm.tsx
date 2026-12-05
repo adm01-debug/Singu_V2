@@ -10,6 +10,7 @@ import { Loader2 } from 'lucide-react';
 import type { Contact } from '@/hooks/useContacts';
 import type { Company } from '@/hooks/useCompanies';
 import { ContactFormTabs } from './contact-form/ContactFormTabs';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 
 const contactSchema = z.object({
   first_name: z.string().trim().min(1, 'Nome é obrigatório').max(50),
@@ -128,6 +129,7 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
      const gravou = await onSubmit(cleaned);
      if (gravou) clearDraft();
    };
+  useUnsavedChangesGuard(Boolean(form.formState.isDirty) && !isSubmitting);
 
   return (
     <Form {...form}>

@@ -144,10 +144,12 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
     allTabs[7], // networks
   ] : createTabs;
 
-    const { isDirty } = form.formState;
-    useUnsavedChangesGuard(isDirty && !isSubmitting);
- 
-    return (
+  // Um guard nunca pode ser chamado condicionalmente: o estado só precisa ser reativo
+  // na edição (com `company`), onde já existe snapshot para comparar.
+  const { isDirty } = form.formState;
+  useUnsavedChangesGuard(isDirty && !isSubmitting);
+
+  return (
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)} className="flex flex-col max-h-[calc(90vh-2rem)]">
         <div className="pb-4 mb-1 shrink-0 border-b border-border">
