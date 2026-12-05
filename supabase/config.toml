@@ -93,6 +93,9 @@ verify_jwt = false
 [functions.process-behavioral-regen-queue]
 verify_jwt = false
 
+[functions.dual-write-proxy]
+verify_jwt = false
+
 [functions.process-webhook-dlq]
 verify_jwt = false
 
