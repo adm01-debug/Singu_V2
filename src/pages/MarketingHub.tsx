@@ -217,6 +217,8 @@ export default function MarketingHub() {
                totalSubmissions={forms.reduce((acc, f) => acc + (f.submission_count || 0), 0)}
                activeNurturing={executions.filter(e => e.status === 'active').length}
                totalSQLs={classifications.filter(c => c.status === 'sql').length}
+               spend={campaign.spend}
+               revenue={campaign.revenue}
              />
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
