@@ -26,7 +26,7 @@ DECLARE
   v_rec record;
 BEGIN
   FOR v_rec IN
-    SELECT m.nspname || '.' || c.relname AS t
+    SELECT n.nspname || '.' || c.relname AS t
     FROM pg_class c
     JOIN pg_namespace n ON n.oid = c.relnamespace
     WHERE n.nspname = 'public' AND c.relkind = 'r'
@@ -60,6 +60,11 @@ BEGIN
       AND p.roles::text LIKE '%anon%'
       AND p.permissive = 'PERMISSIVE'
       AND p.tablename <> 'landing_page_submissions'
+      -- contador de visualiza??o p?blica: UPDATE restrito a linha publicada, sem
+      -- coluna de dono. Mantido de prop?sito (2026-12-05) para formul?rio, lead
+      -- magnet e sala de deal compartilhada funcionarem sem login.
+      AND p.policyname NOT IN ('forms_public_increment_view','lm_public_increment_view',
+                                'dr_public_increment_view','dra_public_insert_buyer_view')
       AND COALESCE(trim(COALESCE(p.with_check::text, p.qual::text, '')), '') <> 'false'
     ORDER BY 1, 2
   LOOP
@@ -135,6 +140,6 @@ BEGIN
   RAISE NOTICE 'Regra 4 OK: % deny-alls internos e % leituras públicas por is_published preservados', v_deny, v_pub;
 END $$;
 
-RAISE NOTICE 'check-rls-coverage: todos os asserts passaram';
+SELECT 'check-rls-coverage: todos os asserts passaram' AS resultado;
 
 ROLLBACK;

@@ -38,9 +38,11 @@ echo "== subindo $IMAGEM como $CONTAINER"
 docker run -d --name "$CONTAINER" -e POSTGRES_PASSWORD=pw "$IMAGEM" >/dev/null || {
   echo "FALHA: nao foi possivel subir $IMAGEM" >&2; exit 1; }
 
+# pg_isready sem host responde pelo socket local, que o supabase/postgres
+# desliga; a espera precisa ser pelo mesmo caminho TCP usado depois.
 pronto=""
 for _ in $(seq 1 60); do
-  if docker exec "$CONTAINER" pg_isready -U postgres >/dev/null 2>&1; then pronto=1; break; fi
+  if docker exec "$CONTAINER" bash -lc "pg_isready -h 127.0.0.1 -p 5432" >/dev/null 2>&1; then pronto=1; break; fi
   sleep 2
 done
 [ -n "$pronto" ] || { echo "FALHA: PostgreSQL nao ficou pronto" >&2; exit 1; }
@@ -91,4 +93,27 @@ contagens=$(${EXEC[@]} "$CONN -tA -F' ' -c \"
          (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public'),
          (select count(*) from pg_policies where schemaname='public')\"" 2>/dev/null | tail -1)
 echo "== objetos em public (tabelas views funcoes policies): $contagens"
+
+# Tests de contrato SQL (GS-1): rodam contra o banco recem-montado, na mesma
+# transacao com ROLLBACK do proprio arquivo. Sem isso o fixture existia mas
+# nunca era executado em lugar nenhum.
+TESTES=("$RAIZ/supabase/tests/get_contact_sidebar_by_phone.sql" "$RAIZ/supabase/tests/check-rls-coverage.sql")
+falhas_teste=()
+for t in "${TESTES[@]}"; do
+  [ -f "$t" ] || continue
+  nome="$(basename "$t")"
+  if ${EXEC[@]} "$CONN -q -v ON_ERROR_STOP=1" < "$t" >/tmp/replay-teste.log 2>&1; then
+    echo "  OK teste $nome"
+  else
+    falhas_teste+=("$nome")
+    echo "  FALHA teste $nome"
+    grep -iE 'ERROR:|assert' /tmp/replay-teste.log | head -5 | sed 's/^/    /'
+  fi
+done
+if [ "${#falhas_teste[@]}" -gt 0 ]; then
+  printf '  %s\n' "${falhas_teste[@]}"
+  echo "FALHA: testes SQL de contrato falharam" >&2
+  exit 1
+fi
+
 echo "OK: replay desde banco vazio sem falhas"

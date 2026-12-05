@@ -8,7 +8,10 @@
 Artefatos ainda válidos para consulta:
 
 - `docs/AUDIT_REPORT_2026-04-09.md` (337 linhas de auditoria)
-- `docs/SECURITY.md`, `ARQUITETURA.md`, `POPs_PROCESSOS.md`, `KPIs_GESTAO.md`, `SCHEMA.md`
+- `docs/SECURITY.md` e `docs/ARCHITECTURE.md` (presentes no `main`)
+- `POPs_PROCESSOS.md`, `KPIs_GESTAO.md`, `SCHEMA.md` — **não entraram no `main`**; a versão
+  equivalente e atual está em `docs/POPs_PROCESSOS.md` e `docs/KPIs_GESTAO.md` (criados em
+  2026-12-05 a partir do código) e `docs/DATA_DICTIONARY.md` / `docs/data-dictionary.md`
 - `supabase/functions/_shared/auth.ts` — helpers `withAuth`, `requireWebhookSecret`, `requireCronSecret`, `sanitizePhone`, `isAdmin`, `withAuthOrServiceRole`, `constantTimeEqual`
 - 3 migrations SQL (hardening + dashboards + RPCs)
 - `src/__tests__/auth-helpers.test.ts` (18 testes de anti-impersonation e timing attack)
