@@ -53,7 +53,21 @@ Deno.serve(async (req: Request) => {
       if (insertError) throw insertError;
     }
 
-    return jsonOk({ ok: true, enqueued: rows.length }, req);
+    // F/MEM-F15: enfileirar sem drenar deixava o score congelado (a fila so era processada
+    // no clique manual). Drena em seguida, via modo cron (service_role) do lead-scorer.
+    let drained = 0;
+    if (rows.length > 0) {
+      const { data: drainData, error: drainError } = await supabase.functions.invoke("lead-scorer", {
+        body: { batch: true, limit: 200 },
+      });
+      if (drainError) {
+        console.error("lead-score-cron: drenagem da fila falhou:", drainError.message);
+      } else {
+        drained = (drainData as { processed?: number } | null)?.processed ?? 0;
+      }
+    }
+
+    return jsonOk({ ok: true, enqueued: rows.length, processed: drained }, req);
   } catch (err) {
     console.error('lead-score-cron error:', err);
     return jsonError("Internal server error", 500, req);
