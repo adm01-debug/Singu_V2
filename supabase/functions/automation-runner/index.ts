@@ -1,0 +1,174 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { handleCorsAndMethod, requireCronCaller, withAuthOrServiceRole, isServiceRoleCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
+import { rateLimit } from "../_shared/rate-limit.ts";
+import { validate } from "../_shared/validate.ts";
+import { runAutomationRules } from "../_shared/automation-runner.ts";
+
+/**
+ * FLX-07 — executor de `automation_rules`.
+ *
+ * Antes desta função nada no backend aplicava as regras que a tela de
+ * Automações cria: `execution_count` nunca subia e nenhum efeito acontecia.
+ *
+ * Dois modos:
+ *  - chamada pontual (JWT do usuário ou service-role com `user_id`):
+ *    avalia as regras de UM contato agora. Usado quando um contato muda de
+ *    estágio/score/tags na UI e pelos crons por tipo de gatilho.
+ *  - varredura (`sweep: true`, só service-role): percorre os usuários que têm
+ *    regras ativas e avalia os gatilhos baseados em tempo
+ *    (`no_contact_days`, `follow_up_due`) em todos os contatos deles.
+ *
+ * O corpo é sempre opcional com defaults seguros; nenhuma execução apaga dados.
+ */
+
+const limiter = rateLimit({ windowMs: 60_000, max: 30 });
+const SWEEP_PAGE = 500;
+const SWEEP_MAX_CONTACTS = 5_000;
+
+interface Body {
+  contact_id?: string;
+  user_id?: string;
+  sweep?: boolean;
+  trigger_types?: string[];
+}
+
+Deno.serve(async (req) => {
+  const pre = handleCorsAndMethod(req);
+  if (pre) return pre;
+
+  // Cron (x-cron-secret / chave de serviço) ou usuário autenticado por JWT.
+  const cronCaller = await requireCronCaller(req);
+  let serviceRoleCaller = false;
+  let callerUserId: string;
+  if (cronCaller === null) {
+    serviceRoleCaller = true;
+    callerUserId = "";
+  } else {
+    const auth = await withAuthOrServiceRole(req);
+    if (auth instanceof Response) return auth;
+    serviceRoleCaller = isServiceRoleCaller(auth);
+    callerUserId = serviceRoleCaller ? "" : auth;
+    if (callerUserId) {
+      const rl = limiter.check(callerUserId, req);
+      if (rl) return rl;
+    }
+  }
+
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+  );
+
+  const { body: rawBody, error: bodyError } = await guardBody(req, 8 * 1024);
+  if (bodyError) return bodyError;
+
+  const v = validate(rawBody ?? {}, {
+    contact_id: { type: "string", maxLength: 36 },
+    user_id: { type: "string", maxLength: 36 },
+    sweep: { type: "boolean" },
+    trigger_types: { type: "array" },
+  });
+  if (!v.ok) return jsonError(v.error, 400, req);
+  const body = v.data as Body;
+
+  try {
+    if (body.sweep) {
+      if (!serviceRoleCaller) return jsonError("sweep exige service-role", 403, req);
+      const result = await sweep(supabase, body.trigger_types);
+      return jsonOk({ success: true, mode: "sweep", ...result }, req);
+    }
+
+    const userId = serviceRoleCaller ? body.user_id ?? null : callerUserId;
+    if (!userId) return jsonError("user_id obrigatório para chamadas internas", 400, req);
+    if (!body.contact_id) return jsonError("contact_id obrigatório", 400, req);
+
+    const { data: owned, error: ownerErr } = await supabase
+      .from("contacts").select("id").eq("id", body.contact_id).eq("user_id", userId).maybeSingle();
+    if (ownerErr) throw ownerErr;
+    if (!owned) return jsonError("Contact not found", 404, req);
+
+    const summaries = await runAutomationRules(supabase, { contactId: body.contact_id, userId });
+    return jsonOk({
+      success: true,
+      mode: "contact",
+      evaluated: summaries.length,
+      failed: summaries.filter((s) => !s.success).length,
+      rules: summaries.map((s) => ({ ruleId: s.ruleId, ruleName: s.ruleName, success: s.success, error: s.error })),
+    }, req);
+  } catch (error) {
+    console.error("automation-runner error:", error instanceof Error ? error.message : String(error));
+    return jsonError("Internal server error", 500, req);
+  }
+});
+
+/** Gatilhos que dependem só do relógio e do estado atual do contato. */
+const SWEEP_TRIGGERS = ["no_contact_days", "follow_up_due"];
+
+async function sweep(
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
+  requested?: string[],
+): Promise<{ users: number; contacts: number; triggered: number; failed: number }> {
+  const tipos = (requested?.length ? requested : SWEEP_TRIGGERS)
+    .filter((t) => SWEEP_TRIGGERS.includes(t));
+
+  const { data: rules, error: rulesError } = await supabase
+    .from("automation_rules")
+    .select("user_id, trigger_type")
+    .eq("is_active", true)
+    .in("trigger_type", tipos);
+  if (rulesError) throw rulesError;
+
+  const userIds = [...new Set((rules ?? []).map((r: { user_id: string }) => r.user_id))] as string[];
+  let contactsScanned = 0;
+  let triggered = 0;
+  let failed = 0;
+  const now = new Date();
+
+  for (const userId of userIds) {
+    let from = 0;
+    while (contactsScanned < SWEEP_MAX_CONTACTS) {
+      const { data: contatos, error: contatosError } = await supabase
+        .from("contacts")
+        .select("id")
+        .eq("user_id", userId)
+        .is("deleted_at", null)
+        .order("id")
+        .range(from, from + SWEEP_PAGE - 1);
+      if (contatosError) throw contatosError;
+      if (!contatos?.length) break;
+
+      for (const contato of contatos as { id: string }[]) {
+        contactsScanned += 1;
+        const summaries = await runAutomationRules(supabase, {
+          contactId: contato.id,
+          userId,
+          event: { now, followUpOverdue: await temFollowUpVencido(supabase, contato.id, userId, now) },
+        });
+        triggered += summaries.length;
+        failed += summaries.filter((s) => !s.success).length;
+      }
+      if (contatos.length < SWEEP_PAGE) break;
+      from += SWEEP_PAGE;
+    }
+  }
+
+  return { users: userIds.length, contacts: contactsScanned, triggered, failed };
+}
+
+// deno-lint-ignore no-explicit-any
+async function temFollowUpVencido(supabase: any, contactId: string, userId: string, now: Date): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("tasks")
+    .select("id")
+    .eq("contact_id", contactId)
+    .eq("user_id", userId)
+    .in("status", ["pending", "in_progress"])
+    .lt("due_date", now.toISOString().slice(0, 10))
+    .limit(1);
+  if (error) {
+    console.error("follow-up check falhou:", error.message);
+    return false;
+  }
+  return (data ?? []).length > 0;
+}

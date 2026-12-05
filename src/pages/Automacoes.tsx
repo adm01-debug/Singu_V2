@@ -6,10 +6,11 @@ import { Zap, Power, History, LayoutDashboard, Search, CalendarClock } from 'luc
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useAutomationRules, type CreateRuleData } from '@/hooks/useAutomationRules';
+import { useAutomationRules, type AutomationRule, type CreateRuleData } from '@/hooks/useAutomationRules';
 import { AutomationTemplates } from '@/components/automation/AutomationTemplates';
 import { RuleFormDialog } from './automacoes/RuleFormDialog';
 import { AutomacoesRulesList } from './automacoes/AutomacoesRulesList';
+import { RuleRunDialog } from './automacoes/RuleRunDialog';
 import { CRMAutomationAuditLog } from '@/components/crm/CRMAutomationAuditLog';
 import { RelationshipKPIsDashboard } from '@/components/crm/RelationshipKPIsDashboard';
 
@@ -19,11 +20,12 @@ import { CadenceRulesConfig } from '@/components/crm/CadenceRulesConfig';
 export default function Automacoes() {
 
   usePageTitle('Automações');
-  const { rules, logs, loading, createRule, updateRule, deleteRule, toggleRule, fetchLogs } = useAutomationRules();
+  const { rules, logs, loading, createRule, updateRule, deleteRule, toggleRule, fetchLogs, runRuleForContact } = useAutomationRules();
   const [formOpen, setFormOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<(CreateRuleData & { id: string }) | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [logsRuleId, setLogsRuleId] = useState<string | null>(null);
+  const [runRule, setRunRule] = useState<AutomationRule | null>(null);
   const [activeTab, setActiveTab] = useState<string>('rules');
 
   const handleCreate = async (data: CreateRuleData) => { await createRule(data); };
@@ -107,10 +109,21 @@ export default function Automacoes() {
               onDeleteConfirm={handleDelete}
               onViewLogs={handleViewLogs}
               onCloseLogsRuleId={() => setLogsRuleId(null)}
+              onRunRule={setRunRule}
             />
           </TabsContent>
         </Tabs>
       </div>
+
+      <RuleRunDialog
+        rule={runRule}
+        onOpenChange={(open) => { if (!open) setRunRule(null); }}
+        onRun={async (contactId) => {
+          const result = await runRuleForContact(contactId);
+          if (result) { fetchLogs(runRule?.id); }
+          return result;
+        }}
+      />
 
       <RuleFormDialog open={formOpen} onOpenChange={setFormOpen} onSubmit={handleCreate} />
       <RuleFormDialog
