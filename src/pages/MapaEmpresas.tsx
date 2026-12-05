@@ -14,7 +14,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { MapPin, Filter, X, Loader2, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Header } from "@/components/layout/Header";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { SEOHead } from "@/components/seo/SEOHead";
@@ -199,7 +198,7 @@ export default function MapaEmpresas() {
   const clearFilters = () => { setMinScore(0); setSelectedSector("all"); };
 
   return (
-    <AppLayout>
+    <>
       <SEOHead title="Mapa de Empresas" description="Visualização geográfica da carteira de clientes" />
       <Header title="Mapa de Empresas" subtitle="Visualize a localização geográfica dos seus clientes" hideBack />
       <div className="p-4 md:p-6 space-y-4">
@@ -252,6 +251,6 @@ export default function MapaEmpresas() {
           )}
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 }

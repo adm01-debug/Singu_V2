@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,7 +39,7 @@ export default function ABM() {
   }, [accounts]);
 
   return (
-    <AppLayout>
+    <>
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
           <div>
@@ -163,7 +162,7 @@ export default function ABM() {
 
         <CreateAccountDialog open={createOpen} onOpenChange={setCreateOpen} />
       </div>
-    </AppLayout>
+    </>
   );
 }
 

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Workflow, Plus, Play, Pause, Trash2, Users, UserPlus, ArrowRight, Mail, MessageSquare, Clock, CheckSquare } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -42,7 +41,7 @@ export default function NurturingPage() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Nurturing | SINGU</title>
         <meta name="description" content="Workflows automáticos de nutrição de leads multi-etapa." />
@@ -201,6 +200,6 @@ export default function NurturingPage() {
           loading={enroll.isPending}
         />
       </div>
-    </AppLayout>
+    </>
   );
 }

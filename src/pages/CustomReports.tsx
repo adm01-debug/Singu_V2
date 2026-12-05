@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Play, Save, Download, FolderOpen, Trash2 } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -93,7 +92,7 @@ export default function CustomReports() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Relatórios Customizáveis | SINGU</title>
         <meta name="description" content="Crie relatórios sob medida com filtros, agrupamentos, métricas e exportação CSV." />
@@ -168,6 +167,6 @@ export default function CustomReports() {
           <ReportResultView config={buildConfig()} result={result} loading={loading} />
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 }

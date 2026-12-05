@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
  import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
  import { Plus, Globe, Eye, Trash2, ExternalLink, Copy, BarChart3, FileText, Layout } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -59,7 +58,7 @@ export default function LandingPages() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Landing Pages | SINGU</title>
         <meta name="description" content="Crie landing pages com formulários para capturar leads." />
@@ -223,7 +222,7 @@ export default function LandingPages() {
           </SheetContent>
         </Sheet>
       </div>
-    </AppLayout>
+    </>
   );
 }
 

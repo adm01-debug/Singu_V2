@@ -1,6 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -32,28 +31,28 @@ export default function ABMAccountDetail() {
 
   if (isLoading) {
     return (
-      <AppLayout>
+      <>
         <div className="p-6 space-y-4">
           <Skeleton className="h-12 w-1/3" />
           <Skeleton className="h-64 w-full" />
         </div>
-      </AppLayout>
+      </>
     );
   }
 
   if (!account) {
     return (
-      <AppLayout>
+      <>
         <div className="p-6 text-center">
           <p className="text-sm text-muted-foreground">Conta não encontrada</p>
           <Button asChild variant="outline" className="mt-3"><Link to="/abm">Voltar</Link></Button>
         </div>
-      </AppLayout>
+      </>
     );
   }
 
   return (
-    <AppLayout>
+    <>
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
           <div className="flex items-center gap-3">
@@ -139,6 +138,6 @@ export default function ABMAccountDetail() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }

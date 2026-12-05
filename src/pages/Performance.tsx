@@ -1,6 +1,5 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -28,14 +27,14 @@ export default function Performance() {
 
   if (m.loading) {
     return (
-      <AppLayout>
+      <>
         <div className="p-4 md:p-6 space-y-4">
           <Skeleton className="h-8 w-64" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-xl" />)}
           </div>
         </div>
-      </AppLayout>
+      </>
     );
   }
 
@@ -44,7 +43,7 @@ export default function Performance() {
   const trendColor = weekTrend > 0 ? 'text-emerald-500' : weekTrend < 0 ? 'text-destructive' : 'text-muted-foreground';
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Performance | SINGU</title>
         <meta name="description" content="Dashboard de performance individual com métricas de atividade e engajamento." />
@@ -193,7 +192,7 @@ export default function Performance() {
 
         <SellerCoachingPanel />
       </div>
-    </AppLayout>
+    </>
   );
 }
 

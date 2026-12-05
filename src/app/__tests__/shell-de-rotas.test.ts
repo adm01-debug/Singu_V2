@@ -24,6 +24,7 @@ const SEM_SHELL_PROPOSITAL = new Set([
   '/onboarding',      // wizard de tela cheia (min-h-screen, sem navegação)
   '/relatorio/:id',   // view de impressão (@media print)
   '/whatsapp',        // só <Navigate>, não renderiza página
+  '/embed/dashboard/:id', // iframe externo: shell dentro do embed seria recursivo
 ]);
 
 function paginaDaRota(elemento: string, mapaLazy: Record<string, string>): string | null {

@@ -3,7 +3,6 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, Building2, ChevronLeft, ChevronRight, KeyRound, Search, UserCheck, Users } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -100,7 +99,7 @@ export default function Workspaces() {
   ];
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Contas do Workspace | SINGU</title>
         <meta
@@ -276,6 +275,6 @@ export default function Workspaces() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

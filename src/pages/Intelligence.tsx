@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -183,7 +182,7 @@ const Intelligence = () => {
   }, [refreshContextOnTabSwitch, setTab]);
 
   return (
-    <AppLayout>
+    <>
       <SEOHead
         title="Intelligence Hub"
         description="Centro de inteligência: grafo, entidade 360, cruzamentos e busca natural"
@@ -306,7 +305,7 @@ const Intelligence = () => {
           </div>
         </div>
       </div>
-    </AppLayout>
+    </>
   );
 };
 

@@ -8,7 +8,6 @@ import { ScrollProgressBar } from '@/components/dashboard/ScrollProgressBar';
 import { WelcomeGreetingPopup } from '@/components/dashboard/WelcomeGreetingPopup';
 import { OnboardingChecklist } from '@/components/dashboard/OnboardingChecklist';
 import { DailyBriefingCard } from '@/components/dashboard/DailyBriefingCard';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { FloatingQuickActions } from '@/components/quick-actions/FloatingQuickActions';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import DashboardSkeleton from '@/components/skeletons/DashboardSkeleton';
@@ -75,10 +74,10 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <AppLayout>
+      <>
       <SEOHead title="Dashboard" description="Painel de controle com métricas e insights em tempo real" />
         <DashboardSkeleton />
-      </AppLayout>
+      </>
     );
   }
 
@@ -96,7 +95,7 @@ const Dashboard = () => {
   };
 
   return (
-    <AppLayout>
+    <>
       <CRMJsonLd />
       <ScrollProgressBar />
 
@@ -202,7 +201,7 @@ const Dashboard = () => {
         </div>
       </div>
       <FloatingQuickActions />
-    </AppLayout>
+    </>
   );
 };
 
