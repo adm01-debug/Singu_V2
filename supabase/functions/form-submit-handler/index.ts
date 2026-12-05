@@ -26,6 +26,15 @@ Deno.serve(async (req) => {
       : {};
     const { slug, data, utms = {}, page_url, user_agent } = body || {};
 
+    // AUDC-06: honeypot invisivel preenchido = bot. Responde ok sem gravar para nao
+    // ensinar o robo a detectar a armadilha.
+    const honeypot = body["_hp"] ?? body["website_url"];
+    if (typeof honeypot === "string" && honeypot.trim() !== "") {
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
+
     if (!slug || typeof slug !== "string" || slug.length > 128) {
       return new Response(JSON.stringify({ error: "slug required (string ≤128 chars)" }), {
         status: 400,

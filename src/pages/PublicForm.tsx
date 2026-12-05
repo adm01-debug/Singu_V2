@@ -31,6 +31,9 @@ export default function PublicForm() {
     return () => { cancelled = true; };
   }, [slug]);
 
+  // AUDC-06: campo-isca invisivel; humano nunca preenche, bot sim.
+  const [honeypot, setHoneypot] = useState("");
+
   const handleSubmit = async (values: Record<string, unknown>) => {
     if (!form || !slug) return;
     const params = new URLSearchParams(window.location.search);
@@ -40,7 +43,7 @@ export default function PublicForm() {
       utm_term: params.get('utm_term'),
     };
     const { data, error } = await supabase.functions.invoke('form-submit-handler', {
-      body: { slug, data: values, utms, page_url: window.location.href, user_agent: navigator.userAgent },
+      body: { slug, data: values, utms, page_url: window.location.href, user_agent: navigator.userAgent, _hp: honeypot },
     });
     if (error || !data?.ok) {
       toast.error('Erro ao enviar. Tente novamente.');
@@ -72,7 +75,13 @@ export default function PublicForm() {
               <p className="font-medium">{form.success_message ?? 'Obrigado!'}</p>
             </div>
           ) : (
+            <>
+            <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+              <label htmlFor="pf-website">Website</label>
+              <input id="pf-website" name="website_url" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+            </div>
             <PublicFormRenderer fields={form.fields as FormField[]} onSubmit={handleSubmit} />
+            </>
           )}
         </CardContent>
       </Card>
