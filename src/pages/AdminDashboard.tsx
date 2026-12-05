@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Navigate, Link } from 'react-router-dom';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { usePasswordResetRequests } from '@/hooks/usePasswordResetRequests';
 import { supabase } from '@/integrations/supabase/client';
 import { useSecretRotation, KNOWN_SECRETS } from '@/hooks/useSecretRotation';
 import { daysSince, getSecretHealth } from '@/lib/secretRotation';
@@ -97,11 +98,13 @@ const ADMIN_TOOLS = [
   { title: 'Lux Intelligence', description: 'Configuração de webhooks n8n', icon: Sparkles, to: '/admin/lux-config' },
   { title: 'Secrets Management', description: 'Rotação e gestão de secrets', icon: Key, to: '/admin/secrets-management' },
   { title: 'Audit Trail', description: 'Visualizador de trilha de auditoria', icon: FileText, to: '/admin/audit-trail' },
+  { title: 'Papéis e Permissões', description: 'Atribuir e revogar papéis de acesso', icon: Shield, to: '/admin/roles' },
   { title: 'Knowledge Export', description: 'Exportar conhecimento para handoff', icon: BookOpen, to: '/admin/knowledge-export' },
 ];
 
 export default function AdminDashboard() {
   const { isAdmin, isLoading: adminLoading } = useIsAdmin();
+  const { requests: resetRequests } = usePasswordResetRequests();
 
   // Health check
   const { data: healthData, isLoading: healthLoading } = useQuery({
@@ -156,6 +159,7 @@ export default function AdminDashboard() {
       ? 'healthy'
       : 'warning';
   const securityStatus = criticalSecrets.length > 0 ? 'warning' : 'healthy';
+  const pendentesReset = resetRequests.filter((r) => r.status === 'pending').length;
   // Integracoes: cada uma vem do proprio check do endpoint health (antes o card reaproveitava o
   // status do banco e anunciava WhatsApp/Email/Voice AI saudaveis sem que nenhum deles fosse testado).
   const integracoes = healthData?.integrations;
@@ -231,6 +235,23 @@ export default function AdminDashboard() {
 
         {/* Row 1.6: Email pipeline health (MEM-F08: componente existia sem consumidor) */}
         <EmailPipelineStatus />
+
+        {/* Pedidos de reset de senha aguardando aprovacao (antes ficavam invisiveis) */}
+        {pendentesReset > 0 && (
+          <Card variant="warning">
+            <CardContent className="pt-5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Shield className="w-5 h-5 text-warning" />
+                <span className="font-medium text-sm">
+                  {pendentesReset} pedido{pendentesReset > 1 ? 's' : ''} de reset de senha aguardando aprovação
+                </span>
+              </div>
+              <Link to="/admin/seguranca" className="text-xs text-primary hover:underline whitespace-nowrap">
+                Revisar →
+              </Link>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Row 2: Active Alerts */}
         {alertCount > 0 && (
