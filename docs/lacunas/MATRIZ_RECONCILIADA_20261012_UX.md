@@ -41,7 +41,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | ROT-18 | AINDA REPRODUZÍVEL | `src/hooks/useKeyboardShortcutsEnhanced.ts:54-221` | Ouvintes dos 14 eventos | Cada atalho altera estado; Alt+Voltar já funciona |
 | ROT-19 | AINDA REPRODUZÍVEL | `src/components/features/WhatsNewModal.tsx:181`; `src/main.tsx:64` | Ouvintes novidades/update | Aviso visível e atualização consentida |
 | PH-01 | AINDA REPRODUZÍVEL | `src/components/territory-optimization/TerritoryRecommendationCard.tsx:72-74` | Mutação de aplicação | Recomendação altera território autorizado |
-| PH-02 | AINDA REPRODUZÍVEL | `src/components/interactions/InteractionBatchActions.tsx:75` | Tag em lote | Seleção recebe tag persistida |
+| PH-02 | RESOLVIDO | `src/components/interactions/InteractionBatchActions.tsx:75` | Bot\u00e3o Tag virou Popover que l\u00ea `tags` de cada intera\u00e7\u00e3o selecionada, faz merge sem duplicar, grava via `supabase.from('interactions').update({ tags })` com `.eq('user_id')`, invalida `['interactions']` e limpa sele\u00e7\u00e3o. Erros individuais s\u00e3o contados e reportados no toast | `tsc --noEmit` sem erro no arquivo; eslint rc=0 |
 | PH-03 | AINDA REPRODUZÍVEL | `src/pages/ReportBuilder.tsx:40-90` | Widgets/dados/layout persistente | Relatório útil, não ícones vazios |
 | PH-04, PD-14.1, CS-4 | AINDA REPRODUZÍVEL | `WhatsNewModal.tsx:60-68`; `vite.config.ts:64` | Retirar promessa/fila offline segura | Desconexão sem perda/sucesso fictício |
 | PH-05, FLX-08 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | `src/pages/SmsMarketing.tsx:62`; `supabase/functions/send-sms-campaign/index.ts:71-111` | Twilio/segmento/agendamento/UI opt-out adiados | Sem disparo nesta etapa |
