@@ -15,8 +15,23 @@ export interface UnifiedTimelineEvent {
   title: string;
   content?: string;
   timestamp: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- metadata é payload dinâmico heterogêneo consumido por múltiplos renderers
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+// Campos jsonb do banco chegam como string, array ou nulo; só objeto vira metadata conhecida.
+export function toMetadata(value: unknown): Record<string, unknown> | undefined {
+  if (isPlainObject(value)) return value;
+  if (typeof value !== 'string') return undefined;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return isPlainObject(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export function useUnifiedTimeline(contactId: string) {
@@ -92,11 +107,11 @@ export function useUnifiedTimeline(contactId: string) {
         title: it.title || 'Sem título',
         content: it.content || it.transcription || undefined,
         timestamp: it.created_at ?? '',
-        metadata: {
+        metadata: toMetadata({
           sentiment: it.sentiment,
           duration: it.duration,
           initiated_by: it.initiated_by,
-        },
+        }),
       });
     });
 
@@ -147,23 +162,23 @@ export function useUnifiedTimeline(contactId: string) {
       });
     });
 
+    // Map Neuro Updates
+    (neuroHistory || []).forEach((nh) => {
+      events.push({
+        id: nh.id,
+        type: 'neuro_update',
+        title: 'Evolução de Neuromarketing',
+        content: `Análise neurocomportamental registrada. Empatia: ${nh.empathy_score}/100.`,
+        timestamp: nh.created_at ?? '',
+        metadata: toMetadata({
+          dominance: nh.dominance_data,
+          empathy: nh.empathy_score,
+        }),
+      });
+    });
+
     // Map CRM Alerts
-     (crmAlerts || []).forEach((alert) => {
-     // Map Neuro Updates
-     (neuroHistory || []).forEach((nh) => {
-       events.push({
-         id: nh.id,
-         type: 'neuro_update',
-         title: 'Evolução de Neuromarketing',
-         content: `Análise neurocomportamental registrada. Empatia: ${nh.empathy_score}/100.`,
-         timestamp: nh.created_at ?? '',
-         metadata: {
-           dominance: nh.dominance_data,
-           empathy: nh.empathy_score,
-         },
-       });
-     });
- 
+    (crmAlerts || []).forEach((alert) => {
       events.push({
         id: alert.id,
         type: 'alert',
@@ -171,10 +186,10 @@ export function useUnifiedTimeline(contactId: string) {
         title: alert.type === 'at_risk' ? '⚠️ Risco de Churn Detectado' : '🔔 Lembrete de Follow-up',
         content: `${alert.message}\n\nAção sugerida: ${alert.suggested_action}`,
         timestamp: alert.created_at ?? '',
-        metadata: {
+        metadata: toMetadata({
           severity: alert.severity,
           is_resolved: alert.is_resolved,
-        },
+        }),
       });
     });
 
