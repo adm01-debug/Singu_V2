@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { ArrowDown, ArrowUp, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowDown, ArrowUp, Eye, EyeOff, GripVertical, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
@@ -39,6 +39,25 @@ export function BiLayoutEditor({ tabs, order, hidden, onChange, onSave, isSaving
     onChange({ order: next, hidden });
   };
 
+  // TD-P9/AR-5: arrastar e soltar. As setas continuam existindo (teclado e
+  // toque) e o drag e so um atalho para mouse.
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [overIndex, setOverIndex] = useState<number | null>(null);
+
+  const dropOn = (targetIndex: number) => {
+    if (dragIndex === null || dragIndex === targetIndex) {
+      setDragIndex(null);
+      setOverIndex(null);
+      return;
+    }
+    const next = [...ordered.map((t) => t.value)];
+    const [moved] = next.splice(dragIndex, 1);
+    next.splice(targetIndex, 0, moved);
+    setDragIndex(null);
+    setOverIndex(null);
+    onChange({ order: next, hidden });
+  };
+
   const toggle = (value: string) => {
     const nextHidden = hidden.includes(value)
       ? hidden.filter((v) => v !== value)
@@ -55,7 +74,7 @@ export function BiLayoutEditor({ tabs, order, hidden, onChange, onSave, isSaving
       <CardHeader className="pb-3">
         <CardTitle className="text-base">Layout do painel</CardTitle>
         <CardDescription>
-          Escolha a ordem e quais abas aparecem. A prefer\u00eancia fica salva na sua conta.
+          Arraste as abas (ou use as setas) para mudar a ordem e escolha quais aparecem. A prefer\u00eancia fica salva na sua conta.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -64,9 +83,37 @@ export function BiLayoutEditor({ tabs, order, hidden, onChange, onSave, isSaving
           return (
             <div
               key={tab.value}
-              className="flex items-center justify-between gap-3 rounded-lg border p-2.5"
+              draggable
+              onDragStart={(event) => {
+                setDragIndex(index);
+                event.dataTransfer.effectAllowed = 'move';
+                event.dataTransfer.setData('text/plain', tab.value);
+              }}
+              onDragOver={(event) => {
+                event.preventDefault();
+                event.dataTransfer.dropEffect = 'move';
+                if (overIndex !== index) setOverIndex(index);
+              }}
+              onDragLeave={() => setOverIndex((current) => (current === index ? null : current))}
+              onDrop={(event) => {
+                event.preventDefault();
+                dropOn(index);
+              }}
+              onDragEnd={() => {
+                setDragIndex(null);
+                setOverIndex(null);
+              }}
+              className={
+                'flex items-center justify-between gap-3 rounded-lg border p-2.5 transition-colors ' +
+                (dragIndex === index ? 'opacity-50 ' : '') +
+                (overIndex === index && dragIndex !== index ? 'border-primary bg-primary/5' : '')
+              }
             >
               <div className="flex items-center gap-2 min-w-0">
+                <GripVertical
+                  className="h-4 w-4 shrink-0 cursor-grab text-muted-foreground"
+                  aria-hidden="true"
+                />
                 <Switch
                   id={"bi-tab-" + tab.value}
                   checked={!isHidden}
