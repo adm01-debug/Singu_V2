@@ -1,0 +1,13 @@
+-- Preambulo dos passos (aplicado UMA vez por cenario, FORA das transacoes das rodadas).
+-- A leitura roda como `authenticated`, exatamente como no PostgREST. As roles do teste sao criadas
+-- aqui ANTES do primeiro `SET ROLE`: o PostgreSQL associa no primeiro SET ROLE o papel logado a um
+-- backend (InitPostgres) e uma role criada depois disso, no mesmo banco, fica sem OID em cache —
+-- dali em diante ela le a tabela sem aplicar a RLS (falso verde, ja reproduzido). `authenticated`,
+-- `anon` e `service_role` vem do setup justamente por serem do cluster.
+-- As functions de auth sao chamadas DENTRO de policy: o EXECUTE tem de estar garantido, porque a
+-- policy nao roda como dono (ja mordeu: "permission denied for function has_role_interno" com a
+-- correction aplicada, mesmo o dono sendo superusuario).
+GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
+-- O uuid do usuario entra por sessao (`SET request.jwt.claim.sub` em cada passo, depois do
+-- \connect), nunca dentro da transacao que le: set_config na transacao muda o plano que o planner
+-- escolhe para a RLS e ja produziu leitura sem a RLS (falso verde reproduzido).
