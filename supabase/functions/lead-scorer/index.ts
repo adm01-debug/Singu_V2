@@ -194,14 +194,24 @@ async function handleRequest(req: Request) {
 
   if (serviceCaller) {
     // Chamada agendada: sem usuario no token, varre a fila de todos os usuarios.
-    const { data: pending, error: pendingError } = await supabase
-      .from('lead_score_recompute_queue')
-      .select('user_id')
-      .is('processed_at', null)
-      .order('enqueued_at', { ascending: true })
-      .limit(1000);
-    if (pendingError) throw new Error(pendingError.message);
-    const userIds = [...new Set((pending ?? []).map(row => row.user_id as string))];
+    // EF-10: paginado por `id`. Antes, com mais de 1000 linhas na fila, os usuarios
+    // alem das primeiras 1000 nunca eram recalculados.
+    const queuedUserIds: string[] = [];
+    const pageSize = 1000;
+    for (let page = 0; page < MAX_SWEEP_PAGES; page++) {
+      const { data: pending, error: pendingError } = await supabase
+        .from('lead_score_recompute_queue')
+        .select('user_id')
+        .is('processed_at', null)
+        .order('enqueued_at', { ascending: true })
+        .order('id', { ascending: true })
+        .range(page * pageSize, (page + 1) * pageSize - 1);
+      if (pendingError) throw new Error(pendingError.message);
+      const pageRows = pending ?? [];
+      queuedUserIds.push(...pageRows.map(row => row.user_id as string));
+      if (pageRows.length < pageSize) break;
+    }
+    const userIds = [...new Set(queuedUserIds)];
     const totals = { users: userIds.length, processed: 0 };
     for (const queueUserId of userIds) {
       const result = await drainQueue(supabase, queueUserId, Math.min(Math.max(1, body.limit ?? 50), 200));
@@ -428,6 +438,9 @@ async function runBatch(
 
   return results.length;
 }
+
+/** Teto de paginas da varredura da fila: 1000 linhas por pagina. */
+const MAX_SWEEP_PAGES = 50;
 
 Deno.serve(async (req: Request) => {
   try {

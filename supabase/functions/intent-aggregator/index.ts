@@ -13,6 +13,11 @@ interface SignalRow {
   occurred_at: string;
 }
 
+/** EF-10: tamanho da pagina da leitura de sinais. */
+const SIGNAL_PAGE_SIZE = 5000;
+/** Teto de paginas para nao rodar indefinidamente. */
+const MAX_SIGNAL_PAGES = 20;
+
 Deno.serve(async (req) => {
   const cors = handleCorsAndMethod(req);
   if (cors) return cors;
@@ -45,20 +50,28 @@ Deno.serve(async (req) => {
   );
 
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-  const { data: signals, error } = await admin
-    .from("intent_signals")
-    .select("contact_id, external_company_id, signal_type, weight, occurred_at")
-    .eq("user_id", targetUserId)
-    .gte("occurred_at", since)
-    .order("occurred_at", { ascending: false })
-    .limit(5000);
+  // EF-10: paginado por `id`. Antes, acima de 5000 sinais os mais antigos da janela
+  // eram descartados em silencio e a pontuacao de intencao saia subestimada.
+  const rows: SignalRow[] = [];
+  for (let page = 0; page < MAX_SIGNAL_PAGES; page++) {
+    const { data: signals, error } = await admin
+      .from("intent_signals")
+      .select("contact_id, external_company_id, signal_type, weight, occurred_at")
+      .eq("user_id", targetUserId)
+      .gte("occurred_at", since)
+      .order("occurred_at", { ascending: false })
+      .order("id", { ascending: true })
+      .range(page * SIGNAL_PAGE_SIZE, (page + 1) * SIGNAL_PAGE_SIZE - 1);
 
-  if (error) {
-    console.error("intent-aggregator fetch", error);
-    return jsonError("Fetch failed", 500, req);
+    if (error) {
+      console.error("intent-aggregator fetch", error);
+      return jsonError("Fetch failed", 500, req);
+    }
+
+    const pageRows = (signals as SignalRow[] | null) ?? [];
+    rows.push(...pageRows);
+    if (pageRows.length < SIGNAL_PAGE_SIZE) break;
   }
-
-  const rows = (signals as SignalRow[] | null) ?? [];
   const contactBuckets = new Map<string, SignalRow[]>();
   const accountBuckets = new Map<string, SignalRow[]>();
 
