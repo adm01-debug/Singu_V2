@@ -2,6 +2,12 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth, guardBody } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
+import {
+  emLotes,
+  montarDestinatarios,
+  TAMANHO_PAGINA,
+  type ContatoSms,
+} from "./recipients.ts";
 
 
 const TWILIO_GATEWAY = "https://connector-gateway.lovable.dev/twilio";
@@ -12,12 +18,40 @@ function renderTemplate(tpl: string, vars: Record<string, string>): string {
   return tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => vars[k] ?? "");
 }
 
-function normalizePhone(raw: string): string | null {
-  const digits = raw.replace(/\D/g, "");
-  if (digits.length < 10) return null;
-  if (digits.startsWith("55")) return `+${digits}`;
-  if (digits.length === 10 || digits.length === 11) return `+55${digits}`;
-  return `+${digits}`;
+// EF-7: paginacao deterministica. `.range()` sem `order by` deixava o Postgres
+// livre para devolver as linhas em qualquer ordem entre consultas; numa base
+// acima de 1000 contatos isso repetia e pulava linhas. A chave e o `id` do
+// ultimo contato da pagina anterior (keyset), e cada pagina vem ordenada.
+// O `createClient` deste arquivo nao tem generico de Database; tipar o
+// parametro com o tipo inferido perde o schema ("public") e quebra o check.
+async function carregarContatosSms(
+  // deno-lint-ignore no-explicit-any
+  admin: any,
+  userId: string,
+): Promise<ContatoSms[]> {
+  const contatos: ContatoSms[] = [];
+  const vistos = new Set<string>();
+  let ultimoId: string | null = null;
+  while (true) {
+    let query = admin
+      .from("contacts")
+      .select("id, first_name, last_name, phone, whatsapp")
+      .eq("user_id", userId)
+      .order("id", { ascending: true })
+      .limit(TAMANHO_PAGINA);
+    if (ultimoId) query = query.gt("id", ultimoId);
+    const { data: batch, error } = await query;
+    if (error) throw new Error(`Falha ao paginar contatos: ${error.message}`);
+    if (!batch || batch.length === 0) break;
+    for (const row of batch as ContatoSms[]) {
+      if (vistos.has(row.id)) continue;
+      vistos.add(row.id);
+      contatos.push(row);
+    }
+    ultimoId = (batch as ContatoSms[])[batch.length - 1].id;
+    if (batch.length < TAMANHO_PAGINA) break;
+  }
+  return contatos;
 }
 
 Deno.serve(async (req) => {
@@ -65,63 +99,35 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "Campaign already processed" }), { status: 409, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
-    // Paginate contacts in batches of 1000 to handle large bases (> default 1000 cap)
-    const contacts: Array<{ id: string; first_name: string | null; last_name: string | null; phone: string | null; whatsapp: string | null }> = [];
-    let contactPage = 0;
-    while (true) {
-      const { data: batch } = await admin.from("contacts")
-        .select("id, first_name, last_name, phone, whatsapp")
-        .eq("user_id", userId)
-        .range(contactPage * 1000, (contactPage + 1) * 1000 - 1);
-      if (!batch || batch.length === 0) break;
-      contacts.push(...batch);
-      if (batch.length < 1000) break;
-      contactPage++;
-    }
+    // EF-7: falha de leitura de contatos precisa abortar, nao virar campanha
+    // vazia ou parcial com status "sent".
+    const contacts = await carregarContatosSms(admin, userId);
 
-    // Materialize opt-outs (parallel with contact pagination is not viable; kept sequential)
-    const { data: optOuts } = await admin.from("sms_opt_outs").select("phone").eq("user_id", userId);
-    const optedOut = new Set((optOuts || []).map(o => o.phone));
+    const { data: optOuts, error: optOutErr } = await admin
+      .from("sms_opt_outs").select("phone").eq("user_id", userId);
+    if (optOutErr) throw new Error(`Falha ao ler opt-outs: ${optOutErr.message}`);
 
     // MKT-002: `user_id` e `phone_number` sao NOT NULL sem default em
     // sms_campaign_recipients. Sem as duas o insert responde 23502 e NENHUM
     // destinatario entra — era por isso que a campanha terminava "failed" sem
     // explicacao. `phone` e a coluna legada, nullable, e segue preenchida
     // porque outras leituras deste arquivo ainda a usam.
-    const recipientRows: Array<{
-      campaign_id: string;
-      user_id: string;
-      contact_id: string;
-      phone_number: string;
-      phone: string;
-      status: string;
-    }> = [];
-    const renderedByContact = new Map<string, string>();
     // Ha um indice unico (campaign_id, phone_number) alem do
     // (campaign_id, contact_id): dois contatos com o mesmo telefone
     // normalizado derrubariam o lote inteiro, entao o primeiro ganha a vaga.
-    const telefonesUsados = new Set<string>();
-
-    for (const c of contacts) {
-      const raw = c.phone || c.whatsapp;
-      if (!raw) continue;
-      const phone = normalizePhone(raw);
-      if (!phone || optedOut.has(phone) || telefonesUsados.has(phone)) continue;
-      telefonesUsados.add(phone);
-      recipientRows.push({
-        campaign_id: campaignId,
-        user_id: userId,
-        contact_id: c.id,
-        phone_number: phone,
-        phone,
-        status: "pending",
-      });
-      renderedByContact.set(c.id, renderTemplate(campaign.message, {
+    const recipientRows = montarDestinatarios(
+      contacts,
+      (optOuts || []).map((o: { phone: string }) => o.phone),
+      campaignId,
+      userId,
+    );
+    const renderedByContact = new Map<string, string>(
+      contacts.map((c) => [c.id, renderTemplate(campaign.message, {
         first_name: c.first_name || "",
         last_name: c.last_name || "",
         full_name: `${c.first_name || ""} ${c.last_name || ""}`.trim(),
-      }));
-    }
+      })]),
+    );
 
     if (recipientRows.length === 0) {
       await admin.from("sms_campaigns").update({ status: "failed", total_recipients: 0 }).eq("id", campaignId);
@@ -131,11 +137,18 @@ Deno.serve(async (req) => {
     // O resultado deste upsert era descartado: com o insert falhando, a funcao
     // seguia, lia 0 destinatarios e marcava a campanha como "failed" sem dizer
     // por que. Agora o erro para a execucao e aparece no status.
-    const { error: erroDestinatarios } = await admin
-      .from("sms_campaign_recipients")
-      .upsert(recipientRows, { onConflict: "campaign_id,contact_id", ignoreDuplicates: true });
+    // EF-7: 1001 destinatarios num unico payload estouram o corpo que o
+    // PostgREST aceita e o upsert inteiro falhava. Em lotes, uma falha so
+    // aborta depois de tentar todos e a mensagem aponta o que ficou de fora.
+    let erroDestinatarios: string | null = null;
+    for (const lote of emLotes(recipientRows)) {
+      const { error } = await admin
+        .from("sms_campaign_recipients")
+        .upsert(lote, { onConflict: "campaign_id,contact_id", ignoreDuplicates: true });
+      if (error) { erroDestinatarios = error.message; break; }
+    }
     if (erroDestinatarios) {
-      console.error("send-sms-campaign: falha ao gravar destinatarios:", erroDestinatarios.message);
+      console.error("send-sms-campaign: falha ao gravar destinatarios:", erroDestinatarios);
       // `sms_campaigns` nao tem coluna de mensagem de erro (conferido no banco),
       // entao o motivo vai no log e na resposta — criar a coluna seria migration.
       await admin.from("sms_campaigns").update({
@@ -143,14 +156,24 @@ Deno.serve(async (req) => {
         total_recipients: 0,
       }).eq("id", campaignId);
       return new Response(
-        JSON.stringify({ error: `Falha ao gravar destinatarios: ${erroDestinatarios.message}` }),
+        JSON.stringify({ error: `Falha ao gravar destinatarios: ${erroDestinatarios}` }),
         { status: 500, headers: { ...cors, "Content-Type": "application/json" } },
       );
     }
+
+    // EF-7: a contagem vem do banco, nao da memoria. `ignoreDuplicates` nao
+    // informa quantas linhas entraram; `total_recipients` era o tamanho do
+    // array montado e mentia quando parte ja existia (reexecucao da campanha).
+    const { count: totalGravados } = await admin
+      .from("sms_campaign_recipients")
+      .select("id", { count: "exact", head: true })
+      .eq("campaign_id", campaignId);
+    const totalReal = totalGravados ?? recipientRows.length;
+
     await admin.from("sms_campaigns").update({
       status: "sending",
-      total_recipients: recipientRows.length,
-      cost_estimate_cents: recipientRows.length * 5, // ~ R$ 0,05 estimativa
+      total_recipients: totalReal,
+      cost_estimate_cents: totalReal * 5, // ~ R$ 0,05 estimativa
     }).eq("id", campaignId);
 
     // Try Twilio gateway send (best-effort)
@@ -223,7 +246,7 @@ Deno.serve(async (req) => {
       sent_at: new Date().toISOString(),
     }).eq("id", campaignId);
 
-    return new Response(JSON.stringify({ success: true, sent, failed, total: recipientRows.length, providerConfigured: canSend }), {
+    return new Response(JSON.stringify({ success: true, sent, failed, total: totalReal, providerConfigured: canSend }), {
       headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (e) {
