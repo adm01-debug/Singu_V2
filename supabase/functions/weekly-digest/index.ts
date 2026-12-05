@@ -248,56 +248,6 @@ Deno.serve(async (req) => {
         }
         const digestData = buildDigest(settings, ctx);
         if (!digestData) continue;
-        const profile = profilesByUser.get(userId);
-        const email = settings.email_address || authEmailByUser.get(userId);
-        if (!profile || !email) continue;
-        if (!wantsWeeklyDigest(userId)) {
-          console.log(`[weekly-digest] usuário ${userId} desativou o Resumo Semanal — pulando`);
-          continue;
-        }
-
-        const birthdayContacts = birthdaysByUser.get(userId) ?? [];
-        const upcomingBirthdayCount = birthdayContacts.filter(contact => {
-          const birthday = new Date(contact.birthday);
-          const thisYearBirthday = new Date(now.getFullYear(), birthday.getMonth(), birthday.getDate());
-          return thisYearBirthday >= now && thisYearBirthday <= nextWeek;
-        }).length;
-
-        const totalContacts = totalContactsByUser.get(userId) ?? 0;
-        const recentContactSet = recentContactsByUser.get(userId) ?? new Set<string>();
-        const atRiskCount = Math.max(0, totalContacts - recentContactSet.size);
-
-        const totalInteractions = weeklyInteractionsByUser.get(userId) ?? 0;
-        const newContactsCount = newContactsByUser.get(userId) ?? 0;
-        const pendingFollowUpsCount = pendingFollowUpsByUser.get(userId) ?? 0;
-
-        const highlights: string[] = [];
-        if (settings.include_performance_metrics !== false) {
-          if (totalInteractions > 10) highlights.push(`Semana produtiva! Você teve ${totalInteractions} interações.`);
-          if (newContactsCount > 0) highlights.push(`${newContactsCount} novo(s) contato(s) adicionado(s).`);
-        }
-        if (settings.include_upcoming_dates !== false && upcomingBirthdayCount > 0) {
-          highlights.push(`${upcomingBirthdayCount} aniversário(s) esta semana.`);
-        }
-
-        const recommendations: string[] = [];
-        if (settings.include_at_risk_clients !== false && atRiskCount > 5) {
-          recommendations.push(`Atenção: ${atRiskCount} contatos sem interação há mais de 30 dias.`);
-        }
-        if (settings.include_recommendations !== false) {
-          if (pendingFollowUpsCount > 0) recommendations.push(`Você tem ${pendingFollowUpsCount} follow-up(s) pendente(s).`);
-          if (totalInteractions < 5) recommendations.push('Considere aumentar a frequência de contato esta semana.');
-        }
-
-        const digestData: WeeklyDigestData = {
-          userId,
-          email,
-          firstName: profile.first_name || 'Usuário',
-          stats: { totalInteractions, newContacts: newContactsCount, upcomingBirthdays: upcomingBirthdayCount, atRiskContacts: atRiskCount, pendingFollowUps: pendingFollowUpsCount },
-          highlights,
-          recommendations,
-        };
-
         digests.push(digestData);
         // F/S5: só conta como enviado o que o provedor confirmou. 'system' é o
         // resumo gerado na tela, sem e-mail configurado; qualquer tentativa de
