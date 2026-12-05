@@ -110,7 +110,7 @@ singu/
 │   ├── functions/               # 31 Edge Functions (Deno)
 │   │   ├── _shared/             # Helpers compartilhados (auth, CORS)
 │   │   └── health/              # Health check endpoint (SRE)
-│   └── migrations/              # ~50 migrations SQL versionadas
+│   └── migrations/              # migrations SQL versionadas (uma por mudança de schema)
 ├── docs/
 │   └── adr/                     # Architecture Decision Records
 └── public/                      # Assets estáticos + PWA icons
