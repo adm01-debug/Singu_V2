@@ -1,4 +1,4 @@
-import { useRef, useCallback, useState, useEffect } from 'react';
+import { useRef, useCallback, useState, useEffect, useMemo } from 'react';
 import ForceGraph2D, { ForceGraphMethods, NodeObject, LinkObject } from 'react-force-graph-2d';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ZoomIn, ZoomOut, Maximize2, RefreshCw, Users, Building2, User, Star, Filter } from 'lucide-react';
@@ -13,10 +13,16 @@ import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { MorphingNumber } from '@/components/micro-interactions/MorphingNumber';
 import { NetworkSelectedNodePanel } from './network-parts/NetworkSelectedNodePanel';
+import { shortestPath, pathLinkKeys } from '@/lib/graphPath';
 
-interface NetworkVisualizationProps { className?: string; height?: number; }
+interface NetworkVisualizationProps {
+  className?: string;
+  height?: number;
+  /** Par origem -> destino (ids do grafo) cujo menor caminho deve ser destacado. */
+  highlightPath?: [string, string] | null;
+}
 
-export const NetworkVisualization = ({ className, height = 600 }: NetworkVisualizationProps) => {
+export const NetworkVisualization = ({ className, height = 600, highlightPath = null }: NetworkVisualizationProps) => {
   const navigate = useNavigate();
   const graphRef = useRef<ForceGraphMethods<NodeObject<GraphNode>, LinkObject<GraphNode, GraphLink>>>();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -32,6 +38,16 @@ export const NetworkVisualization = ({ className, height = 600 }: NetworkVisuali
     window.addEventListener('resize', updateDimensions);
     return () => window.removeEventListener('resize', updateDimensions);
   }, [height]);
+
+  // MEM-F12: o PATH anunciado no GraphTab era so rotulo. Aqui o caminho e calculado sobre as arestas
+  // reais do grafo; entidades desconectadas nao ganham conexao inventada.
+  const pathResult = useMemo(() => {
+    if (!highlightPath) return null;
+    const [from, to] = highlightPath;
+    return shortestPath(graphData.nodes, graphData.links, from, to);
+  }, [highlightPath, graphData.nodes, graphData.links]);
+  const pathNodes = useMemo(() => new Set(pathResult ?? []), [pathResult]);
+  const pathLinks = useMemo(() => pathLinkKeys(pathResult), [pathResult]);
 
   const filteredData = {
     nodes: graphData.nodes.filter(node => {
@@ -83,6 +99,11 @@ export const NetworkVisualization = ({ className, height = 600 }: NetworkVisuali
     ctx.fillStyle = node.color;
     ctx.fill();
 
+    if (pathNodes.has(node.id)) {
+      ctx.beginPath(); ctx.arc(node.x!, node.y!, nodeRadius + 6, 0, 2 * Math.PI);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4 / globalScale; ctx.stroke();
+    }
+
     if (selectedNode?.id === node.id || hoveredNode?.id === node.id) {
       ctx.strokeStyle = node.color; ctx.lineWidth = 3 / globalScale; ctx.stroke();
       ctx.beginPath(); ctx.arc(node.x!, node.y!, nodeRadius + 5, 0, 2 * Math.PI);
@@ -101,9 +122,15 @@ export const NetworkVisualization = ({ className, height = 600 }: NetworkVisuali
     ctx.fillRect(node.x! - textWidth / 2 - padding, node.y! + nodeRadius + 2, textWidth + padding * 2, fontSize + padding * 2);
     ctx.fillStyle = '#1e293b';
     ctx.fillText(label, node.x!, node.y! + nodeRadius + 4);
-  }, [selectedNode, hoveredNode]);
+  }, [selectedNode, hoveredNode, pathNodes]);
 
   const linkColor = (link: GraphLink) => {
+    if (pathLinks.size > 0) {
+      const source = typeof link.source === 'string' ? link.source : (link.source as GraphNode).id;
+      const target = typeof link.target === 'string' ? link.target : (link.target as GraphNode).id;
+      const [a, b] = [source, target].sort();
+      if (pathLinks.has(`${a}|${b}`)) return '#f59e0b';
+    }
     if (link.type === 'works_at') return '#3b82f680';
     if (link.type === 'interacted') return '#3b82f680';
     return '#94a3b840';
@@ -156,6 +183,16 @@ export const NetworkVisualization = ({ className, height = 600 }: NetworkVisuali
       </CardHeader>
 
       <CardContent className="p-0 relative">
+        {highlightPath && pathResult && pathResult.length > 1 && (
+          <div className="px-4 pt-3 intel-mono text-xs text-warning" role="status">
+            CAMINHO_COM_{Math.max(pathResult.length - 2, 0)}_INTERMEDIARIO(S)
+          </div>
+        )}
+        {highlightPath && !pathResult && (
+          <div className="px-4 pt-3 text-xs text-muted-foreground" role="status">
+            Sem conexao conhecida entre as duas entidades selecionadas.
+          </div>
+        )}
         <div ref={containerRef} className="w-full bg-gradient-to-br from-muted/50 to-muted rounded-b-lg overflow-hidden" style={{ height: `${height}px` }}>
           <ForceGraph2D
             ref={graphRef} graphData={filteredData} width={dimensions.width} height={dimensions.height}

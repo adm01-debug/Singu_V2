@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { NetworkVisualization } from '@/components/network/NetworkVisualization';
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { useInstantKpis } from '@/hooks/useInstantKpis';
 import { useGraphLayout } from '@/hooks/useGraphLayout';
-import { useEntityBookmarks } from '@/hooks/useEntityBookmarks';
+import { useEntityBookmarks, type BookmarkType } from '@/hooks/useEntityBookmarks';
 import { snapshotGraphCanvas } from '@/lib/graphSnapshot';
 import { Camera, Link as LinkIcon, Save, RotateCcw, Route, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -29,6 +29,13 @@ const ENTITY_TYPES = [
   { value: 'deal', label: 'DEAL' },
 ] as const;
 
+type BookmarkLike = { id: string; type: BookmarkType };
+
+/** Prefixo de tipo usado pelos ids do NetworkVisualization (contact-... / company-... / deal-...). */
+function bookmarkType(id: string, bookmarks: BookmarkLike[]): string {
+  return bookmarks.find((b) => b.id === id)?.type ?? 'contact';
+}
+
 export const GraphTab = () => {
   const { data: kpis, isLoading } = useInstantKpis();
   const [params, setParams] = useSearchParams();
@@ -41,6 +48,12 @@ export const GraphTab = () => {
   const pathParam = params.get('path') || '';
   const pathIds = pathParam ? pathParam.split(',').filter(Boolean) : [];
   const canPath = bookmarks.length >= 2;
+  // ids no formato do grafo ("contact-<uuid>" / "company-<uuid>") para casar com NetworkVisualization
+  const highlightPath = useMemo<[string, string] | null>(
+    () => (pathIds.length >= 2 ? [`${bookmarkType(pathIds[0], bookmarks)}-${pathIds[0]}`, `${bookmarkType(pathIds[1], bookmarks)}-${pathIds[1]}`] : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pathIds deriva de pathParam
+    [pathParam, bookmarks],
+  );
 
   const togglePath = () => {
     const next = new URLSearchParams(params);
@@ -212,7 +225,7 @@ export const GraphTab = () => {
               disabled={!canPath && pathIds.length === 0}
               className="h-7 intel-mono text-[10px] gap-1.5"
               aria-label="Highlight path entre 2 bookmarks"
-              title={canPath ? `BFS entre ${bookmarks[0]?.name} e ${bookmarks[1]?.name}` : 'Marque ≥2 bookmarks no Entity 360'}
+              title={canPath ? `Menor caminho entre ${bookmarks[0]?.name} e ${bookmarks[1]?.name}` : 'Marque ≥2 bookmarks no Entity 360'}
             >
               {pathIds.length > 0 ? <X className="h-3 w-3" aria-hidden /> : <Route className="h-3 w-3" aria-hidden />}
               PATH
@@ -276,7 +289,7 @@ export const GraphTab = () => {
                 ]}
               />
               <ErrorBoundary>
-                <NetworkVisualization height={560} />
+                <NetworkVisualization height={560} highlightPath={highlightPath} />
               </ErrorBoundary>
             </motion.div>
             <div className="md:hidden p-6 text-center">
