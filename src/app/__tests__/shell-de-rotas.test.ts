@@ -29,6 +29,8 @@ const SEM_SHELL_PROPOSITAL = new Set([
 
 function paginaDaRota(elemento: string, mapaLazy: Record<string, string>): string | null {
   if (elemento.includes('<Index ')) return 'src/pages/Index.tsx';
+  // FX-1: alias legado que s? redireciona para a rota can?nica (que tem shell).
+  if (elemento.includes('<Ficha360LegacyRedirect')) return 'src/pages/Ficha360.tsx';
   const exports = [...elemento.matchAll(/<P\.(\w+)/g)].map((m) => m[1]);
   for (const nome of exports.reverse()) {
     const modulo = mapaLazy[nome];
@@ -50,7 +52,17 @@ function lerRotas(): Rota[] {
     mapaLazy[m[1]] = m[2];
   }
 
-  const arquivo = readFileSync(join(RAIZ, 'src/app/AppRoutes.tsx'), 'utf-8').split('\n');
+  // Junta <Route ... /> quebrado em v?rias linhas (ex.: alias do FX-1) em uma linha s?.
+  const bruto = readFileSync(join(RAIZ, 'src/app/AppRoutes.tsx'), 'utf-8').split('\n');
+  const arquivo: string[] = [];
+  for (const linha of bruto) {
+    const anterior = arquivo[arquivo.length - 1];
+    if (anterior !== undefined && anterior.trim().startsWith('<Route') && !anterior.includes('/>')) {
+      arquivo[arquivo.length - 1] = `${anterior.trim()} ${linha.trim()}`;
+      continue;
+    }
+    arquivo.push(linha);
+  }
   const abre = arquivo.findIndex((l) => l.includes('<Route element={<AppShell />}>'));
   expect(abre, 'rota-pai <AppShell /> não encontrada em AppRoutes.tsx').toBeGreaterThan(-1);
   const fecha = arquivo.findIndex((l, i) => i > abre && l.trim() === '</Route>');

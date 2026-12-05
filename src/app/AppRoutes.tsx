@@ -97,7 +97,10 @@ export const AppRoutes = () => {
       <Route path="/contatos/:id" element={<Protected fallback={<ContactsPageSkeleton />}><P.ContatoDetalhe /></Protected>} />
       <Route path="/contatos/:id/ficha-360" element={<Protected fallback={<ContactsPageSkeleton />}><P.Ficha360 /></Protected>} />
       {/* FX-1: alias dos links antigos `/ficha-360/<id>` compartilhados antes da rota canônica, preservando query string */}
-      <Route path="/ficha-360/:id" element={<Ficha360LegacyRedirect />} />
+      <Route
+        path="/ficha-360/:id"
+        element={<Protected fallback={<ContactsPageSkeleton />}><Ficha360LegacyRedirect /></Protected>}
+      />
       <Route path="/interacoes" element={<Protected fallback={<InteractionsPageSkeleton />}><P.Interacoes /></Protected>} />
       <Route path="/insights" element={<Protected fallback={<InsightsPageSkeleton />}><P.Insights /></Protected>} />
       <Route path="/nlp-analytics" element={<Protected fallback={<AnalyticsPageSkeleton />}><RequirePermission permission="view_analytics"><P.NLPAnalytics /></RequirePermission></Protected>} />
