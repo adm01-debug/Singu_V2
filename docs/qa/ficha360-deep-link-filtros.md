@@ -25,7 +25,7 @@ Componentes envolvidos:
 Abrir no navegador:
 
 ```
-/ficha-360/<contactId>?periodo=7&canais=whatsapp,email
+/contatos/<contactId>/ficha-360?periodo=7&canais=whatsapp,email
 ```
 
 ### Passo 2 — Validar seletor de período (`FiltrosInteracoesBar`)
@@ -96,7 +96,7 @@ Esperado:
 A partir do Passo 1, clicar no botão `Limpar tudo` à direita dos chips.
 
 Esperado:
-- URL perde `periodo` e `canais` (volta a `/ficha-360/<contactId>`).
+- URL perde `periodo` e `canais` (volta a `/contatos/<contactId>/ficha-360`).
 - Seletor de período volta para `90d` ativo (default).
 - Todos os badges de canal voltam para variant `outline`.
 - Linha de chips ativos desaparece (ou mostra apenas o contador, se houver interações).

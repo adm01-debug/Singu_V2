@@ -197,7 +197,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | QF-4, SA-1 | AINDA REPRODUZÍVEL | `.dependency-cruiser.cjs:12-15` warn | Plano de órfãos/ratchet | Módulo novo órfão detectado |
 | QF-P3 | NÃO VERIFICADO NO RUNTIME | `src/lib/formatters.ts` supressões permanecem | Cenário regex concreto | Supressão isolada não comprova bug |
 | SM-1, FX-2 | AINDA REPRODUZÍVEL | `e2e/gap-modules-smoke.spec.ts:57-95`; nenhum teste useFicha360Filters | Jornadas funcionais/URL | Smoke não basta; Ask usa /dashboard inválido |
-| FX-1 | AINDA REPRODUZÍVEL | AppRoutes:85; doc deep-link usa `/ficha-360/:id` | Corrigir roteiro/alias | Link compartilhado abre ficha |
+| FX-1 | ✅ RESOLVIDO (2026-12-05) | `src/app/AppRoutes.tsx` expõe `/contatos/:id/ficha-360` (canônica) e o alias `Ficha360LegacyRedirect` em `/ficha-360/:id`, que preserva a query string; `docs/qa/ficha360-deep-link-filtros.md` corrigido para a rota real | Corrigir roteiro/alias | Link compartilhado abre ficha | AppRoutes:85; doc deep-link usa `/ficha-360/:id` | Corrigir roteiro/alias | Link compartilhado abre ficha |
 | GS-1 | AINDA REPRODUZÍVEL | supabase/tests/get_contact_sidebar_by_phone.sql sem chamada workflow/run.sh | Executar fixture na CI | Contrato RPC protegido |
 
 ## Limites e diferenças posteriores

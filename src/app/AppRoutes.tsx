@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet, useParams, useLocation } from 'react-router-dom';
  import { RequireAuth } from '@/hooks/useAuth';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { RequirePermission } from '@/components/auth/RequirePermission';
@@ -22,6 +22,12 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import Index from '@/pages/Index';
 import * as P from './lazyPages';
 
+/** FX-1: redireciona o deep link legado `/ficha-360/<id>` para `/contatos/<id>/ficha-360`, mantendo filtros. */
+const Ficha360LegacyRedirect = () => {
+  const { id } = useParams();
+  const { search } = useLocation();
+  return <Navigate to={`/contatos/${id}/ficha-360${search}`} replace />;
+};
 /** Suspense + ErrorBoundary wrapper for lazy routes */
 const LazyPage = ({ children, fallback }: { children: React.ReactNode; fallback?: React.ReactNode }) => (
   <ErrorBoundary showDetails={import.meta.env.DEV}>
@@ -90,6 +96,8 @@ export const AppRoutes = () => {
       <Route path="/contatos" element={<Protected fallback={<ContactsPageSkeleton />}><P.Contatos /></Protected>} />
       <Route path="/contatos/:id" element={<Protected fallback={<ContactsPageSkeleton />}><P.ContatoDetalhe /></Protected>} />
       <Route path="/contatos/:id/ficha-360" element={<Protected fallback={<ContactsPageSkeleton />}><P.Ficha360 /></Protected>} />
+      {/* FX-1: alias dos links antigos `/ficha-360/<id>` compartilhados antes da rota canônica, preservando query string */}
+      <Route path="/ficha-360/:id" element={<Ficha360LegacyRedirect />} />
       <Route path="/interacoes" element={<Protected fallback={<InteractionsPageSkeleton />}><P.Interacoes /></Protected>} />
       <Route path="/insights" element={<Protected fallback={<InsightsPageSkeleton />}><P.Insights /></Protected>} />
       <Route path="/nlp-analytics" element={<Protected fallback={<AnalyticsPageSkeleton />}><RequirePermission permission="view_analytics"><P.NLPAnalytics /></RequirePermission></Protected>} />
