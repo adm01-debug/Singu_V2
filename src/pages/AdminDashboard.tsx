@@ -109,7 +109,11 @@ export default function AdminDashboard() {
       try {
         const { data, error } = await supabase.functions.invoke('health', { body: {} });
         if (error) return { status: 'error' };
-        return data as { status: string; checks?: Record<string, { status: string; latencyMs?: number }> };
+        return data as {
+          status: string;
+          checks?: Record<string, { status: string; latencyMs?: number }>;
+          integrations?: { whatsapp: string; email: string; voice_ai: string; configured: boolean };
+        };
       } catch {
         return { status: 'error' };
       }
@@ -145,17 +149,33 @@ export default function AdminDashboard() {
   if (!isAdmin) return <Navigate to="/" replace />;
 
   const systemStatus = healthLoading ? 'loading' : (healthData?.status === 'healthy' ? 'healthy' : 'error');
-  const dbStatus = healthLoading
-    ? 'loading'
-    : healthData?.checks?.database?.status === 'healthy'
-      ? 'healthy'
-      : 'error';
   const extDbStatus = healthLoading
     ? 'loading'
     : healthData?.checks?.external_database?.status === 'healthy'
       ? 'healthy'
       : 'warning';
   const securityStatus = criticalSecrets.length > 0 ? 'warning' : 'healthy';
+  // Integracoes: cada uma vem do proprio check do endpoint health (antes o card reaproveitava o
+  // status do banco e anunciava WhatsApp/Email/Voice AI saudaveis sem que nenhum deles fosse testado).
+  const integracoes = healthData?.integrations;
+  const integracoesStatus: 'healthy' | 'warning' | 'error' | 'loading' = healthLoading
+    ? 'loading'
+    : integracoes?.configured
+      ? 'healthy'
+      : integracoes
+        ? 'warning'
+        : 'error';
+  const integracoesDetail = healthLoading
+    ? 'Verificando provedores'
+    : integracoes
+      ? [
+          { nome: 'WhatsApp', ok: integracoes.whatsapp === 'configured' },
+          { nome: 'Email', ok: integracoes.email === 'configured' },
+          { nome: 'Voice AI', ok: integracoes.voice_ai === 'configured' },
+        ]
+          .map((i) => `${i.nome}: ${i.ok ? 'ok' : 'sem chave'}`)
+          .join(' · ')
+      : 'Endpoint de health sem dados de integracao';
 
   return (
     <AdminLayout>
@@ -192,8 +212,8 @@ export default function AdminDashboard() {
           <StatusCard
             title="Integrações"
             icon={Plug}
-            status={dbStatus}
-            detail="WhatsApp, Email, Voice AI"
+            status={integracoesStatus}
+            detail={integracoesDetail}
           />
           <StatusCard
             title="Segurança"
