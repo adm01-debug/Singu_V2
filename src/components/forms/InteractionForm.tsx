@@ -210,8 +210,8 @@ export function InteractionForm({
       follow_up_date: data.follow_up_required && data.follow_up_date ? data.follow_up_date : null,
       company_id: data.company_id || null,
     };
-    const gravou = await onSubmit(cleanedData as InteractionFormData);
-    if (gravou) clearDraft();
+    const gravou = await onSubmit(cleanedData as InteractionFormData) as boolean | void;
+    if (gravou !== false) clearDraft();
   };
   useUnsavedChangesGuard(Boolean(form.formState.isDirty) && !isSubmitting);
 

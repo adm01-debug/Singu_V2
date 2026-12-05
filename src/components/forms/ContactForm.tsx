@@ -127,7 +127,9 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
      cleaned.hobbies = data.hobbies;
      
      const gravou = await onSubmit(cleaned);
-     if (gravou) clearDraft();
+     // Limpa o rascunho só quando o registro foi de fato persistido (PD-8.1):
+     // falha mantém o conteúdo para a próxima abertura do formulário.
+     if (gravou !== false) clearDraft();
    };
   useUnsavedChangesGuard(Boolean(form.formState.isDirty) && !isSubmitting);
 
