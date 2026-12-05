@@ -1,7 +1,7 @@
 // Lead Scorer — calcula score server-side com decay temporal por dimensão.
 // Modos: { contact_id } -> recalcula 1, { batch: true, limit?: n } -> processa fila.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { handleCorsAndMethod, withAuth, jsonOk, guardBody, jsonError } from "../_shared/auth.ts";
+import { handleCorsAndMethod, withAuthOrServiceRole, isServiceRoleCaller, jsonOk, guardBody, jsonError } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { validate } from "../_shared/validate.ts";
 import { storedLeadGrade, displayLeadGrade, scorePayloads, persistLeadScores } from "../_shared/lead-score-contract.ts";
@@ -167,11 +167,13 @@ async function handleRequest(req: Request) {
   const cors = handleCorsAndMethod(req);
   if (cors) return cors;
 
-  const auth = await withAuth(req);
+  const auth = await withAuthOrServiceRole(req);
   if (auth instanceof Response) return auth;
-  const userId = auth;
+  // F/MEM-F15: o cron (service_role) drena a fila de todos os usuarios; a UI passa o proprio id.
+  const serviceCaller = isServiceRoleCaller(auth);
+  const userId = serviceCaller ? undefined : auth;
 
-  const limited = limiter.check(userId, req);
+  const limited = userId ? limiter.check(userId, req) : null;
   if (limited) return limited;
 
   const supabase = createClient<ScoringDatabase>(
@@ -190,6 +192,56 @@ async function handleRequest(req: Request) {
   if (!v.ok) return jsonError(v.error, 400, req);
   const body = v.data as { contact_id?: string; batch?: boolean; limit?: number };
 
+  if (serviceCaller) {
+    // Chamada agendada: sem usuario no token, varre a fila de todos os usuarios.
+    const { data: pending, error: pendingError } = await supabase
+      .from('lead_score_recompute_queue')
+      .select('user_id')
+      .is('processed_at', null)
+      .order('enqueued_at', { ascending: true })
+      .limit(1000);
+    if (pendingError) throw new Error(pendingError.message);
+    const userIds = [...new Set((pending ?? []).map(row => row.user_id as string))];
+    const totals = { users: userIds.length, processed: 0 };
+    for (const queueUserId of userIds) {
+      const result = await drainQueue(supabase, queueUserId, Math.min(Math.max(1, body.limit ?? 50), 200));
+      totals.processed += result;
+    }
+    return jsonOk({ ok: true, ...totals }, req);
+  }
+
+  return processForUser(supabase, userId!, body, req);
+}
+
+// Drena a fila de um usuario em um lote. Usado pela UI ({ batch: true }) e pelo cron.
+async function drainQueue(supabase: ScoringClient, userId: string, limit: number): Promise<number> {
+  await ensureDefaults(supabase, userId);
+  const configReads = await Promise.all([
+    supabase.from('lead_score_rules').select('dimension, signal_key, weight, decay_days, active').eq('user_id', userId),
+    supabase.from('lead_score_thresholds').select('grade, min_score').eq('user_id', userId),
+  ]);
+  const configError = configReads.find(result => result.error)?.error;
+  if (configError) throw new Error(configError.message);
+  const [{ data: rules }, { data: thresholds }] = configReads;
+
+  const { data: queue, error: queueError } = await supabase
+    .from('lead_score_recompute_queue')
+    .select('id, contact_id')
+    .eq('user_id', userId).is('processed_at', null)
+    .order('enqueued_at', { ascending: true })
+    .limit(limit);
+  if (queueError) throw new Error(queueError.message);
+  const queueItems = queue ?? [];
+  if (queueItems.length === 0) return 0;
+  return runBatch(supabase, userId, queueItems, (rules ?? []) as Rule[], (thresholds ?? []) as Threshold[]);
+}
+
+async function processForUser(
+  supabase: ScoringClient,
+  userId: string,
+  body: { contact_id?: string; batch?: boolean; limit?: number },
+  req: Request,
+): Promise<Response> {
   await ensureDefaults(supabase, userId);
 
   const configReads = await Promise.all([
@@ -224,6 +276,17 @@ async function handleRequest(req: Request) {
     return jsonOk({ ok: true, processed: 0, results: [] }, req);
   }
 
+  const processed = await runBatch(supabase, userId, queueItems, r, t);
+  return jsonOk({ ok: true, processed, results: [] }, req);
+}
+
+async function runBatch(
+  supabase: ScoringClient,
+  userId: string,
+  queueItems: Array<{ id: string; contact_id: string }>,
+  r: Rule[],
+  t: Threshold[],
+): Promise<number> {
   const batchContactIds = queueItems.map(q => q.contact_id as string);
   const nowMs = Date.now();
   const since60d = new Date(nowMs - 60 * DAY_MS).toISOString();
@@ -363,7 +426,7 @@ async function handleRequest(req: Request) {
     );
   }
 
-  return jsonOk({ ok: true, processed: results.length, results }, req);
+  return results.length;
 }
 
 Deno.serve(async (req: Request) => {
