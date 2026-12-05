@@ -303,13 +303,13 @@ CREATE POLICY "email_tracking_events_admin_all" ON public.email_tracking_events 
   USING (public.has_role(auth.uid(), 'admin'))
   WITH CHECK (public.has_role(auth.uid(), 'admin'));
 ALTER TABLE public.favorites ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "favorites_self_select" ON public.favorites;
-CREATE POLICY "favorites_self_select" ON public.favorites FOR SELECT TO authenticated
-  USING (user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'));
-DROP POLICY IF EXISTS "favorites_admin_all" ON public.favorites;
-CREATE POLICY "favorites_admin_all" ON public.favorites FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+DROP POLICY IF EXISTS "favorites_self_all" ON public.favorites;
+CREATE POLICY "favorites_self_all" ON public.favorites FOR ALL TO authenticated
+  USING (user_id = auth.uid())
+  WITH CHECK (user_id = auth.uid());
+DROP POLICY IF EXISTS "favorites_admin_select" ON public.favorites;
+CREATE POLICY "favorites_admin_select" ON public.favorites FOR SELECT TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'));
 ALTER TABLE public.feed_comments ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "feed_comments_read_authenticated" ON public.feed_comments;
 CREATE POLICY "feed_comments_read_authenticated" ON public.feed_comments FOR SELECT TO authenticated USING (true);
@@ -493,13 +493,13 @@ CREATE POLICY "prospect_cadences_admin_all" ON public.prospect_cadences FOR ALL 
   USING (public.has_role(auth.uid(), 'admin'))
   WITH CHECK (public.has_role(auth.uid(), 'admin'));
 ALTER TABLE public.quick_notes ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "quick_notes_self_select" ON public.quick_notes;
-CREATE POLICY "quick_notes_self_select" ON public.quick_notes FOR SELECT TO authenticated
-  USING (user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'));
-DROP POLICY IF EXISTS "quick_notes_admin_all" ON public.quick_notes;
-CREATE POLICY "quick_notes_admin_all" ON public.quick_notes FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+DROP POLICY IF EXISTS "quick_notes_self_all" ON public.quick_notes;
+CREATE POLICY "quick_notes_self_all" ON public.quick_notes FOR ALL TO authenticated
+  USING (user_id = auth.uid())
+  WITH CHECK (user_id = auth.uid());
+DROP POLICY IF EXISTS "quick_notes_admin_select" ON public.quick_notes;
+CREATE POLICY "quick_notes_admin_select" ON public.quick_notes FOR SELECT TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'));
 ALTER TABLE public.quote_sync_logs ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "quote_sync_logs_read_authenticated" ON public.quote_sync_logs;
 CREATE POLICY "quote_sync_logs_read_authenticated" ON public.quote_sync_logs FOR SELECT TO authenticated USING (true);
