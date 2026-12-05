@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth, guardBody } from "../_shared/auth.ts";
 import { validate } from "../_shared/validate.ts";
-import { classificarDestino } from "./destino.ts";
+import { classificarDestino, MOTIVO_PAYLOAD_INVALIDO, payloadInvalido } from "./destino.ts";
 
 
 interface DlqRow {
@@ -118,41 +118,57 @@ Deno.serve(async (req) => {
     const finalRow = Object.keys(mapped).length ? mapped : row.payload;
     const destino = classificarDestino(webhook.target_entity, webhook.created_by);
 
-    // Accumulate payload for bulk insert after the loop
-    if ("tabela" in destino) {
-      const tableInserts = pendingTableInserts.get(destino.tabela) ?? [];
-      tableInserts.push({ rowId: row.id, attempts: row.attempts, payload: { ...finalRow, user_id: webhook.created_by } });
-      pendingTableInserts.set(destino.tabela, tableInserts);
-    } else {
+    // EF-8: payload vazio/invalido nunca pode ser marcado como sucesso — nao ha
+    // nada a gravar. Fica em quarentena explicita, sem nova tentativa automatica.
+    const payloadVazio = payloadInvalido(finalRow);
+
+    if (!("tabela" in destino)) {
       failedRows.push({ id: row.id, status: "failed", attempts: row.attempts + 1, resolved_at: resolvedAt, last_error: destino.motivo });
       results.push({ id: row.id, status: "failed" });
+      continue;
     }
+    if (payloadVazio) {
+      failedRows.push({ id: row.id, status: "failed", attempts: row.attempts + 1, resolved_at: resolvedAt, last_error: MOTIVO_PAYLOAD_INVALIDO });
+      results.push({ id: row.id, status: "failed" });
+      continue;
+    }
+
+    const tableInserts = pendingTableInserts.get(destino.tabela) ?? [];
+    tableInserts.push({ rowId: row.id, attempts: row.attempts, payload: { ...finalRow, user_id: webhook.created_by } });
+    pendingTableInserts.set(destino.tabela, tableInserts);
   }
 
   // Parallel-flush all target table inserts (up to 5 distinct tables at once)
   const tableInsertResults = await Promise.all(
     Array.from(pendingTableInserts.entries()).map(async ([tableName, items]) => {
       const payloads = items.map(i => i.payload);
-      const { error: insErr } = await admin.from(tableName).insert(payloads);
-      return { tableName, items, insErr };
+      // `.select("id")` e obrigatorio: sem ele o Supabase devolve error nulo mesmo
+      // quando nenhuma linha foi gravada (RLS, trigger de BEFORE, default nulo).
+      const { data: inserted, error: insErr } = await admin.from(tableName).insert(payloads).select("id");
+      return { tableName, items, insErr, insertedCount: inserted?.length ?? 0 };
     })
   );
 
-  for (const { tableName, items, insErr } of tableInsertResults) {
+  for (const { tableName, items, insErr, insertedCount } of tableInsertResults) {
     for (const item of items) {
       const newAttempts = item.attempts + 1;
-      if (!insErr) {
+      // EF-8: so marca `succeeded` se TODAS as linhas do lote realmente voltaram.
+      const erro = insErr
+        ?? (insertedCount === items.length
+          ? null
+          : new Error(`Nenhuma linha gravada em ${tableName} (${insertedCount}/${items.length})`));
+      if (!erro) {
         succeededRows.push({ id: item.rowId, status: "succeeded", attempts: newAttempts, resolved_at: resolvedAt, last_error: null });
         results.push({ id: item.rowId, status: "succeeded" });
       } else {
-        console.error(`process-webhook-dlq insert error for ${tableName}:`, insErr);
+        console.error(`process-webhook-dlq insert error for ${tableName}:`, erro);
         const row = rows.find(r => r.id === item.rowId)!;
         if (newAttempts >= row.max_attempts) {
-          failedRows.push({ id: item.rowId, status: "failed", attempts: newAttempts, last_error: insErr.message, resolved_at: resolvedAt });
+          failedRows.push({ id: item.rowId, status: "failed", attempts: newAttempts, last_error: erro.message, resolved_at: resolvedAt });
           results.push({ id: item.rowId, status: "failed" });
         } else {
           const nextRetry = new Date(Date.now() + Math.pow(2, newAttempts) * 60_000).toISOString();
-          retryRows.push({ id: item.rowId, status: "pending", attempts: newAttempts, last_error: insErr.message, next_retry_at: nextRetry });
+          retryRows.push({ id: item.rowId, status: "pending", attempts: newAttempts, last_error: erro.message, next_retry_at: nextRetry });
           results.push({ id: item.rowId, status: "retry_scheduled" });
         }
       }

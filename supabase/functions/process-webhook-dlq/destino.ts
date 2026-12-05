@@ -13,6 +13,14 @@ const TABLE_MAP: Record<string, string> = {
  */
 export const MOTIVO_DESTINO_INVALIDO = "Destino do webhook nao permite reprocessamento";
 export const MOTIVO_SEM_PROPRIETARIO = "Webhook sem proprietario definido";
+/** EF-8: sem dados reais nao ha o que gravar — nunca marcar como sucesso. */
+export const MOTIVO_PAYLOAD_INVALIDO = "Payload do webhook vazio ou invalido";
+
+/** `true` quando o payload nao tem campos aproveitaveis para inserir. */
+export function payloadInvalido(payload: unknown): boolean {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return true;
+  return Object.keys(payload as Record<string, unknown>).length === 0;
+}
 
 export function classificarDestino(
   targetEntity: string,
