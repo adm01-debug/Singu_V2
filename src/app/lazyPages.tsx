@@ -48,6 +48,7 @@ export const ABM = lazy(() => import("@/pages/ABM"));
 export const ABMAccountDetail = lazy(() => import("@/pages/ABMAccountDetail"));
 export const ABMCampaigns = lazy(() => import("@/pages/ABMCampaigns"));
 export const Rodizio = lazy(() => import("@/pages/Rodizio"));
+export const EmbedDashboard = lazy(() => import("@/pages/EmbedDashboard"));
 export const Performance = lazy(() => import("@/pages/Performance"));
 export const BIAvancado = lazy(() => import("@/pages/BIAvancado"));
 export const Suporte = lazy(() => import("@/pages/Suporte"));

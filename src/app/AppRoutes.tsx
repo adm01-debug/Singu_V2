@@ -194,6 +194,7 @@ export const AppRoutes = () => {
 
         {/* Admin */}
         <Route path="/rodizio" element={<Admin><P.Rodizio /></Admin>} />
+        <Route path="/embed/dashboard/:id" element={<Protected><P.EmbedDashboard /></Protected>} />
         <Route path="/admin" element={<Admin><P.AdminDashboard /></Admin>} />
         <Route path="/admin/roles" element={<Admin><P.RolesPage /></Admin>} />
         <Route path="/admin/permissions" element={<Admin><P.PermissionsPage /></Admin>} />
