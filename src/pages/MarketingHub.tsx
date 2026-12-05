@@ -480,51 +480,51 @@ export default function MarketingHub() {
             <BehavioralSegmentation />
           </TabsContent>
 
-        {/* NURTURING */}
-        <TabsContent value="nurturing" className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold">Workflows de Nurturing</h2>
-              <p className="text-xs text-muted-foreground">{workflows.length} workflows · {executions.filter(e => e.status === 'active').length} ativos</p>
+          {/* NURTURING */}
+          <TabsContent value="nurturing" className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-semibold">Workflows de Nurturing</h2>
+                <p className="text-xs text-muted-foreground">{workflows.length} workflows · {executions.filter(e => e.status === 'active').length} ativos</p>
+              </div>
+              <Button onClick={() => runNurturing.mutate()} disabled={runNurturing.isPending} variant="outline" size="sm" className="gap-1">
+                <TrendingUp className="w-4 h-4" /> {runNurturing.isPending ? 'Processando...' : 'Rodar runner'}
+              </Button>
             </div>
-            <Button onClick={() => runNurturing.mutate()} disabled={runNurturing.isPending} variant="outline" size="sm" className="gap-1">
-              <TrendingUp className="w-4 h-4" /> {runNurturing.isPending ? 'Processando...' : 'Rodar runner'}
-            </Button>
-          </div>
-          <div className="grid md:grid-cols-2 gap-3">
-            {workflows.map((w) => {
-              const wfExecs = executions.filter((e) => e.workflow_id === w.id);
-              return (
-                <Card key={w.id} variant="outlined">
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-sm">{w.name}</CardTitle>
-                      <Badge variant={w.is_active ? 'default' : 'secondary'} className="text-[10px]">
-                        {w.is_active ? 'Ativo' : 'Pausado'}
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="text-xs space-y-1.5">
-                    <p className="text-muted-foreground">{w.steps.length} steps · {wfExecs.length} enrollments</p>
-                    <div className="flex gap-2 text-[11px]">
-                      <span>🟢 {wfExecs.filter(e => e.status === 'active').length} ativos</span>
-                      <span>✅ {wfExecs.filter(e => e.status === 'completed').length} concluídos</span>
-                      <span>⏸️ {wfExecs.filter(e => e.status === 'paused' || e.status === 'failed').length} pausados</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-            {workflows.length === 0 && (
-              <p className="text-sm text-muted-foreground col-span-full text-center py-8">
-                Nenhum workflow. Crie em <Link to="/nurturing" className="underline">/nurturing</Link>.
-              </p>
-            )}
-          </div>
+            <div className="grid md:grid-cols-2 gap-3">
+              {workflows.map((w) => {
+                const wfExecs = executions.filter((e) => e.workflow_id === w.id);
+                return (
+                  <Card key={w.id} variant="outlined">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-sm">{w.name}</CardTitle>
+                        <Badge variant={w.is_active ? 'default' : 'secondary'} className="text-[10px]">
+                          {w.is_active ? 'Ativo' : 'Pausado'}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="text-xs space-y-1.5">
+                      <p className="text-muted-foreground">{w.steps.length} steps · {wfExecs.length} enrollments</p>
+                      <div className="flex gap-2 text-[11px]">
+                        <span>🟢 {wfExecs.filter(e => e.status === 'active').length} ativos</span>
+                        <span>✅ {wfExecs.filter(e => e.status === 'completed').length} concluídos</span>
+                        <span>⏸️ {wfExecs.filter(e => e.status === 'paused' || e.status === 'failed').length} pausados</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+              {workflows.length === 0 && (
+                <p className="text-sm text-muted-foreground col-span-full text-center py-8">
+                  Nenhum workflow. Crie em <Link to="/nurturing" className="underline">/nurturing</Link>.
+                </p>
+              )}
+            </div>
         </TabsContent>
 
           <TabsContent value="mql" className="space-y-6">
-            <MQLManager 
+            <MQLManager
               criteria={criteria}
               classifications={classifications}
               onHandoff={(id) => handoff.mutate({ id, status: 'sql' })}
@@ -534,8 +534,8 @@ export default function MarketingHub() {
             />
           </TabsContent>
 
-        {/* ATTRIBUTION */}
-        <TabsContent value="attribution" className="space-y-4">
+          {/* ATTRIBUTION */}
+          <TabsContent value="attribution" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Calcular attribution</CardTitle>
