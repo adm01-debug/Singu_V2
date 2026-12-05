@@ -58,6 +58,7 @@ export const DashboardStatsGrid = React.memo(function DashboardStatsGrid({ stats
     },
     {
       title: 'Closing Score (Avg)',
+      titleHelp: 'Média da probabilidade de fechamento estimada para os negócios abertos, com base no estágio e no histórico de interações. Não é uma previsão garantida.',
       value: `${stats.averageClosingScore}%`,
       icon: Users,
       gradientTone: 'success' as const,

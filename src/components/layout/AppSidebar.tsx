@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { SIDEBAR_PENDING_BADGES } from "@/components/layout/sidebarPendingBadges";
 import { QuickAddMenuTrigger } from "@/components/quick-add/QuickAddMenuTrigger";
+import { VersionBadge } from "@/components/docs/VersionBadge";
 
 const navSections = [
   {
@@ -317,7 +318,7 @@ function AppSidebarInner() {
               </div>
             )}
             <div className="px-2 pt-0.5">
-              <p className="text-[10px] text-muted-foreground/40 select-none">SINGU v2.0</p>
+              <VersionBadge />
             </div>
           </>
         )}
