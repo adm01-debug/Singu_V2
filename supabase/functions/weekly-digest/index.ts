@@ -191,8 +191,9 @@ Deno.serve(async (req) => {
       const notifications = prefs && typeof prefs === 'object'
         ? (prefs.notifications as Record<string, unknown> | undefined)
         : undefined;
-      if (notifications && typeof notifications === 'object' && notifications.weeklyDigest === false) return false;
-      return true;
+      return !(
+        notifications && typeof notifications === 'object' && notifications.weeklyDigest === false
+      );
     };
 
     const authEmailByUser = new Map<string, string>();
