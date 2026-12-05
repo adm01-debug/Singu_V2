@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
-import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
+import { scopedCorsHeaders, withAuthCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { checkAiGatewayBudget } from "../_shared/aiGatewayBudget.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
@@ -49,9 +49,9 @@ Deno.serve(async (req) => {
   const traceId = extractTraceId(req);
   const log = tracedLogger(traceId, "ask-crm");
 
-  const authResult = await withAuth(req);
-  if (authResult instanceof Response) return authResult;
-  const userId = authResult;
+  const caller = await withAuthCaller(req);
+  if (caller instanceof Response) return caller;
+  const { userId, email: userEmail } = caller;
 
   const limited = limiter.check(userId, req);
   if (limited) return limited;
@@ -187,6 +187,8 @@ Deno.serve(async (req) => {
 
     const { data, error } = await supabase.rpc("execute_readonly_query", {
       query_text: parsed_ai.sql,
+      _user_id: userId,
+      _user_email: userEmail,
     });
 
     if (error) {
