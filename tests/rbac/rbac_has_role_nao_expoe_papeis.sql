@@ -1,0 +1,17 @@
+-- SEG-RBAC: a RPC exposta ao app (`SELECT * FROM public.user_roles`) entregava a conta admin o papel
+-- de OUTRAS contas, e `has_role(uuid, app_role)` respondia sobre qualquer `_user_id` para qualquer
+-- conta logada (era SECURITY DEFINER e lia a tabela inteira, sem RLS).
+--
+-- Correcao (migration 20261204120000): has_role vira SECURITY INVOKER e so responde sobre o proprio
+-- chamador; a verificacao interna vai para has_role_interno (SECURITY DEFINER, executavel por
+-- authenticated - a condicao de uma policy roda com o privilegio de quem consulta - mas nao por anon) e
+-- as policies de admin passam a chama-la. Quem consulta user_roles continua vendo isso pela RPC. Em
+-- banco em pool o GUC do JWT pode chegar vazio depois de um request; sem uid a funcao responde sobre o
+-- alvo, entao a leitura sem uid precisa ficar restrita a policy, nao a uma chamada direta.
+--
+-- O teste em si esta em steps/: um arquivo por rodada (A=admin, B=papel simples, C=sem papel,
+-- D=has_role exposta). Nao e um SO arquivo porque os meta-comandos `\\if`/`\\q` do psql so encerram o
+-- ARQUIVO em processamento: com tudo num arquivo, a reprovacao de uma rodada escondia as seguintes.
+-- O runner aplica steps/00_preambulo.sql uma vez e depois cada passo num processo psql proprio, e
+-- interpreta o marcador `FALHA:` da saida.
+\echo Use o runner: bash tests/rbac/run.sh
