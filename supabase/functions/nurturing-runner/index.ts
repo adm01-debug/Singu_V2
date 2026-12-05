@@ -56,6 +56,21 @@ function buildNextActionAt(steps: Step[], currentStep: number): string | null {
   return new Date(Date.now() + delayDays * 86_400_000).toISOString();
 }
 
+// A Evolution devolve o id em key.id (formato Baileys) ou em data.key.id; a resposta
+// vem ora embrulhada em { data: ... }, ora direta.
+function extrairMessageIdWhatsapp(body: unknown): string | null {
+  if (!body || typeof body !== "object") return null;
+  const raiz = body as Record<string, unknown>;
+  const interno = raiz.data && typeof raiz.data === "object"
+    ? (raiz.data as Record<string, unknown>)
+    : raiz;
+  const key = interno.key && typeof interno.key === "object"
+    ? (interno.key as Record<string, unknown>)
+    : null;
+  const id = key?.id ?? interno.messageId ?? interno.id;
+  return typeof id === "string" && id.trim() ? id.trim() : null;
+}
+
 function buildNextStatus(steps: Step[], currentStep: number): string {
   return steps[currentStep + 1] ? "active" : "completed";
 }
@@ -115,6 +130,19 @@ Deno.serve(async (req) => {
     const contactMap = new Map(
       (contactRows ?? []).map((c: ContactRow) => [c.id, c])
     );
+
+    // Telefones principais dos contatos do lote, em uma consulta.
+    const { data: phoneRows } = await supabase
+      .from("contact_phones")
+      .select("contact_id, numero_normalizado, is_primary, is_whatsapp")
+      .in("contact_id", contactIds)
+      .order("is_primary", { ascending: false });
+    const phoneMap = new Map<string, string>();
+    for (const phone of phoneRows ?? []) {
+      if (!phoneMap.has(phone.contact_id) && phone.numero_normalizado) {
+        phoneMap.set(phone.contact_id, phone.numero_normalizado);
+      }
+    }
 
     const now = new Date().toISOString();
 
@@ -244,6 +272,49 @@ Deno.serve(async (req) => {
       advance(exec, steps, newContext);
     };
 
+    const processWhatsappStep = async (exec: ExecutionRow, step: Step): Promise<void> => {
+      if (!step.content?.trim()) {
+        throw new Error("Passo de WhatsApp do nurturing sem texto configurado");
+      }
+      const destino = phoneMap.get(exec.contact_id);
+      if (!destino) {
+        throw new Error("Contato sem telefone para envio no nurturing");
+      }
+
+      // Mesma configuracao usada por smart-notify: Evolution direto no numero do contato.
+      const baseUrl = (Deno.env.get("EVOLUTION_API_URL") ?? "").replace(/\/$/, "");
+      const apiKey = Deno.env.get("EVOLUTION_API_KEY");
+      const instance = Deno.env.get("EVOLUTION_INSTANCE_NAME") || "main";
+      if (!baseUrl || !apiKey) {
+        throw new Error("EVOLUTION_API_URL/EVOLUTION_API_KEY ausentes: envio de WhatsApp nao confirmado");
+      }
+
+      let response: Response;
+      try {
+        response = await fetch(`${baseUrl}/message/sendText/${encodeURIComponent(instance)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: apiKey },
+          body: JSON.stringify({ number: destino.replace(/\D/g, ""), text: step.content }),
+          signal: AbortSignal.timeout(20_000),
+        });
+      } catch (error) {
+        throw new Error(`Envio de WhatsApp nao confirmado pelo provedor: ${(error as Error).message}`);
+      }
+
+      if (!response.ok) {
+        const detalhe = await response.text().catch(() => "");
+        throw new Error(
+          `Envio de WhatsApp nao confirmado pelo provedor (HTTP ${response.status}) ${detalhe.slice(0, 200)}`.trim(),
+        );
+      }
+
+      const body: unknown = await response.json().catch(() => null);
+      const messageId = extrairMessageIdWhatsapp(body);
+      if (!messageId) {
+        throw new Error("Envio de WhatsApp nao confirmado pelo provedor: resposta sem id de mensagem");
+      }
+    };
+
     for (const exec of execs as ExecutionRow[]) {
       stats.processed++;
       try {
@@ -269,6 +340,13 @@ Deno.serve(async (req) => {
         } else if (step.type === "email") {
           await processEmailStep(exec, step, steps);
         } else if (step.type === "whatsapp") {
+          const context: Record<string, unknown> =
+            exec.context && typeof exec.context === "object" ? { ...exec.context } : {};
+          // Idempotencia: passo de WhatsApp ja confirmado nao reenvia (webhook pode repetir o tick).
+          if (context.whatsapp_sent_step !== exec.current_step) {
+            await processWhatsappStep(exec, step);
+            context.whatsapp_sent_step = exec.current_step;
+          }
           interactionRows.push({
             user_id: exec.user_id,
             contact_id: exec.contact_id,
@@ -277,7 +355,7 @@ Deno.serve(async (req) => {
             content: step.content || "",
             initiated_by: "us",
           } as never);
-          advance(exec, steps);
+          advance(exec, steps, context);
         } else {
           // wait step: delay já foi respeitado via next_action_at; avanca imediatamente
           advance(exec, steps, undefined, false);
@@ -287,7 +365,15 @@ Deno.serve(async (req) => {
         // ou função de envio inexistente pausa a execução (evita retry infinito).
         const msg = (stepErr as Error).message;
         stats.failed++;
-        if (msg.startsWith("Contato sem email") || msg.includes("NOT_FOUND")) {
+        if (
+          msg.startsWith("Contato sem email") ||
+          msg.startsWith("Contato sem telefone") ||
+          msg.includes("NOT_FOUND") ||
+          // Provedor de envio nao confirmou: pausar para o operador ver o motivo,
+          // em vez de retentar o mesmo passo a cada tick indefinidamente.
+          msg.includes("nao confirmado pelo provedor") ||
+          msg.includes("nao confirmado")
+        ) {
           failedExecRows.push({
             id: exec.id,
             user_id: exec.user_id,
@@ -297,7 +383,7 @@ Deno.serve(async (req) => {
             error_message: msg,
           });
         } else {
-          console.error("nurturing-runner step falhou (retry no próximo tick):", msg);
+          console.error("nurturing-runner step falhou (retry no proximo tick):", msg);
         }
       }
     }
