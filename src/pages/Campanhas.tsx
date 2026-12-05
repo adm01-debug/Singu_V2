@@ -179,8 +179,10 @@ export default function Campanhas() {
                               className="h-7 text-xs"
                               onClick={() => sendCampaign.mutate(campaign.id)}
                               disabled={sendCampaign.isPending}
+                            
+                              title="Prepara os destinatários da campanha. O disparo depende do serviço de entrega, que ainda não está integrado."
                             >
-                              <Send className="h-3 w-3 mr-1" /> Enviar
+                              <Send className="h-3 w-3 mr-1" /> Preparar envio
                             </Button>
                           )}
                           <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive" aria-label="Excluir campanha" onClick={() => remove.mutate(campaign.id)}>

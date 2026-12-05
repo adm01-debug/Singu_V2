@@ -3,6 +3,7 @@ import { insertExternalData, queryExternalData } from "@/lib/externalData";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
+import { useAuth } from '@/hooks/useAuth';
 
 interface ApplyEmailVars {
   contactId: string;
@@ -23,6 +24,8 @@ interface ExistingEmailRow {
  */
 export function useApplyFoundEmail() {
   const qc = useQueryClient();
+  const { user } = useAuth();
+  const userId = user?.id;
 
   return useMutation({
     mutationFn: async ({ contactId, email, score, source }: ApplyEmailVars) => {
@@ -48,24 +51,51 @@ export function useApplyFoundEmail() {
         email,
         email_type: "corporativo",
         is_primary: !hasPrimary,
-        is_verified: !!(score && score >= 70),
+        // Score do EmailFinder e probabilidade, não verificação: o contato só vira
+        // verificado quando a validação (validation_queue) confirmar o endereço.
+        is_verified: false,
         confiabilidade: score ?? null,
         fonte: source ?? "email_finder",
         contexto: "Encontrado via EmailFinder",
       });
 
       if (error) throw error;
-      return { email, isPrimary: !hasPrimary };
+
+      // 3) Enfileira a validação do endereço. Falha aqui não desfaz o e-mail:
+      // ele fica no contato como não verificado e o usuário pode reenviar depois.
+      let queued = false;
+      try {
+        if (!userId) throw new Error('sem sessao');
+        const { error: queueErr } = await insertExternalData('validation_queue', {
+          user_id: userId,
+          contact_id: contactId,
+          kind: 'email',
+          value: email,
+          status: 'pending',
+        });
+        queued = !queueErr;
+        if (queueErr) logger.warn('apply-found-email: nao enfileirou validacao', queueErr.message);
+      } catch (queueException) {
+        logger.warn('apply-found-email: nao enfileirou validacao', queueException);
+      }
+
+      return { email, isPrimary: !hasPrimary, queued };
     },
-    onSuccess: ({ email, isPrimary }, vars) => {
+    onSuccess: ({ email, isPrimary, queued }, vars) => {
       qc.invalidateQueries({ queryKey: ["contact-relational-data", vars.contactId] });
       qc.invalidateQueries({ queryKey: ["contacts"] });
       qc.invalidateQueries({ queryKey: ["email-verifications"] });
+      if (queued) {
+        qc.invalidateQueries({ queryKey: ['validation-queue'] });
+      }
+      const confirmacao = queued
+        ? ' Validação do endereço na fila.'
+        : ' Não foi possível enfileirar a validação.';
       toast.success(
         isPrimary
           ? `✉️ Email ${email} aplicado como principal`
           : `✉️ Email ${email} adicionado ao contato`
-      );
+       + confirmacao);
     },
     onError: (err: Error) => {
       logger.error("apply-found-email error", err);

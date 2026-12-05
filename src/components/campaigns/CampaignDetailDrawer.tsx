@@ -73,7 +73,7 @@ export function CampaignDetailDrawer({ campaign, open, onOpenChange }: Props) {
                 disabled={sendCampaign.isPending}
               >
                 <Send className="w-3.5 h-3.5 mr-1.5" />
-                {sendCampaign.isPending ? 'Enviando…' : 'Materializar & Enviar'}
+                {sendCampaign.isPending ? 'Preparando…' : 'Preparar destinatários'}
               </Button>
             </div>
           )}
