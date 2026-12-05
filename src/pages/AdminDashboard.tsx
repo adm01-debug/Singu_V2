@@ -6,6 +6,7 @@ import { useSecretRotation, KNOWN_SECRETS } from '@/hooks/useSecretRotation';
 import { daysSince, getSecretHealth } from '@/lib/secretRotation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { AdminQuickActions } from '@/components/admin/AdminQuickActions';
+import { EmailPipelineStatus } from '@/components/admin/EmailPipelineStatus';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -227,6 +228,9 @@ export default function AdminDashboard() {
 
         {/* Row 1.5: Quick Actions */}
         <AdminQuickActions />
+
+        {/* Row 1.6: Email pipeline health (MEM-F08: componente existia sem consumidor) */}
+        <EmailPipelineStatus />
 
         {/* Row 2: Active Alerts */}
         {alertCount > 0 && (
