@@ -21,6 +21,9 @@ import { useCompanies } from '@/hooks/useCompanies';
 import { useInteractions } from '@/hooks/useInteractions';
 import { useDashboardStats } from '@/hooks/useDashboardStats';
 import { useDashboardMappedData } from '@/hooks/useDashboardMappedData';
+import { useDealsPipeline } from '@/hooks/usePipeline';
+import { useLeadScoreDistribution } from '@/hooks/useLeadScoring';
+import { useSequences } from '@/hooks/useSequences';
 
 // Tab components
 import { OverviewTab } from '@/components/dashboard/tabs/OverviewTab';
@@ -51,6 +54,9 @@ const Dashboard = () => {
   const { contacts, loading: contactsLoading } = useContacts(undefined, { fetchAll: true });
   const { companies, totalCount: companiesTotal, loading: companiesLoading } = useCompanies();
   const { interactions, loading: interactionsLoading } = useInteractions();
+  const { data: pipelineDeals } = useDealsPipeline();
+  const { data: leadScoreDistribution } = useLeadScoreDistribution();
+  const { sequences } = useSequences();
   const dashboardStats = useDashboardStats({
     contacts,
     companies,
@@ -85,6 +91,9 @@ const Dashboard = () => {
   const hasContacts = dashboardStats.totalContacts > 0;
   const hasCompanies = dashboardStats.totalCompanies > 0;
   const hasInteractions = dashboardStats.weeklyInteractions > 0;
+  const hasDeals = (pipelineDeals?.length ?? 0) > 0;
+  const hasLeadScore = (leadScoreDistribution?.total ?? 0) > 0;
+  const hasSequence = sequences.some((s) => s.status === 'active');
 
   const handleTabChange = (value: string) => {
     const oldIndex = TAB_ORDER.indexOf(activeTab);
@@ -116,6 +125,9 @@ const Dashboard = () => {
             hasContacts={hasContacts}
             hasCompanies={hasCompanies}
             hasInteractions={hasInteractions}
+            hasDeals={hasDeals}
+            hasLeadScore={hasLeadScore}
+            hasSequence={hasSequence}
           />
         </DashboardErrorBoundary>
 
