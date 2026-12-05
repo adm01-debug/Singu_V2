@@ -125,12 +125,12 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | AUDC-02 | RESOLVIDO NO CODIGO | tsconfig.app.json:19-21 ja tem strict, noImplicitAny e strictNullChecks = true; npx tsc --noEmit -p tsconfig.app.json -> rc=0 | Habilitação incremental | Erros de null/any não passam despercebidos |
 | AUDC-03 | RESOLVIDO NO CODIGO | ci.yml roda deno test em 7 blocos (linhas 62-86); regressao Deno QUEBRA check | Executá-los no CI | Regressão Deno faz check falhar |
 | AUDC-04 | NÃO VERIFICADO NO RUNTIME | Workflows de gates/restauração existem; deploy Edge não comprovado | Staging/aprovação/publicação | Revisão bloqueia deploy inválido e registra versão aplicada |
-| AUDC-06 | AINDA REPRODUZÍVEL | F/form-submit-handler:5 usa rateLimit; sem CAPTCHA/honeypot | Controle antiabuso real | Bot/replay recusados sem quebrar formulário público |
+| AUDC-06 | RESOLVIDO NO CODIGO | PublicForm.tsx:73,80-84 campo-isca invisivel envia _hp; form-submit-handler/index.ts:29-36 descarta silenciosamente quando preenchido, somado ao rate-limit 5/min por IP | Controle antiabuso real | Bot/replay recusados sem quebrar formulário público |
 | AUDC-07 | NÃO VERIFICADO NO RUNTIME | Proxy reduziu service role em leituras/RPC; mutações/jobs ainda utilizam | Autorizações específicas por função | JWT comum não inicia operação global nem grava dado alheio |
 | AUDC-08 | RESOLVIDO NO CODIGO | script-src sem unsafe-inline com hash sha256 do JSON-LD em index.html, vite.config.ts e vercel.json; hash conferido no dist/index.html apos build | Política efetiva estrita/nonce | Script inline não autorizado bloqueado |
 | AUDC-09 | OBSOLETO/DUPLICADO | Error reporter próprio autenticado, ver MEM-F34; nenhuma dependência Sentry/Bugsnag | Validar retenção/alerta, não exigir marca | Erro real rastreável no painel com notificação necessária |
 | AUDC-10 | RESOLVIDO NO CODIGO | useAuth.tsx:337-343 value em useMemo por dependencia real; typecheck rc=0; providers.test 15/15 | Memoizar valor | Render não relacionado não altera identidade do contexto |
-| AUDC-11 | AINDA REPRODUZÍVEL | vite.config.ts:81: sourcemap:false | Mapas privados/observabilidade | Stack produção resolve sem publicar código sensível |
+| AUDC-11 | RESOLVIDO NO CODIGO | FALSO POSITIVO: vite.config.ts:89 ja tem sourcemap: false e dist/assets nao tem nenhum .map | Mapas privados/observabilidade | Stack produção resolve sem publicar código sensível |
 | AUDC-12 | OBSOLETO/DUPLICADO | 456 migrations; política forward-only | Não squash destrutivo; baseline futura opcional | Recriação limpa sem alterar ledger publicado |
 | AUDC-13 | AINDA REPRODUZÍVEL | ci.yml:10 job build-and-test sequencial | Paralelização do job principal | Gates independentes em paralelo sem perder dependências |
 | AR-01 | NÃO VERIFICADO NO RUNTIME | vitest.config.ts sem thresholds; percentual antigo não reexecutado | Medir cobertura core e definir gate | Relatório atual comprova meta, não só contagem de testes |
