@@ -24,6 +24,8 @@ const DOWN_THRESHOLD = 3;
 const BATCH_SIZE = 20;
 const MIN_INTERVAL_MIN = 30;
 const DELAY_MS = 800;
+const FB_PAGE_SIZE = 1000;
+const FB_MAX_PAGES = 50;
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -48,19 +50,30 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
-    // 1) Buscar feedback negativo dos últimos 30 dias
+    // 1) Buscar feedback negativo dos ?ltimos 30 dias.
+    // O PostgREST devolve no m?ximo 1000 linhas por request: sem paginar, os
+    // contatos al?m da primeira p?gina nunca chegavam ao threshold e ficavam
+    // sem rean?lise (falha silenciosa).
     const cutoff = new Date(Date.now() - 30 * 86400_000).toISOString();
-    const { data: fbRows, error: fbErr } = await supabase
-      .from('behavioral_insight_feedback')
-      .select('contact_id, user_id, vote, created_at')
-      .gte('created_at', cutoff)
-      .eq('vote', -1);
-    if (fbErr) { console.error("auto-rebatch-behavioral feedback read error:", fbErr); return jsonWithCors({ error: "Internal server error" }, 500); }
+    const fbRows: Array<{ contact_id: string; user_id: string; created_at: string }> = [];
+    for (let page = 0; page < FB_MAX_PAGES; page++) {
+      const { data: batch, error: fbErr } = await supabase
+        .from('behavioral_insight_feedback')
+        .select('contact_id, user_id, vote, created_at')
+        .gte('created_at', cutoff)
+        .eq('vote', -1)
+        .order('id', { ascending: true })
+        .range(page * FB_PAGE_SIZE, page * FB_PAGE_SIZE + FB_PAGE_SIZE - 1);
+      if (fbErr) { console.error("auto-rebatch-behavioral feedback read error:", fbErr); return jsonWithCors({ error: "Internal server error" }, 500); }
+      const lot = (batch ?? []) as Array<{ contact_id: string; user_id: string; created_at: string }>;
+      fbRows.push(...lot);
+      if (lot.length < FB_PAGE_SIZE) break;
+    }
 
     // 2) Agregar por contato: contagem + último feedback negativo
     interface Agg { down: number; lastFb: string; userId: string }
     const agg = new Map<string, Agg>();
-    for (const r of (fbRows ?? []) as Array<{ contact_id: string; user_id: string; created_at: string }>) {
+    for (const r of fbRows) {
       const cur = agg.get(r.contact_id) ?? { down: 0, lastFb: r.created_at, userId: r.user_id };
       cur.down += 1;
       if (r.created_at > cur.lastFb) cur.lastFb = r.created_at;
