@@ -5,10 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useFormDraft } from '@/hooks/useFormDraft';
 import { useExternalLookup } from '@/hooks/useExternalLookup';
 import { useCompanyPhones, useCompanyEmails, useCompanyAddresses, useCompanySocialMedia } from '@/hooks/useCompanyRelatedData';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Building2, Loader2, FileText, Users, Landmark, Share2, MapPin, Phone } from 'lucide-react';
+import { Building2, FileText, Users, Landmark, Share2, MapPin, Phone } from 'lucide-react';
 import type { Company } from '@/hooks/useCompanies';
 import { CompanyPhonesForm } from '@/components/forms/company/CompanyPhonesForm';
 import { CompanyEmailsForm } from '@/components/forms/company/CompanyEmailsForm';
@@ -232,10 +233,7 @@ export function CompanyForm({ company, onSubmit, onCancel, isSubmitting }: Compa
 
         <div className="pt-4 mt-1 shrink-0 border-t border-border flex items-center justify-end gap-3">
           <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>Cancelar</Button>
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            {isEditing ? 'Salvar Alterações' : 'Criar Empresa'}
-          </Button>
+          <LoadingButton type="submit" isLoading={isSubmitting} loadingText="Salvando...">{isEditing ? 'Salvar Alterações' : 'Criar Empresa'}</LoadingButton>
         </div>
         </form>
       </Form>

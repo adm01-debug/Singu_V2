@@ -18,7 +18,7 @@ const LoadingButton = React.forwardRef<HTMLButtonElement, LoadingButtonProps>(
         {...props}
       >
         {isLoading && (
-          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+          <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" />
         )}
         {isLoading ? (loadingText || children) : children}
       </Button>

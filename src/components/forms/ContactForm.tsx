@@ -6,7 +6,7 @@ import { ContactAvatarUpload } from '@/components/forms/ContactAvatarUpload';
 import { useFormDraft } from '@/hooks/useFormDraft';
 import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
-import { Loader2 } from 'lucide-react';
+import { LoadingButton } from '@/components/ui/loading-button';
 import type { Contact } from '@/hooks/useContacts';
 import type { Company } from '@/hooks/useCompanies';
 import { ContactFormTabs } from './contact-form/ContactFormTabs';
@@ -143,7 +143,7 @@ export function ContactForm({ contact, companies, defaultCompanyId, onSubmit, on
         <ContactFormTabs form={form} companies={companies} suggestedRoleTitle={suggestedRoleTitle} contact={contact} />
         <div className="flex justify-end gap-3 pt-4 border-t border-border">
           <Button type="button" variant="outline" onClick={onCancel}>Cancelar</Button>
-          <Button type="submit" disabled={isSubmitting}>{isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}{contact ? 'Salvar Alterações' : 'Criar Contato'}</Button>
+          <LoadingButton type="submit" isLoading={isSubmitting} loadingText="Salvando...">{contact ? 'Salvar Alterações' : 'Criar Contato'}</LoadingButton>
         </div>
       </form>
     </Form>
