@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import type { Database } from "@/integrations/supabase/types";
 
 export interface FeatureFlag {
   name: string;
@@ -37,7 +38,7 @@ export function useFeatureFlag(name: string) {
     queryFn: async () => {
       if (!user) return false;
       const checks = await Promise.all(
-        roles.map((role) => supabase.rpc("has_role", { _user_id: user.id, _role: role })),
+        roles.map((role) => supabase.rpc("has_role", { _user_id: user.id, _role: role as Database["public"]["Enums"]["app_role"] })),
       );
       const failed = checks.find((r) => r.error);
       if (failed?.error) throw failed.error;

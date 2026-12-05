@@ -91,7 +91,8 @@ function useCompanyRelated<T extends { id?: string; company_id: string }>(
         if (error) {
           // Tabela ausente no banco externo é "sem dado"; qualquer outra falha
           // (rede, permissão, timeout) precisa subir para a tela mostrar erro (E-H08).
-          if (error.code === 'PGRST205' || error.code === '42P01') {
+          const code = (error as { code?: string }).code;
+          if (code === 'PGRST205' || code === '42P01') {
             logger.warn(`[useCompanyRelated] Table "${table}" not available:`, error.message);
             return [];
           }

@@ -61,7 +61,8 @@ function useCompanyView<T>(viewName: string, companyId?: string) {
         });
         if (error) {
           // Só "view inexistente" é ausência de dado; o resto é falha real (E-H08).
-          if (error.code === 'PGRST205' || error.code === '42P01') {
+          const code = (error as { code?: string }).code;
+          if (code === 'PGRST205' || code === '42P01') {
             logger.warn(`[useCompanyView] ${viewName} not available:`, error.message);
             return null;
           }
