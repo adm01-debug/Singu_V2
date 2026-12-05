@@ -57,10 +57,10 @@ const defaultFeatures: Feature[] = [
   },
   {
     id: '5',
-    title: 'Modo Offline Aprimorado',
-    description: 'Continue trabalhando sem conexão.',
+    title: 'Consciência de conexão',
+    description: 'O app avisa quando a conexão cai e quando volta — edições feitas offline não são enviadas, nada é salvo sem confirmação.',
     icon: Shield,
-    category: 'security',
+    category: 'improvement',
   },
   {
     id: '6',

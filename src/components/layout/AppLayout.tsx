@@ -21,6 +21,7 @@ const GlobalSearch = lazy(() => import('@/components/search/GlobalSearch').then(
 
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
 import { useTheme } from '@/components/theme/ThemeProvider';
+import { UpdateAvailable } from '@/components/pwa/PWAComponents';
 import { useKeyboardShortcutsEnhanced } from '@/hooks/useKeyboardShortcutsEnhanced';
 import { useAiGatewayCriticalToast } from '@/hooks/useAiGatewayCriticalToast';
 import { SkipToContent, SmartBreadcrumbs } from '@/components/navigation/NavigationPatterns';
@@ -307,6 +308,12 @@ function AppLayoutInner({ children, title }: AppLayoutProps) {
       </div>
 
       <NotificationCenter />
+      <UpdateAvailable
+        onUpdate={async () => {
+          navigator.serviceWorker.controller?.postMessage({ type: 'SKIP_WAITING' });
+          await navigator.serviceWorker.ready;
+        }}
+      />
       <SlowQueryIndicator />
       {deferredReady && (
         <DashboardErrorBoundary sectionName="Global Overlays">
