@@ -105,7 +105,7 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
             <p className="text-xs text-muted-foreground mt-1">
               Colunas aceitas: {validFields.slice(0, 6).join(', ')}...
             </p>
-            <input ref={fileRef} type="file" accept=".csv" className="hidden" aria-hidden="true" tabIndex={-1} onChange={handleFile} data-testid="bulk-import-file" />
+            <input ref={fileRef} type="file" accept=".csv" aria-label="Arquivo CSV" className="sr-only" tabIndex={-1} onChange={handleFile} data-testid="bulk-import-file" />
           </div>
         ) : (
           <div className="space-y-4">
@@ -115,7 +115,7 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
                 <FileSpreadsheet className="h-4 w-4 text-primary" />
                 <span className="text-sm font-medium">{file.name}</span>
               </div>
-              <Button variant="ghost" size="icon" aria-label="Fechar" onClick={reset} disabled={isImporting} className="h-8 w-8">
+              <Button variant="ghost" size="icon" aria-label="Fechar" onClick={reset} disabled={isImporting} className="h-9 w-9">
                 <X className="h-4 w-4" />
               </Button>
             </div>

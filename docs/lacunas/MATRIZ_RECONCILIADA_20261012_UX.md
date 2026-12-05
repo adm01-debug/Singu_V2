@@ -107,11 +107,11 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | FE-9 | ✅ RESOLVIDO (2026-12-05) | `initGlobalErrorHandlers` tem guarda `globalHandlersInitialized`, entao chamada repetida nao duplica listener nem `setInterval` | Handle/cleanup/idempotência | `tsc --noEmit` sem erro |
 | FE-10 | ✅ RESOLVIDO (2026-12-05) | `useStakeholderAnalysis` calcula `total` uma vez e protege `avgSupport`, `avgPower`, `avgInterest`, `avgInfluence` e `riskScore` contra zero stakeholders | Guard divisão vazia | `tsc --noEmit` sem erro |
 | FE-11 | RESOLVIDO NO CÓDIGO | `package.json:59`; typecheck real passou | Nenhuma correção Leaflet | MarkerClusterGroup compila |
-| UX-4.1, PD-3.3 | AINDA REPRODUZÍVEL | `src/components/import/BulkImportDialog.tsx:156-164` | Progresso medido/stepper | Import longo mostra etapa/contagem |
+| UX-4.1, PD-3.3 | RESOLVIDO (2026-12-05) | `src/components/import/BulkImportDialog.tsx:167-176` exibe etapa + contagem `processados de total` e `Progress`; input de arquivo `sr-only` com `aria-label` | Progresso medido/stepper | Import longo mostra etapa/contagem |
 | UX-4.2 | ✅ RESOLVIDO (2026-12-05) | `ContactForm` e `InteractionForm` passaram a usar `useUnsavedChangesGuard` (antes so CompanyForm e Configuracoes). O aviso em navegacao interna por `confirm()` global foi descartado apos teste: em captura, o clique em Cancelar/Salvar do proprio modal e interceptado antes do React. Aviso de fechar aba permanece | Guarda SPA/modal nos cinco fluxos | `tsc --noEmit` sem erro; 517/517 testes |
 | UX-1.1, UX-1.2, UX-1.3 | RESOLVIDO NO CÓDIGO | `NavigationStackContext.tsx`; `BackButton.tsx`; `PageTransition.tsx`; 20 testes histórico passaram | Visual autenticado | Histórico/avanço/fallback/contexto preservados |
 | UX-2.1, UX-2.2, UX-5.1 | RESOLVIDO NO CÓDIGO | `src/components/ui/button.tsx:8`; Header/AppSidebar blur; `AppLayout.tsx:87` rage-click | Cobrir páginas sem layout | Feedback presente nas superfícies ligadas |
-| UX-3.1 | AINDA REPRODUZÍVEL | Voltar/Ctrl+K ligados, mas 14 eventos ROT-18 sem ouvintes | Atalhos universais | Cada atalho com efeito real |
+| UX-3.1 | RESOLVIDO (2026-12-05) | Atalhos universais ligados via ROT-18 (ver linha 41); Voltar e Ctrl+K com ouvintes reais | Atalhos universais | Cada atalho com efeito real |
 | UX-3.2 | NÃO VERIFICADO NO RUNTIME | Header/AppSidebar têm ARIA, sem auditoria visual aqui | WCAG/foco/semântica | Leitor de tela/mobile validados |
 
 ## Matriz C1 restante — produto, documentação e limites cruzados
@@ -122,8 +122,8 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | PD-1.4 | RESOLVIDO | `src/index.css:215` define radius-card isolado | Tokens semânticos de raio e consumidores | Raios coerentes em botões, cartões e modais | token --radius-card exposto como borderRadius.card no Tailwind e consumido pelo StatCard com rounded-card (PD-1.4, fc692cf3b) | tailwind.config.ts, src/components/ui/stat-card.tsx | build Tailwind gerou .rounded-card |
 | PD-2.2, PD-12.3b, PD-12.3c | AINDA REPRODUZÍVEL | `src/components/layout/AppSidebar.tsx:20-78` | Recentes/favoritos/badges/quick-add | Acesso contextual acionável |
 | PD-2.3, PD-10.4 | AINDA REPRODUZÍVEL | `src/components/search/GlobalSearch.tsx:37,69-72` | Prefixos/sugestões | @empresa filtra corretamente |
-| PD-3.2, PD-5.2, CS-5 | AINDA REPRODUZÍVEL | useHapticFeedback só MobileBottomNav; gestos ContatosContent | Cobertura planejada | Empresas/interações com gesto acessível |
-| PD-4.6 | AINDA REPRODUZÍVEL | `ConversationAnalysesTable.tsx:72` h-7; BulkImportDialog h-8 | Touch targets | Alvos mínimos verificados mobile |
+| PD-3.2, PD-5.2, CS-5 | RESOLVIDO (2026-12-05) | `useHapticFeedback` em MobileBottomNav, FloatingQuickActions e agora no gesto de `SwipeableListItem` (Confirmar vibração) | Cobertura planejada | Empresas/interações com gesto acessível |
+| PD-4.6 | RESOLVIDO (2026-12-05) | Botões ícone elevados a h-9 w-9 (36px): `ConversationAnalysesTable.tsx:72` e `BulkImportDialog` botão Fechar | Touch targets | Alvos mínimos verificados mobile |
 | PD-5.1 | AINDA REPRODUZÍVEL | Fonte atual: inputMode 3 arquivos; enterKeyHint 0 | Formulários mobile | Teclado/Enter apropriados |
 | PD-6.2 | AINDA REPRODUZÍVEL | react-window em ContatosContent; demais listas sem virtualização | Listas longas | 500+ itens sem degradação |
 | PD-6.5, TD-P5 | AINDA REPRODUZÍVEL | srcSet 0 no src; package sem vite-imagetools | Pipeline imagens | Variantes responsivas reais |
