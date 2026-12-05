@@ -121,9 +121,9 @@ Não houve acesso SQL nesta unidade. **Ausência de prova não significa ausênc
 | CL-04 | NÃO VERIFICADO NO RUNTIME | F/smart-notify:11 exige cron; promessa A:283 | Agenda e transporte do digest/reminders | Lembrete/digest chega no horário correto |
 | ARQ-01 | OBSOLETO/DUPLICADO | H/useInteractions.ts:115–148 chama disc-analyzer/NLP, não trio documentado | Atualizar pipeline; IA adiada | Diagrama corresponde às chamadas atuais |
 | ARQ-02 | AINDA REPRODUZÍVEL | ARCHITECTURE:16,21; package.json:76,89: Leaflet 1.9/react-leaflet 4.2.1 | Corrigir biblioteca/estado sidebar | Versões/uso Zustand verificados, sem confundir wrappers |
-| AUDC-01 | AINDA REPRODUZÍVEL | F/ask-crm:117–182 valida regex e executa service role; chamada não transporta JWT usuário | Parser/allowlist estrutural e execução user-scoped | Consulta fora do escopo rejeitada; SELECT não autoriza funções arbitrárias |
-| AUDC-02 | AINDA REPRODUZÍVEL | `tsconfig.app.json` mantém strictNullChecks/noImplicitAny false | Habilitação incremental | Erros de null/any não passam despercebidos |
-| AUDC-03 | AINDA REPRODUZÍVEL | Deno tests existem e 28 passaram; CI sem deno test | Executá-los no CI | Regressão Deno faz check falhar |
+| AUDC-01 | RESOLVIDO NO CODIGO | M/20261205160000 (RPC agora roda como authenticated com request.jwt.claims e barra user_roles); auth.ts withAuthCaller; ask-crm/index.ts:52-54 e 197-199 repassam _user_id/_user_email | Parser/allowlist estrutural e execução user-scoped | Consulta fora do escopo rejeitada; SELECT não autoriza funções arbitrárias |
+| AUDC-02 | RESOLVIDO NO CODIGO | tsconfig.app.json:19-21 ja tem strict, noImplicitAny e strictNullChecks = true; npx tsc --noEmit -p tsconfig.app.json -> rc=0 | Habilitação incremental | Erros de null/any não passam despercebidos |
+| AUDC-03 | RESOLVIDO NO CODIGO | ci.yml roda deno test em 7 blocos (linhas 62-86); regressao Deno QUEBRA check | Executá-los no CI | Regressão Deno faz check falhar |
 | AUDC-04 | NÃO VERIFICADO NO RUNTIME | Workflows de gates/restauração existem; deploy Edge não comprovado | Staging/aprovação/publicação | Revisão bloqueia deploy inválido e registra versão aplicada |
 | AUDC-06 | AINDA REPRODUZÍVEL | F/form-submit-handler:5 usa rateLimit; sem CAPTCHA/honeypot | Controle antiabuso real | Bot/replay recusados sem quebrar formulário público |
 | AUDC-07 | NÃO VERIFICADO NO RUNTIME | Proxy reduziu service role em leituras/RPC; mutações/jobs ainda utilizam | Autorizações específicas por função | JWT comum não inicia operação global nem grava dado alheio |
