@@ -47,8 +47,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: scan exporter for secrets
-        run: |
-          if grep -REn '(password|secret|token|postgres://)' scripts/migration/verify/exporter/ ; then
-            echo "Potencial secret leak no exporter"; exit 1
-          fi
+      - name: scan for hardcoded secrets
+        run: bash scripts/monitoring/scan-hardcoded-secrets.sh
