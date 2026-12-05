@@ -41,6 +41,7 @@ export default function MarketingHub() {
 
   const [newFormName, setNewFormName] = useState('');
   const [newMagnetTitle, setNewMagnetTitle] = useState('');
+  const [novoMagnetAberto, setNovoMagnetAberto] = useState(false);
 
   const [attDealId, setAttDealId] = useState('');
   const [attModel, setAttModel] = useState<AttributionModel>('linear');
@@ -408,7 +409,7 @@ export default function MarketingHub() {
                 <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input placeholder="Filtrar lead magnets..." className="pl-9" />
               </div>
-              <Dialog>
+              <Dialog open={novoMagnetAberto} onOpenChange={setNovoMagnetAberto}>
                 <DialogTrigger asChild>
                   <Button className="gap-2 shadow-sm">
                     <Plus className="w-4 h-4" /> Novo Magnet
@@ -462,9 +463,15 @@ export default function MarketingHub() {
                 <p className="text-sm text-muted-foreground max-w-xs mx-auto mt-2">
                   Ebooks, templates e checklists são a melhor forma de gerar leads qualificados.
                 </p>
-                <Button variant="outline" className="mt-6">
-                  Ver modelos recomendados
-                </Button>
+                {/* HF-18: o botao nao tinha handler. Abre o dialogo de criacao
+                    com titulos sugeridos em vez de nao fazer nada. */}
+                <div className="mt-6 flex flex-wrap gap-2 justify-center">
+                  {['Ebook: Guia definitivo do seu segmento', 'Checklist de avaliacao e compra', 'Template de proposta comercial', 'Planilha de calculo de ROI'].map(modelo => (
+                    <Button key={modelo} variant="outline" size="sm" onClick={() => { setNewMagnetTitle(modelo); setNovoMagnetAberto(true); }}>
+                      {modelo}
+                    </Button>
+                  ))}
+                </div>
               </div>
             )}
           </TabsContent>
