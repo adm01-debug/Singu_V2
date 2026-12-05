@@ -3,10 +3,40 @@ import { scopedCorsHeaders, withAuth } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10, message: "Rate limit exceeded for health." });
+const GET_ONLY_LIVENESS = true;
+
+/**
+ * Só GET/HEAD podem consultar o probe público; POST não.
+ */
+function isProbeMethod(req: Request): boolean {
+  return req.method === "GET" || req.method === "HEAD";
+}
+
+/**
+ * Probe publico minimo (EA-2): monitor externo usa a anon key e recebia 401,
+ * acusando queda falsa. ?public=1 devolve so liveness - sem detalhe de
+ * dependencia, contagem ou erro - para nao vazar superficie. O payload
+ * detalhado continua exigindo usuario autenticado.
+ */
+function publicLiveness(req: Request): boolean {
+  const url = new URL(req.url);
+  return url.searchParams.get("public") === "1" || url.searchParams.get("public") === "true";
+}
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+
+  if (GET_ONLY_LIVENESS && isProbeMethod(req) && publicLiveness(req)) {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    const limited = await limiter.checkAsync(`health-public:${ip}`, req);
+    if (limited) return limited;
+    const body = JSON.stringify({ status: "ok", service: "health", timestamp: new Date().toISOString() });
+    return new Response(req.method === "HEAD" ? null : body, {
+      status: 200,
+      headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
 
   const authResult = await withAuth(req);
   if (authResult instanceof Response) return authResult;

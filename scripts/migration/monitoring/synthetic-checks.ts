@@ -84,7 +84,7 @@ export async function rodada(c: Config, fetchFn: typeof fetch = fetch): Promise<
     token ? timed(name, fn) : Promise.resolve<CheckResult>({ name, ok: false, durationMs: 0, error: "não executado (login falhou)" });
   results.push(await dependente("db.contacts", async () => exigir(await req(`${c.sbUrl}/rest/v1/contacts?select=id&limit=1`, { headers: h }))));
   results.push(await dependente("db.companies", async () => exigir(await req(`${c.sbUrl}/rest/v1/companies?select=id&limit=1`, { headers: h }))));
-  results.push(await dependente("edge.health", async () => exigir(await req(`${c.sbUrl}/functions/v1/health`, { headers: h }), [200, 401])));
+  results.push(await dependente("edge.health", async () => exigir(await req(`${c.sbUrl}/functions/v1/health?public=1`, { headers: { apikey: c.anon } }), [200])));
   return results;
 }
 
