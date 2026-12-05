@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import {
-  Activity, Database, MessageSquare, Mail, Mic, Shield, Clock,
+  Activity, Database, MessageSquare, Mail, Mic, Shield, Clock, Plug,
 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -21,6 +21,7 @@ const COMPONENT_META: Record<string, { label: string; icon: React.ElementType }>
   whatsapp: { label: 'WhatsApp (Evolution API)', icon: MessageSquare },
   email_pipeline: { label: 'Pipeline de Email', icon: Mail },
   voice_ai: { label: 'Voice AI (ElevenLabs)', icon: Mic },
+  connections: { label: 'Integrações e Conexões', icon: Plug },
 };
 
 const STATUS_CONFIG = {
