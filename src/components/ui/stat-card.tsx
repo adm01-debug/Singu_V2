@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import { motion, useSpring, useTransform, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { TechTooltip } from '@/components/docs/TechTooltip';
+import { ContextualHelpTooltip } from '@/components/help/ContextualHelpTooltip';
 import { cn } from '@/lib/utils';
 import { LucideIcon, TrendingUp, TrendingDown, Minus, ArrowRight } from 'lucide-react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -25,6 +25,8 @@ interface StatCardProps {
   subtitle?: string;
   /** Explica??o opcional exibida num ?cone de ajuda ao lado do t?tulo. */
   titleHelp?: string;
+  /** Dicas adicionais exibidas dentro da ajuda (lista). */
+  helpTips?: string[];
 }
 
 function AnimatedNumber({ value, className, suffix = '' }: { value: number; className?: string; suffix?: string }) {
@@ -79,7 +81,7 @@ const iconColorMap = {
 };
 
 export function StatCard({
-  title, titleHelp, value, change, changeType = 'neutral', icon: Icon,
+  title, titleHelp, helpTips, value, change, changeType = 'neutral', icon: Icon,
   className, delay = 0, animate = true, sparkline, onClick, emptyAction,
   gradientTone = 'primary', subtitle,
 }: StatCardProps) {
@@ -114,7 +116,15 @@ export function StatCard({
             <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
               {title}
             </p>
-            {titleHelp && <TechTooltip title={title} content={titleHelp} />}
+            {titleHelp && (
+              <ContextualHelpTooltip
+                title={title}
+                description={titleHelp}
+                tips={helpTips}
+                mode="popover"
+                ariaLabel={`Ajuda: ${title}`}
+              />
+            )}
           </div>
           <div className="flex items-end gap-2.5">
             <p className="text-2xl font-bold tabular-nums tracking-tight text-foreground">
