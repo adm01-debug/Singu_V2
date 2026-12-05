@@ -73,7 +73,7 @@ Passaram 15 regressões de componente/hook/transporte e sete provas com PostgreS
 | E-H04 | AINDA REPRODUZÍVEL | H/useEmotionalIntelligence.ts:53,73 | Força de indicador sorteada | Mesmo conjunto de interações, mesmo score |
 | E-H05 | AINDA REPRODUZÍVEL | H/useHiddenObjections.ts:30; painel inalcançável | Probabilidade aleatória em código não ligado | Não publicar essa análise como dado real |
 | E-H06 | AINDA REPRODUZÍVEL | H/useClosingScoreRanking.ts:52–63 | Campos constantes aparentam análise inexistente | Origem verificável para tendência/contagem/fraqueza |
-| E-H08 | AINDA REPRODUZÍVEL | H/useCompanyRelatedData.ts:91–99; H/useCompanyViews.ts:62–69 | Erro continua virando lista/null nesses hooks | Falha não renderiza “sem dados” |
+| E-H08 | ✅ RESOLVIDO (2026-12-05) | `useCompanyRelatedData` e `useCompanyViews` distinguem 'tabela/view ausente' (`PGRST205`/`42P01` -> lista vazia) de falha real, que agora sobe como erro do React Query | Erro continua virando lista/null nesses hooks | `tsc --noEmit` sem erro |
 | E-H09 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | src/domain/demoEntities.ts:1–5; C/nlp/MiltonianCalibration.tsx:179 | Distinguir treinamento demonstrativo de análise de cliente | Demo identificada ou estado sem contato |
 | E-H10 | AINDA REPRODUZÍVEL | L/rodizioRpc.ts:42–60; T:rodizio_sugerir_distribuicao | Tipos existem, mas helper mantém RPC dinâmica sem validar argumentos | Assinatura incorreta deve reprovar typecheck |
 | E-H11 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | src/stores/useProntidaoWeightsStore.ts:31,54 e stores irmãos | Preferências apenas locais; decidir sincronização por usuário | Configuração preservada conforme política escolhida |
