@@ -27,7 +27,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 |---|---|---|---|---|
 | ROT-01 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/pages/AdminConexoes.tsx:44`; `src/app/AppRoutes.tsx:156-177` | Registrar logs/lazy | Link abre logs, não 404 |
 | ROT-02 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/app/lazyPages.tsx:3`; `src/pages/admin/Observability.tsx:59,69,79` | Rota e métricas reais | Sem percentuais fixos |
-| ROT-03 | AINDA REPRODUZÍVEL | `src/components/admin/RequireAdmin.tsx:60`; `/seguranca` também passa pelo MFAGuard | Corrigir destino e permitir enrollment/challenge em AAL1, preservando bloqueio administrativo até AAL2 | Configurar ou confirmar MFA sem 404, tela vazia ou loop |
+| ROT-03 | RESOLVIDO NO CODIGO | FALSO POSITIVO: /seguranca usa Protected com setupFallback=<SecurityPage recoveryOnly> (AppRoutes.tsx:33-38,193), entao AAL1 ve o enrollment em vez de laco; o Link do RequireAdmin aponta para essa mesma rota | Corrigir destino e permitir enrollment/challenge em AAL1, preservando bloqueio administrativo até AAL2 | Configurar ou confirmar MFA sem 404, tela vazia ou loop |
 | ROT-04 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/components/dashboard/HealthAlertsPanel.tsx:150`; `ImportantDatesCalendar.tsx:65,151,158` | Usar `/contatos/:id` | Quatro links abrem contato |
 | ROT-05 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/pages/ContatoDetalhe.tsx:165` | Usar `/relatorio/:id` | Relatório abre |
 | ROT-06 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/components/nlp/NLPInsightsDashboard.tsx:84` | Corrigir destino PDF | Aba não retorna 404 |
@@ -35,8 +35,8 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | ROT-08 | AINDA REPRODUZÍVEL | `src/components/bi/EmbeddableDashboards.tsx:37,120`; AppRoutes sem embed | Implementar/recolher snippet/token | Iframe autorizado funciona |
 | ROT-09, ROT-10, ROT-11, ROT-12 | AINDA REPRODUZÍVEL | `src/components/layout/AppSidebar.tsx:20-78`; `src/components/admin/AdminSidebar.tsx:8-25`; `src/components/command/commandRegistry.ts:24-79` | Entradas por papel/mobile | Todos módulos previstos descobertos |
 | ROT-13 | AINDA REPRODUZÍVEL | `src/app/AppProviders.tsx:71`; `src/pages/Tarefas.tsx:68-71`; `MarketingHub.tsx:150-151` | Shell compartilhado | Sidebar/atalhos permanecem; 43 é contagem histórica |
-| ROT-14 | AINDA REPRODUZÍVEL | `src/components/command/commandRegistry.ts:55`; `RequireAdmin.tsx:50` | Ocultar rodízio não-admin | Sem redirecionamento silencioso |
-| ROT-16 | AINDA REPRODUZÍVEL | `src/components/command/GlobalCommandBar.tsx:66,76,86`; Contatos/Empresas/Interacoes não leem `new` | Consumir `?new=1` | Três ações abrem formulário |
+| ROT-14 | RESOLVIDO NO CODIGO | FALSO POSITIVO NA CAUSA, CORRIGIDO O CASO REAL: GlobalCommandBar ja filtrava por canAccessRoute; /rodizio era a unica rota <Admin> fora do mapa. ADMIN_ONLY_ROUTES em src/lib/routePermissions.ts exige papel admin; 13/13 em routePermissions.test.ts | Ocultar rodízio não-admin | Sem redirecionamento silencioso |
+| ROT-16 | RESOLVIDO NO CODIGO | FALSO POSITIVO: Contatos.tsx:127, Empresas.tsx:95 e Interacoes.tsx:112 consomem ?novo=1 e abrem o formulario; Empresas.novo.test.tsx cobre | Consumir `?new=1` | Três ações abrem formulário |
 | ROT-17 | AINDA REPRODUZÍVEL | `src/components/layout/AppLayout.tsx:268`; `src/components/ask-crm/AskCrmChat.tsx:85` | Compartilhar abertura | Palette abre chat; IA adiada |
 | ROT-18 | AINDA REPRODUZÍVEL | `src/hooks/useKeyboardShortcutsEnhanced.ts:54-221` | Ouvintes dos 14 eventos | Cada atalho altera estado; Alt+Voltar já funciona |
 | ROT-19 | AINDA REPRODUZÍVEL | `src/components/features/WhatsNewModal.tsx:181`; `src/main.tsx:64` | Ouvintes novidades/update | Aviso visível e atualização consentida |

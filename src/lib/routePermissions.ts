@@ -19,6 +19,9 @@ export const ROUTE_PERMISSIONS: Record<string, string> = {
   '/playbooks/battle-cards/:id': 'view_playbooks',
 };
 
+/** Rotas montadas sob `<Admin>` (RequireAdmin) fora da matriz de permissoes. */
+export const ADMIN_ONLY_ROUTES = new Set<string>(['/rodizio']);
+
 /**
  * Mesma decisao do `RequirePermission`, para o menu nao anunciar pagina que o guarda
  * vai bloquear: quem nao tem papel nao ve rota gateada. Fica visivel so enquanto o
@@ -34,6 +37,13 @@ export function canAccessRoute(
   isError = false,
 ): boolean {
   const required = ROUTE_PERMISSIONS[url];
+  // Rotas cujo <Route> usa o guarda `Admin` (RequireAdmin) nao estao na matriz de
+  // permissoes: sem esta lista o menu anunciaria a pagina e o guarda redirecionaria
+  // o usuario em silencio. ROT-14.
+  if (ADMIN_ONLY_ROUTES.has(url)) {
+    if (isLoading || isError) return true;
+    return userRoles.includes('admin');
+  }
   if (!required) return true;
   if (isLoading || isError) return true;
   if (userRoles.length === 0) return false;
