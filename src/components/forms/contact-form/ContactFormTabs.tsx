@@ -1,7 +1,7 @@
 import { UseFormReturn } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { PhoneInput } from '@/components/ui/masked-input';
+import { PhoneInput, CPFInput } from '@/components/ui/masked-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -53,7 +53,7 @@ export function ContactFormTabs({ form, companies, suggestedRoleTitle, contact }
           <FormField control={form.control} name="apelido" render={({ field }) => (<FormItem><FormLabel>Apelido</FormLabel><FormControl><Input placeholder="Como é conhecido" autoComplete="nickname" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>)} />
           <FormField control={form.control} name="nome_tratamento" render={({ field }) => (<FormItem><FormLabel>Nome de Tratamento</FormLabel><FormControl><Input placeholder="Como prefere ser chamado" autoComplete="honorific-prefix" {...field} value={field.value ?? ''} /></FormControl><FormDescription>Usado em comunicações personalizadas</FormDescription><FormMessage /></FormItem>)} />
           <FormField control={form.control} name="sexo" render={({ field }) => (<FormItem><FormLabel>Sexo</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value || undefined}><FormControl><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger></FormControl><SelectContent>{sexoOptions.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>)} />
-          <FormField control={form.control} name="cpf" render={({ field }) => (<FormItem><FormLabel>CPF</FormLabel><FormControl><Input placeholder="000.000.000-00" inputMode="numeric" autoComplete="off" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>)} />
+          <FormField control={form.control} name="cpf" render={({ field }) => (<FormItem><FormLabel>CPF</FormLabel><FormControl><CPFInput placeholder="000.000.000-00" name={field.name} ref={field.ref} onBlur={field.onBlur} value={field.value ?? ''} onChange={(v) => field.onChange(v)} disabled={field.disabled} /></FormControl><FormMessage /></FormItem>)} />
           <FormField control={form.control} name="birthday" render={({ field }) => (<FormItem><FormLabel>Aniversário</FormLabel><FormControl><Input type="date" autoComplete="bday" {...field} /></FormControl><FormMessage /></FormItem>)} />
         </div>
       </TabsContent>

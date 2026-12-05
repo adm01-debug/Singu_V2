@@ -1,5 +1,6 @@
 import type { UseFormReturn } from 'react-hook-form';
 import { Hash, Landmark, Calendar } from 'lucide-react';
+import { CNPJInput } from '@/components/ui/masked-input';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
@@ -17,7 +18,7 @@ export function CompanyFormFiscalTab({ form }: CompanyFormFiscalTabProps) {
         <FormField control={form.control} name="cnpj" render={({ field }) => (
           <FormItem>
             <FormLabel>CNPJ</FormLabel>
-            <FormControl><Input placeholder="00.000.000/0000-00" {...field} value={field.value ?? ''} /></FormControl>
+            <FormControl><CNPJInput placeholder="00.000.000/0000-00" name={field.name} ref={field.ref} onBlur={field.onBlur} value={field.value ?? ''} onChange={(v) => field.onChange(v)} disabled={field.disabled} /></FormControl>
             <FormMessage />
           </FormItem>
         )} />
