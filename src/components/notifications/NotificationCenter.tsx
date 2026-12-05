@@ -51,17 +51,30 @@ function NotificationCenterInner() {
   const { notifications, unreadCount, clearUnread, dismissNotification } = useRealtimeNotifications();
   useMotionSafe();
 
-  // Map realtime notifications to NotificationItem format
-  const groupedItems: NotificationItem[] = notifications.map(n => ({
-    id: n.id,
-    type: n.type,
-    title: n.title,
-    description: n.description,
-    createdAt: n.createdAt,
-    read: false,
-    entityId: n.entityId,
-    entityType: n.entityType,
-  }));
+  // Map realtime notifications to NotificationItem format.
+  // Ações rápidas: toda notificação com contato ou empresa leva direto ao registro (PD-9.2).
+  const groupedItems: NotificationItem[] = notifications.map(n => {
+    const destino =
+      n.entityId && n.entityType === 'contact' ? `/contatos/${n.entityId}`
+        : n.entityId && n.entityType === 'company' ? `/empresas/${n.entityId}`
+          : null;
+    return {
+      id: n.id,
+      type: n.type,
+      title: n.title,
+      description: n.description,
+      createdAt: n.createdAt,
+      read: false,
+      entityId: n.entityId,
+      entityType: n.entityType,
+      actions: destino
+        ? [
+            { label: 'Abrir', action: () => navigate(destino) },
+            { label: 'Dispensar', variant: 'outline' as const, action: () => dismissNotification(n) },
+          ]
+        : undefined,
+    };
+  });
 
   const handleNotificationClick = (notification: NotificationItem) => {
     if (notification.entityId && notification.entityType === 'contact') {
