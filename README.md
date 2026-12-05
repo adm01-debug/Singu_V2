@@ -86,7 +86,6 @@ npm run dev
  de CI e pelo relatório de auditoria mais recente.
 
  - **Relatório Completo (Markdown)**: [audit_report.md](./audit_report.md)
- - **Relatório Completo (PDF)**: [audit_report.pdf](./audit_report.pdf)
  - **Arquivo de Backup**: Disponível na pasta `docs/`
 
  ## 🗂️ Estrutura do projeto
@@ -107,7 +106,7 @@ singu/
 │   └── types/                   # TypeScript types compartilhados
 ├── supabase/
 │   ├── config.toml              # Configuração das edge functions
-│   ├── functions/               # 31 Edge Functions (Deno)
+│   ├── functions/               # 116 Edge Functions (Deno)
 │   │   ├── _shared/             # Helpers compartilhados (auth, CORS)
 │   │   └── health/              # Health check endpoint (SRE)
 │   └── migrations/              # migrations SQL versionadas (uma por mudança de schema)
