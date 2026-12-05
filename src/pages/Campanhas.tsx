@@ -13,6 +13,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useEmailCampaigns, EmailCampaign } from '@/hooks/useEmailCampaigns';
 import { SegmentBuilderPanel } from '@/components/segmentation/SegmentBuilderPanel';
+import { useContactSegmentation } from '@/hooks/useContactSegmentation';
+import { Switch } from '@/components/ui/switch';
 import { CampaignDetailDrawer } from '@/components/campaigns/CampaignDetailDrawer';
 import { EmailBuilder } from '@/components/email-builder/EmailBuilder';
 import type { EmailBlock } from '@/components/email-builder/types';
@@ -28,6 +30,8 @@ const STATUS_CONFIG = {
 
 export default function Campanhas() {
   const { campaigns, isLoading, create, remove, sendCampaign, stats } = useEmailCampaigns();
+  const { segmentConfig, filteredContacts } = useContactSegmentation();
+  const [segmentoNaCampanha, setSegmentoNaCampanha] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -55,7 +59,9 @@ export default function Campanhas() {
       subject,
       content_text: hasBlocks ? renderBlocksToText(blocks) : contentText,
       content_html: hasBlocks ? renderBlocksToHtml(blocks) : null,
+      segment_filter: segmentoNaCampanha ? segmentConfig : {},
     });
+    setSegmentoNaCampanha(false);
     setName(''); setSubject(''); setContentText(''); setBlocks([]);
     setShowNew(false);
   };
@@ -228,6 +234,22 @@ export default function Campanhas() {
                   <Textarea value={contentText} onChange={e => setContentText(e.target.value)} placeholder="Escreva o conteúdo do email..." className="text-xs min-h-[200px]" />
                 </TabsContent>
               </Tabs>
+              <div className="flex items-center justify-between rounded-md border border-border/60 px-3 py-2">
+                <div className="space-y-0.5">
+                  <Label htmlFor="campanha-segmento" className="text-xs">Usar o segmento montado abaixo</Label>
+                  <p className="text-[11px] text-muted-foreground">
+                    {segmentConfig.filters.length === 0
+                      ? 'Nenhum filtro ativo: a campanha vale para todos os contatos com email.'
+                      : `${segmentConfig.filters.length} filtro(s) — ${filteredContacts.length} contato(s) atingido(s). Quem estiver fora do segmento não recebe.`}
+                  </p>
+                </div>
+                <Switch
+                  id="campanha-segmento"
+                  checked={segmentoNaCampanha && segmentConfig.filters.length > 0}
+                  disabled={segmentConfig.filters.length === 0}
+                  onCheckedChange={setSegmentoNaCampanha}
+                />
+              </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowNew(false)} className="text-xs">Cancelar</Button>

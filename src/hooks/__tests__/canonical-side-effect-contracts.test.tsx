@@ -19,10 +19,11 @@ function queryResult(data: unknown, error: Error | null = null) {
   const query = {
     select: vi.fn(), eq: vi.fn(), order: vi.fn(), limit: vi.fn(), update: vi.fn(),
     insert: vi.fn(), not: vi.fn(), range: vi.fn(), in: vi.fn(), gte: vi.fn(), lte: vi.fn(),
+    maybeSingle: vi.fn(), single: vi.fn(),
     then: response.then.bind(response),
   };
   for (const method of [query.select, query.eq, query.order, query.limit, query.update,
-    query.insert, query.not, query.range, query.in, query.gte, query.lte]) method.mockReturnValue(query);
+    query.insert, query.not, query.range, query.in, query.gte, query.lte, query.maybeSingle, query.single]) method.mockReturnValue(query);
   return query;
 }
 
