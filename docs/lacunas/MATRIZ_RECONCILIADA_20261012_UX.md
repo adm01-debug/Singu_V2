@@ -124,7 +124,7 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 | PD-2.3, PD-10.4 | AINDA REPRODUZÍVEL | `src/components/search/GlobalSearch.tsx:37,69-72` | Prefixos/sugestões | @empresa filtra corretamente |
 | PD-3.2, PD-5.2, CS-5 | RESOLVIDO (2026-12-05) | `useHapticFeedback` em MobileBottomNav, FloatingQuickActions e agora no gesto de `SwipeableListItem` (Confirmar vibração) | Cobertura planejada | Empresas/interações com gesto acessível |
 | PD-4.6 | RESOLVIDO (2026-12-05) | Botões ícone elevados a h-9 w-9 (36px): `ConversationAnalysesTable.tsx:72` e `BulkImportDialog` botão Fechar | Touch targets | Alvos mínimos verificados mobile |
-| PD-5.1 | AINDA REPRODUZÍVEL | Fonte atual: inputMode 3 arquivos; enterKeyHint 0 | Formulários mobile | Teclado/Enter apropriados |
+| PD-5.1 | RESOLVIDO (2026-12-05) | CompanyFormBasicTab.tsx (4 campos) e ContactFormTabs.tsx (13 campos) com enterKeyHint next/done; inputMode ja existia em masked-input, CNPJ e URL | Formulários mobile | Teclado/Enter apropriados |
 | PD-6.2 | AINDA REPRODUZÍVEL | react-window em ContatosContent; demais listas sem virtualização | Listas longas | 500+ itens sem degradação |
 | PD-6.5, TD-P5 | AINDA REPRODUZÍVEL | srcSet 0 no src; package sem vite-imagetools | Pipeline imagens | Variantes responsivas reais |
 | PD-8.2 | ✅ RESOLVIDO (2026-12-05) | `DealDialog` usa `mode: 'onBlur'` no `useForm`, entao campo invalido sinaliza ao sair | Apenas DealDialog restante | `tsc` e `eslint` limpos |

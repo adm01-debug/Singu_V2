@@ -38,7 +38,7 @@ export function CompanyFormBasicTab({
           <FormField control={form.control} name="nome_crm" render={({ field }) => (
             <FormItem className="flex-1">
               <FormLabel className="text-foreground font-medium">Nome no CRM <span className="text-destructive">*</span></FormLabel>
-              <FormControl><Input placeholder="Nome usado internamente" {...field} /></FormControl>
+              <FormControl><Input enterKeyHint="next" placeholder="Nome usado internamente" {...field} /></FormControl>
               <FormDescription className="text-xs">Nome principal exibido nas listagens e buscas</FormDescription>
               <FormMessage />
             </FormItem>
@@ -47,14 +47,14 @@ export function CompanyFormBasicTab({
         <FormField control={form.control} name="nome_fantasia" render={({ field }) => (
           <FormItem>
             <FormLabel>Nome Fantasia</FormLabel>
-            <FormControl><Input placeholder="Nome comercial" {...field} value={field.value ?? ''} /></FormControl>
+            <FormControl><Input enterKeyHint="next" placeholder="Nome comercial" {...field} value={field.value ?? ''} /></FormControl>
             <FormMessage />
           </FormItem>
         )} />
         <FormField control={form.control} name="razao_social" render={({ field }) => (
           <FormItem>
             <FormLabel>Razão Social</FormLabel>
-            <FormControl><Input placeholder="Razão social completa" {...field} value={field.value ?? ''} /></FormControl>
+            <FormControl><Input enterKeyHint="next" placeholder="Razão social completa" {...field} value={field.value ?? ''} /></FormControl>
             <FormMessage />
           </FormItem>
         )} />
@@ -111,7 +111,7 @@ export function CompanyFormBasicTab({
         <FormField control={form.control} name="notes" render={({ field }) => (
           <FormItem className="md:col-span-2">
             <FormLabel>Notas</FormLabel>
-            <FormControl><Textarea placeholder="Observações sobre a empresa..." className="min-h-[100px] resize-y" {...field} value={field.value ?? ''} /></FormControl>
+            <FormControl><Textarea enterKeyHint="done" placeholder="Observações sobre a empresa..." className="min-h-[100px] resize-y" {...field} value={field.value ?? ''} /></FormControl>
             <FormMessage />
           </FormItem>
         )} />
