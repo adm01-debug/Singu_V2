@@ -25,13 +25,13 @@ Base exclusiva: `a2b73c7dee837f19aa756e6afe385eba837b5d54`. Árvore versionada l
 
 | ID | Estado | Evidência atual | Falta | Teste/aceite |
 |---|---|---|---|---|
-| ROT-01 | AINDA REPRODUZÍVEL | `src/pages/AdminConexoes.tsx:44`; `src/app/AppRoutes.tsx:156-177` | Registrar logs/lazy | Link abre logs, não 404 |
-| ROT-02 | AINDA REPRODUZÍVEL | `src/app/lazyPages.tsx:3`; `src/pages/admin/Observability.tsx:59,69,79` | Rota e métricas reais | Sem percentuais fixos |
+| ROT-01 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/pages/AdminConexoes.tsx:44`; `src/app/AppRoutes.tsx:156-177` | Registrar logs/lazy | Link abre logs, não 404 |
+| ROT-02 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/app/lazyPages.tsx:3`; `src/pages/admin/Observability.tsx:59,69,79` | Rota e métricas reais | Sem percentuais fixos |
 | ROT-03 | AINDA REPRODUZÍVEL | `src/components/admin/RequireAdmin.tsx:60`; `/seguranca` também passa pelo MFAGuard | Corrigir destino e permitir enrollment/challenge em AAL1, preservando bloqueio administrativo até AAL2 | Configurar ou confirmar MFA sem 404, tela vazia ou loop |
-| ROT-04 | AINDA REPRODUZÍVEL | `src/components/dashboard/HealthAlertsPanel.tsx:150`; `ImportantDatesCalendar.tsx:65,151,158` | Usar `/contatos/:id` | Quatro links abrem contato |
-| ROT-05 | AINDA REPRODUZÍVEL | `src/pages/ContatoDetalhe.tsx:165` | Usar `/relatorio/:id` | Relatório abre |
-| ROT-06 | AINDA REPRODUZÍVEL | `src/components/nlp/NLPInsightsDashboard.tsx:84` | Corrigir destino PDF | Aba não retorna 404 |
-| ROT-07 | AINDA REPRODUZÍVEL | `src/components/dashboard/OnboardingChecklist.tsx:126` | `/sequencias` | Checklist navega corretamente |
+| ROT-04 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/components/dashboard/HealthAlertsPanel.tsx:150`; `ImportantDatesCalendar.tsx:65,151,158` | Usar `/contatos/:id` | Quatro links abrem contato |
+| ROT-05 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/pages/ContatoDetalhe.tsx:165` | Usar `/relatorio/:id` | Relatório abre |
+| ROT-06 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/components/nlp/NLPInsightsDashboard.tsx:84` | Corrigir destino PDF | Aba não retorna 404 |
+| ROT-07 | RESOLVIDO NO C?DIGO (verificado 05/12/2026) | `src/components/dashboard/OnboardingChecklist.tsx:126` | `/sequencias` | Checklist navega corretamente |
 | ROT-08 | AINDA REPRODUZÍVEL | `src/components/bi/EmbeddableDashboards.tsx:37,120`; AppRoutes sem embed | Implementar/recolher snippet/token | Iframe autorizado funciona |
 | ROT-09, ROT-10, ROT-11, ROT-12 | AINDA REPRODUZÍVEL | `src/components/layout/AppSidebar.tsx:20-78`; `src/components/admin/AdminSidebar.tsx:8-25`; `src/components/command/commandRegistry.ts:24-79` | Entradas por papel/mobile | Todos módulos previstos descobertos |
 | ROT-13 | AINDA REPRODUZÍVEL | `src/app/AppProviders.tsx:71`; `src/pages/Tarefas.tsx:68-71`; `MarketingHub.tsx:150-151` | Shell compartilhado | Sidebar/atalhos permanecem; 43 é contagem histórica |
