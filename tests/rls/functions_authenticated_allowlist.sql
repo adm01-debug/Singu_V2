@@ -64,6 +64,7 @@ INSERT INTO _definer_auth(sig) VALUES
   ('fn_eh_inteligencia_comercial()'),
   ('ic_aprovar(p_validacao_id uuid)'),
   ('ic_reprovar(p_validacao_id uuid, p_motivo text)');
+-- Retenção LGPD: roda só pelo `pg_cron`/`service_role`; fora da allowlist de propósito.
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:
