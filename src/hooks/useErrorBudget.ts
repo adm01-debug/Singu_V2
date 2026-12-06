@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 
 export interface DailyUptimePoint {
   date: string;
-  uptime_pct: number;
+  uptime_pct: number | null;
   samples: number;
 }
 

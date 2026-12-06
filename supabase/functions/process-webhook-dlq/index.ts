@@ -49,22 +49,23 @@ Deno.serve(async (req) => {
     if (vdq.data.id) manualId = vdq.data.id as string;
   }
 
-  const query = admin.from("incoming_webhook_dlq")
-    .select("id, webhook_id, payload, attempts, max_attempts")
-    .eq("status", "pending");
+  // EF-6: claim atomico com lease. Sem isso, dois workers (cron + manual)
+  // liam o mesmo lote e o `update ... eq(status,'pending')` deixava o perdedor
+  // seguir sem lease, sem nunca expirar a linha.
+  const { data: claimed, error: claimError } = await admin.rpc("claim_webhook_dlq_batch", {
+    p_batch_size: manualId ? 1 : 20,
+    p_lease_minutes: 5,
+  }).returns<DlqRow[]>();
 
-  const { data: pending, error } = manualId
-    ? await query.eq("id", manualId).limit(1)
-    : await query.lte("next_retry_at", new Date().toISOString()).limit(20);
-
-  if (error) {
-    console.error("process-webhook-dlq query error:", error);
+  if (claimError) {
+    console.error("process-webhook-dlq claim error:", claimError);
     return new Response(JSON.stringify({ error: "Internal server error" }), {
       status: 500, headers: { ...cors, "Content-Type": "application/json" },
     });
   }
 
-  const rows = (pending ?? []) as DlqRow[];
+  const rows = ((claimed ?? []) as DlqRow[])
+    .filter(row => !manualId || row.id === manualId);
   const results: { id: string; status: string }[] = [];
 
   if (rows.length === 0) {
@@ -74,18 +75,15 @@ Deno.serve(async (req) => {
   }
 
   const rowIds = rows.map(r => r.id);
+  const uniqueWebhookIds = [...new Set(rows.map(r => r.webhook_id))];
   const resolvedAt = new Date().toISOString();
 
-  const uniqueWebhookIds = [...new Set(rows.map(r => r.webhook_id))];
   const webhookResult = await admin.from("incoming_webhooks")
     .select("id, target_entity, created_by, field_mapping, is_active")
     .in("id", uniqueWebhookIds);
   if (webhookResult.error) return failure("consulta dos webhooks");
 
-  const claim = await admin.from("incoming_webhook_dlq")
-    .update({ status: "processing" }).in("id", rowIds).eq("status", "pending").select("id");
-  if (claim.error) return failure("reserva dos registros");
-  const claimedIds = new Set((claim.data ?? []).map(row => row.id));
+  const claimedIds = new Set(rows.map(row => row.id));
 
   const webhookMap = new Map(
     (webhookResult.data ?? []).map(w => [w.id, w] as const)
@@ -165,7 +163,8 @@ Deno.serve(async (req) => {
   const outcomes = [...abandonedRows, ...succeededRows, ...failedRows, ...retryRows];
   const confirmed = await Promise.all(outcomes.map(async ({ id, ...values }) => {
     const { data, error: updateError } = await admin.from("incoming_webhook_dlq")
-      .update(values).eq("id", id).eq("status", "processing").select("id");
+      .update({ ...values, lease_expires_at: null, claim_token: null })
+      .eq("id", id).eq("status", "processing").select("id");
     return !updateError && data?.length === 1 && data[0].id === id;
   }));
   if (confirmed.some(ok => !ok)) return failure("confirmação dos resultados");
