@@ -324,25 +324,45 @@ export function useStrategicAccounts() {
 }
 
 /**
- * Fetches duplicates from `vw_companies_duplicatas` view.
+ * Duplicatas da empresa em `vw_companies_duplicatas`.
+ *
+ * A view agrupa por `upper(trim(razao_social))` e tem uma linha por empresa —
+ * nao existem as colunas `company_id`, `duplicate_id`, `nome_crm` nem
+ * `similarity` que este hook lia antes (a query falhava e o widget ficava
+ * vazio). Entao: busca a razao social da empresa e lista as outras linhas do
+ * mesmo grupo.
  */
 export function useCompanyDuplicates(companyId?: string) {
   return useQuery({
     queryKey: ['company-duplicates', companyId],
     queryFn: async () => {
+      const atual = await queryExternalData<Record<string, unknown>>({
+        table: 'vw_companies_duplicatas',
+        select: 'id, razao_social',
+        filters: [{ type: 'eq', column: 'id', value: companyId! }],
+        range: { from: 0, to: 0 },
+      });
+      if (atual.error) throw atual.error;
+      const razaoSocial = atual.data?.[0]?.razao_social as string | undefined;
+      // Sem linha na view = a empresa nao esta em nenhum grupo de duplicatas.
+      if (!razaoSocial) return [];
+
       const { data, error } = await queryExternalData<Record<string, unknown>>({
         table: 'vw_companies_duplicatas',
         select: '*',
-        filters: companyId ? [{ type: 'eq', column: 'company_id', value: companyId }] : [],
+        filters: [{ type: 'eq', column: 'razao_social', value: razaoSocial }],
         range: { from: 0, to: 19 },
       });
       if (error) throw error;
-      return (data || []).map(row => ({
-        id: row.duplicate_id as string || row.id as string,
-        name: row.nome_crm as string || '',
-        cnpj: row.cnpj as string | undefined,
-        similarity: (row.similarity as number) || 0,
-      }));
+      return (data || [])
+        .filter(row => row.id !== companyId)
+        .map(row => ({
+          id: row.id as string,
+          name: (row.title as string) || (row.razao_social as string) || '',
+          cnpj: row.cnpj as string | undefined,
+          duplicatasCount: (row.duplicatas_count as number) ?? 0,
+          isMaster: (row.is_master as boolean) ?? false,
+        }));
     },
     enabled: !!companyId,
     staleTime: 30 * 60 * 1000,

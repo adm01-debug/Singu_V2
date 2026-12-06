@@ -18,7 +18,7 @@ export const CompanyDuplicatesWidget = React.memo(function CompanyDuplicatesWidg
           <AlertTriangle className="h-4 w-4 text-warning" />Possíveis Duplicatas
           <Badge variant="outline" className="text-[10px] ml-auto text-warning border-warning/30">{duplicates.length}</Badge>
         </CardTitle>
-        <CardDescription className="text-xs">Empresas com dados semelhantes</CardDescription>
+        <CardDescription className="text-xs">Outras empresas com a mesma razão social</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-2 max-h-[150px] overflow-y-auto">
@@ -31,7 +31,9 @@ export const CompanyDuplicatesWidget = React.memo(function CompanyDuplicatesWidg
                   {dup.cnpj && <p className="text-[10px] text-muted-foreground">{dup.cnpj}</p>}
                 </div>
               </div>
-              <Badge variant="outline" className="text-[9px] shrink-0">{Math.round(dup.similarity * 100)}%</Badge>
+              {dup.isMaster && (
+                <Badge variant="outline" className="text-[9px] shrink-0">mais antigo</Badge>
+              )}
             </div>
           ))}
         </div>
