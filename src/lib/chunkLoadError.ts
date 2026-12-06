@@ -38,6 +38,11 @@ export function recarregarPagina(): void {
  */
 export function recarregarUmaVezPorChunk(chave = window.location.pathname): boolean {
   const flag = PREFIXO_FLAG + chave;
+  // Recarregar com a navegacao ainda em curso aborta o carregamento atual
+  // (no Firefox, NS_BINDING_ABORTED) em vez de resolver. Se a falha aconteceu
+  // antes do load terminar, so mostramos o aviso e deixamos a recarga para o
+  // usuario.
+  if (document.readyState !== 'complete') return false;
   try {
     if (window.sessionStorage.getItem(flag)) return false;
     window.sessionStorage.setItem(flag, String(Date.now()));
