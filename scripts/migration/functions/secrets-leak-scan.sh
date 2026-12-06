@@ -38,7 +38,7 @@ PATTERNS=(
   'supabase-access-token|sbp_[A-Za-z0-9]{30,}'
   'supabase-secret-key|sb_secret_[A-Za-z0-9_-]{20,}'
   'postgres-url-com-senha|postgres(ql)?://[A-Za-z0-9._%-]+:[^@[:space:]"'"'"'<>${}]{3,}@'
-  'chave-atribuida|(SUPABASE|LOVABLE|LEGACY|DEST|SRC|EXTERNAL)_[A-Z_]*KEY[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"']{20,}'
+  'chave-atribuida|(SUPABASE|LOVABLE|LEGACY|DEST|SRC|EXTERNAL)_[A-Z_]*KEY[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9+/_-]{20,}["'"'"']?'
   'service-role-literal|service_role["'"'"' ]*[:=][ ]*["'"'"'][A-Za-z0-9._-]{20,}'
   'aws-access-key|AKIA[0-9A-Z]{16}'
   'chave-privada|-----BEGIN (RSA |EC |OPENSSH |DSA |)PRIVATE KEY-----'
@@ -47,6 +47,10 @@ PATTERNS=(
   'github-token|gh[pousr]_[A-Za-z0-9]{36,}'
   'slack-token|xox[baprs]-[A-Za-z0-9-]{10,}'
 )
+
+# Match literal que na documentacao e so placeholder (env.example, template de
+# secret): nunca e credencial real. Comparado com o inicio do valor casado.
+PLACEHOLDER_RE='^(eyJ\.\.\.|SEU_|SUA_|<|\.\.\.|xxx+|placeholder|CHANGEME|REPLACE|changeme)'
 
 EXCLUDES=(--exclude-dir=node_modules --exclude-dir=.git)
 if [[ "${LEAK_SCAN_INCLUDE_TESTS:-0}" != "1" ]]; then
@@ -67,6 +71,8 @@ for entry in "${PATTERNS[@]}"; do
     file="${hit%%:*}"; rest="${hit#*:}"; line="${rest%%:*}"; match="${rest#*:}"
     # linha liberada explicitamente?
     if sed -n "${line}p" "$file" | grep -q 'leak-scan:allow'; then continue; fi
+    # placeholder documentado (env.example / template) nao e credencial real
+    if printf '%s' "$match" | grep -Eq "$PLACEHOLDER_RE"; then continue; fi
     printf '%s:%s: [%s] %s…(%d caracteres)\n' "${file#"$ROOT_DIR"/}" "$line" "$name" "${match:0:6}" "${#match}" >> "$report"
   done <<<"$hits"
 done

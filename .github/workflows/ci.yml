@@ -16,18 +16,23 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Scanner próprio do repo: a allowlist de actions da organização não inclui
+  # gitleaks/gitleaks-action, e uma action fora da allowlist faz o GitHub abortar
+  # o workflow inteiro (startup_failure, zero jobs) em vez de falhar só o passo.
   secret-scan:
-    name: Varredura de segredos no histórico
+    name: Varredura de segredos no código
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Segredos hardcoded (edge functions, app e migrações)
+        run: |
+          rc=0
+          for alvo in supabase/functions src scripts/migration; do
+            bash scripts/migration/functions/secrets-leak-scan.sh "$alvo" || rc=1
+          done
+          exit $rc
 
   build-and-test:
     runs-on: ubuntu-latest
