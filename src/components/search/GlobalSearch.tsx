@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { parseApiError } from '@/lib/errorMessages';
 import { queryExternalData } from '@/lib/externalData';
+import { registrarSinalUx, resumirTermoBusca } from '@/lib/uxSignals';
 import { useSemanticSearch } from '@/hooks/useSemanticSearch';
 import { useConversationalSearch } from '@/hooks/useConversationalSearch';
 import type { SearchContact } from '@/hooks/useSearchContactsView';
@@ -340,7 +341,9 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     else if (item.entity === 'deals') navigate('/pipeline');
   }, [navigate, onOpenChange]);
 
-  const handleSelect = (result: SearchResult) => { onOpenChange(false); const path = result.type === 'contact' ? `/contatos/${result.id}` : result.type === 'company' ? `/empresas/${result.id}` : '/interacoes'; addRecentItem(user?.id, { id: result.id, type: result.type, title: result.title, path }); navigate(path); };
+  const handleSelect = (result: SearchResult) => {
+    // Conclusao da busca: o usuario encontrou e abriu o que procurava.
+    logger.info('[UX Audit] Busca concluida', { tipo: result.type }); onOpenChange(false); const path = result.type === 'contact' ? `/contatos/${result.id}` : result.type === 'company' ? `/empresas/${result.id}` : '/interacoes'; addRecentItem(user?.id, { id: result.id, type: result.type, title: result.title, path }); navigate(path); };
   const handleRecentSelect = (item: RecentItem) => { onOpenChange(false); navigate(item.path); };
 
   const hasResults = results.contacts.length > 0 || results.companies.length > 0 || results.interactions.length > 0;
@@ -349,6 +352,18 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
   const isMac = typeof navigator !== 'undefined' && navigator.platform.toUpperCase().indexOf('MAC') >= 0;
   const modKey = isMac ? '⌘' : 'Ctrl';
   const effectiveLoading = semanticMode ? semantic.loading : isLoading;
+
+  // Busca sem resultado: mede o atrito sem guardar o termo digitado.
+  useEffect(() => {
+    if (!open || effectiveLoading) return;
+    const termo = parsedQuery.term.trim();
+    if (!termo || parsedQuery.invalidPrefix) return;
+    if (hasResults || filteredNavigation.length || filteredQuickActions.length) return;
+    const dados = { ...resumirTermoBusca(termo), escopo: searchScope, semantica: semanticMode };
+    logger.warn('[UX Audit] Busca sem resultado', dados);
+    void registrarSinalUx('busca_sem_resultado', dados, user?.id ?? null);
+  }, [open, effectiveLoading, parsedQuery.term, parsedQuery.invalidPrefix, hasResults, filteredNavigation.length, filteredQuickActions.length, searchScope, semanticMode, user?.id]);
+
 
   return (
     <>
