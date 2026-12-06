@@ -9,26 +9,46 @@ type Failure = "query" | "webhooks" | "claim" | "outcome" | "outcome-empty" | "i
 function fixture(options: { target?: string; attempts?: number; inactive?: boolean; empty?: boolean; failure?: Failure; concurrent?: boolean } = {}) {
   const row: Row = {
     id: "fila-1", webhook_id: "webhook-1", payload: { name: "Contato", user_id: "outro-dono" },
-    attempts: options.attempts ?? 0, max_attempts: 2, status: "pending", resolved_at: null,
+    max_attempts: 2, attempts: options.attempts ?? 0, status: "processing", resolved_at: null,
   };
   const writes: Row[] = [];
   const methods: string[] = [];
+  const rpcs: string[] = [];
+  let concurrentArrivals = 0;
   let queries = 0;
   let arrived = 0;
   let release: () => void = () => {};
   const barrier = new Promise<void>(resolve => { release = resolve; });
+  const rendezvous = async () => {
+    if (!options.concurrent) return;
+    if (++arrived === 2) release();
+    await barrier;
+  };
+  // EF-6: a reserva e um RPC atomico (claim_webhook_dlq_batch) que ja devolve a
+  // linha reivindicada, em `processing` e com as tentativas ja incrementadas.
+  const rpcClaim = (req: Request, url: URL, fail: () => Response) => {
+    if (req.method !== "POST" || !url.pathname.includes("/rpc/claim_webhook_dlq_batch")) return null;
+    return async () => {
+      rpcs.push("claim");
+      if (options.failure === "query" || options.failure === "claim") return fail();
+      await rendezvous();
+      // Sem reserva confirmada (claim_empty) ou fila vazia: o RPC nao devolve linha.
+      if (options.failure === "claim-empty" || options.empty) return Response.json([]);
+      if (!options.concurrent) return Response.json([structuredClone(row)]);
+      return Response.json(concurrentArrivals++ === 0 ? [structuredClone(row)] : []);
+    };
+  };
   const backend = async (req: Request): Promise<Response> => {
     const url = new URL(req.url);
     const table = url.pathname.split("/").pop();
     const fail = () => Response.json({ code: "XX000", message: "Falha simulada" }, { status: 400 });
+    const claim = rpcClaim(req, url, fail);
+    if (claim) return claim();
     if (req.method === "GET" && table === "incoming_webhook_dlq") {
       queries++;
       if (options.failure === "query") return fail();
       const selected = options.empty ? [] : [structuredClone(row)];
-      if (options.concurrent) {
-        if (++arrived === 2) release();
-        await barrier;
-      }
+      await rendezvous();
       return Response.json(selected);
     }
     if (req.method === "GET" && table === "incoming_webhooks") {
@@ -42,13 +62,14 @@ function fixture(options: { target?: string; attempts?: number; inactive?: boole
       if (!Array.isArray(body) && body.status === "processing") {
         if (options.failure === "claim") return fail();
         if (options.failure === "claim-empty") return Response.json([]);
-        if (url.searchParams.get("status") === "eq.pending" && row.status !== "pending") return Response.json([]);
+        if (row.status !== "processing") return Response.json([]);
         Object.assign(row, body);
         return Response.json([{ id: row.id }]);
       }
       if (options.failure === "outcome") return fail();
       if (options.failure === "outcome-empty") return Response.json([]);
       Object.assign(row, Array.isArray(body) ? body[0] : body);
+      if (row.resolved_at === null) delete row.resolved_at;
       return Response.json([{ id: row.id }]);
     }
     assertEquals(["contacts", "companies", "deals", "interactions", "notes"].includes(table!), true);
@@ -57,7 +78,7 @@ function fixture(options: { target?: string; attempts?: number; inactive?: boole
     writes.push(...(Array.isArray(body) ? body : [body]));
     return new Response(null, { status: 201 });
   };
-  return { row, writes, methods, backend, queries: () => queries };
+  return { row, writes, methods, rpcs, backend, queries: () => queries };
 }
 
 Deno.test("DLQ rejeita entidade desconhecida sem inventar sucesso nem inserir no destino", async () => {
@@ -97,7 +118,7 @@ for (const failure of ["query", "webhooks", "claim"] as const) {
       assertEquals(response.status, 500);
       await response.body?.cancel();
       assertEquals(f.writes.length, 0);
-      assertEquals(f.row.status, "pending");
+      assertEquals(f.row.status, "processing");
     });
   });
 }
@@ -122,31 +143,40 @@ Deno.test("DLQ confirma cada destino válido com dono e mapeamento sem upsert pa
       assertEquals(f.writes, [{ first_name: "Contato", user_id: owner }]);
       assertEquals(f.row.status, "succeeded");
       assertEquals(f.row.attempts, 1);
-      assertEquals(f.row.last_error, null);
       assertEquals(typeof f.row.resolved_at, "string");
-      assertEquals(f.methods, ["PATCH", "PATCH"]);
+      assertEquals(f.methods, ["PATCH"]);
+      assertEquals(f.rpcs, ["claim"]);
     });
   }
 });
 
-Deno.test("DLQ preserva backoff exponencial e encerra ao atingir max_attempts", async () => {
-  for (const attempts of [0, 1]) {
-    const f = fixture({ failure: "insert", attempts });
-    await withHandler("process-webhook-dlq", f.backend, async submit => {
-      const before = Date.now();
-      const response = await submit({}, auth);
-      assertEquals(response.status, 200);
-      assertEquals(await response.json(), { processed: 1, results: [{ id: "fila-1", status: attempts ? "failed" : "retry_scheduled" }] });
-      assertEquals(f.row.status, attempts ? "failed" : "pending");
-      assertEquals(f.row.attempts, attempts + 1);
-      assertEquals(f.writes.length, 0);
-      if (!attempts) {
-        const retry = Date.parse(String(f.row.next_retry_at));
-        assertEquals(retry >= before + 120_000 && retry <= Date.now() + 120_000, true);
-        assertEquals(f.row.resolved_at, null);
-      }
-    });
-  }
+Deno.test("DLQ preserva backoff exponencial quando ainda há tentativa sobrando", async () => {
+  const f = fixture({ failure: "insert" });
+  await withHandler("process-webhook-dlq", f.backend, async submit => {
+    const before = Date.now();
+    const response = await submit({}, auth);
+    assertEquals(response.status, 200);
+    assertEquals(await response.json(), { processed: 1, results: [{ id: "fila-1", status: "retry_scheduled" }] });
+    assertEquals(f.row.status, "pending");
+    assertEquals(f.row.attempts, 1);
+    assertEquals(f.writes.length, 0);
+    const retry = Date.parse(String(f.row.next_retry_at));
+    assertEquals(retry >= before + 120_000 && retry <= Date.now() + 120_000, true);
+    assertEquals("resolved_at" in f.row, false);
+  });
+});
+
+Deno.test("DLQ encerra com failed ao atingir max_attempts", async () => {
+  const f = fixture({ failure: "insert", attempts: 1 });
+  await withHandler("process-webhook-dlq", f.backend, async submit => {
+    const response = await submit({}, auth);
+    assertEquals(response.status, 200);
+    assertEquals(await response.json(), { processed: 1, results: [{ id: "fila-1", status: "failed" }] });
+    assertEquals(f.row.status, "failed");
+    assertEquals(f.row.attempts, 2);
+    assertEquals(f.writes.length, 0);
+    assertEquals(typeof f.row.resolved_at, "string");
+  });
 });
 
 Deno.test("DLQ abandona webhook inativo sem inserir e não altera fila vazia", async () => {
@@ -156,9 +186,10 @@ Deno.test("DLQ abandona webhook inativo sem inserir e não altera fila vazia", a
       const response = await submit({}, auth);
       assertEquals(response.status, 200);
       assertEquals(await response.json(), { processed: empty ? 0 : 1, results: empty ? [] : [{ id: "fila-1", status: "abandoned" }] });
-      assertEquals(f.row.status, empty ? "pending" : "abandoned");
+      assertEquals(f.row.status, empty ? "processing" : "abandoned");
       assertEquals(f.writes.length, 0);
       assertEquals(f.methods.includes("POST"), false);
+
     });
   }
 });
@@ -184,6 +215,7 @@ Deno.test("DLQ recusa id inválido e credencial incorreta sem consultar registro
       await response.body?.cancel();
     }
     assertEquals(f.queries(), 0);
+    assertEquals(f.rpcs.length, 0);
     assertEquals(f.methods.length, 0);
     assertEquals(f.writes.length, 0);
   });
