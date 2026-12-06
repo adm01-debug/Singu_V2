@@ -60,12 +60,11 @@ Prospects e ex-clientes entram no **rodízio**:
   - o vendedor pode tirar uma empresa da lista antes do prazo para usar a vaga em outra, e o gestor vê todas as listas com a data de vencimento de cada proteção;
   - cliente ativo não ocupa vaga, porque já não roda;
   - fora das 20, o prospect ou ex-cliente segue o rodízio normal.
-- **PENDENTE (o dono ainda não decidiu):**
+- **Limites do rodízio (todos decididos em 06/12/2026; o código ainda tem os valores antigos, e a troca vai por migration em PR):**
   - **Bloqueio:** os parâmetros atuais (até 60 dias, 10 por mês aprovados automaticamente, `rodizio_bloquear_cliente`) foram **substituídos** pelas 20 protegidas (decisão de 06/12/2026). O código ainda segue o modelo antigo; a troca é por migration em PR.
   - **Pool frio: NÃO EXISTE (dono, 06/12/2026, "GIRA PRA SEMPRE").** O prospect ou ex-cliente que não compra continua no rodízio indefinidamente, de vendedor em vendedor, até comprar. O parâmetro `RODIZIO_CICLOS_ATE_POOL_FRIO=2` e o segmento `POOL_FRIO` precisam sair do motor por migration em PR.
-  - **Recomendado mudar:**
-    - teto por onda de **250 para 100** clientes por closer por semana;
-    - os **7 dias** para o 1º contato passam a ser só um aviso, e o cliente volta ao gestor com 15 dias sem ação.
+  - **Teto por onda: 100** clientes novos por closer por semana (era 250; dono, 06/12/2026).
+  - **Primeiro contato:** com **7 dias** sem contato, o vendedor e o gestor recebem um aviso; com **15 dias** sem nenhuma ação, o cliente volta ao gestor para redistribuir (dono, 06/12/2026). Hoje `RODIZIO_SLA_PRIMEIRO_CONTATO_DIAS` não é usado por nenhuma função.
   - Esses valores estão em `config_regras_negocio`, mas vieram de proposta da IA. O limite de 10 bloqueios por mês é a pergunta D10, que o dono respondeu "NÃO ENTENDI".
 
 ## 6.1 Selos e alertas para o vendedor (decisão do dono em 06/12/2026)
@@ -104,6 +103,5 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
 
 ## 9. Dúvidas em aberto
-- Os limites do rodízio que restam (seção 6, PENDENTE): teto por onda e aviso de 7 dias.
 - Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão "pedir ao gestor"?
 - Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?
