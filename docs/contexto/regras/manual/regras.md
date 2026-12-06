@@ -129,6 +129,7 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Membros estatutários do Banco Central viram contatos** da singular (06/12/2026).
 - **Dados pessoais do contato (dono, 06/12/2026):**
   - **data de nascimento** como campo de destaque na ficha (hoje existem 2 campos duplicados, `data_nascimento` e `birthday`; vale um só);
+  - **formação acadêmica**: curso, instituição, nível (técnico, graduação, pós, MBA, mestrado…) e ano de conclusão; pode haver mais de uma;
   - **religião** como campo opcional. Por ser **dado pessoal sensível na LGPD (art. 11)**, junto com ela ficam registrados o consentimento do contato (sim/não), a data e a forma como ele foi obtido. Só vendedor e gestor da carteira veem esse campo. Não aparece em listas nem em exportação.
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
 
