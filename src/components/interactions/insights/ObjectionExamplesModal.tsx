@@ -17,18 +17,8 @@ import {
   RotateCcw,
   Calendar as CalendarIcon,
   Search,
-  MessageCircle,
-  Phone,
-  Mail,
-  Mic,
-  FileText,
-  HelpCircle,
   Building2,
   Briefcase,
-  Smile,
-  Frown,
-  Meh,
-  Sparkles,
   ThumbsUp,
   Loader2,
   ChevronDown,
@@ -44,134 +34,23 @@ import type { ObjectionAggregate } from "@/hooks/useInteractionsInsights";
 import { cn } from "@/lib/utils";
 import { useObjectionExampleFeedback } from "@/hooks/useObjectionExampleFeedback";
 import { useDebounce } from "@/hooks/useDebounce";
-
-/** Lowercase + remove diacríticos para busca tolerante a acentuação. */
-function normalizeText(s: string | null | undefined): string {
-  return (s ?? "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
-
-/** Stopwords PT/EN comuns — filtradas ao extrair termos da objeção. */
-const STOPWORDS = new Set([
-  "the","and","for","with","that","this","from","have","has","not","but","you","your",
-  "are","was","were","will","would","could","should","what","when","where","which",
-  "como","para","pela","pelo","pelos","pelas","mais","menos","muito","pouco","esse",
-  "essa","esses","essas","este","esta","isso","isto","aquele","aquela","sobre","entre",
-  "porque","então","quando","onde","qual","quais","quem","tem","ter","tinha","tive",
-  "sou","ser","foi","foram","seja","sera","será","serão","estar","esta","estamos",
-  "estão","estou","mas","ainda","tambem","também","sem","com","uma","umas","uns",
-  "dos","das","nos","nas","aos","ele","ela","eles","elas","nao","não","sim","faz",
-  "fazer","feito","qualquer","talvez","caso","cada","todo","toda","todos","todas",
-  "apenas","outro","outra","muita","muitas","muitos","fica","ficou",
-]);
-
-/** Extrai termos relevantes (≥3 chars, sem stopwords) — termos longos primeiro. */
-function extractObjectionTerms(objection: string | null | undefined): string[] {
-  const norm = normalizeText(objection);
-  if (!norm) return [];
-  const seen = new Set<string>();
-  const tokens: string[] = [];
-  for (const t of norm.split(/[^a-z0-9]+/i)) {
-    if (t.length >= 3 && !STOPWORDS.has(t) && !seen.has(t)) {
-      seen.add(t);
-      tokens.push(t);
-    }
-  }
-  return tokens.sort((a, b) => b.length - a.length);
-}
-
-/** Constrói uma RegExp /(t1|t2|...)/gi a partir de termos já normalizados. */
-function buildHighlightRegex(terms: string[]): RegExp | null {
-  if (terms.length === 0) return null;
-  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return new RegExp(`(${escaped.join("|")})`, "gi");
-}
-
-/**
- * Encontra um trecho do conteúdo (~280 chars) centrado no primeiro match de qualquer termo.
- * Se nenhum termo aparece, devolve o início do conteúdo.
- */
-function pickSnippet(
-  content: string,
-  terms: string[],
-  windowSize = 280,
-): { snippet: string; prefix: boolean; suffix: boolean } {
-  if (!content) return { snippet: "", prefix: false, suffix: false };
-  if (content.length <= windowSize) return { snippet: content, prefix: false, suffix: false };
-
-  const normContent = normalizeText(content);
-  let bestIdx = -1;
-  for (const t of terms) {
-    const idx = normContent.indexOf(t);
-    if (idx >= 0 && (bestIdx < 0 || idx < bestIdx)) bestIdx = idx;
-  }
-  if (bestIdx < 0) {
-    return { snippet: content.slice(0, windowSize), prefix: false, suffix: true };
-  }
-  const half = Math.floor(windowSize / 2);
-  const start = Math.max(0, bestIdx - half);
-  const end = Math.min(content.length, start + windowSize);
-  const trimStart = start > 0 ? content.slice(start).search(/\s/) : -1;
-  const realStart = trimStart > 0 && trimStart < 20 ? start + trimStart + 1 : start;
-  return {
-    snippet: content.slice(realStart, end),
-    prefix: realStart > 0,
-    suffix: end < content.length,
-  };
-}
-
-/**
- * Renderiza texto destacando matches do regex via <mark>. Em fallback usa a versão
- * normalizada (sem diacríticos) — funciona em PT-BR porque a NFD remove combining
- * marks sem alterar o comprimento dos caracteres base.
- */
-function renderHighlighted(
-  text: string,
-  regex: RegExp | null,
-  markCls: string,
-): React.ReactNode {
-  if (!text) return null;
-  if (!regex) return text;
-  const direct: { index: number; length: number }[] = [];
-  for (const m of text.matchAll(regex)) {
-    if (m.index !== undefined) direct.push({ index: m.index, length: m[0].length });
-  }
-  let matches = direct;
-  if (matches.length === 0) {
-    const norm = normalizeText(text);
-    if (norm.length === text.length) {
-      const fb: { index: number; length: number }[] = [];
-      for (const m of norm.matchAll(regex)) {
-        if (m.index !== undefined) fb.push({ index: m.index, length: m[0].length });
-      }
-      matches = fb;
-    }
-  }
-  if (matches.length === 0) return text;
-
-  matches.sort((a, b) => a.index - b.index);
-  const cleaned: typeof matches = [];
-  for (const m of matches) {
-    const last = cleaned[cleaned.length - 1];
-    if (!last || m.index >= last.index + last.length) cleaned.push(m);
-  }
-
-  const out: React.ReactNode[] = [];
-  let cursor = 0;
-  cleaned.forEach((m, i) => {
-    if (m.index > cursor) out.push(text.slice(cursor, m.index));
-    out.push(
-      <mark key={`hl-${i}-${m.index}`} className={markCls}>
-        {text.slice(m.index, m.index + m.length)}
-      </mark>,
-    );
-    cursor = m.index + m.length;
-  });
-  if (cursor < text.length) out.push(text.slice(cursor));
-  return out;
-}
+import {
+  TYPE_BUCKETS,
+  SENTIMENT_BUCKETS,
+  bucketOf,
+  sentimentBucketOf,
+  sentimentStyle,
+  type TypeBucket,
+  type SentimentBucket,
+} from "./objection-examples-buckets";
+import {
+  buildHighlightRegex,
+  normalizeText,
+  extractObjectionTerms,
+  pickSnippet,
+  renderHighlighted as renderHighlightedBase,
+} from "./objection-examples-text";
+import { createElement, type ReactNode } from "react";
 
 interface Props {
   objection: ObjectionAggregate | null;
@@ -197,62 +76,8 @@ interface ContactSummary {
 /** Tamanho de cada lote incremental do "Carregar mais". */
 const PAGE_SIZE = 20;
 
-/** Buckets de tipo expostos como filtros no modal. */
-type TypeBucket = "whatsapp" | "call" | "email" | "audio" | "transcript" | "other";
-
-const TYPE_BUCKETS: { key: TypeBucket; label: string; Icon: typeof MessageCircle }[] = [
-  { key: "whatsapp", label: "WhatsApp", Icon: MessageCircle },
-  { key: "call", label: "Ligação", Icon: Phone },
-  { key: "email", label: "E-mail", Icon: Mail },
-  { key: "audio", label: "Áudio", Icon: Mic },
-  { key: "transcript", label: "Transcrição", Icon: FileText },
-  { key: "other", label: "Outros", Icon: HelpCircle },
-];
-
-/**
- * Normaliza o `type` cru da interação para um bucket exibido nos filtros.
- * Cobre variações comuns (ex.: `voice_call`, `audio_message`, `meeting_transcript`).
- */
-function bucketOf(rawType: string | null | undefined): TypeBucket {
-  const t = (rawType ?? "").toLowerCase().trim();
-  if (!t) return "other";
-  if (t.includes("whatsapp") || t === "wa") return "whatsapp";
-  if (t.includes("transcri")) return "transcript";
-  if (t.includes("audio") || t.includes("áudio") || t.includes("voice")) return "audio";
-  if (t.includes("email") || t.includes("e-mail") || t.includes("mail")) return "email";
-  if (t.includes("call") || t.includes("ligaca") || t.includes("ligação") || t.includes("phone"))
-    return "call";
-  return "other";
-}
-
-/** Buckets de sentimento expostos como filtros no modal. */
-type SentimentBucket = "positive" | "neutral" | "negative" | "unknown";
-
-const SENTIMENT_BUCKETS: { key: SentimentBucket; label: string; Icon: typeof Smile; cls: string }[] = [
-  { key: "positive", label: "Positivo", Icon: Smile, cls: "text-success" },
-  { key: "neutral", label: "Neutro", Icon: Meh, cls: "text-muted-foreground" },
-  { key: "negative", label: "Negativo", Icon: Frown, cls: "text-destructive" },
-  { key: "unknown", label: "Sem análise", Icon: Sparkles, cls: "text-muted-foreground" },
-];
-
-/** Normaliza o `sentiment` cru para um dos buckets do filtro. */
-function sentimentBucketOf(raw: string | null | undefined): SentimentBucket {
-  const v = (raw ?? "").toLowerCase().trim();
-  if (!v) return "unknown";
-  if (v.includes("posit") || v.includes("favor") || v === "good" || v === "bom") return "positive";
-  if (v.includes("neg") || v.includes("ruim") || v.includes("bad") || v === "mau") return "negative";
-  if (v.includes("neutr") || v === "ok") return "neutral";
-  return "unknown";
-}
-
-/** Mapeia rótulos de sentimento para ícone + cor semântica (mini-resumo do contato). */
-function sentimentStyle(s: string): { Icon: typeof Smile; cls: string; label: string } {
-  const v = s.toLowerCase();
-  if (v.includes("posit") || v.includes("favor") || v === "good")
-    return { Icon: Smile, cls: "text-success", label: s };
-  if (v.includes("neg") || v.includes("ruim") || v.includes("bad"))
-    return { Icon: Frown, cls: "text-destructive", label: s };
-  return { Icon: Meh, cls: "text-muted-foreground", label: s };
+function renderHighlighted(text: string, regex: RegExp | null, markCls: string): ReactNode {
+  return renderHighlightedBase(text, regex, markCls, createElement);
 }
 
 function ObjectionExamplesModalImpl({ objection, onClose }: Props) {
