@@ -8,6 +8,18 @@ import { useMemo } from 'react';
 
 export type UnifiedEventType = 'message' | 'call' | 'meeting' | 'note' | 'task' | 'event' | 'score_change' | 'stage_change' | 'alert' | 'neuro_update';
 
+/** Metadados da timeline já normalizados: cada chave é lida por tipo nas telas. */
+export type UnifiedTimelineMetadata = {
+  sentiment?: 'positive' | 'negative' | 'neutral';
+  empathy?: number;
+  initiated_by?: 'us' | 'them';
+  duration?: number;
+  emotion?: string;
+  status?: string;
+  priority?: string;
+  due_date?: string;
+};
+
 export interface UnifiedTimelineEvent {
   id: string;
   type: UnifiedEventType;
@@ -15,7 +27,38 @@ export interface UnifiedTimelineEvent {
   title: string;
   content?: string;
   timestamp: string;
-  metadata?: Record<string, unknown>;
+  metadata?: UnifiedTimelineMetadata;
+}
+
+function texto(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() !== '' ? value : undefined;
+}
+
+function numero(value: unknown): number | undefined {
+  const n = typeof value === 'string' ? Number(value) : value;
+  return typeof n === 'number' && Number.isFinite(n) ? n : undefined;
+}
+
+function sentimento(value: unknown): UnifiedTimelineMetadata['sentiment'] {
+  return value === 'positive' || value === 'negative' || value === 'neutral' ? value : undefined;
+}
+
+function origem(value: unknown): UnifiedTimelineMetadata['initiated_by'] {
+  return value === 'us' || value === 'them' ? value : undefined;
+}
+
+function isoDate(value: unknown): string | undefined {
+  const raw = texto(value);
+  if (!raw) return undefined;
+  return Number.isNaN(new Date(raw).getTime()) ? undefined : raw;
+}
+
+/** Descarta chaves vazias para não renderizar blocos com `0`/`undefined` na tela. */
+function compacta(meta: UnifiedTimelineMetadata): UnifiedTimelineMetadata | undefined {
+  const limpo = Object.fromEntries(
+    Object.entries(meta).filter(([, v]) => v !== undefined && v !== null && v !== ''),
+  ) as UnifiedTimelineMetadata;
+  return Object.keys(limpo).length > 0 ? limpo : undefined;
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -107,10 +150,10 @@ export function useUnifiedTimeline(contactId: string) {
         title: it.title || 'Sem título',
         content: it.content || it.transcription || undefined,
         timestamp: it.created_at ?? '',
-        metadata: toMetadata({
-          sentiment: it.sentiment,
-          duration: it.duration,
-          initiated_by: it.initiated_by,
+        metadata: compacta({
+          sentiment: sentimento(it.sentiment),
+          duration: numero(it.duration),
+          initiated_by: origem(it.initiated_by),
         }),
       });
     });
@@ -123,11 +166,11 @@ export function useUnifiedTimeline(contactId: string) {
         title: t.title,
         content: t.description,
         timestamp: t.created_at,
-        metadata: {
-          status: t.status,
-          priority: t.priority,
-          due_date: t.due_date,
-        },
+        metadata: compacta({
+          status: texto(t.status),
+          priority: texto(t.priority),
+          due_date: isoDate(t.due_date),
+        }),
       });
     });
 
@@ -139,11 +182,10 @@ export function useUnifiedTimeline(contactId: string) {
         title: m.title,
         content: m.description || m.notes,
         timestamp: m.scheduled_at || m.created_at,
-        metadata: {
-          status: m.status,
-          type: m.meeting_type,
-          duration: m.duration_minutes,
-        },
+        metadata: compacta({
+          status: texto(m.status),
+          duration: numero(m.duration_minutes),
+        }),
       });
     });
 
@@ -156,9 +198,7 @@ export function useUnifiedTimeline(contactId: string) {
         title: le.title,
         content: le.description || undefined,
         timestamp: le.event_date,
-        metadata: {
-          recurring: le.recurring,
-        },
+        metadata: undefined,
       });
     });
 
@@ -170,9 +210,8 @@ export function useUnifiedTimeline(contactId: string) {
         title: 'Evolução de Neuromarketing',
         content: `Análise neurocomportamental registrada. Empatia: ${nh.empathy_score}/100.`,
         timestamp: nh.created_at ?? '',
-        metadata: toMetadata({
-          dominance: nh.dominance_data,
-          empathy: nh.empathy_score,
+        metadata: compacta({
+          empathy: numero(nh.empathy_score),
         }),
       });
     });
@@ -186,9 +225,8 @@ export function useUnifiedTimeline(contactId: string) {
         title: alert.type === 'at_risk' ? '⚠️ Risco de Churn Detectado' : '🔔 Lembrete de Follow-up',
         content: `${alert.message}\n\nAção sugerida: ${alert.suggested_action}`,
         timestamp: alert.created_at ?? '',
-        metadata: toMetadata({
-          severity: alert.severity,
-          is_resolved: alert.is_resolved,
+        metadata: compacta({
+          status: alert.severity == null ? undefined : String(alert.severity),
         }),
       });
     });

@@ -63,7 +63,7 @@ describe('Progresso e cancelamento no diálogo de importação', () => {
 
 describe('Acesso por teclado ao seletor de arquivo', () => {
   it('Enter no quadro de upload abre o seletor de arquivo', async () => {
-    renderDialog({ file: null, headers: [], preview: [] });
+    renderDialog({ file: undefined, headers: [], preview: [] });
     const input = screen.getByTestId('bulk-import-file') as HTMLInputElement;
     const clique = vi.spyOn(input, 'click').mockImplementation(() => {});
     const quadro = screen.getByRole('button', { name: /Selecionar arquivo CSV/i });
@@ -74,7 +74,7 @@ describe('Acesso por teclado ao seletor de arquivo', () => {
     expect(input).toHaveAttribute('tabindex', '-1');
   });
   it('Espaço no quadro também abre o seletor', async () => {
-    renderDialog({ file: null, headers: [], preview: [] });
+    renderDialog({ file: undefined, headers: [], preview: [] });
     const input = screen.getByTestId('bulk-import-file') as HTMLInputElement;
     const clique = vi.spyOn(input, 'click').mockImplementation(() => {});
     await userEvent.type(screen.getByRole('button', { name: /Selecionar arquivo CSV/i }), ' ');
