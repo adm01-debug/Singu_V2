@@ -16,7 +16,7 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 ## 2. Atores e o que cada um pode fazer
 | Perfil | Pode | Não pode |
 |---|---|---|
-| Vendedor (closer) | Ver e trabalhar **só a própria carteira**. Pesquisar uma empresa por nome ou CNPJ e saber se ela: não existe (e então cadastrá-la na própria carteira), é de outro vendedor, está sem responsável ou já é dele | Ver qualquer dado de empresa fora da carteira (06/12/2026) |
+| Vendedor (closer) | Ver e trabalhar **só a própria carteira**. Pesquisar uma empresa por nome ou CNPJ e saber se ela: não existe (e então cadastrá-la na própria carteira), é de outro vendedor, está sem responsável, já é dele ou está fora do perfil (reprovada pela Inteligência Comercial) | Ver qualquer dado de empresa fora da carteira (06/12/2026) |
 | SDR | Prospectar prospects e ex-clientes e entregar ao closer no orçamento. Comissão **só na 1ª compra** (24/09 e 27/11/2026) | Ficar com a carteira depois da ativação |
 | Gestor comercial | Ver tudo. Distribuir as empresas **sem responsável**, que ficam com ele (06/12/2026). Aprovar as ondas do rodízio e as trocas de carteira. Redistribuir em até **48 h** a carteira de vendedor desligado (27/11/2026) | — |
 | Admin | Ver tudo | — |
@@ -41,7 +41,7 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 - se ele vender, ela vira ativa e continua com ele;
 - se não vender em 6 meses, ela **não vai direto ao rodízio**: antes, a **Inteligência Comercial** verifica se ela se encaixa no **IPC**;
 - **se a Inteligência Comercial reprovar** (não é IPC), a empresa **continua no banco, mas sem acesso de nenhum vendedor**, e não entra no rodízio. Ficam gravados: **reprovada pela Inteligência Comercial**, o **motivo**, **quem reprovou** e a data (dono, 06/12/2026);
-- **PENDENTE:** o que a pesquisa de existência responde para uma empresa reprovada? Proposta: "já cadastrada, fora do perfil, fale com o gestor", sem mostrar dados, para o vendedor não cadastrar de novo;
+- para uma empresa reprovada, a pesquisa de existência responde **"já cadastrada, fora do perfil, fale com o gestor"**, sem mostrar nenhum dado dela, para o vendedor não cadastrá-la de novo (dono, 06/12/2026);
 - a Inteligência Comercial tem **até 7 dias** para validar; enquanto isso, a empresa **continua com o vendedor que a cadastrou** (dono, 06/12/2026).
 
 - prospect → **ativo** na 1ª compra;
