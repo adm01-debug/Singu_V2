@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "92538d3310f595259d9af6af064e01f2a0ed8258",
+  "commit": "2186b651020f7c9b3057e8769a9b305c30120ae3",
   "branch": "main",
-  "data_commit": "2026-12-06T17:30:03-03:00",
+  "data_commit": "2026-12-06T19:25:39-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2186b65",
+    "data": "2026-12-06",
+    "assunto": "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)"
+   },
    {
     "sha": "92538d3",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "14d6c5e",
     "data": "2026-12-04",
     "assunto": "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)"
-   },
-   {
-    "sha": "9cc723f",
-    "data": "2026-12-04",
-    "assunto": "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)"
    }
   ],
-  "arquivos_mudados_7d": 352,
+  "arquivos_mudados_7d": 362,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -222,23 +222,19 @@
     "mudancas": 15
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 9
    },
    {
     "arquivo": "package.json",
     "mudancas": 9
    },
    {
-    "arquivo": "inventario/estado/banco.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "inventario/estado/tabelas-uso.json",
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 8
    },
    {
@@ -254,7 +250,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
+    "arquivo": "inventario/estado/banco.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 7
    },
    {
@@ -267,6 +267,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 7
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/functions/nurturing-runner/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4123,
+  "arquivos_total": 4129,
   "arquivos_codigo": 2418,
-  "linhas_codigo": 441138,
+  "linhas_codigo": 441140,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -337,9 +337,9 @@
   "componentes": 1115,
   "hooks": 441,
   "edge_functions": 114,
-  "tabelas": 544,
-  "migrations": 1143,
-  "cron_jobs": 47,
+  "tabelas": 546,
+  "migrations": 1149,
+  "cron_jobs": 49,
   "testes": 341,
   "workflows": 14,
   "scripts": 304,
@@ -716,7 +716,7 @@
   },
   "src/types": {
    "arquivos": 21,
-   "linhas": 5974
+   "linhas": 5976
   },
   "supabase/functions": {
    "arquivos": 196,
@@ -1116,6 +1116,7 @@
    "contacts",
    "custom_field_values",
    "custom_fields",
+   "customers",
    "deals",
    "disc_profile_config",
    "documents",

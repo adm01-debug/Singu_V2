@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1143,
+ "migrations": 1149,
  "seeds": [],
  "avisos": [
-  "224 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "225 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -51,7 +51,8 @@
    "moderator",
    "user",
    "moderator",
-   "user"
+   "user",
+   "inteligencia_comercial"
   ],
   "carrier_homologation_status": [
    "pendente",
@@ -290,6 +291,10 @@
   "calculate_relationship_metrics_internal",
   "capture_degraded_rpc_plans",
   "capture_rpc_plan",
+  "carteira_desproteger",
+  "carteira_enviar_validacao_ic",
+  "carteira_expirar_protecoes",
+  "carteira_proteger",
   "check_at_risk_contacts",
   "check_behavioral_regen_cron_staleness",
   "check_contact_health_alerts",
@@ -378,15 +383,19 @@
   "fn_check_supplier_homologation_expiry",
   "fn_check_supplier_score_alerts",
   "fn_cron_daily_endpoint",
+  "fn_eh_inteligencia_comercial",
   "fn_get_product_ai_context",
   "fn_homologar_carrier",
   "fn_homologar_fornecedor",
   "fn_ingest_asia_hg_batch",
+  "fn_pode_ver_reprovadas_ic",
   "fn_promote_kit_components_batch",
   "fn_proximo_closer",
   "fn_proximo_sdr",
   "fn_recalcular_carrier_score",
   "fn_recalcular_supplier_score",
+  "fn_rodizio_cliente_retido",
+  "fn_rodizio_trava_motivo",
   "fn_segmento_cliente",
   "fn_set_novelty_updated_at",
   "fn_sm_promote_images_to_gold",
@@ -399,6 +408,7 @@
   "fn_sync_novelty_to_product",
   "fn_trigger_sync_product_status_fields",
   "fn_update_contact_notes_updated_at",
+  "fn_usuario_app_id",
   "fn_valida_dominio_signup",
   "fn_validate_deal_stage_transition",
   "fuzzy_search_companies",
@@ -466,6 +476,8 @@
   "handle_recurring_life_event",
   "handle_updated_at",
   "has_role",
+  "ic_aprovar",
+  "ic_reprovar",
   "immutable_unaccent",
   "inativar_cliente",
   "increment_contact_version",
@@ -540,6 +552,7 @@
   "rodizio_bloquear_cliente",
   "rodizio_closer_executar",
   "rodizio_closer_rotacionar_cliente",
+  "rodizio_definir_liberado",
   "rodizio_expirar_bloqueios",
   "rodizio_reverter_execucao",
   "rodizio_sdr_executar",
@@ -604,6 +617,8 @@
   "trg_after_purchase",
   "trg_fn_carrier_recalc_score_after_evaluation",
   "trg_fn_carrier_update_homologado_flag",
+  "trg_fn_carteira_protecao_compra",
+  "trg_fn_empresa_nova_vendedor",
   "trg_fn_prevent_carrier_evaluation_update",
   "trg_fn_prevent_evaluation_update",
   "trg_fn_protect_carrier_qualification_config",
@@ -612,6 +627,7 @@
   "trg_fn_sync_company_carrier",
   "trg_fn_sync_company_supplier",
   "trg_fn_update_homologado_flag",
+  "trg_fn_validacao_ic_compra",
   "trg_normalizar_email",
   "trg_normalizar_telefone",
   "trg_normalizar_telefone_contact",
@@ -941,6 +957,13 @@
    "evento": "update",
    "tabela": "companies",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_companies_empresa_nova_vendedor",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "companies",
+   "funcao": "trg_fn_empresa_nova_vendedor"
   },
   {
    "nome": "trg_company_insert_sync_carrier",
@@ -1438,6 +1461,20 @@
    "evento": "insert",
    "tabela": "customer_purchases",
    "funcao": "trg_after_purchase"
+  },
+  {
+   "nome": "trg_customer_purchases_cancela_validacao_ic",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "customer_purchases",
+   "funcao": "trg_fn_validacao_ic_compra"
+  },
+  {
+   "nome": "trg_customer_purchases_encerra_protecao",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "customer_purchases",
+   "funcao": "trg_fn_carteira_protecao_compra"
   },
   {
    "nome": "update_data_retention_policies_updated_at",
@@ -2854,6 +2891,16 @@
    "nome": "revalidate-stale-phones",
    "agenda": "30 4 * * *",
    "migration": "20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03.sql"
+  },
+  {
+   "nome": "singu-carteira-protecoes",
+   "agenda": "20 7 * * *",
+   "migration": "20261206210300_carteira_20_protegidas.sql"
+  },
+  {
+   "nome": "singu-carteira-validacao-ic",
+   "agenda": "30 7 * * *",
+   "migration": "20261206210500_empresa_nova_vendedor_validacao_ic.sql"
   },
   {
    "nome": "singu-edge-check-health-alerts",
@@ -11582,6 +11629,134 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "carteira_protecoes": {
+   "colunas": {
+    "company_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "customer_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "customers"
+    },
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expira_em": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo_fim": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "protegida_em": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": "CURRENT_DATE",
+     "ref": null
+    },
+    "vendedor_id": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "users"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "carteira_protecoes_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_carteira_protecoes_cliente",
+     "colunas": "customer_id, protegida_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_carteira_protecoes_company",
+     "colunas": "company_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_carteira_protecoes_expira_ativas",
+     "colunas": "expira_em",
+     "unico": false
+    },
+    {
+     "nome": "idx_carteira_protecoes_vendedor_ativas",
+     "colunas": "vendedor_id",
+     "unico": false
+    },
+    {
+     "nome": "uq_carteira_protecoes_ativa_cliente",
+     "colunas": "customer_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "customer_id->customers",
+    "vendedor_id->users"
+   ],
+   "criada_em": "20261206210300_carteira_20_protegidas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "category_metrics": {
    "colunas": {
     "category": {
@@ -14170,6 +14345,27 @@
      "default": null,
      "ref": null
     },
+    "ic_reprovada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ic_reprovada_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ic_reprovada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -14607,6 +14803,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "companies_ic_fila_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "companies_insert",
      "comando": "insert",
      "para": "public",
@@ -14617,6 +14819,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "companies_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "companies_select",
@@ -14843,7 +15051,10 @@
      "twitter",
      "tiktok",
      "external_id",
-     "strategic_roadmap"
+     "strategic_roadmap",
+     "ic_reprovada_em",
+     "ic_reprovada_motivo",
+     "ic_reprovada_por"
     ],
     "so_no_types": []
    },
@@ -14862,6 +15073,7 @@
     "audit_companies",
     "companies_increment_version",
     "set_updated_at_companies",
+    "trg_companies_empresa_nova_vendedor",
     "trg_company_insert_sync_carrier",
     "trg_company_insert_sync_supplier",
     "trg_company_sync_carrier",
@@ -26135,7 +26347,9 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "trg_customer_purchases_after_insert"
+    "trg_customer_purchases_after_insert",
+    "trg_customer_purchases_cancela_validacao_ic",
+    "trg_customer_purchases_encerra_protecao"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -26546,6 +26760,20 @@
      "default": null,
      "ref": null
     },
+    "cadastrado_por_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "users"
+    },
+    "cadastro_vendedor_em": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "cliente_ativado": {
      "tipo": "bool",
      "nn": false,
@@ -26666,6 +26894,13 @@
      "ref": null
     },
     "observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_cadastro": {
      "tipo": "text",
      "nn": false,
      "pk": false,
@@ -26844,6 +27079,11 @@
      "unico": false
     },
     {
+     "nome": "idx_customers_origem_cadastro",
+     "colunas": "cadastro_vendedor_em",
+     "unico": false
+    },
+    {
      "nome": "idx_customers_sdr_id",
      "colunas": "sdr_id",
      "unico": false
@@ -26865,6 +27105,7 @@
     }
    ],
    "fks": [
+    "cadastrado_por_id->users",
     "company_id->companies",
     "sdr_id->users",
     "vendedor_id->users"
@@ -26910,7 +27151,11 @@
     "vendedor_nome": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "origem_cadastro",
+     "cadastrado_por_id",
+     "cadastro_vendedor_em"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -71848,6 +72093,129 @@
     "vak_type": "string",
     "weight": "number | null"
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "validacoes_ic": {
+   "colunas": {
+    "atraso_registrado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "customer_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "customers"
+    },
+    "decidido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "decidido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entrou_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'PENDENTE'",
+     "ref": null
+    },
+    "vendedor_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "users"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "validacoes_ic_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_validacoes_ic_cliente",
+     "colunas": "customer_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_validacoes_ic_company",
+     "colunas": "company_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_validacoes_ic_pendente_prazo",
+     "colunas": "prazo",
+     "unico": false
+    },
+    {
+     "nome": "uq_validacoes_ic_pendente_cliente",
+     "colunas": "customer_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "customer_id->customers",
+    "vendedor_id->users"
+   ],
+   "criada_em": "20261206210500_empresa_nova_vendedor_validacao_ic.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

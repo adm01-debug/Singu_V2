@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92538d3310` · branch `main` · 2026-12-06 20:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2186b65102` · branch `main` · 2026-12-06 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -70,6 +70,7 @@
 | `carrier_score_history` | Histórico de evolução do score de transportadoras. Append-only, 1 registro por recálculo. | 17 colunas | migration |
 | `carrier_scores` | Score consolidado de transportadoras (1 registro por carrier). Recalculado via trigger após cada avaliação. | 17 colunas | migration |
 | `carriers` | Transportadoras vinculadas a companies (1:1 via company_id UNIQUE). 112 registros. Campos de qualificação: homologado, data_homologacao, score_geral (caches atualizados por triggers). Homologação: Logística (Thiago id=80). 5 critérios: pontualidade(30%), conservação(25%), preço_frete(20%), cobertura(15%), rastreamento(10%). | 19 colunas | migration |
+| `carteira_protecoes` | 20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra.  | 11 colunas | migration |
 | `category_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `challenge_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `chat_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -89,7 +90,7 @@
 | `commission_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `commissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `communication_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 33 colunas | migration |
+| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
 | `company_addresses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `company_cadences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `company_cnaes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -163,7 +164,7 @@
 | `customer_purchases` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `customer_rotation_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `customer_sdr_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
-| `customers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 37 colunas | migration |
+| `customers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
 | `daily_challenge_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `daily_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `daily_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -306,8 +307,7 @@
 | `nurturing_enrollments` | SINGU: Contatos em workflows de nurturing. Context carrega estado entre steps. | 12 colunas | migration |
 | `nurturing_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `nurturing_workflows` | SINGU: Fluxos de nutrição long-term (mais complexos que sequences). Trigger-based (score/segment/inactivity/event). | 14 colunas | migration |
-| `oauth_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| … +472 linhas — lista completa em `context.json` | | | |
+| … +474 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -795,7 +795,8 @@ _nenhum item encontrado_
 - `_dormant.inactivity_alerts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_email_reservations.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_email_reservations.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 422/502 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- `validacoes_ic.status` tem valores ['APROVADA', 'CANCELADA', 'PENDENTE', 'REPROVADA'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 422/504 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

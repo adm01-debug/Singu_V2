@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)",
    "docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)",
    "docs(regras): regras do dono para carteira, status do cliente e cadastro de empresas (#555)",
    "fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)",
-   "fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)",
-   "fix: widget de alertas do dashboard volta a mostrar alertas (#550)"
+   "fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)"
   ]
  },
  "pr_template": null,

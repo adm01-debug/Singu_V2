@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92538d3310` · branch `main` · 2026-12-06 20:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2186b65102` · branch `main` · 2026-12-06 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -429,7 +429,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_update | UPDATE | public | permissive | `true` |  |
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
-| … +961 linhas — lista completa em `context.json` | | | | | | |
+| … +965 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -735,7 +735,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +4185 linhas — lista completa em `context.json` | | |
+| … +4205 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1041,7 +1041,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | trg_rpc_plan_changed | BEFORE INSERT | `rpc_plan_snapshots` | `set_rpc_plan_changed` |  |
 | a_singu_sync_legacy_company_name | BEFORE INSERT OR UPDATE | `companies` | `singu_sync_legacy_company_name` |  |
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
-| … +4 linhas — lista completa em `context.json` | | | | |
+| … +7 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1261,6 +1261,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `requeue_social_sync_stuck` | requeue_social_sync_stuck: p_stuck_minutes precisa ser >= 1 (recebido %) | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
 | `_connection_encryption_key` | Chave de criptografia de conexoes ausente ou curta: cadastre o segredo "connection_encryption_key" no Supabase Vault com pelo menos 32 caracteres | `supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql` |
 | `claim_validation_batch` | Limites invalidos para a fila de validacao | `supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql` |
+| `carteira_expirar_protecoes` | This function is reserved for the service role | `supabase/migrations/20261206210300_carteira_20_protegidas.sql` |
+| `carteira_enviar_validacao_ic` | This function is reserved for the service role | `supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1440,6 +1442,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `_dormant.inactivity_alerts` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `sequence_email_reservations` | `current_step` | **livre (sem enum/CHECK)** |  |
 | `sequence_email_reservations` | `step_order` | **livre (sem enum/CHECK)** |  |
+| `validacoes_ic` | `status` | `APROVADA`, `CANCELADA`, `PENDENTE`, `REPROVADA` | `PENDENTE` |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -1755,7 +1758,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 
 | Nome | Valores | Onde |
 |---|---|---|
-| app_role | `admin`, `manager`, `salesperson`, `moderator`, `user` | banco |
+| app_role | `admin`, `manager`, `salesperson`, `moderator`, `user`, `inteligencia_comercial` | banco |
 | entity_relationship_role | `buyer`, `manager`, `owner`, `decision_maker`, `influencer`, `user`, `sponsor`, `partner`, `supplier`, `subsidiary`, `parent`, `employee_of`, `other` | banco |
 | entity_type | `company`, `contact` | banco |
 | error_severity | `info`, `warning`, `error`, `critical` | banco |
@@ -2014,7 +2017,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StagingOrigem | MANUAL \| SUGESTAO_MOTOR \| IMPORT_CSV | `src/types/rodizio.ts` |
 | StagingStatus | RASCUNHO \| APROVADO \| APLICADO \| REJEITADO | `src/types/rodizio.ts` |
 | ExecucaoTipo | CLOSER \| SDR \| SEGMENTAR \| DISTRIBUICAO_INICIAL | `src/types/rodizio.ts` |
-| ExecucaoModo | DRY_RUN \| REAL \| ROLLBACK | `src/types/rodizio.ts` |
+| ExecucaoModo | DRY_RUN \| REAL \| ROLLBACK \| TRAVADO | `src/types/rodizio.ts` |
 | BloqueioStatus | NENHUM \| EXPIRADO \| PENDENTE_APROVACAO \| ATIVO | `src/types/rodizio.ts` |
 | TemperamentType | sanguine \| choleric \| melancholic \| phlegmatic | `src/types/temperament.ts` |
 | VAKType | V \| A \| K \| D | `src/types/vak.ts` |

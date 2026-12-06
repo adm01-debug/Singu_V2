@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92538d3310f595259d9af6af064e01f2a0ed8258",
+  "sha": "2186b651020f7c9b3057e8769a9b305c30120ae3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 20:32 UTC",
-  "files_total": 4227,
-  "code_files": 3740,
-  "code_lines": 500525
+  "generated_at": "2026-12-06 22:31 UTC",
+  "files_total": 4233,
+  "code_files": 3746,
+  "code_lines": 501914
  },
  "version": "1.3.2",
- "facts_hash": "c9a93dfc615e4227",
+ "facts_hash": "69e34a609a787c08",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,7 +273,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1321,
+   ".sql": 1327,
    ".tsx": 1264,
    ".ts": 987,
    ".mjs": 126,
@@ -3699,6 +3699,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261013000821_merge_records_atomically.sql"
+     },
+     {
+      "name": "ic_reprovada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
      }
     ],
     "constraints": [
@@ -30693,6 +30700,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260110000002_baseline_compat_idempotente.sql"
+     },
+     {
+      "name": "origem_cadastro",
+      "type": "text CHECK (origem_cadastro IS NULL OR origem_cadastro IN ('CADASTRO_VENDEDOR'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
      }
     ],
     "constraints": [
@@ -47196,7 +47210,9 @@
       "src": "supabase/migrations/20260924153441_rodizio_bloco1_fundacao.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint rodizio_execucoes_modo_check CHECK (modo IN ('DRY_RUN', 'REAL', 'ROLLBACK', 'TRAVADO'))"
+    ],
     "src": "supabase/migrations/20260924153441_rodizio_bloco1_fundacao.sql",
     "comment": "",
     "origin": "migration"
@@ -47799,6 +47815,181 @@
     "constraints": [],
     "src": "supabase/migrations/20261119000000_external_data_audit_log.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "carteira_protecoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "customer_id",
+      "type": "uuid NOT NULL REFERENCES public.customers(id)",
+      "fk": "customers.id",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid REFERENCES public.companies(id)",
+      "fk": "companies.id",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "vendedor_id",
+      "type": "integer NOT NULL REFERENCES public.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "protegida_em",
+      "type": "date NOT NULL DEFAULT CURRENT_DATE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "expira_em",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "encerrada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "motivo_fim",
+      "type": "text CHECK (motivo_fim IN ('COMPROU', 'VENCEU', 'RETIRADA'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "criada_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "encerrada_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT carteira_protecoes_fim_coerente CHECK ((encerrada_em IS NULL) = (motivo_fim IS NULL))",
+     "CONSTRAINT carteira_protecoes_prazo CHECK (expira_em > protegida_em)"
+    ],
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "comment": "20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra. ",
+    "origin": "migration"
+   },
+   "validacoes_ic": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "customer_id",
+      "type": "uuid NOT NULL REFERENCES public.customers(id)",
+      "fk": "customers.id",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid NOT NULL REFERENCES public.companies(id)",
+      "fk": "companies.id",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "vendedor_id",
+      "type": "integer REFERENCES public.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "entrou_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "prazo",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'PENDENTE' CHECK (status IN ('PENDENTE', 'APROVADA', 'REPROVADA', 'CANCELADA'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "decidido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "decidido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "atraso_registrado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT validacoes_ic_reprovacao_com_motivo CHECK (status <> 'REPROVADA' OR NULLIF(btrim(motivo), '') IS NOT NULL)"
+    ],
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "comment": "Fila da Inteligência Comercial: empresa nova do vendedor sem compra em 6 meses; 7 dias para validar (dono, 06/12/2026).",
     "origin": "migration"
    }
   },
@@ -60412,6 +60603,46 @@
     "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
     "check": "",
     "src": "supabase/migrations/20261126150000_suppliers_carriers_admin_read.sql"
+   },
+   {
+    "name": "carteira_protecoes_select",
+    "table": "carteira_protecoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "vendedor_id = (SELECT public.fn_usuario_app_id()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role)) OR (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "validacoes_ic_select",
+    "table": "validacoes_ic",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "companies_reprovada_ic_restrita",
+    "table": "companies",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "companies_ic_fila_select",
+    "table": "companies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_eh_inteligencia_comercial()) AND EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.company_id = companies.id)",
+    "check": "",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "triggers": [
@@ -63150,6 +63381,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261013033433_sequence_write_fences.sql"
+   },
+   {
+    "name": "trg_customer_purchases_encerra_protecao",
+    "when": "AFTER INSERT",
+    "table": "customer_purchases",
+    "function": "trg_fn_carteira_protecao_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "trg_companies_empresa_nova_vendedor",
+    "when": "AFTER INSERT",
+    "table": "companies",
+    "function": "trg_fn_empresa_nova_vendedor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "trg_customer_purchases_cancela_validacao_ic",
+    "when": "AFTER INSERT",
+    "table": "customer_purchases",
+    "function": "trg_fn_validacao_ic_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "functions": {
@@ -69240,18 +69498,16 @@
     "args": "p_customer_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
+    "src": "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_customer RECORD; v_state RECORD; v_candidato_id integer; v_ciclos_max int; BEGIN SELECT COALESCE(NULLIF(valor,'')::int, 2) INTO v_ciclos_max FROM public.config_regras_negocio WHERE chave = 'RODIZIO_CICLOS_ATE_POOL_FRIO'; SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL; IF NOT FOUND THEN RETURN NULL; END IF; SELECT * INTO v_state FROM public.customer_rotation_state WHERE customer_id = p_customer_id; IF NOT FOUND THEN INSERT INTO public.customer_rotation_state (customer_id) VALUES (p_customer_id) RETURNING * INTO v_state; END IF; SELECT u.id INTO v_candidato_id FROM public.users u WHERE u.participa_rodizio_closer AND u.is_active AND (u.a …",
+    "body": "DECLARE v_customer RECORD; v_state RECORD; v_candidato_id integer; BEGIN SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL; IF NOT FOUND THEN RETURN NULL; END IF; SELECT * INTO v_state FROM public.customer_rotation_state WHERE customer_id = p_customer_id; IF NOT FOUND THEN INSERT INTO public.customer_rotation_state (customer_id) VALUES (p_customer_id) RETURNING * INTO v_state; END IF; SELECT u.id INTO v_candidato_id FROM public.users u WHERE u.participa_rodizio_closer AND u.is_active AND (u.afastado_ate IS NULL OR u.afastado_ate < CURRENT_DATE) AND u.id IS DISTINCT FROM v_customer.vendedor_id AND NOT (u.id = ANY(COALESCE(v_state.closers_visitados, …",
     "raises": [],
     "tables": [
-     "config_regras_negocio",
      "customer_rotation_state",
      "customers",
      "users",
      "v_candidato_id",
-     "v_ciclos_max",
      "v_customer",
      "v_state"
     ]
@@ -69376,10 +69632,10 @@
     "args": "p_modo text, p_limit integer DEFAULT 250, p_executado_por_id integer DEFAULT NULL::integer",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260926194114_rodizio_locks_capacidade_max_rls_performance.sql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_exec_id uuid; v_customer RECORD; v_total_elegiveis int := 0; v_total_rotacionados int := 0; v_distribuicao jsonb := '[]'::jsonb; v_erros jsonb := '[]'::jsonb; v_res jsonb; v_max_por_closer int; BEGIN IF p_modo NOT IN ('DRY_RUN', 'REAL') THEN RETURN jsonb_build_object('status', 'error', 'message', 'modo deve ser DRY_RUN ou REAL'); END IF; PERFORM pg_advisory_xact_lock(hashtext('rodizio_closer_executar')); SELECT COALESCE(NULLIF(valor,'')::int, 250) INTO v_max_por_closer FROM public.config_regras_negocio WHERE chave = 'RODIZIO_MAX_POR_CLOSER_POR_ONDA'; IF p_modo = 'REAL' THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, executado_por_id) VALUES ('CLOSER', 'REAL', jso …",
+    "body": "DECLARE v_exec_id uuid; v_customer RECORD; v_total_elegiveis int := 0; v_total_rotacionados int := 0; v_distribuicao jsonb := '[]'::jsonb; v_erros jsonb := '[]'::jsonb; v_res jsonb; v_max_por_closer int; v_trava text; BEGIN IF p_modo NOT IN ('DRY_RUN', 'REAL') THEN RETURN jsonb_build_object('status', 'error', 'message', 'modo deve ser DRY_RUN ou REAL'); END IF; IF p_modo = 'REAL' THEN v_trava := public.fn_rodizio_trava_motivo(false); IF v_trava IS NOT NULL THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros, executado_por_id) VALUES ('CLOSER', 'TRAVADO', jsonb_build_object('origem', 'manual', 'motivo', v_trava, 'limit', …",
     "raises": [],
     "tables": [
      "config_regras_negocio",
@@ -69450,7 +69706,7 @@
     "args": "p_onda integer, p_filtros jsonb DEFAULT '{}'::jsonb, p_criado_por_id integer DEFAULT NULL::integer",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261012120000_live_rpc_relations_contract.sql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_customer RECORD; v_count int := 0; v_sugerido_id integer; BEGIN FOR v_customer IN SELECT c.id, c.vendedor_id FROM public.customers c LEFT JOIN public.customer_rotation_state crs ON crs.customer_id = c.id WHERE c.deleted_at IS NULL AND (NOT (p_filtros ? 'vendedor_id') OR c.vendedor_id = (p_filtros->>'vendedor_id')::integer) AND (NOT (p_filtros ? 'uf') OR (SELECT ca.estado FROM public.company_addresses ca WHERE ca.company_id = c.company_id ORDER BY ca.is_primary DESC NULLS LAST, ca.created_at DESC LIMIT 1 ) = p_filtros->>'uf') AND (NOT (p_filtros ? 'ramo_atividade') OR c.ramo_atividade = p_filtros->>'ramo_atividade') AND (NOT (p_filtros ? 'grupo_clientes') OR c.grupo_clientes = p_fil …",
@@ -69490,13 +69746,14 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924213115_t213_rodizio_pg_cron_jobs.sql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_ativo boolean; BEGIN SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_CLOSER_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_closer_executar('REAL', 250); END IF; END;",
+    "body": "DECLARE v_ativo boolean; v_trava text; BEGIN v_trava := public.fn_rodizio_trava_motivo(true); IF v_trava IS NOT NULL THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros) VALUES ('CLOSER', 'TRAVADO', jsonb_build_object('origem', 'cron', 'motivo', v_trava), 0, 0, now(), jsonb_build_array(jsonb_build_object('motivo', v_trava))); RETURN; END IF; SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_CLOSER_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_closer_executar('REAL', 250); END IF; END;",
     "raises": [],
     "tables": [
      "config_regras_negocio",
+     "rodizio_execucoes",
      "v_ativo"
     ]
    },
@@ -69504,13 +69761,14 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924213115_t213_rodizio_pg_cron_jobs.sql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_ativo boolean; BEGIN SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_SDR_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_sdr_executar('REAL', 250); END IF; END;",
+    "body": "DECLARE v_ativo boolean; v_trava text; BEGIN v_trava := public.fn_rodizio_trava_motivo(true); IF v_trava IS NOT NULL THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros) VALUES ('SDR', 'TRAVADO', jsonb_build_object('origem', 'cron', 'motivo', v_trava), 0, 0, now(), jsonb_build_array(jsonb_build_object('motivo', v_trava))); RETURN; END IF; SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_SDR_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_sdr_executar('REAL', 250); END IF; END;",
     "raises": [],
     "tables": [
      "config_regras_negocio",
+     "rodizio_execucoes",
      "v_ativo"
     ]
    },
@@ -71032,6 +71290,264 @@
      "v_recent_sentiment",
      "v_relationship_score"
     ]
+   },
+   "fn_rodizio_trava_motivo": {
+    "args": "p_exigir_liberado boolean DEFAULT true",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NOT EXISTS (SELECT 1 FROM public.customer_purchases) THEN RETURN 'SEM_COMPRAS'; END IF; IF p_exigir_liberado AND NOT EXISTS ( SELECT 1 FROM public.config_regras_negocio WHERE chave = 'RODIZIO_LIBERADO' AND lower(btrim(valor)) = 'true' ) THEN RETURN 'RODIZIO_NAO_LIBERADO'; END IF; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "config_regras_negocio",
+     "customer_purchases"
+    ]
+   },
+   "rodizio_definir_liberado": {
+    "args": "p_liberado boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL OR NOT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('admin', 'manager') ) THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO', 'message', 'Só admin ou gestor liga/desliga o rodízio automático'); END IF; IF p_liberado IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'PARAMETRO_INVALIDO'); END IF; UPDATE public.config_regras_negocio SET valor = CASE WHEN p_liberado THEN 'true' ELSE 'false' END, updated_at = now() WHERE chave = 'RODIZIO_LIBERADO'; RETURN jsonb_build_object('status', 'success', 'liberado', p_liberado, 'trava_atual', public.fn_rodizio_trava …",
+    "raises": [],
+    "tables": [
+     "config_regras_negocio",
+     "user_roles"
+    ]
+   },
+   "fn_usuario_app_id": {
+    "args": "",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.bitrix_user_id FROM public.profiles p WHERE p.id = auth.uid();",
+    "raises": [],
+    "tables": [
+     "profiles"
+    ]
+   },
+   "fn_rodizio_cliente_retido": {
+    "args": "p_customer_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.carteira_protecoes p WHERE p.customer_id = p_customer_id AND p.encerrada_em IS NULL ) OR EXISTS ( SELECT 1 FROM public.customers c JOIN public.companies co ON co.id = c.company_id WHERE c.id = p_customer_id AND co.ic_reprovada_em IS NOT NULL ) OR EXISTS ( SELECT 1 FROM public.customers c WHERE c.id = p_customer_id AND c.origem_cadastro = 'CADASTRO_VENDEDOR' AND NOT EXISTS (SELECT 1 FROM public.customer_purchases cp WHERE cp.customer_id = c.id) AND NOT EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.customer_id = c.id AND v.status = 'APROVADA') );",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes",
+     "companies",
+     "customer_purchases",
+     "customers",
+     "validacoes_ic"
+    ]
+   },
+   "carteira_proteger": {
+    "args": "p_customer_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_vendedor integer; v_customer RECORD; v_ultima_compra date; v_dias_ativo int; v_max int; v_meses int; v_ativas int; v_expira date; v_id uuid; BEGIN IF v_uid IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'NAO_AUTENTICADO'); END IF; v_vendedor := public.fn_usuario_app_id(); IF v_vendedor IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_VINCULO_VENDEDOR', 'message', 'Seu login não está ligado a um vendedor (profiles.bitrix_user_id vazio)'); END IF; SELECT COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_MAX_PROTEGIDAS_POR_VENDEDOR'), '')::int, 20), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_MESE …",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes",
+     "config_regras_negocio",
+     "customer_events",
+     "customer_purchases",
+     "customers",
+     "v_ativas",
+     "v_customer",
+     "v_id",
+     "v_max",
+     "v_ultima_compra",
+     "v_vendedor"
+    ]
+   },
+   "carteira_desproteger": {
+    "args": "p_customer_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_vendedor integer; v_gestor boolean; v_prot RECORD; BEGIN IF v_uid IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'NAO_AUTENTICADO'); END IF; v_vendedor := public.fn_usuario_app_id(); v_gestor := EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('admin', 'manager')); SELECT * INTO v_prot FROM public.carteira_protecoes WHERE customer_id = p_customer_id AND encerrada_em IS NULL FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PROTECAO_ATIVA'); END IF; IF NOT v_gestor AND v_prot.vendedor_id IS DISTINCT FROM v_vendedor THEN RETURN jsonb_build_object('status', 'erro …",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes",
+     "customer_events",
+     "user_roles",
+     "v_prot",
+     "v_vendedor"
+    ]
+   },
+   "carteira_expirar_protecoes": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_count int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; WITH vencidas AS ( UPDATE public.carteira_protecoes p SET encerrada_em = now(), motivo_fim = 'VENCEU' WHERE p.encerrada_em IS NULL AND p.expira_em <= CURRENT_DATE RETURNING p.id, p.customer_id, p.company_id, p.vendedor_id, p.expira_em ), estado AS ( INSERT INTO public.customer_rotation_state (customer_id, proxima_rotacao_closer, updated_at) SELECT v.customer_id, v.expira_em, now() FROM vencidas v ON CONFLICT (customer_id) DO UPDATE SET proxima_rotacao_closer = EXCLUDED.proxima_rotacao_closer, updated_at = now() RETURNING …",
+    "raises": [
+     "This function is reserved for the service role"
+    ],
+    "tables": [
+     "SET",
+     "carteira_protecoes",
+     "customer_events",
+     "customer_rotation_state",
+     "estado",
+     "vencidas"
+    ]
+   },
+   "trg_fn_carteira_protecao_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.carteira_protecoes SET encerrada_em = now(), motivo_fim = 'COMPROU' WHERE customer_id = NEW.customer_id AND encerrada_em IS NULL; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes"
+    ]
+   },
+   "fn_pode_ver_reprovadas_ic": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin', 'manager', 'inteligencia_comercial') );",
+    "raises": [],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "fn_eh_inteligencia_comercial": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text = 'inteligencia_comercial' );",
+    "raises": [],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "trg_fn_empresa_nova_vendedor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_vendedor integer; v_vendedor_nome text; v_meses int; v_customer_id uuid; BEGIN IF v_uid IS NULL OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; IF NOT EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text = 'salesperson') THEN RETURN NEW; END IF; SELECT p.bitrix_user_id INTO v_vendedor FROM public.profiles p WHERE p.id = v_uid; IF v_vendedor IS NULL THEN INSERT INTO public.integration_logs (action, direction, status, request_data, error_message) VALUES ('empresa_nova_vendedor', 'internal', 'error', jsonb_build_object('company_id', NEW.id, 'auth_uid', v_uid), 'VENDEDOR_SEM_VINCULO: profiles.bitrix_user_id vazio; a empr …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "config_regras_negocio",
+     "customer_events",
+     "customer_ownership_history",
+     "customer_rotation_state",
+     "customers",
+     "integration_logs",
+     "profiles",
+     "user_roles",
+     "users",
+     "v_customer_id",
+     "v_meses",
+     "v_vendedor",
+     "v_vendedor_nome"
+    ]
+   },
+   "carteira_enviar_validacao_ic": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_meses int; v_prazo_dias int; v_abertas int; v_atrasadas int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; SELECT COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_MESES_EMPRESA_NOVA'), '')::int, 6), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_PRAZO_VALIDACAO_IC_DIAS'), '')::int, 7) INTO v_meses, v_prazo_dias FROM public.config_regras_negocio WHERE chave IN ('RODIZIO_MESES_EMPRESA_NOVA', 'RODIZIO_PRAZO_VALIDACAO_IC_DIAS'); WITH novas AS ( INSERT INTO public.validacoes_ic (customer_id, company_id, vendedor_id, prazo) SELECT c.id, c.company_id, c.vendedor_id …",
+    "raises": [
+     "This function is reserved for the service role"
+    ],
+    "tables": [
+     "atrasadas",
+     "companies",
+     "config_regras_negocio",
+     "customer_events",
+     "customer_purchases",
+     "customers",
+     "novas",
+     "v_meses",
+     "validacoes_ic"
+    ]
+   },
+   "ic_aprovar": {
+    "args": "p_validacao_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_val RECORD; BEGIN IF v_uid IS NULL OR NOT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('inteligencia_comercial', 'admin') ) THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO', 'message', 'Só a Inteligência Comercial (ou admin) valida empresa nova'); END IF; SELECT * INTO v_val FROM public.validacoes_ic WHERE id = p_validacao_id FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'error', 'code', 'VALIDACAO_NAO_ENCONTRADA'); END IF; IF v_val.status <> 'PENDENTE' THEN RETURN jsonb_build_object('status', 'error', 'code', 'VALIDACAO_JA_DECIDIDA', 'status_atual', v_val.status); E …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "customer_events",
+     "customer_rotation_state",
+     "user_roles",
+     "v_val",
+     "validacoes_ic"
+    ]
+   },
+   "ic_reprovar": {
+    "args": "p_validacao_id uuid, p_motivo text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_val RECORD; v_motivo text := NULLIF(btrim(COALESCE(p_motivo, '')), ''); BEGIN IF v_uid IS NULL OR NOT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('inteligencia_comercial', 'admin') ) THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO', 'message', 'Só a Inteligência Comercial (ou admin) valida empresa nova'); END IF; IF v_motivo IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'MOTIVO_OBRIGATORIO'); END IF; SELECT * INTO v_val FROM public.validacoes_ic WHERE id = p_validacao_id FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'error', 'code', 'VALIDACAO_NA …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "companies",
+     "customer_events",
+     "customer_ownership_history",
+     "customer_rotation_state",
+     "customers",
+     "user_roles",
+     "v_val",
+     "validacoes_ic"
+    ]
+   },
+   "trg_fn_validacao_ic_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.validacoes_ic SET status = 'CANCELADA', motivo = 'COMPROU', decidido_em = now() WHERE customer_id = NEW.customer_id AND status = 'PENDENTE'; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "validacoes_ic"
+    ]
    }
   },
   "enums": {
@@ -71040,7 +71556,8 @@
     "manager",
     "salesperson",
     "moderator",
-    "user"
+    "user",
+    "inteligencia_comercial"
    ],
    "entity_relationship_role": [
     "buyer",
@@ -86035,6 +86552,86 @@
     "unique": true,
     "where": "WHERE deal_id IS NOT NULL",
     "src": "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql"
+   },
+   {
+    "name": "uq_carteira_protecoes_ativa_cliente",
+    "table": "carteira_protecoes",
+    "columns": "customer_id",
+    "unique": true,
+    "where": "WHERE encerrada_em IS NULL",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "idx_carteira_protecoes_vendedor_ativas",
+    "table": "carteira_protecoes",
+    "columns": "vendedor_id",
+    "unique": false,
+    "where": "WHERE encerrada_em IS NULL",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "idx_carteira_protecoes_expira_ativas",
+    "table": "carteira_protecoes",
+    "columns": "expira_em",
+    "unique": false,
+    "where": "WHERE encerrada_em IS NULL",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "idx_carteira_protecoes_cliente",
+    "table": "carteira_protecoes",
+    "columns": "customer_id, protegida_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "idx_carteira_protecoes_company",
+    "table": "carteira_protecoes",
+    "columns": "company_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "idx_customers_origem_cadastro",
+    "table": "customers",
+    "columns": "cadastro_vendedor_em",
+    "unique": false,
+    "where": "WHERE origem_cadastro IS NOT NULL",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "uq_validacoes_ic_pendente_cliente",
+    "table": "validacoes_ic",
+    "columns": "customer_id",
+    "unique": true,
+    "where": "WHERE status = 'PENDENTE'",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "idx_validacoes_ic_cliente",
+    "table": "validacoes_ic",
+    "columns": "customer_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "idx_validacoes_ic_company",
+    "table": "validacoes_ic",
+    "columns": "company_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "idx_validacoes_ic_pendente_prazo",
+    "table": "validacoes_ic",
+    "columns": "prazo",
+    "unique": false,
+    "where": "WHERE status = 'PENDENTE'",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "cron_jobs": [
@@ -86133,6 +86730,18 @@
     "schedule": "10 7 * * *",
     "body": "SELECT public.rodizio_expirar_bloqueios()",
     "src": "supabase/migrations/20260924213115_t213_rodizio_pg_cron_jobs.sql"
+   },
+   {
+    "job": "singu-carteira-protecoes",
+    "schedule": "20 7 * * *",
+    "body": "SELECT public.carteira_expirar_protecoes()",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "job": "singu-carteira-validacao-ic",
+    "schedule": "30 7 * * *",
+    "body": "SELECT public.carteira_enviar_validacao_ic()",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "views": {
@@ -87811,7 +88420,13 @@
    "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
    "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql",
    "supabase/migrations/20261204100000_claim_validation_batch_reclaim_lease.sql",
-   "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
+   "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql",
+   "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+   "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
+   "supabase/migrations/20261206210200_rodizio_teto_onda_100.sql",
+   "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+   "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql",
+   "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -88181,7 +88796,9 @@
    "cidades": "enabled",
    "_dormant.inactivity_alerts": "enabled",
    "sequence_email_reservations": "enabled",
-   "external_data_audit_log": "enabled"
+   "external_data_audit_log": "enabled",
+   "carteira_protecoes": "enabled",
+   "validacoes_ic": "enabled"
   },
   "grants": [
    {
@@ -99855,6 +100472,302 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_rodizio_trava_motivo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_rodizio_trava_motivo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rodizio_definir_liberado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rodizio_definir_liberado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_rodizio_closer_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_rodizio_sdr_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_usuario_app_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_usuario_app_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_protecoes",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "carteira_protecoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "carteira_protecoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_rodizio_cliente_retido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_rodizio_cliente_retido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_proteger",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_proteger",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_desproteger",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_desproteger",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_expirar_protecoes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_expirar_protecoes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_fn_carteira_protecao_compra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "rodizio_sugerir_distribuicao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rodizio_sugerir_distribuicao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_pode_ver_reprovadas_ic",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_eh_inteligencia_comercial",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_pode_ver_reprovadas_ic",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_eh_inteligencia_comercial",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "validacoes_ic",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "validacoes_ic",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "validacoes_ic",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_fn_empresa_nova_vendedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_enviar_validacao_ic",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_enviar_validacao_ic",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ic_aprovar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ic_reprovar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ic_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ic_reprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_fn_validacao_ic_compra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "raises": [
@@ -100927,6 +101840,16 @@
     "function": "claim_validation_batch",
     "msg": "Limites invalidos para a fila de validacao",
     "src": "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
+   },
+   {
+    "function": "carteira_expirar_protecoes",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "function": "carteira_enviar_validacao_ic",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "seed": [],
@@ -101141,7 +102064,11 @@
    "function:claim_regen_batch": "Atomically claims a batch of due behavioral_profile_regen_queue rows. ",
    "column:metaprogram_analysis.general_score": "Eixo chunk size (general x specific) — IA-001",
    "column:metaprogram_analysis.proactive_score": "Eixo filtro de acao (proactive x reactive) — IA-001",
-   "column:metaprogram_analysis.sameness_score": "Eixo estilo de comparacao (sameness x difference) — IA-001"
+   "column:metaprogram_analysis.sameness_score": "Eixo estilo de comparacao (sameness x difference) — IA-001",
+   "table:carteira_protecoes": "20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra. ",
+   "column:customers.origem_cadastro": "CADASTRO_VENDEDOR = empresa nova cadastrada pelo vendedor (fica 6 meses com ele e passa pela IC antes do rodízio).",
+   "column:companies.ic_reprovada_em": "Preenchido = reprovada pela Inteligência Comercial (fora do IPC): sem acesso de vendedor e fora do rodízio.",
+   "table:validacoes_ic": "Fila da Inteligência Comercial: empresa nova do vendedor sem compra em 6 meses; 7 dias para validar (dono, 06/12/2026)."
   },
   "types_file": ""
  },
@@ -114163,7 +115090,7 @@
   {
    "module": "src/types",
    "files": 21,
-   "lines": 5974,
+   "lines": 5976,
    "tables": [],
    "exports": [
     "behavior.ts: BehaviorJson, isBehaviorJson, getBehavior, getDISCProfile, getVAKPrimary, getVAKSecondary",
@@ -114528,8 +115455,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1143,
-   "lines": 106313,
+   "files": 1149,
+   "lines": 107689,
    "tables": [
     "users"
    ],
@@ -114637,7 +115564,7 @@
   {
    "module": "tests",
    "files": 75,
-   "lines": 6831,
+   "lines": 6842,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -122633,6 +123560,7 @@
    "carrier_score_history",
    "carrier_scores",
    "carriers",
+   "carteira_protecoes",
    "category_metrics",
    "challenge_progress",
    "chat_conversations",
@@ -122832,6 +123760,7 @@
    "user_badges",
    "user_goals",
    "user_mfa_settings",
+   "validacoes_ic",
    "victory_feed",
    "webauthn_challenges",
    "weekly_challenges",
@@ -126119,7 +127048,7 @@
    {
     "file": "src/types/rodizio.ts",
     "name": "ExecucaoModo",
-    "values": "DRY_RUN | REAL | ROLLBACK"
+    "values": "DRY_RUN | REAL | ROLLBACK | TRAVADO"
    },
    {
     "file": "src/types/rodizio.ts",
@@ -147261,6 +148190,11 @@
    },
    {
     "table": "customers",
+    "column": "origem_cadastro",
+    "rule": "CHECK origem_cadastro IS NULL OR origem_cadastro IN ('CADASTRO_VENDEDOR')"
+   },
+   {
+    "table": "customers",
     "column": "(tabela)",
     "rule": "CONSTRAINT customers_pkey PRIMARY KEY (id)"
    },
@@ -154660,6 +155594,11 @@
     "rule": "FK → rodizio_execucoes.id"
    },
    {
+    "table": "rodizio_execucoes",
+    "column": "(tabela)",
+    "rule": "constraint rodizio_execucoes_modo_check CHECK (modo IN ('DRY_RUN', 'REAL', 'ROLLBACK', 'TRAVADO'))"
+   },
+   {
     "table": "rodizio_distribuicao_staging",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -154923,6 +155862,96 @@
     "table": "external_data_audit_log",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "customer_id",
+    "rule": "obrigatório; FK → customers.id"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "company_id",
+    "rule": "FK → companies.id"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "vendedor_id",
+    "rule": "obrigatório; FK → users.id"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "protegida_em",
+    "rule": "default CURRENT_DATE"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "expira_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "motivo_fim",
+    "rule": "CHECK motivo_fim IN ('COMPROU', 'VENCEU', 'RETIRADA')"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT carteira_protecoes_fim_coerente CHECK ((encerrada_em IS NULL) = (motivo_fim IS NULL))"
+   },
+   {
+    "table": "carteira_protecoes",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT carteira_protecoes_prazo CHECK (expira_em > protegida_em)"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "customer_id",
+    "rule": "obrigatório; FK → customers.id"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "vendedor_id",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "entrou_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "prazo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "status",
+    "rule": "default 'PENDENTE'; CHECK status IN ('PENDENTE', 'APROVADA', 'REPROVADA', 'CANCELADA')"
+   },
+   {
+    "table": "validacoes_ic",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT validacoes_ic_reprovacao_com_motivo CHECK (status <> 'REPROVADA' OR NULLIF(btrim(motivo), '') IS NOT NULL)"
    }
   ],
   "params": [
@@ -201937,6 +202966,46 @@
     "using": "(SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role))",
     "check": "",
     "src": "supabase/migrations/20261126150000_suppliers_carriers_admin_read.sql"
+   },
+   {
+    "name": "carteira_protecoes_select",
+    "table": "carteira_protecoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "vendedor_id = (SELECT public.fn_usuario_app_id()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role)) OR (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "validacoes_ic_select",
+    "table": "validacoes_ic",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "companies_reprovada_ic_restrita",
+    "table": "companies",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())",
+    "check": "ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "companies_ic_fila_select",
+    "table": "companies",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.fn_eh_inteligencia_comercial()) AND EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.company_id = companies.id)",
+    "check": "",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "db_triggers": [
@@ -204675,6 +205744,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261013033433_sequence_write_fences.sql"
+   },
+   {
+    "name": "trg_customer_purchases_encerra_protecao",
+    "when": "AFTER INSERT",
+    "table": "customer_purchases",
+    "function": "trg_fn_carteira_protecao_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "name": "trg_companies_empresa_nova_vendedor",
+    "when": "AFTER INSERT",
+    "table": "companies",
+    "function": "trg_fn_empresa_nova_vendedor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "trg_customer_purchases_cancela_validacao_ic",
+    "when": "AFTER INSERT",
+    "table": "customer_purchases",
+    "function": "trg_fn_validacao_ic_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "db_functions": {
@@ -210765,18 +211861,16 @@
     "args": "p_customer_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
+    "src": "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_customer RECORD; v_state RECORD; v_candidato_id integer; v_ciclos_max int; BEGIN SELECT COALESCE(NULLIF(valor,'')::int, 2) INTO v_ciclos_max FROM public.config_regras_negocio WHERE chave = 'RODIZIO_CICLOS_ATE_POOL_FRIO'; SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL; IF NOT FOUND THEN RETURN NULL; END IF; SELECT * INTO v_state FROM public.customer_rotation_state WHERE customer_id = p_customer_id; IF NOT FOUND THEN INSERT INTO public.customer_rotation_state (customer_id) VALUES (p_customer_id) RETURNING * INTO v_state; END IF; SELECT u.id INTO v_candidato_id FROM public.users u WHERE u.participa_rodizio_closer AND u.is_active AND (u.a …",
+    "body": "DECLARE v_customer RECORD; v_state RECORD; v_candidato_id integer; BEGIN SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL; IF NOT FOUND THEN RETURN NULL; END IF; SELECT * INTO v_state FROM public.customer_rotation_state WHERE customer_id = p_customer_id; IF NOT FOUND THEN INSERT INTO public.customer_rotation_state (customer_id) VALUES (p_customer_id) RETURNING * INTO v_state; END IF; SELECT u.id INTO v_candidato_id FROM public.users u WHERE u.participa_rodizio_closer AND u.is_active AND (u.afastado_ate IS NULL OR u.afastado_ate < CURRENT_DATE) AND u.id IS DISTINCT FROM v_customer.vendedor_id AND NOT (u.id = ANY(COALESCE(v_state.closers_visitados, …",
     "raises": [],
     "tables": [
-     "config_regras_negocio",
      "customer_rotation_state",
      "customers",
      "users",
      "v_candidato_id",
-     "v_ciclos_max",
      "v_customer",
      "v_state"
     ]
@@ -210901,10 +211995,10 @@
     "args": "p_modo text, p_limit integer DEFAULT 250, p_executado_por_id integer DEFAULT NULL::integer",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260926194114_rodizio_locks_capacidade_max_rls_performance.sql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_exec_id uuid; v_customer RECORD; v_total_elegiveis int := 0; v_total_rotacionados int := 0; v_distribuicao jsonb := '[]'::jsonb; v_erros jsonb := '[]'::jsonb; v_res jsonb; v_max_por_closer int; BEGIN IF p_modo NOT IN ('DRY_RUN', 'REAL') THEN RETURN jsonb_build_object('status', 'error', 'message', 'modo deve ser DRY_RUN ou REAL'); END IF; PERFORM pg_advisory_xact_lock(hashtext('rodizio_closer_executar')); SELECT COALESCE(NULLIF(valor,'')::int, 250) INTO v_max_por_closer FROM public.config_regras_negocio WHERE chave = 'RODIZIO_MAX_POR_CLOSER_POR_ONDA'; IF p_modo = 'REAL' THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, executado_por_id) VALUES ('CLOSER', 'REAL', jso …",
+    "body": "DECLARE v_exec_id uuid; v_customer RECORD; v_total_elegiveis int := 0; v_total_rotacionados int := 0; v_distribuicao jsonb := '[]'::jsonb; v_erros jsonb := '[]'::jsonb; v_res jsonb; v_max_por_closer int; v_trava text; BEGIN IF p_modo NOT IN ('DRY_RUN', 'REAL') THEN RETURN jsonb_build_object('status', 'error', 'message', 'modo deve ser DRY_RUN ou REAL'); END IF; IF p_modo = 'REAL' THEN v_trava := public.fn_rodizio_trava_motivo(false); IF v_trava IS NOT NULL THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros, executado_por_id) VALUES ('CLOSER', 'TRAVADO', jsonb_build_object('origem', 'manual', 'motivo', v_trava, 'limit', …",
     "raises": [],
     "tables": [
      "config_regras_negocio",
@@ -210975,7 +212069,7 @@
     "args": "p_onda integer, p_filtros jsonb DEFAULT '{}'::jsonb, p_criado_por_id integer DEFAULT NULL::integer",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261012120000_live_rpc_relations_contract.sql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_customer RECORD; v_count int := 0; v_sugerido_id integer; BEGIN FOR v_customer IN SELECT c.id, c.vendedor_id FROM public.customers c LEFT JOIN public.customer_rotation_state crs ON crs.customer_id = c.id WHERE c.deleted_at IS NULL AND (NOT (p_filtros ? 'vendedor_id') OR c.vendedor_id = (p_filtros->>'vendedor_id')::integer) AND (NOT (p_filtros ? 'uf') OR (SELECT ca.estado FROM public.company_addresses ca WHERE ca.company_id = c.company_id ORDER BY ca.is_primary DESC NULLS LAST, ca.created_at DESC LIMIT 1 ) = p_filtros->>'uf') AND (NOT (p_filtros ? 'ramo_atividade') OR c.ramo_atividade = p_filtros->>'ramo_atividade') AND (NOT (p_filtros ? 'grupo_clientes') OR c.grupo_clientes = p_fil …",
@@ -211015,13 +212109,14 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924213115_t213_rodizio_pg_cron_jobs.sql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_ativo boolean; BEGIN SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_CLOSER_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_closer_executar('REAL', 250); END IF; END;",
+    "body": "DECLARE v_ativo boolean; v_trava text; BEGIN v_trava := public.fn_rodizio_trava_motivo(true); IF v_trava IS NOT NULL THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros) VALUES ('CLOSER', 'TRAVADO', jsonb_build_object('origem', 'cron', 'motivo', v_trava), 0, 0, now(), jsonb_build_array(jsonb_build_object('motivo', v_trava))); RETURN; END IF; SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_CLOSER_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_closer_executar('REAL', 250); END IF; END;",
     "raises": [],
     "tables": [
      "config_regras_negocio",
+     "rodizio_execucoes",
      "v_ativo"
     ]
    },
@@ -211029,13 +212124,14 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260924213115_t213_rodizio_pg_cron_jobs.sql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_ativo boolean; BEGIN SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_SDR_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_sdr_executar('REAL', 250); END IF; END;",
+    "body": "DECLARE v_ativo boolean; v_trava text; BEGIN v_trava := public.fn_rodizio_trava_motivo(true); IF v_trava IS NOT NULL THEN INSERT INTO public.rodizio_execucoes (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros) VALUES ('SDR', 'TRAVADO', jsonb_build_object('origem', 'cron', 'motivo', v_trava), 0, 0, now(), jsonb_build_array(jsonb_build_object('motivo', v_trava))); RETURN; END IF; SELECT COALESCE(valor,'false')='true' INTO v_ativo FROM public.config_regras_negocio WHERE chave='RODIZIO_SDR_ATIVO'; IF v_ativo THEN PERFORM public.rodizio_sdr_executar('REAL', 250); END IF; END;",
     "raises": [],
     "tables": [
      "config_regras_negocio",
+     "rodizio_execucoes",
      "v_ativo"
     ]
    },
@@ -212557,6 +213653,264 @@
      "v_recent_sentiment",
      "v_relationship_score"
     ]
+   },
+   "fn_rodizio_trava_motivo": {
+    "args": "p_exigir_liberado boolean DEFAULT true",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NOT EXISTS (SELECT 1 FROM public.customer_purchases) THEN RETURN 'SEM_COMPRAS'; END IF; IF p_exigir_liberado AND NOT EXISTS ( SELECT 1 FROM public.config_regras_negocio WHERE chave = 'RODIZIO_LIBERADO' AND lower(btrim(valor)) = 'true' ) THEN RETURN 'RODIZIO_NAO_LIBERADO'; END IF; RETURN NULL; END;",
+    "raises": [],
+    "tables": [
+     "config_regras_negocio",
+     "customer_purchases"
+    ]
+   },
+   "rodizio_definir_liberado": {
+    "args": "p_liberado boolean",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL OR NOT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('admin', 'manager') ) THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO', 'message', 'Só admin ou gestor liga/desliga o rodízio automático'); END IF; IF p_liberado IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'PARAMETRO_INVALIDO'); END IF; UPDATE public.config_regras_negocio SET valor = CASE WHEN p_liberado THEN 'true' ELSE 'false' END, updated_at = now() WHERE chave = 'RODIZIO_LIBERADO'; RETURN jsonb_build_object('status', 'success', 'liberado', p_liberado, 'trava_atual', public.fn_rodizio_trava …",
+    "raises": [],
+    "tables": [
+     "config_regras_negocio",
+     "user_roles"
+    ]
+   },
+   "fn_usuario_app_id": {
+    "args": "",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.bitrix_user_id FROM public.profiles p WHERE p.id = auth.uid();",
+    "raises": [],
+    "tables": [
+     "profiles"
+    ]
+   },
+   "fn_rodizio_cliente_retido": {
+    "args": "p_customer_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.carteira_protecoes p WHERE p.customer_id = p_customer_id AND p.encerrada_em IS NULL ) OR EXISTS ( SELECT 1 FROM public.customers c JOIN public.companies co ON co.id = c.company_id WHERE c.id = p_customer_id AND co.ic_reprovada_em IS NOT NULL ) OR EXISTS ( SELECT 1 FROM public.customers c WHERE c.id = p_customer_id AND c.origem_cadastro = 'CADASTRO_VENDEDOR' AND NOT EXISTS (SELECT 1 FROM public.customer_purchases cp WHERE cp.customer_id = c.id) AND NOT EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.customer_id = c.id AND v.status = 'APROVADA') );",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes",
+     "companies",
+     "customer_purchases",
+     "customers",
+     "validacoes_ic"
+    ]
+   },
+   "carteira_proteger": {
+    "args": "p_customer_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_vendedor integer; v_customer RECORD; v_ultima_compra date; v_dias_ativo int; v_max int; v_meses int; v_ativas int; v_expira date; v_id uuid; BEGIN IF v_uid IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'NAO_AUTENTICADO'); END IF; v_vendedor := public.fn_usuario_app_id(); IF v_vendedor IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_VINCULO_VENDEDOR', 'message', 'Seu login não está ligado a um vendedor (profiles.bitrix_user_id vazio)'); END IF; SELECT COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_MAX_PROTEGIDAS_POR_VENDEDOR'), '')::int, 20), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_MESE …",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes",
+     "config_regras_negocio",
+     "customer_events",
+     "customer_purchases",
+     "customers",
+     "v_ativas",
+     "v_customer",
+     "v_id",
+     "v_max",
+     "v_ultima_compra",
+     "v_vendedor"
+    ]
+   },
+   "carteira_desproteger": {
+    "args": "p_customer_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_vendedor integer; v_gestor boolean; v_prot RECORD; BEGIN IF v_uid IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'NAO_AUTENTICADO'); END IF; v_vendedor := public.fn_usuario_app_id(); v_gestor := EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('admin', 'manager')); SELECT * INTO v_prot FROM public.carteira_protecoes WHERE customer_id = p_customer_id AND encerrada_em IS NULL FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PROTECAO_ATIVA'); END IF; IF NOT v_gestor AND v_prot.vendedor_id IS DISTINCT FROM v_vendedor THEN RETURN jsonb_build_object('status', 'erro …",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes",
+     "customer_events",
+     "user_roles",
+     "v_prot",
+     "v_vendedor"
+    ]
+   },
+   "carteira_expirar_protecoes": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_count int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; WITH vencidas AS ( UPDATE public.carteira_protecoes p SET encerrada_em = now(), motivo_fim = 'VENCEU' WHERE p.encerrada_em IS NULL AND p.expira_em <= CURRENT_DATE RETURNING p.id, p.customer_id, p.company_id, p.vendedor_id, p.expira_em ), estado AS ( INSERT INTO public.customer_rotation_state (customer_id, proxima_rotacao_closer, updated_at) SELECT v.customer_id, v.expira_em, now() FROM vencidas v ON CONFLICT (customer_id) DO UPDATE SET proxima_rotacao_closer = EXCLUDED.proxima_rotacao_closer, updated_at = now() RETURNING …",
+    "raises": [
+     "This function is reserved for the service role"
+    ],
+    "tables": [
+     "SET",
+     "carteira_protecoes",
+     "customer_events",
+     "customer_rotation_state",
+     "estado",
+     "vencidas"
+    ]
+   },
+   "trg_fn_carteira_protecao_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.carteira_protecoes SET encerrada_em = now(), motivo_fim = 'COMPROU' WHERE customer_id = NEW.customer_id AND encerrada_em IS NULL; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "carteira_protecoes"
+    ]
+   },
+   "fn_pode_ver_reprovadas_ic": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin', 'manager', 'inteligencia_comercial') );",
+    "raises": [],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "fn_eh_inteligencia_comercial": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text = 'inteligencia_comercial' );",
+    "raises": [],
+    "tables": [
+     "user_roles"
+    ]
+   },
+   "trg_fn_empresa_nova_vendedor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_vendedor integer; v_vendedor_nome text; v_meses int; v_customer_id uuid; BEGIN IF v_uid IS NULL OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; IF NOT EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text = 'salesperson') THEN RETURN NEW; END IF; SELECT p.bitrix_user_id INTO v_vendedor FROM public.profiles p WHERE p.id = v_uid; IF v_vendedor IS NULL THEN INSERT INTO public.integration_logs (action, direction, status, request_data, error_message) VALUES ('empresa_nova_vendedor', 'internal', 'error', jsonb_build_object('company_id', NEW.id, 'auth_uid', v_uid), 'VENDEDOR_SEM_VINCULO: profiles.bitrix_user_id vazio; a empr …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "config_regras_negocio",
+     "customer_events",
+     "customer_ownership_history",
+     "customer_rotation_state",
+     "customers",
+     "integration_logs",
+     "profiles",
+     "user_roles",
+     "users",
+     "v_customer_id",
+     "v_meses",
+     "v_vendedor",
+     "v_vendedor_nome"
+    ]
+   },
+   "carteira_enviar_validacao_ic": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_meses int; v_prazo_dias int; v_abertas int; v_atrasadas int; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; SELECT COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_MESES_EMPRESA_NOVA'), '')::int, 6), COALESCE(NULLIF(max(valor) FILTER (WHERE chave = 'RODIZIO_PRAZO_VALIDACAO_IC_DIAS'), '')::int, 7) INTO v_meses, v_prazo_dias FROM public.config_regras_negocio WHERE chave IN ('RODIZIO_MESES_EMPRESA_NOVA', 'RODIZIO_PRAZO_VALIDACAO_IC_DIAS'); WITH novas AS ( INSERT INTO public.validacoes_ic (customer_id, company_id, vendedor_id, prazo) SELECT c.id, c.company_id, c.vendedor_id …",
+    "raises": [
+     "This function is reserved for the service role"
+    ],
+    "tables": [
+     "atrasadas",
+     "companies",
+     "config_regras_negocio",
+     "customer_events",
+     "customer_purchases",
+     "customers",
+     "novas",
+     "v_meses",
+     "validacoes_ic"
+    ]
+   },
+   "ic_aprovar": {
+    "args": "p_validacao_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_val RECORD; BEGIN IF v_uid IS NULL OR NOT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('inteligencia_comercial', 'admin') ) THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO', 'message', 'Só a Inteligência Comercial (ou admin) valida empresa nova'); END IF; SELECT * INTO v_val FROM public.validacoes_ic WHERE id = p_validacao_id FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'error', 'code', 'VALIDACAO_NAO_ENCONTRADA'); END IF; IF v_val.status <> 'PENDENTE' THEN RETURN jsonb_build_object('status', 'error', 'code', 'VALIDACAO_JA_DECIDIDA', 'status_atual', v_val.status); E …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "customer_events",
+     "customer_rotation_state",
+     "user_roles",
+     "v_val",
+     "validacoes_ic"
+    ]
+   },
+   "ic_reprovar": {
+    "args": "p_validacao_id uuid, p_motivo text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_val RECORD; v_motivo text := NULLIF(btrim(COALESCE(p_motivo, '')), ''); BEGIN IF v_uid IS NULL OR NOT EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('inteligencia_comercial', 'admin') ) THEN RETURN jsonb_build_object('status', 'error', 'code', 'SEM_PERMISSAO', 'message', 'Só a Inteligência Comercial (ou admin) valida empresa nova'); END IF; IF v_motivo IS NULL THEN RETURN jsonb_build_object('status', 'error', 'code', 'MOTIVO_OBRIGATORIO'); END IF; SELECT * INTO v_val FROM public.validacoes_ic WHERE id = p_validacao_id FOR UPDATE; IF NOT FOUND THEN RETURN jsonb_build_object('status', 'error', 'code', 'VALIDACAO_NA …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "companies",
+     "customer_events",
+     "customer_ownership_history",
+     "customer_rotation_state",
+     "customers",
+     "user_roles",
+     "v_val",
+     "validacoes_ic"
+    ]
+   },
+   "trg_fn_validacao_ic_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.validacoes_ic SET status = 'CANCELADA', motivo = 'COMPROU', decidido_em = now() WHERE customer_id = NEW.customer_id AND status = 'PENDENTE'; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "validacoes_ic"
+    ]
    }
   },
   "db_enums": {
@@ -212565,7 +213919,8 @@
     "manager",
     "salesperson",
     "moderator",
-    "user"
+    "user",
+    "inteligencia_comercial"
    ],
    "entity_relationship_role": [
     "buyer",
@@ -213798,6 +215153,16 @@
     "function": "claim_validation_batch",
     "msg": "Limites invalidos para a fila de validacao",
     "src": "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
+   },
+   {
+    "function": "carteira_expirar_protecoes",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "function": "carteira_enviar_validacao_ic",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "db_generated": [
@@ -217495,6 +218860,19 @@
      "allowed": [],
      "default": "",
      "type": "integer NOT NULL CHECK (step_order > 0)"
+    },
+    {
+     "table": "validacoes_ic",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "APROVADA",
+      "CANCELADA",
+      "PENDENTE",
+      "REPROVADA"
+     ],
+     "default": "PENDENTE",
+     "type": "text NOT NULL DEFAULT 'PENDENTE' CHECK (status IN ('PENDENTE', 'APROVADA', 'REPROVADA', 'CANCELADA'))"
     }
    ],
    "usage": {
@@ -219966,6 +221344,7 @@
    "granted",
    "hybrid",
    "influencer",
+   "inteligencia_comercial",
    "manage_team",
    "manager",
    "moderator",
@@ -220046,6 +221425,9 @@
    "aal"
   ],
   "policy_fns": [
+   "fn_eh_inteligencia_comercial",
+   "fn_pode_ver_reprovadas_ic",
+   "fn_usuario_app_id",
    "has_role",
    "user_can_access_contact"
   ],
@@ -220827,6 +222209,15 @@
      "public: true"
     ]
    },
+   "carteira_protecoes": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: vendedor_id = (SELECT public.fn_usuario_app_id()) OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role)) "
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "category_metrics": {
     "rls": "enabled",
     "SELECT": [
@@ -221052,7 +222443,9 @@
      "public: true",
      "authenticated: user_id = (SELECT auth.uid())",
      "authenticated: user_id = (SELECT auth.uid())",
-     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))"
+     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))",
+     "authenticated: ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())",
+     "authenticated: (SELECT public.fn_eh_inteligencia_comercial()) AND EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.company_id = companie"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
@@ -221060,7 +222453,8 @@
      "public: true",
      "authenticated: user_id = (SELECT auth.uid())",
      "authenticated: user_id = (SELECT auth.uid())",
-     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))"
+     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))",
+     "authenticated: ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())"
     ],
     "UPDATE": [
      "public: ((select auth.uid()) = user_id)",
@@ -221068,14 +222462,16 @@
      "public: true",
      "authenticated: user_id = (SELECT auth.uid())",
      "authenticated: user_id = (SELECT auth.uid())",
-     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))"
+     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))",
+     "authenticated: ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
      "public: true",
      "authenticated: user_id = (SELECT auth.uid())",
      "authenticated: user_id = (SELECT auth.uid())",
-     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))"
+     "authenticated: (select auth.uid()) = user_id or (select public.has_role((select auth.uid()), 'admin'::public.app_role))",
+     "authenticated: ic_reprovada_em IS NULL OR (SELECT public.fn_pode_ver_reprovadas_ic())"
     ]
    },
    "company_addresses": {
@@ -226020,6 +227416,15 @@
      "service_role: true"
     ]
    },
+   "validacoes_ic": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: (SELECT public.fn_pode_ver_reprovadas_ic())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "validation_queue": {
     "rls": "enabled",
     "SELECT": [
@@ -226973,6 +228378,9 @@
    "supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql",
    "supabase/migrations/20261201023500_registra_coop003_exec.sql",
    "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql",
+   "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+   "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+   "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
    "supabase/tests/get_contact_sidebar_by_phone.sql",
    "tests/rls/ai_gateway_health_mttr.sql",
    "tests/rls/atomic_queue_claims_contract.sql",
@@ -227036,6 +228444,8 @@
    "calculate_interaction_response_time",
    "calculate_lead_score",
    "calculate_next_contact_due",
+   "carteira_desproteger",
+   "carteira_proteger",
    "check_behavioral_regen_cron_staleness",
    "check_mtta_auto_ack_heartbeat",
    "cleanup_cron_job_run_details",
@@ -227079,12 +228489,15 @@
    "fn_apply_auto_tag_rules",
    "fn_cf_collect_sm_legacy_dispatch",
    "fn_cf_collect_sm_legacy_harvest",
+   "fn_eh_inteligencia_comercial",
    "fn_get_product_ai_context",
    "fn_ingest_asia_hg_batch",
+   "fn_pode_ver_reprovadas_ic",
    "fn_promote_kit_components_batch",
    "fn_set_novelty_updated_at",
    "fn_sm_promote_images_to_gold",
    "fn_sync_novelty_to_product",
+   "fn_usuario_app_id",
    "fn_valida_dominio_signup",
    "gc_zombie_messages",
    "generate_daily_digest",
@@ -227118,6 +228531,8 @@
    "handle_new_user",
    "has_role",
    "health_check",
+   "ic_aprovar",
+   "ic_reprovar",
    "increment_landing_page_view",
    "increment_playbook_usage",
    "increment_version_column",
@@ -227179,6 +228594,7 @@
    "resolve_company_from_cnpj",
    "respond_to_proposal",
    "restore_company",
+   "rodizio_definir_liberado",
    "rollback_v6_enforcement",
    "search_companies_semantic",
    "search_contact_messages_semantic",
@@ -227220,6 +228636,9 @@
    "trg_connector_log_rate_limit",
    "trg_connector_log_validate_secret",
    "trg_detect_content_flood",
+   "trg_fn_carteira_protecao_compra",
+   "trg_fn_empresa_nova_vendedor",
+   "trg_fn_validacao_ic_compra",
    "trg_periodic_reconcile",
    "trg_set_priority_quadrant",
    "trg_set_response_window",
@@ -238958,6 +240377,302 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_rodizio_trava_motivo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_rodizio_trava_motivo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rodizio_definir_liberado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rodizio_definir_liberado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_rodizio_closer_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_rodizio_sdr_tick",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_usuario_app_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_usuario_app_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_protecoes",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "carteira_protecoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "carteira_protecoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_rodizio_cliente_retido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_rodizio_cliente_retido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_proteger",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_proteger",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_desproteger",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_desproteger",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_expirar_protecoes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_expirar_protecoes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_fn_carteira_protecao_compra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "rodizio_sugerir_distribuicao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rodizio_sugerir_distribuicao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210300_carteira_20_protegidas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_pode_ver_reprovadas_ic",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_eh_inteligencia_comercial",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_pode_ver_reprovadas_ic",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fn_eh_inteligencia_comercial",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "validacoes_ic",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "validacoes_ic",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "validacoes_ic",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_fn_empresa_nova_vendedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carteira_enviar_validacao_ic",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carteira_enviar_validacao_ic",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ic_aprovar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ic_reprovar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ic_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ic_reprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_fn_validacao_ic_compra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
    }
   ],
   "guards": [
@@ -239968,10 +241683,12 @@
    "inactivity_alerts",
    "sales_opportunities",
    "customer_purchases",
-   "_dormant.inactivity_alerts"
+   "_dormant.inactivity_alerts",
+   "carteira_protecoes",
+   "validacoes_ic"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.12,
+  "tenant_cov": 0.13,
   "soft_delete": [
    [
     "automation_rules",
@@ -241922,7 +243639,11 @@
    ],
    "external_data_audit_log": [
     "created_at"
-   ]
+   ],
+   "carteira_protecoes": [
+    "created_at"
+   ],
+   "validacoes_ic": []
   },
   "pii": [
    [
@@ -245362,7 +247083,8 @@
    "`_dormant.inactivity_alerts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sequence_email_reservations.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sequence_email_reservations.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "422/502 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "`validacoes_ic.status` tem valores ['APROVADA', 'CANCELADA', 'PENDENTE', 'REPROVADA'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "422/504 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -298844,7 +300566,7 @@
   },
   "src/types/rodizio.ts": {
    "path": "src/types/rodizio.ts",
-   "lines": 209,
+   "lines": 211,
    "exports": [
     "interface RodizioCloserCarga",
     "interface RodizioSdrCarga",
@@ -298885,7 +300607,7 @@
     },
     {
      "name": "ExecucaoModo",
-     "values": "DRY_RUN | REAL | ROLLBACK"
+     "values": "DRY_RUN | REAL | ROLLBACK | TRAVADO"
     },
     {
      "name": "BloqueioStatus",
@@ -315978,6 +317700,33 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql": {
+   "path": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+   "lines": 266,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql": {
+   "path": "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
+   "lines": 95
+  },
+  "supabase/migrations/20261206210200_rodizio_teto_onda_100.sql": {
+   "path": "supabase/migrations/20261206210200_rodizio_teto_onda_100.sql",
+   "lines": 21
+  },
+  "supabase/migrations/20261206210300_carteira_20_protegidas.sql": {
+   "path": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+   "lines": 503,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql": {
+   "path": "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql",
+   "lines": 15
+  },
+  "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql": {
+   "path": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+   "lines": 476,
+   "uses_service_role": true
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -316423,7 +318172,7 @@
   },
   "tests/rls/functions_authenticated_allowlist.sql": {
    "path": "tests/rls/functions_authenticated_allowlist.sql",
-   "lines": 108,
+   "lines": 119,
    "is_test": true
   },
   "tests/rls/functions_least_privilege.sql": {
@@ -316716,10 +318465,30 @@
   }
  },
  "git": {
-  "sha": "92538d3310f595259d9af6af064e01f2a0ed8258",
+  "sha": "2186b651020f7c9b3057e8769a9b305c30120ae3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2186b65",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)",
+    "files": [
+     "docs/qa/functions-authenticated-allowlist.md",
+     "docs/qa/security-definer-audit.md",
+     "src/hooks/useRodizioOndas.ts",
+     "src/types/rodizio.ts",
+     "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+     "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
+     "supabase/migrations/20261206210200_rodizio_teto_onda_100.sql",
+     "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+     "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql",
+     "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+     "tests/rls/functions_authenticated_allowlist.sql",
+     "tests/rls/security_definer_hardening.sql"
+    ]
+   },
    {
     "sha": "92538d3",
     "date": "2026-12-06",
@@ -317075,15 +318844,6 @@
      "supabase/functions/_shared/abm-scoring_test.ts",
      "supabase/functions/abm-account-scorer/index.ts"
     ]
-   },
-   {
-    "sha": "82749d4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(insights): tela avisa quando os insights nao foram salvos (#494)",
-    "files": [
-     "src/pages/Insights.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -317096,10 +318856,6 @@
     4
    ],
    [
-    "src/pages/Insights.tsx",
-    3
-   ],
-   [
     "docs/contexto/regras/manual/regras.md",
     2
    ],
@@ -317109,6 +318865,10 @@
    ],
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    2
+   ],
+   [
+    "src/pages/Insights.tsx",
     2
    ],
    [
@@ -317148,23 +318908,23 @@
     2
    ],
    [
-    "supabase/functions/_shared/admin-guard.ts",
+    "docs/qa/functions-authenticated-allowlist.md",
     1
    ],
    [
-    "supabase/functions/_shared/admin-guard_test.ts",
+    "docs/qa/security-definer-audit.md",
     1
    ],
    [
-    "supabase/functions/nurturing-runner/index.ts",
+    "src/hooks/useRodizioOndas.ts",
     1
    ],
    [
-    "supabase/functions/revops-snapshot-builder/index.ts",
+    "src/types/rodizio.ts",
     1
    ],
    [
-    "docs/lacunas/A_docs_raiz_e_memoria_lovable.md",
+    "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
     1
    ]
   ]
