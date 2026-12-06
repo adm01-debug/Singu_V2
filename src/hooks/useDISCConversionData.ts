@@ -34,7 +34,7 @@ export function useDISCConversionData(period: ConversionPeriod) {
       try {
         // Both queries are independent — run in parallel
         const [{ data: contacts }, { data: interactions }] = await Promise.all([
-          supabase.from('contacts').select('id, behavior, relationship_score, relationship_stage, created_at').eq('user_id', currentUser.id).limit(5000),
+          supabase.from('contacts').select('id, behavior, relationship_score, relationship_stage, created_at').eq('user_id', currentUser.id).order('created_at', { ascending: true }).limit(5000),
           supabase.from('interactions').select('contact_id, type, created_at').eq('user_id', currentUser.id).order('created_at', { ascending: true }).limit(5000),
         ]);
 
@@ -58,11 +58,14 @@ export function useDISCConversionData(period: ConversionPeriod) {
           profileData[discProfile].contacts++;
           profileData[discProfile].totalRelationshipScore += contact.relationship_score || 0;
 
+          // contacts_relationship_stage_check no banco so aceita estes rotulos; os
+          // antigos ('negociando', 'proposta', 'fechado', 'cliente') nunca sao
+          // gravados e deixavam oportunidades e conversoes sempre zeradas (KPI-ESTAGIOS).
           const stage = contact.relationship_stage;
-          if (stage === 'negociando' || stage === 'proposta' || stage === 'fechado') {
+          if (stage === 'qualified_lead' || stage === 'opportunity' || stage === 'negotiation') {
             profileData[discProfile].opportunities++;
           }
-          if (stage === 'fechado' || stage === 'cliente') {
+          if (stage === 'customer' || stage === 'loyal_customer' || stage === 'advocate') {
             profileData[discProfile].conversions++;
             profileData[discProfile].closedCount++;
           }
