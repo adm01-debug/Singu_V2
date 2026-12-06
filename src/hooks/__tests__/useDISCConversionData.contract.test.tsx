@@ -49,9 +49,10 @@ describe('useDISCConversionData — estagios reais do funil', () => {
     const d = result.current.metrics.find((m) => m.profile === 'D');
     expect(d).toBeDefined();
     expect(d!.totalContacts).toBe(4);
-    expect(d!.opportunities).toBe(2); // opportunity + negotiation
+    // Convertido tambem conta como oportunidade (passou por ela): 3 de 4.
+    expect(d!.opportunities).toBe(3); // opportunity + negotiation + customer
     expect(d!.conversions).toBe(1); // customer
-    expect(d!.conversionRate).toBe(50);
+    expect(d!.conversionRate).toBe(33);
   });
 
   it('ignora os rotulos antigos e conta apenas os estagios reais do CHECK', async () => {
@@ -60,7 +61,7 @@ describe('useDISCConversionData — estagios reais do funil', () => {
 
     const i = result.current.metrics.find((m) => m.profile === 'I');
     expect(i!.totalContacts).toBe(4);
-    expect(i!.opportunities).toBe(1); // opportunity
+    expect(i!.opportunities).toBe(2); // opportunity + loyal_customer (convertido tambem e oportunidade)
     expect(i!.conversions).toBe(1); // loyal_customer
   });
 });
