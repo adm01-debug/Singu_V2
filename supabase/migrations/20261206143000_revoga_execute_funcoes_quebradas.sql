@@ -2,8 +2,10 @@
 --
 -- Contexto: plpgsql_check reprova 282 das 1.073 funcoes plpgsql de public (colunas e tabelas
 -- que nao existem mais). 267 delas tem EXECUTE para `authenticated`, ou seja: qualquer usuario
--- logado pode chamar /rest/v1/rpc/<nome> e receber erro 500. Nenhuma funcao usada pelo app esta
--- nessa lista -- as 75 RPCs chamadas por src/ e supabase/functions/ passam no check.
+-- logado pode chamar /rest/v1/rpc/<nome> e receber erro 500. As 75 RPCs chamadas por src/ e
+-- supabase/functions/ passam no check; duas funcoes exigidas pelos contratos de tests/rls
+-- (merge_records_atomically e persist_company_composite) reprovam no plpgsql_check mas sao
+-- usadas de verdade, entao entram na lista de protegidas abaixo.
 --
 -- O que esta migration faz: avalia cada funcao plpgsql de public com plpgsql_check e, quando ela
 -- reprova, revoga EXECUTE de `authenticated`. Nada e apagado, nenhum corpo e alterado: uma funcao
@@ -55,7 +57,10 @@ DECLARE
     'search_contacts_unaccent','search_interactions_unaccent','search_notes',
     'search_products_semantic','search_quick_notes','seed_conversation_topics',
     'seed_forecast_period','seed_lead_score_defaults','seed_win_loss_defaults',
-    'submit_public_form','track_magnet_download','validate_behavioral_consistency'
+    'submit_public_form','track_magnet_download','validate_behavioral_consistency',
+    -- exigidas pelos contratos tests/rls: a allowlist declara merge_records_atomically e
+    -- os contratos de empresa chamam persist_company_composite com o papel authenticated.
+    'merge_records_atomically','persist_company_composite'
   ];
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'plpgsql_check') THEN
