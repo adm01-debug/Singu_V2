@@ -23,18 +23,12 @@ DECLARE
   visiveis integer;
   recusou boolean;
 BEGIN
-  -- Admin de verdade, ou um criado só para a prova.
-  SELECT id INTO actor_admin FROM auth.users u
-    WHERE EXISTS (SELECT 1 FROM public.user_roles ur
-      WHERE ur.user_id = u.id AND ur.role = 'admin'::public.app_role)
-    ORDER BY u.created_at LIMIT 1;
-  IF actor_admin IS NULL THEN
-    actor_admin := gen_random_uuid();
-    INSERT INTO auth.users(id, email, raw_user_meta_data)
-      VALUES (actor_admin, actor_admin::text || '@territorio.example.invalid',
-              '{"first_name":"Prova","last_name":"Admin"}');
-    INSERT INTO public.user_roles(user_id, role) VALUES (actor_admin, 'admin');
-  END IF;
+  -- Admin criado só para a prova; não reaproveita admin real de produção (fora do repositório).
+  actor_admin := gen_random_uuid();
+  INSERT INTO auth.users(id, email, raw_user_meta_data)
+    VALUES (actor_admin, actor_admin::text || '@territorio.example.invalid',
+            '{"first_name":"Prova","last_name":"Admin"}');
+  INSERT INTO public.user_roles(user_id, role) VALUES (actor_admin, 'admin');
 
   -- actor_a: conta comum que será a responsável pelo território.
   actor_a := gen_random_uuid();

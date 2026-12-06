@@ -20,6 +20,20 @@ A lista autenticada do teste contém 36 assinaturas, incluindo as 12 RPCs públi
 
 Todas fixam `search_path = public, pg_temp`. EXECUTE é revogado de PUBLIC, anon e service_role e concedido apenas a authenticated. Os aliases mantêm a validação central de `auth.role()` e `auth.uid()`, sem permitir acesso administrativo a registros de outro dono. `tests/rls/merge_records_atomic.sql` verifica isolamento, aliases, repetição, conflitos e rollback por falha de auditoria. O teste da allowlist continua rejeitando qualquer assinatura adicional e qualquer grant esperado ausente.
 
+### Carteira e rodízio — atualização de 2026-12-06
+
+As migrations `20261206210000` a `20261206210500` (regras do dono de 06/12/2026) acrescentam à lista
+autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
+
+| Assinatura | Validação |
+|---|---|
+| `rodizio_definir_liberado(boolean)` | Só admin ou gestor (`user_roles`); liga/desliga `RODIZIO_LIBERADO` |
+| `carteira_proteger(uuid)` | Vendedor do `auth.uid()` (ponte `profiles.bitrix_user_id`), só cliente da própria carteira, máx. 20 ativas |
+| `carteira_desproteger(uuid)` | Vendedor dono da proteção, ou admin/gestor |
+| `ic_aprovar(uuid)` / `ic_reprovar(uuid, text)` | Só Inteligência Comercial ou admin; motivo obrigatório na reprovação |
+| `fn_usuario_app_id()` | Helper de RLS: devolve só o `users.id` do próprio chamador |
+| `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
+
 As categorias abaixo conservam o inventário histórico; a lista verificável atual está em `tests/rls/functions_authenticated_allowlist.sql`.
 
 - **Baseline atual**: lista exata de assinaturas autenticadas auditadas no teste. Novas funções nascem sem grant e devem ser explicitamente adicionadas via migração + PR revisado.

@@ -159,7 +159,7 @@ export function useRodizioExecucoes() {
         ...row,
         id: z.string().parse(row.id), iniciado_em: z.string().parse(row.iniciado_em),
         tipo: z.enum(['CLOSER', 'SDR', 'SEGMENTAR', 'DISTRIBUICAO_INICIAL']).parse(row.tipo),
-        modo: z.enum(['DRY_RUN', 'REAL', 'ROLLBACK']).parse(row.modo),
+        modo: z.enum(['DRY_RUN', 'REAL', 'ROLLBACK', 'TRAVADO']).parse(row.modo),
         foi_revertida: z.boolean().parse(row.foi_revertida),
         parametros: z.record(z.string(), z.unknown()).nullable().parse(row.parametros),
       }));
