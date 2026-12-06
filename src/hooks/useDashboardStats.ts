@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { startOfWeek, endOfWeek, subWeeks } from 'date-fns';
 import type { Tables } from '@/integrations/supabase/types';
 import { calcularTopCompanies, type TopCompany } from './dashboard/topCompanies';
+import { closingScoreWeight } from '@/domain/relationshipStages';
 
 type Contact = Tables<'contacts'>;
 type Company = Tables<'companies'>;
@@ -126,13 +127,8 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
     const closingScores = contacts
       .filter(c => c.relationship_score !== null && c.relationship_score !== undefined)
       .map(c => {
-        // Lógica simplificada: quanto maior o score e mais estável o estágio, maior o closing score
-        const stageWeight = 
-          c.relationship_stage === 'closed' ? 1.0 :
-          c.relationship_stage === 'negotiation' ? 0.8 :
-          c.relationship_stage === 'proposal' ? 0.6 :
-          c.relationship_stage === 'active' ? 0.4 : 0.2;
-        return (c.relationship_score || 0) * stageWeight;
+        // Peso do estágio real do funil (CLOSING_STAGE_WEIGHTS) x score de relacionamento
+        return (c.relationship_score || 0) * closingScoreWeight(c.relationship_stage);
       });
     
     const avgClosingScore = closingScores.length > 0

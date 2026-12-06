@@ -18,6 +18,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { VAK_LABELS, VAKType } from '@/types/vak';
 import { logger } from "@/lib/logger";
+import { isConvertedStage } from '@/domain/relationshipStages';
 
 interface ProfileMetrics {
   profile: string;
@@ -110,7 +111,7 @@ const NLPConversionMetrics: React.FC<{ className?: string }> = ({ className }) =
         const contact = (contacts || []).find(c => c.id === entry.contact_id);
         if (contact) {
           vakData[dominant].totalScore += contact.relationship_score || 0;
-          if (contact.relationship_stage === 'fechado' || contact.relationship_stage === 'cliente') {
+          if (isConvertedStage(contact.relationship_stage)) {
             vakData[dominant].conversions++;
           }
         }
