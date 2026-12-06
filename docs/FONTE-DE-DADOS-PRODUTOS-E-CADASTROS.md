@@ -29,8 +29,16 @@ produto ou colaborador, ela lê do dono ou do espelho rastreável — nunca de s
 | `product_variants` | **21.178** | variações (cor, tamanho, SKU) |
 | `personalization_techniques` | **11** | técnicas de personalização |
 | `product_customization_prices` | **28.449** | preço por produto × técnica × faixa |
-| `personalization_locations` | _(inacessível via REST)_ | locais de personalização |
-| `personalization_sizes` | _(inacessível via REST)_ | áreas/tamanhos de gravação |
+| `print_area_techniques` | **25.428** | área de impressão × técnica, com dimensões |
+| `tecnicas_gravacao` | **17** | catálogo de técnicas usado pela simulação |
+| `tabela_preco_gravacao_oficial` | **92** | tabela de preço de gravação vigente |
+
+> **`personalization_locations` e `personalization_sizes` não existem em produção**
+> (PostgREST devolve `PGRST205`). Elas só aparecem em
+> `supabase/migrations/20251214201605_...sql` e nenhum arquivo de `src/` as
+> consulta. A origem real de área/tamanho de personalização é `print_area_techniques`,
+> lida por `src/hooks/simulation/usePrintAreas.ts:39`. Não recriar as duas tabelas:
+> seria uma terceira verdade sobre o mesmo tema.
 
 Tabelas de apoio: `product_images`, `product_materials`, `product_components`,
 `product_component_locations`, `product_group_*`, `product_fiscal`, `product_ai*`,
