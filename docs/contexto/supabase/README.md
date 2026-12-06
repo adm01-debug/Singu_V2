@@ -22,7 +22,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | tabelas | 649 |
 | colunas | 11190 |
 | views | 193 |
-| functions | 1473 |
+| functions | 1474 |
 | triggers | 514 |
 | policies (RLS) | 1737 |
 | índices | 1678 |

@@ -201883,8 +201883,13 @@
       {
         "args": "p_days_inactive integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRiscoChurn.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -202645,8 +202650,13 @@
       {
         "args": "p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/usePendenciasCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -207916,8 +207926,13 @@
       {
         "args": "p_days integer, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraParada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.generate_reactivation_tasks"
@@ -208506,8 +208521,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEmpresasPorScore.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208656,8 +208676,13 @@
       {
         "args": "p_min_score integer, p_grade text, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEmpresasPorScore.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208986,8 +209011,13 @@
       {
         "args": "p_min_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOportunidadesCarteira.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -210030,8 +210060,13 @@
       {
         "args": "p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/usePendenciasCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -212849,6 +212884,36 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Metadados das funções public chamáveis por authenticated. Só admin. Usado por /admin/catalogo-rpc.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "1735fa437abafa4c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_rpc_catalog",
+        "owner": "postgres",
+        "returns": "TABLE(nome text, categoria text, argumentos jsonb, assinatura text, tipo_retorno text, somente_leitura boolean, security_definer boolean, retorna_conjunto boolean, comentario text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_hours integer",
         "callers": {
           "code": [
@@ -214908,8 +214973,13 @@
       {
         "args": "p_days integer, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraParada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_ai_recommendations",
@@ -215845,8 +215915,13 @@
       {
         "args": "p_limit integer, p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraParada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -216321,8 +216396,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOportunidadesCarteira.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -218291,6 +218371,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/_shared/admin-guard.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/connection-introspect/index.ts",
               "hits": 1
             },
@@ -218377,13 +218461,9 @@
             {
               "file": "supabase/migrations/20260420211439_86dd2e38-5985-4465-9f0a-bb770155a426.sql",
               "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20260421194349_c661667c-ea56-4174-b4c8-fdca4a86093b.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 91,
+          "code_total_files": 92,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -218394,6 +218474,7 @@
             "public.get_ai_gateway_partition_stats",
             "public.get_behavioral_regen_cron_health",
             "public.get_connection_metrics",
+            "public.get_rpc_catalog",
             "public.get_rpc_perf_stats",
             "public.get_slow_rpc_trend",
             "public.get_top_slow_rpcs",

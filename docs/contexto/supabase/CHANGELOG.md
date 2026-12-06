@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 19:57 UTC
+
+- **functions** adicionado (1): `public.get_rpc_catalog()`
+- **functions** alterado (11): `public.get_churn_analysis(p_days_inactive integer)`, `public.get_companies_without_cnpj(p_limit integer)`, `public.get_inactive_companies(p_days integer, p_limit integer)`, `public.get_lead_grade_distribution()`, `public.get_leads_by_score(p_min_score integer, p_grade text, p_limit integer)`, `public.get_low_touch_customers(p_min_days integer)`, `public.get_orphan_contacts(p_limit integer)`, `public.get_stale_companies(p_days integer, p_limit integer)`, `public.get_top_companies_by_interactions(p_limit integer, p_days integer)`, `public.get_upsell_candidates(p_days integer)`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-06 11:27 UTC
 
 - **colunas** removido (12): `public.ai_gateway_metrics_2026_08.created_at`, `public.ai_gateway_metrics_2026_08.duration_ms`, `public.ai_gateway_metrics_2026_08.error_code`, `public.ai_gateway_metrics_2026_08.error_message`, `public.ai_gateway_metrics_2026_08.function_name`, `public.ai_gateway_metrics_2026_08.http_status`, `public.ai_gateway_metrics_2026_08.id`, `public.ai_gateway_metrics_2026_08.model`, `public.ai_gateway_metrics_2026_08.status`, `public.ai_gateway_metrics_2026_08.tokens_in`, `public.ai_gateway_metrics_2026_08.tokens_out`, `public.ai_gateway_metrics_2026_08.user_id`
