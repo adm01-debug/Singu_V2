@@ -1,16 +1,6 @@
 # MKT-041 — o que as 59 regras de automação realmente fariam
 
 > Medido no banco canônico `pgxfvjmuubtbowutlide` em 01/12/2026, por query direta.
->
-> **Atualização de 01/12/2026, depois da PR #410.** O `trigger_config` das 19 regras foi
-> normalizado de `"negativo"` para `"negative"`, e as 3001 interações gravadas como
-> `"positivo"` viraram `"positive"`. Isso corrigiu o contrato, que era pré-condição, mas
-> **não mudou a conclusão deste documento**: as 19 regras continuam sem ter o que disparar.
-> Reconferido depois da normalização: `interactions` tem 10.458 linhas com sentimento,
-> **zero** delas `negative`, última escrita em **02/04/2026** e **0** nos últimos 30 dias.
-> Onde eu disse ao dono que a #410 "faz as 19 automações dispararem pela primeira vez",
-> estava errado: sem produtor gravando sentimento, o gatilho segue em 0. O ganho real e
-> verificado da #410 é outro — os 3001 positivos passaram a aparecer na interface.
 > A auditoria de 28/11 classificou `MKT-041` como ❌ com a recomendação "motor real
 > (trigger/worker) que leia as regras e execute as ações". **Construir o motor como
 > especificado não é a decisão certa**, e este documento mostra por quê, com números.

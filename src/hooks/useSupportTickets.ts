@@ -60,8 +60,15 @@ export function useSupportTickets() {
     mutationFn: async (input: Partial<SupportTicket>) => {
       if (!user) throw new Error('Não autenticado');
       
+      const titulo = input.title?.trim();
+      if (!titulo) throw new Error('Informe um título para o ticket');
+
+      // subject e NOT NULL sem default no banco e a UI so preenche title:
+      // sem este espelho todo INSERT falha com 23502.
       const insertData = {
         ...input,
+        title: titulo,
+        subject: titulo,
         user_id: user.id,
       };
       

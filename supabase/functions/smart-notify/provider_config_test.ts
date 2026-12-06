@@ -50,7 +50,7 @@ Deno.test("configuração inválida não reserva o lembrete e permite enviar ap�
         generated_at: new Date().toISOString(), contacts: { first_name: "Contato", last_name: "Teste" },
       }]
       : table === "contact_automation_settings" ? [{ contact_id: contact, reminder_enabled: true, delay_hours: 24, escalation_enabled: false }]
-      : table === "notification_logs" ? [] : null;
+      : table === "notification_logs" || table === "user_roles" ? [] : null;
     if (rows === null) throw new Error(`Rota não simulada: ${url.pathname}`);
     return Promise.resolve(new Response(JSON.stringify(rows), { headers: { "Content-Type": "application/json" } }));
   };

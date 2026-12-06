@@ -6,14 +6,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useCompaniesDuplicatasView } from '@/hooks/useCompaniesDuplicatasView';
 import { Link } from 'react-router-dom';
 
+/** Colunas de vw_companies_duplicatas (a view agrupa por razao_social normalizada). */
 interface DuplicateRecord {
   id?: string;
-  name?: string;
-  nome_crm?: string;
+  title?: string;
+  razao_social?: string;
   cnpj?: string;
-  duplicate_count?: number;
-  similarity_score?: number;
-  duplicate_ids?: string[];
+  duplicatas_count?: number;
+  is_master?: boolean;
   [key: string]: unknown;
 }
 
@@ -81,19 +81,17 @@ export function CompanyDuplicatesPanel() {
             <div key={r.id || i} className="flex items-center gap-3 p-2.5 rounded-lg border text-sm">
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-foreground truncate">
-                  {r.nome_crm || r.name || 'Sem nome'}
+                  {r.title || r.razao_social || 'Sem nome'}
                 </p>
                 {r.cnpj && <p className="text-xs text-muted-foreground">{r.cnpj}</p>}
               </div>
-              {r.duplicate_count != null && (
+              {r.duplicatas_count != null && (
                 <Badge variant="outline" className="text-xs shrink-0">
-                  {r.duplicate_count} cópias
+                  {r.duplicatas_count} cópias
                 </Badge>
               )}
-              {r.similarity_score != null && (
-                <span className="text-xs text-muted-foreground shrink-0">
-                  {Math.round(Number(r.similarity_score) * 100)}% similar
-                </span>
+              {r.is_master && (
+                <span className="text-xs text-muted-foreground shrink-0">registro mais antigo</span>
               )}
               {r.id && (
                 <Link to={`/empresas/${r.id}`}>

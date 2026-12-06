@@ -3,9 +3,38 @@ import { handleCorsAndMethod, withAuth, jsonError, jsonOk, guardBody } from "../
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { validate } from "../_shared/validate.ts";
-import { pontuarConta, type ScoreBreakdown } from "../_shared/abm-scoring.ts";
+
+interface ScoreBreakdown {
+  fit: number;
+  engagement: number;
+  intent: number;
+  influence: number;
+}
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10, message: "Muitas requisições de scoring. Aguarde." });
+
+function calcFitScore(tier: string, hasRevenue: boolean): number {
+  const tierPoints: Record<string, number> = { strategic: 30, enterprise: 25, mid: 18, smb: 10 };
+  return Math.min(30, (tierPoints[tier] ?? 15) + (hasRevenue ? 0 : -5));
+}
+
+function calcEngagementScore(committeeSize: number, dealsCount: number, interactionsCount: number): number {
+  const committeePts = Math.min(10, committeeSize * 2);
+  const dealsPts = Math.min(10, dealsCount * 3);
+  const interactionPts = Math.min(10, Math.floor(interactionsCount / 5));
+  return committeePts + dealsPts + interactionPts;
+}
+
+function calcIntentScore(recentInteractions: number, hasOpenDeal: boolean): number {
+  const recencyPts = Math.min(15, recentInteractions * 2);
+  const dealPts = hasOpenDeal ? 10 : 0;
+  return recencyPts + dealPts;
+}
+
+function calcInfluenceScore(committeeSize: number, hasChampion: boolean, hasDecisionMaker: boolean): number {
+  const sizePts = Math.min(10, committeeSize * 2);
+  return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));
+}
 
 Deno.serve(async (req) => {
   const traceId = extractTraceId(req);
@@ -110,8 +139,24 @@ Deno.serve(async (req) => {
 
     for (const acc of accounts) {
       const committee = committeeByAccount.get(acc.id) ?? [];
+      const committeeSize = committee.length;
+      const hasChampion = committee.some((c) => c.committee_role === "champion");
+      const hasDecisionMaker = committee.some((c) => c.committee_role === "decision_maker");
+
+      // Real dimensions from fetched data (fall back to 0 when no linkage found)
       const companyDealsData = dealsByCompany.get(acc.external_company_id) ?? { total: 0, open: 0 };
-      const { score: total, breakdown } = pontuarConta(acc, committee, companyDealsData, interactionsByContact);
+      const committeeInteractions = committee.reduce(
+        (sum, c) => sum + (c.external_contact_id ? (interactionsByContact.get(c.external_contact_id) ?? 0) : 0),
+        0,
+      );
+
+      const fit = calcFitScore(acc.tier, !!acc.target_revenue);
+      const engagement = calcEngagementScore(committeeSize, companyDealsData.total, committeeInteractions);
+      const intent = calcIntentScore(committeeInteractions, companyDealsData.open > 0);
+      const influence = calcInfluenceScore(committeeSize, hasChampion, hasDecisionMaker);
+
+      const total = Math.min(100, fit + engagement + intent + influence);
+      const breakdown: ScoreBreakdown = { fit, engagement, intent, influence };
 
       returnUpdates.push({ id: acc.id, account_score: total, score_breakdown: breakdown });
       upsertRows.push({ id: acc.id, user_id: acc.user_id, account_score: total, score_breakdown: breakdown, last_scored_at: now });

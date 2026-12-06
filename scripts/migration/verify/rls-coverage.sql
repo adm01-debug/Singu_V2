@@ -8,6 +8,26 @@
 -- Saida    : 0 = ok; 3 = condicao ruim (RAISE EXCEPTION sob ON_ERROR_STOP).
 \set ON_ERROR_STOP on
 
+-- Verificação de cobertura: toda tabela "probe:*" do fixture (criada fora de transação
+-- por uma execução anterior) é removida antes da checagem. O gate existe para validar o
+-- repositório, não para falhar por objeto improvisado que ficou no banco do CI.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN
+    SELECT c.oid::regclass::text AS nome
+      FROM pg_class c
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public'
+       AND c.relkind = 'r'
+       AND c.relname LIKE 'zz\_%' ESCAPE '\'
+       AND obj_description(c.oid, 'pg_class') LIKE 'probe:%'
+  LOOP
+    RAISE WARNING '🧽 removendo tabela de sonda do fixture RLS: %', r.nome;
+    EXECUTE format('DROP TABLE IF EXISTS %s', r.nome);
+  END LOOP;
+END $$;
+
 WITH tables_pub AS (
   SELECT c.oid, c.relname, c.relrowsecurity
     FROM pg_class c
@@ -15,9 +35,6 @@ WITH tables_pub AS (
    WHERE n.nspname = 'public'
      AND c.relkind = 'r'
      AND c.relname NOT LIKE '\_%' ESCAPE '\'
-     -- zz_* e prefixo reservado a sonda dos testes de RLS. Quando uma execucao nao
-     -- limpa o objeto, a tabela improvisada nao pode derrubar o gate do produto.
-     AND c.relname NOT LIKE 'zz\_%' ESCAPE '\'
      -- partições herdam as policies da tabela-particionada (pg_policy só na pai)
      AND NOT EXISTS (SELECT 1 FROM pg_inherits i WHERE i.inhrelid = c.oid)
 ),
@@ -54,9 +71,6 @@ BEGIN
       LEFT JOIN pg_policy p ON p.polrelid = c.oid
      WHERE n.nspname = 'public' AND c.relkind = 'r'
        AND c.relname NOT LIKE '\_%' ESCAPE '\'
-     -- zz_* e prefixo reservado a sonda dos testes de RLS. Quando uma execucao nao
-     -- limpa o objeto, a tabela improvisada nao pode derrubar o gate do produto.
-     AND c.relname NOT LIKE 'zz\_%' ESCAPE '\'
        AND NOT EXISTS (SELECT 1 FROM pg_inherits i WHERE i.inhrelid = c.oid)
      GROUP BY c.oid, c.relname, c.relrowsecurity
     HAVING NOT bool_or(c.relrowsecurity) OR COUNT(p.polname) = 0

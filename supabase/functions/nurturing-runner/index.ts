@@ -2,6 +2,7 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient, FunctionsHttpError } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
+import { isAdmin } from "../_shared/admin-guard.ts";
 
 interface Step {
   type: "email" | "whatsapp" | "task" | "wait";
@@ -96,13 +97,20 @@ Deno.serve(async (req) => {
 
   const stats = { processed: 0, advanced: 0, completed: 0, failed: 0 };
 
+  // SEGU-176: rodava com service_role sobre as execucoes de TODOS os usuarios,
+  // e requireCronSecretOrAuth aceita qualquer JWT valido. Cron e admin seguem
+  // com alcance global; o botao "Rodar runner" de um usuario comum passa a
+  // processar so as execucoes dele.
+  const escopoProprio = guard.userId && !(await isAdmin(guard.userId)) ? guard.userId : null;
+
   try {
-    const { data: candidates, error } = await supabase
+    let consulta = supabase
       .from("nurturing_executions")
       .select("id, user_id, workflow_id, contact_id, current_step, context, next_action_at")
       .eq("status", "active")
-      .lte("next_action_at", new Date().toISOString())
-      .limit(100);
+      .lte("next_action_at", new Date().toISOString());
+    if (escopoProprio) consulta = consulta.eq("user_id", escopoProprio);
+    const { data: candidates, error } = await consulta.limit(100);
 
     if (error) throw error;
     const execs = await claimDueRows(supabase, "nurturing_executions", candidates ?? []);
