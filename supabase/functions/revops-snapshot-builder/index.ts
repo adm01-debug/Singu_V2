@@ -1,7 +1,8 @@
 // Edge function: revops-snapshot-builder
 // Cron diário 04:00 UTC. Consolida funil ponta-a-ponta por usuário ativo, gera snapshots e alertas.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { guardBody, scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { guardBody, jsonError, scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
+import { isAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
 import { fetchAllPages } from "../_shared/pagination.ts";
 
@@ -31,6 +32,16 @@ Deno.serve(async (req: Request) => {
   if (rawBody) {
     const vrb = validate(rawBody, { user_id: { type: 'string', maxLength: 36 } });
     if (vrb.ok && vrb.data.user_id) targetUserId = vrb.data.user_id as string;
+  }
+
+  // SEGU-176: o body trazia user_id arbitrario e, sem body, recalculava para
+  // todos. Quem chega por JWT sem papel admin so pode recalcular a si mesmo;
+  // cron (sem userId) e admin seguem com o alcance global.
+  if (guard.userId && !(await isAdmin(guard.userId))) {
+    if (targetUserId && targetUserId !== guard.userId) {
+      return jsonError("Sem permissao para recalcular o snapshot de outro usuario", 403, req);
+    }
+    targetUserId = guard.userId;
   }
 
   let userIds: string[] = [];
