@@ -36,6 +36,13 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 | Nome do PA no CRM | **"Sicoob X \| PA Cidade/UF - NN"** (ex.: "Sicoob Aliança \| PA Manoel Ribas/PR - 13"): nome da singular, barra vertical, "PA", cidade/UF e número do PA com 2 dígitos. Decisão do dono em 06/12/2026; substitui "{fantasia} - PAC {Cidade}/{UF}" (20/03/2026) e acrescenta a UF ao padrão aplicado em out/2026 | `companies.nome_crm` |
 
 ## 4. Ciclo de vida do cliente
+**Empresa encerrada na Receita (dono, 06/12/2026):**
+- empresa com situação **baixada, inapta, nula ou suspensa** na Receita **sai do rodízio** e não é apagada;
+- continua acessível, com o **motivo** visível na ficha e nas listas: situação + data da Receita (ex.: "Baixada na Receita em 12/03/2025");
+- se a Receita voltar a mostrar "ativa", ela volta automaticamente às regras normais;
+- substitui a ordem de março/2026 de excluir as baixadas;
+- cooperativas seguem o Banco Central, não a Receita.
+
 **Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**
 - a empresa que não existia no banco e foi cadastrada por um vendedor **fica com ele por 6 meses**;
 - nesse período, quem pesquisar o nome ou o CNPJ vê que ela **está em outra carteira**;
