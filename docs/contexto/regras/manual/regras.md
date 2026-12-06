@@ -62,7 +62,7 @@ Prospects e ex-clientes entram no **rodízio**:
   - fora das 20, o prospect ou ex-cliente segue o rodízio normal.
 - **PENDENTE (o dono ainda não decidiu):**
   - **Bloqueio:** os parâmetros atuais (até 60 dias, 10 por mês aprovados automaticamente, `rodizio_bloquear_cliente`) foram **substituídos** pelas 20 protegidas (decisão de 06/12/2026). O código ainda segue o modelo antigo; a troca é por migration em PR.
-  - **Recomendado manter:** pool frio depois de 2 voltas completas.
+  - **Pool frio: NÃO EXISTE (dono, 06/12/2026, "GIRA PRA SEMPRE").** O prospect ou ex-cliente que não compra continua no rodízio indefinidamente, de vendedor em vendedor, até comprar. O parâmetro `RODIZIO_CICLOS_ATE_POOL_FRIO=2` e o segmento `POOL_FRIO` precisam sair do motor por migration em PR.
   - **Recomendado mudar:**
     - teto por onda de **250 para 100** clientes por closer por semana;
     - os **7 dias** para o 1º contato passam a ser só um aviso, e o cliente volta ao gestor com 15 dias sem ação.
@@ -104,7 +104,7 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
 
 ## 9. Dúvidas em aberto
-- Os limites do rodízio que restam (seção 6, PENDENTE): pool frio, teto por onda e aviso de 7 dias.
+- Os limites do rodízio que restam (seção 6, PENDENTE): teto por onda e aviso de 7 dias.
 - As 20 protegidas: a mesma empresa pode ser protegida de novo logo depois de vencer a proteção? (Proposta: não.)
 - Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão "pedir ao gestor"?
 - Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?
