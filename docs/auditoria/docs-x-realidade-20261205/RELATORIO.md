@@ -48,7 +48,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### BANC-028 · [critico] Restringir/remover RPC execute_readonly_query
 - Fontes: AUDITORIA_COMPLETA_SISTEMA.md:251
 - Status declarado nos docs: planejado (CRÍTICA).
-- Evidência: Produção: a ACL de execute_readonly_query é só service_role (postgres=X;service_role=X). supabase/functions/ask-crm/index.ts:175-182 chama a RPC com SERVICE_ROLE_KEY passando SQL gerado por LLM. O isolamento por usuário em :149-158 é só uma regex que exige "(where|and|on) user_id = '<uid>'" em algum ponto do SQL. Por isso 'WHERE user_id='X' OR true' ou um UNION com outra tabela passam, e a RLS fica de fora.
+- Evidência: Produção: a ACL de execute_readonly_query é só service_role (postgres=X;service_role=X). supabase/functions/ask-crm/index.ts:141-148 chama a RPC com SERVICE_ROLE_KEY passando SQL gerado por LLM. O isolamento por usuário em :123-127 (supabase/functions/ask-crm/sql-guard.ts) é que exige "(where|and|on) user_id = '<uid>'" em algum ponto do SQL. Por isso 'WHERE user_id='X' OR true' ou um UNION com outra tabela passam, e a RLS fica de fora.
 - O que falta: Executar como o usuário (JWT/authenticated, para a RLS valer) com allowlist de tabelas e views, ou trocar a RPC por consultas parametrizadas.
 
 ### IA_I-023 · [critico] ask-crm (NL->SQL): segurança de execute_readonly_query (service_role vs auth.uid, validação por regex, allowlist, limite de linhas)
@@ -9408,7 +9408,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### BANC-035 · [baixo] Configurar connection pooling (PgBouncer)
 - Fontes: AUDITORIA_COMPLETA_SISTEMA.md:260
 - Status declarado nos docs: planejado (MÉDIA).
-- Evidência: Supabase gerenciado, com pooling pelo Supavisor da plataforma. O acesso é via PostgREST/supabase-js (ex.: supabase/functions/ask-crm/index.ts:175), não por conexão direta. A configuração do pooler não foi consultada.
+- Evidência: Supabase gerenciado, com pooling pelo Supavisor da plataforma. O acesso é via PostgREST/supabase-js (ex.: supabase/functions/ask-crm/index.ts:146), não por conexão direta. A configuração do pooler não foi consultada.
 - O que falta: Nada no repo.
 
 ### BANC-056 · [baixo] Reconciliação manual do histórico de pesquisas legadas
