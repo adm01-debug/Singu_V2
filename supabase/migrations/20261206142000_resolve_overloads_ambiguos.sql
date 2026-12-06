@@ -30,6 +30,8 @@
 -- (src/hooks/useCompanyActions.ts:37, src/hooks/useReportsAnalytics.ts:123,
 -- supabase/functions/external-data/tables.ts). As copias deste banco
 -- estao dormentes, por isso o rename nao quebra tela nenhuma hoje.
+-- Excecao: os contratos de tests/rls chamam find_duplicate_emails(integer)
+-- neste banco, entao esse nome canonico fica com a versao de p_limit.
 -- Onde havia duvida, o nome canonico ficou com a versao cujo parametro
 -- bate com o que o aplicativo manda (p_months, p_limit, p_days).
 --
@@ -82,8 +84,9 @@ BEGIN
       ('public.find_decision_makers()', 'find_decision_makers_todos'),
       -- canonico: a versao em TABLE (cnpj, contagem, ids)
       ('public.find_duplicate_companies(integer)', 'find_duplicate_companies_json'),
-      -- canonico: a versao em TABLE (email, contagem, ids de contato)
-      ('public.find_duplicate_emails(integer)', 'find_duplicate_emails_empresas'),
+      -- canonico: a versao com p_limit, em TABLE (email, quantidade, empresas),
+      -- que tests/rls/live_rpc_relations_contract.sql chama neste banco
+      ('public.find_duplicate_emails()', 'find_duplicate_emails_contatos'),
       -- canonico: 3 parametros, com filtro por usuario
       ('public.generate_activity_report(date,date)', 'generate_activity_report_geral'),
       -- canonico: a versao por usuario e semanas
@@ -172,7 +175,7 @@ BEGIN
         OR p.proname IN ('complete_reminder_simples','create_product_sku_primeiro','create_reminder_vinculos',
           'create_user_goal_simples','create_webhook_simples','export_companies_csv_filtros',
           'export_contacts_csv_por_empresa','extrair_nome_tratamento_simples','find_decision_makers_todos',
-          'find_duplicate_companies_json','find_duplicate_emails_empresas','generate_activity_report_geral',
+          'find_duplicate_companies_json','find_duplicate_emails_contatos','generate_activity_report_geral',
           'get_activity_heatmap_global','get_activity_heatmap_json','get_churn_risk_companies_valor',
           'get_cohort_analysis_periodo','get_company_proposals_simples','get_company_proposals_validade',
           'get_daily_summary_vendedor','get_engagement_ranking_simples','get_hot_leads_score',
