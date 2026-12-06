@@ -10,6 +10,26 @@ import {
 } from '../objection-examples-text';
 import { bucketOf, sentimentBucketOf, sentimentStyle } from '../objection-examples-buckets';
 
+describe('buckets de tipo e sentimento', () => {
+  it('normaliza variacoes de type para o bucket de filtro', () => {
+    // `voice` e checado antes de `call`: voice_call cai em audio de proposito.
+    expect(bucketOf('voice_call')).toBe('audio');
+    expect(bucketOf('phone')).toBe('call');
+    expect(bucketOf('audio_message')).toBe('audio');
+    expect(bucketOf('meeting_transcript')).toBe('transcript');
+    expect(bucketOf('e-mail')).toBe('email');
+    expect(bucketOf(null)).toBe('other');
+  });
+
+  it('normaliza sentimento e mapeia estilo', () => {
+    expect(sentimentBucketOf('Positivo')).toBe('positive');
+    expect(sentimentBucketOf('ruim')).toBe('negative');
+    expect(sentimentBucketOf('')).toBe('unknown');
+    expect(sentimentStyle('negativo').cls).toBe('text-destructive');
+    expect(sentimentStyle('indefinido').label).toBe('indefinido');
+  });
+});
+
 describe('normalizeText', () => {
   it('remove acentos e caixa', () => {
     expect(normalizeText('Preço é Alto')).toBe('preco e alto');
