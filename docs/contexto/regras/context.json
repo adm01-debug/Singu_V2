@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "521a0acda24b2d80c3f0ed0de47695cc45ad73cd",
+  "sha": "6400524308d3836f4f0f41c9a231b8d386b1a27e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 11:23 UTC",
-  "files_total": 4205,
-  "code_files": 3718,
-  "code_lines": 498182
+  "generated_at": "2026-12-06 11:25 UTC",
+  "files_total": 4208,
+  "code_files": 3721,
+  "code_lines": 498457
  },
  "version": "1.3.2",
- "facts_hash": "572eee03d769516e",
+ "facts_hash": "7368f045ce89a013",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1252,
-   ".ts": 977,
+   ".tsx": 1254,
+   ".ts": 978,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -102901,9 +102901,11 @@
      "voice-to-text"
     ],
     "rpc_transitive": [
+     "get_funnel_leakage_analysis",
+     "get_reactivation_candidates",
      "has_role"
     ],
-    "deps_count": 109
+    "deps_count": 113
    },
    {
     "path": "",
@@ -109020,7 +109022,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1053,
+  "components_count": 1054,
   "hooks": [
    {
     "name": "useContacts",
@@ -111779,6 +111781,14 @@
     "file": "src/hooks/useValidationQueue.ts"
    },
    {
+    "name": "useVazamentosFunil",
+    "file": "src/hooks/useVazamentosFunil.ts"
+   },
+   {
+    "name": "useCandidatosReativacao",
+    "file": "src/hooks/useVazamentosFunil.ts"
+   },
+   {
     "name": "useViewTransitions",
     "file": "src/hooks/useViewTransitions.ts"
    },
@@ -112782,8 +112792,8 @@
   },
   {
    "module": "src/components",
-   "files": 1053,
-   "lines": 155935,
+   "files": 1054,
+   "lines": 156072,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113237,8 +113247,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 482,
-   "lines": 62412,
+   "files": 484,
+   "lines": 62547,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113815,7 +113825,7 @@
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 35079,
+   "lines": 35082,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121354,6 +121364,9 @@
    "get_deal_room_by_token": [
     "src/hooks/useDealRooms.ts"
    ],
+   "get_funnel_leakage_analysis": [
+    "src/hooks/useVazamentosFunil.ts"
+   ],
    "get_marketing_funnel_stats": [
     "src/hooks/useMarketingInsights.ts"
    ],
@@ -121362,6 +121375,9 @@
    ],
    "get_public_csat_survey": [
     "src/pages/PublicSurvey.tsx"
+   ],
+   "get_reactivation_candidates": [
+    "src/hooks/useVazamentosFunil.ts"
    ],
    "get_rpc_perf_stats": [
     "src/hooks/useRpcPerfStats.ts"
@@ -124005,6 +124021,22 @@
     "name": "whatsappMetadataSchema",
     "kind": "object",
     "body": "{ duration_seconds: z.number().nonnegative().nullable().optional() }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useVazamentosFunil.ts",
+    "name": "vazamentosSchema",
+    "kind": "object",
+    "body": "{ periodo_dias: z.coerce.number(), ativados_sem_compra: z.coerce.number(), empresas_sem_contato: z.coerce.number(), contatos_sem_ativacao: z.coerce.number(), empresas_inativas_30d: z.coerce.number(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useVazamentosFunil.ts",
+    "name": "candidatosSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), name: z.string().nullable(), days_inactive: z.coerce.number(), revenue: z.coerce.number(), }),",
     "refines": [],
     "chain": []
    },
@@ -127421,6 +127453,10 @@
    {
     "file": "src/components/pipeline/DealDialog.tsx",
     "msg": "Erro ao criar deal. Verifique os campos e tente novamente."
+   },
+   {
+    "file": "src/components/pipeline/VazamentosFunilPanel.tsx",
+    "msg": ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
    },
    {
     "file": "src/components/playbooks/PlaybookSectionRenderer.tsx",
@@ -154801,6 +154837,21 @@
     "file": "src/components/navigation/SwipeBackIndicator.tsx",
     "name": "THRESHOLD",
     "value": "80"
+   },
+   {
+    "file": "src/components/pipeline/VazamentosFunilPanel.tsx",
+    "name": "DIAS_VAZAMENTO",
+    "value": "90"
+   },
+   {
+    "file": "src/components/pipeline/VazamentosFunilPanel.tsx",
+    "name": "DIAS_INATIVIDADE",
+    "value": "60"
+   },
+   {
+    "file": "src/components/pipeline/VazamentosFunilPanel.tsx",
+    "name": "LIMITE_CANDIDATOS",
+    "value": "20"
    },
    {
     "file": "src/components/search/GlobalSearch.tsx",
@@ -184379,6 +184430,34 @@
    {
     "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
     "name": "anuncia quantas empresas foram recalculadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "useVazamentosFunil"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "chama get_funnel_leakage_analysis com o periodo e valida o payload"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "falha quando o payload perde um indicador"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "useCandidatosReativacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "passa dias e limite e aceita lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "name": "valida as linhas de candidatas"
    },
    {
     "file": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
@@ -243964,9 +244043,23 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useVazamentosFunil.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_pareto_customers` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useConcentracaoCarteira.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_reactivation_candidates` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useVazamentosFunil.ts"
     ]
    },
    {
@@ -264397,6 +264490,30 @@
    "lines": 87,
    "exports": [
     "function PipelineFilterBar"
+   ]
+  },
+  "src/components/pipeline/VazamentosFunilPanel.tsx": {
+   "path": "src/components/pipeline/VazamentosFunilPanel.tsx",
+   "lines": 137,
+   "exports": [
+    "function VazamentosFunilPanel"
+   ],
+   "errors": [
+    ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
+   ],
+   "params": [
+    {
+     "name": "DIAS_VAZAMENTO",
+     "value": "90"
+    },
+    {
+     "name": "DIAS_INATIVIDADE",
+     "value": "60"
+    },
+    {
+     "name": "LIMITE_CANDIDATOS",
+     "value": "20"
+    }
    ]
   },
   "src/components/pipeline/pipelineFilters.ts": {
@@ -288221,6 +288338,40 @@
     "200"
    ]
   },
+  "src/hooks/useVazamentosFunil.ts": {
+   "path": "src/hooks/useVazamentosFunil.ts",
+   "lines": 54,
+   "exports": [
+    "type VazamentosFunil",
+    "type CandidatoReativacao",
+    "function useVazamentosFunil",
+    "function useCandidatosReativacao"
+   ],
+   "rpc": [
+    "get_funnel_leakage_analysis",
+    "get_reactivation_candidates"
+   ],
+   "zod": [
+    {
+     "name": "vazamentosSchema",
+     "kind": "object",
+     "body": "{ periodo_dias: z.coerce.number(), ativados_sem_compra: z.coerce.number(), empresas_sem_contato: z.coerce.number(), contatos_sem_ativacao: z.coerce.number(), empresas_inativas_30d: z.coerce.number(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "candidatosSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), name: z.string().nullable(), days_inactive: z.coerce.number(), revenue: z.coerce.number(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useVazamentosFunil",
+    "useCandidatosReativacao"
+   ]
+  },
   "src/hooks/useViewTransitions.ts": {
    "path": "src/hooks/useViewTransitions.ts",
    "lines": 29,
@@ -289717,6 +289868,20 @@
     "useRecalcularRfmEmpresas",
     "avisa quando nenhuma empresa estava pendente",
     "anuncia quantas empresas foram recalculadas"
+   ]
+  },
+  "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "useVazamentosFunil",
+    "chama get_funnel_leakage_analysis com o periodo e valida o payload",
+    "falha quando o payload perde um indicador",
+    "propaga erro do RPC",
+    "useCandidatosReativacao",
+    "passa dias e limite e aceita lista vazia",
+    "valida as linhas de candidatas"
    ]
   },
   "src/hooks/approach/approachTypes.ts": {
@@ -293938,7 +294103,7 @@
   },
   "src/pages/FunilVendas.tsx": {
    "path": "src/pages/FunilVendas.tsx",
-   "lines": 437,
+   "lines": 440,
    "exports": [
     "function FunilVendas"
    ],
@@ -315555,10 +315720,22 @@
   }
  },
  "git": {
-  "sha": "521a0acda24b2d80c3f0ed0de47695cc45ad73cd",
+  "sha": "6400524308d3836f4f0f41c9a231b8d386b1a27e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "6400524",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: painel de vazamentos do funil e candidatas a reativação (#528)",
+    "files": [
+     "src/components/pipeline/VazamentosFunilPanel.tsx",
+     "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+     "src/hooks/useVazamentosFunil.ts",
+     "src/pages/FunilVendas.tsx"
+    ]
+   },
    {
     "sha": "521a0ac",
     "date": "2026-12-06",
@@ -315912,16 +316089,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "66d2842",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(erp): propostas consultam a tabela aceita pela external-data (#469)",
-    "files": [
-     "src/components/erp/CompanyErpProposalsWidget.test.tsx",
-     "src/hooks/useErpData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315994,15 +316161,15 @@
     2
    ],
    [
-    "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
+    "src/components/pipeline/VazamentosFunilPanel.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
     1
    ],
    [
-    "src/hooks/useConcentracaoCarteira.ts",
+    "src/hooks/useVazamentosFunil.ts",
     1
    ]
   ]

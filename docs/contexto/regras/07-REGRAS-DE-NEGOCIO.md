@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `521a0acda2` · branch `main` · 2026-12-06 11:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6400524308` · branch `main` · 2026-12-06 11:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2200,6 +2200,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { duration_seconds: z.number().nonnegative().nullable().optional() }
   ```
+- **vazamentosSchema** (`src/hooks/useVazamentosFunil.ts`, z.object):
+  ```ts
+  { periodo_dias: z.coerce.number(), ativados_sem_compra: z.coerce.number(), empresas_sem_contato: z.coerce.number(), contatos_sem_ativacao: z.coerce.number(), empresas_inativas_30d: z.coerce.number(), }
+  ```
+- **candidatosSchema** (`src/hooks/useVazamentosFunil.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), name: z.string().nullable(), days_inactive: z.coerce.number(), revenue: z.coerce.number(), }),
+  ```
 - **result** (`src/hooks/useWhatsAppImport.ts`, z.object):
   ```ts
   { inserted_count: z.number().int().nonnegative(), failed_count: z.number().int().nonnegative(), inserted: z.array(z.string()), failed: z.array(z.object({ index: z.number().int().nonnegative(), error: z.string() })), }
@@ -3740,6 +3748,9 @@ _nenhum item encontrado_
 | `EDGE_WIDTH` | `45` | `src/components/navigation/SwipeBackIndicator.tsx` |
 | `DEAD_ZONE` | `10` | `src/components/navigation/SwipeBackIndicator.tsx` |
 | `THRESHOLD` | `80` | `src/components/navigation/SwipeBackIndicator.tsx` |
+| `DIAS_VAZAMENTO` | `90` | `src/components/pipeline/VazamentosFunilPanel.tsx` |
+| `DIAS_INATIVIDADE` | `60` | `src/components/pipeline/VazamentosFunilPanel.tsx` |
+| `LIMITE_CANDIDATOS` | `20` | `src/components/pipeline/VazamentosFunilPanel.tsx` |
 | `MAX_RECENT_ITEMS` | `5` | `src/components/search/GlobalSearch.tsx` |
 | `MAX_IMAGE_SIZE_MB` | `5` | `src/components/search/VisualSearchButton.tsx` |
 | `CONNECTION_DIST` | `120` | `src/components/search/voice/FloatingParticles.tsx` |
@@ -4850,7 +4861,7 @@ _nenhum item encontrado_
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +839 linhas — lista completa em `context.json` | |
+| … +840 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4885,7 +4896,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3582 testes em 310 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3589 testes em 311 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5039,6 +5050,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts` | 7 | relações dos gatilhos estendidos · todo conflito estendido passa a ser detectado · toda sinergia estendida passa a ser detectada · não perde nem altera nenhuma relação que já estava em uso … |
 | `src/hooks/__tests__/talk-ratio-medicao.test.ts` | 7 | analyzeTalkRatio · não devolve proporção de fala: ela exige os dois lados da conversa · separa pergunta aberta de fechada pelos padrões do módulo · conta escuta ativa e reconhecimento a partir do texto … |
 | `src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx` | 7 | useConcentracaoCarteira · chama get_customer_concentration e valida o payload · rejeita risco fora do dominio esperado · propaga erro do RPC … |
+| `src/hooks/__tests__/useVazamentosFunil.contract.test.tsx` | 7 | useVazamentosFunil · chama get_funnel_leakage_analysis com o periodo e valida o payload · falha quando o payload perde um indicador · propaga erro do RPC … |
 | `src/hooks/dashboard/__tests__/topCompanies.test.ts` | 7 | calcularTopCompanies (CORE-052) · ordena por interacoes e soma contatos e score por empresa · ignora interacao de contato que nao pertence a nenhuma empresa carregada · ignora contato cuja empresa nao esta na lista carregada … |
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
@@ -5188,8 +5200,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/company-history-null-contract.test.tsx` | 2 | Nulabilidade do histórico unificado de empresa · preserva todas as interações legadas com fallback de tipo e canal |
 | `src/hooks/__tests__/dashboard-session.test.tsx` | 2 | cache de %s · não consulta sem login e separa as consultas após troca de conta |
 | `src/lib/deployAllScript.test.ts` | 2 | deploy-all.sh · mantém %s com autenticação customizada |
-| `src/pages/NPS.contract.test.tsx` | 2 | Pesquisas pendentes na tela NPS · inclui pending e sent na aba Pendentes e permite registrar uma resposta |
-| … +10 linhas — lista completa em `context.json` | | |
+| … +11 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2063,
- "arestas": 9033,
+ "nos": 2065,
+ "arestas": 9041,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 609
+   "importado_por": 610
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 348
+   "importado_por": 349
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 223
+   "importado_por": 224
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 130
+   "importado_por": 131
   },
   {
    "arquivo": "src/types/index.ts",
@@ -125,11 +125,11 @@
    "importado_por": 36
   },
   {
-   "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 34
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 35
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
+   "arquivo": "src/components/ui/popover.tsx",
    "importado_por": 34
   },
   {

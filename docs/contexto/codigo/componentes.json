@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1109,
+ "total": 1110,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -12613,6 +12613,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/pipeline/VazamentosFunilPanel.tsx",
+   "exports": [
+    "VazamentosFunilPanel"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "dominio": "components/pipeline",
+   "hooks_locais": [
+    "useCandidatosReativacao",
+    "useVazamentosFunil"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/playbooks/BattleCardListItem.tsx",
    "exports": [
     "BattleCardListItem"
@@ -14523,7 +14540,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -14607,7 +14624,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 609,
+   "usado_por": 610,
    "orfao": false
   },
   {
@@ -15392,7 +15409,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 223,
+   "usado_por": 224,
    "orfao": false
   },
   {
@@ -15516,7 +15533,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -17315,7 +17332,7 @@
     "FunilVendas"
    ],
    "export_default": "FunilVendas",
-   "linhas": 437,
+   "linhas": 440,
    "dominio": "pages",
    "hooks_locais": [
     "useFunilVendas"

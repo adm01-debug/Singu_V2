@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "521a0acda24b2d80c3f0ed0de47695cc45ad73cd",
+  "commit": "6400524308d3836f4f0f41c9a231b8d386b1a27e",
   "branch": "main",
-  "data_commit": "2026-12-06T08:22:28-03:00",
+  "data_commit": "2026-12-06T08:22:45-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6400524",
+    "data": "2026-12-06",
+    "assunto": "feat: painel de vazamentos do funil e candidatas a reativação (#528)"
+   },
    {
     "sha": "521a0ac",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "f3a7934",
     "data": "2026-12-04",
     "assunto": "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)"
-   },
-   {
-    "sha": "f5d9e27",
-    "data": "2026-12-04",
-    "assunto": "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)"
    }
   ],
-  "arquivos_mudados_7d": 328,
+  "arquivos_mudados_7d": 332,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -192,8 +192,8 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/nlp",
-    "mudancas": 39
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 8
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 294
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "Copilot App",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4100,
-  "arquivos_codigo": 2396,
-  "linhas_codigo": 438795,
+  "arquivos_total": 4103,
+  "arquivos_codigo": 2399,
+  "linhas_codigo": 439070,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 150,
-  "componentes": 1109,
-  "hooks": 435,
+  "componentes": 1110,
+  "hooks": 436,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 335,
+  "testes": 336,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1053,
-   "linhas": 155935
+   "arquivos": 1054,
+   "linhas": 156072
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 482,
-   "linhas": 62412
+   "arquivos": 484,
+   "linhas": 62547
   },
   "src/integrations": {
    "arquivos": 3,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 35079
+   "linhas": 35082
   },
   "src/store": {
    "arquivos": 1,
@@ -1157,7 +1157,9 @@
    "calculate_closing_score",
    "get_commission_dashboard",
    "get_customer_concentration",
+   "get_funnel_leakage_analysis",
    "get_pareto_customers",
+   "get_reactivation_candidates",
    "get_territories",
    "get_territory_performance",
    "log_audit"

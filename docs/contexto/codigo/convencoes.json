@@ -6,12 +6,12 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (945)",
+   "src/components (946)",
    "src/pages (155)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (403)",
+   "src/hooks (404)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (148)",
-   "co-localizado (__tests__) (132)",
+   "co-localizado (__tests__) (133)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1109)"
+  ".tsx (1110)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: painel de vazamentos do funil e candidatas a reativação (#528)",
    "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)",
    "feat: recalculo em lote de health score e RFM na interface (#525)",
    "fix: recarga por chunk antigo passa a ser so do usuario (#526)",
-   "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)",
-   "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)"
+   "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)"
   ]
  },
  "pr_template": null,

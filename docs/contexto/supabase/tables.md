@@ -214,7 +214,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ai_chat_messages](tables/public/ai_chat_messages.md) | table | sim | 5 | 13 | não | SINGU: Mensagens do Ask CRM Chat. Role user/assistant/system/tool. Mensagens assistant podem carregar generated_sql + query_result para auditoria. |
 | [public.ai_chat_threads](tables/public/ai_chat_threads.md) | table | sim | 5 | 17 | não | SINGU: Threads do Ask CRM Chat (IA flutuante para consultar dados em linguagem natural via SQL gerado). Cada thread mantém contexto. |
 | [public.ai_gateway_metrics](tables/public/ai_gateway_metrics.md) | partitioned | sim | 1 | 12 | não |  |
-| [public.ai_gateway_metrics_2026_08](tables/public/ai_gateway_metrics_2026_08.md) | table (partição) | sim | 0 | 12 | não |  |
 | [public.ai_gateway_metrics_2026_09](tables/public/ai_gateway_metrics_2026_09.md) | table (partição) | sim | 0 | 12 | não |  |
 | [public.ai_gateway_metrics_2026_10](tables/public/ai_gateway_metrics_2026_10.md) | table (partição) | sim | 0 | 12 | não |  |
 | [public.ai_gateway_metrics_2026_11](tables/public/ai_gateway_metrics_2026_11.md) | table (partição) | sim | 0 | 12 | não |  |

@@ -34268,6 +34268,7 @@
     "useButtonHaptic",
     "useBuyingCommittee",
     "useCallback",
+    "useCandidatosReativacao",
     "useCannedResponses",
     "useCarnegieAnalysis",
     "useCelebration",
@@ -34603,6 +34604,7 @@
     "useUserGoals",
     "useVAKAnalysis",
     "useValidationQueueStats",
+    "useVazamentosFunil",
     "useVelocityMetrics",
     "useVimNavigation",
     "useVoiceAgent",
@@ -34654,6 +34656,7 @@
     "useBulkRevalidatePreview",
     "useButtonHaptic",
     "useBuyingCommittee",
+    "useCandidatosReativacao",
     "useCannedResponses",
     "useCarnegieAnalysis",
     "useCelebration",
@@ -34962,6 +34965,7 @@
     "useUserGoals",
     "useVAKAnalysis",
     "useValidationQueueStats",
+    "useVazamentosFunil",
     "useVelocityMetrics",
     "useVimNavigation",
     "useVoiceAgent",
@@ -35086,7 +35090,9 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_funnel_leakage_analysis",
     "get_marketing_funnel_stats",
+    "get_reactivation_candidates",
     "has_role",
     "log_audit",
     "persist_lead_score_results",
@@ -35163,7 +35169,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,

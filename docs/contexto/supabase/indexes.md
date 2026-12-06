@@ -326,9 +326,6 @@ Uso e tamanho em `stats.md`.
 | public.ai_gateway_metrics | ai_gateway_metrics_pkey | btree | id, created_at | sim | sim |  |
 | public.ai_gateway_metrics | idx_ai_gateway_metrics_created | btree | created_at | não | sim |  |
 | public.ai_gateway_metrics | idx_ai_gateway_metrics_fn_created | btree | function_name, created_at | não | sim |  |
-| public.ai_gateway_metrics_2026_08 | ai_gateway_metrics_2026_08_created_at_idx | btree | created_at | não | sim |  |
-| public.ai_gateway_metrics_2026_08 | ai_gateway_metrics_2026_08_function_name_created_at_idx | btree | function_name, created_at | não | sim |  |
-| public.ai_gateway_metrics_2026_08 | ai_gateway_metrics_2026_08_pkey | btree | id, created_at | sim | sim |  |
 | public.ai_gateway_metrics_2026_09 | ai_gateway_metrics_2026_09_created_at_idx | btree | created_at | não | sim |  |
 | public.ai_gateway_metrics_2026_09 | ai_gateway_metrics_2026_09_function_name_created_at_idx | btree | function_name, created_at | não | sim |  |
 | public.ai_gateway_metrics_2026_09 | ai_gateway_metrics_2026_09_pkey | btree | id, created_at | sim | sim |  |

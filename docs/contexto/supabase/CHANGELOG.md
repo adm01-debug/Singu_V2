@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 11:27 UTC
+
+- **colunas** removido (12): `public.ai_gateway_metrics_2026_08.created_at`, `public.ai_gateway_metrics_2026_08.duration_ms`, `public.ai_gateway_metrics_2026_08.error_code`, `public.ai_gateway_metrics_2026_08.error_message`, `public.ai_gateway_metrics_2026_08.function_name`, `public.ai_gateway_metrics_2026_08.http_status`, `public.ai_gateway_metrics_2026_08.id`, `public.ai_gateway_metrics_2026_08.model`, `public.ai_gateway_metrics_2026_08.status`, `public.ai_gateway_metrics_2026_08.tokens_in`, `public.ai_gateway_metrics_2026_08.tokens_out`, `public.ai_gateway_metrics_2026_08.user_id`
+- **constraints** removido (3): `public.ai_gateway_metrics_2026_08.ai_gateway_metrics_2026_08_pkey`, `public.ai_gateway_metrics_2026_08.ai_gateway_metrics_duration_ms_check`, `public.ai_gateway_metrics_2026_08.ai_gateway_metrics_status_check`
+- **constraints** alterado (7): `public.companies.chk_companies_no_self_reference`, `public.csat_surveys.csat_surveys_answered_score_check`, `public.entity_relationships.entity_relationships_no_self`, `public.entity_relationships.entity_relationships_period_valid`, `public.incoming_webhooks.incoming_webhooks_active_signature_check`, `zapp_history.conversation_daily_summaries.chk_cds_period_order`, `zapp_history.messages.chk_content_or_media`
+- **functions** alterado (8): `public.batch_calculate_customer_health(p_limit integer)`, `public.calculate_all_rfm()`, `public.calculate_closing_score(p_contact_id uuid)`, `public.get_customer_concentration()`, `public.get_funnel_leakage_analysis(p_days integer)`, `public.get_pareto_customers()`, `public.get_reactivation_candidates(p_days integer, p_limit integer)`, `public.log_audit(p_action text, p_table_name text, p_record_id text, p_old_data jsonb, p_new_data jsonb, p_user_id uuid)`
+- **grants** removido (1): `public.ai_gateway_metrics_2026_08:service_role`
+- **indexes** removido (3): `public.ai_gateway_metrics_2026_08_created_at_idx`, `public.ai_gateway_metrics_2026_08_function_name_created_at_idx`, `public.ai_gateway_metrics_2026_08_pkey`
+- **tabelas** removido (1): `public.ai_gateway_metrics_2026_08`
+
 ## 2026-12-04 13:56 UTC
 
 - **functions** alterado (1): `public.claim_validation_batch(p_batch_size integer, p_max_attempts integer)`
