@@ -62,6 +62,7 @@ import { queryExternalData } from '@/lib/externalData';
 import type { Tables } from '@/integrations/supabase/types';
 import { ModuleHelp, moduleHelpContent } from '@/components/ui/module-help';
 import type { Contact } from '@/hooks/useContactDetail';
+import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
 
  interface Props {
    contact: Contact;
@@ -246,7 +247,7 @@ import type { Contact } from '@/hooks/useContactDetail';
         metadata={{ hobbies: fontesDeRapport.hobby, interests: fontesDeRapport.interest }}
         onUpdate={async (data) => {
           if (!user) throw new Error('Não autenticado');
-          const { error } = await supabase.from('contacts').update(data).eq('id', contact.id).eq('user_id', user.id);
+          const { error } = await supabase.from('contacts').update(canonicalInterestsPatch(data)).eq('id', contact.id).eq('user_id', user.id);
           if (error) throw error;
           return { success: true };
         }}
