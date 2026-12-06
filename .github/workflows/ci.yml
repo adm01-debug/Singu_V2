@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  secrets:
+  secret-scan:
     name: Varredura de segredos no histórico
     runs-on: ubuntu-latest
     timeout-minutes: 10
