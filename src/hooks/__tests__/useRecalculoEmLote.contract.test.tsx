@@ -3,26 +3,31 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { supabase } from '@/integrations/supabase/client';
 import { useRecalcularHealthScores, useRecalcularRfmEmpresas } from '@/hooks/useRecalculoEmLote';
 
+// O mock fica fora de vi.mocked(supabase.rpc) de proposito: a sobrecarga tipada de
+// supabase.rpc cobre centenas de RPCs e estoura o verificador (TS2589) no typecheck.
+const mocks = vi.hoisted(() => ({ rpc: vi.fn() }));
+
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: vi.fn() },
+  supabase: { rpc: mocks.rpc },
 }));
 vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
 }));
 
-const rpc = vi.mocked(supabase.rpc);
+const rpc = mocks.rpc;
 
 function envolver() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   const invalidadas: unknown[][] = [];
-  const original = client.invalidateQueries.bind(client);
-  client.invalidateQueries = (filtros?: { queryKey?: unknown[] }) => {
+  // Registra as chaves invalidadas sem reexecutar consultas: o que importa no contrato
+  // e quais caches o recalculo derruba.
+  const registrar = (filtros?: { queryKey?: unknown[] }) => {
     if (filtros?.queryKey) invalidadas.push(filtros.queryKey);
-    return original(filtros as never);
+    return Promise.resolve();
   };
+  client.invalidateQueries = registrar as typeof client.invalidateQueries;
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
@@ -33,7 +38,7 @@ afterEach(() => vi.clearAllMocks());
 
 describe('useRecalcularHealthScores', () => {
   it('chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados', async () => {
-    rpc.mockResolvedValue({ data: { success: true, customers_processed: 37 }, error: null } as never);
+    rpc.mockResolvedValue({ data: { success: true, customers_processed: 37 }, error: null });
     const { wrapper, invalidadas } = envolver();
 
     const { result } = renderHook(() => useRecalcularHealthScores(), { wrapper });
@@ -46,7 +51,7 @@ describe('useRecalcularHealthScores', () => {
   });
 
   it('propaga erro do banco como toast de erro', async () => {
-    rpc.mockResolvedValue({ data: null, error: { message: 'permission denied' } } as never);
+    rpc.mockResolvedValue({ data: null, error: { message: 'permission denied' } });
     const { wrapper } = envolver();
 
     const { result } = renderHook(() => useRecalcularHealthScores(), { wrapper });
@@ -60,7 +65,7 @@ describe('useRecalcularHealthScores', () => {
 
 describe('useRecalcularRfmEmpresas', () => {
   it('avisa quando nenhuma empresa estava pendente', async () => {
-    rpc.mockResolvedValue({ data: 0, error: null } as never);
+    rpc.mockResolvedValue({ data: 0, error: null });
     const { wrapper } = envolver();
 
     const { result } = renderHook(() => useRecalcularRfmEmpresas(), { wrapper });
@@ -73,7 +78,7 @@ describe('useRecalcularRfmEmpresas', () => {
   });
 
   it('anuncia quantas empresas foram recalculadas', async () => {
-    rpc.mockResolvedValue({ data: 412, error: null } as never);
+    rpc.mockResolvedValue({ data: 412, error: null });
     const { wrapper, invalidadas } = envolver();
 
     const { result } = renderHook(() => useRecalcularRfmEmpresas(), { wrapper });
