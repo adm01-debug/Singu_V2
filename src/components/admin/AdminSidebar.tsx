@@ -2,7 +2,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   LayoutDashboard, Activity, AlertTriangle, Mail, Mic, Sparkles,
-  Shield, BookOpen, Map, FileText, Plug, Flag, Gauge, ThumbsUp, RefreshCcw,
+  Shield, BookOpen, Map, FileText, Plug, Flag, Gauge, ThumbsUp, RefreshCcw, Database,
 } from 'lucide-react';
 
 const ADMIN_LINKS: { to: string; label: string; icon: React.ElementType; exact?: boolean }[] = [
@@ -11,6 +11,7 @@ const ADMIN_LINKS: { to: string; label: string; icon: React.ElementType; exact?:
   { to: '/admin/telemetria', label: 'Telemetria', icon: Activity },
   { to: '/admin/error-budget', label: 'Error Budget', icon: Gauge },
   { to: '/admin/schema-drift', label: 'Schema Drift', icon: AlertTriangle },
+  { to: '/admin/catalogo-rpc', label: 'Funções do Banco', icon: Database },
   { to: '/admin/field-mapping', label: 'Field Mapping', icon: Map },
   { to: '/admin/email-diagnostics', label: 'Email Pipeline', icon: Mail },
   { to: '/admin/voice-diagnostics', label: 'Voice AI', icon: Mic },
