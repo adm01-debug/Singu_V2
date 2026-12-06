@@ -78667,6 +78667,11 @@
    "usada_em": 1
   },
   {
+   "nome": "calculate_closing_score",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "calculate_relationship_metrics_for_contact",
    "definida": true,
    "usada_em": 1

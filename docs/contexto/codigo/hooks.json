@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 432,
+ "total": 433,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1734,6 +1734,29 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/contact-detail/commercial-tab/CadenceEnrollmentsCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCalcularClosingScore.ts",
+   "hooks_exportados": [
+    "useCalcularClosingScore"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "calculate_closing_score"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx"
    ],
    "coberto_por_testes": 0
   },

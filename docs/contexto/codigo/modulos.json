@@ -111,6 +111,7 @@
     "useCSAccounts",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCampaignRecipients",
     "useCannedResponses",
@@ -1076,6 +1077,7 @@
    "rpcs": [
     "buyer_add_comment",
     "buyer_toggle_milestone",
+    "calculate_closing_score",
     "check_relationship_consistency",
     "cleanup_behavioral_regen_queue",
     "compute_account_health",
@@ -2974,8 +2976,8 @@
   {
    "modulo": "components/contact-detail",
    "arquivos": 114,
-   "testes": 6,
-   "linhas": 16052,
+   "testes": 7,
+   "linhas": 16091,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2996,6 +2998,7 @@
     "useCRMAlerts",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useChurnPredictions",
     "useChurnRisk",
@@ -3229,6 +3232,7 @@
     "whatsapp_messages_index"
    ],
    "rpcs": [
+    "calculate_closing_score",
     "get_contact_behavior_gaps",
     "get_contact_framework_gaps",
     "get_contact_life_event_gaps",
@@ -10363,9 +10367,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 398,
+   "arquivos": 399,
    "testes": 30,
-   "linhas": 53622,
+   "linhas": 53674,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10439,6 +10443,7 @@
     "useCSAccounts",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCampaignRecipients",
     "useCannedResponses",
@@ -11134,6 +11139,7 @@
     "useBulkSelection",
     "useBusinessAlerts",
     "useCadenceEnrollments",
+    "useCalcularClosingScore",
     "useCampaignRecipients",
     "useCannedResponses",
     "useCarnegieAnalysis",
@@ -12043,6 +12049,7 @@
    "rpcs": [
     "buyer_add_comment",
     "buyer_toggle_milestone",
+    "calculate_closing_score",
     "compute_account_health",
     "compute_attribution",
     "compute_revops_kpis",
@@ -12375,6 +12382,7 @@
     "rpcs": [
      "buyer_add_comment",
      "buyer_toggle_milestone",
+     "calculate_closing_score",
      "compute_account_health",
      "compute_attribution",
      "compute_revops_kpis",
@@ -13454,6 +13462,7 @@
     "useCSAccounts",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCampaignRecipients",
     "useCannedResponses",
@@ -14391,6 +14400,7 @@
    "rpcs": [
     "buyer_add_comment",
     "buyer_toggle_milestone",
+    "calculate_closing_score",
     "check_relationship_consistency",
     "compute_account_health",
     "compute_attribution",

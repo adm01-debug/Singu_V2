@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05d9206fefba924700867046e37546d0bd8f9100",
+  "commit": "54c257e1f87a8ea068deaf7d23a31a414aba9ed5",
   "branch": "main",
-  "data_commit": "2026-12-06T02:20:46-03:00",
+  "data_commit": "2026-12-06T02:23:41-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "54c257e",
+    "data": "2026-12-06",
+    "assunto": "feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)"
+   },
    {
     "sha": "05d9206",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "66d2842",
     "data": "2026-12-03",
     "assunto": "fix(erp): propostas consultam a tabela aceita pela external-data (#469)"
-   },
-   {
-    "sha": "72ba426",
-    "data": "2026-12-03",
-    "assunto": "fix(system-health): status geral aceito pelo contrato do snapshot (#466)"
    }
   ],
-  "arquivos_mudados_7d": 316,
+  "arquivos_mudados_7d": 319,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 149
+    "mudancas": 151
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/components/nlp",
@@ -301,15 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
     "commits": 8
-   },
-   {
-    "autor": "devin-ai-integration[bot]",
-    "commits": 5
    },
    {
     "autor": "Copilot App",
@@ -320,27 +316,31 @@
     "commits": 4
    },
    {
+    "autor": "devin-ai-integration[bot]",
+    "commits": 4
+   },
+   {
     "autor": "github-actions[bot]",
     "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4086,
-  "arquivos_codigo": 2382,
-  "linhas_codigo": 437689,
+  "arquivos_total": 4088,
+  "arquivos_codigo": 2384,
+  "linhas_codigo": 437857,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 149,
   "componentes": 1107,
-  "hooks": 432,
+  "hooks": 433,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 328,
+  "testes": 329,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1049,
-   "linhas": 155446
+   "arquivos": 1050,
+   "linhas": 155562
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 476,
-   "linhas": 61995
+   "arquivos": 477,
+   "linhas": 62047
   },
   "src/integrations": {
    "arquivos": 3,
@@ -1152,6 +1152,7 @@
    "whatsapp_messages"
   ],
   "rpcs_sem_definicao": [
+   "calculate_closing_score",
    "get_commission_dashboard",
    "get_territories",
    "get_territory_performance",

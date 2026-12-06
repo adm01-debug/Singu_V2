@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 328,
+ "total": 329,
  "por_tipo": {
-  "contrato": 50,
+  "contrato": 51,
   "e2e": 12,
   "pytest": 9,
   "unit": 255
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 145
+   "arquivos": 146
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -831,6 +831,15 @@
    "testa": [
     "src/components/contact-detail/commercial-tab/ProposalActions.tsx",
     "src/hooks/useContactProposals.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 77,
+   "testa": [
+    "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx"
    ],
    "casos": 5
   },
@@ -3059,6 +3068,7 @@
   "src/components/contact-detail/SalesActivitiesWidget.tsx": 1,
   "src/components/contact-detail/SocialIntelligencePanel.tsx": 1,
   "src/components/contact-detail/SoftDeletePanel.tsx": 1,
+  "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx": 1,
   "src/components/contact-detail/commercial-tab/ProposalActions.tsx": 1,
   "src/components/contact-detail/data-tab/ExtraDataCards.tsx": 1,
   "src/components/crm/NextBestAction.tsx": 1,
@@ -3451,6 +3461,7 @@
    "src/hooks/useBulkSelection.ts",
    "src/hooks/useBusinessAlerts.ts",
    "src/hooks/useCadenceEnrollments.ts",
+   "src/hooks/useCalcularClosingScore.ts",
    "src/hooks/useCampaignRecipients.ts",
    "src/hooks/useCannedResponses.ts",
    "src/hooks/useCarteira.ts",

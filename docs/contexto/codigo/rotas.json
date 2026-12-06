@@ -23256,6 +23256,7 @@
     "useCSATSurveys",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCallback",
     "useCannedResponses",
@@ -23750,6 +23751,7 @@
     "useCSATSurveys",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCannedResponses",
     "useCarnegieAnalysis",
@@ -24325,6 +24327,7 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "calculate_closing_score",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -24423,7 +24426,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1090
+   "arquivos_puxados": 1091
   },
   {
    "protegida": true,

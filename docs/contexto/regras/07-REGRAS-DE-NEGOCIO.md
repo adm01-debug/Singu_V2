@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05d9206fef` · branch `main` · 2026-12-06 05:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54c257e1f8` · branch `main` · 2026-12-06 05:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2676,6 +2676,10 @@ _nenhum item encontrado_
   ```
   recalculate.mutate()}
   ```
+- **botaoCalcular(<Button variant="outline" size="sm" className="h-7 w-full gap-1 text-xs" disabled={calcular.isPending} onClick={()** — `src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx`
+  ```
+  calcular.mutate()}
+  ```
 - **formatCurrency(val: number | null)** — `src/components/contact-detail/commercial-tab/DealsLeadsPipelineCard.tsx`
   ```
   if (val == null) return '—'; return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val);
@@ -4825,7 +4829,7 @@ _nenhum item encontrado_
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +836 linhas — lista completa em `context.json` | |
+| … +838 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4860,7 +4864,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3540 testes em 303 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3546 testes em 304 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5018,6 +5022,7 @@ _nenhum item encontrado_
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |
 | `src/components/auth/__tests__/RequirePermission.test.tsx` | 6 | RequirePermission · bloqueia quem não tem papel atribuído (SEG-010: era fail-open) · não bloqueia quando a consulta de RBAC falhou · libera quando o papel tem a permissão … |
 | `src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx` | 6 | Comissões da equipe · mostra vendedor, negócio e valores · pendente oferece aprovar, e só aprovar · aprovada oferece pagar, e só pagar … |
+| `src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx` | 6 | ClosingScoreCard · nao chama calculate_closing_score ao renderizar · oferece calcular quando o contato ainda nao tem score · chama a RPC com o contato e mostra o score retornado … |
 | `src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx` | 6 | Ações de proposta (máquina de estados das RPCs) · rascunho só oferece Enviar — send_proposal exige status rascunho · Enviar chama send_proposal com o id da proposta · Recusar pede confirmação e manda o motivo digitado … |
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
@@ -5163,8 +5168,7 @@ _nenhum item encontrado_
 | `tests/e2e/ai-gateway-heatmap.spec.ts` | 2 | AI Gateway heatmap · rota /admin/error-budget não quebra o bundle |
 | `tests/stress/batch-processing.test.ts` | 2 | Stress: Batch Processing Simulation · should handle large batches without memory overflow (simulated) |
 | `src/components/contact-detail/SalesActivitiesWidget.test.tsx` | 1 | informa que não existe vínculo com o contato sem consultar atividades por nome |
-| `src/hooks/useModalHistory.test.tsx` | 1 | mantém uma entrada e fecha com o callback atual após rerender |
-| … +3 linhas — lista completa em `context.json` | | |
+| … +4 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

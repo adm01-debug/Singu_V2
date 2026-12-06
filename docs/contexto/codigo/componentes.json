@@ -4118,9 +4118,10 @@
     "ClosingScoreCard"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 125,
    "dominio": "components/contact-detail",
    "hooks_locais": [
+    "useCalcularClosingScore",
     "useClosingScoreView"
    ],
    "tabelas": [],
@@ -14536,7 +14537,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 558,
+   "usado_por": 559,
    "orfao": false
   },
   {

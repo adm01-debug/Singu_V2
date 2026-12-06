@@ -2671,9 +2671,11 @@
   ],
   "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/external-data-card.tsx",
    "src/components/ui/progress.tsx",
+   "src/hooks/useCalcularClosingScore.ts",
    "src/hooks/useClosingScoreView.ts"
   ],
   "src/components/contact-detail/commercial-tab/DealVelocityCard.tsx": [
@@ -8208,6 +8210,10 @@
   ],
   "src/hooks/useCadenceEnrollments.ts": [
    "src/lib/externalData.ts"
+  ],
+  "src/hooks/useCalcularClosingScore.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
   ],
   "src/hooks/useCampaignRecipients.ts": [
    "src/hooks/useAuth.tsx",
