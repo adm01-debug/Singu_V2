@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36fef898f5` · branch `main` · 2026-12-06 07:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3e827054f` · branch `main` · 2026-12-06 07:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -604,6 +604,8 @@ _nenhum item encontrado_
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `batch_calculate_customer_health` chamada mas não definida nas migrations/types | `src/hooks/useRecalculoEmLote.ts` |
+| rpc | RPC `calculate_all_rfm` chamada mas não definida nas migrations/types | `src/hooks/useRecalculoEmLote.ts` |
 | rpc | RPC `calculate_closing_score` chamada mas não definida nas migrations/types | `src/hooks/useCalcularClosingScore.ts` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
@@ -617,9 +619,7 @@ _nenhum item encontrado_
 | rpc | RPC `log_audit` chamada mas não definida nas migrations/types | `src/components/security/DeleteAccountDialog.tsx` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
-| rpc | RPC `rpc_fantasma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
-| rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| … +74 linhas — lista completa em `context.json` | | |
+| … +76 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

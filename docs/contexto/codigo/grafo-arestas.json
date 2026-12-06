@@ -6620,6 +6620,11 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/recalculo/BotoesRecalculoEmLote.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useRecalculoEmLote.ts"
+  ],
   "src/components/recently-viewed/RecentlyViewedSection.tsx": [
    "src/components/ui/optimized-avatar.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -9348,6 +9353,10 @@
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
+  "src/hooks/useRecalculoEmLote.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/hooks/useRecentlyViewed.ts": [
    "src/hooks/useAuth.tsx"
   ],
@@ -10122,6 +10131,7 @@
    "src/components/navigation/SmartBreadcrumbs.tsx",
    "src/components/neuromarketing/index.ts",
    "src/components/nlp/index.ts",
+   "src/components/recalculo/BotoesRecalculoEmLote.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/triggers/AdvancedTriggersPanel.tsx",
    "src/components/triggers/TemplatePerformanceComparison.tsx",
@@ -10441,6 +10451,7 @@
    "src/components/customer-success/NPSDistributionChart.tsx",
    "src/components/customer-success/QBRTimeline.tsx",
    "src/components/customer-success/RenewalPipelineList.tsx",
+   "src/components/recalculo/BotoesRecalculoEmLote.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",

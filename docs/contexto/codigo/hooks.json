@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 433,
+ "total": 434,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -8487,6 +8487,31 @@
     "src/components/notifications/NotificationCenter.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRecalculoEmLote.ts",
+   "hooks_exportados": [
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/recalculo/BotoesRecalculoEmLote.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRecentlyViewed.ts",

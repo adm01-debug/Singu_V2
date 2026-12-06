@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36fef898f5bf0d2121335e74f3971ec3580d4282",
+  "commit": "f3e827054fee9b9724fa3af66ea9893ce2df529b",
   "branch": "main",
-  "data_commit": "2026-12-06T04:32:53-03:00",
+  "data_commit": "2026-12-06T04:56:23-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3e8270",
+    "data": "2026-12-06",
+    "assunto": "feat: recalculo em lote de health score e RFM na interface (#525)"
+   },
    {
     "sha": "36fef89",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "7b833a0",
     "data": "2026-12-04",
     "assunto": "fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)"
-   },
-   {
-    "sha": "d4f49b2",
-    "data": "2026-12-03",
-    "assunto": "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)"
    }
   ],
-  "arquivos_mudados_7d": 321,
+  "arquivos_mudados_7d": 325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -222,16 +222,16 @@
     "mudancas": 15
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "inventario/estado/edges.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "package.json",
     "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/Analytics.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 7
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Analytics.tsx",
     "mudancas": 6
    },
    {
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4094,
-  "arquivos_codigo": 2390,
-  "linhas_codigo": 438225,
+  "arquivos_total": 4097,
+  "arquivos_codigo": 2393,
+  "linhas_codigo": 438467,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
-  "modulos": 149,
-  "componentes": 1107,
-  "hooks": 433,
+  "modulos": 150,
+  "componentes": 1108,
+  "hooks": 434,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 333,
+  "testes": 334,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1051,
-   "linhas": 155683
+   "arquivos": 1052,
+   "linhas": 155758
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 478,
-   "linhas": 62108
+   "arquivos": 480,
+   "linhas": 62267
   },
   "src/integrations": {
    "arquivos": 3,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 35065
+   "linhas": 35073
   },
   "src/store": {
    "arquivos": 1,
@@ -1152,6 +1152,8 @@
    "whatsapp_messages"
   ],
   "rpcs_sem_definicao": [
+   "batch_calculate_customer_health",
+   "calculate_all_rfm",
    "calculate_closing_score",
    "get_commission_dashboard",
    "get_territories",

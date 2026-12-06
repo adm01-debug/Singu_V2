@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 333,
+ "total": 334,
  "por_tipo": {
-  "contrato": 52,
+  "contrato": 53,
   "e2e": 12,
   "pytest": 9,
   "unit": 258
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 130
+   "arquivos": 131
   },
   {
    "padrao": "tests/",
@@ -1976,6 +1976,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 92,
+   "testa": [
+    "src/hooks/useRecalculoEmLote.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -3257,6 +3266,7 @@
   "src/hooks/useProposalActions.ts": 1,
   "src/hooks/useRFMAnalysis.ts": 2,
   "src/hooks/useRapportSources.ts": 1,
+  "src/hooks/useRecalculoEmLote.ts": 1,
   "src/hooks/useReportsAnalytics.ts": 1,
   "src/hooks/useRestoreEntity.ts": 3,
   "src/hooks/useSequenceProcessor.ts": 1,

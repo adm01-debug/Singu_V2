@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1107,
+ "total": 1108,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -12797,6 +12797,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/recalculo/BotoesRecalculoEmLote.tsx",
+   "exports": [
+    "BotaoRecalcularHealthScores",
+    "BotaoRecalcularRfmEmpresas"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "dominio": "components/recalculo",
+   "hooks_locais": [
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/recently-viewed/RecentlyViewedSection.tsx",
    "exports": [
     "RecentlyViewedSection"
@@ -14472,7 +14490,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -14537,7 +14555,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 559,
+   "usado_por": 560,
    "orfao": false
   },
   {
@@ -16325,7 +16343,7 @@
     "Analytics"
    ],
    "export_default": "Analytics",
-   "linhas": 438,
+   "linhas": 442,
    "dominio": "pages",
    "hooks_locais": [
     "useActivityOverview",
@@ -16917,7 +16935,7 @@
     "CustomerSuccess"
    ],
    "export_default": "CustomerSuccess",
-   "linhas": 107,
+   "linhas": 111,
    "dominio": "pages",
    "hooks_locais": [
     "useCSAccounts"

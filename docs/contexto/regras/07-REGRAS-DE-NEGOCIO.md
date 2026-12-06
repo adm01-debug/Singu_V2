@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36fef898f5` · branch `main` · 2026-12-06 07:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3e827054f` · branch `main` · 2026-12-06 07:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2163,6 +2163,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **rfmOffersSchema** (`src/hooks/useRFMAnalysis.ts`, z.array):
   ```ts
   z.object({ id: z.string().min(1).nullish(), offerType: z.string(), description: z.string(), discountPercent: z.number().optional(), validDays: z.number(), reason: z.string(), })
+  ```
+- **retornoHealth** (`src/hooks/useRecalculoEmLote.ts`, z.object):
+  ```ts
+  { success: z.boolean(), customers_processed: z.number().int().nonnegative(), }
   ```
 - **pendingManualStepSchema** (`src/hooks/useSequences.ts`, z.object):
   ```ts
@@ -4868,7 +4872,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3569 testes em 308 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3575 testes em 309 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5045,6 +5049,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/contact-detail-external-retry.test.tsx` | 6 | Consulta do contato disponível apenas na fonte externa · limpa somente a ficha cuja ausência foi confirmada nas duas fontes; cache=%s · limita retries de indisponibilidade sem declarar ausência; cache=%s · Recuperação da ficha com o cliente externo real e transporte simulado … |
 | `src/hooks/__tests__/create-task-contract.test.ts` | 6 | montarArgsCriarTarefa · usa apenas nomes de argumento que a RPC aceita · sempre envia os dois argumentos sem valor padrão · descarta campos do Task que a RPC não recebe … |
 | `src/hooks/__tests__/useCommissions.contract.test.tsx` | 6 | Contrato do painel de comissões · pede o painel com o próprio uid — outro uid a RPC recusa · falha em vez de somar undefined quando o painel vem fora do contrato · lê só as colunas que existem em commissions, mais recentes primeiro … |
+| `src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx` | 6 | useRecalcularHealthScores · chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados · propaga erro do banco como toast de erro · useRecalcularRfmEmpresas … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
@@ -5171,8 +5176,7 @@ _nenhum item encontrado_
 | `src/lib/deployAllScript.test.ts` | 2 | deploy-all.sh · mantém %s com autenticação customizada |
 | `src/pages/NPS.contract.test.tsx` | 2 | Pesquisas pendentes na tela NPS · inclui pending e sent na aba Pendentes e permite registrar uma resposta |
 | `supabase/functions/external-data/index.test.ts` | 2 | external-data: rejects unauthenticated requests · external-data: handles OPTIONS preflight |
-| `supabase/functions/voice-to-text/index.test.ts` | 2 | voice-to-text: rejects unauthenticated requests · voice-to-text: handles OPTIONS preflight |
-| … +8 linhas — lista completa em `context.json` | | |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5478,6 +5482,7 @@ _nenhum item encontrado_
 | UPDATE (em `deals`) antes do RETURN FOUND, então uma proposta aceita sem negócio | `src/hooks/useProposalActions.ts` |
 | ').eq('user_id', user!.id).order('priority', { ascending: true }).limit(20), | `src/hooks/useRFMSegmentConfig.ts` |
 | ').eq('user_id', user!.id).order('created_at', { ascending: false }).limit(1), | `src/hooks/useRFMSegmentConfig.ts` |
+| apenas por acao explicita do usuario — nunca no render. | `src/hooks/useRecalculoEmLote.ts` |
 | tela. Idempotente: dispara apenas quando algum dos valores muda. | `src/hooks/useReportInfiniteScrollProgress.ts` |
 | ').order('closer_nome', { ascending: true }).limit(500), | `src/hooks/useRodizioEquipe.ts` |
 | ').order('sdr_nome', { ascending: true }).limit(500), | `src/hooks/useRodizioEquipe.ts` |
@@ -5657,5 +5662,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_customization_demand LIMIT 20) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| … +97 linhas — lista completa em `context.json` | |
+| … +98 linhas — lista completa em `context.json` | |

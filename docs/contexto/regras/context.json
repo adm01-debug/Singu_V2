@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "36fef898f5bf0d2121335e74f3971ec3580d4282",
+  "sha": "f3e827054fee9b9724fa3af66ea9893ce2df529b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 07:35 UTC",
-  "files_total": 4199,
-  "code_files": 3712,
-  "code_lines": 497612
+  "generated_at": "2026-12-06 07:59 UTC",
+  "files_total": 4202,
+  "code_files": 3715,
+  "code_lines": 497854
  },
  "version": "1.3.2",
- "facts_hash": "c0c5ec8dad6501b9",
+ "facts_hash": "ae3135267fad2359",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1248,
-   ".ts": 975,
+   ".tsx": 1250,
+   ".ts": 976,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -101637,9 +101637,11 @@
      "voice-to-text"
     ],
     "rpc_transitive": [
+     "batch_calculate_customer_health",
+     "calculate_all_rfm",
      "has_role"
     ],
-    "deps_count": 287
+    "deps_count": 290
    },
    {
     "path": "",
@@ -102358,10 +102360,12 @@
      "validate-access"
     ],
     "rpc_transitive": [
+     "batch_calculate_customer_health",
+     "calculate_all_rfm",
      "compute_account_health",
      "cs_renewal_pipeline"
     ],
-    "deps_count": 28
+    "deps_count": 31
    },
    {
     "path": "",
@@ -109014,7 +109018,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1051,
+  "components_count": 1052,
   "hooks": [
    {
     "name": "useContacts",
@@ -111205,6 +111209,14 @@
     "file": "src/hooks/useRealtimeNotifications.ts"
    },
    {
+    "name": "useRecalcularHealthScores",
+    "file": "src/hooks/useRecalculoEmLote.ts"
+   },
+   {
+    "name": "useRecalcularRfmEmpresas",
+    "file": "src/hooks/useRecalculoEmLote.ts"
+   },
+   {
     "name": "useRecentlyViewed",
     "file": "src/hooks/useRecentlyViewed.ts"
    },
@@ -112760,8 +112772,8 @@
   },
   {
    "module": "src/components",
-   "files": 1051,
-   "lines": 155683,
+   "files": 1052,
+   "lines": 155758,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113215,8 +113227,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 478,
-   "lines": 62108,
+   "files": 480,
+   "lines": 62267,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113793,7 +113805,7 @@
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 35065,
+   "lines": 35073,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121215,11 +121227,17 @@
    ]
   },
   "rpc": {
+   "batch_calculate_customer_health": [
+    "src/hooks/useRecalculoEmLote.ts"
+   ],
    "buyer_add_comment": [
     "src/hooks/useDealRooms.ts"
    ],
    "buyer_toggle_milestone": [
     "src/hooks/useDealRooms.ts"
+   ],
+   "calculate_all_rfm": [
+    "src/hooks/useRecalculoEmLote.ts"
    ],
    "calculate_closing_score": [
     "src/hooks/useCalcularClosingScore.ts"
@@ -123899,6 +123917,14 @@
     "name": "rfmOffersSchema",
     "kind": "array",
     "body": "z.object({ id: z.string().min(1).nullish(), offerType: z.string(), description: z.string(), discountPercent: z.number().optional(), validDays: z.number(), reason: z.string(), })",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useRecalculoEmLote.ts",
+    "name": "retornoHealth",
+    "kind": "object",
+    "body": "{ success: z.boolean(), customers_processed: z.number().int().nonnegative(), }",
     "refines": [],
     "chain": []
    },
@@ -131035,6 +131061,10 @@
    {
     "file": "src/hooks/useRFMSegmentConfig.ts",
     "text": "').eq('user_id', user!.id).order('created_at', { ascending: false }).limit(1),"
+   },
+   {
+    "file": "src/hooks/useRecalculoEmLote.ts",
+    "text": "apenas por acao explicita do usuario — nunca no render."
    },
    {
     "file": "src/hooks/useReportInfiniteScrollProgress.ts",
@@ -184249,6 +184279,30 @@
    {
     "file": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
     "name": "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "name": "useRecalcularHealthScores"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "name": "chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "name": "propaga erro do banco como toast de erro"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "name": "useRecalcularRfmEmpresas"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "name": "avisa quando nenhuma empresa estava pendente"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "name": "anuncia quantas empresas foram recalculadas"
    },
    {
     "file": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
@@ -243771,6 +243825,20 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `batch_calculate_customer_health` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useRecalculoEmLote.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `calculate_all_rfm` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useRecalculoEmLote.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `calculate_closing_score` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useCalcularClosingScore.ts"
@@ -264485,6 +264553,14 @@
     "%s despacha %s"
    ]
   },
+  "src/components/recalculo/BotoesRecalculoEmLote.tsx": {
+   "path": "src/components/recalculo/BotoesRecalculoEmLote.tsx",
+   "lines": 75,
+   "exports": [
+    "function BotaoRecalcularHealthScores",
+    "function BotaoRecalcularRfmEmpresas"
+   ]
+  },
   "src/components/recently-viewed/RecentlyViewedSection.tsx": {
    "path": "src/components/recently-viewed/RecentlyViewedSection.tsx",
    "lines": 69,
@@ -284456,6 +284532,34 @@
     "20"
    ]
   },
+  "src/hooks/useRecalculoEmLote.ts": {
+   "path": "src/hooks/useRecalculoEmLote.ts",
+   "lines": 67,
+   "exports": [
+    "function useRecalcularHealthScores",
+    "function useRecalcularRfmEmpresas"
+   ],
+   "rpc": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm"
+   ],
+   "zod": [
+    {
+     "name": "retornoHealth",
+     "kind": "object",
+     "body": "{ success: z.boolean(), customers_processed: z.number().int().nonnegative(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "apenas por acao explicita do usuario — nunca no render."
+   ],
+   "hooks": [
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas"
+   ]
+  },
   "src/hooks/useRecentlyViewed.ts": {
    "path": "src/hooks/useRecentlyViewed.ts",
    "lines": 60,
@@ -289444,6 +289548,19 @@
     "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
    ]
   },
+  "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "useRecalcularHealthScores",
+    "chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados",
+    "propaga erro do banco como toast de erro",
+    "useRecalcularRfmEmpresas",
+    "avisa quando nenhuma empresa estava pendente",
+    "anuncia quantas empresas foram recalculadas"
+   ]
+  },
   "src/hooks/approach/approachTypes.ts": {
    "path": "src/hooks/approach/approachTypes.ts",
    "lines": 99,
@@ -292924,7 +293041,7 @@
   },
   "src/pages/Analytics.tsx": {
    "path": "src/pages/Analytics.tsx",
-   "lines": 438,
+   "lines": 442,
    "exports": [
     "default Analytics"
    ],
@@ -293366,7 +293483,7 @@
   },
   "src/pages/CustomerSuccess.tsx": {
    "path": "src/pages/CustomerSuccess.tsx",
-   "lines": 107,
+   "lines": 111,
    "exports": [
     "function CustomerSuccess"
    ],
@@ -315280,10 +315397,23 @@
   }
  },
  "git": {
-  "sha": "36fef898f5bf0d2121335e74f3971ec3580d4282",
+  "sha": "f3e827054fee9b9724fa3af66ea9893ce2df529b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f3e8270",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: recalculo em lote de health score e RFM na interface (#525)",
+    "files": [
+     "src/components/recalculo/BotoesRecalculoEmLote.tsx",
+     "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+     "src/hooks/useRecalculoEmLote.ts",
+     "src/pages/Analytics.tsx",
+     "src/pages/CustomerSuccess.tsx"
+    ]
+   },
    {
     "sha": "36fef89",
     "date": "2026-12-06",
@@ -315633,24 +315763,12 @@
      "supabase/functions/_shared/system-health-contract_test.ts",
      "supabase/functions/system-health/index.ts"
     ]
-   },
-   {
-    "sha": "44bc5ea",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
-     "supabase/functions/_shared/edge-test-harness.ts",
-     "supabase/functions/conversation-analyzer/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    10
+    9
    ],
    [
     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
@@ -315678,10 +315796,6 @@
    ],
    [
     "supabase/functions/_shared/validation-contract_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/conversation-analyzer/index.ts",
     2
    ],
    [
@@ -315717,15 +315831,19 @@
     2
    ],
    [
-    "src/components/nlp/NLPConversionMetrics.tsx",
+    "src/components/recalculo/BotoesRecalculoEmLote.tsx",
     1
    ],
    [
-    "src/domain/__tests__/relationshipStages.test.ts",
+    "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
     1
    ],
    [
-    "src/domain/relationshipStages.ts",
+    "src/hooks/useRecalculoEmLote.ts",
+    1
+   ],
+   [
+    "src/pages/Analytics.tsx",
     1
    ]
   ]

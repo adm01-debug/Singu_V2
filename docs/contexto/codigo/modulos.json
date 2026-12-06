@@ -555,6 +555,8 @@
     "useRapportSources",
     "useRealtimeNotifications",
     "useRecalcAccountHealth",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentActivity",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -1075,8 +1077,10 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
     "buyer_add_comment",
     "buyer_toggle_milestone",
+    "calculate_all_rfm",
     "calculate_closing_score",
     "check_relationship_consistency",
     "cleanup_behavioral_regen_queue",
@@ -6145,6 +6149,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -6381,6 +6387,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -7201,6 +7209,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -7440,6 +7450,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -8390,6 +8402,54 @@
    ],
    "pacotes_externos": [
     "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/recalculo",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 75,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "error_logs"
+   ],
+   "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "PROD",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "pacotes_externos": [
     "lucide-react"
    ]
   },
@@ -9706,6 +9766,7 @@
     "components/pwa",
     "components/quick-actions",
     "components/quick-add",
+    "components/recalculo",
     "components/recently-viewed",
     "components/reports",
     "components/revops",
@@ -10367,9 +10428,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 399,
+   "arquivos": 400,
    "testes": 30,
-   "linhas": 53671,
+   "linhas": 53738,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10868,6 +10929,8 @@
     "useRapportSources",
     "useRealtimeNotifications",
     "useRecalcAccountHealth",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentActivity",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -11597,6 +11660,8 @@
     "useRapportSources",
     "useRBAC",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendationAudit",
     "useMotionSafe",
@@ -12047,8 +12112,10 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
     "buyer_add_comment",
     "buyer_toggle_milestone",
+    "calculate_all_rfm",
     "calculate_closing_score",
     "compute_account_health",
     "compute_attribution",
@@ -12380,8 +12447,10 @@
      "win_loss_records"
     ],
     "rpcs": [
+     "batch_calculate_customer_health",
      "buyer_add_comment",
      "buyer_toggle_milestone",
+     "calculate_all_rfm",
      "calculate_closing_score",
      "compute_account_health",
      "compute_attribution",
@@ -12485,6 +12554,7 @@
     "components/proactive-intelligence",
     "components/quick-actions",
     "components/quick-add",
+    "components/recalculo",
     "components/recently-viewed",
     "components/reports",
     "components/revops",
@@ -12561,7 +12631,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 34,
+   "testes": 35,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13201,7 +13271,7 @@
    "modulo": "pages",
    "arquivos": 119,
    "testes": 10,
-   "linhas": 26601,
+   "linhas": 26609,
    "itens_menu": [
     "ABM",
     "Análise PNL",
@@ -13895,6 +13965,8 @@
     "useRapportSources",
     "useRealtimeNotifications",
     "useRecalcAccountHealth",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentActivity",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -14398,8 +14470,10 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
     "buyer_add_comment",
     "buyer_toggle_milestone",
+    "calculate_all_rfm",
     "calculate_closing_score",
     "check_relationship_consistency",
     "compute_account_health",
@@ -14602,6 +14676,7 @@
     "components/playbooks",
     "components/proactive-intelligence",
     "components/quick-actions",
+    "components/recalculo",
     "components/reports",
     "components/revops",
     "components/search",
@@ -14957,6 +15032,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -15209,6 +15286,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "cleanup_behavioral_regen_queue",
     "compute_attribution",
     "enroll_contact_in_workflow",

@@ -78657,6 +78657,11 @@
  ],
  "rpcs_usadas_no_codigo": [
   {
+   "nome": "batch_calculate_customer_health",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "buyer_add_comment",
    "definida": true,
    "usada_em": 1
@@ -78664,6 +78669,11 @@
   {
    "nome": "buyer_toggle_milestone",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "calculate_all_rfm",
+   "definida": false,
    "usada_em": 1
   },
   {

@@ -335,6 +335,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecommendationAudit",
@@ -739,6 +741,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecommendationAudit",
@@ -967,6 +971,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -1052,7 +1058,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 908
+   "arquivos_puxados": 910
   },
   {
    "protegida": false,
@@ -1377,6 +1383,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -1739,6 +1747,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -1941,6 +1951,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -2021,7 +2033,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -2317,6 +2329,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -2679,6 +2693,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -2881,6 +2897,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -2961,7 +2979,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 809
+   "arquivos_puxados": 811
   },
   {
    "protegida": true,
@@ -3257,6 +3275,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -3619,6 +3639,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -3821,6 +3843,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -3901,7 +3925,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -4314,6 +4338,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -4677,6 +4703,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -4879,6 +4907,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -4959,7 +4989,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -5320,6 +5350,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -5682,6 +5714,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -5884,6 +5918,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -5964,7 +6000,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -6696,6 +6732,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -7058,6 +7096,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -7260,6 +7300,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -7340,7 +7382,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 803
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -7638,6 +7680,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -8005,6 +8049,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -8210,6 +8256,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -8290,7 +8338,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -8729,6 +8777,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -9091,6 +9141,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -9295,6 +9347,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -9375,7 +9429,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 803
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -9728,6 +9782,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -10095,6 +10151,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -10298,6 +10356,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -10378,7 +10438,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -10674,6 +10734,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -11037,6 +11099,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -11240,6 +11304,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -11320,7 +11386,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -11894,6 +11960,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -12257,6 +12325,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -12461,6 +12531,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -12541,7 +12613,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -12879,6 +12951,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -13242,6 +13316,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -13445,6 +13521,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -13525,7 +13603,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -13823,6 +13901,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -14185,6 +14265,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -14387,6 +14469,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -14467,7 +14551,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -14819,6 +14903,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -15182,6 +15268,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -15386,6 +15474,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -15467,7 +15557,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": false,
@@ -15811,6 +15901,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -16173,6 +16265,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -16375,6 +16469,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -16455,7 +16551,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -16751,6 +16847,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -17113,6 +17211,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -17315,6 +17415,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -17395,7 +17497,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -17753,6 +17855,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -18115,6 +18219,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -18317,6 +18423,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -18397,7 +18505,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -18695,6 +18803,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -19059,6 +19169,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -19263,6 +19375,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -19343,7 +19457,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 809
   },
   {
    "protegida": true,
@@ -19640,6 +19754,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -20003,6 +20119,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -20205,6 +20323,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -20285,7 +20405,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -20587,6 +20707,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -20954,6 +21076,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -21156,6 +21280,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -21236,7 +21362,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -21606,6 +21732,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -21968,6 +22096,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -22170,6 +22300,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -22250,7 +22382,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -22547,6 +22679,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -22909,6 +23043,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -23111,6 +23247,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -23191,7 +23329,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -23577,6 +23715,8 @@
     "useRapportPoints",
     "useRapportSources",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -24048,6 +24188,8 @@
     "useRapportPoints",
     "useRapportSources",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -24327,6 +24469,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "calculate_closing_score",
     "compute_attribution",
     "enroll_contact_in_workflow",
@@ -24426,7 +24570,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1093
+   "arquivos_puxados": 1095
   },
   {
    "protegida": true,
@@ -24753,6 +24897,8 @@
     "useRapportPoints",
     "useRapportSources",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -25147,6 +25293,8 @@
     "useRapportPoints",
     "useRapportSources",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -25356,6 +25504,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -25441,7 +25591,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 881
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -25737,6 +25887,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -26099,6 +26251,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -26301,6 +26455,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -26381,7 +26537,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -26677,6 +26833,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -27039,6 +27197,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -27241,6 +27401,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -27321,7 +27483,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -27383,6 +27545,8 @@
     "useQuery",
     "useQueryClient",
     "useRecalcAccountHealth",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecordSignal",
     "useRef",
     "useRenewals",
@@ -27402,6 +27566,8 @@
     "useNPS",
     "useQBRs",
     "useRecalcAccountHealth",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecordSignal",
     "useRenewals",
     "useSubmitNPS",
@@ -27418,6 +27584,8 @@
     "error_logs"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_account_health",
     "cs_renewal_pipeline"
    ],
@@ -27429,7 +27597,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -28092,6 +28260,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -28454,6 +28624,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -28656,6 +28828,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -28736,7 +28910,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -29032,6 +29206,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -29394,6 +29570,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -29596,6 +29774,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -29676,7 +29856,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": false,
@@ -30078,6 +30258,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -30440,6 +30622,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -30642,6 +30826,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -30722,7 +30908,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -31022,6 +31208,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -31389,6 +31577,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -31598,6 +31788,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -31678,7 +31870,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 812
+   "arquivos_puxados": 814
   },
   {
    "protegida": true,
@@ -32004,6 +32196,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -32399,6 +32593,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -32612,6 +32808,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -32695,7 +32893,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 877
   },
   {
    "protegida": true,
@@ -33133,6 +33331,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -33497,6 +33697,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -33700,6 +33902,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -33780,7 +33984,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": false,
@@ -34301,6 +34505,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -34664,6 +34870,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -34866,6 +35074,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -34946,7 +35156,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -35244,6 +35454,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -35608,6 +35820,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -35810,6 +36024,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -35890,7 +36106,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -36251,6 +36467,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -36613,6 +36831,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -36815,6 +37035,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -36895,7 +37117,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 803
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -37192,6 +37414,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -37554,6 +37778,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -37756,6 +37982,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -37836,7 +38064,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -38135,6 +38363,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -38499,6 +38729,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -38701,6 +38933,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -38781,7 +39015,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -39077,6 +39311,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -39439,6 +39675,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -39641,6 +39879,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -39721,7 +39961,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -40018,6 +40258,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -40380,6 +40622,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -40583,6 +40827,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -40663,7 +40909,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 803
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -41018,6 +41264,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -41389,6 +41637,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -41597,6 +41847,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -41678,7 +41930,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 809
   },
   {
    "protegida": true,
@@ -41980,6 +42232,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -42351,6 +42605,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -42559,6 +42815,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -42641,7 +42899,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -42938,6 +43196,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -43300,6 +43560,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -43502,6 +43764,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -43582,7 +43846,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -43879,6 +44143,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -44242,6 +44508,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -44445,6 +44713,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -44525,7 +44795,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -44821,6 +45091,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -45183,6 +45455,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -45385,6 +45659,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -45465,7 +45741,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -46083,6 +46359,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -46445,6 +46723,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -46647,6 +46927,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -46727,7 +47009,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -47254,6 +47536,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -47616,6 +47900,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -47818,6 +48104,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -47898,7 +48186,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -48195,6 +48483,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -48557,6 +48847,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -48759,6 +49051,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -48839,7 +49133,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -49137,6 +49431,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -49499,6 +49795,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -49701,6 +49999,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -49781,7 +50081,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -50078,6 +50378,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -50442,6 +50744,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -50645,6 +50949,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -50726,7 +51032,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 809
+   "arquivos_puxados": 811
   },
   {
    "protegida": true,
@@ -51074,6 +51380,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -51436,6 +51744,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -51638,6 +51948,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -51718,7 +52030,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -52014,6 +52326,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -52376,6 +52690,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -52578,6 +52894,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -52658,7 +52976,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -53012,6 +53330,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -53378,6 +53698,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -53580,6 +53902,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -53660,7 +53984,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -54017,6 +54341,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -54379,6 +54705,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -54581,6 +54909,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -54661,7 +54991,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -54957,6 +55287,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -55319,6 +55651,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -55521,6 +55855,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -55601,7 +55937,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -56199,6 +56535,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -56562,6 +56900,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -56765,6 +57105,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -56845,7 +57187,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 809
   },
   {
    "protegida": true,
@@ -57147,6 +57489,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentActivity",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -57518,6 +57862,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentActivity",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
@@ -57725,6 +58071,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -57805,7 +58153,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 808
+   "arquivos_puxados": 810
   },
   {
    "protegida": false,
@@ -58368,6 +58716,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -58730,6 +59080,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -58932,6 +59284,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -59012,7 +59366,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": false,
@@ -59453,6 +59807,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -59815,6 +60171,8 @@
     "useRapportIntel",
     "useRapportIntelList",
     "useRealtimeNotifications",
+    "useRecalcularHealthScores",
+    "useRecalcularRfmEmpresas",
     "useRecentlyViewed",
     "useRecommendPlaybooks",
     "useRecomputeAllLeads",
@@ -60017,6 +60375,8 @@
     "win_loss_records"
    ],
    "rpcs": [
+    "batch_calculate_customer_health",
+    "calculate_all_rfm",
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
@@ -60097,7 +60457,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 804
   },
   {
    "protegida": false,
