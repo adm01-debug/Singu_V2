@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b316fa29da` · branch `main` · 2026-12-06 12:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fcbb0dfaa` · branch `main` · 2026-12-06 12:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2165,6 +2165,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { ...nextActionFields, id: z.string().min(1), expected_outcome: z.string().nullable(), status: z.string().nullish(), completed_at: z.string().nullish(), completion_notes: z.string().nullish(), edited_script: z.string().nullish(), contextual_tone: z.string().nullish(), was_successful: z.boolean().nullish(), }
   ```
+- **contatoOrfaoSchema** (`src/hooks/usePendenciasCadastro.ts`, z.array):
+  ```ts
+  z.object({ contact_id: z.string(), nome: z.string().nullable(), created_at: z.string(), }),
+  ```
+- **empresaSemCnpjSchema** (`src/hooks/usePendenciasCadastro.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), nome: z.string().nullable(), status: z.string().nullable(), created_at: z.string(), }),
+  ```
 - **discProfileSchema** (`src/hooks/usePortfolioCompatibility.ts`, z.enum):
   ```ts
   ['D', 'I', 'S', 'C']
@@ -3901,6 +3909,7 @@ _nenhum item encontrado_
 | `TAMANHO_PAGINA` | `25` | `src/pages/Workspaces.tsx` |
 | `PAGE_SIZE` | `50` | `src/pages/admin/BehavioralRegenAudit.tsx` |
 | `JANELA_DIAS` | `7` | `src/pages/admin/Observability.tsx` |
+| `LIMITE` | `20` | `src/pages/cadastro/PendenciasPanel.tsx` |
 | `RENDER_BATCH` | `100` | `src/pages/contatos/ContatosContent.tsx` |
 | `RENDER_BATCH` | `60` | `src/pages/empresas/EmpresasContent.tsx` |
 | `PAGE_SIZE` | `500` | `src/pages/mapa/companyQueries.ts` |
@@ -4879,7 +4888,7 @@ _nenhum item encontrado_
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +842 linhas — lista completa em `context.json` | |
+| … +843 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4914,7 +4923,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3603 testes em 313 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3610 testes em 314 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5069,6 +5078,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts` | 7 | relações dos gatilhos estendidos · todo conflito estendido passa a ser detectado · toda sinergia estendida passa a ser detectada · não perde nem altera nenhuma relação que já estava em uso … |
 | `src/hooks/__tests__/talk-ratio-medicao.test.ts` | 7 | analyzeTalkRatio · não devolve proporção de fala: ela exige os dois lados da conversa · separa pergunta aberta de fechada pelos padrões do módulo · conta escuta ativa e reconhecimento a partir do texto … |
 | `src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx` | 7 | useConcentracaoCarteira · chama get_customer_concentration e valida o payload · rejeita risco fora do dominio esperado · propaga erro do RPC … |
+| `src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx` | 7 | usePendenciasCadastro · busca contatos sem empresa com o limite informado · busca empresas sem CNPJ com o limite informado · trata retorno nulo como lista vazia … |
 | `src/hooks/__tests__/useVazamentosFunil.contract.test.tsx` | 7 | useVazamentosFunil · chama get_funnel_leakage_analysis com o periodo e valida o payload · falha quando o payload perde um indicador · propaga erro do RPC … |
 | `src/hooks/dashboard/__tests__/topCompanies.test.ts` | 7 | calcularTopCompanies (CORE-052) · ordena por interacoes e soma contatos e score por empresa · ignora interacao de contato que nao pertence a nenhuma empresa carregada · ignora contato cuja empresa nao esta na lista carregada … |
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
@@ -5217,8 +5227,7 @@ _nenhum item encontrado_
 | `src/hooks/useIsAdmin.test.tsx` | 2 | Consulta de papel administrativo · diferencia falha de consulta e permite recuperar a permissão confirmada |
 | `src/hooks/useRestoreEntity.test.tsx` | 2 | restauração do snapshot de um contato · preserva a identidade sem reenviar nome gerado nem alterar o snapshot original |
 | `src/hooks/__tests__/auth-logger.contract.test.tsx` | 2 | Identidade global do logger · mantém o usuário em rotas sem AppLayout e limpa a identidade na troca e saída |
-| `src/hooks/__tests__/company-history-null-contract.test.tsx` | 2 | Nulabilidade do histórico unificado de empresa · preserva todas as interações legadas com fallback de tipo e canal |
-| … +13 linhas — lista completa em `context.json` | | |
+| … +14 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

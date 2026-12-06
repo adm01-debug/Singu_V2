@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 438,
+ "total": 439,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -7908,6 +7908,30 @@
     "src/pages/admin/AdminSegurancaPage.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePendenciasCadastro.ts",
+   "hooks_exportados": [
+    "useContatosSemEmpresa",
+    "useEmpresasSemCnpj"
+   ],
+   "linhas": 53,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_companies_without_cnpj",
+    "get_orphan_contacts"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/cadastro/PendenciasPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePendingFollowups.ts",

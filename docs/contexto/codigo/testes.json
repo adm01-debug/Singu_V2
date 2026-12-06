@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 338,
+ "total": 339,
  "por_tipo": {
-  "contrato": 57,
+  "contrato": 58,
   "e2e": 12,
   "pytest": 9,
   "unit": 258
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 135
+   "arquivos": 136
   },
   {
    "padrao": "tests/",
@@ -1994,6 +1994,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 86,
+   "testa": [
+    "src/hooks/usePendenciasCadastro.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 92,
@@ -3297,6 +3306,7 @@
   "src/hooks/useModalHistory.ts": 2,
   "src/hooks/useNextBestAction.ts": 2,
   "src/hooks/useNpsSurveys.ts": 3,
+  "src/hooks/usePendenciasCadastro.ts": 1,
   "src/hooks/usePendingFollowups.ts": 2,
   "src/hooks/usePipeline.ts": 4,
   "src/hooks/usePortfolioCompatibility.ts": 1,

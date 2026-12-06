@@ -78802,6 +78802,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_companies_without_cnpj",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_connection_metrics",
    "definida": true,
    "usada_em": 1
@@ -78849,6 +78854,11 @@
   {
    "nome": "get_marketing_funnel_stats",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_orphan_contacts",
+   "definida": false,
    "usada_em": 1
   },
   {

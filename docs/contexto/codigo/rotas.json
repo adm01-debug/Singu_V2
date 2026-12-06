@@ -17618,11 +17618,13 @@
    "hooks": [
     "useAuth",
     "useCallback",
+    "useContatosSemEmpresa",
     "useContext",
     "useCreateEntityRelationship",
     "useDeleteEntityRelationship",
     "useDeviceDetection",
     "useEffect",
+    "useEmpresasSemCnpj",
     "useEntityLabels",
     "useEntityRelationships",
     "useEntitySearch",
@@ -17638,9 +17640,11 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useContatosSemEmpresa",
     "useCreateEntityRelationship",
     "useDeleteEntityRelationship",
     "useDeviceDetection",
+    "useEmpresasSemCnpj",
     "useEntityRelationships",
     "useErrorReporter"
    ],
@@ -17649,7 +17653,10 @@
     "entity_relationships",
     "error_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_companies_without_cnpj",
+    "get_orphan_contacts"
+   ],
    "edges": [
     "external-data",
     "validate-access"
@@ -17657,10 +17664,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1112,
+ "total": 1113,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -14573,7 +14573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -14657,7 +14657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 612,
+   "usado_por": 613,
    "orfao": false
   },
   {
@@ -15442,7 +15442,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 226,
+   "usado_por": 227,
    "orfao": false
   },
   {
@@ -15566,7 +15566,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -16597,7 +16597,7 @@
     "Cadastro"
    ],
    "export_default": "Cadastro",
-   "linhas": 79,
+   "linhas": 85,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -16633,6 +16633,23 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/cadastro/PendenciasPanel.tsx",
+   "exports": [
+    "PendenciasPanel"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "dominio": "pages/cadastro",
+   "hooks_locais": [
+    "useContatosSemEmpresa",
+    "useEmpresasSemCnpj"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {

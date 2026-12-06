@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b316fa29dafbbd8657befa340eac4a83c220ac6d",
+  "commit": "3fcbb0dfaa6c4370eb8199f36b77fcf5f7941896",
   "branch": "main",
-  "data_commit": "2026-12-06T09:32:56-03:00",
+  "data_commit": "2026-12-06T09:35:21-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fcbb0d",
+    "data": "2026-12-06",
+    "assunto": "feat: aba de pendências na tela de Cadastro (#532)"
+   },
    {
     "sha": "b316fa2",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "18a056a",
     "data": "2026-12-04",
     "assunto": "fix(secrets,push): inventario de secrets completo e contrato do Web Push (B/R4b F/S6 F/S8) (#487)"
-   },
-   {
-    "sha": "051ce88",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)"
    }
   ],
-  "arquivos_mudados_7d": 339,
+  "arquivos_mudados_7d": 343,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -188,11 +188,11 @@
     "mudancas": 46
    },
    {
-    "pasta": "src/components/ficha-360",
-    "mudancas": 42
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 43
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/ficha-360",
     "mudancas": 42
    }
   ],
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4109,
-  "arquivos_codigo": 2405,
-  "linhas_codigo": 439643,
+  "arquivos_total": 4112,
+  "arquivos_codigo": 2408,
+  "linhas_codigo": 439912,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 150,
-  "componentes": 1112,
-  "hooks": 438,
+  "componentes": 1113,
+  "hooks": 439,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 338,
+  "testes": 339,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -683,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 488,
-   "linhas": 62838
+   "arquivos": 490,
+   "linhas": 62977
   },
   "src/integrations": {
    "arquivos": 3,
@@ -699,8 +699,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 175,
-   "linhas": 35091
+   "arquivos": 176,
+   "linhas": 35221
   },
   "src/store": {
    "arquivos": 1,
@@ -1157,10 +1157,12 @@
    "calculate_closing_score",
    "get_churn_analysis",
    "get_commission_dashboard",
+   "get_companies_without_cnpj",
    "get_customer_concentration",
    "get_funnel_leakage_analysis",
    "get_lead_grade_distribution",
    "get_leads_by_score",
+   "get_orphan_contacts",
    "get_pareto_customers",
    "get_reactivation_candidates",
    "get_territories",

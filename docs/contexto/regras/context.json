@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b316fa29dafbbd8657befa340eac4a83c220ac6d",
+  "sha": "3fcbb0dfaa6c4370eb8199f36b77fcf5f7941896",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 12:35 UTC",
-  "files_total": 4214,
-  "code_files": 3727,
-  "code_lines": 499030
+  "generated_at": "2026-12-06 12:39 UTC",
+  "files_total": 4217,
+  "code_files": 3730,
+  "code_lines": 499299
  },
  "version": "1.3.2",
- "facts_hash": "d3a95268f6673b17",
+ "facts_hash": "a82771ab3a2de0b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1258,
-   ".ts": 980,
+   ".tsx": 1260,
+   ".ts": 981,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -101831,8 +101831,11 @@
      "detect-new-device",
      "validate-access"
     ],
-    "rpc_transitive": [],
-    "deps_count": 31
+    "rpc_transitive": [
+     "get_companies_without_cnpj",
+     "get_orphan_contacts"
+    ],
+    "deps_count": 35
    },
    {
     "path": "",
@@ -111032,6 +111035,14 @@
     "file": "src/hooks/usePasswordResetRequests.ts"
    },
    {
+    "name": "useContatosSemEmpresa",
+    "file": "src/hooks/usePendenciasCadastro.ts"
+   },
+   {
+    "name": "useEmpresasSemCnpj",
+    "file": "src/hooks/usePendenciasCadastro.ts"
+   },
+   {
     "name": "usePendingFollowups",
     "file": "src/hooks/usePendingFollowups.ts"
    },
@@ -113262,8 +113273,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 488,
-   "lines": 62838,
+   "files": 490,
+   "lines": 62977,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113839,8 +113850,8 @@
   },
   {
    "module": "src/pages",
-   "files": 175,
-   "lines": 35091,
+   "files": 176,
+   "lines": 35221,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121364,6 +121375,9 @@
    "get_commission_dashboard": [
     "src/hooks/useCommissions.ts"
    ],
+   "get_companies_without_cnpj": [
+    "src/hooks/usePendenciasCadastro.ts"
+   ],
    "get_connection_metrics": [
     "src/hooks/useConnectionMetrics.ts"
    ],
@@ -121393,6 +121407,9 @@
    ],
    "get_marketing_funnel_stats": [
     "src/hooks/useMarketingInsights.ts"
+   ],
+   "get_orphan_contacts": [
+    "src/hooks/usePendenciasCadastro.ts"
    ],
    "get_pareto_customers": [
     "src/hooks/useConcentracaoCarteira.ts"
@@ -123973,6 +123990,22 @@
     "name": "persistedActionSchema",
     "kind": "object",
     "body": "{ ...nextActionFields, id: z.string().min(1), expected_outcome: z.string().nullable(), status: z.string().nullish(), completed_at: z.string().nullish(), completion_notes: z.string().nullish(), edited_script: z.string().nullish(), contextual_tone: z.string().nullish(), was_successful: z.boolean().nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/usePendenciasCadastro.ts",
+    "name": "contatoOrfaoSchema",
+    "kind": "array",
+    "body": "z.object({ contact_id: z.string(), nome: z.string().nullable(), created_at: z.string(), }),",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/usePendenciasCadastro.ts",
+    "name": "empresaSemCnpjSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), nome: z.string().nullable(), status: z.string().nullable(), created_at: z.string(), }),",
     "refines": [],
     "chain": []
    },
@@ -129834,6 +129867,10 @@
    {
     "file": "src/pages/cadastro/EmpresaForm.tsx",
     "msg": "Resposta sem ID"
+   },
+   {
+    "file": "src/pages/cadastro/PendenciasPanel.tsx",
+    "msg": ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
    },
    {
     "file": "src/pages/cadastro/PessoaForm.tsx",
@@ -155590,6 +155627,11 @@
     "file": "src/pages/admin/Observability.tsx",
     "name": "JANELA_DIAS",
     "value": "7"
+   },
+   {
+    "file": "src/pages/cadastro/PendenciasPanel.tsx",
+    "name": "LIMITE",
+    "value": "20"
    },
    {
     "file": "src/pages/contatos/ContatosContent.tsx",
@@ -184516,6 +184558,34 @@
    {
     "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "usePendenciasCadastro"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "busca contatos sem empresa com o limite informado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "busca empresas sem CNPJ com o limite informado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "trata retorno nulo como lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "aceita nome nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+    "name": "falha quando o payload perde um campo obrigatorio"
    },
    {
     "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
@@ -244177,6 +244247,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_companies_without_cnpj` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/usePendenciasCadastro.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_customer_concentration` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useConcentracaoCarteira.ts"
@@ -244201,6 +244278,13 @@
     "msg": "RPC `get_leads_by_score` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useEmpresasPorScore.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_orphan_contacts` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/usePendenciasCadastro.ts"
     ]
    },
    {
@@ -283704,6 +283788,40 @@
     "200"
    ]
   },
+  "src/hooks/usePendenciasCadastro.ts": {
+   "path": "src/hooks/usePendenciasCadastro.ts",
+   "lines": 53,
+   "exports": [
+    "type ContatoOrfao",
+    "type EmpresaSemCnpj",
+    "function useContatosSemEmpresa",
+    "function useEmpresasSemCnpj"
+   ],
+   "rpc": [
+    "get_companies_without_cnpj",
+    "get_orphan_contacts"
+   ],
+   "zod": [
+    {
+     "name": "contatoOrfaoSchema",
+     "kind": "array",
+     "body": "z.object({ contact_id: z.string(), nome: z.string().nullable(), created_at: z.string(), }),",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "empresaSemCnpjSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), nome: z.string().nullable(), status: z.string().nullable(), created_at: z.string(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useContatosSemEmpresa",
+    "useEmpresasSemCnpj"
+   ]
+  },
   "src/hooks/usePendingFollowups.ts": {
    "path": "src/hooks/usePendingFollowups.ts",
    "lines": 42,
@@ -290129,6 +290247,20 @@
     "propaga erro do RPC"
    ]
   },
+  "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx": {
+   "path": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "usePendenciasCadastro",
+    "busca contatos sem empresa com o limite informado",
+    "busca empresas sem CNPJ com o limite informado",
+    "trata retorno nulo como lista vazia",
+    "aceita nome nulo",
+    "propaga erro do RPC",
+    "falha quando o payload perde um campo obrigatorio"
+   ]
+  },
   "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx": {
    "path": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
    "lines": 92,
@@ -293808,7 +293940,7 @@
   },
   "src/pages/Cadastro.tsx": {
    "path": "src/pages/Cadastro.tsx",
-   "lines": 79,
+   "lines": 85,
    "exports": [
     "function Cadastro"
    ]
@@ -296276,6 +296408,22 @@
    "lines": 103,
    "exports": [
     "function EntityPicker"
+   ]
+  },
+  "src/pages/cadastro/PendenciasPanel.tsx": {
+   "path": "src/pages/cadastro/PendenciasPanel.tsx",
+   "lines": 124,
+   "exports": [
+    "function PendenciasPanel"
+   ],
+   "errors": [
+    ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
+   ],
+   "params": [
+    {
+     "name": "LIMITE",
+     "value": "20"
+    }
    ]
   },
   "src/pages/cadastro/PessoaForm.tsx": {
@@ -316005,10 +316153,22 @@
   }
  },
  "git": {
-  "sha": "b316fa29dafbbd8657befa340eac4a83c220ac6d",
+  "sha": "3fcbb0dfaa6c4370eb8199f36b77fcf5f7941896",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "3fcbb0d",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: aba de pendências na tela de Cadastro (#532)",
+    "files": [
+     "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
+     "src/hooks/usePendenciasCadastro.ts",
+     "src/pages/Cadastro.tsx",
+     "src/pages/cadastro/PendenciasPanel.tsx"
+    ]
+   },
    {
     "sha": "b316fa2",
     "date": "2026-12-06",
@@ -316369,15 +316529,6 @@
      "deno.lock",
      "supabase/functions/abm-account-scorer/index.ts"
     ]
-   },
-   {
-    "sha": "d4f49b2",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)",
-    "files": [
-     "supabase/functions/check-health-alerts/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316446,19 +316597,19 @@
     2
    ],
    [
-    "src/components/customer-success/RiscoChurnPanel.tsx",
+    "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "src/hooks/usePendenciasCadastro.ts",
     1
    ],
    [
-    "src/hooks/useRiscoChurn.ts",
+    "src/pages/Cadastro.tsx",
     1
    ],
    [
-    "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
+    "src/pages/cadastro/PendenciasPanel.tsx",
     1
    ]
   ]

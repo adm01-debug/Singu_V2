@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b316fa29da` · branch `main` · 2026-12-06 12:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fcbb0dfaa` · branch `main` · 2026-12-06 12:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -613,13 +613,13 @@ _nenhum item encontrado_
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `get_churn_analysis` chamada mas não definida nas migrations/types | `src/hooks/useRiscoChurn.ts` |
 | rpc | RPC `get_commission_dashboard` chamada mas não definida nas migrations/types | `src/hooks/useCommissions.ts` |
+| rpc | RPC `get_companies_without_cnpj` chamada mas não definida nas migrations/types | `src/hooks/usePendenciasCadastro.ts` |
 | rpc | RPC `get_customer_concentration` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
 | rpc | RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
 | rpc | RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
 | rpc | RPC `get_leads_by_score` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
-| rpc | RPC `get_pareto_customers` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
-| rpc | RPC `get_reactivation_candidates` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
-| … +83 linhas — lista completa em `context.json` | | |
+| rpc | RPC `get_orphan_contacts` chamada mas não definida nas migrations/types | `src/hooks/usePendenciasCadastro.ts` |
+| … +85 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

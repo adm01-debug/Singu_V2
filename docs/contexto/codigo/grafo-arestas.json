@@ -9274,6 +9274,9 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/usePendenciasCadastro.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/usePendingFollowups.ts": [
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
@@ -10275,6 +10278,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",
    "src/pages/cadastro/EmpresaForm.tsx",
+   "src/pages/cadastro/PendenciasPanel.tsx",
    "src/pages/cadastro/PessoaForm.tsx",
    "src/pages/cadastro/RelationshipList.tsx",
    "src/pages/cadastro/VinculoForm.tsx"
@@ -11730,6 +11734,14 @@
    "src/hooks/useEntityRelationships.ts",
    "src/lib/externalData.ts",
    "src/lib/utils.ts"
+  ],
+  "src/pages/cadastro/PendenciasPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/usePendenciasCadastro.ts",
+   "src/lib/errorMessages.ts"
   ],
   "src/pages/cadastro/PessoaForm.tsx": [
    "src/components/ui/button.tsx",
