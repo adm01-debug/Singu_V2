@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { getErrorMessage } from '@/lib/ux-messages';
 import { logger } from '@/lib/logger';
 import { captureError } from '@/lib/errorReporting';
+import { ehErroDeChunk, recarregarPagina, recarregarUmaVezPorChunk } from '@/lib/chunkLoadError';
 
 interface Props {
   children: ReactNode;
@@ -41,6 +42,18 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     this.setState({ errorInfo });
     this.props.onError?.(error, errorInfo);
+
+    // Chunk antigo depois de deploy: recarregar resolve. Nao e erro critico e
+    // nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario.
+    if (ehErroDeChunk(error)) {
+      const recarregou = recarregarUmaVezPorChunk();
+      logger.warn('ErrorBoundary: chunk desatualizado apos deploy', {
+        error: error.message,
+        recarregou,
+      });
+      return;
+    }
+
     logger.critical('ErrorBoundary: render error caught', {
       error: error.message,
       stack: error.stack,
@@ -76,6 +89,33 @@ export class ErrorBoundary extends Component<Props, State> {
     if (hasError) {
       if (fallback) {
         return fallback;
+      }
+
+      if (error && ehErroDeChunk(error)) {
+        return (
+          <div className="min-h-[400px] flex items-center justify-center p-6">
+            <Card className="max-w-lg w-full">
+              <CardHeader className="text-center">
+                <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <RefreshCw className="w-8 h-8 text-primary" />
+                </div>
+                <CardTitle className="text-xl text-foreground">
+                  Nova versão disponível
+                </CardTitle>
+                <CardDescription className="text-muted-foreground">
+                  O sistema foi atualizado enquanto esta aba estava aberta. Recarregue
+                  para continuar de onde parou.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button onClick={recarregarPagina} className="w-full">
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Recarregar agora
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        );
       }
 
       const empathicMessage = getErrorMessage('generic');
