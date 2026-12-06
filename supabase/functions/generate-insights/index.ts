@@ -155,10 +155,19 @@ Gere entre 3 e 8 insights relevantes baseados nestes dados. Retorne um JSON com 
     // Categorias válidas no CHECK da tabela — um valor fora disso derruba o
     // insert inteiro (constraint), então filtra antes de persistir.
     const VALID_CATEGORIES = new Set(["opportunity", "risk", "pattern", "suggestion"]);
+    // insights.contact_id e NOT NULL e tem FK para contacts: um id inventado pelo
+    // LLM derruba o insert INTEIRO (nenhuma linha gravada). So entram ids que
+    // vieram no payload do proprio usuario, ou seja, contatos que existem e sao dele.
+    const KNOWN_CONTACT_IDS = new Set(
+      contacts
+        .map((c) => c.id)
+        .filter((id): id is string => typeof id === "string"),
+    );
     const latest = new Date().toISOString();
     const rows = insights
       .filter((i: { contact_id?: string; category?: string }) =>
         typeof i.contact_id === "string" &&
+        KNOWN_CONTACT_IDS.has(i.contact_id) &&
         VALID_CATEGORIES.has(CATEGORY_MAP[i.category ?? ""] ?? i.category ?? ""))
       .map((i: { category: string; title: string; description?: string; action_suggestion?: string; confidence?: number; actionable?: boolean; contact_id: string }) => ({
         user_id: userId,
@@ -179,6 +188,13 @@ Gere entre 3 e 8 insights relevantes baseados nestes dados. Retorne um JSON com 
     // e a contagem so avanca quando o insert passa.
     let persisted = 0;
     let persistError: string | null = null;
+    if (rows.length < insights.length) {
+      log.warn("insights_descartados_na_persistencia", {
+        gerados: insights.length,
+        gravaveis: rows.length,
+        motivo: "contact_id ausente/desconhecido ou categoria fora do CHECK",
+      });
+    }
     if (rows.length > 0) {
       const supabase = createClient(
         Deno.env.get("SUPABASE_URL")!,

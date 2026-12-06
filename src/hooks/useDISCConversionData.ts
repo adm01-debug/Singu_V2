@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { DISCProfile } from '@/types';
 import { logger } from '@/lib/logger';
+import { isConvertedStage, isOpportunityStage } from '@/domain/relationshipStages';
 
 export interface ProfileMetrics {
   profile: Exclude<DISCProfile, null>;
@@ -62,10 +63,10 @@ export function useDISCConversionData(period: ConversionPeriod) {
           // antigos ('negociando', 'proposta', 'fechado', 'cliente') nunca sao
           // gravados e deixavam oportunidades e conversoes sempre zeradas (KPI-ESTAGIOS).
           const stage = contact.relationship_stage;
-          if (stage === 'qualified_lead' || stage === 'opportunity' || stage === 'negotiation') {
+          if (isOpportunityStage(stage)) {
             profileData[discProfile].opportunities++;
           }
-          if (stage === 'customer' || stage === 'loyal_customer' || stage === 'advocate') {
+          if (isConvertedStage(stage)) {
             profileData[discProfile].conversions++;
             profileData[discProfile].closedCount++;
           }

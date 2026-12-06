@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Building2, User, Link2 } from 'lucide-react';
+import { Building2, User, Link2, ListChecks } from 'lucide-react';
 import { EmpresaForm } from './cadastro/EmpresaForm';
 import { PessoaForm } from './cadastro/PessoaForm';
 import { VinculoForm } from './cadastro/VinculoForm';
 import { RelationshipList } from './cadastro/RelationshipList';
+import { PendenciasPanel } from './cadastro/PendenciasPanel';
 
 export default function Cadastro() {
-  const [tab, setTab] = useState<'empresa' | 'pessoa' | 'vinculo'>('empresa');
+  const [tab, setTab] = useState<'empresa' | 'pessoa' | 'vinculo' | 'pendencias'>('empresa');
 
   return (
     <main className="container max-w-4xl py-8 space-y-6">
@@ -20,10 +21,11 @@ export default function Cadastro() {
       </header>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
-        <TabsList className="grid grid-cols-3 w-full">
+        <TabsList className="grid grid-cols-4 w-full">
           <TabsTrigger value="empresa" className="gap-2"><Building2 className="h-4 w-4" />Empresa</TabsTrigger>
           <TabsTrigger value="pessoa" className="gap-2"><User className="h-4 w-4" />Pessoa</TabsTrigger>
           <TabsTrigger value="vinculo" className="gap-2"><Link2 className="h-4 w-4" />Vínculo</TabsTrigger>
+          <TabsTrigger value="pendencias" className="gap-2"><ListChecks className="h-4 w-4" />Pendências</TabsTrigger>
         </TabsList>
 
         <TabsContent value="empresa" className="mt-6">
@@ -72,6 +74,10 @@ export default function Cadastro() {
               <RelationshipList />
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="pendencias" className="mt-6">
+          <PendenciasPanel />
         </TabsContent>
       </Tabs>
     </main>

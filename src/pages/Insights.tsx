@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { Sparkles, RefreshCw, Heart, Briefcase } from 'lucide-react';
+import { Sparkles, RefreshCw, Heart, Briefcase, PhoneOff } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
@@ -10,19 +11,19 @@ import { PortfolioCompatibilityReport } from '@/components/triggers/PortfolioCom
 import { CompatibilityAlertsList } from '@/components/triggers/CompatibilityAlertsList';
 import { SmartBreadcrumbs } from '@/components/navigation/SmartBreadcrumbs';
 import { CarnegieDashboard, CarnegieExtendedLibrary } from '@/components/carnegie';
+import { CarteiraParadaPanel } from '@/components/insights/CarteiraParadaPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useFuzzySearch } from '@/hooks/useFuzzySearch';
-import { toast } from 'sonner';
 import { useAccessibleToast } from '@/hooks/useAccessibleToast';
 import { cn } from '@/lib/utils';
 import type { Tables } from '@/integrations/supabase/types';
 import { logger } from "@/lib/logger";
+import { parseApiError } from '@/lib/errorMessages';
 import { InsightsContent } from './insights/InsightsContent';
 import { z } from 'zod';
 
 type Contact = Tables<'contacts'>;
-type Interaction = Tables<'interactions'>;
 type Company = Pick<Tables<'companies'>, 'id' | 'nome_crm' | 'ramo_atividade' | 'financial_health'>;
 
 const insightsResponseSchema = z.object({
@@ -42,31 +43,30 @@ interface AIInsight {
 
 const Insights = () => {
   usePageTitle('Insights');
-  const { user, session } = useAuth();
+  const { user } = useAuth();
   const accessibleToast = useAccessibleToast();
-  const [insights, setInsights] = useState<AIInsight[]>([]);
-  const [contacts, setContacts] = useState<Contact[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [generating, setGenerating] = useState(false);
+  const queryClient = useQueryClient();
+  // Só é usado quando o insert no banco falha: aí a tela mostra o que a IA
+  // devolveu mesmo sem histórico, em vez de parecer que nada foi gerado.
+  const [insightsNaoSalvos, setInsightsNaoSalvos] = useState<AIInsight[]>([]);
 
-  const { query: searchTerm, setQuery: setSearchTerm, results: fuzzyResults, isSearching, clearSearch } = useFuzzySearch(insights, {
-    keys: ['title', 'description', 'action_suggestion', 'category'], threshold: 0.3, minChars: 1,
-  });
+  const chaveInsights = ['insights-persistidos', user?.id];
 
-  const abortRef = useRef<AbortController | null>(null);
-
-  const loadPersistedInsights = useCallback(async () => {
-    if (!user) return;
-    const { data, error } = await supabase
-      .from('insights')
-      .select('id, user_id, contact_id, category, title, description, action_suggestion, confidence, actionable, source, created_at, expires_at, dismissed')
-      .eq('user_id', user.id)
-      .eq('dismissed', false)
-      .order('created_at', { ascending: false })
-      .limit(50);
-    if (error) { logger.error('Erro ao carregar insights persistidos:', error); return; }
-    if (data?.length) {
-      setInsights(data.map((i) => ({
+  const { data: insightsPersistidos = [], isLoading: carregandoInsights } = useQuery({
+    queryKey: chaveInsights,
+    enabled: !!user,
+    staleTime: 2 * 60_000,
+    queryFn: async (): Promise<AIInsight[]> => {
+      if (!user) return [];
+      const { data, error } = await supabase
+        .from('insights')
+        .select('id, user_id, contact_id, category, title, description, action_suggestion, confidence, actionable, source, created_at, expires_at, dismissed')
+        .eq('user_id', user.id)
+        .eq('dismissed', false)
+        .order('created_at', { ascending: false })
+        .limit(50);
+      if (error) throw error;
+      return (data ?? []).map((i) => ({
         category: i.category,
         title: i.title,
         description: i.description ?? '',
@@ -75,99 +75,81 @@ const Insights = () => {
         actionable: i.actionable ?? false,
         contact_id: i.contact_id ?? undefined,
         priority: '',
-      })));
-    }
-  }, [user]);
+      }));
+    },
+  });
 
-  const fetchData = useCallback(async () => {
-    if (!user) return;
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setLoading(true);
-    // Os insights gerados nas visitas anteriores agora ficam persistidos
-    // (PR #288) — carrega-os primeiro para a tela nunca abrir vazia.
-    await loadPersistedInsights();
-    try {
-      const [contactsRes, interactionsRes, companiesRes] = await Promise.all([
+  const { data: contacts = [], isLoading: carregandoContatos } = useQuery({
+    queryKey: ['insights-contatos', user?.id],
+    enabled: !!user,
+    staleTime: 5 * 60_000,
+    queryFn: async (): Promise<Contact[]> => {
+      if (!user) return [];
+      const { data, error } = await supabase.from('contacts').select('*').eq('user_id', user.id).limit(50);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  // Geração é paga (LLM) e por isso só acontece no clique do botão: antes rodava
+  // dentro de um useEffect, ou seja, uma chamada de IA por visita à tela.
+  const gerar = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error('Você precisa estar logado para gerar insights');
+      const [contatosRes, interacoesRes, empresasRes] = await Promise.all([
         supabase.from('contacts').select('*').eq('user_id', user.id).limit(50),
         supabase.from('interactions').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100),
         supabase.from('companies').select('id, nome_crm, ramo_atividade, financial_health').eq('user_id', user.id).limit(20),
       ]);
-      if (controller.signal.aborted) return;
-      if (contactsRes.error) throw contactsRes.error;
-      if (interactionsRes.error) throw interactionsRes.error;
-      if (companiesRes.error) throw companiesRes.error;
-      setContacts(contactsRes.data || []);
-      if (contactsRes.data?.length || interactionsRes.data?.length) {
-        await generateInsights(contactsRes.data || [], interactionsRes.data || [], companiesRes.data || [], controller.signal);
-      }
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') return;
-      logger.error('Error fetching data:', error);
-      toast.error('Não foi possível carregar os dados para gerar insights.');
-    }
-    finally { if (!controller.signal.aborted) setLoading(false); }
-  // session?.access_token can refresh hourly; including it ensures fetchData always
-  // calls generateInsights with the current token, not a stale one from the initial render.
-  }, [user, session?.access_token]); // eslint-disable-line react-hooks/exhaustive-deps
+      if (contatosRes.error) throw contatosRes.error;
+      if (interacoesRes.error) throw interacoesRes.error;
+      if (empresasRes.error) throw empresasRes.error;
 
-  useEffect(() => { fetchData(); return () => { abortRef.current?.abort(); }; }, [fetchData]);
+      const contatos = contatosRes.data ?? [];
+      const interacoes = interacoesRes.data ?? [];
+      const empresas = (empresasRes.data ?? []) as Company[];
+      if (!contatos.length && !interacoes.length) return null;
 
-  const generateInsights = async (contactsData: Contact[], interactionsData: Interaction[], companiesData: Company[], signal?: AbortSignal) => {
-    if (!session?.access_token) { toast.error('Você precisa estar logado para gerar insights'); return; }
-    setGenerating(true);
-    try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-insights`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session.access_token}` },
-        signal,
-        body: JSON.stringify({
-          contacts: contactsData.map(c => ({ id: c.id, name: `${c.first_name} ${c.last_name}`, role: c.role_title, relationship_score: c.relationship_score, relationship_stage: c.relationship_stage, sentiment: c.sentiment, last_interaction: c.updated_at })),
-          interactions: interactionsData.map(i => ({ id: i.id, type: i.type, title: i.title, content: i.content?.slice(0, 200), sentiment: i.sentiment, follow_up_required: i.follow_up_required, created_at: i.created_at, contact_id: i.contact_id })),
-          companies: companiesData.map(c => ({ id: c.id, name: c.nome_crm, industry: c.ramo_atividade, financial_health: c.financial_health })),
-        }),
+      const { data, error } = await supabase.functions.invoke('generate-insights', {
+        body: {
+          contacts: contatos.map((c) => ({ id: c.id, name: `${c.first_name} ${c.last_name}`, role: c.role_title, relationship_score: c.relationship_score, relationship_stage: c.relationship_stage, sentiment: c.sentiment, last_interaction: c.updated_at })),
+          interactions: interacoes.map((i) => ({ id: i.id, type: i.type, title: i.title, content: i.content?.slice(0, 200), sentiment: i.sentiment, follow_up_required: i.follow_up_required, created_at: i.created_at, contact_id: i.contact_id })),
+          companies: empresas.map((c) => ({ id: c.id, name: c.nome_crm, industry: c.ramo_atividade, financial_health: c.financial_health })),
+        },
       });
-      if (signal?.aborted) return;
-      if (!response.ok) {
-        const errorData: unknown = await response.json();
-        const parsedError = z.object({ error: z.string() }).safeParse(errorData);
-        throw new Error(parsedError.success ? parsedError.data.error : 'Erro ao gerar insights');
-      }
-      const payload: unknown = await response.json();
-      const parsed = insightsResponseSchema.safeParse(payload);
-      if (!parsed.success) throw new Error('Resposta inválida ao gerar insights. Tente novamente.');
-      const data = parsed.data;
-      setInsights(data.insights.map(insight => ({
-        category: insight.category, title: insight.title, description: insight.description,
-        action_suggestion: insight.action_suggestion, confidence: insight.confidence,
-        actionable: insight.actionable, contact_id: insight.contact_id, priority: insight.priority,
-      })));
-      if (data.persistError) {
-        accessibleToast.error(`Insights gerados, mas NAO foram salvos no historico (${data.persistError}).`);
-      } else if (data.insights?.length > 0) accessibleToast.success(`${data.insights.length} insights gerados com IA!`);
-      else accessibleToast.info('Adicione mais dados para gerar insights personalizados');
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') return;
-      logger.error('Error generating insights:', error); accessibleToast.error(error instanceof Error ? error.message : 'Erro ao gerar insights');
-    }
-    finally { if (!signal?.aborted) setGenerating(false); }
-  };
+      if (error) throw error;
 
-  const handleRefreshInsights = async () => {
-    try {
-      if (!user) return;
-      const [contactsRes, interactionsRes, companiesRes] = await Promise.all([
-        supabase.from('contacts').select('*').eq('user_id', user.id).limit(50),
-        supabase.from('interactions').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100),
-        supabase.from('companies').select('id, nome_crm, ramo_atividade, financial_health').eq('user_id', user.id).limit(20),
-      ]);
-      if (contactsRes.error) throw contactsRes.error;
-      if (interactionsRes.error) throw interactionsRes.error;
-      if (companiesRes.error) throw companiesRes.error;
-      await generateInsights(contactsRes.data || [], interactionsRes.data || [], companiesRes.data || []);
-    } catch (error) { logger.error('Error refreshing insights:', error); toast.error('Erro ao atualizar insights. Tente novamente.'); }
-  };
+      const parsed = insightsResponseSchema.safeParse(data);
+      if (!parsed.success) throw new Error('Resposta inválida ao gerar insights. Tente novamente.');
+      return parsed.data;
+    },
+    onSuccess: (resultado) => {
+      if (!resultado) {
+        accessibleToast.info('Adicione mais dados para gerar insights personalizados');
+        return;
+      }
+      if (resultado.persistError) {
+        setInsightsNaoSalvos(resultado.insights);
+        accessibleToast.error(`Insights gerados, mas NAO foram salvos no historico (${resultado.persistError}).`);
+        return;
+      }
+      setInsightsNaoSalvos([]);
+      queryClient.invalidateQueries({ queryKey: chaveInsights });
+      if (resultado.insights.length > 0) accessibleToast.success(`${resultado.insights.length} insights gerados com IA!`);
+      else accessibleToast.info('Adicione mais dados para gerar insights personalizados');
+    },
+    onError: (erro: Error) => {
+      logger.error('Error generating insights:', erro);
+      accessibleToast.error(parseApiError(erro));
+    },
+  });
+
+  const insights = insightsNaoSalvos.length > 0 ? insightsNaoSalvos : insightsPersistidos;
+  const gerando = gerar.isPending;
+
+  const { query: searchTerm, setQuery: setSearchTerm, results: fuzzyResults, isSearching, clearSearch } = useFuzzySearch(insights, {
+    keys: ['title', 'description', 'action_suggestion', 'category'], threshold: 0.3, minChars: 1,
+  });
 
   return (
     <AppLayout>
@@ -181,10 +163,11 @@ const Insights = () => {
               <TabsTrigger value="insights" className="gap-2"><Sparkles className="w-4 h-4" />Insights IA</TabsTrigger>
               <TabsTrigger value="compatibility" className="gap-2"><Briefcase className="w-4 h-4" />Compatibilidade</TabsTrigger>
               <TabsTrigger value="carnegie" className="gap-2"><Heart className="w-4 h-4" />Carnegie</TabsTrigger>
+              <TabsTrigger value="carteira-parada" className="gap-2"><PhoneOff className="w-4 h-4" />Carteira parada</TabsTrigger>
             </TabsList>
-            <Button onClick={handleRefreshInsights} disabled={generating} className="gap-2">
-              <RefreshCw className={cn("w-4 h-4", generating && "animate-spin")} />
-              {generating ? 'Gerando...' : 'Gerar Novos Insights'}
+            <Button onClick={() => gerar.mutate()} disabled={gerando} className="gap-2">
+              <RefreshCw className={cn("w-4 h-4", gerando && "animate-spin")} />
+              {gerando ? 'Gerando...' : 'Gerar Novos Insights'}
             </Button>
           </div>
           <TabsContent value="compatibility" className="mt-0 space-y-6">
@@ -193,13 +176,17 @@ const Insights = () => {
               <div><CompatibilityAlertsList maxItems={10} /></div>
             </div>
           </TabsContent>
+          <TabsContent value="carteira-parada" className="mt-0 space-y-6">
+            <CarteiraParadaPanel />
+          </TabsContent>
           <TabsContent value="carnegie" className="mt-0 space-y-6">
             <CarnegieDashboard />
             <CarnegieExtendedLibrary />
           </TabsContent>
           <TabsContent value="insights" className="mt-0 space-y-6">
             <InsightsContent
-              insights={insights} contacts={contacts} loading={loading} generating={generating}
+              insights={insights} contacts={contacts}
+              loading={carregandoInsights || carregandoContatos} generating={gerando}
               searchTerm={searchTerm} setSearchTerm={setSearchTerm} isSearching={isSearching}
               clearSearch={clearSearch} fuzzyResults={fuzzyResults}
             />

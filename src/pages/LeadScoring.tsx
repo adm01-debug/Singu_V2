@@ -13,6 +13,7 @@ import {
 } from '@/hooks/useLeadScoring';
 import { TopLeadsTable } from '@/components/lead-scoring/TopLeadsTable';
 import { ScoreDistributionChart } from '@/components/lead-scoring/ScoreDistributionChart';
+import { PainelEmpresasPorScore } from '@/components/lead-scoring/PainelEmpresasPorScore';
 
 export default function LeadScoringPage() {
   const [grade, setGrade] = useState<LeadScoreGrade | 'all'>('all');
@@ -84,6 +85,8 @@ export default function LeadScoringPage() {
           </div>
           <ScoreDistributionChart distribution={{ A: dist?.A ?? 0, B: dist?.B ?? 0, C: dist?.C ?? 0, D: dist?.D ?? 0 }} />
         </div>
+
+        <PainelEmpresasPorScore />
       </div>
     </>
   );

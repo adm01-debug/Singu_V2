@@ -11,6 +11,10 @@ import { RenewalPipelineList } from "@/components/customer-success/RenewalPipeli
 import { NPSDistributionChart } from "@/components/customer-success/NPSDistributionChart";
 import { QBRTimeline } from "@/components/customer-success/QBRTimeline";
 import { CreateAccountDialog } from "@/components/customer-success/CreateAccountDialog";
+import { BotaoRecalcularHealthScores } from "@/components/recalculo/BotoesRecalculoEmLote";
+import { ConcentracaoCarteiraPanel } from "@/components/customer-success/ConcentracaoCarteiraPanel";
+import { RiscoChurnPanel } from "@/components/customer-success/RiscoChurnPanel";
+import { OportunidadesCarteiraPanel } from "@/components/customer-success/OportunidadesCarteiraPanel";
 import { Heart, AlertTriangle, DollarSign, Users } from "lucide-react";
 
 export default function CustomerSuccess() {
@@ -38,7 +42,10 @@ export default function CustomerSuccess() {
             <h1 className="text-2xl font-bold flex items-center gap-2"><Heart className="h-6 w-6 text-primary" />Customer Success</h1>
             <p className="text-sm text-muted-foreground">Health score, NPS, QBRs e renovações em um só hub</p>
           </div>
-          <CreateAccountDialog />
+          <div className="flex items-center gap-2 flex-wrap">
+            <BotaoRecalcularHealthScores />
+            <CreateAccountDialog />
+          </div>
         </header>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -54,6 +61,9 @@ export default function CustomerSuccess() {
             <TabsTrigger value="renewals">Renovações</TabsTrigger>
             <TabsTrigger value="nps">NPS</TabsTrigger>
             <TabsTrigger value="qbrs">QBRs</TabsTrigger>
+            <TabsTrigger value="concentracao">Concentração</TabsTrigger>
+            <TabsTrigger value="churn">Risco de churn</TabsTrigger>
+            <TabsTrigger value="oportunidades">Oportunidades</TabsTrigger>
           </TabsList>
 
           <TabsContent value="portfolio" className="mt-4">
@@ -98,6 +108,18 @@ export default function CustomerSuccess() {
 
           <TabsContent value="qbrs" className="mt-4">
             <QBRTimeline />
+          </TabsContent>
+
+          <TabsContent value="concentracao" className="mt-4">
+            <ConcentracaoCarteiraPanel />
+          </TabsContent>
+
+          <TabsContent value="churn" className="mt-4">
+            <RiscoChurnPanel />
+          </TabsContent>
+
+          <TabsContent value="oportunidades" className="mt-4">
+            <OportunidadesCarteiraPanel />
           </TabsContent>
         </Tabs>
       </div>
