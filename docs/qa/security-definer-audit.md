@@ -2,7 +2,24 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 121 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-01)
+## Baseline atual — 132 DEFINERs (migrations de carteira e rodízio, 2026-12-06)
+
+O delta de +11 sobre a rodada de 2026-12-01 vem das regras do dono de 06/12/2026 (migrations
+`20261206210000` a `20261206210500`). Todas com `search_path = public, pg_catalog` e sem `EXECUTE`
+para `anon`:
+
+- RPCs de escrita, `EXECUTE` para `authenticated` (allowlist): `rodizio_definir_liberado(boolean)`
+  (só admin/gestor), `carteira_proteger(uuid)` e `carteira_desproteger(uuid)` (vendedor dono da
+  carteira; gestor/admin retiram), `ic_aprovar(uuid)` e `ic_reprovar(uuid, text)` (só Inteligência
+  Comercial ou admin). Cada uma checa `auth.uid()` e o papel em `user_roles` antes de escrever;
+- helpers de RLS, `EXECUTE` para `authenticated` (allowlist): `fn_usuario_app_id()` (devolve só o
+  `users.id` do próprio chamador), `fn_pode_ver_reprovadas_ic()` e `fn_eh_inteligencia_comercial()`
+  (devolvem só um booleano sobre o papel do próprio chamador);
+- funções de trigger, `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`:
+  `trg_fn_carteira_protecao_compra()`, `trg_fn_validacao_ic_compra()` (AFTER INSERT em
+  `customer_purchases`) e `trg_fn_empresa_nova_vendedor()` (AFTER INSERT em `companies`).
+
+### Rodada 2026-12-01 — 121 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`)
 
 O delta de +1 sobre a rodada de 2026-11-26 é `_connection_encryption_key()`
 (migration `20261201015644_connection_encryption_key_via_vault.sql`), que lê a chave simétrica
