@@ -3928,7 +3928,7 @@
    "hooks_exportados": [
     "useDashboardStats"
    ],
-   "linhas": 293,
+   "linhas": 289,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4350,7 +4350,7 @@
    "hooks_exportados": [
     "useDISCConversionData"
    ],
-   "linhas": 108,
+   "linhas": 109,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -4369,7 +4369,7 @@
    "usado_por_arquivos": [
     "src/components/disc/DISCConversionMetrics.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDISCConversionMetrics.ts",

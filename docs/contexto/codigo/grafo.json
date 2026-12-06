@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2057,
- "arestas": 9012,
+ "nos": 2058,
+ "arestas": 9016,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/types/index.ts",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",

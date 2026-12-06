@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "54c257e1f87a8ea068deaf7d23a31a414aba9ed5",
+  "sha": "2bd853299a274023481b3454c253c7d49d53719d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 05:47 UTC",
-  "files_total": 4193,
-  "code_files": 3706,
-  "code_lines": 497244
+  "generated_at": "2026-12-06 06:14 UTC",
+  "files_total": 4196,
+  "code_files": 3709,
+  "code_lines": 497443
  },
  "version": "1.3.2",
- "facts_hash": "3f208f7ecf22f4cb",
+ "facts_hash": "cbbf7fe1d136e9ca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1246,
-   ".ts": 971,
+   ".tsx": 1247,
+   ".ts": 973,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -101639,7 +101639,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 286
+    "deps_count": 287
    },
    {
     "path": "",
@@ -103607,7 +103607,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 180
+    "deps_count": 181
    },
    {
     "path": "",
@@ -104679,7 +104679,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 191
+    "deps_count": 192
    },
    {
     "path": "/contatos",
@@ -112761,7 +112761,7 @@
   {
    "module": "src/components",
    "files": 1050,
-   "lines": 155562,
+   "lines": 155563,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113170,8 +113170,8 @@
   },
   {
    "module": "src/domain",
-   "files": 9,
-   "lines": 1314,
+   "files": 11,
+   "lines": 1451,
    "tables": [],
    "exports": [
     "churnRisk.ts: ProntidaoFactorContribution, ProntidaoTrendPoint, computeProntidaoTrend, computeTrendSlope, TrendDirection, classifyTrend",
@@ -113180,6 +113180,7 @@
     "forecastSimulation.ts: SimulationPreset, SIMULATION_PRESETS, SimulationResult, applySimulation, hasActiveOverrides",
     "leadScoring.ts: ProntidaoStatus, ProntidaoLevel, ProntidaoFactor, ProntidaoBreakdown, ProntidaoResult, ProntidaoWeights",
     "nextStepLogic.ts: ProximoPassoChannel, ProximoPassoPriority, ProximoPasso, PassoFeedbackOutcomeHint, FeedbackHint, ComputeProximosPassosInput",
+    "relationshipStages.ts: CLOSING_STAGE_WEIGHTS, CONVERTED_STAGES, closingScoreWeight, isConvertedStage, OPPORTUNITY_STAGES, isOpportunityStage",
     "validationSchemas.ts: uuidSchema, SENHA_MINIMO_CARACTERES, passwordSchema, phoneSchema, cnpjSchema, urlSchema"
    ],
    "docs": [
@@ -113206,14 +113207,16 @@
     "src/domain/forecastSimulation.ts",
     "src/domain/leadScoring.ts",
     "src/domain/nextStepLogic.ts",
+    "src/domain/relationshipStages.ts",
     "src/domain/validationSchemas.ts",
-    "src/domain/__tests__/passwordSchema.test.ts"
+    "src/domain/__tests__/passwordSchema.test.ts",
+    "src/domain/__tests__/relationshipStages.test.ts"
    ]
   },
   {
    "module": "src/hooks",
-   "files": 477,
-   "lines": 62047,
+   "files": 478,
+   "lines": 62108,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -158432,18 +158435,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/nlp/NLPConversionMetrics.tsx",
-    "field": "relationship_stage",
-    "value": "fechado",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/nlp/NLPConversionMetrics.tsx",
-    "field": "relationship_stage",
-    "value": "cliente",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/nlp/NLPRealtimeCoach.tsx",
     "field": "type",
     "value": "rapport",
@@ -161112,60 +161103,6 @@
     "field": "status",
     "value": "scheduled",
     "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useDISCConversionData.ts",
-    "field": "stage",
-    "value": "negociando",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDISCConversionData.ts",
-    "field": "stage",
-    "value": "proposta",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDISCConversionData.ts",
-    "field": "stage",
-    "value": "fechado",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDISCConversionData.ts",
-    "field": "stage",
-    "value": "fechado",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDISCConversionData.ts",
-    "field": "stage",
-    "value": "cliente",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDashboardStats.ts",
-    "field": "relationship_stage",
-    "value": "closed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDashboardStats.ts",
-    "field": "relationship_stage",
-    "value": "negotiation",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDashboardStats.ts",
-    "field": "relationship_stage",
-    "value": "proposal",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDashboardStats.ts",
-    "field": "relationship_stage",
-    "value": "active",
-    "kind": "compara"
    },
    {
     "file": "src/hooks/useDashboardStats.ts",
@@ -170012,6 +169949,12 @@
     "name": "computeProximosPassos",
     "params": "input: ComputeProximosPassosInput",
     "body": "const { profile, intelligence, recentInteractions, prontidao, birthday, email, feedbackHints } = input; const hintsById = new Map<string, FeedbackHint>(); for (const h of feedbackHints ?? []) { if (!hintsById.has(h.passoId)) hintsById.set(h.passoId, h); } const interactions = Array.isArray(recentInteractions) ? recentInteractions : []; const passos: ProximoPasso[] = []; const bestChannel = normalizeChannel(intelligence?.best_channel); const bestTime = intelligence?.best_time?.trim() || null; con …"
+   },
+   {
+    "file": "src/domain/relationshipStages.ts",
+    "name": "closingScoreWeight",
+    "params": "stage: string | null | undefined",
+    "body": "if (!stage) return CLOSING_STAGE_WEIGHTS.unknown; const peso = CLOSING_STAGE_WEIGHTS[stage as RelationshipStage]; return typeof peso === 'number' ? peso : CLOSING_STAGE_WEIGHTS.unknown;"
    },
    {
     "file": "src/hooks/useBehavioralProfilesList.ts",
@@ -182564,6 +182507,54 @@
     "name": "aceita simbolos, que nao sao obrigatorios"
    },
    {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "relationshipStages"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "tem peso para todos os estagios aceitos pelo banco e nenhum extra"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "nao atribui o mesmo peso a prospect e a cliente"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "cresce ao longo do funil"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "cai no peso de unknown para estagio nulo ou desconhecido"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "conta como convertido apenas cliente, cliente fiel e promotor"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "nao reconhece os rotulos antigos em portugues"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "isOpportunityStage"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "conta oportunidade, negociacao e os convertidos"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "nao conta topo de funil, risco nem perdido"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "nao conta os estagios inexistentes que o painel DISC usava"
+   },
+   {
+    "file": "src/domain/__tests__/relationshipStages.test.ts",
+    "name": "trata null e undefined como fora do funil"
+   },
+   {
     "file": "src/hooks/useActivityLogger.test.tsx",
     "name": "Eventos canônicos de auditoria"
    },
@@ -184222,6 +184213,18 @@
    {
     "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
     "name": "formata valor em real"
+   },
+   {
+    "file": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+    "name": "useDISCConversionData — estagios reais do funil"
+   },
+   {
+    "file": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+    "name": "conta oportunidade/negociacao/convertidos como oportunidade e so os convertidos como conversao"
+   },
+   {
+    "file": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+    "name": "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
    },
    {
     "file": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
@@ -218950,19 +218953,6 @@
       "compara:src/hooks/useAdvancedTriggers.ts",
       "compara:src/hooks/useClientTriggers.ts"
      ],
-     "negociando": [
-      "compara:src/hooks/useDISCConversionData.ts"
-     ],
-     "proposta": [
-      "compara:src/hooks/useDISCConversionData.ts"
-     ],
-     "fechado": [
-      "compara:src/hooks/useDISCConversionData.ts"
-     ],
-     "cliente": [
-      "compara:src/hooks/useDISCConversionData.ts",
-      "compara:src/pages/FunilVendas.tsx"
-     ],
      "unknown": [
       "compara:src/hooks/useDealVelocity.ts"
      ],
@@ -218980,6 +218970,9 @@
      ],
      "company": [
       "escreve:src/pages/EmpresaDetalhe.tsx"
+     ],
+     "cliente": [
+      "compara:src/pages/FunilVendas.tsx"
      ],
      "perdido": [
       "compara:src/pages/FunilVendas.tsx"
@@ -219150,24 +219143,6 @@
       "compara:src/hooks/useBehaviorAlerts.ts",
       "escreve:src/components/crm/CadenceRulesConfig.tsx",
       "escreve:src/hooks/useLuxIntelligence.ts"
-     ],
-     "fechado": [
-      "compara:src/components/nlp/NLPConversionMetrics.tsx"
-     ],
-     "cliente": [
-      "compara:src/components/nlp/NLPConversionMetrics.tsx"
-     ],
-     "closed": [
-      "compara:src/hooks/useDashboardStats.ts"
-     ],
-     "negotiation": [
-      "compara:src/hooks/useDashboardStats.ts"
-     ],
-     "proposal": [
-      "compara:src/hooks/useDashboardStats.ts"
-     ],
-     "active": [
-      "compara:src/hooks/useDashboardStats.ts"
      ],
      "churned": [
       "escreve:src/pages/contatos/ContatosContent.tsx"
@@ -242483,28 +242458,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `negociando` para `stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useDISCConversionData.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `fechado` para `stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useDISCConversionData.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `cliente` para `stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useDISCConversionData.ts",
-     "compara:src/pages/FunilVendas.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `converted` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useProactiveIntelligence.ts"
@@ -242526,6 +242479,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `cliente` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/FunilVendas.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `perdido` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/FunilVendas.tsx"
@@ -242543,20 +242503,6 @@
     "msg": "valor `alerts` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/revops-snapshot-builder/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `fechado` para `relationship_stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/nlp/NLPConversionMetrics.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `cliente` para `relationship_stage` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/nlp/NLPConversionMetrics.tsx"
     ]
    },
    {
@@ -263305,7 +263251,7 @@
   },
   "src/components/nlp/NLPConversionMetrics.tsx": {
    "path": "src/components/nlp/NLPConversionMetrics.tsx",
-   "lines": 390,
+   "lines": 391,
    "exports": [
     "default NLPConversionMetrics"
    ],
@@ -263352,18 +263298,6 @@
      "user_id"
     ]
    },
-   "status_values": [
-    {
-     "field": "relationship_stage",
-     "value": "fechado",
-     "kind": "compara"
-    },
-    {
-     "field": "relationship_stage",
-     "value": "cliente",
-     "kind": "compara"
-    }
-   ],
    "doc": "============================================== NLP Conversion Metrics - Sales Performance by Profile Enterprise Level Component ==============================================",
    "percents": [
     "transition={{ delay: idx * 0.1 }}"
@@ -270096,6 +270030,25 @@
     }
    ]
   },
+  "src/domain/relationshipStages.ts": {
+   "path": "src/domain/relationshipStages.ts",
+   "lines": 50,
+   "exports": [
+    "const CLOSING_STAGE_WEIGHTS",
+    "const CONVERTED_STAGES",
+    "function closingScoreWeight",
+    "function isConvertedStage",
+    "const OPPORTUNITY_STAGES",
+    "function isOpportunityStage"
+   ],
+   "calc_fns": [
+    {
+     "name": "closingScoreWeight",
+     "params": "stage: string | null | undefined",
+     "body": "if (!stage) return CLOSING_STAGE_WEIGHTS.unknown; const peso = CLOSING_STAGE_WEIGHTS[stage as RelationshipStage]; return typeof peso === 'number' ? peso : CLOSING_STAGE_WEIGHTS.unknown;"
+    }
+   ]
+  },
   "src/domain/validationSchemas.ts": {
    "path": "src/domain/validationSchemas.ts",
    "lines": 150,
@@ -270204,6 +270157,25 @@
     "exige minuscula, maiuscula e digito",
     "nao passa de 72 caracteres (limite do bcrypt)",
     "aceita simbolos, que nao sao obrigatorios"
+   ]
+  },
+  "src/domain/__tests__/relationshipStages.test.ts": {
+   "path": "src/domain/__tests__/relationshipStages.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "relationshipStages",
+    "tem peso para todos os estagios aceitos pelo banco e nenhum extra",
+    "nao atribui o mesmo peso a prospect e a cliente",
+    "cresce ao longo do funil",
+    "cai no peso de unknown para estagio nulo ou desconhecido",
+    "conta como convertido apenas cliente, cliente fiel e promotor",
+    "nao reconhece os rotulos antigos em portugues",
+    "isOpportunityStage",
+    "conta oportunidade, negociacao e os convertidos",
+    "nao conta topo de funil, risco nem perdido",
+    "nao conta os estagios inexistentes que o painel DISC usava",
+    "trata null e undefined como fora do funil"
    ]
   },
   "src/hooks/use-mobile.tsx": {
@@ -276420,7 +276392,7 @@
   },
   "src/hooks/useDISCConversionData.ts": {
    "path": "src/hooks/useDISCConversionData.ts",
-   "lines": 108,
+   "lines": 109,
    "exports": [
     "interface ProfileMetrics",
     "type ConversionPeriod",
@@ -276456,33 +276428,6 @@
     {
      "name": "ConversionPeriod",
      "values": "30d | 90d | 180d | 365d"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "stage",
-     "value": "negociando",
-     "kind": "compara"
-    },
-    {
-     "field": "stage",
-     "value": "proposta",
-     "kind": "compara"
-    },
-    {
-     "field": "stage",
-     "value": "fechado",
-     "kind": "compara"
-    },
-    {
-     "field": "stage",
-     "value": "fechado",
-     "kind": "compara"
-    },
-    {
-     "field": "stage",
-     "value": "cliente",
-     "kind": "compara"
     }
    ],
    "hooks": [
@@ -276597,32 +276542,12 @@
   },
   "src/hooks/useDashboardStats.ts": {
    "path": "src/hooks/useDashboardStats.ts",
-   "lines": 293,
+   "lines": 289,
    "exports": [
     "interface DashboardStats",
     "function useDashboardStats"
    ],
    "status_values": [
-    {
-     "field": "relationship_stage",
-     "value": "closed",
-     "kind": "compara"
-    },
-    {
-     "field": "relationship_stage",
-     "value": "negotiation",
-     "kind": "compara"
-    },
-    {
-     "field": "relationship_stage",
-     "value": "proposal",
-     "kind": "compara"
-    },
-    {
-     "field": "relationship_stage",
-     "value": "active",
-     "kind": "compara"
-    },
     {
      "field": "type",
      "value": "message",
@@ -289456,6 +289381,16 @@
     "lê só as colunas que existem em commissions, mais recentes primeiro",
     "traduz as 4 situações que o CHECK do banco permite",
     "formata valor em real"
+   ]
+  },
+  "src/hooks/__tests__/useDISCConversionData.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "useDISCConversionData — estagios reais do funil",
+    "conta oportunidade/negociacao/convertidos como oportunidade e so os convertidos como conversao",
+    "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
    ]
   },
   "src/hooks/approach/approachTypes.ts": {
@@ -315276,10 +315211,24 @@
   }
  },
  "git": {
-  "sha": "54c257e1f87a8ea068deaf7d23a31a414aba9ed5",
+  "sha": "2bd853299a274023481b3454c253c7d49d53719d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2bd8532",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)",
+    "files": [
+     "src/components/nlp/NLPConversionMetrics.tsx",
+     "src/domain/__tests__/relationshipStages.test.ts",
+     "src/domain/relationshipStages.ts",
+     "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+     "src/hooks/useDISCConversionData.ts",
+     "src/hooks/useDashboardStats.ts"
+    ]
+   },
    {
     "sha": "54c257e",
     "date": "2026-12-06",
@@ -315622,16 +315571,6 @@
      "src/pages/mapa/geocoding.test.ts",
      "src/pages/mapa/geocoding.ts"
     ]
-   },
-   {
-    "sha": "90be820",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)",
-    "files": [
-     "src/hooks/useQualidadeCadastral.ts",
-     "src/pages/QualidadeCadastral.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315688,31 +315627,31 @@
     2
    ],
    [
+    "src/components/nlp/NLPConversionMetrics.tsx",
+    1
+   ],
+   [
+    "src/domain/__tests__/relationshipStages.test.ts",
+    1
+   ],
+   [
+    "src/domain/relationshipStages.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useDISCConversionData.ts",
+    1
+   ],
+   [
+    "src/hooks/useDashboardStats.ts",
+    1
+   ],
+   [
     "src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx",
-    1
-   ],
-   [
-    "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCalcularClosingScore.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/support-ticket-insert.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useSupportTickets.ts",
-    1
-   ],
-   [
-    "src/components/company-detail/CompanyDuplicatesPanel.tsx",
-    1
-   ],
-   [
-    "src/components/company-detail/CompanyDuplicatesWidget.tsx",
     1
    ]
   ]

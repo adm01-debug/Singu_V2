@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54c257e1f87a8ea068deaf7d23a31a414aba9ed5",
+  "commit": "2bd853299a274023481b3454c253c7d49d53719d",
   "branch": "main",
-  "data_commit": "2026-12-06T02:23:41-03:00",
+  "data_commit": "2026-12-06T03:09:53-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2bd8532",
+    "data": "2026-12-06",
+    "assunto": "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)"
+   },
    {
     "sha": "54c257e",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "6258b30",
     "data": "2026-12-03",
     "assunto": "fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)"
-   },
-   {
-    "sha": "66d2842",
-    "data": "2026-12-03",
-    "assunto": "fix(erp): propostas consultam a tabela aceita pela external-data (#469)"
    }
   ],
-  "arquivos_mudados_7d": 319,
+  "arquivos_mudados_7d": 321,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/nlp",
-    "mudancas": 38
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "inventario/estado/edge-tabela.json",
     "mudancas": 6
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "supabase/functions/evolution-webhook/messages.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
@@ -317,7 +317,7 @@
    },
    {
     "autor": "devin-ai-integration[bot]",
-    "commits": 4
+    "commits": 3
    },
    {
     "autor": "github-actions[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4088,
-  "arquivos_codigo": 2384,
-  "linhas_codigo": 437857,
+  "arquivos_total": 4091,
+  "arquivos_codigo": 2387,
+  "linhas_codigo": 438056,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 329,
+  "testes": 331,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -664,7 +664,7 @@
   },
   "src/components": {
    "arquivos": 1050,
-   "linhas": 155562
+   "linhas": 155563
   },
   "src/config": {
    "arquivos": 1,
@@ -679,12 +679,12 @@
    "linhas": 22230
   },
   "src/domain": {
-   "arquivos": 9,
-   "linhas": 1314
+   "arquivos": 11,
+   "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 477,
-   "linhas": 62047
+   "arquivos": 478,
+   "linhas": 62108
   },
   "src/integrations": {
    "arquivos": 3,

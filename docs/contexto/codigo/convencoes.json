@@ -18,11 +18,11 @@
   "servicos_logica": [
    "src/lib (77)",
    "src/data (46)",
-   "src/domain (8)"
+   "src/domain (9)"
   ],
   "testes": [
    "co-localizado (*.test) (146)",
-   "co-localizado (__tests__) (128)",
+   "co-localizado (__tests__) (130)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)",
    "feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)",
    "fix: criação de ticket de suporte envia subject e volta a funcionar (#519)",
    "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)",
-   "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)",
-   "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)"
+   "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)"
   ]
  },
  "pr_template": null,

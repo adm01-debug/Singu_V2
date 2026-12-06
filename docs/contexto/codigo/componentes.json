@@ -11975,7 +11975,7 @@
     "NLPConversionMetrics"
    ],
    "export_default": "NLPConversionMetrics",
-   "linhas": 390,
+   "linhas": 391,
    "dominio": "components/nlp",
    "hooks_locais": [
     "useAuth"

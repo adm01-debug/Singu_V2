@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54c257e1f8` · branch `main` · 2026-12-06 05:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bd853299a` · branch `main` · 2026-12-06 06:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -376,17 +376,13 @@ _nenhum item encontrado_
 | status | valor `promise` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/copywritingAdvancedData.ts`<br>`escreve:src/types/copywriting.ts` |
 | status | valor `picture` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/copywritingAdvancedData.ts` |
 | status | valor `proof` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/copywritingAdvancedData.ts` |
-| status | valor `negociando` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDISCConversionData.ts` |
-| status | valor `fechado` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDISCConversionData.ts` |
-| status | valor `cliente` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDISCConversionData.ts`<br>`compara:src/pages/FunilVendas.tsx` |
 | status | valor `converted` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `engaged` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `new` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
+| status | valor `cliente` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FunilVendas.tsx` |
 | status | valor `perdido` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FunilVendas.tsx` |
 | status | valor `upsert` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
 | status | valor `alerts` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
-| status | valor `fechado` para `relationship_stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/NLPConversionMetrics.tsx` |
-| status | valor `cliente` para `relationship_stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/NLPConversionMetrics.tsx` |
 | status | valor `text-primary` para `next_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conversation-intel/KeyMomentsTimeline.tsx` |
 | status | valor `todas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useParceiros.ts` |
 | status | valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useQualidadeCadastral.ts` |
@@ -619,7 +615,11 @@ _nenhum item encontrado_
 | rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `is_admin` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `log_audit` chamada mas não definida nas migrations/types | `src/components/security/DeleteAccountDialog.tsx` |
-| … +78 linhas — lista completa em `context.json` | | |
+| rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
+| rpc | RPC `rpc_fantasma` chamada mas não definida nas migrations/types | `scripts/audit-ausentes.test.mjs` |
+| rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| … +74 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

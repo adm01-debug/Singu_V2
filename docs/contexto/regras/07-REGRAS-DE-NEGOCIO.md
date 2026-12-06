@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54c257e1f8` · branch `main` · 2026-12-06 05:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bd853299a` · branch `main` · 2026-12-06 06:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1631,7 +1631,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
 | `status` | `closed_won` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +191 linhas — lista completa em `context.json` | | | |
+| … +182 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2983,6 +2983,10 @@ _nenhum item encontrado_
 - **computeProximosPassos(input: ComputeProximosPassosInput)** — `src/domain/nextStepLogic.ts`
   ```
   const { profile, intelligence, recentInteractions, prontidao, birthday, email, feedbackHints } = input; const hintsById = new Map<string, FeedbackHint>(); for (const h of feedbackHints ?? []) { if (!hintsById.has(h.passoId)) hintsById.set(h.passoId, h); } const interactions = Array.isArray(recentInteractions) ? recentInteractions : []; const passos: ProximoPasso[] = []; const bestChannel = normalizeChannel(intelligence?.best_channel); const bestTime = intelligence?.best_time?.trim() || null; con …
+  ```
+- **closingScoreWeight(stage: string | null | undefined)** — `src/domain/relationshipStages.ts`
+  ```
+  if (!stage) return CLOSING_STAGE_WEIGHTS.unknown; const peso = CLOSING_STAGE_WEIGHTS[stage as RelationshipStage]; return typeof peso === 'number' ? peso : CLOSING_STAGE_WEIGHTS.unknown;
   ```
 - **applyBehavioralFilters(items: BehavioralProfileListItem[], filters: BehavioralProfilesFilters,)** — `src/hooks/useBehavioralProfilesList.ts`
   ```
@@ -4864,7 +4868,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3546 testes em 304 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3561 testes em 306 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4947,6 +4951,7 @@ _nenhum item encontrado_
 | `scripts/lint-providers.test.mjs` | 12 | o repositório atual passa e o lint realmente encontra os providers · as dependências do lint são as mesmas de src/lib/providerGuard.ts · aprova a ordem certa num App.tsx só · reprova ${nome} … |
 | `scripts/ci/check-claude-md-integrity.test.mjs` | 12 | passa sem alteração nenhuma no working tree · reprova quando AGENTS.md é apagado · reprova quando uma seção obrigatória desaparece (título alterado) · reprova quando o conjunto (AGENTS.md + docs/agentes/) encolhe mais de 30% … |
 | `src/data/__tests__/triggerTemplatesVAK.test.ts` | 12 | VAK Trigger Templates · has at least 20 templates · all templates have unique IDs · all templates have required fields … |
+| `src/domain/__tests__/relationshipStages.test.ts` | 12 | relationshipStages · tem peso para todos os estagios aceitos pelo banco e nenhum extra · nao atribui o mesmo peso a prospect e a cliente · cresce ao longo do funil … |
 | `src/hooks/__tests__/contact-contracts.test.ts` | 12 | contrato canônico de contatos · normaliza arrays legados e preserva a versão real · rejeita JSON de array inválido: %s · respeita arrays canônicos vazios em vez de ressuscitar aliases legados … |
 | `src/hooks/__tests__/proposal-actions-contract.test.ts` | 12 | montarArgsCriarProposta · usa apenas nomes de argumento que a RPC aceita · nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige · aplica os padrões da RPC quando o formulário vem vazio … |
 | `src/lib/externalData.contract.test.ts` | 12 | escrita versionada distingue conflito de versão de transação abortada · permite nova tentativa com a mesma versão após %s · preserva metadados do CONCURRENT_EDIT estruturado · preserva o marcador legado sem JSON … |
@@ -5125,6 +5130,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-competitor-save-contract.test.tsx` | 3 | gravação de concorrentes · não grava quando a consulta prévia das métricas falha · confirma a criação sem depender de uma consulta posterior de métricas |
 | `src/hooks/__tests__/merge-company-name-override.test.tsx` | 3 | DB-01: nome obrigatório no override de empresa · rejeita %j antes da RPC · preserva o payload válido %j sem normalização |
 | `src/hooks/__tests__/restore-response-contract.test.tsx` | 3 | Desfazer usa o envelope do wrapper externo real, com transporte simulado · HTTP 200 com data=%j não confirma restauração · HTTP 200 com registro correspondente mantém o sucesso |
+| `src/hooks/__tests__/useDISCConversionData.contract.test.tsx` | 3 | useDISCConversionData — estagios reais do funil · conta oportunidade/negociacao/convertidos como oportunidade e so os convertidos como conversao · ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug |
 | `src/lib/contactBehaviorAudit.test.ts` | 3 | Histórico comportamental canônico · preserva análises e validações humanas junto das alterações em ordem cronológica · expõe a falha de %s sem apresentar histórico parcial como completo |
 | `src/lib/externalData.rpc-errors.test.ts` | 3 | Erros de RPC no envelope HTTP 200 · não bloqueia outra RPC após três recusas de contrato (%s) · contabiliza indisponibilidade do banco e interrompe a quarta tentativa |
 | `src/lib/systemHealth.test.ts` | 3 | resolveHealthResponse · preserva a resposta 503 estruturada da Edge Function · propaga erro de transporte em vez de inferir estado saudável |
@@ -5166,9 +5172,7 @@ _nenhum item encontrado_
 | `supabase/functions/voice-to-text/index.test.ts` | 2 | voice-to-text: rejects unauthenticated requests · voice-to-text: handles OPTIONS preflight |
 | `tests/e2e/ai-gateway-card.spec.ts` | 2 | AI Gateway Health card · rota /admin/error-budget carrega sem chunk error |
 | `tests/e2e/ai-gateway-heatmap.spec.ts` | 2 | AI Gateway heatmap · rota /admin/error-budget não quebra o bundle |
-| `tests/stress/batch-processing.test.ts` | 2 | Stress: Batch Processing Simulation · should handle large batches without memory overflow (simulated) |
-| `src/components/contact-detail/SalesActivitiesWidget.test.tsx` | 1 | informa que não existe vínculo com o contato sem consultar atividades por nome |
-| … +4 linhas — lista completa em `context.json` | | |
+| … +6 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

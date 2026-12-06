@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54c257e1f87a8ea068deaf7d23a31a414aba9ed5` (2026-12-06T02:23:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2bd853299a274023481b3454c253c7d49d53719d` (2026-12-06T03:09:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2217), SQL (1321), Markdown (170), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2220), SQL (1321), Markdown (170), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4088 |
-| arquivos_codigo | 2384 |
-| linhas_codigo | 437857 |
+| arquivos_total | 4091 |
+| arquivos_codigo | 2387 |
+| linhas_codigo | 438056 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 544 |
 | migrations | 1143 |
 | cron_jobs | 47 |
-| testes | 329 |
+| testes | 331 |
 | workflows | 14 |
 | scripts | 304 |
 | docs_md | 170 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (128)
 - componentes: src/components (943), src/pages (155), src/app (4)
 - hooks: src/hooks (401), src/components (19), src/stores (5)
-- servicos_logica: src/lib (77), src/data (46), src/domain (8)
-- testes: co-localizado (*.test) (146), co-localizado (__tests__) (128), tests/ (26)
+- servicos_logica: src/lib (77), src/data (46), src/domain (9)
+- testes: co-localizado (*.test) (146), co-localizado (__tests__) (130), tests/ (26)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (178), scripts/maintenance (15), scripts/hardening (10)
@@ -117,7 +117,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 72 | 11 | 1 | 2 |
 | components/win-loss | 0 | 0 | 8 | 18 | 3 | 5 |
 | data | 0 | 0 | 46 | 6 | 1 | 6 |
-| domain | 0 | 0 | 8 | 1 | 1 | 2 |
+| domain | 0 | 0 | 9 | 1 | 1 | 2 |
 | hooks | 0 | 0 | 399 | 690 | 58 | 212 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 1 |
 | lib | 0 | 0 | 73 | 26 | 3 | 13 |
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28552 nós · 44861 arestas · 3200 comunidades · grafo do commit `54c257e1`
-- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (651), ref_hooks (409), Iniciado e parado no meio (360) (361), react (330), ref_types (313), _shared/auth.ts (300), ref_lib (288), framer-motion (274), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), date-fns (250)
+- 28564 nós · 44884 arestas · 3168 comunidades · grafo do commit `2bd85329`
+- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (666), lucide-react (364), Iniciado e parado no meio (360) (361), ref_components (285), framer-motion (272), Planejado, nunca iniciado (263) (264), ref_lib (260), 02_tables.sql (259), ref_types (257), date-fns (226), react (225)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `2bd8532` fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)
 - 2026-12-06 `54c257e` feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)
 - 2026-12-06 `05d9206` fix: criação de ticket de suporte envia subject e volta a funcionar (#519)
 - 2026-12-06 `663dfac` fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `ab70f6e` fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)
 - 2026-12-04 `1a40629` fix(abm): score deterministico em modulo puro testavel (#489)
 - 2026-12-04 `82749d4` fix(insights): tela avisa quando os insights nao foram salvos (#494)
-- 2026-12-04 `feb2afb` fix(auth): aviso antecipado do minimo de senha no reset (#492)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

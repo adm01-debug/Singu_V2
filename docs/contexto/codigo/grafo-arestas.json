@@ -6112,6 +6112,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/domain/relationshipStages.ts",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
@@ -7979,6 +7980,9 @@
   "src/domain/nextStepLogic.ts": [
    "src/domain/leadScoring.ts"
   ],
+  "src/domain/relationshipStages.ts": [
+   "src/types/index.ts"
+  ],
   "src/hooks/approach/approachTypes.ts": [
    "src/types/cognitive-biases.ts",
    "src/types/emotional-intelligence.ts",
@@ -8597,6 +8601,7 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useDISCConversionData.ts": [
+   "src/domain/relationshipStages.ts",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
@@ -8623,6 +8628,7 @@
    "src/types/index.ts"
   ],
   "src/hooks/useDashboardStats.ts": [
+   "src/domain/relationshipStages.ts",
    "src/hooks/dashboard/topCompanies.ts",
    "src/integrations/supabase/types.ts"
   ],

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 329,
+ "total": 331,
  "por_tipo": {
-  "contrato": 51,
+  "contrato": 52,
   "e2e": 12,
   "pytest": 9,
-  "unit": 255
+  "unit": 256
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 128
+   "arquivos": 130
   },
   {
    "padrao": "tests/",
@@ -1614,6 +1614,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/domain/__tests__/relationshipStages.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/domain/relationshipStages.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/hooks/__tests__/auth-logger.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 62,
@@ -1946,6 +1955,15 @@
     "src/hooks/useCommissions.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 64,
+   "testa": [
+    "src/hooks/useDISCConversionData.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
@@ -3163,6 +3181,7 @@
   "src/data/triggersAdvancedData.ts": 3,
   "src/data/triggersExtendedData.ts": 2,
   "src/data/vakTemplates.ts": 1,
+  "src/domain/relationshipStages.ts": 1,
   "src/domain/validationSchemas.ts": 2,
   "src/hooks/dashboard/topCompanies.ts": 1,
   "src/hooks/use2FA.ts": 2,
@@ -3188,6 +3207,7 @@
   "src/hooks/useContactSegmentation.ts": 1,
   "src/hooks/useContacts.ts": 13,
   "src/hooks/useConversationIntel.ts": 2,
+  "src/hooks/useDISCConversionData.ts": 1,
   "src/hooks/useDailyKpis.ts": 1,
   "src/hooks/useDailySummary.ts": 1,
   "src/hooks/useDashboardMappedData.ts": 1,
@@ -3543,7 +3563,6 @@
    "src/hooks/useDISCAutoAnalysis.ts",
    "src/hooks/useDISCCommunicationLogs.ts",
    "src/hooks/useDiscCompatibility.ts",
-   "src/hooks/useDISCConversionData.ts",
    "src/hooks/useDISCConversionMetrics.ts",
    "src/hooks/useDiscDashboardView.ts",
    "src/hooks/useDocumentTemplates.ts",
