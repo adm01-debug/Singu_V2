@@ -973,12 +973,12 @@
   {
    "arquivo": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 81,
    "testa": [
     "src/components/feedback/ErrorBoundary.tsx",
     "src/lib/chunkLoadError.ts"
    ],
-   "casos": 5
+   "casos": 4
   },
   {
    "arquivo": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
@@ -2398,7 +2398,7 @@
   {
    "arquivo": "src/lib/chunkLoadError.test.ts",
    "tipo": "unit",
-   "linhas": 39,
+   "linhas": 16,
    "testa": [
     "src/lib/chunkLoadError.ts"
    ],

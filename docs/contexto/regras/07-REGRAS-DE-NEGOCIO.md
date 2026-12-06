@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a84d9fe17` · branch `main` · 2026-12-06 06:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36fef898f5` · branch `main` · 2026-12-06 07:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4868,7 +4868,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3570 testes em 308 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3569 testes em 308 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5030,7 +5030,6 @@ _nenhum item encontrado_
 | `src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx` | 6 | ClosingScoreCard · nao chama calculate_closing_score ao renderizar · oferece calcular quando o contato ainda nao tem score · chama a RPC com o contato e mostra o score retornado … |
 | `src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx` | 6 | Ações de proposta (máquina de estados das RPCs) · rascunho só oferece Enviar — send_proposal exige status rascunho · Enviar chama send_proposal com o id da proposta · Recusar pede confirmação e manda o motivo digitado … |
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
-| `src/components/feedback/ErrorBoundary.chunk.test.tsx` | 6 | ErrorBoundary — chunk desatualizado apos deploy · reconhece as mensagens reais registradas em error_logs · recarrega a pagina na primeira ocorrencia · nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco) … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
@@ -5061,6 +5060,7 @@ _nenhum item encontrado_
 | `src/app/__tests__/shell-de-rotas.test.ts` | 5 | AppRoutes: shell das rotas autenticadas · encontra as rotas e resolve a página de cada uma · nenhuma rota autenticada fica sem shell · nenhuma rota da rota-pai tem AppLayout também na página (shell duplicado) … |
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
+| `src/components/feedback/ErrorBoundary.chunk.test.tsx` | 5 | ErrorBoundary — chunk desatualizado apos deploy · reconhece as mensagens reais registradas em error_logs · mostra o aviso de nova versao e nao recarrega sozinho · botao Recarregar agora dispara a recarga … |
 | `src/components/import/__tests__/BulkImportDialog.progresso.test.tsx` | 5 | Progresso e cancelamento no diálogo de importação · mostra quantos registros já entraram e oferece parar · não oferece importar de novo nem remover o arquivo durante a gravação · o resultado diz que foi interrompido em vez de posar de concluído … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
 | `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
@@ -5132,7 +5132,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/merge-company-name-override.test.tsx` | 3 | DB-01: nome obrigatório no override de empresa · rejeita %j antes da RPC · preserva o payload válido %j sem normalização |
 | `src/hooks/__tests__/restore-response-contract.test.tsx` | 3 | Desfazer usa o envelope do wrapper externo real, com transporte simulado · HTTP 200 com data=%j não confirma restauração · HTTP 200 com registro correspondente mantém o sucesso |
 | `src/hooks/__tests__/useDISCConversionData.contract.test.tsx` | 3 | useDISCConversionData — estagios reais do funil · conta oportunidade/negociacao/convertidos como oportunidade e so os convertidos como conversao · ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug |
-| `src/lib/chunkLoadError.test.ts` | 3 | recarregarUmaVezPorChunk · nao recarrega enquanto a navegacao nao terminou · reconhece as mensagens de chunk antigo |
+| `src/lib/chunkLoadError.test.ts` | 3 | ehErroDeChunk · reconhece as mensagens de chunk antigo · nao confunde erro comum com chunk antigo |
 | `src/lib/contactBehaviorAudit.test.ts` | 3 | Histórico comportamental canônico · preserva análises e validações humanas junto das alterações em ordem cronológica · expõe a falha de %s sem apresentar histórico parcial como completo |
 | `src/lib/externalData.rpc-errors.test.ts` | 3 | Erros de RPC no envelope HTTP 200 · não bloqueia outra RPC após três recusas de contrato (%s) · contabiliza indisponibilidade do banco e interrompe a quarta tentativa |
 | `src/lib/systemHealth.test.ts` | 3 | resolveHealthResponse · preserva a resposta 503 estruturada da Edge Function · propaga erro de transporte em vez de inferir estado saudável |
@@ -5384,7 +5384,7 @@ _nenhum item encontrado_
 | ').eq('contact_id', contactId).eq('user_id', user!.id).order('purchase_date', { ascending: false }).limit(20), | `src/components/contact-detail/ContactCommercialTab.tsx` |
 | Basic validation | `src/components/contact-detail/data-tab/RelativeDialog.tsx` |
 | 3c. Business Alerts + Strategic Accounts */} | `src/components/dashboard/tabs/OverviewTab.tsx` |
-| nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario. | `src/components/feedback/ErrorBoundary.tsx` |
+| caso. Nao e erro critico e nao deve inundar error_logs nem mostrar | `src/components/feedback/ErrorBoundary.tsx` |
 | Não bloqueia UI, apenas comunica atividade. | `src/components/feedback/GlobalSyncIndicator.tsx` |
 | * Não tem interação por clique — apenas visualização. Esconde-se quando não | `src/components/ficha-360/ContagemPorTipoBar.tsx` |
 | Validação do Modo de Testes: garante que sentimento e melhor horário/canal | `src/components/ficha-360/CopyScriptMenu.tsx` |

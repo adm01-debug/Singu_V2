@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a84d9fe170afe617d2d7f1d13e437bc7db4b78d",
+  "commit": "36fef898f5bf0d2121335e74f3971ec3580d4282",
   "branch": "main",
-  "data_commit": "2026-12-06T03:10:09-03:00",
+  "data_commit": "2026-12-06T04:32:53-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "36fef89",
+    "data": "2026-12-06",
+    "assunto": "fix: recarga por chunk antigo passa a ser so do usuario (#526)"
+   },
    {
     "sha": "7a84d9f",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "d4f49b2",
     "data": "2026-12-03",
     "assunto": "fix(check-health-alerts): email de alerta e enviado de verdade, nao \"simulado\" (F/S6) (#475)"
-   },
-   {
-    "sha": "1eae098",
-    "data": "2026-12-03",
-    "assunto": "test(edge): contrato do bestEffortWrite protege a resposta principal (#471)"
    }
   ],
-  "arquivos_mudados_7d": 325,
+  "arquivos_mudados_7d": 321,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4094,
   "arquivos_codigo": 2390,
-  "linhas_codigo": 438291,
+  "linhas_codigo": 438225,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "src/components": {
    "arquivos": 1051,
-   "linhas": 155702
+   "linhas": 155683
   },
   "src/config": {
    "arquivos": 1,
@@ -692,7 +692,7 @@
   },
   "src/lib": {
    "arquivos": 112,
-   "linhas": 9817
+   "linhas": 9770
   },
   "src/main.tsx": {
    "arquivos": 1,

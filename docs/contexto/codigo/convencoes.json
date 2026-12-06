@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: recarga por chunk antigo passa a ser so do usuario (#526)",
    "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)",
    "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)",
    "feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)",
-   "fix: criação de ticket de suporte envia subject e volta a funcionar (#519)",
-   "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)"
+   "fix: criação de ticket de suporte envia subject e volta a funcionar (#519)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a84d9fe170afe617d2d7f1d13e437bc7db4b78d",
+  "sha": "36fef898f5bf0d2121335e74f3971ec3580d4282",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 06:35 UTC",
+  "generated_at": "2026-12-06 07:35 UTC",
   "files_total": 4199,
   "code_files": 3712,
-  "code_lines": 497678
+  "code_lines": 497612
  },
  "version": "1.3.2",
- "facts_hash": "e22d41ae869dde5c",
+ "facts_hash": "c0c5ec8dad6501b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112761,7 +112761,7 @@
   {
    "module": "src/components",
    "files": 1051,
-   "lines": 155702,
+   "lines": 155683,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113622,7 +113622,7 @@
   {
    "module": "src/lib",
    "files": 112,
-   "lines": 9817,
+   "lines": 9770,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -113640,7 +113640,7 @@
     "celebrate.ts: celebrate",
     "channelCountsCache.ts: getChannelCountsCached, clearChannelCountsCache, channelCountsCacheSize",
     "channelPersistence.ts: readAppliedCanais, writeAppliedCanais, clearAppliedCanais",
-    "chunkLoadError.ts: ehErroDeChunk, recarregarPagina, recarregarUmaVezPorChunk",
+    "chunkLoadError.ts: ehErroDeChunk, recarregarPagina",
     "circuitBreaker.ts: CircuitState, CircuitBreaker, CircuitOpenError, getCircuitBreaker",
     "civilDate.ts: parseCivilDate, formatCivilDate",
     "computeIsolatedFilterCounts.ts: IsolatedFilterKey, IsolatedFilterCount, computeIsolatedFilterCounts, pickMostReducingFilters",
@@ -130662,7 +130662,7 @@
    },
    {
     "file": "src/components/feedback/ErrorBoundary.tsx",
-    "text": "nao deve inundar error_logs nem mostrar \"algo deu errado\" ao usuario."
+    "text": "caso. Nao e erro critico e nao deve inundar error_logs nem mostrar"
    },
    {
     "file": "src/components/feedback/GlobalSyncIndicator.tsx",
@@ -177836,11 +177836,7 @@
    },
    {
     "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-    "name": "recarrega a pagina na primeira ocorrencia"
-   },
-   {
-    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-    "name": "nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco)"
+    "name": "mostra o aviso de nova versao e nao recarrega sozinho"
    },
    {
     "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
@@ -184604,15 +184600,15 @@
    },
    {
     "file": "src/lib/chunkLoadError.test.ts",
-    "name": "recarregarUmaVezPorChunk"
-   },
-   {
-    "file": "src/lib/chunkLoadError.test.ts",
-    "name": "nao recarrega enquanto a navegacao nao terminou"
+    "name": "ehErroDeChunk"
    },
    {
     "file": "src/lib/chunkLoadError.test.ts",
     "name": "reconhece as mensagens de chunk antigo"
+   },
+   {
+    "file": "src/lib/chunkLoadError.test.ts",
+    "name": "nao confunde erro comum com chunk antigo"
    },
    {
     "file": "src/lib/contactBehaviorAudit.test.ts",
@@ -258870,26 +258866,25 @@
   },
   "src/components/feedback/ErrorBoundary.chunk.test.tsx": {
    "path": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-   "lines": 99,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "ErrorBoundary — chunk desatualizado apos deploy",
     "reconhece as mensagens reais registradas em error_logs",
-    "recarrega a pagina na primeira ocorrencia",
-    "nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco)",
+    "mostra o aviso de nova versao e nao recarrega sozinho",
     "botao Recarregar agora dispara a recarga",
     "erro comum continua caindo no card generico, sem recarregar"
    ]
   },
   "src/components/feedback/ErrorBoundary.tsx": {
    "path": "src/components/feedback/ErrorBoundary.tsx",
-   "lines": 205,
+   "lines": 204,
    "exports": [
     "class ErrorBoundary",
     "function WithErrorBoundary"
    ],
    "rule_comments": [
-    "nao deve inundar error_logs nem mostrar \"algo deu errado\" ao usuario."
+    "caso. Nao e erro critico e nao deve inundar error_logs nem mostrar"
    ]
   },
   "src/components/feedback/ErrorState.tsx": {
@@ -290022,21 +290017,20 @@
   },
   "src/lib/chunkLoadError.test.ts": {
    "path": "src/lib/chunkLoadError.test.ts",
-   "lines": 39,
+   "lines": 16,
    "is_test": true,
    "tests": [
-    "recarregarUmaVezPorChunk",
-    "nao recarrega enquanto a navegacao nao terminou",
-    "reconhece as mensagens de chunk antigo"
+    "ehErroDeChunk",
+    "reconhece as mensagens de chunk antigo",
+    "nao confunde erro comum com chunk antigo"
    ]
   },
   "src/lib/chunkLoadError.ts": {
    "path": "src/lib/chunkLoadError.ts",
-   "lines": 57,
+   "lines": 33,
    "exports": [
     "function ehErroDeChunk",
-    "function recarregarPagina",
-    "function recarregarUmaVezPorChunk"
+    "function recarregarPagina"
    ]
   },
   "src/lib/circuitBreaker.ts": {
@@ -315286,10 +315280,22 @@
   }
  },
  "git": {
-  "sha": "7a84d9fe170afe617d2d7f1d13e437bc7db4b78d",
+  "sha": "36fef898f5bf0d2121335e74f3971ec3580d4282",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "36fef89",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: recarga por chunk antigo passa a ser so do usuario (#526)",
+    "files": [
+     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+     "src/components/feedback/ErrorBoundary.tsx",
+     "src/lib/chunkLoadError.test.ts",
+     "src/lib/chunkLoadError.ts"
+    ]
+   },
    {
     "sha": "7a84d9f",
     "date": "2026-12-06",
@@ -315639,21 +315645,28 @@
      "supabase/functions/_shared/edge-test-harness.ts",
      "supabase/functions/conversation-analyzer/index.ts"
     ]
-   },
-   {
-    "sha": "2d528ab",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate de RLS ignora tabelas de sonda zz_ (#470)",
-    "files": [
-     "scripts/migration/verify/rls-coverage.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     10
+   ],
+   [
+    "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    2
+   ],
+   [
+    "src/components/feedback/ErrorBoundary.tsx",
+    2
+   ],
+   [
+    "src/lib/chunkLoadError.test.ts",
+    2
+   ],
+   [
+    "src/lib/chunkLoadError.ts",
+    2
    ],
    [
     "src/pages/Insights.tsx",
@@ -315702,22 +315715,6 @@
    [
     "scripts/migration/functions/deploy-all.sh",
     2
-   ],
-   [
-    "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-    1
-   ],
-   [
-    "src/components/feedback/ErrorBoundary.tsx",
-    1
-   ],
-   [
-    "src/lib/chunkLoadError.test.ts",
-    1
-   ],
-   [
-    "src/lib/chunkLoadError.ts",
-    1
    ],
    [
     "src/components/nlp/NLPConversionMetrics.tsx",

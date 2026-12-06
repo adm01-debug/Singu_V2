@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a84d9fe170afe617d2d7f1d13e437bc7db4b78d` (2026-12-06T03:10:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `36fef898f5bf0d2121335e74f3971ec3580d4282` (2026-12-06T04:32:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4094 |
 | arquivos_codigo | 2390 |
-| linhas_codigo | 438291 |
+| linhas_codigo | 438225 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28575 nós · 44904 arestas · 3141 comunidades · grafo do commit `7a84d9fe`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (575), vitest (369), Iniciado e parado no meio (360) (361), ref_components (360), _shared/auth.ts (326), sonner (320), ref_lib (307), react-router-dom (298), framer-motion (286), Planejado, nunca iniciado (263) (264), 02_tables.sql (259)
+- 28573 nós · 44900 arestas · 3158 comunidades · grafo do commit `36fef898`
+- comunidades maiores: Implementado OK (729) (730), Iniciado e parado no meio (360) (361), _shared/auth.ts (330), ref_lib (287), lucide-react (285), sonner (271), framer-motion (266), Planejado, nunca iniciado (263) (264), useAuth (262), 02_tables.sql (259), react (242), ref_hooks (239)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `36fef89` fix: recarga por chunk antigo passa a ser so do usuario (#526)
 - 2026-12-06 `7a84d9f` fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)
 - 2026-12-06 `2bd8532` fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)
 - 2026-12-06 `54c257e` feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e4b9088` fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)
 - 2026-12-04 `16c5b6f` fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)
 - 2026-12-04 `ab70f6e` fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)
-- 2026-12-04 `1a40629` fix(abm): score deterministico em modulo puro testavel (#489)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

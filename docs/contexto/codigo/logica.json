@@ -2518,11 +2518,10 @@
    "camada": "lib",
    "exports": [
     "ehErroDeChunk",
-    "recarregarPagina",
-    "recarregarUmaVezPorChunk"
+    "recarregarPagina"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 33,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
