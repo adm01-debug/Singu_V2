@@ -97,7 +97,13 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
       outcomes[id] = body.status;
       return Response.json([{ id }]);
     }
-    if (table === "contacts") inserts.push(await req.json());
+    if (table === "contacts") {
+      inserts.push(await req.json());
+      // EF-8: o handler exige que o insert devolva as linhas (select("id")).
+      return req.headers.get("prefer")?.includes("return=representation")
+        ? Response.json([{ id: "contato-1" }], { status: 201 })
+        : new Response(null, { status: 201 });
+    }
     return new Response(null, { status: 204 });
   }, async submit => {
     const response = await submit({}, { "x-cron-secret": "cron-teste" });
@@ -166,19 +172,32 @@ Deno.test("bloqueios IP e geográfico permanecem negados mesmo sem gravar log", 
   await withHandler("validate-access", req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
     if (table === "access_security_settings") return Response.json({ enable_ip_restriction: true, enable_geo_blocking: true });
-    if (table === "ip_whitelist") return Response.json([{ ip_address: "127.0.0.1" }]);
+    // O IP e o pais vem do servidor (x-forwarded-for / x-sb-country) desde
+    // FLX-16/N-6: o corpo e so fallback e nao pode furar o bloqueio.
+    if (table === "ip_whitelist") return Response.json([{ ip_address: "198.51.100.7" }]);
     if (table === "geo_allowed_countries") return Response.json([{ country_code: "BR" }]);
     if (table === "access_blocked_log") { logs++; return denied(); }
     throw new Error(`Consulta inesperada: ${table}`);
   }, async submit => {
-    for (const [body, reason] of [[{ ip: "203.0.113.1" }, "ip_blocked"], [{ country: "FR" }, "geo_blocked"]] as const) {
-      const response = await submit(body, { Authorization: "Bearer sessao-teste" });
+    // Fail-closed (politica.ts): IP/pais fora da allowlist recusa, e dado ausente
+    // tambem recusa com motivo *_indisponivel -- nunca libera por omissao.
+    const liberado = { "x-forwarded-for": "198.51.100.7" };
+    const casos = [
+      [{ ip: "203.0.113.1" }, { "x-sb-country": "BR" }, "ip_blocked"],
+      [{ country: "FR" }, { ...liberado, "x-sb-country": "FR" }, "geo_blocked"],
+      [{}, liberado, "geo_indisponivel"],
+    ] as const;
+    for (const [body, geography, reason] of casos) {
+      const response = await submit(body, {
+        Authorization: "Bearer sessao-teste",
+        ...geography,
+      });
       assertEquals(response.status, 200);
       const result = await response.json();
       assertEquals(result.allowed, false);
       assertEquals(result.reason, reason);
     }
-    assertEquals(logs, 2);
+    assertEquals(logs, 3);
   });
 });
 
@@ -243,6 +262,10 @@ Deno.test("error budget persiste os três limiares uma única vez", async () => 
   });
 });
 
+// O claim atomico (queue-claim.ts) faz PATCH com select("id") e espera a linha
+// devolvida; 204 sem corpo faria o processor achar que perdeu a corrida.
+const claimOk = (id: string) => Response.json([{ id }]);
+
 Deno.test("nurturing envia email real e aguarda builders e RPC mesmo com falhas best-effort", async () => {
   const writes: string[] = [];
   await withHandler("nurturing-runner", req => {
@@ -258,6 +281,7 @@ Deno.test("nurturing envia email real e aguarda builders e RPC mesmo com falhas 
     if (req.method === "GET" && table === "contacts") return Response.json([{ id: contact, first_name: "Maria", last_name: null, email: "maria@example.test" }]);
     if (req.method === "POST" && table === "send-transactional-email") { writes.push(table); return Response.json({ ok: true, messageId: "message-nurturing-1" }); }
     writes.push(table);
+    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
     return table === "nurturing_executions" ? new Response(null, { status: 204 }) : denied();
   }, async submit => {
     const response = await submit({}, { "x-cron-secret": "cron-teste" });
@@ -291,6 +315,7 @@ Deno.test("nurturing so avanca passo de WhatsApp com id de mensagem devolvido pe
       { contact_id: contact, numero_normalizado: "+55 11 99999-0000", is_primary: true, is_whatsapp: true },
     ]);
     escritas.push(table);
+    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
     return table === "nurturing_executions" || table === "interactions"
       ? new Response(null, { status: 204 })
       : denied();
@@ -327,6 +352,7 @@ Deno.test("nurturing nao avanca passo de WhatsApp quando o provedor nao confirma
       return Response.json({ status: "PENDING" });
     }
     if (req.method === "POST") pausas.push(await req.text());
+    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
     return url.pathname.endsWith("/nurturing_executions") ? new Response(null, { status: 204 }) : denied();
   }, async submit => {
     const response = await submit({}, { "x-cron-secret": "cron-teste" });

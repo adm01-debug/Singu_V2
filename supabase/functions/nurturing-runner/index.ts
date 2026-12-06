@@ -2,6 +2,7 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient, FunctionsHttpError } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { isAdmin } from "../_shared/admin-guard.ts";
+import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 
 interface Step {
   type: "email" | "whatsapp" | "task" | "wait";
@@ -109,6 +110,7 @@ Deno.serve(async (req) => {
       .eq("status", "active")
       .lte("next_action_at", new Date().toISOString());
     if (escopoProprio) consulta = consulta.eq("user_id", escopoProprio);
+    const { data: candidates, error } = await consulta.limit(100);
 
     if (error) throw error;
     const execs = await claimDueRows(supabase, "nurturing_executions", candidates ?? []);

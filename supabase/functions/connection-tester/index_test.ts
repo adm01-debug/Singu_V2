@@ -9,6 +9,7 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
   const reads: string[] = [];
   const writes: Array<{ path: string; query: string; body: Record<string, unknown>; authorization: string | null }> = [];
   let outsideRequests = 0;
+  const rateLimit = { deny: false };
   let rejectAudit = false;
   let delayAudit = false;
   let finishAudit = () => {};
@@ -17,6 +18,14 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
     if (url.pathname === "/auth/v1/user") {
       const id = request.headers.get("Authorization") === "Bearer sessao-outro" ? otherUserId : userId;
       return Response.json({ id, aud: "authenticated", role: "authenticated" });
+    }
+    // Rate limit no banco (limiter.checkAsync -> RPC rate_limit_hit). Conta como
+    // infra do proprio Supabase, nao como destino externo: o teste mede SSRF.
+    if (url.pathname === "/rest/v1/rpc/rate_limit_hit") {
+      if (rateLimit.deny) {
+        return Response.json([{ hits: 999, allowed: false, retry_after_seconds: 30 }]);
+      }
+      return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     }
     if (url.pathname === "/rest/v1/connection_configs" && request.method === "GET") {
       reads.push(url.search);
@@ -76,6 +85,13 @@ Deno.test("não testa conexões alheias, não grava sem dono e registra erros co
     assertEquals((await submit(foreignId)).status, 404);
     assertEquals((await submit(ownedId, "sessao-outro")).status, 404);
     assertEquals(writes.length, 0);
+    assertEquals(outsideRequests, 0);
+
+    // Negative control: com a RPC negando, o handler precisa cortar em 429 sem
+    // tocar em nada externo (prova que o ramo do banco esta realmente ativo).
+    rateLimit.deny = true;
+    assertEquals((await submit(ownedId)).status, 429);
+    rateLimit.deny = false;
     assertEquals(outsideRequests, 0);
 
     const ownerResponse = await submit(ownedId);

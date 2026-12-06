@@ -10,7 +10,14 @@ export async function withHandler(
   extraEnv?: (base: string) => Record<string, string>,
 ) {
   const api = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen: () => {} }, (req) => {
-    if (new URL(req.url).pathname === "/auth/v1/user") return Response.json({ id: owner });
+    const path = new URL(req.url).pathname;
+    if (path === "/auth/v1/user") return Response.json({ id: owner });
+    // Rate limit no banco (limiter.checkAsync -> RPC rate_limit_hit): e infra do
+    // proprio Supabase, nao chamada do handler. Responder "permitido" mantem os
+    // backends falsos sem uma requisicao extra que quebrava a contagem.
+    if (path === "/rest/v1/rpc/rate_limit_hit") {
+      return Response.json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
+    }
     return backend(req);
   });
   const base = `http://127.0.0.1:${api.addr.port}`;

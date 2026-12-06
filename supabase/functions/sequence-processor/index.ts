@@ -471,7 +471,17 @@ async function sendEmailStep(
     accepted = true;
     newlySent = true;
 
-    await completeEmailDelivery(supabase, enr, step, nextAction, delivery.messageId, trackingToken, subject);
+    const committed = await completeEmailDelivery(supabase, enr, step, nextAction, delivery.messageId, trackingToken, subject);
+    if (!committed) {
+      // Reserva ja consumida por outra execucao: o e-mail saiu, mas esta inscricao
+      // nao avancou. Pausa para revisao em vez de seguir sem registro.
+      console.error(`Inscricao ${enr.id} alterada durante o envio; e-mail sem avanco registrado`);
+      // O e-mail saiu de fato: conta como enviado, mas nao como avancado.
+      return { sent: newlySent, advanced: false, paused: await pauseForReview(supabase, enr, {
+        accepted: true, currentStep: enr.current_step, requireCas: false,
+        reason: 'Provedor confirmou o envio; confirmacao atomica nao gravou, revise antes de retomar',
+      }) };
+    }
     persisted = true;
     return { sent: newlySent, advanced: true, paused: false };
   } catch (e) {
@@ -536,6 +546,31 @@ async function requireLegacyEmailResume(supabase: SupabaseClient, enr: Enrollmen
   if (error || data?.id !== retry.receipt_id) throw new Error('Recibo de retomada do envio legado não confirmado');
 }
 
+/** Pausa a inscricao para revisao; devolve true so quando o CAS confirmou a pausa. */
+async function pauseForReview(supabase: SupabaseClient, enr: { id: string }, options: {
+  accepted?: boolean; reservationToken?: string; invocationStarted?: boolean;
+  reason?: string; currentStep?: number | null; requireCas?: boolean;
+} = {}): Promise<boolean> {
+  const { accepted = false, reservationToken, invocationStarted = false, reason, currentStep, requireCas = true } = options;
+  const update = supabase.from('sequence_enrollments').update({
+    status: 'paused',
+    paused_at: new Date().toISOString(),
+    paused_reason: reason ?? (accepted ? 'Provedor confirmou o envio; persist?ncia ou avan?o exigem revis?o'
+      : reservationToken && invocationStarted ? 'Envio sem confirma??o; reserva impede repeti??o e arquivamento at? revis?o do provedor'
+      : 'Envio n?o confirmado; revise a integra??o antes de retomar'),
+  })
+    .eq('id', enr.id).eq('status', 'active');
+  const scoped = requireCas
+    ? (currentStep === null ? update.is('current_step', null) : update.eq('current_step', currentStep))
+    : update;
+  const { data, error } = await scoped.select('id').maybeSingle();
+  if (error) {
+    console.error('N?o foi poss?vel pausar a inscri??o:', error);
+    return false;
+  }
+  return !!data;
+}
+
 async function completeEmailDelivery(
   supabase: SupabaseClient, enr: Enrollment, step: Step, nextAction: string | null,
   messageId: string, trackingToken: string, subject: string | null,
@@ -545,5 +580,9 @@ async function completeEmailDelivery(
     p_current_step: enr.current_step ?? 0, p_message_id: messageId,
     p_tracking_token: trackingToken, p_next_action_at: nextAction, p_subject: subject,
   });
-  if (error || data !== enr.id) throw error || new Error('Inscrição alterada durante o envio');
+  if (error) throw error;
+  // CAS sem linha = reserva ja consumida por outra execucao: o e-mail saiu, mas
+  // esta inscricao nao avancou. Nao pode contar como enviado/avancado.
+  if (data !== enr.id) return false;
+  return true;
 }

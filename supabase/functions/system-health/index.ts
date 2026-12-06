@@ -213,13 +213,13 @@ Deno.serve(async (req) => {
   const hasDown = statuses.some(c => c.status === "down");
   const hasDegraded = statuses.some(c => c.status === "degraded");
   const hasUnavailable = statuses.some(c => c.status === "not_configured");
-  const overallStatus: "healthy" | "degraded" | "unhealthy" | "unavailable" = hasDown
+  // "unavailable" nao existe no CHECK de system_health_snapshots nem na pagina de status:
+  // componente apenas nao configurado rebaixa para degraded.
+  const overallStatus: "healthy" | "degraded" | "unhealthy" = hasDown
     ? "unhealthy"
-    : hasUnavailable
-      ? "unavailable"
-      : hasDegraded
-        ? "degraded"
-        : "healthy";
+    : hasDegraded || hasUnavailable
+      ? "degraded"
+      : "healthy";
 
   const response = {
     status: overallStatus,

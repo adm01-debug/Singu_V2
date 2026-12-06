@@ -75,8 +75,12 @@ function fixture(options: { target?: string; attempts?: number; inactive?: boole
     assertEquals(["contacts", "companies", "deals", "interactions", "notes"].includes(table!), true);
     assertEquals(req.method, "POST");
     if (options.failure === "insert") return fail();
-    writes.push(...(Array.isArray(body) ? body : [body]));
-    return new Response(null, { status: 201 });
+    const inserted = Array.isArray(body) ? body : [body];
+    writes.push(...inserted);
+    // `.select("id")` manda Prefer: return=representation; o PostgREST so devolve
+    // corpo nesse caso. Sem ele, 201 sem linhas -- e o processador conta 0 gravadas.
+    if (!req.headers.get("prefer")?.includes("return=representation")) return new Response(null, { status: 201 });
+    return Response.json(inserted.map((_, index) => ({ id: `inserido-${index}` })), { status: 201 });
   };
   return { row, writes, methods, rpcs, backend, queries: () => queries };
 }

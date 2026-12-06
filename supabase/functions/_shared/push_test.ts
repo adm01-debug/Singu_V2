@@ -11,6 +11,7 @@ import {
   deliver,
   isAllowedPushEndpoint,
   readVapidConfig,
+  registrarNoPainelInterno,
   type VapidConfig,
   type WebPushLike,
 } from "./push.ts";
@@ -157,6 +158,7 @@ Deno.test("buildPayload: mantém título, corpo, tag e data sem requireInteracti
   assertEquals(p.tag, "notification");
   assertEquals(p.requireInteraction, false);
   assertEquals(p.data, { url: "/x" });
+});
 
 // ── espelho no painel (notifications) ─────────────────────────────────────
 // O push sozinho nao deixa rastro no app; a linha em notifications e o que

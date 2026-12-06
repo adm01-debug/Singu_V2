@@ -21,6 +21,7 @@ interface WeeklyDigestData {
   recommendations: string[];
 }
 
+type ProfileRow = { id: string; first_name: string | null; last_name: string | null; preferences?: Record<string, unknown> | null };
 type BirthdayRow = { id: string; user_id: string; birthday: string };
 type RecentRow = { user_id: string; contact_id: string };
 

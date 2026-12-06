@@ -14,6 +14,9 @@ async function withRunner(test: (call: (userId?: string) => Promise<Response>, o
     const url = new URL(req.url);
     const table = url.pathname.split('/').pop()!;
     if (url.pathname === '/auth/v1/user') return json({ id: owner });
+    // limiter.checkAsync chama a RPC rate_limit_hit no banco: e infra, nao
+    // operacao do handler -- responder "permitido" mantem operations limpo.
+    if (url.pathname === '/rest/v1/rpc/rate_limit_hit') return json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     if (req.method === 'GET') {
       if (table === 'contacts') return json({ id: contact });
       return json(['sucesso', 'falha'].map(id => ({
