@@ -16,10 +16,11 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 ## 2. Atores e o que cada um pode fazer
 | Perfil | Pode | Não pode |
 |---|---|---|
-| Vendedor (closer) | Ver e trabalhar **só a própria carteira**. Pesquisar uma empresa por nome ou CNPJ e saber se ela: não existe (e então cadastrá-la na própria carteira), é de outro vendedor, está sem responsável ou já é dele | Ver qualquer dado de empresa fora da carteira (06/12/2026) |
+| Vendedor (closer) | Ver e trabalhar **só a própria carteira**. Pesquisar uma empresa por nome ou CNPJ e saber se ela: não existe (e então cadastrá-la na própria carteira), é de outro vendedor, está sem responsável, já é dele ou está fora do perfil (reprovada pela Inteligência Comercial) | Ver qualquer dado de empresa fora da carteira (06/12/2026) |
 | SDR | Prospectar prospects e ex-clientes e entregar ao closer no orçamento. Comissão **só na 1ª compra** (24/09 e 27/11/2026) | Ficar com a carteira depois da ativação |
 | Gestor comercial | Ver tudo. Distribuir as empresas **sem responsável**, que ficam com ele (06/12/2026). Aprovar as ondas do rodízio e as trocas de carteira. Redistribuir em até **48 h** a carteira de vendedor desligado (27/11/2026) | — |
 | Admin | Ver tudo | — |
+| Inteligência Comercial | Validar, antes de entrar no rodízio, se a empresa cadastrada por um vendedor se encaixa no IPC (06/12/2026) | — |
 
 ## 3. Glossário
 | Termo | Significa | Tabela/arquivo |
@@ -34,6 +35,15 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 | Singular × PA | **A singular possui os PAs.** A carteira da cooperativa é da singular e os PAs a acompanham (06/12/2026) | — |
 
 ## 4. Ciclo de vida do cliente
+**Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**
+- a empresa que não existia no banco e foi cadastrada por um vendedor **fica com ele por 6 meses**;
+- nesse período, quem pesquisar o nome ou o CNPJ vê que ela **está em outra carteira**;
+- se ele vender, ela vira ativa e continua com ele;
+- se não vender em 6 meses, ela **não vai direto ao rodízio**: antes, a **Inteligência Comercial** verifica se ela se encaixa no **IPC**;
+- **se a Inteligência Comercial reprovar** (não é IPC), a empresa **continua no banco, mas sem acesso de nenhum vendedor**, e não entra no rodízio. Ficam gravados: **reprovada pela Inteligência Comercial**, o **motivo**, **quem reprovou** e a data (dono, 06/12/2026);
+- para uma empresa reprovada, a pesquisa de existência responde **"já cadastrada, fora do perfil, fale com o gestor"**, sem mostrar nenhum dado dela, para o vendedor não cadastrá-la de novo (dono, 06/12/2026);
+- a Inteligência Comercial tem **até 7 dias** para validar; enquanto isso, a empresa **continua com o vendedor que a cadastrou** (dono, 06/12/2026).
+
 - prospect → **ativo** na 1ª compra;
 - ativo → **ex-cliente** depois de 6 meses sem compra;
 - ex-cliente → **ativo** na compra seguinte.
@@ -50,22 +60,44 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Ativo:** compra a cada 6 meses (180 dias).
 - **Prazo para ativar ou reativar:** 6 meses.
 - **Lead ou orçamento sem ação do vendedor por 15 dias:** volta ao gestor para redistribuir (27/11/2026).
-- **Sem limite de prospects por vendedor:** o limite de 20 inativas do regulamento de 2025 foi revogado em 06/12/2026.
-- **PENDENTE (o dono ainda não decidiu):**
-  - **Recomendado manter:** bloqueio de até 60 dias; 10 bloqueios por mês aprovados automaticamente; pool frio depois de 2 voltas completas.
-  - **Recomendado mudar:**
-    - teto por onda de **250 para 100** clientes por closer por semana;
-    - os **7 dias** para o 1º contato passam a ser só um aviso, e o cliente volta ao gestor com 15 dias sem ação.
+- **20 empresas protegidas por vendedor (06/12/2026, substitui o bloqueio):**
+  - cada vendedor escolhe até **20** prospects ou ex-clientes da própria carteira que **não saem no rodízio**;
+  - nessas 20 ele coloca primeiro os clientes com **negociação aberta**;
+  - **a proteção vale 6 meses**, contados do dia em que a empresa entrou na lista, como se ela tivesse virado cliente ativo naquele dia (dono, 06/12/2026);
+  - se a empresa comprar nesse período, vira ativa de verdade e libera a vaga;
+  - se não comprar em 6 meses, sai da proteção e entra no rodízio normal;
+  - **cada empresa só pode ser protegida UMA vez** (dono, 06/12/2026): se a proteção vencer sem compra, ela entra no rodízio e **não pode mais ser protegida**, por nenhum vendedor. A contagem recomeça só depois de uma nova compra, quando a empresa vira ativa e, mais tarde, ex-cliente de novo (interpretação, a confirmar);
+  - o vendedor pode tirar uma empresa da lista antes do prazo para usar a vaga em outra, e o gestor vê todas as listas com a data de vencimento de cada proteção;
+  - cliente ativo não ocupa vaga, porque já não roda;
+  - fora das 20, o prospect ou ex-cliente segue o rodízio normal.
+- **Limites do rodízio (todos decididos em 06/12/2026; o código ainda tem os valores antigos, e a troca vai por migration em PR):**
+  - **Bloqueio:** os parâmetros atuais (até 60 dias, 10 por mês aprovados automaticamente, `rodizio_bloquear_cliente`) foram **substituídos** pelas 20 protegidas (decisão de 06/12/2026). O código ainda segue o modelo antigo; a troca é por migration em PR.
+  - **Pool frio: NÃO EXISTE (dono, 06/12/2026, "GIRA PRA SEMPRE").** O prospect ou ex-cliente que não compra continua no rodízio indefinidamente, de vendedor em vendedor, até comprar. O parâmetro `RODIZIO_CICLOS_ATE_POOL_FRIO=2` e o segmento `POOL_FRIO` precisam sair do motor por migration em PR.
+  - **Teto por onda: 100** clientes novos por closer por semana (era 250; dono, 06/12/2026).
+  - **Primeiro contato:** com **7 dias** sem contato, o vendedor e o gestor recebem um aviso; com **15 dias** sem nenhuma ação, o cliente volta ao gestor para redistribuir (dono, 06/12/2026). Hoje `RODIZIO_SLA_PRIMEIRO_CONTATO_DIAS` não é usado por nenhuma função.
   - Esses valores estão em `config_regras_negocio`, mas vieram de proposta da IA. O limite de 10 bloqueios por mês é a pergunta D10, que o dono respondeu "NÃO ENTENDI".
 
-## 7. Integrações
+## 6.1 Selos e alertas para o vendedor (decisão do dono em 06/12/2026)
+- **Selo na empresa e em cada contato (stakeholder) dela**, visível na ficha, nas listas e na conversa:
+  - **ex-cliente:** "Ex-cliente há X dias", contando da última compra;
+  - **ativo:** "Última compra há X dias";
+  - **prospect:** "Na sua carteira há X dias".
+  
+  O objetivo é o vendedor tentar vender de novo enquanto o cliente ainda é dele.
+- **Contagem para sair da carteira:** "Sai da sua carteira em X dias", até a data em que o cliente passa para outro vendedor no rodízio.
+- **Alertas ao vendedor faltando 90, 60, 30 e 15 dias** para o cliente sair da carteira. O gestor vê a mesma lista.
+- **Cliente nas 20 protegidas:** não recebe contagem de saída, mas mantém o selo de dias sem compra.
+- **Dependência:** o "X dias" de ativo e ex-cliente precisa das compras chegando ao Singu (seção 7). Para o prospect, conta da data em que ele entrou na carteira.
+- **Substitui** o alerta único de 150 dias (`DIAS_ALERTA_INATIVACAO`).
+
+
 - **Compras:** devem vir do pedido do ERP (Champions). Em 06/12/2026, **nenhuma compra entra no Singu**:
   - `customer_purchases` = 0;
   - `registrar_pedido_erp` não é chamado por ninguém;
   - o Champions só tem dados de demonstração.
   
   **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.
-- **Histórico real de compras:** fica nos negócios ganhos do Bitrix e nas notas fiscais do Bling (3 CNPJs emissores).
+- **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.
 - **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.
 
 ## 8. Exceções comerciais e decisões que não se mudam
@@ -81,6 +113,5 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
 
 ## 9. Dúvidas em aberto
-- Os limites do rodízio (seção 6, PENDENTE).
 - Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão "pedir ao gestor"?
 - Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?
