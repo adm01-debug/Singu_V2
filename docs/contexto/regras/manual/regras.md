@@ -99,6 +99,7 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Substitui** o alerta único de 150 dias (`DIAS_ALERTA_INATIVACAO`).
 
 
+## 7. Integrações
 - **Compras:** devem vir do pedido do ERP (Champions). Em 06/12/2026, **nenhuma compra entra no Singu**:
   - `customer_purchases` = 0;
   - `registrar_pedido_erp` não é chamado por ninguém;
@@ -107,6 +108,14 @@ Prospects e ex-clientes entram no **rodízio**:
   **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.
 - **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.
 - **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.
+- **Bureau de cooperativas (dono, 06/12/2026):** o Singu guarda, para confederação, central e singular, os números oficiais do Banco Central (IF.data):
+  - ranking;
+  - ativo total e carteira de crédito;
+  - depósitos, captações e recursos sob custódia;
+  - patrimônio líquido e índice de Basileia;
+  - número de associados e de PAs.
+
+  Esses números são **atualizados automaticamente a cada trimestre** e mantêm o histórico por data-base. Nunca sobrescreva um trimestre anterior.
 
 ## 8. Exceções comerciais e decisões que não se mudam
 - **Troca de carteira:**
