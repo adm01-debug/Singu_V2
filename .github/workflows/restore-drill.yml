@@ -12,6 +12,8 @@ on:
       - scripts/migration/dr/restore-drill.sh
       - scripts/migration/dr/create-drill-backup.mjs
       - scripts/migration/dr/backup-encryption-check.sh
+      - scripts/migration/dr/replay-from-empty.sh
+      - supabase/tests/replay/stub.sql
       - tests/dr/restore-drill.integration.sh
   workflow_dispatch:
 
@@ -34,8 +36,17 @@ jobs:
       - name: Validar restauração e bloqueios em duas instâncias sintéticas
         run: bash tests/dr/restore-drill.integration.sh
 
-  restore:
+  replay-empty:
     needs: integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Aplicar todas as migrations num PostgreSQL vazio
+        run: bash scripts/migration/dr/replay-from-empty.sh
+
+  restore:
+    needs: replay-empty
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
