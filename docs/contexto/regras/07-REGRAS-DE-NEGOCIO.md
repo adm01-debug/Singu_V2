@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7df818b909` · branch `main` · 2026-12-06 12:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b316fa29da` · branch `main` · 2026-12-06 12:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2189,6 +2189,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { success: z.boolean(), customers_processed: z.number().int().nonnegative(), }
   ```
+- **clienteRiscoSchema** (`src/hooks/useRiscoChurn.ts`, z.object):
+  ```ts
+  { company_id: z.string(), nome_crm: z.string().nullable(), ultima_interacao: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), }
+  ```
+- **riscoChurnSchema** (`src/hooks/useRiscoChurn.ts`, z.object):
+  ```ts
+  { data_corte: z.string(), dias_inatividade: z.coerce.number(), total_clientes_ativos: z.coerce.number(), clientes_inativos: z.coerce.number(), taxa_churn_potencial: z.coerce.number(), top_10_risco: z.array(clienteRiscoSchema).nullable(), }
+  ```
 - **pendingManualStepSchema** (`src/hooks/useSequences.ts`, z.object):
   ```ts
   { pending_manual_step: z.object({ step_id: z.string().uuid(), step_order: z.number().int().positive(), channel: z.string(), }), }
@@ -3735,6 +3743,7 @@ _nenhum item encontrado_
 | `CHURN_WINDOW_HOURS` | `6` | `src/components/admin/RpcPlanChurnCard.tsx` |
 | `P95_THRESHOLD_MS` | `800` | `src/components/admin/RpcPlanChurnTimelineChart.tsx` |
 | `RECENT_LIMIT` | `5` | `src/components/command/commandRegistry.ts` |
+| `DIAS_INATIVIDADE` | `90` | `src/components/customer-success/RiscoChurnPanel.tsx` |
 | `APP_VERSION` | `'2.8.0'` | `src/components/docs/VersionBadge.tsx` |
 | `CURRENT_VERSION` | `'2.0.0'` | `src/components/features/WhatsNewModal.tsx` |
 | `NAO_RESPONDEU_COOLDOWN_HOURS` | `24` | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
@@ -4822,6 +4831,7 @@ _nenhum item encontrado_
 | Erro ao abrir a impressão:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
 | Erro ao exportar CSV:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
 | ; import { Badge } from  | `src/components/customer-success/ConcentracaoCarteiraPanel.tsx` |
+| ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/customer-success/RiscoChurnPanel.tsx` |
 | >           <p className= | `src/components/dashboard/RelationshipStatsPanel.tsx` |
 | Erro ao agendar | `src/components/dashboard/StrategicNextStepsCard.tsx` |
 | Erro ao gerar follow-up | `src/components/dashboard/StrategicNextStepsCard.tsx` |
@@ -4869,8 +4879,7 @@ _nenhum item encontrado_
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
-| Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +841 linhas — lista completa em `context.json` | |
+| … +842 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4905,7 +4914,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3597 testes em 312 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3603 testes em 313 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5086,6 +5095,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/create-task-contract.test.ts` | 6 | montarArgsCriarTarefa · usa apenas nomes de argumento que a RPC aceita · sempre envia os dois argumentos sem valor padrão · descarta campos do Task que a RPC não recebe … |
 | `src/hooks/__tests__/useCommissions.contract.test.tsx` | 6 | Contrato do painel de comissões · pede o painel com o próprio uid — outro uid a RPC recusa · falha em vez de somar undefined quando o painel vem fora do contrato · lê só as colunas que existem em commissions, mais recentes primeiro … |
 | `src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx` | 6 | useRecalcularHealthScores · chama batch_calculate_customer_health com o limite e anuncia quantos clientes foram processados · propaga erro do banco como toast de erro · useRecalcularRfmEmpresas … |
+| `src/hooks/__tests__/useRiscoChurn.contract.test.tsx` | 6 | useRiscoChurn · chama get_churn_analysis com o periodo em dias · devolve os KPIs e a lista de clientes em risco · aceita ultima_interacao nula e top_10_risco nulo … |
 | `src/lib/dealClosing.test.ts` | 6 | Fechamento de negócio · ganho grava status, estágio de fechamento, 100% e a data de fechamento · perda grava 0% e preserva o estágio em que o negócio morreu · não reescreve a data de fechamento de um negócio já fechado (status %s) … |
 | `src/lib/pushNotifications.sw.test.ts` | 6 | A-007: service worker de push unificado · vite.config importa sw-push.js no SW gerado (sem precache duplicado) · main.tsx nunca cancela inscrição nem desregistra service worker · em produção usa serviceWorker.ready e NÃO registra /sw-push.js … |
 | `src/lib/__tests__/logger.test.ts` | 6 | Logger Utility · deve gerar IDs de requisição únicos · deve formatar logs corretamente em desenvolvimento · deve persistir erros no banco de dados … |
@@ -5208,8 +5218,7 @@ _nenhum item encontrado_
 | `src/hooks/useRestoreEntity.test.tsx` | 2 | restauração do snapshot de um contato · preserva a identidade sem reenviar nome gerado nem alterar o snapshot original |
 | `src/hooks/__tests__/auth-logger.contract.test.tsx` | 2 | Identidade global do logger · mantém o usuário em rotas sem AppLayout e limpa a identidade na troca e saída |
 | `src/hooks/__tests__/company-history-null-contract.test.tsx` | 2 | Nulabilidade do histórico unificado de empresa · preserva todas as interações legadas com fallback de tipo e canal |
-| `src/hooks/__tests__/dashboard-session.test.tsx` | 2 | cache de %s · não consulta sem login e separa as consultas após troca de conta |
-| … +12 linhas — lista completa em `context.json` | | |
+| … +13 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

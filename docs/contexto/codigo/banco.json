@@ -78792,6 +78792,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_churn_analysis",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_commission_dashboard",
    "definida": false,
    "usada_em": 1

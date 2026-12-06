@@ -27714,6 +27714,7 @@
     "useRecordSignal",
     "useRef",
     "useRenewals",
+    "useRiscoChurn",
     "useState",
     "useSubmitNPS",
     "useUpdateRenewal",
@@ -27736,6 +27737,7 @@
     "useRecalcularRfmEmpresas",
     "useRecordSignal",
     "useRenewals",
+    "useRiscoChurn",
     "useSubmitNPS",
     "useUpdateRenewal",
     "useUpsertCSAccount",
@@ -27754,6 +27756,7 @@
     "calculate_all_rfm",
     "compute_account_health",
     "cs_renewal_pipeline",
+    "get_churn_analysis",
     "get_customer_concentration",
     "get_pareto_customers"
    ],
@@ -27766,7 +27769,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,

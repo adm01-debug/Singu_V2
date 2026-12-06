@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1111,
+ "total": 1112,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -6533,6 +6533,22 @@
    "dominio": "components/customer-success",
    "hooks_locais": [
     "useRenewals"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/customer-success/RiscoChurnPanel.tsx",
+   "exports": [
+    "RiscoChurnPanel"
+   ],
+   "export_default": null,
+   "linhas": 126,
+   "dominio": "components/customer-success",
+   "hooks_locais": [
+    "useRiscoChurn"
    ],
    "tabelas": [],
    "edges": [],
@@ -14557,7 +14573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -14641,7 +14657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 611,
+   "usado_por": 612,
    "orfao": false
   },
   {
@@ -15426,7 +15442,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 225,
+   "usado_por": 226,
    "orfao": false
   },
   {
@@ -15550,7 +15566,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -16986,7 +17002,7 @@
     "CustomerSuccess"
    ],
    "export_default": "CustomerSuccess",
-   "linhas": 117,
+   "linhas": 123,
    "dominio": "pages",
    "hooks_locais": [
     "useCSAccounts"

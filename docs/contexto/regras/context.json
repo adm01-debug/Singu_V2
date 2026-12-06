@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7df818b90985638e72d5cfdd26783428d09420dd",
+  "sha": "b316fa29dafbbd8657befa340eac4a83c220ac6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 12:09 UTC",
-  "files_total": 4211,
-  "code_files": 3724,
-  "code_lines": 498776
+  "generated_at": "2026-12-06 12:35 UTC",
+  "files_total": 4214,
+  "code_files": 3727,
+  "code_lines": 499030
  },
  "version": "1.3.2",
- "facts_hash": "a0b3b7e9c1cce3c8",
+ "facts_hash": "d3a95268f6673b17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1256,
-   ".ts": 979,
+   ".tsx": 1258,
+   ".ts": 980,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -102364,10 +102364,11 @@
      "calculate_all_rfm",
      "compute_account_health",
      "cs_renewal_pipeline",
+     "get_churn_analysis",
      "get_customer_concentration",
      "get_pareto_customers"
     ],
-    "deps_count": 35
+    "deps_count": 37
    },
    {
     "path": "",
@@ -109024,7 +109025,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1055,
+  "components_count": 1056,
   "hooks": [
    {
     "name": "useContacts",
@@ -111383,6 +111384,10 @@
     "file": "src/hooks/useRevOps.ts"
    },
    {
+    "name": "useRiscoChurn",
+    "file": "src/hooks/useRiscoChurn.ts"
+   },
+   {
     "name": "useRodizioBloqueios",
     "file": "src/hooks/useRodizioBloqueios.ts"
    },
@@ -112802,8 +112807,8 @@
   },
   {
    "module": "src/components",
-   "files": 1055,
-   "lines": 156219,
+   "files": 1056,
+   "lines": 156345,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113257,8 +113262,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 486,
-   "lines": 62716,
+   "files": 488,
+   "lines": 62838,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113835,7 +113840,7 @@
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 35085,
+   "lines": 35091,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121353,6 +121358,9 @@
    "get_buyer_document_path": [
     "src/hooks/useDealRooms.ts"
    ],
+   "get_churn_analysis": [
+    "src/hooks/useRiscoChurn.ts"
+   ],
    "get_commission_dashboard": [
     "src/hooks/useCommissions.ts"
    ],
@@ -124013,6 +124021,22 @@
     "name": "retornoHealth",
     "kind": "object",
     "body": "{ success: z.boolean(), customers_processed: z.number().int().nonnegative(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useRiscoChurn.ts",
+    "name": "clienteRiscoSchema",
+    "kind": "object",
+    "body": "{ company_id: z.string(), nome_crm: z.string().nullable(), ultima_interacao: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useRiscoChurn.ts",
+    "name": "riscoChurnSchema",
+    "kind": "object",
+    "body": "{ data_corte: z.string(), dias_inatividade: z.coerce.number(), total_clientes_ativos: z.coerce.number(), clientes_inativos: z.coerce.number(), taxa_churn_potencial: z.coerce.number(), top_10_risco: z.array(clienteRiscoSchema).nullable(), }",
     "refines": [],
     "chain": []
    },
@@ -127030,6 +127054,10 @@
    {
     "file": "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
     "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/customer-success/RiscoChurnPanel.tsx",
+    "msg": ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
    },
    {
     "file": "src/components/dashboard/RelationshipStatsPanel.tsx",
@@ -154772,6 +154800,11 @@
     "file": "src/components/command/commandRegistry.ts",
     "name": "RECENT_LIMIT",
     "value": "5"
+   },
+   {
+    "file": "src/components/customer-success/RiscoChurnPanel.tsx",
+    "name": "DIAS_INATIVIDADE",
+    "value": "90"
    },
    {
     "file": "src/components/docs/VersionBadge.tsx",
@@ -184507,6 +184540,30 @@
    {
     "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
     "name": "anuncia quantas empresas foram recalculadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "name": "useRiscoChurn"
+   },
+   {
+    "file": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "name": "chama get_churn_analysis com o periodo em dias"
+   },
+   {
+    "file": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "name": "devolve os KPIs e a lista de clientes em risco"
+   },
+   {
+    "file": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "name": "aceita ultima_interacao nula e top_10_risco nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    "name": "falha quando o payload perde um campo obrigatorio"
    },
    {
     "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
@@ -244106,6 +244163,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_churn_analysis` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useRiscoChurn.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_commission_dashboard` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useCommissions.ts"
@@ -257826,6 +257890,22 @@
    "lines": 81,
    "exports": [
     "function RenewalPipelineList"
+   ]
+  },
+  "src/components/customer-success/RiscoChurnPanel.tsx": {
+   "path": "src/components/customer-success/RiscoChurnPanel.tsx",
+   "lines": 126,
+   "exports": [
+    "function RiscoChurnPanel"
+   ],
+   "errors": [
+    ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
+   ],
+   "params": [
+    {
+     "name": "DIAS_INATIVIDADE",
+     "value": "90"
+    }
    ]
   },
   "src/components/customer-success/ScheduleQBRDialog.tsx": {
@@ -285392,6 +285472,37 @@
     "20"
    ]
   },
+  "src/hooks/useRiscoChurn.ts": {
+   "path": "src/hooks/useRiscoChurn.ts",
+   "lines": 41,
+   "exports": [
+    "type RiscoChurn",
+    "type ClienteEmRisco",
+    "function useRiscoChurn"
+   ],
+   "rpc": [
+    "get_churn_analysis"
+   ],
+   "zod": [
+    {
+     "name": "clienteRiscoSchema",
+     "kind": "object",
+     "body": "{ company_id: z.string(), nome_crm: z.string().nullable(), ultima_interacao: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "riscoChurnSchema",
+     "kind": "object",
+     "body": "{ data_corte: z.string(), dias_inatividade: z.coerce.number(), total_clientes_ativos: z.coerce.number(), clientes_inativos: z.coerce.number(), taxa_churn_potencial: z.coerce.number(), top_10_risco: z.array(clienteRiscoSchema).nullable(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useRiscoChurn"
+   ]
+  },
   "src/hooks/useRodizioBloqueios.ts": {
    "path": "src/hooks/useRodizioBloqueios.ts",
    "lines": 132,
@@ -290031,6 +290142,19 @@
     "anuncia quantas empresas foram recalculadas"
    ]
   },
+  "src/hooks/__tests__/useRiscoChurn.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "useRiscoChurn",
+    "chama get_churn_analysis com o periodo em dias",
+    "devolve os KPIs e a lista de clientes em risco",
+    "aceita ultima_interacao nula e top_10_risco nulo",
+    "propaga erro do RPC",
+    "falha quando o payload perde um campo obrigatorio"
+   ]
+  },
   "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx": {
    "path": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
    "lines": 81,
@@ -293967,7 +294091,7 @@
   },
   "src/pages/CustomerSuccess.tsx": {
    "path": "src/pages/CustomerSuccess.tsx",
-   "lines": 117,
+   "lines": 123,
    "exports": [
     "function CustomerSuccess"
    ],
@@ -315881,10 +316005,22 @@
   }
  },
  "git": {
-  "sha": "7df818b90985638e72d5cfdd26783428d09420dd",
+  "sha": "b316fa29dafbbd8657befa340eac4a83c220ac6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b316fa2",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: aba de risco de churn na tela de Customer Success (#531)",
+    "files": [
+     "src/components/customer-success/RiscoChurnPanel.tsx",
+     "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+     "src/hooks/useRiscoChurn.ts",
+     "src/pages/CustomerSuccess.tsx"
+    ]
+   },
    {
     "sha": "7df818b",
     "date": "2026-12-06",
@@ -316242,26 +316378,16 @@
     "files": [
      "supabase/functions/check-health-alerts/index.ts"
     ]
-   },
-   {
-    "sha": "1eae098",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "test(edge): contrato do bestEffortWrite protege a resposta principal (#471)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/insert-payload_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    8
+    7
    ],
    [
     "src/pages/CustomerSuccess.tsx",
-    2
+    3
    ],
    [
     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
@@ -316320,19 +316446,19 @@
     2
    ],
    [
+    "src/components/customer-success/RiscoChurnPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useRiscoChurn.ts",
+    1
+   ],
+   [
     "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useEmpresasPorScore.ts",
-    1
-   ],
-   [
-    "src/pages/LeadScoring.tsx",
     1
    ]
   ]

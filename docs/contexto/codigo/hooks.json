@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 437,
+ "total": 438,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -8873,6 +8873,28 @@
     "src/components/analytics/RFMSegmentDashboard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRiscoChurn.ts",
+   "hooks_exportados": [
+    "useRiscoChurn"
+   ],
+   "linhas": 41,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_churn_analysis"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/customer-success/RiscoChurnPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRodizioBloqueios.ts",

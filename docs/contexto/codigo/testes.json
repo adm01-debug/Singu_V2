@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 337,
+ "total": 338,
  "por_tipo": {
-  "contrato": 56,
+  "contrato": 57,
   "e2e": 12,
   "pytest": 9,
   "unit": 258
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 134
+   "arquivos": 135
   },
   {
    "padrao": "tests/",
@@ -2003,6 +2003,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useRiscoChurn.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 81,
@@ -3298,6 +3307,7 @@
   "src/hooks/useRecalculoEmLote.ts": 1,
   "src/hooks/useReportsAnalytics.ts": 1,
   "src/hooks/useRestoreEntity.ts": 3,
+  "src/hooks/useRiscoChurn.ts": 1,
   "src/hooks/useSequenceProcessor.ts": 1,
   "src/hooks/useSequences.ts": 2,
   "src/hooks/useSocialInsights.ts": 1,

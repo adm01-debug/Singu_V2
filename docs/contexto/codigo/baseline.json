@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7df818b90985638e72d5cfdd26783428d09420dd",
+  "commit": "b316fa29dafbbd8657befa340eac4a83c220ac6d",
   "branch": "main",
-  "data_commit": "2026-12-06T09:08:20-03:00",
+  "data_commit": "2026-12-06T09:32:56-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b316fa2",
+    "data": "2026-12-06",
+    "assunto": "feat: aba de risco de churn na tela de Customer Success (#531)"
+   },
    {
     "sha": "7df818b",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "051ce88",
     "data": "2026-12-04",
     "assunto": "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)"
-   },
-   {
-    "sha": "228be5b",
-    "data": "2026-12-04",
-    "assunto": "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)"
    }
   ],
-  "arquivos_mudados_7d": 336,
+  "arquivos_mudados_7d": 339,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 320
+    "mudancas": 211
    },
    {
     "pasta": "src/components/contact-detail",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 41
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4106,
-  "arquivos_codigo": 2402,
-  "linhas_codigo": 439389,
+  "arquivos_total": 4109,
+  "arquivos_codigo": 2405,
+  "linhas_codigo": 439643,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 150,
-  "componentes": 1111,
-  "hooks": 437,
+  "componentes": 1112,
+  "hooks": 438,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 337,
+  "testes": 338,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1055,
-   "linhas": 156219
+   "arquivos": 1056,
+   "linhas": 156345
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 486,
-   "linhas": 62716
+   "arquivos": 488,
+   "linhas": 62838
   },
   "src/integrations": {
    "arquivos": 3,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 35085
+   "linhas": 35091
   },
   "src/store": {
    "arquivos": 1,
@@ -1155,6 +1155,7 @@
    "batch_calculate_customer_health",
    "calculate_all_rfm",
    "calculate_closing_score",
+   "get_churn_analysis",
    "get_commission_dashboard",
    "get_customer_concentration",
    "get_funnel_leakage_analysis",
