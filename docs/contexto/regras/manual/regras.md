@@ -56,7 +56,7 @@ Prospects e ex-clientes entram no **rodízio**:
   - **a proteção vale 6 meses**, contados do dia em que a empresa entrou na lista, como se ela tivesse virado cliente ativo naquele dia (dono, 06/12/2026);
   - se a empresa comprar nesse período, vira ativa de verdade e libera a vaga;
   - se não comprar em 6 meses, sai da proteção e entra no rodízio normal;
-  - **PENDENTE:** a mesma empresa pode ser protegida de novo logo em seguida? Proposta: não, para a proteção não virar permanente;
+  - **cada empresa só pode ser protegida UMA vez** (dono, 06/12/2026): se a proteção vencer sem compra, ela entra no rodízio e **não pode mais ser protegida**, por nenhum vendedor. A contagem recomeça só depois de uma nova compra, quando a empresa vira ativa e, mais tarde, ex-cliente de novo (interpretação, a confirmar);
   - o vendedor pode tirar uma empresa da lista antes do prazo para usar a vaga em outra, e o gestor vê todas as listas com a data de vencimento de cada proteção;
   - cliente ativo não ocupa vaga, porque já não roda;
   - fora das 20, o prospect ou ex-cliente segue o rodízio normal.
@@ -105,6 +105,5 @@ Prospects e ex-clientes entram no **rodízio**:
 
 ## 9. Dúvidas em aberto
 - Os limites do rodízio que restam (seção 6, PENDENTE): teto por onda e aviso de 7 dias.
-- As 20 protegidas: a mesma empresa pode ser protegida de novo logo depois de vencer a proteção? (Proposta: não.)
 - Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão "pedir ao gestor"?
 - Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?
