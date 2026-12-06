@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
-const registrar = vi.fn(() => Promise.resolve());
+const registrar = vi.fn((_sinal: string, _dados: Record<string, unknown>) => Promise.resolve());
 
 vi.mock('@/lib/uxSignals', () => ({
   registrarSinalUx: (sinal: string, dados: Record<string, unknown>) => registrar(sinal, dados),

@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const insertMock = vi.fn(() => Promise.resolve({ error: null }));
-const fromMock = vi.fn(() => ({ insert: insertMock }));
+type LinhaUx = Record<string, unknown>;
+const insertMock = vi.fn((_linhas: LinhaUx[]) => Promise.resolve({ error: null }));
+const fromMock = vi.fn((_t: string) => ({ insert: insertMock }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: (t: string) => fromMock(t) },
@@ -48,7 +49,7 @@ describe('uxSignals', () => {
   it('grava o sinal em error_logs com marcador de UX e resolvido=false', async () => {
     await registrarSinalUx('rage_click', { seletor: '#x', concluiu: false }, 'user-1');
     expect(fromMock).toHaveBeenCalledWith('error_logs');
-    const linha = insertMock.mock.calls[0][0][0] as Record<string, unknown>;
+    const linha: LinhaUx = insertMock.mock.calls[0]![0]![0]!;
     expect(linha.message).toBe('[UX] rage_click');
     expect(linha.user_id).toBe('user-1');
     expect(linha.severity).toBe('info');
