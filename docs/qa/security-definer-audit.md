@@ -2,7 +2,15 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 132 DEFINERs (migrations de carteira e rodízio, 2026-12-06)
+## Baseline atual — 134 DEFINERs (contatos de empresa reprovada pela IC, 2026-12-06)
+
++2 de `20261206231000`: `fn_empresa_reprovada_ic(uuid)` e `fn_contato_de_empresa_reprovada_ic(uuid)`,
+helpers de RLS com `search_path = public, pg_catalog`, `EXECUTE` só para `authenticated`/`service_role`
+(revogado de `PUBLIC`/`anon`). Só respondem sim/não se a empresa (ou a empresa do contato) do id
+informado está reprovada; são DEFINER porque a empresa reprovada é invisível ao vendedor e a policy
+precisa enxergá-la para esconder os contatos dela.
+
+### Carteira e rodízio — 132 DEFINERs (2026-12-06)
 
 O delta de +11 sobre a rodada de 2026-12-01 vem das regras do dono de 06/12/2026 (migrations
 `20261206210000` a `20261206210500`). Todas com `search_path = public, pg_catalog` e sem `EXECUTE`
