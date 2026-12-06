@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2220)",
+   "TypeScript (2223)",
    "SQL (1321)",
    "Markdown (170)",
    "Shell (148)",
@@ -1086,15 +1086,15 @@
     "arquivos": 6
    },
    {
+    "host": "singu-v2.vercel.app",
+    "arquivos": 5
+   },
+   {
     "host": "wa.me",
     "arquivos": 5
    },
    {
     "host": "example.invalid",
-    "arquivos": 4
-   },
-   {
-    "host": "singu-v2.vercel.app",
     "arquivos": 4
    },
    {

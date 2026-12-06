@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2bd853299a274023481b3454c253c7d49d53719d` (2026-12-06T03:09:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a84d9fe170afe617d2d7f1d13e437bc7db4b78d` (2026-12-06T03:10:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2220), SQL (1321), Markdown (170), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2223), SQL (1321), Markdown (170), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4091 |
-| arquivos_codigo | 2387 |
-| linhas_codigo | 438056 |
+| arquivos_total | 4094 |
+| arquivos_codigo | 2390 |
+| linhas_codigo | 438291 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 544 |
 | migrations | 1143 |
 | cron_jobs | 47 |
-| testes | 331 |
+| testes | 333 |
 | workflows | 14 |
 | scripts | 304 |
 | docs_md | 170 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (128)
 - componentes: src/components (943), src/pages (155), src/app (4)
 - hooks: src/hooks (401), src/components (19), src/stores (5)
-- servicos_logica: src/lib (77), src/data (46), src/domain (9)
-- testes: co-localizado (*.test) (146), co-localizado (__tests__) (130), tests/ (26)
+- servicos_logica: src/lib (78), src/data (46), src/domain (9)
+- testes: co-localizado (*.test) (148), co-localizado (__tests__) (130), tests/ (26)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (178), scripts/maintenance (15), scripts/hardening (10)
@@ -120,7 +120,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | domain | 0 | 0 | 9 | 1 | 1 | 2 |
 | hooks | 0 | 0 | 399 | 690 | 58 | 212 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 1 |
-| lib | 0 | 0 | 73 | 26 | 3 | 13 |
+| lib | 0 | 0 | 74 | 26 | 3 | 13 |
 | pages | 66 | 119 | 119 | 695 | 72 | 230 |
 | pages/admin | 7 | 8 | 9 | 369 | 33 | 109 |
 | pages/cadastro | 0 | 0 | 5 | 6 | 2 | 3 |
@@ -442,7 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, api.elevenlabs.io, canonical.supabase.co, example.test, x.supabase.co, wa.me, example.invalid, singu-v2.vercel.app, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev, api.supabase.com, fcm.googleapis.com, api.resend.com
+- hosts mais citados: ai.gateway.lovable.dev, api.elevenlabs.io, canonical.supabase.co, example.test, x.supabase.co, singu-v2.vercel.app, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev, api.supabase.com, fcm.googleapis.com, api.resend.com
 - webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28564 nós · 44884 arestas · 3168 comunidades · grafo do commit `2bd85329`
-- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (666), lucide-react (364), Iniciado e parado no meio (360) (361), ref_components (285), framer-motion (272), Planejado, nunca iniciado (263) (264), ref_lib (260), 02_tables.sql (259), ref_types (257), date-fns (226), react (225)
+- 28575 nós · 44904 arestas · 3141 comunidades · grafo do commit `7a84d9fe`
+- comunidades maiores: Implementado OK (729) (730), ref_hooks (575), vitest (369), Iniciado e parado no meio (360) (361), ref_components (360), _shared/auth.ts (326), sonner (320), ref_lib (307), react-router-dom (298), framer-motion (286), Planejado, nunca iniciado (263) (264), 02_tables.sql (259)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `7a84d9f` fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)
 - 2026-12-06 `2bd8532` fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)
 - 2026-12-06 `54c257e` feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)
 - 2026-12-06 `05d9206` fix: criação de ticket de suporte envia subject e volta a funcionar (#519)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `16c5b6f` fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)
 - 2026-12-04 `ab70f6e` fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)
 - 2026-12-04 `1a40629` fix(abm): score deterministico em modulo puro testavel (#489)
-- 2026-12-04 `82749d4` fix(insights): tela avisa quando os insights nao foram salvos (#494)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

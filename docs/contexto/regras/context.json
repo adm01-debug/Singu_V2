@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2bd853299a274023481b3454c253c7d49d53719d",
+  "sha": "7a84d9fe170afe617d2d7f1d13e437bc7db4b78d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 06:14 UTC",
-  "files_total": 4196,
-  "code_files": 3709,
-  "code_lines": 497443
+  "generated_at": "2026-12-06 06:35 UTC",
+  "files_total": 4199,
+  "code_files": 3712,
+  "code_lines": 497678
  },
  "version": "1.3.2",
- "facts_hash": "cbbf7fe1d136e9ca",
+ "facts_hash": "e22d41ae869dde5c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1247,
-   ".ts": 973,
+   ".tsx": 1248,
+   ".ts": 975,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -102228,7 +102228,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 182
+    "deps_count": 183
    },
    {
     "path": "",
@@ -102458,7 +102458,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -102820,7 +102820,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 229
+    "deps_count": 230
    },
    {
     "path": "",
@@ -103160,7 +103160,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 181
+    "deps_count": 182
    },
    {
     "path": "",
@@ -103273,7 +103273,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -103488,7 +103488,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -103706,7 +103706,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -104420,7 +104420,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 135
+    "deps_count": 136
    },
    {
     "path": "",
@@ -104521,7 +104521,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -104717,7 +104717,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 205
+    "deps_count": 206
    },
    {
     "path": "/contatos/:id",
@@ -109014,7 +109014,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1050,
+  "components_count": 1051,
   "hooks": [
    {
     "name": "useContacts",
@@ -112760,8 +112760,8 @@
   },
   {
    "module": "src/components",
-   "files": 1050,
-   "lines": 155563,
+   "files": 1051,
+   "lines": 155702,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113621,8 +113621,8 @@
   },
   {
    "module": "src/lib",
-   "files": 110,
-   "lines": 9721,
+   "files": 112,
+   "lines": 9817,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -113640,6 +113640,7 @@
     "celebrate.ts: celebrate",
     "channelCountsCache.ts: getChannelCountsCached, clearChannelCountsCache, channelCountsCacheSize",
     "channelPersistence.ts: readAppliedCanais, writeAppliedCanais, clearAppliedCanais",
+    "chunkLoadError.ts: ehErroDeChunk, recarregarPagina, recarregarUmaVezPorChunk",
     "circuitBreaker.ts: CircuitState, CircuitBreaker, CircuitOpenError, getCircuitBreaker",
     "civilDate.ts: parseCivilDate, formatCivilDate",
     "computeIsolatedFilterCounts.ts: IsolatedFilterKey, IsolatedFilterCount, computeIsolatedFilterCounts, pickMostReducingFilters",
@@ -113671,8 +113672,7 @@
     "ipMasking.ts: maskIPv6, maskIP",
     "jaccard.ts: JaccardResult, jaccardIndex",
     "keyboardShortcutRegistry.ts: ScopedShortcut, registerShortcut, getRegisteredShortcuts, subscribeShortcuts, useScopedShortcut",
-    "logger.ts: isPreviewLocal, setRequestId, setLogUser, generateRequestId, logger",
-    "mfaEvents.ts: MFA_STATUS_CHANGED_EVENT, MFA_VERIFIED_EVENT"
+    "logger.ts: isPreviewLocal, setRequestId, setLogUser, generateRequestId, logger"
    ],
    "docs": [
     "carnegieMessageReview.ts: Revisor de mensagem pelos principios de Carnegie. Junta os nove detectores de texto de `src/data/carnegie*` (critica, ordens, empatia, encorajamento, interesse genuino, autoria, narrativa, escada do sim e desejos) em um unico laudo. Funcao pura: recebe o texto e devolve so o que foi encontrado nele. …",
@@ -113715,6 +113715,8 @@
     "src/lib/celebrate.ts",
     "src/lib/channelCountsCache.ts",
     "src/lib/channelPersistence.ts",
+    "src/lib/chunkLoadError.test.ts",
+    "src/lib/chunkLoadError.ts",
     "src/lib/circuitBreaker.ts",
     "src/lib/civilDate.ts",
     "src/lib/computeIsolatedFilterCounts.ts",
@@ -113785,9 +113787,7 @@
     "src/lib/rpcChurn.ts",
     "src/lib/rpcPlanDiff.ts",
     "src/lib/sanitize.ts",
-    "src/lib/scriptGenerator.ts",
-    "src/lib/searchPresetTransport.ts",
-    "src/lib/secretRotation.ts"
+    "src/lib/scriptGenerator.ts"
    ]
   },
   {
@@ -130659,6 +130659,10 @@
    {
     "file": "src/components/dashboard/tabs/OverviewTab.tsx",
     "text": "3c. Business Alerts + Strategic Accounts */}"
+   },
+   {
+    "file": "src/components/feedback/ErrorBoundary.tsx",
+    "text": "nao deve inundar error_logs nem mostrar \"algo deu errado\" ao usuario."
    },
    {
     "file": "src/components/feedback/GlobalSyncIndicator.tsx",
@@ -177823,6 +177827,30 @@
     "name": "confirma ausência somente após uma consulta bem-sucedida"
    },
    {
+    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    "name": "ErrorBoundary — chunk desatualizado apos deploy"
+   },
+   {
+    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    "name": "reconhece as mensagens reais registradas em error_logs"
+   },
+   {
+    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    "name": "recarrega a pagina na primeira ocorrencia"
+   },
+   {
+    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    "name": "nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco)"
+   },
+   {
+    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    "name": "botao Recarregar agora dispara a recarga"
+   },
+   {
+    "file": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    "name": "erro comum continua caindo no card generico, sem recarregar"
+   },
+   {
     "file": "src/components/ficha-360/ProximaAcaoCTA.contract.test.tsx",
     "name": "Registro da próxima ação com contrato de contato"
    },
@@ -184573,6 +184601,18 @@
    {
     "file": "src/hooks/voice/__tests__/voice-system-exhaustive.test.ts",
     "name": "accepts text at exactly 5000 chars"
+   },
+   {
+    "file": "src/lib/chunkLoadError.test.ts",
+    "name": "recarregarUmaVezPorChunk"
+   },
+   {
+    "file": "src/lib/chunkLoadError.test.ts",
+    "name": "nao recarrega enquanto a navegacao nao terminou"
+   },
+   {
+    "file": "src/lib/chunkLoadError.test.ts",
+    "name": "reconhece as mensagens de chunk antigo"
    },
    {
     "file": "src/lib/contactBehaviorAudit.test.ts",
@@ -258828,12 +258868,28 @@
     "const Illustrations"
    ]
   },
+  "src/components/feedback/ErrorBoundary.chunk.test.tsx": {
+   "path": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "tests": [
+    "ErrorBoundary — chunk desatualizado apos deploy",
+    "reconhece as mensagens reais registradas em error_logs",
+    "recarrega a pagina na primeira ocorrencia",
+    "nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco)",
+    "botao Recarregar agora dispara a recarga",
+    "erro comum continua caindo no card generico, sem recarregar"
+   ]
+  },
   "src/components/feedback/ErrorBoundary.tsx": {
    "path": "src/components/feedback/ErrorBoundary.tsx",
-   "lines": 165,
+   "lines": 205,
    "exports": [
     "class ErrorBoundary",
     "function WithErrorBoundary"
+   ],
+   "rule_comments": [
+    "nao deve inundar error_logs nem mostrar \"algo deu errado\" ao usuario."
    ]
   },
   "src/components/feedback/ErrorState.tsx": {
@@ -289964,6 +290020,25 @@
     "function clearAppliedCanais"
    ]
   },
+  "src/lib/chunkLoadError.test.ts": {
+   "path": "src/lib/chunkLoadError.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "recarregarUmaVezPorChunk",
+    "nao recarrega enquanto a navegacao nao terminou",
+    "reconhece as mensagens de chunk antigo"
+   ]
+  },
+  "src/lib/chunkLoadError.ts": {
+   "path": "src/lib/chunkLoadError.ts",
+   "lines": 57,
+   "exports": [
+    "function ehErroDeChunk",
+    "function recarregarPagina",
+    "function recarregarUmaVezPorChunk"
+   ]
+  },
   "src/lib/circuitBreaker.ts": {
    "path": "src/lib/circuitBreaker.ts",
    "lines": 145,
@@ -315211,10 +315286,22 @@
   }
  },
  "git": {
-  "sha": "2bd853299a274023481b3454c253c7d49d53719d",
+  "sha": "7a84d9fe170afe617d2d7f1d13e437bc7db4b78d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7a84d9f",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)",
+    "files": [
+     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+     "src/components/feedback/ErrorBoundary.tsx",
+     "src/lib/chunkLoadError.test.ts",
+     "src/lib/chunkLoadError.ts"
+    ]
+   },
    {
     "sha": "2bd8532",
     "date": "2026-12-06",
@@ -315561,16 +315648,6 @@
     "files": [
      "scripts/migration/verify/rls-coverage.sql"
     ]
-   },
-   {
-    "sha": "77ed3ec",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)",
-    "files": [
-     "src/pages/mapa/geocoding.test.ts",
-     "src/pages/mapa/geocoding.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315627,6 +315704,22 @@
     2
    ],
    [
+    "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    1
+   ],
+   [
+    "src/components/feedback/ErrorBoundary.tsx",
+    1
+   ],
+   [
+    "src/lib/chunkLoadError.test.ts",
+    1
+   ],
+   [
+    "src/lib/chunkLoadError.ts",
+    1
+   ],
+   [
     "src/components/nlp/NLPConversionMetrics.tsx",
     1
    ],
@@ -315636,22 +315729,6 @@
    ],
    [
     "src/domain/relationshipStages.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDISCConversionData.ts",
-    1
-   ],
-   [
-    "src/hooks/useDashboardStats.ts",
-    1
-   ],
-   [
-    "src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx",
     1
    ]
   ]

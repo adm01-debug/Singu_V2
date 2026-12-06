@@ -4167,6 +4167,7 @@
   "src/components/feedback/ErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/chunkLoadError.ts",
    "src/lib/errorReporting.ts",
    "src/lib/logger.ts",
    "src/lib/ux-messages.ts"

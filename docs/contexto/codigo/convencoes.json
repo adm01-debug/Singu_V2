@@ -16,12 +16,12 @@
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (77)",
+   "src/lib (78)",
    "src/data (46)",
    "src/domain (9)"
   ],
   "testes": [
-   "co-localizado (*.test) (146)",
+   "co-localizado (*.test) (148)",
    "co-localizado (__tests__) (130)",
    "tests/ (26)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)",
    "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)",
    "feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)",
    "fix: criação de ticket de suporte envia subject e volta a funcionar (#519)",
-   "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)",
-   "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)"
+   "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)"
   ]
  },
  "pr_template": null,

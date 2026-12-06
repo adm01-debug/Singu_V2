@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bd853299a` · branch `main` · 2026-12-06 06:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a84d9fe17` · branch `main` · 2026-12-06 06:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4868,7 +4868,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3561 testes em 306 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3570 testes em 308 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5030,6 +5030,7 @@ _nenhum item encontrado_
 | `src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx` | 6 | ClosingScoreCard · nao chama calculate_closing_score ao renderizar · oferece calcular quando o contato ainda nao tem score · chama a RPC com o contato e mostra o score retornado … |
 | `src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx` | 6 | Ações de proposta (máquina de estados das RPCs) · rascunho só oferece Enviar — send_proposal exige status rascunho · Enviar chama send_proposal com o id da proposta · Recusar pede confirmação e manda o motivo digitado … |
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
+| `src/components/feedback/ErrorBoundary.chunk.test.tsx` | 6 | ErrorBoundary — chunk desatualizado apos deploy · reconhece as mensagens reais registradas em error_logs · recarrega a pagina na primeira ocorrencia · nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco) … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
@@ -5131,6 +5132,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/merge-company-name-override.test.tsx` | 3 | DB-01: nome obrigatório no override de empresa · rejeita %j antes da RPC · preserva o payload válido %j sem normalização |
 | `src/hooks/__tests__/restore-response-contract.test.tsx` | 3 | Desfazer usa o envelope do wrapper externo real, com transporte simulado · HTTP 200 com data=%j não confirma restauração · HTTP 200 com registro correspondente mantém o sucesso |
 | `src/hooks/__tests__/useDISCConversionData.contract.test.tsx` | 3 | useDISCConversionData — estagios reais do funil · conta oportunidade/negociacao/convertidos como oportunidade e so os convertidos como conversao · ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug |
+| `src/lib/chunkLoadError.test.ts` | 3 | recarregarUmaVezPorChunk · nao recarrega enquanto a navegacao nao terminou · reconhece as mensagens de chunk antigo |
 | `src/lib/contactBehaviorAudit.test.ts` | 3 | Histórico comportamental canônico · preserva análises e validações humanas junto das alterações em ordem cronológica · expõe a falha de %s sem apresentar histórico parcial como completo |
 | `src/lib/externalData.rpc-errors.test.ts` | 3 | Erros de RPC no envelope HTTP 200 · não bloqueia outra RPC após três recusas de contrato (%s) · contabiliza indisponibilidade do banco e interrompe a quarta tentativa |
 | `src/lib/systemHealth.test.ts` | 3 | resolveHealthResponse · preserva a resposta 503 estruturada da Edge Function · propaga erro de transporte em vez de inferir estado saudável |
@@ -5170,9 +5172,7 @@ _nenhum item encontrado_
 | `src/pages/NPS.contract.test.tsx` | 2 | Pesquisas pendentes na tela NPS · inclui pending e sent na aba Pendentes e permite registrar uma resposta |
 | `supabase/functions/external-data/index.test.ts` | 2 | external-data: rejects unauthenticated requests · external-data: handles OPTIONS preflight |
 | `supabase/functions/voice-to-text/index.test.ts` | 2 | voice-to-text: rejects unauthenticated requests · voice-to-text: handles OPTIONS preflight |
-| `tests/e2e/ai-gateway-card.spec.ts` | 2 | AI Gateway Health card · rota /admin/error-budget carrega sem chunk error |
-| `tests/e2e/ai-gateway-heatmap.spec.ts` | 2 | AI Gateway heatmap · rota /admin/error-budget não quebra o bundle |
-| … +6 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5384,6 +5384,7 @@ _nenhum item encontrado_
 | ').eq('contact_id', contactId).eq('user_id', user!.id).order('purchase_date', { ascending: false }).limit(20), | `src/components/contact-detail/ContactCommercialTab.tsx` |
 | Basic validation | `src/components/contact-detail/data-tab/RelativeDialog.tsx` |
 | 3c. Business Alerts + Strategic Accounts */} | `src/components/dashboard/tabs/OverviewTab.tsx` |
+| nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario. | `src/components/feedback/ErrorBoundary.tsx` |
 | Não bloqueia UI, apenas comunica atividade. | `src/components/feedback/GlobalSyncIndicator.tsx` |
 | * Não tem interação por clique — apenas visualização. Esconde-se quando não | `src/components/ficha-360/ContagemPorTipoBar.tsx` |
 | Validação do Modo de Testes: garante que sentimento e melhor horário/canal | `src/components/ficha-360/CopyScriptMenu.tsx` |
@@ -5657,5 +5658,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |

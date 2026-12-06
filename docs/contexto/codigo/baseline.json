@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2bd853299a274023481b3454c253c7d49d53719d",
+  "commit": "7a84d9fe170afe617d2d7f1d13e437bc7db4b78d",
   "branch": "main",
-  "data_commit": "2026-12-06T03:09:53-03:00",
+  "data_commit": "2026-12-06T03:10:09-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a84d9f",
+    "data": "2026-12-06",
+    "assunto": "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)"
+   },
    {
     "sha": "2bd8532",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "1eae098",
     "data": "2026-12-03",
     "assunto": "test(edge): contrato do bestEffortWrite protege a resposta principal (#471)"
-   },
-   {
-    "sha": "6258b30",
-    "data": "2026-12-03",
-    "assunto": "fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)"
    }
   ],
-  "arquivos_mudados_7d": 321,
+  "arquivos_mudados_7d": 325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4091,
-  "arquivos_codigo": 2387,
-  "linhas_codigo": 438056,
+  "arquivos_total": 4094,
+  "arquivos_codigo": 2390,
+  "linhas_codigo": 438291,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 331,
+  "testes": 333,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1050,
-   "linhas": 155563
+   "arquivos": 1051,
+   "linhas": 155702
   },
   "src/config": {
    "arquivos": 1,
@@ -691,8 +691,8 @@
    "linhas": 69414
   },
   "src/lib": {
-   "arquivos": 110,
-   "linhas": 9721
+   "arquivos": 112,
+   "linhas": 9817
   },
   "src/main.tsx": {
    "arquivos": 1,
