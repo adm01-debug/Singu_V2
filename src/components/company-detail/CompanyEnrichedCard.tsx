@@ -1,4 +1,4 @@
-import { Database, ExternalLink, Building2, Users, MapPin, Globe, Phone, Mail } from 'lucide-react';
+import { Database, Building2, Users, MapPin, Phone, Mail } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -24,17 +24,23 @@ export function CompanyEnrichedCard({ companyId }: Props) {
 
   const record = data as Record<string, unknown>;
 
-  // Extract enriched fields not already shown in main profile
+  // Colunas que vw_companies_completo realmente tem (conferido no banco):
+  // total_contacts, total_phones, total_emails, cidade, estado, cep,
+  // telefone_principal, email_principal, grupo_economico, tipo_grupo.
+  // Os campos antigos (total_interactions, avg_relationship_score,
+  // last_interaction_at, website, city/state/phone/email) nao existem na view
+  // e saiam sempre vazios.
   const enrichedFields = [
     { label: 'Total Contatos', value: record.total_contacts, icon: Users },
-    { label: 'Total Interações', value: record.total_interactions, icon: Database },
-    { label: 'Score Médio', value: record.avg_relationship_score, icon: Building2 },
-    { label: 'Último Contato', value: record.last_interaction_at, icon: ExternalLink },
-    { label: 'Cidade', value: record.city || record.cidade, icon: MapPin },
-    { label: 'Estado', value: record.state || record.estado, icon: MapPin },
-    { label: 'Website', value: record.website, icon: Globe },
-    { label: 'Telefone', value: record.phone || record.telefone, icon: Phone },
-    { label: 'Email', value: record.email, icon: Mail },
+    { label: 'Telefones', value: record.total_phones, icon: Phone },
+    { label: 'E-mails', value: record.total_emails, icon: Mail },
+    { label: 'Grupo Econômico', value: record.grupo_economico, icon: Building2 },
+    { label: 'Tipo de Grupo', value: record.tipo_grupo, icon: Database },
+    { label: 'Cidade', value: record.cidade, icon: MapPin },
+    { label: 'Estado', value: record.estado, icon: MapPin },
+    { label: 'CEP', value: record.cep, icon: MapPin },
+    { label: 'Telefone Principal', value: record.telefone_principal, icon: Phone },
+    { label: 'E-mail Principal', value: record.email_principal, icon: Mail },
   ].filter(f => f.value != null && f.value !== '' && f.value !== 0);
 
   if (enrichedFields.length === 0) return null;
