@@ -33,6 +33,7 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 | Compra | **Pedido emitido no ERP** (Promo Champions, em construção). O relógio dos 6 meses conta do **fechamento do pedido no ERP** (24/09/2026, D3 e D7) | `customer_purchases`, `registrar_pedido_erp` |
 | Hierarquia de cooperativas | Confederação > Central > Singular > PA/PAC, tudo **dentro de `companies`**, sem tabelas `coop_*` (18–19/02/2026) | `companies` |
 | Singular × PA | **A singular possui os PAs.** A carteira da cooperativa é da singular e os PAs a acompanham (06/12/2026) | — |
+| Nome do PA no CRM | **"Sicoob X \| PA Cidade/UF - NN"** (ex.: "Sicoob Aliança \| PA Manoel Ribas/PR - 13"): nome da singular, barra vertical, "PA", cidade/UF e número do PA com 2 dígitos. Decisão do dono em 06/12/2026; substitui "{fantasia} - PAC {Cidade}/{UF}" (20/03/2026) e acrescenta a UF ao padrão aplicado em out/2026 | `companies.nome_crm` |
 
 ## 4. Ciclo de vida do cliente
 **Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**
