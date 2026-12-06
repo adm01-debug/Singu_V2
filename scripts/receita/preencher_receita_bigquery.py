@@ -152,18 +152,24 @@ def gravar(conn: psycopg.Connection, alvo: dict, novo: dict, data_base: str, ago
             {**novo, "rastro": rastro, "id": alvo["id"]},
         )
     if cnae:
+        par = {"id": alvo["id"], "cnae": cnae, "origem": f"receita_bigquery_{data_base}"}
+        # a empresa não tem principal: se o código já está cadastrado como secundário, ele vira o principal
+        conn.execute(
+            "update public.company_cnaes set is_principal = true, updated_at = now() "
+            "where company_id = %(id)s::uuid and cnae_codigo = %(cnae)s "
+            "and not exists (select 1 from public.company_cnaes where company_id = %(id)s::uuid and is_principal)", par)
         conn.execute(
             "insert into public.company_cnaes (company_id, cnae_codigo, is_principal, origem) "
             "select %(id)s::uuid, %(cnae)s, true, %(origem)s "
-            "where not exists (select 1 from public.company_cnaes where company_id = %(id)s::uuid and is_principal)",
-            {"id": alvo["id"], "cnae": cnae, "origem": f"receita_bigquery_{data_base}"},
-        )
+            "where not exists (select 1 from public.company_cnaes where company_id = %(id)s::uuid and is_principal) "
+            "on conflict (company_id, cnae_codigo) do nothing", par)
         novo["_cnae_principal"] = cnae
     if secs:
         conn.execute(
             "insert into public.company_cnaes (company_id, cnae_codigo, is_principal, origem) "
             "select %(id)s::uuid, x, false, %(origem)s from unnest(%(secs)s::text[]) x "
-            "where not exists (select 1 from public.company_cnaes where company_id = %(id)s::uuid and not is_principal)",
+            "where not exists (select 1 from public.company_cnaes where company_id = %(id)s::uuid and not is_principal) "
+            "on conflict (company_id, cnae_codigo) do nothing",
             {"id": alvo["id"], "secs": secs, "origem": f"receita_bigquery_{data_base}"},
         )
         novo["_cnaes_secundarios"] = secs
@@ -201,8 +207,10 @@ def main() -> int:
         cont, diverg = Counter(), Counter()
         nao_achados = 0
         with open(saida / "alteracoes.csv", "w", newline="", encoding="utf-8") as fa, \
-             open(saida / "divergencias.csv", "w", newline="", encoding="utf-8") as fd:
-            wa, wd = csv.writer(fa), csv.writer(fd)
+             open(saida / "divergencias.csv", "w", newline="", encoding="utf-8") as fd, \
+             open(saida / "erros.csv", "w", newline="", encoding="utf-8") as fe:
+            wa, wd, we = csv.writer(fa), csv.writer(fd), csv.writer(fe)
+            we.writerow(["company_id", "erro", "mensagem"])
             wa.writerow(["company_id", "campo", "antes", "depois"])
             wd.writerow(["company_id", "campo", "singu", "receita_" + data_base])
             for i in range(0, len(alvos), a.lote):
@@ -220,7 +228,13 @@ def main() -> int:
                     if not novo:
                         continue
                     if a.aplicar:
-                        gravar(conn, alvo, dict(novo), data_base, agora)
+                        try:
+                            with conn.transaction():  # savepoint: erro numa empresa não derruba o lote
+                                gravar(conn, alvo, dict(novo), data_base, agora)
+                        except psycopg.Error as err:
+                            cont["erros"] += 1
+                            we.writerow([alvo["id"], type(err).__name__, str(err).splitlines()[0][:200]])
+                            continue
                     cont["empresas"] += 1
                     for campo, valor in novo.items():
                         cont[campo] += 1
@@ -236,9 +250,9 @@ def main() -> int:
            "", f"- Base da Receita: `basedosdados.br_me_cnpj` partição **{data_base}**",
            f"- Executado em: {agora}",
            f"- Clientes com algum dado vazio: **{len(alvos)}**; não encontrados na Receita: {nao_achados}",
-           f"- Empresas que recebem algum dado: **{cont['empresas']}**", "",
+           f"- Empresas que recebem algum dado: **{cont['empresas']}**; com erro (não gravadas): {cont['erros']}", "",
            "| Campo | Preenchidos |", "|---|---|"]
-    rel += [f"| {k.lstrip('_')} | {v} |" for k, v in sorted(cont.items()) if k != "empresas"]
+    rel += [f"| {k.lstrip('_')} | {v} |" for k, v in sorted(cont.items()) if k not in ("empresas", "erros")]
     rel += ["", "Divergências (existem nos dois lados e diferem; **não aplicadas**):", "", "| Campo | Qtde |", "|---|---|"]
     rel += [f"| {k} | {v} |" for k, v in sorted(diverg.items())] or ["| — | 0 |"]
     (saida / "RELATORIO.md").write_text("\n".join(rel) + "\n", encoding="utf-8")
