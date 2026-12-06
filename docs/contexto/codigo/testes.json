@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 326,
+ "total": 327,
  "por_tipo": {
-  "contrato": 48,
+  "contrato": 49,
   "e2e": 12,
   "pytest": 9,
   "unit": 255
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 144
+   "arquivos": 145
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1966,6 +1966,17 @@
    "casos": 1
   },
   {
+   "arquivo": "src/hooks/useCompanyViews.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 76,
+   "testa": [
+    "src/hooks/useCompaniesCompletoView.ts",
+    "src/hooks/useCompaniesDuplicatasView.ts",
+    "src/hooks/useCompanyIntelligence.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/useContactDetail.presence.test.tsx",
    "tipo": "unit",
    "linhas": 96,
@@ -3149,7 +3160,10 @@
   "src/hooks/useComissoesGestao.ts": 1,
   "src/hooks/useCommissions.ts": 2,
   "src/hooks/useCompanies.ts": 3,
+  "src/hooks/useCompaniesCompletoView.ts": 1,
+  "src/hooks/useCompaniesDuplicatasView.ts": 1,
   "src/hooks/useCompanyActions.ts": 1,
+  "src/hooks/useCompanyIntelligence.ts": 1,
   "src/hooks/useContactDetail.ts": 7,
   "src/hooks/useContactProposals.ts": 1,
   "src/hooks/useContactSegmentation.ts": 1,
@@ -3450,11 +3464,8 @@
    "src/hooks/useCommunicationDashboard.ts",
    "src/hooks/useCommunicationIntelView.ts",
    "src/hooks/useCommunicationPreferences.ts",
-   "src/hooks/useCompaniesCompletoView.ts",
-   "src/hooks/useCompaniesDuplicatasView.ts",
    "src/hooks/useCompanyCommercial.ts",
    "src/hooks/useCompanyFilterOptions.ts",
-   "src/hooks/useCompanyIntelligence.ts",
    "src/hooks/useCompanyProfileAnalytics.ts",
    "src/hooks/useCompanyRelatedData.ts",
    "src/hooks/useCompanyViews.ts",

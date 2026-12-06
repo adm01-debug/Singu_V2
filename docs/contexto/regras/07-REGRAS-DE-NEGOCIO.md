@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f81c014123` · branch `main` · 2026-12-06 04:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `663dface75` · branch `main` · 2026-12-06 04:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1436,7 +1436,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `empathy` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `enroll_in_sequence` | escreve | `src/components/automation/AutomationTemplates.tsx` |
 | `type` | `enum` | escreve | `src/lib/reports/reportEngine.ts` |
-| `type` | `eq` | compara, escreve | `src/components/contact-detail/ContactBehavioralTab.tsx`<br>`src/components/contact-detail/ContactCommercialTab.tsx`<br>`src/components/contact-detail/DuplicateManagementPanel.tsx`<br>`src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx`<br>`src/components/contacts/ExternalContactLookupDialog.tsx`<br>… +70 |
+| `type` | `eq` | compara, escreve | `src/components/contact-detail/ContactBehavioralTab.tsx`<br>`src/components/contact-detail/ContactCommercialTab.tsx`<br>`src/components/contact-detail/DuplicateManagementPanel.tsx`<br>`src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx`<br>`src/components/contacts/ExternalContactLookupDialog.tsx`<br>… +69 |
 | `type` | `error` | compara | `src/lib/queryErrorReporter.ts` |
 | `type` | `error_budget_100` | escreve | `supabase/functions/error-budget/index.ts` |
 | `type` | `error_budget_50` | escreve | `supabase/functions/error-budget/index.ts` |
@@ -4860,7 +4860,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3530 testes em 301 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3536 testes em 302 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5024,6 +5024,7 @@ _nenhum item encontrado_
 | `src/components/pipeline/CreateDealWidget.contract.test.tsx` | 6 | Criação de oportunidade com o contrato da RPC · envia título e valor %s com os nomes canônicos · mantém os campos e não invalida dados quando o banco recusa a chamada · não anuncia criação sem identificador confirmado: %j … |
 | `src/components/sequences/SequencePausedEmails.test.tsx` | 6 | Retomada de email pausado · exige confirmação e envia a pausa e o progresso exibidos sem afirmar envio · mantém a pausa e a confirmação disponíveis após erro de persistência · expõe a falha da consulta e permite nova tentativa … |
 | `src/domain/__tests__/passwordSchema.test.ts` | 6 | passwordSchema · exige 12 caracteres, como o Supabase Auth · recusa a senha de 6 caracteres que o schema antigo aceitava · exige minuscula, maiuscula e digito … |
+| `src/hooks/useCompanyViews.contract.test.tsx` | 6 | Views de empresa: filtros só com colunas que a view tem · vw_companies_completo é filtrada só por id (não tem user_id) · vw_companies_duplicatas é lida sem filtro de user_id · Duplicatas da empresa pelo grupo de razão social … |
 | `src/hooks/useContacts.test.tsx` | 6 | useContacts CRUD & Pagination · should fetch first page of contacts (50 per page) · should fetch every page when the consumer requires the full dataset · should stop the full-dataset loading state when a later page fails … |
 | `src/hooks/useImportantDates.test.tsx` | 6 | datas importantes respeitam o dia local · aniversário em %s ocorre em %s (%i dias) · mantém eventos recorrentes de hoje e distingue ontem e amanhã · preserva o dia do aniversário de um familiar … |
 | `src/hooks/usePipeline.contract.test.tsx` | 6 | Contrato de negócios individuais do Pipeline · consulta registros do dono e preserva o fechamento e os nomes relacionados · preserva status vazio e exclui negócios perdidos e arquivados depois da consulta · carrega todas as páginas quando há mais de mil negócios … |
@@ -5163,8 +5164,7 @@ _nenhum item encontrado_
 | `src/components/contact-detail/SalesActivitiesWidget.test.tsx` | 1 | informa que não existe vínculo com o contato sem consultar atividades por nome |
 | `src/hooks/useModalHistory.test.tsx` | 1 | mantém uma entrada e fecha com o callback atual após rerender |
 | `src/hooks/useSequenceProcessor.test.tsx` | 1 | não repete a mutação do processador após falha |
-| `src/lib/externalData.sales-activity-audit.test.ts` | 1 | lê atividades existentes sem gravar uma criação de interação na auditoria |
-| … +1 linhas — lista completa em `context.json` | | |
+| … +2 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

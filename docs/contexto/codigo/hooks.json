@@ -1255,7 +1255,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 345,
+   "usado_por": 343,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -2403,7 +2403,6 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useAuth",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -2411,20 +2410,19 @@
    "usado_por_arquivos": [
     "src/components/company-detail/CompanyEnrichedCard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCompaniesDuplicatasView.ts",
    "hooks_exportados": [
     "useCompaniesDuplicatasView"
    ],
-   "linhas": 23,
+   "linhas": 24,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useAuth",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -2432,7 +2430,7 @@
    "usado_por_arquivos": [
     "src/components/company-detail/CompanyDuplicatesPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCompanyActions.ts",
@@ -2518,7 +2516,7 @@
     "useStrategicAccounts",
     "useTouchpointSummary"
    ],
-   "linhas": 386,
+   "linhas": 406,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2541,7 +2539,7 @@
     "src/components/company-detail/QuickFollowUpGenerator.tsx",
     "src/components/dashboard/widgets/StrategicAccountsWidget.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCompanyProfileAnalytics.ts",

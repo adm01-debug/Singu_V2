@@ -3168,7 +3168,7 @@
     "CompanyDuplicatesPanel"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 110,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompaniesDuplicatasView"
@@ -3184,7 +3184,7 @@
     "CompanyDuplicatesWidget"
    ],
    "export_default": "CompanyDuplicatesWidget",
-   "linhas": 44,
+   "linhas": 46,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompanyDuplicates"
@@ -3200,7 +3200,7 @@
     "CompanyEnrichedCard"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 75,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompaniesCompletoView"
@@ -15867,7 +15867,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 345,
+   "usado_por": 343,
    "orfao": false
   },
   {

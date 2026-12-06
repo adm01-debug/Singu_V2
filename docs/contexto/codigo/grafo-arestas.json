@@ -8333,11 +8333,9 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useCompaniesCompletoView.ts": [
-   "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
   "src/hooks/useCompaniesDuplicatasView.ts": [
-   "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
   "src/hooks/useCompanyActions.ts": [

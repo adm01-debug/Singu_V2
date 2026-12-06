@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f81c014123e9f74b8efe8e973ec5bb6357491c9e",
+  "commit": "663dface75e091646160cae0f98cc862844b0d53",
   "branch": "main",
-  "data_commit": "2026-12-06T01:24:30-03:00",
+  "data_commit": "2026-12-06T01:43:38-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "663dfac",
+    "data": "2026-12-06",
+    "assunto": "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)"
+   },
    {
     "sha": "f81c014",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "44bc5ea",
     "data": "2026-12-03",
     "assunto": "test(conversation-analyzer): contrato garante que o select de interactions so pede colunas reais (#464)"
-   },
-   {
-    "sha": "2d528ab",
-    "data": "2026-12-03",
-    "assunto": "fix(ci): gate de RLS ignora tabelas de sonda zz_ (#470)"
    }
   ],
-  "arquivos_mudados_7d": 307,
+  "arquivos_mudados_7d": 314,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -180,12 +180,12 @@
     "mudancas": 54
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "src/components/company-detail",
     "mudancas": 46
    },
    {
-    "pasta": "src/components/company-detail",
-    "mudancas": 43
+    "pasta": "src/components/layout",
+    "mudancas": 46
    },
    {
     "pasta": "src/components/ficha-360",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "inventario/estado/edge-tabela.json",
     "mudancas": 6
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "devin-ai-integration[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "Copilot App",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4084,
-  "arquivos_codigo": 2380,
-  "linhas_codigo": 437510,
+  "arquivos_total": 4085,
+  "arquivos_codigo": 2381,
+  "linhas_codigo": 437613,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 326,
+  "testes": 327,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -664,7 +664,7 @@
   },
   "src/components": {
    "arquivos": 1049,
-   "linhas": 155440
+   "linhas": 155446
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 474,
-   "linhas": 61822
+   "arquivos": 475,
+   "linhas": 61919
   },
   "src/integrations": {
    "arquivos": 3,

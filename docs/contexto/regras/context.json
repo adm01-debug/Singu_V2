@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f81c014123e9f74b8efe8e973ec5bb6357491c9e",
+  "sha": "663dface75e091646160cae0f98cc862844b0d53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 04:50 UTC",
-  "files_total": 4189,
-  "code_files": 3702,
-  "code_lines": 496897
+  "generated_at": "2026-12-06 04:57 UTC",
+  "files_total": 4190,
+  "code_files": 3703,
+  "code_lines": 497000
  },
  "version": "1.3.2",
- "facts_hash": "346c7fc4cb4045d7",
+ "facts_hash": "91d9454b8cd1d6d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1243,
+   ".tsx": 1244,
    ".ts": 970,
    ".mjs": 126,
    ".py": 22,
@@ -112756,7 +112756,7 @@
   {
    "module": "src/components",
    "files": 1049,
-   "lines": 155440,
+   "lines": 155446,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113207,8 +113207,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 474,
-   "lines": 61822,
+   "files": 475,
+   "lines": 61919,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -160740,18 +160740,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/hooks/useCompaniesCompletoView.ts",
-    "field": "type",
-    "value": "eq",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useCompaniesDuplicatasView.ts",
-    "field": "type",
-    "value": "eq",
-    "kind": "escreve"
-   },
-   {
     "file": "src/hooks/useCompanyCommercial.ts",
     "field": "type",
     "value": "eq",
@@ -160771,6 +160759,12 @@
    },
    {
     "file": "src/hooks/useCompanyCommercial.ts",
+    "field": "type",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useCompanyIntelligence.ts",
     "field": "type",
     "value": "eq",
     "kind": "escreve"
@@ -182582,6 +182576,30 @@
    {
     "file": "src/hooks/useCSATSurveys.contract.test.tsx",
     "name": "confirma a resposta somente após o banco retornar a linha gravada"
+   },
+   {
+    "file": "src/hooks/useCompanyViews.contract.test.tsx",
+    "name": "Views de empresa: filtros só com colunas que a view tem"
+   },
+   {
+    "file": "src/hooks/useCompanyViews.contract.test.tsx",
+    "name": "vw_companies_completo é filtrada só por id (não tem user_id)"
+   },
+   {
+    "file": "src/hooks/useCompanyViews.contract.test.tsx",
+    "name": "vw_companies_duplicatas é lida sem filtro de user_id"
+   },
+   {
+    "file": "src/hooks/useCompanyViews.contract.test.tsx",
+    "name": "Duplicatas da empresa pelo grupo de razão social"
+   },
+   {
+    "file": "src/hooks/useCompanyViews.contract.test.tsx",
+    "name": "busca a razão social por id e lista o grupo, sem a própria empresa"
+   },
+   {
+    "file": "src/hooks/useCompanyViews.contract.test.tsx",
+    "name": "empresa fora de qualquer grupo devolve lista vazia sem a segunda consulta"
    },
    {
     "file": "src/hooks/useContactDetail.presence.test.tsx",
@@ -216874,7 +216892,6 @@
       "escreve:src/hooks/useCommunicationIntelView.ts",
       "escreve:src/hooks/useCompanies.ts",
       "escreve:src/hooks/useCompaniesCompletoView.ts",
-      "escreve:src/hooks/useCompaniesDuplicatasView.ts",
       "escreve:src/hooks/useCompanyCommercial.ts",
       "escreve:src/hooks/useCompanyIntelligence.ts",
       "escreve:src/hooks/useCompanyRelatedData.ts",
@@ -254051,21 +254068,21 @@
   },
   "src/components/company-detail/CompanyDuplicatesPanel.tsx": {
    "path": "src/components/company-detail/CompanyDuplicatesPanel.tsx",
-   "lines": 112,
+   "lines": 110,
    "exports": [
     "function CompanyDuplicatesPanel"
    ]
   },
   "src/components/company-detail/CompanyDuplicatesWidget.tsx": {
    "path": "src/components/company-detail/CompanyDuplicatesWidget.tsx",
-   "lines": 44,
+   "lines": 46,
    "exports": [
     "const CompanyDuplicatesWidget"
    ]
   },
   "src/components/company-detail/CompanyEnrichedCard.tsx": {
    "path": "src/components/company-detail/CompanyEnrichedCard.tsx",
-   "lines": 69,
+   "lines": 75,
    "exports": [
     "function CompanyEnrichedCard"
    ]
@@ -273477,11 +273494,6 @@
      "field": "type",
      "value": "eq",
      "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "eq",
-     "kind": "escreve"
     }
    ],
    "hooks": [
@@ -273493,16 +273505,9 @@
   },
   "src/hooks/useCompaniesDuplicatasView.ts": {
    "path": "src/hooks/useCompaniesDuplicatasView.ts",
-   "lines": 23,
+   "lines": 24,
    "exports": [
     "function useCompaniesDuplicatasView"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "eq",
-     "kind": "escreve"
-    }
    ],
    "hooks": [
     "useCompaniesDuplicatasView"
@@ -273589,7 +273594,7 @@
   },
   "src/hooks/useCompanyIntelligence.ts": {
    "path": "src/hooks/useCompanyIntelligence.ts",
-   "lines": 386,
+   "lines": 406,
    "exports": [
     "interface CompanyStatistics",
     "interface CompanyTimelineEvent",
@@ -273613,6 +273618,11 @@
     "function useCompaniesByTag"
    ],
    "status_values": [
+    {
+     "field": "type",
+     "value": "eq",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "eq",
@@ -273774,6 +273784,19 @@
    ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
+   ]
+  },
+  "src/hooks/useCompanyViews.contract.test.tsx": {
+   "path": "src/hooks/useCompanyViews.contract.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "Views de empresa: filtros só com colunas que a view tem",
+    "vw_companies_completo é filtrada só por id (não tem user_id)",
+    "vw_companies_duplicatas é lida sem filtro de user_id",
+    "Duplicatas da empresa pelo grupo de razão social",
+    "busca a razão social por id e lista o grupo, sem a própria empresa",
+    "empresa fora de qualquer grupo devolve lista vazia sem a segunda consulta"
    ]
   },
   "src/hooks/useCompanyViews.ts": {
@@ -315130,10 +315153,25 @@
   }
  },
  "git": {
-  "sha": "f81c014123e9f74b8efe8e973ec5bb6357491c9e",
+  "sha": "663dface75e091646160cae0f98cc862844b0d53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "663dfac",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)",
+    "files": [
+     "src/components/company-detail/CompanyDuplicatesPanel.tsx",
+     "src/components/company-detail/CompanyDuplicatesWidget.tsx",
+     "src/components/company-detail/CompanyEnrichedCard.tsx",
+     "src/hooks/useCompaniesCompletoView.ts",
+     "src/hooks/useCompaniesDuplicatasView.ts",
+     "src/hooks/useCompanyIntelligence.ts",
+     "src/hooks/useCompanyViews.contract.test.tsx"
+    ]
+   },
    {
     "sha": "f81c014",
     "date": "2026-12-06",
@@ -315474,15 +315512,6 @@
      "supabase/migrations/20261202165327_comissoes_indice_unico_por_negocio.sql",
      "tests/rls/commissions_deal_unico.sql"
     ]
-   },
-   {
-    "sha": "37afcbf",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "build(deps): bump supabase/setup-cli from 1 to 3 (#388)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -315539,31 +315568,31 @@
     2
    ],
    [
-    "src/pages/Insights.contract.test.tsx",
+    "src/components/company-detail/CompanyDuplicatesPanel.tsx",
     1
    ],
    [
-    "supabase/functions/generate-insights/index.ts",
+    "src/components/company-detail/CompanyDuplicatesWidget.tsx",
     1
    ],
    [
-    "src/components/security/ActiveSessionsDialog.tsx",
+    "src/components/company-detail/CompanyEnrichedCard.tsx",
     1
    ],
    [
-    "src/components/security/ChangePasswordDialog.tsx",
+    "src/hooks/useCompaniesCompletoView.ts",
     1
    ],
    [
-    "src/components/security/ConfigSecurityActions.test.tsx",
+    "src/hooks/useCompaniesDuplicatasView.ts",
     1
    ],
    [
-    "src/components/security/DeleteAccountDialog.tsx",
+    "src/hooks/useCompanyIntelligence.ts",
     1
    ],
    [
-    "src/hooks/useKnownDevices.ts",
+    "src/hooks/useCompanyViews.contract.test.tsx",
     1
    ]
   ]
