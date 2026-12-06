@@ -42,7 +42,7 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 - se não vender em 6 meses, ela **não vai direto ao rodízio**: antes, a **Inteligência Comercial** verifica se ela se encaixa no **IPC**;
 - **se a Inteligência Comercial reprovar** (não é IPC), a empresa **continua no banco, mas sem acesso de nenhum vendedor**, e não entra no rodízio. Ficam gravados: **reprovada pela Inteligência Comercial**, o **motivo**, **quem reprovou** e a data (dono, 06/12/2026);
 - **PENDENTE:** o que a pesquisa de existência responde para uma empresa reprovada? Proposta: "já cadastrada, fora do perfil, fale com o gestor", sem mostrar dados, para o vendedor não cadastrar de novo;
-- **PENDENTE:** quanto tempo a Inteligência Comercial tem para validar, e com quem a empresa fica enquanto isso? Proposta: até 7 dias, com o vendedor que cadastrou.
+- a Inteligência Comercial tem **até 7 dias** para validar; enquanto isso, a empresa **continua com o vendedor que a cadastrou** (dono, 06/12/2026).
 
 - prospect → **ativo** na 1ª compra;
 - ativo → **ex-cliente** depois de 6 meses sem compra;
