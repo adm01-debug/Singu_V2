@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, requireCronSecretOrAuth, guardBody } from "../_shared/auth.ts";
+import { scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
 import { classificarDestino } from "./destino.ts";
 
@@ -20,7 +21,9 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
-  const guard = await requireCronSecretOrAuth(req);
+  // SEGU-176: reprocessa a fila global (ou qualquer id dela), entao o caminho
+  // JWT exige admin.
+  const guard = await requireCronSecretOrAdmin(req);
   if (guard instanceof Response) return guard;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 32 * 1024);
