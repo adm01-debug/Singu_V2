@@ -36,6 +36,15 @@ interface AlertRow {
   companies: { nome_crm: string | null; razao_social: string | null } | null;
 }
 
+// Montado com join para o tipo ser string larga: a string literal com dois embeds
+// faz o parser de tipos do supabase-js estourar (TS2589 no typecheck do CI).
+const COLUNAS_ALERTA = [
+  'id', 'type', 'priority', 'status', 'title', 'message', 'description',
+  'contact_id', 'company_id', 'created_at',
+  'contacts(full_name, first_name, last_name)',
+  'companies(nome_crm, razao_social)',
+].join(', ');
+
 const SEVERITY_LABELS: Record<string, string> = {
   critical: '🔴 CRÍTICO',
   high: '🟠 ALTO',
@@ -68,9 +77,7 @@ export function useActiveAlerts() {
       const agora = new Date().toISOString();
       const { data, error } = await supabase
         .from('alerts')
-        .select(
-          'id, type, priority, status, title, message, description, contact_id, company_id, created_at, contacts(full_name, first_name, last_name), companies(nome_crm, razao_social)',
-        )
+        .select(COLUNAS_ALERTA)
         .eq('user_id', user!.id)
         .eq('dismissed', false)
         .or(`expires_at.is.null,expires_at.gt.${agora}`)
