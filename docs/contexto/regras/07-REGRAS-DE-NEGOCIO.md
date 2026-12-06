@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `842f0e0237` · branch `main` · 2026-12-06 15:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84823fff19` · branch `main` · 2026-12-06 17:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3489,6 +3489,10 @@ _nenhum item encontrado_
   ```
   userId: string; admin: SupabaseClient; internal: boolean
   ```
+- **validarSqlGerado(sqlBruto: string, opcoes: { userId: string; exigirFiltroDeUsuario: boolean },)** — `supabase/functions/ask-crm/sql-guard.ts`
+  ```
+  const sql = sqlBruto.trim(); if (sql.length > 2000) { return { ok: false, motivo: "Consulta muito complexa. Tente uma pergunta mais simples.", status: 400 }; } if (sql.includes(";")) { return { ok: false, motivo: "Consulta inválida: múltiplos statements não são permitidos.", status: 403 }; } if (/--/.test(sql) || /\/\*/.test(sql)) { return { ok: false, motivo: "Consulta inválida: comentários SQL não são permitidos.", status: 403 }; } if (!sql.toUpperCase().startsWith("SELECT") || PALAVRAS_PROIBI …
+  ```
 - **calculateHealthScore(contact: Contact, interactions: Interaction[])** — `supabase/functions/check-health-alerts/index.ts`
   ```
   const contactInteractions = interactions.filter(i => i.contact_id === contact.id); const now = new Date(); let lastInteractionDays = 999; if (contactInteractions.length > 0) { const lastInteraction = new Date(contactInteractions[0].created_at); lastInteractionDays = Math.floor((now.getTime() - lastInteraction.getTime()) / (1000 * 60 * 60 * 24)); } const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000); const recentInteractions = contactInteractions.filter(i => new Date(i.create …
@@ -3955,6 +3959,7 @@ _nenhum item encontrado_
 | `MAX_SEARCH_TERMS` | `10` | `supabase/functions/_shared/search-filter.ts` |
 | `TRACE_HEADER` | `"x-trace-id"` | `supabase/functions/_shared/tracing.ts` |
 | `NEXUS_BLUE` | `"#4D96FF"` | `supabase/functions/_shared/email-templates/password-migration-reset.tsx` |
+| `OUTRO` | `"22222222-2222-2222-2222-222222222222"` | `supabase/functions/ask-crm/sql-guard_test.ts` |
 | `DOWN_THRESHOLD` | `3` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
 | `BATCH_SIZE` | `20` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
 | `MIN_INTERVAL_MIN` | `30` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
@@ -4914,7 +4919,7 @@ _nenhum item encontrado_
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +845 linhas — lista completa em `context.json` | |
+| … +846 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5660,7 +5665,13 @@ _nenhum item encontrado_
 | A whitespace-only string is functionally empty — reject it as missing for required fields | `supabase/functions/_shared/validate.ts` |
 | F/S5: quando o provedor não confirma, o resumo semanal não pode voltar como | `supabase/functions/_shared/weekly-digest-delivery-contract_test.ts` |
 | ── Rate limit (keyed by userId, not IP — avoids shared-NAT false positives) ── | `supabase/functions/ai-writing-assistant/index.ts` |
-| Must start with SELECT | `supabase/functions/ask-crm/index.ts` |
+| * Validacao do SQL gerado pelo modelo antes de executar no banco. | `supabase/functions/ask-crm/sql-guard.ts` |
+| Por isso nao basta "existir o predicado" — a consulta nao pode ter forma capaz | `supabase/functions/ask-crm/sql-guard.ts` |
+| FROM contacts WHERE user_id = '${EU}' OR 1=1 LIMIT 20`); | `supabase/functions/ask-crm/sql-guard_test.ts` |
+| FROM contacts WHERE user_id = '${EU}' or user_id = '${OUTRO}' LIMIT 20`); | `supabase/functions/ask-crm/sql-guard_test.ts` |
+| ) FROM contacts) AS total FROM contacts WHERE user_id = '${EU}' LIMIT 1`, | `supabase/functions/ask-crm/sql-guard_test.ts` |
+| FROM contacts LIMIT 20"), "Consulta deve filtrar por usuário autenticado."); | `supabase/functions/ask-crm/sql-guard_test.ts` |
+| FROM contacts WHERE user_id = '${OUTRO}' LIMIT 20`); | `supabase/functions/ask-crm/sql-guard_test.ts` |
 | - Limite: BATCH_SIZE contatos por execução (protege budget de IA). | `supabase/functions/auto-rebatch-behavioral/index.ts` |
 | - Rate limit: DELAY_MS entre chamadas à edge function `generate-behavioral-profile`. | `supabase/functions/auto-rebatch-behavioral/index.ts` |
 | - Não retorna dados de contato — apenas contagens agregadas. | `supabase/functions/auto-rebatch-behavioral/index.ts` |
@@ -5733,10 +5744,4 @@ _nenhum item encontrado_
 | FROM zapp_history.v_churn_alerts LIMIT 10) c | `supabase/migrations/20260409190803_zapp_history_138_intelligence360_v2.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409190803_zapp_history_138_intelligence360_v2.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409190803_zapp_history_138_intelligence360_v2.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409190803_zapp_history_138_intelligence360_v2.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409190803_zapp_history_138_intelligence360_v2.sql` |
-| FROM zapp_history.v_intelligence_360 WHERE recebido_em > NOW() - INTERVAL '24 hours' LIMIT 10) t | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_customization_demand LIMIT 20) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| … +99 linhas — lista completa em `context.json` | |
+| … +105 linhas — lista completa em `context.json` | |

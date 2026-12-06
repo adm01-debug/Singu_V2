@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "842f0e0237713fee7bec0e7ee9dd8f338df3bb7e",
+  "commit": "84823fff19fd3d972f73589a5b49239d6bdcc034",
   "branch": "main",
-  "data_commit": "2026-12-06T12:02:44-03:00",
+  "data_commit": "2026-12-06T14:34:14-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "84823ff",
+    "data": "2026-12-06",
+    "assunto": "fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)"
+   },
    {
     "sha": "842f0e0",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ab70f6e",
     "data": "2026-12-04",
     "assunto": "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)"
-   },
-   {
-    "sha": "1a40629",
-    "data": "2026-12-04",
-    "assunto": "fix(abm): score deterministico em modulo puro testavel (#489)"
    }
   ],
-  "arquivos_mudados_7d": 351,
+  "arquivos_mudados_7d": 348,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Analytics.tsx",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "inventario/estado/edge-tabela.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4118,
-  "arquivos_codigo": 2414,
-  "linhas_codigo": 440825,
+  "arquivos_total": 4120,
+  "arquivos_codigo": 2416,
+  "linhas_codigo": 440963,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -719,8 +719,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 192,
-   "linhas": 29657
+   "arquivos": 194,
+   "linhas": 29795
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -316,8 +316,8 @@
   {
    "nome": "ask-crm",
    "entrada": "supabase/functions/ask-crm/index.ts",
-   "arquivos": 1,
-   "linhas": 207,
+   "arquivos": 3,
+   "linhas": 345,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

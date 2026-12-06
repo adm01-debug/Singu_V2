@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `842f0e0237` · branch `main` · 2026-12-06 15:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84823fff19` · branch `main` · 2026-12-06 17:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 445 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 446 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -390,6 +390,7 @@
 - `supabase/functions/abm-whitespace-analyzer/index.ts`
 - `supabase/functions/ai-assistant/index.ts`
 - `supabase/functions/ask-crm/index.ts`
+- `supabase/functions/ask-crm/sql-guard.ts`
 - `supabase/functions/attribution-calculator/index.ts`
 - `supabase/functions/audit-analytics/index.ts`
 - `supabase/functions/auto-rebatch-behavioral/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/social-events-detector/index.ts`
 - `supabase/functions/submit-signature/index.ts`
 - `supabase/functions/suggest-next-action/index.ts`
-- `supabase/functions/sync-product-catalog/index.ts`
-- … +295 (lista completa em `context.json`)
+- … +296 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
