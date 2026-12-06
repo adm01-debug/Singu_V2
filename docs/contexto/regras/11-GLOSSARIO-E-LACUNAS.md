@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62a2708b03` · branch `main` · 2026-12-06 17:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1a0283370` · branch `main` · 2026-12-06 19:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -623,7 +623,6 @@ _nenhum item encontrado_
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
-- Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
 - `abm_account_plans.status` tem valores ['active', 'archived', 'completed', 'draft'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `abm_accounts.status` tem valores ['active', 'closed_lost', 'closed_won', 'nurture', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `abm_campaigns.status` tem valores ['active', 'archived', 'completed', 'draft', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -801,4 +800,4 @@ _nenhum item encontrado_
 
 ## Regras manuais presentes
 
-_nenhuma — copie `manual/TEMPLATE-regras-de-negocio.md`_
+- `manual/regras.md`
