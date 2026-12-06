@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84823fff19fd3d972f73589a5b49239d6bdcc034",
+  "sha": "62a2708b03463f11251dcbd62a536699d455048b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 17:40 UTC",
-  "files_total": 4225,
-  "code_files": 3738,
-  "code_lines": 500350
+  "generated_at": "2026-12-06 17:46 UTC",
+  "files_total": 4227,
+  "code_files": 3740,
+  "code_lines": 500525
  },
  "version": "1.3.2",
- "facts_hash": "875aae135fac39f7",
+ "facts_hash": "f9105cb61580ec5c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "languages": {
    ".sql": 1321,
    ".tsx": 1264,
-   ".ts": 985,
+   ".ts": 987,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -114238,8 +114238,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 194,
-   "lines": 29795,
+   "files": 196,
+   "lines": 29970,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -114380,6 +114380,7 @@
    ],
    "exports": [
     "abm-scoring.ts: ScoreBreakdown, CommitteeMember, DealsResumo, calcFitScore, calcEngagementScore, calcIntentScore",
+    "admin-guard.ts: requireCronSecretOrAdmin, isAdmin",
     "aiGatewayLogger.ts: AiGatewayStatus, LogAiGatewayCallInput, logAiGatewayCall, withAiGatewayMetrics",
     "auth.ts: timingSafeStringEqual, corsHeaders, scopedCorsHeaders, authenticateRequest, jsonError, jsonConflict",
     "best-effort-write.ts: bestEffortWrite",
@@ -114422,10 +114423,10 @@
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
     "abm-scoring_test.ts: F/F01 — o score da conta precisa ser reproduzível a partir dos mesmos dados: mesmas entradas → mesmo total, sem dimensão sorteada nem default fixo.",
+    "admin-guard_test.ts: SEGU-176 — garante que o caminho JWT das edges de efeito global exige admin. Roda com: deno test --allow-net --allow-env supabase/functions/_shared/admin-guard_test.ts",
     "aiGatewayLogger.ts: Shared helper for edge functions to record Lovable AI Gateway calls into public.ai_gateway_metrics. Best-effort — never throws.",
     "auth_test.ts: Tests for timingSafeStringEqual (crypto.subtle HMAC-based implementation). Run with: deno test supabase/functions/_shared/auth_test.ts",
-    "email-verify.ts: Shared email verification logic. Used by `email-verifier` and `email-finder`.",
-    "email-verify_test.ts: Edge-case tests for the shared email verifier heuristics. MX checks are network-dependent; we assert only the deterministic branches (malformed / disposable / role / free) and the score/status envelope. Run with: deno test --allow-net supabase/functions/_shared/email-verify_test.ts"
+    "email-verify.ts: Shared email verification logic. Used by `email-verifier` and `email-finder`."
    ],
    "deps": [
     "https:",
@@ -114445,6 +114446,8 @@
    "file_list": [
     "supabase/functions/_shared/abm-scoring.ts",
     "supabase/functions/_shared/abm-scoring_test.ts",
+    "supabase/functions/_shared/admin-guard.ts",
+    "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/aiGatewayLogger.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
@@ -114520,9 +114523,7 @@
     "supabase/functions/client-notifications/index.ts",
     "supabase/functions/comissoes-gestao/index.ts",
     "supabase/functions/connection-anomaly-detector/index.ts",
-    "supabase/functions/connection-introspect/index.ts",
-    "supabase/functions/connection-tester/index.ts",
-    "supabase/functions/connection-tester/index_test.ts"
+    "supabase/functions/connection-introspect/index.ts"
    ]
   },
   {
@@ -120508,6 +120509,7 @@
     "scripts/migration/dr/create-drill-backup.mjs"
    ],
    "CRON_SECRET": [
+    "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/auto-rebatch-behavioral/index.ts",
@@ -120957,6 +120959,7 @@
     "tmp_view_check.js"
    ],
    "SUPABASE_ANON_KEY": [
+    "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/bulk-revalidate/index.ts",
@@ -120998,6 +121001,8 @@
    ],
    "SUPABASE_SERVICE_ROLE_KEY": [
     "scripts/migration/verify/storage-public-guard.ts",
+    "supabase/functions/_shared/admin-guard.ts",
+    "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/aiGatewayLogger.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
@@ -121100,6 +121105,8 @@
    "SUPABASE_URL": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/migration/verify/storage-public-guard.ts",
+    "supabase/functions/_shared/admin-guard.ts",
+    "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/aiGatewayLogger.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
@@ -121501,6 +121508,7 @@
     "src/components/admin/RequireAdmin.tsx",
     "src/hooks/useIsAdmin.ts",
     "src/hooks/useTeamDashboard.ts",
+    "supabase/functions/_shared/admin-guard.ts",
     "supabase/functions/connection-introspect/index.ts",
     "supabase/functions/evolution-api/index.ts",
     "supabase/functions/external-data/database.ts",
@@ -130028,6 +130036,10 @@
    {
     "file": "src/types/rfm.ts",
     "msg": ",\n    priority: 9,\n    actionFocus: "
+   },
+   {
+    "file": "supabase/functions/_shared/admin-guard_test.ts",
+    "msg": "not found"
    },
    {
     "file": "supabase/functions/_shared/auth.ts",
@@ -155823,6 +155835,11 @@
     "file": "src/stores/useProntidaoTargetStore.ts",
     "name": "DEFAULT_TARGET",
     "value": "70"
+   },
+   {
+    "file": "supabase/functions/_shared/admin-guard_test.ts",
+    "name": "USUARIO",
+    "value": "\"11111111-1111-4111-8111-111111111111\""
    },
    {
     "file": "supabase/functions/_shared/auth.ts",
@@ -226576,6 +226593,8 @@
    "scripts/supabase_snapshot/test_snapshot_pg.py",
    "scripts/supabase_snapshot/test_snapshot_seguranca.py",
    "src/components/admin/conexoes/ConnectionFormDialog.tsx",
+   "supabase/functions/_shared/admin-guard.ts",
+   "supabase/functions/_shared/admin-guard_test.ts",
    "supabase/functions/_shared/aiGatewayLogger.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/auth_test.ts",
@@ -299034,6 +299053,43 @@
    "lines": 48,
    "doc": "F/F01 — o score da conta precisa ser reproduzível a partir dos mesmos dados: mesmas entradas → mesmo total, sem dimensão sorteada nem default fixo."
   },
+  "supabase/functions/_shared/admin-guard.ts": {
+   "path": "supabase/functions/_shared/admin-guard.ts",
+   "lines": 55,
+   "exports": [
+    "function requireCronSecretOrAdmin",
+    "function isAdmin"
+   ],
+   "rpc": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/admin-guard_test.ts": {
+   "path": "supabase/functions/_shared/admin-guard_test.ts",
+   "lines": 98,
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "not found"
+   ],
+   "params": [
+    {
+     "name": "USUARIO",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "doc": "SEGU-176 — garante que o caminho JWT das edges de efeito global exige admin. Roda com: deno test --allow-net --allow-env supabase/functions/_shared/admin-guard_test.ts",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/aiGatewayLogger.ts": {
    "path": "supabase/functions/_shared/aiGatewayLogger.ts",
    "lines": 73,
@@ -306660,7 +306716,7 @@
   },
   "supabase/functions/nurturing-runner/index.ts": {
    "path": "supabase/functions/nurturing-runner/index.ts",
-   "lines": 358,
+   "lines": 366,
    "tables": [
     {
      "table": "nurturing_executions",
@@ -307257,7 +307313,7 @@
   },
   "supabase/functions/process-webhook-dlq/index.ts": {
    "path": "supabase/functions/process-webhook-dlq/index.ts",
-   "lines": 177,
+   "lines": 180,
    "tables": [
     {
      "table": "incoming_webhook_dlq",
@@ -307420,7 +307476,7 @@
   },
   "supabase/functions/revops-snapshot-builder/index.ts": {
    "path": "supabase/functions/revops-snapshot-builder/index.ts",
-   "lines": 175,
+   "lines": 186,
    "tables": [
     {
      "table": "mql_classifications",
@@ -316656,10 +316712,24 @@
   }
  },
  "git": {
-  "sha": "84823fff19fd3d972f73589a5b49239d6bdcc034",
+  "sha": "62a2708b03463f11251dcbd62a536699d455048b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "62a2708",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/admin-guard.ts",
+     "supabase/functions/_shared/admin-guard_test.ts",
+     "supabase/functions/nurturing-runner/index.ts",
+     "supabase/functions/process-webhook-dlq/index.ts",
+     "supabase/functions/revops-snapshot-builder/index.ts"
+    ]
+   },
    {
     "sha": "84823ff",
     "date": "2026-12-06",
@@ -317013,20 +317083,6 @@
      "scripts/migration/functions/secrets.template.env",
      "supabase/functions/_shared/push_test.ts"
     ]
-   },
-   {
-    "sha": "051ce88",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): guarda de paridade entre config.toml e NO_JWT_FUNCTIONS (F/S7 B/R13b) (#486)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/check-jwt-parity.mjs",
-     "scripts/check-jwt-parity.test.mjs",
-     "scripts/ci/check-test-inventory.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -317041,6 +317097,10 @@
    [
     "src/pages/Insights.tsx",
     3
+   ],
+   [
+    "supabase/functions/process-webhook-dlq/index.ts",
+    2
    ],
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -317083,8 +317143,20 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "supabase/functions/_shared/admin-guard.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/admin-guard_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/nurturing-runner/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/revops-snapshot-builder/index.ts",
+    1
    ],
    [
     "docs/lacunas/A_docs_raiz_e_memoria_lovable.md",
@@ -317092,22 +317164,6 @@
    ],
    [
     "supabase/functions/ask-crm/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ask-crm/sql-guard.ts",
-    1
-   ],
-   [
-    "supabase/functions/ask-crm/sql-guard_test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/dashboard-session.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useActiveAlerts.ts",
     1
    ]
   ]

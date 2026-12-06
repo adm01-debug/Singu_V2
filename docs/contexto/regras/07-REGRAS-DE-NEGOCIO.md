@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84823fff19` · branch `main` · 2026-12-06 17:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62a2708b03` · branch `main` · 2026-12-06 17:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3948,6 +3948,7 @@ _nenhum item encontrado_
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
+| `USUARIO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/_shared/admin-guard_test.ts` |
 | `SERVICE_ROLE_SENTINEL` | `"__SERVICE_ROLE__"` | `supabase/functions/_shared/auth.ts` |
 | `AI_TIMEOUT_MS` | `45` | `supabase/functions/_shared/fetch-utils.ts` |
 | `SCRAPE_TIMEOUT_MS` | `90` | `supabase/functions/_shared/fetch-utils.ts` |
@@ -4919,7 +4920,7 @@ _nenhum item encontrado_
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +846 linhas — lista completa em `context.json` | |
+| … +847 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

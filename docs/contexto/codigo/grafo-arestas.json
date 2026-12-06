@@ -12026,6 +12026,12 @@
   "supabase/functions/_shared/abm-scoring_test.ts": [
    "supabase/functions/_shared/abm-scoring.ts"
   ],
+  "supabase/functions/_shared/admin-guard.ts": [
+   "supabase/functions/_shared/auth.ts"
+  ],
+  "supabase/functions/_shared/admin-guard_test.ts": [
+   "supabase/functions/_shared/admin-guard.ts"
+  ],
   "supabase/functions/_shared/auth_test.ts": [
    "supabase/functions/_shared/auth.ts"
   ],
@@ -12537,6 +12543,7 @@
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/nurturing-runner/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/best-effort-write.ts"
   ],
@@ -12573,6 +12580,7 @@
    "supabase/functions/process-webhook-dlq/destino.ts"
   ],
   "supabase/functions/process-webhook-dlq/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/validate.ts",
    "supabase/functions/process-webhook-dlq/destino.ts"
@@ -12584,6 +12592,7 @@
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/revops-snapshot-builder/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/pagination.ts",
    "supabase/functions/_shared/validate.ts"

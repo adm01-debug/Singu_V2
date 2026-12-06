@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84823fff19` · branch `main` · 2026-12-06 17:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62a2708b03` · branch `main` · 2026-12-06 17:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 446 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 448 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -373,6 +373,8 @@
 - `scripts/supabase_snapshot/test_snapshot_pg.py`
 - `scripts/supabase_snapshot/test_snapshot_seguranca.py`
 - `src/components/admin/conexoes/ConnectionFormDialog.tsx`
+- `supabase/functions/_shared/admin-guard.ts`
+- `supabase/functions/_shared/admin-guard_test.ts`
 - `supabase/functions/_shared/aiGatewayLogger.ts`
 - `supabase/functions/_shared/auth.ts`
 - `supabase/functions/_shared/auth_test.ts`
@@ -470,9 +472,7 @@
 - `supabase/functions/smart-notify/provider_config_test.ts`
 - `supabase/functions/smart-reminders/index.ts`
 - `supabase/functions/social-events-detector/index.ts`
-- `supabase/functions/submit-signature/index.ts`
-- `supabase/functions/suggest-next-action/index.ts`
-- … +296 (lista completa em `context.json`)
+- … +298 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

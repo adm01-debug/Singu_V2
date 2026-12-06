@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)",
    "fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)",
    "fix: widget de alertas do dashboard volta a mostrar alertas (#550)",
    "feat: aba Carteira parada em Insights, com quem precisa de contato (#540)",
-   "feat: aba de oportunidades da carteira em Customer Success (#535)",
-   "feat: aba de pendências na tela de Cadastro (#532)"
+   "feat: aba de oportunidades da carteira em Customer Success (#535)"
   ]
  },
  "pr_template": null,

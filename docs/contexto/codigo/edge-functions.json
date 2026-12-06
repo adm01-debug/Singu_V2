@@ -49,6 +49,8 @@
  "shared": [
   "supabase/functions/_shared/abm-scoring.ts",
   "supabase/functions/_shared/abm-scoring_test.ts",
+  "supabase/functions/_shared/admin-guard.ts",
+  "supabase/functions/_shared/admin-guard_test.ts",
   "supabase/functions/_shared/aiGatewayLogger.ts",
   "supabase/functions/_shared/auth.ts",
   "supabase/functions/_shared/auth_test.ts",
@@ -2737,7 +2739,7 @@
    "nome": "nurturing-runner",
    "entrada": "supabase/functions/nurturing-runner/index.ts",
    "arquivos": 1,
-   "linhas": 358,
+   "linhas": 366,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2760,6 +2762,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "best-effort-write.ts"
    ],
@@ -2982,7 +2985,7 @@
    "nome": "process-webhook-dlq",
    "entrada": "supabase/functions/process-webhook-dlq/index.ts",
    "arquivos": 3,
-   "linhas": 225,
+   "linhas": 228,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3001,6 +3004,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "validate.ts"
    ],
@@ -3057,7 +3061,7 @@
    "nome": "revops-snapshot-builder",
    "entrada": "supabase/functions/revops-snapshot-builder/index.ts",
    "arquivos": 1,
-   "linhas": 175,
+   "linhas": 186,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3078,6 +3082,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "pagination.ts",
     "validate.ts"

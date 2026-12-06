@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2249)",
+   "TypeScript (2251)",
    "SQL (1321)",
    "Markdown (170)",
    "Shell (148)",
@@ -1219,6 +1219,10 @@
    },
    {
     "host": "edge.example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "edge.teste",
     "arquivos": 1
    },
    {

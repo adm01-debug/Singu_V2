@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84823fff19fd3d972f73589a5b49239d6bdcc034",
+  "commit": "62a2708b03463f11251dcbd62a536699d455048b",
   "branch": "main",
-  "data_commit": "2026-12-06T14:34:14-03:00",
+  "data_commit": "2026-12-06T14:34:18-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "62a2708",
+    "data": "2026-12-06",
+    "assunto": "fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)"
+   },
    {
     "sha": "84823ff",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "16c5b6f",
     "data": "2026-12-04",
     "assunto": "fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)"
-   },
-   {
-    "sha": "ab70f6e",
-    "data": "2026-12-04",
-    "assunto": "fix(mfa): rota protegida sempre oferece a tela de configuracao de MFA (B/R8) (#498)"
    }
   ],
-  "arquivos_mudados_7d": 348,
+  "arquivos_mudados_7d": 351,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 87
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ui",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "inventario/estado/banco.json",
     "mudancas": 9
    },
@@ -244,6 +240,10 @@
    {
     "arquivo": "package.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4120,
-  "arquivos_codigo": 2416,
-  "linhas_codigo": 440963,
+  "arquivos_total": 4122,
+  "arquivos_codigo": 2418,
+  "linhas_codigo": 441138,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -719,8 +719,8 @@
    "linhas": 5974
   },
   "supabase/functions": {
-   "arquivos": 194,
-   "linhas": 29795
+   "arquivos": 196,
+   "linhas": 29970
   },
   "tailwind.config.ts": {
    "arquivos": 1,
