@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- processador de sequencias com reserva/confirmacao/liberacao de envio no mesmo arquivo; a edge e publicada como arquivo unico. */
 // Sequence Processor — cron a cada 5min
 // Avança enrollments, avalia branching condicional, envia emails e respeita pause-on-reply
 import { createClient, FunctionsHttpError, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
@@ -583,6 +584,5 @@ async function completeEmailDelivery(
   if (error) throw error;
   // CAS sem linha = reserva ja consumida por outra execucao: o e-mail saiu, mas
   // esta inscricao nao avancou. Nao pode contar como enviado/avancado.
-  if (data !== enr.id) return false;
-  return true;
+  return data === enr.id;
 }

@@ -41,6 +41,8 @@ export async function checkAiGatewayBudget(
       maxCalls: row.max_calls === null ? null : Number(row.max_calls),
       windowMinutes: row.window_minutes === null ? null : Number(row.window_minutes),
     };
+  // Best-effort: qualquer falha na leitura do budget libera a chamada.
+  // eslint-disable-next-line sonarjs/no-ignored-exceptions
   } catch (_) {
     return ALLOW;
   }

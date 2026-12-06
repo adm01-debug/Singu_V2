@@ -106,6 +106,7 @@ const SWEEP_TRIGGERS = ["no_contact_days", "follow_up_due"];
 
 async function sweep(
   // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
   supabase: any,
   requested?: string[],
 ): Promise<{ users: number; contacts: number; triggered: number; failed: number }> {
@@ -157,6 +158,7 @@ async function sweep(
 }
 
 // deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
 async function temFollowUpVencido(supabase: any, contactId: string, userId: string, now: Date): Promise<boolean> {
   const { data, error } = await supabase
     .from("tasks")

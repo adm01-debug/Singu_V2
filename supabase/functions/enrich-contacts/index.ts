@@ -16,12 +16,12 @@ interface EnrichResult {
   details?: string;
 }
 
-// eslint-disable-next-line sonarjs/cognitive-complexity -- orquestração linear de handler HTTP com muitos guards; refactor rastreado como tech-debt (ADR-020)
 /** Pagina da consulta de contatos externos (EF-10). */
 const EXT_PAGE_SIZE = 1000;
 /** Teto de paginas para nao rodar indefinidamente. */
 const MAX_EXT_PAGES = 20;
 
+// eslint-disable-next-line sonarjs/cognitive-complexity -- orquestracao linear de handler HTTP com muitos guards; refactor rastreado como tech-debt (ADR-020)
 Deno.serve(async (req) => {
   const guard = handleCorsAndMethod(req);
   if (guard) return guard;

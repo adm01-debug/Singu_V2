@@ -3,6 +3,7 @@ import { bestEffortWrite } from "./best-effort-write.ts";
 
 /** Forma mínima do cliente Supabase usada aqui (sem genérico <Database>). */
 // deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any, sonarjs/redundant-type-aliases -- cliente Supabase sem generico <Database>
 type Db = any;
 
 interface ExecuteOptions {

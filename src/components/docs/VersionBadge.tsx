@@ -18,6 +18,3 @@ export function VersionBadge() {
     </div>
   );
 }
-
- 
-export { APP_VERSION };

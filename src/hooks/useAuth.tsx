@@ -230,7 +230,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signUp = async (
+  const signUp = useCallback(async (
     email: string,
     password: string,
     metadata?: { first_name?: string; last_name?: string }
@@ -258,11 +258,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, []);
 
   const device = useDeviceDetection();
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = useCallback(async (email: string, password: string) => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -320,9 +320,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, [device.browser, device.deviceName, device.fingerprint, device.os]);
 
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
     if (refreshTimeoutRef.current) {
       clearTimeout(refreshTimeoutRef.current);
       refreshTimeoutRef.current = null;
@@ -332,7 +332,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
     setSession(null);
     toast.success('Logout realizado com sucesso!');
-  };
+  }, [qc]);
 
   // AUDC-10: objeto literal a cada render trocava a identidade do contexto e
   // re-renderizava todo consumidor de useAuth. Memoizado por dependencia real.

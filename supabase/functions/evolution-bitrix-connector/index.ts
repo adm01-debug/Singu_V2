@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- roteador de webhook da Evolution com um handler por rota; a edge e publicada como arquivo unico. */
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 

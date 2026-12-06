@@ -205,7 +205,7 @@ export function useContacts(
       queryClient.invalidateQueries({ queryKey: ['contacts'] }),
       queryClient.invalidateQueries({ queryKey: ['sequence-enroll-contacts', user?.id] }),
     ]);
-  }, [queryClient, queryKey, user?.id]);
+  }, [queryClient, user?.id]);
 
   const loadMore = useCallback(async () => {
     if (!hasNextPage || isFetchingNextPage) return;

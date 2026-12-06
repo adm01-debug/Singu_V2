@@ -1,3 +1,4 @@
+/* eslint-disable sonarjs/no-hardcoded-ip -- IPs de teste reservados para documentacao (RFC 5737) e rede privada. */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { avaliarAcesso, geolocalizacaoDoRequest, ipDoRequest, MENSAGENS_RECUSA } from "./politica.ts";
 

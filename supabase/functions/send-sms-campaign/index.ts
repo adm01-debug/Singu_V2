@@ -26,6 +26,7 @@ function renderTemplate(tpl: string, vars: Record<string, string>): string {
 // parametro com o tipo inferido perde o schema ("public") e quebra o check.
 async function carregarContatosSms(
   // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
   admin: any,
   userId: string,
 ): Promise<ContatoSms[]> {
