@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `663dface75` · branch `main` · 2026-12-06 04:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05d9206fef` · branch `main` · 2026-12-06 05:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4825,7 +4825,7 @@ _nenhum item encontrado_
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +835 linhas — lista completa em `context.json` | |
+| … +836 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4860,7 +4860,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3536 testes em 302 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3540 testes em 303 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5085,6 +5085,7 @@ _nenhum item encontrado_
 | `src/hooks/useContactDetail.presence.test.tsx` | 4 | presença confirmada na recarga da ficha · retira a ficha anterior do cache quando ambas as fontes confirmam ausência · preserva a ficha se a consulta %s falhar e recupera no retry · mantém o contato da lixeira da fonte %s disponível para restauração |
 | `src/hooks/useDailySummary.contract.test.tsx` | 4 | Contrato do dia e fuso do resumo diário · usa o dia brasileiro no instante %s · preserva a data selecionada ao consultar um dia anterior · expõe a falha da RPC sem apresentar dados de sucesso |
 | `src/hooks/useTrendAnalysis.contract.test.tsx` | 4 | Contrato da tendência mensal · converte a série  · devolve lista vazia quando a RPC não traz a série · expõe a falha da RPC sem apresentar dados de sucesso |
+| `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
 | `src/lib/externalSearchFilter.limits.test.ts` | 4 | Limites da busca composta · rejeita palavras excedentes sem descartar parte da pesquisa · aceita dez palavras e limita a expansão a cem predicados em dez colunas · preserva frases com mais palavras quando a busca composta não foi solicitada |
 | `src/lib/resilientFetch.test.ts` | 4 | resilientFetch · não repete um POST que retornou erro do servidor · não repete um POST cuja resposta de rede foi perdida · mantém a tentativa adicional para consultas seguras |
@@ -5163,8 +5164,7 @@ _nenhum item encontrado_
 | `tests/stress/batch-processing.test.ts` | 2 | Stress: Batch Processing Simulation · should handle large batches without memory overflow (simulated) |
 | `src/components/contact-detail/SalesActivitiesWidget.test.tsx` | 1 | informa que não existe vínculo com o contato sem consultar atividades por nome |
 | `src/hooks/useModalHistory.test.tsx` | 1 | mantém uma entrada e fecha com o callback atual após rerender |
-| `src/hooks/useSequenceProcessor.test.tsx` | 1 | não repete a mutação do processador após falha |
-| … +2 linhas — lista completa em `context.json` | | |
+| … +3 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

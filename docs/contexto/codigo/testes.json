@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 327,
+ "total": 328,
  "por_tipo": {
-  "contrato": 49,
+  "contrato": 50,
   "e2e": 12,
   "pytest": 9,
   "unit": 255
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 127
+   "arquivos": 128
   },
   {
    "padrao": "tests/",
@@ -1912,6 +1912,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/support-ticket-insert.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 69,
+   "testa": [
+    "src/hooks/useSupportTickets.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/talk-ratio-medicao.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -3203,6 +3212,7 @@
   "src/hooks/useSequenceProcessor.ts": 1,
   "src/hooks/useSequences.ts": 2,
   "src/hooks/useSocialInsights.ts": 1,
+  "src/hooks/useSupportTickets.ts": 1,
   "src/hooks/useTasks.ts": 1,
   "src/hooks/useTerritories.ts": 1,
   "src/hooks/useUnifiedHistory.ts": 1,
@@ -3704,7 +3714,6 @@
    "src/hooks/useStakeholderAnalysis.ts",
    "src/hooks/useStakeholderSimulator.ts",
    "src/hooks/useSuccessCelebration.ts",
-   "src/hooks/useSupportTickets.ts",
    "src/hooks/useTableDensity.ts",
    "src/hooks/useTeamDashboard.ts",
    "src/hooks/useTelemetriaIA.ts",

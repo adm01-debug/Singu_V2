@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (145)",
-   "co-localizado (__tests__) (127)",
+   "co-localizado (__tests__) (128)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: criação de ticket de suporte envia subject e volta a funcionar (#519)",
    "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)",
    "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)",
    "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)",
-   "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)",
-   "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)"
+   "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)"
   ]
  },
  "pr_template": null,

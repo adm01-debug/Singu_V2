@@ -9803,7 +9803,7 @@
     "useSupportTickets",
     "useTicketComments"
    ],
-   "linhas": 153,
+   "linhas": 160,
    "dominio": "hooks",
    "tabelas": [
     "support_tickets",
@@ -9824,7 +9824,7 @@
     "src/components/support/TicketDetailDrawer.tsx",
     "src/pages/Suporte.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTableDensity.ts",
