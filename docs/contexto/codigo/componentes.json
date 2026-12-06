@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1104,
+ "total": 1107,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -13159,6 +13159,52 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/ActiveSessionsDialog.tsx",
+   "exports": [
+    "ActiveSessionsDialog"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useKnownDevices"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/security/ChangePasswordDialog.tsx",
+   "exports": [
+    "ChangePasswordDialog"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/security",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/security/DeleteAccountDialog.tsx",
+   "exports": [
+    "DeleteAccountDialog"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/GeoBlockingManager.tsx",
    "exports": [
     "GeoBlockingManager"
@@ -14441,7 +14487,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -14475,7 +14521,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 569,
+   "usado_por": 570,
    "orfao": false
   },
   {
@@ -14490,7 +14536,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 556,
+   "usado_por": 558,
    "orfao": false
   },
   {
@@ -14655,7 +14701,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 96,
    "orfao": false
   },
   {
@@ -14804,7 +14850,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 222,
    "orfao": false
   },
   {
@@ -14846,7 +14892,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 148,
+   "usado_por": 150,
    "orfao": false
   },
   {
@@ -15310,7 +15356,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 221,
+   "usado_por": 222,
    "orfao": false
   },
   {
@@ -15821,7 +15867,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 343,
+   "usado_por": 345,
    "orfao": false
   },
   {
@@ -16731,7 +16777,7 @@
     "ConfigSecurityTab"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 57,
    "dominio": "pages/configuracoes",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e3ca88d77` · branch `main` · 2026-12-05 13:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9b50b7932` · branch `main` · 2026-12-06 04:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1631,7 +1631,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
 | `status` | `closed_won` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +189 linhas — lista completa em `context.json` | | | |
+| … +191 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2495,6 +2495,8 @@ _nenhum item encontrado_
 | `key` | type=number, min=0, max=1, step=0.05 | `src/components/lead-score/LeadScoreWeightsEditor.tsx` |
 | `f.key` | required=f.required | `src/components/marketing/PublicFormRenderer.tsx` |
 | `f.key` | required=f.required | `src/components/marketing/PublicFormRenderer.tsx` |
+| `nova-senha` | type=password | `src/components/security/ChangePasswordDialog.tsx` |
+| `confirmar-senha` | type=password | `src/components/security/ChangePasswordDialog.tsx` |
 | `totp-factor` | disabled=isVerifying | `src/components/security/TwoFactorSetup.tsx` |
 | `manual-step-note` | step, max | `src/components/sequences/SequenceManualSteps.tsx` |
 | `email` | type=email | `src/pages/Auth.tsx` |
@@ -3725,6 +3727,7 @@ _nenhum item encontrado_
 | `MAX_IMAGE_SIZE_MB` | `5` | `src/components/search/VisualSearchButton.tsx` |
 | `CONNECTION_DIST` | `120` | `src/components/search/voice/FloatingParticles.tsx` |
 | `SIZE` | `200` | `src/components/search/voice/VoiceOrb.tsx` |
+| `CONFIRMACAO` | `'EXCLUIR'` | `src/components/security/DeleteAccountDialog.tsx` |
 | `DISMISS_TTL_MS` | `7` | `src/components/security/MFAEnrollmentBanner.tsx` |
 | `BASE_TITLE` | `'SINGU - CRM Inteligente'` | `src/components/seo/SEOHead.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar/sidebar-context.tsx` |
@@ -4368,6 +4371,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useIncomingWebhooks.ts` |
 | 500 | `src/hooks/useIntent.ts` |
 | 200 | `src/hooks/useKnowledgeBase.ts` |
+| 50 | `src/hooks/useKnownDevices.ts` |
 | 100 | `src/hooks/useLandingPages.ts` |
 | 500 | `src/hooks/useLandingPages.ts` |
 | 200 | `src/hooks/useLeadMagnets.ts` |
@@ -4523,8 +4527,7 @@ _nenhum item encontrado_
 | 50 | `supabase/functions/generate-behavioral-profile/index.ts` |
 | 80 | `supabase/functions/generate-behavioral-profile/index.ts` |
 | 100 | `supabase/functions/generate-offer-suggestions/index.ts` |
-| 1 | `supabase/functions/health/index.ts` |
-| … +26 linhas — lista completa em `context.json` | |
+| … +27 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -4830,7 +4833,7 @@ _nenhum item encontrado_
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +834 linhas — lista completa em `context.json` | |
+| … +837 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4865,7 +4868,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3519 testes em 299 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3526 testes em 300 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5012,6 +5015,7 @@ _nenhum item encontrado_
 | `src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx` | 7 | CampaignDetailDrawer · returns null when no campaign provided · renders campaign name, subject and computed metric percentages · shows the send CTA only for drafts and triggers mutation on click … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.density.test.tsx` | 7 | InfiniteScrollSentinel — densidade ambiente · usa  · lê  · DensityProvider tem prioridade sobre localStorage … |
 | `src/components/layout/__tests__/SidebarPendingBadge.test.tsx` | 7 | Badge de pendência do menu lateral · mostra a contagem de tarefas atrasadas · corta em 9+ acima de nove · não mostra nada com zero pendências — nunca um  … |
+| `src/components/security/ConfigSecurityActions.test.tsx` | 7 | Configurações › Segurança: alterar senha · recusa senha fora da política sem chamar o Supabase · recusa quando a confirmação não coincide · troca a senha no Supabase quando a política é atendida … |
 | `src/data/__tests__/cognitiveBiasesData.test.ts` | 7 | Cognitive Biases Data Integrity · has at least 4 bias categories · all categories have required fields · all category colors are valid tailwind classes … |
 | `src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts` | 7 | união das matrizes de gatilhos · não perde nenhum conflito que já estava em uso · não perde nenhuma sinergia que já estava em uso · amplia de fato a cobertura de conflitos … |
 | `src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts` | 7 | relações dos gatilhos estendidos · todo conflito estendido passa a ser detectado · toda sinergia estendida passa a ser detectada · não perde nem altera nenhuma relação que já estava em uso … |

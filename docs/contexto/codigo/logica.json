@@ -2158,8 +2158,9 @@
    "zod_schemas": 3,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
+    "components/security",
     "lib",
     "pages"
    ],
@@ -2212,7 +2213,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 340,
+   "usado_por": 343,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2839,7 +2840,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 123,
+   "usado_por": 126,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -2858,6 +2859,7 @@
     "components/onboarding",
     "components/reports",
     "components/search",
+    "components/security",
     "components/sequences",
     "components/session",
     "components/settings",
@@ -3528,7 +3530,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 161,
+   "usado_por": 163,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3546,6 +3548,7 @@
     "components/onboarding",
     "components/pipeline",
     "components/search",
+    "components/security",
     "components/session",
     "components/settings",
     "components/triggers",

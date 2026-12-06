@@ -6,12 +6,12 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (940)",
+   "src/components (943)",
    "src/pages (155)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (399)",
+   "src/hooks (400)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -21,7 +21,7 @@
    "src/domain (8)"
   ],
   "testes": [
-   "co-localizado (*.test) (142)",
+   "co-localizado (*.test) (143)",
    "co-localizado (__tests__) (127)",
    "tests/ (26)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1104)"
+  ".tsx (1107)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)",
    "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)",
    "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)",
    "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)",
-   "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)",
-   "fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)"
+   "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)"
   ]
  },
  "pr_template": null,

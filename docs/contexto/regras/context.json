@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7e3ca88d77fffbda9e8549ac63cff909e91d7e7e",
+  "sha": "a9b50b79320af26b0957cc3efef1a0c207b138de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-05 13:01 UTC",
-  "files_total": 4183,
-  "code_files": 3696,
-  "code_lines": 496323
+  "generated_at": "2026-12-06 04:22 UTC",
+  "files_total": 4188,
+  "code_files": 3701,
+  "code_lines": 496816
  },
  "version": "1.3.2",
- "facts_hash": "a2d61205e51f7dcf",
+ "facts_hash": "992f3242e8b3b96f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1238,
-   ".ts": 969,
+   ".tsx": 1242,
+   ".ts": 970,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -102073,6 +102073,7 @@
      "score_history",
      "smart_notifications",
      "system_alerts",
+     "user_known_devices",
      "user_roles",
      "vak_analysis_history",
      "weekly_report_settings",
@@ -102089,9 +102090,10 @@
      "weekly-digest"
     ],
     "rpc_transitive": [
-     "has_role"
+     "has_role",
+     "log_audit"
     ],
-    "deps_count": 163
+    "deps_count": 168
    },
    {
     "path": "",
@@ -108975,7 +108977,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1045,
+  "components_count": 1049,
   "hooks": [
    {
     "name": "useContacts",
@@ -110708,6 +110710,10 @@
    {
     "name": "useKnowledgeBase",
     "file": "src/hooks/useKnowledgeBase.ts"
+   },
+   {
+    "name": "useKnownDevices",
+    "file": "src/hooks/useKnownDevices.ts"
    },
    {
     "name": "useLandingPages",
@@ -112713,8 +112719,8 @@
   },
   {
    "module": "src/components",
-   "files": 1045,
-   "lines": 155016,
+   "files": 1049,
+   "lines": 155440,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113165,8 +113171,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 473,
-   "lines": 61755,
+   "files": 474,
+   "lines": 61822,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113355,6 +113361,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "users",
@@ -113742,7 +113749,7 @@
   {
    "module": "src/pages",
    "files": 174,
-   "lines": 34998,
+   "lines": 35000,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -117409,9 +117416,11 @@
    },
    "user_known_devices": {
     "select": [
+     "src/hooks/useKnownDevices.ts",
      "supabase/functions/detect-new-device/index.ts"
     ],
     "update": [
+     "src/hooks/useKnownDevices.ts",
      "supabase/functions/detect-new-device/index.ts"
     ],
     "insert": [
@@ -120054,9 +120063,17 @@
     "user_id"
    ],
    "user_known_devices": [
+    "browser",
     "device_fingerprint",
+    "device_name",
+    "device_type",
+    "first_seen_at",
     "id",
+    "is_revoked",
     "is_trusted",
+    "last_seen_at",
+    "login_count",
+    "os",
     "user_id"
    ],
    "user_roles": [
@@ -121325,6 +121342,9 @@
    ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "log_audit": [
+    "src/components/security/DeleteAccountDialog.tsx"
    ],
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -124549,6 +124569,16 @@
     "rules": "required=f.required"
    },
    {
+    "file": "src/components/security/ChangePasswordDialog.tsx",
+    "field": "nova-senha",
+    "rules": "type=password"
+   },
+   {
+    "file": "src/components/security/ChangePasswordDialog.tsx",
+    "field": "confirmar-senha",
+    "rules": "type=password"
+   },
+   {
     "file": "src/components/security/TwoFactorSetup.tsx",
     "field": "totp-factor",
     "rules": "disabled=isVerifying"
@@ -127308,6 +127338,18 @@
    {
     "file": "src/components/search/VisualSearchButton.tsx",
     "msg": "Selecione um arquivo de imagem."
+   },
+   {
+    "file": "src/components/security/ChangePasswordDialog.tsx",
+    "msg": ">{erro}</p>}\n        </div>\n        <DialogFooter>\n          <Button variant="
+   },
+   {
+    "file": "src/components/security/DeleteAccountDialog.tsx",
+    "msg": ";\nimport { AlertTriangle } from "
+   },
+   {
+    "file": "src/components/security/DeleteAccountDialog.tsx",
+    "msg": ">{erro}</p>}\n        </div>\n\n        <DialogFooter>\n          <Button variant="
    },
    {
     "file": "src/components/security/TwoFactorSetup.tsx",
@@ -154662,6 +154704,11 @@
     "value": "200"
    },
    {
+    "file": "src/components/security/DeleteAccountDialog.tsx",
+    "name": "CONFIRMACAO",
+    "value": "'EXCLUIR'"
+   },
+   {
     "file": "src/components/security/MFAEnrollmentBanner.tsx",
     "name": "DISMISS_TTL_MS",
     "value": "7"
@@ -158945,6 +158992,18 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/security/ActiveSessionsDialog.tsx",
+    "field": "tipo",
+    "value": "mobile",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/security/ActiveSessionsDialog.tsx",
+    "field": "tipo",
+    "value": "tablet",
+    "kind": "compara"
    },
    {
     "file": "src/components/security/MFAEnrollmentBanner.tsx",
@@ -178859,6 +178918,34 @@
    {
     "file": "src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx",
     "name": "%s despacha %s"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "Configurações › Segurança: alterar senha"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "recusa senha fora da política sem chamar o Supabase"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "recusa quando a confirmação não coincide"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "troca a senha no Supabase quando a política é atendida"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "Configurações › Segurança: pedido de exclusão de conta"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "mantém o botão travado até a confirmação ser digitada"
+   },
+   {
+    "file": "src/components/security/ConfigSecurityActions.test.tsx",
+    "name": "registra o pedido no audit_log pela RPC log_audit"
    },
    {
     "file": "src/components/security/TwoFactorSetup.test.tsx",
@@ -213941,6 +214028,10 @@
     "limit": "200"
    },
    {
+    "file": "src/hooks/useKnownDevices.ts",
+    "limit": "50"
+   },
+   {
     "file": "src/hooks/useLandingPages.ts",
     "limit": "100"
    },
@@ -218908,6 +218999,12 @@
      ],
      "sdr": [
       "escreve:src/components/lead-routing/tabs/SalesTeamTab.tsx"
+     ],
+     "mobile": [
+      "compara:src/components/security/ActiveSessionsDialog.tsx"
+     ],
+     "tablet": [
+      "compara:src/components/security/ActiveSessionsDialog.tsx"
      ],
      "celular": [
       "compara:src/hooks/useCompanies.ts"
@@ -243640,6 +243737,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `log_audit` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/components/security/DeleteAccountDialog.tsx"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `nome` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/supabase_snapshot/snapshot.py"
@@ -264869,6 +264973,82 @@
     "usePhaseColors"
    ]
   },
+  "src/components/security/ActiveSessionsDialog.tsx": {
+   "path": "src/components/security/ActiveSessionsDialog.tsx",
+   "lines": 111,
+   "exports": [
+    "function ActiveSessionsDialog"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "mobile",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "tablet",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/components/security/ChangePasswordDialog.tsx": {
+   "path": "src/components/security/ChangePasswordDialog.tsx",
+   "lines": 99,
+   "exports": [
+    "function ChangePasswordDialog"
+   ],
+   "errors": [
+    ">{erro}</p>}\n        </div>\n        <DialogFooter>\n          <Button variant="
+   ],
+   "html_constraints": [
+    {
+     "field": "nova-senha",
+     "rules": "type=password"
+    },
+    {
+     "field": "confirmar-senha",
+     "rules": "type=password"
+    }
+   ]
+  },
+  "src/components/security/ConfigSecurityActions.test.tsx": {
+   "path": "src/components/security/ConfigSecurityActions.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "Configurações › Segurança: alterar senha",
+    "recusa senha fora da política sem chamar o Supabase",
+    "recusa quando a confirmação não coincide",
+    "troca a senha no Supabase quando a política é atendida",
+    "Configurações › Segurança: pedido de exclusão de conta",
+    "mantém o botão travado até a confirmação ser digitada",
+    "registra o pedido no audit_log pela RPC log_audit"
+   ]
+  },
+  "src/components/security/DeleteAccountDialog.tsx": {
+   "path": "src/components/security/DeleteAccountDialog.tsx",
+   "lines": 127,
+   "exports": [
+    "function DeleteAccountDialog"
+   ],
+   "rpc": [
+    "log_audit"
+   ],
+   "errors": [
+    ";\nimport { AlertTriangle } from ",
+    ">{erro}</p>}\n        </div>\n\n        <DialogFooter>\n          <Button variant="
+   ],
+   "params": [
+    {
+     "name": "CONFIRMACAO",
+     "value": "'EXCLUIR'"
+    }
+   ]
+  },
   "src/components/security/GeoBlockingManager.tsx": {
    "path": "src/components/security/GeoBlockingManager.tsx",
    "lines": 77,
@@ -280520,6 +280700,44 @@
     "200"
    ]
   },
+  "src/hooks/useKnownDevices.ts": {
+   "path": "src/hooks/useKnownDevices.ts",
+   "lines": 67,
+   "exports": [
+    "interface KnownDevice",
+    "function useKnownDevices"
+   ],
+   "tables": [
+    {
+     "table": "user_known_devices",
+     "op": "select"
+    },
+    {
+     "table": "user_known_devices",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "user_known_devices": [
+     "browser",
+     "device_name",
+     "device_type",
+     "first_seen_at",
+     "id",
+     "is_revoked",
+     "is_trusted",
+     "last_seen_at",
+     "login_count",
+     "os"
+    ]
+   },
+   "hooks": [
+    "useKnownDevices"
+   ],
+   "pagination": [
+    "50"
+   ]
+  },
   "src/hooks/useLandingPages.ts": {
    "path": "src/hooks/useLandingPages.ts",
    "lines": 145,
@@ -295239,7 +295457,7 @@
   },
   "src/pages/configuracoes/ConfigSecurityTab.tsx": {
    "path": "src/pages/configuracoes/ConfigSecurityTab.tsx",
-   "lines": 55,
+   "lines": 57,
    "exports": [
     "function ConfigSecurityTab"
    ]
@@ -314891,10 +315109,24 @@
   }
  },
  "git": {
-  "sha": "7e3ca88d77fffbda9e8549ac63cff909e91d7e7e",
+  "sha": "a9b50b79320af26b0957cc3efef1a0c207b138de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a9b50b7",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)",
+    "files": [
+     "src/components/security/ActiveSessionsDialog.tsx",
+     "src/components/security/ChangePasswordDialog.tsx",
+     "src/components/security/ConfigSecurityActions.test.tsx",
+     "src/components/security/DeleteAccountDialog.tsx",
+     "src/hooks/useKnownDevices.ts",
+     "src/pages/configuracoes/ConfigSecurityTab.tsx"
+    ]
+   },
    {
     "sha": "7e3ca88",
     "date": "2026-12-05",
@@ -315232,18 +315464,6 @@
      "src/pages/Comissoes.contract.test.tsx",
      "src/pages/Comissoes.tsx"
     ]
-   },
-   {
-    "sha": "dbcd617",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat(importacao): barra de progresso e cancelamento na importação de CSV (#452)",
-    "files": [
-     "src/components/import/BulkImportDialog.tsx",
-     "src/components/import/__tests__/BulkImportDialog.progresso.test.tsx",
-     "src/hooks/useBulkImport.cancelamento.test.tsx",
-     "src/hooks/useBulkImport.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315296,35 +315516,35 @@
     2
    ],
    [
+    "src/components/security/ActiveSessionsDialog.tsx",
+    1
+   ],
+   [
+    "src/components/security/ChangePasswordDialog.tsx",
+    1
+   ],
+   [
+    "src/components/security/ConfigSecurityActions.test.tsx",
+    1
+   ],
+   [
+    "src/components/security/DeleteAccountDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/useKnownDevices.ts",
+    1
+   ],
+   [
+    "src/pages/configuracoes/ConfigSecurityTab.tsx",
+    1
+   ],
+   [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     1
    ],
    [
     "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/auto-regen-behavioral-profiles/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-behavioral-regen-queue/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/weekly-digest/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-behavioral-profile/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/validation-lease-contract_test.ts",
     1
    ]
   ]

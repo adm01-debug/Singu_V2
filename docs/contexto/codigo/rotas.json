@@ -244,6 +244,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -658,6 +659,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLazySection",
@@ -952,6 +954,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -969,6 +972,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -1048,7 +1052,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 901
+   "arquivos_puxados": 906
   },
   {
    "protegida": false,
@@ -1290,6 +1294,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -1662,6 +1667,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -1922,6 +1928,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -1939,6 +1946,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -2013,7 +2021,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -2226,6 +2234,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -2598,6 +2607,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -2858,6 +2868,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -2875,6 +2886,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -2949,7 +2961,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -3162,6 +3174,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -3534,6 +3547,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -3794,6 +3808,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -3811,6 +3826,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -3885,7 +3901,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -4215,6 +4231,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -4588,6 +4605,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -4848,6 +4866,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -4865,6 +4884,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -4939,7 +4959,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -5217,6 +5237,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -5589,6 +5610,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -5849,6 +5871,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -5866,6 +5889,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -5940,7 +5964,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -6589,6 +6613,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -6961,6 +6986,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -7221,6 +7247,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -7238,6 +7265,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -7312,7 +7340,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 796
+   "arquivos_puxados": 801
   },
   {
    "protegida": true,
@@ -7526,6 +7554,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -7903,6 +7932,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -8167,6 +8197,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -8184,6 +8215,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -8258,7 +8290,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 799
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -8614,6 +8646,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -8986,6 +9019,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -9248,6 +9282,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -9265,6 +9300,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -9339,7 +9375,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 796
+   "arquivos_puxados": 801
   },
   {
    "protegida": true,
@@ -9608,6 +9644,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -9985,6 +10022,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -10247,6 +10285,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -10264,6 +10303,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -10338,7 +10378,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -10551,6 +10591,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -10924,6 +10965,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -11185,6 +11227,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -11202,6 +11245,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -11276,7 +11320,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -11767,6 +11811,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -12140,6 +12185,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -12402,6 +12448,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -12419,6 +12466,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -12493,7 +12541,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 798
+   "arquivos_puxados": 803
   },
   {
    "protegida": true,
@@ -12748,6 +12796,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -13121,6 +13170,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -13382,6 +13432,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -13399,6 +13450,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -13473,7 +13525,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -13688,6 +13740,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -14060,6 +14113,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -14320,6 +14374,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -14337,6 +14392,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -14411,7 +14467,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -14680,6 +14736,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -15053,6 +15110,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -15315,6 +15373,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -15332,6 +15391,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -15407,7 +15467,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": false,
@@ -15668,6 +15728,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -16040,6 +16101,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -16300,6 +16362,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -16317,6 +16380,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -16391,7 +16455,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -16604,6 +16668,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -16976,6 +17041,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -17236,6 +17302,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -17253,6 +17320,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -17327,7 +17395,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -17602,6 +17670,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -17974,6 +18043,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -18234,6 +18304,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -18251,6 +18322,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -18325,7 +18397,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -18540,6 +18612,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -18914,6 +18987,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -19176,6 +19250,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -19193,6 +19268,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -19267,7 +19343,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 800
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -19481,6 +19557,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -19854,6 +19931,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -20114,6 +20192,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -20131,6 +20210,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -20205,7 +20285,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -20424,6 +20504,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -20801,6 +20882,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -21061,6 +21143,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -21078,6 +21161,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -21152,7 +21236,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -21439,6 +21523,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -21811,6 +21896,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -22071,6 +22157,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -22088,6 +22175,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -22162,7 +22250,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -22376,6 +22464,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -22748,6 +22837,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -23008,6 +23098,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -23025,6 +23116,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -23099,7 +23191,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -23389,6 +23481,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -23870,6 +23963,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -24211,6 +24305,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "v_contact_personality_audit",
@@ -24239,6 +24334,7 @@
     "get_marketing_funnel_stats",
     "get_score_explicability",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -24327,7 +24423,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1085
+   "arquivos_puxados": 1090
   },
   {
    "protegida": true,
@@ -24565,6 +24661,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -24969,6 +25066,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -25242,6 +25340,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -25259,6 +25358,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -25338,7 +25438,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 879
   },
   {
    "protegida": true,
@@ -25551,6 +25651,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -25923,6 +26024,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -26183,6 +26285,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -26200,6 +26303,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -26274,7 +26378,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -26487,6 +26591,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -26859,6 +26964,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -27119,6 +27225,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -27136,6 +27243,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -27210,7 +27318,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 798
+   "arquivos_puxados": 803
   },
   {
    "protegida": true,
@@ -27898,6 +28006,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -28270,6 +28379,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -28530,6 +28640,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -28547,6 +28658,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -28621,7 +28733,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 798
+   "arquivos_puxados": 803
   },
   {
    "protegida": true,
@@ -28834,6 +28946,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -29206,6 +29319,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -29466,6 +29580,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -29483,6 +29598,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -29557,7 +29673,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": false,
@@ -29876,6 +29992,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -30248,6 +30365,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -30508,6 +30626,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -30525,6 +30644,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -30599,7 +30719,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -30816,6 +30936,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -31193,6 +31314,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -31459,6 +31581,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -31477,6 +31600,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -31551,7 +31675,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 810
   },
   {
    "protegida": true,
@@ -31792,6 +31916,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -32198,6 +32323,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -32470,6 +32596,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -32487,6 +32614,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -32564,7 +32692,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 868
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -32919,6 +33047,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -33293,6 +33422,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -33554,6 +33684,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -33571,6 +33702,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -33645,7 +33777,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": false,
@@ -34083,6 +34215,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -34456,6 +34589,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -34716,6 +34850,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -34733,6 +34868,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -34807,7 +34943,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -35022,6 +35158,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -35396,6 +35533,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -35656,6 +35794,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -35673,6 +35812,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -35747,7 +35887,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -36025,6 +36165,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -36397,6 +36538,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -36657,6 +36799,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -36674,6 +36817,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -36748,7 +36892,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 796
+   "arquivos_puxados": 801
   },
   {
    "protegida": true,
@@ -36962,6 +37106,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -37334,6 +37479,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -37594,6 +37740,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -37611,6 +37758,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -37685,7 +37833,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -37900,6 +38048,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -38274,6 +38423,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -38535,6 +38685,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -38552,6 +38703,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -38626,7 +38778,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -38839,6 +38991,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -39211,6 +39364,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -39471,6 +39625,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -39488,6 +39643,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -39562,7 +39718,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -39776,6 +39932,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -40148,6 +40305,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -40409,6 +40567,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -40426,6 +40585,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -40500,7 +40660,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 796
+   "arquivos_puxados": 801
   },
   {
    "protegida": true,
@@ -40772,6 +40932,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -41153,6 +41314,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -41419,6 +41581,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -41436,6 +41599,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -41511,7 +41675,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 800
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -41730,6 +41894,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -42111,6 +42276,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -42377,6 +42543,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -42394,6 +42561,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -42470,7 +42638,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 799
+   "arquivos_puxados": 804
   },
   {
    "protegida": true,
@@ -42684,6 +42852,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -43056,6 +43225,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -43316,6 +43486,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -43333,6 +43504,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -43407,7 +43579,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -43621,6 +43793,7 @@
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
     "useKnowledgeBase",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -43994,6 +44167,7 @@
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
     "useKnowledgeBase",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -44255,6 +44429,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -44272,6 +44447,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -44346,7 +44522,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -44559,6 +44735,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -44931,6 +45108,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -45191,6 +45369,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -45208,6 +45387,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -45282,7 +45462,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -45817,6 +45997,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -46189,6 +46370,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -46449,6 +46631,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -46466,6 +46649,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -46540,7 +46724,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -46984,6 +47168,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -47356,6 +47541,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -47616,6 +47802,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -47633,6 +47820,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -47707,7 +47895,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -47921,6 +48109,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -48293,6 +48482,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -48553,6 +48743,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -48570,6 +48761,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -48644,7 +48836,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -48859,6 +49051,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -49231,6 +49424,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -49491,6 +49685,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -49508,6 +49703,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -49582,7 +49778,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -49795,6 +49991,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -50169,6 +50366,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -50431,6 +50629,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -50448,6 +50647,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -50523,7 +50723,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 802
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -50788,6 +50988,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -51160,6 +51361,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -51420,6 +51622,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -51437,6 +51640,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -51511,7 +51715,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -51724,6 +51928,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -52096,6 +52301,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -52356,6 +52562,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -52373,6 +52580,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -52447,7 +52655,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -52714,6 +52922,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -53090,6 +53299,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -53354,6 +53564,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -53371,6 +53582,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -53445,7 +53657,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 797
+   "arquivos_puxados": 802
   },
   {
    "protegida": true,
@@ -53719,6 +53931,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -54091,6 +54304,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -54351,6 +54565,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -54368,6 +54583,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -54442,7 +54658,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -54655,6 +54871,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -55027,6 +55244,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -55287,6 +55505,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -55304,6 +55523,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -55378,7 +55598,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": true,
@@ -55893,6 +56113,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -56266,6 +56487,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -56527,6 +56749,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -56544,6 +56767,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -56618,7 +56842,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 800
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -56836,6 +57060,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -57217,6 +57442,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -57482,6 +57708,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -57500,6 +57727,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -57574,7 +57802,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 806
   },
   {
    "protegida": false,
@@ -58054,6 +58282,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -58426,6 +58655,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -58686,6 +58916,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -58703,6 +58934,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -58777,7 +59009,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": false,
@@ -59135,6 +59367,7 @@
     "useIsMutating",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLayoutEffect",
@@ -59507,6 +59740,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -59767,6 +60001,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -59784,6 +60019,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -59858,7 +60094,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 795
+   "arquivos_puxados": 800
   },
   {
    "protegida": false,

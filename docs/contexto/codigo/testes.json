@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 324,
+ "total": 325,
  "por_tipo": {
   "contrato": 47,
   "e2e": 12,
   "pytest": 9,
-  "unit": 254
+  "unit": 255
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 142
+   "arquivos": 143
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1226,6 +1226,16 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/security/ConfigSecurityActions.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/security/ChangePasswordDialog.tsx",
+    "src/components/security/DeleteAccountDialog.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/security/TwoFactorSetup.test.tsx",
@@ -3063,6 +3073,8 @@
   "src/components/pipeline/ForecastConfidencePanel.tsx": 1,
   "src/components/quick-add/QuickAddButton.tsx": 1,
   "src/components/quick-add/QuickAddMenuTrigger.tsx": 1,
+  "src/components/security/ChangePasswordDialog.tsx": 1,
+  "src/components/security/DeleteAccountDialog.tsx": 1,
   "src/components/security/TwoFactorSetup.tsx": 1,
   "src/components/sequences/SequenceEnrollDialog.tsx": 1,
   "src/components/sequences/SequenceManualSteps.tsx": 1,
@@ -3575,6 +3587,7 @@
    "src/hooks/useIPMaskingPreference.ts",
    "src/hooks/useIPValidation.ts",
    "src/hooks/useKnowledgeBase.ts",
+   "src/hooks/useKnownDevices.ts",
    "src/hooks/useLandingPages.ts",
    "src/hooks/useLazySection.ts",
    "src/hooks/useLeadMagnets.ts",

@@ -6762,6 +6762,34 @@
   "src/components/search/voice/usePhaseColors.ts": [
    "src/hooks/useVoiceAgent.ts"
   ],
+  "src/components/security/ActiveSessionsDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useKnownDevices.ts"
+  ],
+  "src/components/security/ChangePasswordDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/domain/validationSchemas.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/components/security/DeleteAccountDialog.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
+   "src/lib/logger.ts"
+  ],
   "src/components/security/GeoBlockingManager.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -9009,6 +9037,11 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/errorMessages.ts"
+  ],
+  "src/hooks/useKnownDevices.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts"
   ],
   "src/hooks/useLandingPages.ts": [
@@ -11676,8 +11709,10 @@
    "src/components/ui/switch.tsx"
   ],
   "src/pages/configuracoes/ConfigSecurityTab.tsx": [
+   "src/components/security/ActiveSessionsDialog.tsx",
+   "src/components/security/ChangePasswordDialog.tsx",
+   "src/components/security/DeleteAccountDialog.tsx",
    "src/components/security/MFAEnrollmentBanner.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx"
   ],
   "src/pages/contatos/ContatosContent.tsx": [

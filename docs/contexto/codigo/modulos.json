@@ -435,6 +435,7 @@
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
     "useKnowledgeBase",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLazySection",
@@ -1044,6 +1045,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "users",
@@ -1105,6 +1107,7 @@
     "increment_form_view",
     "increment_landing_page_view",
     "increment_magnet_view",
+    "log_audit",
     "persist_lead_score_results",
     "publish_mtta_sla_breach_alert",
     "search_companies_unaccent",
@@ -6066,6 +6069,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -6360,6 +6364,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -6377,6 +6382,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -7119,6 +7125,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -7416,6 +7423,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -7433,6 +7441,7 @@
     "evaluate_mql",
     "get_marketing_funnel_stats",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -8686,13 +8695,13 @@
   },
   {
    "modulo": "components/security",
-   "arquivos": 9,
-   "testes": 1,
-   "linhas": 639,
+   "arquivos": 12,
+   "testes": 2,
+   "linhas": 976,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 12,
    "hooks_locais": [
     "useAccessSecurity",
     "useAllowedIPs",
@@ -8702,6 +8711,7 @@
     "useGeoBlocking",
     "useIPMaskingPreference",
     "useIPValidation",
+    "useKnownDevices",
     "useWebAuthn"
    ],
    "hooks_definidos": [],
@@ -8713,9 +8723,12 @@
     "error_logs",
     "geo_allowed_countries",
     "ip_whitelist",
+    "user_known_devices",
     "webauthn_credentials"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -8733,7 +8746,9 @@
    "diretos": {
     "edges": [],
     "tabelas": [],
-    "rpcs": []
+    "rpcs": [
+     "log_audit"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/admin",
@@ -8742,6 +8757,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "domain",
     "hooks",
     "integrations/supabase",
     "lib"
@@ -8749,7 +8765,8 @@
    "pacotes_externos": [
     "lucide-react",
     "qrcode.react",
-    "react-router-dom"
+    "react-router-dom",
+    "sonner"
    ]
   },
   {
@@ -10299,6 +10316,7 @@
    "importado_por_outros_modulos": [
     "components/ficha-360",
     "components/nlp",
+    "components/security",
     "components/settings",
     "components/triggers",
     "hooks",
@@ -10345,9 +10363,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 397,
+   "arquivos": 398,
    "testes": 29,
-   "linhas": 53527,
+   "linhas": 53594,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10734,6 +10752,7 @@
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
     "useKnowledgeBase",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLazySection",
@@ -11458,6 +11477,7 @@
     "useListNavigation",
     "useVimNavigation",
     "useKnowledgeBase",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLazySection",
@@ -11994,6 +12014,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "users",
@@ -12325,6 +12346,7 @@
      "trigger_channel_effectiveness",
      "trigger_intensity_history",
      "trigger_usage_history",
+     "user_known_devices",
      "user_roles",
      "user_ui_preferences",
      "users",
@@ -13750,6 +13772,7 @@
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
     "useKnowledgeBase",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLazySection",
@@ -14337,6 +14360,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "users",
@@ -14389,6 +14413,7 @@
     "increment_form_view",
     "increment_landing_page_view",
     "increment_magnet_view",
+    "log_audit",
     "persist_lead_score_results",
     "search_companies_unaccent",
     "search_contacts_unaccent",
@@ -14847,6 +14872,7 @@
     "useIsMobile",
     "useKeyContacts",
     "useKeyboardShortcutsEnhanced",
+    "useKnownDevices",
     "useLandingPageSubmissions",
     "useLandingPages",
     "useLeadMagnets",
@@ -15160,6 +15186,7 @@
     "territories",
     "ticket_comments",
     "trigger_usage_history",
+    "user_known_devices",
     "user_roles",
     "user_ui_preferences",
     "vak_analysis_history",
@@ -15186,6 +15213,7 @@
     "get_rpc_plan_snapshots",
     "get_slow_rpc_trend",
     "has_role",
+    "log_audit",
     "persist_lead_score_results",
     "publish_mtta_sla_breach_alert",
     "search_companies_unaccent",
@@ -15538,7 +15566,7 @@
    "modulo": "pages/configuracoes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 121,
+   "linhas": 123,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15547,6 +15575,7 @@
     "useAuth",
     "useDeviceDetection",
     "useErrorReporter",
+    "useKnownDevices",
     "useTemplateNotifications"
    ],
    "hooks_definidos": [],
@@ -15558,9 +15587,12 @@
     "compatibility_settings",
     "error_logs",
     "profiles",
-    "push_subscriptions"
+    "push_subscriptions",
+    "user_known_devices"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -15573,6 +15605,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
    "diretos": {

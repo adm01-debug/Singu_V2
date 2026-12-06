@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e3ca88d77fffbda9e8549ac63cff909e91d7e7e",
+  "commit": "a9b50b79320af26b0957cc3efef1a0c207b138de",
   "branch": "main",
-  "data_commit": "2026-12-05T11:38:50Z",
+  "data_commit": "2026-12-06T01:19:59-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9b50b7",
+    "data": "2026-12-06",
+    "assunto": "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)"
+   },
    {
     "sha": "7e3ca88",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "77ed3ec",
     "data": "2026-12-03",
     "assunto": "fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)"
-   },
-   {
-    "sha": "90be820",
-    "data": "2026-12-03",
-    "assunto": "feat(qualidade): aba de vinculo com o Bitrix na qualidade cadastral (#463)"
    }
   ],
-  "arquivos_mudados_7d": 299,
+  "arquivos_mudados_7d": 305,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4078,
-  "arquivos_codigo": 2374,
-  "linhas_codigo": 436936,
+  "arquivos_total": 4083,
+  "arquivos_codigo": 2379,
+  "linhas_codigo": 437429,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 149,
-  "componentes": 1104,
-  "hooks": 431,
+  "componentes": 1107,
+  "hooks": 432,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 324,
+  "testes": 325,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1045,
-   "linhas": 155016
+   "arquivos": 1049,
+   "linhas": 155440
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1314
   },
   "src/hooks": {
-   "arquivos": 473,
-   "linhas": 61755
+   "arquivos": 474,
+   "linhas": 61822
   },
   "src/integrations": {
    "arquivos": 3,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 174,
-   "linhas": 34998
+   "linhas": 35000
   },
   "src/store": {
    "arquivos": 1,
@@ -1154,7 +1154,8 @@
   "rpcs_sem_definicao": [
    "get_commission_dashboard",
    "get_territories",
-   "get_territory_performance"
+   "get_territory_performance",
+   "log_audit"
   ],
   "componentes_orfaos": [
    "src/components/admin/AccessSecurityManager.tsx",
