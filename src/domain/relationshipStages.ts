@@ -33,3 +33,17 @@ export function closingScoreWeight(stage: string | null | undefined): number {
 export function isConvertedStage(stage: string | null | undefined): boolean {
   return !!stage && CONVERTED_STAGES.has(stage);
 }
+
+/**
+ * Estagios em que o contato ja e oportunidade real (denominador das taxas de
+ * conversao). Inclui os convertidos: quem fechou passou pela oportunidade.
+ */
+export const OPPORTUNITY_STAGES: ReadonlySet<string> = new Set<string>([
+  'opportunity',
+  'negotiation',
+  ...CONVERTED_STAGES,
+]);
+
+export function isOpportunityStage(stage: string | null | undefined): boolean {
+  return !!stage && OPPORTUNITY_STAGES.has(stage);
+}
