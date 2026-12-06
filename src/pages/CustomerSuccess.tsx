@@ -11,6 +11,7 @@ import { RenewalPipelineList } from "@/components/customer-success/RenewalPipeli
 import { NPSDistributionChart } from "@/components/customer-success/NPSDistributionChart";
 import { QBRTimeline } from "@/components/customer-success/QBRTimeline";
 import { CreateAccountDialog } from "@/components/customer-success/CreateAccountDialog";
+import { BotaoRecalcularHealthScores } from "@/components/recalculo/BotoesRecalculoEmLote";
 import { Heart, AlertTriangle, DollarSign, Users } from "lucide-react";
 
 export default function CustomerSuccess() {
@@ -38,7 +39,10 @@ export default function CustomerSuccess() {
             <h1 className="text-2xl font-bold flex items-center gap-2"><Heart className="h-6 w-6 text-primary" />Customer Success</h1>
             <p className="text-sm text-muted-foreground">Health score, NPS, QBRs e renovações em um só hub</p>
           </div>
-          <CreateAccountDialog />
+          <div className="flex items-center gap-2 flex-wrap">
+            <BotaoRecalcularHealthScores />
+            <CreateAccountDialog />
+          </div>
         </header>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
