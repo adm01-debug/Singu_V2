@@ -84,7 +84,7 @@ Prospects e ex-clientes entram no **rodízio**:
   - o Champions só tem dados de demonstração.
   
   **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.
-- **Histórico real de compras:** fica nos negócios ganhos do Bitrix e nas notas fiscais do Bling (3 CNPJs emissores).
+- **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.
 - **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.
 
 ## 8. Exceções comerciais e decisões que não se mudam
