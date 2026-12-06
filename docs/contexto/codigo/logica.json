@@ -2242,7 +2242,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 350,
+   "usado_por": 351,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2893,7 +2893,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",

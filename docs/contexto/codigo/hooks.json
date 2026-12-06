@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 439,
+ "total": 440,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -7783,6 +7783,30 @@
     "src/app/AppRoutes.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useOportunidadesCarteira.ts",
+   "hooks_exportados": [
+    "useCandidatosUpsell",
+    "useClientesEsfriando"
+   ],
+   "linhas": 50,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_low_touch_customers",
+    "get_upsell_candidates"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/customer-success/OportunidadesCarteiraPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOrphanContacts.ts",

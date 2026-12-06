@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fcbb0dfaa` · branch `main` · 2026-12-06 12:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2955ba416a` · branch `main` · 2026-12-06 13:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -618,8 +618,8 @@ _nenhum item encontrado_
 | rpc | RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
 | rpc | RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
 | rpc | RPC `get_leads_by_score` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
-| rpc | RPC `get_orphan_contacts` chamada mas não definida nas migrations/types | `src/hooks/usePendenciasCadastro.ts` |
-| … +85 linhas — lista completa em `context.json` | | |
+| rpc | RPC `get_low_touch_customers` chamada mas não definida nas migrations/types | `src/hooks/useOportunidadesCarteira.ts` |
+| … +87 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

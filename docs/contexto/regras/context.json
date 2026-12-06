@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3fcbb0dfaa6c4370eb8199f36b77fcf5f7941896",
+  "sha": "2955ba416aa643845480fb8b9e54d667e6bc48c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 12:39 UTC",
-  "files_total": 4217,
-  "code_files": 3730,
-  "code_lines": 499299
+  "generated_at": "2026-12-06 13:34 UTC",
+  "files_total": 4220,
+  "code_files": 3733,
+  "code_lines": 499646
  },
  "version": "1.3.2",
- "facts_hash": "a82771ab3a2de0b9",
+ "facts_hash": "0885eaa6e009b896",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1260,
-   ".ts": 981,
+   ".tsx": 1262,
+   ".ts": 982,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -102369,9 +102369,11 @@
      "cs_renewal_pipeline",
      "get_churn_analysis",
      "get_customer_concentration",
-     "get_pareto_customers"
+     "get_low_touch_customers",
+     "get_pareto_customers",
+     "get_upsell_candidates"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -109028,7 +109030,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1056,
+  "components_count": 1057,
   "hooks": [
    {
     "name": "useContacts",
@@ -111003,6 +111005,14 @@
     "file": "src/hooks/useOnlineStatus.ts"
    },
    {
+    "name": "useCandidatosUpsell",
+    "file": "src/hooks/useOportunidadesCarteira.ts"
+   },
+   {
+    "name": "useClientesEsfriando",
+    "file": "src/hooks/useOportunidadesCarteira.ts"
+   },
+   {
     "name": "useOrphanContacts",
     "file": "src/hooks/useOrphanContacts.ts"
    },
@@ -112818,8 +112828,8 @@
   },
   {
    "module": "src/components",
-   "files": 1056,
-   "lines": 156345,
+   "files": 1057,
+   "lines": 156516,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113273,8 +113283,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 490,
-   "lines": 62977,
+   "files": 492,
+   "lines": 63147,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113851,7 +113861,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 35221,
+   "lines": 35227,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121405,6 +121415,9 @@
    "get_leads_by_score": [
     "src/hooks/useEmpresasPorScore.ts"
    ],
+   "get_low_touch_customers": [
+    "src/hooks/useOportunidadesCarteira.ts"
+   ],
    "get_marketing_funnel_stats": [
     "src/hooks/useMarketingInsights.ts"
    ],
@@ -121446,6 +121459,9 @@
    ],
    "get_territory_performance": [
     "supabase/functions/territory-optimization/index.ts"
+   ],
+   "get_upsell_candidates": [
+    "src/hooks/useOportunidadesCarteira.ts"
    ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -123990,6 +124006,22 @@
     "name": "persistedActionSchema",
     "kind": "object",
     "body": "{ ...nextActionFields, id: z.string().min(1), expected_outcome: z.string().nullable(), status: z.string().nullish(), completed_at: z.string().nullish(), completion_notes: z.string().nullish(), edited_script: z.string().nullish(), contextual_tone: z.string().nullish(), was_successful: z.boolean().nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useOportunidadesCarteira.ts",
+    "name": "upsellSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), name: z.string().nullable(), last_deal_value: z.coerce.number().nullable(), suggested_value: z.coerce.number().nullable(), }),",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useOportunidadesCarteira.ts",
+    "name": "esfriandoSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), name: z.string().nullable(), days_since_touch: z.coerce.number().nullable(), touchpoints_total: z.coerce.number(), revenue: z.coerce.number(), }),",
     "refines": [],
     "chain": []
    },
@@ -127087,6 +127119,10 @@
    {
     "file": "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
     "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+    "msg": ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
    },
    {
     "file": "src/components/customer-success/RiscoChurnPanel.tsx",
@@ -154837,6 +154873,16 @@
     "file": "src/components/command/commandRegistry.ts",
     "name": "RECENT_LIMIT",
     "value": "5"
+   },
+   {
+    "file": "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+    "name": "DIAS_UPSELL",
+    "value": "90"
+   },
+   {
+    "file": "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+    "name": "DIAS_SEM_CONTATO",
+    "value": "14"
    },
    {
     "file": "src/components/customer-success/RiscoChurnPanel.tsx",
@@ -184558,6 +184604,46 @@
    {
     "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "useCandidatosUpsell"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "chama get_upsell_candidates com o periodo em dias"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "aceita cliente sem negocio fechado com valores nulos"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "devolve lista vazia quando a RPC retorna null"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "propaga erro da RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "falha quando o contrato perde company_id"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "useClientesEsfriando"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "chama get_low_touch_customers com o minimo de dias"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "aceita cliente nunca contatado com days_since_touch nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    "name": "propaga erro da RPC"
    },
    {
     "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
@@ -244282,6 +244368,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_low_touch_customers` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useOportunidadesCarteira.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_orphan_contacts` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/usePendenciasCadastro.ts"
@@ -244313,6 +244406,13 @@
     "msg": "RPC `get_territory_performance` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/territory-optimization/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_upsell_candidates` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useOportunidadesCarteira.ts"
     ]
    },
    {
@@ -257946,6 +258046,26 @@
    "lines": 61,
    "exports": [
     "function NPSResponseDialog"
+   ]
+  },
+  "src/components/customer-success/OportunidadesCarteiraPanel.tsx": {
+   "path": "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+   "lines": 171,
+   "exports": [
+    "function OportunidadesCarteiraPanel"
+   ],
+   "errors": [
+    ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
+   ],
+   "params": [
+    {
+     "name": "DIAS_UPSELL",
+     "value": "90"
+    },
+    {
+     "name": "DIAS_SEM_CONTATO",
+     "value": "14"
+    }
    ]
   },
   "src/components/customer-success/QBRTimeline.tsx": {
@@ -283624,6 +283744,40 @@
     "useOnlineStatus"
    ]
   },
+  "src/hooks/useOportunidadesCarteira.ts": {
+   "path": "src/hooks/useOportunidadesCarteira.ts",
+   "lines": 50,
+   "exports": [
+    "type CandidatoUpsell",
+    "type ClienteEsfriando",
+    "function useCandidatosUpsell",
+    "function useClientesEsfriando"
+   ],
+   "rpc": [
+    "get_low_touch_customers",
+    "get_upsell_candidates"
+   ],
+   "zod": [
+    {
+     "name": "upsellSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), name: z.string().nullable(), last_deal_value: z.coerce.number().nullable(), suggested_value: z.coerce.number().nullable(), }),",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "esfriandoSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), name: z.string().nullable(), days_since_touch: z.coerce.number().nullable(), touchpoints_total: z.coerce.number(), revenue: z.coerce.number(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useCandidatosUpsell",
+    "useClientesEsfriando"
+   ]
+  },
   "src/hooks/useOrphanContacts.ts": {
    "path": "src/hooks/useOrphanContacts.ts",
    "lines": 33,
@@ -290247,6 +290401,23 @@
     "propaga erro do RPC"
    ]
   },
+  "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "tests": [
+    "useCandidatosUpsell",
+    "chama get_upsell_candidates com o periodo em dias",
+    "aceita cliente sem negocio fechado com valores nulos",
+    "devolve lista vazia quando a RPC retorna null",
+    "propaga erro da RPC",
+    "falha quando o contrato perde company_id",
+    "useClientesEsfriando",
+    "chama get_low_touch_customers com o minimo de dias",
+    "aceita cliente nunca contatado com days_since_touch nulo",
+    "propaga erro da RPC"
+   ]
+  },
   "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx": {
    "path": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
    "lines": 86,
@@ -294223,7 +294394,7 @@
   },
   "src/pages/CustomerSuccess.tsx": {
    "path": "src/pages/CustomerSuccess.tsx",
-   "lines": 123,
+   "lines": 129,
    "exports": [
     "function CustomerSuccess"
    ],
@@ -316153,10 +316324,22 @@
   }
  },
  "git": {
-  "sha": "3fcbb0dfaa6c4370eb8199f36b77fcf5f7941896",
+  "sha": "2955ba416aa643845480fb8b9e54d667e6bc48c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2955ba4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: aba de oportunidades da carteira em Customer Success (#535)",
+    "files": [
+     "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+     "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+     "src/hooks/useOportunidadesCarteira.ts",
+     "src/pages/CustomerSuccess.tsx"
+    ]
+   },
    {
     "sha": "3fcbb0d",
     "date": "2026-12-06",
@@ -316519,16 +316702,6 @@
     "files": [
      "supabase/functions/cs-health-recalc/index.ts"
     ]
-   },
-   {
-    "sha": "7b833a0",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(abm): falha ao persistir score vira erro explicito, nao sucesso (F/F01) (#478)",
-    "files": [
-     "deno.lock",
-     "supabase/functions/abm-account-scorer/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316538,7 +316711,7 @@
    ],
    [
     "src/pages/CustomerSuccess.tsx",
-    3
+    4
    ],
    [
     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
@@ -316585,10 +316758,6 @@
     2
    ],
    [
-    "supabase/functions/abm-account-scorer/index.ts",
-    2
-   ],
-   [
     "scripts/automation.config.json",
     2
    ],
@@ -316597,19 +316766,23 @@
     2
    ],
    [
+    "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useOportunidadesCarteira.ts",
+    1
+   ],
+   [
     "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
     1
    ],
    [
     "src/hooks/usePendenciasCadastro.ts",
-    1
-   ],
-   [
-    "src/pages/Cadastro.tsx",
-    1
-   ],
-   [
-    "src/pages/cadastro/PendenciasPanel.tsx",
     1
    ]
   ]

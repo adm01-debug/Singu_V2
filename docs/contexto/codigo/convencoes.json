@@ -6,12 +6,12 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (948)",
+   "src/components (949)",
    "src/pages (156)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (407)",
+   "src/hooks (408)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (148)",
-   "co-localizado (__tests__) (136)",
+   "co-localizado (__tests__) (137)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1113)"
+  ".tsx (1114)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: aba de oportunidades da carteira em Customer Success (#535)",
    "feat: aba de pendências na tela de Cadastro (#532)",
    "feat: aba de risco de churn na tela de Customer Success (#531)",
    "feat: painel de empresas por score na tela de Lead Scoring (#530)",
-   "feat: painel de vazamentos do funil e candidatas a reativação (#528)",
-   "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)"
+   "feat: painel de vazamentos do funil e candidatas a reativação (#528)"
   ]
  },
  "pr_template": null,

@@ -78852,6 +78852,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_low_touch_customers",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_marketing_funnel_stats",
    "definida": true,
    "usada_em": 1
@@ -78918,6 +78923,11 @@
   },
   {
    "nome": "get_territory_performance",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_upsell_candidates",
    "definida": false,
    "usada_em": 1
   },

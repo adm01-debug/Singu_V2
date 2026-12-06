@@ -27701,6 +27701,8 @@
     "useCSAccount",
     "useCSAccounts",
     "useCallback",
+    "useCandidatosUpsell",
+    "useClientesEsfriando",
     "useClientesPareto",
     "useConcentracaoCarteira",
     "useContext",
@@ -27733,6 +27735,8 @@
     "useAuth",
     "useCSAccount",
     "useCSAccounts",
+    "useCandidatosUpsell",
+    "useClientesEsfriando",
     "useClientesPareto",
     "useConcentracaoCarteira",
     "useDeviceDetection",
@@ -27766,7 +27770,9 @@
     "cs_renewal_pipeline",
     "get_churn_analysis",
     "get_customer_concentration",
-    "get_pareto_customers"
+    "get_low_touch_customers",
+    "get_pareto_customers",
+    "get_upsell_candidates"
    ],
    "edges": [
     "validate-access"
@@ -27777,7 +27783,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,

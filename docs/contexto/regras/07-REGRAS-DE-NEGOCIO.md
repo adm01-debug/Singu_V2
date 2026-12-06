@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fcbb0dfaa` · branch `main` · 2026-12-06 12:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2955ba416a` · branch `main` · 2026-12-06 13:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2165,6 +2165,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { ...nextActionFields, id: z.string().min(1), expected_outcome: z.string().nullable(), status: z.string().nullish(), completed_at: z.string().nullish(), completion_notes: z.string().nullish(), edited_script: z.string().nullish(), contextual_tone: z.string().nullish(), was_successful: z.boolean().nullish(), }
   ```
+- **upsellSchema** (`src/hooks/useOportunidadesCarteira.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), name: z.string().nullable(), last_deal_value: z.coerce.number().nullable(), suggested_value: z.coerce.number().nullable(), }),
+  ```
+- **esfriandoSchema** (`src/hooks/useOportunidadesCarteira.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), name: z.string().nullable(), days_since_touch: z.coerce.number().nullable(), touchpoints_total: z.coerce.number(), revenue: z.coerce.number(), }),
+  ```
 - **contatoOrfaoSchema** (`src/hooks/usePendenciasCadastro.ts`, z.array):
   ```ts
   z.object({ contact_id: z.string(), nome: z.string().nullable(), created_at: z.string(), }),
@@ -3751,6 +3759,8 @@ _nenhum item encontrado_
 | `CHURN_WINDOW_HOURS` | `6` | `src/components/admin/RpcPlanChurnCard.tsx` |
 | `P95_THRESHOLD_MS` | `800` | `src/components/admin/RpcPlanChurnTimelineChart.tsx` |
 | `RECENT_LIMIT` | `5` | `src/components/command/commandRegistry.ts` |
+| `DIAS_UPSELL` | `90` | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
+| `DIAS_SEM_CONTATO` | `14` | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
 | `DIAS_INATIVIDADE` | `90` | `src/components/customer-success/RiscoChurnPanel.tsx` |
 | `APP_VERSION` | `'2.8.0'` | `src/components/docs/VersionBadge.tsx` |
 | `CURRENT_VERSION` | `'2.0.0'` | `src/components/features/WhatsNewModal.tsx` |
@@ -4840,6 +4850,7 @@ _nenhum item encontrado_
 | Erro ao abrir a impressão:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
 | Erro ao exportar CSV:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
 | ; import { Badge } from  | `src/components/customer-success/ConcentracaoCarteiraPanel.tsx` |
+| ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
 | ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/customer-success/RiscoChurnPanel.tsx` |
 | >           <p className= | `src/components/dashboard/RelationshipStatsPanel.tsx` |
 | Erro ao agendar | `src/components/dashboard/StrategicNextStepsCard.tsx` |
@@ -4887,8 +4898,7 @@ _nenhum item encontrado_
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
-| Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +843 linhas — lista completa em `context.json` | |
+| … +844 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4923,7 +4933,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3610 testes em 314 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3620 testes em 315 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5031,6 +5041,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-delivery-retry-contract.test.tsx` | 10 | Conclusão parcial não duplica a interação na mesma instância · repete apenas o update quando a interação já foi gravada · compartilha a gravação entre duas tentativas simultâneas · permite repetir a interação quando seu insert falhou … |
 | `src/hooks/__tests__/confianca-metaprogramas.test.ts` | 10 | direcaoEConfianca · sem sinal nenhum, confiança é zero · empate técnico fica equilibrado em 50 · margem decidida aponta a direção e eleva a confiança … |
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
+| `src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx` | 10 | useCandidatosUpsell · chama get_upsell_candidates com o periodo em dias · aceita cliente sem negocio fechado com valores nulos · devolve lista vazia quando a RPC retorna null … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
 | `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
 | `scripts/check-jwt-parity.test.mjs` | 9 | listas iguais passam (exit 0) · funcao publica no config sem estar no deploy reprova · funcao publica no deploy sem estar no config reprova · verify_jwt = true no config nao entra na lista de publicas … |
@@ -5226,8 +5237,7 @@ _nenhum item encontrado_
 | `src/hooks/useErpData.partial-failure.test.tsx` | 2 | Indicadores ERP com falha parcial · preserva a origem saudável quando %s falha |
 | `src/hooks/useIsAdmin.test.tsx` | 2 | Consulta de papel administrativo · diferencia falha de consulta e permite recuperar a permissão confirmada |
 | `src/hooks/useRestoreEntity.test.tsx` | 2 | restauração do snapshot de um contato · preserva a identidade sem reenviar nome gerado nem alterar o snapshot original |
-| `src/hooks/__tests__/auth-logger.contract.test.tsx` | 2 | Identidade global do logger · mantém o usuário em rotas sem AppLayout e limpa a identidade na troca e saída |
-| … +14 linhas — lista completa em `context.json` | | |
+| … +15 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

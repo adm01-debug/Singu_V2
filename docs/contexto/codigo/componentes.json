@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1113,
+ "total": 1114,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -6469,6 +6469,23 @@
    "dominio": "components/customer-success",
    "hooks_locais": [
     "useSubmitNPS"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
+   "exports": [
+    "OportunidadesCarteiraPanel"
+   ],
+   "export_default": null,
+   "linhas": 171,
+   "dominio": "components/customer-success",
+   "hooks_locais": [
+    "useCandidatosUpsell",
+    "useClientesEsfriando"
    ],
    "tabelas": [],
    "edges": [],
@@ -14573,7 +14590,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -14657,7 +14674,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 613,
+   "usado_por": 614,
    "orfao": false
   },
   {
@@ -15442,7 +15459,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 227,
+   "usado_por": 228,
    "orfao": false
   },
   {
@@ -15566,7 +15583,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -17019,7 +17036,7 @@
     "CustomerSuccess"
    ],
    "export_default": "CustomerSuccess",
-   "linhas": 123,
+   "linhas": 129,
    "dominio": "pages",
    "hooks_locais": [
     "useCSAccounts"
