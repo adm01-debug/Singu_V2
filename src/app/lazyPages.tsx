@@ -71,6 +71,7 @@ export const PublicLeadMagnet = lazy(() => import("@/pages/PublicLeadMagnet"));
 
 export const AdminTelemetria = lazy(() => import("@/pages/AdminTelemetria"));
 export const AdminSchemaDrift = lazy(() => import("@/pages/AdminSchemaDrift"));
+export const AdminCatalogoRpc = lazy(() => import("@/pages/AdminCatalogoRpc"));
 export const AdminReadiness = lazy(() => import("@/pages/AdminReadiness"));
 export const Parceiros = lazy(() => import("@/pages/Parceiros"));
 export const Carteira = lazy(() => import("@/pages/Carteira"));

@@ -171,6 +171,7 @@ export const AppRoutes = () => {
         <Route path="/admin/role-permissions" element={<Admin><P.RolePermissionsPage /></Admin>} />
         <Route path="/admin/seguranca" element={<Admin><P.AdminSegurancaPage /></Admin>} />
         <Route path="/admin/schema-drift" element={<Admin><P.AdminSchemaDrift /></Admin>} />
+        <Route path="/admin/catalogo-rpc" element={<Admin><P.AdminCatalogoRpc /></Admin>} />
         <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />
         <Route path="/admin/voice-diagnostics" element={<Admin><P.AdminVoiceDiagnostics /></Admin>} />
         <Route path="/admin/lux-config" element={<Admin><P.AdminLuxConfig /></Admin>} />
