@@ -64,7 +64,20 @@ Prospects e ex-clientes entram no **rodízio**:
     - os **7 dias** para o 1º contato passam a ser só um aviso, e o cliente volta ao gestor com 15 dias sem ação.
   - Esses valores estão em `config_regras_negocio`, mas vieram de proposta da IA. O limite de 10 bloqueios por mês é a pergunta D10, que o dono respondeu "NÃO ENTENDI".
 
-## 7. Integrações
+## 6.1 Selos e alertas para o vendedor (decisão do dono em 06/12/2026)
+- **Selo na empresa e em cada contato (stakeholder) dela**, visível na ficha, nas listas e na conversa:
+  - **ex-cliente:** "Ex-cliente há X dias", contando da última compra;
+  - **ativo:** "Última compra há X dias";
+  - **prospect:** "Na sua carteira há X dias".
+  
+  O objetivo é o vendedor tentar vender de novo enquanto o cliente ainda é dele.
+- **Contagem para sair da carteira:** "Sai da sua carteira em X dias", até a data em que o cliente passa para outro vendedor no rodízio.
+- **Alertas ao vendedor faltando 90, 60, 30 e 15 dias** para o cliente sair da carteira. O gestor vê a mesma lista.
+- **Cliente nas 20 protegidas:** não recebe contagem de saída, mas mantém o selo de dias sem compra.
+- **Dependência:** o "X dias" de ativo e ex-cliente precisa das compras chegando ao Singu (seção 7). Para o prospect, conta da data em que ele entrou na carteira.
+- **Substitui** o alerta único de 150 dias (`DIAS_ALERTA_INATIVACAO`).
+
+
 - **Compras:** devem vir do pedido do ERP (Champions). Em 06/12/2026, **nenhuma compra entra no Singu**:
   - `customer_purchases` = 0;
   - `registrar_pedido_erp` não é chamado por ninguém;
