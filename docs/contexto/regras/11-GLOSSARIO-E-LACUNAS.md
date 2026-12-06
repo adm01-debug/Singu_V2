@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6400524308` · branch `main` · 2026-12-06 11:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7df818b909` · branch `main` · 2026-12-06 12:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `nurturing_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `nurturing_workflows` | SINGU: Fluxos de nutrição long-term (mais complexos que sequences). Trigger-based (score/segment/inactivity/event). | 14 colunas | migration |
 | `oauth_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| … +471 linhas — lista completa em `context.json` | | | |
+| … +472 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -614,12 +614,12 @@ _nenhum item encontrado_
 | rpc | RPC `get_commission_dashboard` chamada mas não definida nas migrations/types | `src/hooks/useCommissions.ts` |
 | rpc | RPC `get_customer_concentration` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
 | rpc | RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
+| rpc | RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
+| rpc | RPC `get_leads_by_score` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
 | rpc | RPC `get_pareto_customers` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
 | rpc | RPC `get_reactivation_candidates` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
 | rpc | RPC `get_territories` chamada mas não definida nas migrations/types | `supabase/functions/territory-optimization/index.ts` |
-| rpc | RPC `get_territory_performance` chamada mas não definida nas migrations/types | `supabase/functions/territory-optimization/index.ts` |
-| rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| … +80 linhas — lista completa em `context.json` | | |
+| … +82 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

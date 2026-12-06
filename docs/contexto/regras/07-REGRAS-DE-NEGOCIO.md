@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6400524308` · branch `main` · 2026-12-06 11:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7df818b909` · branch `main` · 2026-12-06 12:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1735,6 +1735,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RiskLevel | healthy \| attention \| high | `src/hooks/useDealSlipRisk.ts` |
 | DedupEntity | contacts \| companies | `src/hooks/useDedupEngine.ts` |
 | DocumentType | contract \| proposal \| nda \| invoice \| report \| presentation \| spreadsheet \| image \| other | `src/hooks/useDocuments.ts` |
+| GRADES_EMPRESA | 'A', 'B', 'C', 'D', 'F' | `src/hooks/useEmpresasPorScore.ts` |
 | EmailFilter | any \| valid \| invalid | `src/hooks/useEnrichmentExport.ts` |
 | PhoneFilter | any \| valid \| invalid | `src/hooks/useEnrichmentExport.ts` |
 | Entity360Type | contact \| company \| deal | `src/hooks/useEntity360.ts` |
@@ -2135,6 +2136,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **lifeEventsSchema** (`src/hooks/useDashboardMappedData.ts`, z.array):
   ```ts
   z.object({ id: z.string(), type: z.enum(['birthday', 'anniversary', 'promotion', 'travel', 'family', 'achievement', 'other']), title: z.string(), date: z.string().datetime({ offset: true }).transform(value => new Date(value)), notes: z.string().optional(), reminder: z.boolean(), })
+  ```
+- **distribuicaoSchema** (`src/hooks/useEmpresasPorScore.ts`, z.object):
+  ```ts
+  { total: z.coerce.number(), avg_score: z.coerce.number().nullable(), grade_a: z.coerce.number(), grade_b: z.coerce.number(), grade_c: z.coerce.number(), grade_d: z.coerce.number(), grade_f: z.coerce.number(), }
+  ```
+- **empresasSchema** (`src/hooks/useEmpresasPorScore.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), nome_crm: z.string().nullable(), lead_score: z.coerce.number(), grade: z.string(), status: z.string().nullable(), is_customer: z.boolean().nullable(), last_interaction: z.string().nullable(), }),
   ```
 - **rows** (`src/hooks/useMarketingInsights.ts`, z.array):
   ```ts
@@ -4861,7 +4870,7 @@ _nenhum item encontrado_
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +840 linhas — lista completa em `context.json` | |
+| … +841 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4896,7 +4905,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3589 testes em 311 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3597 testes em 312 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5034,6 +5043,7 @@ _nenhum item encontrado_
 | `src/hooks/useCSATSurveys.contract.test.tsx` | 8 | Contrato de pesquisas CSAT · consulta apenas CSAT do dono e contato, mantendo a escala de satisfação · cria a pesquisa e pede o despacho, sem inventar nota nem data de envio · avisa que a pesquisa ficou sem envio quando o despacho falha … |
 | `src/hooks/useNpsSurveys.contract.test.tsx` | 8 | Contrato de pesquisas NPS · cria a pesquisa pendente e manda a edge enviar — quem entrega é send-survey · avisa o canal real confirmado pela edge · envio não confirmado não é anunciado como enviado … |
 | `src/hooks/__tests__/canonical-related-recovery-contracts.test.tsx` | 8 | Uploads privados compensam falhas posteriores · remove o mesmo objeto após falhar no %s · preserva a falha original e alerta quando a remoção também falha · Relações não enviam a carteira inteira na URL … |
+| `src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx` | 8 | useDistribuicaoGradeEmpresas · chama get_lead_grade_distribution e valida o payload · falha quando o payload perde uma grade · useEmpresasPorScore … |
 | `src/lib/externalData.delete-audit.test.ts` | 8 | Auditoria única após exclusão confirmada · grava somente um evento para %s com contexto do dono · preserva o sucesso se a auditoria lançar uma exceção · não registra exclusão se a mutação falhar … |
 | `src/lib/__tests__/triggerPlaybook.test.ts` | 8 | montarRoteiro · todo cenário tem roteiro, com um passo por gatilho do pacote · todo gatilho dos roteiros tem nome em português no catálogo · sem perfil escolhido não traz modelo de frase por perfil … |
 | `src/pages/Comissoes.contract.test.tsx` | 8 | Tela de comissões · mostra o valor a receber por situação · sem comissão nenhuma explica de onde ela vem, em vez de tabela vazia · erro no resumo oferece tentar de novo em vez de mostrar zero … |
@@ -5199,8 +5209,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/auth-logger.contract.test.tsx` | 2 | Identidade global do logger · mantém o usuário em rotas sem AppLayout e limpa a identidade na troca e saída |
 | `src/hooks/__tests__/company-history-null-contract.test.tsx` | 2 | Nulabilidade do histórico unificado de empresa · preserva todas as interações legadas com fallback de tipo e canal |
 | `src/hooks/__tests__/dashboard-session.test.tsx` | 2 | cache de %s · não consulta sem login e separa as consultas após troca de conta |
-| `src/lib/deployAllScript.test.ts` | 2 | deploy-all.sh · mantém %s com autenticação customizada |
-| … +11 linhas — lista completa em `context.json` | | |
+| … +12 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5469,6 +5478,7 @@ _nenhum item encontrado_
 | Must have at least 2 vowels to be a real name | `src/hooks/useDashboardStats.ts` |
 | ").eq("room_id", roomId!).order("created_at", { ascending: false }).limit(100); | `src/hooks/useDealRooms.ts` |
 | preparar destinatários não comprova envio e não deve alterar status/sent_at da campanha. | `src/hooks/useEmailCampaigns.ts` |
+| * Empresas com score minimo, opcionalmente filtradas por grade. */ | `src/hooks/useEmpresasPorScore.ts` |
 | Carrega ao trocar entidade ou usuário (apenas read local). | `src/hooks/useEntityNotes.ts` |
 | Nota: deletar logs geralmente exige permissão admin | `src/hooks/useErrorLogs.ts` |
 | Retorna `true` apenas se a flag existir e estiver ativa. | `src/hooks/useFeatureFlag.ts` |
@@ -5685,5 +5695,4 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_churn_alerts LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_customization_demand LIMIT 20) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| … +98 linhas — lista completa em `context.json` | |
+| … +99 linhas — lista completa em `context.json` | |

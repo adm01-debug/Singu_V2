@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2065,
- "arestas": 9041,
+ "nos": 2067,
+ "arestas": 9051,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 610
+   "importado_por": 611
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 572
+   "importado_por": 573
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 349
+   "importado_por": 350
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 224
+   "importado_por": 225
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 131
+   "importado_por": 132
   },
   {
    "arquivo": "src/types/index.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 97
+   "importado_por": 98
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -121,12 +121,12 @@
    "importado_por": 39
   },
   {
-   "arquivo": "src/types/vak.ts",
+   "arquivo": "src/components/ui/table.tsx",
    "importado_por": 36
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 35
+   "arquivo": "src/types/vak.ts",
+   "importado_por": 36
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
@@ -280,7 +280,7 @@
   {
    "modulo": "lib",
    "depende_de": 7,
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "modulo": "integrations/supabase",

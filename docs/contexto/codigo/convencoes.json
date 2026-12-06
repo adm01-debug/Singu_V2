@@ -6,12 +6,12 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (946)",
+   "src/components (947)",
    "src/pages (155)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (404)",
+   "src/hooks (405)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (148)",
-   "co-localizado (__tests__) (133)",
+   "co-localizado (__tests__) (134)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1110)"
+  ".tsx (1111)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: painel de empresas por score na tela de Lead Scoring (#530)",
    "feat: painel de vazamentos do funil e candidatas a reativação (#528)",
    "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)",
    "feat: recalculo em lote de health score e RFM na interface (#525)",
-   "fix: recarga por chunk antigo passa a ser so do usuario (#526)",
-   "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)"
+   "fix: recarga por chunk antigo passa a ser so do usuario (#526)"
   ]
  },
  "pr_template": null,

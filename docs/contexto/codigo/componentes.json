@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1110,
+ "total": 1111,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -10963,6 +10963,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
+   "exports": [
+    "PainelEmpresasPorScore"
+   ],
+   "export_default": null,
+   "linhas": 147,
+   "dominio": "components/lead-scoring",
+   "hooks_locais": [
+    "useDistribuicaoGradeEmpresas",
+    "useEmpresasPorScore"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lead-scoring/ScoreDistributionChart.tsx",
    "exports": [
     "ScoreDistributionChart"
@@ -14540,7 +14557,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -14574,7 +14591,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 571,
+   "usado_por": 572,
    "orfao": false
   },
   {
@@ -14624,7 +14641,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 610,
+   "usado_por": 611,
    "orfao": false
   },
   {
@@ -15409,7 +15426,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 224,
+   "usado_por": 225,
    "orfao": false
   },
   {
@@ -15533,7 +15550,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -15550,7 +15567,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 97,
+   "usado_por": 98,
    "orfao": false
   },
   {
@@ -17627,7 +17644,7 @@
     "LeadScoringPage"
    ],
    "export_default": "LeadScoringPage",
-   "linhas": 91,
+   "linhas": 94,
    "dominio": "pages",
    "hooks_locais": [
     "useLeadScoreDistribution",

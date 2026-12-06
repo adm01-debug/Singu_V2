@@ -164,6 +164,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -179,6 +180,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -592,6 +594,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -606,6 +609,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -976,6 +980,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -1058,7 +1064,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 910
+   "arquivos_puxados": 912
   },
   {
    "protegida": false,
@@ -1227,6 +1233,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -1241,6 +1248,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -1611,6 +1619,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -1624,6 +1633,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -1956,6 +1966,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -2033,7 +2045,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -2173,6 +2185,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -2187,6 +2200,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -2557,6 +2571,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -2570,6 +2585,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -2902,6 +2918,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -2979,7 +2997,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 811
+   "arquivos_puxados": 813
   },
   {
    "protegida": true,
@@ -3119,6 +3137,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -3133,6 +3152,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -3503,6 +3523,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -3516,6 +3537,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -3848,6 +3870,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -3925,7 +3949,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -4182,6 +4206,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -4196,6 +4221,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -4567,6 +4593,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -4580,6 +4607,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -4912,6 +4940,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -4989,7 +5019,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -5194,6 +5224,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -5208,6 +5239,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -5578,6 +5610,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -5591,6 +5624,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -5923,6 +5957,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -6000,7 +6036,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -6576,6 +6612,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -6590,6 +6627,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -6960,6 +6998,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -6973,6 +7012,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -7305,6 +7345,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -7382,7 +7424,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -7523,6 +7565,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -7537,6 +7580,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -7912,6 +7956,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -7925,6 +7970,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -8261,6 +8307,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -8338,7 +8386,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 808
+   "arquivos_puxados": 810
   },
   {
    "protegida": true,
@@ -8621,6 +8669,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -8635,6 +8684,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -9005,6 +9055,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -9018,6 +9069,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -9352,6 +9404,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -9429,7 +9483,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -9624,6 +9678,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -9639,6 +9694,7 @@
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
     "useEmpresasIncompletas",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -10013,6 +10069,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -10027,6 +10084,7 @@
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
     "useEmpresasIncompletas",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -10361,6 +10419,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -10438,7 +10498,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -10578,6 +10638,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -10592,6 +10653,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -10963,6 +11025,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -10976,6 +11039,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -11309,6 +11373,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -11386,7 +11452,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -11804,6 +11870,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -11818,6 +11885,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -12189,6 +12257,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -12202,6 +12271,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -12536,6 +12606,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -12613,7 +12685,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 809
   },
   {
    "protegida": true,
@@ -12795,6 +12867,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -12809,6 +12882,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -13180,6 +13254,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -13193,6 +13268,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -13526,6 +13602,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -13603,7 +13681,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -13745,6 +13823,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -13759,6 +13838,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -14129,6 +14209,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -14142,6 +14223,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -14474,6 +14556,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -14551,7 +14635,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -14747,6 +14831,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -14761,6 +14846,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -15132,6 +15218,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -15145,6 +15232,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -15479,6 +15567,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -15557,7 +15647,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": false,
@@ -15745,6 +15835,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -15759,6 +15850,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -16129,6 +16221,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -16142,6 +16235,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -16474,6 +16568,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -16551,7 +16647,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -16691,6 +16787,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -16705,6 +16802,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -17075,6 +17173,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -17088,6 +17187,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -17420,6 +17520,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -17497,7 +17599,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -17699,6 +17801,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -17713,6 +17816,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -18083,6 +18187,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -18096,6 +18201,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -18428,6 +18534,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -18505,7 +18613,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -18646,6 +18754,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -18661,6 +18770,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -19032,6 +19142,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -19046,6 +19157,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -19380,6 +19492,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -19457,7 +19571,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 809
+   "arquivos_puxados": 811
   },
   {
    "protegida": true,
@@ -19598,6 +19712,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -19612,6 +19727,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -19983,6 +20099,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -19996,6 +20113,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -20328,6 +20446,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -20405,7 +20525,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -20549,6 +20669,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -20563,6 +20684,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -20938,6 +21060,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -20951,6 +21074,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -21285,6 +21409,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -21362,7 +21488,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -21576,6 +21702,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -21590,6 +21717,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -21960,6 +22088,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -21973,6 +22102,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -22305,6 +22435,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -22382,7 +22514,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -22523,6 +22655,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -22537,6 +22670,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -22907,6 +23041,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -22920,6 +23055,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -23252,6 +23388,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -23329,7 +23467,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -23525,6 +23663,7 @@
     "useDeviceDetection",
     "useDiscCompatibility",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDocuments",
@@ -23545,6 +23684,7 @@
     "useEmotionalTrend",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichSocialProfiles",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
@@ -24020,6 +24160,7 @@
     "useDeviceDetection",
     "useDiscCompatibility",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDocuments",
@@ -24039,6 +24180,7 @@
     "useEmotionalTrend",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichSocialProfiles",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
@@ -24478,6 +24620,8 @@
     "get_contact_behavior_gaps",
     "get_contact_framework_gaps",
     "get_contact_life_event_gaps",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "get_score_explicability",
     "has_role",
@@ -24570,7 +24714,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1095
+   "arquivos_puxados": 1097
   },
   {
    "protegida": true,
@@ -24718,6 +24862,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -24733,6 +24878,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -25134,6 +25280,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -25148,6 +25295,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -25509,6 +25657,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -25591,7 +25741,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 883
+   "arquivos_puxados": 885
   },
   {
    "protegida": true,
@@ -25731,6 +25881,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -25745,6 +25896,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -26115,6 +26267,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -26128,6 +26281,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -26460,6 +26614,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -26537,7 +26693,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -26677,6 +26833,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -26691,6 +26848,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -27061,6 +27219,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -27074,6 +27233,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -27406,6 +27566,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -27483,7 +27645,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 809
   },
   {
    "protegida": true,
@@ -28111,6 +28273,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -28125,6 +28288,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -28495,6 +28659,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -28508,6 +28673,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -28840,6 +29006,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -28917,7 +29085,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 809
   },
   {
    "protegida": true,
@@ -29057,6 +29225,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -29071,6 +29240,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -29441,6 +29611,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -29454,6 +29625,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -29786,6 +29958,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -29863,7 +30037,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": false,
@@ -30109,6 +30283,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -30123,6 +30298,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -30493,6 +30669,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -30506,6 +30683,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -30838,6 +31016,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -30915,7 +31095,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -31057,6 +31237,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -31071,6 +31252,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -31446,6 +31628,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -31459,6 +31642,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -31800,6 +31984,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -31877,7 +32063,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 814
+   "arquivos_puxados": 816
   },
   {
    "protegida": true,
@@ -32036,6 +32222,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDocuments",
@@ -32051,6 +32238,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -32455,6 +32643,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDocuments",
@@ -32469,6 +32658,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -32820,6 +33010,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -32900,7 +33092,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 877
+   "arquivos_puxados": 879
   },
   {
    "protegida": true,
@@ -33181,6 +33373,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -33195,6 +33388,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -33567,6 +33761,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -33580,6 +33775,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -33914,6 +34110,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -33991,7 +34189,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": false,
@@ -34356,6 +34554,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -34370,6 +34569,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -34743,6 +34943,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -34756,6 +34957,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -35091,6 +35293,8 @@
     "enroll_contact_in_workflow",
     "evaluate_mql",
     "get_funnel_leakage_analysis",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "get_reactivation_candidates",
     "has_role",
@@ -35169,7 +35373,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 808
+   "arquivos_puxados": 810
   },
   {
    "protegida": true,
@@ -35309,6 +35513,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -35323,6 +35528,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -35695,6 +35901,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -35708,6 +35915,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -36042,6 +36250,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -36119,7 +36329,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -36324,6 +36534,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -36338,6 +36549,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -36708,6 +36920,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -36721,6 +36934,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -37053,6 +37267,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -37130,7 +37346,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -37271,6 +37487,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -37285,6 +37502,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -37655,6 +37873,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -37668,6 +37887,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -38000,6 +38220,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -38077,7 +38299,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -38218,6 +38440,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -38233,6 +38456,7 @@
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
     "useEmpresasDoRamo",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -38604,6 +38828,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -38618,6 +38843,7 @@
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
     "useEmpresasDoRamo",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -38951,6 +39177,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -39028,7 +39256,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -39168,6 +39396,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -39182,6 +39411,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -39552,6 +39782,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -39565,6 +39796,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -39897,6 +40129,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -39974,7 +40208,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -40115,6 +40349,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -40129,6 +40364,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -40499,6 +40735,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -40512,6 +40749,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -40845,6 +41083,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -40922,7 +41162,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 805
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -41118,6 +41358,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -41132,6 +41373,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -41511,6 +41753,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -41524,6 +41767,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -41865,6 +42109,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -41943,7 +42189,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 809
+   "arquivos_puxados": 811
   },
   {
    "protegida": true,
@@ -42086,6 +42332,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -42100,6 +42347,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -42479,6 +42727,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -42492,6 +42741,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -42833,6 +43083,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -42912,7 +43164,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 808
+   "arquivos_puxados": 810
   },
   {
    "protegida": true,
@@ -43053,6 +43305,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -43067,6 +43320,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -43437,6 +43691,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -43450,6 +43705,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -43782,6 +44038,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -43859,7 +44117,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -43999,6 +44257,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -44013,6 +44272,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -44384,6 +44644,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -44397,6 +44658,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -44731,6 +44993,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -44808,7 +45072,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -44948,6 +45212,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -44962,6 +45227,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -45332,6 +45598,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -45345,6 +45612,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -45677,6 +45945,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -45754,7 +46024,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -45775,7 +46045,9 @@
     "useCallback",
     "useContext",
     "useDeviceDetection",
+    "useDistribuicaoGradeEmpresas",
     "useEffect",
+    "useEmpresasPorScore",
     "useErrorReporter",
     "useLeadScore",
     "useLeadScoreDistribution",
@@ -45799,6 +46071,8 @@
    "hooks_locais": [
     "useAuth",
     "useDeviceDetection",
+    "useDistribuicaoGradeEmpresas",
+    "useEmpresasPorScore",
     "useErrorReporter",
     "useLeadScore",
     "useLeadScoreDistribution",
@@ -45819,6 +46093,8 @@
     "lead_scores"
    ],
    "rpcs": [
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "persist_lead_score_results"
    ],
    "edges": [
@@ -45828,9 +46104,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -46216,6 +46493,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -46230,6 +46508,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -46600,6 +46879,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -46613,6 +46893,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -46945,6 +47226,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -47022,7 +47305,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -47393,6 +47676,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -47407,6 +47691,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -47777,6 +48062,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -47790,6 +48076,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -48122,6 +48409,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -48199,7 +48488,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -48340,6 +48629,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -48354,6 +48644,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -48724,6 +49015,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -48737,6 +49029,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -49069,6 +49362,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -49146,7 +49441,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -49288,6 +49583,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -49302,6 +49598,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -49672,6 +49969,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -49685,6 +49983,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -50017,6 +50316,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -50094,7 +50395,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -50234,6 +50535,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -50248,6 +50550,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -50620,6 +50923,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -50633,6 +50937,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -50967,6 +51272,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -51045,7 +51352,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 811
+   "arquivos_puxados": 813
   },
   {
    "protegida": true,
@@ -51237,6 +51544,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -51251,6 +51559,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -51621,6 +51930,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -51634,6 +51944,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -51966,6 +52277,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -52043,7 +52356,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -52183,6 +52496,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -52197,6 +52511,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -52567,6 +52882,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -52580,6 +52896,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -52912,6 +53229,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -52989,7 +53308,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -53183,6 +53502,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -53197,6 +53517,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -53571,6 +53892,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -53584,6 +53906,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -53920,6 +54243,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -53997,7 +54322,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 808
   },
   {
    "protegida": true,
@@ -54198,6 +54523,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -54212,6 +54538,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -54582,6 +54909,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -54595,6 +54923,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -54927,6 +55256,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -55004,7 +55335,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -55144,6 +55475,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -55158,6 +55490,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -55528,6 +55861,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -55541,6 +55875,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -55873,6 +56208,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -55950,7 +56287,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": true,
@@ -56392,6 +56729,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -56406,6 +56744,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -56777,6 +57116,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -56790,6 +57130,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -57123,6 +57464,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -57200,7 +57543,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 809
+   "arquivos_puxados": 811
   },
   {
    "protegida": true,
@@ -57344,6 +57687,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -57358,6 +57702,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -57737,6 +58082,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -57750,6 +58096,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -58089,6 +58436,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -58166,7 +58515,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 810
+   "arquivos_puxados": 812
   },
   {
    "protegida": false,
@@ -58573,6 +58922,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -58587,6 +58937,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -58957,6 +59308,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -58970,6 +59322,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -59302,6 +59655,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -59379,7 +59734,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": false,
@@ -59664,6 +60019,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -59678,6 +60034,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -60048,6 +60405,7 @@
     "useDemandForecast",
     "useDeviceDetection",
     "useDiscDashboardView",
+    "useDistribuicaoGradeEmpresas",
     "useDocumentSignatures",
     "useDocumentTemplates",
     "useDuplicateContacts",
@@ -60061,6 +60419,7 @@
     "useEmotionalStates",
     "useEmotionalTrendByContact",
     "useEmotionalTrendList",
+    "useEmpresasPorScore",
     "useEnrichmentCoverage",
     "useEnrichmentExport",
     "useEnrollContact",
@@ -60393,6 +60752,8 @@
     "compute_attribution",
     "enroll_contact_in_workflow",
     "evaluate_mql",
+    "get_lead_grade_distribution",
+    "get_leads_by_score",
     "get_marketing_funnel_stats",
     "has_role",
     "log_audit",
@@ -60470,7 +60831,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 804
+   "arquivos_puxados": 806
   },
   {
    "protegida": false,

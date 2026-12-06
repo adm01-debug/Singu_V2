@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6400524308d3836f4f0f41c9a231b8d386b1a27e",
+  "sha": "7df818b90985638e72d5cfdd26783428d09420dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 11:25 UTC",
-  "files_total": 4208,
-  "code_files": 3721,
-  "code_lines": 498457
+  "generated_at": "2026-12-06 12:09 UTC",
+  "files_total": 4211,
+  "code_files": 3724,
+  "code_lines": 498776
  },
  "version": "1.3.2",
- "facts_hash": "7368f045ce89a013",
+ "facts_hash": "a0b3b7e9c1cce3c8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1254,
-   ".ts": 978,
+   ".tsx": 1256,
+   ".ts": 979,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -103369,9 +103369,11 @@
      "validate-access"
     ],
     "rpc_transitive": [
+     "get_lead_grade_distribution",
+     "get_leads_by_score",
      "persist_lead_score_results"
     ],
-    "deps_count": 20
+    "deps_count": 23
    },
    {
     "path": "",
@@ -109022,7 +109024,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1054,
+  "components_count": 1055,
   "hooks": [
    {
     "name": "useContacts",
@@ -110223,6 +110225,14 @@
    {
     "name": "useEmotionalTrendByContact",
     "file": "src/hooks/useEmotionalTrendView.ts"
+   },
+   {
+    "name": "useDistribuicaoGradeEmpresas",
+    "file": "src/hooks/useEmpresasPorScore.ts"
+   },
+   {
+    "name": "useEmpresasPorScore",
+    "file": "src/hooks/useEmpresasPorScore.ts"
    },
    {
     "name": "useEnrichSocialProfiles",
@@ -112792,8 +112802,8 @@
   },
   {
    "module": "src/components",
-   "files": 1054,
-   "lines": 156072,
+   "files": 1055,
+   "lines": 156219,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113247,8 +113257,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 484,
-   "lines": 62547,
+   "files": 486,
+   "lines": 62716,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113825,7 +113835,7 @@
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 35082,
+   "lines": 35085,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121367,6 +121377,12 @@
    "get_funnel_leakage_analysis": [
     "src/hooks/useVazamentosFunil.ts"
    ],
+   "get_lead_grade_distribution": [
+    "src/hooks/useEmpresasPorScore.ts"
+   ],
+   "get_leads_by_score": [
+    "src/hooks/useEmpresasPorScore.ts"
+   ],
    "get_marketing_funnel_stats": [
     "src/hooks/useMarketingInsights.ts"
    ],
@@ -123897,6 +123913,22 @@
     "chain": []
    },
    {
+    "file": "src/hooks/useEmpresasPorScore.ts",
+    "name": "distribuicaoSchema",
+    "kind": "object",
+    "body": "{ total: z.coerce.number(), avg_score: z.coerce.number().nullable(), grade_a: z.coerce.number(), grade_b: z.coerce.number(), grade_c: z.coerce.number(), grade_d: z.coerce.number(), grade_f: z.coerce.number(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useEmpresasPorScore.ts",
+    "name": "empresasSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), nome_crm: z.string().nullable(), lead_score: z.coerce.number(), grade: z.string(), status: z.string().nullable(), is_customer: z.boolean().nullable(), last_interaction: z.string().nullable(), }),",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "src/hooks/useMarketingInsights.ts",
     "name": "rows",
     "kind": "array",
@@ -125128,6 +125160,11 @@
     "file": "src/hooks/useDocuments.ts",
     "name": "DocumentType",
     "values": "contract | proposal | nda | invoice | report | presentation | spreadsheet | image | other"
+   },
+   {
+    "file": "src/hooks/useEmpresasPorScore.ts",
+    "name": "GRADES_EMPRESA",
+    "values": "'A', 'B', 'C', 'D', 'F'"
    },
    {
     "file": "src/hooks/useEnrichmentExport.ts",
@@ -127321,6 +127358,10 @@
    {
     "file": "src/components/lead-score/LeadScoreWeightsEditor.tsx",
     "msg": "Não autenticado"
+   },
+   {
+    "file": "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/components/lux/CompanyIntelligence.tsx",
@@ -130993,6 +131034,10 @@
    {
     "file": "src/hooks/useEmailCampaigns.ts",
     "text": "preparar destinatários não comprova envio e não deve alterar status/sent_at da campanha."
+   },
+   {
+    "file": "src/hooks/useEmpresasPorScore.ts",
+    "text": "* Empresas com score minimo, opcionalmente filtradas por grade. */"
    },
    {
     "file": "src/hooks/useEntityNotes.ts",
@@ -184406,6 +184451,38 @@
    {
     "file": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
     "name": "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "useDistribuicaoGradeEmpresas"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "chama get_lead_grade_distribution e valida o payload"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "falha quando o payload perde uma grade"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "useEmpresasPorScore"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "omite p_grade quando o filtro e "
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "envia p_grade quando uma grade e escolhida"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "valida as linhas de empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+    "name": "propaga erro do RPC"
    },
    {
     "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
@@ -244050,6 +244127,20 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useEmpresasPorScore.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_leads_by_score` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useEmpresasPorScore.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_pareto_customers` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useConcentracaoCarteira.ts"
@@ -262399,6 +262490,16 @@
     "const LeadScoreSparkline"
    ]
   },
+  "src/components/lead-scoring/PainelEmpresasPorScore.tsx": {
+   "path": "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
+   "lines": 147,
+   "exports": [
+    "function PainelEmpresasPorScore"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ]
+  },
   "src/components/lead-scoring/ScoreDistributionChart.tsx": {
    "path": "src/components/lead-scoring/ScoreDistributionChart.tsx",
    "lines": 44,
@@ -278222,6 +278323,51 @@
     "staleTime: 10 * 60 * 1000,"
    ]
   },
+  "src/hooks/useEmpresasPorScore.ts": {
+   "path": "src/hooks/useEmpresasPorScore.ts",
+   "lines": 67,
+   "exports": [
+    "type DistribuicaoGrade",
+    "type EmpresaPorScore",
+    "const GRADES_EMPRESA",
+    "type GradeEmpresa",
+    "function useDistribuicaoGradeEmpresas",
+    "function useEmpresasPorScore"
+   ],
+   "rpc": [
+    "get_lead_grade_distribution",
+    "get_leads_by_score"
+   ],
+   "zod": [
+    {
+     "name": "distribuicaoSchema",
+     "kind": "object",
+     "body": "{ total: z.coerce.number(), avg_score: z.coerce.number().nullable(), grade_a: z.coerce.number(), grade_b: z.coerce.number(), grade_c: z.coerce.number(), grade_d: z.coerce.number(), grade_f: z.coerce.number(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "empresasSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), nome_crm: z.string().nullable(), lead_score: z.coerce.number(), grade: z.string(), status: z.string().nullable(), is_customer: z.boolean().nullable(), last_interaction: z.string().nullable(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "GRADES_EMPRESA",
+     "values": "'A', 'B', 'C', 'D', 'F'"
+    }
+   ],
+   "rule_comments": [
+    "* Empresas com score minimo, opcionalmente filtradas por grade. */"
+   ],
+   "hooks": [
+    "useDistribuicaoGradeEmpresas",
+    "useEmpresasPorScore"
+   ]
+  },
   "src/hooks/useEnrichSocialProfiles.ts": {
    "path": "src/hooks/useEnrichSocialProfiles.ts",
    "lines": 107,
@@ -289857,6 +290003,21 @@
     "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
    ]
   },
+  "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "useDistribuicaoGradeEmpresas",
+    "chama get_lead_grade_distribution e valida o payload",
+    "falha quando o payload perde uma grade",
+    "useEmpresasPorScore",
+    "omite p_grade quando o filtro e ",
+    "envia p_grade quando uma grade e escolhida",
+    "valida as linhas de empresa",
+    "propaga erro do RPC"
+   ]
+  },
   "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx": {
    "path": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
    "lines": 92,
@@ -294347,7 +294508,7 @@
   },
   "src/pages/LeadScoring.tsx": {
    "path": "src/pages/LeadScoring.tsx",
-   "lines": 91,
+   "lines": 94,
    "exports": [
     "function LeadScoringPage"
    ]
@@ -315720,10 +315881,22 @@
   }
  },
  "git": {
-  "sha": "6400524308d3836f4f0f41c9a231b8d386b1a27e",
+  "sha": "7df818b90985638e72d5cfdd26783428d09420dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "7df818b",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: painel de empresas por score na tela de Lead Scoring (#530)",
+    "files": [
+     "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
+     "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
+     "src/hooks/useEmpresasPorScore.ts",
+     "src/pages/LeadScoring.tsx"
+    ]
+   },
    {
     "sha": "6400524",
     "date": "2026-12-06",
@@ -316079,16 +316252,6 @@
      ".github/workflows/ci.yml",
      "supabase/functions/_shared/insert-payload_test.ts"
     ]
-   },
-   {
-    "sha": "6258b30",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(deps): dompurify 3.5.1 fecha GHSA-hrxw-jjj6-2g2j (CI build-and-test) (#476)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -316153,23 +316316,23 @@
     2
    ],
    [
-    "package.json",
-    2
-   ],
-   [
     "scripts/migration/functions/deploy-all.sh",
     2
    ],
    [
-    "src/components/pipeline/VazamentosFunilPanel.tsx",
+    "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
+    "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     1
    ],
    [
-    "src/hooks/useVazamentosFunil.ts",
+    "src/hooks/useEmpresasPorScore.ts",
+    1
+   ],
+   [
+    "src/pages/LeadScoring.tsx",
     1
    ]
   ]

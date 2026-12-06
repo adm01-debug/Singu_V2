@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6400524308d3836f4f0f41c9a231b8d386b1a27e",
+  "commit": "7df818b90985638e72d5cfdd26783428d09420dd",
   "branch": "main",
-  "data_commit": "2026-12-06T08:22:45-03:00",
+  "data_commit": "2026-12-06T09:08:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7df818b",
+    "data": "2026-12-06",
+    "assunto": "feat: painel de empresas por score na tela de Lead Scoring (#530)"
+   },
    {
     "sha": "6400524",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "228be5b",
     "data": "2026-12-04",
     "assunto": "chore(edge): aposenta a Edge Function dual-write-proxy (F/F20) (#488)"
-   },
-   {
-    "sha": "f3a7934",
-    "data": "2026-12-04",
-    "assunto": "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)"
    }
   ],
-  "arquivos_mudados_7d": 332,
+  "arquivos_mudados_7d": 336,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 40
+    "mudancas": 41
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4103,
-  "arquivos_codigo": 2399,
-  "linhas_codigo": 439070,
+  "arquivos_total": 4106,
+  "arquivos_codigo": 2402,
+  "linhas_codigo": 439389,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 150,
-  "componentes": 1110,
-  "hooks": 436,
+  "componentes": 1111,
+  "hooks": 437,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 336,
+  "testes": 337,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1054,
-   "linhas": 156072
+   "arquivos": 1055,
+   "linhas": 156219
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 484,
-   "linhas": 62547
+   "arquivos": 486,
+   "linhas": 62716
   },
   "src/integrations": {
    "arquivos": 3,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 175,
-   "linhas": 35082
+   "linhas": 35085
   },
   "src/store": {
    "arquivos": 1,
@@ -1158,6 +1158,8 @@
    "get_commission_dashboard",
    "get_customer_concentration",
    "get_funnel_leakage_analysis",
+   "get_lead_grade_distribution",
+   "get_leads_by_score",
    "get_pareto_customers",
    "get_reactivation_candidates",
    "get_territories",
