@@ -116,6 +116,10 @@ Prospects e ex-clientes entram no **rodízio**:
   - número de associados e de PAs.
 
   Esses números são **atualizados automaticamente a cada trimestre** e mantêm o histórico por data-base. Nunca sobrescreva um trimestre anterior.
+  **Escopo = tudo o que o painel público do Bureau Cooperativo mostra** (https://bureau.coop.br/index.php/public-panel/, fonte BCB; o dono pediu "tudo do bureau dentro do banco", 06/12/2026), além do BI.COOP. Os indicadores que o IF.data do Banco Central não tiver são buscados no próprio painel.
+- **Regime tributário (dono, 06/12/2026):** detalhado, com ano-base: **MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta**.
+  - Hoje o Singu tem "Lucro Real ou Presumido" juntos (30.912 clientes), "Simples Nacional" (9.025) e vazio (14.982).
+  - Fontes: opção pelo Simples/MEI vem da Receita (BigQuery `br_me_cnpj.simples` ou CNPJá); Lucro Real/Presumido/Arbitrado/Imune vem dos dados abertos de "regime tributário" da Receita (anuais) ou do CNPJá.
 
 ## 8. Exceções comerciais e decisões que não se mudam
 - **Troca de carteira:**
