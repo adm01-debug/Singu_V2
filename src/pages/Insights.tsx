@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { Sparkles, RefreshCw, Heart, Briefcase } from 'lucide-react';
+import { Sparkles, RefreshCw, Heart, Briefcase, PhoneOff } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { PortfolioCompatibilityReport } from '@/components/triggers/PortfolioCom
 import { CompatibilityAlertsList } from '@/components/triggers/CompatibilityAlertsList';
 import { SmartBreadcrumbs } from '@/components/navigation/SmartBreadcrumbs';
 import { CarnegieDashboard, CarnegieExtendedLibrary } from '@/components/carnegie';
+import { CarteiraParadaPanel } from '@/components/insights/CarteiraParadaPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useFuzzySearch } from '@/hooks/useFuzzySearch';
@@ -162,6 +163,7 @@ const Insights = () => {
               <TabsTrigger value="insights" className="gap-2"><Sparkles className="w-4 h-4" />Insights IA</TabsTrigger>
               <TabsTrigger value="compatibility" className="gap-2"><Briefcase className="w-4 h-4" />Compatibilidade</TabsTrigger>
               <TabsTrigger value="carnegie" className="gap-2"><Heart className="w-4 h-4" />Carnegie</TabsTrigger>
+              <TabsTrigger value="carteira-parada" className="gap-2"><PhoneOff className="w-4 h-4" />Carteira parada</TabsTrigger>
             </TabsList>
             <Button onClick={() => gerar.mutate()} disabled={gerando} className="gap-2">
               <RefreshCw className={cn("w-4 h-4", gerando && "animate-spin")} />
@@ -173,6 +175,9 @@ const Insights = () => {
               <div className="lg:col-span-2"><PortfolioCompatibilityReport /></div>
               <div><CompatibilityAlertsList maxItems={10} /></div>
             </div>
+          </TabsContent>
+          <TabsContent value="carteira-parada" className="mt-0 space-y-6">
+            <CarteiraParadaPanel />
           </TabsContent>
           <TabsContent value="carnegie" className="mt-0 space-y-6">
             <CarnegieDashboard />
