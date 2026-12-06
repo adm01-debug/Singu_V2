@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -19,7 +18,7 @@ export default function ConversationIntelligence() {
   const { data: digest, isLoading: loadingDigest } = useCoachingDigest(days > 7 ? 7 : days);
 
   return (
-    <AppLayout>
+    <>
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex items-center justify-between">
           <div>
@@ -152,7 +151,7 @@ export default function ConversationIntelligence() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }
 

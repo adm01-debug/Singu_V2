@@ -80,7 +80,7 @@ const companyShape = {
   ramo_atividade: text, razao_social: text, reference_frame: text, regime_tributario: text,
   search_vector: z.unknown().optional(), singular_id: text, situacao_rf: text,
   situacao_rf_data: text, social_media_searched_at: text,
-  status: z.enum(Constants.public.Enums.company_status).nullable().default(null),
+  status: z.enum(Constants.public.Enums.company_status).nullable().default('ativo'),
   tags: strings, tags_array: strings, tipo_cooperativa: text, updated_at: text,
   user_id: text, vak_dominant: text, vak_profile: nullableJson,
   verificado_em: text, website: text, working_style: text,

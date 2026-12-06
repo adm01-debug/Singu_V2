@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, CheckCircle2, Database, RefreshCw, Search } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -43,7 +42,7 @@ export default function AdminReadiness() {
   ];
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Readiness dos dados | SINGU</title>
         <meta name="description" content="Estado real de cada tabela do SINGU: quantos registros existem e quais módulos ainda estão vazios." />
@@ -176,6 +175,6 @@ export default function AdminReadiness() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

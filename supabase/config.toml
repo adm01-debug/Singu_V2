@@ -15,6 +15,11 @@ verify_jwt = false
 [functions.auto-regen-behavioral-profiles]
 verify_jwt = false
 
+[functions.automation-runner]
+# FLX-07: executor de automation_rules. Aceita JWT (chamada pontual pelo botão
+# da UI) e service-role (crons); a própria função separa os dois casos.
+verify_jwt = false
+
 [functions.bitrix-outbound]
 # MKT-045: a propria function valida o JWT com withAuth(), como as demais daqui.
 verify_jwt = false
@@ -86,6 +91,9 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.process-behavioral-regen-queue]
+verify_jwt = false
+
+[functions.dual-write-proxy]
 verify_jwt = false
 
 [functions.process-webhook-dlq]

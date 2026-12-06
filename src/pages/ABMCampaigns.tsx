@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -32,7 +31,7 @@ export default function ABMCampaigns() {
   const openEdit = (c: ABMCampaign) => { setEditing(c); setDialogOpen(true); };
 
   return (
-    <AppLayout>
+    <>
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -115,6 +114,6 @@ export default function ABMCampaigns() {
 
         <ABMCampaignDialog open={dialogOpen} onOpenChange={setDialogOpen} initial={editing} />
       </div>
-    </AppLayout>
+    </>
   );
 }

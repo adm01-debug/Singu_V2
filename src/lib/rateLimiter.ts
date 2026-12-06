@@ -18,7 +18,40 @@ const LOCKOUT_DURATIONS_MS = [
   60 * 60 * 1000,  // 1 hour after 20+ failures
 ];
 
+const STORAGE_KEY = 'auth_rate_limit_v1';
 const attempts = new Map<string, AttemptRecord>();
+
+// FLX-16: o mapa era so memoria da aba. F5, nova aba ou "modo anonimo"
+// zeravam o bloqueio e o atacante reiniciava o contador de tentativas.
+// O estado agora fica em localStorage (sobrevive a reload) e e recarregado
+// uma unica vez por carregamento de modulo.
+function carregarDoStorage(): void {
+  try {
+    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as Record<string, AttemptRecord>;
+    const agora = Date.now();
+    for (const [key, record] of Object.entries(parsed)) {
+      if (!record || typeof record.count !== 'number') continue;
+      // Bloqueio vencido e janela vencida: descarta de vez.
+      const bloqueioVencido = !record.lockedUntil || record.lockedUntil <= agora;
+      if (bloqueioVencido && agora - record.firstAttempt > WINDOW_MS) continue;
+      attempts.set(key, record);
+    }
+  } catch {
+    // localStorage indisponivel (Safari privado, quota): segue em memoria.
+  }
+}
+
+function salvarNoStorage(): void {
+  try {
+    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(attempts)));
+  } catch {
+    // idem — nunca derrubar o login por causa do storage.
+  }
+}
+
+carregarDoStorage();
 
 function getRecord(key: string): AttemptRecord {
   const record = attempts.get(key);
@@ -50,6 +83,7 @@ export function checkRateLimit(email: string): { allowed: boolean; retryAfterSec
     // Lockout expired, keep count but allow retry
     record.lockedUntil = null;
     attempts.set(key, record);
+    salvarNoStorage();
   }
 
   return { allowed: true };
@@ -65,15 +99,18 @@ export function recordFailedAttempt(email: string): { lockedOut: boolean; retryA
     const duration = getLockoutDuration(record.count);
     record.lockedUntil = Date.now() + duration;
     attempts.set(key, record);
+    salvarNoStorage();
     return { lockedOut: true, retryAfterSeconds: Math.ceil(duration / 1000) };
   }
 
   attempts.set(key, record);
+  salvarNoStorage();
   return { lockedOut: false };
 }
 
 export function recordSuccessfulAttempt(email: string): void {
   attempts.delete(email.toLowerCase().trim());
+  salvarNoStorage();
 }
 
 export function getRemainingAttempts(email: string): number {

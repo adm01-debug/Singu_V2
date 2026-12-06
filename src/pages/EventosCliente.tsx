@@ -3,7 +3,6 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, ArrowRightLeft, ChevronLeft, ChevronRight, History, Search, ShoppingCart, Sparkles } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -103,7 +102,7 @@ export default function EventosCliente() {
   ];
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Eventos de cliente | SINGU</title>
         <meta
@@ -273,6 +272,6 @@ export default function EventosCliente() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

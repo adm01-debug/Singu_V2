@@ -76,14 +76,15 @@ check() {
   last_hb=$(mig_psql "$DEST_DB_URL" -XAtqc \
     "SELECT COALESCE(EXTRACT(EPOCH FROM (now() - MAX(created_at)))::int, -1) FROM public.system_health_snapshots" 2>/dev/null || echo "ERR")
   storage_code=$(http_code "$DEST_SUPABASE_URL/storage/v1/bucket")
-  ef_code=$(http_code "$DEST_SUPABASE_URL/functions/v1/health")
+  # Probe publico minimo (?public=1) porque o monitor so tem a anon key (EA-2).
+  ef_code=$(http_code "$DEST_SUPABASE_URL/functions/v1/health?public=1")
 
   status="OK"
   if [[ "$queue_pending" =~ ^[0-9]+$ ]] && (( queue_pending > 500 )); then status="WARN"; fi
   if [[ "$last_hb" =~ ^[0-9]+$ ]] && (( last_hb > 600 )); then status="WARN"; fi
   if [[ "$queue_pending" == "ERR" || "$last_hb" == "ERR" ]]; then status="ERROR"; fi
   if [[ "$storage_code" != "200" ]]; then status="ERROR"; fi
-  if [[ "$ef_code" != "200" && "$ef_code" != "401" ]]; then status="ERROR"; fi
+  if [[ "$ef_code" != "200" ]]; then status="ERROR"; fi
   if [[ "$status" == "ERROR" ]]; then errors=$((errors+1)); fi
 
   line="queue=$queue_pending hb_age=${last_hb}s storage=$storage_code ef=$ef_code"

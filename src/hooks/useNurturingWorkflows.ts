@@ -57,11 +57,13 @@ export function useNurturingWorkflows() {
   });
 
   const create = useMutation({
-    mutationFn: async (input: { name: string; description?: string; trigger_type?: string; steps?: NurturingStep[] }) => {
+    mutationFn: async (input: { name: string; description?: string; trigger_type?: string; trigger_config?: Record<string, unknown>; steps?: NurturingStep[] }) => {
       if (!user) throw new Error('Não autenticado');
       const { error } = await supabase.from('nurturing_workflows').insert({
         user_id: user.id, name: input.name, description: input.description || null,
-        trigger_type: input.trigger_type || 'manual', steps: (input.steps || []) as unknown as Json,
+        trigger_type: input.trigger_type || 'manual',
+        trigger_config: (input.trigger_config || {}) as unknown as Json,
+        steps: (input.steps || []) as unknown as Json,
       });
       if (error) throw error;
     },

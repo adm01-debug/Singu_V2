@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, Brain, Cpu, Sparkles, Target } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -90,7 +89,7 @@ export default function GovernancaIA() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Governança de IA | SINGU</title>
         <meta
@@ -328,6 +327,6 @@ export default function GovernancaIA() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }

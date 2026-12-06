@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { MapPin, Plus, Search, LayoutGrid, Map, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,30 @@ export default function Territorios() {
   const [editing, setEditing] = useState<Territory | null>(null);
   const [deleting, setDeleting] = useState<Territory | null>(null);
   const [view, setView] = useState<'cards' | 'map'>('cards');
+
+  // Recomendacoes de /territorios otimizados abrem esta tela com ?novo=1 ou ?editar=<id>.
+  const [searchParams, setSearchParams] = useSearchParams();
+  useEffect(() => {
+    const openNew = searchParams.get('novo') === '1';
+    const editId = searchParams.get('editar');
+    if (!openNew && !editId) return;
+
+    if (openNew) {
+      setEditing(null);
+      setShowForm(true);
+    } else if (editId) {
+      const target = territories.find(t => t.id === editId);
+      if (target) {
+        setEditing(target);
+        setShowForm(true);
+      }
+    }
+
+    const next = new URLSearchParams(searchParams);
+    next.delete('novo');
+    next.delete('editar');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, territories, setSearchParams]);
 
   const openCreate = () => {
     setEditing(null);

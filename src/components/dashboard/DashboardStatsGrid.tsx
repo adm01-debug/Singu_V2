@@ -35,6 +35,7 @@ export const DashboardStatsGrid = React.memo(function DashboardStatsGrid({ stats
       changeType: companyChangeType,
       icon: Building2,
       gradientTone: 'primary' as const,
+      titleHelp: 'Quantidade de empresas cadastradas na sua carteira, considerando o total autorizado para o seu perfil.',
     },
     {
       title: 'Score Médio',
@@ -43,6 +44,11 @@ export const DashboardStatsGrid = React.memo(function DashboardStatsGrid({ stats
       changeType: scoreChangeType,
       icon: TrendingUp,
       gradientTone: 'warning' as const,
+      titleHelp: 'Média da pontuação de engajamento dos contatos, considerando frequência e qualidade das interações.',
+      helpTips: [
+        'Interações recentes pesam mais no cálculo',
+        'Contatos sem contato há muito tempo derrubam a média',
+      ],
       subtitle: getScoreLabel(stats.averageScore),
     },
     {
@@ -52,12 +58,14 @@ export const DashboardStatsGrid = React.memo(function DashboardStatsGrid({ stats
       changeType: interactionChangeType,
       icon: MessageSquare,
       gradientTone: 'premium' as const,
+      titleHelp: 'Interações registradas nos últimos 7 dias em qualquer canal (e-mail, WhatsApp, ligação ou reunião).',
       sparkline: stats.interactionSparkline,
       emptyAction: stats.weeklyInteractions === 0 ? { label: 'Registrar interação', href: '/interacoes' } : undefined,
       subtitle: getInteractionLabel(stats.weeklyInteractions),
     },
     {
       title: 'Closing Score (Avg)',
+      titleHelp: 'Média da probabilidade de fechamento estimada para os negócios abertos, com base no estágio e no histórico de interações. Não é uma previsão garantida.',
       value: `${stats.averageClosingScore}%`,
       icon: Users,
       gradientTone: 'success' as const,

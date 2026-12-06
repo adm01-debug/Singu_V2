@@ -74,9 +74,9 @@ export default function AdminAuditTrail() {
         .limit(400);
 
       if (entityFilter !== 'all') auditQuery = auditQuery.eq('entity_type', entityFilter);
-      if (actionFilter !== 'all') {
-        if (actionFilter !== 'EXTERNAL_SYNC') auditQuery = auditQuery.eq('action', actionFilter);
-        else return []; // Skip if only sync is requested for audit_log
+      // EXTERNAL_SYNC não vive em audit_log: as sincronizações ficam em sync_log.
+      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') {
+        auditQuery = auditQuery.eq('action', actionFilter);
       }
       if (periodFilter !== 'all') {
         const since = subDays(new Date(), Number(periodFilter)).toISOString();
@@ -86,13 +86,43 @@ export default function AdminAuditTrail() {
       const { data: auditData, error: auditError } = await auditQuery;
       if (auditError) throw auditError;
 
-      // Query external sync logs if relevant
-      if (actionFilter === 'all' || actionFilter === 'EXTERNAL_SYNC') {
-        // Query some other table that logs external syncs or just return auditData
-        // For now, we assume external_sync is a type of action in audit_log too
-      }
+      const auditEntries = (auditData || []) as AuditEntry[];
 
-      return (auditData || []) as AuditEntry[];
+      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') return auditEntries;
+
+      // Sincronizações externas vêm de sync_log, mapeadas para o mesmo formato.
+      let syncQuery = supabase
+        .from('sync_log')
+        .select('id, sync_type, direction, entity_id, status, error_message, records_processed, records_created, records_updated, records_failed, created_at')
+        .order('created_at', { ascending: false })
+        .limit(400);
+      if (periodFilter !== 'all') {
+        syncQuery = syncQuery.gte('created_at', subDays(new Date(), Number(periodFilter)).toISOString());
+      }
+      const { data: syncData } = await syncQuery;
+
+      const syncEntries: AuditEntry[] = (syncData || []).map((row) => ({
+        id: `sync-${row.id}`,
+        entity_type: `sync:${row.sync_type}`,
+        entity_id: row.entity_id ?? '',
+        action: 'EXTERNAL_SYNC',
+        old_data: null,
+        new_data: {
+          direction: row.direction,
+          status: row.status,
+          error: row.error_message,
+          processados: row.records_processed,
+          criados: row.records_created,
+          atualizados: row.records_updated,
+          falhas: row.records_failed,
+        },
+        user_id: '',
+        created_at: row.created_at ?? '',
+      }));
+
+      return [...auditEntries, ...syncEntries].sort((a, b) =>
+        b.created_at.localeCompare(a.created_at),
+      );
     },
     staleTime: 30_000,
     refetchOnWindowFocus: false,

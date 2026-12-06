@@ -11,15 +11,11 @@ BEGIN
   END LOOP;
 END $$;
 
-SELECT cron.schedule(
-  'validation-queue-drain',
-  '*/5 * * * *',
-  $$ SELECT net.http_post(
-    url := 'https://rqodmqosrotmtrjnnjul.supabase.co/functions/v1/validation-queue-worker',
-    headers := '{"Content-Type":"application/json","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxb2RtcW9zcm90bXRyam5uanVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc5MTY0MTksImV4cCI6MjA4MzQ5MjQxOX0.OIdurq23Z-VGg59MUAtX-UXR-zkwo-fYnPtskQQPlYo"}'::jsonb,
-    body := '{}'::jsonb
-  ) $$
-);
+-- A2/SEG: o agendamento 'validation-queue-drain' com JWT literal foi REMOVIDO daqui.
+-- O job equivalente roda desde 20261111210500 como 'singu-edge-validation-queue-worker',
+-- apontando para o projeto correto e autenticando por x-cron-secret lido do Vault.
+-- A remocao do job legado com JWT embutido esta em 20261205140000_drop_cron_com_jwt_literal.sql.
+
 
 SELECT cron.schedule(
   'revalidate-stale-emails',

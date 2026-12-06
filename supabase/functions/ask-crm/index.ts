@@ -2,8 +2,10 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
+import { checkAiGatewayBudget } from "../_shared/aiGatewayBudget.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
+import { validarSqlGerado } from "./sql-guard.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 20, message: "Rate limit exceeded for ask-crm." });
 
@@ -36,6 +38,7 @@ REGRAS:
 3. Integrações: NÃO adicione filtro user_id (são globais).
 4. Use ILIKE %termo% para buscas textuais.
 5. Limite a 20 rows.
+5a. Nunca use subconsultas, UNION/INTERSECT/EXCEPT nem OR fora de parênteses — a consulta é recusada.
 6. Datas relativas: NOW() - INTERVAL.
 7. Retorne JSON: {"sql":"...", "explanation":"...", "display_type":"table|number|list"}.
    Se não puder responder: {"sql":null, "explanation":"...", "display_type":"text"}.`;
@@ -52,7 +55,7 @@ Deno.serve(async (req) => {
   if (authResult instanceof Response) return authResult;
   const userId = authResult;
 
-  const limited = limiter.check(userId, req);
+  const limited = await limiter.checkAsync(userId, req);
   if (limited) return limited;
 
   log.info("request_received", { method: req.method, userId });
@@ -70,6 +73,13 @@ Deno.serve(async (req) => {
     }
 
     const { question } = parsed.data;
+
+    // MEM-M05: sem teto configurado nada muda; com teto, a chamada ao provedor
+    // e barrada antes de consumir credito.
+    const orcamento = await checkAiGatewayBudget("ask-crm");
+    if (!orcamento.allowed) {
+      return jsonError("Orcamento de IA esgotado para esta janela. Tente mais tarde.", 429, req);
+    }
     const prompt = SYSTEM_PROMPT.replace("{USER_ID}", userId);
 
     // Step 1: Generate SQL from question
@@ -114,50 +124,14 @@ Deno.serve(async (req) => {
       return jsonOk({ answer: parsed_ai.explanation, data: null, display_type: "text", sql: null }, req);
     }
 
-    // Security: validate SQL is SELECT-only (defence-in-depth; DB function also validates)
-    const sql = parsed_ai.sql.trim();
-    const sqlUpper = sql.toUpperCase();
-
-    // Block excessively long queries — prevents deeply nested subquery DoS against the planner
-    if (sql.length > 2000) {
-      return jsonError("Consulta muito complexa. Tente uma pergunta mais simples.", 400, req);
-    }
-
-    // Block semicolons — multi-statement injection
-    if (sql.includes(";")) {
-      return jsonError("Consulta inválida: múltiplos statements não são permitidos.", 403, req);
-    }
-
-    // Block SQL comments — prevents keyword/predicate bypass via -- or /* */
-    if (/--/.test(sql) || /\/\*/.test(sql)) {
-      return jsonError("Consulta inválida: comentários SQL não são permitidos.", 403, req);
-    }
-
-    // Must start with SELECT
-    const forbidden = /\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE|GRANT|REVOKE|EXECUTE|COPY|CALL|DO|VACUUM|ANALYZE|CLUSTER|LISTEN|NOTIFY|RECURSIVE)\b/i;
-    if (!sqlUpper.startsWith("SELECT") || forbidden.test(sql)) {
-      return jsonError("Consulta não permitida. Apenas leituras são aceitas.", 403, req);
-    }
-
-    // Block access to system schemas
-    if (/\b(auth\.|pg_|information_schema|supabase_)/i.test(sql)) {
-      return jsonError("Acesso a schemas do sistema não é permitido.", 403, req);
-    }
-
     // Tabelas de integrações são globais (admin) — não exigem filtro user_id
     const sqlLower = parsed_ai.sql.toLowerCase();
     const isAdminQuery = CONNECTION_TABLES.some(t => sqlLower.includes(t));
 
-    // Require userId to appear as an actual WHERE/AND predicate (not just in a comment/literal)
-    if (!isAdminQuery) {
-      const userIdEscaped = userId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const userIdInPredicate = new RegExp(
-        `(?:where|and|on)\\s+(?:[\\w.]+\\.)?user_id\\s*=\\s*'${userIdEscaped}'`,
-        "i",
-      );
-      if (!userIdInPredicate.test(parsed_ai.sql)) {
-        return jsonError("Consulta deve filtrar por usuário autenticado.", 403, req);
-      }
+    const guard = validarSqlGerado(parsed_ai.sql, { userId, exigirFiltroDeUsuario: !isAdminQuery });
+    if (!guard.ok) {
+      log.warn("sql_rejeitado_pelo_guard", { motivo: guard.motivo, sql: parsed_ai.sql });
+      return jsonError(guard.motivo, guard.status, req);
     }
 
     // Se for query admin, valida papel

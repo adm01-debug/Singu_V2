@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { startOfWeek, endOfWeek, subWeeks } from 'date-fns';
 import type { Tables } from '@/integrations/supabase/types';
 import { calcularTopCompanies, type TopCompany } from './dashboard/topCompanies';
+import { closingScoreWeight } from '@/domain/relationshipStages';
 
 type Contact = Tables<'contacts'>;
 type Company = Tables<'companies'>;
@@ -122,17 +123,27 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
       ? Math.round(scoresWithValue.reduce((sum, c) => sum + (c.relationship_score || 0), 0) / scoresWithValue.length)
       : 0;
 
+    // HF-07: a variacao do score era o texto fixo '+0% vs mes anterior'. Nao
+    // existe historico de score no banco, entao a comparacao honesta e entre a
+    // carteira que ja existia no mes anterior (created_at) e a atual: mostra se
+    // a media subiu, caiu ou ficou estavel em vez de afirmar zero sempre.
+    const mesAnteriorFim = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999);
+    const scoresAnteriores = scoresWithValue.filter(c => c.created_at && new Date(c.created_at) <= mesAnteriorFim);
+    const avgScoreAnterior = scoresAnteriores.length > 0
+      ? Math.round(scoresAnteriores.reduce((sum, c) => sum + (c.relationship_score || 0), 0) / scoresAnteriores.length)
+      : null;
+    const scoreChange = avgScoreAnterior === null || scoresWithValue.length === 0
+      ? 'Sem historico'
+      : avgScore === avgScoreAnterior
+        ? '+0% vs mes anterior'
+        : `${avgScore > avgScoreAnterior ? '+' : ''}${Math.round(((avgScore - avgScoreAnterior) / avgScoreAnterior) * 100)}% vs mes anterior`;
+
     // Calculo de Score de Fechamento (estimado para o dashboard)
     const closingScores = contacts
       .filter(c => c.relationship_score !== null && c.relationship_score !== undefined)
       .map(c => {
-        // Lógica simplificada: quanto maior o score e mais estável o estágio, maior o closing score
-        const stageWeight = 
-          c.relationship_stage === 'closed' ? 1.0 :
-          c.relationship_stage === 'negotiation' ? 0.8 :
-          c.relationship_stage === 'proposal' ? 0.6 :
-          c.relationship_stage === 'active' ? 0.4 : 0.2;
-        return (c.relationship_score || 0) * stageWeight;
+        // Peso do estágio real do funil (CLOSING_STAGE_WEIGHTS) x score de relacionamento
+        return (c.relationship_score || 0) * closingScoreWeight(c.relationship_stage);
       });
     
     const avgClosingScore = closingScores.length > 0
@@ -277,7 +288,7 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
       interactionChange: interactionDiff >= 0
         ? `+${interactionDiff} vs semana anterior`
         : `${interactionDiff} vs semana anterior`,
-      scoreChange: '+0% vs mês anterior',
+      scoreChange,
       topContacts,
       // CORE-052: ranking de empresas, sobre as mesmas listas ja carregadas.
       topCompanies: calcularTopCompanies(contacts, companies, interactions),

@@ -83,7 +83,7 @@ export function useVAKAnalysis() {
   const getContactVAKProfile = useCallback(async (contactId: string): Promise<VAKProfile | null> => {
     if (!user) return null;
     try {
-      const { data, error } = await supabase.from('vak_analysis_history').select('visual_score, auditory_score, kinesthetic_score, digital_score, visual_words, auditory_words, kinesthetic_words, digital_words, created_at').eq('contact_id', contactId).eq('user_id', user.id).order('created_at', { ascending: false })
+      const { data, error } = await supabase.from('vak_analysis_history').select('id, visual_score, auditory_score, kinesthetic_score, digital_score, visual_words, auditory_words, kinesthetic_words, digital_words, created_at').eq('contact_id', contactId).eq('user_id', user.id).order('created_at', { ascending: false })
       .limit(50);
       if (error) throw error;
       if (!data || data.length === 0) return null;
@@ -99,7 +99,7 @@ export function useVAKAnalysis() {
       return {
         primary: typeMap[sortedTypes[0][0]], secondary: sortedTypes[1][1] > 20 ? typeMap[sortedTypes[1][0]] : null,
         scores: avgScores, confidence: Math.round(Math.min(100, Math.max(0, (totals.count * 15) + ((sortedTypes[0][1] - sortedTypes[1][1]) * 1.5) + (totals.totalWords * 0.5)))),
-        lastAnalyzedAt: history[0].created_at, totalWordsAnalyzed: totals.totalWords,
+        lastAnalyzedAt: history[0].created_at, totalWordsAnalyzed: totals.totalWords, historyId: history[0].id,
       };
     } catch (error) {
       logger.error('Error getting VAK profile:', error);

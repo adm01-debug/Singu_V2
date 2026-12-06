@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Brain, Clock, User, TrendingUp, Info, ListFilter } from 'lucide-react';
@@ -44,7 +43,7 @@ export default function RecommendationAudit() {
   });
 
   return (
-    <AppLayout>
+    <>
       <Header 
         title="Auditoria de IA" 
         subtitle="Rastreamento de decisões e priorizações da inteligência artificial"
@@ -145,6 +144,6 @@ export default function RecommendationAudit() {
           </div>
         )}
       </div>
-    </AppLayout>
+    </>
   );
 }

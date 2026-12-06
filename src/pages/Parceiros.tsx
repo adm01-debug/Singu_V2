@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, BadgeCheck, CalendarClock, ChevronLeft, ChevronRight, RefreshCw, Search, Truck } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -173,7 +172,7 @@ export default function Parceiros() {
   const erro = resumo.error ?? ranking.error ?? fila.error ?? controle.error;
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Fornecedores e Transportadoras | SINGU</title>
         <meta
@@ -556,6 +555,6 @@ export default function Parceiros() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

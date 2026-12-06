@@ -283,6 +283,12 @@ export function StrategicNextStepsCard({ contacts, className }: StrategicNextSte
 function ContactRecommendationSheet({ contactId, onClose }: { contactId: string | null, onClose: () => void }) {
   const { contact, interactions, insights } = useContactDetail(contactId || undefined);
   const [approving, setApproving] = useState(false);
+  const suggestedApproach = useMemo<string | null>(() => {
+    const topInsight = insights[0];
+    if (topInsight?.description) return topInsight.description;
+    const nextStep = (interactions[0] as { next_action?: string | null } | undefined)?.next_action;
+    return nextStep && nextStep.trim().length > 0 ? nextStep.trim() : null;
+  }, [insights, interactions]);
   const { user } = useAuth();
   const { mutate: logAudit } = useRecommendationAudit();
   const queryClient = useQueryClient();
@@ -377,7 +383,11 @@ function ContactRecommendationSheet({ contactId, onClose }: { contactId: string 
     setApproving(true);
     try {
       // 1. Generate follow-up content
-      const content = `Olá ${contact?.first_name}, notei que faz um tempo que não conversamos. Como estão as coisas por aí?`;
+      const content = `[
+        'Ol\u00e1' + (contact?.first_name ? ' ' + contact.first_name : '') + ',',
+        suggestedApproach ??
+          'Passando para retomar nossa conversa sobre ' + (interactions[0]?.title ?? 'nosso último contato') + '. Como podemos avançar?',
+      ].join(' ');`;
       
       // 2. Save to approvals table
       const { error } = await supabase
@@ -570,9 +580,9 @@ function ContactRecommendationSheet({ contactId, onClose }: { contactId: string 
                           <CheckCircle2 className="h-3 w-3 text-success" /> Tópicos
                         </p>
                         <ul className="text-[10px] space-y-1 text-muted-foreground list-disc list-inside">
-                          {interactions[0].key_insights && Array.isArray(interactions[0].key_insights) 
+                          {interactions[0].key_insights && Array.isArray(interactions[0].key_insights) && (interactions[0].key_insights as string[]).length > 0
                             ? (interactions[0].key_insights as string[]).map((ki, i) => <li key={i}>{ki}</li>)
-                            : <><li>Contexto de negócio</li><li>Próximos passos</li></>
+                            : <li className="list-none italic">Nenhum tópico registrado nesta interação.</li>
                           }
                         </ul>
                       </div>
@@ -582,7 +592,6 @@ function ContactRecommendationSheet({ contactId, onClose }: { contactId: string 
                         </p>
                         <ul className="text-[10px] space-y-1 text-muted-foreground list-disc list-inside">
                           {interactions[0].follow_up_required ? <li>Aguardando follow-up</li> : <li>Nenhuma pendência crítica</li>}
-                          <li>Validar proposta</li>
                         </ul>
                       </div>
                     </div>
@@ -597,7 +606,9 @@ function ContactRecommendationSheet({ contactId, onClose }: { contactId: string 
                       <p className="text-xs font-bold text-primary">Sugestão de Abordagem</p>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      "Olá {contact?.first_name}, notei que faz um tempo que não conversamos. Como estão os projetos? Podemos agendar uma call rápida de 15min?"
+                      {suggestedApproach
+                        ? suggestedApproach
+                        : 'Ainda não há sugestão para este contato. Use "Gerar Follow-up IA" para produzir uma abordagem a partir das interações reais.'}
                     </p>
                   </div>
                 </div>

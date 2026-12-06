@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   // F/F15: service-role (chamadas internas) n?o ? rate-limitado; JWT usa userId do token
   const callerUserId = isServiceRoleCaller(auth) ? null : auth;
   if (callerUserId) {
-    const rl = limiter.check(callerUserId, req);
+    const rl = await limiter.checkAsync(callerUserId, req);
     if (rl) return rl;
   }
 

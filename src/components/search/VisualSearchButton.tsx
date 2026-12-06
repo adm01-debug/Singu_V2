@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
+import { validateFileUpload } from '@/lib/fileValidation';
 
 type VisualResult = {
   id: string;
@@ -72,6 +73,13 @@ export function VisualSearchButton({
     }
     if (file.size > MAX_IMAGE_SIZE_MB * 1024 * 1024) {
       toast.error(`Imagem muito grande. Máximo ${MAX_IMAGE_SIZE_MB}MB.`);
+      return;
+    }
+
+    const validation = await validateFileUpload(file, { maxSizeMB: MAX_IMAGE_SIZE_MB });
+    if (!validation.valid) {
+      toast.error(validation.error ?? "Arquivo inválido.");
+      e.target.value = "";
       return;
     }
 

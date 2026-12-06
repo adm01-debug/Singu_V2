@@ -1,5 +1,4 @@
 import React, { useMemo, useCallback, useState } from 'react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PipelinePageSkeleton } from '@/components/skeletons/PageSkeletons';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -395,25 +394,25 @@ export default function Pipeline() {
 
   if (dealsLoading) {
     return (
-      <AppLayout title="Pipeline">
+      <>
         <PipelinePageSkeleton />
-      </AppLayout>
+      </>
     );
   }
 
   if (dealsError) {
     return (
-      <AppLayout title="Pipeline">
+      <>
         <div className="text-center py-20 text-destructive">
           <p>Erro ao carregar pipeline</p>
           <p className="text-sm text-muted-foreground mt-1">{(dealsError as Error).message}</p>
         </div>
-      </AppLayout>
+      </>
     );
   }
 
   return (
-    <AppLayout title="Pipeline">
+    <>
       <SEOHead title="Pipeline de Vendas" description="Gerencie seus deals com drag & drop" />
       <div className="space-y-6 p-4 md:p-6">
         <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
@@ -505,6 +504,6 @@ export default function Pipeline() {
           }}
         />
       )}
-    </AppLayout>
+    </>
   );
 }

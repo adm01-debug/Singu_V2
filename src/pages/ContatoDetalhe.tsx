@@ -15,6 +15,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { AIEmailComposerTrigger } from '@/components/ai/AIEmailComposerTrigger';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FavoriteToggleButton } from '@/components/favorites/FavoriteToggleButton';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useContactDetail } from '@/hooks/useContactDetail';
@@ -162,6 +163,12 @@ const ContatoDetalhe = () => {
           title={formatContactName(contact.first_name, contact.last_name)}
           actions={
             <div className="flex items-center gap-2">
+              <FavoriteToggleButton
+                entityType="contact"
+                entityId={contact.id}
+                entityLabel={formatContactName(contact.first_name, contact.last_name)}
+                compact
+              />
               <Button asChild variant="outline" size="sm" className="gap-1.5">
                 <Link to={`/contatos/${contact.id}/ficha-360`}>
                   <LayoutGrid className="h-4 w-4" />

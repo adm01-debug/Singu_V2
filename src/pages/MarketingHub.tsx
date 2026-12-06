@@ -6,14 +6,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Eye, Users, TrendingUp, Workflow, Target, BarChart3, Megaphone, Layout, ListFilter, Sparkles, Filter } from 'lucide-react';
+import { Plus, Eye, Users, TrendingUp, Workflow, Target, BarChart3, Megaphone, Layout, ListFilter, Sparkles, Filter, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useForms } from '@/hooks/useForms';
 import { useLeadMagnets } from '@/hooks/useLeadMagnets';
 import { useNurturingWorkflows } from '@/hooks/useNurturingWorkflows';
 import { useNurturingExecutions, useRunNurturing } from '@/hooks/useNurturingExecutions';
 import { useMQLCriteria, useMQLClassifications, useHandoffMQL } from '@/hooks/useMQL';
- import { useAttribution, type AttributionModel } from '@/hooks/useAttribution';
+ import { useAttribution, useServerAttribution, type AttributionModel } from '@/hooks/useAttribution';
   import { useMarketingFunnel, useMarketingBehavioralInsights, useMarketingCampaignStats } from '@/hooks/useMarketingInsights';
  import { AttributionBreakdownChart } from '@/components/marketing/AttributionBreakdownChart';
  import { MarketingStats } from '@/components/crm/marketing/components/MarketingStats';
@@ -41,11 +41,14 @@ export default function MarketingHub() {
 
   const [newFormName, setNewFormName] = useState('');
   const [newMagnetTitle, setNewMagnetTitle] = useState('');
+  const [novoMagnetAberto, setNovoMagnetAberto] = useState(false);
 
   const [attDealId, setAttDealId] = useState('');
   const [attModel, setAttModel] = useState<AttributionModel>('linear');
   const [attValue, setAttValue] = useState(10000);
-   const { data: attribution } = useAttribution(attDealId || undefined, attModel, attValue);
+   const [attSubmitted, setAttSubmitted] = useState('');
+   const { data: attribution } = useAttribution(attSubmitted || undefined, attModel, attValue);
+   const serverAttribution = useServerAttribution();
     const { data: funnel = [] } = useMarketingFunnel();
     const { data: behaviorInsights } = useMarketingBehavioralInsights();
     const { data: campaignStats = [] } = useMarketingCampaignStats();
@@ -217,6 +220,8 @@ export default function MarketingHub() {
                totalSubmissions={forms.reduce((acc, f) => acc + (f.submission_count || 0), 0)}
                activeNurturing={executions.filter(e => e.status === 'active').length}
                totalSQLs={classifications.filter(c => c.status === 'sql').length}
+               spend={campaign.spend}
+               revenue={campaign.revenue}
              />
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -406,7 +411,7 @@ export default function MarketingHub() {
                 <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input placeholder="Filtrar lead magnets..." className="pl-9" />
               </div>
-              <Dialog>
+              <Dialog open={novoMagnetAberto} onOpenChange={setNovoMagnetAberto}>
                 <DialogTrigger asChild>
                   <Button className="gap-2 shadow-sm">
                     <Plus className="w-4 h-4" /> Novo Magnet
@@ -460,9 +465,15 @@ export default function MarketingHub() {
                 <p className="text-sm text-muted-foreground max-w-xs mx-auto mt-2">
                   Ebooks, templates e checklists são a melhor forma de gerar leads qualificados.
                 </p>
-                <Button variant="outline" className="mt-6">
-                  Ver modelos recomendados
-                </Button>
+                {/* HF-18: o botao nao tinha handler. Abre o dialogo de criacao
+                    com titulos sugeridos em vez de nao fazer nada. */}
+                <div className="mt-6 flex flex-wrap gap-2 justify-center">
+                  {['Ebook: Guia definitivo do seu segmento', 'Checklist de avaliacao e compra', 'Template de proposta comercial', 'Planilha de calculo de ROI'].map(modelo => (
+                    <Button key={modelo} variant="outline" size="sm" onClick={() => { setNewMagnetTitle(modelo); setNovoMagnetAberto(true); }}>
+                      {modelo}
+                    </Button>
+                  ))}
+                </div>
               </div>
             )}
           </TabsContent>
@@ -471,51 +482,51 @@ export default function MarketingHub() {
             <BehavioralSegmentation />
           </TabsContent>
 
-        {/* NURTURING */}
-        <TabsContent value="nurturing" className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold">Workflows de Nurturing</h2>
-              <p className="text-xs text-muted-foreground">{workflows.length} workflows · {executions.filter(e => e.status === 'active').length} ativos</p>
+          {/* NURTURING */}
+          <TabsContent value="nurturing" className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-semibold">Workflows de Nurturing</h2>
+                <p className="text-xs text-muted-foreground">{workflows.length} workflows · {executions.filter(e => e.status === 'active').length} ativos</p>
+              </div>
+              <Button onClick={() => runNurturing.mutate()} disabled={runNurturing.isPending} variant="outline" size="sm" className="gap-1">
+                <TrendingUp className="w-4 h-4" /> {runNurturing.isPending ? 'Processando...' : 'Rodar runner'}
+              </Button>
             </div>
-            <Button onClick={() => runNurturing.mutate()} disabled={runNurturing.isPending} variant="outline" size="sm" className="gap-1">
-              <TrendingUp className="w-4 h-4" /> {runNurturing.isPending ? 'Processando...' : 'Rodar runner'}
-            </Button>
-          </div>
-          <div className="grid md:grid-cols-2 gap-3">
-            {workflows.map((w) => {
-              const wfExecs = executions.filter((e) => e.workflow_id === w.id);
-              return (
-                <Card key={w.id} variant="outlined">
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-sm">{w.name}</CardTitle>
-                      <Badge variant={w.is_active ? 'default' : 'secondary'} className="text-[10px]">
-                        {w.is_active ? 'Ativo' : 'Pausado'}
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="text-xs space-y-1.5">
-                    <p className="text-muted-foreground">{w.steps.length} steps · {wfExecs.length} enrollments</p>
-                    <div className="flex gap-2 text-[11px]">
-                      <span>🟢 {wfExecs.filter(e => e.status === 'active').length} ativos</span>
-                      <span>✅ {wfExecs.filter(e => e.status === 'completed').length} concluídos</span>
-                      <span>⏸️ {wfExecs.filter(e => e.status === 'paused' || e.status === 'failed').length} pausados</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-            {workflows.length === 0 && (
-              <p className="text-sm text-muted-foreground col-span-full text-center py-8">
-                Nenhum workflow. Crie em <Link to="/nurturing" className="underline">/nurturing</Link>.
-              </p>
-            )}
-          </div>
+            <div className="grid md:grid-cols-2 gap-3">
+              {workflows.map((w) => {
+                const wfExecs = executions.filter((e) => e.workflow_id === w.id);
+                return (
+                  <Card key={w.id} variant="outlined">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-sm">{w.name}</CardTitle>
+                        <Badge variant={w.is_active ? 'default' : 'secondary'} className="text-[10px]">
+                          {w.is_active ? 'Ativo' : 'Pausado'}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="text-xs space-y-1.5">
+                      <p className="text-muted-foreground">{w.steps.length} steps · {wfExecs.length} enrollments</p>
+                      <div className="flex gap-2 text-[11px]">
+                        <span>🟢 {wfExecs.filter(e => e.status === 'active').length} ativos</span>
+                        <span>✅ {wfExecs.filter(e => e.status === 'completed').length} concluídos</span>
+                        <span>⏸️ {wfExecs.filter(e => e.status === 'paused' || e.status === 'failed').length} pausados</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+              {workflows.length === 0 && (
+                <p className="text-sm text-muted-foreground col-span-full text-center py-8">
+                  Nenhum workflow. Crie em <Link to="/nurturing" className="underline">/nurturing</Link>.
+                </p>
+              )}
+            </div>
         </TabsContent>
 
           <TabsContent value="mql" className="space-y-6">
-            <MQLManager 
+            <MQLManager
               criteria={criteria}
               classifications={classifications}
               onHandoff={(id) => handoff.mutate({ id, status: 'sql' })}
@@ -525,8 +536,8 @@ export default function MarketingHub() {
             />
           </TabsContent>
 
-        {/* ATTRIBUTION */}
-        <TabsContent value="attribution" className="space-y-4">
+          {/* ATTRIBUTION */}
+          <TabsContent value="attribution" className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Calcular attribution</CardTitle>
@@ -556,8 +567,29 @@ export default function MarketingHub() {
                   <Input type="number" value={attValue} onChange={(e) => setAttValue(Number(e.target.value))} />
                 </div>
               </div>
-              {attribution && (
-                <AttributionBreakdownChart allocations={attribution.allocations} totalValue={attribution.total_value} />
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  disabled={!attDealId.trim() || serverAttribution.isPending}
+                  onClick={() => serverAttribution.mutate({ deal_id: attDealId.trim(), model: attModel, deal_value: attValue })}
+                >
+                  {serverAttribution.isPending ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <BarChart3 className="w-4 h-4 mr-1" />}
+                  Calcular pela API
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!attDealId.trim()}
+                  onClick={() => setAttSubmitted(attDealId.trim())}
+                >
+                  Consultar direto
+                </Button>
+              </div>
+              {(serverAttribution.data ?? attribution) && (
+                <AttributionBreakdownChart
+                  allocations={(serverAttribution.data ?? attribution)!.allocations}
+                  totalValue={(serverAttribution.data ?? attribution)!.total_value}
+                />
               )}
               {!attDealId && (
                 <p className="text-xs text-muted-foreground italic">

@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from 'react';
 import { motion, useMotionValue, useTransform, PanInfo } from 'framer-motion';
 import { Trash2, Archive } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useHapticFeedback } from '@/hooks/useHapticFeedback';
 
 interface SwipeAction {
   icon: React.ReactNode;
@@ -31,6 +32,8 @@ export function SwipeableListItem({
 }: SwipeableListItemProps) {
   const [, setIsRevealed] = useState(false);
   const constraintsRef = useRef<HTMLDivElement>(null);
+  // PD-3.2: o gesto confirma com vibracao curta ao cruzar o limite.
+  const { warning } = useHapticFeedback();
   const x = useMotionValue(0);
   
   // Transform x position into action opacity
@@ -43,15 +46,17 @@ export function SwipeableListItem({
     const swipeX = info.offset.x;
     
     if (swipeX < -threshold && onDelete) {
+      warning();
       onDelete();
       setIsRevealed(false);
     } else if (swipeX > threshold && onArchive) {
+      warning();
       onArchive();
       setIsRevealed(false);
     } else {
       setIsRevealed(false);
     }
-  }, [threshold, onDelete, onArchive]);
+  }, [threshold, onDelete, onArchive, warning]);
 
   // Only enable on touch devices
   const isTouchDevice = typeof window !== 'undefined' && 'ontouchstart' in window;

@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useYoyComparison } from '@/hooks/useReportsAnalytics';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
 import { Calendar } from 'lucide-react';
+import { AccessibleChart } from '@/components/charts/AccessibleChart';
 
 export const YoyComparisonWidget = React.memo(function YoyComparisonWidget() {
   const currentYear = new Date().getFullYear();
@@ -35,6 +36,16 @@ export const YoyComparisonWidget = React.memo(function YoyComparisonWidget() {
         </div>
       </CardHeader>
       <CardContent>
+        <AccessibleChart
+          title={`Compara??o ano a ano ${year} vs ${year - 1}`}
+          summary={`Compara??o m?s a m?s entre ${year} e ${year - 1}.`}
+          data={yoyData}
+          columns={[
+            { key: 'month_num', label: 'M?s' },
+            { key: 'current_year', label: String(year) },
+            { key: 'previous_year', label: String(year - 1) },
+          ]}
+        >
         <ResponsiveContainer width="100%" height={250}>
           <BarChart data={yoyData}>
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -46,6 +57,7 @@ export const YoyComparisonWidget = React.memo(function YoyComparisonWidget() {
             <Bar dataKey="previous_year" name={`${year - 1}`} fill="hsl(var(--muted-foreground)/0.4)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
+        </AccessibleChart>
       </CardContent>
     </Card>
   );

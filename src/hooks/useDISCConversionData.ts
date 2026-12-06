@@ -29,6 +29,8 @@ export function useDISCConversionData(period: ConversionPeriod) {
     let cancelled = false;
     const fetchMetrics = async () => {
       setLoading(true);
+      // Descarta métricas do usuário anterior antes de recalcular (FE-2).
+      setMetrics([]);
       try {
         // Both queries are independent — run in parallel
         const [{ data: contacts }, { data: interactions }] = await Promise.all([

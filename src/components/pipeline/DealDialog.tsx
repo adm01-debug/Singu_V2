@@ -76,6 +76,8 @@ export function DealDialog({ open, onOpenChange, initialStage = 'lead' }: Props)
   const form = useForm<DealFormValues>({
     // zod v4 + resolvers v5: input (campos) e output (parseado) divergem; o form segue tipado pelo output como na v3.
     resolver: zodResolver(dealSchema) as unknown as Resolver<DealFormValues>,
+    // Validação ao sair do campo: o erro aparece antes de tentar salvar (PD-8.2).
+    mode: 'onBlur',
     defaultValues: {
       titulo: '',
       valor: 0,

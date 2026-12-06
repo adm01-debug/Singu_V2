@@ -17,12 +17,17 @@ interface EnrichResult {
 }
 
 // eslint-disable-next-line sonarjs/cognitive-complexity -- orquestração linear de handler HTTP com muitos guards; refactor rastreado como tech-debt (ADR-020)
+/** Pagina da consulta de contatos externos (EF-10). */
+const EXT_PAGE_SIZE = 1000;
+/** Teto de paginas para nao rodar indefinidamente. */
+const MAX_EXT_PAGES = 20;
+
 Deno.serve(async (req) => {
   const guard = handleCorsAndMethod(req);
   if (guard) return guard;
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const limited = limiter.check(ip, req);
+  const limited = await limiter.checkAsync(ip, req);
   if (limited) return limited;
 
   const authResult = await withAuth(req);
@@ -85,15 +90,22 @@ Deno.serve(async (req) => {
 
     if (allVariants.length > 0) {
       // Use OR filter: whatsapp.in.(...) OR phone.in.(...)
-      const { data: extResults } = await externalSupabase
-        .from('contacts')
-        .select('id, company_id, first_name, last_name, cargo, whatsapp, phone, email')
-        .or(`whatsapp.in.(${allVariants.join(',')}),phone.in.(${allVariants.join(',')})`)
-        .limit(1000);
+      // EF-10: paginado. Antes, um lote com mais de 1000 contatos externos ficava
+      // truncado e os variantes do fim nunca eram enriquecidos, sem aviso.
+      for (let page = 0; page < MAX_EXT_PAGES; page++) {
+        const { data: extResults } = await externalSupabase
+          .from('contacts')
+          .select('id, company_id, first_name, last_name, cargo, whatsapp, phone, email')
+          .or(`whatsapp.in.(${allVariants.join(',')}),phone.in.(${allVariants.join(',')})`)
+          .order('id', { ascending: true })
+          .range(page * EXT_PAGE_SIZE, (page + 1) * EXT_PAGE_SIZE - 1);
 
-      for (const ext of (extResults ?? []) as ExtContact[]) {
-        if (ext.whatsapp) extContactMap.set(ext.whatsapp, ext);
-        if (ext.phone && !extContactMap.has(ext.phone)) extContactMap.set(ext.phone, ext);
+        const pageRows = (extResults ?? []) as ExtContact[];
+        for (const ext of pageRows) {
+          if (ext.whatsapp) extContactMap.set(ext.whatsapp, ext);
+          if (ext.phone && !extContactMap.has(ext.phone)) extContactMap.set(ext.phone, ext);
+        }
+        if (pageRows.length < EXT_PAGE_SIZE) break;
       }
     }
 

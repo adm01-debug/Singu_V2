@@ -6,6 +6,8 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { RefreshCw } from 'lucide-react';
 import { AnalyticsFilters } from '@/components/company-analytics/AnalyticsFilters';
 import { InterestsCloud } from '@/components/company-analytics/InterestsCloud';
 import { ActivityTimeline } from '@/components/company-analytics/ActivityTimeline';
@@ -25,7 +27,7 @@ const CompanyProfileAnalytics = () => {
   const days = parseDays(searchParams.get('days'));
   const contactId = searchParams.get('contact');
 
-  const { data, isLoading, error } = useCompanyProfileAnalytics(companyId, {
+  const { data, isLoading, error, refetch, isFetching } = useCompanyProfileAnalytics(companyId, {
     days,
     contactId,
   });
@@ -66,15 +68,19 @@ const CompanyProfileAnalytics = () => {
         <div className="px-4 md:px-6 py-6 space-y-6">
           {error && (
             <Card>
-              <CardContent className="pt-6">
-                <p className="text-sm text-destructive">
+              <CardContent className="pt-6 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-destructive" role="alert">
                   Erro ao carregar analytics: {error instanceof Error ? error.message : 'desconhecido'}
                 </p>
+                <Button size="sm" variant="outline" onClick={() => void refetch()} disabled={isFetching}>
+                  <RefreshCw className={isFetching ? 'h-4 w-4 mr-2 animate-spin' : 'h-4 w-4 mr-2'} />
+                  Tentar novamente
+                </Button>
               </CardContent>
             </Card>
           )}
 
-          {isLoading || !data ? (
+          {error && !data ? null : isLoading || !data ? (
             <div className="space-y-6">
               <Skeleton className="h-10 w-full max-w-md" />
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

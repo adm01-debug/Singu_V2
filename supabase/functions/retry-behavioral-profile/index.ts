@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     if (!isAdmin) {
       return json({ error: "Acesso negado: requer admin", requestId }, 403, cors);
     }
-    const limited = limiter.check(callerId, req);
+    const limited = await limiter.checkAsync(callerId, req);
     if (limited) return limited;
 
     // 3) Valida input

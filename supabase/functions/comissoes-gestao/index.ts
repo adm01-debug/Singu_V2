@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
   const chamador = auth;
 
   // Limite por chamador, não por origem: a chave é o uid de quem está logado.
-  const limite = limiter.check(chamador, req);
+  const limite = await limiter.checkAsync(chamador, req);
   if (limite) return limite;
 
   const { body, error: bodyError } = await guardBody(req, 8 * 1024);

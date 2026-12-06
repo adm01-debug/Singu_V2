@@ -1,8 +1,10 @@
-  import { useEffect } from 'react';
+import { useEffect } from 'react';
 
 /**
  * Hook that warns users before navigating away when there are unsaved changes.
- * Uses beforeunload for browser/tab close warnings.
+ * Cobre fechar aba (beforeunload). Aviso em navegação interna não é feito aqui:
+ * um `confirm()` global em captura bloquearia também o "Cancelar" e o "Salvar" do
+ * próprio modal (o clique sai primeiro da árvore React e é capturado antes).
  */
 export function useUnsavedChangesGuard(hasUnsavedChanges: boolean, message?: string) {
   const defaultMessage = 'Você tem alterações não salvas. Deseja realmente sair?';
@@ -22,7 +24,7 @@ export function useUnsavedChangesGuard(hasUnsavedChanges: boolean, message?: str
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [hasUnsavedChanges, warningMessage]);
 
-    return {
-      isBlocked: false,
-    };
+  return {
+    isBlocked: false,
+  };
 }

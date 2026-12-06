@@ -181,7 +181,17 @@ export function captureError(
 }
 
 // Captura exceções não tratadas
+let globalHandlersInitialized = false;
+
+/** S? para testes: libera a reinicializa??o dos handlers globais entre casos. */
+export function resetGlobalErrorHandlersForTests(): void {
+  globalHandlersInitialized = false;
+}
+
 export function initGlobalErrorHandlers(): void {
+  if (globalHandlersInitialized) return;
+  globalHandlersInitialized = true;
+
   supabase.auth.onAuthStateChange((_event, session) => {
     if (reportingSession?.user.id !== session?.user.id) errorBuffer.length = 0;
     reportingSession = session;

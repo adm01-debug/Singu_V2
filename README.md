@@ -36,7 +36,7 @@ SINGU é um CRM construído para equipes que tratam relacionamento como ativo es
 
 ## 🛠️ Stack
 
-- **Frontend**: Vite 5 + React 18 + TypeScript 5.8 + Tailwind 3 + shadcn/ui (Radix)
+- **Frontend**: Vite 6 + React 18 + TypeScript 5.9 + Tailwind 3 + shadcn/ui (Radix)
 - **State**: TanStack Query 5 + Zustand 5
 - **Forms**: React Hook Form + Zod
 - **Backend**: Supabase (Postgres + Auth + Storage + Edge Functions)
@@ -86,7 +86,6 @@ npm run dev
  de CI e pelo relatório de auditoria mais recente.
 
  - **Relatório Completo (Markdown)**: [audit_report.md](./audit_report.md)
- - **Relatório Completo (PDF)**: [audit_report.pdf](./audit_report.pdf)
  - **Arquivo de Backup**: Disponível na pasta `docs/`
 
  ## 🗂️ Estrutura do projeto
@@ -107,10 +106,10 @@ singu/
 │   └── types/                   # TypeScript types compartilhados
 ├── supabase/
 │   ├── config.toml              # Configuração das edge functions
-│   ├── functions/               # 31 Edge Functions (Deno)
+│   ├── functions/               # 116 Edge Functions (Deno)
 │   │   ├── _shared/             # Helpers compartilhados (auth, CORS)
 │   │   └── health/              # Health check endpoint (SRE)
-│   └── migrations/              # ~50 migrations SQL versionadas
+│   └── migrations/              # migrations SQL versionadas (uma por mudança de schema)
 ├── docs/
 │   └── adr/                     # Architecture Decision Records
 └── public/                      # Assets estáticos + PWA icons
@@ -153,7 +152,7 @@ Decisões técnicas fundamentais estão documentadas em [ADRs](docs/adr/README.m
 ## 🧪 Testes
 
 ```bash
-npm run test           # 4.470 testes automatizados
+npm test               # 7.281 testes automatizados (suite de unidade)
 npm run test -- --coverage  # Com relatório de cobertura
 ```
 

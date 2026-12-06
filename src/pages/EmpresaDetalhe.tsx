@@ -23,6 +23,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { EntityDetailPageSkeleton } from '@/components/skeletons/PageSkeletons';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FavoriteToggleButton } from '@/components/favorites/FavoriteToggleButton';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { CompanyForm } from '@/components/forms/CompanyForm';
 import { ContactForm } from '@/components/forms/ContactForm';
@@ -241,6 +242,12 @@ const EmpresaDetalhe = () => {
               <Button className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0"><PieChart className="w-4 h-4 mr-2" />Analytics do Perfil</Button>
             </Link>
             <Button className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0" onClick={() => setIsAddContactOpen(true)}><Plus className="w-4 h-4 mr-2" />Novo Contato</Button>
+            <FavoriteToggleButton
+              entityType="company"
+              entityId={id!}
+              entityLabel={company.name}
+              className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0"
+            />
             <Button className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0" onClick={() => setIsEditOpen(true)}><Edit className="w-4 h-4 mr-2" />Editar</Button>
           </div>
         </div>

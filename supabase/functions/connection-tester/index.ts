@@ -158,7 +158,7 @@ Deno.serve(async (req) => {
 
     userId = authResult;
 
-    const rl = limiter.check(userId, req);
+    const rl = await limiter.checkAsync(userId, req);
     if (rl) return rl;
 
     const vct = validate(rawBody, {

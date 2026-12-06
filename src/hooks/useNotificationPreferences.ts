@@ -29,6 +29,65 @@ const DEFAULTS: Omit<NotificationPreferences, 'user_id'> = {
   digest_mode: 'immediate',
 };
 
+const URGENCY_RANK: Record<Urgency, number> = { critical: 3, high: 2, normal: 1, low: 0 };
+
+/** Severidade do alerta (tabela `alerts`) → urgência das preferências. */
+export function severityToUrgency(severity?: string | null): Urgency {
+  switch ((severity ?? '').toLowerCase()) {
+    case 'critical':
+    case 'urgent':
+    case 'alta':
+    case 'high':
+      return 'high';
+    case 'low':
+    case 'baixa':
+      return 'low';
+    case 'normal':
+    case 'medium':
+    case 'media':
+    case 'média':
+      return 'normal';
+    default:
+      return 'normal';
+  }
+}
+
+/**
+ * Decide se uma notificação deve aparecer agora (PD-9.1/PD-9.5).
+ * Respeita canal `in_app`, quiet hours (janela que cruza a meia-noite) e
+ * silêncio de fim de semana. Críticos nunca são silenciados.
+ */
+export function isWithinDeliveryWindow(
+  prefs: Pick<NotificationPreferences, 'quiet_hours_start' | 'quiet_hours_end' | 'weekend_silence' | 'enabled_channels'>,
+  now: Date = new Date(),
+): boolean {
+  if (!prefs.enabled_channels?.includes('in_app')) return false;
+  const start = prefs.quiet_hours_start;
+  const end = prefs.quiet_hours_end;
+  if (typeof start === 'number' && typeof end === 'number' && start !== end) {
+    const hour = now.getHours();
+    const inQuiet = start < end ? hour >= start && hour < end : hour >= start || hour < end;
+    if (inQuiet) return false;
+  }
+  if (prefs.weekend_silence) {
+    const day = now.getDay();
+    if (day === 0 || day === 6) return false;
+  }
+  return true;
+}
+
+/** Maior urgência entre as preferências de quiet hours e a severidade do item. */
+export function shouldDeliver(
+  prefs: Pick<NotificationPreferences, 'quiet_hours_start' | 'quiet_hours_end' | 'weekend_silence' | 'enabled_channels'>,
+  urgency: Urgency,
+  now: Date = new Date(),
+): boolean {
+  if (URGENCY_RANK[urgency] >= URGENCY_RANK.critical) return true;
+  // 'high' = alerta que precisa de ação: atravessa o silêncio noturno/fim de semana.
+  if (URGENCY_RANK[urgency] >= URGENCY_RANK.high) return prefs.enabled_channels?.includes('in_app') ?? false;
+  return isWithinDeliveryWindow(prefs, now);
+}
+
 export function useNotificationPreferences() {
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -75,4 +134,13 @@ export function useNotificationPreferences() {
   });
 
   return { ...query, save };
+}
+
+/** Preferências prontas para o filtro do sino; enquanto não carregam, nada é silenciado. */
+export function useNotificationDelivery() {
+  const prefs = useNotificationPreferences();
+  const data = prefs.data;
+  const accepts = (urgency: Urgency, now: Date = new Date()) =>
+    !data || shouldDeliver(data, urgency, now);
+  return { accepts, isLoading: prefs.isLoading };
 }

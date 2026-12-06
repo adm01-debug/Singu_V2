@@ -4,7 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area, LineChart, Line, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from 'recharts';
-import { TrendingUp, TrendingDown, Minus, Users, DollarSign, Target, AlertTriangle, Sun, Building2, Radio } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Users, DollarSign, Target, AlertTriangle, Sun, Building2, Radio, Download } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { exportSvgContainerAsPng, slugifyFilename } from '@/lib/chartExport';
 import {
   useConversionFunnel,
   useParetoCustomers,
@@ -77,6 +80,33 @@ function PeriodComparisonCards() {
 
 // ── Conversion Funnel ──────────────────────────────
 
+function ChartTitleWithExport({ title, children }: { title: string; children: React.ReactNode }) {
+  const headerRef = React.useRef<HTMLDivElement>(null);
+
+  const handleExport = async () => {
+    const container = headerRef.current?.closest('[data-slot="card"], .rounded-xl, .rounded-lg') as HTMLElement | null;
+    const ok = await exportSvgContainerAsPng(container, slugifyFilename(`relatorio-${title}`));
+    if (ok) toast.success('Grafico exportado em PNG');
+    else toast.error('Nao foi possivel exportar este grafico');
+  };
+
+  return (
+    <div ref={headerRef} className="flex items-center justify-between gap-2">
+      <CardTitle className="text-sm">{children}</CardTitle>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        className="shrink-0 text-muted-foreground hover:text-foreground"
+        aria-label={`Exportar grafico ${title} em PNG`}
+        title="Exportar PNG"
+        onClick={handleExport}
+      >
+        <Download className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+}
 function ConversionFunnelChart() {
   const { data: funnel, isLoading } = useConversionFunnel(30);
   if (isLoading) return <Skeleton className="h-64" />;
@@ -85,7 +115,7 @@ function ConversionFunnelChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm">Funil de Conversão</CardTitle>
+        <ChartTitleWithExport title="Funil de Conversão">Funil de Conversão</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
@@ -112,9 +142,7 @@ function LossReasonsChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 text-destructive" /> Motivos de Perda
-        </CardTitle>
+        <ChartTitleWithExport title="Motivos de Perda"><AlertTriangle className="h-4 w-4 text-destructive" /> Motivos de Perda</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
@@ -140,7 +168,7 @@ function TrendChart() {
   return (
     <Card className="md:col-span-2">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm">Tendência (6 meses)</CardTitle>
+        <ChartTitleWithExport title="Tendência (6 meses)">Tendência (6 meses)</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
@@ -167,7 +195,7 @@ function ParetoList() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm">Top Clientes (Pareto 80/20)</CardTitle>
+        <ChartTitleWithExport title="Top Clientes (Pareto 80/20)">Top Clientes (Pareto 80/20)</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <div className="space-y-2 max-h-[250px] overflow-y-auto">
@@ -199,9 +227,7 @@ function SeasonalityChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm flex items-center gap-2">
-          <Sun className="h-4 w-4 text-warning" /> Sazonalidade por Mês do Ano (12 meses)
-        </CardTitle>
+        <ChartTitleWithExport title="Sazonalidade por Mês do Ano (12 meses)"><Sun className="h-4 w-4 text-warning" /> Sazonalidade por Mês do Ano (12 meses)</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
@@ -230,9 +256,7 @@ function IndustryChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-primary" /> Análise por Indústria
-        </CardTitle>
+        <ChartTitleWithExport title="Análise por Indústria"><Building2 className="h-4 w-4 text-primary" /> Análise por Indústria</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>
@@ -265,9 +289,7 @@ function ChannelChart() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm flex items-center gap-2">
-          <Radio className="h-4 w-4 text-info" /> Efetividade por Canal
-        </CardTitle>
+        <ChartTitleWithExport title="Efetividade por Canal"><Radio className="h-4 w-4 text-info" /> Efetividade por Canal</ChartTitleWithExport>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={250}>

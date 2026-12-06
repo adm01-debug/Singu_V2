@@ -81,7 +81,7 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
   const outcomes: Record<string, unknown> = {};
   await withHandler("process-webhook-dlq", async req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
-    if (req.method === "GET" && table === "incoming_webhook_dlq") {
+    if (req.method === "POST" && table === "claim_webhook_dlq_batch") {
       return Response.json(["ativo", "ausente", "inativo"].map((id, i) => ({ id, webhook_id: id,
         payload: { nome: "Maria" }, attempts: i, max_attempts: 5 })));
     }
@@ -92,10 +92,6 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
     if (table === "incoming_webhook_dlq" && req.method === "PATCH") {
       const params = new URL(req.url).searchParams;
       const body = await req.json();
-      if (body.status === "processing") {
-        assertEquals(params.get("status"), "eq.pending");
-        return Response.json(["ativo", "ausente", "inativo"].map(id => ({ id })));
-      }
       assertEquals(params.get("status"), "eq.processing");
       const id = params.get("id")!.replace(/^eq\./, "");
       outcomes[id] = body.status;
@@ -270,4 +266,75 @@ Deno.test("nurturing envia email real e aguarda builders e RPC mesmo com falhas 
     assertEquals(writes.filter(table => ["tasks", "interactions", "increment_workflow_completed", "send-transactional-email"].includes(table)).sort(),
       ["increment_workflow_completed", "increment_workflow_completed", "increment_workflow_completed", "interactions", "send-transactional-email", "tasks"]);
   });
+});
+
+Deno.test("nurturing so avanca passo de WhatsApp com id de mensagem devolvido pelo provedor", async () => {
+  const escritas: string[] = [];
+  const envios: unknown[] = [];
+  await withHandler("nurturing-runner", async req => {
+    const url = new URL(req.url);
+    const table = url.pathname.split("/").pop()!;
+    if (url.pathname.startsWith("/message/sendText/")) {
+      envios.push(await req.json());
+      return Response.json({ key: { id: "zap-msg-1" } });
+    }
+    if (req.method === "GET" && table === "nurturing_executions") return Response.json([
+      { id: "exec-zap", user_id: owner, contact_id: contact, workflow_id: "zap", current_step: 0 },
+    ]);
+    if (req.method === "GET" && table === "nurturing_workflows") return Response.json([
+      { id: "zap", steps: [{ type: "whatsapp", content: "Ola, tudo bem?" }, { type: "wait", delay_days: 2 }] },
+    ]);
+    if (req.method === "GET" && table === "contacts") return Response.json([
+      { id: contact, first_name: "Maria", last_name: null, email: "maria@example.test" },
+    ]);
+    if (req.method === "GET" && table === "contact_phones") return Response.json([
+      { contact_id: contact, numero_normalizado: "+55 11 99999-0000", is_primary: true, is_whatsapp: true },
+    ]);
+    escritas.push(table);
+    return table === "nurturing_executions" || table === "interactions"
+      ? new Response(null, { status: 204 })
+      : denied();
+  }, async submit => {
+    const response = await submit({}, { "x-cron-secret": "cron-teste" });
+    assertEquals(response.status, 200);
+    const stats = (await response.json()).stats;
+    assertEquals(stats.processed, 1);
+    assertEquals(stats.advanced, 1);
+    assertEquals(envios, [{ number: "5511999990000", text: "Ola, tudo bem?" }]);
+    assertEquals(escritas.includes("interactions"), true);
+    assertEquals(escritas.includes("nurturing_executions"), true);
+  }, false, base => ({ EVOLUTION_API_URL: base, EVOLUTION_API_KEY: "evolution-teste", EVOLUTION_INSTANCE_NAME: "teste" }));
+});
+
+Deno.test("nurturing nao avanca passo de WhatsApp quando o provedor nao confirma", async () => {
+  const pausas: string[] = [];
+  await withHandler("nurturing-runner", async req => {
+    const url = new URL(req.url);
+    const table = url.pathname.split("/").pop()!;
+    if (req.method === "GET" && table === "nurturing_executions") return Response.json([
+      { id: "exec-zap", user_id: owner, contact_id: contact, workflow_id: "zap", current_step: 0 },
+    ]);
+    if (req.method === "GET" && table === "nurturing_workflows") return Response.json([
+      { id: "zap", steps: [{ type: "whatsapp", content: "Ola" }, { type: "wait", delay_days: 2 }] },
+    ]);
+    if (req.method === "GET" && table === "contacts") return Response.json([
+      { id: contact, first_name: "Maria", last_name: null, email: "maria@example.test" },
+    ]);
+    if (req.method === "GET" && table === "contact_phones") return Response.json([
+      { contact_id: contact, numero_normalizado: "5511999990000", is_primary: true, is_whatsapp: true },
+    ]);
+    if (req.method === "POST" && url.pathname.startsWith("/message/sendText/")) {
+      return Response.json({ status: "PENDING" });
+    }
+    if (req.method === "POST") pausas.push(await req.text());
+    return url.pathname.endsWith("/nurturing_executions") ? new Response(null, { status: 204 }) : denied();
+  }, async submit => {
+    const response = await submit({}, { "x-cron-secret": "cron-teste" });
+    assertEquals(response.status, 200);
+    const stats = (await response.json()).stats;
+    assertEquals(stats.failed, 1);
+    assertEquals(stats.advanced, 0);
+    assertEquals(pausas.length, 1, JSON.stringify(pausas));
+    assertEquals(pausas[0].includes("WhatsApp nao confirmado"), true, JSON.stringify(pausas));
+  }, false, base => ({ EVOLUTION_API_URL: base, EVOLUTION_API_KEY: "evolution-teste", EVOLUTION_INSTANCE_NAME: "teste" }));
 });

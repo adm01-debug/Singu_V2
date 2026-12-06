@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
  import { Mail, Plus, Send, FileEdit, Trash2, Eye, Clock, CheckCircle2, Search, BarChart3, Megaphone } from 'lucide-react';
  import { Link } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +13,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useEmailCampaigns, EmailCampaign } from '@/hooks/useEmailCampaigns';
 import { SegmentBuilderPanel } from '@/components/segmentation/SegmentBuilderPanel';
+import { useContactSegmentation } from '@/hooks/useContactSegmentation';
+import { Switch } from '@/components/ui/switch';
 import { CampaignDetailDrawer } from '@/components/campaigns/CampaignDetailDrawer';
 import { EmailBuilder } from '@/components/email-builder/EmailBuilder';
 import type { EmailBlock } from '@/components/email-builder/types';
@@ -29,6 +30,8 @@ const STATUS_CONFIG = {
 
 export default function Campanhas() {
   const { campaigns, isLoading, create, remove, sendCampaign, stats } = useEmailCampaigns();
+  const { segmentConfig, filteredContacts } = useContactSegmentation();
+  const [segmentoNaCampanha, setSegmentoNaCampanha] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -56,13 +59,15 @@ export default function Campanhas() {
       subject,
       content_text: hasBlocks ? renderBlocksToText(blocks) : contentText,
       content_html: hasBlocks ? renderBlocksToHtml(blocks) : null,
+      segment_filter: segmentoNaCampanha ? segmentConfig : {},
     });
+    setSegmentoNaCampanha(false);
     setName(''); setSubject(''); setContentText(''); setBlocks([]);
     setShowNew(false);
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Campanhas | SINGU</title>
         <meta name="description" content="Gerencie campanhas de email marketing com segmentação e métricas." />
@@ -179,8 +184,10 @@ export default function Campanhas() {
                               className="h-7 text-xs"
                               onClick={() => sendCampaign.mutate(campaign.id)}
                               disabled={sendCampaign.isPending}
+                            
+                              title="Prepara os destinatários da campanha. O disparo depende do serviço de entrega, que ainda não está integrado."
                             >
-                              <Send className="h-3 w-3 mr-1" /> Enviar
+                              <Send className="h-3 w-3 mr-1" /> Preparar envio
                             </Button>
                           )}
                           <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-destructive" aria-label="Excluir campanha" onClick={() => remove.mutate(campaign.id)}>
@@ -227,6 +234,22 @@ export default function Campanhas() {
                   <Textarea value={contentText} onChange={e => setContentText(e.target.value)} placeholder="Escreva o conteúdo do email..." className="text-xs min-h-[200px]" />
                 </TabsContent>
               </Tabs>
+              <div className="flex items-center justify-between rounded-md border border-border/60 px-3 py-2">
+                <div className="space-y-0.5">
+                  <Label htmlFor="campanha-segmento" className="text-xs">Usar o segmento montado abaixo</Label>
+                  <p className="text-[11px] text-muted-foreground">
+                    {segmentConfig.filters.length === 0
+                      ? 'Nenhum filtro ativo: a campanha vale para todos os contatos com email.'
+                      : `${segmentConfig.filters.length} filtro(s) — ${filteredContacts.length} contato(s) atingido(s). Quem estiver fora do segmento não recebe.`}
+                  </p>
+                </div>
+                <Switch
+                  id="campanha-segmento"
+                  checked={segmentoNaCampanha && segmentConfig.filters.length > 0}
+                  disabled={segmentConfig.filters.length === 0}
+                  onCheckedChange={setSegmentoNaCampanha}
+                />
+              </div>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setShowNew(false)} className="text-xs">Cancelar</Button>
@@ -242,6 +265,6 @@ export default function Campanhas() {
           onOpenChange={(o) => { if (!o) setSelectedCampaign(null); }}
         />
       </div>
-    </AppLayout>
+    </>
   );
 }

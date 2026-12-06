@@ -21,10 +21,11 @@ function queryResult(data: unknown, error: Error | null = null) {
   const response = Promise.resolve({ data, error });
   const query = {
     select: vi.fn(), eq: vi.fn(), order: vi.fn(), limit: vi.fn(), in: vi.fn(), insert: vi.fn(),
-    update: vi.fn(), range: vi.fn(), not: vi.fn(), then: response.then.bind(response),
+    update: vi.fn(), range: vi.fn(), not: vi.fn(), maybeSingle: vi.fn(), single: vi.fn(),
+    then: response.then.bind(response),
   };
   for (const method of [query.select, query.eq, query.order, query.limit, query.in, query.insert,
-    query.update, query.range, query.not]) method.mockReturnValue(query);
+    query.update, query.range, query.not, query.maybeSingle, query.single]) method.mockReturnValue(query);
   return query;
 }
 

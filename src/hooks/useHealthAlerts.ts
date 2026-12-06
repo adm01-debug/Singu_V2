@@ -81,6 +81,9 @@ function useHealthAlertsFetch(userId?: string) {
 
   useEffect(() => {
     const signal = { cancelled: false };
+    // Troca de usuário não pode exibir os alertas da sessão anterior (FE-2).
+    setAlerts([]);
+    setLoading(true);
     fetchAlerts(signal);
     return () => { signal.cancelled = true; };
   }, [fetchAlerts]);

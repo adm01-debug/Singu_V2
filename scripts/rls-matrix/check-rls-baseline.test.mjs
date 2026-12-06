@@ -224,8 +224,49 @@ test('o baseline versionado é válido e passa quando o banco responde exatament
   assert.equal(readFileSync(BASELINE_REAL, 'utf8'), antes);
 });
 
+test('conta de teste com papel: reprova nomeando a persona, nao a policy', async (t) => {
+  const b = base({ user_roles: { anon: -1, authenticated_sem_role: 0 }, suppliers: { anon: -1, authenticated_sem_role: 3 } });
+  const m = await mock(t, (tb, p) => {
+    if (p === 'anon') return negado(401);
+    return linhas(tb === 'user_roles' ? 1 : tb === 'suppliers' ? 4 : 0);
+  });
+  for (const args of [[], ['--update']]) {
+    const r = await rodar(t, { url: m.url, baseline: b, args });
+    assert.equal(r.code, 1, r.out + r.err);
+    assert.match(r.err, /PERSONA INVALIDA: a conta de TEST_USER_EMAIL tem 1 papel/);
+    assert.doesNotMatch(r.err, /REGRESSAO/);
+    assert.doesNotMatch(r.err, /baseline atualizado/);
+  }
+});
+
 test('--help sai 0 sem exigir variáveis', async (t) => {
   const r = await rodar(t, { url: '', baseline: DOIS, args: ['--help'], env: { SUPABASE_ANON_KEY: '' } });
   assert.equal(r.code, 0);
   assert.match(r.out, /Uso:/);
+});
+
+test('papel concedido à conta de CI reprova como PERSONA INVALIDA, não como regressão de policy', async (t) => {
+  const baseline = base({ user_roles: { anon: -1, authenticated_sem_role: 0 }, contacts: { anon: -1, authenticated_sem_role: 0 } });
+  const rotas = (tb, p) => (p === 'anon' ? negado(403) : linhas(tb === 'user_roles' ? 1 : 0));
+
+  const m = await mock(t, rotas);
+  const r = await rodar(t, { url: m.url, baseline });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /PERSONA INVALIDA: a conta de TEST_USER_EMAIL passou a ter 1 papel\(is\) em user_roles/);
+  assert.doesNotMatch(r.err, /REGRESSAO DE EXPOSICAO/);
+
+  // --update nao pode fixar a persona errada como se fosse o novo normal.
+  const m2 = await mock(t, rotas);
+  const u = await rodar(t, { url: m2.url, baseline, args: ['--update'] });
+  assert.equal(u.code, 1);
+  assert.match(u.err, /PERSONA INVALIDA/);
+  assert.equal(JSON.parse(u.ler()).tabelas.user_roles.authenticated_sem_role, 0);
+});
+
+test('persona sem papel segue passando (user_roles em 0)', async (t) => {
+  const baseline = base({ user_roles: { anon: -1, authenticated_sem_role: 0 } });
+  const m = await mock(t, (_tb, p) => (p === 'anon' ? negado(403) : linhas(0)));
+  const r = await rodar(t, { url: m.url, baseline });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /nenhuma regressao/);
 });

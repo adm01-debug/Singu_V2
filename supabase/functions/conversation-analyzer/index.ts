@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
   if (auth instanceof Response) return auth;
   const userId = auth;
 
-  const limited = limiter.check(userId, req);
+  const limited = await limiter.checkAsync(userId, req);
   if (limited) return limited;
 
   const { body: rawBody, error: bodyError } = await guardBody(req);
@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
 
   const { data: interaction, error: intErr } = await supabase
     .from("interactions")
-    .select("id, user_id, contact_id, content, type, title")
+    .select("id, user_id, contact_id, content, type, duracao_segundos, title")
     .eq("id", interactionId)
     .eq("user_id", userId)
     .maybeSingle();
@@ -261,6 +261,7 @@ ${interaction.content.slice(0, 12000)}`;
       user_id: userId,
       interaction_id: interactionId,
       contact_id: interaction.contact_id,
+      duration_seconds: interaction.duracao_segundos ?? null,
       talk_ratio_rep: analysis.talk_ratio_rep,
       talk_ratio_customer: analysis.talk_ratio_customer,
       longest_monologue_seconds: analysis.longest_monologue_seconds ?? null,

@@ -7,17 +7,23 @@
    totalSubmissions: number;
    activeNurturing: number;
    totalSQLs: number;
+   /** HF-09: investimento e receita reais das campanhas; o ROI so aparece com os dois. */
+   spend: number;
+   revenue: number;
  }
  
-  export function MarketingStats({ totalViews, totalSubmissions, activeNurturing, totalSQLs }: MarketingStatsProps) {
+  export function MarketingStats({ totalViews, totalSubmissions, activeNurturing, totalSQLs, spend, revenue }: MarketingStatsProps) {
+    // HF-09: o card exibia 'ROI Estimado 12.4x' literal. Agora sai de
+    // receita/investimento das campanhas e fica indisponivel quando falta um dos dois.
+    const roi = spend > 0 && revenue > 0 ? `${(revenue / spend).toFixed(2).replace('.', ',')}x` : null;
     const stats = [
       { label: 'Lead Magnets', value: totalViews, sub: 'Total de visualizações', icon: Eye, color: 'text-blue-500', bg: 'bg-blue-500/10' },
       { label: 'Submissões', value: totalSubmissions, sub: 'Conversões em forms', icon: FileText, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
       { label: 'MQLs → SQLs', value: totalSQLs, sub: 'Prontos para vendas', icon: Users, color: 'text-primary', bg: 'bg-primary/10' },
       { 
-        label: 'ROI Estimado', 
-        value: '12.4x', 
-        sub: 'Retorno sobre investimento', 
+        label: 'ROI Realizado', 
+        value: roi ?? 'Sem dado', 
+        sub: roi ? 'Receita / investimento das campanhas' : 'Registre investimento e receita', 
         icon: TrendingUp, 
         color: 'text-purple-500', 
         bg: 'bg-purple-500/10',

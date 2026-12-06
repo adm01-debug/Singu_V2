@@ -5,8 +5,31 @@
  import { useContactSegmentation } from '@/hooks/useContactSegmentation';
  import { Filter, Trash2, Users, Sparkles, MessageSquare, Target, Zap } from 'lucide-react';
  import { motion, AnimatePresence } from 'framer-motion';
+ import { useNavigate } from 'react-router-dom';
+ import { toast } from 'sonner';
+ import { exportToCSV } from '@/lib/export-utils';
  
  export function BehavioralSegmentation() {
+   const navigate = useNavigate();
+   // HF-16: os tres CTAs ("Automacao" por contato, "Criar Campanha de Email" e
+   // "Exportar Lista de Publico") nao tinham handler e nao faziam nada.
+   const abrirAutomacao = (contactId: string) => navigate(`/sequencias?contato=${contactId}`);
+   const criarCampanha = () => navigate('/campanhas?novo=1');
+   const exportarPublico = () => {
+     if (!filteredContacts.length) { toast.error('Nenhum contato no publico filtrado'); return; }
+     exportToCSV(
+       filteredContacts.map(c => ({
+         id: c.id,
+         nome: [c.first_name, c.last_name].filter(Boolean).join(' '),
+         email: c.email ?? '',
+         disc: c.disc_primary ?? '',
+         vak: c.vak_primary ?? '',
+         estagio: c.relationship_stage ?? '',
+       })),
+       'publico-comportamental'
+     );
+     toast.success(`${filteredContacts.length} contatos exportados`);
+   };
    const { 
      segment, addFilter, removeFilter, setLogic, clearFilters, 
      filteredContacts, availableFields 
@@ -173,7 +196,7 @@
                                {c.relationship_stage}
                              </td>
                              <td className="p-3 text-right">
-          <Button variant="ghost" size="icon" aria-label="Automação" className="h-7 w-7">
+          <Button variant="ghost" size="icon" aria-label="Automação" className="h-7 w-7" onClick={() => abrirAutomacao(c.id)}>
                                  <Zap className="w-3.5 h-3.5 text-primary" />
                                </Button>
                              </td>
@@ -233,10 +256,10 @@
                  </CardTitle>
                </CardHeader>
                <CardContent className="space-y-3">
-                 <Button className="w-full justify-start gap-2 h-9 text-xs" size="sm">
+                 <Button className="w-full justify-start gap-2 h-9 text-xs" size="sm" onClick={criarCampanha}>
                    <MessageSquare className="w-3.5 h-3.5" /> Criar Campanha de Email
                  </Button>
-                 <Button variant="outline" className="w-full justify-start gap-2 h-9 text-xs" size="sm">
+                 <Button variant="outline" className="w-full justify-start gap-2 h-9 text-xs" size="sm" onClick={exportarPublico}>
                    <Users className="w-3.5 h-3.5" /> Exportar Lista de Público
                  </Button>
                </CardContent>

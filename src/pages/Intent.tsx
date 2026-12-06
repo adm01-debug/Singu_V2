@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,7 +40,7 @@ export default function IntentPage() {
   }, [signals, accountScores]);
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Intent Data — SINGU CRM</title>
         <meta name="description" content="Sinais de intenção de compra first-party, score por conta e contato e contas hot." />
@@ -175,7 +174,7 @@ export default function IntentPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }
 

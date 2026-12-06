@@ -50,10 +50,24 @@ const NeuroPortfolioDashboard = () => {
     ];
   }, [brainDistribution, portfolioStimuli, contacts.length]);
 
+  // HF-03: contato sem perfil DISC nao e "moderado" ? antes era classificado
+  // assim e inflava a fatia do meio com quem nunca foi analisado.
   const decisionSpeedData = useMemo(() => {
-    let impulsive = 0, moderate = 0, analytical = 0;
-    contacts.forEach(c => { const b = c.behavior as { discProfile?: string } | null; const d = b?.discProfile as string | null; if (d === 'D') impulsive++; else if (d === 'C') analytical++; else moderate++; });
-    return [{ name: 'Impulsivo', value: impulsive, color: '#EF4444' }, { name: 'Moderado', value: moderate, color: '#F59E0B' }, { name: 'Analítico', value: analytical, color: '#3B82F6' }];
+    let impulsive = 0, moderate = 0, analytical = 0, semPerfil = 0;
+    contacts.forEach(c => {
+      const b = c.behavior as { discProfile?: string } | null;
+      const d = b?.discProfile as string | null;
+      if (d === 'D') impulsive++;
+      else if (d === 'C') analytical++;
+      else if (d === 'I' || d === 'S') moderate++;
+      else semPerfil++;
+    });
+    const dados = [
+      { name: 'Impulsivo', value: impulsive, color: '#EF4444' },
+      { name: 'Moderado', value: moderate, color: '#F59E0B' },
+      { name: 'Analítico', value: analytical, color: '#3B82F6' },
+    ];
+    return semPerfil ? [...dados, { name: 'Sem perfil DISC', value: semPerfil, color: '#94A3B8' }] : dados;
   }, [contacts]);
 
   const totalWithProfile = brainPieData.reduce((sum, item) => sum + item.value, 0);
