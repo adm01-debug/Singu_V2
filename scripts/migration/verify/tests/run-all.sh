@@ -80,13 +80,16 @@ SCN_TIMEOUT="${GUARD_SCENARIO_TIMEOUT:-180}"
 : "${PG_IMAGE:=postgres:15-alpine}"
 
 # Clusters: C_<campo>[padrao|endurecido]. Vazio em C_HOST = indisponível neste modo.
-declare -A C_HOST=() C_PORT=() C_USER=() C_PASS=() C_SSL=() C_MOTIVO=()
+declare -A C_HOST=() C_PORT=() C_USER=() C_PASS=() C_SSL=() C_SSLROOT=() C_MOTIVO=()
 declare -a CONTAINERS=() DBS_CRIADOS=()
 
 psql_admin() { # psql_admin <cluster> <args...> — conecta no banco de manutenção
   local c="$1"; shift
-  PGHOST="${C_HOST[$c]}" PGPORT="${C_PORT[$c]}" PGUSER="${C_USER[$c]}" PGPASSWORD="${C_PASS[$c]}" \
-    PGSSLMODE="${C_SSL[$c]}" PGDATABASE="${GUARD_PGDATABASE:-postgres}" PGCONNECT_TIMEOUT=5 psql -X -q "$@"
+  local -a envs=(PGHOST="${C_HOST[$c]}" PGPORT="${C_PORT[$c]}" PGUSER="${C_USER[$c]}" PGPASSWORD="${C_PASS[$c]}" \
+    PGDATABASE="${GUARD_PGDATABASE:-postgres}" PGCONNECT_TIMEOUT=5 PGSSLMODE="${C_SSL[$c]}")
+  # Cluster com certificado próprio: validar a cadeia (CA + nome) apontando para o certificado.
+  [[ -z "${C_SSLROOT[$c]:-}" ]] || envs+=(PGSSLROOTCERT="${C_SSLROOT[$c]}" PGSSLMODE=verify-full)
+  env "${envs[@]}" psql -X -q "$@"
 }
 
 dropa_bancos() { # dropa_bancos <cluster> <banco> — o banco do cenário e auxiliares "<banco>_*"
@@ -144,27 +147,69 @@ sobe_docker_padrao() {
 }
 
 sobe_docker_endurecido() { # TLS + checksums + archive + wal_level=logical
-  local porta="${GUARD_DOCKER_HARD_PORT:-54330}" cid certs="$RUN_TMP/certs"
+  local porta="${GUARD_DOCKER_HARD_PORT:-54330}" cid certs="$RUN_TMP/certs" wrapper="$RUN_TMP/pg-entry.sh"
   command -v openssl >/dev/null || { C_MOTIVO[endurecido]="openssl ausente (precisa gerar o certificado)"; return 1; }
-  echo "▶ subindo sandbox endurecido ($PG_IMAGE, porta $porta)"
+  echo "? subindo sandbox endurecido ($PG_IMAGE, porta $porta)"
   mkdir -p "$certs"
   openssl req -new -x509 -days 2 -nodes -subj /CN=guard-sandbox \
-    -out "$certs/server.crt" -keyout "$certs/server.key" >/dev/null 2>&1 \
-    || { C_MOTIVO[endurecido]="openssl não gerou o certificado"; return 1; }
+    -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" -addext "basicConstraints=critical,CA:TRUE" \
+    -addext "keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign" \
+    -addext "extendedKeyUsage=serverAuth" \
+    -out "$certs/server.crt" -keyout "$certs/server.key" >"$RUN_TMP/openssl.log" 2>&1 \
+    || { C_MOTIVO[endurecido]="openssl não gerou o certificado: $(tail -1 "$RUN_TMP/openssl.log")"; return 1; }
+  # O postgres s? aceita ssl=on se o certificado j? estiver no PGDATA, e o initdb recusa
+  # PGDATA n?o vazio. Primeira passagem: subir sem TLS, esperar "ready", parar, instalar o
+  # certificado e reiniciar com os argumentos originais (agora com ssl=on).
+  cat >"$wrapper" <<'GUARD_ENTRY'
+#!/bin/sh
+log=/tmp/guard-entry.log
+limpa() {
+  [ -f "$PGDATA/postmaster.pid" ] || return 0
+  pid=$(head -1 "$PGDATA/postmaster.pid")
+  kill -TERM "$pid" 2>/dev/null
+  n=0
+  while [ "$n" -lt 100 ] && kill -0 "$pid" 2>/dev/null; do sleep 0.2; n=$((n + 1)); done
+  kill -KILL "$pid" 2>/dev/null
+  rm -f "$PGDATA/postmaster.pid"
+}
+instala_tls() {
+  cp /certs/server.crt /certs/server.key "$PGDATA"/ \
+    && chown postgres:postgres "$PGDATA"/server.crt "$PGDATA"/server.key \
+    && chmod 600 "$PGDATA"/server.key
+  # O cliente valida a cadeia: o certificado precisa trazer CA:TRUE (autoassinado). Sem isso
+  # o psql recusa com "tlsv1 alert unknown ca" e o sandbox nunca responde.
+  openssl x509 -in "$PGDATA"/server.crt -noout -text 2>/dev/null | grep -q "CA:TRUE" \
+    || echo "guard: aviso — certificado sem CA:TRUE" >&2
+}
+if [ ! -f /certs/server.crt ]; then exec docker-entrypoint.sh "$@"; fi
+docker-entrypoint.sh "$@" >"$log" 2>&1 &
+filho=$!
+n=0
+while [ "$n" -lt 600 ]; do
+  if [ -f "$PGDATA/PG_VERSION" ] && grep -q "ready to accept connections" "$log" 2>/dev/null; then break; fi
+  kill -0 "$filho" 2>/dev/null || break
+  sleep 0.2; n=$((n + 1))
+done
+limpa
+wait "$filho" 2>/dev/null
+if [ ! -f "$PGDATA/PG_VERSION" ]; then cat "$log" >&2; exit 1; fi
+instala_tls || { echo "guard: falhou instalar o certificado em $PGDATA" >&2; exit 1; }
+exec docker-entrypoint.sh "$@"
+GUARD_ENTRY
+  chmod 755 "$wrapper"
   cid=$(docker create -e POSTGRES_PASSWORD=guard -e POSTGRES_INITDB_ARGS=--data-checksums \
-    -p "127.0.0.1:$porta:5432" "$PG_IMAGE" sh -c 'cp /certs/server.* /var/lib/postgresql/ &&
-      chown postgres:postgres /var/lib/postgresql/server.* && chmod 600 /var/lib/postgresql/server.key &&
-      exec docker-entrypoint.sh postgres "$@"' sh "${FLAGS_BASE[@]}" \
-      -c ssl=on -c ssl_cert_file=/var/lib/postgresql/server.crt -c ssl_key_file=/var/lib/postgresql/server.key \
-      -c wal_level=logical -c archive_mode=on) \
+    -p "127.0.0.1:$porta:5432" --entrypoint /tmp/guard-entry.sh "$PG_IMAGE" "${FLAGS_BASE[@]}" \
+    -c ssl=on -c wal_level=logical -c archive_mode=on) \
     || { C_MOTIVO[endurecido]="docker create falhou"; return 1; }
   CONTAINERS+=("$cid")
-  if ! docker cp "$certs" "$cid":/certs >/dev/null || ! docker start "$cid" >/dev/null; then
-    C_MOTIVO[endurecido]="docker cp/start falhou"; return 1
-  fi
+  docker cp "$certs" "$cid":/certs >/dev/null || { C_MOTIVO[endurecido]="docker cp certs falhou"; return 1; }
+  docker cp "$wrapper" "$cid":/tmp/guard-entry.sh >/dev/null || { C_MOTIVO[endurecido]="docker cp wrapper falhou"; return 1; }
+  docker start "$cid" >/dev/null || { C_MOTIVO[endurecido]="docker start falhou"; return 1; }
   C_HOST[endurecido]=127.0.0.1; C_PORT[endurecido]=$porta; C_USER[endurecido]=postgres; C_PASS[endurecido]=guard; C_SSL[endurecido]=require
-  espera_pg endurecido "$cid" || { C_HOST[endurecido]=""; C_MOTIVO[endurecido]="sandbox endurecido não respondeu"; return 1; }
-  # archive_command vai por ALTER SYSTEM (e não por -c) para um cenário poder trocá-lo e desfazer.
+  # verify-full valida cadeia e nome: a raiz ? o certificado autoassinado do sandbox.
+  C_SSLROOT[endurecido]="$certs/server.crt"
+  espera_pg endurecido "$cid" || { docker logs "$cid" 2>&1 | tail -5 >&2; C_HOST[endurecido]=""; C_MOTIVO[endurecido]="sandbox endurecido n?o respondeu"; return 1; }
+  # archive_command vai por ALTER SYSTEM (e n?o por -c) para um cen?rio poder troc?-lo e desfazer.
   psql_admin endurecido -c "ALTER SYSTEM SET archive_command = '/bin/true'" -c "SELECT pg_reload_conf()" >/dev/null
   libera_replicacao endurecido "$cid"
 }
@@ -245,7 +290,8 @@ run_one() {
   antes=$(wc -l <"$ROWS_FILE")
   (
     export PGHOST="${C_HOST[$cluster]}" PGPORT="${C_PORT[$cluster]}" PGUSER="${C_USER[$cluster]}" \
-           PGPASSWORD="${C_PASS[$cluster]}" PGSSLMODE="${C_SSL[$cluster]}" PGDATABASE="$db" PGCONNECT_TIMEOUT=5
+           PGPASSWORD="${C_PASS[$cluster]}" PGSSLMODE="${C_SSL[$cluster]}" PGDATABASE="$db" PGCONNECT_TIMEOUT=5 \
+           ${C_SSLROOT[$cluster]:+PGSSLROOTCERT="${C_SSLROOT[$cluster]}"}
     export SCRIPT_DIR VERIFY_DIR REPO_ROOT GUARD_MODE SCN_ID="gt${RUN_ID}n${seq}"
     export SCN_TMP="$RUN_TMP/scn-$seq"; mkdir -p "$SCN_TMP"
     trap - EXIT
