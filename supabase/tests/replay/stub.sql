@@ -150,3 +150,52 @@ CREATE OR REPLACE FUNCTION storage.extension(name text) RETURNS text
     _filename := storage.filename(name);
     IF position('.' in _filename) = 0 THEN RETURN ''; END IF;
     _ext := substring(_filename from '\.([^\.]*)$'); RETURN lower(_ext); END $$;
+
+-- public.zz_rt_pol existe em producao sem migration que a crie (drift SEGU-034).
+-- O stub reproduz a forma real (colunas e grants abertos a authenticated) para o
+-- replay exercitar a migration que fecha RLS/grants nela. Sem isso, o replay de um
+-- banco vazio falha numa migration que so apertava um objeto inexistente.
+CREATE TABLE IF NOT EXISTS public.zz_rt_pol (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  table_name text NOT NULL,
+  date_column text NOT NULL,
+  retention_days integer NOT NULL,
+  is_active boolean NOT NULL DEFAULT true,
+  extra_where text,
+  description text,
+  last_run_at timestamptz,
+  last_deleted_count bigint,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.zz_rt_pol TO anon, authenticated, service_role;
+
+-- public.trigger_templates tambem existe em producao sem migration que a crie. O stub
+-- reproduz a forma real (policy aberta `USING true` para authenticated) para o replay
+-- exercitar a migration que troca a policy pelo controle por dono.
+CREATE TABLE IF NOT EXISTS public.trigger_templates (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  description text,
+  trigger_type text,
+  conditions jsonb,
+  actions jsonb,
+  created_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.trigger_templates ENABLE ROW LEVEL SECURITY;
+CREATE POLICY trigger_templates_owner_access ON public.trigger_templates
+  FOR ALL TO authenticated USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.trigger_templates TO authenticated, service_role;
+
+-- public._stg_pac_nums: staging de carga criada fora de migration, com RLS ligada,
+-- sem policy e com grant aberto ao authenticated.
+CREATE TABLE IF NOT EXISTS public._stg_pac_nums (
+  numero text,
+  uf text,
+  regiao text,
+  criado_em timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public._stg_pac_nums ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public._stg_pac_nums TO anon, authenticated, service_role;
