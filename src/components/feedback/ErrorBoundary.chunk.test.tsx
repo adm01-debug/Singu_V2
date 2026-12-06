@@ -13,13 +13,6 @@ vi.mock('@/lib/chunkLoadError', async () => {
   return {
     ...real,
     recarregarPagina: () => recarregarPagina(),
-    recarregarUmaVezPorChunk: (chave?: string) => {
-      const flag = `singu:recarga-chunk:${chave ?? window.location.pathname}`;
-      if (window.sessionStorage.getItem(flag)) return false;
-      window.sessionStorage.setItem(flag, '1');
-      recarregarPagina();
-      return true;
-    },
   };
 });
 
@@ -54,17 +47,7 @@ describe('ErrorBoundary — chunk desatualizado apos deploy', () => {
     expect(ehErroDeChunk(new Error('Cannot read properties of undefined'))).toBe(false);
   });
 
-  it('recarrega a pagina na primeira ocorrencia', () => {
-    render(
-      <ErrorBoundary>
-        <Quebra mensagem={MENSAGEM_PRODUCAO} />
-      </ErrorBoundary>
-    );
-    expect(recarregarPagina).toHaveBeenCalledTimes(1);
-  });
-
-  it('nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco)', () => {
-    window.sessionStorage.setItem(`singu:recarga-chunk:${window.location.pathname}`, '1');
+  it('mostra o aviso de nova versao e nao recarrega sozinho', () => {
     render(
       <ErrorBoundary>
         <Quebra mensagem={MENSAGEM_PRODUCAO} />
@@ -76,7 +59,6 @@ describe('ErrorBoundary — chunk desatualizado apos deploy', () => {
   });
 
   it('botao Recarregar agora dispara a recarga', async () => {
-    window.sessionStorage.setItem(`singu:recarga-chunk:${window.location.pathname}`, '1');
     render(
       <ErrorBoundary>
         <Quebra mensagem={MENSAGEM_PRODUCAO} />
