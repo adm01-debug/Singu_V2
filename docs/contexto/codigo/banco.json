@@ -78842,6 +78842,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_inactive_companies",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_lead_grade_distribution",
    "definida": false,
    "usada_em": 1
@@ -78917,12 +78922,22 @@
    "usada_em": 1
   },
   {
+   "nome": "get_stale_companies",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_territories",
    "definida": false,
    "usada_em": 1
   },
   {
    "nome": "get_territory_performance",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_top_companies_by_interactions",
    "definida": false,
    "usada_em": 1
   },

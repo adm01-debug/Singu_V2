@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2955ba416aa643845480fb8b9e54d667e6bc48c0",
+  "sha": "9b8820e46fb743edd6e4041c37614b1e865ca187",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 13:34 UTC",
-  "files_total": 4220,
-  "code_files": 3733,
-  "code_lines": 499646
+  "generated_at": "2026-12-06 13:57 UTC",
+  "files_total": 4223,
+  "code_files": 3736,
+  "code_lines": 500095
  },
  "version": "1.3.2",
- "facts_hash": "0885eaa6e009b896",
+ "facts_hash": "1c6eb2d082850fc5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1262,
-   ".ts": 982,
+   ".tsx": 1264,
+   ".ts": 983,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -103068,9 +103068,12 @@
      "validate-access"
     ],
     "rpc_transitive": [
+     "get_inactive_companies",
+     "get_stale_companies",
+     "get_top_companies_by_interactions",
      "has_role"
     ],
-    "deps_count": 136
+    "deps_count": 140
    },
    {
     "path": "",
@@ -103104,9 +103107,12 @@
      "voice-to-text"
     ],
     "rpc_transitive": [
+     "get_inactive_companies",
+     "get_stale_companies",
+     "get_top_companies_by_interactions",
      "has_role"
     ],
-    "deps_count": 173
+    "deps_count": 177
    },
    {
     "path": "",
@@ -109030,7 +109036,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1057,
+  "components_count": 1058,
   "hooks": [
    {
     "name": "useContacts",
@@ -109423,6 +109429,18 @@
    {
     "name": "useCarteiraPainel",
     "file": "src/hooks/useCarteira.ts"
+   },
+   {
+    "name": "useEmpresasInativas",
+    "file": "src/hooks/useCarteiraParada.ts"
+   },
+   {
+    "name": "useEmpresasParadas",
+    "file": "src/hooks/useCarteiraParada.ts"
+   },
+   {
+    "name": "useEmpresasMaisEngajadas",
+    "file": "src/hooks/useCarteiraParada.ts"
    },
    {
     "name": "useChannelHistory",
@@ -112828,8 +112846,8 @@
   },
   {
    "module": "src/components",
-   "files": 1057,
-   "lines": 156516,
+   "files": 1058,
+   "lines": 156754,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113283,8 +113301,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 492,
-   "lines": 63147,
+   "files": 494,
+   "lines": 63353,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113636,6 +113654,7 @@
     "src/hooks/useCannedResponses.ts",
     "src/hooks/useCarnegieAnalysis.ts",
     "src/hooks/useCarteira.ts",
+    "src/hooks/useCarteiraParada.ts",
     "src/hooks/useChannelHistory.ts",
     "src/hooks/useChannelPerformanceMatrix.ts",
     "src/hooks/useChannelSyncMode.ts",
@@ -113658,8 +113677,7 @@
     "src/hooks/useCommunicationDashboard.ts",
     "src/hooks/useCommunicationIntelView.ts",
     "src/hooks/useCommunicationPreferences.ts",
-    "src/hooks/useCompanies.ts",
-    "src/hooks/useCompaniesCompletoView.ts"
+    "src/hooks/useCompanies.ts"
    ]
   },
   {
@@ -113861,7 +113879,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 35227,
+   "lines": 35232,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121409,6 +121427,9 @@
    "get_funnel_leakage_analysis": [
     "src/hooks/useVazamentosFunil.ts"
    ],
+   "get_inactive_companies": [
+    "src/hooks/useCarteiraParada.ts"
+   ],
    "get_lead_grade_distribution": [
     "src/hooks/useEmpresasPorScore.ts"
    ],
@@ -121454,11 +121475,17 @@
    "get_slow_rpc_trend": [
     "src/hooks/useSlowRpcTrend.ts"
    ],
+   "get_stale_companies": [
+    "src/hooks/useCarteiraParada.ts"
+   ],
    "get_territories": [
     "supabase/functions/territory-optimization/index.ts"
    ],
    "get_territory_performance": [
     "supabase/functions/territory-optimization/index.ts"
+   ],
+   "get_top_companies_by_interactions": [
+    "src/hooks/useCarteiraParada.ts"
    ],
    "get_upsell_candidates": [
     "src/hooks/useOportunidadesCarteira.ts"
@@ -123657,6 +123684,30 @@
     "name": "surveyStatusSchema",
     "kind": "enum",
     "body": "['pending', 'sent', 'answered', 'expired']",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useCarteiraParada.ts",
+    "name": "empresaInativaSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), company_name: z.string().nullable(), last_interaction_date: z.string().nullable(), days_inactive: z.coerce.number().nullable(), is_customer: z.boolean().nullable(), total_revenue: z.coerce.number().nullable(), priority: z.string().nullable(), }),",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useCarteiraParada.ts",
+    "name": "empresaParadaSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), company_name: z.string().nullable(), user_name: z.string().nullable(), days_stale: z.coerce.number().nullable(), last_activity: z.string().nullable(), }),",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useCarteiraParada.ts",
+    "name": "empresaEngajadaSchema",
+    "kind": "array",
+    "body": "z.object({ ranking: z.coerce.number(), company_id: z.string(), nome_crm: z.string().nullable(), total_interacoes: z.coerce.number(), ultima_interacao: z.string().nullable(), }),",
     "refines": [],
     "chain": []
    },
@@ -127339,6 +127390,10 @@
    {
     "file": "src/components/gamification/BadgesWidget.tsx",
     "msg": "Erro ao verificar badges"
+   },
+   {
+    "file": "src/components/insights/CarteiraParadaPanel.tsx",
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/components/intel/IntelErrorState.tsx",
@@ -154923,6 +154978,26 @@
     "file": "src/components/governanca-ia/TelemetriaGateway.tsx",
     "name": "LIMITE_P95_MS",
     "value": "8000"
+   },
+   {
+    "file": "src/components/insights/CarteiraParadaPanel.tsx",
+    "name": "DIAS_SEM_INTERACAO",
+    "value": "180"
+   },
+   {
+    "file": "src/components/insights/CarteiraParadaPanel.tsx",
+    "name": "DIAS_SEM_ATIVIDADE",
+    "value": "90"
+   },
+   {
+    "file": "src/components/insights/CarteiraParadaPanel.tsx",
+    "name": "JANELA_ENGAJAMENTO",
+    "value": "365"
+   },
+   {
+    "file": "src/components/insights/CarteiraParadaPanel.tsx",
+    "name": "LIMITE",
+    "value": "20"
    },
    {
     "file": "src/components/intel/IntelDataSourceBadge.tsx",
@@ -184508,6 +184583,42 @@
    {
     "file": "src/hooks/__tests__/talk-ratio-medicao.test.ts",
     "name": "conta afirmações separadas de perguntas"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "useCarteiraParada"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "chama get_inactive_companies com dias e limite"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "aceita empresa inativa sem receita, sem data e sem prioridade"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "chama get_stale_companies com dias e limite"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "chama get_top_companies_by_interactions com limite e janela"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "aceita empresa engajada com nome vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "devolve lista vazia quando o RPC responde null"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    "name": "falha quando o contrato muda e company_id desaparece"
    },
    {
     "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
@@ -244354,6 +244465,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_inactive_companies` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useCarteiraParada.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useEmpresasPorScore.ts"
@@ -244396,6 +244514,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_stale_companies` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useCarteiraParada.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_territories` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/territory-optimization/index.ts"
@@ -244406,6 +244531,13 @@
     "msg": "RPC `get_territory_performance` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/territory-optimization/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_top_companies_by_interactions` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useCarteiraParada.ts"
     ]
    },
    {
@@ -260707,6 +260839,34 @@
     }
    ]
   },
+  "src/components/insights/CarteiraParadaPanel.tsx": {
+   "path": "src/components/insights/CarteiraParadaPanel.tsx",
+   "lines": 238,
+   "exports": [
+    "function CarteiraParadaPanel"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "params": [
+    {
+     "name": "DIAS_SEM_INTERACAO",
+     "value": "180"
+    },
+    {
+     "name": "DIAS_SEM_ATIVIDADE",
+     "value": "90"
+    },
+    {
+     "name": "JANELA_ENGAJAMENTO",
+     "value": "365"
+    },
+    {
+     "name": "LIMITE",
+     "value": "20"
+    }
+   ]
+  },
   "src/components/intel/CommonEventsTimeline.tsx": {
    "path": "src/components/intel/CommonEventsTimeline.tsx",
    "lines": 65,
@@ -273237,6 +273397,51 @@
    ],
    "hooks": [
     "useCarteiraPainel"
+   ]
+  },
+  "src/hooks/useCarteiraParada.ts": {
+   "path": "src/hooks/useCarteiraParada.ts",
+   "lines": 91,
+   "exports": [
+    "type EmpresaInativa",
+    "type EmpresaParada",
+    "type EmpresaEngajada",
+    "function useEmpresasInativas",
+    "function useEmpresasParadas",
+    "function useEmpresasMaisEngajadas"
+   ],
+   "rpc": [
+    "get_inactive_companies",
+    "get_stale_companies",
+    "get_top_companies_by_interactions"
+   ],
+   "zod": [
+    {
+     "name": "empresaInativaSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), company_name: z.string().nullable(), last_interaction_date: z.string().nullable(), days_inactive: z.coerce.number().nullable(), is_customer: z.boolean().nullable(), total_revenue: z.coerce.number().nullable(), priority: z.string().nullable(), }),",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "empresaParadaSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), company_name: z.string().nullable(), user_name: z.string().nullable(), days_stale: z.coerce.number().nullable(), last_activity: z.string().nullable(), }),",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "empresaEngajadaSchema",
+     "kind": "array",
+     "body": "z.object({ ranking: z.coerce.number(), company_id: z.string(), nome_crm: z.string().nullable(), total_interacoes: z.coerce.number(), ultima_interacao: z.string().nullable(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useEmpresasInativas",
+    "useEmpresasParadas",
+    "useEmpresasMaisEngajadas"
    ]
   },
   "src/hooks/useChannelHistory.ts": {
@@ -290349,6 +290554,22 @@
     "conta afirmações separadas de perguntas"
    ]
   },
+  "src/hooks/__tests__/useCarteiraParada.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "useCarteiraParada",
+    "chama get_inactive_companies com dias e limite",
+    "aceita empresa inativa sem receita, sem data e sem prioridade",
+    "chama get_stale_companies com dias e limite",
+    "chama get_top_companies_by_interactions com limite e janela",
+    "aceita empresa engajada com nome vazio",
+    "devolve lista vazia quando o RPC responde null",
+    "propaga erro do RPC",
+    "falha quando o contrato muda e company_id desaparece"
+   ]
+  },
   "src/hooks/__tests__/useCommissions.contract.test.tsx": {
    "path": "src/hooks/__tests__/useCommissions.contract.test.tsx",
    "lines": 84,
@@ -294779,7 +295000,7 @@
   },
   "src/pages/Insights.tsx": {
    "path": "src/pages/Insights.tsx",
-   "lines": 196,
+   "lines": 201,
    "exports": [
     "default Insights"
    ],
@@ -316324,10 +316545,22 @@
   }
  },
  "git": {
-  "sha": "2955ba416aa643845480fb8b9e54d667e6bc48c0",
+  "sha": "9b8820e46fb743edd6e4041c37614b1e865ca187",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "9b8820e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: aba Carteira parada em Insights, com quem precisa de contato (#540)",
+    "files": [
+     "src/components/insights/CarteiraParadaPanel.tsx",
+     "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+     "src/hooks/useCarteiraParada.ts",
+     "src/pages/Insights.tsx"
+    ]
+   },
    {
     "sha": "2955ba4",
     "date": "2026-12-06",
@@ -316693,15 +316926,6 @@
      "scripts/migration/functions/deploy-all.sh",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "f5d9e27",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(cs): falha ao gravar health score vira erro explicito (F/F16 INV/25) (#479)",
-    "files": [
-     "supabase/functions/cs-health-recalc/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316712,6 +316936,10 @@
    [
     "src/pages/CustomerSuccess.tsx",
     4
+   ],
+   [
+    "src/pages/Insights.tsx",
+    3
    ],
    [
     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
@@ -316727,10 +316955,6 @@
    ],
    [
     "src/lib/chunkLoadError.ts",
-    2
-   ],
-   [
-    "src/pages/Insights.tsx",
     2
    ],
    [
@@ -316766,23 +316990,23 @@
     2
    ],
    [
+    "src/components/insights/CarteiraParadaPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCarteiraParada.ts",
+    1
+   ],
+   [
     "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
     1
    ],
    [
     "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useOportunidadesCarteira.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePendenciasCadastro.ts",
     1
    ]
   ]

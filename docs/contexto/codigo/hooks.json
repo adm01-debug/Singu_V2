@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 440,
+ "total": 441,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1858,6 +1858,32 @@
     "src/pages/Carteira.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCarteiraParada.ts",
+   "hooks_exportados": [
+    "useEmpresasInativas",
+    "useEmpresasMaisEngajadas",
+    "useEmpresasParadas"
+   ],
+   "linhas": 91,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_inactive_companies",
+    "get_stale_companies",
+    "get_top_companies_by_interactions"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/insights/CarteiraParadaPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useChannelHistory.ts",

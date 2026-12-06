@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 340,
+ "total": 341,
  "por_tipo": {
-  "contrato": 59,
+  "contrato": 60,
   "e2e": 12,
   "pytest": 9,
   "unit": 258
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 137
+   "arquivos": 138
   },
   {
    "padrao": "tests/",
@@ -1958,6 +1958,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 115,
+   "testa": [
+    "src/hooks/useCarteiraParada.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/hooks/__tests__/useCommissions.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 84,
@@ -3278,6 +3287,7 @@
   "src/hooks/useBulkImport.ts": 2,
   "src/hooks/useCSATSurveys.ts": 2,
   "src/hooks/useCarnegieAnalysis.ts": 1,
+  "src/hooks/useCarteiraParada.ts": 1,
   "src/hooks/useComissoesGestao.ts": 1,
   "src/hooks/useCommissions.ts": 2,
   "src/hooks/useCompanies.ts": 3,

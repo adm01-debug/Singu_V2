@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2955ba416a` · branch `main` · 2026-12-06 13:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b8820e46f` · branch `main` · 2026-12-06 13:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2001,6 +2001,18 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   ['pending', 'sent', 'answered', 'expired']
   ```
+- **empresaInativaSchema** (`src/hooks/useCarteiraParada.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), company_name: z.string().nullable(), last_interaction_date: z.string().nullable(), days_inactive: z.coerce.number().nullable(), is_customer: z.boolean().nullable(), total_revenue: z.coerce.number().nullable(), priority: z.string().nullable(), }),
+  ```
+- **empresaParadaSchema** (`src/hooks/useCarteiraParada.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), company_name: z.string().nullable(), user_name: z.string().nullable(), days_stale: z.coerce.number().nullable(), last_activity: z.string().nullable(), }),
+  ```
+- **empresaEngajadaSchema** (`src/hooks/useCarteiraParada.ts`, z.array):
+  ```ts
+  z.object({ ranking: z.coerce.number(), company_id: z.string(), nome_crm: z.string().nullable(), total_interacoes: z.coerce.number(), ultima_interacao: z.string().nullable(), }),
+  ```
 - **comissaoGestaoSchema** (`src/hooks/useComissoesGestao.ts`, z.object):
   ```ts
   { id: z.string(), user_id: z.string(), deal_id: z.string().nullable(), deal_value: z.number(), commission_pct: z.number(), commission_value: z.number(), status: z.string().nullable(), approved_at: z.string().nullable(), paid_at: z.string().nullable(), created_at: z.string().nullable(), vendedor: z.string(), negocio: z.string().nullable(), }
@@ -3769,6 +3781,10 @@ _nenhum item encontrado_
 | `MAX_DESC` | `200` | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
 | `LIMITE_ERRO_PCT` | `5` | `src/components/governanca-ia/TelemetriaGateway.tsx` |
 | `LIMITE_P95_MS` | `8000` | `src/components/governanca-ia/TelemetriaGateway.tsx` |
+| `DIAS_SEM_INTERACAO` | `180` | `src/components/insights/CarteiraParadaPanel.tsx` |
+| `DIAS_SEM_ATIVIDADE` | `90` | `src/components/insights/CarteiraParadaPanel.tsx` |
+| `JANELA_ENGAJAMENTO` | `365` | `src/components/insights/CarteiraParadaPanel.tsx` |
+| `LIMITE` | `20` | `src/components/insights/CarteiraParadaPanel.tsx` |
 | `STALE_MS` | `60` | `src/components/intel/IntelDataSourceBadge.tsx` |
 | `SCHEMA_VERSION` | `'intel-hub-v5'` | `src/components/intel/IntelHealthPanel.tsx` |
 | `LIMIT` | `20` | `src/components/intel/IntelLatencyBadge.tsx` |
@@ -4898,7 +4914,7 @@ _nenhum item encontrado_
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +844 linhas — lista completa em `context.json` | |
+| … +845 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4933,7 +4949,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3620 testes em 315 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3629 testes em 316 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5049,6 +5065,7 @@ _nenhum item encontrado_
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
 | `src/data/__tests__/exporterConfigs.test.ts` | 9 | exporterConfigs — empresas · não pede nenhuma coluna escalar que não existe em companies · tira email, telefone, cidade e estado das tabelas relacionais · não repete a mesma relação na expressão de select … |
+| `src/hooks/__tests__/useCarteiraParada.contract.test.tsx` | 9 | useCarteiraParada · chama get_inactive_companies com dias e limite · aceita empresa inativa sem receita, sem data e sem prioridade · chama get_stale_companies com dias e limite … |
 | `src/lib/externalData.circuit-isolation.test.ts` | 9 | Isolamento dos circuitos canônico e externo · não abre o circuito de atividades por erro HTTP %i · compartilha a pausa entre tabelas e RPCs externas por falha de %s · preserva a pausa de HTTP %i nos circuitos externo e canônico … |
 | `src/lib/__tests__/behavioralAlertStats.test.ts` | 9 | computeAlertStats · retorna zeros quando não há alertas · separa reais de simulações e conta críticos · calcula MTTA médio apenas de alertas reais reconhecidos … |
 | `src/lib/insights/__tests__/extractExcerpts.test.ts` | 9 | extractExcerpts · retorna excerto único quando há 1 keyword e 1 match · ordena por relevância (densidade desc) respeitando maxPerSource · escapa caracteres regex em keywords … |
@@ -5236,8 +5253,7 @@ _nenhum item encontrado_
 | `src/hooks/useContacts.pagination-deletion.test.tsx` | 2 | Paginação após excluir o último contato · não pede a página que deixou de existir após exclusão confirmada e refetch |
 | `src/hooks/useErpData.partial-failure.test.tsx` | 2 | Indicadores ERP com falha parcial · preserva a origem saudável quando %s falha |
 | `src/hooks/useIsAdmin.test.tsx` | 2 | Consulta de papel administrativo · diferencia falha de consulta e permite recuperar a permissão confirmada |
-| `src/hooks/useRestoreEntity.test.tsx` | 2 | restauração do snapshot de um contato · preserva a identidade sem reenviar nome gerado nem alterar o snapshot original |
-| … +15 linhas — lista completa em `context.json` | | |
+| … +16 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

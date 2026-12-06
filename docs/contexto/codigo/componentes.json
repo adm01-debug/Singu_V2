@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1114,
+ "total": 1115,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -9229,6 +9229,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/insights/CarteiraParadaPanel.tsx",
+   "exports": [
+    "CarteiraParadaPanel"
+   ],
+   "export_default": null,
+   "linhas": 238,
+   "dominio": "components/insights",
+   "hooks_locais": [
+    "useEmpresasInativas",
+    "useEmpresasMaisEngajadas",
+    "useEmpresasParadas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/intel/CommonEventsTimeline.tsx",
    "exports": [
     "CommonEventsTimeline",
@@ -14590,7 +14608,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -14624,7 +14642,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 572,
+   "usado_por": 573,
    "orfao": false
   },
   {
@@ -14674,7 +14692,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 614,
+   "usado_por": 615,
    "orfao": false
   },
   {
@@ -15459,7 +15477,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 228,
+   "usado_por": 229,
    "orfao": false
   },
   {
@@ -15583,7 +15601,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -17512,7 +17530,7 @@
     "Insights"
    ],
    "export_default": "Insights",
-   "linhas": 196,
+   "linhas": 201,
    "dominio": "pages",
    "hooks_locais": [
     "useAccessibleToast",

@@ -2242,7 +2242,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 351,
+   "usado_por": 352,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2893,7 +2893,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 135,
+   "usado_por": 136,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -2907,6 +2907,7 @@
     "components/deal-rooms",
     "components/enroll",
     "components/ficha-360",
+    "components/insights",
     "components/interactions",
     "components/lead-routing",
     "components/lead-score",

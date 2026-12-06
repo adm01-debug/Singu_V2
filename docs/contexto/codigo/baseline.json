@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2955ba416aa643845480fb8b9e54d667e6bc48c0",
+  "commit": "9b8820e46fb743edd6e4041c37614b1e865ca187",
   "branch": "main",
-  "data_commit": "2026-12-06T10:33:22-03:00",
+  "data_commit": "2026-12-06T10:56:40-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9b8820e",
+    "data": "2026-12-06",
+    "assunto": "feat: aba Carteira parada em Insights, com quem precisa de contato (#540)"
+   },
    {
     "sha": "2955ba4",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "82749d4",
     "data": "2026-12-04",
     "assunto": "fix(insights): tela avisa quando os insights nao foram salvos (#494)"
-   },
-   {
-    "sha": "feb2afb",
-    "data": "2026-12-04",
-    "assunto": "fix(auth): aviso antecipado do minimo de senha no reset (#492)"
    }
   ],
-  "arquivos_mudados_7d": 346,
+  "arquivos_mudados_7d": 349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/components/ficha-360",
@@ -226,11 +226,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "package-lock.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
@@ -286,16 +286,16 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/Insights.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/evolution-webhook/messages.ts",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4115,
-  "arquivos_codigo": 2411,
-  "linhas_codigo": 440259,
+  "arquivos_total": 4118,
+  "arquivos_codigo": 2414,
+  "linhas_codigo": 440708,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
-  "modulos": 150,
-  "componentes": 1114,
-  "hooks": 440,
+  "modulos": 151,
+  "componentes": 1115,
+  "hooks": 441,
   "edge_functions": 114,
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 340,
+  "testes": 341,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -663,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1057,
-   "linhas": 156516
+   "arquivos": 1058,
+   "linhas": 156754
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 492,
-   "linhas": 63147
+   "arquivos": 494,
+   "linhas": 63353
   },
   "src/integrations": {
    "arquivos": 3,
@@ -700,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 35227
+   "linhas": 35232
   },
   "src/store": {
    "arquivos": 1,
@@ -1160,14 +1160,17 @@
    "get_companies_without_cnpj",
    "get_customer_concentration",
    "get_funnel_leakage_analysis",
+   "get_inactive_companies",
    "get_lead_grade_distribution",
    "get_leads_by_score",
    "get_low_touch_customers",
    "get_orphan_contacts",
    "get_pareto_customers",
    "get_reactivation_candidates",
+   "get_stale_companies",
    "get_territories",
    "get_territory_performance",
+   "get_top_companies_by_interactions",
    "get_upsell_candidates",
    "log_audit"
   ],
