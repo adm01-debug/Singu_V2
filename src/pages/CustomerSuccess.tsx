@@ -14,6 +14,7 @@ import { CreateAccountDialog } from "@/components/customer-success/CreateAccount
 import { BotaoRecalcularHealthScores } from "@/components/recalculo/BotoesRecalculoEmLote";
 import { ConcentracaoCarteiraPanel } from "@/components/customer-success/ConcentracaoCarteiraPanel";
 import { RiscoChurnPanel } from "@/components/customer-success/RiscoChurnPanel";
+import { OportunidadesCarteiraPanel } from "@/components/customer-success/OportunidadesCarteiraPanel";
 import { Heart, AlertTriangle, DollarSign, Users } from "lucide-react";
 
 export default function CustomerSuccess() {
@@ -62,6 +63,7 @@ export default function CustomerSuccess() {
             <TabsTrigger value="qbrs">QBRs</TabsTrigger>
             <TabsTrigger value="concentracao">Concentração</TabsTrigger>
             <TabsTrigger value="churn">Risco de churn</TabsTrigger>
+            <TabsTrigger value="oportunidades">Oportunidades</TabsTrigger>
           </TabsList>
 
           <TabsContent value="portfolio" className="mt-4">
@@ -114,6 +116,10 @@ export default function CustomerSuccess() {
 
           <TabsContent value="churn" className="mt-4">
             <RiscoChurnPanel />
+          </TabsContent>
+
+          <TabsContent value="oportunidades" className="mt-4">
+            <OportunidadesCarteiraPanel />
           </TabsContent>
         </Tabs>
       </div>
