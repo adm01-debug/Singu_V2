@@ -133,3 +133,6 @@ verify_jwt = false
 
 [functions.weekly-digest]
 verify_jwt = false
+
+[functions.zapp-messages-sync]
+verify_jwt = false
