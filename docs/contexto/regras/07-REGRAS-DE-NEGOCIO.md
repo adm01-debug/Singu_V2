@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b8820e46f` · branch `main` · 2026-12-06 13:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `842f0e0237` · branch `main` · 2026-12-06 15:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4362,6 +4362,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useABM.ts` |
 | 50 | `src/hooks/useABM.ts` |
 | 500 | `src/hooks/useAIApprovals.ts` |
+| 0 | `src/hooks/useActiveAlerts.ts` |
 | 100 | `src/hooks/useAiAssistant.ts` |
 | 500 | `src/hooks/useAiAssistant.ts` |
 | 10 | `src/hooks/useAiGatewayCriticalToast.ts` |
@@ -4607,8 +4608,7 @@ _nenhum item encontrado_
 | 30 | `supabase/functions/generate-behavioral-profile/index.ts` |
 | 50 | `supabase/functions/generate-behavioral-profile/index.ts` |
 | 80 | `supabase/functions/generate-behavioral-profile/index.ts` |
-| 100 | `supabase/functions/generate-offer-suggestions/index.ts` |
-| … +27 linhas — lista completa em `context.json` | |
+| … +28 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -4949,7 +4949,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3629 testes em 316 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3631 testes em 316 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5185,6 +5185,7 @@ _nenhum item encontrado_
 | `src/hooks/useContactDetail.presence.test.tsx` | 4 | presença confirmada na recarga da ficha · retira a ficha anterior do cache quando ambas as fontes confirmam ausência · preserva a ficha se a consulta %s falhar e recupera no retry · mantém o contato da lixeira da fonte %s disponível para restauração |
 | `src/hooks/useDailySummary.contract.test.tsx` | 4 | Contrato do dia e fuso do resumo diário · usa o dia brasileiro no instante %s · preserva a data selecionada ao consultar um dia anterior · expõe a falha da RPC sem apresentar dados de sucesso |
 | `src/hooks/useTrendAnalysis.contract.test.tsx` | 4 | Contrato da tendência mensal · converte a série  · devolve lista vazia quando a RPC não traz a série · expõe a falha da RPC sem apresentar dados de sucesso |
+| `src/hooks/__tests__/dashboard-session.test.tsx` | 4 | cache de %s · não consulta sem login e separa as consultas após troca de conta · cache de alertas · não consulta sem login e separa as consultas após troca de conta |
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
 | `src/lib/externalSearchFilter.limits.test.ts` | 4 | Limites da busca composta · rejeita palavras excedentes sem descartar parte da pesquisa · aceita dez palavras e limita a expansão a cem predicados em dez colunas · preserva frases com mais palavras quando a busca composta não foi solicitada |
@@ -5252,7 +5253,6 @@ _nenhum item encontrado_
 | `src/hooks/useContactDetail.sections.test.tsx` | 2 | falha em uma seção preserva a consulta composta da ficha · preserva o snapshot e recupera após falha de %s |
 | `src/hooks/useContacts.pagination-deletion.test.tsx` | 2 | Paginação após excluir o último contato · não pede a página que deixou de existir após exclusão confirmada e refetch |
 | `src/hooks/useErpData.partial-failure.test.tsx` | 2 | Indicadores ERP com falha parcial · preserva a origem saudável quando %s falha |
-| `src/hooks/useIsAdmin.test.tsx` | 2 | Consulta de papel administrativo · diferencia falha de consulta e permite recuperar a permissão confirmada |
 | … +16 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

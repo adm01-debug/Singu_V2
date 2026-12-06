@@ -1861,14 +1861,14 @@
   {
    "arquivo": "src/hooks/__tests__/dashboard-session.test.tsx",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 98,
    "testa": [
     "src/hooks/useActiveAlerts.ts",
     "src/hooks/useDataHealthView.ts",
     "src/hooks/usePendingFollowups.ts",
     "src/lib/externalData.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/dedup-relations.contract.test.ts",

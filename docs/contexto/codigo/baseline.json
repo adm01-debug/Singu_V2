@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b8820e46fb743edd6e4041c37614b1e865ca187",
+  "commit": "842f0e0237713fee7bec0e7ee9dd8f338df3bb7e",
   "branch": "main",
-  "data_commit": "2026-12-06T10:56:40-03:00",
+  "data_commit": "2026-12-06T12:02:44-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "842f0e0",
+    "data": "2026-12-06",
+    "assunto": "fix: widget de alertas do dashboard volta a mostrar alertas (#550)"
+   },
    {
     "sha": "9b8820e",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "1a40629",
     "data": "2026-12-04",
     "assunto": "fix(abm): score deterministico em modulo puro testavel (#489)"
-   },
-   {
-    "sha": "82749d4",
-    "data": "2026-12-04",
-    "assunto": "fix(insights): tela avisa quando os insights nao foram salvos (#494)"
    }
   ],
-  "arquivos_mudados_7d": 349,
+  "arquivos_mudados_7d": 351,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/ficha-360",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 9
    },
@@ -246,8 +242,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
@@ -258,11 +254,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 8
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 7
    },
    {
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 4118,
   "arquivos_codigo": 2414,
-  "linhas_codigo": 440708,
+  "linhas_codigo": 440825,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -684,7 +684,7 @@
   },
   "src/hooks": {
    "arquivos": 494,
-   "linhas": 63353
+   "linhas": 63470
   },
   "src/integrations": {
    "arquivos": 3,

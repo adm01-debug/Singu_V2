@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b8820e46fb743edd6e4041c37614b1e865ca187` (2026-12-06T10:56:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `842f0e0237713fee7bec0e7ee9dd8f338df3bb7e` (2026-12-06T12:02:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4118 |
 | arquivos_codigo | 2414 |
-| linhas_codigo | 440708 |
+| linhas_codigo | 440825 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -470,8 +470,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28710 nós · 45149 arestas · 3205 comunidades · grafo do commit `9b8820e4`
-- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (718), ref_hooks (496), Iniciado e parado no meio (360) (361), _shared/auth.ts (309), framer-motion (280), react (278), ref_lib (266), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), ref_types (245), date-fns (237)
+- 28718 nós · 45158 arestas · 3127 comunidades · grafo do commit `842f0e02`
+- comunidades maiores: Implementado OK (729) (730), Iniciado e parado no meio (360) (361), ref_types (311), _shared/auth.ts (311), ref_lib (300), useAuth (282), framer-motion (277), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), react (258), date-fns (254), ref_hooks (244)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), jsonError() (supabase/functions/_shared/auth.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -484,13 +484,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/lazyPages.tsx (15)
 - inventario/estado/edges.json (11)
 - package-lock.json (10)
-- package.json (10)
 - docs/qa/security-definer-audit.md (9)
 - inventario/estado/banco.json (9)
 - inventario/estado/tabelas-uso.json (9)
-- scripts/automation.config.json (8)
+- package.json (9)
 - scripts/docs/citacoes-baseline.json (8)
 - src/components/layout/MobileSidebarDrawer.tsx (8)
+- docs/estado/06_INTEGRACOES.md (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `842f0e0` fix: widget de alertas do dashboard volta a mostrar alertas (#550)
 - 2026-12-06 `9b8820e` feat: aba Carteira parada em Insights, com quem precisa de contato (#540)
 - 2026-12-06 `2955ba4` feat: aba de oportunidades da carteira em Customer Success (#535)
 - 2026-12-06 `3fcbb0d` feat: aba de pendências na tela de Cadastro (#532)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `54c257e` feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)
 - 2026-12-06 `05d9206` fix: criação de ticket de suporte envia subject e volta a funcionar (#519)
 - 2026-12-06 `663dfac` fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)
-- 2026-12-06 `f81c014` fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9b8820e46fb743edd6e4041c37614b1e865ca187",
+  "sha": "842f0e0237713fee7bec0e7ee9dd8f338df3bb7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 13:57 UTC",
+  "generated_at": "2026-12-06 15:04 UTC",
   "files_total": 4223,
   "code_files": 3736,
-  "code_lines": 500095
+  "code_lines": 500212
  },
  "version": "1.3.2",
- "facts_hash": "1c6eb2d082850fc5",
+ "facts_hash": "fa659ea04a7e0be5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113302,7 +113302,7 @@
   {
    "module": "src/hooks",
    "files": 494,
-   "lines": 63353,
+   "lines": 63470,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -114898,6 +114898,7 @@
    },
    "alerts": {
     "select": [
+     "src/hooks/useActiveAlerts.ts",
      "src/hooks/useBehaviorAlerts.ts",
      "src/hooks/useClosingScoreAlerts.ts",
      "src/hooks/useContactDetail.ts",
@@ -184373,6 +184374,14 @@
     "name": "não consulta sem login e separa as consultas após troca de conta"
    },
    {
+    "file": "src/hooks/__tests__/dashboard-session.test.tsx",
+    "name": "cache de alertas"
+   },
+   {
+    "file": "src/hooks/__tests__/dashboard-session.test.tsx",
+    "name": "não consulta sem login e separa as consultas após troca de conta"
+   },
+   {
     "file": "src/hooks/__tests__/dedup-relations.contract.test.ts",
     "name": "Origem da deduplicação"
    },
@@ -214431,6 +214440,10 @@
    {
     "file": "src/hooks/useAIApprovals.ts",
     "limit": "500"
+   },
+   {
+    "file": "src/hooks/useActiveAlerts.ts",
+    "limit": "0"
    },
    {
     "file": "src/hooks/useAiAssistant.ts",
@@ -271642,17 +271655,32 @@
   },
   "src/hooks/useActiveAlerts.ts": {
    "path": "src/hooks/useActiveAlerts.ts",
-   "lines": 42,
+   "lines": 112,
    "exports": [
     "interface ActiveAlert",
     "function useActiveAlerts"
    ],
+   "tables": [
+    {
+     "table": "alerts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "alerts": [
+     "dismissed",
+     "user_id"
+    ]
+   },
    "hooks": [
     "useActiveAlerts"
    ],
    "temporal": [
     "gcTime: 10 * 60 * 1000,",
     "staleTime: 5 * 60 * 1000,"
+   ],
+   "pagination": [
+    "0"
    ]
   },
   "src/hooks/useActivityLogger.test.tsx": {
@@ -290431,10 +290459,12 @@
   },
   "src/hooks/__tests__/dashboard-session.test.tsx": {
    "path": "src/hooks/__tests__/dashboard-session.test.tsx",
-   "lines": 51,
+   "lines": 98,
    "is_test": true,
    "tests": [
     "cache de %s",
+    "não consulta sem login e separa as consultas após troca de conta",
+    "cache de alertas",
     "não consulta sem login e separa as consultas após troca de conta"
    ]
   },
@@ -316545,10 +316575,20 @@
   }
  },
  "git": {
-  "sha": "9b8820e46fb743edd6e4041c37614b1e865ca187",
+  "sha": "842f0e0237713fee7bec0e7ee9dd8f338df3bb7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "842f0e0",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: widget de alertas do dashboard volta a mostrar alertas (#550)",
+    "files": [
+     "src/hooks/__tests__/dashboard-session.test.tsx",
+     "src/hooks/useActiveAlerts.ts"
+    ]
+   },
    {
     "sha": "9b8820e",
     "date": "2026-12-06",
@@ -316916,16 +316956,6 @@
      "supabase/functions/_shared/sdk-runtime-contract_test.ts",
      "supabase/functions/dual-write-proxy/index.ts"
     ]
-   },
-   {
-    "sha": "f3a7934",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(ci): piso de cobertura do Vitest vira gate real (B/R11 B/F01..B/F18)",
-    "files": [
-     "scripts/migration/functions/deploy-all.sh",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -316986,8 +317016,12 @@
     2
    ],
    [
-    "scripts/migration/functions/deploy-all.sh",
-    2
+    "src/hooks/__tests__/dashboard-session.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useActiveAlerts.ts",
+    1
    ],
    [
     "src/components/insights/CarteiraParadaPanel.tsx",
@@ -317003,10 +317037,6 @@
    ],
    [
     "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
     1
    ]
   ]

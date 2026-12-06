@@ -795,9 +795,11 @@
    "hooks_exportados": [
     "useActiveAlerts"
    ],
-   "linhas": 42,
+   "linhas": 112,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "alerts"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
