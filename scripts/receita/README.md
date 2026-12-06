@@ -23,4 +23,6 @@ O script gera `RELATORIO.md`, `alteracoes.csv` e `divergencias.csv` na pasta de 
 `google-cloud-bigquery` e `psycopg[binary]`.
 
 **Reverter:** apague os CNAEs com `origem like 'receita_bigquery_%'`. Nas empresas com
-`extra_data_rf ? 'rf_bigquery'`, volte a `NULL` os campos listados em `extra_data_rf->'rf_bigquery'->'campos'`.
+`extra_data_rf::text like '%rf_bigquery%'`, volte a `NULL` os campos listados em `campos` do objeto `rf_bigquery`.
+O objeto fica em `extra_data_rf->'rf_bigquery'` quando `extra_data_rf` era um objeto. Quando era uma lista,
+ele vira um elemento novo da lista: na aplicação de 06/12/2026 foram 2.707 empresas nesse caso e 4.351 no formato objeto.
