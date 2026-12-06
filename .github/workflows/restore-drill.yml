@@ -13,6 +13,9 @@ on:
       - scripts/migration/dr/create-drill-backup.mjs
       - scripts/migration/dr/backup-encryption-check.sh
       - scripts/migration/dr/replay-from-empty.sh
+      - scripts/migration/verify/tests/run-all.sh
+      - scripts/migration/verify/tests/lib.sh
+      - scripts/migration/verify/tests/scenarios/
       - supabase/tests/replay/stub.sql
       - tests/dr/restore-drill.integration.sh
   workflow_dispatch:
@@ -44,6 +47,23 @@ jobs:
       - uses: actions/checkout@v5
       - name: Aplicar todas as migrations num PostgreSQL vazio
         run: bash scripts/migration/dr/replay-from-empty.sh
+
+  verify-suite:
+    needs: replay-empty
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rodar a suíte de verificação de runtime (sandbox padrão e endurecido)
+        run: bash scripts/migration/verify/tests/run-all.sh
+      - name: Guardar o relatório da suíte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-suite-report
+          path: scripts/migration/verify/tests/out/
+          if-no-files-found: warn
+          retention-days: 14
 
   restore:
     needs: replay-empty
