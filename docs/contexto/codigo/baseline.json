@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d1a0283370729af4a7e38b576f0bfcac0f3aaeb3",
+  "commit": "92538d3310f595259d9af6af064e01f2a0ed8258",
   "branch": "main",
-  "data_commit": "2026-12-06T16:20:04-03:00",
+  "data_commit": "2026-12-06T17:30:03-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "92538d3",
+    "data": "2026-12-06",
+    "assunto": "docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)"
+   },
    {
     "sha": "d1a0283",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "9cc723f",
     "data": "2026-12-04",
     "assunto": "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)"
-   },
-   {
-    "sha": "e4b9088",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)"
    }
   ],
   "arquivos_mudados_7d": 352,
@@ -223,23 +223,23 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
-    "arquivo": "inventario/estado/banco.json",
+    "arquivo": "package.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "inventario/estado/banco.json",
+    "mudancas": 8
    },
    {
     "arquivo": "inventario/estado/tabelas-uso.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "inventario/estado/edge-tabela.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "supabase/functions/nurturing-runner/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 6
    }
   ],

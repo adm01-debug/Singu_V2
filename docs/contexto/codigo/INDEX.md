@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d1a0283370729af4a7e38b576f0bfcac0f3aaeb3` (2026-12-06T16:20:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92538d3310f595259d9af6af064e01f2a0ed8258` (2026-12-06T17:30:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -470,7 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28745 nós · 45208 arestas · 3153 comunidades · grafo do commit `d1a02833`
+- 28745 nós · 45208 arestas · 3153 comunidades · grafo do commit `92538d33`
 - comunidades maiores: Implementado OK (729) (730), Iniciado e parado no meio (360) (361), _shared/auth.ts (330), ref_lib (300), lucide-react (290), useAuth (284), framer-motion (279), ref_types (268), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), react-router-dom (244), react (240)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -482,11 +482,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (19)
 - docs/prod-readiness.md (15)
 - src/app/lazyPages.tsx (15)
-- inventario/estado/edges.json (11)
+- inventario/estado/edges.json (10)
 - package-lock.json (10)
-- inventario/estado/banco.json (9)
-- inventario/estado/tabelas-uso.json (9)
 - package.json (9)
+- inventario/estado/banco.json (8)
+- inventario/estado/tabelas-uso.json (8)
 - scripts/docs/citacoes-baseline.json (8)
 - src/components/layout/MobileSidebarDrawer.tsx (8)
 - docs/estado/06_INTEGRACOES.md (7)
@@ -611,6 +611,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `92538d3` docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)
 - 2026-12-06 `d1a0283` docs(regras): regras do dono para carteira, status do cliente e cadastro de empresas (#555)
 - 2026-12-06 `62a2708` fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)
 - 2026-12-06 `84823ff` fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)
@@ -625,7 +626,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `f3e8270` feat: recalculo em lote de health score e RFM na interface (#525)
 - 2026-12-06 `36fef89` fix: recarga por chunk antigo passa a ser so do usuario (#526)
 - 2026-12-06 `7a84d9f` fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)
-- 2026-12-06 `2bd8532` fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

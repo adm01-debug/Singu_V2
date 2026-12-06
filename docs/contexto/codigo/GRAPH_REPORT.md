@@ -1,7 +1,7 @@
 # Graph Report - Singu_V2  (2026-12-06)
 
 ## Corpus Check
-- 4182 files · ~2,925,107 words
+- 4182 files · ~2,925,785 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .example 3, .lock 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d1a02833`
+- Built from commit: `92538d33`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -6759,7 +6759,7 @@ Nodes (11): public.vw_singu_data_health, pg_catalog.pg_constraint, pg_catalog.pg
 
 ### Community 1922 - "Regras de negócio do dono: carteira, status do cliente e cadastro de empresas"
 Cohesion: 0.18
-Nodes (10): 1. O que o sistema faz e para quem, 2. Atores e o que cada um pode fazer, 3. Glossário, 4. Ciclo de vida do cliente, 5. Regras de crédito e comissão, 6. Prazos e limites, 7. Integrações, 8. Exceções comerciais e decisões que não se mudam (+2 more)
+Nodes (10): 1. O que o sistema faz e para quem, 2. Atores e o que cada um pode fazer, 3. Glossário, 4. Ciclo de vida do cliente, 5. Regras de crédito e comissão, 6.1 Selos e alertas para o vendedor (decisão do dono em 06/12/2026), 6. Prazos e limites, 8. Exceções comerciais e decisões que não se mudam (+2 more)
 
 ### Community 1923 - "Regras de negócio — preencha o que o código não diz"
 Cohesion: 0.18
