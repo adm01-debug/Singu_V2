@@ -17,6 +17,25 @@ export interface RapportIntel {
    relatives?: Record<string, unknown>[];
 }
 
+/**
+ * `vw_singu_rapport_intel.positive_anchors` vem de `emotional_anchors` (anchor_type = 'positive')
+ * como objetos `{trigger_word, emotional_state, strength}`; a UI trabalha com a lista de textos.
+ */
+export function normalizeRapportIntel(row: RapportIntel): RapportIntel {
+  const raw: unknown = row.positive_anchors;
+  if (!Array.isArray(raw)) return { ...row, positive_anchors: [] };
+  const anchors = raw
+    .map((a: unknown) => {
+      if (typeof a === 'string') return a;
+      if (a && typeof a === 'object' && typeof (a as { trigger_word?: unknown }).trigger_word === 'string') {
+        return (a as { trigger_word: string }).trigger_word;
+      }
+      return null;
+    })
+    .filter((a): a is string => !!a);
+  return { ...row, positive_anchors: anchors };
+}
+
 export function useRapportIntel(contactId?: string) {
   const { user } = useAuth();
   return useQuery({
@@ -32,7 +51,7 @@ export function useRapportIntel(contactId?: string) {
         range: { from: 0, to: 0 },
       });
       if (error) throw error;
-      return data?.[0] || null;
+      return data?.[0] ? normalizeRapportIntel(data[0]) : null;
     },
     enabled: !!contactId && !!user,
     staleTime: 10 * 60 * 1000,
@@ -51,7 +70,7 @@ export function useRapportIntelList() {
         range: { from: 0, to: 99 },
       });
       if (error) throw error;
-      return data || [];
+      return (data || []).map(normalizeRapportIntel);
     },
     staleTime: 10 * 60 * 1000,
   });
