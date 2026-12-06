@@ -3,6 +3,7 @@ import { createClient, FunctionsHttpError } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 import { isAdmin } from "../_shared/admin-guard.ts";
+import { isAdmin } from "../_shared/admin-guard.ts";
 
 interface Step {
   type: "email" | "whatsapp" | "task" | "wait";
@@ -111,6 +112,7 @@ Deno.serve(async (req) => {
       .lte("next_action_at", new Date().toISOString());
     if (escopoProprio) consulta = consulta.eq("user_id", escopoProprio);
     const { data: candidates, error } = await consulta.limit(100);
+    const execs = await claimDueRows(supabase, "nurturing_executions", candidates ?? []);
 
     if (error) throw error;
     const execs = await claimDueRows(supabase, "nurturing_executions", candidates ?? []);
