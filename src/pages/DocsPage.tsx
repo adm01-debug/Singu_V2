@@ -93,17 +93,14 @@ const safe = items.filter(Boolean);`,
     id: 'edge-functions',
     title: 'Edge Functions — Padrão',
     category: 'Edge Functions',
-    content: 'Runtime Deno.serve(). Validação com Zod. CORS obrigatório. Rate limiting in-memory. Imports floating de esm.sh.',
+    content: 'Runtime Deno.serve(). Validação com Zod. Import de dependência só por npm:/jsr: (esm.sh é bloqueado por scripts/check-edge-imports.mjs). CORS por scopedCorsHeaders(req), nunca "*". Rate limiting via _shared/rate-limit.ts.',
     codeExample: {
       title: 'Template base',
-      code: `import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+      code: `import { createClient } from "npm:@supabase/supabase-js@2";
+import { scopedCorsHeaders } from "../_shared/auth.ts";
 
 Deno.serve(async (req) => {
+  const corsHeaders = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
