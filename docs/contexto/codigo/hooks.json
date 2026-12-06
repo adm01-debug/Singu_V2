@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 434,
+ "total": 435,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -2703,6 +2703,30 @@
     "src/components/dashboard/widgets/CompleteDashboardWidget.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useConcentracaoCarteira.ts",
+   "hooks_exportados": [
+    "useClientesPareto",
+    "useConcentracaoCarteira"
+   ],
+   "linhas": 62,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_customer_concentration",
+    "get_pareto_customers"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/customer-success/ConcentracaoCarteiraPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useConnectionAnomalies.ts",

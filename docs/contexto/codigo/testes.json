@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 334,
+ "total": 335,
  "por_tipo": {
-  "contrato": 53,
+  "contrato": 54,
   "e2e": 12,
   "pytest": 9,
   "unit": 258
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 131
+   "arquivos": 132
   },
   {
    "padrao": "tests/",
@@ -1967,6 +1967,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 83,
+   "testa": [
+    "src/hooks/useConcentracaoCarteira.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 64,
@@ -3231,6 +3240,7 @@
   "src/hooks/useCompaniesDuplicatasView.ts": 1,
   "src/hooks/useCompanyActions.ts": 1,
   "src/hooks/useCompanyIntelligence.ts": 1,
+  "src/hooks/useConcentracaoCarteira.ts": 1,
   "src/hooks/useContactDetail.ts": 7,
   "src/hooks/useContactProposals.ts": 1,
   "src/hooks/useContactSegmentation.ts": 1,

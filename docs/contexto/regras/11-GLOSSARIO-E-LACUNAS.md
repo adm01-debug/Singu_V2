@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3e827054f` · branch `main` · 2026-12-06 07:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `521a0acda2` · branch `main` · 2026-12-06 11:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -612,14 +612,14 @@ _nenhum item encontrado_
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `get_commission_dashboard` chamada mas não definida nas migrations/types | `src/hooks/useCommissions.ts` |
+| rpc | RPC `get_customer_concentration` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
+| rpc | RPC `get_pareto_customers` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
 | rpc | RPC `get_territories` chamada mas não definida nas migrations/types | `supabase/functions/territory-optimization/index.ts` |
 | rpc | RPC `get_territory_performance` chamada mas não definida nas migrations/types | `supabase/functions/territory-optimization/index.ts` |
 | rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `is_admin` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `log_audit` chamada mas não definida nas migrations/types | `src/components/security/DeleteAccountDialog.tsx` |
-| rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
-| rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
-| … +76 linhas — lista completa em `context.json` | | |
+| … +78 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -3402,6 +3402,15 @@
    "src/hooks/useCustomerSuccess.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/customer-success/ConcentracaoCarteiraPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useConcentracaoCarteira.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/components/customer-success/CreateAccountDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -8398,6 +8407,9 @@
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useConcentracaoCarteira.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useConnectionAnomalies.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -10447,6 +10459,7 @@
   ],
   "src/pages/CustomerSuccess.tsx": [
    "src/components/customer-success/AccountPortfolioCard.tsx",
+   "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
    "src/components/customer-success/CreateAccountDialog.tsx",
    "src/components/customer-success/NPSDistributionChart.tsx",
    "src/components/customer-success/QBRTimeline.tsx",

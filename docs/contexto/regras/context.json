@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3e827054fee9b9724fa3af66ea9893ce2df529b",
+  "sha": "521a0acda24b2d80c3f0ed0de47695cc45ad73cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 07:59 UTC",
-  "files_total": 4202,
-  "code_files": 3715,
-  "code_lines": 497854
+  "generated_at": "2026-12-06 11:23 UTC",
+  "files_total": 4205,
+  "code_files": 3718,
+  "code_lines": 498182
  },
  "version": "1.3.2",
- "facts_hash": "ae3135267fad2359",
+ "facts_hash": "572eee03d769516e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1321,
-   ".tsx": 1250,
-   ".ts": 976,
+   ".tsx": 1252,
+   ".ts": 977,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -102363,9 +102363,11 @@
      "batch_calculate_customer_health",
      "calculate_all_rfm",
      "compute_account_health",
-     "cs_renewal_pipeline"
+     "cs_renewal_pipeline",
+     "get_customer_concentration",
+     "get_pareto_customers"
     ],
-    "deps_count": 31
+    "deps_count": 35
    },
    {
     "path": "",
@@ -109018,7 +109020,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1052,
+  "components_count": 1053,
   "hooks": [
    {
     "name": "useContacts",
@@ -109703,6 +109705,14 @@
    {
     "name": "useCompleteDashboard",
     "file": "src/hooks/useCompleteDashboard.ts"
+   },
+   {
+    "name": "useConcentracaoCarteira",
+    "file": "src/hooks/useConcentracaoCarteira.ts"
+   },
+   {
+    "name": "useClientesPareto",
+    "file": "src/hooks/useConcentracaoCarteira.ts"
    },
    {
     "name": "useConnectionAnomalies",
@@ -112772,8 +112782,8 @@
   },
   {
    "module": "src/components",
-   "files": 1052,
-   "lines": 155758,
+   "files": 1053,
+   "lines": 155935,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -113227,8 +113237,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 480,
-   "lines": 62267,
+   "files": 482,
+   "lines": 62412,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -113805,7 +113815,7 @@
   {
    "module": "src/pages",
    "files": 175,
-   "lines": 35073,
+   "lines": 35079,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -121338,11 +121348,17 @@
    "get_contact_life_event_gaps": [
     "src/hooks/useContactBehavior.ts"
    ],
+   "get_customer_concentration": [
+    "src/hooks/useConcentracaoCarteira.ts"
+   ],
    "get_deal_room_by_token": [
     "src/hooks/useDealRooms.ts"
    ],
    "get_marketing_funnel_stats": [
     "src/hooks/useMarketingInsights.ts"
+   ],
+   "get_pareto_customers": [
+    "src/hooks/useConcentracaoCarteira.ts"
    ],
    "get_public_csat_survey": [
     "src/pages/PublicSurvey.tsx"
@@ -123711,6 +123727,30 @@
     "name": "recovered",
     "kind": "object",
     "body": "{ _creation_recovered: z.boolean().optional() }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useConcentracaoCarteira.ts",
+    "name": "clienteTopSchema",
+    "kind": "object",
+    "body": "{ nome_crm: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), percentual: z.coerce.number().nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useConcentracaoCarteira.ts",
+    "name": "concentracaoSchema",
+    "kind": "object",
+    "body": "{ timestamp: z.string(), valor_total: z.coerce.number(), top_10_percentual: z.coerce.number().nullable(), top_20_percentual: z.coerce.number().nullable(), risco_concentracao: z.enum(['alto', 'medio', 'baixo']), top_5_clientes: z.array(clienteTopSchema).nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/hooks/useConcentracaoCarteira.ts",
+    "name": "paretoSchema",
+    "kind": "array",
+    "body": "z.object({ company_id: z.string(), name: z.string().nullable(), revenue: z.coerce.number(), cumulative_pct: z.coerce.number(), pareto_group: z.string(), }),",
     "refines": [],
     "chain": []
    },
@@ -126917,6 +126957,10 @@
    {
     "file": "src/components/crm/relationship/RelationshipReportExport.tsx",
     "msg": "Erro ao exportar CSV: "
+   },
+   {
+    "file": "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/components/dashboard/RelationshipStatsPanel.tsx",
@@ -173067,6 +173111,10 @@
     "line": "transition={{ delay: i * 0.1 }}"
    },
    {
+    "file": "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
+    "line": "Alto quando os 10 maiores passam de 50% da receita"
+   },
+   {
     "file": "src/components/dashboard/OnboardingChecklist.tsx",
     "line": "transition={{ duration: 0.2, delay: idx * 0.04 }}"
    },
@@ -184267,6 +184315,34 @@
    {
     "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
     "name": "formata valor em real"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "useConcentracaoCarteira"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "chama get_customer_concentration e valida o payload"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "rejeita risco fora do dominio esperado"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "useClientesPareto"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "chama get_pareto_customers e aceita lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+    "name": "valida as linhas da curva ABC"
    },
    {
     "file": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
@@ -243881,6 +243957,20 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_customer_concentration` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useConcentracaoCarteira.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_pareto_customers` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useConcentracaoCarteira.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_territories` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/territory-optimization/index.ts"
@@ -257476,6 +257566,19 @@
    "lines": 61,
    "exports": [
     "function AccountPortfolioCard"
+   ]
+  },
+  "src/components/customer-success/ConcentracaoCarteiraPanel.tsx": {
+   "path": "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
+   "lines": 177,
+   "exports": [
+    "function ConcentracaoCarteiraPanel"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "percents": [
+    "Alto quando os 10 maiores passam de 50% da receita"
    ]
   },
   "src/components/customer-success/CreateAccountDialog.tsx": {
@@ -274133,6 +274236,47 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/useConcentracaoCarteira.ts": {
+   "path": "src/hooks/useConcentracaoCarteira.ts",
+   "lines": 62,
+   "exports": [
+    "type ConcentracaoCarteira",
+    "type ClientePareto",
+    "function useConcentracaoCarteira",
+    "function useClientesPareto"
+   ],
+   "rpc": [
+    "get_customer_concentration",
+    "get_pareto_customers"
+   ],
+   "zod": [
+    {
+     "name": "clienteTopSchema",
+     "kind": "object",
+     "body": "{ nome_crm: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), percentual: z.coerce.number().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "concentracaoSchema",
+     "kind": "object",
+     "body": "{ timestamp: z.string(), valor_total: z.coerce.number(), top_10_percentual: z.coerce.number().nullable(), top_20_percentual: z.coerce.number().nullable(), risco_concentracao: z.enum(['alto', 'medio', 'baixo']), top_5_clientes: z.array(clienteTopSchema).nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "paretoSchema",
+     "kind": "array",
+     "body": "z.object({ company_id: z.string(), name: z.string().nullable(), revenue: z.coerce.number(), cumulative_pct: z.coerce.number(), pareto_group: z.string(), }),",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "hooks": [
+    "useConcentracaoCarteira",
+    "useClientesPareto"
+   ]
+  },
   "src/hooks/useConnectionAnomalies.ts": {
    "path": "src/hooks/useConnectionAnomalies.ts",
    "lines": 86,
@@ -289538,6 +289682,20 @@
     "formata valor em real"
    ]
   },
+  "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "useConcentracaoCarteira",
+    "chama get_customer_concentration e valida o payload",
+    "rejeita risco fora do dominio esperado",
+    "propaga erro do RPC",
+    "useClientesPareto",
+    "chama get_pareto_customers e aceita lista vazia",
+    "valida as linhas da curva ABC"
+   ]
+  },
   "src/hooks/__tests__/useDISCConversionData.contract.test.tsx": {
    "path": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
    "lines": 64,
@@ -293483,7 +293641,7 @@
   },
   "src/pages/CustomerSuccess.tsx": {
    "path": "src/pages/CustomerSuccess.tsx",
-   "lines": 111,
+   "lines": 117,
    "exports": [
     "function CustomerSuccess"
    ],
@@ -315397,10 +315555,22 @@
   }
  },
  "git": {
-  "sha": "f3e827054fee9b9724fa3af66ea9893ce2df529b",
+  "sha": "521a0acda24b2d80c3f0ed0de47695cc45ad73cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "521a0ac",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)",
+    "files": [
+     "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
+     "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
+     "src/hooks/useConcentracaoCarteira.ts",
+     "src/pages/CustomerSuccess.tsx"
+    ]
+   },
    {
     "sha": "f3e8270",
     "date": "2026-12-06",
@@ -315752,23 +315922,16 @@
      "src/components/erp/CompanyErpProposalsWidget.test.tsx",
      "src/hooks/useErpData.ts"
     ]
-   },
-   {
-    "sha": "72ba426",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(system-health): status geral aceito pelo contrato do snapshot (#466)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/system-health-contract_test.ts",
-     "supabase/functions/system-health/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    9
+    8
+   ],
+   [
+    "src/pages/CustomerSuccess.tsx",
+    2
    ],
    [
     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
@@ -315831,19 +315994,15 @@
     2
    ],
    [
-    "src/components/recalculo/BotoesRecalculoEmLote.tsx",
+    "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
+    "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
     1
    ],
    [
-    "src/hooks/useRecalculoEmLote.ts",
-    1
-   ],
-   [
-    "src/pages/Analytics.tsx",
+    "src/hooks/useConcentracaoCarteira.ts",
     1
    ]
   ]

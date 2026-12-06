@@ -2242,7 +2242,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 345,
+   "usado_por": 346,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2893,7 +2893,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 129,
+   "usado_por": 130,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -2901,6 +2901,7 @@
     "components/contact-detail",
     "components/contacts",
     "components/crm",
+    "components/customer-success",
     "components/dashboard",
     "components/data-export",
     "components/deal-rooms",

@@ -27531,6 +27531,8 @@
     "useCSAccount",
     "useCSAccounts",
     "useCallback",
+    "useClientesPareto",
+    "useConcentracaoCarteira",
     "useContext",
     "useDeviceDetection",
     "useEffect",
@@ -27560,6 +27562,8 @@
     "useAuth",
     "useCSAccount",
     "useCSAccounts",
+    "useClientesPareto",
+    "useConcentracaoCarteira",
     "useDeviceDetection",
     "useErrorReporter",
     "useHealthSignals",
@@ -27587,7 +27591,9 @@
     "batch_calculate_customer_health",
     "calculate_all_rfm",
     "compute_account_health",
-    "cs_renewal_pipeline"
+    "cs_renewal_pipeline",
+    "get_customer_concentration",
+    "get_pareto_customers"
    ],
    "edges": [
     "validate-access"
@@ -27595,9 +27601,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "status"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,

@@ -78817,6 +78817,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_customer_concentration",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_deal_room_by_token",
    "definida": true,
    "usada_em": 1
@@ -78824,6 +78829,11 @@
   {
    "nome": "get_marketing_funnel_stats",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_pareto_customers",
+   "definida": false,
    "usada_em": 1
   },
   {

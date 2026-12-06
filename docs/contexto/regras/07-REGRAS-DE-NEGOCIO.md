@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3e827054f` · branch `main` · 2026-12-06 07:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `521a0acda2` · branch `main` · 2026-12-06 11:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2064,6 +2064,18 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { _creation_recovered: z.boolean().optional() }
   ```
+- **clienteTopSchema** (`src/hooks/useConcentracaoCarteira.ts`, z.object):
+  ```ts
+  { nome_crm: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), percentual: z.coerce.number().nullable(), }
+  ```
+- **concentracaoSchema** (`src/hooks/useConcentracaoCarteira.ts`, z.object):
+  ```ts
+  { timestamp: z.string(), valor_total: z.coerce.number(), top_10_percentual: z.coerce.number().nullable(), top_20_percentual: z.coerce.number().nullable(), risco_concentracao: z.enum(['alto', 'medio', 'baixo']), top_5_clientes: z.array(clienteTopSchema).nullable(), }
+  ```
+- **paretoSchema** (`src/hooks/useConcentracaoCarteira.ts`, z.array):
+  ```ts
+  z.object({ company_id: z.string(), name: z.string().nullable(), revenue: z.coerce.number(), cumulative_pct: z.coerce.number(), pareto_group: z.string(), }),
+  ```
 - **text** (`src/hooks/useContacts.ts`, z.string, encadeia default, nullable):
   ```ts
   
@@ -3526,6 +3538,7 @@ _nenhum item encontrado_
 | `<span>+15% vs mês anterior</span>` | `src/components/crm/copywriting/PerformanceHistory.tsx` |
 | `<span>+8.2% vs meta</span>` | `src/components/crm/copywriting/PerformanceHistory.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/components/crm/marketing/components/MarketingStats.tsx` |
+| `Alto quando os 10 maiores passam de 50% da receita` | `src/components/customer-success/ConcentracaoCarteiraPanel.tsx` |
 | `transition={{ duration: 0.2, delay: idx * 0.04 }}` | `src/components/dashboard/OnboardingChecklist.tsx` |
 | `transition={{ duration: 0.3, delay: 0.2 + index * 0.1 }}` | `src/components/dashboard/RelationshipStatsPanel.tsx` |
 | `transition={{ duration: 0.3, delay: index * 0.1 }}` | `src/components/dashboard/RelationshipStatsPanel.tsx` |
@@ -4788,6 +4801,7 @@ _nenhum item encontrado_
 | Não foi possível copiar | `src/components/crm/copywriting/SalesScriptGenerator.tsx` |
 | Erro ao abrir a impressão:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
 | Erro ao exportar CSV:  | `src/components/crm/relationship/RelationshipReportExport.tsx` |
+| ; import { Badge } from  | `src/components/customer-success/ConcentracaoCarteiraPanel.tsx` |
 | >           <p className= | `src/components/dashboard/RelationshipStatsPanel.tsx` |
 | Erro ao agendar | `src/components/dashboard/StrategicNextStepsCard.tsx` |
 | Erro ao gerar follow-up | `src/components/dashboard/StrategicNextStepsCard.tsx` |
@@ -4836,8 +4850,7 @@ _nenhum item encontrado_
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
-| Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +838 linhas — lista completa em `context.json` | |
+| … +839 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4872,7 +4885,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3575 testes em 309 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3582 testes em 310 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5025,6 +5038,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts` | 7 | união das matrizes de gatilhos · não perde nenhum conflito que já estava em uso · não perde nenhuma sinergia que já estava em uso · amplia de fato a cobertura de conflitos … |
 | `src/hooks/__tests__/relacoes-estendidas-gatilhos.test.ts` | 7 | relações dos gatilhos estendidos · todo conflito estendido passa a ser detectado · toda sinergia estendida passa a ser detectada · não perde nem altera nenhuma relação que já estava em uso … |
 | `src/hooks/__tests__/talk-ratio-medicao.test.ts` | 7 | analyzeTalkRatio · não devolve proporção de fala: ela exige os dois lados da conversa · separa pergunta aberta de fechada pelos padrões do módulo · conta escuta ativa e reconhecimento a partir do texto … |
+| `src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx` | 7 | useConcentracaoCarteira · chama get_customer_concentration e valida o payload · rejeita risco fora do dominio esperado · propaga erro do RPC … |
 | `src/hooks/dashboard/__tests__/topCompanies.test.ts` | 7 | calcularTopCompanies (CORE-052) · ordena por interacoes e soma contatos e score por empresa · ignora interacao de contato que nao pertence a nenhuma empresa carregada · ignora contato cuja empresa nao esta na lista carregada … |
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
@@ -5175,8 +5189,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/dashboard-session.test.tsx` | 2 | cache de %s · não consulta sem login e separa as consultas após troca de conta |
 | `src/lib/deployAllScript.test.ts` | 2 | deploy-all.sh · mantém %s com autenticação customizada |
 | `src/pages/NPS.contract.test.tsx` | 2 | Pesquisas pendentes na tela NPS · inclui pending e sent na aba Pendentes e permite registrar uma resposta |
-| `supabase/functions/external-data/index.test.ts` | 2 | external-data: rejects unauthenticated requests · external-data: handles OPTIONS preflight |
-| … +9 linhas — lista completa em `context.json` | | |
+| … +10 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
