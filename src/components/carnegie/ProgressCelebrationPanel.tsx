@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
+import {
   Trophy,
   Copy,
   ChevronDown,
@@ -23,10 +23,10 @@ import { useCarnegieAnalysis } from '@/hooks/useCarnegieAnalysis';
 import { cn } from '@/lib/utils';
 import { Contact } from '@/types';
 import { toast } from 'sonner';
-import { 
+import {
   Collapsible,
   CollapsibleContent,
-  CollapsibleTrigger 
+  CollapsibleTrigger
 } from '@/components/ui/collapsible';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -85,7 +85,7 @@ export function ProgressCelebrationPanel({ contact = null, className }: Progress
           "Elogie cada melhoria, por menor que seja" - Dale Carnegie
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-3">
         {/* Celebration Templates */}
         <div className="space-y-3">
@@ -94,7 +94,7 @@ export function ProgressCelebrationPanel({ contact = null, className }: Progress
             const Icon = TYPE_ICONS[celebration.type] || Trophy;
 
             return (
-              <Collapsible 
+              <Collapsible
                 key={celebration.id}
                 open={isExpanded}
                 onOpenChange={() => setExpandedCelebration(isExpanded ? null : celebration.id)}

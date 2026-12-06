@@ -100,8 +100,8 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
             </div>
             <div className="p-3 bg-primary/10 rounded-lg text-center">
               <div className="text-2xl font-bold text-primary">
-                {new Intl.NumberFormat('pt-BR', { 
-                  style: 'currency', 
+                {new Intl.NumberFormat('pt-BR', {
+                  style: 'currency',
                   currency: 'BRL',
                   notation: 'compact'
                 }).format(stats.totalRevenue)}
@@ -134,8 +134,8 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                 </div>
               ) : (
                 predictions.slice(0, compact ? 3 : 5).map((prediction) => (
-                  <Link 
-                    key={`prediction-${prediction.contactId}-${prediction.predictedDate}`} 
+                  <Link
+                    key={`prediction-${prediction.contactId}-${prediction.predictedDate}`}
                     to={`/contatos/${prediction.contactId}`}
                     className="block"
                   >
@@ -147,7 +147,7 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                             {prediction.reason}
                           </div>
                         </div>
-                        <Badge 
+                        <Badge
                           variant={prediction.confidence >= 80 ? 'default' : 'secondary'}
                           className="text-xs"
                         >
@@ -175,8 +175,8 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
 
             <TabsContent value="patterns" className="mt-4 space-y-3">
               {patterns.slice(0, compact ? 3 : 5).map((pattern) => (
-                <Link 
-                  key={`pattern-${pattern.contactId}`} 
+                <Link
+                  key={`pattern-${pattern.contactId}`}
                   to={`/contatos/${pattern.contactId}`}
                   className="block"
                 >
@@ -199,14 +199,14 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                         {getFrequencyLabel(pattern.purchaseFrequency)}
                       </Badge>
                     </div>
-                    
+
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div>
                         <div className="text-muted-foreground">Última compra</div>
                         <div className="font-medium">
-                          {formatDistanceToNow(new Date(pattern.lastPurchaseDate), { 
-                            locale: ptBR, 
-                            addSuffix: true 
+                          {formatDistanceToNow(new Date(pattern.lastPurchaseDate), {
+                            locale: ptBR,
+                            addSuffix: true
                           })}
                         </div>
                       </div>
@@ -217,9 +217,9 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                       <div>
                         <div className="text-muted-foreground">Valor</div>
                         <div className="font-medium">
-                          {new Intl.NumberFormat('pt-BR', { 
-                            style: 'currency', 
-                            currency: 'BRL' 
+                          {new Intl.NumberFormat('pt-BR', {
+                            style: 'currency',
+                            currency: 'BRL'
                           }).format(pattern.totalAmount)}
                         </div>
                       </div>
@@ -253,9 +253,9 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                     </div>
                     <div className="text-right">
                       <div className="font-medium">
-                        {new Intl.NumberFormat('pt-BR', { 
-                          style: 'currency', 
-                          currency: 'BRL' 
+                        {new Intl.NumberFormat('pt-BR', {
+                          style: 'currency',
+                          currency: 'BRL'
                         }).format(category.totalAmount)}
                       </div>
                       <div className="text-xs text-muted-foreground">
@@ -263,11 +263,11 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="text-xs text-muted-foreground mb-2">
-                    Ticket médio: {new Intl.NumberFormat('pt-BR', { 
-                      style: 'currency', 
-                      currency: 'BRL' 
+                    Ticket médio: {new Intl.NumberFormat('pt-BR', {
+                      style: 'currency',
+                      currency: 'BRL'
                     }).format(category.averageAmount)}
                   </div>
 
@@ -275,8 +275,8 @@ export function PurchasePatternsPanel({ compact = false }: PurchasePatternsPanel
                     <Users className="w-3 h-3 text-muted-foreground" />
                     <span className="text-xs text-muted-foreground">Top:</span>
                     {category.topContacts.slice(0, 3).map((contact) => (
-                      <Link 
-                        key={`top-${contact.contactId}`} 
+                      <Link
+                        key={`top-${contact.contactId}`}
                         to={`/contatos/${contact.contactId}`}
                         className="text-xs text-primary hover:underline"
                       >

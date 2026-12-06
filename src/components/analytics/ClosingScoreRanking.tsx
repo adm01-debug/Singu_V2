@@ -100,16 +100,16 @@ export function ClosingScoreRanking({
   const [probabilityFilter, setProbabilityFilter] = useState<ProbabilityFilter>('all');
   const [periodFilter, setPeriodFilter] = useState<PeriodFilter>('30d');
   const [showAll, setShowAll] = useState(false);
-  
+
   const { rankings, loading, refreshing, stats, refresh } = useClosingScoreRanking(
     probabilityFilter,
     periodFilter
   );
-  
+
   const navigate = useNavigate();
 
-  const displayedRankings = maxItems && !showAll 
-    ? rankings.slice(0, maxItems) 
+  const displayedRankings = maxItems && !showAll
+    ? rankings.slice(0, maxItems)
     : rankings;
 
   if (loading) {
@@ -138,7 +138,7 @@ export function ClosingScoreRanking({
               {stats.totalContacts} contatos
             </Badge>
           </CardTitle>
-          
+
           <div className="flex items-center gap-2">
             {/* Period Filter */}
             <Select
@@ -233,7 +233,7 @@ export function ClosingScoreRanking({
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Users className="h-12 w-12 text-muted-foreground/30 mb-4" />
             <p className="text-muted-foreground">
-              {probabilityFilter !== 'all' 
+              {probabilityFilter !== 'all'
                 ? `Nenhum contato com probabilidade ${probabilityConfig[probabilityFilter].label.toLowerCase()}`
                 : 'Nenhum contato encontrado'}
             </p>
@@ -273,7 +273,7 @@ export function ClosingScoreRanking({
                       </div>
 
                       {/* Avatar */}
-                      <OptimizedAvatar 
+                      <OptimizedAvatar
                         src={item.contact.avatar_url || undefined}
                         alt={`${item.contact.first_name} ${item.contact.last_name}`}
                         fallback={`${(item.contact.first_name || '?')[0]}${(item.contact.last_name || '?')[0]}`}
@@ -287,15 +287,15 @@ export function ClosingScoreRanking({
                           <span className="font-semibold truncate">
                             {item.contact.first_name} {item.contact.last_name}
                           </span>
-                          <Badge 
-                            variant="outline" 
+                          <Badge
+                            variant="outline"
                             className={cn("text-xs", config.badge)}
                           >
                             {config.label}
                           </Badge>
                           <TrendIcon.icon className={cn("h-4 w-4", TrendIcon.color)} />
                         </div>
-                        
+
                         {!compact && (
                           <div className="flex items-center gap-4 mt-1.5 text-xs text-muted-foreground">
                             <span className="flex items-center gap-1">
@@ -305,8 +305,8 @@ export function ClosingScoreRanking({
                             {item.lastInteractionDays !== null && (
                               <span className="flex items-center gap-1">
                                 <Clock className="h-3 w-3" />
-                                {item.lastInteractionDays === 0 
-                                  ? 'Hoje' 
+                                {item.lastInteractionDays === 0
+                                  ? 'Hoje'
                                   : `${item.lastInteractionDays}d atrás`}
                               </span>
                             )}
@@ -349,8 +349,8 @@ export function ClosingScoreRanking({
 
                     {/* Score Progress Bar */}
                     <div className="mt-3">
-                      <Progress 
-                        value={item.score} 
+                      <Progress
+                        value={item.score}
                         className="h-1.5"
                       />
                     </div>

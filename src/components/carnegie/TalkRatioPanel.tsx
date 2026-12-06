@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { 
+import {
   MessageSquare,
   Ear,
   HelpCircle,
@@ -45,7 +45,7 @@ export function TalkRatioPanel({ contact = null, className }: TalkRatioPanelProp
 
   const handleAnalyze = useCallback(() => {
     if (!text.trim()) return;
-    
+
     setIsAnalyzing(true);
     setTimeout(() => {
       const result = analyzeTalkRatio(text);
@@ -67,7 +67,7 @@ export function TalkRatioPanel({ contact = null, className }: TalkRatioPanelProp
           "Seja um bom ouvinte. Encoraje outros a falar sobre si mesmos." - Dale Carnegie
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {/* Input */}
         <div className="space-y-2">
@@ -77,8 +77,8 @@ export function TalkRatioPanel({ contact = null, className }: TalkRatioPanelProp
             onChange={(e) => setText(e.target.value)}
             className="min-h-[80px] resize-none"
           />
-          <Button 
-            onClick={handleAnalyze} 
+          <Button
+            onClick={handleAnalyze}
             disabled={!text.trim() || isAnalyzing}
             className="w-full"
           >
@@ -225,14 +225,14 @@ export function TalkRatioPanel({ contact = null, className }: TalkRatioPanelProp
                 </h4>
                 <div className="space-y-2">
                   {analysis.recommendations.map((rec, idx) => (
-                    <div 
+                    <div
                       key={idx}
                       className="p-2 rounded bg-primary/5 border border-primary/20"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-xs">{rec.suggestion}</p>
-                        <Badge 
-                          variant="outline" 
+                        <Badge
+                          variant="outline"
                           className={cn(
                             "text-xs shrink-0",
                             rec.priority === 'high' ? 'border-destructive text-destructive' :

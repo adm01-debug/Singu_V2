@@ -6,7 +6,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
+import {
   Heart,
   Copy,
   Star,
@@ -83,14 +83,14 @@ export function AppreciationPanel({ contact = null, className }: AppreciationPan
           "Dê apreciação honesta e sincera" - Dale Carnegie
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {appreciationData.map((appreciation) => {
           const Icon = TYPE_ICONS[appreciation.type];
           const colorClass = TYPE_COLORS[appreciation.type];
 
           return (
-            <div 
+            <div
               key={appreciation.type}
               className="border rounded-lg p-4 space-y-3 hover:border-primary/30 transition-colors"
             >
@@ -123,7 +123,7 @@ export function AppreciationPanel({ contact = null, className }: AppreciationPan
                 <span className="text-xs font-medium">Templates Prontos</span>
                 <div className="grid gap-2">
                   {appreciation.templates.slice(0, 3).map((template, idx) => (
-                    <div 
+                    <div
                       key={idx}
                       className="flex items-center justify-between p-2 rounded bg-muted/50 group hover:bg-muted"
                     >
@@ -146,9 +146,9 @@ export function AppreciationPanel({ contact = null, className }: AppreciationPan
                 <span className="text-xs font-medium">Quando Usar</span>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {appreciation.keywords.slice(0, 6).map((keyword, idx) => (
-                    <Badge 
-                      key={idx} 
-                      variant="secondary" 
+                    <Badge
+                      key={idx}
+                      variant="secondary"
                       className="text-xs"
                     >
                       {keyword}

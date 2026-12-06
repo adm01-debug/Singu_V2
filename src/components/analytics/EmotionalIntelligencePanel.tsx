@@ -8,14 +8,14 @@
  import { useEmotionalIntelligence } from '@/hooks/useEmotionalIntelligence';
  import { Contact } from '@/types';
  import { EQPillar } from '@/types/emotional-intelligence';
- 
+
  interface Interaction { id: string; content?: string; transcription?: string; createdAt?: string; }
  interface EQPanelProps { contact: Contact; interactions: Interaction[]; className?: string; }
- 
+
  export function EmotionalIntelligencePanel({ contact, interactions, className }: EQPanelProps) {
    const { analysisResult, EQ_PILLAR_INFO } = useEmotionalIntelligence(contact, interactions);
    const [activeTab, setActiveTab] = useState<'overview' | 'pillars' | 'sales'>('overview');
- 
+
    if (!analysisResult || interactions.length === 0) {
      return (
        <Card className={className}>
@@ -35,7 +35,7 @@
        </Card>
      );
    }
- 
+
    const getLevelBadge = (level: string) => {
      const configs: Record<string, { label: string, color: string }> = {
        low: { label: 'Iniciante', color: 'bg-destructive/10 text-destructive border-destructive/20' },
@@ -47,7 +47,7 @@
      const cfg = configs[level] || configs.moderate;
      return <Badge variant="outline" className={cn("text-xs font-medium", cfg.color)}>{cfg.label}</Badge>;
    };
- 
+
    const pillarIcons: Record<EQPillar, typeof Target> = {
      self_awareness: Target,
      self_regulation: ShieldCheck,
@@ -55,7 +55,7 @@
      empathy: Heart,
      social_skills: Users,
    };
- 
+
    return (
      <Card className={className}>
        <CardHeader>
@@ -82,14 +82,14 @@
              <TabsTrigger value="pillars">Pilares</TabsTrigger>
              <TabsTrigger value="sales">Vendas</TabsTrigger>
            </TabsList>
- 
+
            <TabsContent value="overview" className="space-y-4 mt-4">
              <div className="p-4 rounded-lg bg-muted/30 border border-border/50">
                <p className="text-sm italic leading-relaxed text-foreground/80">
                  "{analysisResult.profileSummary}"
                </p>
              </div>
- 
+
              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Principais Forças</h4>
@@ -114,7 +114,7 @@
                  </div>
                </div>
              </div>
- 
+
              <div className="pt-2 border-t">
                <div className="flex items-center justify-between text-xs text-muted-foreground">
                  <div className="flex items-center gap-1">
@@ -126,7 +126,7 @@
                <Progress value={analysisResult.confidence} className="h-1 mt-1" />
              </div>
            </TabsContent>
- 
+
            <TabsContent value="pillars" className="space-y-4 mt-4">
              {Object.entries(analysisResult.pillarScores).map(([pillar, score]) => {
                const Icon = pillarIcons[pillar as EQPillar];
@@ -142,8 +142,8 @@
                      </div>
                      <div className="flex items-center gap-2">
                        <span className="text-sm font-bold">{score.score}%</span>
-                       {score.trend === 'improving' ? <TrendingUp className="w-3 h-3 text-success" /> : 
-                        score.trend === 'declining' ? <TrendingDown className="w-3 h-3 text-destructive" /> : 
+                       {score.trend === 'improving' ? <TrendingUp className="w-3 h-3 text-success" /> :
+                        score.trend === 'declining' ? <TrendingDown className="w-3 h-3 text-destructive" /> :
                         <Minus className="w-3 h-3 text-muted-foreground" />}
                      </div>
                    </div>
@@ -153,7 +153,7 @@
                );
              })}
            </TabsContent>
- 
+
            <TabsContent value="sales" className="space-y-4 mt-4">
              <div className="grid grid-cols-1 gap-3">
                <div className="p-3 rounded-lg border bg-primary/5 border-primary/10">

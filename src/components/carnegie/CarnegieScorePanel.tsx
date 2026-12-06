@@ -6,12 +6,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Heart, 
-  Target, 
-  MessageSquare, 
-  Award, 
-  Shield, 
+import {
+  Heart,
+  Target,
+  MessageSquare,
+  Award,
+  Shield,
   TrendingUp,
   Sparkles,
   Users,
@@ -59,7 +59,7 @@ const COMPONENT_LABELS = {
 
 export function CarnegieScorePanel({ score, className }: CarnegieScorePanelProps) {
   const levelConfig = LEVEL_CONFIG[score.level];
-  
+
   const getScoreColor = (value: number) => {
     if (value >= 80) return 'text-success';
     if (value >= 60) return 'text-primary';
@@ -87,21 +87,21 @@ export function CarnegieScorePanel({ score, className }: CarnegieScorePanelProps
           </Badge>
         </div>
       </CardHeader>
-      
+
       <CardContent className="space-y-6">
         {/* Overall Score */}
         <div className="flex items-center justify-center py-4">
           <div className="relative">
             <div className="w-32 h-32 rounded-full border-8 border-primary/20 flex items-center justify-center">
               <div className="text-center">
-                <MorphingNumber 
-                  value={score.overall} 
+                <MorphingNumber
+                  value={score.overall}
                   className={cn("text-4xl font-bold", getScoreColor(score.overall))}
                 />
                 <span className="text-xs text-muted-foreground block">de 100</span>
               </div>
             </div>
-            <div 
+            <div
               className="absolute inset-0 rounded-full border-8 border-transparent"
               style={{
                 borderTopColor: 'hsl(var(--primary))',
@@ -155,7 +155,7 @@ export function CarnegieScorePanel({ score, className }: CarnegieScorePanelProps
                     </span>
                   </div>
                   <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div 
+                    <div
                       className={cn("h-full transition-all duration-500", getProgressColor(value))}
                       style={{ width: `${value}%` }}
                     />
@@ -209,7 +209,7 @@ export function CarnegieScorePanel({ score, className }: CarnegieScorePanelProps
             {score.priorityActions.length > 0 ? (
               <div className="space-y-3">
                 {score.priorityActions.map((action, idx) => (
-                  <div 
+                  <div
                     key={idx}
                     className="p-3 rounded-lg bg-muted/50 border border-border hover:border-primary/30 transition-colors"
                   >

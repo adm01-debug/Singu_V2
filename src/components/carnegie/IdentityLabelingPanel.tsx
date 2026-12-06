@@ -6,7 +6,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { 
+import {
   Award,
   Star,
   Copy,
@@ -96,14 +96,14 @@ export function IdentityLabelingPanel({ contact = null, className }: IdentityLab
           "Dê à pessoa uma reputação a zelar" - Dale Carnegie
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {identityLabels.map((labelData) => {
           const Icon = CATEGORY_ICONS[labelData.category];
           const categoryLabel = CATEGORY_LABELS[labelData.category];
 
           return (
-            <div 
+            <div
               key={labelData.id}
               className="border rounded-lg p-4 space-y-3 hover:border-primary/30 transition-colors"
             >
@@ -149,7 +149,7 @@ export function IdentityLabelingPanel({ contact = null, className }: IdentityLab
                 </div>
                 <div className="grid gap-1">
                   {labelData.reinforcementPhrases.slice(0, 3).map((phrase, idx) => (
-                    <div 
+                    <div
                       key={idx}
                       className="flex items-center justify-between p-2 rounded bg-muted/50 group hover:bg-muted"
                     >

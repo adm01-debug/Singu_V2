@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { 
+import {
   Star,
   Thermometer,
   Target,
@@ -42,42 +42,42 @@ interface CarnegieQuickAccessProps {
 }
 
 const QUICK_PRINCIPLES = [
-  { 
-    id: 'warmth', 
-    icon: Thermometer, 
-    label: 'Calor Humano', 
+  {
+    id: 'warmth',
+    icon: Thermometer,
+    label: 'Calor Humano',
     color: 'text-accent',
     bg: 'bg-accent/10',
     description: 'Analise o calor da sua comunicação'
   },
-  { 
-    id: 'noble', 
-    icon: Target, 
-    label: 'Causa Nobre', 
+  {
+    id: 'noble',
+    icon: Target,
+    label: 'Causa Nobre',
     color: 'text-primary',
     bg: 'bg-primary/10',
     description: 'Apele para motivos mais nobres'
   },
-  { 
-    id: 'identity', 
-    icon: Award, 
-    label: 'Identidade', 
+  {
+    id: 'identity',
+    icon: Award,
+    label: 'Identidade',
     color: 'text-secondary',
     bg: 'bg-secondary/10',
     description: 'Reforce a identidade positiva'
   },
-  { 
-    id: 'talk', 
-    icon: MessageSquare, 
-    label: 'Fala/Escuta', 
+  {
+    id: 'talk',
+    icon: MessageSquare,
+    label: 'Fala/Escuta',
     color: 'text-info',
     bg: 'bg-info/10',
     description: 'Monitore sua proporção de fala'
   },
-  { 
-    id: 'appreciation', 
-    icon: Gift, 
-    label: 'Apreciação', 
+  {
+    id: 'appreciation',
+    icon: Gift,
+    label: 'Apreciação',
     color: 'text-primary',
     bg: 'bg-primary/10',
     description: 'Demonstre apreciação genuína'
@@ -150,7 +150,7 @@ export function CarnegieQuickAccess({ contact, className }: CarnegieQuickAccessP
           Como Fazer Amigos e Influenciar Pessoas
         </p>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {/* Score Overview */}
         <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
@@ -184,7 +184,7 @@ export function CarnegieQuickAccess({ contact, className }: CarnegieQuickAccessP
           {QUICK_PRINCIPLES.map((principle) => {
             const Icon = principle.icon;
             return (
-              <Dialog 
+              <Dialog
                 key={principle.id}
                 open={selectedPrinciple === principle.id}
                 onOpenChange={(open) => setSelectedPrinciple(open ? principle.id : null)}

@@ -164,9 +164,9 @@ export function AskCrmChat() {
               <p className="text-sm font-medium text-foreground">Pergunte qualquer coisa</p>
               <p className="text-xs text-muted-foreground mt-1">Consulte seus dados do CRM em linguagem natural</p>
             </div>
-            <PromptChips 
-              chips={SUGGESTIONS} 
-              onSelect={handleSuggestion} 
+            <PromptChips
+              chips={SUGGESTIONS}
+              onSelect={handleSuggestion}
               className="justify-center px-4"
             />
           </div>
