@@ -112,7 +112,7 @@ Deno.serve(async (req) => {
     id: 'file-limits',
     title: 'Limite de 400 Linhas',
     category: 'Padrões',
-    content: 'Nenhum arquivo .ts/.tsx deve ultrapassar 400 linhas. Extrair subcomponentes, hooks e utilitários quando necessário.',
+    content: 'Meta de 400 linhas por arquivo .ts/.tsx. Ainda não é o estado real (100 arquivos acima em 2026-12-06). Em PR grande, extrair subcomponentes, hooks e utilitários; a contagem atual fica em docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md.',
   },
   {
     id: 'disc-analysis',

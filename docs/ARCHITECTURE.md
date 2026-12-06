@@ -94,7 +94,7 @@ validação de tabelas/RPCs e RLS-on-bridge.
 ## 10. Padrões obrigatórios
 
 1. Português em todo texto, doc e resposta.
-2. Máximo 400 linhas por arquivo `.ts`/`.tsx`.
+2. Meta de 400 linhas por arquivo — ainda não é o estado atual (100 arquivos de produção acima em 2026-12-06); a redução é incremental e a contagem vive em `docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md` (FE-3).
 3. Zero `any`, zero `dangerouslySetInnerHTML`.
 4. Tokens semânticos HSL — sem cores hardcoded em componentes.
 5. `useActionToast.destructive` em deletes com Undo via snapshot.
