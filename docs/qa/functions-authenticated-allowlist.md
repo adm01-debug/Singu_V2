@@ -34,6 +34,19 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `fn_usuario_app_id()` | Helper de RLS: devolve só o `users.id` do próprio chamador |
 | `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
 
+### Telas da carteira — atualização de 2026-12-06
+
+As migrations `20261206220000` a `20261206220200` acrescentam 8 assinaturas `SECURITY DEFINER` de leitura
+(nenhuma com `EXECUTE` para `anon`):
+
+| Assinatura | Validação |
+|---|---|
+| `carteira_pesquisar_existencia(text)` | `auth.uid()` obrigatório; só veredito (nome/id só da própria carteira); auditoria; 30/10 min |
+| `carteira_selos(uuid[])` / `carteira_minha_listar(text, text, integer, integer)` / `carteira_minhas_vagas()` / `carteira_alertas_listar()` | Vendedor: só a própria carteira (`fn_usuario_app_id()`); admin/gestor: todos |
+| `carteira_protecoes_listar(boolean)` | Só admin/gestor |
+| `ic_fila_listar(boolean)` | Só IC, gestor e admin |
+| `fn_eh_gestor_ou_admin()` | Helper: booleano sobre o papel do próprio chamador |
+
 As categorias abaixo conservam o inventário histórico; a lista verificável atual está em `tests/rls/functions_authenticated_allowlist.sql`.
 
 - **Baseline atual**: lista exata de assinaturas autenticadas auditadas no teste. Novas funções nascem sem grant e devem ser explicitamente adicionadas via migração + PR revisado.

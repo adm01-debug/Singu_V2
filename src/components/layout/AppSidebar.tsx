@@ -3,7 +3,7 @@ import { usePrefetch } from "@/components/navigation/PrefetchLink";
 import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
-  Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign,
+  Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -31,6 +31,8 @@ const navSections = [
       { title: "Dashboard", url: "/", icon: LayoutDashboard },
       { title: "Empresas", url: "/empresas", icon: Building2 },
       { title: "Clientes 360", url: "/clientes", icon: Users },
+      { title: "Minha carteira", url: "/minha-carteira", icon: Briefcase },
+      { title: "Fila da IC", url: "/fila-ic", icon: ClipboardCheck, roles: ["inteligencia_comercial", "manager", "admin"] },
       { title: "Contatos", url: "/contatos", icon: Users },
       { title: "Pipeline", url: "/pipeline", icon: Kanban },
       { title: "Conversas", url: "/interacoes", icon: MessageSquare },
@@ -113,6 +115,12 @@ const adminSection = {
     { title: "Qualidade cadastral", url: "/admin/qualidade-cadastral", icon: FileWarning },
   ],
 };
+
+/** Item com `roles` só aparece para quem tem um desses papéis (a rota tem a mesma guarda). */
+function itemVisivelPorPapel(item: object, userRoles: readonly string[]): boolean {
+  const roles = 'roles' in item ? (item as { roles?: readonly string[] }).roles : undefined;
+  return !roles || roles.some((r) => userRoles.includes(r));
+}
 
 const COLLAPSED_KEY_PREFIX = "nexus-sidebar-sections";
 
@@ -247,6 +255,7 @@ function AppSidebarInner() {
                 <SidebarMenu>
                   {section.items
                     .filter((item) => canAccessRoute(item.url, hasPermission, userRoles, rbacLoading, rbacError))
+                    .filter((item) => itemVisivelPorPapel(item, userRoles))
                     .map((item) => {
                     const isActive = item.url === "/"
                       ? location.pathname === "/"

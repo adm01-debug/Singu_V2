@@ -34,6 +34,7 @@ import type { RelationshipStage, DISCProfile } from '@/types';
 import { cn } from '@/lib/utils';
 import { formatContactName, toTitleCase } from '@/lib/formatters';
 import { Badge } from '@/components/ui/badge';
+import { CarteiraSeloBadges } from '@/components/carteira/CarteiraSeloBadges';
 import { Star, Zap } from 'lucide-react';
 
 interface ContactCardWithContextProps {
@@ -227,6 +228,7 @@ function ContactCardWithContextImpl({
                  {/* Badges row: Sentiment + DISC + VAK + Role */}
                  <AnimatePresence>
                    <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                     <CarteiraSeloBadges companyId={contact.company_id} compacto />
                      {contact.sentiment && (
                        <SentimentIndicator sentiment={contact.sentiment as 'positive' | 'neutral' | 'negative'} size="sm" />
                      )}

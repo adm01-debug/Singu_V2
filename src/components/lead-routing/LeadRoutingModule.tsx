@@ -3,13 +3,12 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Users, Layers, ShieldAlert, BarChart3 } from 'lucide-react';
 import { useRodizioEquipe, useRodizioConfigFlags } from '@/hooks/useRodizioEquipe';
-import { useRodizioBloqueios } from '@/hooks/useRodizioBloqueios';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const SalesTeamTab = lazy(() => import('./tabs/SalesTeamTab'));
 const RoutingRulesTab = lazy(() => import('./tabs/RoutingRulesTab')); // conteúdo: Ondas
-const HandoffQueueTab = lazy(() => import('./tabs/HandoffQueueTab')); // conteúdo: Bloqueios
+const HandoffQueueTab = lazy(() => import('./tabs/HandoffQueueTab')); // conteúdo: Proteções (20 por vendedor)
 const RoutingMetricsTab = lazy(() => import('./tabs/RoutingMetricsTab'));
 
 const TabSkeleton = () => (
@@ -24,11 +23,9 @@ export default function LeadRoutingModule() {
   const [activeTab, setActiveTab] = useState('team');
   const { data: equipe } = useRodizioEquipe();
   const { data: flags } = useRodizioConfigFlags();
-  const { data: bloqueios = [] } = useRodizioBloqueios();
 
   const activeSdrs = equipe?.sdrs.filter((s) => s.is_active).length ?? 0;
   const activeClosers = equipe?.closers.filter((c) => c.is_active).length ?? 0;
-  const pendingBloqueios = bloqueios.filter((b) => b.status === 'PENDENTE_APROVACAO').length;
 
   return (
     <div className="space-y-6">
@@ -36,7 +33,7 @@ export default function LeadRoutingModule() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">Rodízio de Carteira</h1>
           <p className="text-sm text-muted-foreground">
-            Distribuição de carteira entre SDRs e Closers por ondas, com bloqueios e aprovação
+            Distribuição de carteira entre SDRs e Closers por ondas, com as empresas protegidas de cada vendedor
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -46,11 +43,6 @@ export default function LeadRoutingModule() {
           <Badge variant="outline" className="text-xs">
             {activeClosers} Closer{activeClosers !== 1 ? 's' : ''}
           </Badge>
-          {pendingBloqueios > 0 && (
-            <Badge variant="destructive" className="text-xs">
-              {pendingBloqueios} bloqueio{pendingBloqueios !== 1 ? 's' : ''} pendente{pendingBloqueios !== 1 ? 's' : ''}
-            </Badge>
-          )}
           {flags && (
             <Badge variant="secondary" className="text-xs" title="Kill switches em config_regras_negocio">
               Rodízio {flags.closerAtivo || flags.sdrAtivo ? 'ativo' : 'desligado'}
@@ -85,12 +77,7 @@ export default function LeadRoutingModule() {
           </TabsTrigger>
           <TabsTrigger value="handoff" className="flex items-center gap-1.5 relative">
             <ShieldAlert className="h-4 w-4" />
-            <span className="hidden sm:inline">Bloqueios</span>
-            {pendingBloqueios > 0 && (
-              <Badge variant="destructive" className="ml-1 h-5 min-w-[20px] px-1 text-xs">
-                {pendingBloqueios}
-              </Badge>
-            )}
+            <span className="hidden sm:inline">Proteções</span>
           </TabsTrigger>
           <TabsTrigger value="metrics" className="flex items-center gap-1.5">
             <BarChart3 className="h-4 w-4" />

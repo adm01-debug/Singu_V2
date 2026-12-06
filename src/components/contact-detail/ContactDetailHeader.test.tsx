@@ -17,6 +17,7 @@ vi.mock('sonner', () => ({ toast: { success: state.success, error: state.error }
 vi.mock('./DuplicateManagementPanel', () => ({ DuplicateManagementPanel: () => null }));
 vi.mock('./SoftDeletePanel', () => ({ SoftDeletePanel: () => null }));
 vi.mock('./NextBestActionCard', () => ({ NextBestActionCard: () => null }));
+vi.mock('@/components/carteira/CarteiraSeloBadges', () => ({ CarteiraSeloBadges: () => null }));
 vi.mock('@/components/ui/relationship-stage', () => ({
   RelationshipStageBadge: () => null,
   RelationshipFunnel: ({ onStageChange }: { onStageChange: (stage: RelationshipStage) => void }) =>

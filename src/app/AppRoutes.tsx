@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
  import { RequireAuth } from '@/hooks/useAuth';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { RequirePermission } from '@/components/auth/RequirePermission';
+import { RequireAnyRole } from '@/components/auth/RequireAnyRole';
 import { PageLoadingFallback } from '@/components/feedback/PageLoadingFallback';
 import { useWebVitals } from '@/hooks/useWebVitals';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
@@ -48,6 +49,9 @@ const Admin = ({ children }: { children: React.ReactNode }) => (
     </LazyPage>
   </RequireAuth>
 );
+
+/** Quem vê a fila da Inteligência Comercial (as RPCs checam o mesmo no banco). */
+const PAPEIS_FILA_IC = ['inteligencia_comercial', 'manager', 'admin'] as const;
 
 /** Shell autenticado das rotas abaixo: sidebar, header, breadcrumb e chrome global. */
 const AppShell = () => (
@@ -182,6 +186,8 @@ export const AppRoutes = () => {
         <Route path="/playbooks/battle-cards/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardDetailPage /></RequirePermission></Protected>} />
         <Route path="/playbooks/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookDetailPage /></RequirePermission></Protected>} />
         <Route path="/tarefas" element={<Protected><P.Tarefas /></Protected>} />
+        <Route path="/minha-carteira" element={<Protected><P.MinhaCarteira /></Protected>} />
+        <Route path="/fila-ic" element={<Protected><RequireAnyRole roles={PAPEIS_FILA_IC}><P.FilaInteligenciaComercial /></RequireAnyRole></Protected>} />
         <Route path="/comissoes" element={<Protected><RequirePermission permission="view_sales"><P.Comissoes /></RequirePermission></Protected>} />
         <Route path="/sms-marketing" element={<Protected><P.SmsMarketing /></Protected>} />
         <Route path="/marketing" element={<Protected><P.MarketingHub /></Protected>} />

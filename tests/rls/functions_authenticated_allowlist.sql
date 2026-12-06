@@ -64,6 +64,17 @@ INSERT INTO _definer_auth(sig) VALUES
   ('fn_eh_inteligencia_comercial()'),
   ('ic_aprovar(p_validacao_id uuid)'),
   ('ic_reprovar(p_validacao_id uuid, p_motivo text)');
+-- Telas da carteira (dono, 06/12/2026; migrations 20261206220000..220200): leitura escopada por
+-- fn_usuario_app_id() (vendedor) ou papel admin/gestor/IC, e a pesquisa de existência (só veredito).
+INSERT INTO _definer_auth(sig) VALUES
+  ('carteira_pesquisar_existencia(p_termo text)'),
+  ('fn_eh_gestor_ou_admin()'),
+  ('carteira_selos(p_company_ids uuid[])'),
+  ('carteira_minha_listar(p_busca text, p_filtro text, p_limit integer, p_offset integer)'),
+  ('carteira_minhas_vagas()'),
+  ('carteira_protecoes_listar(p_incluir_encerradas boolean)'),
+  ('ic_fila_listar(p_incluir_decididas boolean)'),
+  ('carteira_alertas_listar()');
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:

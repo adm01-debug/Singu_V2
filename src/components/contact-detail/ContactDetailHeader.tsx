@@ -10,6 +10,7 @@ import { motion } from 'framer-motion';
   } from 'lucide-react';
 import { OptimizedAvatar } from '@/components/ui/optimized-avatar';
 import { Badge } from '@/components/ui/badge';
+import { CarteiraSeloBadges } from '@/components/carteira/CarteiraSeloBadges';
 import { Button } from '@/components/ui/button';
 import { RelationshipScore } from '@/components/ui/relationship-score';
 import { SentimentIndicator } from '@/components/ui/sentiment-indicator';
@@ -211,6 +212,7 @@ export function ContactDetailHeader({ contact, company, interactionCount, onEdit
                     {company.nome_fantasia || company.nome_crm}
                   </span>
                 )}
+                <CarteiraSeloBadges companyId={contact.company_id} />
                 {contact.role && ROLE_CONFIG[contact.role] && (
                   <Badge variant="outline" className="text-xs">
                     {ROLE_CONFIG[contact.role]}
