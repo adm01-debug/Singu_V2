@@ -45,13 +45,14 @@ BEGIN
 END;
 $migration$;
 
--- Motivo da trava; NULL = pode rodar. SECURITY DEFINER para contar customer_purchases de verdade
--- (a policy dela só deixa admin ler); devolve só o motivo, nenhum dado de cliente.
+-- Motivo da trava; NULL = pode rodar. SECURITY INVOKER: quem chama é o cron (postgres) ou o admin
+-- no executor manual, e os dois leem customer_purchases inteira. Para outro perfil a policy esconde as
+-- compras e a função responde SEM_COMPRAS, ou seja, falha travando, nunca liberando.
 CREATE OR REPLACE FUNCTION public.fn_rodizio_trava_motivo(p_exigir_liberado boolean DEFAULT true)
 RETURNS text
 LANGUAGE plpgsql
 STABLE
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path TO 'public', 'pg_catalog'
 AS $function$
 BEGIN
