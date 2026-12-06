@@ -20,6 +20,7 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 | SDR | Prospectar prospects e ex-clientes e entregar ao closer no orçamento. Comissão **só na 1ª compra** (24/09 e 27/11/2026) | Ficar com a carteira depois da ativação |
 | Gestor comercial | Ver tudo. Distribuir as empresas **sem responsável**, que ficam com ele (06/12/2026). Aprovar as ondas do rodízio e as trocas de carteira. Redistribuir em até **48 h** a carteira de vendedor desligado (27/11/2026) | — |
 | Admin | Ver tudo | — |
+| Inteligência Comercial | Validar, antes de entrar no rodízio, se a empresa cadastrada por um vendedor se encaixa no IPC (06/12/2026) | — |
 
 ## 3. Glossário
 | Termo | Significa | Tabela/arquivo |
@@ -34,6 +35,14 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 | Singular × PA | **A singular possui os PAs.** A carteira da cooperativa é da singular e os PAs a acompanham (06/12/2026) | — |
 
 ## 4. Ciclo de vida do cliente
+**Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**
+- a empresa que não existia no banco e foi cadastrada por um vendedor **fica com ele por 6 meses**;
+- nesse período, quem pesquisar o nome ou o CNPJ vê que ela **está em outra carteira**;
+- se ele vender, ela vira ativa e continua com ele;
+- se não vender em 6 meses, ela **não vai direto ao rodízio**: antes, a **Inteligência Comercial** verifica se ela se encaixa no **IPC**;
+- **PENDENTE:** se a Inteligência Comercial disser que não é IPC, o que acontece? Proposta: não entra no rodízio, fica com o gestor marcada como "fora do perfil";
+- **PENDENTE:** quanto tempo a Inteligência Comercial tem para validar, e com quem a empresa fica enquanto isso? Proposta: até 7 dias, com o vendedor que cadastrou.
+
 - prospect → **ativo** na 1ª compra;
 - ativo → **ex-cliente** depois de 6 meses sem compra;
 - ex-cliente → **ativo** na compra seguinte.
