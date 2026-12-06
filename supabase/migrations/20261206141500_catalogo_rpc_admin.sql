@@ -1,6 +1,9 @@
 -- Catálogo de RPCs do banco para a tela /admin/catalogo-rpc.
 -- Expõe apenas metadados (pg_proc) das funções que o papel `authenticated` já pode
 -- executar hoje via PostgREST; não concede nenhuma permissão nova.
+-- SECURITY INVOKER de propósito: só lê catálogos do Postgres (pg_proc, pg_namespace),
+-- que já são legíveis por qualquer papel, e o guard de admin vem de has_role(), que é
+-- DEFINER. Não entra, portanto, no baseline de DEFINERs de tests/rls/.
 -- Rollback: DROP FUNCTION IF EXISTS public.get_rpc_catalog();
 
 create or replace function public.get_rpc_catalog()
@@ -17,7 +20,7 @@ returns table (
 )
 language plpgsql
 stable
-security definer
+security invoker
 set search_path = public, pg_catalog
 as $$
 begin
