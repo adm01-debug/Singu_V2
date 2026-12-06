@@ -17392,7 +17392,7 @@
     "Insights"
    ],
    "export_default": "Insights",
-   "linhas": 214,
+   "linhas": 196,
    "dominio": "pages",
    "hooks_locais": [
     "useAccessibleToast",

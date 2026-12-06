@@ -2075,7 +2075,7 @@
    "nome": "generate-insights",
    "entrada": "supabase/functions/generate-insights/index.ts",
    "arquivos": 1,
-   "linhas": 204,
+   "linhas": 220,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

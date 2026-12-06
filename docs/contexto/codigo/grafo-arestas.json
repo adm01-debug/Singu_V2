@@ -10813,6 +10813,7 @@
    "src/hooks/usePageTitle.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/errorMessages.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts",
    "src/pages/insights/InsightsContent.tsx"

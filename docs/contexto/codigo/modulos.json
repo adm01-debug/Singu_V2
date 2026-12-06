@@ -13192,8 +13192,8 @@
   {
    "modulo": "pages",
    "arquivos": 119,
-   "testes": 9,
-   "linhas": 26619,
+   "testes": 10,
+   "linhas": 26601,
    "itens_menu": [
     "ABM",
     "Análise PNL",

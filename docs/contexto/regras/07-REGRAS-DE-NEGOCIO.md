@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9b50b7932` · branch `main` · 2026-12-06 04:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f81c014123` · branch `main` · 2026-12-06 04:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2216,10 +2216,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { insights: z.array(z.object({ category: z.string(), title: z.string(), description: z.string(), action_suggestion: z.string(), confidence: z.number().finite(), actionable: z.boolean(), contact_id: z.string().optional(), priority: z.string(), })), // Quando o insert no banco falha a function ainda devolve os insights (para não // sumir com o resultado pago), mas marca a falha: a tela precisa avisar que o // insight NAO foi salvo, senao o usuario acredita que ele esta no historico. persistError: z.string().optional(), }
   ```
-- **parsedError** (`src/pages/Insights.tsx`, z.object):
-  ```ts
-  { error: z.string() }
-  ```
 - **surveySchema** (`src/pages/PublicSurvey.tsx`, z.object):
   ```ts
   { id: z.string().uuid(), score: z.number().int().nullable(), feedback: z.string().nullable(), status: z.enum(['pending', 'sent', 'answered', 'expired']), channel: z.string().nullable(), expires_at: z.string().nullable(), survey_type: z.enum(['csat', 'nps', 'ces']), rating_min: z.number().int().min(0).max(1), rating_max: z.number().int().min(5).max(10), }
@@ -3351,10 +3347,6 @@ _nenhum item encontrado_
 - **applyRelatorio(preset: FilterFavorite)** — `src/pages/Ficha360.tsx`
   ```
   const validDays = ([7, 30, 90, 365] as const).includes(preset.days as Ficha360Period) ? (preset.days as Ficha360Period) : 90; setDays(validDays); setChannels(preset.channels); setTags(preset.tags); setQ(preset.q ?? ''); setSearchInput(preset.q ?? ''); setDraftDays(validDays); setDraftChannels(preset.channels); if (preset.autoOpenSummary !== false) { // Aguarda recompute de filteredInteractions antes de abrir setTimeout(() => setResumoIAOpen(true), 0); } toast.success(`Relatório aplicado: "${pres …
-  ```
-- **generateInsights(contactsData: Contact[], interactionsData: Interaction[], companiesData: Company[], signal?: AbortSignal)** — `src/pages/Insights.tsx`
-  ```
-  if (!session?.access_token) { toast.error('Você precisa estar logado para gerar insights'); return; } setGenerating(true); try { const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-insights`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session.access_token}` }, signal, body: JSON.stringify({ contacts: contactsData.map(c => ({ id: c.id, name: `${c.first_name} ${c.last_name}`, role: c.role_title, relationship_scor …
   ```
 - **formatCurrency(value: number)** — `src/pages/Pipeline.tsx`
   ```
@@ -4833,7 +4825,7 @@ _nenhum item encontrado_
 | Usuário não autenticado | `src/components/forms/CompanyLogoUpload.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/ContactAvatarUpload.tsx` |
 | Erro ao enviar foto | `src/components/forms/ContactAvatarUpload.tsx` |
-| … +837 linhas — lista completa em `context.json` | |
+| … +835 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4868,7 +4860,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3526 testes em 300 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3530 testes em 301 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5096,6 +5088,7 @@ _nenhum item encontrado_
 | `src/lib/externalSearchFilter.limits.test.ts` | 4 | Limites da busca composta · rejeita palavras excedentes sem descartar parte da pesquisa · aceita dez palavras e limita a expansão a cem predicados em dez colunas · preserva frases com mais palavras quando a busca composta não foi solicitada |
 | `src/lib/resilientFetch.test.ts` | 4 | resilientFetch · não repete um POST que retornou erro do servidor · não repete um POST cuja resposta de rede foi perdida · mantém a tentativa adicional para consultas seguras |
 | `src/pages/ContatoDetalhe.errors.test.tsx` | 4 | recuperação da ficha do contato · fecha a ficha anterior quando uma recarga confirma a ausência do contato · preserva a ficha e a aba aberta após falha de recarga e permite repetir a consulta · permite repetir uma carga inicial que falhou sem mostrar uma ficha inexistente |
+| `src/pages/Insights.contract.test.tsx` | 4 | Tela de Insights: geração de IA só sob demanda · não chama generate-insights ao abrir a tela (antes queimava LLM por pageview) · mostra os insights já persistidos sem gerar nada · chama generate-insights uma vez quando o usuário clica no botão |
 | `src/pages/mapa/companyQueries.contract.test.ts` | 4 | carteira completa do mapa · busca mais de mil empresas pelo cursor do último ID e mantém escopo em cada página · não apresenta uma carteira parcial quando uma página falha · rejeita consulta sem usuário e encerra uma carteira vazia |
 | `tests/contacts.spec.ts` | 4 | Contacts Module · should display the contacts list · should load more contacts on scroll · should open contact detail |
 | `tests/contatos-excelencia.spec.ts` | 4 | Contatos e Rapport (Meta 10/10) · Fluxo completo: CRUD, Filtros por Hobbies e Rapport · Sincronização Social e Enriquecimento · Consistência Rapport e Metadata no Supabase |
@@ -5171,7 +5164,7 @@ _nenhum item encontrado_
 | `src/hooks/useModalHistory.test.tsx` | 1 | mantém uma entrada e fecha com o callback atual após rerender |
 | `src/hooks/useSequenceProcessor.test.tsx` | 1 | não repete a mutação do processador após falha |
 | `src/lib/externalData.sales-activity-audit.test.ts` | 1 | lê atividades existentes sem gravar uma criação de interação na auditoria |
-| `tests/e2e/auth-parallel-refresh.spec.ts` | 1 | should handle parallel requests with token refresh |
+| … +1 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5284,6 +5277,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/lib/supabaseInvoke.ts` |
 | `invoke(` | `src/pages/AdminDashboard.tsx` |
 | `invoke(` | `src/pages/DocsPage.tsx` |
+| `invoke(` | `src/pages/Insights.tsx` |
 | `.add('in_app'` | `src/pages/NotificacoesConfig.tsx` |
 | `invoke(` | `src/pages/PublicForm.tsx` |
 | `invoke(` | `src/pages/ResetPassword.tsx` |
@@ -5525,8 +5519,7 @@ _nenhum item encontrado_
 | * Limite total de passagens retornadas. Sempre clampado em [1, MAX_TOTAL_CAP]. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Limite máximo absoluto de passagens retornadas (requisito: até 5). */ | `src/lib/insights/pickTopPassages.ts` |
-| ').eq('user_id', user.id).limit(50), | `src/pages/Insights.tsx` |
-| ').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100), | `src/pages/Insights.tsx` |
+| ').eq('user_id', user.id).limit(50); | `src/pages/Insights.tsx` |
 | ').eq('user_id', user.id).limit(50), | `src/pages/Insights.tsx` |
 | ').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100), | `src/pages/Insights.tsx` |
 | Notification Permission Card */} | `src/pages/Notificacoes.tsx` |
@@ -5656,4 +5649,5 @@ _nenhum item encontrado_
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_produtos_demanda LIMIT 5) tp), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_objecoes_recorrentes LIMIT 5) o), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
 | ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_top_contatos_potencial LIMIT 5) tc), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
-| … +97 linhas — lista completa em `context.json` | |
+| ), '[]'::jsonb) FROM (SELECT * FROM zapp_history.v_demanda_por_cidade LIMIT 10) c), | `supabase/migrations/20260409205604_zapp_history_148_intelligence360_v3.sql` |
+| … +96 linhas — lista completa em `context.json` | |

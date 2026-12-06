@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9b50b79320af26b0957cc3efef1a0c207b138de",
+  "commit": "f81c014123e9f74b8efe8e973ec5bb6357491c9e",
   "branch": "main",
-  "data_commit": "2026-12-06T01:19:59-03:00",
+  "data_commit": "2026-12-06T01:24:30-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f81c014",
+    "data": "2026-12-06",
+    "assunto": "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)"
+   },
    {
     "sha": "a9b50b7",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "2d528ab",
     "data": "2026-12-03",
     "assunto": "fix(ci): gate de RLS ignora tabelas de sonda zz_ (#470)"
-   },
-   {
-    "sha": "77ed3ec",
-    "data": "2026-12-03",
-    "assunto": "fix(mapa): intervalo global de 1 requisicao por segundo no geocoding (#465)"
    }
   ],
-  "arquivos_mudados_7d": 305,
+  "arquivos_mudados_7d": 307,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 151
+    "mudancas": 149
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "CHANGELOG.md",
     "mudancas": 6
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Contatos.tsx",
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4083,
-  "arquivos_codigo": 2379,
-  "linhas_codigo": 437429,
+  "arquivos_total": 4084,
+  "arquivos_codigo": 2380,
+  "linhas_codigo": 437510,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 544,
   "migrations": 1143,
   "cron_jobs": 47,
-  "testes": 325,
+  "testes": 326,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 170
@@ -699,8 +699,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 174,
-   "linhas": 35000
+   "arquivos": 175,
+   "linhas": 35065
   },
   "src/store": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "supabase/functions": {
    "arquivos": 192,
-   "linhas": 29641
+   "linhas": 29657
   },
   "tailwind.config.ts": {
    "arquivos": 1,

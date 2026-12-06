@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 325,
+ "total": 326,
  "por_tipo": {
-  "contrato": 47,
+  "contrato": 48,
   "e2e": 12,
   "pytest": 9,
   "unit": 255
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 143
+   "arquivos": 144
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2579,6 +2579,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/Insights.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 83,
+   "testa": [
+    "src/pages/Insights.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/mapa/companyQueries.contract.test.ts",
    "tipo": "contrato",
    "linhas": 56,
@@ -3216,6 +3225,7 @@
   "src/pages/Contatos.tsx": 2,
   "src/pages/Empresas.tsx": 2,
   "src/pages/Index.tsx": 1,
+  "src/pages/Insights.tsx": 1,
   "src/pages/MapaEmpresas.tsx": 1,
   "src/pages/NPS.tsx": 1,
   "src/pages/Pipeline.tsx": 1,
@@ -3296,7 +3306,6 @@
    "src/pages/GruposEconomicos.tsx",
    "src/pages/Historico.tsx",
    "src/pages/Inbox.tsx",
-   "src/pages/Insights.tsx",
    "src/pages/InteligenciaRamos.tsx",
    "src/pages/Intelligence.tsx",
    "src/pages/Intent.tsx",
