@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { parseSocialProfileUrl } from '@/lib/socialPlatform';
 
 export function useEdgeFunctionActions() {
   const { user } = useAuth();
@@ -34,8 +35,15 @@ export function useEdgeFunctionActions() {
   const suggestNextAction = useCallback((contactId: string) =>
     invoke('suggest-next-action', { contactId }, '🎯 Próxima ação sugerida'), [invoke]);
 
-  const scrapeProfile = useCallback((contactId: string, url: string) =>
-    invoke('social-profile-scraper', { contactId, url }, '🔍 Perfil social coletado'), [invoke]);
+  const scrapeProfile = useCallback((contactId: string, url: string) => {
+    // A edge exige `platform` + `profileUrl` (schema em social-profile-scraper/index.ts).
+    const parsed = parseSocialProfileUrl(url);
+    if (!parsed) {
+      toast.error('Use o link de um perfil do LinkedIn, X/Twitter ou Instagram');
+      return Promise.resolve(null);
+    }
+    return invoke('social-profile-scraper', { contactId, ...parsed }, '🔍 Perfil social coletado');
+  }, [invoke]);
 
   const analyzeSocialBehavior = useCallback((contactId: string) =>
     invoke('social-behavior-analyzer', { contactId }, '🧠 Comportamento social analisado'), [invoke]);
