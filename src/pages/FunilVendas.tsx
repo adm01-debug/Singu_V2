@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useFunilVendas } from '@/hooks/useFunilVendas';
+import { VazamentosFunilPanel } from '@/components/pipeline/VazamentosFunilPanel';
 
 const ROTULO_ESTAGIO: Record<string, string> = {
   novo: 'Novo',
@@ -429,6 +430,8 @@ export default function FunilVendas() {
                 </CardContent>
               </Card>
             </div>
+
+            <VazamentosFunilPanel />
           </>
         )}
       </div>
