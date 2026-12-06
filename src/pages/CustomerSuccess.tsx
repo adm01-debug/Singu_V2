@@ -13,6 +13,7 @@ import { QBRTimeline } from "@/components/customer-success/QBRTimeline";
 import { CreateAccountDialog } from "@/components/customer-success/CreateAccountDialog";
 import { BotaoRecalcularHealthScores } from "@/components/recalculo/BotoesRecalculoEmLote";
 import { ConcentracaoCarteiraPanel } from "@/components/customer-success/ConcentracaoCarteiraPanel";
+import { RiscoChurnPanel } from "@/components/customer-success/RiscoChurnPanel";
 import { Heart, AlertTriangle, DollarSign, Users } from "lucide-react";
 
 export default function CustomerSuccess() {
@@ -60,6 +61,7 @@ export default function CustomerSuccess() {
             <TabsTrigger value="nps">NPS</TabsTrigger>
             <TabsTrigger value="qbrs">QBRs</TabsTrigger>
             <TabsTrigger value="concentracao">Concentração</TabsTrigger>
+            <TabsTrigger value="churn">Risco de churn</TabsTrigger>
           </TabsList>
 
           <TabsContent value="portfolio" className="mt-4">
@@ -108,6 +110,10 @@ export default function CustomerSuccess() {
 
           <TabsContent value="concentracao" className="mt-4">
             <ConcentracaoCarteiraPanel />
+          </TabsContent>
+
+          <TabsContent value="churn" className="mt-4">
+            <RiscoChurnPanel />
           </TabsContent>
         </Tabs>
       </div>
