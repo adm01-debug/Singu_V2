@@ -9,6 +9,9 @@
 --   DROP POLICY IF EXISTS trigger_templates_delete_admin ON public.trigger_templates;
 --   CREATE POLICY trigger_templates_owner_access ON public.trigger_templates FOR ALL TO authenticated USING (true) WITH CHECK (true);
 --   GRANT SELECT, INSERT, UPDATE, DELETE ON public._stg_pac_nums TO authenticated;
+-- A 20261127000000_legado_dormant_reativado.sql recria trigger_templates_owner_access a cada
+-- aplicação da cadeia; esta migration roda depois dela, e a guarda
+-- tests/rls/retencao_e_catalogo_grants.sql acusa se a policy voltar.
 -- Nota: public.zz_rt_pol existe só no estado de produção (criada fora da cadeia de migrations);
 -- em ambiente reconstruído o bloco 1 é no-op por desenho.
 DO $m$
