@@ -33,6 +33,20 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `ic_aprovar(uuid)` / `ic_reprovar(uuid, text)` | Só Inteligência Comercial ou admin; motivo obrigatório na reprovação |
 | `fn_usuario_app_id()` | Helper de RLS: devolve só o `users.id` do próprio chamador |
 | `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
+| `fn_empresa_reprovada_ic(uuid)` / `fn_contato_de_empresa_reprovada_ic(uuid)` | Helpers de RLS (`20261206231000`): só sim/não se a empresa (ou a do contato) está reprovada pela IC |
+
+### Telas da carteira — atualização de 2026-12-06
+
+As migrations `20261206220000` a `20261206220200` acrescentam 8 assinaturas `SECURITY DEFINER` de leitura
+(nenhuma com `EXECUTE` para `anon`):
+
+| Assinatura | Validação |
+|---|---|
+| `carteira_pesquisar_existencia(text)` | `auth.uid()` obrigatório; só veredito (nome/id só da própria carteira); auditoria; 30/10 min |
+| `carteira_selos(uuid[])` / `carteira_minha_listar(text, text, integer, integer)` / `carteira_minhas_vagas()` / `carteira_alertas_listar()` | Vendedor: só a própria carteira (`fn_usuario_app_id()`); admin/gestor: todos |
+| `carteira_protecoes_listar(boolean)` | Só admin/gestor |
+| `ic_fila_listar(boolean)` | Só IC, gestor e admin |
+| `fn_eh_gestor_ou_admin()` | Helper: booleano sobre o papel do próprio chamador |
 
 ### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
 

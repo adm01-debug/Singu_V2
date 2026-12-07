@@ -33,6 +33,7 @@ import { StakeholderMap } from '@/components/stakeholders/StakeholderMap';
 import { LuxButton } from '@/components/lux/LuxButton';
 import { LuxIntelligencePanel } from '@/components/lux/LuxIntelligencePanel';
 import { CompanyProfileCard } from '@/components/company-detail/CompanyProfileCard';
+import { PainelCarteiraEmpresa } from '@/components/carteira/PainelCarteiraEmpresa';
 import { CompanyInsightsTab } from '@/components/company-detail/CompanyInsightsTab';
 import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
 import { CompanyInteractionsTab } from '@/components/company-detail/CompanyInteractionsTab';
@@ -209,6 +210,7 @@ const EmpresaDetalhe = () => {
             }
           />
         </div>
+        <div className="px-4 md:px-6 mt-2"><PainelCarteiraEmpresa companyId={company.id} /></div>
 
         {loading && <div role="status" className="mx-4 md:mx-6 mt-2 text-sm text-muted-foreground">Atualizando dados da empresa…</div>}
         {loadError && (

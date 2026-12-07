@@ -2,15 +2,36 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-<<<<<<< HEAD
-## Baseline atual — 132 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-06)
-=======
 ## Baseline atual — 143 DEFINERs (chave PIX do fornecedor, RB-015, 2026-12-07)
+=======
+### Telas da carteira — +8 DEFINERs (2026-12-06)
 
+O delta de +8 vem das migrations `20261206220000` a `20261206220200` (pesquisa de existência, selos,
+"Minha carteira", fila da IC e alertas). Todas com `search_path = public, pg_catalog`, `EXECUTE` só para
+`authenticated`/`service_role` (nunca `anon`) e na allowlist de `tests/rls/functions_authenticated_allowlist.sql`:
+
+- `carteira_pesquisar_existencia(text)`: exige `auth.uid()`; devolve só o veredito por empresa (nome e id
+  só quando a empresa é da carteira de quem pesquisou); grava auditoria; 30 consultas/10 min por usuário;
+- `carteira_selos(uuid[])`, `carteira_minha_listar(...)`, `carteira_minhas_vagas()`, `carteira_alertas_listar()`:
+  vendedor vê só `customers.vendedor_id = fn_usuario_app_id()`; admin/gestor veem todos;
+- `carteira_protecoes_listar(boolean)`: só admin/gestor (`fn_eh_gestor_ou_admin()`);
+- `ic_fila_listar(boolean)`: só IC, gestor e admin (`fn_pode_ver_reprovadas_ic()`);
+- `fn_eh_gestor_ou_admin()`: helper de RLS, booleano sobre o papel do próprio chamador.
+
+`carteira_gerar_alertas()` (cron) é INVOKER e só roda como service role, como `carteira_expirar_protecoes()`.
+
+### Contatos de empresa reprovada — +2 DEFINERs (2026-12-06)
+
++2 de `20261206231000`: `fn_empresa_reprovada_ic(uuid)` e `fn_contato_de_empresa_reprovada_ic(uuid)`,
+helpers de RLS com `search_path = public, pg_catalog`, `EXECUTE` só para `authenticated`/`service_role`
+(revogado de `PUBLIC`/`anon`). Só respondem sim/não se a empresa (ou a empresa do contato) do id
+informado está reprovada; são DEFINER porque a empresa reprovada é invisível ao vendedor e a policy
+precisa enxergá-la para esconder os contatos dela.
+
+## Baseline atual — 143 DEFINERs (chave PIX do fornecedor, RB-015, 2026-12-07)
 O delta de +11 sobre a rodada de carteira e rodízio vem das migrations `20261207015200` (fila de saída do
 kit promo-tarefas) e `20261207015300` (chave PIX do fornecedor). Todas com `search_path = ''` e sem
 `EXECUTE` para `anon`:
-
 - kit de eventos, `EXECUTE` só para `service_role`: `eventos_publicar`, `eventos_reservar_lote`,
   `eventos_finalizar`, `eventos_receber`;
 - RPCs da ficha, `EXECUTE` para `authenticated` (allowlist): `chave_pix_cadastrar` (Compras ou
@@ -20,7 +41,6 @@ kit promo-tarefas) e `20261207015300` (chave PIX do fornecedor). Todas com `sear
   (booleano sobre o papel do próprio chamador);
 - internas, `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`: `fn_chave_pix_publicar_evento` e a
   função de trigger `trg_pix_accounts_historico_e_eventos()` (AFTER INSERT/UPDATE em `pix_accounts`).
-
 ### Rodada 2026-12-06 — 132 DEFINERs (migrations de carteira e rodízio)
 >>>>>>> pr/569
 
