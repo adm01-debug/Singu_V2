@@ -44,6 +44,7 @@
     "src/integrations/supabase/types.ts",
     "src/lib/brazilianStates.ts",
     "src/lib/canaisInteracao.ts",
+    "src/lib/carteiraTextos.ts",
     "src/lib/civilDate.ts",
     "src/lib/computeIsolatedFilterCounts.ts",
     "src/lib/contact-utils.ts",
