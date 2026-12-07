@@ -33,8 +33,16 @@ Promo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especiali
 | Compra | **Pedido emitido no ERP** (Promo Champions, em construção). O relógio dos 6 meses conta do **fechamento do pedido no ERP** (24/09/2026, D3 e D7) | `customer_purchases`, `registrar_pedido_erp` |
 | Hierarquia de cooperativas | Confederação > Central > Singular > PA/PAC, tudo **dentro de `companies`**, sem tabelas `coop_*` (18–19/02/2026) | `companies` |
 | Singular × PA | **A singular possui os PAs.** A carteira da cooperativa é da singular e os PAs a acompanham (06/12/2026) | — |
+| Nome do PA no CRM | **"Sicoob X \| PA Cidade/UF - NN"** (ex.: "Sicoob Aliança \| PA Manoel Ribas/PR - 13"): nome da singular, barra vertical, "PA", cidade/UF e número do PA com 2 dígitos. Decisão do dono em 06/12/2026; substitui "{fantasia} - PAC {Cidade}/{UF}" (20/03/2026) e acrescenta a UF ao padrão aplicado em out/2026 | `companies.nome_crm` |
 
 ## 4. Ciclo de vida do cliente
+**Empresa encerrada na Receita (dono, 06/12/2026):**
+- empresa com situação **baixada, inapta, nula ou suspensa** na Receita **sai do rodízio** e não é apagada;
+- continua acessível, com o **motivo** visível na ficha e nas listas: situação + data da Receita (ex.: "Baixada na Receita em 12/03/2025");
+- se a Receita voltar a mostrar "ativa", ela volta automaticamente às regras normais;
+- substitui a ordem de março/2026 de excluir as baixadas;
+- cooperativas seguem o Banco Central, não a Receita.
+
 **Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**
 - a empresa que não existia no banco e foi cadastrada por um vendedor **fica com ele por 6 meses**;
 - nesse período, quem pesquisar o nome ou o CNPJ vê que ela **está em outra carteira**;
@@ -91,6 +99,7 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Substitui** o alerta único de 150 dias (`DIAS_ALERTA_INATIVACAO`).
 
 
+## 7. Integrações
 - **Compras:** devem vir do pedido do ERP (Champions). Em 06/12/2026, **nenhuma compra entra no Singu**:
   - `customer_purchases` = 0;
   - `registrar_pedido_erp` não é chamado por ninguém;
@@ -99,6 +108,18 @@ Prospects e ex-clientes entram no **rodízio**:
   **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.
 - **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.
 - **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.
+- **Bureau de cooperativas (dono, 06/12/2026):** o Singu guarda, para confederação, central e singular, os números oficiais do Banco Central (IF.data):
+  - ranking;
+  - ativo total e carteira de crédito;
+  - depósitos, captações e recursos sob custódia;
+  - patrimônio líquido e índice de Basileia;
+  - número de associados e de PAs.
+
+  Esses números são **atualizados automaticamente a cada trimestre** e mantêm o histórico por data-base. Nunca sobrescreva um trimestre anterior.
+  **Escopo = tudo o que o painel público do Bureau Cooperativo mostra** (https://bureau.coop.br/index.php/public-panel/, fonte BCB; o dono pediu "tudo do bureau dentro do banco", 06/12/2026), além do BI.COOP. Os indicadores que o IF.data do Banco Central não tiver são buscados no próprio painel.
+- **Regime tributário (dono, 06/12/2026):** detalhado, com ano-base: **MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta**.
+  - Hoje o Singu tem "Lucro Real ou Presumido" juntos (30.912 clientes), "Simples Nacional" (9.025) e vazio (14.982).
+  - Fontes: opção pelo Simples/MEI vem da Receita (BigQuery `br_me_cnpj.simples` ou CNPJá); Lucro Real/Presumido/Arbitrado/Imune vem dos dados abertos de "regime tributário" da Receita (anuais) ou do CNPJá.
 
 ## 8. Exceções comerciais e decisões que não se mudam
 - **Troca de carteira:**
@@ -110,6 +131,12 @@ Prospects e ex-clientes entram no **rodízio**:
 - **Papéis de empresa:** cliente, prospect, fornecedor (revenda ou suprimentos, com tipo de atuação: importadora, fabricante, distribuidor…), prestador de serviço, transportadora e parceiro (06/12/2026).
 - **Transportadora:** tem matriz e filiais e **praças** (cidades atendidas). As praças vêm de API, de raspagem do site ou de cadastro manual; o manual vence, e o que é automático passa por conferência (06/12/2026).
 - **Membros estatutários do Banco Central viram contatos** da singular (06/12/2026).
+- **Dados pessoais do contato (dono, 06/12/2026):**
+  - **data de nascimento** como campo de destaque na ficha (hoje existem 2 campos duplicados, `data_nascimento` e `birthday`; vale um só);
+  - **formação acadêmica**: curso, instituição, nível (técnico, graduação, pós, MBA, mestrado…) e ano de conclusão; pode haver mais de uma;
+  - **histórico profissional**: empresa, cargo, data de início e de saída. Daí saem quando o contato entrou na empresa atual e sua trajetória no mercado;
+  - **tudo o que for possível coletar do LinkedIn**: URL do perfil, foto, título, localização, cargo e empresa atuais com data de início, experiências anteriores, formação, competências, idiomas, certificações e cursos, prêmios, trabalho voluntário e publicações/atividade recente. Cada dado guarda a fonte e a data da coleta. A coleta usa só serviços autorizados (Lusha, Apollo, datasets/APIs de dados públicos), com custo confirmado com o dono antes de cada lote;
+  - **religião** como campo opcional. Por ser **dado pessoal sensível na LGPD (art. 11)**, junto com ela ficam registrados o consentimento do contato (sim/não), a data e a forma como ele foi obtido. Só vendedor e gestor da carteira veem esse campo. Não aparece em listas nem em exportação.
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
 
 ## 9. Dúvidas em aberto
