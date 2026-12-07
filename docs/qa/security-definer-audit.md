@@ -2,10 +2,51 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 143 DEFINERs (chave PIX do fornecedor, RB-015, 2026-12-07)
-O delta de +11 sobre a rodada de carteira e rodízio vem das migrations `20261207015200` (fila de saída do
-kit promo-tarefas) e `20261207015300` (chave PIX do fornecedor). Todas com `search_path = ''` e sem
-`EXECUTE` para `anon`:
+## Baseline atual — 166 DEFINERs (reconciliação com produção, 2026-12-07)
+
+O baseline anterior era 143. O delta de **+23** é o lote de migrations que existia apenas nas branches
+absorvidas pelo agregado e só passou a valer em produção em 2026-12-07 — o ledger de
+`supabase_migrations.schema_migrations` estava 45 versões atrás do repositório (1153 contra 1194) e as
+migrations de carteira já contabilizadas no 143 estavam entre elas. Conferido em produção:
+`select count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace` = **166**, e
+`count(*) filter (where proconfig is null)` = **0** (nenhum DEFINER sem `search_path` travado).
+
+Os 23 novos, por origem:
+
+- captura de contatos (`20261205200000`, `20261205210000`) — 5: `upsert_contact_from_capture`,
+  `contacts_evaluate_nurturing_triggers` e as funções de trigger `form_submissions_link_contact`,
+  `form_submissions_touchpoint_contact`, `landing_page_submissions_link_contact`. As três de trigger
+  nasceram com o `EXECUTE` default de `PUBLIC` (heredado por `anon`) e tiveram `REVOKE ALL` de
+  `PUBLIC`/`anon`/`authenticated` em `20261207120000_revoga_execute_funcoes_de_trigger.sql`;
+- nurturing — 1: `enroll_contact_in_workflow_for`;
+- RFM — 1: `trg_rfm_analysis_consolida`;
+- playbook — 2: `seed_playbook_defaults(uuid)`, `seed_playbook_defaults_on_profile()`;
+- cadastro publicado pelo Promo Champions — 1: `upsert_company_from_champion(...)`. É o ponto de entrada
+  da edge function `publish-client-to-singu` com `service_role`; `authenticated` continuava com `EXECUTE`
+  por causa do `ALTER DEFAULT PRIVILEGES` de `public` e foi revogado em
+  `20261207121000_revoga_authenticated_upsert_company_from_champion.sql`;
+- leitura de plataforma — 4: `check_ai_gateway_budget(text)`, `execute_readonly_query(text)`,
+  `execute_readonly_query(text, uuid, text)` (as duas sobrecargas) e `rate_limit_hit(text, integer, integer)`;
+- auditoria de tags de contato — 1: `log_contact_tag_changes`;
+- eventos promo-tarefas (`20261207015200`) — 4: `eventos_publicar`, `eventos_reservar_lote`,
+  `eventos_finalizar`, `eventos_receber`;
+- internos da chave PIX (os cinco RPC e o helper já estavam no 143) — 2: `fn_chave_pix_publicar_evento`,
+  `trg_pix_accounts_historico_e_eventos`;
+- RBAC — 1: `has_role_interno(uuid, app_role)`, o DEFINER que as policies usam enquanto `has_role` ficou
+  `SECURITY INVOKER` em `20261204120000`;
+- retenção LGPD — 1: `apply_retention_policies(boolean)`, que o 143 listava como "não aplicada em
+  produção" e agora está aplicada (5+1+1+2+1+4+1+4+2+1+1 = 23).
+
+> **Armadilha conhecida:** `public` tem `ALTER DEFAULT PRIVILEGES` concedendo `EXECUTE` a `authenticated` e
+> `service_role` em toda função nova (grantor `postgres`). Um `REVOKE ... FROM PUBLIC` numa migration **não
+> remove** esse grant — a função continua executável por `authenticated`. Quem cria RPC que não deve ser
+> chamada pelo app precisa revogar explicitamente de `authenticated`, como em
+> `20261207121000_revoga_authenticated_upsert_company_from_champion.sql`.
+
+### Delta de +11 da rodada de 2026-12-07 (chave PIX do fornecedor, RB-015)
+
+As migrations `20261207015200` (fila de saída do kit promo-tarefas) e `20261207015300` (chave PIX do
+fornecedor). Todas com `search_path = ''` e sem `EXECUTE` para `anon`:
 - kit de eventos, `EXECUTE` só para `service_role`: `eventos_publicar`, `eventos_reservar_lote`,
   `eventos_finalizar`, `eventos_receber`;
 - RPCs da ficha, `EXECUTE` para `authenticated` (allowlist): `chave_pix_cadastrar` (Compras ou

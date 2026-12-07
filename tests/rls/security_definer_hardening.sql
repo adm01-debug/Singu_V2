@@ -48,13 +48,15 @@ BEGIN
     RAISE EXCEPTION 'DEFINER exposto a anon usando auth.uid() (padrao inseguro): %', uses_authuid;
   END IF;
 
-  RAISE NOTICE 'DEFINER total = % (baseline 143).', total;
+  -- baseline 166: +23 DEFINERs entram com as migrations de carteira, captura de
+  -- contatos, RFM, promo_eventos e chave_pix (ver docs/qa/security-definer-audit.md).
+  RAISE NOTICE 'DEFINER total = % (baseline 166).', total;
 
-  IF total <> 143 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 143; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 166 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 166; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 143/143 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 166/166 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;

@@ -26,8 +26,24 @@ alter table public.products add column if not exists metadata jsonb not null def
 
 -- Backfill apenas das linhas antigas (price/status preenchidos, unit_price/is_active nulos); em
 -- producao unit_price/is_active ja vem preenchido e o UPDATE nao toca em nenhuma linha.
-update public.products set unit_price = price where unit_price is null and price is not null;
-update public.products set is_active = (status = 'ativo') where is_active is null;
+-- As colunas legadas so existem no estado reconstruido: a producao ja nasceu com o catalogo
+-- novo e nao tem price/status, por isso o backfill e condicional em vez de direto.
+do $mig$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'products' and column_name = 'price'
+  ) then
+    update public.products set unit_price = price where unit_price is null and price is not null;
+  end if;
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'products' and column_name = 'status'
+  ) then
+    update public.products set is_active = (status = 'ativo') where is_active is null;
+  end if;
+end
+$mig$;
 
 create or replace view public.vw_produtos
 with (security_invoker = true) as

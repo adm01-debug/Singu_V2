@@ -5,17 +5,22 @@
 SELECT 1 FROM information_schema.tables
 WHERE table_schema = 'public' AND table_name = 'feature_flags';
 
-\echo 'TEST: has_role function existe e é SECURITY DEFINER'
+\echo 'TEST: has_role é SECURITY INVOKER com search_path travado (SEG-RBAC)'
 DO $$
-DECLARE is_def BOOLEAN;
+DECLARE is_def BOOLEAN; cfg TEXT[];
 BEGIN
-  SELECT prosecdef INTO is_def
+  SELECT prosecdef, proconfig INTO is_def, cfg
   FROM pg_proc WHERE proname = 'has_role' AND pronamespace = 'public'::regnamespace
   LIMIT 1;
-  IF NOT is_def THEN
-    RAISE EXCEPTION '❌ FALHA: has_role não é SECURITY DEFINER';
+  IF is_def IS DISTINCT FROM false THEN
+    RAISE EXCEPTION '❌ FALHA: has_role voltou a ser SECURITY DEFINER (20261204120000 exige INVOKER)';
   END IF;
-  RAISE NOTICE '✅ OK: has_role é SECURITY DEFINER';
+  IF cfg IS NULL OR NOT EXISTS (
+    SELECT 1 FROM unnest(cfg) c WHERE c ILIKE 'search_path=%'
+  ) THEN
+    RAISE EXCEPTION '❌ FALHA: has_role sem search_path travado';
+  END IF;
+  RAISE NOTICE '✅ OK: has_role é SECURITY INVOKER com search_path travado';
 END $$;
 
 \echo 'TEST: trigger de version existe em contacts'
