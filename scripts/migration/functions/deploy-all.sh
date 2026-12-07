@@ -80,6 +80,7 @@ NO_JWT_FUNCTIONS=(
   revops-snapshot-builder send-sms-campaign send-survey sequence-processor sequence-track
   smart-notify social-events-detector submit-signature sync-product-catalog sync-social-interests
   template-success-notifications validation-queue-worker weekly-digest
+  zapp-messages-sync
 )
 
 requires_custom_auth() {
