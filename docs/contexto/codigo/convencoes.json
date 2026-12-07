@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)",
    "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)",
    "feat(cadastro): script que padroniza o nome do PA em \"Singular | PA Cidade/UF - NN\" (#565)",
    "feat(receita): script que completa dados vazios da Receita pelo BigQuery (#564)",
-   "fix(rls): baseline de user_roles aceita a própria linha da conta de CI (#560)",
-   "fix(erp): cria vw_produtos e libera na external-data para a aba Produtos carregar (#573)"
+   "fix(rls): baseline de user_roles aceita a própria linha da conta de CI (#560)"
   ]
  },
  "pr_template": null,

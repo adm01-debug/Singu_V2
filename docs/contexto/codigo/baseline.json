@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e8c0a263f32feba88fb7fbfca86fd47747affb26",
+  "commit": "3b4a29fc6e04765807de60d595f5d1fe4147750d",
   "branch": "main",
-  "data_commit": "2026-12-06T23:31:36-03:00",
+  "data_commit": "2026-12-07T09:55:04-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b4a29f",
+    "data": "2026-12-07",
+    "assunto": "fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)"
+   },
    {
     "sha": "e8c0a26",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "36fef89",
     "data": "2026-12-06",
     "assunto": "fix: recarga por chunk antigo passa a ser so do usuario (#526)"
-   },
-   {
-    "sha": "7a84d9f",
-    "data": "2026-12-06",
-    "assunto": "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)"
    }
   ],
-  "arquivos_mudados_7d": 382,
+  "arquivos_mudados_7d": 381,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -156,16 +156,12 @@
     "mudancas": 66
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 63
+    "pasta": "src/components/interactions",
+    "mudancas": 60
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 60
-   },
-   {
-    "pasta": "src/components/interactions",
-    "mudancas": 60
+    "mudancas": 57
    },
    {
     "pasta": "src/components/crm",
@@ -178,6 +174,10 @@
    {
     "pasta": "src/components/triggers",
     "mudancas": 54
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 51
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4145,
+  "arquivos_total": 4147,
   "arquivos_codigo": 2429,
   "linhas_codigo": 442877,
   "rotas": 129,
@@ -333,8 +333,8 @@
   "componentes": 1116,
   "hooks": 442,
   "edge_functions": 114,
-  "tabelas": 546,
-  "migrations": 1151,
+  "tabelas": 547,
+  "migrations": 1152,
   "cron_jobs": 49,
   "testes": 347,
   "workflows": 14,

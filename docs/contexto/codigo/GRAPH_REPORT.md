@@ -1,17 +1,17 @@
 # Graph Report - Singu_V2  (2026-12-07)
 
 ## Corpus Check
-- 4204 files · ~2,943,691 words
+- 4206 files · ~2,944,341 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .example 3, .lock 1)
 
 ## Summary
-- 28937 nodes · 45511 edges · 3177 communities (1433 shown, 1744 thin omitted)
+- 28940 nodes · 45511 edges · 3180 communities (1433 shown, 1747 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1854 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e8c0a263`
+- Built from commit: `3b4a29fc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2269,6 +2269,7 @@
 - public.sales_forecasts
 - public.sm_upload_mapping
 - public.sync_log
+- public.trigger_templates
 - public.user_badges
 - public.xbz_upload_mapping
 - public.audit_log
@@ -2519,7 +2520,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3177 total, 1744 thin omitted)
+## Communities (3180 total, 1747 thin omitted)
 
 ### Community 0 - "ref_components"
 Cohesion: 0.01
@@ -8255,18 +8256,18 @@ Nodes (3): idx_whatsapp_instances_user, public.whatsapp_instances, whatsapp_inst
 
 ## Knowledge Gaps
 - **9337 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+9332 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15715 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1744 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15718 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1747 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `ref_components`, `ref_types`, `ref_lib`, `lucide-react`, `useAuth`, `ref_hooks`, `ref_domain`, `OfferSuggestionsElite.tsx`, `sonner`, `@tanstack/react-query`, `recharts`, `ref_integrations`, `Componentes (`src/components/intel/`)`, `useSmartNotifications.ts`, `react-router-dom`, `ContactBehavioralTab.tsx`, `framer-motion`, `Tabela de evidências`, `useGraphLayout.ts`, `Componentes e features órfãs`, `package.json`, `NextBestAction.tsx`, `AdminSidebar.tsx`, `ProximaAcaoCTA.tsx`, `ActiveFiltersBar.tsx`, `NavigationStackContext.test.tsx`, `TriggerAnalyticsTabs.tsx`, `useExternalInteractions.ts`, `company-form-exhaustive.test.tsx`, `useIntelTheme.ts`, `ContactDetailHeader.tsx`, `DensityContext.tsx`, `FeatureSpotlight.tsx`, `GlobalSearch.tsx`, `useChannelHistory.ts`, `Hooks (`src/hooks/`)`, `vitest`, `ContactDataTab.tsx`, `StakeholderMap.tsx`, `usePurchasePatterns.ts`, `AdminKnowledgeExport.tsx`, `useCompanies.ts`, `PublicSurvey.tsx`, `useConversationIntel.ts`, `CompanyInsightsTab.tsx`, `@testing-library/react`, `useBIAdvanced.ts`, `UX, navegação e acessibilidade`, `✅ Resolvidos nesta rodada`, `Hooks mortos`, `useAdvancedTriggers.ts`, `3.4 Hooks de Analytics`, `useBehaviorAlerts.ts`, `useFicha360DeeplinkToast.ts`, `Pipeline.contract.test.tsx`, `canonical-communication-contracts.test.tsx`, `CompaniesInlineMap.tsx`, `.lovable/memory/architecture/*.md (4) + standards (1) + technical (1)`, `ChurnPredictionPanel.tsx`, `micro-interactions/index.ts`, `CopywritingSalesTools.tsx`, `RpcPlanDiffDialog.tsx`, `useNLPAutoAnalysis.ts`, `externalData.ts`, `CompanyForm.tsx`, `SalesTeamTab.tsx`, `sidebar.tsx`, `CompanyEmailsForm.tsx`, `CadenceRulesConfig.tsx`, `CSATPanel.tsx`, `WhyScoreDrawer.tsx`, `ReportWidgets.tsx`, `PageSkeletons.tsx`, `canonical-delivery-retry-contract.test.tsx`, `contact-cache-revalidation.test.tsx`, `FrequenciaContatoCard.tsx`, `insights/SentimentTrendChart.tsx`, `Fatia H — CI/CD, testes, infra, observabilidade e tooling`, `useClientHealth.ts`, `useEntityNotes.ts`, `ChannelShortcutsHelpOverlay.tsx`, `PrefetchLink.tsx`, `useIntelTour.ts`, `useCompanyCommercial.ts`, `useSavedAskViews.ts`, `MapMarkerCluster.tsx`, `feedback/index.ts`, `MapaEmpresas.batch.test.tsx`, `useRFMAnalysis.ts`, `useSentimentAnnotations.ts`, `PortfolioHealthDashboard.tsx`, `DashboardCharts.tsx`, `useContacts.ts`, `InsightsPanel.tsx`, `useInteractionsAdvancedFilter.ts`, `AppProviders.tsx`, `useGamification.ts`, `useReportsAnalytics.ts`, `SchemaDiscoveryCard.tsx`, `ContactForm.tsx`, `company-health-score.tsx`, `severity`, `Achados relevantes`, `CelebrationProvider.tsx`, `useApproachRecommendation.ts`, `useFicha360FilterFavorites.ts`, `useFicha360PreferencesSync.ts`, `lazyPages.tsx`, `useKeyboardShortcutsEnhanced.ts`, `IncomingWebhookCard.tsx`, `LuxIntelligencePanel.tsx`, `IncomingWebhookFormDialog.tsx`, `ContactOverviewTab.tsx`, `useInteractionsRpc.ts`, `AdminTelemetria.tsx`, `SentimentChartTooltip.tsx`, `masked-input.tsx`, `useBulkRevalidate.ts`, `CompanyCardWithContext.tsx`, `useCompanyIntelligence.ts`, `CreateTaskDialog.tsx`, `useRestoreEntity.test.tsx`, `EmailBuilder.tsx`, `celebrate.ts`, `.lovable/memory/features/*.md (57 arquivos)`, `BehavioralRegenAlertsTrend.tsx`, `ContactEmailThreadsSection.tsx`, `NotificationGroup.tsx`, `PWAComponents.tsx`, `useTouchpointSequences.ts`, `useDashboardStats.ts`, `ObjectionExamplesModal.tsx`, `ObjectionsSpotlight.tsx`, `DealConfidenceBadge.tsx`, `Calendario.tsx`, `useIntelDensity.ts`, `rpcPlanDiff.ts`, `AIEmailComposer.tsx`, `AriaLiveRegion.tsx`, `optimized-avatar.tsx`, `command.tsx`, `CRMRelationshipAuditPage.tsx`, `zod`, `useStakeholderAnalysis.ts`, `keyboardShortcutRegistry.ts`, `useChannelPerformanceMatrix.ts`, `useVoiceAgent.ts`, `usePreContactBriefing.ts`, `useStakeholderSimulator.ts`, `Insights.tsx`, `ContextualHelp.tsx`, `C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado`, `PreContactBriefing.tsx`, `CompanyInteractionsTab.tsx`, `EvidenceDrillDownSheet.tsx`, `SentimentDistributionChart.tsx`, `ThemeExamplesDrawer.tsx`, `lead-score/LeadScoreCard.tsx`, `ThemeProvider.tsx`, `canonical-mutation-contracts.test.tsx`, `use-toast.ts`, `useCompanyFilterOptions.ts`, `SINGU CRM — Arquitetura Consolidada`, `accordion.tsx`, `tabs.tsx`, `react-helmet-async`, `useFormDraft.ts`, `OnboardingTour.tsx`, `ContatoDetalhe.errors.test.tsx`, `error-budget-dashboard.md`, `InteractionForm.tsx`, `StrategicNextStepsCard.tsx`, `AccountChurnPredictionPanel.tsx`, `GlobalCommandBar.tsx`, `ForecastConfidencePanel.tsx`, `PresetFiltersDiff.tsx`, `useCompanyProfileAnalytics.ts`, `useFicha360.ts`, `PlaybookSectionRenderer.tsx`, `ResumoConversaIADialog.tsx`, `useCoalitionDetection.ts`, `InsightFeedbackAnalytics.tsx`, `DailySummaryWidget.tsx`, `useTerritories.ts`, `3.8 Hooks de UX/UI`, `InteracoesContent.tsx`, `CompanyAddressesForm.tsx`, `CompanySocialMediaForm.tsx`, `contact-cache-concurrency.test.tsx`, `useCommissions.ts`, `ProposalsCard.tsx`, `useEmpresasPorScore.ts`, `useBulkImport.ts`, `DISCAnalyticsPanel.tsx`, `ErrorBoundary.tsx`, `RelatoriosFixosBar.tsx`, `InfiniteScrollSentinel.tsx`, `form.tsx`, `useIntelPresentation.ts`, `empty-state.tsx`, `useDISCAutoAnalysis.ts`, `context-menu.tsx`, `dropdown-menu.tsx`, `toast.tsx`, `ImportantDatesCalendar.tsx`, `ContextualLoader.tsx`, `ProximosPassosCard.tsx`, `AdvancedSearchBar.tsx`, `useConversationalSearch.ts`, `useFicha360Filters.ts`, `progress.tsx`, `scroll-area.tsx`, `calendar.tsx`, `useEmotionalIntelligence`, `SequenceDetailDrawer.tsx`, `contact-detail-external-retry.test.tsx`, `useOportunidadesCarteira.contract.test.tsx`, `useEntityBookmarks.ts`, `useRapportSources.test.tsx`, `BulkActionsBar.tsx`, `MapaEmpresas.tsx`, `useSearchPresets.ts`, `alert-dialog.tsx`, `ContactBehaviorExtended.tsx`, `SidebarPendingBadge.test.tsx`, `support-ticket-insert.contract.test.tsx`, `ProviderErrorBoundary`, `useYourDay.ts`, `ObjectionsTrendChart.tsx`, `NavigationStackContext.tsx`, `Categorias`, `useChurnRisk.ts`, `E — Camada de dados do front × contratos de backend (SINGU CRM v2)`, `useFicha360Domain.ts`, `NLPEvolutionTimeline.tsx`, `StakeholderInfluenceNetwork.tsx`, `useCarteiraParada.contract.test.tsx`, `useNLPAnalyticsData.ts`, `BehavioralRegenAudit.tsx`, `TelemetriaGateway.tsx`, `useSemanticSearch.ts`, `useSocialInsights.test.tsx`, `QualidadeCadastral.tsx`, `PurchaseEntryDialog.tsx`, `CoalitionDetectionPanel.tsx`, `GovernancaIA.tsx`, `useContactDetail.presence.test.tsx`, `select.tsx`, `drawer.tsx`, `contact-detail-partial-failures.test.tsx`, `AiGatewayHealthCard.tsx`, `SequenceEnrollDialog.contract.test.tsx`, `DailyBriefingCard.tsx`, `DashboardErrorBoundary`, `SequenceManualSteps.tsx`, `InteracoesPresetsMenu.tsx`, `AutomationWizard.tsx`, `useDedupEngine.ts`, `useDailyKpis.test.tsx`, `useDealForecastConfidence.ts`, `PhonesCard.tsx`, `useNextPagePrefetch.ts`, `useEasterEggs.ts`, `Inbox.tsx`, `EnrollContactDialog.tsx`, `useRapportIntelMutation.test.tsx`, `useActivityLogger.ts`, `usePortfolioHealth.ts`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Why does `withAuth()` connect `withAuth` to `PLANEJADO × EXECUTADO — SINGU CRM v2`, `Achados`, `🔧 Troubleshooting`, `useAuth`, `health-aggregate/index.ts`, `lead-scorer/index.ts`, `_shared/auth.ts`, `ContatoDetalhe.errors.test.tsx`, `error-budget/index.ts`, `fetch-utils.ts`, `Validação da auditoria — o que quebrou quando testei meu próprio trabalho`, `connection-tester/index.ts`, `Tabela de evidências`, `requireCronSecretOrAuth`, `healthy`, `Planejado, nunca iniciado (263)`, `Linha de base do estado real — Singu_V2`, `territory-optimization/index.ts`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Why does `Planejado, nunca iniciado (263)` connect `Planejado, nunca iniciado (263)` to `Docs × realidade — o que falta implementar (Singu_V2)`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
   _9337 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_components` be split into smaller, more focused modules?**

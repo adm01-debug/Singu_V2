@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e8c0a263f32feba88fb7fbfca86fd47747affb26",
+  "sha": "3b4a29fc6e04765807de60d595f5d1fe4147750d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-07 02:43 UTC",
-  "files_total": 4249,
-  "code_files": 3760,
-  "code_lines": 503793
+  "generated_at": "2026-12-07 13:05 UTC",
+  "files_total": 4251,
+  "code_files": 3762,
+  "code_lines": 503914
  },
  "version": "1.3.2",
- "facts_hash": "8b80bbb3289b2174",
+ "facts_hash": "8515f6deb993ef6f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,7 +273,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1330,
+   ".sql": 1332,
    ".tsx": 1267,
    ".ts": 992,
    ".mjs": 126,
@@ -60643,6 +60643,56 @@
     "using": "(SELECT public.fn_eh_inteligencia_comercial()) AND EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.company_id = companies.id)",
     "check": "",
     "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "zz_rt_pol_admin_read",
+    "table": "zz_rt_pol",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_read_authenticated",
+    "table": "trigger_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_insert_admin",
+    "table": "trigger_templates",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_update_admin",
+    "table": "trigger_templates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_delete_admin",
+    "table": "trigger_templates",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
    }
   ],
   "triggers": [
@@ -88436,7 +88486,8 @@
    "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql",
    "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
    "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
-   "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
+   "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql",
+   "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -88808,7 +88859,9 @@
    "sequence_email_reservations": "enabled",
    "external_data_audit_log": "enabled",
    "carteira_protecoes": "enabled",
-   "validacoes_ic": "enabled"
+   "validacoes_ic": "enabled",
+   "zz_rt_pol": "enabled",
+   "trigger_templates": "enabled"
   },
   "grants": [
    {
@@ -100810,6 +100863,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "zz_rt_pol",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_stg_pac_nums",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
    }
   ],
   "raises": [
@@ -115507,8 +115576,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1151,
-   "lines": 107747,
+   "files": 1152,
+   "lines": 107804,
    "tables": [
     "users"
    ],
@@ -115615,8 +115684,8 @@
   },
   {
    "module": "tests",
-   "files": 76,
-   "lines": 6926,
+   "files": 77,
+   "lines": 6990,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -115704,6 +115773,7 @@
     "tests/rls/report_payload_contracts.sql",
     "tests/rls/report_schema_compatibility.sql",
     "tests/rls/report_timezone.sql",
+    "tests/rls/retencao_e_catalogo_grants.sql",
     "tests/rls/rfm_atomicity.sql",
     "tests/rls/rpc_plan_structural_hash.sql",
     "tests/rls/security_definer_hardening.sql",
@@ -203253,6 +203323,56 @@
     "using": "(SELECT public.fn_eh_inteligencia_comercial()) AND EXISTS (SELECT 1 FROM public.validacoes_ic v WHERE v.company_id = companies.id)",
     "check": "",
     "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "name": "zz_rt_pol_admin_read",
+    "table": "zz_rt_pol",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_read_authenticated",
+    "table": "trigger_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_insert_admin",
+    "table": "trigger_templates",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_update_admin",
+    "table": "trigger_templates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "name": "trigger_templates_delete_admin",
+    "table": "trigger_templates",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
    }
   ],
   "db_triggers": [
@@ -240965,6 +241085,22 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "zz_rt_pol",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_stg_pac_nums",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql"
    }
   ],
   "guards": [
@@ -318300,6 +318436,10 @@
    "path": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql",
    "lines": 25
   },
+  "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql": {
+   "path": "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql",
+   "lines": 57
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -318883,6 +319023,11 @@
    "lines": 52,
    "is_test": true
   },
+  "tests/rls/retencao_e_catalogo_grants.sql": {
+   "path": "tests/rls/retencao_e_catalogo_grants.sql",
+   "lines": 64,
+   "is_test": true
+  },
   "tests/rls/rfm_atomicity.sql": {
    "path": "tests/rls/rfm_atomicity.sql",
    "lines": 123,
@@ -319043,10 +319188,20 @@
   }
  },
  "git": {
-  "sha": "e8c0a263f32feba88fb7fbfca86fd47747affb26",
+  "sha": "3b4a29fc6e04765807de60d595f5d1fe4147750d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "3b4a29f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)",
+    "files": [
+     "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql",
+     "tests/rls/retencao_e_catalogo_grants.sql"
+    ]
+   },
    {
     "sha": "e8c0a26",
     "date": "2026-12-06",
@@ -319391,17 +319546,6 @@
      "src/hooks/useCompanyIntelligence.ts",
      "src/hooks/useCompanyViews.contract.test.tsx"
     ]
-   },
-   {
-    "sha": "f81c014",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)",
-    "files": [
-     "src/pages/Insights.contract.test.tsx",
-     "src/pages/Insights.tsx",
-     "supabase/functions/generate-insights/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -319426,10 +319570,6 @@
     2
    ],
    [
-    "src/pages/Insights.tsx",
-    2
-   ],
-   [
     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
     2
    ],
@@ -319444,6 +319584,14 @@
    [
     "src/lib/chunkLoadError.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql",
+    1
+   ],
+   [
+    "tests/rls/retencao_e_catalogo_grants.sql",
+    1
    ],
    [
     "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql",
@@ -319479,10 +319627,6 @@
    ],
    [
     "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
-    1
-   ],
-   [
-    "src/components/performance/ManagementPanel.tsx",
     1
    ]
   ]

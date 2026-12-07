@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1151,
+ "migrations": 1152,
  "seeds": [],
  "avisos": [
   "225 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -70334,8 +70334,33 @@
   },
   "trigger_templates": {
    "colunas": {},
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "trigger_templates_delete_admin",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trigger_templates_insert_admin",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trigger_templates_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trigger_templates_update_admin",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": null,
@@ -79013,6 +79038,26 @@
    "triggers": [
     "trg_whatsapp_connections_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "zz_rt_pol": {
+   "colunas": {},
+   "rls": true,
+   "policies": [
+    {
+     "nome": "zz_rt_pol_admin_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   }
