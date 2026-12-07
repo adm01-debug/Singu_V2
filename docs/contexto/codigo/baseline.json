@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40d3d8e20b048f03ad6cfdc694cd2c7f1453085c",
+  "commit": "de4b112a78a854c02ad31b469461ea7aa37dbc4a",
   "branch": "main",
-  "data_commit": "2026-12-06T21:16:02-03:00",
+  "data_commit": "2026-12-06T21:52:14-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "de4b112",
+    "data": "2026-12-06",
+    "assunto": "docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)"
+   },
    {
     "sha": "40d3d8e",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "7e3ca88",
     "data": "2026-12-05",
     "assunto": "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)"
-   },
-   {
-    "sha": "41f8583",
-    "data": "2026-12-04",
-    "assunto": "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)"
    }
   ],
   "arquivos_mudados_7d": 366,
@@ -226,15 +226,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "inventario/estado/edges.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 9
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 8
    },
    {
@@ -247,14 +247,6 @@
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "inventario/estado/banco.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "inventario/estado/tabelas-uso.json",
     "mudancas": 7
    },
    {
@@ -272,6 +264,14 @@
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/banco.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "inventario/estado/tabelas-uso.json",
+    "mudancas": 6
    },
    {
     "arquivo": "scripts/automation.config.json",

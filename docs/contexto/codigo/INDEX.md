@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40d3d8e20b048f03ad6cfdc694cd2c7f1453085c` (2026-12-06T21:16:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `de4b112a78a854c02ad31b469461ea7aa37dbc4a` (2026-12-06T21:52:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -472,8 +472,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28823 nós · 45306 arestas · 3229 comunidades · grafo do commit `40d3d8e2`
-- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (507), Iniciado e parado no meio (360) (361), _shared/auth.ts (331), lucide-react (328), ref_types (324), ref_lib (314), framer-motion (275), ref_hooks (274), react (265), Planejado, nunca iniciado (263) (264), 02_tables.sql (259)
+- 28824 nós · 45307 arestas · 3169 comunidades · grafo do commit `de4b112a`
+- comunidades maiores: Implementado OK (729) (730), ref_integrations (450), ref_hooks (393), Iniciado e parado no meio (360) (361), ref_components (342), _shared/auth.ts (326), ref_types (313), framer-motion (267), Planejado, nunca iniciado (263) (264), ref_lib (261), 02_tables.sql (259), react-router-dom (251)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -485,14 +485,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/prod-readiness.md (15)
 - src/app/lazyPages.tsx (15)
 - package-lock.json (10)
-- inventario/estado/edges.json (9)
 - package.json (9)
 - docs/qa/security-definer-audit.md (8)
+- inventario/estado/edges.json (8)
 - scripts/docs/citacoes-baseline.json (8)
 - src/components/layout/MobileSidebarDrawer.tsx (8)
 - docs/estado/06_INTEGRACOES.md (7)
-- inventario/estado/banco.json (7)
-- inventario/estado/tabelas-uso.json (7)
+- src/pages/Analytics.tsx (7)
+- src/pages/ContatoDetalhe.tsx (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -613,6 +613,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `de4b112` docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)
 - 2026-12-06 `40d3d8e` fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)
 - 2026-12-06 `2186b65` feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)
 - 2026-12-06 `92538d3` docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)
@@ -627,7 +628,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `7df818b` feat: painel de empresas por score na tela de Lead Scoring (#530)
 - 2026-12-06 `6400524` feat: painel de vazamentos do funil e candidatas a reativação (#528)
 - 2026-12-06 `521a0ac` feat: painel de concentração de carteira e curva ABC no Customer Success (#527)
-- 2026-12-06 `f3e8270` feat: recalculo em lote de health score e RFM na interface (#525)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

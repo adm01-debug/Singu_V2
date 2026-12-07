@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)",
    "fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)",
    "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)",
    "docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)",
-   "docs(regras): regras do dono para carteira, status do cliente e cadastro de empresas (#555)",
-   "fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)"
+   "docs(regras): regras do dono para carteira, status do cliente e cadastro de empresas (#555)"
   ]
  },
  "pr_template": null,
