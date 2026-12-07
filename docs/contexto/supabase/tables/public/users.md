@@ -50,6 +50,7 @@
 |---|---|---|---|
 | public.carrier_evaluations | carrier_evaluations_avaliador_id_fkey | avaliador_id | NO ACTION |
 | public.carrier_homologations | carrier_homologations_avaliador_id_fkey | avaliador_id | NO ACTION |
+| public.carteira_protecoes | carteira_protecoes_vendedor_id_fkey | vendedor_id | NO ACTION |
 | public.companies | companies_created_by_id_fkey | created_by_id | NO ACTION |
 | public.contact_addresses | contact_addresses_created_by_fkey | created_by | NO ACTION |
 | public.contact_addresses | contact_addresses_updated_by_fkey | updated_by | NO ACTION |
@@ -65,6 +66,7 @@
 | public.customer_rotation_state | customer_rotation_state_bloqueio_aprovado_por_id_fkey | bloqueio_aprovado_por_id | NO ACTION |
 | public.customer_sdr_history | customer_sdr_history_closer_destino_id_fkey | closer_destino_id | NO ACTION |
 | public.customer_sdr_history | customer_sdr_history_sdr_id_fkey | sdr_id | NO ACTION |
+| public.customers | customers_cadastrado_por_id_fkey | cadastrado_por_id | NO ACTION |
 | public.customers | customers_sdr_id_fkey | sdr_id | NO ACTION |
 | public.customers | customers_vendedor_id_fkey | vendedor_id | NO ACTION |
 | public.interactions | interactions_usuario_responsavel_id_fkey | usuario_responsavel_id | NO ACTION |
@@ -79,6 +81,7 @@
 | public.sdr_closer_assignments | sdr_closer_assignments_sdr_id_fkey | sdr_id | NO ACTION |
 | public.supplier_evaluations | supplier_evaluations_avaliador_id_fkey | avaliador_id | NO ACTION |
 | public.supplier_homologations | supplier_homologations_avaliador_id_fkey | avaliador_id | NO ACTION |
+| public.validacoes_ic | validacoes_ic_vendedor_id_fkey | vendedor_id | NO ACTION |
 
 
 ## Índices

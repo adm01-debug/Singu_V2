@@ -42,3 +42,5 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 2463 | singu-social-enqueue-daily | `0 5 * * *` | sim | postgres | postgres | `SELECT public.enqueue_social_sync(500, 30);` |
 | 2464 | singu-social-dispatch | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_social_sync(25);` |
 | 2465 | singu-social-requeue-stuck | `25 * * * *` | sim | postgres | postgres | `SELECT public.requeue_social_sync_stuck(30);` |
+| 3697 | singu-carteira-protecoes | `20 7 * * *` | sim | postgres | postgres | `SELECT public.carteira_expirar_protecoes()` |
+| 3698 | singu-carteira-validacao-ic | `30 7 * * *` | sim | postgres | postgres | `SELECT public.carteira_enviar_validacao_ic()` |

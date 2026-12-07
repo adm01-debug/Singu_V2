@@ -318,6 +318,9 @@
 | public.carrier_scores | carrier_id | public.carriers | id | CASCADE | NO ACTION |
 | public.carrier_scores | segment_code | public.carrier_qualification_config | segment_code | NO ACTION | NO ACTION |
 | public.carriers | company_id | public.companies | id | RESTRICT | NO ACTION |
+| public.carteira_protecoes | company_id | public.companies | id | NO ACTION | NO ACTION |
+| public.carteira_protecoes | customer_id | public.customers | id | NO ACTION | NO ACTION |
+| public.carteira_protecoes | vendedor_id | public.users | id | NO ACTION | NO ACTION |
 | public.churn_predictions | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.churn_predictions | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.churn_predictions | user_id | public.profiles | id | NO ACTION | NO ACTION |
@@ -445,6 +448,7 @@
 | public.customer_surveys | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.customer_surveys | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.customer_surveys | sent_by | public.profiles | id | NO ACTION | NO ACTION |
+| public.customers | cadastrado_por_id | public.users | id | NO ACTION | NO ACTION |
 | public.customers | company_id | public.companies | id | RESTRICT | NO ACTION |
 | public.customers | sdr_id | public.users | id | NO ACTION | NO ACTION |
 | public.customers | vendedor_id | public.users | id | NO ACTION | NO ACTION |
@@ -687,6 +691,9 @@
 | public.vak_analysis_history | interaction_id | public.interactions | id | SET NULL | NO ACTION |
 | public.vak_profiles | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.vak_profiles | user_id | public.profiles | id | CASCADE | NO ACTION |
+| public.validacoes_ic | company_id | public.companies | id | NO ACTION | NO ACTION |
+| public.validacoes_ic | customer_id | public.customers | id | NO ACTION | NO ACTION |
+| public.validacoes_ic | vendedor_id | public.users | id | NO ACTION | NO ACTION |
 | public.visit_checkins | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.webhook_logs | webhook_id | public.webhooks | id | CASCADE | NO ACTION |
 | public.webhooks | created_by | public.profiles | id | NO ACTION | NO ACTION |

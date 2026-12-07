@@ -1147,3 +1147,12 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261202165327 | [comissoes_indice_unico_por_negocio](migrations/20261202165327_comissoes_indice_unico_por_negocio.sql) | 2 |
 | 20261204100000 | [claim_validation_batch_reclaim_lease](migrations/20261204100000_claim_validation_batch_reclaim_lease.sql) | 2 |
 | 20261204100100 | [claim_validation_batch_motivo_prazo](migrations/20261204100100_claim_validation_batch_motivo_prazo.sql) | 3 |
+| 20261206210000 | [rodizio_trava_sem_compras_e_liberado](migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql) | 0 |
+| 20261206210100 | [rodizio_gira_para_sempre](migrations/20261206210100_rodizio_gira_para_sempre.sql) | 0 |
+| 20261206210200 | [rodizio_teto_onda_100](migrations/20261206210200_rodizio_teto_onda_100.sql) | 0 |
+| 20261206210300 | [carteira_20_protegidas](migrations/20261206210300_carteira_20_protegidas.sql) | 0 |
+| 20261206210400 | [app_role_inteligencia_comercial](migrations/20261206210400_app_role_inteligencia_comercial.sql) | 0 |
+| 20261206210500 | [empresa_nova_vendedor_validacao_ic](migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql) | 0 |
+| 20261207010325 | [vw_produtos_para_aba_erp](migrations/20261207010325_vw_produtos_para_aba_erp.sql) | 1 |
+| 20261207010348 | [vw_produtos_somente_leitura](migrations/20261207010348_vw_produtos_somente_leitura.sql) | 1 |
+| 20261207011611 | [v_bitrix_coverage_para_qualidade_cadastral](migrations/20261207011611_v_bitrix_coverage_para_qualidade_cadastral.sql) | 1 |

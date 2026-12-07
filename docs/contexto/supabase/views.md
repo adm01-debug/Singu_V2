@@ -192,6 +192,26 @@ SELECT id,
    FROM users;
 ```
 
+## public.v_bitrix_coverage (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.companies |
+| populada | n/a |
+| comentário | Cobertura de vinculo Bitrix das empresas (total / com / sem), para a aba Vinculo Bitrix de /admin/qualidade-cadastral. Somente admin: retorna 0 linhas para os demais papeis. |
+
+
+```sql
+SELECT count(*) AS total,
+    count(*) FILTER (WHERE bitrix_company_id IS NOT NULL) AS com_vinculo,
+    count(*) FILTER (WHERE bitrix_company_id IS NULL) AS sem_vinculo
+   FROM companies c
+  WHERE has_role(( SELECT auth.uid() AS uid), 'admin'::app_role);
+```
+
 ## public.v_channel_stats (view)
 
 | campo | valor |
@@ -4233,6 +4253,32 @@ SELECT DISTINCT ON (ce.customer_id) ce.customer_id,
      LEFT JOIN companies c ON ce.company_id = c.id
   WHERE ce.evento_tipo = 'ATIVACAO'::text
   ORDER BY ce.customer_id, ce.data_evento;
+```
+
+## public.vw_produtos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.products |
+| populada | n/a |
+| comentário | Catalogo de produtos com nomes em PT-BR para a aba Produtos de /erp (ErpProduct). Somente leitura; herda a RLS de public.products. |
+
+
+```sql
+SELECT id,
+    sku AS codigo,
+    name AS nome,
+    description AS descricao,
+    category AS categoria,
+    unit_price AS preco,
+    stock_qty AS estoque,
+    min_stock AS estoque_minimo,
+    is_active AS ativo,
+    updated_at AS atualizado_em
+   FROM products p;
 ```
 
 ## public.vw_quem_ativou (view)

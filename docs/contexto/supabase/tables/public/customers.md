@@ -56,6 +56,9 @@
 | 35 | `motivo_inativacao` | `text` | sim |  |  | Motivo de inativação em texto livre; valores não enumerados. |
 | 36 | `ticket_medio` | `numeric(15,2)` | sim | `0` |  | Ticket médio numérico, com CHECK para valor não negativo. Moeda, período de cálculo e método de agregação não estão definidos no schema. |
 | 37 | `deleted_at` | `timestamp with time zone` | sim |  |  | Data e hora da exclusão lógica do cadastro de cliente; NULL indica ausência de marca temporal de exclusão. |
+| 38 | `origem_cadastro` | `text` | sim |  |  | CADASTRO_VENDEDOR = empresa nova cadastrada pelo vendedor (fica 6 meses com ele e passa pela IC antes do rodízio). |
+| 39 | `cadastrado_por_id` | `integer` | sim |  |  |  |
+| 40 | `cadastro_vendedor_em` | `date` | sim |  |  |  |
 
 
 ## Constraints
@@ -64,8 +67,10 @@
 |---|---|---|---|---|---|
 | chk_customers_ticket_medio | CHECK | `CHECK (ticket_medio IS NULL OR ticket_medio >= 0::numeric)` |  |  | sim |
 | chk_customers_valor_total | CHECK | `CHECK (valor_total_compras IS NULL OR valor_total_compras >= 0::numeric)` |  |  | sim |
+| customers_cadastrado_por_id_fkey | FOREIGN KEY | `FOREIGN KEY (cadastrado_por_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
 | customers_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | customers_company_id_key | UNIQUE | `UNIQUE (company_id)` |  |  | sim |
+| customers_origem_cadastro_check | CHECK | `CHECK (origem_cadastro IS NULL OR origem_cadastro = 'CADASTRO_VENDEDOR'::text)` |  |  | sim |
 | customers_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | customers_sdr_id_fkey | FOREIGN KEY | `FOREIGN KEY (sdr_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
 | customers_vendedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (vendedor_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
@@ -76,12 +81,14 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | _dormant.alertas_inativacao | alertas_inativacao_customer_id_fkey | customer_id | CASCADE |
+| public.carteira_protecoes | carteira_protecoes_customer_id_fkey | customer_id | NO ACTION |
 | public.customer_events | customer_events_customer_id_fkey | customer_id | CASCADE |
 | public.customer_ownership_history | customer_ownership_history_customer_id_fkey | customer_id | CASCADE |
 | public.customer_purchases | customer_purchases_customer_id_fkey | customer_id | NO ACTION |
 | public.customer_rotation_state | customer_rotation_state_customer_id_fkey | customer_id | NO ACTION |
 | public.customer_sdr_history | customer_sdr_history_customer_id_fkey | customer_id | CASCADE |
 | public.rodizio_distribuicao_staging | rodizio_distribuicao_staging_customer_id_fkey | customer_id | NO ACTION |
+| public.validacoes_ic | validacoes_ic_customer_id_fkey | customer_id | NO ACTION |
 
 
 ## Índices
@@ -93,6 +100,7 @@
 | idx_customers_active | btree | id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_customers_active ON public.customers USING btree (id) WHERE (deleted_at IS NULL)` |
 | idx_customers_ativado | btree | id | não | sim | `(cliente_ativado = true)` | `CREATE INDEX idx_customers_ativado ON public.customers USING btree (id) WHERE (cliente_ativado = true)` |
 | idx_customers_ja_comprou | btree | id | não | sim | `(ja_comprou = true)` | `CREATE INDEX idx_customers_ja_comprou ON public.customers USING btree (id) WHERE (ja_comprou = true)` |
+| idx_customers_origem_cadastro | btree | cadastro_vendedor_em | não | sim | `(origem_cadastro IS NOT NULL)` | `CREATE INDEX idx_customers_origem_cadastro ON public.customers USING btree (cadastro_vendedor_em) WHERE (origem_cadastro IS NOT NULL)` |
 | idx_customers_sdr_id | btree | sdr_id | não | sim |  | `CREATE INDEX idx_customers_sdr_id ON public.customers USING btree (sdr_id)` |
 | idx_customers_updated_at | btree | updated_at | não | sim |  | `CREATE INDEX idx_customers_updated_at ON public.customers USING btree (updated_at)` |
 | idx_customers_vendedor | btree | vendedor_id | não | sim |  | `CREATE INDEX idx_customers_vendedor ON public.customers USING btree (vendedor_id)` |

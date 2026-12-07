@@ -27,6 +27,7 @@ BEGIN
         SELECT 1 FROM public.rodizio_distribuicao_staging st
         WHERE st.onda = p_onda AND st.customer_id = c.id
       )
+      AND NOT public.fn_rodizio_cliente_retido(c.id)
     LIMIT COALESCE((p_filtros->>'limit')::integer, 5000)
   LOOP
     v_sugerido_id := public.fn_proximo_closer(v_customer.id);

@@ -72,6 +72,8 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_customer_purchases_after_insert | AFTER | INSERT | ROW | enabled | public.trg_after_purchase |
+| trg_customer_purchases_cancela_validacao_ic | AFTER | INSERT | ROW | enabled | public.trg_fn_validacao_ic_compra |
+| trg_customer_purchases_encerra_protecao | AFTER | INSERT | ROW | enabled | public.trg_fn_carteira_protecao_compra |
 
 
 ## Grants

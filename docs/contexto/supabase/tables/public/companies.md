@@ -8,11 +8,11 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 10 |
+| policies | 12 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.v_companies_metrics, public.v_company_summary, public.v_contact_summary, public.v_daily_kpis, public.v_dashboard_kpis, public.v_deal_summary, public.v_entities, public.v_recent_interactions, public.vw_active_alerts, public.vw_alertas_pendentes_vendedor, public.vw_alertas_vendedor, public.vw_apelidos_progresso, public.vw_best_closing_moments, public.vw_carrier_alerts, public.vw_carrier_by_state, public.vw_carrier_data_quality, public.vw_carrier_evaluations_history, public.vw_carrier_homologation_control, public.vw_carrier_homologation_queue, public.vw_carrier_qualification_dashboard, public.vw_carrier_ranking, public.vw_carriers, public.vw_carriers_completo, public.vw_carteira_sdr, public.vw_churn_risk_ranking, public.vw_cliente_completo, public.vw_clientes_prioridade, public.vw_closing_score_alerts, public.vw_closing_score_ranking, public.vw_communication_dashboard, public.vw_companies_completo, public.vw_companies_contato, public.vw_companies_cores, public.vw_companies_duplicatas, public.vw_companies_stats, public.vw_company_addresses, public.vw_company_social_media, public.vw_contact_social_media, public.vw_contacts_completo, public.vw_contacts_full, public.vw_contacts_sem_apelido, public.vw_cooperativas_estrutura, public.vw_customers, public.vw_customers_ativos, public.vw_customers_completo, public.vw_deal_velocity_benchmark, public.vw_deals_full, public.vw_emotional_trend_by_contact, public.vw_empresa_historico_completo, public.vw_empresa_timeline_completa, public.vw_empresas_hierarquia, public.vw_eq_dashboard, public.vw_eq_evolution, public.vw_grupos_economicos_resumo, public.vw_historico_alertas, public.vw_historico_carteira, public.vw_historico_carteira_empresa, public.vw_historico_prospects, public.vw_historico_sdr_empresa, public.vw_interacoes_sem_apelido, public.vw_interaction_timeline, public.vw_leads_full, public.vw_matriz_filiais, public.vw_pending_followups, public.vw_pending_notifications, public.vw_pix_accounts, public.vw_primeiro_ativador, public.vw_quem_ativou, public.vw_quem_inativou, public.vw_rapport_points, public.vw_risco_inativacao, public.vw_rodizio_bloqueios, public.vw_satisfaction_trend, public.vw_search_contacts, public.vw_singu_contact_360, public.vw_singu_data_health, public.vw_singu_lux_status, public.vw_singu_readiness, public.vw_social_media_stats, public.vw_status_clientes, public.vw_supplier_alerts, public.vw_supplier_by_state, public.vw_supplier_data_quality, public.vw_supplier_evaluations_history, public.vw_supplier_homologation_control, public.vw_supplier_homologation_queue, public.vw_supplier_qualification_dashboard, public.vw_supplier_ranking, public.vw_timeline_cliente, public.vw_timeline_empresa, public.vw_todays_reminders, public.vw_top_clientes_vendedor, public.vw_ultimo_inativador, reporting.mv_daily_kpis, reporting.mv_daily_stats, zapp_history.contact_message_stats, zapp_history.v_churn_alerts, zapp_history.v_competitor_alerts, zapp_history.v_contact_360, zapp_history.v_full_intelligence_stream, zapp_history.v_intelligence_360, zapp_history.v_pedidos_detectados, zapp_history.v_recent_summaries, zapp_history.v_routing_queue, zapp_history.v_top_contatos_potencial |
+| usada por views | public.v_bitrix_coverage, public.v_companies_metrics, public.v_company_summary, public.v_contact_summary, public.v_daily_kpis, public.v_dashboard_kpis, public.v_deal_summary, public.v_entities, public.v_recent_interactions, public.vw_active_alerts, public.vw_alertas_pendentes_vendedor, public.vw_alertas_vendedor, public.vw_apelidos_progresso, public.vw_best_closing_moments, public.vw_carrier_alerts, public.vw_carrier_by_state, public.vw_carrier_data_quality, public.vw_carrier_evaluations_history, public.vw_carrier_homologation_control, public.vw_carrier_homologation_queue, public.vw_carrier_qualification_dashboard, public.vw_carrier_ranking, public.vw_carriers, public.vw_carriers_completo, public.vw_carteira_sdr, public.vw_churn_risk_ranking, public.vw_cliente_completo, public.vw_clientes_prioridade, public.vw_closing_score_alerts, public.vw_closing_score_ranking, public.vw_communication_dashboard, public.vw_companies_completo, public.vw_companies_contato, public.vw_companies_cores, public.vw_companies_duplicatas, public.vw_companies_stats, public.vw_company_addresses, public.vw_company_social_media, public.vw_contact_social_media, public.vw_contacts_completo, public.vw_contacts_full, public.vw_contacts_sem_apelido, public.vw_cooperativas_estrutura, public.vw_customers, public.vw_customers_ativos, public.vw_customers_completo, public.vw_deal_velocity_benchmark, public.vw_deals_full, public.vw_emotional_trend_by_contact, public.vw_empresa_historico_completo, public.vw_empresa_timeline_completa, public.vw_empresas_hierarquia, public.vw_eq_dashboard, public.vw_eq_evolution, public.vw_grupos_economicos_resumo, public.vw_historico_alertas, public.vw_historico_carteira, public.vw_historico_carteira_empresa, public.vw_historico_prospects, public.vw_historico_sdr_empresa, public.vw_interacoes_sem_apelido, public.vw_interaction_timeline, public.vw_leads_full, public.vw_matriz_filiais, public.vw_pending_followups, public.vw_pending_notifications, public.vw_pix_accounts, public.vw_primeiro_ativador, public.vw_quem_ativou, public.vw_quem_inativou, public.vw_rapport_points, public.vw_risco_inativacao, public.vw_rodizio_bloqueios, public.vw_satisfaction_trend, public.vw_search_contacts, public.vw_singu_contact_360, public.vw_singu_data_health, public.vw_singu_lux_status, public.vw_singu_readiness, public.vw_social_media_stats, public.vw_status_clientes, public.vw_supplier_alerts, public.vw_supplier_by_state, public.vw_supplier_data_quality, public.vw_supplier_evaluations_history, public.vw_supplier_homologation_control, public.vw_supplier_homologation_queue, public.vw_supplier_qualification_dashboard, public.vw_supplier_ranking, public.vw_timeline_cliente, public.vw_timeline_empresa, public.vw_todays_reminders, public.vw_top_clientes_vendedor, public.vw_ultimo_inativador, reporting.mv_daily_kpis, reporting.mv_daily_stats, zapp_history.contact_message_stats, zapp_history.v_churn_alerts, zapp_history.v_competitor_alerts, zapp_history.v_contact_360, zapp_history.v_full_intelligence_stream, zapp_history.v_intelligence_360, zapp_history.v_pedidos_detectados, zapp_history.v_recent_summaries, zapp_history.v_routing_queue, zapp_history.v_top_contatos_potencial |
 
 
 ## Colunas
@@ -100,6 +100,9 @@
 | 121 | `nome_crm_atualizado_em` | `timestamp with time zone` | sim |  |  | Data e hora da última atualização de nome_crm, conforme convenção da aplicação. |
 | 122 | `empresa_atualizada_em` | `timestamp with time zone` | sim |  |  | Data e hora da última atualização dos dados da empresa, conforme convenção da aplicação. |
 | 123 | `regime_tributario` | `text` | sim |  |  | Regime tributário informado como texto; valores possíveis não estão enumerados no schema. |
+| 124 | `ic_reprovada_em` | `timestamp with time zone` | sim |  |  | Preenchido = reprovada pela Inteligência Comercial (fora do IPC): sem acesso de vendedor e fora do rodízio. |
+| 125 | `ic_reprovada_motivo` | `text` | sim |  |  |  |
+| 126 | `ic_reprovada_por` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -140,6 +143,7 @@
 | public.call_logs | call_logs_company_id_fkey | company_id | SET NULL |
 | public.campaign_members | campaign_members_company_id_fkey | company_id | NO ACTION |
 | public.carriers | carriers_company_id_fkey | company_id | RESTRICT |
+| public.carteira_protecoes | carteira_protecoes_company_id_fkey | company_id | NO ACTION |
 | public.churn_predictions | churn_predictions_company_id_fkey | company_id | SET NULL |
 | public.companies | companies_central_id_fkey | central_id | NO ACTION |
 | public.companies | companies_confederacao_id_fkey | confederacao_id | SET NULL |
@@ -188,6 +192,7 @@
 | public.suppliers | suppliers_company_id_fkey | company_id | RESTRICT |
 | public.support_tickets | support_tickets_company_id_fkey | company_id | SET NULL |
 | public.tasks | tasks_company_id_fkey | company_id | CASCADE |
+| public.validacoes_ic | validacoes_ic_company_id_fkey | company_id | NO ACTION |
 | public.visit_checkins | visit_checkins_company_id_fkey | company_id | SET NULL |
 | public.whatsapp_messages | whatsapp_messages_company_id_fkey | company_id | CASCADE |
 | zapp_history.conversation_daily_summaries | conversation_daily_summaries_company_id_fkey | company_id | SET NULL |
@@ -269,6 +274,16 @@
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
+### `companies_ic_fila_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(( SELECT fn_eh_inteligencia_comercial() AS fn_eh_inteligencia_comercial) AND (EXISTS ( SELECT 1    FROM validacoes_ic v   WHERE (v.company_id = companies.id))))` |
+| WITH CHECK |  |
+
 ### `companies_owner_or_admin`
 
 | campo | valor |
@@ -278,6 +293,16 @@
 | roles | authenticated |
 | USING | `((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
 | WITH CHECK | `((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
+
+### `companies_reprovada_ic_restrita`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))` |
+| WITH CHECK | `((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))` |
 
 ### `service_role_full_companies`
 
@@ -341,6 +366,7 @@
 | set_updated_at | BEFORE | UPDATE | ROW | enabled | public.set_updated_at |
 | set_updated_at_companies | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_auto_lead_score | BEFORE | INSERT OR UPDATE | ROW | enabled | public.auto_calculate_lead_score |
+| trg_companies_empresa_nova_vendedor | AFTER | INSERT | ROW | enabled | public.trg_fn_empresa_nova_vendedor |
 | trg_companies_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at |
 | trg_company_insert_sync_carrier | AFTER | INSERT | ROW | enabled | public.trg_fn_sync_company_carrier |
 | trg_company_insert_sync_supplier | AFTER | INSERT | ROW | enabled | public.trg_fn_sync_company_supplier |

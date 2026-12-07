@@ -438,6 +438,12 @@ Uso e tamanho em `stats.md`.
 | public.carriers | carriers_pkey | btree | id | sim | sim |  |
 | public.carriers | idx_carriers_homologado | btree | homologado | não | sim |  |
 | public.carriers | idx_carriers_score_geral | btree | score_geral | não | sim |  |
+| public.carteira_protecoes | carteira_protecoes_pkey | btree | id | sim | sim |  |
+| public.carteira_protecoes | idx_carteira_protecoes_cliente | btree | customer_id, protegida_em | não | sim |  |
+| public.carteira_protecoes | idx_carteira_protecoes_company | btree | company_id | não | sim |  |
+| public.carteira_protecoes | idx_carteira_protecoes_expira_ativas | btree | expira_em | não | sim | `(encerrada_em IS NULL)` |
+| public.carteira_protecoes | idx_carteira_protecoes_vendedor_ativas | btree | vendedor_id | não | sim | `(encerrada_em IS NULL)` |
+| public.carteira_protecoes | uq_carteira_protecoes_ativa_cliente | btree | customer_id | sim | sim | `(encerrada_em IS NULL)` |
 | public.churn_predictions | churn_predictions_pkey | btree | id | sim | sim |  |
 | public.churn_predictions | idx_churn_predictions_company_id | btree | company_id | não | sim |  |
 | public.churn_predictions | idx_churn_predictions_contact | btree | contact_id | não | sim |  |
@@ -760,6 +766,7 @@ Uso e tamanho em `stats.md`.
 | public.customers | idx_customers_active | btree | id | não | sim | `(deleted_at IS NULL)` |
 | public.customers | idx_customers_ativado | btree | id | não | sim | `(cliente_ativado = true)` |
 | public.customers | idx_customers_ja_comprou | btree | id | não | sim | `(ja_comprou = true)` |
+| public.customers | idx_customers_origem_cadastro | btree | cadastro_vendedor_em | não | sim | `(origem_cadastro IS NOT NULL)` |
 | public.customers | idx_customers_sdr_id | btree | sdr_id | não | sim |  |
 | public.customers | idx_customers_updated_at | btree | updated_at | não | sim |  |
 | public.customers | idx_customers_vendedor | btree | vendedor_id | não | sim |  |
@@ -1510,6 +1517,11 @@ Uso e tamanho em `stats.md`.
 | public.vak_keywords | vak_keywords_pkey | btree | id | sim | sim |  |
 | public.vak_profiles | idx_vak_unique | btree | contact_id | sim | sim |  |
 | public.vak_profiles | vak_profiles_pkey | btree | id | sim | sim |  |
+| public.validacoes_ic | idx_validacoes_ic_cliente | btree | customer_id | não | sim |  |
+| public.validacoes_ic | idx_validacoes_ic_company | btree | company_id | não | sim |  |
+| public.validacoes_ic | idx_validacoes_ic_pendente_prazo | btree | prazo | não | sim | `(status = 'PENDENTE'::text)` |
+| public.validacoes_ic | uq_validacoes_ic_pendente_cliente | btree | customer_id | sim | sim | `(status = 'PENDENTE'::text)` |
+| public.validacoes_ic | validacoes_ic_pkey | btree | id | sim | sim |  |
 | public.validation_queue | idx_validation_queue_contact | btree | contact_id | não | sim |  |
 | public.validation_queue | idx_validation_queue_status_created | btree | status, created_at | não | sim |  |
 | public.validation_queue | idx_validation_queue_user | btree | user_id | não | sim |  |

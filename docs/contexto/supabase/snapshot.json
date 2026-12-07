@@ -37499,6 +37499,149 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "customer_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "CURRENT_DATE",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "protegida_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expira_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_em",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo_fim",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_por",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_por",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "uuid_generate_v4()",
         "generated": null,
         "identity": null,
@@ -41357,6 +41500,45 @@
         "schema": "public",
         "table": "companies",
         "type": "text"
+      },
+      {
+        "comment": "Preenchido = reprovada pela Inteligência Comercial (fora do IPC): sem acesso de vendedor e fora do rodízio.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ic_reprovada_em",
+        "nullable": true,
+        "position": 124,
+        "schema": "public",
+        "table": "companies",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ic_reprovada_motivo",
+        "nullable": true,
+        "position": 125,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ic_reprovada_por",
+        "nullable": true,
+        "position": 126,
+        "schema": "public",
+        "table": "companies",
+        "type": "uuid"
       },
       {
         "comment": "Identificador UUID do endereço e chave primária; gerado por uuid_generate_v4().",
@@ -55956,6 +56138,45 @@
         "schema": "public",
         "table": "customers",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "CADASTRO_VENDEDOR = empresa nova cadastrada pelo vendedor (fica 6 meses com ele e passa pela IC antes do rodízio).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_cadastro",
+        "nullable": true,
+        "position": 38,
+        "schema": "public",
+        "table": "customers",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cadastrado_por_id",
+        "nullable": true,
+        "position": 39,
+        "schema": "public",
+        "table": "customers",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cadastro_vendedor_em",
+        "nullable": true,
+        "position": 40,
+        "schema": "public",
+        "table": "customers",
+        "type": "date"
       },
       {
         "comment": null,
@@ -104817,6 +105038,45 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "total",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "v_bitrix_coverage",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "com_vinculo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "v_bitrix_coverage",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sem_vinculo",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "v_bitrix_coverage",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "channel",
         "nullable": true,
         "position": 1,
@@ -107526,6 +107786,149 @@
         "position": 16,
         "schema": "public",
         "table": "vak_profiles",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "customer_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entrou_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "'PENDENTE'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_por",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atraso_registrado_em",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "validacoes_ic",
         "type": "timestamp with time zone"
       },
       {
@@ -123127,6 +123530,136 @@
         "schema": "public",
         "table": "vw_primeiro_ativador",
         "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "descricao",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "categoria",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "numeric(15,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estoque",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estoque_minimo",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "vw_produtos",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -161063,6 +161596,133 @@
           "company_id"
         ],
         "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)",
+        "name": "carteira_protecoes_company_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (customer_id) REFERENCES customers(id)",
+        "name": "carteira_protecoes_customer_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "customers",
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "encerrada_em",
+          "motivo_fim"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((encerrada_em IS NULL) = (motivo_fim IS NULL))",
+        "name": "carteira_protecoes_fim_coerente",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo_fim"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (motivo_fim = ANY (ARRAY['COMPROU'::text, 'VENCEU'::text, 'RETIRADA'::text]))",
+        "name": "carteira_protecoes_motivo_fim_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "carteira_protecoes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "expira_em",
+          "protegida_em"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (expira_em > protegida_em)",
+        "name": "carteira_protecoes_prazo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "vendedor_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (vendedor_id) REFERENCES users(id)",
+        "name": "carteira_protecoes_vendedor_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
         "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL",
         "name": "churn_predictions_company_id_fkey",
         "on_delete": "SET NULL",
@@ -167833,6 +168493,25 @@
       },
       {
         "columns": [
+          "cadastrado_por_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cadastrado_por_id) REFERENCES users(id)",
+        "name": "customers_cadastrado_por_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "customers",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "company_id"
         ],
         "deferrable": false,
@@ -167865,6 +168544,23 @@
         "schema": "public",
         "table": "customers",
         "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem_cadastro"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem_cadastro IS NULL OR origem_cadastro = 'CADASTRO_VENDEDOR'::text)",
+        "name": "customers_origem_cadastro_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "customers",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -177298,7 +177994,7 @@
           "modo"
         ],
         "deferrable": false,
-        "definition": "CHECK (modo = ANY (ARRAY['DRY_RUN'::text, 'REAL'::text, 'ROLLBACK'::text]))",
+        "definition": "CHECK (modo = ANY (ARRAY['DRY_RUN'::text, 'REAL'::text, 'ROLLBACK'::text, 'TRAVADO'::text]))",
         "name": "rodizio_execucoes_modo_check",
         "on_delete": null,
         "on_update": null,
@@ -183343,6 +184039,115 @@
       },
       {
         "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id)",
+        "name": "validacoes_ic_company_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (customer_id) REFERENCES customers(id)",
+        "name": "validacoes_ic_customer_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "customers",
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "validacoes_ic_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status",
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status <> 'REPROVADA'::text OR NULLIF(btrim(motivo), ''::text) IS NOT NULL)",
+        "name": "validacoes_ic_reprovacao_com_motivo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['PENDENTE'::text, 'APROVADA'::text, 'REPROVADA'::text, 'CANCELADA'::text]))",
+        "name": "validacoes_ic_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "vendedor_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (vendedor_id) REFERENCES users(id)",
+        "name": "validacoes_ic_vendedor_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "validacoes_ic",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -186113,6 +186918,24 @@
           "jobid": 2465,
           "jobname": "singu-social-requeue-stuck",
           "schedule": "25 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.carteira_expirar_protecoes()",
+          "database": "postgres",
+          "jobid": 3697,
+          "jobname": "singu-carteira-protecoes",
+          "schedule": "20 7 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.carteira_enviar_validacao_ic()",
+          "database": "postgres",
+          "jobid": 3698,
+          "jobname": "singu-carteira-validacao-ic",
+          "schedule": "30 7 * * *",
           "username": "postgres"
         }
       ]
@@ -190983,6 +191806,140 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_customer_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "621b3f6567a3e3e2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "carteira_desproteger",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "3698:singu-carteira-validacao-ic"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "c96b2fbd7742c674",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "carteira_enviar_validacao_ic",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "3697:singu-carteira-protecoes"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "3adbf5d50f427af6",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "carteira_expirar_protecoes",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_customer_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "3145b171d9c7180a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "carteira_proteger",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid",
         "callers": {
           "code": [],
@@ -194567,7 +195524,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "bb37d54040c062aa",
+        "definition_sha": "557dfca3e8f48408",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -194604,7 +195561,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "75fd628a79dc0584",
+        "definition_sha": "0f5aaf57ccfc39da",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -197325,9 +198282,13 @@
             {
               "file": "supabase/migrations/20260927120000_t223_fix_rodizio_reverter_delete_e_aplicar_onda_tracking.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.fn_proximo_closer",
@@ -197747,6 +198708,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "061174391d3c8a5b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_eh_inteligencia_comercial",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_product_id uuid",
         "callers": {
           "code": [
@@ -197881,6 +198877,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "15ee8232f4a3cb8c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_pode_ver_reprovadas_ic",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_batch_size integer",
         "callers": {
           "code": [
@@ -197946,9 +198977,17 @@
             {
               "file": "supabase/migrations/20261012120000_live_rpc_relations_contract.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.rodizio_closer_executar",
@@ -197963,7 +199002,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "37238f4e2242b233",
+        "definition_sha": "671711d6ff1aa96b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198108,6 +199147,88 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.rodizio_closer_executar",
+            "public.rodizio_sugerir_distribuicao"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "bd1814cf0f600233",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_rodizio_cliente_retido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_exigir_liberado boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.cron_rodizio_closer_tick",
+            "public.cron_rodizio_sdr_tick",
+            "public.rodizio_closer_executar",
+            "public.rodizio_definir_liberado"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "016c68cdd606a4b1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_rodizio_trava_motivo",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_customer_id uuid",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
               "hits": 2
             },
@@ -198118,9 +199239,13 @@
             {
               "file": "supabase/migrations/20260925100600_t218_views_rodizio_usam_cache_segmento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.rodizio_segmentar_carteira"
@@ -198562,6 +199687,44 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.carteira_desproteger",
+            "public.carteira_proteger"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "d42cd14f18262d26",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_usuario_app_id",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -218463,7 +219626,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 92,
+          "code_total_files": 94,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -218489,7 +219652,9 @@
             "public.update_deal_amount"
           ],
           "triggers": [],
-          "views": []
+          "views": [
+            "public.v_bitrix_coverage"
+          ]
         },
         "comment": null,
         "config": [
@@ -218510,6 +219675,76 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_validacao_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "adede1b50a5b75a5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ic_aprovar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_validacao_id uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "decd3606e67a6e4b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ic_reprovar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_limit integer",
@@ -224429,7 +225664,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "SUBSTITUÍDA em 06/12/2026 pelas 20 empresas protegidas por vendedor (o bloqueio de 60 dias/10 por mês deixou de existir). Mantida só por histórico.",
         "config": [
           "search_path=public, pg_catalog"
         ],
@@ -224464,7 +225699,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "SUBSTITUÍDA em 06/12/2026 pelas 20 empresas protegidas por vendedor (carteira_proteger / carteira_desproteger), decisão do dono. Mantida só por histórico: não ligue nada novo a ela.",
         "config": [
           "search_path=public, pg_catalog"
         ],
@@ -224495,9 +225730,17 @@
             {
               "file": "supabase/migrations/20260926191943_t222_destrava_rodizio_grants_e_rls_escrita_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.cron_rodizio_closer_tick"
@@ -224510,7 +225753,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "8b6f902c7792f6ae",
+        "definition_sha": "a7180fbc01cefef6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224540,9 +225783,17 @@
             {
               "file": "supabase/migrations/20260926194114_rodizio_locks_capacidade_max_rls_performance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.rodizio_closer_executar"
@@ -224567,6 +225818,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_liberado boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "19e7e0e197f4d363",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "rodizio_definir_liberado",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -224657,9 +225943,13 @@
             {
               "file": "supabase/migrations/20260926191943_t222_destrava_rodizio_grants_e_rls_escrita_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.cron_rodizio_sdr_tick"
@@ -224776,9 +226066,13 @@
             {
               "file": "supabase/migrations/20260926191943_t222_destrava_rodizio_grants_e_rls_escrita_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -224789,7 +226083,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "8347e198549efc05",
+        "definition_sha": "5371d04f5500f8ca",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -228758,9 +230052,13 @@
             {
               "file": "supabase/migrations/20260924153509_rodizio_bloco1_erp_contract.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -228868,6 +230166,80 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.customer_purchases.trg_customer_purchases_encerra_protecao"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "c28f78cccaacd083",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_fn_carteira_protecao_compra",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.companies.trg_companies_empresa_nova_vendedor"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "becb1b090c740fd4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_fn_empresa_nova_vendedor",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -229199,6 +230571,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.customer_purchases.trg_customer_purchases_cancela_validacao_ic"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "27c085429f6bc215",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_fn_validacao_ic_compra",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -242003,6 +243412,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "carteira_protecoes"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "carteira_protecoes"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "churn_predictions"
@@ -246377,6 +247798,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_bitrix_coverage"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_bitrix_coverage"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "v_channel_stats"
@@ -246614,6 +248047,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "vak_profiles"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "validacoes_ic"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "validacoes_ic"
         },
         {
           "grantee": "authenticated",
@@ -247466,6 +248911,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "vw_primeiro_ativador"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "vw_produtos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "vw_produtos"
         },
         {
           "grantee": "authenticated",
@@ -255373,6 +256830,91 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX carteira_protecoes_pkey ON public.carteira_protecoes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "carteira_protecoes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "carteira_protecoes"
+      },
+      {
+        "columns": [
+          "customer_id",
+          "protegida_em"
+        ],
+        "definition": "CREATE INDEX idx_carteira_protecoes_cliente ON public.carteira_protecoes USING btree (customer_id, protegida_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_carteira_protecoes_cliente",
+        "predicate": null,
+        "schema": "public",
+        "table": "carteira_protecoes"
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "definition": "CREATE INDEX idx_carteira_protecoes_company ON public.carteira_protecoes USING btree (company_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_carteira_protecoes_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "carteira_protecoes"
+      },
+      {
+        "columns": [
+          "expira_em"
+        ],
+        "definition": "CREATE INDEX idx_carteira_protecoes_expira_ativas ON public.carteira_protecoes USING btree (expira_em) WHERE (encerrada_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_carteira_protecoes_expira_ativas",
+        "predicate": "(encerrada_em IS NULL)",
+        "schema": "public",
+        "table": "carteira_protecoes"
+      },
+      {
+        "columns": [
+          "vendedor_id"
+        ],
+        "definition": "CREATE INDEX idx_carteira_protecoes_vendedor_ativas ON public.carteira_protecoes USING btree (vendedor_id) WHERE (encerrada_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_carteira_protecoes_vendedor_ativas",
+        "predicate": "(encerrada_em IS NULL)",
+        "schema": "public",
+        "table": "carteira_protecoes"
+      },
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_carteira_protecoes_ativa_cliente ON public.carteira_protecoes USING btree (customer_id) WHERE (encerrada_em IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_carteira_protecoes_ativa_cliente",
+        "predicate": "(encerrada_em IS NULL)",
+        "schema": "public",
+        "table": "carteira_protecoes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX churn_predictions_pkey ON public.churn_predictions USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -259932,6 +261474,20 @@
         "method": "btree",
         "name": "idx_customers_ja_comprou",
         "predicate": "(ja_comprou = true)",
+        "schema": "public",
+        "table": "customers"
+      },
+      {
+        "columns": [
+          "cadastro_vendedor_em"
+        ],
+        "definition": "CREATE INDEX idx_customers_origem_cadastro ON public.customers USING btree (cadastro_vendedor_em) WHERE (origem_cadastro IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_customers_origem_cadastro",
+        "predicate": "(origem_cadastro IS NOT NULL)",
         "schema": "public",
         "table": "customers"
       },
@@ -270613,6 +272169,76 @@
       },
       {
         "columns": [
+          "customer_id"
+        ],
+        "definition": "CREATE INDEX idx_validacoes_ic_cliente ON public.validacoes_ic USING btree (customer_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_validacoes_ic_cliente",
+        "predicate": null,
+        "schema": "public",
+        "table": "validacoes_ic"
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "definition": "CREATE INDEX idx_validacoes_ic_company ON public.validacoes_ic USING btree (company_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_validacoes_ic_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "validacoes_ic"
+      },
+      {
+        "columns": [
+          "prazo"
+        ],
+        "definition": "CREATE INDEX idx_validacoes_ic_pendente_prazo ON public.validacoes_ic USING btree (prazo) WHERE (status = 'PENDENTE'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_validacoes_ic_pendente_prazo",
+        "predicate": "(status = 'PENDENTE'::text)",
+        "schema": "public",
+        "table": "validacoes_ic"
+      },
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_validacoes_ic_pendente_cliente ON public.validacoes_ic USING btree (customer_id) WHERE (status = 'PENDENTE'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_validacoes_ic_pendente_cliente",
+        "predicate": "(status = 'PENDENTE'::text)",
+        "schema": "public",
+        "table": "validacoes_ic"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX validacoes_ic_pkey ON public.validacoes_ic USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "validacoes_ic_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "validacoes_ic"
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "definition": "CREATE INDEX idx_validation_queue_contact ON public.validation_queue USING btree (contact_id)",
@@ -274635,6 +276261,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['cadastrado_por_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.customers.customers_cadastrado_por_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.digest_history.digest_history_user_id_fkey",
         "severity": "BAIXA"
@@ -275111,6 +276743,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.vak_profiles.vak_profiles_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['vendedor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.validacoes_ic.validacoes_ic_vendedor_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -283000,6 +284638,54 @@
         "statements": 3,
         "statements_sha": "6e52ab47c9a84905",
         "version": "20261204100100"
+      },
+      {
+        "name": "rodizio_trava_sem_compras_e_liberado",
+        "statements": null,
+        "version": "20261206210000"
+      },
+      {
+        "name": "rodizio_gira_para_sempre",
+        "statements": null,
+        "version": "20261206210100"
+      },
+      {
+        "name": "rodizio_teto_onda_100",
+        "statements": null,
+        "version": "20261206210200"
+      },
+      {
+        "name": "carteira_20_protegidas",
+        "statements": null,
+        "version": "20261206210300"
+      },
+      {
+        "name": "app_role_inteligencia_comercial",
+        "statements": null,
+        "version": "20261206210400"
+      },
+      {
+        "name": "empresa_nova_vendedor_validacao_ic",
+        "statements": null,
+        "version": "20261206210500"
+      },
+      {
+        "name": "vw_produtos_para_aba_erp",
+        "statements": 1,
+        "statements_sha": "fd058b7fc374d602",
+        "version": "20261207010325"
+      },
+      {
+        "name": "vw_produtos_somente_leitura",
+        "statements": 1,
+        "statements_sha": "3b77e5a319c0d4fb",
+        "version": "20261207010348"
+      },
+      {
+        "name": "v_bitrix_coverage_para_qualidade_cadastral",
+        "statements": 1,
+        "statements_sha": "605adf512169a70c",
+        "version": "20261207011611"
       }
     ],
     "policies": [
@@ -286979,6 +288665,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "carteira_protecoes_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "carteira_protecoes",
+        "using": "((vendedor_id = ( SELECT fn_usuario_app_id() AS fn_usuario_app_id)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "churn_predictions_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -287722,6 +289420,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "companies_ic_fila_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "companies",
+        "using": "(( SELECT fn_eh_inteligencia_comercial() AS fn_eh_inteligencia_comercial) AND (EXISTS ( SELECT 1\n   FROM validacoes_ic v\n  WHERE (v.company_id = companies.id))))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "companies_owner_or_admin",
         "permissive": "PERMISSIVE",
@@ -287732,6 +289442,18 @@
         "table": "companies",
         "using": "((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))",
         "with_check": "((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "companies_reprovada_ic_restrita",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "companies",
+        "using": "((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))",
+        "with_check": "((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))"
       },
       {
         "cmd": "ALL",
@@ -302549,6 +304271,18 @@
         "with_check": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))"
       },
       {
+        "cmd": "SELECT",
+        "name": "validacoes_ic_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "validacoes_ic",
+        "using": "( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic)",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "users insert own validation queue",
         "permissive": "PERMISSIVE",
@@ -308228,6 +309962,21 @@
         "schema": "public"
       },
       {
+        "comment": "20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra. Escrita só por carteira_proteger/carteira_desproteger/carteira_expirar_protecoes e pela compra.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "carteira_protecoes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Previsões de probabilidade de churn por contato",
         "from_extension": false,
         "is_partition": false,
@@ -313628,6 +315377,21 @@
         "schema": "public"
       },
       {
+        "comment": "Fila da Inteligência Comercial: empresa nova do vendedor sem compra em 6 meses; 7 dias para validar (dono, 06/12/2026).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "validacoes_ic",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -315246,6 +317010,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_companies_empresa_nova_vendedor AFTER INSERT ON companies FOR EACH ROW EXECUTE FUNCTION trg_fn_empresa_nova_vendedor()",
+        "events": "INSERT",
+        "function": "public.trg_fn_empresa_nova_vendedor",
+        "level": "ROW",
+        "name": "trg_companies_empresa_nova_vendedor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "companies",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_companies_updated_at BEFORE UPDATE ON companies FOR EACH ROW EXECUTE FUNCTION update_updated_at()",
         "events": "UPDATE",
         "function": "public.update_updated_at",
@@ -316615,6 +318390,28 @@
         "function": "public.trg_after_purchase",
         "level": "ROW",
         "name": "trg_customer_purchases_after_insert",
+        "schema": "public",
+        "status": "enabled",
+        "table": "customer_purchases",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_customer_purchases_cancela_validacao_ic AFTER INSERT ON customer_purchases FOR EACH ROW EXECUTE FUNCTION trg_fn_validacao_ic_compra()",
+        "events": "INSERT",
+        "function": "public.trg_fn_validacao_ic_compra",
+        "level": "ROW",
+        "name": "trg_customer_purchases_cancela_validacao_ic",
+        "schema": "public",
+        "status": "enabled",
+        "table": "customer_purchases",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_customer_purchases_encerra_protecao AFTER INSERT ON customer_purchases FOR EACH ROW EXECUTE FUNCTION trg_fn_carteira_protecao_compra()",
+        "events": "INSERT",
+        "function": "public.trg_fn_carteira_protecao_compra",
+        "level": "ROW",
+        "name": "trg_customer_purchases_encerra_protecao",
         "schema": "public",
         "status": "enabled",
         "table": "customer_purchases",
@@ -319940,7 +321737,8 @@
           "manager",
           "salesperson",
           "moderator",
-          "user"
+          "user",
+          "inteligencia_comercial"
         ]
       },
       {
@@ -320570,6 +322368,22 @@
         "populated": null,
         "schema": "public",
         "security_invoker": false
+      },
+      {
+        "comment": "Cobertura de vinculo Bitrix das empresas (total / com / sem), para a aba Vinculo Bitrix de /admin/qualidade-cadastral. Somente admin: retorna 0 linhas para os demais papeis.",
+        "definition": " SELECT count(*) AS total,\n    count(*) FILTER (WHERE bitrix_company_id IS NOT NULL) AS com_vinculo,\n    count(*) FILTER (WHERE bitrix_company_id IS NULL) AS sem_vinculo\n   FROM companies c\n  WHERE has_role(( SELECT auth.uid() AS uid), 'admin'::app_role);",
+        "depends_on": [
+          "public.companies"
+        ],
+        "kind": "view",
+        "name": "v_bitrix_coverage",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -322188,6 +324002,22 @@
         ],
         "kind": "view",
         "name": "vw_primeiro_ativador",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "Catalogo de produtos com nomes em PT-BR para a aba Produtos de /erp (ErpProduct). Somente leitura; herda a RLS de public.products.",
+        "definition": " SELECT id,\n    sku AS codigo,\n    name AS nome,\n    description AS descricao,\n    category AS categoria,\n    unit_price AS preco,\n    stock_qty AS estoque,\n    min_stock AS estoque_minimo,\n    is_active AS ativo,\n    updated_at AS atualizado_em\n   FROM products p;",
+        "depends_on": [
+          "public.products"
+        ],
+        "kind": "view",
+        "name": "vw_produtos",
         "options": [
           "security_invoker=true"
         ],

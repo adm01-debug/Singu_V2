@@ -3,8 +3,19 @@ CREATE OR REPLACE FUNCTION public.cron_rodizio_closer_tick()
  LANGUAGE plpgsql
  SET search_path TO 'public', 'pg_catalog'
 AS $function$
-DECLARE v_ativo boolean;
+DECLARE
+  v_ativo boolean;
+  v_trava text;
 BEGIN
+  v_trava := public.fn_rodizio_trava_motivo(true);
+  IF v_trava IS NOT NULL THEN
+    INSERT INTO public.rodizio_execucoes
+      (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros)
+    VALUES ('CLOSER', 'TRAVADO', jsonb_build_object('origem', 'cron', 'motivo', v_trava), 0, 0, now(),
+      jsonb_build_array(jsonb_build_object('motivo', v_trava)));
+    RETURN;
+  END IF;
+
   SELECT COALESCE(valor,'false')='true' INTO v_ativo
     FROM public.config_regras_negocio WHERE chave='RODIZIO_CLOSER_ATIVO';
   IF v_ativo THEN

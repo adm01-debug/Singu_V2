@@ -12,9 +12,22 @@ DECLARE
   v_erros jsonb := '[]'::jsonb;
   v_res jsonb;
   v_max_por_closer int;
+  v_trava text;
 BEGIN
   IF p_modo NOT IN ('DRY_RUN', 'REAL') THEN
     RETURN jsonb_build_object('status', 'error', 'message', 'modo deve ser DRY_RUN ou REAL');
+  END IF;
+
+  IF p_modo = 'REAL' THEN
+    v_trava := public.fn_rodizio_trava_motivo(false);
+    IF v_trava IS NOT NULL THEN
+      INSERT INTO public.rodizio_execucoes
+        (tipo, modo, parametros, total_elegiveis, total_rotacionados, finalizado_em, erros, executado_por_id)
+      VALUES ('CLOSER', 'TRAVADO', jsonb_build_object('origem', 'manual', 'motivo', v_trava, 'limit', p_limit),
+        0, 0, now(), jsonb_build_array(jsonb_build_object('motivo', v_trava)), p_executado_por_id);
+      RETURN jsonb_build_object('status', 'error', 'code', v_trava,
+        'message', 'Rodízio travado: nenhuma compra registrada no Singu (customer_purchases vazia)');
+    END IF;
   END IF;
 
   PERFORM pg_advisory_xact_lock(hashtext('rodizio_closer_executar'));
@@ -37,6 +50,7 @@ BEGIN
       AND s.pool_frio = false
       AND s.proxima_rotacao_closer IS NOT NULL
       AND s.proxima_rotacao_closer <= CURRENT_DATE
+      AND NOT public.fn_rodizio_cliente_retido(c.id)
     ORDER BY s.proxima_rotacao_closer ASC
     LIMIT p_limit
   LOOP

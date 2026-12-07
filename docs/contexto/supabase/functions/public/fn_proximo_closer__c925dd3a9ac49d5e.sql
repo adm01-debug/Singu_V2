@@ -7,11 +7,7 @@ DECLARE
   v_customer RECORD;
   v_state RECORD;
   v_candidato_id integer;
-  v_ciclos_max int;
 BEGIN
-  SELECT COALESCE(NULLIF(valor,'')::int, 2) INTO v_ciclos_max
-    FROM public.config_regras_negocio WHERE chave = 'RODIZIO_CICLOS_ATE_POOL_FRIO';
-
   SELECT * INTO v_customer FROM public.customers WHERE id = p_customer_id AND deleted_at IS NULL;
   IF NOT FOUND THEN
     RETURN NULL;
@@ -35,16 +31,10 @@ BEGIN
   LIMIT 1;
 
   IF v_candidato_id IS NULL THEN
+    -- anel fechou: todos os outros já tiveram o cliente → nova volta, sem pool frio (gira pra sempre)
     UPDATE public.customer_rotation_state
-    SET ciclo_closer = ciclo_closer + 1, closers_visitados = '{}', updated_at = now()
-    WHERE customer_id = p_customer_id
-    RETURNING * INTO v_state;
-
-    IF v_state.ciclo_closer > v_ciclos_max THEN
-      UPDATE public.customer_rotation_state SET pool_frio = true, updated_at = now()
-      WHERE customer_id = p_customer_id;
-      RETURN NULL;
-    END IF;
+    SET ciclo_closer = ciclo_closer + 1, closers_visitados = '{}', pool_frio = false, updated_at = now()
+    WHERE customer_id = p_customer_id;
 
     SELECT u.id INTO v_candidato_id
     FROM public.users u

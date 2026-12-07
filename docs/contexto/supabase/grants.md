@@ -690,6 +690,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.carrier_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carriers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.carriers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.carteira_protecoes | authenticated | SELECT |
+| public.carteira_protecoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.churn_predictions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.churn_predictions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.churn_risk_factors | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1419,6 +1421,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.users | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.users_public | authenticated | SELECT |
 | public.users_public | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.v_bitrix_coverage | authenticated | SELECT |
+| public.v_bitrix_coverage | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.v_channel_stats | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.v_channel_stats | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.v_companies_metrics | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1459,6 +1463,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vak_keywords | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vak_profiles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vak_profiles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.validacoes_ic | authenticated | SELECT |
+| public.validacoes_ic | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.validation_queue | authenticated | DELETE, INSERT, SELECT |
 | public.validation_queue | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.visit_checkins | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1601,6 +1607,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_pix_accounts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_primeiro_ativador | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_primeiro_ativador | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_produtos | authenticated | SELECT |
+| public.vw_produtos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_quem_ativou | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_quem_ativou | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_quem_inativou | authenticated | DELETE, INSERT, SELECT, UPDATE |

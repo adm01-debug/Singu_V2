@@ -336,6 +336,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.carrier_scores | carrier_scores_select_admin | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.carriers | carriers_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = carriers.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = carriers.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
 | public.carriers | carriers_select_admin | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
+| public.carteira_protecoes | carteira_protecoes_select | SELECT | PERMISSIVE | authenticated | `((vendedor_id = ( SELECT fn_usuario_app_id() AS fn_usuario_app_id)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role))` |  |
 | public.churn_predictions | churn_predictions_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.churn_predictions | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.churn_risk_factors | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -398,7 +399,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.companies | Users can insert their own companies | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.companies | Users can update their own companies | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.companies | Users can view their own companies | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.companies | companies_ic_fila_select | SELECT | PERMISSIVE | authenticated | `(( SELECT fn_eh_inteligencia_comercial() AS fn_eh_inteligencia_comercial) AND (EXISTS ( SELECT 1    FROM validacoes_ic v   WHERE (v.company_id = companies.id))))` |  |
 | public.companies | companies_owner_or_admin | ALL | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` | `((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
+| public.companies | companies_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))` | `((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))` |
 | public.companies | service_role_full_companies | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.companies | singu_companies_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.companies | singu_companies_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1633,6 +1636,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.vak_keywords | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.vak_profiles | service_role_full_vak_profiles | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.vak_profiles | vak_profiles_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
+| public.validacoes_ic | validacoes_ic_select | SELECT | PERMISSIVE | authenticated | `( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic)` |  |
 | public.validation_queue | users insert own validation queue | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.validation_queue | users update own validation queue | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.validation_queue | users view own validation queue | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |

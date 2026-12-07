@@ -36,7 +36,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | rodizio_execucoes_executado_por_id_fkey | FOREIGN KEY | `FOREIGN KEY (executado_por_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
-| rodizio_execucoes_modo_check | CHECK | `CHECK (modo = ANY (ARRAY['DRY_RUN'::text, 'REAL'::text, 'ROLLBACK'::text]))` |  |  | sim |
+| rodizio_execucoes_modo_check | CHECK | `CHECK (modo = ANY (ARRAY['DRY_RUN'::text, 'REAL'::text, 'ROLLBACK'::text, 'TRAVADO'::text]))` |  |  | sim |
 | rodizio_execucoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | rodizio_execucoes_revertida_por_execucao_id_fkey | FOREIGN KEY | `FOREIGN KEY (revertida_por_execucao_id) REFERENCES rodizio_execucoes(id)` | NO ACTION | NO ACTION | sim |
 | rodizio_execucoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['CLOSER'::text, 'SDR'::text, 'SEGMENTAR'::text, 'DISTRIBUICAO_INICIAL'::text]))` |  |  | sim |
