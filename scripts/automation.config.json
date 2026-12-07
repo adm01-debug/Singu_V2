@@ -2742,6 +2742,30 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/monitoring-lint.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-scan-hardcoded-secrets",
+      "kind": "legacy",
+      "files": ["scripts/monitoring/scan-hardcoded-secrets.sh"],
+      "manual": ["sh", "scripts/monitoring/scan-hardcoded-secrets.sh"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/monitoring-lint.yml (job secret-leak-scan). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-orphan-modules",
+      "kind": "legacy",
+      "files": ["scripts/check-orphan-modules.mjs"],
+      "manual": ["node", "scripts/check-orphan-modules.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml (passo Orphan module ratchet). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-orphan-modules-test",
+      "kind": "legacy",
+      "files": ["scripts/check-orphan-modules.test.mjs"],
+      "manual": ["node", "--test", "scripts/check-orphan-modules.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-ecb8c419b0a30259",
       "kind": "legacy",
       "files": ["scripts/monitoring/rpc-perf-exporter.sh"],

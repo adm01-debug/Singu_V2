@@ -40,6 +40,9 @@ jobs:
       - name: Check for circular dependencies
         run: npx depcruise src --config .dependency-cruiser.cjs
 
+      - name: Orphan module ratchet
+        run: node scripts/check-orphan-modules.mjs
+
       - name: Edge Function CORS scoped enforcer
         run: node scripts/check-edge-cors.mjs
 
