@@ -252,7 +252,7 @@ test('papel concedido à conta de CI reprova como PERSONA INVALIDA, não como re
   const m = await mock(t, rotas);
   const r = await rodar(t, { url: m.url, baseline });
   assert.equal(r.code, 1);
-  assert.match(r.err, /PERSONA INVALIDA: a conta de TEST_USER_EMAIL passou a ter 1 papel\(is\) em user_roles/);
+  assert.match(r.err, /PERSONA INVALIDA: a conta de TEST_USER_EMAIL (passou a ter|tem) 1 papel\(is\) em user_roles/);
   assert.doesNotMatch(r.err, /REGRESSAO DE EXPOSICAO/);
 
   // --update nao pode fixar a persona errada como se fosse o novo normal.
