@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2251)",
+   "TypeScript (2254)",
    "SQL (1327)",
    "Markdown (171)",
    "Shell (148)",
@@ -1122,6 +1122,10 @@
     "arquivos": 3
    },
    {
+    "host": "instagram.com",
+    "arquivos": 3
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 2
    },
@@ -1142,11 +1146,15 @@
     "arquivos": 2
    },
    {
+    "host": "facebook.com",
+    "arquivos": 2
+   },
+   {
     "host": "fixture.invalid",
     "arquivos": 2
    },
    {
-    "host": "instagram.com",
+    "host": "linkedin.com",
     "arquivos": 2
    },
    {
@@ -1178,6 +1186,14 @@
     "arquivos": 2
    },
    {
+    "host": "www.linkedin.com",
+    "arquivos": 2
+   },
+   {
+    "host": "x.com",
+    "arquivos": 2
+   },
+   {
     "host": "a.exemplo",
     "arquivos": 1
    },
@@ -1203,6 +1219,10 @@
    },
    {
     "host": "b.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "br.linkedin.com",
     "arquivos": 1
    },
    {
@@ -1270,7 +1290,7 @@
     "arquivos": 1
    },
    {
-    "host": "linkedin.com",
+    "host": "linkedin.com.golpe.io",
     "arquivos": 1
    },
    {
@@ -1286,7 +1306,15 @@
     "arquivos": 1
    },
    {
+    "host": "mobile.twitter.com",
+    "arquivos": 1
+   },
+   {
     "host": "nominatim.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "notlinkedin.com",
     "arquivos": 1
    },
    {
@@ -1374,15 +1402,11 @@
     "arquivos": 1
    },
    {
-    "host": "www.linkedin.com",
+    "host": "www.instagram.com",
     "arquivos": 1
    },
    {
     "host": "www.openstreetmap.org",
-    "arquivos": 1
-   },
-   {
-    "host": "x.com",
     "arquivos": 1
    },
    {

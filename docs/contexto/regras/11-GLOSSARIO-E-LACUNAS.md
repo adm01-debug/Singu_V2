@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2186b65102` · branch `main` · 2026-12-06 22:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40d3d8e20b` · branch `main` · 2026-12-07 00:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `nurturing_enrollments` | SINGU: Contatos em workflows de nurturing. Context carrega estado entre steps. | 12 colunas | migration |
 | `nurturing_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `nurturing_workflows` | SINGU: Fluxos de nutrição long-term (mais complexos que sequences). Trigger-based (score/segment/inactivity/event). | 14 colunas | migration |
-| … +474 linhas — lista completa em `context.json` | | | |
+| … +475 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

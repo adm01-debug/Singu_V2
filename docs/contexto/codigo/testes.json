@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 341,
+ "total": 343,
  "por_tipo": {
   "contrato": 60,
   "e2e": 12,
   "pytest": 9,
-  "unit": 258
+  "unit": 260
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 138
+   "arquivos": 140
   },
   {
    "padrao": "tests/",
@@ -1994,6 +1994,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/hooks/useEdgeFunctionActions.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 102,
@@ -2447,6 +2456,15 @@
     "src/lib/sanitize.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/lib/__tests__/socialPlatform.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/socialPlatform.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/triggerPlaybook.test.ts",
@@ -3308,6 +3326,7 @@
   "src/hooks/useDataHealthView.ts": 2,
   "src/hooks/useDedupEngine.ts": 1,
   "src/hooks/useDocuments.ts": 1,
+  "src/hooks/useEdgeFunctionActions.ts": 1,
   "src/hooks/useEmailCampaigns.ts": 4,
   "src/hooks/useEmpresasPorScore.ts": 1,
   "src/hooks/useErpData.ts": 1,
@@ -3373,6 +3392,7 @@
   "src/lib/rpcChurn.ts": 1,
   "src/lib/rpcPlanDiff.ts": 1,
   "src/lib/sanitize.ts": 1,
+  "src/lib/socialPlatform.ts": 1,
   "src/lib/systemHealth.ts": 1,
   "src/lib/triggerPlaybook.ts": 1,
   "src/pages/Comissoes.tsx": 1,
@@ -3669,7 +3689,6 @@
    "src/hooks/useDocumentTemplates.ts",
    "src/hooks/useDuplicateContacts.ts",
    "src/hooks/useEasterEggs.ts",
-   "src/hooks/useEdgeFunctionActions.ts",
    "src/hooks/useEmailPipelineHealth.ts",
    "src/hooks/useEmailRefine.ts",
    "src/hooks/useEmailThreadSummary.ts",

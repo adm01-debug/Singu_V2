@@ -4569,7 +4569,7 @@
    "hooks_exportados": [
     "useEdgeFunctionActions"
    ],
-   "linhas": 65,
+   "linhas": 73,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4585,7 +4585,7 @@
     "src/components/contact-detail/AIActionsPanel.tsx",
     "src/components/crm/NextBestAction.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEmailCampaigns.ts",

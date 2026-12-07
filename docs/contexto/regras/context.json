@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2186b651020f7c9b3057e8769a9b305c30120ae3",
+  "sha": "40d3d8e20b048f03ad6cfdc694cd2c7f1453085c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-06 22:31 UTC",
-  "files_total": 4233,
-  "code_files": 3746,
-  "code_lines": 501914
+  "generated_at": "2026-12-07 00:33 UTC",
+  "files_total": 4236,
+  "code_files": 3749,
+  "code_lines": 502026
  },
  "version": "1.3.2",
- "facts_hash": "69e34a609a787c08",
+ "facts_hash": "833eba1b23bbbb03",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "languages": {
    ".sql": 1327,
    ".tsx": 1264,
-   ".ts": 987,
+   ".ts": 990,
    ".mjs": 126,
    ".py": 22,
    ".js": 18,
@@ -103124,7 +103124,7 @@
      "get_score_explicability",
      "has_role"
     ],
-    "deps_count": 290
+    "deps_count": 291
    },
    {
     "path": "",
@@ -105628,7 +105628,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 192
+    "deps_count": 193
    },
    {
     "path": "/contatos",
@@ -105805,7 +105805,7 @@
      "seed_conversation_topics",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 443
+    "deps_count": 444
    },
    {
     "path": "/survey/:token",
@@ -114228,8 +114228,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 494,
-   "lines": 63470,
+   "files": 495,
+   "lines": 63520,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -114634,8 +114634,8 @@
   },
   {
    "module": "src/lib",
-   "files": 112,
-   "lines": 9770,
+   "files": 114,
+   "lines": 9832,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -126696,6 +126696,11 @@
     "values": "healthy | warning | critical"
    },
    {
+    "file": "src/lib/socialPlatform.ts",
+    "name": "SocialScrapePlatform",
+    "values": "linkedin | twitter | instagram"
+   },
+   {
     "file": "src/lib/sortInteractions.ts",
     "name": "SortKey",
     "values": "recent | oldest | relevance | entity | channel"
@@ -129489,6 +129494,10 @@
    {
     "file": "src/hooks/useEdgeFunctionActions.ts",
     "msg": "Erro ao executar ${fnName}"
+   },
+   {
+    "file": "src/hooks/useEdgeFunctionActions.ts",
+    "msg": "Use o link de um perfil do LinkedIn, X/Twitter ou Instagram"
    },
    {
     "file": "src/hooks/useEmailCampaigns.ts",
@@ -185780,6 +185789,18 @@
     "name": "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
    },
    {
+    "file": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+    "name": "scrapeProfile → social-profile-scraper"
+   },
+   {
+    "file": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+    "name": "envia platform e profileUrl no contrato da edge"
+   },
+   {
+    "file": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+    "name": "não chama a edge e avisa quando a URL não é de rede suportada"
+   },
+   {
     "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     "name": "useDistribuicaoGradeEmpresas"
    },
@@ -187110,6 +187131,22 @@
    {
     "file": "src/lib/__tests__/sanitize.test.ts",
     "name": "should block dangerous protocols"
+   },
+   {
+    "file": "src/lib/__tests__/socialPlatform.test.ts",
+    "name": "parseSocialProfileUrl"
+   },
+   {
+    "file": "src/lib/__tests__/socialPlatform.test.ts",
+    "name": "deduz linkedin, twitter/x e instagram pelo domínio"
+   },
+   {
+    "file": "src/lib/__tests__/socialPlatform.test.ts",
+    "name": "aceita URL sem protocolo e devolve profileUrl completa"
+   },
+   {
+    "file": "src/lib/__tests__/socialPlatform.test.ts",
+    "name": "recusa domínio de outra rede, domínio parecido e texto que não é URL"
    },
    {
     "file": "src/lib/__tests__/triggerPlaybook.test.ts",
@@ -280250,12 +280287,13 @@
   },
   "src/hooks/useEdgeFunctionActions.ts": {
    "path": "src/hooks/useEdgeFunctionActions.ts",
-   "lines": 65,
+   "lines": 73,
    "exports": [
     "function useEdgeFunctionActions"
    ],
    "errors": [
-    "Erro ao executar ${fnName}"
+    "Erro ao executar ${fnName}",
+    "Use o link de um perfil do LinkedIn, X/Twitter ou Instagram"
    ],
    "hooks": [
     "useEdgeFunctionActions"
@@ -292423,6 +292461,19 @@
     "ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug"
    ]
   },
+  "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts": {
+   "path": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "scrapeProfile → social-profile-scraper",
+    "envia platform e profileUrl no contrato da edge",
+    "não chama a edge e avisa quando a URL não é de rede suportada"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx": {
    "path": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
    "lines": 102,
@@ -294676,6 +294727,21 @@
     "return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));"
    ]
   },
+  "src/lib/socialPlatform.ts": {
+   "path": "src/lib/socialPlatform.ts",
+   "lines": 34,
+   "exports": [
+    "type SocialScrapePlatform",
+    "function parseSocialProfileUrl"
+   ],
+   "enums": [
+    {
+     "name": "SocialScrapePlatform",
+     "values": "linkedin | twitter | instagram"
+    }
+   ],
+   "doc": "Plataformas aceitas pela edge `social-profile-scraper` (`supabase/functions/social-profile-scraper/index.ts`, schema `platform`)."
+  },
   "src/lib/sortInteractions.ts": {
    "path": "src/lib/sortInteractions.ts",
    "lines": 115,
@@ -295076,6 +295142,17 @@
     "sanitizeUrl",
     "should allow safe protocols",
     "should block dangerous protocols"
+   ]
+  },
+  "src/lib/__tests__/socialPlatform.test.ts": {
+   "path": "src/lib/__tests__/socialPlatform.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "parseSocialProfileUrl",
+    "deduz linkedin, twitter/x e instagram pelo domínio",
+    "aceita URL sem protocolo e devolve profileUrl completa",
+    "recusa domínio de outra rede, domínio parecido e texto que não é URL"
    ]
   },
   "src/lib/__tests__/triggerPlaybook.test.ts": {
@@ -318465,10 +318542,22 @@
   }
  },
  "git": {
-  "sha": "2186b651020f7c9b3057e8769a9b305c30120ae3",
+  "sha": "40d3d8e20b048f03ad6cfdc694cd2c7f1453085c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "40d3d8e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)",
+    "files": [
+     "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+     "src/hooks/useEdgeFunctionActions.ts",
+     "src/lib/__tests__/socialPlatform.test.ts",
+     "src/lib/socialPlatform.ts"
+    ]
+   },
    {
     "sha": "2186b65",
     "date": "2026-12-06",
@@ -318830,26 +318919,12 @@
      "src/app/AppRoutes.tsx",
      "src/hooks/useMFAGuard.test.tsx"
     ]
-   },
-   {
-    "sha": "1a40629",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(abm): score deterministico em modulo puro testavel (#489)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/lacunas/F_edge_functions.md",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md",
-     "supabase/functions/_shared/abm-scoring.ts",
-     "supabase/functions/_shared/abm-scoring_test.ts",
-     "supabase/functions/abm-account-scorer/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
-    7
+    6
    ],
    [
     "src/pages/CustomerSuccess.tsx",
@@ -318908,23 +318983,23 @@
     2
    ],
    [
+    "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useEdgeFunctionActions.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/socialPlatform.test.ts",
+    1
+   ],
+   [
+    "src/lib/socialPlatform.ts",
+    1
+   ],
+   [
     "docs/qa/functions-authenticated-allowlist.md",
-    1
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
-    1
-   ],
-   [
-    "src/hooks/useRodizioOndas.ts",
-    1
-   ],
-   [
-    "src/types/rodizio.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
     1
    ]
   ]

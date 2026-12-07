@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2186b651020f7c9b3057e8769a9b305c30120ae3",
+  "commit": "40d3d8e20b048f03ad6cfdc694cd2c7f1453085c",
   "branch": "main",
-  "data_commit": "2026-12-06T19:25:39-03:00",
+  "data_commit": "2026-12-06T21:16:02-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "40d3d8e",
+    "data": "2026-12-06",
+    "assunto": "fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)"
+   },
    {
     "sha": "2186b65",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "41f8583",
     "data": "2026-12-04",
     "assunto": "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)"
-   },
-   {
-    "sha": "14d6c5e",
-    "data": "2026-12-04",
-    "assunto": "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 366,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 89
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -180,15 +180,15 @@
     "mudancas": 54
    },
    {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 47
+   },
+   {
     "pasta": "src/components/company-detail",
     "mudancas": 46
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 46
-   },
-   {
-    "pasta": "src/hooks/__tests__",
     "mudancas": 46
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 295
    },
    {
     "autor": "dependabot[bot]",
@@ -321,14 +321,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4129,
-  "arquivos_codigo": 2418,
-  "linhas_codigo": 441140,
+  "arquivos_total": 4132,
+  "arquivos_codigo": 2421,
+  "linhas_codigo": 441252,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 546,
   "migrations": 1149,
   "cron_jobs": 49,
-  "testes": 341,
+  "testes": 343,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 171
@@ -683,16 +683,16 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 494,
-   "linhas": 63470
+   "arquivos": 495,
+   "linhas": 63520
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 69414
   },
   "src/lib": {
-   "arquivos": 112,
-   "linhas": 9770
+   "arquivos": 114,
+   "linhas": 9832
   },
   "src/main.tsx": {
    "arquivos": 1,

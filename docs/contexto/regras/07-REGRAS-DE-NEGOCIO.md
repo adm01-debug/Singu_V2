@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2186b65102` · branch `main` · 2026-12-06 22:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40d3d8e20b` · branch `main` · 2026-12-07 00:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1947,6 +1947,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ScriptChannel | whatsapp \| email \| call | `src/lib/scriptGenerator.ts` |
 | SentimentTone | positivo \| neutro \| negativo \| misto | `src/lib/scriptGenerator.ts` |
 | SecretHealthStatus | healthy \| warning \| critical | `src/lib/secretRotation.ts` |
+| SocialScrapePlatform | linkedin \| twitter \| instagram | `src/lib/socialPlatform.ts` |
 | SortKey | recent \| oldest \| relevance \| entity \| channel | `src/lib/sortInteractions.ts` |
 | PeriodFilter | 7d \| 30d \| 90d \| 365d \| all | `src/lib/tab-utils.ts` |
 | EITabType | overview \| pillars \| sales \| evolution | `src/lib/tab-utils.ts` |
@@ -5041,7 +5042,7 @@ _nenhum item encontrado_
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
 | Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +847 linhas — lista completa em `context.json` | |
+| … +848 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5076,7 +5077,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3631 testes em 316 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3638 testes em 318 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5317,6 +5318,7 @@ _nenhum item encontrado_
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
 | `src/lib/externalSearchFilter.limits.test.ts` | 4 | Limites da busca composta · rejeita palavras excedentes sem descartar parte da pesquisa · aceita dez palavras e limita a expansão a cem predicados em dez colunas · preserva frases com mais palavras quando a busca composta não foi solicitada |
 | `src/lib/resilientFetch.test.ts` | 4 | resilientFetch · não repete um POST que retornou erro do servidor · não repete um POST cuja resposta de rede foi perdida · mantém a tentativa adicional para consultas seguras |
+| `src/lib/__tests__/socialPlatform.test.ts` | 4 | parseSocialProfileUrl · deduz linkedin, twitter/x e instagram pelo domínio · aceita URL sem protocolo e devolve profileUrl completa · recusa domínio de outra rede, domínio parecido e texto que não é URL |
 | `src/pages/ContatoDetalhe.errors.test.tsx` | 4 | recuperação da ficha do contato · fecha a ficha anterior quando uma recarga confirma a ausência do contato · preserva a ficha e a aba aberta após falha de recarga e permite repetir a consulta · permite repetir uma carga inicial que falhou sem mostrar uma ficha inexistente |
 | `src/pages/Insights.contract.test.tsx` | 4 | Tela de Insights: geração de IA só sob demanda · não chama generate-insights ao abrir a tela (antes queimava LLM por pageview) · mostra os insights já persistidos sem gerar nada · chama generate-insights uma vez quando o usuário clica no botão |
 | `src/pages/mapa/companyQueries.contract.test.ts` | 4 | carteira completa do mapa · busca mais de mil empresas pelo cursor do último ID e mantém escopo em cada página · não apresenta uma carteira parcial quando uma página falha · rejeita consulta sem usuário e encerra uma carteira vazia |
@@ -5349,6 +5351,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/merge-company-name-override.test.tsx` | 3 | DB-01: nome obrigatório no override de empresa · rejeita %j antes da RPC · preserva o payload válido %j sem normalização |
 | `src/hooks/__tests__/restore-response-contract.test.tsx` | 3 | Desfazer usa o envelope do wrapper externo real, com transporte simulado · HTTP 200 com data=%j não confirma restauração · HTTP 200 com registro correspondente mantém o sucesso |
 | `src/hooks/__tests__/useDISCConversionData.contract.test.tsx` | 3 | useDISCConversionData — estagios reais do funil · conta oportunidade/negociacao/convertidos como oportunidade e so os convertidos como conversao · ignora os rotulos antigos: sem eles o perfil fica zerado, como era o bug |
+| `src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts` | 3 | scrapeProfile → social-profile-scraper · envia platform e profileUrl no contrato da edge · não chama a edge e avisa quando a URL não é de rede suportada |
 | `src/lib/chunkLoadError.test.ts` | 3 | ehErroDeChunk · reconhece as mensagens de chunk antigo · nao confunde erro comum com chunk antigo |
 | `src/lib/contactBehaviorAudit.test.ts` | 3 | Histórico comportamental canônico · preserva análises e validações humanas junto das alterações em ordem cronológica · expõe a falha de %s sem apresentar histórico parcial como completo |
 | `src/lib/externalData.rpc-errors.test.ts` | 3 | Erros de RPC no envelope HTTP 200 · não bloqueia outra RPC após três recusas de contrato (%s) · contabiliza indisponibilidade do banco e interrompe a quarta tentativa |
@@ -5378,9 +5381,7 @@ _nenhum item encontrado_
 | `src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx` | 2 | Criação rápida no cabeçalho do menu lateral · %s despacha %s |
 | `src/hooks/useBulkImport.test.ts` | 2 | mapImportBatch · preserva o número original das linhas válidas após descartar uma linha inválida |
 | `src/hooks/useContactDetail.sections.test.tsx` | 2 | falha em uma seção preserva a consulta composta da ficha · preserva o snapshot e recupera após falha de %s |
-| `src/hooks/useContacts.pagination-deletion.test.tsx` | 2 | Paginação após excluir o último contato · não pede a página que deixou de existir após exclusão confirmada e refetch |
-| `src/hooks/useErpData.partial-failure.test.tsx` | 2 | Indicadores ERP com falha parcial · preserva a origem saudável quando %s falha |
-| … +16 linhas — lista completa em `context.json` | | |
+| … +18 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

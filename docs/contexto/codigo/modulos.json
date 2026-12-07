@@ -10556,7 +10556,7 @@
    "modulo": "hooks",
    "arquivos": 407,
    "testes": 30,
-   "linhas": 54226,
+   "linhas": 54234,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12814,7 +12814,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 42,
+   "testes": 43,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13138,9 +13138,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 74,
+   "arquivos": 75,
    "testes": 20,
-   "linhas": 7055,
+   "linhas": 7089,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13356,7 +13356,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 12,
+   "testes": 13,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
