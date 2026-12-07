@@ -12,68 +12,61 @@
 --    (ja negava tudo), mas ainda com GRANT para authenticated.
 --
 -- Nada e apagado: so RLS, policies e grants mudam. Dados preservados.
---
--- ROLLBACK (nao recomendado - reabre os buracos):
---   ALTER TABLE public.zz_rt_pol DISABLE ROW LEVEL SECURITY;
---   DROP POLICY IF EXISTS zz_rt_pol_admin_all ON public.zz_rt_pol;
---   GRANT SELECT, INSERT, UPDATE, DELETE ON public.zz_rt_pol TO authenticated;
---   DROP POLICY IF EXISTS trigger_templates_select ON public.trigger_templates;
---   DROP POLICY IF EXISTS trigger_templates_insert_own ON public.trigger_templates;
---   DROP POLICY IF EXISTS trigger_templates_update_own ON public.trigger_templates;
---   DROP POLICY IF EXISTS trigger_templates_delete_own ON public.trigger_templates;
---   CREATE POLICY trigger_templates_owner_access ON public.trigger_templates
---     FOR ALL TO authenticated USING (true) WITH CHECK (true);
---   GRANT SELECT, INSERT, UPDATE, DELETE ON public._stg_pac_nums TO authenticated;
-
--- ---------------------------------------------------------------- zz_rt_pol
-ALTER TABLE IF EXISTS public.zz_rt_pol ENABLE ROW LEVEL SECURITY;
-
-REVOKE ALL ON TABLE public.zz_rt_pol FROM authenticated;
-REVOKE ALL ON TABLE public.zz_rt_pol FROM anon;
-
-DROP POLICY IF EXISTS zz_rt_pol_admin_all ON public.zz_rt_pol;
-CREATE POLICY zz_rt_pol_admin_all ON public.zz_rt_pol
-  FOR ALL
-  TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'::public.app_role))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
-
-COMMENT ON TABLE public.zz_rt_pol IS
-  'Politica de retencao/expurgo por tabela. Orfa em 2026-12: sem produtor e sem consumidor no repo ou no banco. Acesso restrito a admin (SEGU-034).';
+DO $$
+BEGIN
+  IF to_regclass('public.zz_rt_pol') IS NULL THEN
+    RETURN;
+  END IF;
+  ALTER TABLE public.zz_rt_pol ENABLE ROW LEVEL SECURITY;
+  REVOKE ALL ON TABLE public.zz_rt_pol FROM authenticated;
+  REVOKE ALL ON TABLE public.zz_rt_pol FROM anon;
+  EXECUTE $p$DROP POLICY IF EXISTS zz_rt_pol_admin_all ON public.zz_rt_pol$p$;
+  EXECUTE $p$CREATE POLICY zz_rt_pol_admin_all ON public.zz_rt_pol
+    FOR ALL TO authenticated
+    USING (public.has_role(auth.uid(), 'admin'::public.app_role))
+    WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role))$p$;
+  EXECUTE $p$COMMENT ON TABLE public.zz_rt_pol IS
+    'Politica de retencao/expurgo por tabela. Orfa em 2026-12: sem produtor e sem consumidor no repo ou no banco. Acesso restrito a admin (SEGU-034).'$p$;
+END $$;
 
 -- -------------------------------------------------------- trigger_templates
-ALTER TABLE IF EXISTS public.trigger_templates ENABLE ROW LEVEL SECURITY;
+-- trigger_templates tambem existe em producao fora de migration: num banco novo
+-- ela nao nasce, entao o bloco inteiro fica condicionado a ela existir.
+DO $$
+BEGIN
+  IF to_regclass('public.trigger_templates') IS NULL THEN
+    RETURN;
+  END IF;
 
-DROP POLICY IF EXISTS trigger_templates_owner_access ON public.trigger_templates;
+  ALTER TABLE IF EXISTS public.trigger_templates ENABLE ROW LEVEL SECURITY;
+  CREATE POLICY trigger_templates_select ON public.trigger_templates
+    FOR SELECT
+    TO authenticated
+    USING (true);
 
-DROP POLICY IF EXISTS trigger_templates_select ON public.trigger_templates;
-CREATE POLICY trigger_templates_select ON public.trigger_templates
-  FOR SELECT
-  TO authenticated
-  USING (true);
+  DROP POLICY IF EXISTS trigger_templates_insert_own ON public.trigger_templates;
+  CREATE POLICY trigger_templates_insert_own ON public.trigger_templates
+    FOR INSERT
+    TO authenticated
+    WITH CHECK (created_by = (SELECT auth.uid()));
 
-DROP POLICY IF EXISTS trigger_templates_insert_own ON public.trigger_templates;
-CREATE POLICY trigger_templates_insert_own ON public.trigger_templates
-  FOR INSERT
-  TO authenticated
-  WITH CHECK (created_by = (SELECT auth.uid()));
+  DROP POLICY IF EXISTS trigger_templates_update_own ON public.trigger_templates;
+  CREATE POLICY trigger_templates_update_own ON public.trigger_templates
+    FOR UPDATE
+    TO authenticated
+    USING (created_by = (SELECT auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role))
+    WITH CHECK (created_by = (SELECT auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role));
 
-DROP POLICY IF EXISTS trigger_templates_update_own ON public.trigger_templates;
-CREATE POLICY trigger_templates_update_own ON public.trigger_templates
-  FOR UPDATE
-  TO authenticated
-  USING (created_by = (SELECT auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role))
-  WITH CHECK (created_by = (SELECT auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role));
+  DROP POLICY IF EXISTS trigger_templates_delete_own ON public.trigger_templates;
+  CREATE POLICY trigger_templates_delete_own ON public.trigger_templates
+    FOR DELETE
+    TO authenticated
+    USING (created_by = (SELECT auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role));
 
-DROP POLICY IF EXISTS trigger_templates_delete_own ON public.trigger_templates;
-CREATE POLICY trigger_templates_delete_own ON public.trigger_templates
-  FOR DELETE
-  TO authenticated
-  USING (created_by = (SELECT auth.uid()) OR public.has_role(auth.uid(), 'admin'::public.app_role));
+  -- ------------------------------------------------------------ _stg_pac_nums
+  REVOKE ALL ON TABLE public._stg_pac_nums FROM authenticated;
+  REVOKE ALL ON TABLE public._stg_pac_nums FROM anon;
 
--- ------------------------------------------------------------ _stg_pac_nums
-REVOKE ALL ON TABLE public._stg_pac_nums FROM authenticated;
-REVOKE ALL ON TABLE public._stg_pac_nums FROM anon;
-
-COMMENT ON TABLE public._stg_pac_nums IS
-  'Staging de carga de numeros PAC. RLS ligada sem policy (nega tudo) e sem grant para anon/authenticated (SEGU-034).';
+  COMMENT ON TABLE public._stg_pac_nums IS
+    'Staging de carga de numeros PAC. RLS ligada sem policy (nega tudo) e sem grant para anon/authenticated (SEGU-034).';
+END $$;

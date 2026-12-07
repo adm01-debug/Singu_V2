@@ -25,6 +25,17 @@
   },
   "registrations": [
     {
+      "id": "dr-replay",
+      "kind": "legacy",
+      "files": [
+        "scripts/migration/dr/replay-from-empty.sh",
+        "supabase/tests/replay/stub.sql"
+      ],
+      "manual": ["bash", "scripts/migration/dr/replay-from-empty.sh"],
+      "triggers": ["manual"],
+      "reason": "job replay-empty do restore-drill.yml roda o replay em PostgreSQL efemero; dispatcher local nao faz parte do motor de automacao"
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
