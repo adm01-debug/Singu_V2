@@ -51,11 +51,18 @@ done
 PSQL=(psql -q -v ON_ERROR_STOP=1)
 EXEC=(docker exec -i "$CONTAINER" bash -lc)
 # O superusuario real do supabase/postgres e supabase_admin; na imagem vanilla e postgres.
+# pg_isready aceita conexao ANTES do servidor abrir o socket TCP: o teste tem que
+# repetir ate o login funcionar, senao o script cai no ramo sem senha e o stub falha
+# com "permission denied" sem motivo real.
 USUARIO=""
-for u in supabase_admin postgres; do
-  if docker exec "$CONTAINER" bash -lc "PGPASSWORD=pw psql -h 127.0.0.1 -U $u -d postgres -tAc 'select 1'" >/dev/null 2>&1; then
-    USUARIO="$u"; break
-  fi
+for _ in $(seq 1 30); do
+  for u in supabase_admin postgres; do
+    if docker exec "$CONTAINER" bash -lc "PGPASSWORD=pw psql -h 127.0.0.1 -U $u -d postgres -tAc 'select 1'" >/dev/null 2>&1; then
+      USUARIO="$u"; break
+    fi
+  done
+  [ -n "$USUARIO" ] && break
+  sleep 2
 done
 if [ -n "$USUARIO" ]; then
   CONN="PGPASSWORD=pw psql -h 127.0.0.1 -U $USUARIO -d postgres"

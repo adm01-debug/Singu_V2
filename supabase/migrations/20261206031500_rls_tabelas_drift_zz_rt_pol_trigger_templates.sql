@@ -12,6 +12,23 @@
 --    (ja negava tudo), mas ainda com GRANT para authenticated.
 --
 -- Nada e apagado: so RLS, policies e grants mudam. Dados preservados.
+--
+-- A migration e forward-only: nao recria tabela, so aperta o que ja existe. Num
+-- banco novo (replay do CI) o `IF EXISTS` deixa o passo sem efeito — a tabela
+-- so nasce no stub porque existe em producao criada fora de migration.
+--
+-- ROLLBACK (nao recomendado - reabre os buracos):
+--   ALTER TABLE public.zz_rt_pol DISABLE ROW LEVEL SECURITY;
+--   DROP POLICY IF EXISTS zz_rt_pol_admin_all ON public.zz_rt_pol;
+--   GRANT SELECT, INSERT, UPDATE, DELETE ON public.zz_rt_pol TO authenticated;
+--   DROP POLICY IF EXISTS trigger_templates_select ON public.trigger_templates;
+--   DROP POLICY IF EXISTS trigger_templates_insert_own ON public.trigger_templates;
+--   DROP POLICY IF EXISTS trigger_templates_update_own ON public.trigger_templates;
+--   DROP POLICY IF EXISTS trigger_templates_delete_own ON public.trigger_templates;
+--   CREATE POLICY trigger_templates_owner_access ON public.trigger_templates
+--     FOR ALL TO authenticated USING (true) WITH CHECK (true);
+--   GRANT SELECT, INSERT, UPDATE, DELETE ON public._stg_pac_nums TO authenticated;
+
 DO $$
 BEGIN
   IF to_regclass('public.zz_rt_pol') IS NULL THEN
