@@ -1,0 +1,297 @@
+README de CI e citações dos .md	Set up job	﻿2026-11-12T11:39:52.5010778Z Current runner version: '2.338.2'
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5043428Z ##[group]Runner Image Provisioner
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5044653Z Hosted Compute Agent
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5045336Z Version: 20261103.629
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5046196Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5047100Z Build Date: 2026-11-03T17:26:59Z
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5047969Z Worker ID: {cc65b990-9322-4658-a87b-55098076147a}
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5048867Z Region: eastus
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5049501Z Cloud: Azure
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5050212Z ##[endgroup]
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5052203Z ##[group]Operating System
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5053127Z Ubuntu
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5053798Z 24.04.5
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5054505Z LTS
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5055147Z ##[endgroup]
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5055812Z ##[group]Runner Image
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5056646Z Image: ubuntu-24.04
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5057401Z Version: 20261111.370.1
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5058753Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261111.370/images/ubuntu/Ubuntu2404-Readme.md
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5061026Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261111.370
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5062673Z ##[endgroup]
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5064167Z ##[group]GITHUB_TOKEN Permissions
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5066566Z Contents: read
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5067270Z Metadata: read
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5068029Z ##[endgroup]
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5070556Z Secret source: Actions
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5072029Z Cache mode: write
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5073221Z Prepare workflow directory
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5536225Z Prepare all required actions
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.5593966Z Getting action download info
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.7065651Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:52.8673737Z Download action repository 'actions/setup-node@v7' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+README de CI e citações dos .md	Set up job	2026-11-12T11:39:53.0557998Z Complete job name: README de CI e citações dos .md
+README de CI e citações dos .md	Checkout	﻿2026-11-12T11:39:53.1254430Z ##[group]Run actions/checkout@v5
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1255139Z with:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1255501Z   persist-credentials: false
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1255916Z   fetch-depth: 1
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1256286Z   repository: adm01-debug/Singu_V2
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1259407Z   token: ***
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1259763Z   ssh-strict: true
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1260119Z   ssh-user: git
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1260456Z   clean: true
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1260817Z   sparse-checkout-cone-mode: true
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1261228Z   fetch-tags: false
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1261684Z   show-progress: true
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1262045Z   lfs: false
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1262387Z   submodules: false
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1262748Z   set-safe-directory: true
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1263156Z   allow-unsafe-pr-checkout: false
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.1263737Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3336982Z Syncing repository: adm01-debug/Singu_V2
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3338618Z ##[group]Getting Git version info
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3339312Z Working directory is '/home/runner/work/Singu_V2/Singu_V2'
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3340277Z [command]/usr/bin/git version
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3468826Z git version 2.56.1
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3484270Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3495642Z Temporarily overriding HOME='/home/runner/work/_temp/bfef77bc-f02f-4da8-a33d-2073f7c516b0' before making global git config changes
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3496885Z Adding repository directory to the temporary git global config as a safe directory
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3499775Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Singu_V2/Singu_V2
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3538565Z Deleting the contents of '/home/runner/work/Singu_V2/Singu_V2'
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3542827Z ##[group]Initializing the repository
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3546456Z [command]/usr/bin/git init /home/runner/work/Singu_V2/Singu_V2
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3619044Z hint: Using 'master' as the name for the initial branch. This default branch name
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3620121Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3621229Z hint: to use in all of your new repositories, which will suppress this warning,
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3622146Z hint: call:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3622561Z hint:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3623062Z hint: 	git config --global init.defaultBranch <name>
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3623808Z hint:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3624754Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3625953Z hint: 'development'. The just-created branch can be renamed via this command:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3626612Z hint:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3627013Z hint: 	git branch -m <name>
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3627524Z hint:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3628093Z hint: Disable this message with "git config set advice.defaultBranchName false"
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3628960Z Initialized empty Git repository in /home/runner/work/Singu_V2/Singu_V2/.git/
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3633623Z [command]/usr/bin/git remote add origin https://github.com/adm01-debug/Singu_V2
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3672376Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3673157Z ##[group]Disabling automatic garbage collection
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3674739Z [command]/usr/bin/git config --local gc.auto 0
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3702497Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3703153Z ##[group]Setting up auth
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3707650Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.3736546Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4015113Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4042928Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4238284Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4265452Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4460378Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4494830Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4496007Z ##[group]Fetching the repository
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:53.4505844Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ca716a63b46d1fb5b945d9341202db19f7540d93:refs/remotes/pull/151/merge
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9375471Z From https://github.com/adm01-debug/Singu_V2
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9378275Z  * [new ref]         ca716a63b46d1fb5b945d9341202db19f7540d93 -> pull/151/merge
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9382712Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9384256Z ##[group]Determining the checkout info
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9386015Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9387221Z [command]/usr/bin/git sparse-checkout disable
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9440956Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9466570Z ##[group]Checking out the ref
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:54.9468976Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/151/merge
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1392284Z Note: switching to 'refs/remotes/pull/151/merge'.
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1393528Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1394669Z You are in 'detached HEAD' state. You can look around, make experimental
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1396611Z changes and commit them, and you can discard any commits you make in this
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1398530Z state without impacting any branches by switching back to a branch.
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1399798Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1400683Z If you want to create a new branch to retain commits you create, you may
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1402630Z do so (now or later) by using -c with the switch command. Example:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1403793Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1404364Z   git switch -c <new-branch-name>
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1405768Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1406472Z Or undo this operation with:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1407411Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1408038Z   git switch -
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1409004Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1410093Z Turn off this advice by setting config variable advice.detachedHead to false
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1411995Z 
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1413824Z HEAD is now at ca716a6 Merge f12fa4082c49db8c2163c80b99f73de2a011b80e into a28f2106f533d63f78358c75c179403516f14a56
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1419619Z ##[endgroup]
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1454515Z [command]/usr/bin/git log -1 --format=%H
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1476550Z ca716a63b46d1fb5b945d9341202db19f7540d93
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1485736Z ##[group]Removing auth
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1489212Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1517097Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1716102Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1739497Z http.https://github.com/.extraheader
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1747370Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1777973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1972110Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.1998648Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+README de CI e citações dos .md	Checkout	2026-11-12T11:39:55.2188708Z ##[endgroup]
+README de CI e citações dos .md	Setup Node	﻿2026-11-12T11:39:55.2568607Z ##[group]Run actions/setup-node@v7
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.2569514Z with:
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.2570187Z   node-version: 22
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.2570936Z   check-latest: false
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.2577321Z   token: ***
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.2578056Z   package-manager-cache: true
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.2578883Z ##[endgroup]
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.3722966Z Found in cache @ /opt/hostedtoolcache/node/22.23.4/x64
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.4283425Z ##[group]Environment details
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.6984173Z node: v22.23.4
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.6984547Z npm: 10.9.9
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.6984779Z yarn: 1.22.22
+README de CI e citações dos .md	Setup Node	2026-11-12T11:39:55.6985525Z ##[endgroup]
+README de CI e citações dos .md	Testes dos verificadores	﻿2026-11-12T11:39:55.7121572Z ##[group]Run node --test scripts/ci/render-workflow-docs.test.mjs scripts/docs/verificar-citacoes.test.mjs
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.7122322Z ^[[36;1mnode --test scripts/ci/render-workflow-docs.test.mjs scripts/docs/verificar-citacoes.test.mjs^[[0m
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.7149138Z shell: /usr/bin/bash --noprofile --norc -euo pipefail {0}
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.7149427Z ##[endgroup]
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.7608038Z TAP version 13
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8014140Z # Subtest: extrairDocs le os quatro campos e para na primeira linha que nao e comentario
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8042652Z ok 1 - extrairDocs le os quatro campos e para na primeira linha que nao e comentario
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8043066Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8043286Z   duration_ms: 2.062573
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8043495Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8043673Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8043990Z # Subtest: extrairNaoEBug preserva aspas no meio da descricao
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8044388Z ok 2 - extrairNaoEBug preserva aspas no meio da descricao
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8044677Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8044976Z   duration_ms: 0.354859
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8045167Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8045339Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8045676Z # Subtest: desencapar tira so o par de aspas que envolve todo o texto
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8046375Z ok 3 - desencapar tira so o par de aspas que envolve todo o texto
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8046841Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8047112Z   duration_ms: 0.128811
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8047415Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8047674Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8048690Z # Subtest: nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8049703Z ok 4 - nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8050037Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8050371Z   duration_ms: 0.220528
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8050749Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8051065Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8051789Z # Subtest: bloco pela metade derruba a geracao, nomeando o campo que falta
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8052494Z ok 5 - bloco pela metade derruba a geracao, nomeando o campo que falta
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8052911Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8053205Z   duration_ms: 0.921512
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8053549Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8053865Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8054427Z # Subtest: workflow sem bloco nao derruba: entra na secao de lacuna declarada
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8055083Z ok 6 - workflow sem bloco nao derruba: entra na secao de lacuna declarada
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8055473Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8055796Z   duration_ms: 0.935183
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8056155Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8056473Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8056946Z # Subtest: o KPI entra nas colunas quando docs/ci/kpi.json existe
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8057630Z ok 7 - o KPI entra nas colunas quando docs/ci/kpi.json existe
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8058350Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8058767Z   duration_ms: 0.481217
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8059220Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8059636Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8060368Z # Subtest: a saida e deterministica e nao depende da ordem de leitura do diretorio
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8061575Z ok 8 - a saida e deterministica e nao depende da ordem de leitura do diretorio
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8062292Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8062708Z   duration_ms: 0.702366
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8063129Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8063522Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8064127Z # Subtest: sem secao de nao-e-bug quando nenhum workflow declara
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8064952Z ok 9 - sem secao de nao-e-bug quando nenhum workflow declara
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8065695Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8066188Z   duration_ms: 0.569639
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8066690Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8067190Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8111560Z # Subtest: extrairCitacoes pega caminho, linha e range, e nao casa texto solto
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8112447Z ok 10 - extrairCitacoes pega caminho, linha e range, e nao casa texto solto
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8112946Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8113231Z   duration_ms: 2.050665
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8113515Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8114232Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8115352Z # Subtest: extrairCitacoes nao repete a mesma citacao dentro do mesmo documento
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8116198Z ok 11 - extrairCitacoes nao repete a mesma citacao dentro do mesmo documento
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8116729Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8116989Z   duration_ms: 0.173458
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8117334Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8117727Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8118296Z # Subtest: listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8119156Z ok 12 - listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8119664Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8119925Z   duration_ms: 1.192547
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8120219Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8120471Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8120973Z # Subtest: conferir separa arquivo inexistente de linha fora do arquivo
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8122063Z ok 13 - conferir separa arquivo inexistente de linha fora do arquivo
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8122554Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8122824Z   duration_ms: 1.052768
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8123127Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8123386Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8123837Z # Subtest: citacao sem linha so cobra a existencia do arquivo
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8124477Z ok 14 - citacao sem linha so cobra a existencia do arquivo
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8124910Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8125165Z   duration_ms: 1.459825
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8125458Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8125716Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8126438Z # Subtest: o range e cobrado pelo maior numero
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8126935Z ok 15 - o range e cobrado pelo maior numero
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8127309Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8127559Z   duration_ms: 1.139728
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8127847Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8128099Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8128688Z # Subtest: comparar devolve so a quebra que nao esta no baseline, e a que foi corrigida
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8129554Z ok 16 - comparar devolve so a quebra que nao esta no baseline, e a que foi corrigida
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8130104Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8130349Z   duration_ms: 0.294298
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8130639Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8130885Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8131775Z # Subtest: novasQueTravariamBaseline bloqueia quebra nova, libera com --force ou sem introduzir nenhuma
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8132905Z ok 17 - novasQueTravariamBaseline bloqueia quebra nova, libera com --force ou sem introduzir nenhuma
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8133571Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8133856Z   duration_ms: 0.210183
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8134148Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8134408Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8134873Z # Subtest: o baseline e JSON estavel e carrega de volta igual
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8135491Z ok 18 - o baseline e JSON estavel e carrega de volta igual
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8135914Z   ---
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8136171Z   duration_ms: 1.250594
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8136471Z   type: 'test'
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8136721Z   ...
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8136964Z 1..18
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8137215Z # tests 18
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8137487Z # suites 0
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8137734Z # pass 18
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8137972Z # fail 0
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8138219Z # cancelled 0
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8138479Z # skipped 0
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8138728Z # todo 0
+README de CI e citações dos .md	Testes dos verificadores	2026-11-12T11:39:55.8139009Z # duration_ms 64.003917
+README de CI e citações dos .md	Conferir docs/ci/README.md	﻿2026-11-12T11:39:55.8218858Z ##[group]Run node scripts/ci/render-workflow-docs.mjs --check
+README de CI e citações dos .md	Conferir docs/ci/README.md	2026-11-12T11:39:55.8219267Z ^[[36;1mnode scripts/ci/render-workflow-docs.mjs --check^[[0m
+README de CI e citações dos .md	Conferir docs/ci/README.md	2026-11-12T11:39:55.8237908Z shell: /usr/bin/bash --noprofile --norc -euo pipefail {0}
+README de CI e citações dos .md	Conferir docs/ci/README.md	2026-11-12T11:39:55.8238199Z ##[endgroup]
+README de CI e citações dos .md	Conferir docs/ci/README.md	2026-11-12T11:39:55.8545924Z docs/ci/README.md bate com os 11 workflows.
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	﻿2026-11-12T11:39:55.8614566Z ##[group]Run node scripts/docs/verificar-citacoes.mjs
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.8614914Z ^[[36;1mnode scripts/docs/verificar-citacoes.mjs^[[0m
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.8633396Z shell: /usr/bin/bash --noprofile --norc -euo pipefail {0}
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.8633693Z ##[endgroup]
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9777229Z 4 citacao(oes) quebrada(s) fora do baseline:
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9778501Z   docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md -> supabase/functions/evolution-webhook/index.ts:402 (arquivo tem 83 linhas)
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9780137Z   docs/lacunas/G_banco_de_dados.md -> supabase/functions/evolution-webhook/index.ts:320 (arquivo tem 83 linhas)
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9783084Z   docs/lacunas/G_banco_de_dados.md -> supabase/functions/evolution-webhook/index.ts:338 (arquivo tem 83 linhas)
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9784392Z   docs/lacunas/G_banco_de_dados.md -> supabase/functions/evolution-webhook/index.ts:358 (arquivo tem 83 linhas)
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9785169Z 
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9785735Z Aponte a linha certa no documento, ou rode --baseline se a quebra for herdada.
+README de CI e citações dos .md	Conferir as citações arquivo:linha dos .md	2026-11-12T11:39:55.9839844Z ##[error]Process completed with exit code 1.
+README de CI e citações dos .md	Post Checkout	﻿2026-11-12T11:39:55.9949459Z Post job cleanup.
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0656765Z [command]/usr/bin/git version
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0689686Z git version 2.56.1
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0719643Z Temporarily overriding HOME='/home/runner/work/_temp/6dc13da6-fea2-4842-9d86-95b673484932' before making global git config changes
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0720472Z Adding repository directory to the temporary git global config as a safe directory
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0723357Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Singu_V2/Singu_V2
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0755081Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0784466Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.0986826Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.1016410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.1211549Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+README de CI e citações dos .md	Post Checkout	2026-11-12T11:39:56.1240837Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+README de CI e citações dos .md	Complete job	﻿2026-11-12T11:39:56.1583832Z Cleaning up orphan processes
