@@ -16,13 +16,14 @@ Deno.serve(async (req) => {
 
   const url = new URL(req.url);
   const pixelKey = url.searchParams.get("k") ?? "";
-  if (!pixelKey || pixelKey.length < 8) {
+  if (!pixelKey || pixelKey.length < 8 || !/^[A-Za-z0-9_-]{8,128}$/.test(pixelKey)) {
     return new Response("// invalid pixel key", {
       status: 400, headers: { ...cors, "Content-Type": "application/javascript" },
     });
   }
 
-  const projectRef = Deno.env.get("SUPABASE_URL")?.replace("https://", "").split(".")[0] ?? "";
+  const projectRef = (Deno.env.get("SUPABASE_URL") ?? "").replace(/^https?:\/\//, "").split(".")[0].replace(/[^a-z0-9]/gi, "");
+  if (!projectRef) return new Response("// unavailable", { status: 503 });
   const endpoint = `https://${projectRef}.supabase.co/functions/v1/intent-tracker`;
 
   const js = `(function(){var P=${JSON.stringify(pixelKey)},E=${JSON.stringify(endpoint)};

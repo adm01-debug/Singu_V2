@@ -98,7 +98,7 @@ export function paraMarkdown(ausentes) {
   md.push("| # | Tabela | # arq | Arquivos |");
   md.push("|---:|---|---:|---|");
   ausentes.forEach((r, i) => {
-    const arqs = r.arquivos.slice(0, 3).map((a) => "`" + a.replace(/\|/g, "\\|") + "`").join(", ");
+    const arqs = r.arquivos.slice(0, 3).map((a) => "`" + a.replace(/\\/g, "\\\\").replace(/\|/g, "\\|") + "`").join(", ");
     const more = r.arquivos.length > 3 ? " …" : "";
     md.push(`| ${i + 1} | \`${r.tabela}\` | ${r.qtd_arquivos} | ${arqs}${more} |`);
   });

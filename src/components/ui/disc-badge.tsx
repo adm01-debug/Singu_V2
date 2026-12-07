@@ -155,7 +155,7 @@ export function DISCChart({ profile, className }: DISCChartProps) {
                 transition={{ duration: 0.8, ease: 'easeOut' }}
                 className={cn(
                   'h-full rounded-full',
-                  isPrimary ? config.color.split(' ')[0].replace('bg-', 'bg-') : 'bg-muted-foreground/30'
+                  isPrimary ? config.color.split(' ')[0] : 'bg-muted-foreground/30'
                 )}
                 style={{
                   backgroundColor: isPrimary 

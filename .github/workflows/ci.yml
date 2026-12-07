@@ -15,6 +15,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+permissions:
+  contents: read
+
 jobs:
   # Scanner próprio do repo: a allowlist de actions da organização não inclui
   # gitleaks/gitleaks-action, e uma action fora da allowlist faz o GitHub abortar
