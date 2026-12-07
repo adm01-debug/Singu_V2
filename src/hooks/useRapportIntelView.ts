@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { queryExternalData } from '@/lib/externalData';
 import { useAuth } from '@/hooks/useAuth';
+import { modeloFamiliaFicha360 } from '@/lib/familyInfo';
 
 export interface RapportIntel {
   contact_id?: string;
@@ -18,13 +19,13 @@ export interface RapportIntel {
 }
 
 /**
+ * Converte a linha da view no modelo da tela.
  * `vw_singu_rapport_intel.positive_anchors` vem de `emotional_anchors` (anchor_type = 'positive')
  * como objetos `{trigger_word, emotional_state, strength}`; a UI trabalha com a lista de textos.
  */
 export function normalizeRapportIntel(row: RapportIntel): RapportIntel {
   const raw: unknown = row.positive_anchors;
-  if (!Array.isArray(raw)) return { ...row, positive_anchors: [] };
-  const anchors = raw
+  const anchors = (Array.isArray(raw) ? raw : [])
     .map((a: unknown) => {
       if (typeof a === 'string') return a;
       if (a && typeof a === 'object' && typeof (a as { trigger_word?: unknown }).trigger_word === 'string') {
@@ -33,7 +34,8 @@ export function normalizeRapportIntel(row: RapportIntel): RapportIntel {
       return null;
     })
     .filter((a): a is string => !!a);
-  return { ...row, positive_anchors: anchors };
+  // Cônjuge e filhos vêm de contact_relatives (formato padrão); `family_info` antigo é só reserva.
+  return { ...row, positive_anchors: anchors, family_info: modeloFamiliaFicha360(row.family_info, row.relatives) };
 }
 
 export function useRapportIntel(contactId?: string) {
