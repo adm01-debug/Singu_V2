@@ -17,12 +17,8 @@
 -- sair; se ficasse, qualquer conta sem papel continuaria sem escrever só porque
 -- as demais policies não valem para ela — mas a leitura duplicada ficaria.
 
--- run.sh aplica esta migration com 4 personas lendo o banco vivo: sem timeout
--- explicito o ALTER espera para sempre o lock de uma transacao de teste e o step
--- inteiro morre com lock_timeout. 10s basta — o lock e momentaneo.
-SET LOCAL lock_timeout = '10s';
-
 ALTER TABLE public.territories ENABLE ROW LEVEL SECURITY;
+
 DROP POLICY IF EXISTS "territories_admin_all" ON public.territories;
 DROP POLICY IF EXISTS "territories_read_authenticated" ON public.territories;
 

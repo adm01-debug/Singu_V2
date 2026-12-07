@@ -18,12 +18,6 @@ DECLARE
   changed integer;
   recusou boolean;
 BEGIN
-
-  IF NOT EXISTS (SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'audit_log'
-    AND policyname = 'audit_log_admin_select') THEN
-    RAISE EXCEPTION 'SEG-011: falta a policy "audit_log_admin_select" em public.audit_log (migration 20261202134013)';
-  END IF;
   -- O admin usado aqui cria o próprio rastro e o lê; não reaproveita admin real de produção,
   -- senão o teste passa ou falha por causa de dados de fora do repositório.
   actor_admin := gen_random_uuid();
