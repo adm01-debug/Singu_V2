@@ -526,6 +526,14 @@
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-receita-preencher-bigquery",
+      "kind": "legacy",
+      "files": ["scripts/receita/preencher_receita_bigquery.py"],
+      "manual": ["python3", "scripts/receita/preencher_receita_bigquery.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Completa dados vazios da Receita nos clientes (BigQuery). Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Ver scripts/receita/README.md. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-19a315b6c4a6a564",
       "kind": "legacy",
       "files": ["scripts/_sqlseguro.py"],
