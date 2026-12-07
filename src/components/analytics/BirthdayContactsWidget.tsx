@@ -44,7 +44,7 @@ export function BirthdayContactsWidget() {
           <div className="space-y-2 max-h-[300px] overflow-y-auto">
             {contacts.map((c, i) => {
               const name = c.full_name || c.contact_name || c.nome || [c.first_name, c.last_name].filter(Boolean).join(' ') || 'Contato';
-              const birthday = c.birthday || c.data_nascimento;
+              const birthday = c.birthday;
               const daysUntil = c.days_until;
 
               return (
