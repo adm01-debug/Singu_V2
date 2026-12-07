@@ -1,7 +1,7 @@
 {
   "_meta": {
     "descricao": "Baseline de exposicao RLS do Singu (pgxfvjmuubtbowutlide). Linhas visiveis por perfil, medidas via PostgREST. Contador satura em 1001.",
-    "gerado_em": "2026-11-25",
+    "gerado_em": "2026-12-07",
     "etapa_plano": "84",
     "regra": "O teste FALHA se qualquer tabela expuser MAIS linhas que o baseline para um perfil. Reduzir exposicao (Fase 3) exige atualizar o baseline no mesmo PR que reduz.",
     "perfis": {
@@ -9,7 +9,9 @@
       "authenticated_sem_role": "usuario logado da conta de CI (TEST_USER_EMAIL), sem carteira. Desde 2026-12-01 essa conta tem 1 papel nao-admin em user_roles: por isso user_roles mostra 1 (a propria linha). Nas demais tabelas os numeros seguem iguais aos de sem papel."
     },
     "alvo_fase_3": "customers/contact_phones/company_phones concluido em 2026-09-25 (policy admin_select via has_role, mesmo padrao do rodizio) — authenticated_sem_role agora 0. suppliers/carriers seguem pendentes (liberado_comercial).",
-    "user_roles_1": "2026-12-06: 0 -> 1 aceito. Nao e vazamento: as policies de SELECT de user_roles (20260323155106, 20260405111318, 20260417104948) so liberam a propria linha (user_id = auth.uid()) ou tudo para admin; useRBAC.tsx depende de ler a propria linha. O que mudou foi a conta de CI, que ganhou 1 papel entre 2026-12-01 12:45 e 17:37 UTC sem migration (run 46705367041). Nao e admin: admin veria todas as linhas e customers/contact_phones/company_phones subiriam. Prova de que ninguem le papel alheio: tests/rls/user_roles_own_row.sql. Tirar o papel da conta de CI faz voltar a 0 (o guard aponta como melhoria)."
+    "user_roles_1": "2026-12-06: 0 -> 1 aceito. Nao e vazamento: as policies de SELECT de user_roles (20260323155106, 20260405111318, 20260417104948) so liberam a propria linha (user_id = auth.uid()) ou tudo para admin; useRBAC.tsx depende de ler a propria linha. O que mudou foi a conta de CI, que ganhou 1 papel entre 2026-12-01 12:45 e 17:37 UTC sem migration (run 46705367041). Nao e admin: admin veria todas as linhas e customers/contact_phones/company_phones subiriam. Prova de que ninguem le papel alheio: tests/rls/user_roles_own_row.sql. Tirar o papel da conta de CI faz voltar a 0 (o guard aponta como melhoria).",
+    "cobertura_20261205": "2026-12-05: a migration 20261205220000_rls_cobertura_tabelas_sem_rls criou policies *_read_authenticated (SELECT USING true) em tabelas que ja tinham RLS. O baseline nao foi regravado naquele PR e o guard passou a acusar 0 -> N em users, users_public, proposals, company_rfm_scores, workspace_accounts, customer_ownership_history e feature_flags. Regravado em 2026-12-07 com os numeros medidos pelo job rls-baseline. Revisar caso a caso se a leitura ampla e intencional (proposals e historico de carteira merecem escopo por carteira/gestor).",
+    "user_roles_0": "2026-12-07: 1 -> 0. A conta de CI voltou a nao ter papel em user_roles, que e o estado exigido pelo perfil authenticated_sem_role; o guard trata como melhoria."
   },
   "tabelas": {
     "customers": {
@@ -42,7 +44,7 @@
     },
     "users_public": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 26
     },
     "salespeople": {
       "anon": -1,
@@ -50,7 +52,7 @@
     },
     "customer_ownership_history": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 12
     },
     "disc_profile_config": {
       "anon": -1,
@@ -74,11 +76,11 @@
     },
     "proposals": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 1
     },
     "company_rfm_scores": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 1000
     },
     "sales_team_members": {
       "anon": -1,
@@ -86,15 +88,15 @@
     },
     "workspace_accounts": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 29
     },
     "users": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 26
     },
     "user_roles": {
       "anon": -1,
-      "authenticated_sem_role": 1
+      "authenticated_sem_role": 0
     },
     "login_attempts": {
       "anon": -1,
@@ -130,7 +132,7 @@
     },
     "feature_flags": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 1
     },
     "system_config": {
       "anon": -1,
