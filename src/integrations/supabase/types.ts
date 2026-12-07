@@ -61495,6 +61495,32 @@ export type Database = {
         Args: { _reason?: string; _rpc_name: string }
         Returns: string
       }
+      chave_pix_bloquear: {
+        Args: { p_motivo: string; p_pix_id: string }
+        Returns: undefined
+      }
+      chave_pix_cadastrar: {
+        Args: {
+          p_company_id: string
+          p_favorecido: string
+          p_pix_chave: string
+          p_pix_tipo: string
+          p_titular_documento: string
+        }
+        Returns: string
+      }
+      chave_pix_listar: { Args: { p_company_id: string }; Returns: Json }
+      chave_pix_registrar_gravacao: {
+        Args: {
+          p_gravacao_arquivo?: string
+          p_gravacao_url?: string
+          p_pix_id: string
+          p_plataforma: string
+          p_realizada_em: string
+        }
+        Returns: undefined
+      }
+      chave_pix_validar: { Args: { p_pix_id: string }; Returns: undefined }
       check_and_award_badges: { Args: { p_user_id: string }; Returns: Json }
       check_at_risk_contacts: { Args: never; Returns: undefined }
       check_behavioral_regen_cron_staleness: {
@@ -68785,7 +68811,14 @@ export type Database = {
         | "linkedin"
         | "whatsapp"
         | "other"
-      app_role: "admin" | "manager" | "salesperson" | "moderator" | "user"
+      app_role:
+        | "admin"
+        | "manager"
+        | "salesperson"
+        | "moderator"
+        | "user"
+        | "compras"
+        | "financeiro"
       carrier_homologation_status:
         | "pendente"
         | "em_analise"
@@ -69131,7 +69164,15 @@ export const Constants = {
         "whatsapp",
         "other",
       ],
-      app_role: ["admin", "manager", "salesperson", "moderator", "user"],
+      app_role: [
+        "admin",
+        "manager",
+        "salesperson",
+        "moderator",
+        "user",
+        "compras",
+        "financeiro",
+      ],
       carrier_homologation_status: [
         "pendente",
         "em_analise",

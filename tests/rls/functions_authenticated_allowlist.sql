@@ -80,6 +80,14 @@ INSERT INTO _definer_auth(sig) VALUES
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_empresa_reprovada_ic(p_company_id uuid)'),
   ('fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)');
+-- Chave PIX do fornecedor (RB-015, migration 20261207015300): RPCs da ficha que checam auth.uid() e
+-- o papel (compras/financeiro) por dentro, e o helper de RLS que só responde sobre o próprio chamador.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_chave_pix_tem_papel(p_papeis text[])'),
+  ('chave_pix_cadastrar(p_company_id uuid, p_pix_tipo text, p_pix_chave text, p_favorecido text, p_titular_documento text)'),
+  ('chave_pix_registrar_gravacao(p_pix_id uuid, p_plataforma text, p_realizada_em timestamp with time zone, p_gravacao_url text, p_gravacao_arquivo text)'),
+  ('chave_pix_validar(p_pix_id uuid)'),
+  ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)');
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:
