@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { FamilyHistoryDialog } from './FamilyHistoryDialog';
 import { cn } from '@/lib/utils';
+import { formatFamilyInfo } from '@/lib/familyInfo';
 
 interface FamilyInterestsMetadata {
   hobbies?: Record<string, string>;
@@ -23,7 +24,9 @@ interface Props {
   className?: string;
 }
 
-export function ContactFamilyInterestsCard({ contactId, hobbies, interests, familyInfo, metadata, onUpdate, className }: Props) {
+export function ContactFamilyInterestsCard({ contactId, hobbies, interests, familyInfo: familyInfoBruto, metadata, onUpdate, className }: Props) {
+  // Texto livre; JSON antigo ({spouse, children} ou {nome_mae, nome_pai}) aparece legível.
+  const familyInfo = formatFamilyInfo(familyInfoBruto);
   const [isEditingFamily, setIsEditingFamily] = useState(false);
   const [familyValue, setFamilyValue] = useState(familyInfo || '');
   const [isSaving, setIsSaving] = useState(false);
