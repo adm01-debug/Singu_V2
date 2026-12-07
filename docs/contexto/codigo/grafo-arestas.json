@@ -9401,6 +9401,7 @@
   ],
   "src/hooks/useRapportIntelMutation.ts": [
    "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
    "src/lib/externalData.ts"
   ],

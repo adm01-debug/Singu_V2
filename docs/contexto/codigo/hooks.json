@@ -8463,9 +8463,11 @@
    "hooks_exportados": [
     "useRapportIntelMutation"
    ],
-   "linhas": 32,
+   "linhas": 93,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "emotional_anchors"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
@@ -8478,7 +8480,7 @@
    "usado_por_arquivos": [
     "src/components/ficha-360/DadosPessoaisCard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRapportIntelView.ts",
@@ -8486,7 +8488,7 @@
     "useRapportIntel",
     "useRapportIntelList"
    ],
-   "linhas": 59,
+   "linhas": 78,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8504,7 +8506,7 @@
     "src/components/ficha-360/TagsInteresseCard.tsx",
     "src/hooks/useFicha360.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRapportPoints.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `de4b112a78a854c02ad31b469461ea7aa37dbc4a` (2026-12-06T21:52:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2bca2381149ad71e467cfb0e3d97d8bd935b004b` (2026-12-06T22:48:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2254), SQL (1327), Markdown (171), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
+- linguagens: TypeScript (2255), SQL (1327), Markdown (171), Shell (148), JavaScript (146), JSON (22), Python (22), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4132 |
-| arquivos_codigo | 2421 |
-| linhas_codigo | 441252 |
+| arquivos_total | 4133 |
+| arquivos_codigo | 2422 |
+| linhas_codigo | 441445 |
 | rotas | 129 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 546 |
 | migrations | 1149 |
 | cron_jobs | 49 |
-| testes | 343 |
+| testes | 344 |
 | workflows | 14 |
 | scripts | 304 |
 | docs_md | 171 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (950), src/pages (156), src/app (4)
 - hooks: src/hooks (409), src/components (19), src/stores (5)
 - servicos_logica: src/lib (79), src/data (46), src/domain (9)
-- testes: co-localizado (*.test) (148), co-localizado (__tests__) (140), tests/ (26)
+- testes: co-localizado (*.test) (148), co-localizado (__tests__) (141), tests/ (26)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (178), scripts/maintenance (15), scripts/hardening (10)
@@ -87,7 +87,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/disc | 0 | 0 | 9 | 6 | 1 | 5 |
 | components/enrichment | 0 | 0 | 11 | 26 | 5 | 15 |
 | components/feedback | 0 | 0 | 16 | 10 | 1 | 1 |
-| components/ficha-360 | 0 | 0 | 36 | 57 | 5 | 14 |
+| components/ficha-360 | 0 | 0 | 36 | 57 | 5 | 15 |
 | components/forecasting | 0 | 0 | 9 | 15 | 3 | 5 |
 | components/forms | 0 | 0 | 17 | 24 | 4 | 11 |
 | components/gamification | 0 | 0 | 5 | 14 | 2 | 2 |
@@ -472,8 +472,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28824 nós · 45307 arestas · 3169 comunidades · grafo do commit `de4b112a`
-- comunidades maiores: Implementado OK (729) (730), ref_integrations (450), ref_hooks (393), Iniciado e parado no meio (360) (361), ref_components (342), _shared/auth.ts (326), ref_types (313), framer-motion (267), Planejado, nunca iniciado (263) (264), ref_lib (261), 02_tables.sql (259), react-router-dom (251)
+- 28830 nós · 45326 arestas · 3224 comunidades · grafo do commit `2bca2381`
+- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (554), Iniciado e parado no meio (360) (361), _shared/auth.ts (346), ref_lib (335), lucide-react (335), framer-motion (311), react (286), ref_hooks (272), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), ref_types (229)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -613,6 +613,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `2bca238` fix(ficha-360): salvar dados pessoais grava âncoras em emotional_anchors (#568)
 - 2026-12-06 `de4b112` docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)
 - 2026-12-06 `40d3d8e` fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)
 - 2026-12-06 `2186b65` feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)
@@ -627,7 +628,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `b316fa2` feat: aba de risco de churn na tela de Customer Success (#531)
 - 2026-12-06 `7df818b` feat: painel de empresas por score na tela de Lead Scoring (#530)
 - 2026-12-06 `6400524` feat: painel de vazamentos do funil e candidatas a reativação (#528)
-- 2026-12-06 `521a0ac` feat: painel de concentração de carteira e curva ABC no Customer Success (#527)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

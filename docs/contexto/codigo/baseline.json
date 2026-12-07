@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de4b112a78a854c02ad31b469461ea7aa37dbc4a",
+  "commit": "2bca2381149ad71e467cfb0e3d97d8bd935b004b",
   "branch": "main",
-  "data_commit": "2026-12-06T21:52:14-03:00",
+  "data_commit": "2026-12-06T22:48:59-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2bca238",
+    "data": "2026-12-06",
+    "assunto": "fix(ficha-360): salvar dados pessoais grava âncoras em emotional_anchors (#568)"
+   },
    {
     "sha": "de4b112",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "a9b50b7",
     "data": "2026-12-06",
     "assunto": "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)"
-   },
-   {
-    "sha": "7e3ca88",
-    "data": "2026-12-05",
-    "assunto": "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)"
    }
   ],
-  "arquivos_mudados_7d": 366,
+  "arquivos_mudados_7d": 368,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/components/company-detail",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 295
+    "commits": 296
    },
    {
     "autor": "dependabot[bot]",
@@ -318,17 +318,13 @@
    {
     "autor": "devin-ai-integration[bot]",
     "commits": 3
-   },
-   {
-    "autor": "github-actions[bot]",
-    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4132,
-  "arquivos_codigo": 2421,
-  "linhas_codigo": 441252,
+  "arquivos_total": 4133,
+  "arquivos_codigo": 2422,
+  "linhas_codigo": 441445,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -340,7 +336,7 @@
   "tabelas": 546,
   "migrations": 1149,
   "cron_jobs": 49,
-  "testes": 343,
+  "testes": 344,
   "workflows": 14,
   "scripts": 304,
   "docs_md": 171
@@ -683,8 +679,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 495,
-   "linhas": 63520
+   "arquivos": 496,
+   "linhas": 63713
   },
   "src/integrations": {
    "arquivos": 3,

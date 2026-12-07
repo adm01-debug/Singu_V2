@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "de4b112a78a854c02ad31b469461ea7aa37dbc4a",
+  "sha": "2bca2381149ad71e467cfb0e3d97d8bd935b004b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-07 00:57 UTC",
-  "files_total": 4236,
-  "code_files": 3749,
-  "code_lines": 502026
+  "generated_at": "2026-12-07 02:21 UTC",
+  "files_total": 4237,
+  "code_files": 3750,
+  "code_lines": 502219
  },
  "version": "1.3.2",
- "facts_hash": "526f658919a6eb96",
+ "facts_hash": "2331b8e8ad353260",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1327,
-   ".tsx": 1264,
+   ".tsx": 1265,
    ".ts": 990,
    ".mjs": 126,
    ".py": 22,
@@ -103729,6 +103729,7 @@
      "contact_family_history",
      "contact_next_actions",
      "contacts",
+     "emotional_anchors",
      "emotional_states_history",
      "error_logs",
      "ficha360_conversation_summaries",
@@ -114228,8 +114229,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 495,
-   "lines": 63520,
+   "files": 496,
+   "lines": 63713,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -116966,13 +116967,18 @@
    },
    "emotional_anchors": {
     "select": [
-     "src/hooks/useEmotionalAnchors.ts"
+     "src/hooks/useEmotionalAnchors.ts",
+     "src/hooks/useRapportIntelMutation.ts"
     ],
     "insert": [
      "src/hooks/useEmotionalAnchors.ts"
     ],
     "delete": [
-     "src/hooks/useEmotionalAnchors.ts"
+     "src/hooks/useEmotionalAnchors.ts",
+     "src/hooks/useRapportIntelMutation.ts"
+    ],
+    "ref": [
+     "src/hooks/useRapportIntelMutation.ts"
     ]
    },
    "emotional_states_history": {
@@ -119847,8 +119853,10 @@
     "verified_at"
    ],
    "emotional_anchors": [
+    "anchor_type",
     "contact_id",
     "id",
+    "trigger_word",
     "user_id"
    ],
    "emotional_states_history": [
@@ -163489,6 +163497,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useRapportIntelMutation.ts",
+    "field": "emotional_state",
+    "value": "Confiança",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useRapportIntelView.ts",
     "field": "type",
     "value": "eq",
@@ -185899,6 +185913,38 @@
    {
     "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
     "name": "falha quando o payload perde um campo obrigatorio"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "splitRapportUpdates"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "tira positive_anchors do UPDATE de contacts e grava interesses em interests_array"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "não mexe em âncoras quando o campo não veio"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "normalizeRapportIntel"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "converte os objetos da view em textos"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "useRapportIntelMutation"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "salva contacts sem coluna inexistente e sincroniza emotional_anchors"
+   },
+   {
+    "file": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "name": "não toca em emotional_anchors se o UPDATE de contacts falhar"
    },
    {
     "file": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
@@ -221303,6 +221349,11 @@
       "escreve:src/hooks/useQualidadeCadastral.ts"
      ]
     },
+    "emotional_state": {
+     "Confiança": [
+      "escreve:src/hooks/useRapportIntelMutation.ts"
+     ]
+    },
     "last_test_status": {
      "success": [
       "compara:src/pages/AdminLuxConfig.tsx"
@@ -245001,6 +245052,13 @@
     "msg": "valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/hooks/useQualidadeCadastral.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Confiança` para `emotional_state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/hooks/useRapportIntelMutation.ts"
     ]
    },
    {
@@ -287112,13 +287170,44 @@
   },
   "src/hooks/useRapportIntelMutation.ts": {
    "path": "src/hooks/useRapportIntelMutation.ts",
-   "lines": 32,
+   "lines": 93,
    "exports": [
+    "function splitRapportUpdates",
     "function useRapportIntelMutation"
    ],
+   "tables": [
+    {
+     "table": "emotional_anchors",
+     "op": "select"
+    },
+    {
+     "table": "emotional_anchors",
+     "op": "ref"
+    },
+    {
+     "table": "emotional_anchors",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "emotional_anchors": [
+     "anchor_type",
+     "contact_id",
+     "id",
+     "trigger_word",
+     "user_id"
+    ]
+   },
    "errors": [
     "Erro ao atualizar: ${parseApiError(error)}",
     "ID do contato ou usuário ausente"
+   ],
+   "status_values": [
+    {
+     "field": "emotional_state",
+     "value": "Confiança",
+     "kind": "escreve"
+    }
    ],
    "hooks": [
     "useRapportIntelMutation"
@@ -287126,9 +287215,10 @@
   },
   "src/hooks/useRapportIntelView.ts": {
    "path": "src/hooks/useRapportIntelView.ts",
-   "lines": 59,
+   "lines": 78,
    "exports": [
     "interface RapportIntel",
+    "function normalizeRapportIntel",
     "function useRapportIntel",
     "function useRapportIntelList"
    ],
@@ -292518,6 +292608,21 @@
     "aceita nome nulo",
     "propaga erro do RPC",
     "falha quando o payload perde um campo obrigatorio"
+   ]
+  },
+  "src/hooks/__tests__/useRapportIntelMutation.test.tsx": {
+   "path": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+   "lines": 113,
+   "is_test": true,
+   "tests": [
+    "splitRapportUpdates",
+    "tira positive_anchors do UPDATE de contacts e grava interesses em interests_array",
+    "não mexe em âncoras quando o campo não veio",
+    "normalizeRapportIntel",
+    "converte os objetos da view em textos",
+    "useRapportIntelMutation",
+    "salva contacts sem coluna inexistente e sincroniza emotional_anchors",
+    "não toca em emotional_anchors se o UPDATE de contacts falhar"
    ]
   },
   "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx": {
@@ -318542,10 +318647,21 @@
   }
  },
  "git": {
-  "sha": "de4b112a78a854c02ad31b469461ea7aa37dbc4a",
+  "sha": "2bca2381149ad71e467cfb0e3d97d8bd935b004b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2bca238",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(ficha-360): salvar dados pessoais grava âncoras em emotional_anchors (#568)",
+    "files": [
+     "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+     "src/hooks/useRapportIntelMutation.ts",
+     "src/hooks/useRapportIntelView.ts"
+    ]
+   },
    {
     "sha": "de4b112",
     "date": "2026-12-06",
@@ -318903,21 +319019,6 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "16c5b6f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(cron): uma credencial interna basta no auto-rebatch (EF-15) (#500)",
-    "files": [
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/_shared/auth_test.ts",
-     "supabase/functions/_shared/best-effort-write_test.ts",
-     "supabase/functions/_shared/notification-delivery_test.ts",
-     "supabase/functions/auto-rebatch-behavioral/index.ts",
-     "supabase/functions/smart-notify/index.ts",
-     "supabase/functions/smart-notify/notification_state_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -318966,20 +319067,16 @@
     2
    ],
    [
-    "supabase/functions/_shared/auth.ts",
-    2
+    "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    1
    ],
    [
-    "supabase/functions/_shared/auth_test.ts",
-    2
+    "src/hooks/useRapportIntelMutation.ts",
+    1
    ],
    [
-    "supabase/functions/_shared/best-effort-write_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/smart-notify/index.ts",
-    2
+    "src/hooks/useRapportIntelView.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
@@ -318999,6 +319096,10 @@
    ],
    [
     "docs/qa/functions-authenticated-allowlist.md",
+    1
+   ],
+   [
+    "docs/qa/security-definer-audit.md",
     1
    ]
   ]

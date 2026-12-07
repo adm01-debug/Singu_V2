@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de4b112a78` · branch `main` · 2026-12-07 00:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bca238114` · branch `main` · 2026-12-07 02:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -386,6 +386,7 @@ _nenhum item encontrado_
 | status | valor `text-primary` para `next_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conversation-intel/KeyMomentsTimeline.tsx` |
 | status | valor `todas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useParceiros.ts` |
 | status | valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useQualidadeCadastral.ts` |
+| status | valor `Confiança` para `emotional_state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useRapportIntelMutation.ts` |
 | coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `cnpj_base` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
@@ -618,8 +619,7 @@ _nenhum item encontrado_
 | rpc | RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
 | rpc | RPC `get_inactive_companies` chamada mas não definida nas migrations/types | `src/hooks/useCarteiraParada.ts` |
 | rpc | RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
-| rpc | RPC `get_leads_by_score` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
-| … +90 linhas — lista completa em `context.json` | | |
+| … +91 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

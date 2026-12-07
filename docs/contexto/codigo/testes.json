@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 343,
+ "total": 344,
  "por_tipo": {
   "contrato": 60,
   "e2e": 12,
   "pytest": 9,
-  "unit": 260
+  "unit": 261
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 140
+   "arquivos": 141
   },
   {
    "padrao": "tests/",
@@ -2030,6 +2030,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/useRapportIntelMutation.ts",
+    "src/hooks/useRapportIntelView.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 92,
@@ -3352,6 +3362,8 @@
   "src/hooks/useProactiveIntelligence.ts": 1,
   "src/hooks/useProposalActions.ts": 1,
   "src/hooks/useRFMAnalysis.ts": 2,
+  "src/hooks/useRapportIntelMutation.ts": 1,
+  "src/hooks/useRapportIntelView.ts": 1,
   "src/hooks/useRapportSources.ts": 1,
   "src/hooks/useRecalculoEmLote.ts": 1,
   "src/hooks/useReportsAnalytics.ts": 1,
@@ -3814,8 +3826,6 @@
    "src/hooks/useQualidadeCadastral.ts",
    "src/hooks/useRageClickDetector.ts",
    "src/hooks/useRapportGenerator.ts",
-   "src/hooks/useRapportIntelMutation.ts",
-   "src/hooks/useRapportIntelView.ts",
    "src/hooks/useRapportPoints.ts",
    "src/hooks/useRBAC.tsx",
    "src/hooks/useRealtimeNotifications.ts",
