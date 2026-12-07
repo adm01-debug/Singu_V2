@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import {
   scopedCorsHeaders, requireCronSecretOrAuth,
   jsonError,
@@ -7,21 +7,17 @@ import {
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { sendResendEmail } from "../_shared/resend.ts";
 
-interface Contact {
-  id: string;
-  first_name: string;
-  last_name: string;
-  relationship_score: number | null;
-  sentiment: string | null;
-  user_id: string;
-}
-
-interface Interaction {
-  contact_id: string;
-  created_at: string;
-  sentiment: string | null;
-  user_id: string;
-}
+import { fetchAllPages } from "../_shared/pagination.ts";
+import {
+  agruparAvisos,
+  alertKey,
+  calculateHealthScore,
+  type Aviso,
+  type ContactRow,
+  decideAlertType,
+  type InteractionRow,
+  summarizeInteractions,
+} from "./health.ts";
 
 interface HealthAlertSettings {
   user_id: string;
@@ -34,67 +30,34 @@ interface HealthAlertSettings {
   email_address: string | null;
 }
 
-interface HealthScore {
-  contactId: string;
-  contactName: string;
-  score: number;
-  status: 'healthy' | 'warning' | 'critical';
-  factors: {
-    interactionFrequency: number;
-    sentimentScore: number;
-    engagementLevel: number;
-    lastInteractionDays: number;
-  };
-}
+/** Depois que o usuário dispensa um alerta, o mesmo alerta só volta após este prazo. */
+const COOLDOWN_DIAS = 7;
+/** Acima disso, o usuário recebe 1 aviso-resumo por execução em vez de 1 por cliente. */
+const MAX_AVISOS_INDIVIDUAIS = 5;
+const INSERT_CHUNK = 500;
 
-function calculateHealthScore(
-  contact: Contact,
-  interactions: Interaction[]
-): HealthScore {
-  const contactInteractions = interactions.filter(i => i.contact_id === contact.id);
-  const now = new Date();
-
-  let lastInteractionDays = 999;
-  if (contactInteractions.length > 0) {
-    const lastInteraction = new Date(contactInteractions[0].created_at);
-    lastInteractionDays = Math.floor((now.getTime() - lastInteraction.getTime()) / (1000 * 60 * 60 * 24));
+/**
+ * Grava em blocos. O índice único parcial (1 alerta aberto por contato+tipo) recusa corrida
+ * entre execuções; nesse caso o bloco é regravado linha a linha ignorando o duplicado.
+ */
+async function gravarAlertas(
+  supabase: SupabaseClient,
+  rows: Record<string, unknown>[],
+  log: { error: (msg: string, data?: Record<string, unknown>) => void },
+) {
+  for (let i = 0; i < rows.length; i += INSERT_CHUNK) {
+    const chunk = rows.slice(i, i + INSERT_CHUNK);
+    const { error } = await supabase.from("health_alerts").insert(chunk);
+    if (!error) continue;
+    if (error.code !== "23505") {
+      log.error("bulk_create_alerts_failed", { error: error.message });
+      continue;
+    }
+    for (const row of chunk) {
+      const { error: rowError } = await supabase.from("health_alerts").insert(row);
+      if (rowError && rowError.code !== "23505") log.error("create_alert_failed", { error: rowError.message });
+    }
   }
-
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-  const recentInteractions = contactInteractions.filter(i => new Date(i.created_at) >= thirtyDaysAgo);
-  const interactionFrequency = Math.min(100, recentInteractions.length * 20);
-
-  const sentimentMap: Record<string, number> = {
-    'very_positive': 100,
-    'positive': 80,
-    'neutral': 50,
-    'negative': 20,
-    'very_negative': 0
-  };
-
-  const sentimentScore = contact.sentiment ? (sentimentMap[contact.sentiment] ?? 50) : 50;
-  const engagementLevel = contact.relationship_score ?? 50;
-
-  const recencyScore = Math.max(0, 100 - (lastInteractionDays * 3));
-
-  const score = Math.round(
-    interactionFrequency * 0.35 +
-    sentimentScore * 0.25 +
-    engagementLevel * 0.25 +
-    recencyScore * 0.15
-  );
-
-  let status: 'healthy' | 'warning' | 'critical' = 'healthy';
-  if (score <= 30) status = 'critical';
-  else if (score <= 50) status = 'warning';
-
-  return {
-    contactId: contact.id,
-    contactName: `${contact.first_name} ${contact.last_name}`,
-    score,
-    status,
-    factors: { interactionFrequency, sentimentScore, engagementLevel, lastInteractionDays }
-  };
 }
 
 Deno.serve(async (req) => {
@@ -135,81 +98,95 @@ Deno.serve(async (req) => {
     }
 
     const allUserIds = settings.map(s => s.user_id);
-    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const now = Date.now();
+    const cooldownIso = new Date(now - COOLDOWN_DIAS * 24 * 60 * 60 * 1000).toISOString();
 
-    // Batch-fetch all data for all users in three parallel queries
-    const [contactsResult, interactionsResult, recentAlertsResult] = await Promise.all([
-      supabase.from("contacts")
-        .select("id, first_name, last_name, relationship_score, sentiment, user_id")
-        .in("user_id", allUserIds),
-      supabase.from("interactions")
-        .select("contact_id, created_at, sentiment, user_id")
+    // Tudo paginado: o PostgREST devolve no máximo 1.000 linhas por consulta. Antes, contatos,
+    // interações e alertas recentes vinham truncados em 1.000 — a deduplicação não enxergava a
+    // maioria dos alertas (≈500 duplicados por hora) e quase todo contato parecia "sem interação"
+    // (score 13 → 100% crítico).
+    const [contacts, interactions, existingAlerts] = await Promise.all([
+      fetchAllPages<ContactRow>((from, to) => supabase.from("contacts")
+        .select("id, first_name, last_name, full_name, relationship_score, sentiment, user_id")
         .in("user_id", allUserIds)
-        .order("created_at", { ascending: false }),
-      supabase.from("health_alerts")
+        .is("deleted_at", null)
+        .or("is_duplicate.is.null,is_duplicate.eq.false")
+        .order("id")
+        .range(from, to)),
+      fetchAllPages<InteractionRow & { user_id: string }>((from, to) => supabase.from("interactions")
+        .select("contact_id, created_at, user_id")
+        .in("user_id", allUserIds)
+        .order("id")
+        .range(from, to)),
+      // Bloqueia repetição: alerta ABERTO do mesmo contato+tipo, ou dispensado pelo usuário
+      // há menos de COOLDOWN_DIAS (arquivados pela limpeza não contam).
+      fetchAllPages<{ contact_id: string; user_id: string; alert_type: string }>((from, to) => supabase
+        .from("health_alerts")
         .select("contact_id, user_id, alert_type")
         .in("user_id", allUserIds)
-        .gte("created_at", oneDayAgo),
+        .or(`dismissed.eq.false,and(arquivado_em.is.null,created_at.gte.${cooldownIso})`)
+        .order("id")
+        .range(from, to)),
     ]);
 
-    if (contactsResult.error) log.error("fetch_contacts_failed", { error: contactsResult.error.message });
-    if (interactionsResult.error) log.error("fetch_interactions_failed", { error: interactionsResult.error.message });
+    // Contato de demonstração ou sem dono: o dono não existe em auth.users (ex.: carga de
+    // demonstração). Só confere quem tem contato.
+    const donos = [...new Set(contacts.map(c => c.user_id))];
+    const donosReais = new Set<string>();
+    await Promise.all(donos.map(async (id) => {
+      const { data, error } = await supabase.auth.admin.getUserById(id);
+      if (!error && data?.user) donosReais.add(id);
+      else log.warn("contact_owner_not_found", { userId: id });
+    }));
 
-    // Build lookup Maps
-    const contactsByUser = new Map<string, Contact[]>();
-    for (const c of contactsResult.data ?? []) {
+    const contactsByUser = new Map<string, ContactRow[]>();
+    for (const c of contacts) {
+      if (!donosReais.has(c.user_id)) continue;
       if (!contactsByUser.has(c.user_id)) contactsByUser.set(c.user_id, []);
       contactsByUser.get(c.user_id)!.push(c);
     }
 
-    const interactionsByUser = new Map<string, Interaction[]>();
-    for (const i of interactionsResult.data ?? []) {
+    const interactionsByUser = new Map<string, InteractionRow[]>();
+    for (const i of interactions) {
       if (!interactionsByUser.has(i.user_id)) interactionsByUser.set(i.user_id, []);
       interactionsByUser.get(i.user_id)!.push(i);
     }
 
-    // Set of already-alerted keys to avoid duplicates: `${contact_id}:${user_id}:${alert_type}`
-    const recentAlertSet = new Set<string>(
-      (recentAlertsResult.data ?? []).map(a => `${a.contact_id}:${a.user_id}:${a.alert_type}`)
-    );
+    const blockedKeys = new Set<string>(existingAlerts.map(a => alertKey(a.contact_id, a.user_id, a.alert_type)));
 
-    // Accumulate new alert rows and push targets
     type NewAlert = Record<string, unknown>;
-    type PushTarget = { userId: string; title: string; body: string; contactId: string };
+    type PushTarget = { userId: string; title: string; body: string; contactId?: string };
     const newAlertRows: NewAlert[] = [];
     const pushTargets: PushTarget[] = [];
-    // E-mail de alerta: antes era apenas logado como simulado e contado como enviado.
-    // Agora entra na fila e só conta em `notificationsSent` quando o provedor confirma.
+    // E-mail de alerta: só conta em `notificationsSent` quando o provedor confirma.
     type EmailTarget = { to: string; subject: string; html: string; idempotencyKey: string; contactName: string };
     const emailTargets: EmailTarget[] = [];
     const alertsCreated: string[] = [];
     const notificationsSent: string[] = [];
+    let semInteracao = 0;
 
     for (const userSettings of settings) {
-      const contacts = contactsByUser.get(userSettings.user_id) ?? [];
-      const interactions = interactionsByUser.get(userSettings.user_id) ?? [];
+      const contactsDoUsuario = contactsByUser.get(userSettings.user_id) ?? [];
+      const stats = summarizeInteractions(interactionsByUser.get(userSettings.user_id) ?? [], now);
+      const avisos: Aviso[] = [];
 
-      for (const contact of contacts) {
-        const healthScore = calculateHealthScore(contact, interactions);
+      for (const contact of contactsDoUsuario) {
+        const healthScore = calculateHealthScore(contact, stats.get(contact.id), now);
+        if (!healthScore) { semInteracao++; continue; }
 
-        const shouldAlertCritical = userSettings.notify_on_critical &&
-          healthScore.score <= userSettings.critical_threshold;
-        const shouldAlertWarning = userSettings.notify_on_warning &&
-          healthScore.score <= userSettings.warning_threshold &&
-          healthScore.score > userSettings.critical_threshold;
+        const alertType = decideAlertType(healthScore.score, userSettings);
+        if (!alertType) continue;
 
-        if (!shouldAlertCritical && !shouldAlertWarning) continue;
+        const key = alertKey(contact.id, userSettings.user_id, alertType);
+        if (blockedKeys.has(key)) continue;
+        blockedKeys.add(key);
 
-        const alertType = shouldAlertCritical ? 'critical' : 'warning';
-        const alertKey = `${contact.id}:${userSettings.user_id}:${alertType}`;
-        if (recentAlertSet.has(alertKey)) continue;
-
+        const dias = healthScore.factors.lastInteractionDays;
         const alertTitle = alertType === 'critical'
           ? `⚠️ Saúde Crítica: ${healthScore.contactName}`
           : `⚡ Atenção: ${healthScore.contactName}`;
-
         const alertDescription = alertType === 'critical'
-          ? `O cliente ${healthScore.contactName} está com saúde crítica (${healthScore.score}%). Último contato há ${healthScore.factors.lastInteractionDays} dias.`
+          ? `O cliente ${healthScore.contactName} está com saúde crítica (${healthScore.score}%). Último contato há ${dias} ${dias === 1 ? 'dia' : 'dias'}.`
           : `O cliente ${healthScore.contactName} precisa de atenção (${healthScore.score}%). Considere entrar em contato em breve.`;
 
         newAlertRows.push({
@@ -223,27 +200,29 @@ Deno.serve(async (req) => {
           notified_via: []
         });
         alertsCreated.push(healthScore.contactName);
+        avisos.push({ alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName });
+      }
 
+      if (avisos.length === 0) continue;
+      const dia = new Date(now).toISOString().slice(0, 10);
+      const individuais = agruparAvisos(avisos, userSettings.user_id, MAX_AVISOS_INDIVIDUAIS);
+      for (const a of individuais) {
         if (userSettings.push_notifications) {
-          pushTargets.push({ userId: userSettings.user_id, title: alertTitle, body: alertDescription, contactId: contact.id });
+          pushTargets.push({ userId: userSettings.user_id, title: a.title, body: a.body, contactId: a.contactId });
         }
         if (userSettings.email_notifications && userSettings.email_address) {
           emailTargets.push({
             to: userSettings.email_address,
-            subject: alertTitle,
-            html: `<p>${alertDescription}</p>`,
-            idempotencyKey: `health-alert-${alertKey}-${new Date().toISOString().slice(0, 10)}`,
-            contactName: healthScore.contactName,
+            subject: a.title,
+            html: `<p>${a.body}</p>`,
+            idempotencyKey: `health-alert-${a.alertKey}-${dia}`,
+            contactName: a.contactName,
           });
         }
       }
     }
 
-    // Bulk-insert all new alerts in one call
-    if (newAlertRows.length > 0) {
-      const { error: insertError } = await supabase.from("health_alerts").insert(newAlertRows);
-      if (insertError) log.error("bulk_create_alerts_failed", { error: insertError.message });
-    }
+    await gravarAlertas(supabase, newAlertRows, log);
 
     // Send push notifications in parallel (can't be batched into a single payload)
     const pushResults = await Promise.allSettled(
@@ -253,7 +232,7 @@ Deno.serve(async (req) => {
             userId: t.userId,
             title: t.title,
             body: t.body,
-            data: { type: 'health_alert', contactId: t.contactId, url: `/contato/${t.contactId}` }
+            data: { type: 'health_alert', contactId: t.contactId, url: t.contactId ? `/contatos/${t.contactId}` : '/' }
           },
           headers: { 'x-trace-id': traceId }
         });
@@ -261,7 +240,7 @@ Deno.serve(async (req) => {
           log.warn("push_notif_failed", { userId: t.userId, error: pushError.message });
           return;
         }
-        notificationsSent.push(`push:${t.contactId}`);
+        notificationsSent.push(`push:${t.contactId ?? 'resumo'}`);
       })
     );
     pushResults.forEach((r, i) => {
@@ -290,6 +269,7 @@ Deno.serve(async (req) => {
 
     log.info("check_complete", {
       alertsCreated: alertsCreated.length,
+      skippedNoInteraction: semInteracao,
       notificationsSent: notificationsSent.length,
       emailConfigured: emailTargets.length,
       emailFailures: emailFailures.length,
