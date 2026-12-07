@@ -34,10 +34,8 @@ produto ou colaborador, ela lê do dono ou do espelho rastreável — nunca de s
 | `tabela_preco_gravacao_oficial` | **92** | tabela de preço de gravação vigente |
 
 > **`personalization_locations` e `personalization_sizes` não existem em produção**
-> (PostgREST devolve `PGRST205`). Elas só aparecem em
-> `supabase/migrations/20251214201605_...sql` e nenhum arquivo de `src/` as
-> consulta. A origem real de área/tamanho de personalização é `print_area_techniques`,
-> lida por `src/hooks/simulation/usePrintAreas.ts:39`. Não recriar as duas tabelas:
+> (PostgREST devolve `PGRST205`). Não há no repositório nem no banco nenhuma migration ou
+> código de `src/`/`supabase/functions/` que as mencione. Não recriar as duas tabelas:
 > seria uma terceira verdade sobre o mesmo tema.
 
 Tabelas de apoio: `product_images`, `product_materials`, `product_components`,
@@ -119,9 +117,10 @@ o cadastro existe, a avaliação ainda não é usada.
 
 ### Como os outros sistemas leem daqui
 
-- **Promo Gifts V4**: `src/lib/crm-db.ts` → Edge Function `crm-db-bridge`, com feature flag
-  `crmDbBridge` (kill-switch) e circuit breaker. Não há cópia de `companies`/`contacts`
-  no projeto `doufsxqlfjyuvxuezpln`; toda leitura de empresa/contato sai por esse caminho.
+- **Promo Gifts V4** (repositório `Promo_Gifts_V4`): `crm-db.ts` → Edge Function
+  `crm-db-bridge`, com feature flag `crmDbBridge` (kill-switch) e circuit breaker. Não há cópia de
+  `companies`/`contacts` no projeto `doufsxqlfjyuvxuezpln`; toda leitura de empresa/contato sai por
+  esse caminho.
 - **Bitrix24**: espelho reverso. `companies.bitrix_company_id` guarda o id do Bitrix e
   `bitrix_users` mapeia usuário. Bitrix é **destino**, Singu V2 é a fonte.
 
