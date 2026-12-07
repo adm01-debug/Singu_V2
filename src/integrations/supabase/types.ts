@@ -5268,6 +5268,72 @@ export type Database = {
           },
         ]
       }
+      carrier_pracas: {
+        Row: {
+          atendida: boolean
+          carrier_id: string
+          cidade: string
+          codigo_ibge: string | null
+          conferida: boolean
+          conferida_em: string | null
+          conferida_por: string | null
+          created_at: string
+          id: string
+          observacoes: string | null
+          origem: string
+          prazo_dias: number | null
+          uf: string
+          updated_at: string
+        }
+        Insert: {
+          atendida?: boolean
+          carrier_id: string
+          cidade: string
+          codigo_ibge?: string | null
+          conferida?: boolean
+          conferida_em?: string | null
+          conferida_por?: string | null
+          created_at?: string
+          id?: string
+          observacoes?: string | null
+          origem?: string
+          prazo_dias?: number | null
+          uf: string
+          updated_at?: string
+        }
+        Update: {
+          atendida?: boolean
+          carrier_id?: string
+          cidade?: string
+          codigo_ibge?: string | null
+          conferida?: boolean
+          conferida_em?: string | null
+          conferida_por?: string | null
+          created_at?: string
+          id?: string
+          observacoes?: string | null
+          origem?: string
+          prazo_dias?: number | null
+          uf?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carrier_pracas_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "carriers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "carrier_pracas_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "vw_carriers_completo"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
       carrier_qualification_config: {
         Row: {
           color: string | null
@@ -19662,6 +19728,147 @@ export type Database = {
           },
         ]
       }
+      company_regime_tributario: {
+        Row: {
+          ano_base: number
+          coletado_em: string
+          company_id: string
+          created_at: string
+          fonte: string
+          fonte_url: string | null
+          id: string
+          observacoes: string | null
+          opcao_mei: boolean | null
+          opcao_simples: boolean | null
+          regime: string
+          updated_at: string
+        }
+        Insert: {
+          ano_base: number
+          coletado_em?: string
+          company_id: string
+          created_at?: string
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          observacoes?: string | null
+          opcao_mei?: boolean | null
+          opcao_simples?: boolean | null
+          regime: string
+          updated_at?: string
+        }
+        Update: {
+          ano_base?: number
+          coletado_em?: string
+          company_id?: string
+          created_at?: string
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          observacoes?: string | null
+          opcao_mei?: boolean | null
+          opcao_simples?: boolean | null
+          regime?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
+      cooperativa_indicadores_ifdata: {
+        Row: {
+          ativo_total: number | null
+          captacoes: number | null
+          carteira_credito: number | null
+          coletado_em: string
+          company_id: string
+          created_at: string
+          data_base: string
+          depositos: number | null
+          fonte: string
+          fonte_url: string | null
+          id: string
+          indicadores_extra: Json
+          indice_basileia: number | null
+          numero_associados: number | null
+          numero_pas: number | null
+          patrimonio_liquido: number | null
+          ranking: number | null
+          recursos_custodia: number | null
+          revisao: number
+        }
+        Insert: {
+          ativo_total?: number | null
+          captacoes?: number | null
+          carteira_credito?: number | null
+          coletado_em?: string
+          company_id: string
+          created_at?: string
+          data_base: string
+          depositos?: number | null
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          indicadores_extra?: Json
+          indice_basileia?: number | null
+          numero_associados?: number | null
+          numero_pas?: number | null
+          patrimonio_liquido?: number | null
+          ranking?: number | null
+          recursos_custodia?: number | null
+          revisao?: number
+        }
+        Update: {
+          ativo_total?: number | null
+          captacoes?: number | null
+          carteira_credito?: number | null
+          coletado_em?: string
+          company_id?: string
+          created_at?: string
+          data_base?: string
+          depositos?: number | null
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          indicadores_extra?: Json
+          indice_basileia?: number | null
+          numero_associados?: number | null
+          numero_pas?: number | null
+          patrimonio_liquido?: number | null
+          ranking?: number | null
+          recursos_custodia?: number | null
+          revisao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
       customer_purchases: {
         Row: {
           company_id: string
@@ -53198,6 +53405,77 @@ export type Database = {
           },
         ]
       }
+      vw_company_regime_atual: {
+        Row: {
+          ano_base: number | null
+          coletado_em: string | null
+          company_id: string | null
+          created_at: string | null
+          fonte: string | null
+          fonte_url: string | null
+          id: string | null
+          observacoes: string | null
+          opcao_mei: boolean | null
+          opcao_simples: boolean | null
+          regime: string | null
+          updated_at: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
+      vw_cooperativa_indicadores_atual: {
+        Row: {
+          ativo_total: number | null
+          captacoes: number | null
+          carteira_credito: number | null
+          coletado_em: string | null
+          company_id: string | null
+          created_at: string | null
+          data_base: string | null
+          depositos: number | null
+          fonte: string | null
+          fonte_url: string | null
+          id: string | null
+          indicadores_extra: Json | null
+          indice_basileia: number | null
+          numero_associados: number | null
+          numero_pas: number | null
+          patrimonio_liquido: number | null
+          ranking: number | null
+          recursos_custodia: number | null
+          revisao: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
       vw_cooperativas_estrutura: {
         Row: {
           central: string | null
