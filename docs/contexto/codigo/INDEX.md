@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b4a29fc6e04765807de60d595f5d1fe4147750d` (2026-12-07T09:55:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc04df64d8b6403cace0338b9092ded187bc5b83` (2026-12-07T09:55:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -472,7 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 28940 nós · 45511 arestas · 3180 comunidades · grafo do commit `3b4a29fc`
+- 28940 nós · 45511 arestas · 3180 comunidades · grafo do commit `bc04df64`
 - comunidades maiores: Implementado OK (729) (730), Iniciado e parado no meio (360) (361), lucide-react (327), _shared/auth.ts (325), ref_lib (310), ref_types (306), react (284), framer-motion (271), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), useAuth (255), react-router-dom (234)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -613,6 +613,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `bc04df6` fix: deploy de edge functions volta ao supabase/setup-cli v1 (v3 usa setup-bun, bloqueada pela política de Actions) (#58
 - 2026-12-07 `3b4a29f` fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)
 - 2026-12-06 `e8c0a26` fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)
 - 2026-12-06 `4182290` feat(cadastro): script que padroniza o nome do PA em "Singular | PA Cidade/UF - NN" (#565)
@@ -627,7 +628,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `92538d3` docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)
 - 2026-12-06 `d1a0283` docs(regras): regras do dono para carteira, status do cliente e cadastro de empresas (#555)
 - 2026-12-06 `62a2708` fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)
-- 2026-12-06 `84823ff` fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3b4a29fc6e04765807de60d595f5d1fe4147750d",
+  "commit": "bc04df64d8b6403cace0338b9092ded187bc5b83",
   "branch": "main",
-  "data_commit": "2026-12-07T09:55:04-03:00",
+  "data_commit": "2026-12-07T09:55:42-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc04df6",
+    "data": "2026-12-07",
+    "assunto": "fix: deploy de edge functions volta ao supabase/setup-cli v1 (v3 usa setup-bun, bloqueada pela política de Actions) (#58"
+   },
    {
     "sha": "3b4a29f",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "f3e8270",
     "data": "2026-12-06",
     "assunto": "feat: recalculo em lote de health score e RFM na interface (#525)"
-   },
-   {
-    "sha": "36fef89",
-    "data": "2026-12-06",
-    "assunto": "fix: recarga por chunk antigo passa a ser so do usuario (#526)"
    }
   ],
   "arquivos_mudados_7d": 381,

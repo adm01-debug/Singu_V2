@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3b4a29fc6e04765807de60d595f5d1fe4147750d",
+  "sha": "bc04df64d8b6403cace0338b9092ded187bc5b83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-07 13:05 UTC",
+  "generated_at": "2026-12-07 13:09 UTC",
   "files_total": 4251,
   "code_files": 3762,
   "code_lines": 503914
@@ -319188,10 +319188,19 @@
   }
  },
  "git": {
-  "sha": "3b4a29fc6e04765807de60d595f5d1fe4147750d",
+  "sha": "bc04df64d8b6403cace0338b9092ded187bc5b83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "bc04df6",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: deploy de edge functions volta ao supabase/setup-cli v1 (v3 usa setup-bun, bloqueada pela política de Actions) (#584)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
    {
     "sha": "3b4a29f",
     "date": "2026-12-07",
@@ -319531,21 +319540,6 @@
      "src/hooks/__tests__/support-ticket-insert.contract.test.tsx",
      "src/hooks/useSupportTickets.ts"
     ]
-   },
-   {
-    "sha": "663dfac",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)",
-    "files": [
-     "src/components/company-detail/CompanyDuplicatesPanel.tsx",
-     "src/components/company-detail/CompanyDuplicatesWidget.tsx",
-     "src/components/company-detail/CompanyEnrichedCard.tsx",
-     "src/hooks/useCompaniesCompletoView.ts",
-     "src/hooks/useCompaniesDuplicatasView.ts",
-     "src/hooks/useCompanyIntelligence.ts",
-     "src/hooks/useCompanyViews.contract.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -319586,6 +319580,10 @@
     2
    ],
    [
+    ".github/workflows/deploy-edge-functions.yml",
+    1
+   ],
+   [
     "supabase/migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql",
     1
    ],
@@ -319623,10 +319621,6 @@
    ],
    [
     "tests/rls/user_roles_own_row.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
     1
    ]
   ]
