@@ -1771,7 +1771,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 8,
-   "linhas": 1250,
+   "linhas": 1256,
    "verify_jwt": true,
    "metodos": [
     "DELETE",

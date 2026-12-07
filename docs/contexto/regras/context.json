@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2bca2381149ad71e467cfb0e3d97d8bd935b004b",
+  "sha": "e8c0a263f32feba88fb7fbfca86fd47747affb26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-07 02:21 UTC",
-  "files_total": 4237,
-  "code_files": 3750,
-  "code_lines": 502219
+  "generated_at": "2026-12-07 02:43 UTC",
+  "files_total": 4249,
+  "code_files": 3760,
+  "code_lines": 503793
  },
  "version": "1.3.2",
- "facts_hash": "2331b8e8ad353260",
+ "facts_hash": "8b80bbb3289b2174",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -273,11 +273,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1327,
-   ".tsx": 1265,
-   ".ts": 990,
+   ".sql": 1330,
+   ".tsx": 1267,
+   ".ts": 992,
    ".mjs": 126,
-   ".py": 22,
+   ".py": 25,
    ".js": 18,
    ".cjs": 3
   },
@@ -87176,6 +87176,14 @@
    "vw_interacoes_sem_apelido": {
     "body": "SELECT i.id AS interaction_id, i.contact_id, (c.first_name || ' ') || COALESCE(c.last_name, '') AS full_name, NULL::text AS nome_tratamento, i.company_id, co.nome_crm AS empresa, i.channel AS canal, i.data_interacao, i.created_by, i.usuario_responsavel_id AS vendedor, i.user_id FROM public.interactions i JOIN public.contacts c ON c.id = i.contact_id AND c.user_id = auth.uid() AND c.deleted_at IS NULL LEFT JOIN public.companies co ON co.id = i.company_id AND co.user_id = auth.uid() AND co.deleted_at IS NULL WHERE i.user_id = auth.uid()",
     "src": "supabase/migrations/20261013033428_scoped_dashboard_views_error_log.sql"
+   },
+   "vw_produtos": {
+    "body": "select p.id, p.sku as codigo, p.name as nome, p.description as descricao, p.category as categoria, p.unit_price as preco, p.stock_qty as estoque, p.min_stock as estoque_minimo, p.is_active as ativo, p.updated_at as atualizado_em from public.products p",
+    "src": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+   },
+   "v_bitrix_coverage": {
+    "body": "select count(*)::bigint as total, count(*) filter (where c.bitrix_company_id is not null)::bigint as com_vinculo, count(*) filter (where c.bitrix_company_id is null)::bigint as sem_vinculo from public.companies c where public.has_role((select auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
    }
   },
   "sources": [
@@ -88426,7 +88434,9 @@
    "supabase/migrations/20261206210200_rodizio_teto_onda_100.sql",
    "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
    "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql",
-   "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
+   "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
+   "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
   ],
   "rls": {
    "_migration_cdc_checkpoint": "enabled",
@@ -100768,6 +100778,38 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vw_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "vw_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_bitrix_coverage",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "v_bitrix_coverage",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
    }
   ],
   "raises": [
@@ -104858,9 +104900,14 @@
      "voice-to-text"
     ],
     "rpc_transitive": [
+     "get_bottleneck_analysis",
+     "get_executive_kpis",
+     "get_month_closing_projection",
+     "get_revenue_forecast",
+     "get_team_quota_status",
      "has_role"
     ],
-    "deps_count": 116
+    "deps_count": 118
    },
    {
     "path": "",
@@ -109964,7 +110011,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1058,
+  "components_count": 1060,
   "hooks": [
    {
     "name": "useContacts",
@@ -111851,6 +111898,10 @@
     "file": "src/hooks/useMQL.ts"
    },
    {
+    "name": "useManagementPanel",
+    "file": "src/hooks/useManagementPanel.ts"
+   },
+   {
     "name": "useMarkObjectionHandled",
     "file": "src/hooks/useMarkObjectionHandled.ts"
    },
@@ -113456,8 +113507,8 @@
   },
   {
    "module": "scripts",
-   "files": 317,
-   "lines": 52259,
+   "files": 320,
+   "lines": 53144,
    "tables": [
     "__proto__",
     "a",
@@ -113774,8 +113825,8 @@
   },
   {
    "module": "src/components",
-   "files": 1058,
-   "lines": 156754,
+   "files": 1060,
+   "lines": 157006,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -114229,8 +114280,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 496,
-   "lines": 63713,
+   "files": 498,
+   "lines": 63999,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -114807,7 +114858,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 35232,
+   "lines": 35235,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -115167,7 +115218,7 @@
   {
    "module": "supabase/functions",
    "files": 196,
-   "lines": 29970,
+   "lines": 29976,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -115456,8 +115507,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1149,
-   "lines": 107689,
+   "files": 1151,
+   "lines": 107747,
    "tables": [
     "users"
    ],
@@ -115564,8 +115615,8 @@
   },
   {
    "module": "tests",
-   "files": 75,
-   "lines": 6842,
+   "files": 76,
+   "lines": 6926,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -115668,6 +115719,7 @@
     "tests/rls/sequence_relation.sql",
     "tests/rls/sequence_write_fences.sql",
     "tests/rls/signup_profile_contract.sql",
+    "tests/rls/user_roles_own_row.sql",
     "tests/rls/validation_delivery_atomic.sql",
     "tests/rls/fixtures/contact-relation-version-fixture.sql",
     "tests/security/xss-sanitization.test.ts",
@@ -121860,6 +121912,10 @@
    "SECRET_KEY": [
     "scripts/maintenance/tests/configuration.mjs"
    ],
+   "SINGU_DB_URL": [
+    "scripts/receita/preencher_receita_bigquery.py",
+    "scripts/receita/renomear_pa_padrao.py"
+   ],
    "SINGU_REPO_ROOT": [
     "scripts/check-supabase-project-ref.test.mjs"
    ],
@@ -122338,6 +122394,9 @@
    "get_ai_gateway_partition_stats": [
     "src/hooks/useAiGatewayPartitionStats.ts"
    ],
+   "get_bottleneck_analysis": [
+    "src/hooks/useManagementPanel.ts"
+   ],
    "get_buyer_document_path": [
     "src/hooks/useDealRooms.ts"
    ],
@@ -122368,6 +122427,9 @@
    "get_deal_room_by_token": [
     "src/hooks/useDealRooms.ts"
    ],
+   "get_executive_kpis": [
+    "src/hooks/useManagementPanel.ts"
+   ],
    "get_funnel_leakage_analysis": [
     "src/hooks/useVazamentosFunil.ts"
    ],
@@ -122386,6 +122448,9 @@
    "get_marketing_funnel_stats": [
     "src/hooks/useMarketingInsights.ts"
    ],
+   "get_month_closing_projection": [
+    "src/hooks/useManagementPanel.ts"
+   ],
    "get_orphan_contacts": [
     "src/hooks/usePendenciasCadastro.ts"
    ],
@@ -122397,6 +122462,9 @@
    ],
    "get_reactivation_candidates": [
     "src/hooks/useVazamentosFunil.ts"
+   ],
+   "get_revenue_forecast": [
+    "src/hooks/useManagementPanel.ts"
    ],
    "get_rpc_perf_stats": [
     "src/hooks/useRpcPerfStats.ts"
@@ -122421,6 +122489,9 @@
    ],
    "get_stale_companies": [
     "src/hooks/useCarteiraParada.ts"
+   ],
+   "get_team_quota_status": [
+    "src/hooks/useManagementPanel.ts"
    ],
    "get_territories": [
     "supabase/functions/territory-optimization/index.ts"
@@ -127628,6 +127699,10 @@
     "msg": "storage list: resposta inesperada (não é lista)"
    },
    {
+    "file": "scripts/receita/renomear_pa_padrao.py",
+    "msg": "extra_data_rf em formato desconhecido"
+   },
+   {
     "file": "scripts/rls-matrix/check-rls-baseline.mjs",
     "msg": "baseline ${ARQ} sem "
    },
@@ -128566,6 +128641,10 @@
    {
     "file": "src/components/onboarding/steps/ImportStep.tsx",
     "msg": "Nenhum contato válido encontrado no arquivo"
+   },
+   {
+    "file": "src/components/performance/ManagementPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/pipeline/CreateDealWidget.tsx",
@@ -156523,6 +156602,11 @@
     "value": "5"
    },
    {
+    "file": "src/hooks/useManagementPanel.ts",
+    "name": "STALE",
+    "value": "5"
+   },
+   {
     "file": "src/hooks/useMttaSlaBreachSnapshot.ts",
     "name": "SLA_MINUTES",
     "value": "30"
@@ -180347,6 +180431,34 @@
     "name": "compactRatio=1 desabilita o ajuste de densidade"
    },
    {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "ManagementPanel"
+   },
+   {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "admin vê os blocos com os valores"
+   },
+   {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "não-admin não vê nada"
+   },
+   {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "enquanto confere o papel, não renderiza"
+   },
+   {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "previsão sem histórico mostra explicação, não zeros"
+   },
+   {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "erro em um bloco mostra alerta com retentativa e não derruba os outros"
+   },
+   {
+    "file": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+    "name": "metas vazias mostram texto de vazio"
+   },
+   {
     "file": "src/components/pipeline/CreateDealWidget.contract.test.tsx",
     "name": "Criação de oportunidade com o contrato da RPC"
    },
@@ -185845,6 +185957,58 @@
    {
     "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "parseExecutiveKpis"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "normaliza o payload real, mantendo nulos onde o banco devolve null"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "não quebra com entrada inválida"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "converte número vindo como texto (numeric do Postgres)"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "parseMonthClosing"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "lê o payload real e aparda o espaço duplo do nome do mês"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "entrada inválida vira zeros e texto vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "parseRevenueForecast"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "preserva null como null (sem histórico), em vez de virar 0"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "lista ausente vira array vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "formatadores"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "fmtMoeda usa travessão para nulo e separador pt-BR"
+   },
+   {
+    "file": "src/hooks/__tests__/useManagementPanel.test.ts",
+    "name": "fmtMes formata em UTC, sem escorregar para o mês anterior"
    },
    {
     "file": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
@@ -215727,6 +215891,14 @@
    "vw_interacoes_sem_apelido": {
     "body": "SELECT i.id AS interaction_id, i.contact_id, (c.first_name || ' ') || COALESCE(c.last_name, '') AS full_name, NULL::text AS nome_tratamento, i.company_id, co.nome_crm AS empresa, i.channel AS canal, i.data_interacao, i.created_by, i.usuario_responsavel_id AS vendedor, i.user_id FROM public.interactions i JOIN public.contacts c ON c.id = i.contact_id AND c.user_id = auth.uid() AND c.deleted_at IS NULL LEFT JOIN public.companies co ON co.id = i.company_id AND co.user_id = auth.uid() AND co.deleted_at IS NULL WHERE i.user_id = auth.uid()",
     "src": "supabase/migrations/20261013033428_scoped_dashboard_views_error_log.sql"
+   },
+   "vw_produtos": {
+    "body": "select p.id, p.sku as codigo, p.name as nome, p.description as descricao, p.category as categoria, p.unit_price as preco, p.stock_qty as estoque, p.min_stock as estoque_minimo, p.is_active as ativo, p.updated_at as atualizado_em from public.products p",
+    "src": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+   },
+   "v_bitrix_coverage": {
+    "body": "select count(*)::bigint as total, count(*) filter (where c.bitrix_company_id is not null)::bigint as com_vinculo, count(*) filter (where c.bitrix_company_id is null)::bigint as sem_vinculo from public.companies c where public.has_role((select auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
    }
   },
   "pagination": [
@@ -240761,6 +240933,38 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vw_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "vw_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_bitrix_coverage",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "v_bitrix_coverage",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
    }
   ],
   "guards": [
@@ -246319,6 +246523,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_bottleneck_analysis` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useManagementPanel.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_churn_analysis` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useRiscoChurn.ts"
@@ -246343,6 +246554,13 @@
     "msg": "RPC `get_customer_concentration` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useConcentracaoCarteira.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_executive_kpis` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useManagementPanel.ts"
     ]
    },
    {
@@ -246382,6 +246600,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_month_closing_projection` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useManagementPanel.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_orphan_contacts` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/usePendenciasCadastro.ts"
@@ -246403,9 +246628,23 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `get_revenue_forecast` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useManagementPanel.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_stale_companies` chamada mas não definida nas migrations/types",
     "where": [
      "src/hooks/useCarteiraParada.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_team_quota_status` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useManagementPanel.ts"
     ]
    },
    {
@@ -252409,6 +252648,69 @@
    "path": "scripts/migration/verify/tests/fixtures/dados.sql",
    "lines": 108,
    "is_test": true
+  },
+  "scripts/receita/preencher_receita_bigquery.py": {
+   "path": "scripts/receita/preencher_receita_bigquery.py",
+   "lines": 265,
+   "exports": [
+    "def data_base_mais_recente",
+    "def consultar_receita",
+    "def montar_preenchimento",
+    "def divergencias",
+    "def gravar",
+    "def main"
+   ],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "rule_comments": [
+    ") > 1000000 order by data desc limit 1\"\"\""
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/receita/renomear_pa_padrao.py": {
+   "path": "scripts/receita/renomear_pa_padrao.py",
+   "lines": 543,
+   "exports": [
+    "def norm",
+    "def inteiro",
+    "def uf_do_cep",
+    "def como_dict",
+    "class Base",
+    "def limpar_singular",
+    "def carregar_planilhas",
+    "def fontes_cidade",
+    "def sistema_coop",
+    "def fora_de_credito",
+    "def nome_final",
+    "def grupo_a",
+    "def escolher",
+    "def grupo_b",
+    "def analisar",
+    "def gravar_csv",
+    "def relatorio",
+    "def extra_com_registro",
+    "def aplicar",
+    "def reverter",
+    "def main"
+   ],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "errors": [
+    "extra_data_rf em formato desconhecido"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/receita/test_renomear_pa_padrao.py": {
+   "path": "scripts/receita/test_renomear_pa_padrao.py",
+   "lines": 77,
+   "exports": [
+    "class BaseFalsa",
+    "def pa",
+    "class TestRegras"
+   ],
+   "doc": "Testes das regras puras de renomear_pa_padrao.py (sem banco). Rodar: python3 -m unittest scripts/receita/test_renomear_pa_padrao.py"
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
@@ -266670,11 +266972,38 @@
     "transition={{ delay: 0.5 + index * 0.1 }}"
    ]
   },
+  "src/components/performance/ManagementPanel.tsx": {
+   "path": "src/components/performance/ManagementPanel.tsx",
+   "lines": 179,
+   "exports": [
+    "function ManagementPanel"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/performance/SellerCoachingPanel.tsx": {
    "path": "src/components/performance/SellerCoachingPanel.tsx",
    "lines": 143,
    "exports": [
     "function SellerCoachingPanel"
+   ]
+  },
+  "src/components/performance/__tests__/ManagementPanel.render.test.tsx": {
+   "path": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "ManagementPanel",
+    "admin vê os blocos com os valores",
+    "não-admin não vê nada",
+    "enquanto confere o papel, não renderiza",
+    "previsão sem histórico mostra explicação, não zeros",
+    "erro em um bloco mostra alerta com retentativa e não derruba os outros",
+    "metas vazias mostram texto de vazio"
    ]
   },
   "src/components/pipeline/CreateDealWidget.contract.test.tsx": {
@@ -284553,6 +284882,40 @@
     "200"
    ]
   },
+  "src/hooks/useManagementPanel.ts": {
+   "path": "src/hooks/useManagementPanel.ts",
+   "lines": 200,
+   "exports": [
+    "interface ExecutiveKpis",
+    "interface MonthClosingProjection",
+    "interface RevenueForecastMonth",
+    "interface RevenueForecast",
+    "interface TeamQuotaRow",
+    "interface BottleneckRow",
+    "function parseExecutiveKpis",
+    "function parseMonthClosing",
+    "function parseRevenueForecast",
+    "function fmtMoeda",
+    "function fmtMes",
+    "function useManagementPanel"
+   ],
+   "rpc": [
+    "get_bottleneck_analysis",
+    "get_executive_kpis",
+    "get_month_closing_projection",
+    "get_revenue_forecast",
+    "get_team_quota_status"
+   ],
+   "params": [
+    {
+     "name": "STALE",
+     "value": "5"
+    }
+   ],
+   "hooks": [
+    "useManagementPanel"
+   ]
+  },
   "src/hooks/useMarkObjectionHandled.ts": {
    "path": "src/hooks/useMarkObjectionHandled.ts",
    "lines": 149,
@@ -292579,6 +292942,26 @@
     "propaga erro do RPC"
    ]
   },
+  "src/hooks/__tests__/useManagementPanel.test.ts": {
+   "path": "src/hooks/__tests__/useManagementPanel.test.ts",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "parseExecutiveKpis",
+    "normaliza o payload real, mantendo nulos onde o banco devolve null",
+    "não quebra com entrada inválida",
+    "converte número vindo como texto (numeric do Postgres)",
+    "parseMonthClosing",
+    "lê o payload real e aparda o espaço duplo do nome do mês",
+    "entrada inválida vira zeros e texto vazio",
+    "parseRevenueForecast",
+    "preserva null como null (sem histórico), em vez de virar 0",
+    "lista ausente vira array vazio",
+    "formatadores",
+    "fmtMoeda usa travessão para nulo e separador pt-BR",
+    "fmtMes formata em UTC, sem escorregar para o mês anterior"
+   ]
+  },
   "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx": {
    "path": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
    "lines": 120,
@@ -297590,7 +297973,7 @@
   },
   "src/pages/Performance.tsx": {
    "path": "src/pages/Performance.tsx",
-   "lines": 246,
+   "lines": 249,
    "exports": [
     "function Performance"
    ]
@@ -306291,7 +306674,7 @@
   },
   "supabase/functions/external-data/tables.ts": {
    "path": "supabase/functions/external-data/tables.ts",
-   "lines": 291,
+   "lines": 297,
    "exports": [
     "const ALLOWED_RPCS",
     "type AllowedRpc",
@@ -317909,6 +318292,14 @@
    "lines": 476,
    "uses_service_role": true
   },
+  "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql": {
+   "path": "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
+   "lines": 33
+  },
+  "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql": {
+   "path": "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql",
+   "lines": 25
+  },
   "supabase/tests/check-rls-coverage.sql": {
    "path": "supabase/tests/check-rls-coverage.sql",
    "lines": 140,
@@ -318589,6 +318980,11 @@
    "lines": 31,
    "is_test": true
   },
+  "tests/rls/user_roles_own_row.sql": {
+   "path": "tests/rls/user_roles_own_row.sql",
+   "lines": 84,
+   "is_test": true
+  },
   "tests/rls/validation_delivery_atomic.sql": {
    "path": "tests/rls/validation_delivery_atomic.sql",
    "lines": 111,
@@ -318647,10 +319043,76 @@
   }
  },
  "git": {
-  "sha": "2bca2381149ad71e467cfb0e3d97d8bd935b004b",
+  "sha": "e8c0a263f32feba88fb7fbfca86fd47747affb26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e8c0a26",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)",
+    "files": [
+     "supabase/functions/external-data/tables.ts",
+     "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql"
+    ]
+   },
+   {
+    "sha": "4182290",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(cadastro): script que padroniza o nome do PA em \"Singular | PA Cidade/UF - NN\" (#565)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/receita/RENOMEAR_PA.md",
+     "scripts/receita/renomear_pa_padrao.py",
+     "scripts/receita/test_renomear_pa_padrao.py"
+    ]
+   },
+   {
+    "sha": "a295a5a",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(receita): script que completa dados vazios da Receita pelo BigQuery (#564)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/receita/README.md",
+     "scripts/receita/preencher_receita_bigquery.py"
+    ]
+   },
+   {
+    "sha": "6e887be",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(rls): baseline de user_roles aceita a própria linha da conta de CI (#560)",
+    "files": [
+     "scripts/rls-matrix/rls-baseline.json",
+     "tests/rls/user_roles_own_row.sql"
+    ]
+   },
+   {
+    "sha": "8b8060a",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(erp): cria vw_produtos e libera na external-data para a aba Produtos carregar (#573)",
+    "files": [
+     "supabase/functions/external-data/tables.ts",
+     "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql"
+    ]
+   },
+   {
+    "sha": "40ebce5",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(performance): painel \"Visão da gestão\" com KPIs, fechamento do mês, metas e gargalos (#575)",
+    "files": [
+     "src/components/performance/ManagementPanel.tsx",
+     "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+     "src/hooks/__tests__/useManagementPanel.test.ts",
+     "src/hooks/useManagementPanel.ts",
+     "src/pages/Performance.tsx"
+    ]
+   },
    {
     "sha": "2bca238",
     "date": "2026-12-06",
@@ -318940,92 +319402,9 @@
      "src/pages/Insights.tsx",
      "supabase/functions/generate-insights/index.ts"
     ]
-   },
-   {
-    "sha": "a9b50b7",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)",
-    "files": [
-     "src/components/security/ActiveSessionsDialog.tsx",
-     "src/components/security/ChangePasswordDialog.tsx",
-     "src/components/security/ConfigSecurityActions.test.tsx",
-     "src/components/security/DeleteAccountDialog.tsx",
-     "src/hooks/useKnownDevices.ts",
-     "src/pages/configuracoes/ConfigSecurityTab.tsx"
-    ]
-   },
-   {
-    "sha": "7e3ca88",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs: relatório de auditoria docs × realidade (946 itens pendentes) (#510)",
-    "files": [
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
-    ]
-   },
-   {
-    "sha": "41f8583",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: jobs comportamentais autenticam com credencial interna unica (F/F05, F/F06, F/F12) (#506)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
-     "supabase/functions/_shared/validation-contract_test.ts",
-     "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
-     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
-     "supabase/functions/conversation-analyzer/index.ts",
-     "supabase/functions/process-behavioral-regen-queue/index.ts",
-     "supabase/functions/weekly-digest/index.ts"
-    ]
-   },
-   {
-    "sha": "14d6c5e",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: credencial interna avaliada antes do payload nos perfis comportamentais (F/S2) (#507)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/_shared/auth_test.ts",
-     "supabase/functions/_shared/validation-contract_test.ts",
-     "supabase/functions/generate-behavioral-profile/index.ts"
-    ]
-   },
-   {
-    "sha": "9cc723f",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(fila): alvo invalido na DLQ e lease vencido de volta ao worker (EF-8 EF-10) (#504)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/best-effort-write_test.ts",
-     "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
-     "supabase/functions/_shared/validation-lease-contract_test.ts",
-     "supabase/functions/process-webhook-dlq/destino.ts",
-     "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",
-     "supabase/functions/process-webhook-dlq/index.ts",
-     "supabase/functions/smart-notify/index.ts",
-     "supabase/migrations/20261204100000_claim_validation_batch_reclaim_lease.sql",
-     "supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql"
-    ]
-   },
-   {
-    "sha": "e4b9088",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): suite Deno roda os contratos de lease e de destino da DLQ (#501)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
-   [
-    ".github/workflows/ci.yml",
-    6
-   ],
    [
     "src/pages/CustomerSuccess.tsx",
     4
@@ -319035,11 +319414,15 @@
     3
    ],
    [
-    "supabase/functions/process-webhook-dlq/index.ts",
+    "supabase/functions/external-data/tables.ts",
     2
    ],
    [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -319063,43 +319446,43 @@
     2
    ],
    [
-    "supabase/functions/_shared/validation-contract_test.ts",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
+    "supabase/migrations/20261207011915_v_bitrix_coverage_qualidade_cadastral.sql",
     1
    ],
    [
-    "src/hooks/useRapportIntelMutation.ts",
+    "scripts/receita/RENOMEAR_PA.md",
     1
    ],
    [
-    "src/hooks/useRapportIntelView.ts",
+    "scripts/receita/renomear_pa_padrao.py",
     1
    ],
    [
-    "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
+    "scripts/receita/test_renomear_pa_padrao.py",
     1
    ],
    [
-    "src/hooks/useEdgeFunctionActions.ts",
+    "scripts/receita/README.md",
     1
    ],
    [
-    "src/lib/__tests__/socialPlatform.test.ts",
+    "scripts/receita/preencher_receita_bigquery.py",
     1
    ],
    [
-    "src/lib/socialPlatform.ts",
+    "scripts/rls-matrix/rls-baseline.json",
     1
    ],
    [
-    "docs/qa/functions-authenticated-allowlist.md",
+    "tests/rls/user_roles_own_row.sql",
     1
    ],
    [
-    "docs/qa/security-definer-audit.md",
+    "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
+    1
+   ],
+   [
+    "src/components/performance/ManagementPanel.tsx",
     1
    ]
   ]

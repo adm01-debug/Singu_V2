@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1115,
+ "total": 1116,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -12517,6 +12517,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/performance/ManagementPanel.tsx",
+   "exports": [
+    "ManagementPanel"
+   ],
+   "export_default": null,
+   "linhas": 179,
+   "dominio": "components/performance",
+   "hooks_locais": [
+    "useManagementPanel"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/performance/SellerCoachingPanel.tsx",
    "exports": [
     "SellerCoachingPanel"
@@ -14642,7 +14658,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 573,
+   "usado_por": 574,
    "orfao": false
   },
   {
@@ -14657,7 +14673,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 560,
+   "usado_por": 561,
    "orfao": false
   },
   {
@@ -14692,7 +14708,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 615,
+   "usado_por": 616,
    "orfao": false
   },
   {
@@ -15147,7 +15163,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 111,
+   "usado_por": 112,
    "orfao": false
   },
   {
@@ -15477,7 +15493,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 229,
+   "usado_por": 230,
    "orfao": false
   },
   {
@@ -15988,7 +16004,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 343,
+   "usado_por": 344,
    "orfao": false
   },
   {
@@ -18079,7 +18095,7 @@
     "Performance"
    ],
    "export_default": "Performance",
-   "linhas": 246,
+   "linhas": 249,
    "dominio": "pages",
    "hooks_locais": [
     "usePerformanceMetrics"

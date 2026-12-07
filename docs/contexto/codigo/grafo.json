@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2080,
- "arestas": 9093,
+ "nos": 2084,
+ "arestas": 9103,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 615
+   "importado_por": 616
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 574
+   "importado_por": 575
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 561
+   "importado_por": 562
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,15 +22,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 356
+   "importado_por": 357
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 346
+   "importado_por": 347
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 229
+   "importado_por": 230
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 111
+   "importado_por": 112
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -145,11 +145,11 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 27
+   "arquivo": "src/hooks/useIsAdmin.ts",
+   "importado_por": 28
   },
   {
-   "arquivo": "src/hooks/useIsAdmin.ts",
+   "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 27
   },
   {

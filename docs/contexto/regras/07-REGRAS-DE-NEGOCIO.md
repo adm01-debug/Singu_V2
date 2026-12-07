@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bca238114` · branch `main` · 2026-12-07 02:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e8c0a263f3` · branch `main` · 2026-12-07 02:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2847,6 +2847,8 @@ _nenhum item encontrado_
 | `vw_contacts_sem_apelido` | `SELECT ct.id AS contact_id, ct.full_name, ct.first_name, ct.nome_tratamento, ct.apelido, ct.cargo, (SELECT ce.email FROM public.contact_emails ce WHERE ce.contact_id = ct.id AND ce.is_primary = true LIMIT 1) AS email, (SELECT cp.numero_normalizado FROM public.contact_phones cp WHERE cp.contact_id = …` |
 | `vw_pending_followups` | `SELECT i.id AS interaction_id, i.contact_id, COALESCE(c.full_name, (c.first_name \|\| ' ') \|\| c.last_name) AS contact_name, (SELECT ce.email FROM public.contact_emails ce WHERE ce.contact_id = c.id AND ce.is_primary = true LIMIT 1) AS contact_email, COALESCE(co.nome_crm, co.razao_social) AS company_na …` |
 | `vw_interacoes_sem_apelido` | `SELECT i.id AS interaction_id, i.contact_id, (c.first_name \|\| ' ') \|\| COALESCE(c.last_name, '') AS full_name, NULL::text AS nome_tratamento, i.company_id, co.nome_crm AS empresa, i.channel AS canal, i.data_interacao, i.created_by, i.usuario_responsavel_id AS vendedor, i.user_id FROM public.interacti …` |
+| `vw_produtos` | `select p.id, p.sku as codigo, p.name as nome, p.description as descricao, p.category as categoria, p.unit_price as preco, p.stock_qty as estoque, p.min_stock as estoque_minimo, p.is_active as ativo, p.updated_at as atualizado_em from public.products p` |
+| `v_bitrix_coverage` | `select count(*)::bigint as total, count(*) filter (where c.bitrix_company_id is not null)::bigint as com_vinculo, count(*) filter (where c.bitrix_company_id is null)::bigint as sem_vinculo from public.companies c where public.has_role((select auth.uid()), 'admin'::public.app_role)` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -4025,6 +4027,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/hooks/useInteractions.ts` |
 | `DEFAULT_PER_PAGE` | `25` | `src/hooks/useInteractionsAdvancedFilter.ts` |
 | `STALE` | `5` | `src/hooks/useLeadScoring.ts` |
+| `STALE` | `5` | `src/hooks/useManagementPanel.ts` |
 | `SLA_MINUTES` | `30` | `src/hooks/useMttaSlaBreachSnapshot.ts` |
 | `DEFAULT_SLA_MIN` | `30` | `src/hooks/useMttaSlaThreshold.ts` |
 | `MIN_TEXT_LENGTH` | `100` | `src/hooks/useNLPAutoAnalysis.ts` |
@@ -4897,6 +4900,7 @@ _nenhum item encontrado_
 | origem: ${e instanceof Error ? e.message : e} | `scripts/migration/verify/storage-bytes.ts` |
 | storage list falhou: HTTP ${res.status} | `scripts/migration/verify/storage-public-guard.ts` |
 | storage list: resposta inesperada (não é lista) | `scripts/migration/verify/storage-public-guard.ts` |
+| extra_data_rf em formato desconhecido | `scripts/receita/renomear_pa_padrao.py` |
 | baseline ${ARQ} sem  | `scripts/rls-matrix/check-rls-baseline.mjs` |
 | baseline:  | `scripts/rls-matrix/check-rls-baseline.mjs` |
 | baseline: ${tabela}.${perfil} = ${JSON.stringify(n)} (esperado inteiro >= -1) | `scripts/rls-matrix/check-rls-baseline.mjs` |
@@ -5068,8 +5072,7 @@ _nenhum item encontrado_
 | Já existe um preset com esse nome. | `src/components/ficha-360/SimulationModePanel.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
 | Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
-| Imagem deve ter no máximo 2MB | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +848 linhas — lista completa em `context.json` | |
+| … +850 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5104,7 +5107,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3646 testes em 319 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3666 testes em 321 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5181,6 +5184,7 @@ _nenhum item encontrado_
 | `src/data/__tests__/sleightOfMouth.test.ts` | 13 | Sleight of Mouth Patterns · has exactly 14 patterns (Robert Dilts) · all patterns have matching id and key · all patterns have required string fields … |
 | `src/data/__tests__/vakTemplates.test.ts` | 13 | VAK Adapted Templates · has at least 5 templates · all templates have unique IDs · all templates have base title … |
 | `src/hooks/__tests__/canonical-next-action-contract.test.tsx` | 13 | Contrato real da próxima melhor ação · confirma pelo ID persistido enviado pelo produtor e mantém o escopo do contato · envia contactId e recupera o ID persistido quando o produtor não retorna ID · rejeita resposta incompatível sem anunciar sucesso: %j … |
+| `src/hooks/__tests__/useManagementPanel.test.ts` | 13 | parseExecutiveKpis · normaliza o payload real, mantendo nulos onde o banco devolve null · não quebra com entrada inválida · converte número vindo como texto (numeric do Postgres) … |
 | `src/lib/__tests__/carnegieMessageReview.test.ts` | 13 | revisarMensagemCarnegie · devolve null para texto vazio ou só com espaços · não inventa nota quando o texto não traz nenhum sinal · aponta ordens diretas e conta como ponto de atenção … |
 | `src/test/providers.test.ts` | 13 | Provider Hierarchy Guard · validateProviderOrder · deve aceitar a ordem correta sem violações · deve detectar AuthProvider sem BrowserRouter acima … |
 | `scripts/check-backend-linter-baseline.test.mjs` | 12 | o teto do script é o documentado em linter-baseline.md · no teto: aprova e mostra a comparação · acima do teto: exit 1 com a contagem no stderr · abaixo do teto: aprova e avisa para apertar o ratchet … |
@@ -5256,6 +5260,7 @@ _nenhum item encontrado_
 | `src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx` | 7 | CampaignDetailDrawer · returns null when no campaign provided · renders campaign name, subject and computed metric percentages · shows the send CTA only for drafts and triggers mutation on click … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.density.test.tsx` | 7 | InfiniteScrollSentinel — densidade ambiente · usa  · lê  · DensityProvider tem prioridade sobre localStorage … |
 | `src/components/layout/__tests__/SidebarPendingBadge.test.tsx` | 7 | Badge de pendência do menu lateral · mostra a contagem de tarefas atrasadas · corta em 9+ acima de nove · não mostra nada com zero pendências — nunca um  … |
+| `src/components/performance/__tests__/ManagementPanel.render.test.tsx` | 7 | ManagementPanel · admin vê os blocos com os valores · não-admin não vê nada · enquanto confere o papel, não renderiza … |
 | `src/components/security/ConfigSecurityActions.test.tsx` | 7 | Configurações › Segurança: alterar senha · recusa senha fora da política sem chamar o Supabase · recusa quando a confirmação não coincide · troca a senha no Supabase quando a política é atendida … |
 | `src/data/__tests__/cognitiveBiasesData.test.ts` | 7 | Cognitive Biases Data Integrity · has at least 4 bias categories · all categories have required fields · all category colors are valid tailwind classes … |
 | `src/hooks/__tests__/matriz-conflitos-gatilhos.test.ts` | 7 | união das matrizes de gatilhos · não perde nenhum conflito que já estava em uso · não perde nenhuma sinergia que já estava em uso · amplia de fato a cobertura de conflitos … |
@@ -5406,9 +5411,7 @@ _nenhum item encontrado_
 | `src/components/crm/commercial/components/SocialMatchDetails.test.tsx` | 2 | SocialMatchDetails · mostra o insight vindo de social_behavior_analysis com rotulo legivel |
 | `src/components/csat/CSATPanel.contract.test.tsx` | 2 | Registro manual de satisfação · oferece criar uma pesquisa e mantém a nota selecionada até confirmar a gravação |
 | `src/components/layout/Header.search.test.tsx` | 2 | Pesquisa contextual do cabeçalho · restaura o termo recebido e acompanha mudanças de contexto e limpeza |
-| `src/components/quick-add/__tests__/QuickAddMenuTrigger.test.tsx` | 2 | Criação rápida no cabeçalho do menu lateral · %s despacha %s |
-| `src/hooks/useBulkImport.test.ts` | 2 | mapImportBatch · preserva o número original das linhas válidas após descartar uma linha inválida |
-| … +19 linhas — lista completa em `context.json` | | |
+| … +21 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

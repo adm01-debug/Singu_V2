@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2bca2381149ad71e467cfb0e3d97d8bd935b004b",
+  "commit": "e8c0a263f32feba88fb7fbfca86fd47747affb26",
   "branch": "main",
-  "data_commit": "2026-12-06T22:48:59-03:00",
+  "data_commit": "2026-12-06T23:31:36-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e8c0a26",
+    "data": "2026-12-06",
+    "assunto": "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)"
+   },
+   {
+    "sha": "4182290",
+    "data": "2026-12-06",
+    "assunto": "feat(cadastro): script que padroniza o nome do PA em \"Singular | PA Cidade/UF - NN\" (#565)"
+   },
+   {
+    "sha": "a295a5a",
+    "data": "2026-12-06",
+    "assunto": "feat(receita): script que completa dados vazios da Receita pelo BigQuery (#564)"
+   },
+   {
+    "sha": "6e887be",
+    "data": "2026-12-06",
+    "assunto": "fix(rls): baseline de user_roles aceita a própria linha da conta de CI (#560)"
+   },
+   {
+    "sha": "8b8060a",
+    "data": "2026-12-06",
+    "assunto": "fix(erp): cria vw_produtos e libera na external-data para a aba Produtos carregar (#573)"
+   },
+   {
+    "sha": "40ebce5",
+    "data": "2026-12-06",
+    "assunto": "feat(performance): painel \"Visão da gestão\" com KPIs, fechamento do mês, metas e gargalos (#575)"
+   },
    {
     "sha": "2bca238",
     "data": "2026-12-06",
@@ -101,39 +131,9 @@
     "sha": "7a84d9f",
     "data": "2026-12-06",
     "assunto": "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)"
-   },
-   {
-    "sha": "2bd8532",
-    "data": "2026-12-06",
-    "assunto": "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)"
-   },
-   {
-    "sha": "54c257e",
-    "data": "2026-12-06",
-    "assunto": "feat: botão calcula o score de fechamento do contato pela RPC do banco (#520)"
-   },
-   {
-    "sha": "05d9206",
-    "data": "2026-12-06",
-    "assunto": "fix: criação de ticket de suporte envia subject e volta a funcionar (#519)"
-   },
-   {
-    "sha": "663dfac",
-    "data": "2026-12-06",
-    "assunto": "fix: card enriquecido e duplicatas de empresa leem as colunas reais das views (FRON-157, FRON-158) (#515)"
-   },
-   {
-    "sha": "f81c014",
-    "data": "2026-12-06",
-    "assunto": "fix: insights de IA sob demanda e persistência à prova de contact_id inválido (IA_I-018) (#513)"
-   },
-   {
-    "sha": "a9b50b7",
-    "data": "2026-12-06",
-    "assunto": "feat: liga os 3 botões da aba Segurança e dá tela aos dispositivos conhecidos (SEGU-058) (#512)"
    }
   ],
-  "arquivos_mudados_7d": 368,
+  "arquivos_mudados_7d": 382,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/company-detail",
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
+    "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 22
+   },
+   {
     "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 21
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 20
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -234,7 +234,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 8
    },
    {
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 7
    },
    {
@@ -264,18 +268,6 @@
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 7
-   },
-   {
-    "arquivo": "inventario/estado/banco.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "inventario/estado/tabelas-uso.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 6
    },
    {
     "arquivo": "src/pages/Empresas.tsx",
@@ -296,6 +288,14 @@
    {
     "arquivo": "supabase/functions/nurturing-runner/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/lacunas/B2_reverificacao_estado_05_10.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -322,24 +322,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4133,
-  "arquivos_codigo": 2422,
-  "linhas_codigo": 441445,
+  "arquivos_total": 4145,
+  "arquivos_codigo": 2429,
+  "linhas_codigo": 442877,
   "rotas": 129,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 80,
   "modulos": 151,
-  "componentes": 1115,
-  "hooks": 441,
+  "componentes": 1116,
+  "hooks": 442,
   "edge_functions": 114,
   "tabelas": 546,
-  "migrations": 1149,
+  "migrations": 1151,
   "cron_jobs": 49,
-  "testes": 344,
+  "testes": 347,
   "workflows": 14,
-  "scripts": 304,
-  "docs_md": 171
+  "scripts": 306,
+  "docs_md": 173
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -614,6 +614,10 @@
    "arquivos": 40,
    "linhas": 5231
   },
+  "scripts/receita": {
+   "arquivos": 3,
+   "linhas": 885
+  },
   "scripts/regras_negocio": {
    "arquivos": 5,
    "linhas": 3166
@@ -659,8 +663,8 @@
    "linhas": 880
   },
   "src/components": {
-   "arquivos": 1058,
-   "linhas": 156754
+   "arquivos": 1060,
+   "linhas": 157006
   },
   "src/config": {
    "arquivos": 1,
@@ -679,8 +683,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 496,
-   "linhas": 63713
+   "arquivos": 498,
+   "linhas": 63999
   },
   "src/integrations": {
    "arquivos": 3,
@@ -696,7 +700,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 35232
+   "linhas": 35235
   },
   "src/store": {
    "arquivos": 1,
@@ -716,7 +720,7 @@
   },
   "supabase/functions": {
    "arquivos": 196,
-   "linhas": 29970
+   "linhas": 29976
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -883,7 +887,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 49
+  "arquivos_acima_500_linhas": 50
  },
  "todos": [
   {
@@ -1152,19 +1156,24 @@
    "batch_calculate_customer_health",
    "calculate_all_rfm",
    "calculate_closing_score",
+   "get_bottleneck_analysis",
    "get_churn_analysis",
    "get_commission_dashboard",
    "get_companies_without_cnpj",
    "get_customer_concentration",
+   "get_executive_kpis",
    "get_funnel_leakage_analysis",
    "get_inactive_companies",
    "get_lead_grade_distribution",
    "get_leads_by_score",
    "get_low_touch_customers",
+   "get_month_closing_projection",
    "get_orphan_contacts",
    "get_pareto_customers",
    "get_reactivation_candidates",
+   "get_revenue_forecast",
    "get_stale_companies",
+   "get_team_quota_status",
    "get_territories",
    "get_territory_performance",
    "get_top_companies_by_interactions",

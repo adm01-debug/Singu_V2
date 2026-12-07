@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2255)",
-   "SQL (1327)",
-   "Markdown (171)",
+   "TypeScript (2259)",
+   "SQL (1330)",
+   "Markdown (173)",
    "Shell (148)",
    "JavaScript (146)",
+   "Python (25)",
    "JSON (22)",
-   "Python (22)",
    "YAML (20)"
   ],
   "linguagem_principal": "TypeScript",
@@ -992,6 +992,7 @@
    "REPO_ROOT",
    "SB_PAT",
    "SB_REF",
+   "SINGU_DB_URL",
    "SNAPSHOT_DIR",
    "SNAPSHOT_EXCLUDE_SCHEMAS",
    "SNAPSHOT_INCLUDE_SCHEMAS",
@@ -1502,12 +1503,12 @@
     "ocorrencias": 39
    },
    {
-    "papel": "system",
+    "papel": "alert",
     "ocorrencias": 32
    },
    {
-    "papel": "alert",
-    "ocorrencias": 31
+    "papel": "system",
+    "ocorrencias": 32
    },
    {
     "papel": "status",

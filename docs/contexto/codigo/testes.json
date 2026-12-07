@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 344,
+ "total": 347,
  "por_tipo": {
   "contrato": 60,
   "e2e": 12,
-  "pytest": 9,
-  "unit": 261
+  "pytest": 10,
+  "unit": 263
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 141
+   "arquivos": 143
   },
   {
    "padrao": "tests/",
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 21
+   "arquivos": 22
   },
   {
    "padrao": "e2e/",
@@ -507,6 +507,13 @@
    "arquivo": "scripts/migration/tests/lib/sigrun.py",
    "tipo": "pytest",
    "linhas": 32,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/receita/test_renomear_pa_padrao.py",
+   "tipo": "pytest",
+   "linhas": 77,
    "testa": [],
    "casos": 0
   },
@@ -1195,6 +1202,16 @@
     "src/components/navigation/ScrollToTopButton.tsx"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/performance/__tests__/ManagementPanel.render.test.tsx",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/components/performance/ManagementPanel.tsx",
+    "src/hooks/useManagementPanel.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/pipeline/CreateDealWidget.contract.test.tsx",
@@ -2010,6 +2027,15 @@
     "src/hooks/useEmpresasPorScore.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useManagementPanel.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/hooks/useManagementPanel.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
@@ -3245,6 +3271,7 @@
   "src/components/layout/sidebarPendingBadges.ts": 1,
   "src/components/navigation/BackButton.tsx": 1,
   "src/components/navigation/ScrollToTopButton.tsx": 1,
+  "src/components/performance/ManagementPanel.tsx": 1,
   "src/components/pipeline/CreateDealWidget.tsx": 1,
   "src/components/pipeline/DealDetailDrawer.tsx": 1,
   "src/components/pipeline/ForecastConfidencePanel.tsx": 1,
@@ -3349,6 +3376,7 @@
   "src/hooks/useKeyboardShortcutsEnhanced.ts": 1,
   "src/hooks/useLuxWebhookConfig.ts": 2,
   "src/hooks/useMQL.ts": 1,
+  "src/hooks/useManagementPanel.ts": 2,
   "src/hooks/useMergeRecords.ts": 2,
   "src/hooks/useMetaprogramAnalysis.ts": 1,
   "src/hooks/useModalHistory.ts": 2,

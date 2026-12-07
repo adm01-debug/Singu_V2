@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 441,
+ "total": 442,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1257,7 +1257,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 343,
+   "usado_por": 344,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -6752,7 +6752,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
     "src/components/admin/SchemaDriftBanner.tsx",
@@ -6765,6 +6765,7 @@
     "src/hooks/useAiGatewayCriticalToast.ts",
     "src/hooks/useDailyKpis.ts",
     "src/hooks/useMFAGuard.ts",
+    "src/hooks/useManagementPanel.ts",
     "src/hooks/useSchemaDriftAlerts.ts",
     "src/pages/AdminAuditTrail.tsx",
     "src/pages/AdminDashboard.tsx",
@@ -7121,6 +7122,34 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/AdminLuxConfig.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useManagementPanel.ts",
+   "hooks_exportados": [
+    "useManagementPanel"
+   ],
+   "linhas": 200,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_bottleneck_analysis",
+    "get_executive_kpis",
+    "get_month_closing_projection",
+    "get_revenue_forecast",
+    "get_team_quota_status"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useIsAdmin",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/performance/ManagementPanel.tsx"
    ],
    "coberto_por_testes": 2
   },

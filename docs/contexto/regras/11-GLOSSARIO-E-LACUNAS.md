@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bca238114` · branch `main` · 2026-12-07 02:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e8c0a263f3` · branch `main` · 2026-12-07 02:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -612,14 +612,14 @@ _nenhum item encontrado_
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `get_bottleneck_analysis` chamada mas não definida nas migrations/types | `src/hooks/useManagementPanel.ts` |
 | rpc | RPC `get_churn_analysis` chamada mas não definida nas migrations/types | `src/hooks/useRiscoChurn.ts` |
 | rpc | RPC `get_commission_dashboard` chamada mas não definida nas migrations/types | `src/hooks/useCommissions.ts` |
 | rpc | RPC `get_companies_without_cnpj` chamada mas não definida nas migrations/types | `src/hooks/usePendenciasCadastro.ts` |
 | rpc | RPC `get_customer_concentration` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
+| rpc | RPC `get_executive_kpis` chamada mas não definida nas migrations/types | `src/hooks/useManagementPanel.ts` |
 | rpc | RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
-| rpc | RPC `get_inactive_companies` chamada mas não definida nas migrations/types | `src/hooks/useCarteiraParada.ts` |
-| rpc | RPC `get_lead_grade_distribution` chamada mas não definida nas migrations/types | `src/hooks/useEmpresasPorScore.ts` |
-| … +91 linhas — lista completa em `context.json` | | |
+| … +96 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

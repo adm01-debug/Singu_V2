@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 304,
+ "total": 306,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -2850,6 +2850,24 @@
    "arquivo": "scripts/monitoring/rpc-plan-exporter.sh",
    "descricao": "rpc-plan-exporter.sh — Prometheus textfile collector para regressões de plano. Rodada 65/10. Exporta, por RPC monitorada, quantas mudanças estruturais de",
    "linhas": 126,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/receita/preencher_receita_bigquery.py",
+   "descricao": "Preenche no Singu os dados da Receita que estão VAZIOS, a partir da base pública simulação (padrão): não grava nada, só gera o relatório",
+   "linhas": 265,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/receita/renomear_pa_padrao.py",
+   "descricao": "Padroniza o nome dos PAs no CRM: \"Sicoob X | PA Cidade/UF - NN\" (regra do dono, 06/12/2026).",
+   "linhas": 543,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -6487,6 +6487,14 @@
   "src/components/onboarding/steps/WelcomeStep.tsx": [
    "src/components/ui/button.tsx"
   ],
+  "src/components/performance/ManagementPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useManagementPanel.ts"
+  ],
   "src/components/performance/SellerCoachingPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -9172,6 +9180,11 @@
    "src/integrations/supabase/types.ts",
    "src/lib/errorMessages.ts"
   ],
+  "src/hooks/useManagementPanel.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useIsAdmin.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useMarkObjectionHandled.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useConversationIntel.ts",
@@ -11251,6 +11264,7 @@
   ],
   "src/pages/Performance.tsx": [
    "src/components/layout/AppLayout.tsx",
+   "src/components/performance/ManagementPanel.tsx",
    "src/components/performance/SellerCoachingPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",

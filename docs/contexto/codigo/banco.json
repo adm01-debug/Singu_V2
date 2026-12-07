@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1149,
+ "migrations": 1151,
  "seeds": [],
  "avisos": [
   "225 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -193,6 +193,7 @@
   "push_subscriptions_safe",
   "slow_queries_audit",
   "users_public",
+  "v_bitrix_coverage",
   "v_contact_behavior_audit",
   "v_contact_personality_audit",
   "v_contact_relatives_audit",
@@ -221,6 +222,7 @@
   "vw_lalamove_plus_alerts",
   "vw_pending_followups",
   "vw_pix_accounts",
+  "vw_produtos",
   "vw_rodizio_bloqueios",
   "vw_rodizio_carga_closers",
   "vw_rodizio_carga_sdrs",
@@ -79155,6 +79157,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_bottleneck_analysis",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_buyer_document_path",
    "definida": true,
    "usada_em": 1
@@ -79205,6 +79212,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_executive_kpis",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_funnel_leakage_analysis",
    "definida": false,
    "usada_em": 1
@@ -79235,6 +79247,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_month_closing_projection",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_orphan_contacts",
    "definida": false,
    "usada_em": 1
@@ -79251,6 +79268,11 @@
   },
   {
    "nome": "get_reactivation_candidates",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_revenue_forecast",
    "definida": false,
    "usada_em": 1
   },
@@ -79291,6 +79313,11 @@
   },
   {
    "nome": "get_stale_companies",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_team_quota_status",
    "definida": false,
    "usada_em": 1
   },
