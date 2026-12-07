@@ -170,7 +170,6 @@ export async function retryFetch(
       lastErr = err;
       if (attempt === retries) break;
       const msg = err instanceof Error ? (err.name === "TimeoutError" ? "timeout" : err.message) : String(err);
-      // eslint-disable-next-line sonarjs/pseudo-random -- jitter de backoff, não requer aleatoriedade criptográfica (ADR-020)
       const delay = Math.max(esperaServidor, Math.min(ajustes.maxDelayMs, ajustes.baseDelayMs * 2 ** attempt) + Math.random() * (ajustes.baseDelayMs / 2));
       console.warn(`  ↻ retry ${attempt + 1}/${retries} ${rotulo} (${redact(msg)}) em ${Math.round(delay)}ms`);
       await sleep(delay);
