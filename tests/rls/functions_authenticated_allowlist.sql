@@ -53,6 +53,17 @@ INSERT INTO _definer_auth(sig) VALUES
   ('merge_duplicate_companies(p_keep_id uuid, p_merge_id uuid)'),
   ('merge_contacts(p_keep_contact_id uuid, p_merge_contact_id uuid)'),
   ('merge_duplicate_contacts(p_keep_id uuid, p_merge_id uuid)');
+-- Carteira e rodízio (dono, 06/12/2026; migrations 20261206210000..210500): RPCs de escrita que
+-- checam auth.uid()/papel por dentro e helpers de RLS que só devolvem dado do próprio chamador.
+INSERT INTO _definer_auth(sig) VALUES
+  ('rodizio_definir_liberado(p_liberado boolean)'),
+  ('fn_usuario_app_id()'),
+  ('carteira_proteger(p_customer_id uuid)'),
+  ('carteira_desproteger(p_customer_id uuid)'),
+  ('fn_pode_ver_reprovadas_ic()'),
+  ('fn_eh_inteligencia_comercial()'),
+  ('ic_aprovar(p_validacao_id uuid)'),
+  ('ic_reprovar(p_validacao_id uuid, p_motivo text)');
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:

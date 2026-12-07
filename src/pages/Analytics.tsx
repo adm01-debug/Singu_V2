@@ -28,6 +28,7 @@ import { DealVelocityPanel } from '@/components/analytics/DealVelocityPanel';
 import { ClosingScoreRanking } from '@/components/analytics/ClosingScoreRanking';
 import { AccountChurnPredictionPanel } from '@/components/analytics/AccountChurnPredictionPanel';
 import { RFMAnalysisPanel } from '@/components/analytics/RFMAnalysisPanel';
+import { BotaoRecalcularRfmEmpresas } from '@/components/recalculo/BotoesRecalculoEmLote';
 // Lazy-loaded heavy panels (recharts-bound) — split off the Analytics chunk
 const NLPAnalyticsPanel = lazy(() => import('@/components/analytics/NLPAnalyticsPanel').then(m => ({ default: m.NLPAnalyticsPanel })));
 const RfmExternalDashboard = lazy(() => import('@/components/analytics/RfmExternalDashboard'));
@@ -281,6 +282,9 @@ const Analytics = () => {
 
           <TabsContent value="rfm" className="space-y-6">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+              <div className="flex justify-end">
+                <BotaoRecalcularRfmEmpresas />
+              </div>
               <DashboardErrorBoundary sectionName="RFM Dashboard">
                 <Suspense fallback={<Skeleton className="h-64 w-full" />}>
                   <RfmExternalDashboard />

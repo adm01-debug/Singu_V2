@@ -1,9 +1,11 @@
-import { Trophy, Eye, Ear, Hand } from 'lucide-react';
+import { Trophy, Eye, Ear, Hand, RefreshCw } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { ExternalDataCard } from '@/components/ui/external-data-card';
 import { useClosingScoreView } from '@/hooks/useClosingScoreView';
+import { useCalcularClosingScore } from '@/hooks/useCalcularClosingScore';
 
 interface Props {
   contactId: string;
@@ -11,8 +13,43 @@ interface Props {
 
 export function ClosingScoreCard({ contactId }: Props) {
   const { data, isLoading, error, refetch } = useClosingScoreView(contactId);
+  const calcular = useCalcularClosingScore(contactId);
 
   const icon = <Trophy className="h-4 w-4 text-warning" />;
+
+  const botaoCalcular = (
+    <Button
+      variant="outline"
+      size="sm"
+      className="h-7 w-full gap-1 text-xs"
+      disabled={calcular.isPending}
+      onClick={() => calcular.mutate()}
+    >
+      <RefreshCw className={`h-3 w-3 ${calcular.isPending ? 'animate-spin' : ''}`} />
+      {calcular.isPending ? 'Calculando...' : data ? 'Recalcular score' : 'Calcular score'}
+    </Button>
+  );
+
+  // Sem score ainda: calculate_closing_score nunca rodou para este contato,
+  // entao a view nao devolve linha. O botao e a unica forma de popular.
+  if (!isLoading && !error && !data) {
+    return (
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 text-sm">
+            {icon}
+            Score de Fechamento
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="py-2 text-center text-xs text-muted-foreground">
+            Este contato ainda não tem score de fechamento calculado.
+          </p>
+          {botaoCalcular}
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <ExternalDataCard
@@ -77,6 +114,8 @@ export function ClosingScoreCard({ contactId }: Props) {
                 {data.interactions_30d} interações nos últimos 30 dias
               </p>
             )}
+
+            {botaoCalcular}
           </CardContent>
         </Card>
       )}

@@ -1,7 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Shield } from 'lucide-react';
 import { MFAEnrollmentBanner } from '@/components/security/MFAEnrollmentBanner';
+import { ChangePasswordDialog } from '@/components/security/ChangePasswordDialog';
+import { ActiveSessionsDialog } from '@/components/security/ActiveSessionsDialog';
+import { DeleteAccountDialog } from '@/components/security/DeleteAccountDialog';
 
 export function ConfigSecurityTab() {
   return (
@@ -24,7 +26,7 @@ export function ConfigSecurityTab() {
                 <p className="font-medium">Alterar Senha</p>
                 <p className="text-sm text-muted-foreground">Atualize sua senha de acesso</p>
               </div>
-              <Button variant="outline" size="sm">Alterar</Button>
+              <ChangePasswordDialog />
             </div>
           </div>
 
@@ -32,9 +34,9 @@ export function ConfigSecurityTab() {
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <p className="font-medium">Sessões Ativas</p>
-                <p className="text-sm text-muted-foreground">Gerencie os dispositivos conectados à sua conta</p>
+                <p className="text-sm text-muted-foreground">Veja os dispositivos conectados e encerre outras sessões</p>
               </div>
-              <Button variant="outline" size="sm">Ver Sessões</Button>
+              <ActiveSessionsDialog />
             </div>
           </div>
 
@@ -42,9 +44,9 @@ export function ConfigSecurityTab() {
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <p className="font-medium text-destructive">Excluir Conta</p>
-                <p className="text-sm text-muted-foreground">Exclua permanentemente sua conta e todos os dados</p>
+                <p className="text-sm text-muted-foreground">Registre o pedido de exclusão da conta para o administrador</p>
               </div>
-              <Button variant="destructive" size="sm">Excluir</Button>
+              <DeleteAccountDialog />
             </div>
           </div>
         </div>

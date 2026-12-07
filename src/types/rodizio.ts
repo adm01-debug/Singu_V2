@@ -58,7 +58,8 @@ export interface RodizioStagingRow {
 }
 
 export type ExecucaoTipo = 'CLOSER' | 'SDR' | 'SEGMENTAR' | 'DISTRIBUICAO_INICIAL';
-export type ExecucaoModo = 'DRY_RUN' | 'REAL' | 'ROLLBACK';
+/** TRAVADO = tick do rodízio que não rodou (sem compras no Singu ou RODIZIO_LIBERADO desligado). */
+export type ExecucaoModo = 'DRY_RUN' | 'REAL' | 'ROLLBACK' | 'TRAVADO';
 
 export interface RodizioExecucao {
   id: string;
@@ -198,6 +199,7 @@ export const EXECUCAO_MODO_LABELS: Record<ExecucaoModo, string> = {
   DRY_RUN: 'Simulação',
   REAL: 'Real',
   ROLLBACK: 'Rollback',
+  TRAVADO: 'Travado',
 };
 
 export const BLOQUEIO_STATUS_LABELS: Record<BloqueioStatus, string> = {

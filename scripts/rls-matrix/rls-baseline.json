@@ -6,9 +6,10 @@
     "regra": "O teste FALHA se qualquer tabela expuser MAIS linhas que o baseline para um perfil. Reduzir exposicao (Fase 3) exige atualizar o baseline no mesmo PR que reduz.",
     "perfis": {
       "anon": "chave publishable, sem login. -1 = sem grant (permission denied) = bom.",
-      "authenticated_sem_role": "usuario logado sem linha em user_roles e sem carteira. E o pior caso realista hoje."
+      "authenticated_sem_role": "usuario logado da conta de CI (TEST_USER_EMAIL), sem carteira. Desde 2026-12-01 essa conta tem 1 papel nao-admin em user_roles: por isso user_roles mostra 1 (a propria linha). Nas demais tabelas os numeros seguem iguais aos de sem papel."
     },
-    "alvo_fase_3": "customers/contact_phones/company_phones concluido em 2026-09-25 (policy admin_select via has_role, mesmo padrao do rodizio) — authenticated_sem_role agora 0. suppliers/carriers seguem pendentes (liberado_comercial)."
+    "alvo_fase_3": "customers/contact_phones/company_phones concluido em 2026-09-25 (policy admin_select via has_role, mesmo padrao do rodizio) — authenticated_sem_role agora 0. suppliers/carriers seguem pendentes (liberado_comercial).",
+    "user_roles_1": "2026-12-06: 0 -> 1 aceito. Nao e vazamento: as policies de SELECT de user_roles (20260323155106, 20260405111318, 20260417104948) so liberam a propria linha (user_id = auth.uid()) ou tudo para admin; useRBAC.tsx depende de ler a propria linha. O que mudou foi a conta de CI, que ganhou 1 papel entre 2026-12-01 12:45 e 17:37 UTC sem migration (run 46705367041). Nao e admin: admin veria todas as linhas e customers/contact_phones/company_phones subiriam. Prova de que ninguem le papel alheio: tests/rls/user_roles_own_row.sql. Tirar o papel da conta de CI faz voltar a 0 (o guard aponta como melhoria)."
   },
   "tabelas": {
     "customers": {
@@ -93,7 +94,7 @@
     },
     "user_roles": {
       "anon": -1,
-      "authenticated_sem_role": 0
+      "authenticated_sem_role": 1
     },
     "login_attempts": {
       "anon": -1,

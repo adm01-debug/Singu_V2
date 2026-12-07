@@ -494,6 +494,14 @@
       "callers": ["scripts/maintenance/maintenance.unit.mjs"]
     },
     {
+      "id": "legacy-745d44d3601d5728",
+      "kind": "legacy",
+      "files": ["supabase/functions/_shared/push_test.ts"],
+      "manual": ["deno", "test", "supabase/functions/_shared/push_test.ts"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-057b3e7a0e2cff3e",
       "kind": "legacy",
       "files": ["scripts/_pgdocs.py"],
@@ -516,6 +524,14 @@
       "manual": ["python3", "scripts/_pgteste.py"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "manual-receita-preencher-bigquery",
+      "kind": "legacy",
+      "files": ["scripts/receita/preencher_receita_bigquery.py"],
+      "manual": ["python3", "scripts/receita/preencher_receita_bigquery.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Completa dados vazios da Receita nos clientes (BigQuery). Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Ver scripts/receita/README.md. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-19a315b6c4a6a564",
@@ -722,6 +738,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-bbb4424394ef4ca1",
+      "kind": "legacy",
+      "files": ["scripts/check-jwt-parity.mjs"],
+      "manual": ["node", "scripts/check-jwt-parity.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-221f5110ed52da22",
+      "kind": "legacy",
+      "files": ["scripts/check-jwt-parity.test.mjs"],
+      "manual": ["node", "--test", "scripts/check-jwt-parity.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-51b9e18f22ee3e3f",
       "kind": "legacy",
       "files": ["scripts/check-publish-gates.test.mjs"],
@@ -788,6 +820,14 @@
       "manual": ["node", "--test", "scripts/gen-supabase-types.test.mjs"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "manual-receita-renomear-pa",
+      "kind": "legacy",
+      "files": ["scripts/receita/renomear_pa_padrao.py", "scripts/receita/test_renomear_pa_padrao.py"],
+      "manual": ["python3", "scripts/receita/renomear_pa_padrao.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Padroniza o nome dos PAs (Sicoob X | PA Cidade/UF - NN). Execução manual com aprovação do dono; simulação por padrão, --aplicar grava e guarda o nome antigo. Ver scripts/receita/RENOMEAR_PA.md. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-4db2dedb3a46bd6d",

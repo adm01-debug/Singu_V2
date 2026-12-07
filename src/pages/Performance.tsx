@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { usePerformanceMetrics } from '@/hooks/usePerformanceMetrics';
 import { SellerCoachingPanel } from '@/components/performance/SellerCoachingPanel';
+import { ManagementPanel } from '@/components/performance/ManagementPanel';
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid,
   PieChart, Pie, Cell,
@@ -192,6 +193,8 @@ export default function Performance() {
         </div>
 
         <SellerCoachingPanel />
+
+        <ManagementPanel />
       </div>
     </AppLayout>
   );

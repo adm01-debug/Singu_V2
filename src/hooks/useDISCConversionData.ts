@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { isConvertedStage, isOpportunityStage } from '@/domain/relationshipStages';
 import { useAuth } from '@/hooks/useAuth';
 import { DISCProfile } from '@/types';
 import { logger } from '@/lib/logger';
@@ -57,10 +58,10 @@ export function useDISCConversionData(period: ConversionPeriod) {
           profileData[discProfile].totalRelationshipScore += contact.relationship_score || 0;
 
           const stage = contact.relationship_stage;
-          if (stage === 'negociando' || stage === 'proposta' || stage === 'fechado') {
+          if (isOpportunityStage(stage)) {
             profileData[discProfile].opportunities++;
           }
-          if (stage === 'fechado' || stage === 'cliente') {
+          if (isConvertedStage(stage)) {
             profileData[discProfile].conversions++;
             profileData[discProfile].closedCount++;
           }
