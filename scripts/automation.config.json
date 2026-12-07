@@ -2742,6 +2742,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/monitoring-lint.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-scan-hardcoded-secrets",
+      "kind": "legacy",
+      "files": ["scripts/monitoring/scan-hardcoded-secrets.sh"],
+      "manual": ["sh", "scripts/monitoring/scan-hardcoded-secrets.sh"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/monitoring-lint.yml (job secret-leak-scan). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-ecb8c419b0a30259",
       "kind": "legacy",
       "files": ["scripts/monitoring/rpc-perf-exporter.sh"],
