@@ -73,7 +73,8 @@ jobs:
             scripts/ci/workflow-invariants.test.mjs \
             scripts/ci/check-claude-md-integrity.test.mjs \
             scripts/check-edge-cors.test.mjs \
-            scripts/check-orphan-modules.test.mjs
+            scripts/check-orphan-modules.test.mjs \
+            scripts/check-promo-tarefas.unit.mjs
 
       - name: Inventário de testes (nenhum teste fora do CI)
         run: node scripts/ci/check-test-inventory.mjs
