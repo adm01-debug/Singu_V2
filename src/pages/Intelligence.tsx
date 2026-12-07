@@ -48,8 +48,14 @@ const Intelligence = () => {
   const [params, setParams] = useSearchParams();
   const tabFromUrl = params.get('tab');
   const tab: TabValue = isValidTab(tabFromUrl) ? tabFromUrl : 'graph';
-  // eslint-disable-next-line sonarjs/pseudo-random -- non-security UI/animation/mock/test randomness
-  const [sessionId] = useState(() => Math.random().toString(36).slice(2, 10).toUpperCase());
+  const [sessionId] = useState(() => {
+    // uuid v4 do próprio runtime: identifica a sessão do Hub sem depender de Math.random
+    const uuid = globalThis.crypto?.randomUUID?.();
+    return (uuid ?? `${Date.now().toString(36)}${performance.now().toString(36)}`)
+      .replace(/-/g, '')
+      .slice(0, 8)
+      .toUpperCase();
+  });
   const [contextEntity, setContextEntity] = useState<HistoryEntry | null>(null);
   const { log } = useIntelTelemetry();
   useIntelTabView(tab, log);

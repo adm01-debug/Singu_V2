@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.error("[auto-regen-behavioral-profiles]", requestId, message);
-    return json({ requestId, error: message }, 500);
+    return json({ requestId, error: "internal_error" }, 500);
   }
 });
 

@@ -478,5 +478,8 @@ Deno.serve(async (req: Request) => {
     }
 
     return json({ error: "Use /inbound, /outbound, /open-chat, or /widget" }, 400);
-  } catch (err) { return json({ error: String(err) }, 500); }
+  } catch (err) {
+    console.error("[evolution-bitrix-connector]", err instanceof Error ? err.message : String(err));
+    return json({ error: "internal_error" }, 500);
+  }
 });

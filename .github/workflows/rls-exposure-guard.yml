@@ -24,6 +24,9 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   rls-baseline:
     runs-on: ubuntu-latest

@@ -17,6 +17,9 @@ on:
       - 'docs/runbooks/**'
       - 'scripts/monitoring/**'
 
+permissions:
+  contents: read
+
 jobs:
   promtool:
     runs-on: ubuntu-latest
