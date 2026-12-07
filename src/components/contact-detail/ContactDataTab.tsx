@@ -18,6 +18,10 @@ import { SocialMediaExternalCard } from './data-tab/SocialMediaExternalCard';
 import { ContactEnrichedCard } from './data-tab/ContactEnrichedCard';
 import { ExtraDataCard, BitrixIntegrationCard } from './data-tab/ExtraDataCards';
 import { ConsentAuditCard } from './data-tab/ConsentAuditCard';
+import { EducationCard } from './data-tab/EducationCard';
+import { ProfessionalHistoryCard } from './data-tab/ProfessionalHistoryCard';
+import { SensitivePersonalDataCard } from './data-tab/SensitivePersonalDataCard';
+import { useContactPersonalData, usePersonalDataMutations } from '@/hooks/useContactPersonalData';
 import { parseApiError } from '@/lib/errorMessages';
 
 interface Props {
@@ -33,6 +37,8 @@ export function ContactDataTab({ contact }: Props) {
   const socialMutations = useExternalRelationalMutations(contact.id, 'contact_social_media', 'Rede social');
   const cadenceMutation = useCadenceMutation(contact.id);
   const preferencesMutation = usePreferencesMutation(contact.id);
+  const { education, professionalHistory, sensitive } = useContactPersonalData(contact.id);
+  const personalDataMutations = usePersonalDataMutations(contact.id);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const copyToClipboard = (text: string, field: string) => {
@@ -137,6 +143,23 @@ export function ContactDataTab({ contact }: Props) {
           onSavePreferences={(d) => preferencesMutation.mutate(d as Parameters<typeof preferencesMutation.mutate>[0])}
         />
         <TimeHeatmapCard data={timeAnalysis} />
+        <EducationCard
+          education={education}
+          onAdd={(d) => personalDataMutations.addEducation.mutate(d)}
+          onUpdate={(id, updates) => personalDataMutations.updateEducation.mutate({ id, updates })}
+          onDelete={(id) => personalDataMutations.deleteEducation.mutate(id)}
+        />
+        <ProfessionalHistoryCard
+          history={professionalHistory}
+          onAdd={(d) => personalDataMutations.addProfessionalHistory.mutate(d)}
+          onUpdate={(id, updates) => personalDataMutations.updateProfessionalHistory.mutate({ id, updates })}
+          onDelete={(id) => personalDataMutations.deleteProfessionalHistory.mutate(id)}
+        />
+        <SensitivePersonalDataCard
+          data={sensitive}
+          onSave={(d) => personalDataMutations.saveSensitive.mutate(d)}
+          onClear={() => personalDataMutations.clearSensitive.mutate()}
+        />
         <SocialMediaExternalCard contactId={contact.id} />
         <ContactEnrichedCard contactId={contact.id} />
         <ExtraDataCard contact={contact} />

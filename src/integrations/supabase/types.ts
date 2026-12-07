@@ -12327,6 +12327,68 @@ export type Database = {
           },
         ]
       }
+      contact_education: {
+        Row: {
+          contact_id: string
+          course: string | null
+          created_at: string
+          end_year: number | null
+          id: string
+          institution: string | null
+          level: string
+          notes: string | null
+          source: string
+          source_date: string | null
+          source_url: string | null
+          start_year: number | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_id: string
+          course?: string | null
+          created_at?: string
+          end_year?: number | null
+          id?: string
+          institution?: string | null
+          level?: string
+          notes?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_year?: number | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_id?: string
+          course?: string | null
+          created_at?: string
+          end_year?: number | null
+          id?: string
+          institution?: string | null
+          level?: string
+          notes?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_year?: number | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_education_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_emails: {
         Row: {
           confiabilidade: number | null
@@ -14641,6 +14703,68 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_professional_history: {
+        Row: {
+          area: string | null
+          company_name: string
+          contact_id: string
+          created_at: string
+          description: string | null
+          end_date: string | null
+          id: string
+          is_current: boolean
+          role_title: string | null
+          source: string
+          source_date: string | null
+          source_url: string | null
+          start_date: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area?: string | null
+          company_name: string
+          contact_id: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          is_current?: boolean
+          role_title?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_date?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          area?: string | null
+          company_name?: string
+          contact_id?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          is_current?: boolean
+          role_title?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_date?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_professional_history_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_relatives: {
         Row: {
           age: number | null
@@ -14912,6 +15036,50 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      contact_sensitive_personal_data: {
+        Row: {
+          contact_id: string
+          created_at: string
+          observacoes: string | null
+          religiao: string | null
+          religiao_consentimento_em: string | null
+          religiao_consentimento_evidencia: string | null
+          religiao_consentimento_forma: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          observacoes?: string | null
+          religiao?: string | null
+          religiao_consentimento_em?: string | null
+          religiao_consentimento_evidencia?: string | null
+          religiao_consentimento_forma?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          observacoes?: string | null
+          religiao?: string | null
+          religiao_consentimento_em?: string | null
+          religiao_consentimento_evidencia?: string | null
+          religiao_consentimento_forma?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_sensitive_personal_data_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: true
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contact_social_media: {
         Row: {
