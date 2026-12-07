@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-06",
+  "atualizadoEm": "2026-12-07",
   "orfos": [
     "src/components/intel/GraphLegend.tsx",
     "src/components/navigation/SkipNav.tsx",
@@ -44,7 +44,6 @@
     "src/integrations/supabase/types.ts",
     "src/lib/brazilianStates.ts",
     "src/lib/canaisInteracao.ts",
-    "src/lib/chunkLoadError.ts",
     "src/lib/civilDate.ts",
     "src/lib/computeIsolatedFilterCounts.ts",
     "src/lib/contact-utils.ts",
