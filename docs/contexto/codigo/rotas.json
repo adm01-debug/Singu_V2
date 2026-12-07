@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 129,
+  "urls": 130,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 80,
-  "lazy": 234
+  "itens_menu": 81,
+  "lazy": 235
  },
  "urls": [
   {
@@ -5165,6 +5165,63 @@
     "status"
    ],
    "arquivos_puxados": 25
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Admin"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/catalogo-rpc",
+   "componente": "AdminCatalogoRpc",
+   "arquivo": "src/pages/AdminCatalogoRpc.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useIsAdmin",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useIsAdmin",
+    "useRpcCatalog",
+    "useRunRpc"
+   ],
+   "tabelas": [
+    "error_logs"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -62787,6 +62844,15 @@
    "resolve_para": "src/pages/Parceiros.tsx"
   },
   {
+   "rotulo": "Funções do Banco",
+   "destino": "/admin/catalogo-rpc",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/admin/AdminSidebar.tsx",
+   "resolve_para": "src/pages/AdminCatalogoRpc.tsx"
+  },
+  {
    "rotulo": "Funil de vendas",
    "destino": "/funil-vendas",
    "grupo": null,
@@ -63178,6 +63244,7 @@
   "AdminAuditTrail": "src/pages/AdminAuditTrail.tsx",
   "AdminAutomacoes": "src/pages/AdminAutomacoes.tsx",
   "AdminBehavioralRegenAudit": "src/pages/admin/BehavioralRegenAudit.tsx",
+  "AdminCatalogoRpc": "src/pages/AdminCatalogoRpc.tsx",
   "AdminComponentGallery": "src/pages/admin/ComponentGallery.tsx",
   "AdminConexoes": "src/pages/AdminConexoes.tsx",
   "AdminConexoesLogs": "src/pages/AdminConexoesLogs.tsx",

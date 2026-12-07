@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 347,
+ "total": 350,
  "por_tipo": {
   "contrato": 60,
   "e2e": 12,
   "pytest": 10,
-  "unit": 263
+  "unit": 266
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 148
+   "arquivos": 149
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 143
+   "arquivos": 145
   },
   {
    "padrao": "tests/",
@@ -183,6 +183,15 @@
     "scripts/check-jwt-parity.mjs"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "scripts/check-orphan-modules.test.mjs",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "scripts/check-orphan-modules.mjs"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "scripts/check-publish-gates.test.mjs",
@@ -2084,6 +2093,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/__tests__/useRpcCatalog.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/hooks/useRpcCatalog.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 81,
@@ -2721,6 +2739,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/AdminCatalogoRpc.render.test.tsx",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/hooks/useRpcCatalog.ts",
+    "src/pages/AdminCatalogoRpc.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/Comissoes.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 92,
@@ -3182,6 +3210,7 @@
   "scripts/automation-tests/inventory.mjs": 1,
   "scripts/automation-tests/snapshot.mjs": 1,
   "scripts/check-jwt-parity.mjs": 1,
+  "scripts/check-orphan-modules.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/check-claude-md-integrity.mjs": 1,
@@ -3397,6 +3426,7 @@
   "src/hooks/useReportsAnalytics.ts": 1,
   "src/hooks/useRestoreEntity.ts": 3,
   "src/hooks/useRiscoChurn.ts": 1,
+  "src/hooks/useRpcCatalog.ts": 2,
   "src/hooks/useSequenceProcessor.ts": 1,
   "src/hooks/useSequences.ts": 2,
   "src/hooks/useSocialInsights.ts": 1,
@@ -3435,6 +3465,7 @@
   "src/lib/socialPlatform.ts": 1,
   "src/lib/systemHealth.ts": 1,
   "src/lib/triggerPlaybook.ts": 1,
+  "src/pages/AdminCatalogoRpc.tsx": 1,
   "src/pages/Comissoes.tsx": 1,
   "src/pages/ContatoDetalhe.tsx": 1,
   "src/pages/Contatos.tsx": 2,

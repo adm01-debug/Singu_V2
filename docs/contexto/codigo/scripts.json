@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 306,
+ "total": 308,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -348,6 +348,17 @@
     "check:jwt-parity"
    ],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-orphan-modules.mjs",
+   "descricao": "* Ratchet de m?dulos ?rf?os: impede que o n?mero de m?dulos sem importador cres?a.",
+   "linhas": 86,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -2853,6 +2864,17 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/monitoring/scan-hardcoded-secrets.sh",
+   "descricao": "scan-hardcoded-secrets.sh - procura segredo literal no codigo versionado. Cobre exporter, edge functions, scripts e monitoring (MEM-M07): antes o check",
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "monitoring-lint.yml"
+   ],
    "orfao": false
   },
   {

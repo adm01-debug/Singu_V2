@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc04df64d8` · branch `main` · 2026-12-07 13:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e289cc3a42` · branch `main` · 2026-12-07 13:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1288,6 +1288,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `requeue_social_sync_stuck` | requeue_social_sync_stuck: p_stuck_minutes precisa ser >= 1 (recebido %) | `supabase/migrations/20261125190000_social_sync_automatico_enqueue_dispatch.sql` |
 | `_connection_encryption_key` | Chave de criptografia de conexoes ausente ou curta: cadastre o segredo "connection_encryption_key" no Supabase Vault com pelo menos 32 caracteres | `supabase/migrations/20261201015644_connection_encryption_key_via_vault.sql` |
 | `claim_validation_batch` | Limites invalidos para a fila de validacao | `supabase/migrations/20261204100100_claim_validation_batch_motivo_prazo.sql` |
+| `get_rpc_catalog` | acesso restrito a administradores | `supabase/migrations/20261206141500_catalogo_rpc_admin.sql` |
 | `carteira_expirar_protecoes` | This function is reserved for the service role | `supabase/migrations/20261206210300_carteira_20_protegidas.sql` |
 | `carteira_enviar_validacao_ic` | This function is reserved for the service role | `supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql` |
 
@@ -1779,7 +1780,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
 | `status` | `closed_won` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +183 linhas — lista completa em `context.json` | | | |
+| … +188 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3925,6 +3926,7 @@ _nenhum item encontrado_
 | `ALL_RPCS` | `'__all__'` | `src/components/admin/RpcPlanChurnCard.tsx` |
 | `CHURN_WINDOW_HOURS` | `6` | `src/components/admin/RpcPlanChurnCard.tsx` |
 | `P95_THRESHOLD_MS` | `800` | `src/components/admin/RpcPlanChurnTimelineChart.tsx` |
+| `LIMITE_LINHAS` | `100` | `src/components/admin/rpc-catalog/RpcResultTable.tsx` |
 | `RECENT_LIMIT` | `5` | `src/components/command/commandRegistry.ts` |
 | `DIAS_UPSELL` | `90` | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
 | `DIAS_SEM_CONTATO` | `14` | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
@@ -4781,6 +4783,7 @@ _nenhum item encontrado_
 | nenhuma tabela reconhecida em src/integrations/supabase/types.ts (o formato mudou?) | `scripts/audit-ausentes.mjs` |
 | NO_JWT_FUNCTIONS=( ... ) nao encontrado em  | `scripts/check-jwt-parity.mjs` |
 | array NO_JWT_FUNCTIONS sem fechamento em  | `scripts/check-jwt-parity.mjs` |
+| dependency-cruiser indispon?vel: ${saida.trim().split( | `scripts/check-orphan-modules.mjs` |
 | ${join(raiz, exigido)} não existe (use --raiz) | `scripts/diff-tables.mjs` |
 | --raiz exige um caminho | `scripts/diff-tables.mjs` |
 | nenhuma tabela reconhecida em src/integrations/supabase/types.ts (o formato mudou?) | `scripts/diff-tables.mjs` |
@@ -5071,8 +5074,7 @@ _nenhum item encontrado_
 | Dê um nome ao preset. | `src/components/ficha-360/SimulationModePanel.tsx` |
 | Já existe um preset com esse nome. | `src/components/ficha-360/SimulationModePanel.tsx` |
 | Apenas imagens são permitidas | `src/components/forms/CompanyLogoUpload.tsx` |
-| Erro ao enviar logo | `src/components/forms/CompanyLogoUpload.tsx` |
-| … +850 linhas — lista completa em `context.json` | |
+| … +851 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5107,7 +5109,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261118182244_guard_contact_relation_write_fn.sql` |
 | `admin` | `supabase/migrations/20261123200000_fix_claim_behavioral_profile_retry_admin_check.sql` |
 
-## K. Testes como especificação (3666 testes em 321 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3681 testes em 324 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5268,6 +5270,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/talk-ratio-medicao.test.ts` | 7 | analyzeTalkRatio · não devolve proporção de fala: ela exige os dois lados da conversa · separa pergunta aberta de fechada pelos padrões do módulo · conta escuta ativa e reconhecimento a partir do texto … |
 | `src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx` | 7 | useConcentracaoCarteira · chama get_customer_concentration e valida o payload · rejeita risco fora do dominio esperado · propaga erro do RPC … |
 | `src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx` | 7 | usePendenciasCadastro · busca contatos sem empresa com o limite informado · busca empresas sem CNPJ com o limite informado · trata retorno nulo como lista vazia … |
+| `src/hooks/__tests__/useRpcCatalog.test.ts` | 7 | coerceArgs · omite campo vazio que tem DEFAULT e manda null quando não tem · converte número, booleano e jsonb · recusa número inválido e JSON inválido … |
 | `src/hooks/__tests__/useVazamentosFunil.contract.test.tsx` | 7 | useVazamentosFunil · chama get_funnel_leakage_analysis com o periodo e valida o payload · falha quando o payload perde um indicador · propaga erro do RPC … |
 | `src/hooks/dashboard/__tests__/topCompanies.test.ts` | 7 | calcularTopCompanies (CORE-052) · ordena por interacoes e soma contatos e score por empresa · ignora interacao de contato que nao pertence a nenhuma empresa carregada · ignora contato cuja empresa nao esta na lista carregada … |
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
@@ -5303,6 +5306,7 @@ _nenhum item encontrado_
 | `src/pages/MapaEmpresas.batch.test.tsx` | 6 | geolocalização do mapa · limita o trabalho automático, conserva as empresas mapeadas e exige continuação manual · cancela a requisição em andamento ao sair do mapa · atualiza inclusões, exclusões e coordenadas no refetch sem iniciar outro lote … |
 | `e2e/gap-modules-smoke.spec.ts` | 5 | Gap modules smoke (Rodada 28/10) · carrega ${label} (${path}) sem runtime error · Ask CRM: abre chat flutuante e envia pergunta · Landing page pública (Rodada 28/10) … |
 | `scripts/apply-ddl-real.test.mjs` | 5 | apply-all.js = aplicação de referência (mesmos objetos, mesmas falhas) e reexecução idempotente · chunk-apply.js chega ao mesmo banco que o apply-all.js com muito menos requisições · o SQL de  · apply-migrations.js: arquivo com instrução inválida não entra pela metade; saída coerente; estável ao repetir … |
+| `scripts/check-orphan-modules.test.mjs` | 5 | check-orphan-modules · baseline versionado e uma lista de caminhos · acusa modulo novo sem importador · nao acusa quando o orfao antigo ganhou consumidor … |
 | `scripts/check-rls-profiles.test.mjs` | 5 | RLS rejeita JWT ${jwt ?  · RLS exige também os perfis declarados nos metadados · RLS não ignora perfil desconhecido no baseline · RLS permite coleta anônima quando somente esse perfil é exigido … |
 | `scripts/maintenance/tests/formatting.mjs` | 5 | scan Prettier rejeita ${name} · generated e types.ts ficam fora de candidatos e alterações laterais são rejeitadas · formatter não pode mudar permissões ou remover arquivos rastreados · ESLint não aceita diretivas inline para regras fora da allowlist … |
 | `scripts/migration/ddl/ddl.test.mjs` | 5 | 99_apply_all.sql: inclui 00–11 uma vez cada, na ordem que respeita as dependências, com \\ir; 12 fica de fora · dependências que justificam a ordem existem de fato no dump · fixture supabase-stubs.sql é idempotente · dump COMO ESTÁ: os únicos erros são os defeitos conhecidos do gerador e suas cascatas … |
@@ -5391,6 +5395,7 @@ _nenhum item encontrado_
 | `src/lib/systemHealth.test.ts` | 3 | resolveHealthResponse · preserva a resposta 503 estruturada da Edge Function · propaga erro de transporte em vez de inferir estado saudável |
 | `src/pages/Contatos.search.test.tsx` | 3 | Pesquisa efetiva dos contatos · aplica a URL imediatamente, inclusive após remount e retorno do detalhe · aplica a visualização salva à lista e mantém edição e limpeza funcionais |
 | `src/pages/Empresas.novo.test.tsx` | 3 | Abrir o formulário de nova empresa pela URL · abre entrando de fora com ?novo=1 · abre também quando já se está em /empresas — a rota não remonta |
+| `src/pages/__tests__/AdminCatalogoRpc.render.test.tsx` | 3 | AdminCatalogoRpc · lista as funções do banco separando leitura de mutação · só habilita execução para função de leitura |
 | `src/pages/mapa/MapMarkerCluster.security.test.ts` | 3 | popup seguro do mapa · mostra o cadastro como texto literal sem gerar elementos HTML · mantém um link web seguro e distingue score zero de ausência |
 | `supabase/functions/generate-insights/index.test.ts` | 3 | generate-insights: rejects unauthenticated requests · generate-insights: handles OPTIONS preflight · generate-insights: rejects GET method |
 | `supabase/functions/health/index.test.ts` | 3 | health endpoint returns 200 with status · health endpoint handles OPTIONS (CORS preflight) · health endpoint includes database check |
@@ -5408,10 +5413,7 @@ _nenhum item encontrado_
 | `src/components/command/__tests__/GlobalCommandBar.atalhos.test.tsx` | 2 | GlobalCommandBar — atalhos de criação · %s navega para %s |
 | `src/components/company-detail/CompanyCommercialTab.test.tsx` | 2 | Contrato comercial de empresa · sinaliza o vínculo ausente sem consultar atividades por coluna inexistente |
 | `src/components/company-detail/CompanyInsightsTab.test.tsx` | 2 | CompanyInsightsTab · mostra o resumo de touchpoints e os contatos estrategicos vindos do RPC |
-| `src/components/crm/commercial/components/SocialMatchDetails.test.tsx` | 2 | SocialMatchDetails · mostra o insight vindo de social_behavior_analysis com rotulo legivel |
-| `src/components/csat/CSATPanel.contract.test.tsx` | 2 | Registro manual de satisfação · oferece criar uma pesquisa e mantém a nota selecionada até confirmar a gravação |
-| `src/components/layout/Header.search.test.tsx` | 2 | Pesquisa contextual do cabeçalho · restaura o termo recebido e acompanha mudanças de contexto e limpeza |
-| … +21 linhas — lista completa em `context.json` | | |
+| … +24 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

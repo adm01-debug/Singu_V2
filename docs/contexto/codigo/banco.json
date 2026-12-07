@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1152,
+ "migrations": 1153,
  "seeds": [],
  "avisos": [
   "225 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -458,6 +458,7 @@
   "get_pipeline_summary",
   "get_public_csat_survey",
   "get_ragas_avg",
+  "get_rpc_catalog",
   "get_rpc_perf_stats",
   "get_rpc_plan_change_counts",
   "get_rpc_plan_churn_timeline",

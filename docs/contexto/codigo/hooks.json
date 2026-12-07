@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 442,
+ "total": 443,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1257,7 +1257,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 344,
+   "usado_por": 345,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -6752,7 +6752,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
     "src/components/admin/SchemaDriftBanner.tsx",
@@ -6766,6 +6766,7 @@
     "src/hooks/useDailyKpis.ts",
     "src/hooks/useMFAGuard.ts",
     "src/hooks/useManagementPanel.ts",
+    "src/hooks/useRpcCatalog.ts",
     "src/hooks/useSchemaDriftAlerts.ts",
     "src/pages/AdminAuditTrail.tsx",
     "src/pages/AdminDashboard.tsx",
@@ -9118,6 +9119,31 @@
     "src/components/lead-routing/tabs/RoutingMetricsTab.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRpcCatalog.ts",
+   "hooks_exportados": [
+    "useRpcCatalog",
+    "useRunRpc"
+   ],
+   "linhas": 128,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useIsAdmin",
+    "useMutation",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/rpc-catalog/RpcArgsForm.tsx",
+    "src/pages/AdminCatalogoRpc.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useRpcPerfStats.ts",

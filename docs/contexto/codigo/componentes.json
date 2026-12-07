@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1116,
+ "total": 1119,
  "orfaos": 18,
  "nomes_duplicados": {
   "ABM": [
@@ -23,6 +23,10 @@
   "AdminAutomacoes": [
    "src/app/lazyPages.tsx",
    "src/pages/AdminAutomacoes.tsx"
+  ],
+  "AdminCatalogoRpc": [
+   "src/app/lazyPages.tsx",
+   "src/pages/AdminCatalogoRpc.tsx"
   ],
   "AdminConexoes": [
    "src/app/lazyPages.tsx",
@@ -543,7 +547,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 225,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
@@ -565,6 +569,7 @@
     "AdminAuditTrail",
     "AdminAutomacoes",
     "AdminBehavioralRegenAudit",
+    "AdminCatalogoRpc",
     "AdminComponentGallery",
     "AdminConexoes",
     "AdminConexoesLogs",
@@ -696,7 +701,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 188,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -903,7 +908,7 @@
     "AdminSidebar"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 97,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1386,6 +1391,34 @@
    "hooks_locais": [
     "useAuth"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/rpc-catalog/RpcArgsForm.tsx",
+   "exports": [
+    "RpcArgsForm"
+   ],
+   "export_default": null,
+   "linhas": 67,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/rpc-catalog/RpcResultTable.tsx",
+   "exports": [
+    "RpcResultTable"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "dominio": "components/admin",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14658,7 +14691,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 574,
+   "usado_por": 575,
    "orfao": false
   },
   {
@@ -14673,7 +14706,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 561,
+   "usado_por": 563,
    "orfao": false
   },
   {
@@ -14708,7 +14741,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 616,
+   "usado_por": 617,
    "orfao": false
   },
   {
@@ -14838,7 +14871,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 96,
+   "usado_por": 97,
    "orfao": false
   },
   {
@@ -14987,7 +15020,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 222,
+   "usado_por": 224,
    "orfao": false
   },
   {
@@ -15029,7 +15062,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 150,
+   "usado_por": 151,
    "orfao": false
   },
   {
@@ -15333,7 +15366,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 136,
+   "usado_por": 138,
    "orfao": false
   },
   {
@@ -15493,7 +15526,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 230,
+   "usado_por": 231,
    "orfao": false
   },
   {
@@ -15617,7 +15650,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "orfao": false
   },
   {
@@ -16004,7 +16037,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 344,
+   "usado_por": 345,
    "orfao": false
   },
   {
@@ -16239,6 +16272,23 @@
    "dominio": "pages",
    "hooks_locais": [
     "useAutomacoesPainel"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AdminCatalogoRpc.tsx",
+   "exports": [
+    "AdminCatalogoRpc"
+   ],
+   "export_default": "AdminCatalogoRpc",
+   "linhas": 248,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useRpcCatalog",
+    "useRunRpc"
    ],
    "tabelas": [],
    "edges": [],

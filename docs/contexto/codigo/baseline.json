@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc04df64d8b6403cace0338b9092ded187bc5b83",
+  "commit": "e289cc3a42df90ad50323aa09a55c79cbdbe0785",
   "branch": "main",
-  "data_commit": "2026-12-07T09:55:42-03:00",
+  "data_commit": "2026-12-07T10:12:23-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e289cc3",
+    "data": "2026-12-07",
+    "assunto": "feat: catálogo de RPCs em /admin/catalogo-rpc com ratchet de órfãos (substitui #589) (#593)"
+   },
    {
     "sha": "bc04df6",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "521a0ac",
     "data": "2026-12-06",
     "assunto": "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)"
-   },
-   {
-    "sha": "f3e8270",
-    "data": "2026-12-06",
-    "assunto": "feat: recalculo em lote de health score e RFM na interface (#525)"
    }
   ],
-  "arquivos_mudados_7d": 381,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -172,16 +172,16 @@
     "mudancas": 54
    },
    {
+    "pasta": "src/components/admin",
+    "mudancas": 54
+   },
+   {
     "pasta": "src/components/triggers",
     "mudancas": 54
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 51
-   },
-   {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/components/company-detail",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
+    "arquivo": "src/app/AppRoutes.tsx",
     "mudancas": 22
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 21
+    "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -211,14 +211,14 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 15
+    "mudancas": 20
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 15
    },
    {
@@ -230,11 +230,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 8
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 296
+    "commits": 297
    },
    {
     "autor": "dependabot[bot]",
@@ -317,28 +317,28 @@
    },
    {
     "autor": "devin-ai-integration[bot]",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4147,
-  "arquivos_codigo": 2429,
-  "linhas_codigo": 442877,
-  "rotas": 129,
+  "arquivos_total": 4158,
+  "arquivos_codigo": 2437,
+  "linhas_codigo": 443621,
+  "rotas": 130,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 80,
-  "modulos": 151,
-  "componentes": 1116,
-  "hooks": 442,
+  "itens_menu": 81,
+  "modulos": 152,
+  "componentes": 1119,
+  "hooks": 443,
   "edge_functions": 114,
   "tabelas": 547,
-  "migrations": 1152,
+  "migrations": 1153,
   "cron_jobs": 49,
-  "testes": 347,
+  "testes": 350,
   "workflows": 14,
-  "scripts": 306,
+  "scripts": 308,
   "docs_md": 173
  },
  "por_pasta": {
@@ -510,6 +510,14 @@
    "arquivos": 1,
    "linhas": 117
   },
+  "scripts/check-orphan-modules.mjs": {
+   "arquivos": 1,
+   "linhas": 86
+  },
+  "scripts/check-orphan-modules.test.mjs": {
+   "arquivos": 1,
+   "linhas": 27
+  },
   "scripts/check-publish-gates.test.mjs": {
    "arquivos": 1,
    "linhas": 173
@@ -660,11 +668,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 880
+   "linhas": 882
   },
   "src/components": {
-   "arquivos": 1060,
-   "linhas": 157006
+   "arquivos": 1062,
+   "linhas": 157143
   },
   "src/config": {
    "arquivos": 1,
@@ -683,8 +691,8 @@
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 498,
-   "linhas": 63999
+   "arquivos": 500,
+   "linhas": 64182
   },
   "src/integrations": {
    "arquivos": 3,
@@ -699,8 +707,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 176,
-   "linhas": 35235
+   "arquivos": 178,
+   "linhas": 35544
   },
   "src/store": {
    "arquivos": 1,
@@ -883,7 +891,7 @@
  ],
  "qualidade": {
   "any": 30,
-  "console_log": 196,
+  "console_log": 199,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
@@ -1206,6 +1214,7 @@
    "ABMCampaigns",
    "AdminAuditTrail",
    "AdminAutomacoes",
+   "AdminCatalogoRpc",
    "AdminConexoes",
    "AdminConexoesLogs",
    "AdminDashboard",
