@@ -410,6 +410,7 @@ Deno.test("worker de perfis aceita conclusão atômica e rejeita recibo ausente"
 });
 
 Deno.test("perfil admite usuário autenticado e exige cron e proprietário nas chamadas internas", async () => {
+  let asserts = 0;
   let reads = 0;
   let contactOwner = ownerId;
   const close = await startHandler("generate-behavioral-profile", (req) => {
