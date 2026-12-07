@@ -2,7 +2,27 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
+<<<<<<< HEAD
 ## Baseline atual — 132 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-12-06)
+=======
+## Baseline atual — 143 DEFINERs (chave PIX do fornecedor, RB-015, 2026-12-07)
+
+O delta de +11 sobre a rodada de carteira e rodízio vem das migrations `20261207015200` (fila de saída do
+kit promo-tarefas) e `20261207015300` (chave PIX do fornecedor). Todas com `search_path = ''` e sem
+`EXECUTE` para `anon`:
+
+- kit de eventos, `EXECUTE` só para `service_role`: `eventos_publicar`, `eventos_reservar_lote`,
+  `eventos_finalizar`, `eventos_receber`;
+- RPCs da ficha, `EXECUTE` para `authenticated` (allowlist): `chave_pix_cadastrar` (Compras ou
+  Financeiro; titular = CNPJ do fornecedor), `chave_pix_registrar_gravacao` (só Compras),
+  `chave_pix_validar` (só Financeiro; não quem cadastrou nem quem registrou a gravação; após 24 h),
+  `chave_pix_bloquear` (Compras ou Financeiro, com motivo); helper de RLS `fn_chave_pix_tem_papel(text[])`
+  (booleano sobre o papel do próprio chamador);
+- internas, `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`: `fn_chave_pix_publicar_evento` e a
+  função de trigger `trg_pix_accounts_historico_e_eventos()` (AFTER INSERT/UPDATE em `pix_accounts`).
+
+### Rodada 2026-12-06 — 132 DEFINERs (migrations de carteira e rodízio)
+>>>>>>> pr/569
 
 O delta de +11 sobre a rodada de 2026-12-01 é a frente de carteira e rodízio. Ficam fora da contagem enquanto a migration não for aplicada:
 

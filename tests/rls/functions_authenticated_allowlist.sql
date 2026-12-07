@@ -64,6 +64,14 @@ INSERT INTO _definer_auth(sig) VALUES
   ('fn_eh_inteligencia_comercial()'),
   ('ic_aprovar(p_validacao_id uuid)'),
   ('ic_reprovar(p_validacao_id uuid, p_motivo text)'),
+-- Chave PIX do fornecedor (RB-015, migration 20261207015300): RPCs da ficha que checam auth.uid() e
+-- o papel (compras/financeiro) por dentro, e o helper de RLS que só responde sobre o próprio chamador.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_chave_pix_tem_papel(p_papeis text[])'),
+  ('chave_pix_cadastrar(p_company_id uuid, p_pix_tipo text, p_pix_chave text, p_favorecido text, p_titular_documento text)'),
+  ('chave_pix_registrar_gravacao(p_pix_id uuid, p_plataforma text, p_realizada_em timestamp with time zone, p_gravacao_url text, p_gravacao_arquivo text)'),
+  ('chave_pix_validar(p_pix_id uuid)'),
+  ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)'),
   ('apply_retention_policies(p_dry_run boolean)');
 -- Retenção LGPD: só o `service_role` executa (REVOKE de anon/authenticated na migration); a linha acima é defensiva para o dia em que a migration for aplicada.
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em

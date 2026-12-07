@@ -34,6 +34,19 @@ autenticada 8 assinaturas `SECURITY DEFINER`, todas sem `EXECUTE` para `anon`:
 | `fn_usuario_app_id()` | Helper de RLS: devolve só o `users.id` do próprio chamador |
 | `fn_pode_ver_reprovadas_ic()` / `fn_eh_inteligencia_comercial()` | Helpers de RLS: booleano sobre o papel do próprio chamador |
 
+### Chave PIX do fornecedor — atualização de 2026-12-07 (RB-015)
+
+A migration `20261207015300` acrescenta à lista autenticada 5 assinaturas `SECURITY DEFINER`, todas sem
+`EXECUTE` para `anon`:
+
+| Assinatura | Validação |
+|---|---|
+| `chave_pix_cadastrar(uuid, text, text, text, text)` | Só Compras ou Financeiro; empresa fornecedora; titular = CNPJ dela; sem chave CPF |
+| `chave_pix_registrar_gravacao(uuid, text, timestamptz, text, text)` | Só Compras; chave em `cadastrada`; link https ou arquivo no bucket privado |
+| `chave_pix_validar(uuid)` | Só Financeiro; nem quem cadastrou nem quem registrou a gravação; 24 h cumpridas; toca uma chave |
+| `chave_pix_bloquear(uuid, text)` | Só Compras ou Financeiro; motivo obrigatório |
+| `fn_chave_pix_tem_papel(text[])` | Helper de RLS: booleano sobre o papel do próprio chamador |
+
 As categorias abaixo conservam o inventário histórico; a lista verificável atual está em `tests/rls/functions_authenticated_allowlist.sql`.
 
 - **Baseline atual**: lista exata de assinaturas autenticadas auditadas no teste. Novas funções nascem sem grant e devem ser explicitamente adicionadas via migração + PR revisado.

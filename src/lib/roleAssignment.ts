@@ -6,7 +6,7 @@
  * quem tem o papel `admin`.
  */
 
-export const APP_ROLES = ['admin', 'manager', 'salesperson', 'moderator', 'user'] as const;
+export const APP_ROLES = ['admin', 'manager', 'salesperson', 'moderator', 'user', 'compras', 'financeiro'] as const;
 
 export type AppRole = (typeof APP_ROLES)[number];
 
@@ -16,6 +16,8 @@ export const ROLE_LABELS: Record<AppRole, string> = {
   salesperson: 'Vendedor',
   moderator: 'Moderador',
   user: 'Usuário',
+  compras: 'Compras',
+  financeiro: 'Financeiro',
 };
 
 /** Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */
