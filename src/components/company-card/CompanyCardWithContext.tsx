@@ -6,6 +6,7 @@ import { CompanyInteractionsModal } from './CompanyInteractionsModal';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { CarteiraSeloBadges } from '@/components/carteira/CarteiraSeloBadges';
 import { Checkbox } from '@/components/ui/checkbox';
 import { QuickActionsMenu } from '@/components/context-menu/QuickActionsMenu';
 import { InlineEdit } from '@/components/inline-edit/InlineEdit';
@@ -150,6 +151,7 @@ function CompanyCardWithContextImpl({
                         {company.is_customer ? 'Cliente' : 'Prospect'}
                       </Badge>
                     </div>
+                    <div className="mt-1.5"><CarteiraSeloBadges companyId={company.id} compacto /></div>
                     <div className="flex items-center justify-between gap-2 mt-2 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1"><Users className="w-3 h-3" />{contactCount} {contactCount === 1 ? 'contato' : 'contatos'}</span>
                       <a
@@ -202,6 +204,7 @@ function CompanyCardWithContextImpl({
                           </Badge>
                         </div>
                         {subtitle && <p className="text-xs text-muted-foreground truncate mt-0.5">{subtitle}</p>}
+                        <div className="mt-1"><CarteiraSeloBadges companyId={company.id} compacto /></div>
                       </div>
                     </div>
                     <div className="flex items-center justify-between gap-2 mt-3 text-xs text-muted-foreground">

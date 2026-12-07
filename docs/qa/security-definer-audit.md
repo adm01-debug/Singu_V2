@@ -2,7 +2,23 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 132 DEFINERs (migrations de carteira e rodízio, 2026-12-06)
+## Baseline atual — 140 DEFINERs (telas da carteira, 2026-12-06)
+
+O delta de +8 vem das migrations `20261206220000` a `20261206220200` (pesquisa de existência, selos,
+"Minha carteira", fila da IC e alertas). Todas com `search_path = public, pg_catalog`, `EXECUTE` só para
+`authenticated`/`service_role` (nunca `anon`) e na allowlist de `tests/rls/functions_authenticated_allowlist.sql`:
+
+- `carteira_pesquisar_existencia(text)`: exige `auth.uid()`; devolve só o veredito por empresa (nome e id
+  só quando a empresa é da carteira de quem pesquisou); grava auditoria; 30 consultas/10 min por usuário;
+- `carteira_selos(uuid[])`, `carteira_minha_listar(...)`, `carteira_minhas_vagas()`, `carteira_alertas_listar()`:
+  vendedor vê só `customers.vendedor_id = fn_usuario_app_id()`; admin/gestor veem todos;
+- `carteira_protecoes_listar(boolean)`: só admin/gestor (`fn_eh_gestor_ou_admin()`);
+- `ic_fila_listar(boolean)`: só IC, gestor e admin (`fn_pode_ver_reprovadas_ic()`);
+- `fn_eh_gestor_ou_admin()`: helper de RLS, booleano sobre o papel do próprio chamador.
+
+`carteira_gerar_alertas()` (cron) é INVOKER e só roda como service role, como `carteira_expirar_protecoes()`.
+
+### Rodada 2026-12-06 (PR #557) — 132 DEFINERs (migrations de carteira e rodízio)
 
 O delta de +11 sobre a rodada de 2026-12-01 vem das regras do dono de 06/12/2026 (migrations
 `20261206210000` a `20261206210500`). Todas com `search_path = public, pg_catalog` e sem `EXECUTE`
