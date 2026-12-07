@@ -113,10 +113,14 @@ BEGIN
   INSERT INTO public.companies (id, user_id, name, razao_social, nome_crm, nome_fantasia, logo_url)
   VALUES (v_company, v_user, 'Empresa XPTO SA', 'Empresa XPTO SA', 'Empresa XPTO SA', 'XPTO', 'https://exemplo.com/logo.png');
 
+  -- `birthday` e `interests_array` são as canônicas desde 20261206235500; `data_nascimento` e
+  -- `interests` são espelho automático. A fixture desliga os gatilhos
+  -- (session_replication_role = replica), então grava nas canônicas — o mesmo contrato que o front
+  -- usa — e mantém as obsoletas preenchidas para cobrir o espelho de leitura.
   INSERT INTO public.contacts (id, user_id, company_id, first_name, last_name,
-    cargo, departamento, role_title, data_nascimento, behavior, is_duplicate)
+    cargo, departamento, role_title, birthday, data_nascimento, behavior, is_duplicate)
   VALUES (v_base, v_user, v_company, 'Teste', 'Sidebar',
-    'Diretor', 'Comercial', 'Head de Vendas', '1985-03-14',
+    'Diretor', 'Comercial', 'Head de Vendas', '1985-03-14', '1985-03-14',
     '{"discProfile":"C","discConfidence":95,"preferredChannel":"whatsapp","needsApproval":true,"decisionCriteria":["price","quality"],"decisionPower":8,"temperamentProfile":{"primary":"sanguine"}}'::jsonb,
     false);
 

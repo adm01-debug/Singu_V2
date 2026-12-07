@@ -41,33 +41,45 @@ CREATE POLICY deals_gestor_select ON public.deals
   FOR SELECT TO authenticated
   USING ((SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)));
 
-DROP POLICY IF EXISTS sales_opportunities_gestor_mfa_select ON public.sales_opportunities;
-CREATE POLICY sales_opportunities_gestor_mfa_select ON public.sales_opportunities
-  FOR SELECT TO authenticated
-  USING (
-    (SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role))
-    AND (SELECT (auth.jwt() ->> 'aal')) = 'aal2'
-  );
+-- sales_opportunities e as tres tabelas da carteira nascem fora das migrations (drift): o banco
+-- vazio do replay nao as tem e o CREATE POLICY direto quebrava a migration inteira, derrubando
+-- tambem as policies de companies/contacts/customers/interactions/deals que ja tinham aplicado.
+-- Mesma guarda por to_regclass da 20261126160000_admin_read_mfa_locked_tables.sql.
+DO $$
+DECLARE
+  tabela text;
+BEGIN
+  FOREACH tabela IN ARRAY ARRAY[
+    'sales_opportunities',        -- RPC/leitura do funil; admin e gestor so com aal2
+    'customer_ownership_history', -- historico de dono da carteira
+    'customer_events',            -- eventos de ativacao/inativacao
+    'customer_purchases',         -- pedidos do ERP por cliente
+    'customer_rotation_state'     -- estado do rodizio por cliente
+  ]
+  LOOP
+    IF to_regclass('public.' || tabela) IS NULL THEN
+      RAISE NOTICE 'tabela % ausente neste banco, policy do gestor ignorada', tabela;
+      CONTINUE;
+    END IF;
 
-DROP POLICY IF EXISTS customer_ownership_history_gestor_select ON public.customer_ownership_history;
-CREATE POLICY customer_ownership_history_gestor_select ON public.customer_ownership_history
-  FOR SELECT TO authenticated
-  USING ((SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)));
-
-DROP POLICY IF EXISTS customer_events_gestor_select ON public.customer_events;
-CREATE POLICY customer_events_gestor_select ON public.customer_events
-  FOR SELECT TO authenticated
-  USING ((SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)));
-
-DROP POLICY IF EXISTS customer_purchases_gestor_select ON public.customer_purchases;
-CREATE POLICY customer_purchases_gestor_select ON public.customer_purchases
-  FOR SELECT TO authenticated
-  USING ((SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)));
-
-DROP POLICY IF EXISTS customer_rotation_state_gestor_select ON public.customer_rotation_state;
-CREATE POLICY customer_rotation_state_gestor_select ON public.customer_rotation_state
-  FOR SELECT TO authenticated
-  USING ((SELECT public.has_role((SELECT auth.uid()), 'manager'::public.app_role)));
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', tabela || '_gestor_select', tabela);
+    IF tabela = 'sales_opportunities' THEN
+      EXECUTE format(
+        'CREATE POLICY %I ON public.%I FOR SELECT TO authenticated '
+        'USING ((SELECT public.has_role((SELECT auth.uid()), ''manager''::public.app_role)) '
+        'AND (SELECT (auth.jwt() ->> ''aal'')) = ''aal2'')',
+        tabela || '_gestor_select', tabela
+      );
+    ELSE
+      EXECUTE format(
+        'CREATE POLICY %I ON public.%I FOR SELECT TO authenticated '
+        'USING ((SELECT public.has_role((SELECT auth.uid()), ''manager''::public.app_role)))',
+        tabela || '_gestor_select', tabela
+      );
+    END IF;
+  END LOOP;
+END
+$$;
 
 -- DOWN MIGRATION (rollback manual; não roda sozinho)
 -- BEGIN;
@@ -75,7 +87,7 @@ CREATE POLICY customer_rotation_state_gestor_select ON public.customer_rotation_
 -- DROP POLICY IF EXISTS customer_purchases_gestor_select ON public.customer_purchases;
 -- DROP POLICY IF EXISTS customer_events_gestor_select ON public.customer_events;
 -- DROP POLICY IF EXISTS customer_ownership_history_gestor_select ON public.customer_ownership_history;
--- DROP POLICY IF EXISTS sales_opportunities_gestor_mfa_select ON public.sales_opportunities;
+-- DROP POLICY IF EXISTS sales_opportunities_gestor_select ON public.sales_opportunities;
 -- DROP POLICY IF EXISTS deals_gestor_select ON public.deals;
 -- DROP POLICY IF EXISTS interactions_gestor_select ON public.interactions;
 -- DROP POLICY IF EXISTS customers_gestor_select ON public.customers;
