@@ -4269,14 +4269,14 @@ SELECT DISTINCT ON (ce.customer_id) ce.customer_id,
 
 ```sql
 SELECT id,
-    sku AS codigo,
+    COALESCE(sku, id::text) AS codigo,
     name AS nome,
     description AS descricao,
     category AS categoria,
     unit_price AS preco,
     stock_qty AS estoque,
     min_stock AS estoque_minimo,
-    is_active AS ativo,
+    COALESCE(is_active, true) AS ativo,
     updated_at AS atualizado_em
    FROM products p;
 ```

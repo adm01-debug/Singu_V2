@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 10 |
+| policies | 12 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -27,7 +27,7 @@
 | 11 | `cargo` | `text` | sim |  |  | Cargo profissional do contato em texto livre. |
 | 12 | `departamento` | `text` | sim |  |  | Departamento do contato. Valores aceitos: Compras, Marketing, RH, Diretoria, Financeiro, Comercial e Gestão; também pode ser NULL. |
 | 13 | `cpf` | `text` | sim |  |  | CPF armazenado como texto. CHECK exige exatamente 11 dígitos após remover caracteres não numéricos; pontuação pode existir no valor armazenado. |
-| 14 | `data_nascimento` | `date` | sim |  |  | Data de nascimento sem horário; tipo date. |
+| 14 | `data_nascimento` | `date` | sim |  |  | OBSOLETA: use birthday. Mantida como espelho automático de birthday (gatilho sync_contact_fields_dynamic). Não gravar. |
 | 15 | `sexo` | `text` | sim |  |  | Classificação textual de sexo; valores permitidos não estão documentados no schema. |
 | 18 | `assigned_by_id` | `integer` | sim |  |  | Identificador integer do usuário/colaborador que atribuiu o contato; FK para public.users.id. |
 | 19 | `source` | `data_source` | sim |  |  | Origem do cadastro, enum data_source: CRM, SPA_CLIENTE, SPA_FORNECEDOR, SPA_TRANSPORTADORA, MERGED, MANUAL, LINKEDIN, LUSHA, LEADCONTACT ou WHATSAPP. |
@@ -37,8 +37,8 @@
 | 23 | `bitrix_created_at` | `timestamp with time zone` | sim |  |  | Data e hora de criação no Bitrix24, quando disponível. |
 | 24 | `role` | `text` | sim |  |  | Papel do contato no processo de compra: owner, manager, buyer, contact, decision_maker ou influencer. |
 | 25 | `hobbies` | `text[]` | sim | `'{}'::text[]` |  | Array textual de hobbies; DEFAULT vazio. |
-| 26 | `interests_array` | `text[]` | sim | `'{}'::text[]` |  | Array textual de interesses; DEFAULT vazio. |
-| 27 | `family_info` | `text` | sim |  |  | Informações familiares em texto livre; pode conter dados pessoais. |
+| 26 | `interests_array` | `text[]` | sim | `'{}'::text[]` |  | CANÔNICA: interesses do contato. Front, edges e RPCs leem e gravam só aqui. |
+| 27 | `family_info` | `text` | sim |  |  | Observação livre sobre a família (texto). Parentes estruturados (cônjuge, filhos, mãe, pai…) ficam em contact_relatives. JSON antigo ({spouse, children} / {nome_mae, nome_pai}) foi copiado para contact_relatives pela migration 20261207000000 e continua aqui, lido de forma tolerante. Não gravar JSON. |
 | 28 | `personal_notes` | `text` | sim |  |  | Anotações pessoais em texto livre; pode conter dados pessoais. |
 | 29 | `relationship_stage` | `text` | sim | `'unknown'::text` |  | Etapa do relacionamento: unknown, prospect, qualified_lead, opportunity, negotiation, customer, loyal_customer, advocate, at_risk ou lost. DEFAULT unknown. |
 | 30 | `relationship_score` | `integer` | sim | `50` |  | Score inteiro de relacionamento de 0 a 100, conforme CHECK; DEFAULT 50. |
@@ -46,7 +46,7 @@
 | 32 | `behavior` | `jsonb` | sim | `'{"vakProfile": {"scores": {"visual": 0, "digital": 0, "auditory": 0, "kinesthetic": 0}, "primary": null}, "discProfile": null, "supportLevel": 5, "decisionPower": 5, "influencesIds": [], "needsApproval": false, "discConfidence": 0, "formalityLevel": 3, "competitorsUsed": [], "influencedByIds": [], "decisionCriteria": [], "preferredChannel": "whatsapp", "currentChallenges": [], "temperamentProfile": {"primary": null}}'::jsonb` |  | Perfil comportamental em JSONB. DEFAULT contém campos VAK/DISC e preferências; consultar o JSON efetivo para chaves e subestruturas. |
 | 33 | `life_events` | `jsonb` | sim | `'[]'::jsonb` |  | Eventos de vida em JSONB; DEFAULT array JSON vazio. Não confundir com a tabela relacional public.life_events. |
 | 34 | `tags_array` | `text[]` | sim | `'{}'::text[]` |  | Array textual de tags; DEFAULT vazio. |
-| 35 | `birthday` | `date` | sim |  |  | Data de aniversário sem horário; pode diferir de data_nascimento caso seja usada apenas para lembretes. |
+| 35 | `birthday` | `date` | sim |  |  | CANÔNICA: data de aniversário do contato. Front, edges e RPCs leem e gravam só aqui. |
 | 36 | `notes` | `text` | sim |  |  | Notas gerais em texto livre sobre o contato. |
 | 37 | `user_id` | `uuid` | não |  |  | UUID do usuário proprietário/associado ao contato. NOT NULL no schema; não há FK declarada nesta coluna na inspeção. |
 | 38 | `full_name` | `text` | sim | `TRIM(BOTH FROM ((COALESCE(first_name, ''::text) \|\| ' '::text) \|\| COALESCE(last_name, ''::text)))` | s | Nome completo gerado automaticamente a partir de first_name e last_name, com espaços aparados; coluna gerada. |
@@ -67,7 +67,7 @@
 | 54 | `twitter` | `text` | sim |  |  | URL ou identificador do perfil X/Twitter; formato não restringido pelo schema. |
 | 55 | `avatar_url` | `text` | sim |  |  | URL do avatar/foto do contato. |
 | 56 | `tags` | `text[]` | sim | `'{}'::text[]` |  | Array textual de tags; DEFAULT vazio. É distinta de tags_array e não possui catálogo definido. |
-| 57 | `interests` | `text[]` | sim | `'{}'::text[]` |  | Array textual de interesses; distinta de interests_array, sem regra de sincronização documentada. |
+| 57 | `interests` | `text[]` | sim | `'{}'::text[]` |  | OBSOLETA: use interests_array. Mantida como espelho automático de interests_array (gatilho sync_contact_fields_dynamic). Não gravar. |
 | 58 | `vak_dominant` | `text` | sim |  |  | Modalidade VAK dominante em texto; valores e convenção não especificados pelo schema. |
 | 59 | `motivation_direction` | `text` | sim |  |  | Direção motivacional em texto; valores permitidos não estão definidos na coluna. |
 | 60 | `working_style` | `text` | sim |  |  | Estilo de trabalho textual; domínio não formalizado no schema. |
@@ -295,6 +295,7 @@
 | contacts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contacts_pkey ON public.contacts USING btree (id)` |
 | idx_contacts_active | btree | id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_contacts_active ON public.contacts USING btree (id) WHERE (deleted_at IS NULL)` |
 | idx_contacts_assigned_by_id | btree | assigned_by_id | não | sim |  | `CREATE INDEX idx_contacts_assigned_by_id ON public.contacts USING btree (assigned_by_id)` |
+| idx_contacts_bitrix_contact_id | btree | bitrix_contact_id | não | sim | `(bitrix_contact_id IS NOT NULL)` | `CREATE INDEX idx_contacts_bitrix_contact_id ON public.contacts USING btree (bitrix_contact_id) WHERE (bitrix_contact_id IS NOT NULL)` |
 | idx_contacts_company | btree | company_id | não | sim |  | `CREATE INDEX idx_contacts_company ON public.contacts USING btree (company_id)` |
 | idx_contacts_company_deleted | btree | company_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_contacts_company_deleted ON public.contacts USING btree (company_id) WHERE (deleted_at IS NULL)` |
 | idx_contacts_company_id | btree | company_id | não | sim | `(company_id IS NOT NULL)` | `CREATE INDEX idx_contacts_company_id ON public.contacts USING btree (company_id) WHERE (company_id IS NOT NULL)` |
@@ -366,6 +367,26 @@
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
+### `contacts_gestor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |
+| WITH CHECK |  |
+
+### `contacts_reprovada_ic_restrita`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_empresa_reprovada_ic(company_id)))` |
+| WITH CHECK | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_empresa_reprovada_ic(company_id)))` |
+
 ### `service_role_full_contacts`
 
 | campo | valor |
@@ -433,12 +454,14 @@
 | tr_increment_contact_version | BEFORE | UPDATE | ROW | enabled | public.increment_contact_version |
 | tr_sync_contact_fields_dynamic | BEFORE | INSERT OR UPDATE | ROW | enabled | public.sync_contact_fields_dynamic |
 | trg_auto_relationship_stage | BEFORE | UPDATE | ROW | enabled | public.auto_update_relationship_stage |
+| trg_contacts_nurturing_triggers | AFTER | INSERT OR UPDATE | ROW | enabled | public.contacts_evaluate_nurturing_triggers |
 | trg_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at |
 | trg_detect_contact_intel | AFTER | UPDATE | ROW | enabled | public.detect_contact_intel_changes |
 | trg_enqueue_contact_validation | AFTER | INSERT OR UPDATE | ROW | enabled | public.enqueue_contact_validation |
 | trg_log_contact_tag_changes | AFTER | UPDATE | ROW | enabled | public.log_contact_tag_changes |
 | trg_record_family_history | AFTER | INSERT OR UPDATE | ROW | enabled | public.record_family_history |
 | trg_singu_reverse_sync_contact | AFTER | INSERT OR UPDATE | ROW | enabled | public.singu_reverse_sync_contact |
+| trg_sync_contact_fields_dynamic | BEFORE | INSERT OR UPDATE | ROW | enabled | public.sync_contact_fields_dynamic |
 | trigger_log_contact_relationship_changes | AFTER | UPDATE | ROW | enabled | public.log_contact_relationship_changes |
 
 

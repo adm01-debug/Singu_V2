@@ -116,6 +116,7 @@
 | public.contact_eq_scores | contact_eq_scores_user_id_fkey | user_id | NO ACTION |
 | public.contact_trigger_preferences | contact_trigger_preferences_user_id_fkey | user_id | CASCADE |
 | public.contact_values | contact_values_user_id_fkey | user_id | CASCADE |
+| public.custom_reports | custom_reports_user_id_fkey | user_id | NO ACTION |
 | public.customer_surveys | customer_surveys_sent_by_fkey | sent_by | NO ACTION |
 | public.deal_velocity_analysis | deal_velocity_analysis_user_id_fkey | user_id | NO ACTION |
 | public.deals | deals_user_id_fkey | user_id | SET NULL |
@@ -265,6 +266,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| on_profile_created_seed_playbooks | AFTER | INSERT | ROW | enabled | public.seed_playbook_defaults_on_profile |
 | on_profile_created_singu | AFTER | INSERT | ROW | enabled | public.handle_new_singu_profile |
 | set_updated_at | BEFORE | UPDATE | ROW | enabled | public.set_updated_at |
 | set_updated_at_profiles | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |

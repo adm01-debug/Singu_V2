@@ -118,7 +118,7 @@ BEGIN
         ORDER BY sm.plataforma, sm.updated_at DESC NULLS LAST
       ) s
     ), '[]'::jsonb),
-    'data_nascimento', coalesce(v_contact.data_nascimento::text, v_contact.birthday::text)
+    'data_nascimento', v_contact.birthday::text
   ) INTO v_pers;
 
   SELECT max(x.updated_at) INTO v_assessed

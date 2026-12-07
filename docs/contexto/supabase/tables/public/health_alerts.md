@@ -31,6 +31,7 @@
 | 10 | `dismissed` | `boolean` | sim | `false` |  |  |
 | 11 | `notified_via` | `text[]` | sim | `'{}'::text[]` |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `arquivado_em` | `timestamp with time zone` | sim |  |  | Preenchido quando o alerta foi arquivado automaticamente (duplicado, contato excluído ou sem dono). Arquivado também fica dismissed = true. Nulo = alerta normal. Nunca apagar alertas: arquivar. |
 
 
 ## Constraints
@@ -50,6 +51,7 @@
 | health_alerts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX health_alerts_pkey ON public.health_alerts USING btree (id)` |
 | idx_health_alerts_contact | btree | contact_id | não | sim |  | `CREATE INDEX idx_health_alerts_contact ON public.health_alerts USING btree (contact_id)` |
 | idx_health_alerts_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_health_alerts_user_id ON public.health_alerts USING btree (user_id)` |
+| ux_health_alerts_um_aberto_por_contato | btree | user_id, contact_id, alert_type | sim | sim | `(NOT dismissed)` | `CREATE UNIQUE INDEX ux_health_alerts_um_aberto_por_contato ON public.health_alerts USING btree (user_id, contact_id, alert_type) WHERE (NOT dismissed)` |
 
 
 ## Policies (RLS)

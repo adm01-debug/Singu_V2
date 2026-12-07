@@ -1,23 +1,13 @@
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
  RETURNS boolean
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-  SELECT CASE
-    WHEN _user_id IS NULL OR (SELECT auth.uid()) IS NULL THEN false
-    WHEN _user_id = (SELECT auth.uid()) THEN EXISTS (
-      SELECT 1 FROM public.user_roles AS ur
-      WHERE ur.user_id = _user_id AND ur.role = _role
-    )
-    WHEN EXISTS (
-      SELECT 1 FROM public.user_roles AS caller_role
-      WHERE caller_role.user_id = (SELECT auth.uid())
-        AND caller_role.role = 'admin'::public.app_role
-    ) THEN EXISTS (
-      SELECT 1 FROM public.user_roles AS target_role
-      WHERE target_role.user_id = _user_id AND target_role.role = _role
-    )
-    ELSE false
-  END
+  SELECT _user_id IS NOT NULL
+     AND _user_id = (SELECT auth.uid())
+     AND EXISTS (
+       SELECT 1 FROM public.user_roles AS ur
+       WHERE ur.user_id = _user_id AND ur.role = _role
+     )
 $function$

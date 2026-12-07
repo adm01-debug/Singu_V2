@@ -29,6 +29,8 @@
 | 11 | `resolved_at` | `timestamp with time zone` | sim |  |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 14 | `lease_expires_at` | `timestamp with time zone` | sim |  |  |  |
+| 15 | `claim_token` | `uuid` | sim |  |  |  |
 
 
 ## Constraints

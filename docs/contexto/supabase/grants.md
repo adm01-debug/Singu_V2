@@ -592,7 +592,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | _dormant.xp_history | anon | SELECT |
 | _dormant.xp_history | authenticated | SELECT |
 | _dormant.xp_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public._stg_pac_nums | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public._stg_pac_nums | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.abm_account_plans | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.abm_account_plans | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -618,6 +617,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.ai_chat_messages | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ai_chat_threads | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ai_chat_threads | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ai_gateway_budget | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ai_gateway_metrics | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ai_gateway_metrics_2026_09 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ai_gateway_metrics_2026_10 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -644,7 +644,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.attribution_models_cache | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.attribution_touchpoints | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.attribution_touchpoints | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.audit_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.audit_log | authenticated | INSERT, SELECT |
 | public.audit_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.automation_executions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.automation_executions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -690,6 +690,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.carrier_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carriers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.carriers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.carteira_alertas | authenticated | SELECT |
+| public.carteira_alertas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.carteira_pesquisas_existencia | authenticated | SELECT |
+| public.carteira_pesquisas_existencia | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carteira_protecoes | authenticated | SELECT |
 | public.carteira_protecoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.churn_predictions | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -871,6 +875,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.custom_field_values | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.custom_fields | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.custom_fields | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.custom_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.custom_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.customer_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.customer_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.customer_health_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -889,8 +895,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.customers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.daily_challenges | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.daily_challenges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.dashboard_layouts | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.dashboard_layouts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.data_quality_audits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.data_quality_audits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.data_retention_policies | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.data_retention_policies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_competitors | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_competitors | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_forecasts | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -969,6 +979,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.emotional_states_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.emotional_trend_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.emotional_trend_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.entity_change_logs | authenticated | SELECT |
+| public.entity_change_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.entity_relationships | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.entity_relationships | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.eq_analysis_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -979,6 +991,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.error_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.estados | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.estados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_destinos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_inbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.external_data_audit_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.external_data_audit_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.favorite_templates | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1159,6 +1173,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.objections | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.offer_suggestions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.offer_suggestions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.outbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.outbox_entregas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.password_reset_requests | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.password_reset_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.people_intelligence_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1173,8 +1189,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.pipeline_stages | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pipelines | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.pipelines | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.pix_accounts | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.pix_accounts | authenticated | SELECT |
 | public.pix_accounts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.pix_accounts_historico | authenticated | SELECT |
+| public.pix_accounts_historico | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.playbook_usage_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.playbook_usage_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.portfolio_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1207,6 +1225,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.ragas_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rapport_score_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rapport_score_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.rate_limit_windows | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.redistribution_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.redistribution_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.reframing_analysis | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1717,6 +1736,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.whatsapp_messages | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.whatsapp_messages_index | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.whatsapp_messages_index | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.whatsapp_sync_cursor | authenticated | SELECT |
+| public.whatsapp_sync_cursor | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.whatsapp_transcriptions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.whatsapp_transcriptions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.win_loss_insights | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1729,8 +1750,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.workspace_accounts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.xbz_upload_mapping | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.xbz_upload_mapping | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.zz_rt_pol | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.zz_rt_pol | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.bucket_lifecycle_states | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.buckets | anon | DELETE, INSERT, SELECT, UPDATE |
 | storage.buckets | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1929,6 +1948,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.config_regras_negocio_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.connector_log_id_seq | authenticated | USAGE, SELECT |
 | public.connector_log_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.pix_accounts_historico_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.pix_accounts_historico_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.proposal_number_seq | authenticated | USAGE, SELECT |
 | public.proposal_number_seq | service_role | USAGE, SELECT, UPDATE |
 | public.quote_number_seq | authenticated | USAGE, SELECT |

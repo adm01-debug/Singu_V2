@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -81,6 +81,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | _dormant.alertas_inativacao | alertas_inativacao_customer_id_fkey | customer_id | CASCADE |
+| public.carteira_alertas | carteira_alertas_customer_id_fkey | customer_id | NO ACTION |
 | public.carteira_protecoes | carteira_protecoes_customer_id_fkey | customer_id | NO ACTION |
 | public.customer_events | customer_events_customer_id_fkey | customer_id | CASCADE |
 | public.customer_ownership_history | customer_ownership_history_customer_id_fkey | customer_id | CASCADE |
@@ -117,6 +118,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
+| WITH CHECK |  |
+
+### `customers_gestor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |
 | WITH CHECK |  |
 
 ### `customers_insert`

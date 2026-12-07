@@ -108,16 +108,16 @@ BEGIN
     'personal_notes', v_contact.personal_notes,
     'nome_tratamento', v_contact.nome_tratamento,
     'apelido', v_contact.apelido,
-    'data_nascimento', v_contact.data_nascimento,
+    'data_nascimento', v_contact.birthday,
     'suggestions', (
       SELECT COALESCE(jsonb_agg(suggestion), '[]'::JSONB)
       FROM (
         SELECT 'Chamar de ' || v_contact.nome_tratamento AS suggestion
         WHERE v_contact.nome_tratamento IS NOT NULL
         UNION ALL
-        SELECT 'Aniversário: ' || to_char(v_contact.data_nascimento, 'DD/MM')
-        WHERE v_contact.data_nascimento IS NOT NULL
-          AND EXTRACT(DOY FROM v_contact.data_nascimento) BETWEEN EXTRACT(DOY FROM NOW()) AND EXTRACT(DOY FROM NOW()) + 30
+        SELECT 'Aniversário: ' || to_char(v_contact.birthday, 'DD/MM')
+        WHERE v_contact.birthday IS NOT NULL
+          AND EXTRACT(DOY FROM v_contact.birthday) BETWEEN EXTRACT(DOY FROM NOW()) AND EXTRACT(DOY FROM NOW()) + 30
         UNION ALL
         SELECT 'Interesses: ' || array_to_string(v_contact.interests_array, ', ')
         WHERE v_contact.interests_array IS NOT NULL AND array_length(v_contact.interests_array, 1) > 0

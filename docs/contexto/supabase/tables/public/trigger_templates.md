@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 9 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -62,15 +62,85 @@
 | USING | `true` |
 | WITH CHECK | `true` |
 
-### `trigger_templates_owner_access`
+### `trigger_templates_delete_admin`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| WITH CHECK |  |
+
+### `trigger_templates_delete_own`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))` |
+| WITH CHECK |  |
+
+### `trigger_templates_insert_admin`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+
+### `trigger_templates_insert_own`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(created_by = ( SELECT auth.uid() AS uid))` |
+
+### `trigger_templates_read_authenticated`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `true` |
-| WITH CHECK | `true` |
+| WITH CHECK |  |
+
+### `trigger_templates_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
+
+### `trigger_templates_update_admin`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| WITH CHECK | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+
+### `trigger_templates_update_own`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))` |
+| WITH CHECK | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))` |
 
 
 ## Triggers

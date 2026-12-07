@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 12 |
+| policies | 13 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -212,6 +212,7 @@
 | idx_companies_central | btree | central_id | não | sim |  | `CREATE INDEX idx_companies_central ON public.companies USING btree (central_id)` |
 | idx_companies_cnpj | btree | cnpj | não | sim | `((cnpj IS NOT NULL) AND (cnpj <> ''::text))` | `CREATE INDEX idx_companies_cnpj ON public.companies USING btree (cnpj) WHERE ((cnpj IS NOT NULL) AND (cnpj <> ''::text))` |
 | idx_companies_cnpj_base | btree | cnpj_base | não | sim | `(cnpj_base IS NOT NULL)` | `CREATE INDEX idx_companies_cnpj_base ON public.companies USING btree (cnpj_base) WHERE (cnpj_base IS NOT NULL)` |
+| idx_companies_cnpj_digitos | btree |  | não | sim | `((cnpj IS NOT NULL) AND (deleted_at IS NULL))` | `CREATE INDEX idx_companies_cnpj_digitos ON public.companies USING btree (regexp_replace(cnpj, '\D'::text, ''::text, 'g'::text)) WHERE ((cnpj IS NOT NULL) AND (deleted_at IS NULL))` |
 | idx_companies_confederacao_id | btree | confederacao_id | não | sim | `(confederacao_id IS NOT NULL)` | `CREATE INDEX idx_companies_confederacao_id ON public.companies USING btree (confederacao_id) WHERE (confederacao_id IS NOT NULL)` |
 | idx_companies_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_companies_created_at ON public.companies USING btree (created_at)` |
 | idx_companies_created_by_id | btree | created_by_id | não | sim |  | `CREATE INDEX idx_companies_created_by_id ON public.companies USING btree (created_by_id)` |
@@ -272,6 +273,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
+| WITH CHECK |  |
+
+### `companies_gestor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |
 | WITH CHECK |  |
 
 ### `companies_ic_fila_select`

@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 10 |
+| policies | 11 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -193,6 +193,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
+| WITH CHECK |  |
+
+### `interactions_gestor_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |
 | WITH CHECK |  |
 
 ### `service_role_full_interactions`

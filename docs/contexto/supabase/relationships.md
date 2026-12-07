@@ -318,6 +318,7 @@
 | public.carrier_scores | carrier_id | public.carriers | id | CASCADE | NO ACTION |
 | public.carrier_scores | segment_code | public.carrier_qualification_config | segment_code | NO ACTION | NO ACTION |
 | public.carriers | company_id | public.companies | id | RESTRICT | NO ACTION |
+| public.carteira_alertas | customer_id | public.customers | id | NO ACTION | NO ACTION |
 | public.carteira_protecoes | company_id | public.companies | id | NO ACTION | NO ACTION |
 | public.carteira_protecoes | customer_id | public.customers | id | NO ACTION | NO ACTION |
 | public.carteira_protecoes | vendedor_id | public.users | id | NO ACTION | NO ACTION |
@@ -422,6 +423,7 @@
 | public.csat_surveys | interaction_id | public.interactions | id | SET NULL | NO ACTION |
 | public.csat_surveys | ticket_id | public.support_tickets | id | SET NULL | NO ACTION |
 | public.custom_field_values | custom_field_id | public.custom_fields | id | CASCADE | NO ACTION |
+| public.custom_reports | user_id | public.profiles | id | NO ACTION | NO ACTION |
 | public.customer_events | company_id | public.companies | id | NO ACTION | NO ACTION |
 | public.customer_events | customer_id | public.customers | id | CASCADE | NO ACTION |
 | public.customer_events | executado_por_id | public.users | id | NO ACTION | NO ACTION |
@@ -452,6 +454,7 @@
 | public.customers | company_id | public.companies | id | RESTRICT | NO ACTION |
 | public.customers | sdr_id | public.users | id | NO ACTION | NO ACTION |
 | public.customers | vendedor_id | public.users | id | NO ACTION | NO ACTION |
+| public.dashboard_layouts | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.deal_competitors | competitor_id | public.competitors | id | CASCADE | NO ACTION |
 | public.deal_competitors | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_items | deal_id | public.deals | id | CASCADE | NO ACTION |
@@ -542,8 +545,11 @@
 | public.objections | interaction_id | public.interactions | id | SET NULL | NO ACTION |
 | public.objections | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.offer_suggestions | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.pipeline_stages | pipeline_id | public.pipelines | id | CASCADE | NO ACTION |
 | public.pix_accounts | company_id | public.companies | id | CASCADE | NO ACTION |
+| public.pix_accounts_historico | pix_account_id | public.pix_accounts | id | RESTRICT | NO ACTION |
 | public.pre_contact_briefings | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.pre_contact_briefings | user_id | public.profiles | id | NO ACTION | NO ACTION |
 | public.product_novelties | product_id | public.products | id | CASCADE | NO ACTION |

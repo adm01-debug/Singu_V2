@@ -1,5 +1,7 @@
 # public._stg_pac_nums
 
+> Staging de carga de numeros PAC. RLS ligada sem policy (nega tudo) e sem grant para anon/authenticated (SEGU-034).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -49,5 +51,4 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

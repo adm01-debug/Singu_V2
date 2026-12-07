@@ -10,7 +10,7 @@ BEGIN
   IF coalesce(old.hobbies, '{}') IS DISTINCT FROM coalesce(new.hobbies, '{}') THEN
     changed := true;
   END IF;
-  IF coalesce(old.interests, '{}') IS DISTINCT FROM coalesce(new.interests, '{}') THEN
+  IF coalesce(old.interests_array, '{}') IS DISTINCT FROM coalesce(new.interests_array, '{}') THEN
     changed := true;
   END IF;
   IF changed THEN
@@ -23,11 +23,11 @@ BEGIN
       'UPDATE',
       jsonb_build_object(
         'hobbies', to_jsonb(coalesce(old.hobbies, '{}'::text[])),
-        'interests', to_jsonb(coalesce(old.interests, '{}'::text[]))
+        'interests', to_jsonb(coalesce(old.interests_array, '{}'::text[]))
       ),
       jsonb_build_object(
         'hobbies', to_jsonb(coalesce(new.hobbies, '{}'::text[])),
-        'interests', to_jsonb(coalesce(new.interests, '{}'::text[]))
+        'interests', to_jsonb(coalesce(new.interests_array, '{}'::text[]))
       ),
       coalesce(auth.uid(), new.user_id)
     );

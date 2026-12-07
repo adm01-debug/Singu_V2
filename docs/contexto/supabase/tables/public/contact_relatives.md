@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 9 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -134,6 +134,16 @@
 | roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
+
+### `contact_relatives_reprovada_ic_restrita`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
+| WITH CHECK | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
 
 
 ## Triggers

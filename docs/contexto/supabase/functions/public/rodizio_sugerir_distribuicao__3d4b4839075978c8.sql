@@ -7,7 +7,30 @@ DECLARE
   v_customer RECORD;
   v_count int := 0;
   v_sugerido_id integer;
+  v_max_por_closer int;
+  v_recebeu integer;
+  v_por_closer jsonb;
+  v_lotados integer[];
+  v_adiados int := 0;
 BEGIN
+  SELECT COALESCE(NULLIF(valor,'')::int, 250) INTO v_max_por_closer
+    FROM public.config_regras_negocio WHERE chave = 'RODIZIO_MAX_POR_CLOSER_POR_ONDA';
+  v_max_por_closer := COALESCE(v_max_por_closer, 250);
+
+  -- O que a onda já tem (rascunho, aprovado ou aplicado) conta no teto.
+  SELECT COALESCE(jsonb_object_agg(t.closer_destino_id::text, t.n), '{}'::jsonb),
+         COALESCE(array_agg(t.closer_destino_id) FILTER (WHERE t.n >= v_max_por_closer), '{}')
+    INTO v_por_closer, v_lotados
+  FROM (
+    SELECT st.closer_destino_id, count(*)::int AS n
+    FROM public.rodizio_distribuicao_staging st
+    WHERE st.onda = p_onda AND st.closer_destino_id IS NOT NULL AND st.status <> 'REJEITADO'
+    GROUP BY st.closer_destino_id
+  ) t;
+  IF v_max_por_closer <= 0 THEN
+    SELECT COALESCE(array_agg(u.id), '{}') INTO v_lotados FROM public.users u WHERE u.participa_rodizio_closer;
+  END IF;
+
   FOR v_customer IN
     SELECT c.id, c.vendedor_id
     FROM public.customers c
@@ -30,14 +53,26 @@ BEGIN
       AND NOT public.fn_rodizio_cliente_retido(c.id)
     LIMIT COALESCE((p_filtros->>'limit')::integer, 5000)
   LOOP
-    v_sugerido_id := public.fn_proximo_closer(v_customer.id);
+    v_sugerido_id := public.fn_proximo_closer(v_customer.id, v_lotados);
+    IF v_sugerido_id IS NULL AND public.fn_rodizio_sem_vaga_teto(v_customer.vendedor_id, v_lotados) THEN
+      v_adiados := v_adiados + 1;  -- sem vaga nesta onda: fica fora do rascunho, com o dono atual
+      CONTINUE;
+    END IF;
     INSERT INTO public.rodizio_distribuicao_staging
       (onda, customer_id, closer_destino_id, origem, status, criado_por_id)
     VALUES
       (p_onda, v_customer.id, v_sugerido_id, 'SUGESTAO_MOTOR', 'RASCUNHO', p_criado_por_id)
     ON CONFLICT (onda, customer_id) DO NOTHING;
     v_count := v_count + 1;
+    IF v_sugerido_id IS NOT NULL THEN
+      v_recebeu := COALESCE((v_por_closer->>v_sugerido_id::text)::integer, 0) + 1;
+      v_por_closer := jsonb_set(v_por_closer, ARRAY[v_sugerido_id::text], to_jsonb(v_recebeu));
+      IF v_recebeu >= v_max_por_closer AND NOT (v_sugerido_id = ANY(v_lotados)) THEN
+        v_lotados := array_append(v_lotados, v_sugerido_id);
+      END IF;
+    END IF;
   END LOOP;
-  RETURN jsonb_build_object('status', 'success', 'onda', p_onda, 'clientes_sugeridos', v_count);
+  RETURN jsonb_build_object('status', 'success', 'onda', p_onda, 'clientes_sugeridos', v_count,
+    'teto_por_closer', v_max_por_closer, 'por_closer', v_por_closer, 'adiados_teto', v_adiados);
 END;
 $function$

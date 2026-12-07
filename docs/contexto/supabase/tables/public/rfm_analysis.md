@@ -146,6 +146,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| rfm_analysis_consolida_metrics | AFTER | INSERT OR UPDATE | ROW | enabled | public.trg_rfm_analysis_consolida |
 | set_updated_at_rfm_analysis | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

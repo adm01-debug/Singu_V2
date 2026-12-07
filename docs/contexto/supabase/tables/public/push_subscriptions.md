@@ -1,5 +1,7 @@
 # public.push_subscriptions
 
+> CS-3: um usuário pode ter N dispositivos; unicidade é (user_id, endpoint).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -38,6 +40,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_push_subscriptions_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_push_subscriptions_user_id ON public.push_subscriptions USING btree (user_id)` |
 | push_subscriptions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX push_subscriptions_pkey ON public.push_subscriptions USING btree (id)` |
 | push_subscriptions_user_id_endpoint_key | btree | user_id, endpoint | sim | sim |  | `CREATE UNIQUE INDEX push_subscriptions_user_id_endpoint_key ON public.push_subscriptions USING btree (user_id, endpoint)` |
 

@@ -224,8 +224,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.activities | singu_activities_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.activities | singu_activities_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.activities | singu_activities_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.activity_feed | activity_feed_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.activity_feed | activity_feed_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.activity_feed | activity_feed_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.activity_feed | activity_feed_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.activity_feed | activity_feed_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.activity_feed | activity_feed_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.ai_chat_messages | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -238,6 +240,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ai_chat_threads | Users can update own | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.ai_chat_threads | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.ai_chat_threads | Users manage own threads | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.ai_gateway_budget | Service role manages ai_gateway_budget | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.ai_gateway_metrics | Service role manages ai_gateway_metrics | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.ai_recommendation_audit_logs | Users can insert their own recommendation audit logs | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.ai_recommendation_audit_logs | Users can update their own recommendation audit logs | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -247,6 +250,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ai_recommendation_logs | Users can update their own recommendation logs | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.ai_recommendation_logs | Users can view their own recommendation logs | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.ai_tone_preferences | Users can manage their own tone preferences | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.alert_rules | alert_rules_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.alert_rules | alert_rules_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.alert_rules | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.alert_rules | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.alerts | Users can delete their own alerts | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
@@ -266,6 +271,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.attribution_touchpoints | atp_owner_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.audit_log | System can insert audit logs | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.audit_log | Users can view their own audit logs | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.audit_log | audit_log_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.audit_log | audit_log_service | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.automation_executions | automation_executions_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM automation_rules r   WHERE ((r.id = automation_executions.rule_id) AND ((r.user_id = ( SELECT auth.uid() AS uid)) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))))))` |  |
 | public.automation_logs | Users can create their own automation logs | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -285,11 +291,15 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.automation_rules | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.automation_rules | Users can view their own automation rules | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.automation_rules | automation_rules_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.automations | automations_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.automations | automations_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = created_by)` |  |
 | public.automations | automations_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = created_by)` |
+| public.automations | automations_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.automations | automations_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = created_by)` |  |
 | public.automations | automations_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = created_by)` | `(( SELECT auth.uid() AS uid) = created_by)` |
+| public.badges | badges_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.badges | badges_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.badges | badges_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.battle_cards | battle_cards_delete_own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.battle_cards | battle_cards_insert_own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.battle_cards | battle_cards_select_own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -306,8 +316,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.brain_dominance_analysis | Owner or admin can insert brain dominance analysis | INSERT | PERMISSIVE | authenticated |  | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = brain_dominance_analysis.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | public.brain_dominance_analysis | Users can update brain dominance analysis | UPDATE | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = brain_dominance_analysis.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid)))))` |  |
 | public.brain_dominance_analysis | Users can view brain dominance analysis | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = brain_dominance_analysis.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid)))))` |  |
+| public.cadence_enrollments | cadence_enrollments_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.cadence_enrollments | cadence_enrollments_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.cadence_enrollments | cadence_enrollments_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.cadence_enrollments | cadence_enrollments_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.cadence_enrollments | cadence_enrollments_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.cadence_enrollments | cadence_enrollments_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.calendar_events | Users own data | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -336,7 +348,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.carrier_scores | carrier_scores_select_admin | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.carriers | carriers_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = carriers.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = carriers.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
 | public.carriers | carriers_select_admin | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
+| public.carteira_alertas | carteira_alertas_select | SELECT | PERMISSIVE | authenticated | `((vendedor_id = ( SELECT fn_usuario_app_id() AS fn_usuario_app_id)) OR ( SELECT fn_eh_gestor_ou_admin() AS fn_eh_gestor_ou_admin))` |  |
+| public.carteira_pesquisas_existencia | carteira_pesquisas_existencia_select_gestor | SELECT | PERMISSIVE | authenticated | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role))` |  |
 | public.carteira_protecoes | carteira_protecoes_select | SELECT | PERMISSIVE | authenticated | `((vendedor_id = ( SELECT fn_usuario_app_id() AS fn_usuario_app_id)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role))` |  |
+| public.churn_predictions | churn_predictions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.churn_predictions | churn_predictions_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.churn_predictions | churn_predictions_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.churn_predictions | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.churn_risk_factors | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -367,6 +383,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.closing_moment_analysis | service_role_full_closing_moment_analysis | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.closing_score_config | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.closing_score_config | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.cnaes | cnaes_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.cnaes | cnaes_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.cnaes | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.cnaes | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.cnpj_cache | Authenticated read | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -382,9 +400,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.cognitive_bias_history | Users can update their own cognitive_bias_history | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.cognitive_bias_history | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.cognitive_bias_history | Users can view their own cognitive bias history | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.commission_rules | commission_rules_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.commission_rules | commission_rules_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.commission_rules | commission_rules_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.commissions | commissions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.commissions | commissions_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.commissions | commissions_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.commissions | commissions_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.commissions | commissions_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.commissions | commissions_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.communication_preferences | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -399,6 +421,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.companies | Users can insert their own companies | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.companies | Users can update their own companies | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.companies | Users can view their own companies | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.companies | companies_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.companies | companies_ic_fila_select | SELECT | PERMISSIVE | authenticated | `(( SELECT fn_eh_inteligencia_comercial() AS fn_eh_inteligencia_comercial) AND (EXISTS ( SELECT 1    FROM validacoes_ic v   WHERE (v.company_id = companies.id))))` |  |
 | public.companies | companies_owner_or_admin | ALL | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` | `((( SELECT auth.uid() AS uid) = user_id) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
 | public.companies | companies_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))` | `((ic_reprovada_em IS NULL) OR ( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic))` |
@@ -413,8 +436,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.company_addresses | company_addresses_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.company_addresses | singu_company_relation_owner | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
 | public.company_addresses | singu_company_relation_scope | ALL | RESTRICTIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_addresses.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
+| public.company_cadences | company_cadences_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.company_cadences | company_cadences_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.company_cadences | company_cadences_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.company_cadences | company_cadences_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.company_cadences | company_cadences_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.company_cadences | company_cadences_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.company_cnaes | company_cnaes_owner_or_admin_mfa_all | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_cnaes.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_cnaes.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
@@ -431,14 +456,18 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.company_phones | company_phones_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.company_phones | singu_company_relation_owner | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
 | public.company_phones | singu_company_relation_scope | ALL | RESTRICTIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_phones.company_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role))` |
+| public.company_rfm_scores | company_rfm_scores_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.company_rfm_scores | company_rfm_scores_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.company_rfm_scores | company_rfm_scores_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.company_rfm_scores | company_rfm_scores_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.company_rfm_scores | company_rfm_scores_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.company_rfm_scores | company_rfm_scores_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.company_social_media | company_social_media_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_social_media.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_social_media.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
 | public.company_social_media | company_social_media_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.company_stakeholder_map | company_stakeholder_map_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.company_stakeholder_map | company_stakeholder_map_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.company_stakeholder_map | company_stakeholder_map_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.company_stakeholder_map | company_stakeholder_map_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.company_stakeholder_map | company_stakeholder_map_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.company_stakeholder_map | company_stakeholder_map_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.company_territories | company_territories_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = company_territories.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
@@ -473,6 +502,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.connection_test_logs | admins read connection_test_logs | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.connector_log | cl_admin_read | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM zapp_history.admin_grants g   WHERE (g.user_id = ( SELECT auth.uid() AS uid))))` |  |
 | public.contact_addresses | contact_addresses_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_addresses.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_addresses.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
+| public.contact_addresses | contact_addresses_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
 | public.contact_addresses | contact_addresses_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.contact_analytical_profile_versions | Users insert own profile versions | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.contact_analytical_profile_versions | Users read own profile versions | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -504,6 +534,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_decision_making | Owner or admin can update contact_decision_making | UPDATE | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_decision_making.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_decision_making.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | public.contact_emails | contact_emails_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.contact_emails | contact_emails_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.contact_emails | contact_emails_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
 | public.contact_emails | contact_emails_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.contact_emails | contact_emails_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.contact_emails | contact_emails_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -536,6 +567,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_phones | contact_phones_delete | DELETE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.contact_phones | contact_phones_insert | INSERT | PERMISSIVE | authenticated |  | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.contact_phones | contact_phones_owner_access | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid)) AND (c.deleted_at IS NULL))))` | `(EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid)) AND (c.deleted_at IS NULL))))` |
+| public.contact_phones | contact_phones_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
 | public.contact_phones | contact_phones_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.contact_phones | contact_phones_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.contact_phones | contact_relation_active_owner_or_admin | ALL | RESTRICTIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_phones.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(auth.uid(), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
@@ -565,11 +597,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contact_relatives | Users can update their own contact_relatives | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.contact_relatives | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_relatives | Users can view their own contact_relatives | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.contact_relatives | contact_relatives_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
 | public.contact_relatives_audit | Users can view their own relatives audit | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_report_overrides | Users can insert report overrides | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | public.contact_report_overrides | Users can update report overrides | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | public.contact_report_overrides | Users can view report overrides | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.contact_social_media | contact_social_media_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_social_media.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = contact_social_media.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
+| public.contact_social_media | contact_social_media_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id)))` |
 | public.contact_social_media | contact_social_media_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.contact_time_analysis | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contact_time_analysis | Users can delete their own contact time analysis | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
@@ -589,6 +623,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.contacts | Users can insert their own contacts | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.contacts | Users can update their own contacts | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.contacts | Users can view their own contacts | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.contacts | contacts_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
+| public.contacts | contacts_reprovada_ic_restrita | ALL | RESTRICTIVE | authenticated | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_empresa_reprovada_ic(company_id)))` | `(( SELECT fn_pode_ver_reprovadas_ic() AS fn_pode_ver_reprovadas_ic) OR (NOT fn_empresa_reprovada_ic(company_id)))` |
 | public.contacts | service_role_full_contacts | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.contacts | singu_contacts_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.contacts | singu_contacts_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -606,7 +642,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.conversational_search_cache | users insert own conv cache | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.conversational_search_cache | users read own conv cache | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.conversational_search_cache | users update own conv cache | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.coop_sistemas | coop_sistemas_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.coop_sistemas | coop_sistemas_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.coop_sistemas | coop_sistemas_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.crm_alerts | Users can manage their own alerts | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.crm_automation_logs | Users can view their own automation logs | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.crm_automation_reprocess_queue | Users can view their own reprocess queue | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IN ( SELECT crm_automation_logs.user_id    FROM crm_automation_logs   WHERE (crm_automation_logs.id = crm_automation_reprocess_queue.log_id)))` |  |
@@ -652,37 +690,61 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.custom_fields | custom_fields_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.custom_fields | custom_fields_select | SELECT | PERMISSIVE | authenticated | `((user_id IS NULL) OR (user_id = ( SELECT auth.uid() AS uid)))` |  |
 | public.custom_fields | custom_fields_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.custom_reports | custom_reports_delete | DELETE | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |  |
+| public.custom_reports | custom_reports_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.custom_reports | custom_reports_select | SELECT | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR is_public OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |  |
+| public.custom_reports | custom_reports_update | UPDATE | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` | `((user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role))` |
 | public.customer_events | customer_events_admin_mfa_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |
+| public.customer_events | customer_events_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.customer_events | customer_events_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `((((customer_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((customer_id IS NULL) OR (EXISTS ( SELECT 1    FROM (customers cu      JOIN companies co ON ((co.id = cu.company_id)))   WHERE ((cu.id = customer_events.customer_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid)))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1    FROM companies co   WHERE ((co.id = customer_events.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
 | public.customer_events | customer_events_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.customer_events | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.customer_health_scores | customer_health_scores_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = customer_health_scores.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
+| public.customer_ownership_history | customer_ownership_history_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.customer_ownership_history | customer_ownership_history_admin_mfa_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |  |
 | public.customer_ownership_history | customer_ownership_history_admin_mfa_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |
 | public.customer_ownership_history | customer_ownership_history_admin_mfa_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |
+| public.customer_ownership_history | customer_ownership_history_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.customer_ownership_history | customer_ownership_history_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `((((customer_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((customer_id IS NULL) OR (EXISTS ( SELECT 1    FROM (customers cu      JOIN companies co ON ((co.id = cu.company_id)))   WHERE ((cu.id = customer_ownership_history.customer_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid)))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1    FROM companies co   WHERE ((co.id = customer_ownership_history.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
+| public.customer_ownership_history | customer_ownership_history_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.customer_ownership_history | customer_ownership_history_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.customer_ownership_history | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.customer_purchases | admin_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
+| public.customer_purchases | customer_purchases_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.customer_rotation_state | admin_delete | DELETE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.customer_rotation_state | admin_insert | INSERT | PERMISSIVE | authenticated |  | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.customer_rotation_state | admin_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.customer_rotation_state | admin_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
+| public.customer_rotation_state | customer_rotation_state_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
+| public.customer_sdr_history | customer_sdr_history_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.customer_sdr_history | customer_sdr_history_admin_mfa_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |  |
 | public.customer_sdr_history | customer_sdr_history_admin_mfa_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |
 | public.customer_sdr_history | customer_sdr_history_admin_mfa_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |
 | public.customer_sdr_history | customer_sdr_history_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `((((customer_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((customer_id IS NULL) OR (EXISTS ( SELECT 1    FROM (customers cu      JOIN companies co ON ((co.id = cu.company_id)))   WHERE ((cu.id = customer_sdr_history.customer_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid)))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1    FROM companies co   WHERE ((co.id = customer_sdr_history.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
+| public.customer_sdr_history | customer_sdr_history_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.customer_sdr_history | customer_sdr_history_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.customer_sdr_history | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.customer_surveys | customer_surveys_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `((((company_id IS NOT NULL) OR (contact_id IS NOT NULL)) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = customer_surveys.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid)))))) AND ((contact_id IS NULL) OR (EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = customer_surveys.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
 | public.customers | customers_delete | DELETE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
+| public.customers | customers_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.customers | customers_insert | INSERT | PERMISSIVE | authenticated |  | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.customers | customers_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.customers | customers_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.daily_challenges | daily_challenges_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.dashboard_layouts | dashboard_layouts_owner_delete | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.dashboard_layouts | dashboard_layouts_owner_insert | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
+| public.dashboard_layouts | dashboard_layouts_owner_select | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.dashboard_layouts | dashboard_layouts_owner_update | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
+| public.data_quality_audits | data_quality_audits_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.data_quality_audits | data_quality_audits_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.data_quality_audits | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.data_quality_audits | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.data_retention_policies | Admins manage retention policies | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.data_retention_policies | Admins view retention policies | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.data_retention_policies | Service role manages retention policies | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.deal_competitors | deal_competitors_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.deal_competitors | deal_competitors_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.deal_competitors | deal_competitors_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.deal_forecasts | own deal_forecasts delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.deal_forecasts | own deal_forecasts insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.deal_forecasts | own deal_forecasts select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -694,6 +756,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.deal_room_milestones | owner_all_ms | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.deal_room_stakeholders | owner_all_sh | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.deal_rooms | owner_all_rooms | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.deal_velocity_analysis | deal_velocity_analysis_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.deal_velocity_analysis | deal_velocity_analysis_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.deal_velocity_analysis | deal_velocity_analysis_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.deal_velocity_analysis | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.deals | Users can delete their own deals | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -701,6 +765,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.deals | Users can update their own deals | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.deals | Users can view their own deals | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.deals | deals_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.deals | deals_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.deals | deals_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.deals | deals_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.deals | deals_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -751,6 +816,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.disc_conversion_metrics | Users can view their own DISC conversion metrics | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.disc_profile_config | Authenticated can read | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.disc_profile_config | Authenticated users can view DISC profile configs | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.disc_templates | disc_templates_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.disc_templates | disc_templates_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.disc_templates | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.disc_templates | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.document_signatures | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -824,6 +891,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.emotional_states_history | Users can view their own emotional states history | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.emotional_trend_snapshots | emotional_trend_snapshots_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
 | public.emotional_trend_snapshots | service_role_full_emotional_trend_snapshots | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.entity_change_logs | entity_change_logs_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.entity_relationships | auth users insert entity_relationships | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | public.entity_relationships | auth users read entity_relationships | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.entity_relationships | creator or admin deletes entity_relationships | DELETE | PERMISSIVE | authenticated | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
@@ -842,6 +910,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.error_logs | Authenticated users can insert error logs | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() IS NOT NULL) AND (user_id = auth.uid()))` |
 | public.estados | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.estados | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.evento_destinos | evento_destinos_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.evento_inbox | evento_inbox_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.external_data_audit_log | admin_only_select_external_data_audit | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.favorite_templates | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.favorite_templates | Users can delete their own favorites | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
@@ -850,9 +920,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.favorite_templates | Users can update own | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.favorite_templates | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.favorite_templates | Users can view their own favorites | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.favorites | favorites_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.favorites | favorites_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.favorites | favorites_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.favorites | favorites_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
+| public.favorites | favorites_self_all | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.favorites | favorites_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.feature_flags | Admins can delete feature flags | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.feature_flags | Admins can insert feature flags | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
@@ -957,8 +1029,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.intent_tracking_pixels | Users view own pixels | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.interaction_summaries | Users can manage summaries of their entities | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.interaction_summaries | Users can view summaries of their entities | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.interaction_templates | interaction_templates_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.interaction_templates | interaction_templates_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.interaction_templates | interaction_templates_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.interaction_templates | interaction_templates_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.interaction_templates | interaction_templates_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.interaction_templates | interaction_templates_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.interactions | Users can access their own interactions | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -966,6 +1040,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.interactions | Users can insert their own interactions | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.interactions | Users can update their own interactions | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.interactions | Users can view their own interactions | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.interactions | interactions_gestor_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role)` |  |
 | public.interactions | service_role_full_interactions | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.interactions | singu_interactions_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.interactions | singu_interactions_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1051,6 +1126,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lead_scores | Users can update their own lead scores | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.lead_scores | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.lead_scores | Users can view their own lead scores | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.lead_sources | lead_sources_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.lead_sources | lead_sources_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.lead_sources | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.lead_sources | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.leads | leads_owner_access | ALL | PERMISSIVE | authenticated | `((owner_id = ( SELECT auth.uid() AS uid)) OR (created_by_id = ( SELECT auth.uid() AS uid)))` | `((owner_id = ( SELECT auth.uid() AS uid)) OR (created_by_id = ( SELECT auth.uid() AS uid)))` |
@@ -1068,6 +1145,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.login_attempts | Service role insert login_attempts | INSERT | PERMISSIVE | service_role |  | `true` |
 | public.login_attempts | Users read own attempts | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.login_attempts | login_attempts_internal_deny_all | ALL | RESTRICTIVE | anon, authenticated | `false` |  |
+| public.loss_reasons | loss_reasons_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.loss_reasons | loss_reasons_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.loss_reasons | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.loss_reasons | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.lux_intelligence | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -1101,8 +1180,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.meeting_summaries | Users can update own meeting summaries | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.meeting_summaries | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.meeting_summaries | Users can view own meeting summaries | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.meetings | meetings_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.meetings | meetings_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.meetings | meetings_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.meetings | meetings_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.meetings | meetings_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.meetings | meetings_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.message_templates | Authenticated read | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -1164,6 +1245,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.offer_suggestions | Users can update their own offer suggestions | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.offer_suggestions | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.offer_suggestions | Users can view their own offer suggestions | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.outbox | outbox_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.outbox_entregas | outbox_entregas_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.password_reset_requests | Admins manage reset requests | ALL | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | public.password_reset_requests | Users read own reset requests | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.password_reset_requests | password_reset_requests_internal_deny_all | ALL | RESTRICTIVE | anon, authenticated | `false` |  |
@@ -1184,10 +1267,14 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.pipeline_stages | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.pipelines | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.pipelines | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.pix_accounts | pix_accounts_owner_access | ALL | PERMISSIVE | authenticated | `(company_id IN ( SELECT c.id    FROM companies c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(company_id IN ( SELECT c.id    FROM companies c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
+| public.pix_accounts | pix_accounts_leitura_papeis | SELECT | PERMISSIVE | authenticated | `( SELECT fn_chave_pix_tem_papel(ARRAY['admin'::text, 'compras'::text, 'financeiro'::text]) AS fn_chave_pix_tem_papel)` |  |
 | public.pix_accounts | service_role_full_pix_accounts | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.pix_accounts_historico | pix_accounts_historico_leitura_papeis | SELECT | PERMISSIVE | authenticated | `( SELECT fn_chave_pix_tem_papel(ARRAY['admin'::text, 'compras'::text, 'financeiro'::text]) AS fn_chave_pix_tem_papel)` |  |
+| public.pix_accounts_historico | pix_accounts_historico_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.playbook_usage_log | playbook_usage_insert_own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.playbook_usage_log | playbook_usage_select_own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.portfolio_settings | portfolio_settings_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.portfolio_settings | portfolio_settings_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.portfolio_settings | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.portfolio_settings | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.pre_contact_briefings | pre_contact_briefings_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
@@ -1203,8 +1290,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.profiles | singu_profiles_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = id)` |
 | public.profiles | singu_profiles_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = id)` |  |
 | public.profiles | singu_profiles_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = id)` |  |
+| public.proposals | proposals_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.proposals | proposals_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.proposals | proposals_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.proposals | proposals_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.proposals | proposals_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.proposals | proposals_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.proximo_passo_feedback | Users can delete their own passo feedbacks | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
@@ -1236,9 +1325,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.query_telemetry | query_telemetry_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.query_telemetry | query_telemetry_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.query_telemetry | query_telemetry_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.quick_notes | quick_notes_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.quick_notes | quick_notes_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.quick_notes | quick_notes_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.quick_notes | quick_notes_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.quick_notes | quick_notes_self_all | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.quick_notes | quick_notes_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.ragas_scores | ragas_scores_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | public.ragas_scores | ragas_scores_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -1253,12 +1344,16 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.reframing_analysis | Users can update their own reframing analysis | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.reframing_analysis | Users can view their own reframing analysis | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.reframing_analysis_audit | Users can view their own reframing audit | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.relationship_score_history | relationship_score_history_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.relationship_score_history | relationship_score_history_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.relationship_score_history | relationship_score_history_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.relationship_score_history | relationship_score_history_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.relationship_score_history | relationship_score_history_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.relationship_score_history | relationship_score_history_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.reminders | reminders_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.reminders | reminders_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.reminders | reminders_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.reminders | reminders_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.reminders | reminders_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.reminders | reminders_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.reminders | reminders_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1312,12 +1407,15 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sales | legacy_sales_service | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.sales_activities | legacy_sales_activities_owner | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM salespeople sp   WHERE ((sp.id = sales_activities.salesperson_id) AND (sp.auth_user_id = ( SELECT auth.uid() AS uid))))) AND ((sale_id IS NULL) OR (EXISTS ( SELECT 1    FROM sales s   WHERE (s.id = sales_activities.sale_id)))))` |  |
 | public.sales_activities | legacy_sales_service | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.sales_cadences | sales_cadences_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sales_cadences | sales_cadences_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.sales_cadences | sales_cadences_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.sales_forecasts | Users own data | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.sales_goals | sales_goals_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.sales_goals | sales_goals_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.sales_goals | sales_goals_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.sales_goals | sales_goals_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.sales_opportunities | sales_opportunities_gestor_select | SELECT | PERMISSIVE | authenticated | `(( SELECT has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))` |  |
 | public.sales_opportunities | sales_opportunities_owner_or_admin_mfa_select | SELECT | PERMISSIVE | authenticated | `(((company_id IS NOT NULL) AND (EXISTS ( SELECT 1    FROM companies c   WHERE ((c.id = sales_opportunities.company_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid)))))) OR ((company_id IS NULL) AND ((identified_by = ( SELECT auth.uid() AS uid)) OR (assigned_to = ( SELECT auth.uid() AS uid)))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |  |
 | public.sales_playbooks | playbooks_delete_own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.sales_playbooks | playbooks_insert_own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1340,8 +1438,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.satisfaction_scores | satisfaction_scores_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
 | public.satisfaction_scores | service_role_full_satisfaction_scores | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.scheduled_reports | scheduled_reports_owner_or_admin_mfa | ALL | PERMISSIVE | authenticated | `((created_by = ( SELECT auth.uid() AS uid)) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` | `((created_by = ( SELECT auth.uid() AS uid)) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))` |
+| public.scheduled_visits | scheduled_visits_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.scheduled_visits | scheduled_visits_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.scheduled_visits | scheduled_visits_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.scheduled_visits | scheduled_visits_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.scheduled_visits | scheduled_visits_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.scheduled_visits | scheduled_visits_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.schema_drift_alerts | Admins can update schema drift alerts | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
@@ -1362,8 +1462,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.script_sections | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.script_sections | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.sdr_alert_history | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
+| public.sdr_alert_history | sdr_alert_history_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.sdr_alert_history | sdr_alert_history_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.sdr_alert_history | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.sdr_closer_assignments | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
+| public.sdr_closer_assignments | sdr_closer_assignments_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.sdr_closer_assignments | sdr_closer_assignments_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.sdr_closer_assignments | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.search_products_cache | Users delete own products cache | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.search_products_cache | Users insert own products cache | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1405,9 +1509,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sequences | Users manage own sequences | ALL | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.shared_interests | service_role_full_shared_interests | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.shared_interests | shared_interests_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
+| public.sla_rules | sla_rules_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sla_rules | sla_rules_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.sla_rules | sla_rules_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.sla_violations | sla_violations_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sla_violations | sla_violations_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.sla_violations | sla_violations_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.sla_violations | sla_violations_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.sla_violations | sla_violations_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.sla_violations | sla_violations_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.sleight_of_mouth_examples | read_only_auth | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -1534,9 +1642,16 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.tasks | tasks_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.tasks | tasks_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.tasks | tasks_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
-| public.territories | territories_all | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| public.territories | territories_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.territories | territories_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.territories | territorios_criacao_gestao | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
+| public.territories | territorios_edicao_gestao_ou_responsavel | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR (manager_id = ( SELECT auth.uid() AS uid)))` | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR (manager_id = ( SELECT auth.uid() AS uid)))` |
+| public.territories | territorios_exclusao_gestao | DELETE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
+| public.territories | territorios_leitura_autenticada | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.territory_assignments | territory_assignments_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.territory_assignments | territory_assignments_delete | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.territory_assignments | territory_assignments_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.territory_assignments | territory_assignments_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.territory_assignments | territory_assignments_select | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.territory_assignments | territory_assignments_update | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.ticket_comments | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -1575,7 +1690,14 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.trigger_intensity_history | Users can view own | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.trigger_intensity_history | Users can view their own intensity history | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.trigger_templates | service_role_full_trigger_templates | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.trigger_templates | trigger_templates_owner_access | ALL | PERMISSIVE | authenticated | `true` | `true` |
+| public.trigger_templates | trigger_templates_delete_admin | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.trigger_templates | trigger_templates_delete_own | DELETE | PERMISSIVE | authenticated | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.trigger_templates | trigger_templates_insert_admin | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.trigger_templates | trigger_templates_insert_own | INSERT | PERMISSIVE | authenticated |  | `(created_by = ( SELECT auth.uid() AS uid))` |
+| public.trigger_templates | trigger_templates_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.trigger_templates | trigger_templates_select | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.trigger_templates | trigger_templates_update_admin | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.trigger_templates | trigger_templates_update_own | UPDATE | PERMISSIVE | authenticated | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))` | `((created_by = ( SELECT auth.uid() AS uid)) OR has_role(auth.uid(), 'admin'::app_role))` |
 | public.trigger_types | trigger_types_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.trigger_types | trigger_types_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | public.trigger_types | trigger_types_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
@@ -1591,16 +1713,20 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.trigger_usage_log | service_role_full_trigger_usage_log | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.trigger_usage_log | trigger_usage_log_owner_access | ALL | PERMISSIVE | authenticated | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` | `(contact_id IN ( SELECT c.id    FROM contacts c   WHERE (c.user_id = ( SELECT auth.uid() AS uid))))` |
 | public.uapi_sessions | uapi_sessions_service_only | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.user_badges | user_badges_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.user_badges | user_badges_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_badges | user_badges_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.user_badges | user_badges_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.user_badges | user_badges_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_badges | user_badges_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.user_contacts_link | service_role_full_user_contacts_link | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.user_contacts_link | user_contacts_link_owner_access | ALL | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.user_disc_profile | service_role_full_user_disc_profile | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.user_disc_profile | user_disc_profile_owner_access | ALL | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.user_goals | user_goals_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.user_goals | user_goals_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_goals | user_goals_insert | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.user_goals | user_goals_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.user_goals | user_goals_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_goals | user_goals_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.user_known_devices | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -1611,9 +1737,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_roles | Admins can delete roles | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.user_roles | Admins can insert roles | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | public.user_roles | Admins can update roles | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.user_roles | Admins can view all roles | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.user_roles | Admins can view all roles | SELECT | PERMISSIVE | authenticated | `has_role_interno(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.user_roles | user_roles_auth_select | SELECT | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
+| public.user_roles | user_roles_auth_select | SELECT | PERMISSIVE | authenticated | `((user_id = ( SELECT auth.uid() AS uid)) OR has_role_interno(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
 | public.user_roles | user_roles_service_delete | DELETE | PERMISSIVE | service_role | `true` |  |
 | public.user_roles | user_roles_service_insert | INSERT | PERMISSIVE | service_role |  | `true` |
 | public.user_roles | user_roles_service_update | UPDATE | PERMISSIVE | service_role | `true` |  |
@@ -1624,6 +1750,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.users | admin_select | SELECT | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |  |
 | public.users | admin_update | UPDATE | PERMISSIVE | authenticated | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` | `( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role)` |
 | public.users | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.users | users_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.users | users_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.vak_analysis_history | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.vak_analysis_history | Users can delete their own VAK analysis | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.vak_analysis_history | Users can insert own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -1689,12 +1817,15 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.whatsapp_messages | whatsapp_messages_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.whatsapp_messages_index | Owner or admin can insert whatsapp messages index | INSERT | PERMISSIVE | authenticated |  | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = whatsapp_messages_index.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | public.whatsapp_messages_index | Owner or admin can view whatsapp messages index | SELECT | PERMISSIVE | authenticated | `((EXISTS ( SELECT 1    FROM contacts c   WHERE ((c.id = whatsapp_messages_index.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
+| public.whatsapp_sync_cursor | whatsapp_sync_cursor_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.whatsapp_transcriptions | Users can view transcriptions of their messages | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM whatsapp_messages m   WHERE ((m.id = whatsapp_transcriptions.whatsapp_message_id) AND (m.user_id = ( SELECT auth.uid() AS uid)))))` |  |
 | public.win_loss_insights | users delete own insights | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.win_loss_insights | users insert own insights | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.win_loss_insights | users view own insights | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.win_loss_reasons | users manage own reasons | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.win_loss_records | users manage own win_loss_records | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
+| public.workspace_accounts | workspace_accounts_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.workspace_accounts | workspace_accounts_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.workspace_accounts | workspace_accounts_select_admin | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.xbz_upload_mapping | xbz_upload_mapping_internal_deny_all | ALL | RESTRICTIVE | anon, authenticated | `false` |  |
 | storage.objects | Users delete own docs | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'documents'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |  |
@@ -1713,6 +1844,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | deal_rooms_owner_delete_docs | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'documents'::text) AND ((storage.foldername(name))[1] = 'deal-rooms'::text) AND (EXISTS ( SELECT 1    FROM deal_rooms r   WHERE (((r.id)::text = (storage.foldername(objects.name))[2]) AND (r.user_id = ( SELECT auth.uid() AS uid))))))` |  |
 | storage.objects | deal_rooms_owner_read_docs | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'documents'::text) AND ((storage.foldername(name))[1] = 'deal-rooms'::text) AND (EXISTS ( SELECT 1    FROM deal_rooms r   WHERE (((r.id)::text = (storage.foldername(objects.name))[2]) AND (r.user_id = ( SELECT auth.uid() AS uid))))))` |  |
 | storage.objects | deal_rooms_owner_write_docs | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'documents'::text) AND ((storage.foldername(name))[1] = 'deal-rooms'::text) AND (EXISTS ( SELECT 1    FROM deal_rooms r   WHERE (((r.id)::text = (storage.foldername(objects.name))[2]) AND (r.user_id = ( SELECT auth.uid() AS uid))))))` |
+| storage.objects | fornecedor_gravacoes_pix_envio | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'fornecedor-gravacoes-pix'::text) AND ( SELECT fn_chave_pix_tem_papel(ARRAY['compras'::text]) AS fn_chave_pix_tem_papel))` |
+| storage.objects | fornecedor_gravacoes_pix_leitura | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'fornecedor-gravacoes-pix'::text) AND ( SELECT fn_chave_pix_tem_papel(ARRAY['admin'::text, 'compras'::text, 'financeiro'::text]) AS fn_chave_pix_tem_papel))` |  |
 | storage.objects | interaction-attachments_owner_delete | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |  |
 | storage.objects | interaction-attachments_owner_insert | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |
 | storage.objects | interaction-attachments_owner_read | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'interaction-attachments'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |  |

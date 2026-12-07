@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -50,6 +50,16 @@
 
 ## Policies (RLS)
 
+### `interaction_templates_admin_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+
 ### `interaction_templates_delete`
 
 | campo | valor |
@@ -69,6 +79,16 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
+
+### `interaction_templates_read_authenticated`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
 
 ### `interaction_templates_select`
 

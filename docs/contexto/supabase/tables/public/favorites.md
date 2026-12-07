@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -43,6 +43,16 @@
 
 ## Policies (RLS)
 
+### `favorites_admin_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| WITH CHECK |  |
+
 ### `favorites_delete`
 
 | campo | valor |
@@ -72,6 +82,16 @@
 | roles | authenticated |
 | USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
+
+### `favorites_self_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 ### `favorites_update`
 

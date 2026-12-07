@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -67,6 +67,16 @@
 
 ## Policies (RLS)
 
+### `relationship_score_history_admin_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
+
 ### `relationship_score_history_delete`
 
 | campo | valor |
@@ -86,6 +96,16 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
+
+### `relationship_score_history_read_authenticated`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
 
 ### `relationship_score_history_select`
 

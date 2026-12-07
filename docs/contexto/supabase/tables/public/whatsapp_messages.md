@@ -70,7 +70,9 @@
 | idx_whatsapp_messages_user_company_ts | btree | user_id, company_id, timestamp | não | sim |  | `CREATE INDEX idx_whatsapp_messages_user_company_ts ON public.whatsapp_messages USING btree (user_id, company_id, "timestamp" DESC)` |
 | idx_whatsapp_messages_user_contact | btree | user_id, contact_id | não | sim |  | `CREATE INDEX idx_whatsapp_messages_user_contact ON public.whatsapp_messages USING btree (user_id, contact_id)` |
 | idx_whatsapp_messages_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_whatsapp_messages_user_id ON public.whatsapp_messages USING btree (user_id)` |
+| whatsapp_messages_disc_pendente_idx | btree | contact_id | não | sim | `((metadata ->> 'disc'::text) = 'pending'::text)` | `CREATE INDEX whatsapp_messages_disc_pendente_idx ON public.whatsapp_messages USING btree (contact_id) WHERE ((metadata ->> 'disc'::text) = 'pending'::text)` |
 | whatsapp_messages_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX whatsapp_messages_pkey ON public.whatsapp_messages USING btree (id)` |
+| whatsapp_messages_user_instance_msg_uidx | btree | user_id, instance_name, message_id | sim | sim | `(message_id IS NOT NULL)` | `CREATE UNIQUE INDEX whatsapp_messages_user_instance_msg_uidx ON public.whatsapp_messages USING btree (user_id, instance_name, message_id) WHERE (message_id IS NOT NULL)` |
 
 
 ## Policies (RLS)

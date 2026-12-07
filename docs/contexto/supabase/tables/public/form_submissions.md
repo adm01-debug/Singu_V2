@@ -45,6 +45,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | form_submissions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX form_submissions_pkey ON public.form_submissions USING btree (id)` |
+| idx_form_submissions_contact | btree | contact_id | não | sim |  | `CREATE INDEX idx_form_submissions_contact ON public.form_submissions USING btree (contact_id)` |
 | idx_fs_contact | btree | contact_id | não | sim |  | `CREATE INDEX idx_fs_contact ON public.form_submissions USING btree (contact_id)` |
 | idx_fs_form | btree | form_id | não | sim |  | `CREATE INDEX idx_fs_form ON public.form_submissions USING btree (form_id)` |
 | idx_fs_user | btree | user_id | não | sim |  | `CREATE INDEX idx_fs_user ON public.form_submissions USING btree (user_id)` |
@@ -75,7 +76,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_form_submissions_link_contact | BEFORE | INSERT | ROW | enabled | public.form_submissions_link_contact |
+| trg_form_submissions_touchpoint_contact | AFTER | INSERT | ROW | enabled | public.form_submissions_touchpoint_contact |
 
 
 ## Grants

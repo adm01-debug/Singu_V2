@@ -8,6 +8,7 @@ Policies de `storage.objects`/`storage.buckets` em `policies.md`. Contagens em `
 | company-logos | sim | 2.0 MB |  | 2026-12-01 09:24:55.026501+00:00 |
 | contact-avatars | sim | 2.0 MB |  | 2026-12-01 09:24:55.026501+00:00 |
 | documents | não |  |  | 2026-10-06 02:18:51.760555+00:00 |
+| fornecedor-gravacoes-pix | não | 500.0 MB |  | 2026-12-07 11:01:55.655320+00:00 |
 | interaction-attachments | não | 25.0 MB |  | 2026-12-01 09:24:55.026501+00:00 |
 | interaction-audios | não | 25.0 MB |  | 2026-12-01 09:24:55.026501+00:00 |
 | logos | sim | 2.0 MB | image/jpeg, image/png, image/gif, image/webp, image/svg+xml, image/x-icon | 2026-02-18 12:20:19.028805+00:00 |

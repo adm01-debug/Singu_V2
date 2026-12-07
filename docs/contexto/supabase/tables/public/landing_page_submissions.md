@@ -62,6 +62,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_landing_page_submissions_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_landing_page_submissions_user_id ON public.landing_page_submissions USING btree (user_id)` |
+| idx_lp_submissions_contact | btree | contact_id | não | sim |  | `CREATE INDEX idx_lp_submissions_contact ON public.landing_page_submissions USING btree (contact_id)` |
 | landing_page_submissions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX landing_page_submissions_pkey ON public.landing_page_submissions USING btree (id)` |
 
 
@@ -130,7 +131,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_landing_page_submissions_link_contact | BEFORE | INSERT | ROW | enabled | public.landing_page_submissions_link_contact |
 
 
 ## Grants

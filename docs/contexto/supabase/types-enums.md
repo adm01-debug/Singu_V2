@@ -4,7 +4,7 @@
 |---|---|---|---|
 | public.activity_outcome | enum | connected, no_answer, scheduled, voicemail, busy, callback, not_interested, qualified | public.sales_activities.outcome |
 | public.activity_type | enum | call, email, meeting, linkedin, whatsapp, other | public.sales_activities.activity_type |
-| public.app_role | enum | admin, manager, salesperson, moderator, user, inteligencia_comercial | _dormant.user_roles.role, public.role_permissions.role, public.user_roles.role |
+| public.app_role | enum | admin, manager, salesperson, moderator, user, inteligencia_comercial, compras, financeiro | _dormant.user_roles.role, public.role_permissions.role, public.user_roles.role |
 | public.carrier_homologation_status | enum | pendente, em_analise, homologado, reprovado, suspenso, vencido | public.carrier_homologations.status, public.vw_carrier_homologation_control.ultimo_status, public.vw_carrier_homologation_queue.ultimo_status, public.vw_carriers.homologation_status, public.vw_carriers_completo.homologation_status |
 | public.channel_type | enum | whatsapp, email, telefone, sms, reuniao_presencial, reuniao_online, chat_site, redes_sociais, bitrix_chat |  |
 | public.company_size | enum | mei, micro, pequena, media, grande, enterprise |  |

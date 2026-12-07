@@ -2,9 +2,14 @@ CREATE OR REPLACE FUNCTION public.seed_playbook_defaults(_user_id uuid)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+ SET search_path TO 'public'
 AS $function$
+
 BEGIN
+  -- Idempotente: chamadas repetidas (retry de onboarding, backfill) nao duplicam.
+  IF EXISTS (SELECT 1 FROM public.sales_playbooks WHERE user_id = _user_id) THEN
+    RETURN;
+  END IF;
   -- Discovery playbook
   INSERT INTO public.sales_playbooks (user_id, name, description, scenario, stage_target, content, tags)
   VALUES (
