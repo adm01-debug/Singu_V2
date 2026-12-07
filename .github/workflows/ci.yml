@@ -78,6 +78,9 @@ jobs:
       - name: Provider order guard
         run: npm run check:providers
 
+      - name: Cópia vendor do promo-tarefas intacta
+        run: node scripts/check-promo-tarefas.mjs
+
       - name: Validar falhas de coleta nos gates de RLS e publicação
         run: node --test scripts/check-publish-gates.test.mjs scripts/check-rls-profiles.test.mjs scripts/check-deploy-timeout.test.mjs scripts/check-supabase-project-ref.test.mjs
 

@@ -19,6 +19,7 @@
     "preview": "vite preview",
     "check:edge-imports": "node scripts/check-edge-imports.mjs",
     "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
+    "check:providers": "node scripts/lint-providers.cjs",
     "test": "vitest run",
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage --reporter=default",

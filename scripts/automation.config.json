@@ -55,7 +55,8 @@
       "files": [
         "scripts/automation.unit.mjs",
         "scripts/maintenance/maintenance.unit.mjs",
-        "scripts/graphify-local.unit.mjs"
+        "scripts/graphify-local.unit.mjs",
+        "scripts/check-promo-tarefas.unit.mjs"
       ],
       "manual": ["node", "scripts/automation.mjs", "test"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
@@ -3254,6 +3255,14 @@
       "manual": ["python3", "scripts/diag-sb-inventory.py"],
       "triggers": ["manual"],
       "reason": "Inventário manual read-only via Management API (nomes de secrets e versões de edge functions deployadas); recuperado de branch órfã. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "promo-tarefas-vendor",
+      "kind": "legacy",
+      "files": ["scripts/check-promo-tarefas.mjs"],
+      "manual": ["node", "scripts/check-promo-tarefas.mjs"],
+      "triggers": ["manual"],
+      "reason": "Copia vendor do promo-tarefas (vendor-sync); roda direto no ci.yml e na suite check-promo-tarefas.unit.mjs, fora do motor de automacao"
     }  ],
   "ci": [
     {
