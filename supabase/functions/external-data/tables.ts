@@ -156,6 +156,8 @@ export const ALLOWED_TABLES = [
   'vw_singu_readiness',
   // ── Catalogo de produtos (aba Produtos de /erp) ──
   'vw_produtos',
+  // ── Qualidade cadastral (aba Vinculo Bitrix de /admin/qualidade-cadastral) ──
+  'v_bitrix_coverage',
   // ── Suppliers & carriers ──
   'vw_supplier_ranking', 'vw_supplier_qualification_dashboard',
   'vw_supplier_by_state', 'vw_supplier_data_quality',
@@ -210,6 +212,7 @@ export const USER_RLS_READ_ONLY_TABLES = new Set<AllowedTable>([
   'vw_companies_stats',
   'vw_company_addresses',
   'vw_company_social_media',
+  'v_bitrix_coverage',
   'vw_produtos',
   'vw_supplier_ranking',
   'vw_supplier_qualification_dashboard',
