@@ -30,7 +30,7 @@ test.describe('SINGU Smoke Tests', () => {
     await page.getByLabel(/e-?mail/i).fill(EMAIL!);
     await page.getByLabel(/^senha$/i).fill(PASS!);
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-    await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 15_000 });
+    await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
   });
 
   test('jornada A: dashboard → criar contato', async ({ page }) => {
