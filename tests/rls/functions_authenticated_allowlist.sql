@@ -75,6 +75,11 @@ INSERT INTO _definer_auth(sig) VALUES
   ('carteira_protecoes_listar(p_incluir_encerradas boolean)'),
   ('ic_fila_listar(p_incluir_decididas boolean)'),
   ('carteira_alertas_listar()');
+-- Contatos de empresa reprovada pela IC (20261206231000): helpers de RLS que só respondem sim/não
+-- se o id informado (empresa ou contato) pertence a empresa reprovada.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_empresa_reprovada_ic(p_company_id uuid)'),
+  ('fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)');
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:

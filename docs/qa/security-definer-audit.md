@@ -17,8 +17,12 @@ O delta de +8 vem das migrations `20261206220000` a `20261206220200` (pesquisa d
 - `fn_eh_gestor_ou_admin()`: helper de RLS, booleano sobre o papel do próprio chamador.
 
 `carteira_gerar_alertas()` (cron) é INVOKER e só roda como service role, como `carteira_expirar_protecoes()`.
++2 de `20261206231000`: `fn_empresa_reprovada_ic(uuid)` e `fn_contato_de_empresa_reprovada_ic(uuid)`,
+helpers de RLS com `search_path = public, pg_catalog`, `EXECUTE` só para `authenticated`/`service_role`
+(revogado de `PUBLIC`/`anon`). Só respondem sim/não se a empresa (ou a empresa do contato) do id
+informado está reprovada; são DEFINER porque a empresa reprovada é invisível ao vendedor e a policy
+precisa enxergá-la para esconder os contatos dela.
 
-### Rodada 2026-12-06 (PR #557) — 132 DEFINERs (migrations de carteira e rodízio)
 
 O delta de +11 sobre a rodada de 2026-12-01 vem das regras do dono de 06/12/2026 (migrations
 `20261206210000` a `20261206210500`). Todas com `search_path = public, pg_catalog` e sem `EXECUTE`
