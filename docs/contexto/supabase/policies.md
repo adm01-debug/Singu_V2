@@ -1764,6 +1764,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.users | service_full | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.users | users_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.users | users_read_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.users | users_select_autenticado | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.vak_analysis_history | Users can delete own | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.vak_analysis_history | Users can delete their own VAK analysis | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.vak_analysis_history | Users can insert own | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |

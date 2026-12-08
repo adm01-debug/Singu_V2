@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_trend_analysis(p_months integer DEFAULT 6)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE
+ STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE

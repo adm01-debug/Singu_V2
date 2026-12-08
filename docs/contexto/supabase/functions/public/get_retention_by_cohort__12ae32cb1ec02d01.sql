@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_retention_by_cohort()
  RETURNS TABLE(cohort_month text, m0 bigint, m1 bigint, m2 bigint, m3 bigint)
  LANGUAGE sql
- STABLE
+ STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   WITH cohorts AS (

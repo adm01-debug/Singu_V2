@@ -8,19 +8,19 @@ BEGIN
   RETURN QUERY
   SELECT 
     a.id as alert_id,
-    a.tipo,
-    a.mensagem,
-    a.prioridade,
+    a.type,
+    a.message,
+    a.priority,
     a.company_id,
     c.nome_crm,
     a.created_at
   FROM alerts a
   JOIN companies c ON c.id = a.company_id
   LEFT JOIN customers cu ON cu.company_id = a.company_id
-  WHERE a.resolved_at IS NULL
+  WHERE COALESCE(a.status, 'pending') NOT IN ('actioned', 'dismissed')
   AND (p_vendedor_id IS NULL OR cu.vendedor_id = p_vendedor_id)
   ORDER BY 
-    CASE a.prioridade WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END,
+    CASE a.priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END,
     a.created_at DESC
   LIMIT p_limit;
 END;

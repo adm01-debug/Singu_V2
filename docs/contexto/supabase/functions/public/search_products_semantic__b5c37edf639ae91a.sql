@@ -8,16 +8,16 @@ AS $function$
     p.id, p.external_id, p.name, p.description, p.category,
     p.tags, p.image_url, p.price, p.metadata,
     GREATEST(
-      public.similarity(public.immutable_unaccent(lower(p.name)), public.immutable_unaccent(lower(p_query))),
-      public.similarity(public.immutable_unaccent(lower(COALESCE(p.description, ''))), public.immutable_unaccent(lower(p_query))) * 0.7,
-      public.similarity(public.immutable_unaccent(lower(COALESCE(p.category, ''))), public.immutable_unaccent(lower(p_query))) * 0.5
+      extensions.similarity(public.immutable_unaccent(lower(p.name)), public.immutable_unaccent(lower(p_query))),
+      extensions.similarity(public.immutable_unaccent(lower(COALESCE(p.description, ''))), public.immutable_unaccent(lower(p_query))) * 0.7,
+      extensions.similarity(public.immutable_unaccent(lower(COALESCE(p.category, ''))), public.immutable_unaccent(lower(p_query))) * 0.5
     )::real AS similarity
   FROM public.search_products_cache p
   WHERE p.user_id = p_user_id
     AND (
-      public.immutable_unaccent(lower(p.name)) % public.immutable_unaccent(lower(p_query))
-      OR public.immutable_unaccent(lower(COALESCE(p.description, ''))) % public.immutable_unaccent(lower(p_query))
-      OR public.immutable_unaccent(lower(COALESCE(p.category, ''))) % public.immutable_unaccent(lower(p_query))
+      public.immutable_unaccent(lower(p.name)) OPERATOR(extensions.%) public.immutable_unaccent(lower(p_query))
+      OR public.immutable_unaccent(lower(COALESCE(p.description, ''))) OPERATOR(extensions.%) public.immutable_unaccent(lower(p_query))
+      OR public.immutable_unaccent(lower(COALESCE(p.category, ''))) OPERATOR(extensions.%) public.immutable_unaccent(lower(p_query))
       OR EXISTS (
         SELECT 1 FROM unnest(COALESCE(p.tags, ARRAY[]::text[])) t
         WHERE public.immutable_unaccent(lower(t)) ILIKE '%' || public.immutable_unaccent(lower(p_query)) || '%'

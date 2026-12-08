@@ -8,7 +8,7 @@ DECLARE
   result jsonb;
 BEGIN
   SELECT jsonb_build_object(
-    'vendedor', (SELECT row_to_json(s) FROM (SELECT id, nome, email FROM salespeople WHERE id = p_vendedor_id) s),
+    'vendedor', (SELECT row_to_json(s) FROM (SELECT id, name, email FROM users WHERE id = p_vendedor_id) s),
     'hoje', jsonb_build_object(
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at::date = CURRENT_DATE),
       'empresas_atendidas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at::date = CURRENT_DATE),
@@ -23,7 +23,7 @@ BEGIN
       'clientes_ativos', (SELECT COUNT(*) FROM customers WHERE vendedor_id = p_vendedor_id AND cliente_ativado = true AND deleted_at IS NULL),
       'valor_total', (SELECT COALESCE(SUM(valor_total_compras), 0) FROM customers WHERE vendedor_id = p_vendedor_id AND deleted_at IS NULL)
     ),
-    'alertas_pendentes', (SELECT COUNT(*) FROM alerts a JOIN customers cu ON cu.company_id = a.company_id WHERE cu.vendedor_id = p_vendedor_id AND a.resolved_at IS NULL),
+    'alertas_pendentes', (SELECT COUNT(*) FROM alerts a JOIN customers cu ON cu.company_id = a.company_id WHERE cu.vendedor_id = p_vendedor_id AND COALESCE(a.status, 'pending') NOT IN ('actioned', 'dismissed')),
     'proximos_followups', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.data_followup)
       FROM (

@@ -8,7 +8,7 @@ DECLARE
   result jsonb;
 BEGIN
   SELECT jsonb_build_object(
-    'vendedor', (SELECT row_to_json(s) FROM salespeople s WHERE s.id = p_vendedor_id),
+    'vendedor', (SELECT row_to_json(s) FROM users s WHERE s.id = p_vendedor_id),
     'carteira', jsonb_build_object(
       'total_clientes', (SELECT COUNT(*) FROM customers WHERE vendedor_id = p_vendedor_id AND deleted_at IS NULL),
       'clientes_ativos', (SELECT COUNT(*) FROM customers WHERE vendedor_id = p_vendedor_id AND cliente_ativado = true AND deleted_at IS NULL),
@@ -24,7 +24,7 @@ BEGIN
     'pendencias', jsonb_build_object(
       'followups_pendentes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND followup_pendente = true),
       'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND followup_pendente = true AND data_followup < now()),
-      'alertas_clientes', (SELECT COUNT(*) FROM alerts a JOIN customers cu ON cu.company_id = a.company_id WHERE cu.vendedor_id = p_vendedor_id AND a.resolved_at IS NULL)
+      'alertas_clientes', (SELECT COUNT(*) FROM alerts a JOIN customers cu ON cu.company_id = a.company_id WHERE cu.vendedor_id = p_vendedor_id AND COALESCE(a.status, 'pending') NOT IN ('actioned', 'dismissed'))
     )
   ) INTO result;
   

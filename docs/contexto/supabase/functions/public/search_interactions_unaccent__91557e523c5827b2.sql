@@ -6,14 +6,15 @@ CREATE OR REPLACE FUNCTION public.search_interactions_unaccent(p_user_id uuid, p
 AS $function$
   WITH q AS (SELECT public.immutable_unaccent(lower(p_query)) AS norm_q)
   SELECT i.id, i.title, i.content, i.type, i.created_at
-  FROM public.interactions i, q
+  FROM public.interactions i
+  CROSS JOIN q
   WHERE i.user_id = p_user_id
     AND (
-      public.immutable_unaccent(lower(coalesce(i.title,''))) % q.norm_q
-      OR public.immutable_unaccent(lower(coalesce(i.content,''))) % q.norm_q
+      public.immutable_unaccent(lower(coalesce(i.title,''))) OPERATOR(extensions.%) q.norm_q
+      OR public.immutable_unaccent(lower(coalesce(i.content,''))) OPERATOR(extensions.%) q.norm_q
     )
-  ORDER BY 
-    public.similarity(public.immutable_unaccent(lower(coalesce(i.title,''))), q.norm_q) DESC NULLS LAST,
+  ORDER BY
+    extensions.similarity(public.immutable_unaccent(lower(coalesce(i.title,''))), q.norm_q) DESC NULLS LAST,
     i.created_at DESC
   LIMIT p_limit;
 $function$

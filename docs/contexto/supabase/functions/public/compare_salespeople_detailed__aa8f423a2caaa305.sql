@@ -25,7 +25,7 @@ BEGIN
             (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= now() - (p_days || ' days')::interval) * 5 +
             (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND deleted_at IS NULL) * 10
           ) as score
-        FROM salespeople s
+        FROM users s
       ) t
     )
   ) INTO result;

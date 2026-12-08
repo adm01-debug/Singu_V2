@@ -11,7 +11,7 @@ BEGIN
     'periodo_dias', p_days,
     'vendedor_1', jsonb_build_object(
       'id', p_vendedor_id_1,
-      'nome', (SELECT nome FROM salespeople WHERE id = p_vendedor_id_1),
+      'nome', (SELECT name FROM users WHERE id = p_vendedor_id_1),
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id_1 AND created_at >= now() - (p_days || ' days')::interval),
       'empresas_atendidas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id_1 AND created_at >= now() - (p_days || ' days')::interval),
       'clientes_ativos', (SELECT COUNT(*) FROM customers WHERE vendedor_id = p_vendedor_id_1 AND cliente_ativado = true AND deleted_at IS NULL),
@@ -19,7 +19,7 @@ BEGIN
     ),
     'vendedor_2', jsonb_build_object(
       'id', p_vendedor_id_2,
-      'nome', (SELECT nome FROM salespeople WHERE id = p_vendedor_id_2),
+      'nome', (SELECT name FROM users WHERE id = p_vendedor_id_2),
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id_2 AND created_at >= now() - (p_days || ' days')::interval),
       'empresas_atendidas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id_2 AND created_at >= now() - (p_days || ' days')::interval),
       'clientes_ativos', (SELECT COUNT(*) FROM customers WHERE vendedor_id = p_vendedor_id_2 AND cliente_ativado = true AND deleted_at IS NULL),

@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -134,6 +134,16 @@
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
 ### `users_read_authenticated`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
+
+### `users_select_autenticado`
 
 | campo | valor |
 |---|---|

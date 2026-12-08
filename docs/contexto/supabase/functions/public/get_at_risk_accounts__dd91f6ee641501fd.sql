@@ -19,7 +19,7 @@ BEGIN
       + CASE WHEN COUNT(CASE WHEN i.prioridade IN ('alta', 'urgente') AND i.status = 'pendente' THEN 1 END) >= 1 THEN 10 ELSE 0 END
       as score,
       MAX(i.created_at) as last_int,
-      (SELECT sentiment FROM interactions WHERE company_id = c.id ORDER BY created_at DESC LIMIT 1) as last_sent,
+      (SELECT sentiment::text FROM interactions WHERE interactions.company_id = c.id ORDER BY created_at DESC LIMIT 1) as last_sent,
       ARRAY_REMOVE(ARRAY[
         CASE WHEN MAX(i.created_at) < NOW() - INTERVAL '60 days' THEN 'Inativo há 60+ dias' END,
         CASE WHEN COUNT(CASE WHEN i.sentiment = 'negativo' AND i.created_at > NOW() - INTERVAL '90 days' THEN 1 END) >= 2 THEN 'Sentimento negativo recorrente' END,
@@ -45,7 +45,7 @@ BEGIN
     score,
     factors,
     last_int,
-    last_sent,
+    last_sent::text,
     COALESCE((CURRENT_DATE - last_int::DATE), 999)
   FROM risk_calc
   ORDER BY score DESC

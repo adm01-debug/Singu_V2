@@ -25,7 +25,7 @@ BEGIN
             WHEN (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= start_date) > p_days * 2 THEN 'media'
             ELSE 'baixa'
           END as nivel_atividade
-        FROM salespeople s
+        FROM users s
         ORDER BY interacoes DESC
       ) t
     )

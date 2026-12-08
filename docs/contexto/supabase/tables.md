@@ -628,7 +628,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_known_devices](tables/public/user_known_devices.md) | table | sim | 5 | 18 | não | SINGU: Dispositivos conhecidos por usuário. Trust flag permite bypass de verificações extras. Revoke imediato em caso de comprometimento. |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 9 | 4 | não |  |
 | [public.user_ui_preferences](tables/public/user_ui_preferences.md) | table | sim | 4 | 6 | não |  |
-| [public.users](tables/public/users.md) | table | sim | 5 | 16 | não | Usuários/colaboradores sincronizados do Bitrix24 |
+| [public.users](tables/public/users.md) | table | sim | 6 | 16 | não | Usuários/colaboradores sincronizados do Bitrix24 |
 | [public.vak_analysis_history](tables/public/vak_analysis_history.md) | table | sim | 8 | 28 | não | SINGU: Histórico de análises VAK (Visual/Auditivo/Cinestésico/Digital) por contato. Cada registro = 1 análise (manual, AI automática via keyword_match em vak_keywords, ou voice_analysis). Espelha o padrão de disc_analysis_history e eq_analysis_history. |
 | [public.vak_keywords](tables/public/vak_keywords.md) | table | sim | 2 | 8 | não | Dicionário de palavras-chave por modalidade VAK para detecção automática |
 | [public.vak_profiles](tables/public/vak_profiles.md) | table | sim | 2 | 16 | não | SINGU: Perfis VAK (Visual, Auditivo, Cinestésico) dos contatos |

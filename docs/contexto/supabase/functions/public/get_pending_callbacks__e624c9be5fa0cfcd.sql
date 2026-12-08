@@ -6,8 +6,9 @@ CREATE OR REPLACE FUNCTION public.get_pending_callbacks(p_user_id uuid DEFAULT N
 AS $function$
 BEGIN
   PERFORM public.assert_self_user_id(p_user_id);
+
   RETURN QUERY
-  SELECT 
+  SELECT
     i.id,
     i.company_id,
     c.nome_fantasia::TEXT,
@@ -15,7 +16,7 @@ BEGIN
     i.data_agendada,
     i.data_agendada < NOW(),
     ROUND(EXTRACT(EPOCH FROM (i.data_agendada - NOW())) / 3600, 1),
-    i.assunto,
+    i.assunto::TEXT,
     i.channel
   FROM interactions i
   JOIN companies c ON c.id = i.company_id

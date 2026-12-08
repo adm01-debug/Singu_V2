@@ -9,7 +9,7 @@ DECLARE
 BEGIN
   SELECT jsonb_build_object(
     'timestamp', now(),
-    'total_vendedores', (SELECT COUNT(*) FROM salespeople),
+    'total_vendedores', (SELECT COUNT(*) FROM users),
     'ranking', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
@@ -24,7 +24,7 @@ BEGIN
             (COUNT(*) FILTER (WHERE cu.cliente_ativado = true)::numeric / NULLIF(COUNT(*), 0)) * 100, 2
           ) as taxa_ativacao,
           (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= now() - interval '30 days') as interacoes_30d
-        FROM salespeople s
+        FROM users s
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.deleted_at IS NULL
         GROUP BY s.id, s.name
         ORDER BY total_vendas DESC NULLS LAST

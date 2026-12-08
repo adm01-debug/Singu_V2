@@ -13,16 +13,19 @@ BEGIN
     'por_vendedor', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.media_horas ASC)
       FROM (
-        SELECT 
-          s.id as vendedor_id,
-          s.name as vendedor_nome,
+        SELECT
+          d.id as vendedor_id,
+          d.name as vendedor_nome,
           COUNT(*) as total_interacoes,
-          -- Tempo médio entre interações por empresa
-          ROUND(AVG(EXTRACT(EPOCH FROM (i.created_at - LAG(i.created_at) OVER (PARTITION BY i.company_id ORDER BY i.created_at))) / 3600), 2) as media_horas
-        FROM interactions i
-        JOIN salespeople s ON s.id = i.usuario_responsavel_id
-        WHERE i.created_at >= start_date
-        GROUP BY s.id, s.name
+          ROUND(AVG(d.intervalo_horas), 2) as media_horas
+        FROM (
+          SELECT s.id, s.name,
+                 EXTRACT(EPOCH FROM (i.created_at - LAG(i.created_at) OVER (PARTITION BY i.company_id ORDER BY i.created_at))) / 3600 AS intervalo_horas
+          FROM interactions i
+          JOIN users s ON s.id = i.usuario_responsavel_id
+          WHERE i.created_at >= start_date
+        ) d
+        GROUP BY d.id, d.name
         HAVING COUNT(*) >= 5
       ) t
     ),

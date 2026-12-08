@@ -39,13 +39,13 @@ BEGIN
     'alertas_urgentes', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT a.id, a.tipo, a.mensagem, c.nome_crm
+        SELECT a.id, a.type, a.message, c.nome_crm
         FROM alerts a
         JOIN companies c ON c.id = a.company_id
         JOIN customers cu ON cu.company_id = a.company_id
         WHERE cu.vendedor_id = p_vendedor_id
-        AND a.resolved_at IS NULL
-        AND a.prioridade = 'high'
+        AND COALESCE(a.status, 'pending') NOT IN ('actioned', 'dismissed')
+        AND a.priority = 'high'
         LIMIT 5
       ) t
     ),

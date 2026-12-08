@@ -11,13 +11,13 @@ BEGIN
     dc.entity_type::text,
     dc.entity_1_id,
     CASE dc.entity_type 
-      WHEN 'company' THEN (SELECT COALESCE(nome_fantasia, nome_crm) FROM companies WHERE id = dc.entity_1_id)
-      WHEN 'contact' THEN (SELECT COALESCE(full_name, first_name) FROM contacts WHERE id = dc.entity_1_id)
+      WHEN 'company' THEN (SELECT COALESCE(nome_fantasia, nome_crm) FROM companies WHERE companies.id = dc.entity_1_id)
+      WHEN 'contact' THEN (SELECT COALESCE(full_name, first_name) FROM contacts WHERE contacts.id = dc.entity_1_id)
     END::text as entity_1_name,
     dc.entity_2_id,
     CASE dc.entity_type 
-      WHEN 'company' THEN (SELECT COALESCE(nome_fantasia, nome_crm) FROM companies WHERE id = dc.entity_2_id)
-      WHEN 'contact' THEN (SELECT COALESCE(full_name, first_name) FROM contacts WHERE id = dc.entity_2_id)
+      WHEN 'company' THEN (SELECT COALESCE(nome_fantasia, nome_crm) FROM companies WHERE companies.id = dc.entity_2_id)
+      WHEN 'contact' THEN (SELECT COALESCE(full_name, first_name) FROM contacts WHERE contacts.id = dc.entity_2_id)
     END::text as entity_2_name,
     dc.similarity_score,
     dc.match_fields

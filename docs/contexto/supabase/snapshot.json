@@ -191594,7 +191594,7 @@
         ],
         "definition": null,
         "definition_sha": "c0b775c7cd9cf67e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -192002,7 +192002,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "e263e49996799db1",
+        "definition_sha": "d88c5248b1701b48",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -192013,7 +192013,7 @@
         "owner": "postgres",
         "returns": "TABLE(pattern text, occurrences bigint, total_lost_value numeric, recommendation text)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -192033,7 +192033,7 @@
         ],
         "definition": null,
         "definition_sha": "1f6b8172cda6afca",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -192123,7 +192123,7 @@
         ],
         "definition": null,
         "definition_sha": "ffd8f256b4ed7213",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -192285,7 +192285,7 @@
         ],
         "definition": null,
         "definition_sha": "ffe3e31be0bb57d8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -192483,12 +192483,13 @@
             "public.create_customer",
             "public.create_economic_group",
             "public.create_quick_interaction",
-            "public.create_reminder",
+            "public.create_reminder_vinculos",
             "public.create_sales_opportunity",
             "public.create_task_v3",
             "public.deactivate_customer",
             "public.log_activity",
             "public.log_whatsapp_message",
+            "public.log_whatsapp_message_simples",
             "public.mark_as_purchased",
             "public.mark_company_reactivated",
             "public.recalculate_rfm_for_company",
@@ -192897,7 +192898,7 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.mark_notification_read"
+            "public.mark_notification_read_simples"
           ],
           "triggers": [],
           "views": []
@@ -193042,6 +193043,7 @@
           "cron": [],
           "db": [
             "public.complete_reminder",
+            "public.complete_reminder_simples",
             "public.snooze_reminder"
           ],
           "triggers": [],
@@ -193147,9 +193149,11 @@
             "public.create_notification",
             "public.create_proposal",
             "public.create_reminder",
+            "public.create_reminder_vinculos",
             "public.create_smart_reminder",
             "public.create_task",
             "public.create_user_goal",
+            "public.create_user_goal_simples",
             "public.create_user_notification",
             "public.create_webhook",
             "public.duplicate_company_setup",
@@ -194060,7 +194064,7 @@
         ],
         "definition": null,
         "definition_sha": "73a2e05763794ffd",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -194697,7 +194701,7 @@
         ],
         "definition": null,
         "definition_sha": "61e36344e3dfb044",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -195179,7 +195183,7 @@
         ],
         "definition": null,
         "definition_sha": "21ffd8dc1271be9a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -195230,7 +195234,7 @@
           "code_total_files": 0,
           "cron": [],
           "db": [
-            "public.find_decision_makers",
+            "public.find_decision_makers_todos",
             "public.get_account_plan",
             "public.get_key_contacts"
           ],
@@ -195266,7 +195270,7 @@
           "db": [
             "public.get_cold_leads",
             "public.get_focus_companies",
-            "public.get_hot_leads",
+            "public.get_hot_leads_score",
             "public.get_leads_ready_to_convert",
             "public.prioritize_daily_tasks"
           ],
@@ -195429,6 +195433,7 @@
           "db": [
             "public.get_company_360_view",
             "public.get_engagement_ranking",
+            "public.get_engagement_ranking_simples",
             "public.get_low_engagement_companies"
           ],
           "triggers": [],
@@ -195565,7 +195570,7 @@
         ],
         "definition": null,
         "definition_sha": "a9f8060660121e15",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -195720,7 +195725,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e60897a5d6fdbbaf",
+        "definition_sha": "ee0a79794eea3840",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -196101,7 +196106,7 @@
         ],
         "definition": null,
         "definition_sha": "3e975a16b042e1a8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -196936,7 +196941,7 @@
         ],
         "definition": null,
         "definition_sha": "e6bf97230b3d3b61",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -197906,7 +197911,7 @@
         ],
         "definition": null,
         "definition_sha": "cd89fc7d2c0afea5",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -198036,7 +198041,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9de7e48929637ad2",
+        "definition_sha": "281be7de8dd1f929",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198047,7 +198052,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -198066,7 +198071,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "92c25ae6f7d5e36c",
+        "definition_sha": "320839bdffe0dc71",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198077,7 +198082,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -198156,7 +198161,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6d01a02563eb8d65",
+        "definition_sha": "ec945a39d614fee6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198186,7 +198191,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "26991c29a92d618d",
+        "definition_sha": "fc1a6cbd24f786a0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198216,8 +198221,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "911c106223c45a58",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "197da148caee0a28",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -198246,7 +198251,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d3d164d065144f14",
+        "definition_sha": "90c14cd5e712dfb4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198257,7 +198262,7 @@
         "owner": "postgres",
         "returns": "TABLE(user_name text, interactions_per_deal numeric, conversion_rate numeric, avg_cycle_days numeric, efficiency_rank integer)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -198502,45 +198507,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_reminder_id uuid",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260721000076_fix_secdef_entity_ownership_guard_2.sql",
-              "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20260721213727_fix_secdef_entity_ownership_guard_2.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "a859ec563013335d",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "complete_reminder",
-        "owner": "postgres",
-        "returns": "boolean",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_reminder_id uuid, p_create_interaction boolean, p_interaction_notes text",
         "callers": {
           "code": [
@@ -198572,6 +198538,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "complete_reminder",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_reminder_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "bb5021dba795e912",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "complete_reminder_simples",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -198669,7 +198665,7 @@
         ],
         "definition": null,
         "definition_sha": "67f2d89b80914e1e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199145,7 +199141,7 @@
         ],
         "definition": null,
         "definition_sha": "210c3774de2372b5",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199265,7 +199261,7 @@
         ],
         "definition": null,
         "definition_sha": "c7dbbf79bcc91f30",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199295,7 +199291,7 @@
         ],
         "definition": null,
         "definition_sha": "87a1d5519f1a0014",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199415,7 +199411,7 @@
         ],
         "definition": null,
         "definition_sha": "b45328c284d09880",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199475,7 +199471,7 @@
         ],
         "definition": null,
         "definition_sha": "0727e994ae9d1bf7",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199812,7 +199808,7 @@
         ],
         "definition": null,
         "definition_sha": "ad592db097fa5ec3",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199883,7 +199879,7 @@
         ],
         "definition": null,
         "definition_sha": "b97ce7dd7010e7d3",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -199900,17 +199896,8 @@
       {
         "args": "p_sku text, p_name text, p_category text, p_unit_price numeric, p_cost_price numeric, p_description text",
         "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260721000078_fix_secdef_final_cleanup.sql",
-              "hits": 7
-            },
-            {
-              "file": "supabase/migrations/20260721215209_fix_secdef_final_cleanup.sql",
-              "hits": 7
-            }
-          ],
-          "code_total_files": 2,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -199921,14 +199908,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "fa28f50f97fbf273",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "b8af722b4014b1c2",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "create_product",
+        "name": "create_product_sku_primeiro",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -200071,14 +200058,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d80e81ad278c0caa",
+        "definition_sha": "f299402b7100c262",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "create_reminder",
+        "name": "create_reminder_vinculos",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -200206,7 +200193,7 @@
         ],
         "definition": null,
         "definition_sha": "dc2c080962be8748",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -200311,36 +200298,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_user_id uuid, p_goal_type text, p_target_value numeric, p_period_type text",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "c80e2fc91c4a580a",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "create_user_goal",
-        "owner": "postgres",
-        "returns": "uuid",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_user_id uuid, p_goal_type text, p_target_value numeric, p_period_type text, p_period_start date",
         "callers": {
           "code": [],
@@ -200371,6 +200328,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_user_id uuid, p_goal_type text, p_target_value numeric, p_period_type text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cc0ed7e62b6a0f02",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "create_user_goal_simples",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid, p_type text, p_title text, p_message text, p_entity_type text, p_entity_id uuid, p_metadata jsonb",
         "callers": {
           "code": [],
@@ -200386,52 +200373,13 @@
         ],
         "definition": null,
         "definition_sha": "a9e53165dd700d17",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
         "name": "create_user_notification",
-        "owner": "postgres",
-        "returns": "uuid",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_name text, p_url text, p_events text[], p_secret text, p_headers jsonb",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260721000077_fix_secdef_remaining_guards.sql",
-              "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20260721214918_fix_secdef_remaining_guards.sql",
-              "hits": 2
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "3c0cf9264d61ee11",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "create_webhook",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -200471,6 +200419,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "create_webhook",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_name text, p_url text, p_events text[], p_secret text, p_headers jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "96605723afa6bc47",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "create_webhook_simples",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -201124,7 +201102,7 @@
         ],
         "definition": null,
         "definition_sha": "fd3a761e2ce10755",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -201184,11 +201162,13 @@
             "public.find_companies_near_cep",
             "public.find_companies_same_city",
             "public.find_nearby_companies",
+            "public.generate_daily_report",
             "public.get_companies_created_today",
             "public.get_companies_to_enrich",
             "public.get_companies_without_contacts",
             "public.get_company_360",
             "public.get_opportunities_map",
+            "public.get_recent_activity",
             "public.get_regional_coverage",
             "public.get_stats_by_city",
             "public.get_stats_by_uf",
@@ -201395,6 +201375,7 @@
             "public.find_companies_near_cep",
             "public.find_companies_same_city",
             "public.find_nearby_companies",
+            "public.generate_daily_report",
             "public.get_companies_created_today",
             "public.get_companies_to_enrich",
             "public.get_companies_without_contacts",
@@ -201404,6 +201385,7 @@
             "public.get_heatmap_by_uf",
             "public.get_nps_by_segment",
             "public.get_opportunities_map",
+            "public.get_recent_activity",
             "public.get_regional_coverage",
             "public.get_stats_by_city",
             "public.get_stats_by_uf",
@@ -202495,36 +202477,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_filters jsonb",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "8512905d9dcceddd",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "export_companies_csv",
-        "owner": "postgres",
-        "returns": "TABLE(cnpj text, razao_social text, nome_fantasia text, email text, telefone text, uf text, cidade text, status text, lead_score integer, ultima_interacao date)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_limit integer",
         "callers": {
           "code": [],
@@ -202549,6 +202501,36 @@
         "name": "export_companies_csv",
         "owner": "postgres",
         "returns": "TABLE(id text, nome_crm text, razao_social text, cnpj text, email text, telefone text, status text, created_at text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_filters jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "74cc6eae61b8b1e1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "export_companies_csv_filtros",
+        "owner": "postgres",
+        "returns": "TABLE(cnpj text, razao_social text, nome_fantasia text, email text, telefone text, uf text, cidade text, status text, lead_score integer, ultima_interacao date)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -202705,36 +202687,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_company_id uuid",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "188d06bc9bb5e3bb",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "export_contacts_csv",
-        "owner": "postgres",
-        "returns": "TABLE(nome text, cargo text, email text, telefone text, whatsapp text, empresa text, criado_em timestamp with time zone)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_limit integer",
         "callers": {
           "code": [],
@@ -202759,6 +202711,36 @@
         "name": "export_contacts_csv",
         "owner": "postgres",
         "returns": "TABLE(id text, full_name text, email text, telefone text, cargo text, company_name text, created_at text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "153433ab98b4f7b0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "export_contacts_csv_por_empresa",
+        "owner": "postgres",
+        "returns": "TABLE(nome text, cargo text, email text, telefone text, whatsapp text, empresa text, criado_em timestamp with time zone)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -202810,7 +202792,7 @@
         ],
         "definition": null,
         "definition_sha": "849b2254484d1704",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -202915,36 +202897,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_first_name text",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "c336c77e5a6e89de",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "extrair_nome_tratamento",
-        "owner": "postgres",
-        "returns": "text",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "immutable"
-      },
-      {
         "args": "p_full_name text, p_first_name text",
         "callers": {
           "code": [],
@@ -202967,6 +202919,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "extrair_nome_tratamento",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_first_name text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "71f2cd6191d9aaa3",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "extrair_nome_tratamento_simples",
         "owner": "postgres",
         "returns": "text",
         "schema": "public",
@@ -203155,36 +203137,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "30135dbb93dd2790",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "find_decision_makers",
-        "owner": "postgres",
-        "returns": "TABLE(contact_id uuid, name text, cargo text, company_name text, importance_score integer)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_company_id uuid",
         "callers": {
           "code": [],
@@ -203200,7 +203152,7 @@
         ],
         "definition": null,
         "definition_sha": "fee2604672120c74",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -203230,7 +203182,7 @@
         ],
         "definition": null,
         "definition_sha": "8466063d4170105e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -203239,6 +203191,36 @@
         "name": "find_decision_makers",
         "owner": "postgres",
         "returns": "TABLE(id uuid, nome text, cargo text, email text, telefone text, empresa text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6f41c4aea1d53d92",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "find_decision_makers_todos",
+        "owner": "postgres",
+        "returns": "TABLE(contact_id uuid, name text, cargo text, company_name text, importance_score integer)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -203305,36 +203287,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_limit integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "Encontra empresas duplicadas por CNPJ ou razão social",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "3d9d1081390906d5",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "find_duplicate_companies",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "",
         "callers": {
           "code": [],
@@ -203363,6 +203315,36 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Encontra empresas duplicadas por CNPJ ou razão social",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f1fdef4819f4950f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "find_duplicate_companies_json",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -203425,36 +203407,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "8acd0d34ae044c25",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "find_duplicate_emails",
-        "owner": "postgres",
-        "returns": "TABLE(email text, count bigint, contact_ids uuid[])",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_limit integer",
         "callers": {
           "code": [],
@@ -203479,6 +203431,36 @@
         "name": "find_duplicate_emails",
         "owner": "postgres",
         "returns": "TABLE(email text, quantidade bigint, empresas jsonb)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d71e7cf7d3d42994",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "find_duplicate_emails_contatos",
+        "owner": "postgres",
+        "returns": "TABLE(email text, count bigint, contact_ids uuid[])",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -203590,7 +203572,7 @@
         ],
         "definition": null,
         "definition_sha": "ec66003651738a2e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -203650,7 +203632,7 @@
         ],
         "definition": null,
         "definition_sha": "de87f312b5ea2229",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -205878,7 +205860,7 @@
         ],
         "definition": null,
         "definition_sha": "eb9f19b0a04379b4",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -205908,7 +205890,7 @@
         ],
         "definition": null,
         "definition_sha": "030049cf7a0c949b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -205938,7 +205920,7 @@
         ],
         "definition": null,
         "definition_sha": "c9724ea191f02262",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -205968,7 +205950,7 @@
         ],
         "definition": null,
         "definition_sha": "ea4ec7298e043f15",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206227,36 +206209,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_start_date date, p_end_date date",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "41252486196426ab",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "generate_activity_report",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_start_date date, p_end_date date, p_user_id uuid",
         "callers": {
           "code": [],
@@ -206287,6 +206239,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_start_date date, p_end_date date",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b961998cffbd0a71",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "generate_activity_report_geral",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [],
@@ -206302,7 +206284,7 @@
         ],
         "definition": null,
         "definition_sha": "77319d2b2229e160",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206362,7 +206344,7 @@
         ],
         "definition": null,
         "definition_sha": "17ca354d2289ec77",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206392,7 +206374,7 @@
         ],
         "definition": null,
         "definition_sha": "e9e692546e552293",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206451,7 +206433,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1251ad4995786c5d",
+        "definition_sha": "b30dd07e938aeb2d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -206794,7 +206776,7 @@
         ],
         "definition": null,
         "definition_sha": "b520c7e64c0ad7e6",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206824,7 +206806,7 @@
         ],
         "definition": null,
         "definition_sha": "64bb74a8027e6b07",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206884,7 +206866,7 @@
         ],
         "definition": null,
         "definition_sha": "755b2a96db51b5bb",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -206974,7 +206956,7 @@
         ],
         "definition": null,
         "definition_sha": "1c61278ec4f211f7",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207203,7 +207185,7 @@
         ],
         "definition": null,
         "definition_sha": "9a67c9b807b564e1",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207292,7 +207274,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7f59d42962cfc366",
+        "definition_sha": "5537e8bf76b277a2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207368,66 +207350,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "2f52bc0e591f5816",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_activity_heatmap",
-        "owner": "postgres",
-        "returns": "TABLE(day_of_week integer, hour_of_day integer, activity_count bigint)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
-        "args": "p_days integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "Heatmap de atividades por hora e dia",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "391e7a87a42e5661",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "get_activity_heatmap",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_user_id uuid, p_weeks integer",
         "callers": {
           "code": [],
@@ -207452,6 +207374,66 @@
         "name": "get_activity_heatmap",
         "owner": "postgres",
         "returns": "TABLE(day_of_week integer, hour_of_day integer, interaction_count bigint)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9d67c84cdf7b9f64",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_activity_heatmap_global",
+        "owner": "postgres",
+        "returns": "TABLE(day_of_week integer, hour_of_day integer, activity_count bigint)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Heatmap de atividades por hora e dia",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1e8d2ecaf34dae9c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_activity_heatmap_json",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -207666,7 +207648,7 @@
         ],
         "definition": null,
         "definition_sha": "7f367439f3bc06c7",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207696,7 +207678,7 @@
         ],
         "definition": null,
         "definition_sha": "205c8776626df294",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207725,8 +207707,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2cd48a70d06aabb1",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "eaa857eb2f00f522",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207755,8 +207737,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5b477585a16382cd",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "703f3662559258a1",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207881,7 +207863,7 @@
         ],
         "definition": null,
         "definition_sha": "00c0bce696ad3b3a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207911,7 +207893,7 @@
         ],
         "definition": null,
         "definition_sha": "adefc8ed8b430da9",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -207941,7 +207923,7 @@
         ],
         "definition": null,
         "definition_sha": "bbbca3833c27931a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -208034,7 +208016,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b1ef372354216cdc",
+        "definition_sha": "dcc8702f2d3ff6bc",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -208335,7 +208317,7 @@
         ],
         "definition": null,
         "definition_sha": "a4267d224cd13d0b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -208648,7 +208630,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "0af34055d37dcfdc",
+        "definition_sha": "068b7aa81bacec70",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -208659,7 +208641,7 @@
         "owner": "postgres",
         "returns": "TABLE(ramo text, quality_score numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -209033,7 +209015,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "288200a1622ecfa5",
+        "definition_sha": "9c215e29dff92d19",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209044,7 +209026,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -209063,7 +209045,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d394cfb0549ea258",
+        "definition_sha": "db12dfb7ba8d6996",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209074,7 +209056,7 @@
         "owner": "postgres",
         "returns": "TABLE(channel text, first_contact_count bigint, converted_count bigint, conversion_rate numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -209093,7 +209075,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c02dcd571973c59e",
+        "definition_sha": "7f1078b5173023e3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209218,7 +209200,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a1c3b291f64a2c51",
+        "definition_sha": "ce6996772be27352",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209308,14 +209290,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d2ff84f172aec1ef",
+        "definition_sha": "63da9151dfe71992",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
         "leakproof": false,
-        "name": "get_churn_risk_companies",
+        "name": "get_churn_risk_companies_valor",
         "owner": "postgres",
         "returns": "TABLE(company_id uuid, name text, days_since_interaction integer, last_deal_value numeric, churn_risk text)",
         "schema": "public",
@@ -209338,7 +209320,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "ad210e4abe8fc4d4",
+        "definition_sha": "ab1549975f0d0c8a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209349,7 +209331,7 @@
         "owner": "postgres",
         "returns": "TABLE(risk_level text, customer_count bigint, total_revenue numeric, pct_total numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -209369,7 +209351,7 @@
         ],
         "definition": null,
         "definition_sha": "fea90c6ddb185cf2",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -209428,7 +209410,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "b8fc0cce85fb4abd",
+        "definition_sha": "f59b43b94253c123",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209439,7 +209421,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -209458,18 +209440,18 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c5b8b864f4b74f12",
+        "definition_sha": "55b6d5e4deeeb531",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
         "leakproof": false,
-        "name": "get_cohort_analysis",
+        "name": "get_cohort_analysis_periodo",
         "owner": "postgres",
         "returns": "TABLE(cohort text, total_companies bigint, still_active bigint, retention_rate numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -209644,7 +209626,7 @@
         ],
         "definition": null,
         "definition_sha": "43d488365f709175",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -210106,7 +210088,7 @@
         ],
         "definition": null,
         "definition_sha": "c53072b75a67e390",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -210288,17 +210270,17 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Lista notas de uma empresa",
+        "comment": "Notas da empresa em quick_notes, fixadas primeiro, sem as arquivadas. SECURITY INVOKER: a RLS por autor limita o resultado ao usuario logado.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5b88d495af2e9959",
+        "definition_sha": "cfb5e31f026fb5ae",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "plpgsql",
+        "language": "sql",
         "leakproof": false,
         "name": "get_company_notes",
         "owner": "postgres",
@@ -210399,6 +210381,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_company_id uuid, p_status text, p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f5bc2ae68b9f5269",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_company_proposals",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, titulo text, valor numeric, status text, contato_nome text, criado_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_company_id uuid",
         "callers": {
           "code": [],
@@ -210413,14 +210425,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2b87b3575235d336",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "8deb952b0db61010",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_company_proposals",
+        "name": "get_company_proposals_simples",
         "owner": "postgres",
         "returns": "TABLE(id uuid, titulo text, valor numeric, status text, contato_nome text, criado_em timestamp with time zone)",
         "schema": "public",
@@ -210443,46 +210455,16 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d809fb93a6315319",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "d6bb1611d66abc17",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_company_proposals",
+        "name": "get_company_proposals_validade",
         "owner": "postgres",
         "returns": "TABLE(proposal_id uuid, titulo text, valor_total numeric, status text, created_at timestamp with time zone, expires_at timestamp with time zone)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
-        "args": "p_company_id uuid, p_status text, p_limit integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "f5bc2ae68b9f5269",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "get_company_proposals",
-        "owner": "postgres",
-        "returns": "TABLE(id uuid, titulo text, valor numeric, status text, contato_nome text, criado_em timestamp with time zone)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -210594,7 +210576,7 @@
         ],
         "definition": null,
         "definition_sha": "72aa5197017e3033",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -210624,7 +210606,7 @@
         ],
         "definition": null,
         "definition_sha": "1a3a3257c4b41d16",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -210931,7 +210913,7 @@
         ],
         "definition": null,
         "definition_sha": "651f1efd7c368b45",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211453,7 +211435,7 @@
         ],
         "definition": null,
         "definition_sha": "a83b5ff77b5777e2",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211543,7 +211525,7 @@
         ],
         "definition": null,
         "definition_sha": "ccee52816e46920e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211573,7 +211555,7 @@
         ],
         "definition": null,
         "definition_sha": "1a5b3c2b649c1237",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211603,7 +211585,7 @@
         ],
         "definition": null,
         "definition_sha": "a2c6146c94975277",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211692,7 +211674,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "b854d51980869006",
+        "definition_sha": "c28b89279db67ea1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211703,7 +211685,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -211812,8 +211794,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e340cd33b52807e5",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "619a884cd114cbc0",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211843,7 +211825,7 @@
         ],
         "definition": null,
         "definition_sha": "f063fc6d0135ab94",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -211873,7 +211855,7 @@
         ],
         "definition": null,
         "definition_sha": "ca9f690c4b665221",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -212330,7 +212312,7 @@
         ],
         "definition": null,
         "definition_sha": "08d3c81046906623",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -212600,7 +212582,7 @@
         ],
         "definition": null,
         "definition_sha": "1729e344ddba1893",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -212659,8 +212641,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f5cd16a04c0e77e9",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "b2a33eb7e38cef83",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -212692,7 +212674,7 @@
         ],
         "definition": null,
         "definition_sha": "d3bbf793f0b51c51",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -212839,13 +212821,8 @@
       {
         "args": "p_vendedor_id integer",
         "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261011130000_report_payload_contracts.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -212856,14 +212833,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "fb78b52b3949335f",
+        "definition_sha": "b509496c7400325c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_daily_summary",
+        "name": "get_daily_summary_vendedor",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -213011,7 +212988,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "45e07754959d85c3",
+        "definition_sha": "587c57ae47f3d4d2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213022,7 +212999,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -213720,7 +213697,7 @@
         ],
         "definition": null,
         "definition_sha": "f8689c3f8a7db748",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -213750,7 +213727,7 @@
         ],
         "definition": null,
         "definition_sha": "d55a7ef40d8962fe",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -213795,36 +213772,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_limit integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "be47e84d2023a265",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_engagement_ranking",
-        "owner": "postgres",
-        "returns": "TABLE(company_id uuid, name text, engagement_score integer, last_interaction timestamp with time zone)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_user_id uuid, p_min_score numeric, p_limit integer",
         "callers": {
           "code": [],
@@ -213840,7 +213787,7 @@
         ],
         "definition": null,
         "definition_sha": "59c827fdbba32e84",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -213849,6 +213796,36 @@
         "name": "get_engagement_ranking",
         "owner": "postgres",
         "returns": "TABLE(company_id uuid, trade_name text, engagement_score numeric, engagement_level text, interactions_30d integer, last_interaction timestamp with time zone)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9777b8520f106d1a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_engagement_ranking_simples",
+        "owner": "postgres",
+        "returns": "TABLE(company_id uuid, name text, engagement_score integer, last_interaction timestamp with time zone)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -214021,7 +213998,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "1580caf8ce5679bf",
+        "definition_sha": "cf9fd8e4163e7190",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214032,7 +214009,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -214267,7 +214244,7 @@
         ],
         "definition": null,
         "definition_sha": "80212cb7b979cfd0",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -214476,7 +214453,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "3e934384f5f6a098",
+        "definition_sha": "4dac7a2242e40446",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214571,7 +214548,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "09cb888ffb24f331",
+        "definition_sha": "de482ecd5cb3da43",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214632,7 +214609,7 @@
         ],
         "definition": null,
         "definition_sha": "4c2f789f326e2e63",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -214842,7 +214819,7 @@
         ],
         "definition": null,
         "definition_sha": "aca7a67d556ba18d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -214872,7 +214849,7 @@
         ],
         "definition": null,
         "definition_sha": "cbc2b091e291beeb",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -215067,36 +215044,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_min_score integer, p_limit integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "61e2317c527a3cea",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_hot_leads",
-        "owner": "postgres",
-        "returns": "TABLE(company_id uuid, name text, score integer, last_interaction timestamp with time zone, has_deal boolean)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_days integer",
         "callers": {
           "code": [],
@@ -215141,7 +215088,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "42e90346e911d54c",
+        "definition_sha": "fc38a97fc0808f74",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215151,6 +215098,36 @@
         "name": "get_hot_leads_ranked",
         "owner": "postgres",
         "returns": "TABLE(company_id uuid, company_name text, lead_score integer, engagement_score integer, last_interaction date, recommendation text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_min_score integer, p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "99d8ad76ba939b53",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_hot_leads_score",
+        "owner": "postgres",
+        "returns": "TABLE(company_id uuid, name text, score integer, last_interaction timestamp with time zone, has_deal boolean)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -215333,7 +215310,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "534a24bfee6af181",
+        "definition_sha": "79462836d0fff0bd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215344,7 +215321,7 @@
         "owner": "postgres",
         "returns": "TABLE(ramo text, leads_count bigint, customers bigint, conversion_rate numeric, revenue numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -215363,7 +215340,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d8ccb484b40d8f50",
+        "definition_sha": "fb93ed1c6d86ae6a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215374,7 +215351,7 @@
         "owner": "postgres",
         "returns": "TABLE(ramo text, leads bigint, revenue numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -215921,7 +215898,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "295b1168f47c6b8b",
+        "definition_sha": "1fbeb7b5b3a57622",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215932,7 +215909,7 @@
         "owner": "postgres",
         "returns": "TABLE(rank integer, user_id uuid, user_name text, revenue numeric, deals_won bigint, interactions bigint, points integer)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -216076,7 +216053,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "ced7a8c0b0fbe298",
+        "definition_sha": "99a9b3e610077599",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216087,7 +216064,7 @@
         "owner": "postgres",
         "returns": "TABLE(reason_id uuid, reason_name text, category text, count bigint, total_value numeric, pct_of_total numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -216381,7 +216358,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6e27df62119265a3",
+        "definition_sha": "1e0e5217644fc08c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216392,7 +216369,7 @@
         "owner": "postgres",
         "returns": "TABLE(segment text, company_count bigint, avg_ltv numeric, total_ltv numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -217037,7 +217014,7 @@
         ],
         "definition": null,
         "definition_sha": "ff29cecdf1dafd94",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -217097,7 +217074,7 @@
         ],
         "definition": null,
         "definition_sha": "fe3bb74cb086b975",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -217127,7 +217104,7 @@
         ],
         "definition": null,
         "definition_sha": "bcb6329ada3185fb",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -217410,7 +217387,7 @@
         ],
         "definition": null,
         "definition_sha": "20cad4bf1ecaddf3",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -217537,7 +217514,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8e3ff5156b1824df",
+        "definition_sha": "dafa1027c76fd396",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -217548,7 +217525,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -217690,7 +217667,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0e63bd8620dd2712",
+        "definition_sha": "7e3ebf2333ccbfb2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -217720,7 +217697,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "77f3567bee9a1f20",
+        "definition_sha": "abecad4b2944b074",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -217780,8 +217757,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6414fe584aff7e27",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "d7c0beda4d530b04",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -217790,36 +217767,6 @@
         "name": "get_pending_notifications",
         "owner": "postgres",
         "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
-        "args": "p_user_id uuid",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "b9409496effcc296",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_pending_reminders",
-        "owner": "postgres",
-        "returns": "TABLE(reminder_id uuid, title text, reminder_date timestamp with time zone, company_name text, is_overdue boolean)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -217850,6 +217797,36 @@
         "name": "get_pending_reminders",
         "owner": "postgres",
         "returns": "TABLE(id uuid, company_id uuid, company_name text, title text, reminder_date timestamp with time zone, reminder_type text, priority text, notes text, is_overdue boolean, minutes_until integer)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_user_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c2df8334d8572335",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_pending_reminders_simples",
+        "owner": "postgres",
+        "returns": "TABLE(reminder_id uuid, title text, reminder_date timestamp with time zone, company_name text, is_overdue boolean)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -217991,7 +217968,7 @@
         ],
         "definition": null,
         "definition_sha": "b2df803d40411a29",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -218081,7 +218058,7 @@
         ],
         "definition": null,
         "definition_sha": "93acf29d093ee18f",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -218171,7 +218148,7 @@
         ],
         "definition": null,
         "definition_sha": "6a88de9784a6c7d0",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -218560,14 +218537,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ee85846b5fb40b32",
+        "definition_sha": "7ad7aef0cfe85784",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_productivity_by_hour",
+        "name": "get_productivity_by_hour_json",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -218711,7 +218688,7 @@
         ],
         "definition": null,
         "definition_sha": "57d77e14e7825f7b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -218786,36 +218763,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_days integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "99a9849d3903ad7b",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "get_proposal_metrics",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_user_id uuid, p_days integer",
         "callers": {
           "code": [],
@@ -218831,13 +218778,43 @@
         ],
         "definition": null,
         "definition_sha": "df1362faa70aa0a5",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
         "name": "get_proposal_metrics",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7bd7dcf66f537f10",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_proposal_metrics_geral",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -219236,7 +219213,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "055bfb5b20f3be6a",
+        "definition_sha": "acc8f1a60311a144",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219267,7 +219244,7 @@
         ],
         "definition": null,
         "definition_sha": "8a7c7ddde54e0730",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -219297,7 +219274,7 @@
         ],
         "definition": null,
         "definition_sha": "f9433ad62a8ea5a1",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -219507,7 +219484,7 @@
         ],
         "definition": null,
         "definition_sha": "5d77a893c77ec5c8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -219566,7 +219543,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "401303042e0d1cfe",
+        "definition_sha": "815ddb5a8b8f7d53",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219716,7 +219693,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5522e3d2feb510ee",
+        "definition_sha": "aac94b32b30e5fae",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219806,7 +219783,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "45fe722dde49ce1f",
+        "definition_sha": "63c10838ffa3407f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219817,7 +219794,7 @@
         "owner": "postgres",
         "returns": "TABLE(cohort_month text, m0 bigint, m1 bigint, m2 bigint, m3 bigint)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -220111,7 +220088,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "84af0c0183352075",
+        "definition_sha": "aea32068452580d8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220122,7 +220099,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -220171,7 +220148,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c3c0693b9ff7a18d",
+        "definition_sha": "464ec91f54557bf0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220182,7 +220159,7 @@
         "owner": "postgres",
         "returns": "TABLE(segment text, description text, company_count bigint, avg_value numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -220494,7 +220471,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "7b5476375bad9b72",
+        "definition_sha": "c4d7a50458c0f36d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220505,7 +220482,7 @@
         "owner": "postgres",
         "returns": "TABLE(metric text, value numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -220532,36 +220509,6 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "get_sales_dashboard",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "Previsão de vendas para o próximo mês baseada em tendências",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "d63f743825feeafc",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "get_sales_forecast",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -220600,6 +220547,36 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Previsão de vendas para o próximo mês baseada em tendências",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "840cf3df10c9cfe4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_sales_forecast_padrao",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_user_id uuid, p_months integer",
         "callers": {
           "code": [],
@@ -220614,7 +220591,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c3d76c6ea5d0989e",
+        "definition_sha": "3ca60b4bd637df88",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220644,7 +220621,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9eedbdc9b54b9ff6",
+        "definition_sha": "97203d2d6e0a4a2b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220655,7 +220632,7 @@
         "owner": "postgres",
         "returns": "TABLE(stage text, stage_order integer, count bigint, value numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -220914,7 +220891,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "712ee30c82f93929",
+        "definition_sha": "e35b00f4922cd04b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220944,7 +220921,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7e25e4d29e062a91",
+        "definition_sha": "59a80ec3c1458f69",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220974,7 +220951,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9b7064175b0fb9ba",
+        "definition_sha": "69e7858b51160a87",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221094,8 +221071,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6449ea365368fac5",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "2f8aa5bc64fbf4f3",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -221214,8 +221191,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0d9b804ef4c968bf",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "559f72e4b8d15524",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -221367,36 +221344,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "333a5c64300d7b4e",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_seasonality_analysis",
-        "owner": "postgres",
-        "returns": "TABLE(month_num integer, month_name text, avg_revenue numeric, deal_count bigint)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_months integer",
         "callers": {
           "code": [],
@@ -221411,7 +221358,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9f92ca6532aca457",
+        "definition_sha": "b519cef89bfdbce9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221422,7 +221369,37 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0a57b131d4cd3851",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_seasonality_analysis_mensal",
+        "owner": "postgres",
+        "returns": "TABLE(month_num integer, month_name text, avg_revenue numeric, deal_count bigint)",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -221502,7 +221479,7 @@
         ],
         "definition": null,
         "definition_sha": "d6305cbfbe30ca4c",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -221532,7 +221509,7 @@
         ],
         "definition": null,
         "definition_sha": "80c76e3227a283dd",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -221832,7 +221809,7 @@
         ],
         "definition": null,
         "definition_sha": "7678ff40b8670e80",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -222015,36 +221992,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_days integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "cf4e3247397b8a56",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "get_sla_violations",
-        "owner": "postgres",
-        "returns": "TABLE(company_id uuid, company_name text, created_at timestamp with time zone, first_response_at timestamp with time zone, response_hours numeric, sla_target_hours integer, violation_hours numeric)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_user_id uuid, p_resolved boolean",
         "callers": {
           "code": [],
@@ -222075,6 +222022,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0857d9a8de1a4446",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_sla_violations_resposta",
+        "owner": "postgres",
+        "returns": "TABLE(company_id uuid, company_name text, created_at timestamp with time zone, first_response_at timestamp with time zone, response_hours numeric, sla_target_hours integer, violation_hours numeric)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [],
@@ -222090,7 +222067,7 @@
         ],
         "definition": null,
         "definition_sha": "7b48cb0c38c2e864",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -222229,7 +222206,7 @@
         ],
         "definition": null,
         "definition_sha": "8a65e554d97c30c1",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -222670,14 +222647,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c087e25e99fa68c2",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "f736d86ff3530d40",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_target_vs_actual",
+        "name": "get_target_vs_actual_metas",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -222701,7 +222678,7 @@
         ],
         "definition": null,
         "definition_sha": "e02131744af2113e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -222766,7 +222743,7 @@
         ],
         "definition": null,
         "definition_sha": "0c1162917bddac31",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -222985,7 +222962,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "241335589bd92743",
+        "definition_sha": "748c9bfeea2949e3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -223256,36 +223233,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_limit integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "40cce2976660153a",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_top_customers",
-        "owner": "postgres",
-        "returns": "TABLE(company_id uuid, company_name text, total_revenue numeric, deals_count bigint, last_deal timestamp with time zone)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_limit integer, p_vendedor_id integer",
         "callers": {
           "code": [],
@@ -223310,6 +223257,36 @@
         "name": "get_top_customers",
         "owner": "postgres",
         "returns": "TABLE(ranking bigint, company_id uuid, nome_crm text, valor_total_compras numeric, total_pedidos integer, ticket_medio numeric, vendedor_nome text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "648db4517b1457cd",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_top_customers_receita",
+        "owner": "postgres",
+        "returns": "TABLE(company_id uuid, company_name text, total_revenue numeric, deals_count bigint, last_deal timestamp with time zone)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -223449,36 +223426,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "c6611953bee6616e",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_trend_analysis",
-        "owner": "postgres",
-        "returns": "TABLE(metric text, current_week numeric, previous_week numeric, change_pct numeric, trend text)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_months integer",
         "callers": {
           "code": [],
@@ -223493,7 +223440,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "43d396a658dd6127",
+        "definition_sha": "a9c1c467fcf15b4d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -223504,7 +223451,37 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "bde0cd97dae7cc70",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_trend_analysis_semanal",
+        "owner": "postgres",
+        "returns": "TABLE(metric text, current_week numeric, previous_week numeric, change_pct numeric, trend text)",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -223716,12 +223693,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Clientes que ja fecharam negocio e cuja ultima compra ganha foi ha mais de p_days dias. suggested_value = ultimo valor + 30%.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c4127a550e8eefbf",
+        "definition_sha": "68f7b6d8a4d4ca39",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -223781,14 +223758,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "95ade75e9c43c650",
+        "definition_sha": "44e09987e6625f01",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_upsell_opportunities",
+        "name": "get_upsell_opportunities_score",
         "owner": "postgres",
         "returns": "TABLE(company_id uuid, company_name text, current_value numeric, avg_ticket numeric, purchase_frequency integer, upsell_score numeric)",
         "schema": "public",
@@ -223811,7 +223788,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "dc6c0939635be8d1",
+        "definition_sha": "225383d44a29a764",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -223844,7 +223821,7 @@
         ],
         "definition": null,
         "definition_sha": "5ca7b5ca8c63edf9",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -223873,8 +223850,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "929e255ea1e00a19",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "3ca0e643353a0457",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224114,7 +224091,7 @@
         ],
         "definition": null,
         "definition_sha": "92e4113c9deac704",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224234,7 +224211,7 @@
         ],
         "definition": null,
         "definition_sha": "1e4936510d5beb59",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224264,7 +224241,7 @@
         ],
         "definition": null,
         "definition_sha": "28e07383cd7354f3",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224414,7 +224391,7 @@
         ],
         "definition": null,
         "definition_sha": "758d853417c79b30",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224504,7 +224481,7 @@
         ],
         "definition": null,
         "definition_sha": "087db53ae4a57a82",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224579,41 +224556,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "scripts/supabase_snapshot/snapshot.py",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "10bd5e08f0128113",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_webhooks",
-        "owner": "postgres",
-        "returns": "TABLE(webhook_id uuid, name text, url text, events text[], is_active boolean, last_triggered timestamp with time zone, failure_count integer)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_active_only boolean",
         "callers": {
           "code": [
@@ -224634,7 +224576,7 @@
         ],
         "definition": null,
         "definition_sha": "50a083ddd87fbec0",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224679,6 +224621,36 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2938b1b7cb519ff6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_webhooks_todos",
+        "owner": "postgres",
+        "returns": "TABLE(webhook_id uuid, name text, url text, events text[], is_active boolean, last_triggered timestamp with time zone, failure_count integer)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_days integer",
         "callers": {
           "code": [],
@@ -224694,7 +224666,7 @@
         ],
         "definition": null,
         "definition_sha": "81d447ad24ff047c",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224784,7 +224756,7 @@
         ],
         "definition": null,
         "definition_sha": "d9c54d6993fbc007",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -224873,7 +224845,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "29f6920c6907567a",
+        "definition_sha": "7fa64fe46f384bcd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224884,7 +224856,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -225053,7 +225025,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d077de3b474009ea",
+        "definition_sha": "412a54956f8a4095",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -225221,36 +225193,6 @@
         "volatility": "stable"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "Comparação Year over Year",
-        "config": [
-          "search_path=public, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "1a01989fa6372703",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "get_yoy_comparison",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_year integer",
         "callers": {
           "code": [],
@@ -225265,7 +225207,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "0296d932ebdfb67c",
+        "definition_sha": "7aa66562de625f4b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -225276,7 +225218,37 @@
         "owner": "postgres",
         "returns": "TABLE(month_num integer, current_year numeric, previous_year numeric, change_pct numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Comparação Year over Year",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e1fcfe8496e95ad6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_yoy_comparison_padrao",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -225887,9 +225859,7 @@
             "public.update_deal_amount"
           ],
           "triggers": [],
-          "views": [
-            "public.v_bitrix_coverage"
-          ]
+          "views": []
         },
         "comment": null,
         "config": [
@@ -226201,7 +226171,7 @@
         ],
         "definition": null,
         "definition_sha": "bbcafdd0f1d28a3d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -226231,7 +226201,7 @@
         ],
         "definition": null,
         "definition_sha": "50ecbe2916e068b8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -226916,7 +226886,7 @@
         ],
         "definition": null,
         "definition_sha": "6c2e217f658433c3",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -226946,7 +226916,7 @@
         ],
         "definition": null,
         "definition_sha": "1ec992a6d0846a96",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -227065,7 +227035,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5333f96fc4d72276",
+        "definition_sha": "217a8aaa7ef60b9e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -227095,8 +227065,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bbe463aec1be8a64",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "59949eb56024f01a",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -227126,7 +227096,7 @@
         ],
         "definition": null,
         "definition_sha": "2279dcbce510d464",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -227155,7 +227125,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8ea58511ddf743cf",
+        "definition_sha": "9653eb9b14cdb19b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -227186,7 +227156,7 @@
         ],
         "definition": null,
         "definition_sha": "d99accd688b14ccc",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -227342,7 +227312,7 @@
         ],
         "definition": null,
         "definition_sha": "a10407e6ed8728b7",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -227759,7 +227729,7 @@
         ],
         "definition": null,
         "definition_sha": "66e6229ab3eb64f4",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -227894,36 +227864,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_company_id uuid, p_direction text, p_content text, p_contact_id uuid, p_message_type text, p_whatsapp_id text, p_media_url text",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "f9fc2c05ed06ab1d",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "log_whatsapp_message",
-        "owner": "postgres",
-        "returns": "uuid",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_company_id uuid, p_direction text, p_content text, p_contact_id uuid, p_phone text, p_media_url text, p_message_id text, p_user_id uuid",
         "callers": {
           "code": [],
@@ -227946,6 +227886,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "log_whatsapp_message",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_company_id uuid, p_direction text, p_content text, p_contact_id uuid, p_message_type text, p_whatsapp_id text, p_media_url text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e8ace626f6da7312",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "log_whatsapp_message_simples",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -228209,36 +228179,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_notification_id uuid",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "7615dcb44b9b3dcb",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "mark_notification_read",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_notification_id uuid, p_user_id uuid",
         "callers": {
           "code": [],
@@ -228263,6 +228203,36 @@
         "name": "mark_notification_read",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_notification_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "522fda96e873b5c1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mark_notification_read_simples",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -228564,7 +228534,7 @@
         ],
         "definition": null,
         "definition_sha": "0f27545704a60e7e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -228852,7 +228822,7 @@
         ],
         "definition": null,
         "definition_sha": "0c0d2e3232062b7e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -229184,7 +229154,7 @@
         ],
         "definition": null,
         "definition_sha": "227ee537f392b78c",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -229413,7 +229383,7 @@
         ],
         "definition": null,
         "definition_sha": "829076debabb3aff",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -230471,36 +230441,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_query text",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "cc28b1b6e315683f",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "quick_search",
-        "owner": "postgres",
-        "returns": "TABLE(entity_type text, entity_id uuid, name text, extra_info text)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_query text, p_limit integer",
         "callers": {
           "code": [],
@@ -230525,6 +230465,36 @@
         "name": "quick_search",
         "owner": "postgres",
         "returns": "TABLE(entity_type text, id uuid, name text, detail text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_query text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "81ee26fca4a9db1f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quick_search_simples",
+        "owner": "postgres",
+        "returns": "TABLE(entity_type text, entity_id uuid, name text, extra_info text)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -231086,7 +231056,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bd07c46afb6533a9",
+        "definition_sha": "62b73c98a931984f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231146,7 +231116,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b685a98f939ae255",
+        "definition_sha": "0bfb8d5531a6cde1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231207,7 +231177,7 @@
         ],
         "definition": null,
         "definition_sha": "0bb21f9df15365ce",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -231266,7 +231236,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2b49e0b20954d7a9",
+        "definition_sha": "2754ee89d2fa6e7d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231297,7 +231267,7 @@
         ],
         "definition": null,
         "definition_sha": "902455516590c523",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -231327,7 +231297,7 @@
         ],
         "definition": null,
         "definition_sha": "03bfb97d9f225dc8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -231987,7 +231957,7 @@
         ],
         "definition": null,
         "definition_sha": "88e3aa828b0bce92",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -232685,7 +232655,7 @@
         ],
         "definition": null,
         "definition_sha": "d925d04902391ff2",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -232900,7 +232870,7 @@
         ],
         "definition": null,
         "definition_sha": "d817c066f9511199",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -233079,7 +233049,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6feb72aeb463d419",
+        "definition_sha": "03cddd69b889b187",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -233200,7 +233170,7 @@
         ],
         "definition": null,
         "definition_sha": "dc5fb77fa0c2d2ee",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -233230,7 +233200,7 @@
         ],
         "definition": null,
         "definition_sha": "bfc3a9d814ae220b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -233385,7 +233355,7 @@
         ],
         "definition": null,
         "definition_sha": "66ddcc35e642f317",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -233414,14 +233384,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "SINGU: busca fuzzy com pg_trgm % operator. Usa indexes GIN trigram funcionais.",
+        "comment": null,
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5b76879c012de9c5",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
+        "definition_sha": "d07e367a67e596e3",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -233544,14 +233514,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "SINGU: busca fuzzy em contacts com pg_trgm.",
+        "comment": null,
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1922b4d140f9e0ba",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
+        "definition_sha": "f95f9a391b5c8b93",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -233579,14 +233549,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "SINGU: busca fuzzy em interactions com pg_trgm.",
+        "comment": null,
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2da9dfe81ed37444",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
+        "definition_sha": "dc9fc5b9eb223bf1",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -233639,14 +233609,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Busca em notas por texto",
+        "comment": null,
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "22bc4dd63e67c24e",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -233690,36 +233660,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_query text, p_limit integer",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "1fbcc39777cb50d2",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "search_products",
-        "owner": "postgres",
-        "returns": "TABLE(product_id uuid, sku text, name text, category text, unit_price numeric)",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_user_id uuid, p_query text, p_limit integer, p_min_similarity real",
         "callers": {
           "code": [
@@ -233734,14 +233674,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "SINGU: busca semântica pg_trgm em search_products_cache",
+        "comment": null,
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "18d810f6c2b4cb6e",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
+        "definition_sha": "1a56c6451f105436",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -233749,6 +233689,36 @@
         "name": "search_products_semantic",
         "owner": "postgres",
         "returns": "TABLE(id uuid, external_id text, name text, description text, category text, tags text[], image_url text, price numeric, metadata jsonb, similarity real)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_query text, p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e5f91539902d0382",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "search_products_simples",
+        "owner": "postgres",
+        "returns": "TABLE(product_id uuid, sku text, name text, category text, unit_price numeric)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -234126,7 +234096,7 @@
         ],
         "definition": null,
         "definition_sha": "92b6179ffcb086c5",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -235416,7 +235386,7 @@
         ],
         "definition": null,
         "definition_sha": "e7ae83c4dbc2f504",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -235619,7 +235589,7 @@
         ],
         "definition": null,
         "definition_sha": "68e0800323ac10fe",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -235679,7 +235649,7 @@
         ],
         "definition": null,
         "definition_sha": "e00ae07a992ada01",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -235739,7 +235709,7 @@
         ],
         "definition": null,
         "definition_sha": "9f74db84dd762498",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -236091,7 +236061,7 @@
         ],
         "definition": null,
         "definition_sha": "3f6bf29dfb077d84",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -236605,7 +236575,7 @@
         ],
         "definition": null,
         "definition_sha": "e9fa64faa6d7dde4",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -237970,7 +237940,7 @@
         ],
         "definition": null,
         "definition_sha": "d35afae6ee30076b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -238000,7 +237970,7 @@
         ],
         "definition": null,
         "definition_sha": "70f8529e3db34205",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -238435,7 +238405,7 @@
         ],
         "definition": null,
         "definition_sha": "97a6bea29e6081b0",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -238562,7 +238532,7 @@
         ],
         "definition": null,
         "definition_sha": "d370b98c6359f086",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -239162,7 +239132,7 @@
         ],
         "definition": null,
         "definition_sha": "2e287d49fbfa6541",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -239171,36 +239141,6 @@
         "name": "upsert_company",
         "owner": "postgres",
         "returns": "jsonb",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_company_id uuid, p_tipo character varying, p_cep character varying, p_logradouro character varying, p_numero character varying, p_complemento character varying, p_bairro character varying, p_cidade character varying, p_estado character varying, p_pais character varying, p_is_primary boolean, p_address_id uuid",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "6e877e34682b6528",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "upsert_company_address",
-        "owner": "postgres",
-        "returns": "uuid",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -239229,6 +239169,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "upsert_company_address",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_company_id uuid, p_tipo character varying, p_cep character varying, p_logradouro character varying, p_numero character varying, p_complemento character varying, p_bairro character varying, p_cidade character varying, p_estado character varying, p_pais character varying, p_is_primary boolean, p_address_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "084d134980310029",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "upsert_company_address_por_id",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -239525,7 +239495,7 @@
         ],
         "definition": null,
         "definition_sha": "b95c8ebb8a46b801",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -240093,8 +240063,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9ebbdd043b53e0dd",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "041c0d240ad8dd9d",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -240539,7 +240509,7 @@
           "db": [
             "public.get_cold_leads",
             "public.get_focus_companies",
-            "public.get_hot_leads",
+            "public.get_hot_leads_score",
             "public.get_leads_ready_to_convert",
             "public.prioritize_daily_tasks"
           ],
@@ -292833,6 +292803,11 @@
         "version": "20261126210000"
       },
       {
+        "name": null,
+        "statements": null,
+        "version": "20261126220000"
+      },
+      {
         "name": "fix_data_quality_metrics_colunas_reais",
         "statements": null,
         "version": "20261126224500"
@@ -293038,9 +293013,59 @@
         "version": "20261206120000"
       },
       {
+        "name": null,
+        "statements": null,
+        "version": "20261206140000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206141000"
+      },
+      {
         "name": "catalogo_rpc_admin",
         "statements": null,
         "version": "20261206141500"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206142000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206143000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206150000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206151000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206152000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206153000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206155000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261206155500"
       },
       {
         "name": "upsert_company_from_champion",
@@ -293251,6 +293276,11 @@
         "name": "funcoes_metricas_alertas_interacao",
         "statements": null,
         "version": "20261207192000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261207200000"
       }
     ],
     "policies": [
@@ -314372,6 +314402,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "users_select_autenticado",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "users",
+        "using": "true",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "Users can delete own",
         "permissive": "PERMISSIVE",
@@ -333221,10 +333263,10 @@
         "security_invoker": false
       },
       {
-        "comment": "Cobertura de vinculo Bitrix das empresas (total / com / sem), para a aba Vinculo Bitrix de /admin/qualidade-cadastral. Somente admin: retorna 0 linhas para os demais papeis.",
-        "definition": " SELECT count(*) AS total,\n    count(*) FILTER (WHERE bitrix_company_id IS NOT NULL) AS com_vinculo,\n    count(*) FILTER (WHERE bitrix_company_id IS NULL) AS sem_vinculo\n   FROM companies c\n  WHERE has_role(( SELECT auth.uid() AS uid), 'admin'::app_role);",
+        "comment": "Cobertura do vinculo com o Bitrix: contatos vivos com e sem bitrix_contact_id. Lida pela aba Vinculo com o Bitrix de /qualidade-cadastral (useVinculoBitrix). security_invoker: respeita a RLS de contacts.",
+        "definition": " SELECT count(*) AS total,\n    count(*) FILTER (WHERE bitrix_contact_id IS NOT NULL) AS com_vinculo,\n    count(*) FILTER (WHERE bitrix_contact_id IS NULL) AS sem_vinculo\n   FROM contacts c\n  WHERE deleted_at IS NULL;",
         "depends_on": [
-          "public.companies"
+          "public.contacts"
         ],
         "kind": "view",
         "name": "v_bitrix_coverage",

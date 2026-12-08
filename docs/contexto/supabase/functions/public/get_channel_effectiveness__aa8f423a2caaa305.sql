@@ -15,7 +15,7 @@ BEGIN
     COUNT(DISTINCT i.company_id),
     -- Score composto: 40% volume, 30% sentimento, 30% resolução
     ROUND(
-      0.4 * (COUNT(*)::NUMERIC / NULLIF((SELECT MAX(cnt) FROM (SELECT COUNT(*) as cnt FROM interactions WHERE created_at >= NOW() - (p_days || ' days')::INTERVAL GROUP BY channel) sub), 0) * 100) +
+      0.4 * (COUNT(*)::NUMERIC / NULLIF((SELECT MAX(cnt) FROM (SELECT COUNT(*) as cnt FROM interactions WHERE created_at >= NOW() - (p_days || ' days')::INTERVAL GROUP BY interactions.channel) sub), 0) * 100) +
       0.3 * COALESCE(100.0 * COUNT(*) FILTER (WHERE i.sentiment = 'positivo') / NULLIF(COUNT(*), 0), 0) +
       0.3 * COALESCE(100.0 * COUNT(*) FILTER (WHERE i.follow_up_required AND i.followup_concluido) / NULLIF(COUNT(*) FILTER (WHERE i.follow_up_required), 0), 0)
     , 1)

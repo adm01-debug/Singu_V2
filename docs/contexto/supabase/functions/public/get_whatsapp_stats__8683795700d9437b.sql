@@ -11,8 +11,8 @@ BEGIN
       'total_messages', COUNT(*),
       'sent', COUNT(*) FILTER (WHERE direction = 'outbound'),
       'received', COUNT(*) FILTER (WHERE direction = 'inbound'),
-      'delivered_rate', ROUND(COUNT(*) FILTER (WHERE status IN ('delivered', 'read'))::numeric / NULLIF(COUNT(*) FILTER (WHERE direction = 'outbound'), 0) * 100, 2),
-      'read_rate', ROUND(COUNT(*) FILTER (WHERE status = 'read')::numeric / NULLIF(COUNT(*) FILTER (WHERE direction = 'outbound'), 0) * 100, 2),
+      'delivered_rate', ROUND(COUNT(*) FILTER (WHERE wm.status IN ('delivered', 'read'))::numeric / NULLIF(COUNT(*) FILTER (WHERE direction = 'outbound'), 0) * 100, 2),
+      'read_rate', ROUND(COUNT(*) FILTER (WHERE wm.status = 'read')::numeric / NULLIF(COUNT(*) FILTER (WHERE direction = 'outbound'), 0) * 100, 2),
       'by_type', jsonb_build_object(
         'text', COUNT(*) FILTER (WHERE message_type = 'text'),
         'image', COUNT(*) FILTER (WHERE message_type = 'image'),

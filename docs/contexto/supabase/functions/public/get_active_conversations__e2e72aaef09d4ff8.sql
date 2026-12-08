@@ -12,7 +12,7 @@ BEGIN
       i.company_id,
       MAX(i.created_at) as last_msg,
       (SELECT direction FROM interactions 
-       WHERE company_id = i.company_id 
+       WHERE interactions.company_id = i.company_id 
        ORDER BY created_at DESC LIMIT 1) as last_dir,
       COUNT(*) FILTER (WHERE i.created_at::DATE = CURRENT_DATE) as today_count
     FROM interactions i

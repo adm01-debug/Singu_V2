@@ -14,7 +14,7 @@ BEGIN
     COUNT(DISTINCT cu.id) FILTER (WHERE cu.cliente_ativado = true) as clientes_ativos,
     COALESCE(SUM(cu.valor_total_compras), 0) as valor_carteira,
     (SELECT COUNT(*) FROM interactions i WHERE i.usuario_responsavel_id = s.id AND i.created_at >= date_trunc('month', now())) as interacoes_mes
-  FROM salespeople s
+  FROM users s
   LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.deleted_at IS NULL
   GROUP BY s.id, s.name, s.email
   ORDER BY valor_carteira DESC NULLS LAST;

@@ -11,8 +11,8 @@ BEGIN
       FROM (SELECT status, COUNT(*) as cnt FROM companies WHERE deleted_at IS NULL GROUP BY status) t
     ),
     'alertas', (
-      SELECT jsonb_object_agg(COALESCE(prioridade, 'null'), cnt)
-      FROM (SELECT prioridade, COUNT(*) as cnt FROM alerts WHERE resolved_at IS NULL GROUP BY prioridade) t
+      SELECT jsonb_object_agg(COALESCE(priority, 'null'), cnt)
+      FROM (SELECT priority, COUNT(*) as cnt FROM alerts WHERE COALESCE(status, 'pending') NOT IN ('actioned', 'dismissed') GROUP BY priority) t
     ),
     'interacoes_por_tipo', (
       SELECT jsonb_object_agg(COALESCE(tipo_interacao, 'outros'), cnt)

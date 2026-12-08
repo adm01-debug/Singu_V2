@@ -1133,6 +1133,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126200000 | [governanca_ia_read_only](migrations/20261126200000_governanca_ia_read_only.sql) | 0 |
 | 20261126203000 | [eventos_cliente_read_only](migrations/20261126203000_eventos_cliente_read_only.sql) | 0 |
 | 20261126210000 | [workspaces_rls_read_only](migrations/20261126210000_workspaces_rls_read_only.sql) | 0 |
+| 20261126220000 | [](migrations/20261126220000.sql) | 0 |
 | 20261126224500 | [fix_data_quality_metrics_colunas_reais](migrations/20261126224500_fix_data_quality_metrics_colunas_reais.sql) | 0 |
 | 20261127000000 | [legado_dormant_reativado](migrations/20261127000000_legado_dormant_reativado.sql) | 0 |
 | 20261127001000 | [legado_funcoes_colunas_corrigidas](migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql) | 0 |
@@ -1172,7 +1173,17 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206031500 | [rls_tabelas_drift_zz_rt_pol_trigger_templates](migrations/20261206031500_rls_tabelas_drift_zz_rt_pol_trigger_templates.sql) | 0 |
 | 20261206044000 | [hardening_execute_readonly_query_rls](migrations/20261206044000_hardening_execute_readonly_query_rls.sql) | 0 |
 | 20261206120000 | [zz_rt_pol_drop](migrations/20261206120000_zz_rt_pol_drop.sql) | 0 |
+| 20261206140000 | [](migrations/20261206140000.sql) | 0 |
+| 20261206141000 | [](migrations/20261206141000.sql) | 0 |
 | 20261206141500 | [catalogo_rpc_admin](migrations/20261206141500_catalogo_rpc_admin.sql) | 0 |
+| 20261206142000 | [](migrations/20261206142000.sql) | 0 |
+| 20261206143000 | [](migrations/20261206143000.sql) | 0 |
+| 20261206150000 | [](migrations/20261206150000.sql) | 0 |
+| 20261206151000 | [](migrations/20261206151000.sql) | 0 |
+| 20261206152000 | [](migrations/20261206152000.sql) | 0 |
+| 20261206153000 | [](migrations/20261206153000.sql) | 0 |
+| 20261206155000 | [](migrations/20261206155000.sql) | 0 |
+| 20261206155500 | [](migrations/20261206155500.sql) | 0 |
 | 20261206180000 | [upsert_company_from_champion](migrations/20261206180000_upsert_company_from_champion.sql) | 0 |
 | 20261206210000 | [rodizio_trava_sem_compras_e_liberado](migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql) | 0 |
 | 20261206210100 | [rodizio_gira_para_sempre](migrations/20261206210100_rodizio_gira_para_sempre.sql) | 0 |
@@ -1215,3 +1226,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207188000 | [empresa_uf_sem_alias](migrations/20261207188000_empresa_uf_sem_alias.sql) | 0 |
 | 20261207190000 | [funcoes_empresa_restantes](migrations/20261207190000_funcoes_empresa_restantes.sql) | 0 |
 | 20261207192000 | [funcoes_metricas_alertas_interacao](migrations/20261207192000_funcoes_metricas_alertas_interacao.sql) | 0 |
+| 20261207200000 | [](migrations/20261207200000.sql) | 0 |

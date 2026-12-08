@@ -12,10 +12,10 @@ BEGIN
     'interacoes', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.created_at DESC)
       FROM (
-        SELECT i.id, i.tipo_interacao, i.canal, c.nome_crm, s.name as vendedor, i.created_at
+        SELECT i.id, i.type, i.channel, c.nome_crm, s.name as vendedor, i.created_at
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
-        LEFT JOIN salespeople s ON s.id = i.usuario_responsavel_id
+        LEFT JOIN users s ON s.id = i.usuario_responsavel_id
         WHERE i.created_at >= now() - (p_hours || ' hours')::interval
         ORDER BY i.created_at DESC
         LIMIT 20
@@ -24,14 +24,14 @@ BEGIN
     'empresas_novas', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.created_at DESC)
       FROM (
-        SELECT id, nome_crm, cidade, uf, created_at
-        FROM companies
+        SELECT c2.id, c2.nome_crm, public.empresa_cidade(c2.id) AS cidade, public.empresa_uf(c2.id) AS uf, c2.created_at
+        FROM companies c2
         WHERE created_at >= now() - (p_hours || ' hours')::interval AND deleted_at IS NULL
         ORDER BY created_at DESC
         LIMIT 10
       ) t
     ),
-    'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at >= now() - (p_hours || ' hours')::interval)
+    'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at >= now() - (p_hours || ' hours')::interval)
   ) INTO result;
   
   RETURN result;

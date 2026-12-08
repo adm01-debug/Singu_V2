@@ -24,7 +24,7 @@ BEGIN
     AND c.is_customer = false
     AND COALESCE(c.lead_score, 0) >= 30
   ORDER BY c.lead_score DESC NULLS LAST, 
-    (SELECT MAX(data_interacao) FROM interactions WHERE company_id = c.id) DESC NULLS LAST
+    (SELECT MAX(data_interacao) FROM interactions WHERE interactions.company_id = c.id) DESC NULLS LAST
   LIMIT p_limit;
 END;
 $function$

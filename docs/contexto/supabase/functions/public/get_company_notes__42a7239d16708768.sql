@@ -1,21 +1,18 @@
 CREATE OR REPLACE FUNCTION public.get_company_notes(p_company_id uuid, p_limit integer DEFAULT 20)
  RETURNS TABLE(id uuid, nota text, vendedor_nome text, created_at timestamp with time zone)
- LANGUAGE plpgsql
+ LANGUAGE sql
  STABLE
  SET search_path TO 'public'
 AS $function$
-BEGIN
-  RETURN QUERY
-  SELECT 
-    i.id,
-    i.resumo_interacao as nota,
-    s.name as vendedor_nome,
-    i.created_at
-  FROM interactions i
-  LEFT JOIN salespeople s ON s.id = i.usuario_responsavel_id
-  WHERE i.company_id = p_company_id
-  AND i.tipo_interacao = 'nota'
-  ORDER BY i.created_at DESC
+  SELECT
+    qn.id,
+    qn.content::text AS nota,
+    COALESCE(pr.full_name, pr.email)::text AS vendedor_nome,
+    qn.created_at
+  FROM quick_notes qn
+  LEFT JOIN profiles pr ON pr.id = qn.user_id
+  WHERE qn.company_id = p_company_id
+    AND COALESCE(qn.is_archived, false) = false
+  ORDER BY COALESCE(qn.is_pinned, false) DESC, qn.created_at DESC
   LIMIT p_limit;
-END;
 $function$

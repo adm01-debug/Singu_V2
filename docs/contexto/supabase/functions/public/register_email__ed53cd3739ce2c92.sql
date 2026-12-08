@@ -8,17 +8,23 @@ DECLARE
   new_id uuid;
 BEGIN
   PERFORM public.assert_company_access(p_company_id);
-  INSERT INTO interactions (company_id, tipo_interacao, canal, resumo_interacao, usuario_responsavel_id, data_followup, followup_pendente)
-  VALUES (p_company_id, 'email', 'email', p_resumo, p_vendedor_id, p_data_followup, p_data_followup IS NOT NULL)
+  INSERT INTO interactions (
+    company_id, type, channel, direction, conteudo, content,
+    user_id, usuario_responsavel_id, data_followup, requer_followup
+  )
+  VALUES (
+    p_company_id, 'email', 'email', 'outbound', p_resumo, p_resumo,
+    auth.uid(), p_vendedor_id, p_data_followup, p_data_followup IS NOT NULL
+  )
   RETURNING id INTO new_id;
-  
+
   SELECT jsonb_build_object(
     'success', true,
     'interaction_id', new_id,
     'tipo', 'email',
     'message', 'Email registrado com sucesso'
   ) INTO result;
-  
+
   RETURN result;
 END;
 $function$

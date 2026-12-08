@@ -199,17 +199,17 @@ SELECT id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.companies |
+| depende de | public.contacts |
 | populada | n/a |
-| comentário | Cobertura de vinculo Bitrix das empresas (total / com / sem), para a aba Vinculo Bitrix de /admin/qualidade-cadastral. Somente admin: retorna 0 linhas para os demais papeis. |
+| comentário | Cobertura do vinculo com o Bitrix: contatos vivos com e sem bitrix_contact_id. Lida pela aba Vinculo com o Bitrix de /qualidade-cadastral (useVinculoBitrix). security_invoker: respeita a RLS de contacts. |
 
 
 ```sql
 SELECT count(*) AS total,
-    count(*) FILTER (WHERE bitrix_company_id IS NOT NULL) AS com_vinculo,
-    count(*) FILTER (WHERE bitrix_company_id IS NULL) AS sem_vinculo
-   FROM companies c
-  WHERE has_role(( SELECT auth.uid() AS uid), 'admin'::app_role);
+    count(*) FILTER (WHERE bitrix_contact_id IS NOT NULL) AS com_vinculo,
+    count(*) FILTER (WHERE bitrix_contact_id IS NULL) AS sem_vinculo
+   FROM contacts c
+  WHERE deleted_at IS NULL;
 ```
 
 ## public.v_channel_stats (view)

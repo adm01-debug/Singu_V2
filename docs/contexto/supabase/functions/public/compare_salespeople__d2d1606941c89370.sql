@@ -24,7 +24,7 @@ BEGIN
           ROUND(
             (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= start_date)::numeric / p_days, 2
           ) as media_diaria
-        FROM salespeople s
+        FROM users s
         WHERE s.id = ANY(p_vendedor_ids)
         ORDER BY valor_total DESC
       ) t

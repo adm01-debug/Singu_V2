@@ -9,9 +9,9 @@ DECLARE
   company_root_cnpj text;
 BEGIN
   -- Pegar razão social e raiz do CNPJ
-  SELECT razao_social, LEFT(REGEXP_REPLACE(cnpj, '[^0-9]', '', 'g'), 8)
+  SELECT companies.razao_social, LEFT(REGEXP_REPLACE(companies.cnpj, '[^0-9]', '', 'g'), 8)
   INTO company_razao, company_root_cnpj
-  FROM companies WHERE id = p_company_id;
+  FROM companies WHERE companies.id = p_company_id;
   
   RETURN QUERY
   SELECT 

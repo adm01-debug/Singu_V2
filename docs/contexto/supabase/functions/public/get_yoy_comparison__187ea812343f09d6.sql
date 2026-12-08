@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_yoy_comparison(p_year integer DEFAULT (EXTRACT(year FROM now()))::integer)
  RETURNS TABLE(month_num integer, current_year numeric, previous_year numeric, change_pct numeric)
  LANGUAGE sql
- STABLE
+ STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   SELECT m.month,

@@ -23,12 +23,12 @@ BEGIN
   )
   SELECT 
     m.month,
-    (SELECT predicted_value FROM sales_forecasts WHERE forecast_month = m.month AND forecast_type = 'pipeline' AND (user_id = p_user_id OR (p_user_id IS NULL AND user_id IS NULL)) LIMIT 1),
-    (SELECT predicted_value FROM sales_forecasts WHERE forecast_month = m.month AND forecast_type = 'ai' AND user_id IS NULL LIMIT 1),
+    (SELECT predicted_value FROM sales_forecasts WHERE sales_forecasts.forecast_month = m.month AND forecast_type = 'pipeline' AND (sales_forecasts.user_id = p_user_id OR (p_user_id IS NULL AND sales_forecasts.user_id IS NULL)) LIMIT 1),
+    (SELECT predicted_value FROM sales_forecasts WHERE sales_forecasts.forecast_month = m.month AND forecast_type = 'ai' AND user_id IS NULL LIMIT 1),
     a.total,
     CASE 
-      WHEN a.total IS NOT NULL AND (SELECT predicted_value FROM sales_forecasts WHERE forecast_month = m.month AND forecast_type = 'pipeline' LIMIT 1) IS NOT NULL
-      THEN ROUND((1 - ABS(a.total - (SELECT predicted_value FROM sales_forecasts WHERE forecast_month = m.month AND forecast_type = 'pipeline' LIMIT 1)) / NULLIF(a.total, 0)) * 100, 1)
+      WHEN a.total IS NOT NULL AND (SELECT predicted_value FROM sales_forecasts WHERE sales_forecasts.forecast_month = m.month AND forecast_type = 'pipeline' LIMIT 1) IS NOT NULL
+      THEN ROUND((1 - ABS(a.total - (SELECT predicted_value FROM sales_forecasts WHERE sales_forecasts.forecast_month = m.month AND forecast_type = 'pipeline' LIMIT 1)) / NULLIF(a.total, 0)) * 100, 1)
       ELSE NULL
     END
   FROM months m

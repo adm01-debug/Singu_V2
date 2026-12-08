@@ -18,11 +18,11 @@ BEGIN
     'data', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT i.id, i.tipo_interacao, i.canal, i.resumo_interacao, i.data_followup, i.followup_pendente,
+        SELECT i.id, i.type, i.channel, i.resumo, i.data_followup, (i.requer_followup AND NOT i.followup_concluido) as followup_pendente,
                c.nome_crm as empresa, s.name as vendedor, i.created_at
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
-        LEFT JOIN salespeople s ON s.id = i.usuario_responsavel_id
+        LEFT JOIN users s ON s.id = i.usuario_responsavel_id
         WHERE (p_company_id IS NULL OR i.company_id = p_company_id)
         AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
         ORDER BY i.created_at DESC
