@@ -71,6 +71,18 @@ class TestRegras(unittest.TestCase):
         with self.assertRaises(ValueError):
             r.extra_com_registro("texto livre", reg)
 
+    def test_extra_em_lista(self):
+        reg = {"anterior": "a", "novo": "b"}
+        lido = ['{"source": "BigQuery_RFB"}', {"rf_bigquery": {"data_base": "2026-01-11"}}]
+        novo = r.extra_com_registro(lido, reg)
+        self.assertEqual(novo, [*lido, {r.CHAVE: reg}])
+        self.assertEqual(len(lido), 2)  # o valor lido fica intacto para a trava otimista
+        self.assertEqual(r.como_dict(novo)[r.CHAVE], reg)
+        self.assertEqual(r.como_dict(novo)["source"], "BigQuery_RFB")
+        de_novo = r.extra_com_registro(novo, {"anterior": "b", "novo": "c"})
+        self.assertEqual(len(de_novo), 3)
+        self.assertEqual(de_novo[2][r.CHAVE]["registro_anterior"], reg)
+
 
 if __name__ == "__main__":
     unittest.main()

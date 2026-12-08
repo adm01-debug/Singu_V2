@@ -98,9 +98,14 @@ def uf_do_cep(cep):
 
 
 def como_dict(v):
-    """extra_data_rf/merge_notes podem ser objeto, texto com JSON dentro ou texto livre."""
+    """extra_data_rf/merge_notes podem ser objeto, texto com JSON dentro, texto livre ou lista desses."""
     if isinstance(v, dict):
         return v
+    if isinstance(v, list):  # lista: o preencher_receita_bigquery.py acrescenta o rastro como novo item
+        d = {}
+        for item in v:
+            d.update(como_dict(item))
+        return d
     if isinstance(v, str) and v.lstrip().startswith("{"):
         try:
             d = json.loads(v)
@@ -456,6 +461,11 @@ def extra_com_registro(atual, registro):
     """Acrescenta o registro sem mudar a forma do campo (objeto continua objeto, texto JSON continua texto)."""
     if atual is None:
         return {CHAVE: registro}
+    if isinstance(atual, list):  # lista continua lista: atualiza o item do registro ou acrescenta um
+        for i, item in enumerate(atual):
+            if isinstance(item, dict) and CHAVE in item:
+                return [*atual[:i], {**item, CHAVE: {**registro, "registro_anterior": item[CHAVE]}}, *atual[i + 1:]]
+        return [*atual, {CHAVE: registro}]
     d = como_dict(atual)
     if not d and not (isinstance(atual, dict) or str(atual).strip() == "{}"):
         raise ValueError("extra_data_rf em formato desconhecido")
@@ -500,11 +510,16 @@ def reverter(conn, aplicar_de_fato, lote):
     for ini in range(0, len(alvos), lote):
         with conn.transaction():
             for pid, nome, anterior, extra in alvos[ini:ini + lote]:
-                d = dict(como_dict(extra))  # cópia: o valor lido segue intacto para a trava otimista
-                d[CHAVE] = {**d[CHAVE], "revertido_em": agora}
+                if isinstance(extra, list):
+                    novo_extra = [{**i, CHAVE: {**i[CHAVE], "revertido_em": agora}}
+                                  if isinstance(i, dict) and CHAVE in i else i for i in extra]
+                else:
+                    d = dict(como_dict(extra))  # cópia: o valor lido segue intacto para a trava otimista
+                    d[CHAVE] = {**d[CHAVE], "revertido_em": agora}
+                    novo_extra = d if isinstance(extra, dict) else json.dumps(d, ensure_ascii=False)
                 feitos += conn.execute(SQL_UPD, {
                     "novo": anterior, "id": pid, "antigo": nome, "extra_lido": Jsonb(extra),
-                    "extra": Jsonb(d if isinstance(extra, dict) else json.dumps(d, ensure_ascii=False))}).rowcount
+                    "extra": Jsonb(novo_extra)}).rowcount
     print(f"revertidos: {feitos}")
 
 
