@@ -15,6 +15,7 @@ Uso:
   baixar_conversas_whaticket.py --estimar 60      amostra: baixa 60 atendimentos inteiros e estima totais
   baixar_conversas_whaticket.py                   download completo/incremental (texto + anexos) e timelines
   baixar_conversas_whaticket.py --sem-midia       só texto
+  baixar_conversas_whaticket.py --so-midia        só anexos do que já está em bruto/ (sem API; limite 200 GB)
   baixar_conversas_whaticket.py --so-timeline     só regera timelines/índice do que já está no disco
   baixar_conversas_whaticket.py --exportar-extrator <arq.jsonl.gz>   entrada do scripts/conversas/extrair_conversas.py
 Token: WHATICKET_API_TOKEN (ou WHATICKET_MCP_TOKEN) no ambiente; nunca impresso nem gravado.
@@ -242,6 +243,26 @@ class Arquivo:
                 "minutos": round((time.time() - t0) / 60, 1), "midia_ok": self.cont["midia_ok"], "midia_falha": self.cont["midia_falha"],
                 "midia_gb": round(self.cont["midia_bytes"] / GB, 3), "midia_parada": self.midia_parada}
 
+    def so_midia(self) -> dict:
+        """Baixa os anexos das mensagens já gravadas em bruto/, sem chamar a API (as URLs assinadas valem
+        ~44 h a partir da leitura; depois disso a URL nova exige reler as páginas do atendimento)."""
+        t0 = time.time()
+        self.pool_midia = ThreadPoolExecutor(4)
+        feitos = {m for (m,) in self.est.sql("select msg_id from midia where relativo is not null")}
+        pendentes = 0
+        for tid, numero, contato_id, grupo in self.est.sql("select id, numero, contato_id, grupo from tickets where n > 0"):
+            row = {"numero": numero, "contato_id": contato_id, "grupo": grupo}
+            for m in self._ler(tid):
+                if m.get("mediaUrl") and m.get("mediaType") not in TIPOS_TEXTO and m["id"] not in feitos:
+                    pendentes += 1
+                    self.pool_midia.submit(self.baixar_midia, tid, row, m)
+            if self.midia_parada:
+                break
+        self.pool_midia.shutdown(wait=True)
+        return {"anexos_tentados": pendentes, "ok": self.cont["midia_ok"], "falha": self.cont["midia_falha"],
+                "gb": round(self.cont["midia_bytes"] / GB, 3), "midia_parada": self.midia_parada,
+                "minutos": round((time.time() - t0) / 60, 1)}
+
     # ---- timeline e exportação (offline) ----
     def _ler(self, tid: str) -> list[dict]:
         arq = self.raiz / f"bruto/mensagens/{tid}.jsonl.gz"
@@ -345,11 +366,15 @@ def main() -> int:
     ap.add_argument("--paralelo", type=int, default=6)
     ap.add_argument("--por-segundo", type=float, default=9.0, help="teto de chamadas/s (a API aceita 600/min)")
     ap.add_argument("--so-timeline", action="store_true")
+    ap.add_argument("--so-midia", action="store_true", help="só os anexos das mensagens já baixadas (sem chamar a API)")
     ap.add_argument("--exportar-extrator", type=Path)
     a = ap.parse_args()
-    offline = a.so_timeline or a.exportar_extrator
+    offline = a.so_timeline or a.exportar_extrator or a.so_midia
     api = None if offline else Api(por_segundo=a.por_segundo, abrir=requisitar)
     arq = Arquivo(a.raiz, api, midia=not a.sem_midia, limite_midia_gb=a.limite_midia_gb)
+    if a.so_midia:
+        print(json.dumps(arq.so_midia(), ensure_ascii=False), flush=True)
+        return 0
     if a.exportar_extrator:
         print(json.dumps({"exportados": arq.exportar_extrator(a.exportar_extrator)}), flush=True)
         return 0

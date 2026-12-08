@@ -139,6 +139,22 @@ class Download(unittest.TestCase):
             self.assertEqual(len(linhas(d, "t1")), 48)
 
 
+    def test_so_midia_depois_do_texto(self):
+        srv = Servidor(45)
+        with tempfile.TemporaryDirectory() as d:
+            arq = novo_arquivo(d, srv)
+            arq.com_midia = False
+            arq.listar()
+            arq.rodar(["t1"])
+            self.assertEqual(arq.est.sql("select count(*) from midia")[0][0], 0)
+            antes = srv.chamadas
+            arq2 = Arquivo(Path(d), None)
+            arq2.abrir_midia = srv
+            self.assertEqual(arq2.so_midia()["ok"], 1)
+            self.assertEqual(srv.chamadas, antes)  # nenhuma chamada à API
+            self.assertEqual(arq2.so_midia()["anexos_tentados"], 0)  # já baixado não repete
+
+
 class Timeline(unittest.TestCase):
     def test_formatacao(self):
         self.assertEqual(hora_local("2026-01-01T15:00:00.000Z"), "2026-01-01 12:00")
