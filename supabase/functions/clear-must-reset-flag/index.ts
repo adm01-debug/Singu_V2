@@ -73,7 +73,8 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true }, 200);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    return json({ error: "unexpected", detail: message }, 500);
+    console.error("[clear-must-reset-flag]", message);
+    return json({ error: "internal_error" }, 500);
   }
 });
 

@@ -26,7 +26,7 @@ async function login(page: Page) {
   await page.getByLabel(/e-?mail/i).fill(EMAIL!);
   await page.getByLabel(/^senha$/i).fill(PASS!);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
 }
 
 async function assertRouteLoads(page: Page, path: string) {

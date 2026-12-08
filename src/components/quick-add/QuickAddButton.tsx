@@ -54,25 +54,6 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
   const [isOpen, setIsOpen] = useState(false);
   const [activeForm, setActiveForm] = useState<QuickAddType>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // Os atalhos ⌘N / ⌘⇧B / ⌘J despacham estes eventos em
-  // src/hooks/useKeyboardShortcutsEnhanced.ts e ninguém os escutava: a tecla
-  // não abria nada e o próprio tooltip deste botão prometia "Criação rápida (⌘+N)".
-  useEffect(() => {
-    const abrir = (tipo: Exclude<QuickAddType, null>) => () => {
-      setIsOpen(false);
-      setActiveForm(tipo);
-    };
-    const ouvintes: Array<[string, () => void]> = [
-      ['quick-add-contact', abrir('contact')],
-      ['quick-add-company', abrir('company')],
-      ['quick-add-interaction', abrir('interaction')],
-    ];
-    for (const [evento, ouvinte] of ouvintes) window.addEventListener(evento, ouvinte);
-    return () => {
-      for (const [evento, ouvinte] of ouvintes) window.removeEventListener(evento, ouvinte);
-    };
-  }, []);
   const isMobile = useIsMobile();
   const interactionFormOpen = activeForm === 'interaction';
 
@@ -87,6 +68,27 @@ export const QuickAddButton = React.forwardRef<HTMLDivElement, QuickAddButtonPro
     setIsOpen(false);
     setActiveForm(type);
   };
+
+  // Ctrl+K e a barra de atalhos disparam eventos globais; sem ouvinte aqui os
+  // atalhos ficam "vivos" na legenda do menu e mortos no comportamento.
+  useEffect(() => {
+    const ouvintes: Array<[string, QuickAddType]> = [
+      ['quick-add-contact', 'contact'],
+      ['quick-add-company', 'company'],
+      ['quick-add-interaction', 'interaction'],
+    ];
+    const handlers = ouvintes.map(([evento, tipo]) => {
+      const handler = () => {
+        setIsOpen(false);
+        setActiveForm(tipo);
+      };
+      window.addEventListener(evento, handler);
+      return [evento, handler] as const;
+    });
+    return () => {
+      for (const [evento, handler] of handlers) window.removeEventListener(evento, handler);
+    };
+  }, []);
 
   const handleCloseForm = () => {
     setActiveForm(null);

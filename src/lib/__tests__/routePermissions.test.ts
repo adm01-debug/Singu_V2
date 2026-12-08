@@ -58,3 +58,22 @@ describe('canAccessRoute', () => {
     }
   });
 });
+
+describe('canAccessRoute - rotas sob o guarda Admin', () => {
+  const never = () => false;
+  const always = () => true;
+
+  it('esconde /rodizio de quem nao e admin', () => {
+    expect(canAccessRoute('/rodizio', never, ['vendedor'], false)).toBe(false);
+    expect(canAccessRoute('/rodizio', always, [], false)).toBe(false);
+  });
+
+  it('mostra /rodizio para admin', () => {
+    expect(canAccessRoute('/rodizio', never, ['admin'], false)).toBe(true);
+  });
+
+  it('nao decide enquanto o RBAC carrega', () => {
+    expect(canAccessRoute('/rodizio', never, [], true)).toBe(true);
+    expect(canAccessRoute('/rodizio', never, [], false, true)).toBe(true);
+  });
+});

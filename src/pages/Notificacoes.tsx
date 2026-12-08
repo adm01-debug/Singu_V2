@@ -3,7 +3,6 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
 import { Bell, BellOff, Download, Smartphone, Check, X, AlertCircle, Loader2 } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Header } from '@/components/layout/Header';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -107,7 +106,7 @@ const Notificacoes = () => {
   }, []);
 
   return (
-    <AppLayout>
+    <>
       <SEOHead title="Notificações" description="Central de alertas e notificações do sistema" />
       <Header title="Notificações" subtitle="Configure alertas e notificações push" hideBack />
       <div className="p-6 space-y-6">
@@ -184,7 +183,7 @@ const Notificacoes = () => {
         <NotificationSettingsSection settings={notificationSettings} isSubscribed={isSubscribed} onSettingChange={handleSettingChange} />
         <NotificationInstructions />
       </div>
-    </AppLayout>
+    </>
   );
 };
 

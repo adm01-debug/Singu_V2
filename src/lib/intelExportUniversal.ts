@@ -53,7 +53,7 @@ function buildDelimited<T extends Record<string, unknown>>(rows: T[], delimiter:
 function buildMarkdown<T extends Record<string, unknown>>(rows: T[]): string {
   const headers = collectHeaders(rows);
   if (headers.length === 0) return '';
-  const escapeMd = (v: string) => v.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+  const escapeMd = (v: string) => v.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
   const head = `| ${headers.map(escapeMd).join(' | ')} |`;
   const sep = `| ${headers.map(() => '---').join(' | ')} |`;
   const body = rows.map((r) => `| ${headers.map((h) => escapeMd(toStr(r[h]))).join(' | ')} |`);

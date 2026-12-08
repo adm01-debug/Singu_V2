@@ -17,12 +17,13 @@ import { motion } from 'framer-motion';
 import {
   Building2, Users, Edit, Plus, MessageSquare,
   Network, BarChart3, Sparkles, Database, ShoppingCart,
-  AlertTriangle, RotateCcw, Target, PieChart
+  AlertTriangle, RotateCcw, Target, PieChart, KeyRound
 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { EntityDetailPageSkeleton } from '@/components/skeletons/PageSkeletons';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FavoriteToggleButton } from '@/components/favorites/FavoriteToggleButton';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { CompanyForm } from '@/components/forms/CompanyForm';
 import { ContactForm } from '@/components/forms/ContactForm';
@@ -32,6 +33,7 @@ import { StakeholderMap } from '@/components/stakeholders/StakeholderMap';
 import { LuxButton } from '@/components/lux/LuxButton';
 import { LuxIntelligencePanel } from '@/components/lux/LuxIntelligencePanel';
 import { CompanyProfileCard } from '@/components/company-detail/CompanyProfileCard';
+import { PainelCarteiraEmpresa } from '@/components/carteira/PainelCarteiraEmpresa';
 import { CompanyInsightsTab } from '@/components/company-detail/CompanyInsightsTab';
 import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
 import { CompanyInteractionsTab } from '@/components/company-detail/CompanyInteractionsTab';
@@ -52,6 +54,10 @@ import { logger } from "@/lib/logger";
 import { useToast } from '@/hooks/use-toast';
 import { parseApiError } from '@/lib/errorMessages';
 import { CompanyExecutiveSummary } from '@/components/company-detail/CompanyExecutiveSummary';
+import { SupplierPixKeysCard } from '@/components/company-detail/pix/SupplierPixKeysCard';
+import { CarrierPracasCard } from '@/components/company-detail/pracas/CarrierPracasCard';
+import { CooperativaIndicadoresCard } from '@/components/company-detail/cooperativa/CooperativaIndicadoresCard';
+import { RegimeTributarioCard } from '@/components/company-detail/regime/RegimeTributarioCard';
 
 type Interaction = Tables<'interactions'>;
 type HealthStatus = 'growing' | 'stable' | 'cutting' | 'unknown';
@@ -207,6 +213,7 @@ const EmpresaDetalhe = () => {
             }
           />
         </div>
+        <div className="px-4 md:px-6 mt-2"><PainelCarteiraEmpresa companyId={company.id} /></div>
 
         {loading && <div role="status" className="mx-4 md:mx-6 mt-2 text-sm text-muted-foreground">Atualizando dados da empresa…</div>}
         {loadError && (
@@ -241,6 +248,12 @@ const EmpresaDetalhe = () => {
               <Button className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0"><PieChart className="w-4 h-4 mr-2" />Analytics do Perfil</Button>
             </Link>
             <Button className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0" onClick={() => setIsAddContactOpen(true)}><Plus className="w-4 h-4 mr-2" />Novo Contato</Button>
+            <FavoriteToggleButton
+              entityType="company"
+              entityId={id!}
+              entityLabel={company.name}
+              className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0"
+            />
             <Button className="bg-primary-foreground/10 backdrop-blur hover:bg-primary-foreground/20 text-primary-foreground border-0" onClick={() => setIsEditOpen(true)}><Edit className="w-4 h-4 mr-2" />Editar</Button>
           </div>
         </div>
@@ -301,14 +314,16 @@ const EmpresaDetalhe = () => {
                   <TabsTrigger value="commercial" className="flex items-center gap-2"><ShoppingCart className="w-4 h-4" /><span className="hidden sm:inline">Comercial</span></TabsTrigger>
                   <TabsTrigger value="insights" className="flex items-center gap-2"><BarChart3 className="w-4 h-4" /><span className="hidden sm:inline">Insights</span></TabsTrigger>
                   <TabsTrigger value="lux" className="flex items-center gap-2 text-accent-foreground"><Sparkles className="w-4 h-4" /><span className="hidden sm:inline">Lux</span></TabsTrigger>
+                  {company.is_supplier && <TabsTrigger value="pix" className="flex items-center gap-2"><KeyRound className="w-4 h-4" /><span className="hidden sm:inline">Chave PIX</span></TabsTrigger>}
                 </TabsList>
 
                 <TabsContent value="contacts" className="mt-4"><DashboardErrorBoundary sectionName="Contatos"><ContactsTabContent contacts={contacts} /></DashboardErrorBoundary></TabsContent>
-                <TabsContent value="data" className="mt-4 space-y-4"><DashboardErrorBoundary sectionName="Dados"><CompanyDataTab cnaes={cnaesHook.data} rfmScores={rfmHook.data} stakeholders={stakeholdersHook.data} loading={cnaesHook.isLoading || rfmHook.isLoading || stakeholdersHook.isLoading} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Campos Personalizados"><CustomFieldsDisplay entityType="company" entityId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Documentos"><DocumentsPanel entityType="company" entityId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Dados Enriquecidos"><CompanyEnrichedCard companyId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Duplicatas"><CompanyDuplicatesPanel /></DashboardErrorBoundary></TabsContent>
+                <TabsContent value="data" className="mt-4 space-y-4"><DashboardErrorBoundary sectionName="Dados"><CompanyDataTab cnaes={cnaesHook.data} rfmScores={rfmHook.data} stakeholders={stakeholdersHook.data} loading={cnaesHook.isLoading || rfmHook.isLoading || stakeholdersHook.isLoading} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Campos Personalizados"><CustomFieldsDisplay entityType="company" entityId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Documentos"><DocumentsPanel entityType="company" entityId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Dados Enriquecidos"><CompanyEnrichedCard companyId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Regime Tributário"><RegimeTributarioCard companyId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Praças de Atendimento"><CarrierPracasCard companyId={id!} /></DashboardErrorBoundary>{company.tipo_cooperativa && <DashboardErrorBoundary sectionName="Bureau BCB"><CooperativaIndicadoresCard companyId={id!} tipoCooperativa={company.tipo_cooperativa} /></DashboardErrorBoundary>}<DashboardErrorBoundary sectionName="Duplicatas"><CompanyDuplicatesPanel /></DashboardErrorBoundary></TabsContent>
                 <TabsContent value="stakeholders" className="mt-4"><DashboardErrorBoundary sectionName="Stakeholders"><motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}><StakeholderMap contacts={contacts} interactions={hookInteractions} companyId={id} /></motion.div></DashboardErrorBoundary></TabsContent>
                 <TabsContent value="interactions" className="mt-4"><DashboardErrorBoundary sectionName="Interações"><CompanyInteractionsTab interactions={hookInteractions} contacts={contacts} /></DashboardErrorBoundary></TabsContent>
                 <TabsContent value="commercial" className="mt-4 space-y-4"><DashboardErrorBoundary sectionName="Comercial"><CompanyCommercialTab companyId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Propostas ERP"><CompanyErpProposalsWidget companyId={id!} /></DashboardErrorBoundary></TabsContent>
                 <TabsContent value="insights" className="mt-4 space-y-4"><DashboardErrorBoundary sectionName="Sinais de Intenção"><IntentSignalCard scope="account" scopeId={id} title="Sinais de Intenção" /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Insights"><CompanyInsightsTab companyId={company.id} contacts={contacts} avgRelationshipScore={stats.avgScore} totalInteractions={stats.total} positiveInteractions={stats.positive} pendingFollowUps={stats.pending} /></DashboardErrorBoundary></TabsContent>
+                {company.is_supplier && <TabsContent value="pix" className="mt-4"><DashboardErrorBoundary sectionName="Chave PIX"><SupplierPixKeysCard companyId={company.id} cnpjFornecedor={company.cnpj ?? ''} /></DashboardErrorBoundary></TabsContent>}
                  <TabsContent value="lux" className="mt-4">
                    <DashboardErrorBoundary sectionName="Lux Intelligence">
                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>

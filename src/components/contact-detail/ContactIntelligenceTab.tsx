@@ -25,7 +25,9 @@ const ContactDaysWithoutWidget = lazy(() => import('./ContactDaysWithoutWidget')
 const CRMAlertsWidget = lazy(() => import('./CRMAlertsWidget').then(m => ({ default: m.CRMAlertsWidget })));
 const LocalChurnRiskPanel = lazy(() => import('@/components/churn-risk/ChurnRiskPanel'));
 
-import { LeadScoreWidget } from '@/components/lead-score/LeadScoreWidget';
+// MEM-F16: a ficha usa o score oficial do servidor (mesmo de /lead-scoring e das automacoes).
+// O calculo client-side continua em @/components/lead-score/LeadScoreWidget como historico.
+import { LeadScoreCard } from '@/components/lead-scoring/LeadScoreCard';
 import { ScoreExplicabilityPanel } from './ScoreExplicabilityPanel';
 import { MetricOverrideFlow } from './MetricOverrideFlow';
  import { RelationshipAuditPanel } from '../crm/relationship/RelationshipAuditPanel';
@@ -179,7 +181,7 @@ import { DecisionCriteriaElite } from '@/components/crm/commercial/DecisionCrite
       {/* New panels: Emotional Anchors, Best Time, AI Actions */}
       <div className="grid gap-4 md:grid-cols-2">
         <ContactTimeHeatmap contactId={contactId} />
-        <LeadScoreWidget contactId={contactId} />
+        <LeadScoreCard contactId={contactId} />
         <EmotionalAnchorsPanel contactId={contactId} />
         <BestTimeToContactCard contactId={contactId} />
         <DashboardErrorBoundary sectionName="Risco de Churn">

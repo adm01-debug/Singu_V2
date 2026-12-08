@@ -1,4 +1,4 @@
-# Plano — Estado atual: 10/10 sustentado
+# Plano ? Estado atual: em evolucao, sem selo de nota
 
 **Última auditoria:** 2026-07-12 (Rodada 53)
 
@@ -13,10 +13,10 @@
 
 ## 📊 Métricas objetivas
 
-- **TypeScript:** 0 erros (`tsgo --noEmit`)
-- **Testes:** 5.416 verdes
+- **TypeScript:** gate real e `tsc --noEmit -p tsconfig.app.json` no job build-and-test do CI. `tsgo` nunca esteve no package.json.
+- **Testes:** numero muda a cada commit; a fonte e a execucao do CI, nao este arquivo.
 - **Supabase linter:** 0 CRITICAL, 0 HIGH — todos WARN documentados em `.lovable/memory/architecture/security/linter-baseline.md`
-- **RLS:** 100% das tabelas públicas
+- **RLS:** cobertura medida pelo gate `bash tests/rls/run.sh` contra o banco remoto, nao por percentual declarado aqui.
 - **SLO:** 99.5% monitorado em `/admin/error-budget`
 - **Bundle:** ≤350KB entry / ≤500KB chunks (CI enforça)
 

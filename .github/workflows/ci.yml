@@ -15,15 +15,38 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+permissions:
+  contents: read
+
 jobs:
+  # Scanner próprio do repo: a allowlist de actions da organização não inclui
+  # gitleaks/gitleaks-action, e uma action fora da allowlist faz o GitHub abortar
+  # o workflow inteiro (startup_failure, zero jobs) em vez de falhar só o passo.
+  secret-scan:
+    name: Varredura de segredos no código
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Segredos hardcoded (edge functions, app e migrações)
+        run: |
+          rc=0
+          for alvo in supabase/functions src scripts/migration; do
+            bash scripts/migration/functions/secrets-leak-scan.sh "$alvo" || rc=1
+          done
+          exit $rc
+
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: '20'
           cache: 'npm'
@@ -52,6 +75,12 @@ jobs:
       - name: Edge Function JWT parity guard
         run: npm run check:jwt-parity
 
+      - name: Provider order guard
+        run: npm run check:providers
+
+      - name: Cópia vendor do promo-tarefas intacta
+        run: node scripts/check-promo-tarefas.mjs
+
       - name: Validar falhas de coleta nos gates de RLS e publicação
         run: node --test scripts/check-publish-gates.test.mjs scripts/check-rls-profiles.test.mjs scripts/check-deploy-timeout.test.mjs scripts/check-supabase-project-ref.test.mjs
 
@@ -67,10 +96,10 @@ jobs:
         run: deno check --no-lock --node-modules-dir=none supabase/functions/*/index.ts
 
       - name: Validar contratos de tipos, webhook e SDK
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/edge-types-contract_test.ts supabase/functions/_shared/evolution-dispatch-contract_test.ts supabase/functions/_shared/sdk-runtime-contract_test.ts supabase/functions/_shared/webhook-dlq-contract_test.ts supabase/functions/_shared/evolution-ownership-contract_test.ts supabase/functions/_shared/system-health-contract_test.ts supabase/functions/_shared/abm-scoring_test.ts
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY supabase/functions/_shared/edge-types-contract_test.ts supabase/functions/_shared/evolution-dispatch-contract_test.ts supabase/functions/_shared/sdk-runtime-contract_test.ts supabase/functions/_shared/webhook-dlq-contract_test.ts supabase/functions/_shared/evolution-ownership-contract_test.ts supabase/functions/_shared/system-health-contract_test.ts supabase/functions/_shared/abm-scoring_test.ts supabase/functions/health/probe_test.ts
 
       - name: Validar projeções e isolamento tenant
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME supabase/functions/_shared/select-projection_test.ts supabase/functions/_shared/tenant-guard_test.ts supabase/functions/_shared/conversation-analyzer-contract_test.ts supabase/functions/_shared/insert-payload_test.ts supabase/functions/_shared/weekly-digest-delivery-contract_test.ts supabase/functions/ask-crm/sql-guard_test.ts
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET supabase/functions/_shared/select-projection_test.ts supabase/functions/_shared/tenant-guard_test.ts supabase/functions/_shared/conversation-analyzer-contract_test.ts supabase/functions/_shared/insert-payload_test.ts supabase/functions/_shared/weekly-digest-delivery-contract_test.ts supabase/functions/ask-crm/sql-guard_test.ts supabase/functions/_shared/admin-guard_test.ts supabase/functions/zapp-messages-sync/mapear_test.ts
 
       - name: Validar JWT nas escritas e conflitos de concorrência
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME supabase/functions/external-data/actor-writes_test.ts supabase/functions/_shared/write-error_test.ts
@@ -82,7 +111,7 @@ jobs:
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1 --allow-run --allow-env=HOME supabase/functions/_shared/sequence-contract_test.ts
 
       - name: Validar utilitários compartilhados e heurísticas de notificação
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET --allow-read supabase/functions/_shared/auth_test.ts supabase/functions/_shared/best-effort-write_test.ts supabase/functions/_shared/email-verify_test.ts supabase/functions/_shared/fetch-utils_test.ts supabase/functions/_shared/lead-score-threshold-runner_test.ts supabase/functions/_shared/notification-delivery_test.ts supabase/functions/_shared/pagination_test.ts supabase/functions/_shared/push_test.ts supabase/functions/_shared/rate-limit_test.ts supabase/functions/_shared/validate_test.ts supabase/functions/_shared/version-guard_test.ts supabase/functions/_shared/webhook-signature_test.ts supabase/functions/external-data/cloudflare-fallback_test.ts supabase/functions/smart-notify/notification_state_test.ts supabase/functions/process-webhook-dlq/dlq-destino_test.ts supabase/functions/smart-notify/provider_config_test.ts supabase/functions/_shared/validation-lease-contract_test.ts supabase/functions/_shared/admin-guard_test.ts
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET supabase/functions/_shared/auth_test.ts supabase/functions/_shared/best-effort-write_test.ts supabase/functions/_shared/email-verify_test.ts supabase/functions/_shared/fetch-utils_test.ts supabase/functions/_shared/lead-score-threshold-runner_test.ts supabase/functions/_shared/notification-delivery_test.ts supabase/functions/_shared/pagination_test.ts supabase/functions/_shared/push_test.ts supabase/functions/_shared/rate-limit_test.ts supabase/functions/_shared/validate_test.ts supabase/functions/_shared/version-guard_test.ts supabase/functions/_shared/webhook-signature_test.ts supabase/functions/external-data/cloudflare-fallback_test.ts supabase/functions/smart-notify/notification_state_test.ts supabase/functions/smart-notify/provider_config_test.ts supabase/functions/_shared/validation-lease-contract_test.ts supabase/functions/_shared/queue-claim.test.ts supabase/functions/process-webhook-dlq/dlq-destino_test.ts supabase/functions/_shared/automation_test.ts supabase/functions/_shared/automation-runner_test.ts supabase/functions/_shared/ai-gateway-budget_test.ts supabase/functions/_shared/lead-score-cron-contract_test.ts supabase/functions/send-sms-campaign/recipients_test.ts supabase/functions/validate-access/politica_test.ts supabase/functions/check-health-alerts/health_test.ts supabase/functions/_shared/admin-guard_test.ts
 
       - name: Verificar tipos do processador de sequências
         run: deno check --no-lock --node-modules-dir=none supabase/functions/sequence-processor/index.ts

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'recharts';
 import type { WinLossMetrics } from '@/hooks/useWinLoss';
+import { AccessibleChart } from '@/components/charts/AccessibleChart';
 
 interface Props {
   reasons: WinLossMetrics['reason_distribution'];
@@ -17,6 +18,16 @@ export function LossReasonsChart({ reasons }: Props) {
         {data.length === 0 ? (
           <p className="text-sm text-muted-foreground py-8 text-center">Sem dados ainda.</p>
         ) : (
+          <AccessibleChart
+            title="Motivos por resultado"
+            summary="Ganhos e perdas por motivo declarado, top 8."
+            data={data}
+            columns={[
+              { key: 'label', label: 'Motivo' },
+              { key: 'won', label: 'Ganhos' },
+              { key: 'lost', label: 'Perdas' },
+            ]}
+          >
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={data} layout="vertical" margin={{ left: 10, right: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
@@ -35,6 +46,7 @@ export function LossReasonsChart({ reasons }: Props) {
               <Bar dataKey="lost" name="Perdas" fill="hsl(346 77% 50%)" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
+          </AccessibleChart>
         )}
       </CardContent>
     </Card>

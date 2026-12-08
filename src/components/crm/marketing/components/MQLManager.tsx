@@ -25,6 +25,8 @@
    onRemoveCriteria,
    isSavingCriteria,
  }: MQLManagerProps) {
+   // HF-17: o botao "Ver todos os N MQLs" nao tinha handler e a lista ficava travada em 5.
+   const [todosVisiveis, setTodosVisiveis] = useState(false);
    const mqls = classifications.filter(c => c.status === 'mql');
    const sqls = classifications.filter(c => c.status === 'sql');
    const [dialogAberto, setDialogAberto] = useState(false);
@@ -97,7 +99,7 @@
            </CardHeader>
            <CardContent>
              <div className="space-y-3">
-               {mqls.slice(0, 5).map((m) => (
+               {mqls.slice(0, todosVisiveis ? mqls.length : 5).map((m) => (
                  <motion.div 
                    key={m.id}
                    initial={{ opacity: 0, x: -10 }}
@@ -134,8 +136,8 @@
                  </div>
                )}
                {mqls.length > 5 && (
-                 <Button variant="ghost" size="sm" className="w-full text-[10px] text-muted-foreground uppercase tracking-widest h-8">
-                   Ver todos os {mqls.length} MQLs
+                <Button variant="ghost" size="sm" className="w-full text-[10px] text-muted-foreground uppercase tracking-widest h-8" onClick={() => setTodosVisiveis(v => !v)}>
+                  {todosVisiveis ? "Mostrar menos" : `Ver todos os ${mqls.length} MQLs`}
                  </Button>
                )}
              </div>

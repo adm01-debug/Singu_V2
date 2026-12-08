@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { isConvertedStage, isOpportunityStage } from '@/domain/relationshipStages';
 import { useAuth } from '@/hooks/useAuth';
 import { DISCProfile } from '@/types';
 import { logger } from '@/lib/logger';
+import { isConvertedStage, isOpportunityStage } from '@/domain/relationshipStages';
 
 export interface ProfileMetrics {
   profile: Exclude<DISCProfile, null>;
@@ -30,10 +30,12 @@ export function useDISCConversionData(period: ConversionPeriod) {
     let cancelled = false;
     const fetchMetrics = async () => {
       setLoading(true);
+      // Descarta métricas do usuário anterior antes de recalcular (FE-2).
+      setMetrics([]);
       try {
         // Both queries are independent — run in parallel
         const [{ data: contacts }, { data: interactions }] = await Promise.all([
-          supabase.from('contacts').select('id, behavior, relationship_score, relationship_stage, created_at').eq('user_id', currentUser.id).limit(5000),
+          supabase.from('contacts').select('id, behavior, relationship_score, relationship_stage, created_at').eq('user_id', currentUser.id).order('created_at', { ascending: true }).limit(5000),
           supabase.from('interactions').select('contact_id, type, created_at').eq('user_id', currentUser.id).order('created_at', { ascending: true }).limit(5000),
         ]);
 
@@ -57,6 +59,9 @@ export function useDISCConversionData(period: ConversionPeriod) {
           profileData[discProfile].contacts++;
           profileData[discProfile].totalRelationshipScore += contact.relationship_score || 0;
 
+          // contacts_relationship_stage_check no banco so aceita estes rotulos; os
+          // antigos ('negociando', 'proposta', 'fechado', 'cliente') nunca sao
+          // gravados e deixavam oportunidades e conversoes sempre zeradas (KPI-ESTAGIOS).
           const stage = contact.relationship_stage;
           if (isOpportunityStage(stage)) {
             profileData[discProfile].opportunities++;

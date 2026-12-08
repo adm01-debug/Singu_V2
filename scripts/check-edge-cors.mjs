@@ -23,7 +23,7 @@ const EXTENSOES = /\.(ts|tsx|js|jsx|mjs|cjs)$/;
 const ASPA = "[\"'`]";
 // Nome do header aceitando concatenação em qualquer ponto: "Access-Control-" + "Allow-Origin".
 const EMENDA = `(?:${ASPA}\\s*\\+\\s*${ASPA})?`;
-const NOME = "access-control-allow-origin".split("").map((c) => c.replace(/[-]/g, "\\-")).join(EMENDA);
+const NOME = "access-control-allow-origin".split("").map((c) => c.replace(/[\\^$.*+?()[\]{}|-]/g, "\\$&")).join(EMENDA);
 const RE_NOME = new RegExp(`${ASPA}${NOME}${ASPA}`, "gi");
 const RE_CRU = /access-control-allow-origin\s*:\s*\*/gi;
 const IDENT = /[A-Za-z_$][\w$]*/g;

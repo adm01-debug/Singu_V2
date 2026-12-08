@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Plus, Ticket, AlertTriangle, Clock, CheckCircle2, Filter, Search } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -98,7 +97,7 @@ export default function Suporte() {
   };
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Suporte | SINGU</title>
         <meta name="description" content="Sistema de tickets e chamados de suporte ao cliente." />
@@ -255,6 +254,6 @@ export default function Suporte() {
           onClose={() => setSelectedTicket(null)}
         />
       </div>
-    </AppLayout>
+    </>
   );
 }

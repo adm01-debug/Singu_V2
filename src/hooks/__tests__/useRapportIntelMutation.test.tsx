@@ -10,6 +10,8 @@ const mocks = vi.hoisted(() => ({
   existing: [] as Array<{ id: string; trigger_word: string }>,
   insert: vi.fn(),
   del: vi.fn(),
+  upd: vi.fn(),
+  relatives: [] as Array<{ id: string; name: string; relationship_type: string }>,
   calls: [] as string[],
 }));
 
@@ -23,7 +25,7 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/integrations/supabase/client', () => {
   const chain = (result: () => unknown) => {
     const c: Record<string, unknown> = {};
-    for (const m of ['select', 'eq']) c[m] = () => c;
+    for (const m of ['select', 'eq', 'in']) c[m] = () => c;
     c.then = (res: (v: unknown) => unknown) => Promise.resolve(result()).then(res);
     return c;
   };
@@ -32,9 +34,12 @@ vi.mock('@/integrations/supabase/client', () => {
       from: (table: string) => ({
         select: () => {
           mocks.calls.push(`select:${table}`);
-          return chain(() => ({ data: mocks.existing, error: null }));
+          return chain(() => ({ data: table === 'contact_relatives' ? mocks.relatives : mocks.existing, error: null }));
         },
         insert: (rows: unknown) => { mocks.insert(table, rows); return Promise.resolve({ error: null }); },
+        update: (patch: unknown) => ({
+          eq: () => ({ eq: (_c: string, id: string) => { mocks.upd(table, patch, id); return Promise.resolve({ error: null }); } }),
+        }),
         delete: () => ({
           eq: (col: string, val: string) => ({
             in: (c2: string, ids: string[]) => { mocks.del(table, col, val, c2, ids); return Promise.resolve({ error: null }); },
@@ -53,6 +58,7 @@ function wrapper({ children }: { children: ReactNode }) {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.existing = [];
+  mocks.relatives = [];
   mocks.calls = [];
   mocks.update.mockResolvedValue({ data: { id: 'contato-1' }, error: null });
 });
@@ -109,4 +115,30 @@ describe('useRapportIntelMutation', () => {
     expect(mocks.calls).toEqual([]);
     expect(mocks.insert).not.toHaveBeenCalled();
   });
+
+  it('cônjuge e filhos do card vão para contact_relatives, sem gravar JSON em family_info', async () => {
+    mocks.relatives = [
+      { id: 'r1', name: 'Maria', relationship_type: 'conjuge' },
+      { id: 'r2', name: 'Pedro', relationship_type: 'filho' },
+      { id: 'r3', name: 'Lia', relationship_type: 'filha' },
+    ];
+    const { result } = renderHook(() => useRapportIntelMutation('contato-1'), { wrapper });
+    await act(async () => {
+      await result.current.mutateAsync({ family_info: JSON.stringify({ spouse: 'Maria Souza', children: ['Pedro', 'Ana'] }), birthday: null });
+    });
+    expect(mocks.update).toHaveBeenCalledWith('contacts', 'contato-1', { birthday: null });
+    expect(mocks.upd).toHaveBeenCalledWith('contact_relatives', { name: 'Maria Souza' }, 'r1');
+    expect(mocks.insert).toHaveBeenCalledWith('contact_relatives', [
+      { name: 'Ana', relationship_type: 'filho', user_id: 'usuario-1', contact_id: 'contato-1' },
+    ]);
+    expect(mocks.del).toHaveBeenCalledWith('contact_relatives', 'user_id', 'usuario-1', 'id', ['r3']);
+  });
+
+  it('family_info em texto livre continua indo para contacts', async () => {
+    const { result } = renderHook(() => useRapportIntelMutation('contato-1'), { wrapper });
+    await act(async () => { await result.current.mutateAsync({ family_info: 'Casado, 2 filhos' }); });
+    expect(mocks.update).toHaveBeenCalledWith('contacts', 'contato-1', { family_info: 'Casado, 2 filhos' });
+    expect(mocks.calls).not.toContain('select:contact_relatives');
+  });
 });
+

@@ -2,16 +2,6 @@ import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 're
 import { useAuth } from '@/hooks/useAuth';
 import { Bookmark, BookmarkPlus, Trash2, Check, Download, Link2, Upload, FileJson, Star, Sparkles, Pencil, RefreshCw, X, Zap, Copy, Eye, EyeOff } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -35,6 +25,7 @@ import {
   type ExportablePreset,
 } from '@/lib/searchPresetTransport';
 import { suggestInteracoesPresetName } from '@/lib/suggestPresetName';
+import { AtualizarFiltrosPresetDialog } from './AtualizarFiltrosPresetDialog';
 
 interface Props {
   filters: AdvancedFilters;
@@ -874,53 +865,13 @@ export const InteracoesPresetsMenu = React.memo(function InteracoesPresetsMenu({
 
       <ImportPresetsDialog open={importOpen} onOpenChange={setImportOpen} />
 
-      <AlertDialog open={!!pendingFilterUpdate} onOpenChange={(o) => !o && setPendingFilterUpdate(null)}>
-        <AlertDialogContent className="max-w-lg">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Atualizar filtros deste preset?</AlertDialogTitle>
-            <AlertDialogDescription asChild>
-              <div className="space-y-3">
-                <p>
-                  Os filtros salvos serão substituídos pelos filtros ativos agora.
-                  As estatísticas de uso e o favorito serão preservados.
-                </p>
-                {pendingFilterUpdate && (
-                  <p className="text-foreground">
-                    Mudanças em <strong>"{pendingFilterUpdate.name}"</strong>:
-                  </p>
-                )}
-                {pendingFilterUpdate && (
-                  <PresetFiltersDiff
-                    before={pendingFilterUpdate.filters}
-                    after={{
-                      q: currentPayload.q ? [currentPayload.q] : [],
-                      contact: currentPayload.contact ? [currentPayload.contact] : [],
-                      company: currentPayload.company ? [currentPayload.company] : [],
-                      canais: currentPayload.canais,
-                      de: currentPayload.de ? [currentPayload.de] : [],
-                      ate: currentPayload.ate ? [currentPayload.ate] : [],
-                      sort: currentPayload.sort ? [currentPayload.sort] : [],
-                    }}
-                    labelFor={{
-                      q: 'Busca livre',
-                      contact: 'Contato',
-                      company: 'Empresa',
-                      canais: 'Canais',
-                      de: 'De',
-                      ate: 'Até',
-                      sort: 'Ordenação',
-                    }}
-                  />
-                )}
-              </div>
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmUpdateFilters}>Atualizar</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <AtualizarFiltrosPresetDialog
+        pending={pendingFilterUpdate}
+        onClose={() => setPendingFilterUpdate(null)}
+        onConfirm={confirmUpdateFilters}
+        currentPayload={currentPayload}
+      />
+
     </>
   );
 });

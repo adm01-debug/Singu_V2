@@ -136,7 +136,7 @@ CARRIED: list[str] = []  # seções reaproveitadas da coleta anterior por erro
 # --------------------------------------------------------------------------- #
 
 def log(msg: str) -> None:
-    print(f"[snapshot] {msg}", flush=True)
+    print(f"[snapshot] {scrub(str(msg))}", flush=True)
 
 
 def valid_previous_snapshot(path: pathlib.Path) -> bool:
@@ -288,7 +288,7 @@ def approx(n: Any) -> str:
 
 
 def slug(text: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_.-]+", "_", text).strip("_") or "_"
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", redact(text)).strip("_") or "_"
 
 
 _SLUG_SEEN: dict[str, str] = {}
@@ -305,6 +305,8 @@ def uslug(text: str, scope: str = "") -> str:
 def write(path: pathlib.Path, content: str) -> None:
     """Grava em temporário e troca: interrupção no meio não deixa snapshot.json/manifest.json truncado."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Conteúdo já passa por scrub/redact ao ser coletado; scrub aqui é a última barreira antes do disco.
+    content = scrub(content)
     temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
         temporary.write_text(content if content.endswith("\n") else content + "\n", encoding="utf-8")
@@ -1837,7 +1839,8 @@ def collect_and_render() -> int:
         db, stats = introspect_db((previous or {}).get("db"))
     except (getattr(psycopg, "Error", OSError), OSError) as error:
         # Conexão/DSN: o libpq ecoa a string de conexão em alguns erros; sem traceback e sem segredo.
-        print(f"Banco inacessível — nada foi sobrescrito: {mask_secrets(str(error).strip())}", file=sys.stderr)
+        record_error("conexao", error)
+        print("Banco inacessível — nada foi sobrescrito.", file=sys.stderr)
         return 1
     if all(v is None for v in db.values()):
         log("Banco inteiro indisponível — nada será sobrescrito.")

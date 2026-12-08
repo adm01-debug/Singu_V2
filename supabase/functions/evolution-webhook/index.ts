@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const limited = limiter.check(ip, req);
+  const limited = await limiter.checkAsync(ip, req);
   if (limited) return limited;
 
   // Reject requests that don't carry the shared Evolution API secret

@@ -232,6 +232,35 @@ export function useAutomationRules() {
     await updateRule(id, { is_active: !rule.is_active });
   }, [rules, updateRule]);
 
+  /**
+   * FLX-07: dispara o motor de automação para um contato agora.
+   * A regra é avaliada no backend (`automation-runner`), que aplica as ações,
+   * grava `automation_logs` e atualiza `execution_count`.
+   */
+  const runRuleForContact = useCallback(async (contactId: string) => {
+    if (!user) return null;
+    try {
+      const { data, error } = await supabase.functions.invoke('automation-runner', {
+        body: { contact_id: contactId },
+      });
+      if (error) throw error;
+      const failed = Number((data as { failed?: number } | null)?.failed ?? 0);
+      const evaluated = Number((data as { evaluated?: number } | null)?.evaluated ?? 0);
+      if (failed > 0) {
+        toast.warning(`${evaluated} automação(ões) executada(s), ${failed} com erro.`);
+      } else if (evaluated > 0) {
+        toast.success(`${evaluated} automação(ões) executada(s).`);
+      } else {
+        toast.info('Nenhuma automação disparou para este contato.');
+      }
+      await fetchRules();
+      return data as { evaluated?: number; failed?: number } | null;
+    } catch (e: unknown) {
+      toast.error('Erro ao executar automações: ' + parseApiError(e));
+      return null;
+    }
+  }, [user, fetchRules]);
+
   return {
     rules,
     logs,
@@ -242,5 +271,6 @@ export function useAutomationRules() {
     updateRule,
     deleteRule,
     toggleRule,
+    runRuleForContact,
   };
 }

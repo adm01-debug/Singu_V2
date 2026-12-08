@@ -18,7 +18,7 @@ Deno.test("falhas do banco e rejeições não alteram o resultado principal", as
   const originalError = console.error;
   console.error = (...args: unknown[]) => { errors.push(args); };
   try {
-    const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: () => Promise.resolve(new Response(JSON.stringify({ message: "denied", code: "42501" }), { status: 403 })) },
+    const client = createClient("https://example.test", "test-key", { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },       global: { fetch: () => Promise.resolve(new Response(JSON.stringify({ message: "denied", code: "42501" }), { status: 403 })) },
     });
     await bestEffortWrite(client.from("logs").insert({ status: "success" }), "Falha no log:");
     await bestEffortWrite(Promise.reject(new Error("network failure")), "Falha de rede:");

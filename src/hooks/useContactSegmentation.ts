@@ -39,6 +39,9 @@ interface RawContactRow {
 }
 
 type FlattenedContact = RawContactRow & ContactBehaviorRow;
+// Exportado só para quem aplica um segmento salvo fora do hook (ex.: campanhas de email).
+// eslint-disable-next-line sonarjs/redundant-type-aliases
+export type FlattenedContactLike = FlattenedContact;
 
  const AVAILABLE_FIELDS = [
    { key: 'relationship_score', label: 'Score de Relacionamento', type: 'number' },
@@ -129,6 +132,31 @@ export function useContactSegmentation() {
     });
   }, [allContacts, segment, matchesFilter]);
 
+  /** Serializa o segmento atual no formato gravado em `campaigns.segment_filter.filters`. */
+  const segmentConfig = useMemo(() => ({
+    logic: segment.logic,
+    filters: segment.filters.map(f => `${f.field}:${f.operator}:${f.value}`),
+  }), [segment]);
+
+  /**
+   * Aplica um segmento salvo a uma lista de contatos (FLX-01): usado na hora de
+   * preparar os destinatários da campanha, para que contato fora do segmento não entre.
+   */
+  const matchesSegment = useCallback((
+    contact: FlattenedContact,
+    config: { logic?: 'and' | 'or'; filters?: string[] },
+  ): boolean => {
+    const filters = config.filters ?? [];
+    if (filters.length === 0) return true;
+    const parsed: SegmentFilter[] = filters.map((raw) => {
+      const [field, operator, ...rest] = raw.split(':');
+      return { field, operator: operator as SegmentFilter['operator'], value: rest.join(':') };
+    });
+    return config.logic === 'or'
+      ? parsed.some((f) => matchesFilter(contact, f))
+      : parsed.every((f) => matchesFilter(contact, f));
+  }, [matchesFilter]);
+
   const addFilter = (filter: SegmentFilter) => setSegment(s => ({ ...s, filters: [...s.filters, filter] }));
   const removeFilter = (idx: number) => setSegment(s => ({ ...s, filters: s.filters.filter((_, i) => i !== idx) }));
   const setLogic = (logic: 'and' | 'or') => setSegment(s => ({ ...s, logic }));
@@ -138,5 +166,6 @@ export function useContactSegmentation() {
     segment, setSegment, addFilter, removeFilter, setLogic, clearFilters,
     filteredContacts, totalContacts: allContacts.length,
     availableFields: AVAILABLE_FIELDS,
+    segmentConfig, matchesSegment,
   };
 }

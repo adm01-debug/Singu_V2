@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Building2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Network, Search, TrendingUp, Users } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -135,7 +134,7 @@ export default function GruposEconomicos() {
   ];
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Grupos Econômicos | SINGU</title>
         <meta name="description" content="Panorama dos grupos econômicos, penetração de clientes e oportunidades de expansão no SINGU." />
@@ -315,6 +314,6 @@ export default function GruposEconomicos() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

@@ -82,6 +82,7 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
 
   const mutation = useRapportIntelMutation(rapportIntel?.contact_id);
 
+
   const handleSave = async () => {
     const updatedFamilyInfo = JSON.stringify({
       spouse: spouseName,
@@ -94,7 +95,9 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
       positive_anchors: anchors,
       hobbies: hobbies,
       interests: interests,
+      upcoming_events: upcomingEvents,
     });
+    setEventsTouched(false);
     setIsEditing(false);
   };
 
@@ -110,6 +113,9 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
     }
     setBirthday(rapportIntel?.birthday || '');
     setAnchors(Array.isArray(rapportIntel?.positive_anchors) ? rapportIntel.positive_anchors : []);
+    setUpcomingEvents(events);
+    setNewEvent('');
+    setEventsTouched(false);
     setIsEditing(false);
   };
 
@@ -165,10 +171,32 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
     setAnchors(prev => prev.filter((_, i) => i !== index));
   };
 
+  const addEvent = () => {
+    const value = newEvent.trim();
+    if (!value) return;
+    setUpcomingEvents(prev => (prev.includes(value) ? prev : [...prev, value]));
+    setEventsTouched(true);
+    setNewEvent('');
+  };
+
+  const removeEvent = (index: number) => {
+    setUpcomingEvents(prev => prev.filter((_, i) => i !== index));
+    setEventsTouched(true);
+  };
+
   const birthdayFormatted = formatBirthday(rapportIntel?.birthday);
   const family = rapportIntel?.family_info;
   const currentAnchors = Array.isArray(rapportIntel?.positive_anchors) ? rapportIntel.positive_anchors : [];
   const events = Array.isArray(rapportIntel?.upcoming_events) ? rapportIntel.upcoming_events : [];
+  // Edicao local dos eventos: `eventsTouched` evita que um refetch sobrescreva o que o usuario digitou.
+  const [upcomingEvents, setUpcomingEvents] = useState<string[]>(events);
+  const [newEvent, setNewEvent] = useState('');
+  const [eventsTouched, setEventsTouched] = useState(false);
+  useEffect(() => {
+    if (eventsTouched) return;
+    setUpcomingEvents(Array.isArray(rapportIntel?.upcoming_events) ? rapportIntel.upcoming_events : []);
+  }, [rapportIntel?.contact_id, rapportIntel?.upcoming_events, eventsTouched]);
+
 
   const isEmpty = !birthdayFormatted && !family && currentAnchors.length === 0 && events.length === 0 && hobbies.length === 0 && interests.length === 0 && !isEditing;
 
@@ -589,20 +617,44 @@ export const DadosPessoaisCard = memo(({ rapportIntel }: Props) => {
               </div>
             </div>
 
-            {/* Eventos (Somente Leitura por enquanto conforme plano) */}
-            {events.length > 0 && (
-              <div>
-                <p className="text-xs text-muted-foreground mb-1.5">Próximos eventos (Agenda)</p>
-                <ul className="space-y-1">
-                  {events.slice(0, 5).map((e, i) => (
-                    <li key={`event-${i}`} className="text-sm text-foreground flex items-center gap-2">
-                      <div className="w-1 h-1 bg-primary rounded-full shrink-0" />
-                      {e}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {/* Eventos (Agenda) */}
+            <div>
+              <p className="text-xs text-muted-foreground mb-1.5">Pr\u00f3ximos eventos (Agenda)</p>
+              <ul className="space-y-1">
+                {(isEditing ? upcomingEvents : events).slice(0, 8).map((e, i) => (
+                  <li key={`event-${e}-${i}`} className="text-sm text-foreground flex items-center gap-2">
+                    <div className="w-1 h-1 bg-primary rounded-full shrink-0" />
+                    <span className="flex-1">{e}</span>
+                    {isEditing && (
+                      <button
+                        aria-label={`Remover evento ${e}`}
+                        onClick={() => removeEvent(i)}
+                        className="text-muted-foreground hover:text-destructive rounded-full p-0.5 transition-colors"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    )}
+                  </li>
+                ))}
+                {!isEditing && events.length === 0 && (
+                  <li className="text-xs text-muted-foreground italic list-none">Nenhum evento registrado</li>
+                )}
+              </ul>
+              {isEditing && (
+                <div className="flex items-center gap-1 mt-1">
+                  <Input
+                    placeholder="Novo evento (ex.: anivers\u00e1rio de casamento em 12/03)..."
+                    value={newEvent}
+                    onChange={(e) => setNewEvent(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && addEvent()}
+                  />
+                  <Button size="icon" aria-label="Adicionar evento" variant="outline" className="h-7 w-7" onClick={addEvent}>
+                    <Plus className="h-3 w-3" />
+                  </Button>
+                </div>
+              )}
+            </div>
+
           </div>
         )}
       </CardContent>

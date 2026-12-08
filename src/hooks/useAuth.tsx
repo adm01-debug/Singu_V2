@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext, ReactNode, forwardRef, useCallback, useRef } from 'react';
+import { useState, useEffect, createContext, useContext, ReactNode, forwardRef, useCallback, useMemo, useRef } from 'react';
 import { User, Session, AuthChangeEvent } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -109,9 +109,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         logger.warn('validate-access indisponível (fail-open):', error);
         return;
       }
-      const result = data as { allowed?: boolean } | null;
+      const result = data as { allowed?: boolean; message?: string } | null;
       if (result?.allowed === false) {
-        toast.error('Acesso bloqueado pela política de segurança desta conta.');
+        toast.error(result.message || 'Acesso bloqueado pela política de segurança desta conta.');
         // Fora do callback de auth para não travar o lock do supabase-js.
         setTimeout(() => { void supabase.auth.signOut(); }, 0);
       }
@@ -230,7 +230,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signUp = async (
+  const signUp = useCallback(async (
     email: string,
     password: string,
     metadata?: { first_name?: string; last_name?: string }
@@ -258,11 +258,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, []);
 
   const device = useDeviceDetection();
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = useCallback(async (email: string, password: string) => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -320,9 +320,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, [device.browser, device.deviceName, device.fingerprint, device.os]);
 
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
     if (refreshTimeoutRef.current) {
       clearTimeout(refreshTimeoutRef.current);
       refreshTimeoutRef.current = null;
@@ -332,10 +332,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
     setSession(null);
     toast.success('Logout realizado com sucesso!');
-  };
+  }, [qc]);
+
+  // AUDC-10: objeto literal a cada render trocava a identidade do contexto e
+  // re-renderizava todo consumidor de useAuth. Memoizado por dependencia real.
+  const value = useMemo(
+    () => ({ user, session, loading, signUp, signIn, signOut, refreshSession }),
+    [user, session, loading, signUp, signIn, signOut, refreshSession]
+  );
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signUp, signIn, signOut, refreshSession }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
     }
 
     const userId = userData.user.id;
-    const limited = limiter.check(userId, req);
+    const limited = await limiter.checkAsync(userId, req);
     if (limited) return limited;
 
     const parsed = BodySchema.safeParse(rawBody);

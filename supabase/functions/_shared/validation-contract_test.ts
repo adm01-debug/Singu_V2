@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- contrato dos workers de perfil: cada caso cobre um ramo do lote e dividir esconderia o contrato unico. */
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 
 const ownerId = "11111111-1111-4111-8111-111111111111";

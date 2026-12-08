@@ -15,6 +15,7 @@ export function BattleCardListItem({ card }: { card: BattleCard }) {
              src={card.competitor_logo_url} 
              alt={card.competitor_name} 
              className="size-10 rounded-md object-contain bg-muted/30 p-1" 
+             sizes="40px"
            />
          ) : (
           <div className="size-10 rounded-md bg-destructive/10 text-destructive flex items-center justify-center">

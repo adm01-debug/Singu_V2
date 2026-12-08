@@ -14,6 +14,8 @@ export interface VAKProfile {
   confidence: number; // 0-100
   lastAnalyzedAt?: string;
   totalWordsAnalyzed: number;
+  /** id do registro mais recente em `vak_analysis_history` (permite validar a análise) */
+  historyId?: string;
 }
 
 export interface VAKAnalysisResult {

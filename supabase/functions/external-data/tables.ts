@@ -111,6 +111,7 @@ export const ALLOWED_TABLES = [
   'contact_addresses', 'contact_social_media', 'contact_relatives',
   'contact_cadence', 'contact_preferences', 'contact_time_analysis',
   'communication_preferences', 'client_values', 'decision_criteria',
+  'dashboard_layouts',
   'disc_analysis_history', 'disc_communication_logs', 'disc_conversion_metrics',
   'disc_profile_config', 'eq_analysis_history', 'cognitive_bias_history',
   'emotional_anchors', 'emotional_states_history', 'hidden_objections',

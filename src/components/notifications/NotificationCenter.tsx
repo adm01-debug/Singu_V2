@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatedBadge } from '@/components/micro-interactions';
 import { GroupedNotifications, type NotificationItem } from '@/components/feedback/NotificationGroup';
 import { useMotionSafe } from '@/hooks/useReducedMotion';
+import { severityToUrgency, useNotificationDelivery } from '@/hooks/useNotificationPreferences';
 
 const groupConfig = {
   alert: {
@@ -49,19 +50,38 @@ const groupConfig = {
 function NotificationCenterInner() {
   const navigate = useNavigate();
   const { notifications, unreadCount, clearUnread, dismissNotification } = useRealtimeNotifications();
+  const { accepts } = useNotificationDelivery();
   useMotionSafe();
 
-  // Map realtime notifications to NotificationItem format
-  const groupedItems: NotificationItem[] = notifications.map(n => ({
-    id: n.id,
-    type: n.type,
-    title: n.title,
-    description: n.description,
-    createdAt: n.createdAt,
-    read: false,
-    entityId: n.entityId,
-    entityType: n.entityType,
-  }));
+  // Preferências do usuário decidem o que chega ao sino (PD-9.1/PD-9.5).
+  const visibleNotifications = notifications.filter(n =>
+    accepts(severityToUrgency(n.severity ?? (n.type === 'alert' ? 'high' : null))),
+  );
+
+  // Map realtime notifications to NotificationItem format.
+  // Ações rápidas: toda notificação com contato ou empresa leva direto ao registro (PD-9.2).
+  const groupedItems: NotificationItem[] = visibleNotifications.map(n => {
+    const destino =
+      n.entityId && n.entityType === 'contact' ? `/contatos/${n.entityId}`
+        : n.entityId && n.entityType === 'company' ? `/empresas/${n.entityId}`
+          : null;
+    return {
+      id: n.id,
+      type: n.type,
+      title: n.title,
+      description: n.description,
+      createdAt: n.createdAt,
+      read: false,
+      entityId: n.entityId,
+      entityType: n.entityType,
+      actions: destino
+        ? [
+            { label: 'Abrir', action: () => navigate(destino) },
+            { label: 'Dispensar', variant: 'outline' as const, action: () => dismissNotification(n) },
+          ]
+        : undefined,
+    };
+  });
 
   const handleNotificationClick = (notification: NotificationItem) => {
     if (notification.entityId && notification.entityType === 'contact') {
@@ -93,7 +113,7 @@ function NotificationCenterInner() {
         >
           <Bell className="h-5 w-5" />
           <AnimatedBadge 
-            count={unreadCount} 
+            count={Math.min(unreadCount, visibleNotifications.length)} 
             className="absolute -top-1 -right-1"
             variant="destructive"
           />
@@ -108,7 +128,7 @@ function NotificationCenterInner() {
         <div className="p-4 border-b border-border">
           <div className="flex items-center justify-between">
             <h3 className="font-semibold text-foreground">Notificações</h3>
-            {notifications.length > 0 && (
+            {visibleNotifications.length > 0 && (
               <Button 
                 variant="ghost" 
                 size="sm" 

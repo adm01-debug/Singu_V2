@@ -29,7 +29,17 @@ const GUARDAS = ['<Protected', '<Admin', '<Navigate'];
 function lerRotas(): Array<{ path: string; element: string }> {
   const arquivo = readFileSync(join(process.cwd(), 'src/app/AppRoutes.tsx'), 'utf-8');
   const rotas: Array<{ path: string; element: string }> = [];
+  // Junta <Route ... /> quebrado em v?rias linhas (ex.: alias do FX-1) em uma linha s?.
+  const linhas: string[] = [];
   for (const linha of arquivo.split('\n')) {
+    const anterior = linhas[linhas.length - 1];
+    if (anterior !== undefined && anterior.trim().startsWith('<Route') && !anterior.includes('/>')) {
+      linhas[linhas.length - 1] = `${anterior.trim()} ${linha.trim()}`;
+      continue;
+    }
+    linhas.push(linha);
+  }
+  for (const linha of linhas) {
     const m = /<Route\s+path="([^"]+)"\s+element=\{(.*)$/.exec(linha.trim());
     if (m) rotas.push({ path: m[1], element: m[2] });
   }

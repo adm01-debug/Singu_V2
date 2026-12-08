@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { toast } from 'sonner';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -14,11 +15,13 @@ import {
 import { VAK_LABELS } from '@/types/vak';
 import { METAPROGRAM_LABELS } from '@/types/metaprograms';
 import { useNLPAnalysisValidation } from '@/hooks/useNLPAnalysisValidation';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
 interface VAKProfile {
   primary: string;
   confidence: number;
   scores: Record<string, number>;
+  historyId?: string;
 }
 
 interface MetaprogramProfile {
@@ -43,9 +46,9 @@ interface Props {
   onRefetch?: () => void;
 }
 
-export function NLPAnalysisCard({ contactId, vakProfile, metaprogramProfile, reframings, onRefetch }: Props) {
-  useNLPAnalysisValidation();
-  useState<string | null>(null);
+export function NLPAnalysisCard({ contactId: _contactId, vakProfile, metaprogramProfile, reframings, onRefetch }: Props) {
+  const { validateVAK } = useNLPAnalysisValidation();
+  const ultimaValidacao = useRef<{ id: string; em: number } | null>(null);
 
   const renderVAK = () => {
     if (!vakProfile) return <div className="py-8 text-center text-muted-foreground text-sm">Nenhuma análise VAK disponível.</div>;
@@ -173,13 +176,52 @@ export function NLPAnalysisCard({ contactId, vakProfile, metaprogramProfile, ref
             <Button variant="ghost" size="icon" aria-label="Atualizar" className="h-7 w-7 rounded-full" onClick={() => onRefetch?.()}>
               <RefreshCcw className="h-3 w-3" />
             </Button>
-            <Button variant="ghost" size="icon" aria-label="Análise verificada" className="h-7 w-7 rounded-full text-success">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Validar análise VAK"
+              title="Validar análise VAK (registra a validação no histórico)"
+              className="h-7 w-7 rounded-full text-success"
+              disabled={!vakProfile}
+              onClick={() => {
+                if (!vakProfile) return;
+                // vak_analysis_history.id vem preenchido pelo perfil carregado na ficha
+                const registrationId = vakProfile.historyId;
+                if (!registrationId) { toast.error('Análise sem histórico para validar'); return; }
+                const anterior = ultimaValidacao.current;
+                if (anterior && anterior.id === registrationId && Date.now() - anterior.em < 5_000) return;
+                ultimaValidacao.current = { id: registrationId, em: Date.now() };
+                void validateVAK(registrationId, true).catch(() => { /* toast tratado no hook */ });
+              }}
+            >
               <ShieldCheck className="h-3.5 w-3.5" />
             </Button>
           </div>
-          <Button variant="link" size="sm" className="h-auto p-0 text-[10px] uppercase font-bold text-primary">
-            Ver análise completa <ChevronRight className="h-3 w-3" />
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="link" size="sm" className="h-auto p-0 text-[10px] uppercase font-bold text-primary">
+                Ver análise completa <ChevronRight className="h-3 w-3" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Análise comportamental completa</DialogTitle>
+                <DialogDescription>
+                  Perfis VAK e metaprogramas calculados a partir das interações deste contato.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 pt-2">
+                <section>
+                  <p className="text-[10px] uppercase font-bold text-muted-foreground mb-2">Sistema representacional (VAK)</p>
+                  {renderVAK()}
+                </section>
+                <section className="pt-2 border-t border-border/50">
+                  <p className="text-[10px] uppercase font-bold text-muted-foreground mb-2">Metaprogramas</p>
+                  {renderMetaprograms()}
+                </section>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </CardContent>
     </Card>

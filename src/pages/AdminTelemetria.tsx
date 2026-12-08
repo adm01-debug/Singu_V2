@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { format } from "date-fns";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -138,7 +137,7 @@ export default function AdminTelemetriaPage() {
   };
 
   return (
-    <AppLayout>
+    <>
       <div className="space-y-6 p-6 max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -402,6 +401,6 @@ export default function AdminTelemetriaPage() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

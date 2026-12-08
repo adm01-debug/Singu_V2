@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
     const authResult = await withAuth(req);
     if (authResult instanceof Response) return authResult;
     userId = authResult;
-    const limited = limiter.check(userId, req);
+    const limited = await limiter.checkAsync(userId, req);
     if (limited) return limited;
   }
 

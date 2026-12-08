@@ -84,7 +84,7 @@ export function RelationshipKPIsDashboard() {
     queryFn: async () => {
       const { data: contacts, error } = await supabase
         .from('contacts')
-        .select('relationship_stage, relationship_score, sentiment, last_interaction_at');
+        .select('relationship_stage, relationship_score, sentiment, last_interaction_at, created_at');
       
       if (error) throw error;
 
@@ -116,14 +116,27 @@ export function RelationshipKPIsDashboard() {
         originalName: name
       }));
 
-      // Impact calculation (Mocked based on recent interactions trend)
-      const trendData = [
-        { name: 'Jan', score: 65, active: 12 },
-        { name: 'Fev', score: 68, active: 15 },
-        { name: 'Mar', score: 72, active: 18 },
-        { name: 'Abr', score: 75, active: 22 },
-        { name: 'Mai', score: 78, active: 25 },
-      ];
+      // HF-06: a serie era fixa (Jan..Mai com valores inventados). Agora sai do
+      // coorte real: para cada um dos ultimos 6 meses, quantos contatos ja
+      // existiam (created_at) e qual a media de relationship_score atual deles.
+      const hoje = new Date();
+      const trendAtual: Array<{ name: string; score: number | null; active: number }> = [];
+      for (let i = 5; i >= 0; i--) {
+        const fim = new Date(hoje.getFullYear(), hoje.getMonth() - i + 1, 0, 23, 59, 59, 999);
+        const coorte = contacts.filter(c => c.created_at && new Date(c.created_at) <= fim);
+        const comScore = coorte.filter(c => typeof c.relationship_score === 'number');
+        trendAtual.push({
+          name: format(new Date(fim.getFullYear(), fim.getMonth(), 1), 'MMM'),
+          score: comScore.length ? Math.round(comScore.reduce((a, b) => a + (b.relationship_score || 0), 0) / comScore.length) : null,
+          active: coorte.length,
+        });
+      }
+      const trendData = trendAtual;
+      const scoreAtual = trendData[trendData.length - 1]?.score ?? null;
+      const scoreAnterior = trendData[trendData.length - 2]?.score ?? null;
+      const scoreChange = scoreAtual !== null && scoreAnterior !== null && scoreAnterior !== 0
+        ? Math.round(((scoreAtual - scoreAnterior) / scoreAnterior) * 100)
+        : null;
 
       return {
         total: contacts.length,
@@ -131,7 +144,8 @@ export function RelationshipKPIsDashboard() {
         avgGlobalScore: contacts.length > 0 ? Math.round(contacts.reduce((a, b) => a + (b.relationship_score || 0), 0) / contacts.length) : 0,
         pieData,
         avgScoreByStage,
-        trendData
+        trendData,
+        scoreChange
       };
     },
     staleTime: 5 * 60_000,
@@ -239,7 +253,14 @@ export function RelationshipKPIsDashboard() {
               <Activity className="h-6 w-6 text-primary/40" />
             </div>
             <p className="text-[10px] text-primary/60 mt-1 flex items-center gap-1">
-              <ArrowUpRight className="h-3 w-3" /> +4% vs mês anterior
+              {stats?.scoreChange === null || stats?.scoreChange === undefined ? (
+                <>Sem mês anterior para comparar</>
+              ) : (
+                <>
+                  {stats.scoreChange >= 0 ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                  {stats.scoreChange > 0 ? '+' : ''}{stats.scoreChange}% vs mês anterior
+                </>
+              )}
             </p>
           </CardContent>
         </Card>

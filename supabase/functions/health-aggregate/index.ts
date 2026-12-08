@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, withAuth } from "../_shared/auth.ts";
+import { scopedCorsHeaders } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 3, message: "Muitas verificações de saúde. Aguarde antes de tentar novamente." });
@@ -14,6 +14,16 @@ interface Check {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
+/**
+ * Endpoints de saude sao publicos (RUNBOOK secao C). A mensagem crua do
+ * provedor pode citar host, tabela ou SQL, entao o detalhe fica no log do
+ * servidor e o cliente recebe apenas uma classificacao generica.
+ */
+function publicError(err: unknown): string {
+  console.error("[health] detalhe do provedor:", err);
+  return "Falha ao consultar o servidor interno";
+}
+
 async function checkLocalDb(): Promise<Check> {
   try {
     const start = Date.now();
@@ -22,10 +32,10 @@ async function checkLocalDb(): Promise<Check> {
     return {
       status: error ? "degraded" : "up",
       latency_ms: Date.now() - start,
-      ...(error && { error: error.message }),
+      ...(error && { error: publicError(error) }),
     };
   } catch (e) {
-    return { status: "down", error: String(e) };
+    return { status: "down", error: publicError(e) };
   }
 }
 
@@ -40,10 +50,10 @@ async function checkExternalDb(): Promise<Check> {
     return {
       status: error ? "degraded" : "up",
       latency_ms: Date.now() - start,
-      ...(error && { error: error.message }),
+      ...(error && { error: publicError(error) }),
     };
   } catch (e) {
-    return { status: "down", error: String(e) };
+    return { status: "down", error: publicError(e) };
   }
 }
 
@@ -63,7 +73,7 @@ async function checkWhatsApp(): Promise<Check> {
       ...(!res.ok && { error: `HTTP ${res.status}` }),
     };
   } catch (e) {
-    return { status: "down", error: String(e) };
+    return { status: "down", error: publicError(e) };
   }
 }
 
@@ -81,7 +91,7 @@ async function checkVoiceAI(): Promise<Check> {
       latency_ms: Date.now() - start,
     };
   } catch (e) {
-    return { status: "down", error: String(e) };
+    return { status: "down", error: publicError(e) };
   }
 }
 
@@ -97,7 +107,7 @@ async function checkEmailPipeline(): Promise<Check> {
       .select("created_at")
       .order("created_at", { ascending: false })
       .limit(1);
-    if (error) return { status: "degraded", latency_ms: Date.now() - start, error: error.message };
+    if (error) return { status: "degraded", latency_ms: Date.now() - start, error: publicError(error) };
     const last = data?.[0]?.created_at;
     if (!last) return { status: "degraded", details: "Sem emails registrados" };
     const hoursSince = (Date.now() - new Date(last).getTime()) / 3_600_000;
@@ -107,7 +117,7 @@ async function checkEmailPipeline(): Promise<Check> {
       details: `Último email há ${Math.round(hoursSince)}h`,
     };
   } catch (e) {
-    return { status: "down", error: String(e) };
+    return { status: "down", error: publicError(e) };
   }
 }
 
@@ -162,7 +172,7 @@ async function checkConnectionsModule(): Promise<ConnectionsHealth> {
       details: `${active ?? 0}/${totalCount} ativas · ${failures ?? 0} falhas teste · ${whErrors ?? 0} erros webhook (24h)`,
     };
   } catch (e) {
-    return { status: "down", total: 0, active: 0, test_failures_24h: 0, webhook_errors_24h: 0, details: String(e) };
+    return { status: "down", total: 0, active: 0, test_failures_24h: 0, webhook_errors_24h: 0, details: publicError(e) };
   }
 }
 
@@ -170,10 +180,10 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
-  const authResult = await withAuth(req);
-  if (authResult instanceof Response) return authResult;
-
-  const limited = limiter.check(authResult, req);
+  // RUNBOOK secao C: endpoint publico de monitoramento, sem JWT.
+  // Rate limit por IP, como em system-health, para nao expor scraping livre.
+  const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const limited = await limiter.checkAsync(clientIp, req);
   if (limited) return limited;
 
   const start = Date.now();

@@ -25,6 +25,17 @@
   },
   "registrations": [
     {
+      "id": "dr-replay",
+      "kind": "legacy",
+      "files": [
+        "scripts/migration/dr/replay-from-empty.sh",
+        "supabase/tests/replay/stub.sql"
+      ],
+      "manual": ["bash", "scripts/migration/dr/replay-from-empty.sh"],
+      "triggers": ["manual"],
+      "reason": "job replay-empty do restore-drill.yml roda o replay em PostgreSQL efemero; dispatcher local nao faz parte do motor de automacao"
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
@@ -44,7 +55,8 @@
       "files": [
         "scripts/automation.unit.mjs",
         "scripts/maintenance/maintenance.unit.mjs",
-        "scripts/graphify-local.unit.mjs"
+        "scripts/graphify-local.unit.mjs",
+        "scripts/check-promo-tarefas.unit.mjs"
       ],
       "manual": ["node", "scripts/automation.mjs", "test"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
@@ -714,6 +726,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-800c3403ef1f7183",
+      "kind": "legacy",
+      "files": ["scripts/check-orphan-modules.mjs"],
+      "manual": ["node", "scripts/check-orphan-modules.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; refer?ncias literais: .github/workflows/ci.yml. O dispatcher n?o executa esta opera??o."
+    },
+    {
+      "id": "legacy-d96f9b7a52c69981",
+      "kind": "legacy",
+      "files": ["scripts/check-orphan-modules.test.mjs"],
+      "manual": ["node", "--test", "scripts/check-orphan-modules.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; refer?ncias literais: .github/workflows/estado-real.yml. O dispatcher n?o executa esta opera??o."
+    },
+    {
       "id": "legacy-8a5a183f10bd875a",
       "kind": "legacy",
       "files": ["scripts/check-edge-cors.mjs"],
@@ -1188,6 +1216,14 @@
       "manual": ["sh", "scripts/migration/ddl/verify-extensions.sh"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-79c9999932c9916b",
+      "kind": "legacy",
+      "files": ["scripts/migration/dr/replay-from-empty.sh"],
+      "manual": ["bash", "scripts/migration/dr/replay-from-empty.sh"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; refer?ncias literais: .github/workflows/restore-drill.yml. O dispatcher n?o executa esta opera??o."
     },
     {
       "id": "legacy-08a04e367f490298",
@@ -3235,6 +3271,14 @@
       "manual": ["python3", "scripts/diag-sb-inventory.py"],
       "triggers": ["manual"],
       "reason": "Inventário manual read-only via Management API (nomes de secrets e versões de edge functions deployadas); recuperado de branch órfã. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "promo-tarefas-vendor",
+      "kind": "legacy",
+      "files": ["scripts/check-promo-tarefas.mjs"],
+      "manual": ["node", "scripts/check-promo-tarefas.mjs"],
+      "triggers": ["manual"],
+      "reason": "Copia vendor do promo-tarefas (vendor-sync); roda direto no ci.yml e na suite check-promo-tarefas.unit.mjs, fora do motor de automacao"
     }  ],
   "ci": [
     {

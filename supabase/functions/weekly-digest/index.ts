@@ -21,7 +21,7 @@ interface WeeklyDigestData {
   recommendations: string[];
 }
 
-type ProfileRow = { id: string; first_name: string | null; last_name: string | null };
+type ProfileRow = { id: string; first_name: string | null; last_name: string | null; preferences?: Record<string, unknown> | null };
 type BirthdayRow = { id: string; user_id: string; birthday: string };
 type RecentRow = { user_id: string; contact_id: string };
 
@@ -171,7 +171,7 @@ Deno.serve(async (req) => {
       recentInteractionsResult,
       totalContactsResult,
     ] = await Promise.all([
-      supabase.from('profiles').select('id, first_name, last_name').in('id', userIds),
+      supabase.from('profiles').select('id, first_name, last_name, preferences').in('id', userIds),
       supabase.auth.admin.listUsers({ perPage: 1000 }),
       supabase.from('interactions').select('user_id').in('user_id', userIds).gte('created_at', oneWeekAgo.toISOString()).limit(100_000),
       supabase.from('contacts').select('user_id').in('user_id', userIds).gte('created_at', oneWeekAgo.toISOString()).limit(100_000),
@@ -181,8 +181,21 @@ Deno.serve(async (req) => {
       supabase.from('contacts').select('user_id').in('user_id', userIds).limit(100_000),
     ]);
 
+    type ProfileRow = { id: string; first_name: string | null; last_name: string | null; preferences?: Record<string, unknown> | null };
     const profilesByUser = new Map<string, ProfileRow>();
     for (const p of (profilesResult.data ?? []) as ProfileRow[]) profilesByUser.set(p.id, p);
+
+    // C09: os toggles de Configurações → Notificações gravam em profiles.preferences.notifications;
+    // sem essa checagem o resumo semanal era enviado mesmo com o toggle desligado.
+    const wantsWeeklyDigest = (userId: string): boolean => {
+      const prefs = profilesByUser.get(userId)?.preferences;
+      const notifications = prefs && typeof prefs === 'object'
+        ? (prefs.notifications as Record<string, unknown> | undefined)
+        : undefined;
+      return !(
+        notifications && typeof notifications === 'object' && notifications.weeklyDigest === false
+      );
+    };
 
     const authEmailByUser = new Map<string, string>();
     for (const u of authUsersResult.data?.users ?? []) {
@@ -229,9 +242,14 @@ Deno.serve(async (req) => {
     for (const settings of eligibleSettings) {
       const userId = settings.user_id;
       try {
+        // C09: os toggles de Configura??es ? Notifica??es gravam em profiles.preferences.notifications;
+        // sem essa checagem o resumo semanal era enviado mesmo com o toggle desligado.
+        if (!wantsWeeklyDigest(userId)) {
+          console.log(`[weekly-digest] usu?rio ${userId} desativou o Resumo Semanal ? pulando`);
+          continue;
+        }
         const digestData = buildDigest(settings, ctx);
         if (!digestData) continue;
-
         digests.push(digestData);
         // F/S5: só conta como enviado o que o provedor confirmou. 'system' é o
         // resumo gerado na tela, sem e-mail configurado; qualquer tentativa de
@@ -286,7 +304,7 @@ async function authorizeCaller(req: Request): Promise<{ userId: string | null } 
   if (req.headers.has('x-cron-secret')) return (await requireCronSecret(req)) ?? { userId: null };
   let userId: string;
   try { userId = await authenticateRequest(req); } catch { return jsonError('Unauthorized', 401, req); }
-  return userLimiter.check(userId, req) ?? { userId };
+  return (await userLimiter.checkAsync(userId, req)) ?? { userId };
 }
 
 /** Agendamento envia ao endereço configurado; pela tela, só quando o usuário pediu o e-mail de teste. */

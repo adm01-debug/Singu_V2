@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
+import { checkAiGatewayBudget } from "../_shared/aiGatewayBudget.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
 import { validarSqlGerado } from "./sql-guard.ts";
@@ -54,7 +55,7 @@ Deno.serve(async (req) => {
   if (authResult instanceof Response) return authResult;
   const userId = authResult;
 
-  const limited = limiter.check(userId, req);
+  const limited = await limiter.checkAsync(userId, req);
   if (limited) return limited;
 
   log.info("request_received", { method: req.method, userId });
@@ -72,6 +73,13 @@ Deno.serve(async (req) => {
     }
 
     const { question } = parsed.data;
+
+    // MEM-M05: sem teto configurado nada muda; com teto, a chamada ao provedor
+    // e barrada antes de consumir credito.
+    const orcamento = await checkAiGatewayBudget("ask-crm");
+    if (!orcamento.allowed) {
+      return jsonError("Orcamento de IA esgotado para esta janela. Tente mais tarde.", 429, req);
+    }
     const prompt = SYSTEM_PROMPT.replace("{USER_ID}", userId);
 
     // Step 1: Generate SQL from question

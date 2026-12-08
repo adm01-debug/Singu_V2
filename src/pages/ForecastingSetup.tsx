@@ -69,8 +69,17 @@ export default function ForecastingSetup() {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end">
-        <Button onClick={() => upsert.mutate(form)} disabled={upsert.isPending || isLoading}>
+      <div className="flex items-center justify-end gap-3">
+        {totalWeight !== 100 && (
+          <p className="text-xs text-warning" role="alert">
+            A soma dos pesos deve ser 100% para salvar (atual: {totalWeight}%).
+          </p>
+        )}
+        <Button
+          onClick={() => upsert.mutate(form)}
+          disabled={upsert.isPending || isLoading || totalWeight !== 100}
+          title={totalWeight !== 100 ? 'Ajuste os pesos para somar 100%' : undefined}
+        >
           {upsert.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           Salvar
         </Button>

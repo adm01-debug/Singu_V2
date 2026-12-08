@@ -26,7 +26,13 @@ INSERT INTO _public_rpc(sig) VALUES
 
 CREATE TEMP TABLE _definer_auth(sig text PRIMARY KEY);
 INSERT INTO _definer_auth SELECT sig FROM _public_rpc;
+-- has_role virou SECURITY INVOKER (20261204120000_rbac_has_role_nao_expoe_papeis):
+-- fica na lista apenas para nao regredir caso alguem a torne DEFINER de novo, e continua
+-- exigindo EXECUTE para authenticated.
 INSERT INTO _definer_auth(sig) VALUES ('has_role(_user_id uuid, _role app_role)');
+-- has_role_interno e o DEFINER que as policies usam. A condicao da policy e avaliada
+-- com o privilegio de quem consulta, entao authenticated precisa de EXECUTE.
+INSERT INTO _definer_auth(sig) VALUES ('has_role_interno(_user_id uuid, _role app_role)');
 INSERT INTO _definer_auth(sig) VALUES
   ('cleanup_behavioral_regen_queue(_retention_days integer, _max_attempts integer, _dead_letter_backoff_days integer)'),
   ('compute_account_health(_account_id uuid)'),
@@ -64,6 +70,33 @@ INSERT INTO _definer_auth(sig) VALUES
   ('fn_eh_inteligencia_comercial()'),
   ('ic_aprovar(p_validacao_id uuid)'),
   ('ic_reprovar(p_validacao_id uuid, p_motivo text)');
+-- Telas da carteira (dono, 06/12/2026; migrations 20261206220000..220200): leitura escopada por
+-- fn_usuario_app_id() (vendedor) ou papel admin/gestor/IC, e a pesquisa de existência (só veredito).
+INSERT INTO _definer_auth(sig) VALUES
+  ('carteira_pesquisar_existencia(p_termo text)'),
+  ('fn_eh_gestor_ou_admin()'),
+  ('carteira_selos(p_company_ids uuid[])'),
+  ('carteira_minha_listar(p_busca text, p_filtro text, p_limit integer, p_offset integer)'),
+  ('carteira_minhas_vagas()'),
+  ('carteira_protecoes_listar(p_incluir_encerradas boolean)'),
+  ('ic_fila_listar(p_incluir_decididas boolean)'),
+  ('carteira_alertas_listar()');
+-- Contatos de empresa reprovada pela IC (20261206231000): helpers de RLS que só respondem sim/não
+-- se o id informado (empresa ou contato) pertence a empresa reprovada.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_empresa_reprovada_ic(p_company_id uuid)'),
+  ('fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)');
+-- Chave PIX do fornecedor (RB-015, migration 20261207015300): RPCs da ficha que checam auth.uid() e
+-- o papel (compras/financeiro) por dentro, e o helper de RLS que só responde sobre o próprio chamador.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_chave_pix_tem_papel(p_papeis text[])'),
+  ('chave_pix_cadastrar(p_company_id uuid, p_pix_tipo text, p_pix_chave text, p_favorecido text, p_titular_documento text)'),
+  ('chave_pix_registrar_gravacao(p_pix_id uuid, p_plataforma text, p_realizada_em timestamp with time zone, p_gravacao_url text, p_gravacao_arquivo text)'),
+  ('chave_pix_validar(p_pix_id uuid)'),
+  ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)');
+-- Retenção LGPD fica FORA da allowlist de propósito: apply_retention_policies(p_dry_run boolean)
+-- é destrutiva e roda por cron; 20261203120500 a revogou de anon/authenticated e só o
+-- service_role executa. Se alguém conceder EXECUTE a authenticated, este teste falha.
 -- Stubs legados de ciclo de vida do cliente: `anon` foi revogado em
 -- 20261121154000_revoke_anon_exec_stubs_crm.sql e `authenticated` em
 -- 20261124143000_revoke_authenticated_exec_stubs_crm.sql. Ficam fora da allowlist de propósito:

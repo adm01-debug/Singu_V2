@@ -15,7 +15,16 @@ const mocks = vi.hoisted(() => ({
   noop: vi.fn(),
 }));
 
-vi.mock('@/hooks/useContacts', () => ({ useContacts: () => ({ contacts: mocks.contacts, loading: false, fetchContacts: mocks.noop }) }));
+vi.mock('@/hooks/useContacts', () => ({
+  // PD-10.1: o termo agora vai ao servidor; o mock filtra o que ele devolveria.
+  useContacts: (_companyId?: string, options?: { searchTerm?: string }) => {
+    const termo = (options?.searchTerm ?? '').toLowerCase();
+    const contacts = termo
+      ? mocks.contacts.filter(c => c.first_name.toLowerCase().includes(termo))
+      : mocks.contacts;
+    return { contacts, loading: false, fetchContacts: mocks.noop };
+  },
+}));
 vi.mock('@/hooks/useCompanies', () => ({ useCompanies: () => ({ companies: mocks.empty }) }));
 vi.mock('@/hooks/useInteractions', () => ({ useInteractions: () => ({ interactions: mocks.empty }) }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'qa-user' } }) }));
@@ -96,12 +105,14 @@ describe('Pesquisa efetiva dos contatos', () => {
     const input = screen.getByRole('textbox', { name: 'Buscar em Contatos' });
     expect(input).toHaveValue('Beta');
     await waitFor(() => expect(screen.queryByText('Acme')).not.toBeInTheDocument());
-    expect(screen.getByText('Beta')).toBeInTheDocument();
+    // PD-10.1: a busca vai ao servidor com debounce de 300ms, entao a lista assenta depois do digitado.
+    await waitFor(() => expect(screen.getByRole('list', { name: 'Contatos filtrados' })).toHaveTextContent('Beta'));
     fireEvent.change(input, { target: { value: 'Acme' } });
     await waitFor(() => expect(screen.queryByText('Beta')).not.toBeInTheDocument());
     expect(screen.getByText('Acme')).toBeInTheDocument();
     fireEvent.change(input, { target: { value: '' } });
-    expect(screen.getByText('Acme')).toBeInTheDocument();
-    expect(screen.getByText('Beta')).toBeInTheDocument();
+    // Com o termo limpo, o servidor devolve a lista inteira (com debounce).
+    await waitFor(() => expect(screen.getByText('Acme')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Beta')).toBeInTheDocument());
   });
 });

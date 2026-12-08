@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     if (!isAdmin) {
       return json({ error: "Acesso negado: requer admin", requestId }, 403, cors);
     }
-    const limited = limiter.check(callerId, req);
+    const limited = await limiter.checkAsync(callerId, req);
     if (limited) return limited;
 
     // 3) Valida input
@@ -116,14 +116,14 @@ Deno.serve(async (req) => {
         .abortSignal(AbortSignal.timeout(5_000)).select("contact_id").maybeSingle();
       if (failError) throw failError;
       if (!failed) return json({ ok: false, error: "Reserva substituída por uma nova solicitação", requestId }, 409, cors);
-      return json({ ok: false, error: invokeError, requestId }, 502, cors);
+      return json({ ok: false, error: "Falha ao reprocessar o perfil. Tente novamente em instantes.", requestId }, 502, cors);
     }
 
     return json({ ok: true, requestId, contact_id: contactId, trigger: triggerSource }, 200, cors);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[retry-behavioral-profile]", requestId, msg);
-    return json({ error: msg, requestId }, 500, cors);
+    return json({ error: "internal_error", requestId }, 500, cors);
   }
 });
 

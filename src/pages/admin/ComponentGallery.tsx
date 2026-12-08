@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -27,11 +26,11 @@ export default function ComponentGallery() {
   const [badgeText, setBadgeText] = useState('Novo');
   const toast = useActionToast();
 
-  if (isLoading) return <AppLayout><div className="p-8">Carregando…</div></AppLayout>;
+  if (isLoading) return <><div className="p-8">Carregando…</div></>;
   if (!isAdmin) return <Navigate to="/" replace />;
 
   return (
-    <AppLayout>
+    <>
       <div className="container mx-auto p-6 space-y-6">
         <header>
           <h1 className="text-3xl font-bold tracking-tight">Component Gallery</h1>
@@ -264,6 +263,6 @@ export default function ComponentGallery() {
           </TabsContent>
         </Tabs>
       </div>
-    </AppLayout>
+    </>
   );
 }

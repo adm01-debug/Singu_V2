@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
  import { motion } from 'framer-motion';
  import { cn, safehref } from '@/lib/utils';
 import { useFormDraft } from '@/hooks/useFormDraft';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -26,7 +27,7 @@ import {
   FormMessage,
   FormDescription,
 } from '@/components/ui/form';
-  import { MessageSquare, Loader2, Mic, Tag, Lightbulb, Paperclip, X as CloseIcon, Sparkles, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+  import { MessageSquare, Mic, Tag, Lightbulb, Paperclip, X as CloseIcon, Sparkles, TrendingUp, TrendingDown, Minus } from 'lucide-react';
  import { NLPRealtimeCoach } from '@/components/nlp/NLPRealtimeCoach';
  import { supabase } from '@/integrations/supabase/client';
  import { logger } from '@/lib/logger';
@@ -34,6 +35,8 @@ import {
  import { VoiceInput } from '@/components/voice/VoiceInput';
  import type { Interaction } from '@/hooks/useInteractions';
 import type { Contact } from '@/hooks/useContacts';
+import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { validateFileUpload } from '@/lib/fileValidation';
 
 const interactionSchema = z.object({
   contact_id: z.string().uuid('Selecione um contato'),
@@ -164,7 +167,14 @@ export function InteractionForm({
    const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
      const file = e.target.files?.[0];
      if (!file) return;
- 
+
+     const validation = await validateFileUpload(file, { maxSizeMB: 20 });
+     if (!validation.valid) {
+       toast.error(validation.error ?? 'Arquivo inválido');
+       e.target.value = '';
+       return;
+     }
+
      try {
        const fileName = `${Date.now()}-${file.name}`;
        const { data: uploadData, error: uploadError } = await supabase.storage
@@ -209,9 +219,10 @@ export function InteractionForm({
       follow_up_date: data.follow_up_required && data.follow_up_date ? data.follow_up_date : null,
       company_id: data.company_id || null,
     };
-    const gravou = await onSubmit(cleanedData as InteractionFormData);
-    if (gravou) clearDraft();
+    const gravou = await onSubmit(cleanedData as InteractionFormData) as boolean | void;
+    if (gravou !== false) clearDraft();
   };
+  useUnsavedChangesGuard(Boolean(form.formState.isDirty) && !isSubmitting);
 
   return (
     <Form {...form}>
@@ -615,10 +626,7 @@ export function InteractionForm({
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            {interaction ? 'Salvar Alterações' : 'Registrar Interação'}
-          </Button>
+          <LoadingButton type="submit" isLoading={isSubmitting} loadingText="Salvando...">{interaction ? 'Salvar Alterações' : 'Registrar Interação'}</LoadingButton>
         </div>
       </form>
     </Form>

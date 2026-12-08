@@ -1,7 +1,7 @@
 // Cron job: reanalisa perfis comportamentais de contatos com 3+ reprovações
 // SLA: não reprocessa o mesmo contato mais de 1x a cada 24h
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, requireCronCaller } from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronSecretOrAuth } from "../_shared/auth.ts";
 import { AI_TIMEOUT_MS, fetchWithTimeout } from "../_shared/fetch-utils.ts";
 
 
@@ -17,8 +17,9 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
-  const cronCheck = await requireCronCaller(req);
-  if (cronCheck) return cronCheck;
+  // Cron (x-cron-secret) ou usuário autenticado disparando a reanálise.
+  const guard = await requireCronSecretOrAuth(req);
+  if (guard instanceof Response) return guard;
 
   function json(body: unknown, status = 200) {
     return new Response(JSON.stringify(body), {
@@ -104,7 +105,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.error("[auto-regen-behavioral-profiles]", requestId, message);
-    return json({ requestId, error: message }, 500);
+    return json({ requestId, error: "internal_error" }, 500);
   }
 });
 

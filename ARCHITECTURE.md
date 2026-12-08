@@ -92,7 +92,7 @@ Nova Interação (>100 chars) → Background triggers → Edge Functions paralel
 - Audit trail via triggers no banco
 
 ### Qualidade de Código
-- Máximo 400 linhas por arquivo
+- Meta de 400 linhas por arquivo — ainda não é o estado atual (100 arquivos de produção acima em 2026-12-06); a redução é incremental e a contagem vive em `docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md` (FE-3)
 - Zero `any` types
 - Zero `dangerouslySetInnerHTML`
 - Componentes memoizados em grids de alto volume

@@ -15,14 +15,22 @@ function json(data: unknown, status = 200): Response {
 
 const pendingReservations: Partial<Record<Scenario, unknown[]>> = { 'reserva-rejeitada-com-reserva': [{ token: 'reserva-anterior' }] };
 
+/**
+ * Espelho do `next_action_at` no banco entre chamadas: o claim (EF-6) grava esse
+ * valor com UPDATE condicional e o PostgREST so devolve linha quando o CAS casou.
+ * Sem esse estado o retry do teste veria a linha ainda vencida.
+ */
+const state: { nextActionAt: string | null; claimActive: boolean } = { nextActionAt: null, claimActive: false };
+
 function mockRead(table: string, scenario: Scenario, query: URLSearchParams): Response {
   if (table === 'sequence_email_reservations') return json(pendingReservations[scenario] ?? []);
   const currentStep = scenario.startsWith('progresso-nulo') ? null : 0;
   if (table === 'sequence_enrollments') return json([{
     id: enrollment, sequence_id: sequence, contact_id: contact, user_id: owner,
-    status: 'active', current_step: scenario.startsWith('bounce-') ? 1 : currentStep, next_action_at: '2020-01-01T00:00:00Z',
+    status: 'active', current_step: scenario.startsWith('bounce-') ? 1 : currentStep, next_action_at: state.nextActionAt ?? '2020-01-01T00:00:00Z',
     enrolled_at: '2020-01-01T00:00:00Z', replied_at: null, last_step_executed_at: null,
-    metadata: scenario.startsWith('legado-') ? { retry_unconfirmed_email: {
+    // 'legado' puro nao tem retry pendente: o recibo so existe quando ha retomada pendente.
+    metadata: scenario.startsWith('legado') ? { retry_unconfirmed_email: {
       step_order: 1, receipt_id: '88888888-8888-4888-8888-888888888888',
     } } : {},
   }]);
@@ -49,6 +57,8 @@ function mockRead(table: string, scenario: Scenario, query: URLSearchParams): Re
       assertEquals(query.get('sequence_id'), `eq.${sequence}`);
       assertEquals(query.get('contact_id'), `eq.${contact}`);
       assertEquals(query.get('step_order'), 'eq.1');
+      // So o cenario com recibo emitido devolve a linha; 'legado-sem-recibo' simula
+      // evento ainda inexistente, entao a retomada tem de ser recusada.
       return json(scenario === 'legado-retomado' ? { id: '88888888-8888-4888-8888-888888888888' } : null);
     }
     return json(scenario === 'resposta' ? [{ enrollment_id: enrollment }] : []);
@@ -69,12 +79,36 @@ function mockRead(table: string, scenario: Scenario, query: URLSearchParams): Re
   return json([]);
 }
 
+/**
+ * EF-6: o processador reserva cada linha com um PATCH em `next_action_at` antes de
+ * trabalhar (claimDueRows) e devolve depois. Esse PATCH e controle de concorrencia,
+ * nao mudanca de estado de negocio -- so ele fica de fora das asserts abaixo.
+ */
+function isClaim(operation: Operation): boolean {
+  const keys = Object.keys(operation.body ?? {});
+  return operation.method === 'PATCH' && operation.table === 'sequence_enrollments' && keys.length === 1 && keys[0] === 'next_action_at';
+}
+
+function businessPatch(operation: Operation): boolean {
+  return operation.method === 'PATCH' && !isClaim(operation);
+}
+
 async function withProcessor(scenario: Scenario, test: (call: (manual?: boolean, headers?: Record<string, string>) => Promise<Response>, operations: Operation[]) => Promise<void>) {
   const operations: Operation[] = [];
   let heldToken: string | null = null;
+  // O claim (EF-6) grava next_action_at no banco; sem refletir isso a segunda
+  // chamada veria a linha ainda vencida e reservaria de novo.
+  state.nextActionAt = null;
+  state.claimActive = false;
   const backend = Deno.serve({ hostname: '127.0.0.1', port: 0, onListen() {} }, async req => {
     const url = new URL(req.url);
     const table = url.pathname.split('/').pop()!;
+    // Rate limit no banco (limiter.checkAsync -> RPC rate_limit_hit): e infra do
+    // proprio Supabase. Nao entra em `operations`, que mede o que o processador
+    // pediu ao banco -- senao toda contagem de chamadas ganha +1.
+    if (url.pathname === '/rest/v1/rpc/rate_limit_hit') {
+      return json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
+    }
     const body = req.method === 'GET' ? {} : await req.json();
     operations.push({ table, method: req.method, body, query: url.searchParams });
     if (url.pathname === '/auth/v1/user') return json({ id: owner });
@@ -101,7 +135,25 @@ async function withProcessor(scenario: Scenario, test: (call: (manual?: boolean,
     }
     if (table === 'complete_sequence_email_delivery') return atomicResponse(scenario);
     if (req.method === 'GET') return mockRead(table, scenario, url.searchParams);
-    if (req.method === 'PATCH') return json(scenario === 'avanco-vazio' ? null : { id: enrollment });
+    if (req.method === 'PATCH') {
+      // claimDueRows (EF-6) pede return=representation e decide pelo CAS no banco:
+      // resposta vazia = linha ja reservada por outro processador. Sem o Prefer,
+      // o PATCH e update cego e o PostgREST devolve 204 sem corpo.
+      if (req.headers.get('prefer')?.includes('return=representation')) {
+        // Claim: o snapshot vem em next_action_at=eq.<valor>; devolver vazio equivale
+        // a "outro processador ja reservou a linha". O release nao passa esse filtro.
+        // 'avanco-vazio' simula o CAS de current_step falhando, nao o claim: com claim
+        // falho nada mais acontece e os cenarios de retomada perdem o sentido.
+        if (scenario === 'avanco-vazio' && url.searchParams.has('current_step')) return json([]);
+        // releaseClaim manda so id + next_action_at e ignora o corpo; qualquer outro
+        // filtro (current_step/pausa) e CAS e responde vazio quando falha.
+        if (!url.searchParams.has('current_step') && !url.searchParams.has('status')) return json({ id: enrollment });
+        state.claimActive = true;
+        state.nextActionAt = String(body.next_action_at);
+        return json([{ id: enrollment }]);
+      }
+      return json({ id: enrollment });
+    }
     if ((scenario === 'log-falha' && table === 'sequence_send_log' && body.status === 'sent') || (scenario === 'evento-falha' && table === 'sequence_events')) return json({ code: 'XX000', message: 'Falha de gravação' }, 500);
     return json(null);
   });
@@ -150,7 +202,11 @@ for (const scenario of ['legado-retomado', 'legado-sem-recibo'] as const) {
 
 function atomicResponse(scenario: Scenario): Response {
   const failed = scenario === 'log-falha' || scenario === 'evento-falha';
-  return new Response(JSON.stringify(failed ? { code: 'XX000', message: 'Transação rejeitada' } : scenario === 'avanco-vazio' ? null : enrollment), {
+  // 'avanco-vazio' simula o CAS de current_step falhando na pausa, nao a RPC:
+  // a confirmacao em si grava e devolve o id da inscricao.
+  // 'avanco-vazio' simula o CAS da RPC nao gravando (devolve null): o e-mail saiu,
+  // entao a inscricao tem de ser pausada para revisao.
+  return new Response(JSON.stringify(failed ? { code: 'XX000', message: 'Transacao rejeitada' } : scenario === 'avanco-vazio' ? null : enrollment), {
     status: failed ? 500 : 200, headers: { 'content-type': 'application/json' },
   });
 }
@@ -172,7 +228,7 @@ Deno.test('Sequências: reserva ocupada não envia nem pausa o trabalho de outro
   assertEquals(result.ok, true);
   assertEquals(result.stats.sent, 0);
   assertEquals(result.stats.paused, 0);
-  assert(!operations.some(operation => operation.table === 'send-transactional-email' || operation.method === 'PATCH'));
+  assert(!operations.some(operation => operation.table === 'send-transactional-email' || businessPatch(operation)));
 }));
 
 Deno.test('Sequências: resposta perdida após a reserva não oferece retomada nem repete envio', () => withProcessor('reserva-resposta-perdida', async (call, operations) => {
@@ -183,7 +239,7 @@ Deno.test('Sequências: resposta perdida após a reserva não oferece retomada n
   assertEquals(retry.stats.sent, 0);
   assertEquals(retry.stats.paused, 0);
   assertEquals(operations.filter(operation => operation.table === 'reserve_sequence_email_send').length, 2);
-  assert(!operations.some(operation => operation.table === 'send-transactional-email' || operation.table === 'release_sequence_email_send' || operation.method === 'PATCH'));
+  assert(!operations.some(operation => operation.table === 'send-transactional-email' || operation.table === 'release_sequence_email_send' || businessPatch(operation)));
 }));
 
 Deno.test('Sequências: rejeição confirmada sem reserva pausa e registra falha', () => withProcessor('reserva-rejeitada-sem-reserva', async (call, operations) => {
@@ -196,7 +252,7 @@ Deno.test('Sequências: rejeição confirmada sem reserva pausa e registra falha
 Deno.test('Sequências: rejeição confirmada com reserva concorrente não pausa', () => withProcessor('reserva-rejeitada-com-reserva', async (call, operations) => {
   const result = await (await call()).json();
   assertEquals(result.stats.paused, 0);
-  assert(!operations.some(operation => operation.method === 'PATCH' || operation.table === 'send-transactional-email' || operation.table === 'release_sequence_email_send'));
+  assert(!operations.some(operation => businessPatch(operation) || operation.table === 'send-transactional-email' || operation.table === 'release_sequence_email_send'));
 }));
 
 Deno.test('Sequências: arquivamento entre consulta e reserva impede a chamada externa', () => withProcessor('arquivado-antes-reserva', async (call, operations) => {
@@ -234,7 +290,7 @@ Deno.test('Sequências: confirmação precede log, evento e avanço canônico', 
   assertEquals(result.stats.sent, 1);
   assertEquals(result.stats.advanced, 1);
   assertEquals(result.stats.completed, 1);
-  const writes = operations.filter(operation => operation.method !== 'GET');
+  const writes = operations.filter(operation => operation.method !== 'GET' && !isClaim(operation));
   assertEquals(writes.map(operation => operation.table), [
     'reserve_sequence_email_send', 'send-transactional-email',
     'complete_sequence_email_delivery', 'release_sequence_email_send',
@@ -268,7 +324,7 @@ Deno.test('Sequências: falha com progresso nulo pausa sem repetir o envio', () 
   const result = await (await call()).json();
   assertEquals(result.stats.sent, 0);
   assertEquals(result.stats.paused, 1);
-  assertEquals(operations.find(operation => operation.table === 'sequence_enrollments' && operation.method === 'PATCH')?.query.get('current_step'), 'is.null');
+  assertEquals(operations.find(operation => operation.table === 'sequence_enrollments' && businessPatch(operation))?.query.get('current_step'), 'is.null');
   assert(!operations.some(operation => operation.table === 'complete_sequence_email_delivery'));
 }));
 
@@ -279,9 +335,10 @@ for (const scenario of ['log-falha', 'evento-falha', 'avanco-vazio'] as const) {
     assertEquals(result.stats.sent, 1);
     assertEquals(result.stats.advanced, 0);
     assert(!operations.some(operation => operation.body.status === 'failed'), 'Aceite conhecido do provedor deve ser preservado');
-    if (scenario !== 'avanco-vazio') assertEquals(result.stats.paused, 1);
-    else assertEquals(result.stats.paused, 0);
-    if (scenario !== 'avanco-vazio') assert(!operations.some(operation => operation.body.current_step === 1));
+    // Em todos os tres o e-mail saiu e a inscricao ficou pausada para revisao:
+    // 'avanco-vazio' e o CAS de current_step falhando, nao o claim.
+    assertEquals(result.stats.paused, 1);
+    assert(!operations.some(operation => operation.body.current_step === 1));
   }));
 }
 
@@ -313,7 +370,7 @@ Deno.test('Sequências: devolução confirmada aguarda prazo sem tentar enviar',
   const result = await (await call()).json();
   assertEquals(result.ok, true);
   assertEquals(result.stats.sent, 0);
-  const wait = operations.find(operation => operation.table === 'sequence_enrollments' && operation.method === 'PATCH');
+  const wait = operations.find(operation => operation.table === 'sequence_enrollments' && businessPatch(operation));
   assert(wait && new Date(wait.body.next_action_at as string).getTime() > Date.now() + 23 * 3600_000);
   assert(!operations.some(operation => operation.table === 'send-transactional-email'));
 }));
@@ -333,7 +390,7 @@ Deno.test('Sequências: canal manual sem execução confirmada fica pausado', ()
   assertEquals(result.stats.paused, 1);
   assertEquals(result.stats.advanced, 0);
   assert(!operations.some(operation => operation.body.event_type === 'sent' || operation.body.current_step === 1));
-  const pause = operations.find(operation => operation.table === 'sequence_enrollments' && operation.method === 'PATCH');
+  const pause = operations.find(operation => operation.table === 'sequence_enrollments' && businessPatch(operation));
   assertEquals(pause?.body.metadata, {
     pending_manual_step: { step_id: step, step_order: 1, channel: 'phone' },
   });
@@ -343,14 +400,14 @@ Deno.test('Sequências: sequência pausada não envia nem muda inscrições', ()
   const result = await (await call()).json();
   assertEquals(result.ok, true);
   assertEquals(result.stats.sent, 0);
-  assert(!operations.some(operation => operation.method !== 'GET'));
+  assert(!operations.some(operation => operation.method !== 'GET' && !isClaim(operation)));
 }));
 
 Deno.test('Sequências: resposta pausa com UPDATE condicional, sem upsert incompleto', () => withProcessor('resposta', async (call, operations) => {
   const result = await (await call()).json();
   assertEquals(result.ok, true);
   assertEquals(result.stats.paused, 1);
-  assertEquals(operations.filter(operation => operation.table === 'sequence_enrollments' && operation.method !== 'GET').map(operation => operation.method), ['PATCH']);
+  assertEquals(operations.filter(operation => operation.table === 'sequence_enrollments' && operation.method !== 'GET' && !isClaim(operation)).map(operation => operation.method), ['PATCH']);
 }));
 
 Deno.test('Sequências: chamada manual usa somente o usuário autenticado', () => withProcessor('ausente', async (call, operations) => {

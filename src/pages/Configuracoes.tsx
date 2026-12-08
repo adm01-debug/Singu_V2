@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
@@ -29,6 +29,7 @@ import { ConfigNotificationsTab } from './configuracoes/ConfigNotificationsTab';
 import { ConfigSecurityTab } from './configuracoes/ConfigSecurityTab';
 import { logger } from "@/lib/logger";
 import { parseApiError } from '@/lib/errorMessages';
+import { validateFileUpload } from '@/lib/fileValidation';
 
 interface ProfileData {
   first_name: string;
@@ -50,15 +51,25 @@ const Configuracoes = () => {
 
   useUnsavedChangesGuard(hasUnsavedChanges);
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (!user) return;
     const currentUser = user;
     let cancelled = false;
     const fetchProfile = async () => {
       try {
-        const { data, error } = await supabase.from('profiles').select('first_name, last_name, avatar_url').eq('id', currentUser.id).maybeSingle();
+        const { data, error } = await supabase.from('profiles').select('first_name, last_name, avatar_url, preferences').eq('id', currentUser.id).maybeSingle();
         if (cancelled) return;
-        if (data && !error) setProfile({ first_name: data.first_name || '', last_name: data.last_name || '', avatar_url: data.avatar_url });
+        if (data && !error) {
+          setProfile({ first_name: data.first_name || '', last_name: data.last_name || '', avatar_url: data.avatar_url });
+          // HF-13: as preferencias de notificacao eram estado local puro e voltavam
+          // ao padrao a cada remontagem. Agora vem de `profiles.preferences`.
+          const prefs = data.preferences as { notifications?: typeof notifications } | null;
+          if (prefs?.notifications && typeof prefs.notifications === 'object') {
+            setNotifications(prev => ({ ...prev, ...prefs.notifications }));
+          }
+        }
       } catch (error) {
         if (cancelled) return;
         const msg = error instanceof Error ? error.message : 'Erro ao buscar perfil';
@@ -82,6 +93,52 @@ const Configuracoes = () => {
       accessibleToast.error(parseApiError(error, 'Erro ao atualizar perfil'));
     }
     finally { setLoading(false); }
+  };
+
+  const handleSaveNotifications = async (next: typeof notifications) => {
+    setNotifications(next);
+    setHasUnsavedChanges(true);
+    if (!user) return;
+    try {
+      const { data } = await supabase.from('profiles').select('preferences').eq('id', user.id).maybeSingle();
+      const prefs = (data?.preferences as Record<string, unknown> | null) ?? {};
+      const { error } = await supabase.from('profiles').update({ preferences: { ...prefs, notifications: next } }).eq('id', user.id);
+      if (error) throw error;
+      setHasUnsavedChanges(false);
+    } catch (error) {
+      accessibleToast.error(parseApiError(error, 'Erro ao salvar preferencias de notificacao'));
+    }
+  };
+
+  // HF-14: o botao da camera nao tinha onClick (nao dava para trocar a foto).
+  const handleAvatarChange = async (file: File | undefined) => {
+    if (!file || !user) return;
+    if (!file.type.startsWith('image/')) { accessibleToast.error('Escolha um arquivo de imagem'); return; }
+    if (file.size > 2 * 1024 * 1024) { accessibleToast.error('A imagem deve ter no maximo 2 MB'); return; }
+    const validation = await validateFileUpload(file, { maxSizeMB: 2 });
+    if (!validation.valid) {
+      accessibleToast.error(validation.error ?? 'Arquivo inválido');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+    setLoading(true);
+    try {
+      const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const path = `${user.id}/profile-${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage.from('contact-avatars').upload(path, file, { upsert: true, contentType: file.type });
+      if (uploadError) throw uploadError;
+      const { data: pub } = supabase.storage.from('contact-avatars').getPublicUrl(path);
+      const url = pub.publicUrl;
+      const { error } = await supabase.from('profiles').update({ avatar_url: url }).eq('id', user.id);
+      if (error) throw error;
+      setProfile(prev => ({ ...prev, avatar_url: url }));
+      accessibleToast.success('Foto atualizada');
+    } catch (error) {
+      accessibleToast.error(parseApiError(error, 'Erro ao enviar a foto'));
+    } finally {
+      setLoading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
   };
 
   const userInitials = profile.first_name && profile.last_name
@@ -119,7 +176,8 @@ const Configuracoes = () => {
                   <div className="flex items-center gap-6">
                     <div className="relative">
                       <OptimizedAvatar src={profile.avatar_url} alt={`${profile.first_name} ${profile.last_name}`} fallback={userInitials} size="xl" className="border-4 border-primary/20" />
-                      <button className="absolute bottom-0 right-0 p-2 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors shadow-sm" aria-label="Alterar foto de perfil"><Camera className="w-4 h-4" /></button>
+                      <button type="button" onClick={() => fileInputRef.current?.click()} disabled={loading} className="absolute bottom-0 right-0 p-2 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors shadow-sm disabled:opacity-60" aria-label="Alterar foto de perfil"><Camera className="w-4 h-4" /></button>
+                      <input ref={fileInputRef} type="file" accept="image/*" className="hidden" data-testid="avatar-input" onChange={(e) => handleAvatarChange(e.target.files?.[0])} />
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg">{profile.first_name && profile.last_name ? `${profile.first_name} ${profile.last_name}` : 'Seu Nome'}</h3>
@@ -155,7 +213,7 @@ const Configuracoes = () => {
           <TabsContent value="training"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}><CommunicationTrainingMode /></motion.div></TabsContent>
           <TabsContent value="reports"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6"><WeeklyReportPanel /><Card><CardHeader><CardTitle className="text-base">Exportar dados</CardTitle><CardDescription>Baixe sua base em CSV ou JSON, escolhendo as colunas e o período.</CardDescription></CardHeader><CardContent className="flex flex-wrap gap-4"><div className="flex flex-col gap-1"><span className="text-xs font-medium text-muted-foreground">Contatos</span><AdvancedDataExporter entityType="contacts" /></div><div className="flex flex-col gap-1"><span className="text-xs font-medium text-muted-foreground">Empresas</span><AdvancedDataExporter entityType="companies" /></div><div className="flex flex-col gap-1"><span className="text-xs font-medium text-muted-foreground">Interações</span><AdvancedDataExporter entityType="interactions" /></div></CardContent></Card></motion.div></TabsContent>
           <TabsContent value="appearance"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6"><ThemeCustomizer /></motion.div></TabsContent>
-          <TabsContent value="notifications"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}><ConfigNotificationsTab notifications={notifications} onChange={setNotifications} /></motion.div></TabsContent>
+          <TabsContent value="notifications"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}><ConfigNotificationsTab notifications={notifications} onChange={handleSaveNotifications} /></motion.div></TabsContent>
           <TabsContent value="security"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}><ConfigSecurityTab /></motion.div></TabsContent>
           <TabsContent value="app"><TourPreferencesPanel /></TabsContent>
           <TabsContent value="custom-fields"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4"><CustomFieldsManager entityType="contact" /><CustomFieldsManager entityType="company" /><CustomFieldsManager entityType="deal" /></motion.div></TabsContent>

@@ -5,6 +5,7 @@ import { History, RotateCcw, Clock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { formatFamilyInfo } from '@/lib/familyInfo';
 
 interface Props {
   contactId: string;
@@ -53,7 +54,7 @@ export function FamilyHistoryDialog({ contactId }: Props) {
                       </Button>
                     </div>
                     <div className="p-2.5 rounded bg-muted/30 text-xs border border-border/50 italic leading-relaxed">
-                      {entry.family_info}
+                      {formatFamilyInfo(entry.family_info)}
                     </div>
                   </div>
                 </div>

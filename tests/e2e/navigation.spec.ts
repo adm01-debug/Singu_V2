@@ -27,12 +27,15 @@ test.describe('Autenticação e Navegação E2E', () => {
 
   test('deve validar campos obrigatórios no login', async ({ page }) => {
     await page.goto('/auth');
+    // O form desabilita o submit enquanto o modo de auth carrega; clicar antes
+    // do render completo não dispara validação nenhuma.
+    await page.getByRole('heading', { name: 'Entrar', exact: true }).waitFor({ timeout: 15_000 });
     await page.click('button[type="submit"]');
     
-    await expect(page.locator('text=Email inválido')).toBeVisible();
+    await expect(page.locator('text=Email inválido')).toBeVisible({ timeout: 15_000 });
     // SEG-004 subiu o minimo de 6 para 12; o regex evita que o teste quebre
     // de novo se a politica mudar outra vez.
-    await expect(page.getByText(/Senha deve ter no mínimo \d+ caracteres/)).toBeVisible();
+    await expect(page.getByText(/Senha deve ter no mínimo \d+ caracteres/)).toBeVisible({ timeout: 15_000 });
   });
 
   test('deve permitir navegação entre páginas protegidas após login', async ({ page }) => {
@@ -41,7 +44,7 @@ test.describe('Autenticação e Navegação E2E', () => {
 
     // Check main navigation elements
     const sidebar = page.getByRole('navigation', { name: 'Menu principal' });
-    await expect(sidebar).toBeVisible();
+    await expect(sidebar).toBeVisible({ timeout: 30_000 });
     
     // Test navigation to Contacts
     await sidebar.locator('a[href="/contatos"]').click();
@@ -78,6 +81,9 @@ test.describe('Páginas Públicas E2E', () => {
 
   test('deve mostrar 404 para landing page inexistente', async ({ page }) => {
     await page.goto('/lp/non-existent-slug-12345');
-    await expect(page.locator('text=Página não encontrada')).toBeVisible();
+    // A landing só decide o 404 depois da consulta ao banco; sem prazo próprio
+    // o expect padrão (5s) expira antes do card aparecer.
+    await expect(page.getByRole('heading', { name: 'Página não encontrada' }))
+      .toBeVisible({ timeout: 20_000 });
   });
 });

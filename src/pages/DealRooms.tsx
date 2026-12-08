@@ -9,12 +9,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useNavigate } from "react-router-dom";
+import { useFeatureFlag } from "@/hooks/useFeatureFlag";
 
 export default function DealRooms() {
   const [status, setStatus] = useState<DealRoomStatus | "all">("all");
   const { data = [], isLoading } = useDealRooms({ status });
   const create = useCreateDealRoom();
   const navigate = useNavigate();
+  // Feature flag consumida de verdade (B/R12): desligar em /admin/feature-flags
+  // esconde a area sem deploy. Flag ausente = area visivel (comportamento legado).
+  const { enabled: dealRoomsEnabled } = useFeatureFlag("deal_rooms");
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ title: "", deal_name: "", description: "", target_close_date: "", deal_value: "" });
 
@@ -59,6 +63,12 @@ export default function DealRooms() {
         </Dialog>
       </div>
 
+      {!dealRoomsEnabled ? (
+        <div className="text-center py-12 text-muted-foreground">
+          Deal Rooms esta desativado pelo administrador.
+        </div>
+      ) : (
+      <>
       <Tabs value={status} onValueChange={(v) => setStatus(v as DealRoomStatus | "all")}>
         <TabsList>
           <TabsTrigger value="all">Todos</TabsTrigger>
@@ -77,6 +87,8 @@ export default function DealRooms() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {data.map((r) => <DealRoomCard key={r.id} room={r} />)}
         </div>
+      )}
+      </>
       )}
     </div>
   );

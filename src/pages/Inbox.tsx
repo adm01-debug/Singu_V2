@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Header } from '@/components/layout/Header';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -159,7 +158,7 @@ function Inbox() {
   const isInboxZero = !loading && items.length === 0;
 
   return (
-    <AppLayout>
+    <>
       <SEOHead title="Inbox" description="Caixa unificada de prioridades, follow-ups e tarefas" />
       <Header title="Inbox" subtitle={loading ? 'Carregando…' : `${items.length} item${items.length === 1 ? '' : 's'} pendente${items.length === 1 ? '' : 's'}`} hideBack />
 
@@ -260,7 +259,7 @@ function Inbox() {
           )}
         </SheetContent>
       </Sheet>
-    </AppLayout>
+    </>
   );
 }
 

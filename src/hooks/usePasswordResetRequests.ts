@@ -25,14 +25,23 @@ export function usePasswordResetRequests() {
 
   const approveMutation = useMutation({
     mutationFn: async (requestId: string) => {
+      const request = requests.find((r) => r.id === requestId);
+      if (!request?.email) throw new Error('Pedido sem e-mail associado');
+      // Aprovar precisa emitir o reset de verdade, nao apenas mudar o status:
+      // dispara o e-mail de recuperacao do Supabase Auth para o solicitante.
+      const { error: mailError } = await supabase.auth.resetPasswordForEmail(request.email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (mailError) throw mailError;
       const { error } = await supabase
         .from('password_reset_requests')
         .update({ status: 'approved', approved_by: user?.id, resolved_at: new Date().toISOString() })
         .eq('id', requestId);
       if (error) throw error;
+      return request.email;
     },
-    onSuccess: () => { toast.success('Reset aprovado.'); qc.invalidateQueries({ queryKey: ['password-reset-requests'] }); },
-    onError: () => toast.error('Erro ao aprovar reset.'),
+    onSuccess: (email) => { toast.success(`Reset aprovado — link de recuperação enviado para ${email}.`); qc.invalidateQueries({ queryKey: ['password-reset-requests'] }); },
+    onError: (e: unknown) => toast.error(e instanceof Error ? `Erro ao aprovar reset: ${e.message}` : 'Erro ao aprovar reset.'),
   });
 
   const rejectMutation = useMutation({

@@ -2,22 +2,116 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 132 DEFINERs (migrations de carteira e rodízio, 2026-12-06)
+## Baseline atual — 166 DEFINERs (reconciliação com produção, 2026-12-07)
 
-O delta de +11 sobre a rodada de 2026-12-01 vem das regras do dono de 06/12/2026 (migrations
-`20261206210000` a `20261206210500`). Todas com `search_path = public, pg_catalog` e sem `EXECUTE`
-para `anon`:
+O baseline anterior era 143. O delta de **+23** é o lote de migrations que existia apenas nas branches
+absorvidas pelo agregado e só passou a valer em produção em 2026-12-07 — o ledger de
+`supabase_migrations.schema_migrations` estava 45 versões atrás do repositório (1153 contra 1194) e as
+migrations de carteira já contabilizadas no 143 estavam entre elas. Conferido em produção:
+`select count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace` = **166**, e
+`count(*) filter (where proconfig is null)` = **0** (nenhum DEFINER sem `search_path` travado).
 
-- RPCs de escrita, `EXECUTE` para `authenticated` (allowlist): `rodizio_definir_liberado(boolean)`
-  (só admin/gestor), `carteira_proteger(uuid)` e `carteira_desproteger(uuid)` (vendedor dono da
-  carteira; gestor/admin retiram), `ic_aprovar(uuid)` e `ic_reprovar(uuid, text)` (só Inteligência
-  Comercial ou admin). Cada uma checa `auth.uid()` e o papel em `user_roles` antes de escrever;
-- helpers de RLS, `EXECUTE` para `authenticated` (allowlist): `fn_usuario_app_id()` (devolve só o
-  `users.id` do próprio chamador), `fn_pode_ver_reprovadas_ic()` e `fn_eh_inteligencia_comercial()`
-  (devolvem só um booleano sobre o papel do próprio chamador);
-- funções de trigger, `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`:
-  `trg_fn_carteira_protecao_compra()`, `trg_fn_validacao_ic_compra()` (AFTER INSERT em
-  `customer_purchases`) e `trg_fn_empresa_nova_vendedor()` (AFTER INSERT em `companies`).
+Os 23 novos, por origem:
+
+- captura de contatos (`20261205200000`, `20261205210000`) — 5: `upsert_contact_from_capture`,
+  `contacts_evaluate_nurturing_triggers` e as funções de trigger `form_submissions_link_contact`,
+  `form_submissions_touchpoint_contact`, `landing_page_submissions_link_contact`. As três de trigger
+  nasceram com o `EXECUTE` default de `PUBLIC` (heredado por `anon`) e tiveram `REVOKE ALL` de
+  `PUBLIC`/`anon`/`authenticated` em `20261207120000_revoga_execute_funcoes_de_trigger.sql`;
+- nurturing — 1: `enroll_contact_in_workflow_for`;
+- RFM — 1: `trg_rfm_analysis_consolida`;
+- playbook — 2: `seed_playbook_defaults(uuid)`, `seed_playbook_defaults_on_profile()`;
+- cadastro publicado pelo Promo Champions — 1: `upsert_company_from_champion(...)`. É o ponto de entrada
+  da edge function `publish-client-to-singu` com `service_role`; `authenticated` continuava com `EXECUTE`
+  por causa do `ALTER DEFAULT PRIVILEGES` de `public` e foi revogado em
+  `20261207121000_revoga_authenticated_upsert_company_from_champion.sql`;
+- leitura de plataforma — 4: `check_ai_gateway_budget(text)`, `execute_readonly_query(text)`,
+  `execute_readonly_query(text, uuid, text)` (as duas sobrecargas) e `rate_limit_hit(text, integer, integer)`;
+- auditoria de tags de contato — 1: `log_contact_tag_changes`;
+- eventos promo-tarefas (`20261207015200`) — 4: `eventos_publicar`, `eventos_reservar_lote`,
+  `eventos_finalizar`, `eventos_receber`;
+- internos da chave PIX (os cinco RPC e o helper já estavam no 143) — 2: `fn_chave_pix_publicar_evento`,
+  `trg_pix_accounts_historico_e_eventos`;
+- RBAC — 1: `has_role_interno(uuid, app_role)`, o DEFINER que as policies usam enquanto `has_role` ficou
+  `SECURITY INVOKER` em `20261204120000`;
+- retenção LGPD — 1: `apply_retention_policies(boolean)`, que o 143 listava como "não aplicada em
+  produção" e agora está aplicada (5+1+1+2+1+4+1+4+2+1+1 = 23).
+
+> **Armadilha conhecida:** `public` tem `ALTER DEFAULT PRIVILEGES` concedendo `EXECUTE` a `authenticated` e
+> `service_role` em toda função nova (grantor `postgres`). Um `REVOKE ... FROM PUBLIC` numa migration **não
+> remove** esse grant — a função continua executável por `authenticated`. Quem cria RPC que não deve ser
+> chamada pelo app precisa revogar explicitamente de `authenticated`, como em
+> `20261207121000_revoga_authenticated_upsert_company_from_champion.sql`.
+
+### Delta de +11 da rodada de 2026-12-07 (chave PIX do fornecedor, RB-015)
+
+As migrations `20261207015200` (fila de saída do kit promo-tarefas) e `20261207015300` (chave PIX do
+fornecedor). Todas com `search_path = ''` e sem `EXECUTE` para `anon`:
+- kit de eventos, `EXECUTE` só para `service_role`: `eventos_publicar`, `eventos_reservar_lote`,
+  `eventos_finalizar`, `eventos_receber`;
+- RPCs da ficha, `EXECUTE` para `authenticated` (allowlist): `chave_pix_cadastrar` (Compras ou
+  Financeiro; titular = CNPJ do fornecedor), `chave_pix_registrar_gravacao` (só Compras),
+  `chave_pix_validar` (só Financeiro; não quem cadastrou nem quem registrou a gravação; após 24 h),
+  `chave_pix_bloquear` (Compras ou Financeiro, com motivo); helper de RLS `fn_chave_pix_tem_papel(text[])`
+  (booleano sobre o papel do próprio chamador);
+- internas, `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`: `fn_chave_pix_publicar_evento` e a
+  função de trigger `trg_pix_accounts_historico_e_eventos()` (AFTER INSERT/UPDATE em `pix_accounts`).
+
+### Telas da carteira — +8 DEFINERs (2026-12-06)
+
+O delta de +8 vem das migrations `20261206220000` a `20261206220200` (pesquisa de existência, selos,
+"Minha carteira", fila da IC e alertas). Todas com `search_path = public, pg_catalog`, `EXECUTE` só para
+`authenticated`/`service_role` (nunca `anon`) e na allowlist de `tests/rls/functions_authenticated_allowlist.sql`:
+
+- `carteira_pesquisar_existencia(text)`: exige `auth.uid()`; devolve só o veredito por empresa (nome e id
+  só quando a empresa é da carteira de quem pesquisou); grava auditoria; 30 consultas/10 min por usuário;
+- `carteira_selos(uuid[])`, `carteira_minha_listar(...)`, `carteira_minhas_vagas()`, `carteira_alertas_listar()`:
+  vendedor vê só `customers.vendedor_id = fn_usuario_app_id()`; admin/gestor veem todos;
+- `carteira_protecoes_listar(boolean)`: só admin/gestor (`fn_eh_gestor_ou_admin()`);
+- `ic_fila_listar(boolean)`: só IC, gestor e admin (`fn_pode_ver_reprovadas_ic()`);
+- `fn_eh_gestor_ou_admin()`: helper de RLS, booleano sobre o papel do próprio chamador.
+
+`carteira_gerar_alertas()` (cron) é INVOKER e só roda como service role, como `carteira_expirar_protecoes()`.
+
+### Contatos de empresa reprovada — +2 DEFINERs (2026-12-06)
+
++2 de `20261206231000`: `fn_empresa_reprovada_ic(uuid)` e `fn_contato_de_empresa_reprovada_ic(uuid)`,
+helpers de RLS com `search_path = public, pg_catalog`, `EXECUTE` só para `authenticated`/`service_role`
+(revogado de `PUBLIC`/`anon`). Só respondem sim/não se a empresa (ou a empresa do contato) do id
+informado está reprovada; são DEFINER porque a empresa reprovada é invisível ao vendedor e a policy
+precisa enxergá-la para esconder os contatos dela.
+
+### Rodada 2026-12-06 — 132 DEFINERs (migrations de carteira e rodízio)
+
+O delta de +11 sobre a rodada de 2026-12-01 é a frente de carteira e rodízio. Ficam fora da contagem enquanto a migration não for aplicada:
+
+- **retenção LGPD (não aplicada em produção)** — `apply_retention_policies(boolean)` (migration
+  `20261203120500_retencao_lgpd_restaura_e_corrige_politicas.sql`, G30 / ADR-015-1). `SECURITY DEFINER`
+  porque roda pelo `pg_cron` e precisa de `DELETE` em tabelas cujo dono é o usuário, não o agendador:
+  `search_path = public, pg_temp`, `REVOKE ALL` de `PUBLIC`, `anon` e `authenticated` e `EXECUTE` só para
+  `service_role`. Sem exposição a `anon`, logo fora da invariante 2. Recebe `p_dry_run` para contagem antes
+  de apagar;
+- **+11 carteira e rodízio** — regras do dono de 06/12/2026 (migrations `20261206210000` a
+  `20261206210500`). Todas com `search_path = public, pg_catalog` e sem `EXECUTE` para `anon`:
+  - RPCs de escrita, `EXECUTE` para `authenticated` (allowlist): `rodizio_definir_liberado(boolean)`
+    (só admin/gestor), `carteira_proteger(uuid)` e `carteira_desproteger(uuid)` (vendedor dono da
+    carteira; gestor/admin retiram), `ic_aprovar(uuid)` e `ic_reprovar(uuid, text)` (só Inteligência
+    Comercial ou admin). Cada uma checa `auth.uid()` e o papel em `user_roles` antes de escrever;
+  - helpers de RLS, `EXECUTE` para `authenticated` (allowlist): `fn_usuario_app_id()` (devolve só o
+    `users.id` do próprio chamador), `fn_pode_ver_reprovadas_ic()` e `fn_eh_inteligencia_comercial()`
+    (devolvem só um booleano sobre o papel do próprio chamador);
+  - funções de trigger, `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`:
+    `trg_fn_carteira_protecao_compra()`, `trg_fn_validacao_ic_compra()` (AFTER INSERT em
+    `customer_purchases`) e `trg_fn_empresa_nova_vendedor()` (AFTER INSERT em `companies`).
+
+A rodada de 2026-12-01 contém, entre 121 e 132, a rotina de retenção LGPD
+`apply_retention_policies()` (migration `20261202134740_retencao_lgpd_tabela_funcao_e_cron.sql`):
+percorre `data_retention_policies` ativas e apaga linhas além do prazo em cada tabela.
+`SECURITY DEFINER` porque precisa apagar em tabelas cuja RLS é por dono e a execução é do
+`pg_cron`, sem usuário logado. `SET search_path = public, pg_temp`, `REVOKE ALL` de
+`PUBLIC`/`anon`/`authenticated` e `EXECUTE` só para `service_role` — sem exposição a `anon`,
+logo fora da invariante 2. O nome da tabela e a coluna de data vêm de `format('%I', ...)` sobre
+`data_retention_policies`, cuja escrita é restrita a `admin` e `service_role`.
 
 ### Rodada 2026-12-01 — 121 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`)
 

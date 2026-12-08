@@ -1,6 +1,8 @@
 import { Badge } from '@/components/ui/badge';
 
-const APP_VERSION = '2.8.0';
+declare const __APP_VERSION__: string;
+
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev';
 
 /**
  * Badge de versão do app para exibição no footer ou settings.
@@ -16,6 +18,3 @@ export function VersionBadge() {
     </div>
   );
 }
-
- 
-export { APP_VERSION };

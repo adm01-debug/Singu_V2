@@ -363,10 +363,12 @@ function generateRecommendations(stakeholders: StakeholderData[]): string[] {
   }
 
   // Power balance
-  const avgSupport = stakeholders.reduce((sum, s) => sum + s.metrics.support, 0) / stakeholders.length;
-  if (avgSupport < 0) {
+  const avgSupport = stakeholders.length > 0
+    ? stakeholders.reduce((sum, s) => sum + s.metrics.support, 0) / stakeholders.length
+    : 0;
+  if (stakeholders.length > 0 && avgSupport < 0) {
     recommendations.push(`⚡ Suporte geral é baixo. Foque em construir relacionamentos positivos antes de avançar.`);
-  } else if (avgSupport >= 2) {
+  } else if (stakeholders.length > 0 && avgSupport >= 2) {
     recommendations.push(`✅ Boa base de suporte. Momento favorável para avançar negociações.`);
   }
 
@@ -433,17 +435,20 @@ export function useStakeholderAnalysis(
     const blockers = stakeholders.filter(s => s.metrics.support <= -2).length;
     const neutrals = stakeholders.length - champions - blockers;
 
-    const avgPower = stakeholders.reduce((sum, s) => sum + s.metrics.power, 0) / stakeholders.length;
-    const avgInterest = stakeholders.reduce((sum, s) => sum + s.metrics.interest, 0) / stakeholders.length;
-    const avgInfluence = stakeholders.reduce((sum, s) => sum + s.metrics.influence, 0) / stakeholders.length;
+    const total = stakeholders.length;
+    const avgPower = total > 0 ? stakeholders.reduce((sum, s) => sum + s.metrics.power, 0) / total : 0;
+    const avgInterest = total > 0 ? stakeholders.reduce((sum, s) => sum + s.metrics.interest, 0) / total : 0;
+    const avgInfluence = total > 0 ? stakeholders.reduce((sum, s) => sum + s.metrics.influence, 0) / total : 0;
 
     // Risk score (0-100) - higher is riskier
     const highRiskCount = stakeholders.filter(s => s.riskLevel === 'high').length;
     const mediumRiskCount = stakeholders.filter(s => s.riskLevel === 'medium').length;
-    const riskScore = Math.round(
-      ((highRiskCount * 100 + mediumRiskCount * 50) / stakeholders.length) * 
-      (blockers > champions ? 1.5 : 1)
-    );
+    const riskScore = total > 0
+      ? Math.round(
+          ((highRiskCount * 100 + mediumRiskCount * 50) / total) *
+          (blockers > champions ? 1.5 : 1)
+        )
+      : 0;
 
     const recommendations = generateRecommendations(stakeholders);
 

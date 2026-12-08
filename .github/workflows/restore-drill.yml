@@ -12,6 +12,11 @@ on:
       - scripts/migration/dr/restore-drill.sh
       - scripts/migration/dr/create-drill-backup.mjs
       - scripts/migration/dr/backup-encryption-check.sh
+      - scripts/migration/dr/replay-from-empty.sh
+      - scripts/migration/verify/tests/run-all.sh
+      - scripts/migration/verify/tests/lib.sh
+      - scripts/migration/verify/tests/scenarios/
+      - supabase/tests/replay/stub.sql
       - tests/dr/restore-drill.integration.sh
   workflow_dispatch:
 
@@ -24,7 +29,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '20'
           cache: npm
@@ -34,8 +39,34 @@ jobs:
       - name: Validar restauração e bloqueios em duas instâncias sintéticas
         run: bash tests/dr/restore-drill.integration.sh
 
-  restore:
+  replay-empty:
     needs: integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Aplicar todas as migrations num PostgreSQL vazio
+        run: bash scripts/migration/dr/replay-from-empty.sh
+
+  verify-suite:
+    needs: replay-empty
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rodar a suíte de verificação de runtime (sandbox padrão e endurecido)
+        run: bash scripts/migration/verify/tests/run-all.sh
+      - name: Guardar o relatório da suíte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-suite-report
+          path: scripts/migration/verify/tests/out/
+          if-no-files-found: warn
+          retention-days: 14
+
+  restore:
+    needs: replay-empty
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -53,7 +84,7 @@ jobs:
           mkdir -p scripts/migration/dr/out
           printf '# Teste de restauração lógica\n\nExecução: %s\nCommit: %s\n' \
             "$GITHUB_RUN_ID" "$GITHUB_SHA" > scripts/migration/dr/out/restore-drill-workflow.md
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '20'
           cache: npm

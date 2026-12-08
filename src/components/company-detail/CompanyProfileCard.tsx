@@ -85,6 +85,7 @@ export function CompanyProfileCard({
                   alt={company.nome_crm}
                   className="w-full h-full object-cover rounded-xl" 
                   containerClassName="w-full h-full"
+                  sizes="96px"
                 />
               ) : (
                 safeInitial(company.nome_crm, 'E')

@@ -52,6 +52,26 @@ export function useTouchpoints(opts: { contactId?: string; dealId?: string }) {
   });
 }
 
+export interface AttributionResult {
+  model: string;
+  allocations: Allocation[];
+  total_value: number;
+  touchpoints_count: number;
+}
+
+/** Calcula a atribuicao server-side, pela edge `attribution-calculator` (com tracing e limite proprio). */
+export function useServerAttribution() {
+  return useMutation({
+    mutationFn: async (input: { deal_id: string; model: AttributionModel; deal_value: number }): Promise<AttributionResult> => {
+      const { data, error } = await supabase.functions.invoke<{ ok: boolean; result: AttributionResult }>('attribution-calculator', { body: input });
+      if (error) throw error;
+      if (!data?.ok || !data.result) throw new Error('C?lculo de atribui??o n?o retornou resultado');
+      return data.result;
+    },
+    onError: (e: Error) => toast.error(parseApiError(e)),
+  });
+}
+
 export function useAttribution(dealId: string | undefined, model: AttributionModel = 'linear', dealValue = 0) {
   const { user } = useAuth();
   return useQuery({

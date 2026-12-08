@@ -1,0 +1,15 @@
+{
+  "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
+  "versao": "0.3.1",
+  "commit": "60900355f4aba9f38935ae75ae8a21f6bf77d9c7",
+  "pastas": {
+    "sql": {
+      "destino": "supabase/promo-tarefas",
+      "hash": "8c31b194c945c088896c94717b5e545b20b1228e28f47b3fc5f543d6126b7905",
+      "arquivos": {
+        "promo_eventos_modelo.sql": "8842efae92b837b4faf62e5ef9b16b35619cbb6eda52cdc407cda42d4d837655",
+        "promo_tarefas_modelo.sql": "a50a025b99b1977d7b7369fbd45a5da1f22134a3888c8642d1a6e7b04b29d0e4"
+      }
+    }
+  }
+}

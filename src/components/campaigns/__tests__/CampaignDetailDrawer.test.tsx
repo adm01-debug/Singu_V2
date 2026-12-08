@@ -85,14 +85,14 @@ describe('CampaignDetailDrawer', () => {
   it('shows the send CTA only for drafts and triggers mutation on click', async () => {
     const user = userEvent.setup();
     renderDrawer(makeCampaign({ status: 'draft' }));
-    const btn = screen.getByRole('button', { name: /Materializar & Enviar/i });
+    const btn = screen.getByRole('button', { name: /Preparar destinatários/i });
     await user.click(btn);
     expect(sendMutate).toHaveBeenCalledWith('c1');
   });
 
   it('hides the send CTA for sent campaigns and shows the sent timestamp', () => {
     renderDrawer(makeCampaign({ status: 'sent', sent_at: new Date(Date.now() - 60_000).toISOString() }));
-    expect(screen.queryByRole('button', { name: /Materializar & Enviar/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Preparar destinatários/i })).toBeNull();
     expect(screen.getByText(/Enviada/i)).toBeInTheDocument();
   });
 

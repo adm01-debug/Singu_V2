@@ -95,21 +95,21 @@ function getOrigin(req?: Request): string {
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": ALLOWED_ORIGINS[0],
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-lovable-timestamp, x-webhook-idempotency-key, x-lovable-signature",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-webhook-idempotency-key",
 };
 
 /** Returns CORS headers scoped to the request's origin */
 export function scopedCorsHeaders(req: Request) {
   return {
     "Access-Control-Allow-Origin": getOrigin(req),
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-trace-id, x-request-id, x-lovable-timestamp, x-webhook-idempotency-key, x-lovable-signature",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-trace-id, x-request-id, x-webhook-idempotency-key",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };
 }
 
 /** Resolve CORS headers — scoped when req is provided, static fallback otherwise */
-function resolveCors(req?: Request) {
+export function resolveCors(req?: Request) {
   if (req) return scopedCorsHeaders(req);
   return corsHeaders;
 }
@@ -201,6 +201,29 @@ export async function withAuth(req: Request): Promise<string | Response> {
 
 // ─── Sentinel value for service-role callers ───
 const SERVICE_ROLE_SENTINEL = "__SERVICE_ROLE__" as const;
+
+export interface AuthenticatedCaller { userId: string; email: string | null }
+
+/**
+ * withAuthCaller - mesma validacao da withAuth, devolvendo tambem o e-mail do JWT.
+ * Existe para funcoes que precisam repassar a identidade ao banco (ask-crm/AUDC-01).
+ */
+export async function withAuthCaller(req: Request): Promise<AuthenticatedCaller | Response> {
+  const userId = await withAuth(req);
+  if (userId instanceof Response) return userId;
+  const authHeader = req.headers.get("Authorization") ?? "";
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return { userId, email: null };
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(b64));
+    const email = typeof payload?.email === "string" ? payload.email : null;
+    return { userId, email };
+  } catch {
+    return { userId, email: null };
+  }
+}
 
 /**
  * isServiceRoleCaller — checks if the auth result came from a service-role key.
