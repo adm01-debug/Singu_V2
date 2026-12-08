@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   SUPPLIER_BLOCK_BELOW,
+  SUPPLIER_SCORE_BANDS,
+  SUPPLIER_SCORE_CONFIG_KEYS,
   SUPPLIER_SCORE_WEIGHTS,
   calculateSupplierScore,
   supplierScoreBand,
@@ -118,5 +122,48 @@ describe('supplierScoreBand', () => {
   it('o resultado traz a faixa da nota calculada', () => {
     expect(calculateSupplierScore(todos(85)).band?.label).toBe('Excelente');
     expect(calculateSupplierScore(todos(55)).band?.label).toBe('Regular');
+  });
+});
+
+/** O front espelha o banco: pesos, limite e faixas têm de bater com as migrations. */
+describe('espelho do banco', () => {
+  const lerMigration = (nome: string) => readFileSync(resolve(__dirname, '../../../supabase/migrations', nome), 'utf8');
+  const migration = lerMigration('20261208200000_nota_fornecedor_dd137.sql');
+  // ignora o cabeçalho (o ROLLBACK comentado cita os valores antigos)
+  const dd137 = migration.slice(migration.indexOf('INSERT INTO public.config_regras_negocio'));
+
+  /** Valor semeado em config_regras_negocio pela migration DD-137. */
+  const seed = (chave: string): number => {
+    const m = dd137.match(new RegExp(`\\('${chave}',\\s*'(\\d+)'`));
+    if (!m) throw new Error(`chave ${chave} não está no seed da migration`);
+    return Number(m[1]);
+  };
+
+  it('pesos e limite de bloqueio iguais ao seed da migration', () => {
+    for (const componente of Object.keys(SUPPLIER_SCORE_WEIGHTS) as Array<keyof typeof SUPPLIER_SCORE_WEIGHTS>) {
+      expect(seed(SUPPLIER_SCORE_CONFIG_KEYS[componente])).toBe(SUPPLIER_SCORE_WEIGHTS[componente]);
+    }
+    expect(seed(SUPPLIER_SCORE_CONFIG_KEYS.bloqueioAbaixo)).toBe(SUPPLIER_BLOCK_BELOW);
+  });
+
+  it('o COALESCE da função SQL usa os mesmos pesos (chave apagada não muda a regra)', () => {
+    for (const componente of Object.keys(SUPPLIER_SCORE_WEIGHTS) as Array<keyof typeof SUPPLIER_SCORE_WEIGHTS>) {
+      const chave = SUPPLIER_SCORE_CONFIG_KEYS[componente];
+      const m = dd137.match(new RegExp(`chave = '${chave}'\\), (\\d+)\\)`));
+      expect(Number(m?.[1])).toBe(SUPPLIER_SCORE_WEIGHTS[componente]);
+    }
+  });
+
+  it('faixas iguais às de supplier_qualification_config', () => {
+    const sql = lerMigration('20260329175425_create_supplier_scores_and_qualification_config.sql');
+    const linhas = [...sql.matchAll(/\('(\w+)',\s*'([^']+)',\s*'[^']*',\s*([\d.]+),\s*([\d.]+)/g)];
+    expect(linhas).toHaveLength(SUPPLIER_SCORE_BANDS.length);
+    for (const [, code, label, min] of linhas) {
+      const faixa = SUPPLIER_SCORE_BANDS.find((b) => b.code === code);
+      expect(faixa?.label).toBe(label);
+      // limite inferior exclusivo no front = score_min do banco menos 0,01 (Crítico começa em 0,00)
+      const esperado = Number(min) === 0 ? -Infinity : Math.round((Number(min) - 0.01) * 100) / 100;
+      expect(faixa?.above).toBe(esperado);
+    }
   });
 });

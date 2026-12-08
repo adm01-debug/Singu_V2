@@ -1,6 +1,12 @@
 /**
  * Nota única do fornecedor (0 a 100).
  *
+ * ESPELHO no front. A FONTE da regra é a função SQL `fn_recalcular_supplier_score`
+ * (migration 20261208200000_nota_fornecedor_dd137.sql), com os pesos em
+ * `config_regras_negocio` (chaves em SUPPLIER_SCORE_CONFIG_KEYS). Se mudar um peso, mude
+ * lá primeiro; src/domain/__tests__/supplierScore.test.ts compara estas constantes com a
+ * migration e reprova se divergirem.
+ *
  * Função pura: recebe os componentes já medidos (0–100) e devolve nota, faixa e
  * bloqueio. A medição dos componentes vem de outros sistemas (Gifts, Supply,
  * Estoki) e não é feita aqui. Independe da nota da transportadora
@@ -17,6 +23,16 @@ export const SUPPLIER_SCORE_WEIGHTS = {
 } as const;
 
 export type SupplierScoreComponent = keyof typeof SUPPLIER_SCORE_WEIGHTS;
+
+/** Chave de cada peso/limite em config_regras_negocio (fonte dos valores). */
+export const SUPPLIER_SCORE_CONFIG_KEYS = {
+  pontualidade: 'PESO_SCORE_PRAZO',
+  qualidadeTriagem: 'PESO_SCORE_QUALIDADE',
+  preco: 'PESO_SCORE_PRECO',
+  rapidezResposta: 'PESO_SCORE_RAPIDEZ',
+  flexibilidade: 'PESO_SCORE_FLEXIBILIDADE',
+  bloqueioAbaixo: 'FORNECEDOR_NOTA_BLOQUEIO_ABAIXO',
+} as const;
 
 // DD-137 (decisão do dono, 08/12/2026): nota abaixo deste valor bloqueia novas compras.
 export const SUPPLIER_BLOCK_BELOW = 50;
