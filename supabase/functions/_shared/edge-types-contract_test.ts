@@ -149,11 +149,14 @@ Deno.test("win-loss mantém relação razão muitos-para-um e razão nula sem as
 Deno.test("assinatura expirada ou pendente mantém resposta quando registro auxiliar falha", async () => {
   let expired = true;
   const writes: string[] = [];
-  await withHandler("get-signature", req => {
+  let viewPayload: Record<string, unknown> | null = null;
+  await withHandler("get-signature", async req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
-    if (req.method === "GET") return Response.json({ id: "assinatura-1", status: "pending",
+    if (req.method === "GET") return Response.json({ id: "assinatura-1", user_id: "usuario-1",
+      document_id: "documento-1", status: "pending",
       expires_at: expired ? "2000-01-01T00:00:00Z" : null });
     writes.push(table);
+    if (table === "document_views") viewPayload = JSON.parse(await req.text());
     return expired || table === "document_views" ? denied() : new Response(null, { status: 204 });
   }, async submit => {
     let response = await submit({ token: "token-teste-assinatura" });
@@ -164,6 +167,11 @@ Deno.test("assinatura expirada ou pendente mantém resposta quando registro auxi
     assertEquals(response.status, 200);
     assertEquals((await response.json()).status, "viewed");
     assertEquals(writes, ["document_signatures", "document_signatures", "document_views"]);
+    // document_id e user_id sao NOT NULL em document_views: sem eles o insert
+    // falhava silenciosamente e nenhuma visualizacao era registrada.
+    assertEquals(viewPayload?.document_id, "documento-1");
+    assertEquals(viewPayload?.user_id, "usuario-1");
+    assertEquals(viewPayload?.signature_id, "assinatura-1");
   });
 });
 
