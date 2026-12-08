@@ -6,7 +6,7 @@ Etapas:
   --baixar   lê o Bitrix e grava o cache local (JSONL.gz), retomável; não toca no Singu.
   (padrão)   SIMULAÇÃO: lê o cache e o Singu (só SELECT) e escreve RELATORIO.md + acoes.csv.
   --aplicar  grava em lotes (uma transação por lote). Exige o índice único parcial em
-             interactions(bitrix_activity_id) (migration 20261208150000); sem ele recusa.
+             interactions(bitrix_activity_id) (migration 20261208150100); sem ele recusa.
 
 Regras:
 - Idempotente pela chave bitrix_activity_id: o que já existe no Singu é pulado.
@@ -359,7 +359,7 @@ def main() -> int:
         if a.aplicar:
             if not est["unico"]:
                 print("recusado: falta o índice único em interactions(bitrix_activity_id) "
-                      "(migration 20261208150000)", file=sys.stderr)
+                      "(migration 20261208150100)", file=sys.stderr)
                 return 3
             gravar(conn, linhas, a.lote)
     print(relatorio(est, a.saida, a.aplicar))

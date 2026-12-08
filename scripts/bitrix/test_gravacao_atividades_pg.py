@@ -15,7 +15,7 @@ from pathlib import Path
 import importar_atividades_bitrix as imp
 
 URL = os.environ.get("PG_TESTE_URL")
-MIGRATION = Path(__file__).resolve().parents[2] / "supabase/migrations/20261208150000_interactions_bitrix_activity_id_unico.sql"
+MIGRATION = Path(__file__).resolve().parents[2] / "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql"
 ESQUEMA = """
 drop schema if exists public cascade; create schema public;
 create table public.users (id integer primary key, email text);
