@@ -20,10 +20,10 @@ BEGIN
     'por_vendedor', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.ticket_medio DESC NULLS LAST)
       FROM (
-        SELECT s.nome, ROUND(AVG(cu.ticket_medio), 2) as ticket_medio, COUNT(cu.id) as clientes
-        FROM salespeople s
+        SELECT s.name, ROUND(AVG(cu.ticket_medio), 2) as ticket_medio, COUNT(cu.id) as clientes
+        FROM users s
         JOIN customers cu ON cu.vendedor_id = s.id AND cu.ticket_medio > 0 AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     )
   ) INTO result;

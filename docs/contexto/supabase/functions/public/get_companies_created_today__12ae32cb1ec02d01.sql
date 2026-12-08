@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.get_companies_created_today()
 AS $function$
 BEGIN
   RETURN QUERY
-  SELECT c.id, c.nome_crm, c.cnpj, c.cidade, c.uf, c.created_at
+  SELECT c.id, c.nome_crm, c.cnpj, public.empresa_cidade(c.id), public.empresa_uf(c.id), c.created_at
   FROM companies c
   WHERE c.created_at::date = CURRENT_DATE
   AND c.deleted_at IS NULL

@@ -15,7 +15,7 @@ BEGIN
         SELECT 
           ROW_NUMBER() OVER (ORDER BY score DESC) as posicao,
           s.id,
-          s.nome,
+          s.name,
           COUNT(i.id) as interacoes,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND updated_at >= now() - (p_days || ' days')::interval AND deleted_at IS NULL) as novos_clientes,
           ROUND(
@@ -39,7 +39,7 @@ BEGIN
           END as medalha
         FROM salespeople s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at >= now() - (p_days || ' days')::interval
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         ORDER BY score DESC
       ) t
     )

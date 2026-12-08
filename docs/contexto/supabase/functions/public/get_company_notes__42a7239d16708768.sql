@@ -9,7 +9,7 @@ BEGIN
   SELECT 
     i.id,
     i.resumo_interacao as nota,
-    s.nome as vendedor_nome,
+    s.name as vendedor_nome,
     i.created_at
   FROM interactions i
   LEFT JOIN salespeople s ON s.id = i.usuario_responsavel_id

@@ -17,7 +17,7 @@ BEGIN
       'ultima', (SELECT MAX(created_at) FROM interactions WHERE company_id = p_company_id)
     ),
     'cliente', (SELECT row_to_json(cu) FROM customers cu WHERE cu.company_id = p_company_id AND cu.deleted_at IS NULL LIMIT 1),
-    'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE company_id = p_company_id AND resolved_at IS NULL)
+    'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE company_id = p_company_id AND actioned_at IS NULL)
   ) INTO result;
   
   RETURN result;

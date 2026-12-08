@@ -22,7 +22,7 @@ BEGIN
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at >= now() - interval '30 days'),
       'valor_vendas', (SELECT COALESCE(SUM(valor_total_compras), 0) FROM customers WHERE ja_comprou = true AND updated_at >= now() - interval '30 days' AND deleted_at IS NULL)
     ),
-    'alertas_criticos', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL AND prioridade = 'high'),
+    'alertas_criticos', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL AND priority = 'high'),
     'vendedores_ativos', (SELECT COUNT(DISTINCT usuario_responsavel_id) FROM interactions WHERE created_at >= now() - interval '7 days')
   ) INTO result;
   

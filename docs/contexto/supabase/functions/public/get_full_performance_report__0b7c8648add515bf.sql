@@ -21,14 +21,14 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.valor_vendas DESC NULLS LAST)
       FROM (
         SELECT 
-          s.nome,
+          s.name,
           COUNT(DISTINCT i.id) as interacoes,
           COUNT(DISTINCT i.company_id) as empresas_atendidas,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND ja_comprou = true AND updated_at::date BETWEEN p_start_date AND p_end_date AND deleted_at IS NULL) as conversoes,
           (SELECT COALESCE(SUM(valor_total_compras), 0) FROM customers WHERE vendedor_id = s.id AND ja_comprou = true AND updated_at::date BETWEEN p_start_date AND p_end_date AND deleted_at IS NULL) as valor_vendas
         FROM salespeople s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at::date BETWEEN p_start_date AND p_end_date
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'alertas', jsonb_build_object(

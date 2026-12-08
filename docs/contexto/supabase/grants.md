@@ -682,6 +682,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.carrier_evaluations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carrier_homologations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.carrier_homologations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.carrier_pracas | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.carrier_pracas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carrier_qualification_config | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.carrier_qualification_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.carrier_score_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -740,6 +742,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.company_emails | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.company_phones | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.company_phones | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.company_regime_tributario | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.company_regime_tributario | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.company_rfm_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.company_rfm_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.company_social_media | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -788,6 +792,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contact_communication_style | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_decision_making | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contact_decision_making | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contact_education | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.contact_education | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_emails | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contact_emails | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_eq_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -814,6 +820,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contact_preferences | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_preferences_audit | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contact_preferences_audit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contact_professional_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.contact_professional_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_rapport_strategy | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contact_rapport_strategy | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_relatives | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -822,6 +830,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contact_relatives_audit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_report_overrides | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contact_report_overrides | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contact_sensitive_personal_data | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.contact_sensitive_personal_data | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_social_media | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contact_social_media | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contact_time_analysis | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -842,6 +852,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.conversational_search_cache | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.coop_sistemas | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.coop_sistemas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.cooperativa_indicadores_ifdata | authenticated | INSERT, SELECT |
+| public.cooperativa_indicadores_ifdata | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.crm_alerts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.crm_alerts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.crm_automation_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1546,6 +1558,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_companies_stats | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_company_addresses | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_company_addresses | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_company_regime_atual | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_company_regime_atual | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_company_social_media | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_company_social_media | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_contact_social_media | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1558,6 +1572,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_contacts_full | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_contacts_sem_apelido | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_contacts_sem_apelido | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_cooperativa_indicadores_atual | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.vw_cooperativa_indicadores_atual | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_cooperativas_estrutura | authenticated | SELECT |
 | public.vw_cooperativas_estrutura | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_customers | authenticated | DELETE, INSERT, SELECT, UPDATE |

@@ -12,7 +12,7 @@ BEGIN
     'interacoes', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.created_at DESC)
       FROM (
-        SELECT i.id, i.tipo_interacao, i.canal, c.nome_crm, s.nome as vendedor, i.created_at
+        SELECT i.id, i.tipo_interacao, i.canal, c.nome_crm, s.name as vendedor, i.created_at
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
         LEFT JOIN salespeople s ON s.id = i.usuario_responsavel_id

@@ -14,7 +14,7 @@ BEGIN
       FROM (
         SELECT 
           s.id,
-          s.nome,
+          s.name,
           COUNT(DISTINCT i.company_id) as empresas_contatadas,
           COUNT(DISTINCT cu.company_id) FILTER (WHERE cu.cliente_ativado = true) as convertidas,
           ROUND(
@@ -22,10 +22,10 @@ BEGIN
             NULLIF(COUNT(DISTINCT i.company_id), 0) * 100, 2
           ) as taxa_resposta,
           COUNT(i.id) as total_interacoes
-        FROM salespeople s
+        FROM users s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at >= now() - (p_days || ' days')::interval
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'media_geral', (
@@ -34,7 +34,7 @@ BEGIN
         SELECT 
           COUNT(DISTINCT cu.company_id) FILTER (WHERE cu.cliente_ativado = true)::numeric / 
           NULLIF(COUNT(DISTINCT i.company_id), 0) * 100 as taxa
-        FROM salespeople s
+        FROM users s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at >= now() - (p_days || ' days')::interval
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.deleted_at IS NULL
         GROUP BY s.id

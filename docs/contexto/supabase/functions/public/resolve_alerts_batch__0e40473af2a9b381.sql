@@ -15,15 +15,15 @@ BEGIN
       USING ERRCODE = 'insufficient_privilege';
   END IF;
 
-  UPDATE alerts SET resolved_at = now()
-  WHERE id = ANY(p_alert_ids) AND resolved_at IS NULL;
+  UPDATE alerts SET actioned_at = now()
+  WHERE id = ANY(p_alert_ids) AND actioned_at IS NULL;
   GET DIAGNOSTICS affected = ROW_COUNT;
 
   SELECT jsonb_build_object(
     'success', true,
     'total_enviados', array_length(p_alert_ids, 1),
     'total_resolvidos', affected,
-    'resolved_at', now()
+    'actioned_at', now()
   ) INTO result;
 
   RETURN result;

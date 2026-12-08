@@ -21,12 +21,12 @@ BEGIN
           COUNT(*) as total_followups,
           jsonb_agg(jsonb_build_object(
             'empresa', c.nome_crm,
-            'tipo', i.tipo_interacao,
+            'tipo', i.type,
             'hora', to_char(i.data_followup, 'HH24:MI')
           ) ORDER BY i.data_followup) as followups
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
-        WHERE i.followup_pendente = true
+        WHERE (i.requer_followup AND NOT i.followup_concluido) = true
         AND i.data_followup::date BETWEEN week_start AND week_end
         AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
         GROUP BY i.data_followup::date, to_char(i.data_followup, 'Day')
@@ -35,13 +35,13 @@ BEGIN
     'resumo', jsonb_build_object(
       'total_followups', (
         SELECT COUNT(*) FROM interactions
-        WHERE followup_pendente = true
+        WHERE (requer_followup AND NOT followup_concluido) = true
         AND data_followup::date BETWEEN week_start AND week_end
         AND (p_vendedor_id IS NULL OR usuario_responsavel_id = p_vendedor_id)
       ),
       'atrasados', (
         SELECT COUNT(*) FROM interactions
-        WHERE followup_pendente = true
+        WHERE (requer_followup AND NOT followup_concluido) = true
         AND data_followup < now()
         AND (p_vendedor_id IS NULL OR usuario_responsavel_id = p_vendedor_id)
       )

@@ -54,16 +54,16 @@ BEGIN
   END IF;
 
   FOR v_linha IN
-    SELECT co.id, co.name, co.ic_reprovada_em, cu.vendedor_id, (cu.id IS NOT NULL) AS tem_carteira
+    SELECT co.id, coalesce(co.nome_fantasia, co.nome_crm) AS name, co.ic_reprovada_em, cu.vendedor_id, (cu.id IS NOT NULL) AS tem_carteira
     FROM public.companies co
     LEFT JOIN public.customers cu ON cu.company_id = co.id AND cu.deleted_at IS NULL
     WHERE co.deleted_at IS NULL
       AND (
         (v_tipo = 'CNPJ' AND co.cnpj IS NOT NULL AND regexp_replace(co.cnpj, '\D', '', 'g') = v_digitos)
-        OR (v_tipo = 'NOME' AND (co.name ILIKE v_padrao OR co.nome_fantasia ILIKE v_padrao
+        OR (v_tipo = 'NOME' AND (coalesce(co.nome_fantasia, co.nome_crm) ILIKE v_padrao OR co.nome_fantasia ILIKE v_padrao
                                  OR co.razao_social ILIKE v_padrao OR co.nome_crm ILIKE v_padrao))
       )
-    ORDER BY (co.name ILIKE v_termo) DESC, co.name
+    ORDER BY (coalesce(co.nome_fantasia, co.nome_crm) ILIKE v_termo) DESC, coalesce(co.nome_fantasia, co.nome_crm)
     LIMIT 5
   LOOP
     v_veredito := CASE

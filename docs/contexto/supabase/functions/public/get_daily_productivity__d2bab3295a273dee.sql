@@ -13,16 +13,16 @@ BEGIN
       'empresas_criadas', (SELECT COUNT(*) FROM companies WHERE created_at::date = p_date AND deleted_at IS NULL),
       'contatos_criados', (SELECT COUNT(*) FROM contacts WHERE created_at::date = p_date AND deleted_at IS NULL),
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at::date = p_date),
-      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at::date = p_date),
-      'followups_completados', (SELECT COUNT(*) FROM interactions WHERE followup_pendente = false AND updated_at::date = p_date)
+      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at::date = p_date),
+      'followups_completados', (SELECT COUNT(*) FROM interactions WHERE (requer_followup AND NOT followup_concluido) = false AND updated_at::date = p_date)
     ),
     'por_vendedor', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.interacoes DESC)
       FROM (
-        SELECT s.nome, COUNT(i.id) as interacoes
-        FROM salespeople s
+        SELECT s.name, COUNT(i.id) as interacoes
+        FROM users s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at::date = p_date
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         HAVING COUNT(i.id) > 0
       ) t
     ),

@@ -17,17 +17,17 @@ BEGIN
     'por_tipo', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.total DESC)
       FROM (
-        SELECT COALESCE(tipo_interacao, 'Não informado') as tipo, COUNT(*) as total
+        SELECT COALESCE(type, 'Não informado') as tipo, COUNT(*) as total
         FROM interactions WHERE created_at >= now() - (p_days || ' days')::interval
-        GROUP BY tipo_interacao
+        GROUP BY type
       ) t
     ),
     'por_canal', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.total DESC)
       FROM (
-        SELECT COALESCE(canal, 'Não informado') as canal, COUNT(*) as total
+        SELECT COALESCE(channel, 'Não informado') as channel, COUNT(*) as total
         FROM interactions WHERE created_at >= now() - (p_days || ' days')::interval
-        GROUP BY canal
+        GROUP BY channel
       ) t
     ),
     'media_diaria', ROUND(

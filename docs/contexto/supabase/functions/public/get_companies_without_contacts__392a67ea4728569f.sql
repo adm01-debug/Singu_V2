@@ -9,8 +9,8 @@ BEGIN
   SELECT 
     c.id as company_id,
     c.nome_crm,
-    c.cidade,
-    c.uf,
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id),
     c.created_at
   FROM companies c
   WHERE c.deleted_at IS NULL

@@ -9,14 +9,14 @@ BEGIN
   SELECT 
     c.id,
     c.nome_crm,
-    c.cep,
-    c.endereco,
-    c.cidade,
-    c.uf
+    public.empresa_cep(c.id),
+    public.empresa_logradouro(c.id),
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id)
   FROM companies c
   WHERE c.deleted_at IS NULL
-  AND c.cep LIKE p_cep_prefix || '%'
-  ORDER BY c.cep, c.nome_crm
+  AND public.empresa_cep(c.id) LIKE p_cep_prefix || '%'
+  ORDER BY public.empresa_cep(c.id), c.nome_crm
   LIMIT p_limit;
 END;
 $function$

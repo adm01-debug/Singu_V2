@@ -13,7 +13,7 @@ BEGIN
     'resumo', jsonb_build_object(
       'followups_semana', (
         SELECT COUNT(*) FROM interactions i
-        WHERE i.followup_pendente = true
+        WHERE (i.requer_followup AND NOT i.followup_concluido) = true
         AND i.data_followup >= date_trunc('week', now())
         AND i.data_followup < date_trunc('week', now()) + interval '7 days'
         AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
@@ -21,7 +21,7 @@ BEGIN
       'alertas_pendentes', (
         SELECT COUNT(*) FROM alerts a
         LEFT JOIN customers cu ON cu.company_id = a.company_id
-        WHERE a.resolved_at IS NULL
+        WHERE a.actioned_at IS NULL
         AND (p_vendedor_id IS NULL OR cu.vendedor_id = p_vendedor_id)
       ),
       'clientes_sem_contato_30d', (
@@ -39,7 +39,7 @@ BEGIN
           to_char(i.data_followup, 'Day') as dia_nome,
           COUNT(*) as followups
         FROM interactions i
-        WHERE i.followup_pendente = true
+        WHERE (i.requer_followup AND NOT i.followup_concluido) = true
         AND i.data_followup >= date_trunc('week', now())
         AND i.data_followup < date_trunc('week', now()) + interval '7 days'
         AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)

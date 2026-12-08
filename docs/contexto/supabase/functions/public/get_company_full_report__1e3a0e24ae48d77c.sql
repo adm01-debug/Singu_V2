@@ -30,7 +30,7 @@ BEGIN
     'ultimas_interacoes', (
       SELECT jsonb_agg(row_to_json(i))
       FROM (
-        SELECT tipo_interacao, canal, created_at, LEFT(resumo_interacao, 100) as resumo
+        SELECT type, channel, created_at, LEFT(resumo, 100) as resumo
         FROM interactions
         WHERE company_id = p_company_id
         ORDER BY created_at DESC

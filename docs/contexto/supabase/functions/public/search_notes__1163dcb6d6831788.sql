@@ -10,12 +10,12 @@ BEGIN
     i.id as interaction_id,
     i.company_id,
     c.nome_crm,
-    i.resumo_interacao as nota,
+    i.resumo as nota,
     i.created_at
   FROM interactions i
   JOIN companies c ON c.id = i.company_id
-  WHERE i.tipo_interacao = 'nota'
-  AND i.resumo_interacao ILIKE '%' || p_query || '%'
+  WHERE i.type = 'nota'
+  AND i.resumo ILIKE '%' || p_query || '%'
   ORDER BY i.created_at DESC
   LIMIT p_limit;
 END;

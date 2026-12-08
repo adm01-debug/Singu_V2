@@ -20,12 +20,12 @@ BEGIN
     'interactions', jsonb_build_object(
       'created', (SELECT COUNT(*) FROM interactions WHERE date_trunc('day', created_at) = p_date),
       'by_type', (
-        SELECT jsonb_object_agg(COALESCE(tipo_interacao, 'outros'), cnt)
+        SELECT jsonb_object_agg(COALESCE(type, 'outros'), cnt)
         FROM (
-          SELECT tipo_interacao, COUNT(*) as cnt 
+          SELECT type, COUNT(*) as cnt 
           FROM interactions 
           WHERE date_trunc('day', created_at) = p_date
-          GROUP BY tipo_interacao
+          GROUP BY type
         ) t
       )
     ),

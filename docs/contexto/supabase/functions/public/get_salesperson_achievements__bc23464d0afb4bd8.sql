@@ -26,7 +26,7 @@ BEGIN
   
   SELECT jsonb_build_object(
     'vendedor_id', p_vendedor_id,
-    'vendedor_nome', (SELECT nome FROM salespeople WHERE id = p_vendedor_id),
+    'vendedor_nome', (SELECT name FROM users WHERE id = p_vendedor_id),
     'metricas', jsonb_build_object(
       'total_interacoes', total_interacoes,
       'total_clientes', total_clientes,

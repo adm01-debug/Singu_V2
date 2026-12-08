@@ -19,13 +19,13 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.valor DESC)
       FROM (
         SELECT 
-          s.nome as vendedor,
+          s.name as vendedor,
           COUNT(cu.id) as clientes,
           COALESCE(SUM(cu.valor_total_compras), 0) as valor,
           COALESCE(AVG(cu.ticket_medio), 0) as ticket_medio
-        FROM salespeople s
+        FROM users s
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.updated_at::date BETWEEN p_start_date AND p_end_date AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'evolucao_diaria', (

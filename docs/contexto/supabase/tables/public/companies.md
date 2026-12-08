@@ -154,12 +154,14 @@
 | public.company_cnaes | company_cnaes_company_id_fkey | company_id | CASCADE |
 | public.company_emails | company_emails_company_id_fkey | company_id | CASCADE |
 | public.company_phones | company_phones_company_id_fkey | company_id | CASCADE |
+| public.company_regime_tributario | company_regime_tributario_company_id_fkey | company_id | CASCADE |
 | public.company_rfm_scores | company_rfm_scores_company_id_fkey | company_id | CASCADE |
 | public.company_social_media | company_social_media_company_id_fkey | company_id | CASCADE |
 | public.company_stakeholder_map | company_stakeholder_map_company_id_fkey | company_id | CASCADE |
 | public.company_territories | company_territories_company_id_fkey | company_id | CASCADE |
 | public.competitive_losses | competitive_losses_company_id_fkey | company_id | CASCADE |
 | public.contacts | contacts_company_id_fkey | company_id | SET NULL |
+| public.cooperativa_indicadores_ifdata | cooperativa_indicadores_ifdata_company_id_fkey | company_id | CASCADE |
 | public.cs_accounts | cs_accounts_company_id_fkey | company_id | SET NULL |
 | public.customer_events | customer_events_company_id_fkey | company_id | NO ACTION |
 | public.customer_health_scores | customer_health_scores_company_id_fkey | company_id | CASCADE |

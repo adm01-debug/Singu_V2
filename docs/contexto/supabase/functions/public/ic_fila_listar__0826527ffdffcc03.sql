@@ -9,7 +9,7 @@ BEGIN
     RETURN;
   END IF;
   RETURN QUERY
-  SELECT v.id, v.customer_id, v.company_id, co.name, co.cnpj, u.name, v.entrou_em, v.prazo,
+  SELECT v.id, v.customer_id, v.company_id, coalesce(co.nome_fantasia, co.nome_crm), co.cnpj, u.name, v.entrou_em, v.prazo,
          v.prazo - CURRENT_DATE, (v.status = 'PENDENTE' AND v.prazo < CURRENT_DATE),
          v.status, v.motivo, v.decidido_em
   FROM public.validacoes_ic v

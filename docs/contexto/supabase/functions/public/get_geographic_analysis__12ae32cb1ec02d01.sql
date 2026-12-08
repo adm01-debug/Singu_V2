@@ -13,7 +13,7 @@ BEGIN
       FROM (
         SELECT 
           COALESCE(
-            (SELECT uf FROM company_addresses ca WHERE ca.company_id = c.id AND ca.type = 'principal' LIMIT 1),
+            (SELECT estado FROM company_addresses ca WHERE ca.company_id = c.id AND ca.id = public.empresa_endereco_id(c.id) LIMIT 1),
             'Não informado'
           ) as state,
           COUNT(*) as cnt
@@ -28,20 +28,20 @@ BEGIN
       FROM (
         SELECT 
           ca.cidade as city,
-          ca.uf as state,
+          ca.estado as state,
           COUNT(*) as cnt
         FROM company_addresses ca
         JOIN companies c ON c.id = ca.company_id
         WHERE c.deleted_at IS NULL AND c.status = 'ativo'
-          AND ca.type = 'principal'
-        GROUP BY ca.cidade, ca.uf
+          AND ca.id = public.empresa_endereco_id(c.id)
+        GROUP BY ca.cidade, ca.estado
         ORDER BY cnt DESC
         LIMIT 20
       ) sub
     ),
     'coverage_summary', jsonb_build_object(
       'total_states', (
-        SELECT COUNT(DISTINCT uf) FROM company_addresses ca
+        SELECT COUNT(DISTINCT ca.estado) FROM company_addresses ca
         JOIN companies c ON c.id = ca.company_id WHERE c.deleted_at IS NULL
       ),
       'total_cities', (

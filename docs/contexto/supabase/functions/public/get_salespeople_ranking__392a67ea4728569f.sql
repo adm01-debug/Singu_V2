@@ -15,7 +15,7 @@ BEGIN
       FROM (
         SELECT 
           s.id as vendedor_id,
-          s.nome as vendedor_nome,
+          s.name as vendedor_nome,
           COUNT(cu.id) as total_clientes,
           COUNT(cu.id) FILTER (WHERE cu.cliente_ativado = true) as clientes_ativos,
           COALESCE(SUM(cu.valor_total_compras), 0) as total_vendas,
@@ -26,7 +26,7 @@ BEGIN
           (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= now() - interval '30 days') as interacoes_30d
         FROM salespeople s
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         ORDER BY total_vendas DESC NULLS LAST
         LIMIT p_limit
       ) t

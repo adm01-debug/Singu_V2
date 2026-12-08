@@ -6,9 +6,9 @@ CREATE OR REPLACE FUNCTION public.widget_alerts()
 AS $function$
 BEGIN
   RETURN jsonb_build_object(
-    'pendentes', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL),
-    'alta_prioridade', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL AND prioridade = 'high'),
-    'resolvidos_hoje', (SELECT COUNT(*) FROM alerts WHERE resolved_at::date = CURRENT_DATE),
+    'pendentes', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL),
+    'alta_prioridade', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL AND priority = 'high'),
+    'resolvidos_hoje', (SELECT COUNT(*) FROM alerts WHERE actioned_at::date = CURRENT_DATE),
     'criados_hoje', (SELECT COUNT(*) FROM alerts WHERE created_at::date = CURRENT_DATE)
   );
 END;

@@ -26,14 +26,14 @@ BEGIN
         SELECT 
           ROW_NUMBER() OVER (ORDER BY COALESCE(SUM(cu.valor_total_compras), 0) DESC) as posicao,
           s.id,
-          s.nome,
+          s.name,
           COUNT(i.id) as interacoes,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND ja_comprou = true AND updated_at >= date_filter AND deleted_at IS NULL) as vendas,
           COALESCE(SUM(cu.valor_total_compras), 0) as valor_total
-        FROM salespeople s
+        FROM users s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at >= date_filter
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.ja_comprou = true AND cu.updated_at >= date_filter AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         ORDER BY COALESCE(SUM(cu.valor_total_compras), 0) DESC
       ) t
     )

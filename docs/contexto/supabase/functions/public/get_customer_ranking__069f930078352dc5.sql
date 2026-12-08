@@ -16,14 +16,14 @@ BEGIN
     )::int as ranking,
     c.id as company_id,
     c.nome_crm,
-    s.nome as vendedor_nome,
+    s.name as vendedor_nome,
     cu.valor_total_compras,
     cu.total_pedidos,
     cu.ticket_medio,
     EXTRACT(DAY FROM now() - cu.created_at)::int as dias_como_cliente
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE c.deleted_at IS NULL
   AND cu.ja_comprou = true
   ORDER BY ranking

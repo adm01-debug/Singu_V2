@@ -314,6 +314,7 @@
 | public.carrier_evaluations | carrier_id | public.carriers | id | CASCADE | NO ACTION |
 | public.carrier_homologations | avaliador_id | public.users | id | NO ACTION | NO ACTION |
 | public.carrier_homologations | carrier_id | public.carriers | id | CASCADE | NO ACTION |
+| public.carrier_pracas | carrier_id | public.carriers | id | CASCADE | NO ACTION |
 | public.carrier_score_history | carrier_id | public.carriers | id | CASCADE | NO ACTION |
 | public.carrier_scores | carrier_id | public.carriers | id | CASCADE | NO ACTION |
 | public.carrier_scores | segment_code | public.carrier_qualification_config | segment_code | NO ACTION | NO ACTION |
@@ -351,6 +352,7 @@
 | public.company_cnaes | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.company_emails | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.company_phones | company_id | public.companies | id | CASCADE | NO ACTION |
+| public.company_regime_tributario | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.company_rfm_scores | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.company_rfm_scores | segment_id | public.rfm_segment_config | id | NO ACTION | NO ACTION |
 | public.company_rfm_scores | user_id | public.profiles | id | CASCADE | NO ACTION |
@@ -373,6 +375,7 @@
 | public.contact_communication_style | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_communication_style | user_id | public.profiles | id | NO ACTION | NO ACTION |
 | public.contact_decision_making | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.contact_education | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_emails | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_eq_scores | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_eq_scores | user_id | public.profiles | id | NO ACTION | NO ACTION |
@@ -386,7 +389,9 @@
 | public.contact_phones | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_predictive_roadmap | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_preferences | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.contact_professional_history | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_relatives | contact_id | public.contacts | id | CASCADE | NO ACTION |
+| public.contact_sensitive_personal_data | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_social_media | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_time_analysis | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.contact_trigger_preferences | contact_id | public.contacts | id | CASCADE | NO ACTION |
@@ -399,6 +404,7 @@
 | public.contacts | duplicate_of | public.contacts | id | NO ACTION | NO ACTION |
 | public.conversational_search_cache | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.coop_sistemas | grupo_economico_id | public.grupos_economicos | id | NO ACTION | NO ACTION |
+| public.cooperativa_indicadores_ifdata | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.crm_alerts | contact_id | public.contacts | id | CASCADE | NO ACTION |
 | public.crm_alerts | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.crm_automation_logs | contact_id | public.contacts | id | CASCADE | NO ACTION |

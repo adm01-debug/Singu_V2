@@ -13,8 +13,8 @@ DECLARE
   ja_comprou boolean;
 BEGIN
   SELECT EXTRACT(DAY FROM now() - MAX(created_at))::int INTO dias_sem_contato FROM interactions WHERE company_id = p_company_id;
-  SELECT EXISTS(SELECT 1 FROM interactions WHERE company_id = p_company_id AND followup_pendente = true AND data_followup <= now()) INTO tem_followup_pendente;
-  SELECT EXISTS(SELECT 1 FROM alerts WHERE company_id = p_company_id AND resolved_at IS NULL) INTO tem_alerta_pendente;
+  SELECT EXISTS(SELECT 1 FROM interactions WHERE company_id = p_company_id AND (requer_followup AND NOT followup_concluido) = true AND data_followup <= now()) INTO tem_followup_pendente;
+  SELECT EXISTS(SELECT 1 FROM alerts WHERE company_id = p_company_id AND actioned_at IS NULL) INTO tem_alerta_pendente;
   SELECT EXISTS(SELECT 1 FROM customers WHERE company_id = p_company_id AND cliente_ativado = true AND deleted_at IS NULL) INTO tem_cliente;
   SELECT COALESCE((SELECT cu.ja_comprou FROM customers cu WHERE cu.company_id = p_company_id AND cu.deleted_at IS NULL LIMIT 1), false) INTO ja_comprou;
   

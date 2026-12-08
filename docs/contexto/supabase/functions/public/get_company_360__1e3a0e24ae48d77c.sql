@@ -10,7 +10,7 @@ BEGIN
       'company', jsonb_build_object(
         'id', c.id, 'nome', COALESCE(c.nome_fantasia, c.nome_crm), 'cnpj', c.cnpj,
         'status', c.status, 'is_customer', c.is_customer, 'lead_score', c.lead_score,
-        'uf', c.uf, 'cidade', c.cidade
+        'uf', public.empresa_uf(c.id), 'cidade', public.empresa_cidade(c.id)
       ),
       'contacts', (SELECT jsonb_agg(jsonb_build_object('id', ct.id, 'name', ct.full_name, 'email', ct.email)) FROM contacts ct WHERE ct.company_id = c.id),
       'deals', (SELECT jsonb_agg(jsonb_build_object('id', d.id, 'titulo', d.titulo, 'valor', d.valor, 'status', d.status)) FROM deals d WHERE d.company_id = c.id),

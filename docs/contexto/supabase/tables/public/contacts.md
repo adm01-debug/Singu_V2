@@ -185,6 +185,7 @@
 | public.contact_cadence | contact_cadence_contact_id_fkey | contact_id | CASCADE |
 | public.contact_communication_style | contact_communication_style_contact_id_fkey | contact_id | CASCADE |
 | public.contact_decision_making | contact_decision_making_contact_id_fkey | contact_id | CASCADE |
+| public.contact_education | contact_education_contact_id_fkey | contact_id | CASCADE |
 | public.contact_emails | contact_emails_contact_id_fkey | contact_id | CASCADE |
 | public.contact_eq_scores | contact_eq_scores_contact_id_fkey | contact_id | CASCADE |
 | public.contact_family_history | contact_family_history_contact_id_fkey | contact_id | CASCADE |
@@ -197,7 +198,9 @@
 | public.contact_phones | contact_phones_contact_id_fkey | contact_id | CASCADE |
 | public.contact_predictive_roadmap | contact_predictive_roadmap_contact_id_fkey | contact_id | CASCADE |
 | public.contact_preferences | contact_preferences_contact_id_fkey | contact_id | CASCADE |
+| public.contact_professional_history | contact_professional_history_contact_id_fkey | contact_id | CASCADE |
 | public.contact_relatives | contact_relatives_contact_id_fkey | contact_id | CASCADE |
+| public.contact_sensitive_personal_data | contact_sensitive_personal_data_contact_id_fkey | contact_id | CASCADE |
 | public.contact_social_media | contact_social_media_contact_id_fkey | contact_id | CASCADE |
 | public.contact_time_analysis | contact_time_analysis_contact_id_fkey | contact_id | CASCADE |
 | public.contact_trigger_preferences | contact_trigger_preferences_contact_id_fkey | contact_id | CASCADE |

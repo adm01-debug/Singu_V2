@@ -426,6 +426,10 @@ Uso e tamanho em `stats.md`.
 | public.carrier_homologations | idx_carrier_homologations_carrier_created | btree | carrier_id, created_at | não | sim |  |
 | public.carrier_homologations | idx_carrier_homologations_carrier_id | btree | carrier_id | não | sim |  |
 | public.carrier_homologations | idx_carrier_homologations_status | btree | status | não | sim |  |
+| public.carrier_pracas | carrier_pracas_pkey | btree | id | sim | sim |  |
+| public.carrier_pracas | idx_carrier_pracas_carrier | btree | carrier_id | não | sim |  |
+| public.carrier_pracas | idx_carrier_pracas_uf | btree | uf | não | sim |  |
+| public.carrier_pracas | uq_carrier_pracas_praca | btree | carrier_id, uf | sim | sim |  |
 | public.carrier_qualification_config | carrier_qualification_config_pkey | btree | id | sim | sim |  |
 | public.carrier_qualification_config | carrier_qualification_config_segment_code_key | btree | segment_code | sim | sim |  |
 | public.carrier_score_history | carrier_score_history_pkey | btree | id | sim | sim |  |
@@ -521,6 +525,7 @@ Uso e tamanho em `stats.md`.
 | public.companies | idx_companies_updated_at | btree | updated_at | não | sim |  |
 | public.companies | idx_companies_user_id | btree | user_id | não | sim |  |
 | public.company_addresses | company_addresses_pkey | btree | id | sim | sim |  |
+| public.company_addresses | idx_company_addresses_canonico | btree | company_id, is_primary, updated_at, estado, cidade, cep, logradouro | não | sim |  |
 | public.company_addresses | idx_company_addresses_cep | btree | cep | não | sim |  |
 | public.company_addresses | idx_company_addresses_cidade | btree | cidade, estado | não | sim |  |
 | public.company_addresses | idx_company_addresses_cidade_ibge | btree | cidade_ibge | não | sim |  |
@@ -536,19 +541,26 @@ Uso e tamanho em `stats.md`.
 | public.company_cadences | idx_company_cadences_user_id | btree | user_id | não | sim |  |
 | public.company_cnaes | company_cnaes_company_id_cnae_codigo_key | btree | company_id, cnae_codigo | sim | sim |  |
 | public.company_cnaes | company_cnaes_pkey | btree | id | sim | sim |  |
+| public.company_cnaes | idx_company_cnaes_canonico | btree | company_id, is_principal, updated_at, cnae_codigo | não | sim |  |
 | public.company_cnaes | idx_company_cnaes_cnae | btree | cnae_codigo | não | sim |  |
 | public.company_cnaes | idx_company_cnaes_company | btree | company_id | não | sim |  |
 | public.company_emails | company_emails_company_id_email_unique | btree | company_id, email | sim | sim |  |
 | public.company_emails | company_emails_company_id_lower_email_unique | btree | company_id | sim | sim |  |
 | public.company_emails | company_emails_pkey | btree | id | sim | sim |  |
+| public.company_emails | idx_company_emails_canonico | btree | company_id, is_primary, updated_at, email | não | sim |  |
 | public.company_emails | idx_company_emails_company_id | btree | company_id | não | sim |  |
 | public.company_emails | idx_company_emails_email_lower | btree |  | não | sim |  |
 | public.company_phones | company_phones_company_id_numero_norm_unique | btree | company_id, numero_normalizado | sim | sim |  |
 | public.company_phones | company_phones_pkey | btree | id | sim | sim |  |
+| public.company_phones | idx_company_phones_canonico | btree | company_id, is_primary, updated_at, numero | não | sim |  |
 | public.company_phones | idx_company_phones_created_at | btree | created_at | não | sim |  |
 | public.company_phones | idx_company_phones_e164 | btree | numero_e164 | não | sim | `(numero_e164 IS NOT NULL)` |
 | public.company_phones | idx_company_phones_normalizado | btree | numero_normalizado | não | sim |  |
 | public.company_phones | idx_company_phones_whatsapp | btree | company_id | não | sim | `(is_whatsapp = true)` |
+| public.company_regime_tributario | company_regime_tributario_ano_unico | btree | company_id, ano_base | sim | sim |  |
+| public.company_regime_tributario | company_regime_tributario_pkey | btree | id | sim | sim |  |
+| public.company_regime_tributario | idx_company_regime_tributario_company | btree | company_id, ano_base | não | sim |  |
+| public.company_regime_tributario | idx_company_regime_tributario_regime | btree | regime, ano_base | não | sim |  |
 | public.company_rfm_scores | company_rfm_scores_pkey | btree | id | sim | sim |  |
 | public.company_rfm_scores | idx_company_rfm_scores_created_at | btree | created_at | não | sim |  |
 | public.company_rfm_scores | idx_company_rfm_scores_segment_id | btree | segment_id | não | sim |  |
@@ -621,6 +633,9 @@ Uso e tamanho em `stats.md`.
 | public.contact_communication_style | contact_communication_style_pkey | btree | id | sim | sim |  |
 | public.contact_decision_making | contact_decision_making_contact_id_key | btree | contact_id | sim | sim |  |
 | public.contact_decision_making | contact_decision_making_pkey | btree | id | sim | sim |  |
+| public.contact_education | contact_education_pkey | btree | id | sim | sim |  |
+| public.contact_education | idx_contact_education_contact | btree | contact_id | não | sim |  |
+| public.contact_education | idx_contact_education_user | btree | user_id | não | sim |  |
 | public.contact_emails | contact_emails_contact_id_email_ci_unique | btree | contact_id | sim | sim |  |
 | public.contact_emails | contact_emails_pkey | btree | id | sim | sim |  |
 | public.contact_emails | idx_contact_emails_contact_id | btree | contact_id | não | sim |  |
@@ -654,6 +669,9 @@ Uso e tamanho em `stats.md`.
 | public.contact_preferences | contact_preferences_user_id_contact_id_key | btree | user_id, contact_id | sim | sim |  |
 | public.contact_preferences | idx_cont_pref_contact | btree | contact_id | não | sim |  |
 | public.contact_preferences_audit | contact_preferences_audit_pkey | btree | id | sim | sim |  |
+| public.contact_professional_history | contact_professional_history_pkey | btree | id | sim | sim |  |
+| public.contact_professional_history | idx_contact_professional_history_contact | btree | contact_id | não | sim |  |
+| public.contact_professional_history | idx_contact_professional_history_user | btree | user_id | não | sim |  |
 | public.contact_rapport_strategy | contact_rapport_strategy_contact_id_key | btree | contact_id | sim | sim |  |
 | public.contact_rapport_strategy | contact_rapport_strategy_pkey | btree | id | sim | sim |  |
 | public.contact_relatives | contact_relatives_pkey | btree | id | sim | sim |  |
@@ -662,6 +680,7 @@ Uso e tamanho em `stats.md`.
 | public.contact_relatives_audit | contact_relatives_audit_pkey | btree | id | sim | sim |  |
 | public.contact_report_overrides | contact_report_overrides_contact_id_key | btree | contact_id | sim | sim |  |
 | public.contact_report_overrides | contact_report_overrides_pkey | btree | id | sim | sim |  |
+| public.contact_sensitive_personal_data | contact_sensitive_personal_data_pkey | btree | contact_id | sim | sim |  |
 | public.contact_social_media | contact_social_media_pkey | btree | id | sim | sim |  |
 | public.contact_social_media | idx_contact_social_contact | btree | contact_id | não | sim |  |
 | public.contact_social_media | uq_contact_social_media | btree | contact_id, plataforma | sim | sim |  |
@@ -706,6 +725,9 @@ Uso e tamanho em `stats.md`.
 | public.coop_sistemas | coop_sistemas_pkey | btree | id | sim | sim |  |
 | public.coop_sistemas | coop_sistemas_sigla_key | btree | sigla | sim | sim |  |
 | public.coop_sistemas | idx_coop_sistemas_grupo_economico_id | btree | grupo_economico_id | não | sim |  |
+| public.cooperativa_indicadores_ifdata | cooperativa_indicadores_ifdata_pkey | btree | id | sim | sim |  |
+| public.cooperativa_indicadores_ifdata | idx_cooperativa_indicadores_company | btree | company_id, data_base | não | sim |  |
+| public.cooperativa_indicadores_ifdata | uq_cooperativa_indicadores_ifdata | btree | company_id, data_base, revisao | sim | sim |  |
 | public.crm_alerts | crm_alerts_pkey | btree | id | sim | sim |  |
 | public.crm_automation_logs | crm_automation_logs_pkey | btree | id | sim | sim |  |
 | public.crm_automation_reprocess_queue | crm_automation_reprocess_queue_pkey | btree | id | sim | sim |  |

@@ -15,13 +15,13 @@ BEGIN
       FROM (
         SELECT 
           s.id,
-          s.nome,
+          s.name,
           COALESCE(SUM(cu.valor_total_compras), 0) as total_vendas,
           ROUND(COALESCE(SUM(cu.valor_total_compras), 0) * (p_taxa_comissao / 100), 2) as comissao,
           COUNT(cu.id) as clientes
-        FROM salespeople s
+        FROM users s
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.ja_comprou = true AND cu.updated_at::date BETWEEN p_start_date AND p_end_date AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'total_comissoes', (

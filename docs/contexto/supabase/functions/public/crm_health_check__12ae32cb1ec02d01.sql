@@ -17,11 +17,11 @@ BEGIN
     issues := issues || jsonb_build_object('tipo', 'warning', 'mensagem', 'Nenhuma interação nos últimos 7 dias');
   END IF;
   
-  IF (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL AND prioridade = 'high') > 10 THEN
-    issues := issues || jsonb_build_object('tipo', 'alert', 'mensagem', 'Mais de 10 alertas de alta prioridade pendentes');
+  IF (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL AND priority = 'high') > 10 THEN
+    issues := issues || jsonb_build_object('tipo', 'alert', 'mensagem', 'Mais de 10 alertas de alta priority pendentes');
   END IF;
   
-  IF (SELECT COUNT(*) FROM interactions WHERE followup_pendente = true AND data_followup < now() - interval '7 days') > 0 THEN
+  IF (SELECT COUNT(*) FROM interactions WHERE (requer_followup AND NOT followup_concluido) = true AND data_followup < now() - interval '7 days') > 0 THEN
     issues := issues || jsonb_build_object('tipo', 'alert', 'mensagem', 'Existem followups atrasados há mais de 7 dias');
   END IF;
   
@@ -33,8 +33,8 @@ BEGIN
       'contatos', (SELECT COUNT(*) FROM contacts WHERE deleted_at IS NULL),
       'clientes_ativos', (SELECT COUNT(*) FROM customers WHERE cliente_ativado = true AND deleted_at IS NULL),
       'interacoes_ultima_semana', (SELECT COUNT(*) FROM interactions WHERE created_at >= now() - interval '7 days'),
-      'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL),
-      'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE followup_pendente = true AND data_followup < now())
+      'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL),
+      'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE (requer_followup AND NOT followup_concluido) = true AND data_followup < now())
     ),
     'issues', issues,
     'ultima_interacao', (SELECT MAX(created_at) FROM interactions),

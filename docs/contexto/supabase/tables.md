@@ -249,6 +249,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.canned_responses](tables/public/canned_responses.md) | table | sim | 5 | 12 | não | SINGU: Respostas prontas/templates curtos acessíveis por shortcut (/ola, /encerrar, etc). is_shared=true para disponibilizar ao time. |
 | [public.carrier_evaluations](tables/public/carrier_evaluations.md) | table | sim | 2 | 13 | não | Avaliações de transportadoras (append-only). 5 critérios: pontualidade, conservação, preço_frete, rastreamento, cobertura. Notas 1-5. |
 | [public.carrier_homologations](tables/public/carrier_homologations.md) | table | sim | 2 | 12 | não | Histórico de homologação de transportadoras. Homologador: Logística (Thiago id=80). Status via enum carrier_homologation_status. |
+| [public.carrier_pracas](tables/public/carrier_pracas.md) | table | sim | 2 | 14 | não | Pracas (cidades atendidas) da transportadora. Fonte da verdade: carriers.cidades_atendidas e estados_atendidos passam a ser espelho mantido por trigger. Regra do dono: o cadastro MANUAL vence o automatico (API/raspagem), e o automatico exige conferencia antes de valer. |
 | [public.carrier_qualification_config](tables/public/carrier_qualification_config.md) | table | sim | 2 | 13 | não | Segmentos de classificação de transportadoras (Excelente a Crítico) com faixas de score e ações recomendadas |
 | [public.carrier_score_history](tables/public/carrier_score_history.md) | table | sim | 2 | 17 | não | Histórico de evolução do score de transportadoras. Append-only, 1 registro por recálculo. |
 | [public.carrier_scores](tables/public/carrier_scores.md) | table | sim | 2 | 17 | não | Score consolidado de transportadoras (1 registro por carrier). Recalculado via trigger após cada avaliação. |
@@ -278,6 +279,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.company_cnaes](tables/public/company_cnaes.md) | table | sim | 2 | 7 | não | Vínculo empresa ↔ CNAEs. Cada empresa tem 1 principal (is_principal=true) e N secundários. |
 | [public.company_emails](tables/public/company_emails.md) | table | sim | 6 | 14 | não | Endereços de e-mail associados a empresas, com finalidade, sinalização de principal/verificado e metadados de origem/contexto. Cada registro referencia public.companies.id. |
 | [public.company_phones](tables/public/company_phones.md) | table | sim | 6 | 16 | não | Telefones de empresas com tipo, número normalizado, ramal, departamento e indicadores de principal/WhatsApp. Cada registro referencia public.companies.id. |
+| [public.company_regime_tributario](tables/public/company_regime_tributario.md) | table | sim | 3 | 12 | não | Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta), com a fonte do dado. Uma linha por empresa e ano-base. |
 | [public.company_rfm_scores](tables/public/company_rfm_scores.md) | table | sim | 6 | 18 | não | SINGU: Scores RFM agregados por empresa |
 | [public.company_social_media](tables/public/company_social_media.md) | table | sim | 2 | 16 | não |  |
 | [public.company_stakeholder_map](tables/public/company_stakeholder_map.md) | table | sim | 6 | 16 | não | SINGU: Mapa de stakeholders por empresa (poder/interesse) |
@@ -302,6 +304,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_cadence_audit](tables/public/contact_cadence_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.contact_communication_style](tables/public/contact_communication_style.md) | table | sim | 2 | 20 | não |  |
 | [public.contact_decision_making](tables/public/contact_decision_making.md) | table | sim | 4 | 9 | não |  |
+| [public.contact_education](tables/public/contact_education.md) | table | sim | 2 | 15 | não | Formacao academica do contato (multipla). Guarda a fonte e a data do dado (linkedin/importacao/manual). |
 | [public.contact_emails](tables/public/contact_emails.md) | table | sim | 7 | 12 | não | Endereços de e-mail associados a contatos, permitindo múltiplos e-mails tipados e sinalização de principal/verificado. Cada registro referencia public.contacts.id. |
 | [public.contact_eq_scores](tables/public/contact_eq_scores.md) | table | sim | 2 | 25 | não | Scores de Inteligência Emocional (EQ) dos contatos - 4 pilares de Goleman |
 | [public.contact_family_history](tables/public/contact_family_history.md) | table | sim | 2 | 5 | não |  |
@@ -315,10 +318,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_predictive_roadmap](tables/public/contact_predictive_roadmap.md) | table | sim | 5 | 10 | não |  |
 | [public.contact_preferences](tables/public/contact_preferences.md) | table | sim | 8 | 13 | não | SINGU: Preferências pessoais de comunicação (canal, horários, restrições). |
 | [public.contact_preferences_audit](tables/public/contact_preferences_audit.md) | table | sim | 1 | 9 | não |  |
+| [public.contact_professional_history](tables/public/contact_professional_history.md) | table | sim | 2 | 15 | não | Historico profissional do contato (multiplas empresas/cargos). Guarda a fonte e a data do dado. |
 | [public.contact_rapport_strategy](tables/public/contact_rapport_strategy.md) | table | sim | 4 | 15 | não |  |
 | [public.contact_relatives](tables/public/contact_relatives.md) | table | sim | 9 | 15 | não | SINGU: Familiares e relacionados do contato para estratégias de rapport. |
 | [public.contact_relatives_audit](tables/public/contact_relatives_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.contact_report_overrides](tables/public/contact_report_overrides.md) | table | sim | 3 | 6 | não |  |
+| [public.contact_sensitive_personal_data](tables/public/contact_sensitive_personal_data.md) | table | sim | 2 | 9 | não | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao aparecer em listas, exportacoes ou consultas amplas. Valor so existe com consentimento (data e forma) registrado. Visivel apenas ao dono da carteira e ao gestor. |
 | [public.contact_social_media](tables/public/contact_social_media.md) | table | sim | 3 | 17 | não |  |
 | [public.contact_time_analysis](tables/public/contact_time_analysis.md) | table | sim | 8 | 9 | não | SINGU: Heatmap de melhores horários/dias para contatar cada lead. Grid 7x24. |
 | [public.contact_time_analysis_audit](tables/public/contact_time_analysis_audit.md) | table | sim | 1 | 9 | não |  |
@@ -329,6 +334,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.conversation_topics_catalog](tables/public/conversation_topics_catalog.md) | table | sim | 4 | 10 | não |  |
 | [public.conversational_search_cache](tables/public/conversational_search_cache.md) | table | sim | 4 | 8 | não |  |
 | [public.coop_sistemas](tables/public/coop_sistemas.md) | table | sim | 3 | 14 | não |  |
+| [public.cooperativa_indicadores_ifdata](tables/public/cooperativa_indicadores_ifdata.md) | table | sim | 2 | 19 | não | Bureau de cooperativas: numeros oficiais do Banco Central (IF.data) por data-base trimestral. APPEND-ONLY: nunca sobrescreve trimestre anterior; correcao entra como nova revisao. Cobre confederacao, central e singular. |
 | [public.crm_alerts](tables/public/crm_alerts.md) | table | sim | 1 | 10 | não |  |
 | [public.crm_automation_logs](tables/public/crm_automation_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.crm_automation_reprocess_queue](tables/public/crm_automation_reprocess_queue.md) | table | sim | 1 | 8 | não |  |
@@ -517,7 +523,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quick_notes](tables/public/quick_notes.md) | table | sim | 6 | 9 | não |  |
 | [public.ragas_scores](tables/public/ragas_scores.md) | table | sim | 2 | 15 | não |  |
 | [public.rapport_score_history](tables/public/rapport_score_history.md) | table | sim | 2 | 15 | não |  |
-| [public.rate_limit_windows](tables/public/rate_limit_windows.md) | table | sim | 0 | 4 | não |  |
+| [public.rate_limit_windows](tables/public/rate_limit_windows.md) | table | sim | 1 | 4 | não |  |
 | [public.redistribution_log](tables/public/redistribution_log.md) | table | sim | 5 | 19 | não | SINGU: Log append-only de redistribuições de carteira. Cada linha = 1 transferência de lead de um vendedor para outro, com motivo (inatividade, férias, cap excedido, manual, etc). Base para auditoria e analytics de rotação. |
 | [public.reframing_analysis](tables/public/reframing_analysis.md) | table | sim | 3 | 13 | não |  |
 | [public.reframing_analysis_audit](tables/public/reframing_analysis_audit.md) | table | sim | 1 | 9 | não |  |
@@ -603,7 +609,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.system_health_snapshots](tables/public/system_health_snapshots.md) | table | sim | 2 | 6 | não |  |
 | [public.tags](tables/public/tags.md) | table | sim | 2 | 6 | não | Tags/etiquetas para categorização |
 | [public.tasks](tables/public/tasks.md) | table | sim | 4 | 17 | não |  |
-| [public.territories](tables/public/territories.md) | table | sim | 6 | 9 | não |  |
+| [public.territories](tables/public/territories.md) | table | sim | 4 | 9 | não |  |
 | [public.territory_assignments](tables/public/territory_assignments.md) | table | sim | 6 | 4 | não |  |
 | [public.ticket_comments](tables/public/ticket_comments.md) | table | sim | 5 | 10 | não | SINGU: Comentários/mensagens em tickets. is_internal=true = nota privada (não visível ao cliente). |
 | [public.trigger_ab_tests](tables/public/trigger_ab_tests.md) | table | sim | 8 | 33 | não |  |

@@ -15,14 +15,14 @@ BEGIN
       FROM (
         SELECT 
           s.id as vendedor_id,
-          s.nome as vendedor_nome,
+          s.name as vendedor_nome,
           COUNT(*) as total_interacoes,
           -- Tempo médio entre interações por empresa
           ROUND(AVG(EXTRACT(EPOCH FROM (i.created_at - LAG(i.created_at) OVER (PARTITION BY i.company_id ORDER BY i.created_at))) / 3600), 2) as media_horas
         FROM interactions i
         JOIN salespeople s ON s.id = i.usuario_responsavel_id
         WHERE i.created_at >= start_date
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         HAVING COUNT(*) >= 5
       ) t
     ),

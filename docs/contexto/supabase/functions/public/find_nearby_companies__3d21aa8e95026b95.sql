@@ -9,15 +9,15 @@ BEGIN
   SELECT 
     c.id as company_id,
     c.nome_crm,
-    c.cep,
-    c.cidade,
-    c.uf,
+    public.empresa_cep(c.id),
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id),
     cu.valor_total_compras as valor_compras
   FROM companies c
   LEFT JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
   WHERE c.deleted_at IS NULL
-  AND c.cep LIKE p_cep_prefix || '%'
-  ORDER BY c.cep, c.nome_crm
+  AND public.empresa_cep(c.id) LIKE p_cep_prefix || '%'
+  ORDER BY public.empresa_cep(c.id), c.nome_crm
   LIMIT p_limit;
 END;
 $function$

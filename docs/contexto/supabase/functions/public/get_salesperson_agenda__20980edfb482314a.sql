@@ -16,22 +16,22 @@ BEGIN
         SELECT 
           i.id,
           i.data_followup,
-          i.tipo_interacao,
+          i.type,
           c.nome_crm,
           c.id as company_id,
-          i.resumo_interacao,
+          i.resumo,
           CASE WHEN i.data_followup < now() THEN true ELSE false END as atrasado
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
         WHERE i.usuario_responsavel_id = p_vendedor_id
-        AND i.followup_pendente = true
+        AND (i.requer_followup AND NOT i.followup_concluido) = true
         AND i.data_followup::date BETWEEN p_start_date AND p_end_date
       ) t
     ),
     'total_compromissos', (
       SELECT COUNT(*) FROM interactions 
       WHERE usuario_responsavel_id = p_vendedor_id 
-      AND followup_pendente = true 
+      AND (requer_followup AND NOT followup_concluido) = true 
       AND data_followup::date BETWEEN p_start_date AND p_end_date
     )
   ) INTO result;

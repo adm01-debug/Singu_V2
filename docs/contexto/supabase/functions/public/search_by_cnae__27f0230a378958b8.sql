@@ -10,12 +10,12 @@ BEGIN
     c.id,
     c.nome_crm,
     c.cnpj,
-    c.cnae,
-    c.cidade,
-    c.uf
+    public.empresa_cnae(c.id),
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id)
   FROM companies c
   WHERE c.deleted_at IS NULL
-  AND c.cnae LIKE '%' || p_cnae || '%'
+  AND public.empresa_cnae(c.id) LIKE '%' || p_cnae || '%'
   ORDER BY c.nome_crm
   LIMIT p_limit;
 END;

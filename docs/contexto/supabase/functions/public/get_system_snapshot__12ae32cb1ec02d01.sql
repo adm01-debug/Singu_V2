@@ -21,11 +21,11 @@ BEGIN
       'empresas_novas', (SELECT COUNT(*) FROM companies WHERE created_at >= now() - interval '24 hours' AND deleted_at IS NULL),
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at >= now() - interval '24 hours'),
       'alertas_criados', (SELECT COUNT(*) FROM alerts WHERE created_at >= now() - interval '24 hours'),
-      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at >= now() - interval '24 hours')
+      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at >= now() - interval '24 hours')
     ),
     'saude', jsonb_build_object(
-      'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL),
-      'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE followup_pendente = true AND data_followup < now()),
+      'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL),
+      'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE (requer_followup AND NOT followup_concluido) = true AND data_followup < now()),
       'empresas_sem_contato_30d', (
         SELECT COUNT(*) FROM companies c
         WHERE c.deleted_at IS NULL

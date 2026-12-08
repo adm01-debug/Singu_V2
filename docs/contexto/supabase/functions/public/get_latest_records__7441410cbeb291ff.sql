@@ -27,7 +27,7 @@ BEGIN
     SELECT jsonb_agg(row_to_json(t))
     INTO result
     FROM (
-      SELECT id, tipo_interacao, canal, created_at
+      SELECT id, type, channel, created_at
       FROM interactions
       ORDER BY created_at DESC LIMIT p_limit
     ) t;

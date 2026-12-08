@@ -64,18 +64,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:10:00 | succeeded | 0.06 | 1 row |
-| 2026-12-07 11:05:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 11:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 00:20:00 | succeeded | 0.04 | 1 row |
+| 2026-12-08 00:15:00 | succeeded | 0.11 | 1 row |
+| 2026-12-08 00:10:00 | succeeded | 0.02 | 1 row |
 
 
 ## 289 · auto_resolve_ai_gateway_alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:12:00 | succeeded | 0.00 | 1 row |
-| 2026-12-07 11:07:00 | succeeded | 0.08 | 1 row |
-| 2026-12-07 11:02:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 00:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:12:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 00:07:00 | succeeded | 0.07 | 1 row |
 
 
 ## 290 · ai-gateway-metrics-ensure-partition
@@ -107,9 +107,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:00:00 | succeeded | 0.15 | 1 row |
-| 2026-12-07 10:45:00 | succeeded | 0.29 | 1 row |
-| 2026-12-07 10:30:00 | succeeded | 0.11 | 1 row |
+| 2026-12-08 00:15:00 | succeeded | 0.23 | 1 row |
+| 2026-12-08 00:00:00 | succeeded | 0.28 | 1 row |
+| 2026-12-07 23:45:00 | succeeded | 0.23 | 1 row |
 
 
 ## 858 · cleanup_cron_job_run_details_daily
@@ -125,63 +125,63 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:10:00 | succeeded | 0.05 | 1 row |
-| 2026-12-07 11:05:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 11:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:20:00 | succeeded | 0.04 | 1 row |
+| 2026-12-08 00:15:00 | succeeded | 0.17 | 1 row |
+| 2026-12-08 00:10:00 | succeeded | 0.01 | 1 row |
 
 
 ## 2445 · singu-edge-process-webhook-dlq
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:11:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 11:06:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 11:01:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 00:21:00 | succeeded | 0.05 | 1 row |
+| 2026-12-08 00:16:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:11:00 | succeeded | 0.01 | 1 row |
 
 
 ## 2446 · singu-edge-sequence-processor
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:12:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 11:07:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 11:02:00 | succeeded | 0.04 | 1 row |
+| 2026-12-08 00:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:12:00 | succeeded | 0.04 | 1 row |
+| 2026-12-08 00:07:00 | succeeded | 0.02 | 1 row |
 
 
 ## 2447 · singu-edge-nurturing-runner
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:04:00 | succeeded | 0.07 | 1 row |
-| 2026-12-07 10:49:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 10:34:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 00:19:00 | succeeded | 0.01 | 1 row |
+| 2026-12-08 00:04:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 23:49:00 | succeeded | 0.02 | 1 row |
 
 
 ## 2448 · singu-edge-check-notifications
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:07:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 10:07:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 09:07:00 | succeeded | 0.01 | 1 row |
+| 2026-12-08 00:07:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 23:07:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 22:07:00 | succeeded | 0.04 | 1 row |
 
 
 ## 2449 · singu-edge-check-health-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 10:17:00 | succeeded | 0.05 | 1 row |
-| 2026-12-07 09:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 08:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-08 00:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 23:17:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 22:17:00 | succeeded | 0.02 | 1 row |
 
 
 ## 2450 · singu-edge-mql-evaluator
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 10:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 09:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 08:27:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 23:27:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 22:27:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 21:27:00 | succeeded | 0.03 | 1 row |
 
 
 ## 2451 · singu-edge-revops-snapshot-builder
@@ -233,45 +233,45 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 12:13:00 | succeeded | 0.07 | 1 row |
 | 2026-12-06 12:13:00 | succeeded | 0.02 | 1 row |
 | 2026-12-05 12:13:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 12:13:00 | succeeded | 0.03 | 1 row |
 
 
 ## 2457 · singu-edge-weekly-digest
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 10:23:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 09:23:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 08:23:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 23:23:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 22:23:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 21:23:00 | succeeded | 0.01 | 1 row |
 
 
 ## 2458 · check-contact-health-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-08 00:00:00 | succeeded | 1.60 | 1 row |
 | 2026-12-07 00:00:00 | succeeded | 0.60 | 1 row |
 | 2026-12-06 00:00:00 | succeeded | 0.27 | 1 row |
-| 2026-12-05 00:00:00 | succeeded | 1.44 | 1 row |
 
 
 ## 2459 · mtta-sla-breach-auto-ack-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:07:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 10:07:00 | succeeded | 0.13 | 1 row |
-| 2026-12-07 09:07:00 | succeeded | 0.04 | 1 row |
+| 2026-12-08 00:07:00 | succeeded | 0.08 | 1 row |
+| 2026-12-07 23:07:00 | succeeded | 0.13 | 1 row |
+| 2026-12-07 22:07:00 | succeeded | 0.07 | 1 row |
 
 
 ## 2460 · mtta-auto-ack-heartbeat-watchdog
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:00:00 | succeeded | 0.14 | 1 row |
-| 2026-12-07 10:30:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 10:00:00 | succeeded | 0.12 | 1 row |
+| 2026-12-08 00:00:00 | succeeded | 0.20 | 1 row |
+| 2026-12-07 23:30:00 | succeeded | 0.17 | 1 row |
+| 2026-12-07 23:00:00 | succeeded | 0.19 | 1 row |
 
 
 ## 2461 · cleanup-simulated-alerts-weekly
@@ -303,18 +303,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 11:05:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 11:00:00 | succeeded | 0.09 | 1 row |
+| 2026-12-08 00:20:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 00:15:00 | succeeded | 0.15 | 1 row |
+| 2026-12-08 00:10:00 | succeeded | 0.06 | 1 row |
 
 
 ## 2465 · singu-social-requeue-stuck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 10:25:00 | succeeded | 0.11 | 1 row |
-| 2026-12-07 09:25:00 | succeeded | 0.12 | 1 row |
-| 2026-12-07 08:25:00 | succeeded | 0.08 | 1 row |
+| 2026-12-07 23:25:00 | succeeded | 0.07 | 1 row |
+| 2026-12-07 22:25:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 21:25:00 | succeeded | 0.07 | 1 row |
 
 
 ## 3697 · singu-carteira-protecoes
@@ -338,19 +338,29 @@ _nenhum_
 
 ## 3706 · singu-edge-smart-notify
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-08 00:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 20:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 16:00:00 | succeeded | 0.07 | 1 row |
 
 
 ## 3707 · singu-edge-automation-runner
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:07:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:07:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 23:37:00 | succeeded | 0.02 | 1 row |
+| 2026-12-07 23:07:00 | succeeded | 0.06 | 1 row |
 
 
 ## 3708 · rate-limit-windows-gc
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-08 00:15:00 | succeeded | 0.07 | DELETE 0 |
+| 2026-12-08 00:00:00 | succeeded | 0.08 | DELETE 0 |
+| 2026-12-07 23:45:00 | succeeded | 0.06 | DELETE 0 |
 
 
 ## 3709 · singu-carteira-alertas
@@ -362,14 +372,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:12:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 11:09:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 11:06:00 | succeeded | 0.04 | 1 row |
+| 2026-12-08 00:21:00 | succeeded | 0.01 | 1 row |
+| 2026-12-08 00:18:00 | succeeded | 0.01 | 1 row |
+| 2026-12-08 00:15:00 | succeeded | 0.13 | 1 row |
 
 
 ## 3711 · singu-edge-process-behavioral-regen-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 11:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 11:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 00:15:00 | succeeded | 0.14 | 1 row |
+| 2026-12-08 00:10:00 | succeeded | 0.01 | 1 row |

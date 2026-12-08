@@ -22,12 +22,12 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.interacoes DESC)
       FROM (
         SELECT 
-          s.nome,
+          s.name,
           COUNT(i.id) as interacoes,
           COUNT(DISTINCT i.company_id) as empresas_atendidas
         FROM salespeople s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at::date = p_date
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         HAVING COUNT(i.id) > 0
       ) t
     ),

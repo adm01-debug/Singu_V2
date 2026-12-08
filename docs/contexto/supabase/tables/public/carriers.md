@@ -56,6 +56,7 @@
 |---|---|---|---|
 | public.carrier_evaluations | carrier_evaluations_carrier_id_fkey | carrier_id | CASCADE |
 | public.carrier_homologations | carrier_homologations_carrier_id_fkey | carrier_id | CASCADE |
+| public.carrier_pracas | carrier_pracas_carrier_id_fkey | carrier_id | CASCADE |
 | public.carrier_score_history | carrier_score_history_carrier_id_fkey | carrier_id | CASCADE |
 | public.carrier_scores | carrier_scores_carrier_id_fkey | carrier_id | CASCADE |
 

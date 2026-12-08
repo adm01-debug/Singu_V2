@@ -12,12 +12,12 @@ BEGIN
     'leads_quentes', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT c.id, c.nome_crm, c.cidade, c.uf, COUNT(i.id) as interacoes_recentes
+        SELECT c.id, c.nome_crm, public.empresa_cidade(c.id), public.empresa_uf(c.id), COUNT(i.id) as interacoes_recentes
         FROM companies c
         JOIN interactions i ON i.company_id = c.id AND i.created_at >= now() - interval '14 days'
         LEFT JOIN customers cu ON cu.company_id = c.id
         WHERE c.deleted_at IS NULL AND (cu.ja_comprou IS NULL OR cu.ja_comprou = false)
-        GROUP BY c.id, c.nome_crm, c.cidade, c.uf
+        GROUP BY c.id, c.nome_crm, public.empresa_cidade(c.id), public.empresa_uf(c.id)
         HAVING COUNT(i.id) >= 2
         ORDER BY COUNT(i.id) DESC
         LIMIT 20
@@ -39,7 +39,7 @@ BEGIN
     'empresas_sem_vendedor', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT c.id, c.nome_crm, c.cidade, c.uf
+        SELECT c.id, c.nome_crm, public.empresa_cidade(c.id), public.empresa_uf(c.id)
         FROM companies c
         LEFT JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
         WHERE c.deleted_at IS NULL AND cu.vendedor_id IS NULL

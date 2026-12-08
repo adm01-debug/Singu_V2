@@ -11,11 +11,11 @@ BEGIN
     COALESCE(c.nome_fantasia, c.nome_crm, c.razao_social)::text as company_name,
     cu.valor_total_compras::numeric as current_value,
     cu.ticket_medio::numeric as avg_ticket,
-    cu.total_compras::int as purchase_frequency,
+    cu.valor_total_compras::int as purchase_frequency,
     (
       (cu.valor_total_compras / 1000) +
-      (cu.total_compras * 10) +
-      CASE WHEN cu.ultima_compra >= CURRENT_DATE - 60 THEN 30 ELSE 0 END
+      (cu.valor_total_compras * 10) +
+      CASE WHEN cu.data_ultima_compra >= CURRENT_DATE - 60 THEN 30 ELSE 0 END
     )::numeric as upsell_score
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id

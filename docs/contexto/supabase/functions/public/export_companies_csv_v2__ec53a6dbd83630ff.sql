@@ -9,17 +9,17 @@ BEGIN
   SELECT 
     c.nome_crm,
     c.cnpj,
-    c.email,
-    c.telefone,
-    c.cidade,
-    c.uf,
+    public.empresa_email(c.id),
+    public.empresa_telefone(c.id),
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id),
     c.status::text,
-    s.nome as vendedor,
+    s.name as vendedor,
     COALESCE(cu.valor_total_compras::text, '0') as valor_compras,
     CASE WHEN cu.cliente_ativado THEN 'Sim' ELSE 'Não' END as cliente_ativo
   FROM companies c
   LEFT JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE c.deleted_at IS NULL
   AND (p_vendedor_id IS NULL OR cu.vendedor_id = p_vendedor_id)
   AND (p_status IS NULL OR c.status::text = p_status)

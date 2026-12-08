@@ -16,7 +16,7 @@ BEGIN
       FROM (
         SELECT 
           s.id as vendedor_id,
-          s.nome as vendedor_nome,
+          s.name as vendedor_nome,
           (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= start_date) as interacoes,
           (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= start_date) as empresas_contatadas,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND updated_at >= start_date) as clientes_ativados,

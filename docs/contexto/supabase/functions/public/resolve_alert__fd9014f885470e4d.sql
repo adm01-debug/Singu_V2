@@ -8,7 +8,7 @@ DECLARE
   affected int;
 BEGIN
   PERFORM public.assert_alert_access(p_alert_id);
-  UPDATE alerts SET resolved_at = now() WHERE id = p_alert_id AND resolved_at IS NULL;
+  UPDATE alerts SET actioned_at = now() WHERE id = p_alert_id AND actioned_at IS NULL;
   GET DIAGNOSTICS affected = ROW_COUNT;
   
   IF affected = 0 THEN
@@ -20,7 +20,7 @@ BEGIN
     SELECT jsonb_build_object(
       'success', true,
       'alert_id', p_alert_id,
-      'resolved_at', now(),
+      'actioned_at', now(),
       'message', 'Alerta resolvido com sucesso'
     ) INTO result;
   END IF;

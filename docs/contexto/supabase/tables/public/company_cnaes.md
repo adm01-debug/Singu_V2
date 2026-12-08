@@ -43,6 +43,7 @@
 |---|---|---|---|---|---|---|
 | company_cnaes_company_id_cnae_codigo_key | btree | company_id, cnae_codigo | sim | sim |  | `CREATE UNIQUE INDEX company_cnaes_company_id_cnae_codigo_key ON public.company_cnaes USING btree (company_id, cnae_codigo)` |
 | company_cnaes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX company_cnaes_pkey ON public.company_cnaes USING btree (id)` |
+| idx_company_cnaes_canonico | btree | company_id, is_principal, updated_at, cnae_codigo | não | sim |  | `CREATE INDEX idx_company_cnaes_canonico ON public.company_cnaes USING btree (company_id, is_principal DESC, updated_at DESC) INCLUDE (cnae_codigo)` |
 | idx_company_cnaes_cnae | btree | cnae_codigo | não | sim |  | `CREATE INDEX idx_company_cnaes_cnae ON public.company_cnaes USING btree (cnae_codigo)` |
 | idx_company_cnaes_company | btree | company_id | não | sim |  | `CREATE INDEX idx_company_cnaes_company ON public.company_cnaes USING btree (company_id)` |
 

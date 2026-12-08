@@ -10,18 +10,18 @@ BEGIN
     c.id as company_id,
     c.nome_crm,
     c.cnpj,
-    c.cidade,
-    c.uf,
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id),
     c.status::text,
-    s.nome as vendedor_nome,
+    s.name as vendedor_nome,
     cu.valor_total_compras as valor_compras
   FROM companies c
   LEFT JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE c.deleted_at IS NULL
   AND (p_query IS NULL OR c.nome_crm ILIKE '%' || p_query || '%' OR c.cnpj LIKE '%' || p_query || '%')
-  AND (p_uf IS NULL OR c.uf = p_uf)
-  AND (p_cidade IS NULL OR LOWER(c.cidade) = LOWER(p_cidade))
+  AND (p_uf IS NULL OR public.empresa_uf(c.id) = p_uf)
+  AND (p_cidade IS NULL OR LOWER(public.empresa_cidade(c.id)) = LOWER(p_cidade))
   AND (p_status IS NULL OR c.status::text = p_status)
   AND (p_vendedor_id IS NULL OR cu.vendedor_id = p_vendedor_id)
   ORDER BY c.nome_crm

@@ -16,11 +16,11 @@ BEGIN
     'hoje', jsonb_build_object(
       'empresas_novas', (SELECT COUNT(*) FROM companies WHERE created_at::date = CURRENT_DATE AND deleted_at IS NULL),
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at::date = CURRENT_DATE),
-      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at::date = CURRENT_DATE)
+      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at::date = CURRENT_DATE)
     ),
     'pendencias', jsonb_build_object(
-      'alertas', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL),
-      'followups', (SELECT COUNT(*) FROM interactions WHERE followup_pendente = true AND data_followup <= now())
+      'alertas', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL),
+      'followups', (SELECT COUNT(*) FROM interactions WHERE (requer_followup AND NOT followup_concluido) = true AND data_followup <= now())
     )
   );
 END;

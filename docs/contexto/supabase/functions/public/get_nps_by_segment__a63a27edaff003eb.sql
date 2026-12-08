@@ -10,7 +10,7 @@ BEGIN
       SELECT COALESCE(jsonb_agg(s), '[]')
       FROM (
         SELECT 
-          c.uf as segment,
+          public.empresa_uf(c.id) as segment,
           COUNT(*) as responses,
           ROUND(((COUNT(*) FILTER (WHERE cs.category = 'promoter')::numeric - 
                   COUNT(*) FILTER (WHERE cs.category = 'detractor')::numeric) / 
@@ -19,8 +19,8 @@ BEGIN
         JOIN companies c ON c.id = cs.company_id
         WHERE cs.survey_type = 'nps'
           AND cs.responded_at >= CURRENT_DATE - p_days
-          AND c.uf IS NOT NULL
-        GROUP BY c.uf
+          AND public.empresa_uf(c.id) IS NOT NULL
+        GROUP BY public.empresa_uf(c.id)
         HAVING COUNT(*) >= 3
         ORDER BY nps DESC
       ) s

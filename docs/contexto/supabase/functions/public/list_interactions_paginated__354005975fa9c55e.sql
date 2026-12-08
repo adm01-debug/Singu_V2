@@ -19,7 +19,7 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t))
       FROM (
         SELECT i.id, i.tipo_interacao, i.canal, i.resumo_interacao, i.data_followup, i.followup_pendente,
-               c.nome_crm as empresa, s.nome as vendedor, i.created_at
+               c.nome_crm as empresa, s.name as vendedor, i.created_at
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
         LEFT JOIN salespeople s ON s.id = i.usuario_responsavel_id

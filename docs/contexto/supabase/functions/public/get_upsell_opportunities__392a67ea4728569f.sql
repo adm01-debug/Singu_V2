@@ -9,7 +9,7 @@ BEGIN
   SELECT 
     c.id as company_id,
     c.nome_crm,
-    s.nome as vendedor_nome,
+    s.name as vendedor_nome,
     cu.valor_total_compras,
     cu.ticket_medio,
     cu.total_pedidos,
@@ -26,7 +26,7 @@ BEGIN
     )::int as oportunidade_score
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE c.deleted_at IS NULL
   AND cu.ja_comprou = true
   AND cu.cliente_ativado = true

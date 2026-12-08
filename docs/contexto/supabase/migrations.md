@@ -1182,6 +1182,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206210500 | [empresa_nova_vendedor_validacao_ic](migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql) | 0 |
 | 20261206211000 | [rodizio_teto_por_closer_por_execucao](migrations/20261206211000_rodizio_teto_por_closer_por_execucao.sql) | 0 |
 | 20261206220000 | [carteira_pesquisa_existencia](migrations/20261206220000_carteira_pesquisa_existencia.sql) | 0 |
+| 20261206220001 | [personas_qa_sem_papel](migrations/20261206220001_personas_qa_sem_papel.sql) | 0 |
+| 20261206220002 | [territorios_escrita_gestao_ou_responsavel](migrations/20261206220002_territorios_escrita_gestao_ou_responsavel.sql) | 0 |
 | 20261206220100 | [carteira_situacao_selos_e_listas](migrations/20261206220100_carteira_situacao_selos_e_listas.sql) | 0 |
 | 20261206220200 | [carteira_alertas_saida_e_primeiro_contato](migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql) | 0 |
 | 20261206230000 | [gestor_comercial_ve_tudo](migrations/20261206230000_gestor_comercial_ve_tudo.sql) | 0 |
@@ -1198,3 +1200,18 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207040000 | [liga_gatilho_espelho_contatos](migrations/20261207040000_liga_gatilho_espelho_contatos.sql) | 0 |
 | 20261207090000 | [historico_whatsapp_zapp_web](migrations/20261207090000_historico_whatsapp_zapp_web.sql) | 0 |
 | 20261207100000 | [rls_hardening_zz_rt_pol_trigger_templates_stg](migrations/20261207100000_rls_hardening_zz_rt_pol_trigger_templates_stg.sql) | 0 |
+| 20261207120000 | [revoga_execute_funcoes_de_trigger](migrations/20261207120000_revoga_execute_funcoes_de_trigger.sql) | 0 |
+| 20261207121000 | [revoga_authenticated_upsert_company_from_champion](migrations/20261207121000_revoga_authenticated_upsert_company_from_champion.sql) | 0 |
+| 20261207140000 | [contatos_formacao_historico_religiao](migrations/20261207140000_contatos_formacao_historico_religiao.sql) | 0 |
+| 20261207140100 | [endurece_policies_dados_pessoais](migrations/20261207140100_endurece_policies_dados_pessoais.sql) | 0 |
+| 20261207150000 | [carrier_pracas](migrations/20261207150000_carrier_pracas.sql) | 0 |
+| 20261207151000 | [cooperativa_indicadores_ifdata](migrations/20261207151000_cooperativa_indicadores_ifdata.sql) | 0 |
+| 20261207152000 | [company_regime_tributario](migrations/20261207152000_company_regime_tributario.sql) | 0 |
+| 20261207170000 | [rate_limit_windows_service_policy](migrations/20261207170000_rate_limit_windows_service_policy.sql) | 0 |
+| 20261207180000 | [funcoes_salespeople_coluna_name](migrations/20261207180000_funcoes_salespeople_coluna_name.sql) | 0 |
+| 20261207181000 | [carteira_nome_empresa_canonico](migrations/20261207181000_carteira_nome_empresa_canonico.sql) | 0 |
+| 20261207182000 | [funcoes_vendedor_users](migrations/20261207182000_funcoes_vendedor_users.sql) | 0 |
+| 20261207183000 | [empresa_contato_endereco_canonico](migrations/20261207183000_empresa_contato_endereco_canonico.sql) | 0 |
+| 20261207188000 | [empresa_uf_sem_alias](migrations/20261207188000_empresa_uf_sem_alias.sql) | 0 |
+| 20261207190000 | [funcoes_empresa_restantes](migrations/20261207190000_funcoes_empresa_restantes.sql) | 0 |
+| 20261207192000 | [funcoes_metricas_alertas_interacao](migrations/20261207192000_funcoes_metricas_alertas_interacao.sql) | 0 |

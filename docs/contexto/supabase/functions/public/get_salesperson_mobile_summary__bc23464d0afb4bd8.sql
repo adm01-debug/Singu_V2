@@ -14,8 +14,8 @@ BEGIN
       'empresas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at::date = CURRENT_DATE)
     ),
     'pendencias', jsonb_build_object(
-      'followups', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND followup_pendente = true),
-      'atrasados', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND followup_pendente = true AND data_followup < now())
+      'followups', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND (requer_followup AND NOT followup_concluido) = true),
+      'atrasados', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND (requer_followup AND NOT followup_concluido) = true AND data_followup < now())
     ),
     'carteira', jsonb_build_object(
       'clientes', (SELECT COUNT(*) FROM customers WHERE vendedor_id = p_vendedor_id AND deleted_at IS NULL),

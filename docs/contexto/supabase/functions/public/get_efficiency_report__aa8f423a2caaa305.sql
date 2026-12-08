@@ -39,14 +39,14 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.taxa_conversao DESC NULLS LAST)
       FROM (
         SELECT 
-          s.nome as vendedor,
+          s.name as vendedor,
           (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= start_date) as interacoes,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND updated_at >= start_date AND deleted_at IS NULL) as ativados,
           ROUND(
             (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND updated_at >= start_date AND deleted_at IS NULL)::numeric /
             NULLIF((SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = s.id AND created_at >= start_date), 0) * 100, 2
           ) as taxa_conversao
-        FROM salespeople s
+        FROM users s
       ) t
     )
   ) INTO result;

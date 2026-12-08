@@ -20,14 +20,14 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.total DESC)
       FROM (
         SELECT 
-          s.nome as vendedor,
+          s.name as vendedor,
           COUNT(cu.id) as total,
           COUNT(cu.id) FILTER (WHERE cu.cliente_ativado = true) as ativados,
           COUNT(cu.id) FILTER (WHERE cu.ja_comprou = true) as compradores,
           COALESCE(SUM(cu.valor_total_compras), 0) as valor
-        FROM salespeople s
+        FROM users s
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.created_at >= start_date AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'lista_novos', (
@@ -36,14 +36,14 @@ BEGIN
         SELECT 
           cu.id,
           c.nome_crm,
-          s.nome as vendedor,
+          s.name as vendedor,
           cu.cliente_ativado,
           cu.ja_comprou,
           cu.valor_total_compras,
           cu.created_at
         FROM customers cu
         JOIN companies c ON c.id = cu.company_id
-        LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+        LEFT JOIN users s ON s.id = cu.vendedor_id
         WHERE cu.created_at >= start_date AND cu.deleted_at IS NULL
         LIMIT 50
       ) t

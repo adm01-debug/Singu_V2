@@ -15,14 +15,14 @@ BEGIN
       'contatos_novos', (SELECT COUNT(*) FROM contacts WHERE created_at::date = CURRENT_DATE AND deleted_at IS NULL),
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at::date = CURRENT_DATE),
       'alertas_criados', (SELECT COUNT(*) FROM alerts WHERE created_at::date = CURRENT_DATE),
-      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at::date = CURRENT_DATE)
+      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at::date = CURRENT_DATE)
     ),
     'destaques', jsonb_build_object(
       'vendedor_mais_ativo', (
-        SELECT jsonb_build_object('nome', s.nome, 'interacoes', COUNT(i.id))
-        FROM salespeople s
+        SELECT jsonb_build_object('nome', s.name, 'interacoes', COUNT(i.id))
+        FROM users s
         JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at::date = CURRENT_DATE
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         ORDER BY COUNT(i.id) DESC
         LIMIT 1
       ),
@@ -36,8 +36,8 @@ BEGIN
       )
     ),
     'pendencias', jsonb_build_object(
-      'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE followup_pendente = true AND data_followup < CURRENT_DATE),
-      'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE resolved_at IS NULL)
+      'followups_atrasados', (SELECT COUNT(*) FROM interactions WHERE (requer_followup AND NOT followup_concluido) = true AND data_followup < CURRENT_DATE),
+      'alertas_pendentes', (SELECT COUNT(*) FROM alerts WHERE actioned_at IS NULL)
     )
   ) INTO result;
   

@@ -59,6 +59,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | company_addresses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX company_addresses_pkey ON public.company_addresses USING btree (id)` |
+| idx_company_addresses_canonico | btree | company_id, is_primary, updated_at, estado, cidade, cep, logradouro | não | sim |  | `CREATE INDEX idx_company_addresses_canonico ON public.company_addresses USING btree (company_id, is_primary DESC, updated_at DESC) INCLUDE (estado, cidade, cep, logradouro)` |
 | idx_company_addresses_cep | btree | cep | não | sim |  | `CREATE INDEX idx_company_addresses_cep ON public.company_addresses USING btree (cep)` |
 | idx_company_addresses_cidade | btree | cidade, estado | não | sim |  | `CREATE INDEX idx_company_addresses_cidade ON public.company_addresses USING btree (cidade, estado)` |
 | idx_company_addresses_cidade_ibge | btree | cidade_ibge | não | sim |  | `CREATE INDEX idx_company_addresses_cidade_ibge ON public.company_addresses USING btree (cidade_ibge)` |

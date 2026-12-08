@@ -12,7 +12,7 @@ BEGIN
     'ultima_hora', jsonb_build_object(
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at >= now() - interval '1 hour'),
       'alertas_criados', (SELECT COUNT(*) FROM alerts WHERE created_at >= now() - interval '1 hour'),
-      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at >= now() - interval '1 hour')
+      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at >= now() - interval '1 hour')
     ),
     'hoje', jsonb_build_object(
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE created_at::date = CURRENT_DATE),
@@ -22,10 +22,10 @@ BEGIN
     'vendedores_ativos_hoje', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT s.nome, COUNT(i.id) as interacoes_hoje
-        FROM salespeople s
+        SELECT s.name, COUNT(i.id) as interacoes_hoje
+        FROM users s
         JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at::date = CURRENT_DATE
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
         ORDER BY COUNT(i.id) DESC
         LIMIT 5
       ) t

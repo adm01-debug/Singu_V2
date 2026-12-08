@@ -32,7 +32,7 @@ BEGIN
     AND s.proxima_rotacao_closer <= CURRENT_DATE + 90;
 
   RETURN QUERY
-  (SELECT 'SAIDA'::text, x.customer_id, x.company_id, co.name, x.vendedor_id, u.name, x.dias_para_sair,
+  (SELECT 'SAIDA'::text, x.customer_id, x.company_id, coalesce(co.nome_fantasia, co.nome_crm), x.vendedor_id, u.name, x.dias_para_sair,
           CASE WHEN x.dias_para_sair <= 15 THEN 15 WHEN x.dias_para_sair <= 30 THEN 30
                WHEN x.dias_para_sair <= 60 THEN 60 ELSE 90 END,
           x.saida_em, x.rodizio_trava
@@ -40,10 +40,10 @@ BEGIN
    LEFT JOIN public.companies co ON co.id = x.company_id
    LEFT JOIN public.users u ON u.id = x.vendedor_id
    WHERE x.saida_tipo = 'RODIZIO' AND x.dias_para_sair <= 90
-   ORDER BY x.dias_para_sair, co.name
+   ORDER BY x.dias_para_sair, coalesce(co.nome_fantasia, co.nome_crm)
    LIMIT 500)
   UNION ALL
-  (SELECT 'PRIMEIRO_CONTATO'::text, c.id, c.company_id, co.name, c.vendedor_id, u.name,
+  (SELECT 'PRIMEIRO_CONTATO'::text, c.id, c.company_id, coalesce(co.nome_fantasia, co.nome_crm), c.vendedor_id, u.name,
           CURRENT_DATE - h.data_inicio, v_aviso_dias, h.data_inicio, v_trava
    FROM public.customer_ownership_history h
    JOIN public.customers c ON c.id = h.customer_id AND c.vendedor_id = h.vendedor_id

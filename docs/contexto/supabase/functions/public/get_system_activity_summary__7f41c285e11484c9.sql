@@ -15,7 +15,7 @@ BEGIN
       'empresas_criadas', (SELECT COUNT(*) FROM companies WHERE created_at >= now() - (p_hours || ' hours')::interval AND deleted_at IS NULL),
       'contatos_criados', (SELECT COUNT(*) FROM contacts WHERE created_at >= now() - (p_hours || ' hours')::interval AND deleted_at IS NULL),
       'alertas_criados', (SELECT COUNT(*) FROM alerts WHERE created_at >= now() - (p_hours || ' hours')::interval),
-      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE resolved_at >= now() - (p_hours || ' hours')::interval)
+      'alertas_resolvidos', (SELECT COUNT(*) FROM alerts WHERE actioned_at >= now() - (p_hours || ' hours')::interval)
     ),
     'usuarios_ativos', (
       SELECT jsonb_agg(DISTINCT usuario_responsavel_id)

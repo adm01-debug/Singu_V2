@@ -11,10 +11,10 @@ BEGIN
     c.nome_crm,
     cu.valor_total_compras as valor_compras,
     cu.total_pedidos,
-    s.nome as vendedor
+    s.name as vendedor
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE c.deleted_at IS NULL
   AND cu.valor_total_compras >= p_min
   AND (p_max IS NULL OR cu.valor_total_compras <= p_max)

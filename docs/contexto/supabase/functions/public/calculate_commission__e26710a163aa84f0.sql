@@ -20,7 +20,7 @@ BEGIN
   
   SELECT jsonb_build_object(
     'vendedor_id', p_vendedor_id,
-    'vendedor_nome', (SELECT nome FROM salespeople WHERE id = p_vendedor_id),
+    'vendedor_nome', (SELECT name FROM users WHERE id = p_vendedor_id),
     'periodo', jsonb_build_object('inicio', p_start_date, 'fim', p_end_date),
     'total_vendas', ROUND(total_vendas, 2),
     'taxa_comissao', p_taxa_comissao,

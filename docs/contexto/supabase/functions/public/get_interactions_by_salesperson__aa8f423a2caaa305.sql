@@ -8,13 +8,13 @@ BEGIN
   RETURN QUERY
   SELECT 
     s.id as vendedor_id,
-    s.nome as vendedor_nome,
+    s.name as vendedor_nome,
     COUNT(i.id) as total_interacoes,
     COUNT(DISTINCT i.company_id) as empresas_atendidas,
     ROUND(COUNT(i.id)::numeric / p_days, 2) as media_por_dia
-  FROM salespeople s
+  FROM users s
   LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at >= now() - (p_days || ' days')::interval
-  GROUP BY s.id, s.nome
+  GROUP BY s.id, s.name
   ORDER BY total_interacoes DESC;
 END;
 $function$

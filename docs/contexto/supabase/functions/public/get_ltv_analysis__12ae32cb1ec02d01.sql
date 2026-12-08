@@ -52,10 +52,10 @@ BEGIN
           c.nome_crm,
           cu.valor_total_compras,
           cu.total_pedidos,
-          s.nome as vendedor
+          s.name as vendedor
         FROM customers cu
         JOIN companies c ON c.id = cu.company_id
-        LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+        LEFT JOIN users s ON s.id = cu.vendedor_id
         WHERE cu.ja_comprou = true AND cu.deleted_at IS NULL
         ORDER BY cu.valor_total_compras DESC NULLS LAST
         LIMIT 10

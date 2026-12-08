@@ -20,7 +20,7 @@ BEGIN
     SELECT jsonb_build_object(
       'periodo', p_period,
       'vendedor_id', p_vendedor_id,
-      'vendedor_nome', (SELECT nome FROM salespeople WHERE id = p_vendedor_id),
+      'vendedor_nome', (SELECT name FROM users WHERE id = p_vendedor_id),
       'metricas', jsonb_build_object(
         'interacoes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at >= date_filter),
         'empresas_atendidas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at >= date_filter),

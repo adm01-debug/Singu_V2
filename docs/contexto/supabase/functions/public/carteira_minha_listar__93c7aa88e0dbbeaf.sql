@@ -17,14 +17,14 @@ BEGIN
   FROM public.customers c
   JOIN public.companies co ON co.id = c.company_id
   WHERE c.vendedor_id = v_vendedor AND c.deleted_at IS NULL AND co.deleted_at IS NULL
-    AND (v_busca IS NULL OR co.name ILIKE '%' || v_busca || '%' OR co.cnpj LIKE '%' || v_busca || '%');
+    AND (v_busca IS NULL OR coalesce(co.nome_fantasia, co.nome_crm) ILIKE '%' || v_busca || '%' OR co.cnpj LIKE '%' || v_busca || '%');
 
   IF v_ids IS NULL THEN
     RETURN;
   END IF;
 
   RETURN QUERY
-  SELECT s.customer_id, s.company_id, co.name, s.situacao, s.dias_sem_compra, s.dias_na_carteira,
+  SELECT s.customer_id, s.company_id, coalesce(co.nome_fantasia, co.nome_crm), s.situacao, s.dias_sem_compra, s.dias_na_carteira,
          s.protegida, s.protecao_expira_em, s.saida_em, s.dias_para_sair, s.saida_tipo, s.rodizio_trava,
          count(*) OVER ()
   FROM public.fn_carteira_situacao(v_ids) s
@@ -32,7 +32,7 @@ BEGIN
   WHERE p_filtro IS NULL
      OR (p_filtro = 'PROTEGIDAS' AND s.protegida)
      OR (p_filtro = 'SAINDO' AND s.dias_para_sair IS NOT NULL AND s.dias_para_sair <= 90)
-  ORDER BY s.protegida DESC, s.dias_para_sair ASC NULLS LAST, co.name
+  ORDER BY s.protegida DESC, s.dias_para_sair ASC NULLS LAST, coalesce(co.nome_fantasia, co.nome_crm)
   LIMIT LEAST(GREATEST(COALESCE(p_limit, 50), 1), 200) OFFSET GREATEST(COALESCE(p_offset, 0), 0);
 END;
 $function$

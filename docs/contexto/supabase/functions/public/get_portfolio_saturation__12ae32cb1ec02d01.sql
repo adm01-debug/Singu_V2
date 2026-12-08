@@ -14,7 +14,7 @@ BEGIN
       FROM (
         SELECT 
           s.id,
-          s.nome,
+          s.name,
           COUNT(cu.id) as total_clientes,
           COUNT(cu.id) FILTER (WHERE cu.cliente_ativado = true) as ativos,
           ROUND(COALESCE(SUM(cu.valor_total_compras), 0), 2) as valor_carteira,
@@ -24,9 +24,9 @@ BEGIN
             WHEN COUNT(cu.id) >= 20 THEN 'medio'
             ELSE 'baixo'
           END as nivel_saturacao
-        FROM salespeople s
+        FROM users s
         LEFT JOIN customers cu ON cu.vendedor_id = s.id AND cu.deleted_at IS NULL
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'sem_vendedor', (SELECT COUNT(*) FROM customers WHERE vendedor_id IS NULL AND deleted_at IS NULL),

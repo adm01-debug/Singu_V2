@@ -9,7 +9,7 @@ DECLARE
 BEGIN
   SELECT jsonb_build_object(
     'vendedor_id', p_vendedor_id,
-    'vendedor_nome', (SELECT nome FROM salespeople WHERE id = p_vendedor_id),
+    'vendedor_nome', (SELECT name FROM users WHERE id = p_vendedor_id),
     'periodo_meses', p_months,
     'evolucao_mensal', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.mes)

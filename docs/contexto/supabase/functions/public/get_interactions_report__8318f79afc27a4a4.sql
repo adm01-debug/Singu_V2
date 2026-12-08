@@ -16,23 +16,23 @@ BEGIN
       AND (p_vendedor_id IS NULL OR usuario_responsavel_id = p_vendedor_id)
     ),
     'por_tipo', (
-      SELECT jsonb_object_agg(COALESCE(tipo_interacao, 'outros'), cnt)
+      SELECT jsonb_object_agg(COALESCE(type, 'outros'), cnt)
       FROM (
-        SELECT tipo_interacao, COUNT(*) as cnt 
+        SELECT type, COUNT(*) as cnt 
         FROM interactions 
         WHERE created_at BETWEEN p_start_date AND p_end_date
         AND (p_vendedor_id IS NULL OR usuario_responsavel_id = p_vendedor_id)
-        GROUP BY tipo_interacao
+        GROUP BY type
       ) t
     ),
     'por_canal', (
-      SELECT jsonb_object_agg(COALESCE(canal, 'outros'), cnt)
+      SELECT jsonb_object_agg(COALESCE(channel, 'outros'), cnt)
       FROM (
-        SELECT canal, COUNT(*) as cnt 
+        SELECT channel, COUNT(*) as cnt 
         FROM interactions 
         WHERE created_at BETWEEN p_start_date AND p_end_date
         AND (p_vendedor_id IS NULL OR usuario_responsavel_id = p_vendedor_id)
-        GROUP BY canal
+        GROUP BY channel
       ) t
     ),
     'media_por_dia', (

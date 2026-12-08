@@ -52,6 +52,7 @@
 |---|---|---|---|---|---|---|
 | company_phones_company_id_numero_norm_unique | btree | company_id, numero_normalizado | sim | sim |  | `CREATE UNIQUE INDEX company_phones_company_id_numero_norm_unique ON public.company_phones USING btree (company_id, numero_normalizado)` |
 | company_phones_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX company_phones_pkey ON public.company_phones USING btree (id)` |
+| idx_company_phones_canonico | btree | company_id, is_primary, updated_at, numero | não | sim |  | `CREATE INDEX idx_company_phones_canonico ON public.company_phones USING btree (company_id, is_primary DESC, updated_at DESC) INCLUDE (numero)` |
 | idx_company_phones_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_company_phones_created_at ON public.company_phones USING btree (created_at)` |
 | idx_company_phones_e164 | btree | numero_e164 | não | sim | `(numero_e164 IS NOT NULL)` | `CREATE INDEX idx_company_phones_e164 ON public.company_phones USING btree (numero_e164) WHERE (numero_e164 IS NOT NULL)` |
 | idx_company_phones_normalizado | btree | numero_normalizado | não | sim |  | `CREATE INDEX idx_company_phones_normalizado ON public.company_phones USING btree (numero_normalizado)` |

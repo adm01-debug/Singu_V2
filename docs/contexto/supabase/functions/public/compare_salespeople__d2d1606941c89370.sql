@@ -15,7 +15,7 @@ BEGIN
       FROM (
         SELECT 
           s.id as vendedor_id,
-          s.nome as vendedor_nome,
+          s.name as vendedor_nome,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND deleted_at IS NULL) as total_clientes,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND deleted_at IS NULL) as clientes_ativos,
           (SELECT COALESCE(SUM(valor_total_compras), 0) FROM customers WHERE vendedor_id = s.id AND deleted_at IS NULL) as valor_total,

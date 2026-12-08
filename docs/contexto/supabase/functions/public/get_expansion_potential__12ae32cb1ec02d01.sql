@@ -14,15 +14,15 @@ BEGIN
       FROM (VALUES ('AC'),('AL'),('AP'),('AM'),('BA'),('CE'),('DF'),('ES'),('GO'),('MA'),
                    ('MT'),('MS'),('MG'),('PA'),('PB'),('PR'),('PE'),('PI'),('RJ'),('RN'),
                    ('RS'),('RO'),('RR'),('SC'),('SP'),('SE'),('TO')) as ufs(uf_br)
-      WHERE NOT EXISTS (SELECT 1 FROM companies WHERE uf = uf_br AND deleted_at IS NULL)
+      WHERE NOT EXISTS (SELECT 1 FROM (SELECT public.empresa_uf(c.id) AS uf FROM companies c WHERE c.deleted_at IS NULL) x WHERE x.uf = uf_br)
     ),
     'ufs_pouca_presenca', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
         SELECT uf, COUNT(*) as total
-        FROM companies
-        WHERE deleted_at IS NULL AND uf IS NOT NULL
-        GROUP BY uf
+        FROM (SELECT public.empresa_uf(c.id) AS uf FROM companies c WHERE c.deleted_at IS NULL) x
+        WHERE x.uf IS NOT NULL
+        GROUP BY x.uf
         HAVING COUNT(*) < 5
         ORDER BY COUNT(*)
       ) t
@@ -30,13 +30,13 @@ BEGIN
     'oportunidades', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT c.uf, COUNT(*) as empresas, 
+        SELECT public.empresa_uf(c.id), COUNT(*) as empresas, 
                COUNT(*) FILTER (WHERE cu.ja_comprou = true) as compraram,
                ROUND(COUNT(*) FILTER (WHERE cu.ja_comprou = true)::numeric / NULLIF(COUNT(*), 0) * 100, 2) as taxa_conversao
         FROM companies c
         LEFT JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-        WHERE c.deleted_at IS NULL AND c.uf IS NOT NULL
-        GROUP BY c.uf
+        WHERE c.deleted_at IS NULL AND public.empresa_uf(c.id) IS NOT NULL
+        GROUP BY public.empresa_uf(c.id)
         HAVING COUNT(*) >= 10 AND ROUND(COUNT(*) FILTER (WHERE cu.ja_comprou = true)::numeric / NULLIF(COUNT(*), 0) * 100, 2) < 20
         ORDER BY COUNT(*) DESC
       ) t

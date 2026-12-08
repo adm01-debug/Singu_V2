@@ -12,20 +12,19 @@ BEGIN
     'por_uf', (
       SELECT jsonb_object_agg(COALESCE(uf, 'N/I'), total)
       FROM (
-        SELECT uf, COUNT(*) as total
-        FROM companies
-        WHERE deleted_at IS NULL
-        GROUP BY uf
+        SELECT x.uf, COUNT(*) as total
+        FROM (SELECT public.empresa_uf(c.id) AS uf FROM companies c WHERE c.deleted_at IS NULL) x
+        GROUP BY x.uf
       ) t
     ),
     'valor_por_uf', (
       SELECT jsonb_object_agg(COALESCE(uf, 'N/I'), valor)
       FROM (
-        SELECT c.uf, COALESCE(SUM(cu.valor_total_compras), 0) as valor
+        SELECT public.empresa_uf(c.id) AS uf, COALESCE(SUM(cu.valor_total_compras), 0) as valor
         FROM companies c
         LEFT JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
         WHERE c.deleted_at IS NULL
-        GROUP BY c.uf
+        GROUP BY public.empresa_uf(c.id)
       ) t
     )
   ) INTO result;

@@ -9,7 +9,7 @@ BEGIN
   SELECT 
     c.id as company_id,
     c.nome_crm,
-    s.nome as vendedor_nome,
+    s.name as vendedor_nome,
     cu.valor_total_compras,
     (SELECT MAX(i.created_at) FROM interactions i WHERE i.company_id = c.id) as ultima_interacao,
     EXTRACT(DAY FROM now() - (SELECT MAX(i.created_at) FROM interactions i WHERE i.company_id = c.id))::int as dias_inativo,
@@ -21,7 +21,7 @@ BEGIN
     END as priority
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE c.deleted_at IS NULL
   AND cu.cliente_ativado = true
   AND NOT EXISTS (

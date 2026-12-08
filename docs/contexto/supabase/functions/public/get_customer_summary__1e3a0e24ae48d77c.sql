@@ -14,7 +14,7 @@ BEGIN
     'interactions_count', (SELECT COUNT(*) FROM interactions WHERE company_id = p_company_id),
     'last_interaction', (SELECT MAX(created_at) FROM interactions WHERE company_id = p_company_id),
     'total_alerts', (SELECT COUNT(*) FROM alerts WHERE company_id = p_company_id),
-    'pending_alerts', (SELECT COUNT(*) FROM alerts WHERE company_id = p_company_id AND resolved_at IS NULL)
+    'pending_alerts', (SELECT COUNT(*) FROM alerts WHERE company_id = p_company_id AND actioned_at IS NULL)
   ) INTO result;
   
   RETURN result;

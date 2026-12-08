@@ -14,7 +14,7 @@ BEGIN
       FROM (
         SELECT 
           s.id,
-          s.nome,
+          s.name,
           COUNT(i.id) as interacoes,
           COUNT(DISTINCT i.company_id) as empresas_atendidas,
           (SELECT COUNT(*) FROM customers WHERE vendedor_id = s.id AND cliente_ativado = true AND updated_at >= now() - (p_days || ' days')::interval AND deleted_at IS NULL) as clientes_ativados,
@@ -27,7 +27,7 @@ BEGIN
           ) as score
         FROM salespeople s
         LEFT JOIN interactions i ON i.usuario_responsavel_id = s.id AND i.created_at >= now() - (p_days || ' days')::interval
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     )
   ) INTO result;

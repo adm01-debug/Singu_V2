@@ -9,7 +9,7 @@ BEGIN
     RETURN;
   END IF;
   RETURN QUERY
-  SELECT p.id, p.customer_id, p.company_id, co.name, p.vendedor_id, u.name, p.protegida_em, p.expira_em,
+  SELECT p.id, p.customer_id, p.company_id, coalesce(co.nome_fantasia, co.nome_crm), p.vendedor_id, u.name, p.protegida_em, p.expira_em,
          p.encerrada_em, p.motivo_fim
   FROM public.carteira_protecoes p
   LEFT JOIN public.companies co ON co.id = p.company_id

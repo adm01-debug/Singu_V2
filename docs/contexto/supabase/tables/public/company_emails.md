@@ -51,6 +51,7 @@
 | company_emails_company_id_email_unique | btree | company_id, email | sim | sim |  | `CREATE UNIQUE INDEX company_emails_company_id_email_unique ON public.company_emails USING btree (company_id, email)` |
 | company_emails_company_id_lower_email_unique | btree | company_id | sim | sim |  | `CREATE UNIQUE INDEX company_emails_company_id_lower_email_unique ON public.company_emails USING btree (company_id, lower((email)::text))` |
 | company_emails_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX company_emails_pkey ON public.company_emails USING btree (id)` |
+| idx_company_emails_canonico | btree | company_id, is_primary, updated_at, email | não | sim |  | `CREATE INDEX idx_company_emails_canonico ON public.company_emails USING btree (company_id, is_primary DESC, updated_at DESC) INCLUDE (email)` |
 | idx_company_emails_company_id | btree | company_id | não | sim |  | `CREATE INDEX idx_company_emails_company_id ON public.company_emails USING btree (company_id)` |
 | idx_company_emails_email_lower | btree |  | não | sim |  | `CREATE INDEX idx_company_emails_email_lower ON public.company_emails USING btree (lower((email)::text))` |
 

@@ -8,20 +8,20 @@ DECLARE
   ref_cidade text;
   ref_uf text;
 BEGIN
-  SELECT cidade, uf INTO ref_cidade, ref_uf FROM companies WHERE id = p_company_id;
+  SELECT public.empresa_cidade(p_company_id), public.empresa_uf(p_company_id) INTO ref_cidade, ref_uf;
   
   RETURN QUERY
   SELECT 
     c.id,
     c.nome_crm,
-    c.endereco,
-    c.cidade,
-    c.uf
+    public.empresa_logradouro(c.id),
+    public.empresa_cidade(c.id),
+    public.empresa_uf(c.id)
   FROM companies c
   WHERE c.deleted_at IS NULL
   AND c.id != p_company_id
-  AND LOWER(c.cidade) = LOWER(ref_cidade)
-  AND c.uf = ref_uf
+  AND LOWER(public.empresa_cidade(c.id)) = LOWER(ref_cidade)
+  AND public.empresa_uf(c.id) = ref_uf
   ORDER BY c.nome_crm
   LIMIT p_limit;
 END;

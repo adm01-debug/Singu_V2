@@ -43,10 +43,10 @@ BEGIN
       'followups_urgentes', (
         SELECT jsonb_agg(row_to_json(t))
         FROM (
-          SELECT c.id as company_id, c.nome_crm, i.data_followup, i.resumo_interacao
+          SELECT c.id as company_id, c.nome_crm, i.data_followup, i.resumo
           FROM interactions i
           JOIN companies c ON c.id = i.company_id
-          WHERE i.followup_pendente = true
+          WHERE (i.requer_followup AND NOT i.followup_concluido) = true
           AND i.data_followup < now()
           AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
           ORDER BY i.data_followup

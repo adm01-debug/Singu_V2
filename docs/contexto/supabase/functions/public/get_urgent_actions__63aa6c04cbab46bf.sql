@@ -23,7 +23,7 @@ BEGIN
       ELSE 'baixa'
     END as prioridade,
     COALESCE(EXTRACT(DAY FROM now() - (SELECT MAX(created_at) FROM interactions WHERE company_id = c.id))::int, 999) as dias_sem_interacao,
-    s.nome as vendedor_nome
+    s.name as vendedor_nome
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
   LEFT JOIN salespeople s ON s.id = cu.vendedor_id

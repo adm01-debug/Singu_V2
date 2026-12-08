@@ -23,7 +23,7 @@ BEGIN
         LEFT JOIN customers cu ON cu.company_id = c.id
         WHERE c.deleted_at IS NULL 
         AND (cu.ja_comprou IS NULL OR cu.ja_comprou = false)
-        AND EXISTS (SELECT 1 FROM interactions i WHERE i.company_id = c.id AND i.followup_pendente = true)
+        AND EXISTS (SELECT 1 FROM interactions i WHERE i.company_id = c.id AND (i.requer_followup AND NOT i.followup_concluido) = true)
         AND NOT EXISTS (SELECT 1 FROM interactions i WHERE i.company_id = c.id AND i.created_at >= now() - (p_days || ' days')::interval)
       ),
       'pouca_interacao', (

@@ -14,36 +14,36 @@ BEGIN
       'total', (SELECT COUNT(*) FROM interactions WHERE created_at >= start_date),
       'empresas_unicas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE created_at >= start_date),
       'media_diaria', ROUND((SELECT COUNT(*)::numeric FROM interactions WHERE created_at >= start_date) / p_days, 2),
-      'com_followup', (SELECT COUNT(*) FROM interactions WHERE created_at >= start_date AND followup_pendente = true)
+      'com_followup', (SELECT COUNT(*) FROM interactions WHERE created_at >= start_date AND (requer_followup AND NOT followup_concluido) = true)
     ),
     'por_tipo', (
-      SELECT jsonb_object_agg(COALESCE(tipo_interacao, 'outros'), total)
+      SELECT jsonb_object_agg(COALESCE(type, 'outros'), total)
       FROM (
-        SELECT tipo_interacao, COUNT(*) as total
+        SELECT type, COUNT(*) as total
         FROM interactions WHERE created_at >= start_date
-        GROUP BY tipo_interacao
+        GROUP BY type
       ) t
     ),
     'por_canal', (
-      SELECT jsonb_object_agg(COALESCE(canal, 'outros'), total)
+      SELECT jsonb_object_agg(COALESCE(channel, 'outros'), total)
       FROM (
-        SELECT canal, COUNT(*) as total
+        SELECT channel, COUNT(*) as total
         FROM interactions WHERE created_at >= start_date
-        GROUP BY canal
+        GROUP BY channel
       ) t
     ),
     'por_vendedor', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.total DESC)
       FROM (
         SELECT 
-          s.nome as vendedor,
+          s.name as vendedor,
           COUNT(*) as total,
           COUNT(DISTINCT i.company_id) as empresas,
           ROUND(COUNT(*)::numeric / p_days, 2) as media_diaria
         FROM interactions i
-        JOIN salespeople s ON s.id = i.usuario_responsavel_id
+        JOIN users s ON s.id = i.usuario_responsavel_id
         WHERE i.created_at >= start_date
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'tendencia_semanal', (

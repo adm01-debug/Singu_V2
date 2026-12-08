@@ -2291,6 +2291,35 @@ SELECT ca.id AS address_id,
   ORDER BY ca.company_id, ca.is_primary DESC, ca.tipo;
 ```
 
+## public.vw_company_regime_atual (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.company_regime_tributario |
+| populada | n/a |
+| comentário | Regime tributario vigente por empresa: a linha do ano-base mais recente. |
+
+
+```sql
+SELECT DISTINCT ON (company_id) id,
+    company_id,
+    ano_base,
+    regime,
+    opcao_simples,
+    opcao_mei,
+    fonte,
+    fonte_url,
+    coletado_em,
+    observacoes,
+    created_at,
+    updated_at
+   FROM company_regime_tributario r
+  ORDER BY company_id, ano_base DESC;
+```
+
 ## public.vw_company_social_media (view)
 
 | campo | valor |
@@ -2633,6 +2662,42 @@ SELECT ct.id AS contact_id,
           ORDER BY ca.is_primary DESC
          LIMIT 1) addr ON true
   WHERE ct.user_id = auth.uid() AND ct.deleted_at IS NULL AND ct.apelido IS NULL;
+```
+
+## public.vw_cooperativa_indicadores_atual (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.cooperativa_indicadores_ifdata |
+| populada | n/a |
+| comentário | Indicador do Bureau vigente por empresa e data-base (ultima revisao de cada trimestre), com o trimestre mais recente primeiro. |
+
+
+```sql
+SELECT DISTINCT ON (company_id, data_base) id,
+    company_id,
+    data_base,
+    revisao,
+    fonte,
+    fonte_url,
+    ranking,
+    ativo_total,
+    carteira_credito,
+    depositos,
+    captacoes,
+    recursos_custodia,
+    patrimonio_liquido,
+    indice_basileia,
+    numero_associados,
+    numero_pas,
+    indicadores_extra,
+    coletado_em,
+    created_at
+   FROM cooperativa_indicadores_ifdata i
+  ORDER BY company_id, data_base DESC, revisao DESC;
 ```
 
 ## public.vw_cooperativas_estrutura (view)

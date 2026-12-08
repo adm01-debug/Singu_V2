@@ -13,10 +13,10 @@ BEGIN
     cu.valor_total_compras,
     cu.total_pedidos,
     cu.ticket_medio,
-    s.nome as vendedor_nome
+    s.name as vendedor_nome
   FROM customers cu
   JOIN companies c ON c.id = cu.company_id
-  LEFT JOIN salespeople s ON s.id = cu.vendedor_id
+  LEFT JOIN users s ON s.id = cu.vendedor_id
   WHERE cu.ja_comprou = true
   AND cu.deleted_at IS NULL
   AND (p_vendedor_id IS NULL OR cu.vendedor_id = p_vendedor_id)

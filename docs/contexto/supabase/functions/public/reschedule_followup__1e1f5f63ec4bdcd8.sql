@@ -8,7 +8,7 @@ DECLARE
   affected int;
 BEGIN
   PERFORM public.assert_interaction_access(p_interaction_id);
-  UPDATE interactions SET data_followup = p_new_date WHERE id = p_interaction_id AND followup_pendente = true;
+  UPDATE interactions SET data_followup = p_new_date WHERE id = p_interaction_id AND (requer_followup AND NOT followup_concluido) = true;
   GET DIAGNOSTICS affected = ROW_COUNT;
   
   IF affected = 0 THEN

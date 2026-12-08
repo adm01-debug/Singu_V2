@@ -36727,6 +36727,188 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "carrier_pracas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carrier_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uf",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "character(2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cidade",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_ibge",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atendida",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_dias",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "integer"
+      },
+      {
+        "comment": "manual = cadastro humano (vence sempre); api/raspagem/importacao = automatico (nao sobrescreve manual, nasce com conferida = false).",
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "text"
+      },
+      {
+        "comment": "Conferencia humana da praca automatica. Praca manual nasce conferida.",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conferida",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conferida_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conferida_por",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacoes",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "carrier_qualification_config",
         "type": "uuid"
       },
@@ -42785,6 +42967,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "uuid"
+      },
+      {
+        "comment": "Exercicio a que o regime se refere. O regime de um ano nao vale para o outro.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ano_base",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "regime",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "text"
+      },
+      {
+        "comment": "Opcao pelo Simples Nacional no ano-base (fonte: Receita/CNPJa).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "opcao_simples",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "boolean"
+      },
+      {
+        "comment": "Opcao pelo MEI no ano-base (fonte: Receita/CNPJa).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "opcao_mei",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte_url",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coletado_em",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacoes",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "company_rfm_scores",
         "type": "uuid"
       },
@@ -46949,6 +47287,201 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'outro'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "level",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "course",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "institution",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'concluido'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "start_year",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "end_year",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source_url",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source_date",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notes",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Identificador UUID do e-mail e chave primária; gerado por uuid_generate_v4().",
         "default": "uuid_generate_v4()",
         "generated": null,
@@ -49220,6 +49753,201 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "contact_professional_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_name",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "role_title",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "area",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "start_date",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "end_date",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_current",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "description",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source_url",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source_date",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "contact_rapport_strategy",
         "type": "uuid"
       },
@@ -49793,6 +50521,123 @@
         "position": 6,
         "schema": "public",
         "table": "contact_report_overrides",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "religiao",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "religiao_consentimento_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "religiao_consentimento_forma",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "religiao_consentimento_evidencia",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacoes",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
         "type": "timestamp with time zone"
       },
       {
@@ -52159,6 +53004,253 @@
         "position": 14,
         "schema": "public",
         "table": "coop_sistemas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "uuid"
+      },
+      {
+        "comment": "Ultimo dia do trimestre de referencia (31/03, 30/06, 30/09, 31/12).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_base",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "date"
+      },
+      {
+        "comment": "Versao do trimestre. 1 = publicacao original; >1 = correcao/republicacao sem perder a anterior.",
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revisao",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "'bcb_ifdata'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte_url",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ranking",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo_total",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carteira_credito",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "depositos",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "captacoes",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recursos_custodia",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "patrimonio_liquido",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "indice_basileia",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "numeric(8,4)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero_associados",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero_pas",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "integer"
+      },
+      {
+        "comment": "Demais indicadores do painel publico do Bureau/BI.COOP sem coluna propria, com a fonte declarada.",
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "indicadores_extra",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coletado_em",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
         "type": "timestamp with time zone"
       },
       {
@@ -116491,6 +117583,162 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ano_base",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "regime",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "opcao_simples",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "opcao_mei",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte_url",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coletado_em",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacoes",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "vw_company_regime_atual",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "company_id",
         "nullable": true,
         "position": 1,
@@ -117758,6 +119006,253 @@
         "schema": "public",
         "table": "vw_contacts_sem_apelido",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_base",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revisao",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte_url",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ranking",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo_total",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "carteira_credito",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "depositos",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "captacoes",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recursos_custodia",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "patrimonio_liquido",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(20,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "indice_basileia",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "numeric(8,4)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero_associados",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero_pas",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "indicadores_extra",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coletado_em",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "vw_cooperativa_indicadores_atual",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -162847,6 +164342,110 @@
       },
       {
         "columns": [
+          "carrier_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (carrier_id) REFERENCES carriers(id) ON DELETE CASCADE",
+        "name": "carrier_pracas_carrier_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "carriers",
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cidade"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(cidade) <> ''::text)",
+        "name": "carrier_pracas_cidade_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = ANY (ARRAY['manual'::text, 'api'::text, 'raspagem'::text, 'importacao'::text]))",
+        "name": "carrier_pracas_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "carrier_pracas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_dias"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_dias IS NULL OR prazo_dias >= 0 AND prazo_dias <= 365)",
+        "name": "carrier_pracas_prazo_dias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "uf"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (uf ~ '^[A-Z]{2}$'::text)",
+        "name": "carrier_pracas_uf_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "carrier_pracas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -164700,6 +166299,111 @@
       },
       {
         "columns": [
+          "ano_base"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ano_base >= 2000 AND ano_base <= 2100)",
+        "name": "company_regime_tributario_ano_base_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id",
+          "ano_base"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (company_id, ano_base)",
+        "name": "company_regime_tributario_ano_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "company_regime_tributario_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fonte"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fonte = ANY (ARRAY['receita_simples'::text, 'receita_regime'::text, 'cnpja'::text, 'bigquery'::text, 'manual'::text, 'outro'::text]))",
+        "name": "company_regime_tributario_fonte_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "company_regime_tributario_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "regime"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (regime = ANY (ARRAY['mei'::text, 'simples_nacional'::text, 'lucro_presumido'::text, 'lucro_real'::text, 'lucro_arbitrado'::text, 'imune_isenta'::text]))",
+        "name": "company_regime_tributario_regime_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "combined_score"
         ],
         "deferrable": false,
@@ -166196,6 +167900,145 @@
         ],
         "deferrable": false,
         "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "contact_education_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "contact_education",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "end_year"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (end_year IS NULL OR end_year >= 1900 AND end_year <= 2100)",
+        "name": "contact_education_end_year_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "level"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (level = ANY (ARRAY['fundamental'::text, 'medio'::text, 'tecnico'::text, 'graduacao'::text, 'pos_graduacao'::text, 'mestrado'::text, 'doutorado'::text, 'outro'::text]))",
+        "name": "contact_education_level_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "start_year",
+          "end_year"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (start_year IS NULL OR end_year IS NULL OR end_year >= start_year)",
+        "name": "contact_education_periodo_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "contact_education_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "source"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (source = ANY (ARRAY['manual'::text, 'linkedin'::text, 'importacao'::text, 'outro'::text]))",
+        "name": "contact_education_source_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "start_year"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (start_year IS NULL OR start_year >= 1900 AND start_year <= 2100)",
+        "name": "contact_education_start_year_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['cursando'::text, 'concluido'::text, 'trancado'::text, 'outro'::text]))",
+        "name": "contact_education_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_education",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
         "name": "contact_emails_contact_id_fkey",
         "on_delete": "CASCADE",
         "on_update": "NO ACTION",
@@ -167325,6 +169168,77 @@
       },
       {
         "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "contact_professional_history_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "start_date",
+          "end_date"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (start_date IS NULL OR end_date IS NULL OR end_date >= start_date)",
+        "name": "contact_professional_history_periodo_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "contact_professional_history_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "source"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (source = ANY (ARRAY['manual'::text, 'linkedin'::text, 'importacao'::text, 'outro'::text]))",
+        "name": "contact_professional_history_source_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_professional_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "auditory_preference_score"
         ],
         "deferrable": false,
@@ -167526,6 +169440,78 @@
         "ref_table": null,
         "schema": "public",
         "table": "contact_report_overrides",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "religiao_consentimento_forma"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (religiao_consentimento_forma IS NULL OR (religiao_consentimento_forma = ANY (ARRAY['verbal'::text, 'escrito'::text, 'digital'::text, 'outro'::text])))",
+        "name": "contact_sensitive_personal_d_religiao_consentimento_forma_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "religiao",
+          "religiao_consentimento_em",
+          "religiao_consentimento_forma"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (religiao IS NULL OR religiao_consentimento_em IS NOT NULL AND religiao_consentimento_forma IS NOT NULL)",
+        "name": "contact_sensitive_personal_data_consentimento_obrigatorio",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE",
+        "name": "contact_sensitive_personal_data_contact_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contacts",
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (contact_id)",
+        "name": "contact_sensitive_personal_data_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -168286,6 +170272,161 @@
         "schema": "public",
         "table": "coop_sistemas",
         "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "data_base"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (data_base >= '2012-03-31'::date)",
+        "name": "cooperativa_indicadores_data_base_minima",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "data_base"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((date_trunc('quarter'::text, data_base::timestamp with time zone)::date + '3 mons -1 days'::interval) = data_base)",
+        "name": "cooperativa_indicadores_data_base_trimestral",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "cooperativa_indicadores_ifdata_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fonte"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fonte = ANY (ARRAY['bcb_ifdata'::text, 'bureau_coop'::text, 'bi_coop'::text, 'manual'::text]))",
+        "name": "cooperativa_indicadores_ifdata_fonte_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "numero_associados"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (numero_associados IS NULL OR numero_associados >= 0)",
+        "name": "cooperativa_indicadores_ifdata_numero_associados_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "numero_pas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (numero_pas IS NULL OR numero_pas >= 0)",
+        "name": "cooperativa_indicadores_ifdata_numero_pas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "cooperativa_indicadores_ifdata_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ranking"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (ranking IS NULL OR ranking > 0)",
+        "name": "cooperativa_indicadores_ifdata_ranking_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "revisao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (revisao >= 1 AND revisao <= 99)",
+        "name": "cooperativa_indicadores_ifdata_revisao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -192942,7 +195083,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a40f742f1918b84b",
+        "definition_sha": "876b998ee15fa91b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -194201,7 +196342,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "ee3a1a803afcdfae",
+        "definition_sha": "8b358e6f6d065d0f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -194367,7 +196508,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "92d3fcc9f1efb947",
+        "definition_sha": "4248456a5132d1dd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -194427,7 +196568,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "740887b6dc1d5eab",
+        "definition_sha": "71f9e92bc8203483",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -194457,7 +196598,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "90fe4a1a8eac30db",
+        "definition_sha": "c25a669de5162a4c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -196015,7 +198156,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a1320d40cba1e198",
+        "definition_sha": "6d01a02563eb8d65",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -196045,7 +198186,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9f2758d5a647f254",
+        "definition_sha": "26991c29a92d618d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -196173,6 +198314,96 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "compare_sellers",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_vendedor_ids integer[], p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f08716e810c6927f",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "compare_users",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "386a17417c7abc76",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "compare_users_detailed",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_vendedor_id_1 integer, p_vendedor_id_2 integer, p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c7f2ef3958763bfa",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "compare_users_performance",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -196782,7 +199013,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "be4ebaf885e5af87",
+        "definition_sha": "27d284f61122b5b9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -196815,8 +199046,8 @@
         ],
         "definition": null,
         "definition_sha": "639a4f70d1212e2b",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -198322,7 +200553,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c493e9729e7864de",
+        "definition_sha": "ef09380194ce6eb3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -198906,6 +201137,302 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.find_companies_near_cep",
+            "public.find_nearby_companies",
+            "public.get_companies_to_enrich"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CEP canonico da empresa (company_addresses.cep).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "150ebf41fc6b9e96",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_cep",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.export_companies_batch",
+            "public.export_companies_csv_v2",
+            "public.find_companies_near_cep",
+            "public.find_companies_same_city",
+            "public.find_nearby_companies",
+            "public.get_companies_created_today",
+            "public.get_companies_to_enrich",
+            "public.get_companies_without_contacts",
+            "public.get_company_360",
+            "public.get_opportunities_map",
+            "public.get_regional_coverage",
+            "public.get_stats_by_city",
+            "public.get_stats_by_uf",
+            "public.list_companies_by_region",
+            "public.search_by_cnae",
+            "public.search_companies_advanced"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Cidade canonica da empresa (company_addresses.cidade).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9c62bacb578388c3",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_cidade",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.search_by_cnae"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CNAE principal da empresa (company_cnaes.cnae_codigo).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e78b98104f952679",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_cnae",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.export_companies_batch",
+            "public.export_companies_csv_v2"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E-mail canonico da empresa (company_emails.email).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ac30d0d69fe39670",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_email",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.get_geographic_analysis",
+            "public.get_unassigned_companies"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Id do endereco canonico da empresa (is_primary, depois o mais recente).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "259fec6f9dbd9a1d",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_endereco_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.find_companies_near_cep",
+            "public.find_companies_same_city"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Logradouro canonico da empresa (company_addresses.logradouro).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "edaf347f75fd4977",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_logradouro",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.export_companies_batch",
+            "public.export_companies_csv_v2"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Telefone canonico da empresa (company_phones.numero).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5ccdf5d2d2d084d5",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_telefone",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.export_companies_batch",
+            "public.export_companies_csv_v2",
+            "public.find_companies_near_cep",
+            "public.find_companies_same_city",
+            "public.find_nearby_companies",
+            "public.get_companies_created_today",
+            "public.get_companies_to_enrich",
+            "public.get_companies_without_contacts",
+            "public.get_company_360",
+            "public.get_enrichment_stats",
+            "public.get_expansion_potential",
+            "public.get_heatmap_by_uf",
+            "public.get_nps_by_segment",
+            "public.get_opportunities_map",
+            "public.get_regional_coverage",
+            "public.get_stats_by_city",
+            "public.get_stats_by_uf",
+            "public.list_companies_by_region",
+            "public.search_by_cnae",
+            "public.search_companies_advanced"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "UF canonica da empresa (company_addresses.estado); companies nao tem coluna uf.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1a51cb40298b63ef",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresa_uf",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_sdr_id integer, p_closer_id integer",
@@ -199952,7 +202479,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a48cb5baae935622",
+        "definition_sha": "c3c9ce5d092f699a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -200072,7 +202599,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9bf6b01d57fee552",
+        "definition_sha": "8c206f174b38d0ea",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -200552,7 +203079,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "44f4085f6afcb972",
+        "definition_sha": "3de9f56ca6e775cb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -200582,7 +203109,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "afec05c6867969a0",
+        "definition_sha": "05eded1ddfb455d9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -201002,7 +203529,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e62e04bdde2e83e9",
+        "definition_sha": "83c01d4b00f3f185",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -201451,6 +203978,70 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.carrier_pracas.trg_carrier_pracas_manual_vence"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1924e39c35904468",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_carrier_pracas_manual_vence",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.carrier_pracas.trg_carrier_pracas_sync_arrays"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b70934dca3b324a7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_carrier_pracas_sync_arrays",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_carrier_id uuid",
         "callers": {
           "code": [],
@@ -201843,6 +204434,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.company_regime_tributario.trg_company_regime_tributario_sync"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f542568e18ccb6a9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_company_regime_tributario_sync",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_contact_id uuid",
         "callers": {
           "code": [],
@@ -201871,6 +204494,38 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.cooperativa_indicadores_ifdata.trg_cooperativa_indicadores_append_only"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f830b9e709d4c2de",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_cooperativa_indicadores_append_only",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -202469,6 +205124,38 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_regime text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.fn_company_regime_tributario_sync"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "8c352a5dd04c3dbc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "fn_regime_tributario_label",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_customer_id uuid",
@@ -203343,8 +206030,8 @@
         ],
         "definition": null,
         "definition_sha": "0c96313e7fedd49d",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -203375,8 +206062,8 @@
         ],
         "definition": null,
         "definition_sha": "41b6f07ab005071f",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -203644,7 +206331,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9a4cdc92da55637c",
+        "definition_sha": "3f75507fd2d05184",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -203764,7 +206451,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c184a31759f15250",
+        "definition_sha": "1251ad4995786c5d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -204256,7 +206943,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9f7797f0f25d7249",
+        "definition_sha": "f08ea5e6331357a6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -204420,7 +207107,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "01d43a3301284327",
+        "definition_sha": "60ad5fcb0085a5fd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -206531,7 +209218,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2c2b4464102dfde1",
+        "definition_sha": "a1c3b291f64a2c51",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -206561,7 +209248,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "af97a6386a8ee70d",
+        "definition_sha": "547dc6e5b51ade32",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -206831,7 +209518,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2d666ca56bcb6dfd",
+        "definition_sha": "31af651d6913d8db",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -206896,7 +209583,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "3e507fbddc68f845",
+        "definition_sha": "e72f212e82415743",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207203,7 +209890,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "49d11dfe8cfd7539",
+        "definition_sha": "fad4799876fb8c5a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207233,7 +209920,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ebd27823bdcb44e0",
+        "definition_sha": "4504191d2f7f5bf2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207298,7 +209985,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "54a5440f911ee68c",
+        "definition_sha": "8dfb07bf5d515ba6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207328,7 +210015,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a17674d6998eaaf1",
+        "definition_sha": "8bed7bc7723b2203",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207538,7 +210225,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f287a1b8d913b5f0",
+        "definition_sha": "3e13309e54a40a22",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207606,7 +210293,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1263dfd3ee0fd68f",
+        "definition_sha": "5b88d495af2e9959",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207876,7 +210563,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5e2021f50ef62bb0",
+        "definition_sha": "39cd897da64e5692",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209367,7 +212054,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bd96ef2b151664cf",
+        "definition_sha": "48717932b53808b7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209552,7 +212239,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b8fe7a1c984205cd",
+        "definition_sha": "df58914ed18636cb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209732,7 +212419,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b19c0b2d602041e7",
+        "definition_sha": "239828b54d978588",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -209852,7 +212539,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9f04e6f10480314e",
+        "definition_sha": "af3a727897aaf05e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -210034,7 +212721,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "896b8e49bd225f94",
+        "definition_sha": "c5120dec996d1694",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -210942,7 +213629,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8d30ba3ce2f298f9",
+        "definition_sha": "0cfe5d470b33c140",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -210972,7 +213659,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e343bf32ce6a0b7e",
+        "definition_sha": "340147d78d6f2b81",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211244,7 +213931,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "45fe01d600d6264f",
+        "definition_sha": "367b5595cac8e44e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211429,7 +214116,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9564102fa88acbf9",
+        "definition_sha": "c1ace87e7966bf7a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211459,7 +214146,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ee79ddfe3d5c4639",
+        "definition_sha": "4430bf9a5ebf6c74",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211609,7 +214296,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bf1729da8d83e388",
+        "definition_sha": "6980f4866c5a6f63",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211789,7 +214476,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "be84455259a5eeb7",
+        "definition_sha": "3e934384f5f6a098",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211884,7 +214571,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "42af6288fb3f37f1",
+        "definition_sha": "09cb888ffb24f331",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211914,7 +214601,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d06d7f0c3cf6dcf1",
+        "definition_sha": "f2b633a3905830bb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212094,7 +214781,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "75425c34f0e5a7a9",
+        "definition_sha": "c3f3e5f9ebbe923d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212304,7 +214991,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8932d3a73c0fee76",
+        "definition_sha": "29cda4ae51713170",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212779,7 +215466,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6b91cd8c7b83d45b",
+        "definition_sha": "d2f840a0495d5587",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212839,7 +215526,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b3e4d4e3c2ab1cc6",
+        "definition_sha": "f6f25fed831a346c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212929,7 +215616,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "576416d6af9b44db",
+        "definition_sha": "2f6d98dc68755209",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212959,7 +215646,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7424ae1d68bd91ab",
+        "definition_sha": "c57a249885ddf8c9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212989,7 +215676,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2aa0e0512d6862ec",
+        "definition_sha": "5d51ef8f3f20b1bf",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213109,7 +215796,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "eb0a24f960a0cfdd",
+        "definition_sha": "6d7ed09a524bcf98",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213539,7 +216226,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "995729b58194443d",
+        "definition_sha": "c67a4c1b0a4edb8d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213664,7 +216351,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1df55230af9d6bf7",
+        "definition_sha": "11e74dfdaca7fa05",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214046,7 +216733,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "854a179fbc58f0c1",
+        "definition_sha": "20114bdd5a08450e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214166,7 +216853,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1b53c00cc589d914",
+        "definition_sha": "f955224ad9f3360d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214289,7 +216976,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e7639e806c677ee6",
+        "definition_sha": "de91fbd7bc973a1e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214469,7 +217156,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "07a1e3eb9edffc9d",
+        "definition_sha": "e2eed382c0e44519",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214591,7 +217278,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6c383d7a01e4731a",
+        "definition_sha": "9034c51ae84f8030",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215243,7 +217930,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a05a237553b3e36d",
+        "definition_sha": "351ec0750105f80d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215423,7 +218110,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a83d0867c954d5c1",
+        "definition_sha": "d4c9a3c040d1e701",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215633,7 +218320,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "94dcdcf5b3a59057",
+        "definition_sha": "31eae3ce4e85ba95",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215723,7 +218410,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b478c35e0d123d29",
+        "definition_sha": "819398db8238111c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216304,7 +218991,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "69d6b211f69ecf38",
+        "definition_sha": "a8627a2ab28f699b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216489,7 +219176,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d2cc10f4687933ca",
+        "definition_sha": "4622578d3d373348",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216519,7 +219206,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "27aab32117afd828",
+        "definition_sha": "f25b77bf0d0de0ee",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216549,7 +219236,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "91409dc1aabd8807",
+        "definition_sha": "055bfb5b20f3be6a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216759,7 +219446,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4039f89ebc69cb30",
+        "definition_sha": "009a565ee9587fd6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216849,7 +219536,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "22ad088c51365f24",
+        "definition_sha": "7c3f38ac060f5415",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -216999,7 +219686,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "34173721ee74a4eb",
+        "definition_sha": "73d6202c1e088f80",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -217029,7 +219716,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "acc8969fd1a7dece",
+        "definition_sha": "5522e3d2feb510ee",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -217777,7 +220464,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "77b0dfc876fb4666",
+        "definition_sha": "e28117358694146b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218047,7 +220734,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "fdeed7d76f978aba",
+        "definition_sha": "a0472b0aba64da30",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218227,7 +220914,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "849cc0f805ee45fb",
+        "definition_sha": "712ee30c82f93929",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218257,7 +220944,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9599ec2ecf061c15",
+        "definition_sha": "7e25e4d29e062a91",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218287,7 +220974,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f73ecbdfc5814880",
+        "definition_sha": "9b7064175b0fb9ba",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218317,7 +221004,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d0c5deff7f466c72",
+        "definition_sha": "179064bc5196936e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218347,7 +221034,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b6d76c6a0376c136",
+        "definition_sha": "ab5aec4810ae316c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218437,7 +221124,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a0774ce3b286a093",
+        "definition_sha": "eab181854623a727",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -218557,7 +221244,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "cecfff8aba571df9",
+        "definition_sha": "39fb182892eb2cea",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219312,7 +221999,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9fd00c4b7411540b",
+        "definition_sha": "b86029685ff5259f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219511,7 +222198,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5548c90592972ff2",
+        "definition_sha": "e8efc852ff8b67ca",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219669,7 +222356,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d791d0cd3fa0b41e",
+        "definition_sha": "a0522a3a66c94fab",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219699,7 +222386,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "3300f73117f85b08",
+        "definition_sha": "7435d591be8e49d3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219759,7 +222446,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "dd29210fbffb72a7",
+        "definition_sha": "14a68fb19e8a0130",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219858,7 +222545,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "47b72aab36a74b8d",
+        "definition_sha": "6847df1380c76447",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220108,7 +222795,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c4bc877bb2f6d684",
+        "definition_sha": "73f3511d037eb9d6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220233,7 +222920,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "542f6800b9cce24d",
+        "definition_sha": "c3848c9458745f16",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220488,7 +223175,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "840b7085d1951e2f",
+        "definition_sha": "a18459434d3cc8e0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220613,7 +223300,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "98133371379f8865",
+        "definition_sha": "126c3187c757102b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220866,7 +223553,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "36cea2bd649f7341",
+        "definition_sha": "d3c7e15d08a3e7da",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221064,7 +223751,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e601c3337ca09217",
+        "definition_sha": "40ed5a83e955dd21",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221094,7 +223781,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4ac3656628a71aeb",
+        "definition_sha": "95ade75e9c43c650",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221124,7 +223811,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6ec289222d5c2bce",
+        "definition_sha": "dc6c0939635be8d1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221622,6 +224309,96 @@
         "volatility": "stable"
       },
       {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "43278a3cbcc29c87",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_users_activity",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "61e56b05760596ac",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_users_ranking",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ec0e730a8db54b0f",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_users_ranking_v2",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_contact_id uuid, p_template_type character varying",
         "callers": {
           "code": [],
@@ -221976,7 +224753,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9bd827d5c67250dd",
+        "definition_sha": "82df77295bd45147",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -222036,7 +224813,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "73b8360e9dc88eaf",
+        "definition_sha": "5c3d5ab116a60101",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -223084,7 +225861,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 95,
+          "code_total_files": 97,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -223214,7 +225991,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "6e1215ab0e19bba1",
+        "definition_sha": "31319bd752ab49d9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224019,8 +226796,8 @@
         ],
         "definition": null,
         "definition_sha": "61b88c812c5a5360",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -224078,7 +226855,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c5bb127f6e8df4f6",
+        "definition_sha": "45f9c934422210eb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224108,7 +226885,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2f5d6aef39606bfa",
+        "definition_sha": "2a3f779698ce615a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224288,7 +227065,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e18ca53db50e635c",
+        "definition_sha": "5333f96fc4d72276",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224378,7 +227155,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b233915492f8a67c",
+        "definition_sha": "8ea58511ddf743cf",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -224418,6 +227195,36 @@
         "name": "list_unique_cnaes",
         "owner": "postgres",
         "returns": "TABLE(cnae text, total bigint)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7e08e0cd3ea05f3c",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "list_users_with_metrics",
+        "owner": "postgres",
+        "returns": "TABLE(id integer, nome text, email text, total_clientes bigint, clientes_ativos bigint, valor_carteira numeric, interacoes_mes bigint)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -228924,7 +231731,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "58840591216d6c50",
+        "definition_sha": "3815b00ed94fa8c1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -229054,7 +231861,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "35eec5c4eaae7254",
+        "definition_sha": "cc58db1590fcec9d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -229084,7 +231891,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "5c5c4de637018fd5",
+        "definition_sha": "bc437f1948a93103",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -230332,7 +233139,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e5c585c2bb12da9c",
+        "definition_sha": "fafae932923a1578",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -230487,7 +233294,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a8c17bc868d53503",
+        "definition_sha": "4d1e818f755a02f3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -230837,7 +233644,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0727a9fd382477b9",
+        "definition_sha": "22bc4dd63e67c24e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231719,6 +234526,7 @@
             "public.automation_rules.set_updated_at",
             "public.automation_rules.trg_set_updated_at",
             "public.carrier_homologations.set_updated_at",
+            "public.carrier_pracas.trg_carrier_pracas_updated_at",
             "public.carrier_qualification_config.set_updated_at",
             "public.carrier_scores.set_updated_at",
             "public.carriers.set_updated_at",
@@ -231739,6 +234547,7 @@
             "public.company_emails.trg_set_updated_at",
             "public.company_phones.set_updated_at",
             "public.company_phones.trg_set_updated_at",
+            "public.company_regime_tributario.trg_company_regime_tributario_updated_at",
             "public.company_rfm_scores.set_updated_at",
             "public.company_social_media.set_updated_at",
             "public.company_stakeholder_map.set_updated_at",
@@ -231750,13 +234559,16 @@
             "public.contact_addresses.trg_set_updated_at",
             "public.contact_cadence.set_updated_at",
             "public.contact_cadence.trg_set_updated_at",
+            "public.contact_education.trg_contact_education_updated_at",
             "public.contact_emails.set_updated_at",
             "public.contact_emails.trg_set_updated_at",
             "public.contact_phones.trg_set_updated_at",
             "public.contact_preferences.set_updated_at",
             "public.contact_preferences.trg_set_updated_at",
+            "public.contact_professional_history.trg_contact_professional_history_updated_at",
             "public.contact_relatives.set_updated_at",
             "public.contact_relatives.trg_set_updated_at",
+            "public.contact_sensitive_personal_data.trg_contact_sensitive_personal_data_updated_at",
             "public.contact_social_media.set_updated_at",
             "public.contacts.set_updated_at",
             "public.coop_sistemas.set_updated_at",
@@ -236470,7 +239282,7 @@
         ],
         "definition": null,
         "definition_sha": "f46015215a46dff0",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -237251,7 +240063,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7ff45c217a0c6970",
+        "definition_sha": "df98f8ea4f0f5dbc",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -247426,6 +250238,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "carrier_pracas"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "carrier_pracas"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "carrier_qualification_config"
         },
         {
@@ -247774,6 +250598,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "company_regime_tributario"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "company_regime_tributario"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "company_rfm_scores"
         },
         {
@@ -248062,6 +250898,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "contact_education"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "contact_education"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "contact_emails"
         },
         {
@@ -248218,6 +251066,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "contact_professional_history"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "contact_professional_history"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "contact_rapport_strategy"
         },
         {
@@ -248261,6 +251121,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "contact_report_overrides"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "contact_sensitive_personal_data"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "contact_sensitive_personal_data"
         },
         {
           "grantee": "authenticated",
@@ -248381,6 +251253,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "coop_sistemas"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT",
+          "schema": "public",
+          "table": "cooperativa_indicadores_ifdata"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "cooperativa_indicadores_ifdata"
         },
         {
           "grantee": "authenticated",
@@ -252610,6 +255494,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "vw_company_regime_atual"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "vw_company_regime_atual"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "vw_company_social_media"
         },
         {
@@ -252677,6 +255573,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "vw_contacts_sem_apelido"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "vw_cooperativa_indicadores_atual"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "vw_cooperativa_indicadores_atual"
         },
         {
           "grantee": "authenticated",
@@ -260835,6 +263743,63 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX carrier_pracas_pkey ON public.carrier_pracas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "carrier_pracas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "carrier_pracas"
+      },
+      {
+        "columns": [
+          "carrier_id"
+        ],
+        "definition": "CREATE INDEX idx_carrier_pracas_carrier ON public.carrier_pracas USING btree (carrier_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_carrier_pracas_carrier",
+        "predicate": null,
+        "schema": "public",
+        "table": "carrier_pracas"
+      },
+      {
+        "columns": [
+          "uf"
+        ],
+        "definition": "CREATE INDEX idx_carrier_pracas_uf ON public.carrier_pracas USING btree (uf)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_carrier_pracas_uf",
+        "predicate": null,
+        "schema": "public",
+        "table": "carrier_pracas"
+      },
+      {
+        "columns": [
+          "carrier_id",
+          "uf"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_carrier_pracas_praca ON public.carrier_pracas USING btree (carrier_id, uf, lower(btrim(cidade)))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_carrier_pracas_praca",
+        "predicate": null,
+        "schema": "public",
+        "table": "carrier_pracas"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX carrier_qualification_config_pkey ON public.carrier_qualification_config USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -262172,6 +265137,26 @@
       },
       {
         "columns": [
+          "company_id",
+          "is_primary",
+          "updated_at",
+          "estado",
+          "cidade",
+          "cep",
+          "logradouro"
+        ],
+        "definition": "CREATE INDEX idx_company_addresses_canonico ON public.company_addresses USING btree (company_id, is_primary DESC, updated_at DESC) INCLUDE (estado, cidade, cep, logradouro)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_company_addresses_canonico",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_addresses"
+      },
+      {
+        "columns": [
           "cep"
         ],
         "definition": "CREATE INDEX idx_company_addresses_cep ON public.company_addresses USING btree (cep)",
@@ -262386,6 +265371,23 @@
       },
       {
         "columns": [
+          "company_id",
+          "is_principal",
+          "updated_at",
+          "cnae_codigo"
+        ],
+        "definition": "CREATE INDEX idx_company_cnaes_canonico ON public.company_cnaes USING btree (company_id, is_principal DESC, updated_at DESC) INCLUDE (cnae_codigo)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_company_cnaes_canonico",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_cnaes"
+      },
+      {
+        "columns": [
           "cnae_codigo"
         ],
         "definition": "CREATE INDEX idx_company_cnaes_cnae ON public.company_cnaes USING btree (cnae_codigo)",
@@ -262457,6 +265459,23 @@
       },
       {
         "columns": [
+          "company_id",
+          "is_primary",
+          "updated_at",
+          "email"
+        ],
+        "definition": "CREATE INDEX idx_company_emails_canonico ON public.company_emails USING btree (company_id, is_primary DESC, updated_at DESC) INCLUDE (email)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_company_emails_canonico",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_emails"
+      },
+      {
+        "columns": [
           "company_id"
         ],
         "definition": "CREATE INDEX idx_company_emails_company_id ON public.company_emails USING btree (company_id)",
@@ -262506,6 +265525,23 @@
         "is_valid": true,
         "method": "btree",
         "name": "company_phones_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_phones"
+      },
+      {
+        "columns": [
+          "company_id",
+          "is_primary",
+          "updated_at",
+          "numero"
+        ],
+        "definition": "CREATE INDEX idx_company_phones_canonico ON public.company_phones USING btree (company_id, is_primary DESC, updated_at DESC) INCLUDE (numero)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_company_phones_canonico",
         "predicate": null,
         "schema": "public",
         "table": "company_phones"
@@ -262565,6 +265601,65 @@
         "predicate": "(is_whatsapp = true)",
         "schema": "public",
         "table": "company_phones"
+      },
+      {
+        "columns": [
+          "company_id",
+          "ano_base"
+        ],
+        "definition": "CREATE UNIQUE INDEX company_regime_tributario_ano_unico ON public.company_regime_tributario USING btree (company_id, ano_base)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "company_regime_tributario_ano_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_regime_tributario"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX company_regime_tributario_pkey ON public.company_regime_tributario USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "company_regime_tributario_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_regime_tributario"
+      },
+      {
+        "columns": [
+          "company_id",
+          "ano_base"
+        ],
+        "definition": "CREATE INDEX idx_company_regime_tributario_company ON public.company_regime_tributario USING btree (company_id, ano_base DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_company_regime_tributario_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_regime_tributario"
+      },
+      {
+        "columns": [
+          "regime",
+          "ano_base"
+        ],
+        "definition": "CREATE INDEX idx_company_regime_tributario_regime ON public.company_regime_tributario USING btree (regime, ano_base DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_company_regime_tributario_regime",
+        "predicate": null,
+        "schema": "public",
+        "table": "company_regime_tributario"
       },
       {
         "columns": [
@@ -263587,6 +266682,48 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX contact_education_pkey ON public.contact_education USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contact_education_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_education"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX idx_contact_education_contact ON public.contact_education USING btree (contact_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contact_education_contact",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_education"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_contact_education_user ON public.contact_education USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contact_education_user",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_education"
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "definition": "CREATE UNIQUE INDEX contact_emails_contact_id_email_ci_unique ON public.contact_emails USING btree (contact_id, lower((email)::text))",
@@ -264056,6 +267193,48 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX contact_professional_history_pkey ON public.contact_professional_history USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contact_professional_history_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_professional_history"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE INDEX idx_contact_professional_history_contact ON public.contact_professional_history USING btree (contact_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contact_professional_history_contact",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_professional_history"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_contact_professional_history_user ON public.contact_professional_history USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contact_professional_history_user",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_professional_history"
+      },
+      {
+        "columns": [
           "contact_id"
         ],
         "definition": "CREATE UNIQUE INDEX contact_rapport_strategy_contact_id_key ON public.contact_rapport_strategy USING btree (contact_id)",
@@ -264165,6 +267344,20 @@
         "predicate": null,
         "schema": "public",
         "table": "contact_report_overrides"
+      },
+      {
+        "columns": [
+          "contact_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX contact_sensitive_personal_data_pkey ON public.contact_sensitive_personal_data USING btree (contact_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contact_sensitive_personal_data_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contact_sensitive_personal_data"
       },
       {
         "columns": [
@@ -264795,6 +267988,51 @@
         "predicate": null,
         "schema": "public",
         "table": "coop_sistemas"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX cooperativa_indicadores_ifdata_pkey ON public.cooperativa_indicadores_ifdata USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "cooperativa_indicadores_ifdata_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata"
+      },
+      {
+        "columns": [
+          "company_id",
+          "data_base"
+        ],
+        "definition": "CREATE INDEX idx_cooperativa_indicadores_company ON public.cooperativa_indicadores_ifdata USING btree (company_id, data_base DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_cooperativa_indicadores_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata"
+      },
+      {
+        "columns": [
+          "company_id",
+          "data_base",
+          "revisao"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_cooperativa_indicadores_ifdata ON public.cooperativa_indicadores_ifdata USING btree (company_id, data_base, revisao)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_cooperativa_indicadores_ifdata",
+        "predicate": null,
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata"
       },
       {
         "columns": [
@@ -279447,12 +282685,6 @@
         "severity": "MÉDIA"
       },
       {
-        "code": "rls_no_policies",
-        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
-        "object": "public.rate_limit_windows",
-        "severity": "MÉDIA"
-      },
-      {
         "code": "extension_in_public",
         "detail": "Extensão instalada no schema public (recomendado: schema extensions).",
         "object": "pg_net",
@@ -282762,12 +285994,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.stakeholder_alerts.Users can view their own stakeholder alerts",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.territories.territories_admin_all",
         "severity": "BAIXA"
       },
       {
@@ -289862,6 +293088,16 @@
         "version": "20261206220000"
       },
       {
+        "name": "personas_qa_sem_papel",
+        "statements": null,
+        "version": "20261206220001"
+      },
+      {
+        "name": "territorios_escrita_gestao_ou_responsavel",
+        "statements": null,
+        "version": "20261206220002"
+      },
+      {
         "name": "carteira_situacao_selos_e_listas",
         "statements": null,
         "version": "20261206220100"
@@ -289940,6 +293176,81 @@
         "name": "rls_hardening_zz_rt_pol_trigger_templates_stg",
         "statements": null,
         "version": "20261207100000"
+      },
+      {
+        "name": "revoga_execute_funcoes_de_trigger",
+        "statements": null,
+        "version": "20261207120000"
+      },
+      {
+        "name": "revoga_authenticated_upsert_company_from_champion",
+        "statements": null,
+        "version": "20261207121000"
+      },
+      {
+        "name": "contatos_formacao_historico_religiao",
+        "statements": null,
+        "version": "20261207140000"
+      },
+      {
+        "name": "endurece_policies_dados_pessoais",
+        "statements": null,
+        "version": "20261207140100"
+      },
+      {
+        "name": "carrier_pracas",
+        "statements": null,
+        "version": "20261207150000"
+      },
+      {
+        "name": "cooperativa_indicadores_ifdata",
+        "statements": null,
+        "version": "20261207151000"
+      },
+      {
+        "name": "company_regime_tributario",
+        "statements": null,
+        "version": "20261207152000"
+      },
+      {
+        "name": "rate_limit_windows_service_policy",
+        "statements": null,
+        "version": "20261207170000"
+      },
+      {
+        "name": "funcoes_salespeople_coluna_name",
+        "statements": null,
+        "version": "20261207180000"
+      },
+      {
+        "name": "carteira_nome_empresa_canonico",
+        "statements": null,
+        "version": "20261207181000"
+      },
+      {
+        "name": "funcoes_vendedor_users",
+        "statements": null,
+        "version": "20261207182000"
+      },
+      {
+        "name": "empresa_contato_endereco_canonico",
+        "statements": null,
+        "version": "20261207183000"
+      },
+      {
+        "name": "empresa_uf_sem_alias",
+        "statements": null,
+        "version": "20261207188000"
+      },
+      {
+        "name": "funcoes_empresa_restantes",
+        "statements": null,
+        "version": "20261207190000"
+      },
+      {
+        "name": "funcoes_metricas_alertas_interacao",
+        "statements": null,
+        "version": "20261207192000"
       }
     ],
     "policies": [
@@ -293966,6 +297277,30 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "carrier_pracas_gestor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "carrier_pracas",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "carrier_pracas_owner_or_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "carrier_pracas",
+        "using": "(((EXISTS ( SELECT 1\n   FROM (carriers ca\n     JOIN companies co ON ((co.id = ca.company_id)))\n  WHERE ((ca.id = carrier_pracas.carrier_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))) AND (fn_pode_ver_reprovadas_ic() OR (NOT (EXISTS ( SELECT 1\n   FROM carriers ca2\n  WHERE ((ca2.id = carrier_pracas.carrier_id) AND fn_empresa_reprovada_ic(ca2.company_id)))))))",
+        "with_check": "(((EXISTS ( SELECT 1\n   FROM (carriers ca\n     JOIN companies co ON ((co.id = ca.company_id)))\n  WHERE ((ca.id = carrier_pracas.carrier_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))) AND (fn_pode_ver_reprovadas_ic() OR (NOT (EXISTS ( SELECT 1\n   FROM carriers ca2\n  WHERE ((ca2.id = carrier_pracas.carrier_id) AND fn_empresa_reprovada_ic(ca2.company_id)))))))"
+      },
+      {
         "cmd": "ALL",
         "name": "carrier_qualification_config_admin_write",
         "permissive": "PERMISSIVE",
@@ -295359,6 +298694,42 @@
       },
       {
         "cmd": "ALL",
+        "name": "company_regime_tributario_admin_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "company_regime_tributario_gestor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "company_regime_tributario_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "company_regime_tributario",
+        "using": "((EXISTS ( SELECT 1\n   FROM companies co\n  WHERE ((co.id = company_regime_tributario.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT (EXISTS ( SELECT 1\n   FROM companies co2\n  WHERE ((co2.id = company_regime_tributario.company_id) AND fn_empresa_reprovada_ic(co2.id)))))))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM companies co\n  WHERE ((co.id = company_regime_tributario.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT (EXISTS ( SELECT 1\n   FROM companies co2\n  WHERE ((co2.id = company_regime_tributario.company_id) AND fn_empresa_reprovada_ic(co2.id)))))))"
+      },
+      {
+        "cmd": "ALL",
         "name": "company_rfm_scores_admin_all",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -296270,6 +299641,30 @@
         "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_decision_making.contact_id) AND (c.user_id = ( SELECT auth.uid() AS uid))))) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))"
       },
       {
+        "cmd": "SELECT",
+        "name": "contact_education_manager_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_education",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "contact_education_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_education",
+        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_education.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_education.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))"
+      },
+      {
         "cmd": "DELETE",
         "name": "contact_emails_delete",
         "permissive": "PERMISSIVE",
@@ -296906,6 +300301,30 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "contact_professional_history_manager_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_professional_history",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "contact_professional_history_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_professional_history",
+        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_professional_history.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_professional_history.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))"
+      },
+      {
         "cmd": "DELETE",
         "name": "Owner or admin can delete contact_rapport_strategy",
         "permissive": "PERMISSIVE",
@@ -297108,6 +300527,30 @@
         "table": "contact_report_overrides",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "contact_sensitive_personal_data_manager_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "contact_sensitive_personal_data_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_sensitive_personal_data",
+        "using": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_sensitive_personal_data.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))",
+        "with_check": "((EXISTS ( SELECT 1\n   FROM contacts c\n  WHERE ((c.id = contact_sensitive_personal_data.contact_id) AND (c.deleted_at IS NULL) AND (c.user_id = ( SELECT auth.uid() AS uid))))) AND (fn_pode_ver_reprovadas_ic() OR (NOT fn_contato_de_empresa_reprovada_ic(contact_id))))"
       },
       {
         "cmd": "ALL",
@@ -297622,6 +301065,30 @@
         ],
         "schema": "public",
         "table": "coop_sistemas",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "cooperativa_indicadores_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
+        "using": null,
+        "with_check": "((EXISTS ( SELECT 1\n   FROM companies co\n  WHERE ((co.id = cooperativa_indicadores_ifdata.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))) OR (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "cooperativa_indicadores_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "cooperativa_indicadores_ifdata",
         "using": "true",
         "with_check": null
       },
@@ -305912,6 +309379,18 @@
         "with_check": "true"
       },
       {
+        "cmd": "ALL",
+        "name": "rate_limit_windows_service_only",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "rate_limit_windows",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
         "cmd": "SELECT",
         "name": "Admins can view all redistribution logs",
         "permissive": "PERMISSIVE",
@@ -309595,30 +313074,6 @@
         "table": "tasks",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "territories_admin_all",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "territories",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "territories_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "territories",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -316784,6 +320239,21 @@
         "schema": "public"
       },
       {
+        "comment": "Pracas (cidades atendidas) da transportadora. Fonte da verdade: carriers.cidades_atendidas e estados_atendidos passam a ser espelho mantido por trigger. Regra do dono: o cadastro MANUAL vence o automatico (API/raspagem), e o automatico exige conferencia antes de valer.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "carrier_pracas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Segmentos de classificação de transportadoras (Excelente a Crítico) com faixas de score e ações recomendadas",
         "from_extension": false,
         "is_partition": false,
@@ -317219,6 +320689,21 @@
         "schema": "public"
       },
       {
+        "comment": "Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta), com a fonte do dado. Uma linha por empresa e ano-base.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "company_regime_tributario",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "SINGU: Scores RFM agregados por empresa",
         "from_extension": false,
         "is_partition": false,
@@ -317579,6 +321064,21 @@
         "schema": "public"
       },
       {
+        "comment": "Formacao academica do contato (multipla). Guarda a fonte e a data do dado (linkedin/importacao/manual).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contact_education",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Endereços de e-mail associados a contatos, permitindo múltiplos e-mails tipados e sinalização de principal/verificado. Cada registro referencia public.contacts.id.",
         "from_extension": false,
         "is_partition": false,
@@ -317774,6 +321274,21 @@
         "schema": "public"
       },
       {
+        "comment": "Historico profissional do contato (multiplas empresas/cargos). Guarda a fonte e a data do dado.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contact_professional_history",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -317824,6 +321339,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "contact_report_overrides",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao aparecer em listas, exportacoes ou consultas amplas. Valor so existe com consentimento (data e forma) registrado. Visivel apenas ao dono da carteira e ao gestor.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contact_sensitive_personal_data",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -317974,6 +321504,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "coop_sistemas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Bureau de cooperativas: numeros oficiais do Banco Central (IF.data) por data-base trimestral. APPEND-ONLY: nunca sobrescreve trimestre anterior; correcao entra como nova revisao. Cobre confederacao, central e singular.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "cooperativa_indicadores_ifdata",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -323720,6 +327265,39 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_carrier_pracas_manual_vence BEFORE INSERT OR UPDATE ON carrier_pracas FOR EACH ROW EXECUTE FUNCTION fn_carrier_pracas_manual_vence()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.fn_carrier_pracas_manual_vence",
+        "level": "ROW",
+        "name": "trg_carrier_pracas_manual_vence",
+        "schema": "public",
+        "status": "enabled",
+        "table": "carrier_pracas",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_carrier_pracas_sync_arrays AFTER INSERT OR DELETE OR UPDATE ON carrier_pracas FOR EACH ROW EXECUTE FUNCTION fn_carrier_pracas_sync_arrays()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.fn_carrier_pracas_sync_arrays",
+        "level": "ROW",
+        "name": "trg_carrier_pracas_sync_arrays",
+        "schema": "public",
+        "status": "enabled",
+        "table": "carrier_pracas",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_carrier_pracas_updated_at BEFORE UPDATE ON carrier_pracas FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_updated_at",
+        "level": "ROW",
+        "name": "trg_carrier_pracas_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "carrier_pracas",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at BEFORE UPDATE ON carrier_qualification_config FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
         "events": "UPDATE",
         "function": "public.set_updated_at",
@@ -324292,6 +327870,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_company_regime_tributario_sync AFTER INSERT OR DELETE OR UPDATE ON company_regime_tributario FOR EACH ROW EXECUTE FUNCTION fn_company_regime_tributario_sync()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.fn_company_regime_tributario_sync",
+        "level": "ROW",
+        "name": "trg_company_regime_tributario_sync",
+        "schema": "public",
+        "status": "enabled",
+        "table": "company_regime_tributario",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_company_regime_tributario_updated_at BEFORE UPDATE ON company_regime_tributario FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_updated_at",
+        "level": "ROW",
+        "name": "trg_company_regime_tributario_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "company_regime_tributario",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at BEFORE UPDATE ON company_rfm_scores FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
         "events": "UPDATE",
         "function": "public.set_updated_at",
@@ -324666,6 +328266,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_contact_education_updated_at BEFORE UPDATE ON contact_education FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_updated_at",
+        "level": "ROW",
+        "name": "trg_contact_education_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contact_education",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER serialize_contact_relation_write BEFORE INSERT OR DELETE OR UPDATE ON contact_emails FOR EACH ROW EXECUTE FUNCTION guard_contact_relation_write()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.guard_contact_relation_write",
@@ -324941,6 +328552,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_contact_professional_history_updated_at BEFORE UPDATE ON contact_professional_history FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_updated_at",
+        "level": "ROW",
+        "name": "trg_contact_professional_history_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contact_professional_history",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER log_contact_rapport_change AFTER UPDATE ON contact_rapport_strategy FOR EACH ROW EXECUTE FUNCTION log_behavioral_change()",
         "events": "UPDATE",
         "function": "public.log_behavioral_change",
@@ -325026,6 +328648,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "contact_report_overrides",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_contact_sensitive_personal_data_updated_at BEFORE UPDATE ON contact_sensitive_personal_data FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_updated_at",
+        "level": "ROW",
+        "name": "trg_contact_sensitive_personal_data_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contact_sensitive_personal_data",
         "timing": "BEFORE"
       },
       {
@@ -325378,6 +329011,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "coop_sistemas",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_cooperativa_indicadores_append_only BEFORE DELETE OR UPDATE ON cooperativa_indicadores_ifdata FOR EACH ROW EXECUTE FUNCTION fn_cooperativa_indicadores_append_only()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.fn_cooperativa_indicadores_append_only",
+        "level": "ROW",
+        "name": "trg_cooperativa_indicadores_append_only",
+        "schema": "public",
+        "status": "enabled",
+        "table": "cooperativa_indicadores_ifdata",
         "timing": "BEFORE"
       },
       {
@@ -330467,6 +334111,22 @@
         "security_invoker": true
       },
       {
+        "comment": "Regime tributario vigente por empresa: a linha do ano-base mais recente.",
+        "definition": " SELECT DISTINCT ON (company_id) id,\n    company_id,\n    ano_base,\n    regime,\n    opcao_simples,\n    opcao_mei,\n    fonte,\n    fonte_url,\n    coletado_em,\n    observacoes,\n    created_at,\n    updated_at\n   FROM company_regime_tributario r\n  ORDER BY company_id, ano_base DESC;",
+        "depends_on": [
+          "public.company_regime_tributario"
+        ],
+        "kind": "view",
+        "name": "vw_company_regime_atual",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
         "comment": null,
         "definition": " SELECT c.id AS company_id,\n    c.nome_fantasia,\n    c.razao_social,\n    c.status AS company_status,\n    max(\n        CASE\n            WHEN csm.plataforma = 'linkedin'::social_media_platform THEN csm.url::text\n            ELSE NULL::text\n        END) AS linkedin_url,\n    max(\n        CASE\n            WHEN csm.plataforma = 'linkedin'::social_media_platform THEN csm.handle::text\n            ELSE NULL::text\n        END) AS linkedin_handle,\n    max(\n        CASE\n            WHEN csm.plataforma = 'instagram'::social_media_platform THEN csm.url::text\n            ELSE NULL::text\n        END) AS instagram_url,\n    max(\n        CASE\n            WHEN csm.plataforma = 'instagram'::social_media_platform THEN csm.handle::text\n            ELSE NULL::text\n        END) AS instagram_handle,\n    max(\n        CASE\n            WHEN csm.plataforma = 'facebook'::social_media_platform THEN csm.url::text\n            ELSE NULL::text\n        END) AS facebook_url,\n    max(\n        CASE\n            WHEN csm.plataforma = 'facebook'::social_media_platform THEN csm.handle::text\n            ELSE NULL::text\n        END) AS facebook_handle,\n    max(\n        CASE\n            WHEN csm.plataforma = 'x'::social_media_platform THEN csm.url::text\n            ELSE NULL::text\n        END) AS x_url,\n    max(\n        CASE\n            WHEN csm.plataforma = 'x'::social_media_platform THEN csm.handle::text\n            ELSE NULL::text\n        END) AS x_handle,\n    count(csm.id) AS total_redes_cadastradas\n   FROM companies c\n     LEFT JOIN company_social_media csm ON csm.company_id = c.id AND csm.is_active = true\n  WHERE c.deleted_at IS NULL\n  GROUP BY c.id, c.nome_fantasia, c.razao_social, c.status;",
         "depends_on": [
@@ -330574,6 +334234,22 @@
         ],
         "kind": "view",
         "name": "vw_contacts_sem_apelido",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "Indicador do Bureau vigente por empresa e data-base (ultima revisao de cada trimestre), com o trimestre mais recente primeiro.",
+        "definition": " SELECT DISTINCT ON (company_id, data_base) id,\n    company_id,\n    data_base,\n    revisao,\n    fonte,\n    fonte_url,\n    ranking,\n    ativo_total,\n    carteira_credito,\n    depositos,\n    captacoes,\n    recursos_custodia,\n    patrimonio_liquido,\n    indice_basileia,\n    numero_associados,\n    numero_pas,\n    indicadores_extra,\n    coletado_em,\n    created_at\n   FROM cooperativa_indicadores_ifdata i\n  ORDER BY company_id, data_base DESC, revisao DESC;",
+        "depends_on": [
+          "public.cooperativa_indicadores_ifdata"
+        ],
+        "kind": "view",
+        "name": "vw_cooperativa_indicadores_atual",
         "options": [
           "security_invoker=true"
         ],

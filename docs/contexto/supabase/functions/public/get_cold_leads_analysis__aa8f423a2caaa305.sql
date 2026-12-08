@@ -18,14 +18,14 @@ BEGIN
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.leads_frios DESC)
       FROM (
         SELECT 
-          s.nome,
+          s.name,
           COUNT(c.id) as leads_frios
         FROM companies c
         JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL
-        JOIN salespeople s ON s.id = cu.vendedor_id
+        JOIN users s ON s.id = cu.vendedor_id
         WHERE c.deleted_at IS NULL
         AND NOT EXISTS (SELECT 1 FROM interactions i WHERE i.company_id = c.id AND i.created_at >= now() - (p_days || ' days')::interval)
-        GROUP BY s.id, s.nome
+        GROUP BY s.id, s.name
       ) t
     ),
     'top_leads_frios_valor', (

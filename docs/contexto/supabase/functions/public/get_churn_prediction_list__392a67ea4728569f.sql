@@ -17,7 +17,7 @@ BEGIN
       WHEN EXTRACT(DAY FROM now() - (SELECT MAX(created_at) FROM interactions WHERE company_id = c.id)) > 30 THEN 'médio'
       ELSE 'baixo'
     END as risco,
-    s.nome as vendedor
+    s.name as vendedor
   FROM companies c
   JOIN customers cu ON cu.company_id = c.id AND cu.deleted_at IS NULL AND cu.ja_comprou = true
   LEFT JOIN salespeople s ON s.id = cu.vendedor_id
