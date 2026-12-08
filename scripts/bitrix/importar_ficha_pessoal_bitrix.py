@@ -4,8 +4,10 @@
 Regras (decisão do dono em 08/12/2026, docs em _docs/.../05_FICHA_DA_PESSOA.md):
 - Só preenche campo VAZIO no Singu; nada é sobrescrito nem apagado.
 - O contato do Singu é achado por contacts.bitrix_contact_id (duplicados marcados ficam de fora).
-- Religião, RG, CNH e CPF NÃO são importados: no Bitrix não há consentimento registrado, e a
-  regra do Singu exige data e forma do consentimento. Saem só como contagem no relatório.
+- Religião: importada (decisão do dono em 08/12/2026) para contact_sensitive_personal_data com
+  religiao_origem = 'bitrix_sem_consentimento' e SEM data/forma de consentimento (nada é
+  inventado); a ficha avisa o vendedor para confirmar. Precisa da migration 20261208170000.
+- RG, CNH e CPF NÃO são importados (sem consentimento no Bitrix): só contagem no relatório.
 - Perfil, perfil comportamental e comentários do Bitrix não têm destino 1:1 na ficha: só contagem.
 - Rastro em contacts.extra_data.importacao_ficha_bitrix (campos e momento).
 - O relatório e o CSV não levam valores pessoais: só id do contato, campo e ação.
@@ -60,7 +62,6 @@ UF = {
 # dela é do DP, não da ficha de cliente — fica fora da importação.
 UF_PESSOA_INTERNA = ("UF_CRM_1759251627262", "UF_CRM_1759262180118")
 SO_RELATORIO = {
-    "religiao": "sem consentimento registrado no Bitrix",
     "cpf": "sem consentimento registrado no Bitrix",
     "rg": "sem consentimento registrado no Bitrix",
     "cnh": "sem consentimento registrado no Bitrix",
@@ -172,7 +173,9 @@ def propor(contato: dict, rotulos: dict) -> tuple[dict, dict, Counter]:
     for parente in ("mae", "pai"):
         if v := valores(contato, parente, rotulos):
             extra[parente] = v[0]
-    for chave in ("religiao", "cpf", "rg", "cnh", "perfil", "comportamental"):
+    if v := valores(contato, "religiao", rotulos):
+        extra["religiao"] = v[0]
+    for chave in ("cpf", "rg", "cnh", "perfil", "comportamental"):
         if valores(contato, chave, rotulos):
             so_rel[chave] += 1
     if nao_vazio(contato.get("COMMENTS")):
@@ -294,6 +297,11 @@ def main() -> int:
             por_bitrix[ln[1]].append((ln[0], dict(zip(cols, ln[2:]))))
         relacionados = {r[0] for r in conn.execute("select contact_id::text from public.contact_social_media where plataforma='facebook'")}
         parentes = {(r[0], r[1]) for r in conn.execute("select contact_id::text, relationship_type from public.contact_relatives")}
+        religiao_ok = bool(conn.execute(
+            "select 1 from information_schema.columns where table_schema='public' "
+            "and table_name='contact_sensitive_personal_data' and column_name='religiao_origem'").fetchone())
+        com_religiao = {r[0] for r in conn.execute(
+            "select contact_id::text from public.contact_sensitive_personal_data where religiao is not null")}
 
         gravar = []  # (contact_id, {col: valor}, facebook, parentes)
         for bid, (p, extra) in propostas.items():
@@ -324,6 +332,15 @@ def main() -> int:
                 for t in ("mae", "pai"):
                     if t in extra:
                         cont[t]["preenche" if t in pts else "ja_preenchido_mantido"] += 1
+                if "religiao" in extra:
+                    if not religiao_ok:
+                        cont["religiao"]["aguarda_migration"] += 1
+                    elif cid in com_religiao:
+                        cont["religiao"]["ja_preenchido_mantido"] += 1
+                    else:
+                        pts["religiao"] = extra["religiao"]
+                        cont["religiao"]["preenche"] += 1
+                        acoes.append((cid, "religiao", "preenche (sem consentimento)"))
                 if novos or fb or pts:
                     gravar.append((cid, novos, fb, pts))
 
@@ -349,6 +366,17 @@ def main() -> int:
                                 "values (%s, 'facebook', %s, 'bitrix24_ficha', 'bitrix') "
                                 "on conflict (contact_id, plataforma) do nothing", (cid, fb))
                         for tipo, nome in pts.items():
+                            if tipo == "religiao":
+                                conn.execute(
+                                    "insert into public.contact_sensitive_personal_data "
+                                    "(contact_id, user_id, religiao, religiao_origem) "
+                                    "select id, user_id, %s::text, 'bitrix_sem_consentimento' from public.contacts "
+                                    "where id = %s and user_id is not null "
+                                    "on conflict (contact_id) do update set religiao = excluded.religiao, "
+                                    "religiao_origem = excluded.religiao_origem "
+                                    "where public.contact_sensitive_personal_data.religiao is null",
+                                    (nome, cid))
+                                continue
                             conn.execute(
                                 "insert into public.contact_relatives (contact_id, user_id, name, relationship_type) "
                                 "select id, user_id, %s::text, %s::text from public.contacts where id = %s and user_id is not null",
