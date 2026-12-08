@@ -190,3 +190,60 @@ class Real(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MidiaCompleta(unittest.TestCase):
+    """Processo de anexos separado: estado próprio, fila de nova tentativa, URL expirada renovada pela API."""
+
+    def montar(self, d):
+        import midia_whaticket as M
+        from baixar_conversas_whaticket import Estado
+        M.ESPERAS = (0, 0, 0)
+        est = Estado(Path(d) / "estado/estado.sqlite")
+        est.sql("insert into tickets (id, contato_id, numero, grupo, completo, n) values ('t1', 'c1', '5562999990000', 0, 1, 4)")
+        (Path(d) / "bruto/mensagens").mkdir(parents=True)
+        msgs = [{"id": "ok1", "mediaType": "image", "mediaUrl": "https://gcs/ok1?Expires=9999999999"},
+                {"id": "inst", "mediaType": "audio", "mediaUrl": "https://gcs/inst?Expires=9999999999"},
+                {"id": "venc", "mediaType": "document", "mediaUrl": "https://gcs/venc?Expires=1"},
+                {"id": "txt", "mediaType": None, "body": "oi"}]
+        with gzip.open(Path(d) / "bruto/mensagens/t1.jsonl.gz", "wt") as f:
+            for m in msgs:
+                f.write(json.dumps(m) + "\n")
+        falhas = {"inst": 2}
+
+        def abrir(metodo, url, headers=None, timeout=120):
+            self.assertEqual(metodo, "GET")
+            self.assertNotIn("Authorization", headers or {})  # o token da API nunca vai para o GCS
+            msg = urllib.parse.urlparse(url).path.strip("/")
+            if "Expires=1" in url:
+                raise urllib.error.HTTPError(url, 400, "expirada", {}, None)
+            if falhas.get(msg):
+                falhas[msg] -= 1
+                raise urllib.error.HTTPError(url, 503, "instável", {}, None)
+            return Resp(b"conteudo-" + msg.encode(), "application/pdf" if msg.startswith("venc") else "image/jpeg")
+        return M, abrir
+
+    def test_ciclo_completo_nada_para_tras(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as destino:
+            M, abrir = self.montar(d)
+            md = M.Midia(Path(d), Path(destino), abrir=abrir, paralelo=2)
+
+            class ApiFalsa:
+                def get(self, caminho, params):
+                    return {"messages": [{"id": params["aroundMessageId"], "mediaUrl": "https://gcs/venc-novo?Expires=9999999999"}]}
+            r = md.ciclo(None, intervalo=0, api=ApiFalsa())
+            self.assertEqual((r["esperados"], r["baixados"]), (3, 3))  # a mensagem de texto não conta
+            cam = md.sql("select caminho, sha256 from anexos where msg_id = 'venc'")[0]
+            self.assertTrue(cam[0].startswith(destino) and cam[0].endswith("/5562999990000/venc.pdf"))
+            self.assertEqual(cam[1], hashlib.sha256(b"conteudo-venc-novo").hexdigest())
+            self.assertEqual(md.sql("select tentativas from anexos where msg_id = 'inst'")[0][0], 3)
+            self.assertTrue((Path(d) / "relatorio_midia.md").exists())
+            self.assertEqual(md.descobrir(), 0)  # rodar de novo não duplica
+
+    def test_para_sem_espaco(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as destino:
+            M, abrir = self.montar(d)
+            md = M.Midia(Path(d), Path(destino), abrir=abrir, livre_destino_gb=10 ** 6)
+            r = md.ciclo(None, intervalo=0)
+            self.assertEqual(r["baixados"], 0)
+            self.assertIn("disco da mídia", r["parada"])

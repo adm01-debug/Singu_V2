@@ -17,6 +17,8 @@ Uso:
   baixar_conversas_whaticket.py --sem-midia       só texto
   baixar_conversas_whaticket.py --so-midia        só anexos do que já está em bruto/ (sem API; limite 200 GB)
   baixar_conversas_whaticket.py --so-timeline     só regera timelines/índice do que já está no disco
+  baixar_conversas_whaticket.py --midia-completa --pasta-midia /mnt/d/Arquivos/WhaTicket/midia --enquanto-pid <pid do texto>
+                                                  anexos "nada para trás" (midia_whaticket.py), paralelo ao texto
   baixar_conversas_whaticket.py --exportar-extrator <arq.jsonl.gz>   entrada do scripts/conversas/extrair_conversas.py
 Token: WHATICKET_API_TOKEN (ou WHATICKET_MCP_TOKEN) no ambiente; nunca impresso nem gravado.
 """
@@ -304,6 +306,11 @@ class Arquivo:
         lista_u = bruto_u.get("users", bruto_u) if isinstance(bruto_u, dict) else bruto_u
         usuarios = {u["id"]: u.get("name") for u in lista_u or [] if isinstance(u, dict)}
         anexos = {m: {"relativo": r, "erro": e} for m, r, e in self.est.sql("select msg_id, relativo, erro from midia")}
+        if (self.raiz / "estado/midia.sqlite").exists():  # anexos do processo de mídia: caminho final (pode ser outro disco)
+            ro = sqlite3.connect(f"file:{self.raiz / 'estado/midia.sqlite'}?mode=ro", uri=True)
+            for m, cam, st, mot in ro.execute("select msg_id, caminho, status, motivo from anexos"):
+                anexos[m] = {"relativo": cam if st == "ok" else None, "erro": None if st == "ok" else f"{st}: {mot or '-'}"}
+            ro.close()
         por_contato = defaultdict(list)
         for t in tickets.values():
             por_contato[((t.get("contact") or {}).get("id") or f"t-{t['id']}", bool(t.get("isGroup")))].append(t)
@@ -369,9 +376,25 @@ def main() -> int:
     ap.add_argument("--paralelo", type=int, default=6)
     ap.add_argument("--por-segundo", type=float, default=9.0, help="teto de chamadas/s (a API aceita 600/min)")
     ap.add_argument("--so-timeline", action="store_true")
+    ap.add_argument("--midia-completa", action="store_true",
+                    help="processo de anexos separado (estado/midia.sqlite): ciclos sobre bruto/ sem API; no fim renova URLs (só GET)")
+    ap.add_argument("--pasta-midia", type=Path, help="destino dos anexos do --midia-completa (padrão: <raiz>/midia)")
+    ap.add_argument("--enquanto-pid", type=int, help="--midia-completa repete a cada 5 min enquanto este processo (o texto) viver")
+    ap.add_argument("--importar-amostra", type=Path, help="pasta antiga dos anexos já baixados (confere SHA-256 e reaproveita)")
     ap.add_argument("--so-midia", action="store_true", help="só os anexos das mensagens já baixadas (sem chamar a API)")
     ap.add_argument("--exportar-extrator", type=Path)
     a = ap.parse_args()
+    if a.midia_completa:
+        from midia_whaticket import Midia
+        md = Midia(a.raiz, a.pasta_midia or a.raiz / "midia", limite_gb=a.limite_midia_gb)
+        if a.importar_amostra:
+            print(json.dumps({"amostra_importada": md.importar_amostra(a.raiz / "estado/estado.sqlite", a.importar_amostra)}),
+                  file=sys.stderr, flush=True)
+        tem_token = bool(os.environ.get("WHATICKET_API_TOKEN") or os.environ.get("WHATICKET_MCP_TOKEN"))
+        r = md.ciclo(a.enquanto_pid, api=Api(por_segundo=a.por_segundo) if tem_token else None)
+        r["timelines"] = Arquivo(a.raiz, None).gerar_timelines()
+        print(json.dumps(r, ensure_ascii=False), flush=True)
+        return 0
     offline = a.so_timeline or a.exportar_extrator or a.so_midia
     api = None if offline else Api(por_segundo=a.por_segundo, abrir=requisitar)
     arq = Arquivo(a.raiz, api, midia=not a.sem_midia, limite_midia_gb=a.limite_midia_gb)

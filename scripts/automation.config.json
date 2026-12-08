@@ -548,7 +548,7 @@
     {
       "id": "manual-whaticket-arquivo-completo",
       "kind": "legacy",
-      "files": ["scripts/whaticket/baixar_conversas_whaticket.py", "scripts/whaticket/whaticket_api.py", "scripts/whaticket/whaticket_timeline.py", "scripts/whaticket/test_baixar_conversas_whaticket.py"],
+      "files": ["scripts/whaticket/baixar_conversas_whaticket.py", "scripts/whaticket/whaticket_api.py", "scripts/whaticket/whaticket_timeline.py", "scripts/whaticket/midia_whaticket.py", "scripts/whaticket/test_baixar_conversas_whaticket.py"],
       "manual": ["python3", "scripts/whaticket/baixar_conversas_whaticket.py"],
       "triggers": ["manual"],
       "reason": "Baixa do WhaTicket, só com GET (nada é apagado nem alterado lá), todos os atendimentos com o histórico completo, os contatos e os anexos para ~/projetos/_arquivos/whaticket, com retomada e modo incremental, e gera uma timeline por contato para agentes de IA. Execução manual com aprovação do dono. O dispatcher não executa esta operação."
