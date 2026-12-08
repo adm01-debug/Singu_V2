@@ -340,7 +340,7 @@ def main() -> int:
                                 sets.append(f"{col} = case when {guarda} then %s else {col} end")
                                 vals.append(v)
                             rastro = {"campos": sorted(novos), "em": agora}
-                            sets.append("extra_data = coalesce(extra_data,'{}'::jsonb) || jsonb_build_object(%s, %s::jsonb)")
+                            sets.append("extra_data = coalesce(extra_data,'{}'::jsonb) || jsonb_build_object(%s::text, %s::jsonb)")
                             vals += [CHAVE_RASTRO, Jsonb(rastro)]
                             conn.execute(f"update public.contacts set {', '.join(sets)} where id = %s", (*vals, cid))
                         if fb:
@@ -351,7 +351,7 @@ def main() -> int:
                         for tipo, nome in pts.items():
                             conn.execute(
                                 "insert into public.contact_relatives (contact_id, user_id, name, relationship_type) "
-                                "select id, user_id, %s, %s from public.contacts where id = %s and user_id is not null",
+                                "select id, user_id, %s::text, %s::text from public.contacts where id = %s and user_id is not null",
                                 (nome, tipo, cid))
                         feitos += 1
                 print(f"lote {ini // a.lote + 1}: {feitos} contatos gravados", file=sys.stderr)
