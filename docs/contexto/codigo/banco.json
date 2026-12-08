@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1153,
+ "migrations": 1225,
  "seeds": [],
  "avisos": [
-  "225 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "348 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -52,7 +52,9 @@
    "user",
    "moderator",
    "user",
-   "inteligencia_comercial"
+   "inteligencia_comercial",
+   "compras",
+   "financeiro"
   ],
   "carrier_homologation_status": [
    "pendente",
@@ -214,10 +216,12 @@
   "vw_carrier_ranking",
   "vw_carriers",
   "vw_carriers_completo",
+  "vw_company_regime_atual",
   "vw_company_social_media",
   "vw_contact_social_media",
   "vw_contacts_nlp",
   "vw_contacts_sem_apelido",
+  "vw_cooperativa_indicadores_atual",
   "vw_interacoes_sem_apelido",
   "vw_lalamove_plus_alerts",
   "vw_pending_followups",
@@ -248,7 +252,6 @@
   "add_tag",
   "advanced_company_search",
   "aggregate_nlp_to_company",
-  "apply_retention_policies",
   "approve_follow_up",
   "assert_alert_access",
   "assert_cadence_access",
@@ -286,17 +289,34 @@
   "bulk_update_status",
   "buyer_add_comment",
   "buyer_toggle_milestone",
+  "calculate_all_rfm",
+  "calculate_closing_score",
+  "calculate_commission",
   "calculate_interaction_response_time",
+  "calculate_lead_score_full",
   "calculate_next_contact_due",
   "calculate_relationship_metrics",
   "calculate_relationship_metrics_for_contact",
   "calculate_relationship_metrics_internal",
   "capture_degraded_rpc_plans",
   "capture_rpc_plan",
+  "carteira_alertas_listar",
   "carteira_desproteger",
   "carteira_enviar_validacao_ic",
   "carteira_expirar_protecoes",
+  "carteira_gerar_alertas",
+  "carteira_minha_listar",
+  "carteira_minhas_vagas",
+  "carteira_pesquisar_existencia",
+  "carteira_protecoes_listar",
   "carteira_proteger",
+  "carteira_selos",
+  "chave_pix_bloquear",
+  "chave_pix_cadastrar",
+  "chave_pix_listar",
+  "chave_pix_registrar_gravacao",
+  "chave_pix_validar",
+  "check_ai_gateway_budget",
   "check_at_risk_contacts",
   "check_behavioral_regen_cron_staleness",
   "check_contact_health_alerts",
@@ -308,6 +328,7 @@
   "claim_behavioral_profile_sla_batch",
   "claim_regen_batch",
   "claim_validation_batch",
+  "claim_webhook_dlq_batch",
   "cleanup_behavioral_regen_queue",
   "cleanup_cron_job_run_details",
   "cleanup_old_data",
@@ -316,6 +337,8 @@
   "cleanup_simulated_alerts",
   "clone_company",
   "clone_workflow_setup",
+  "compare_salespeople",
+  "compare_salespeople_detailed",
   "complete_followup",
   "complete_reminder",
   "complete_sequence_email_delivery",
@@ -325,6 +348,8 @@
   "compute_revops_kpis",
   "confirm_sequence_manual_step",
   "connection_configs_encrypt_trigger",
+  "consolidate_daily_metrics",
+  "contacts_evaluate_nurturing_triggers",
   "coop003_exec",
   "create_company",
   "create_contact",
@@ -335,6 +360,7 @@
   "create_smart_reminder",
   "create_template",
   "create_webhook",
+  "crm_health_check",
   "cron_rodizio_closer_tick",
   "cron_rodizio_sdr_tick",
   "cs_renewal_pipeline",
@@ -347,6 +373,14 @@
   "dismiss_revops_alert",
   "dispatch_social_sync",
   "drop_old_ai_gateway_metrics_partitions",
+  "empresa_cep",
+  "empresa_cidade",
+  "empresa_cnae",
+  "empresa_email",
+  "empresa_endereco_id",
+  "empresa_logradouro",
+  "empresa_telefone",
+  "empresa_uf",
   "encerrar_vinculo_sdr_closer",
   "encrypt_connection_config",
   "enqueue_behavioral_profile_regen",
@@ -355,6 +389,7 @@
   "enqueue_smart_notification",
   "enqueue_social_sync",
   "enroll_contact_in_workflow",
+  "enroll_contact_in_workflow_for",
   "enroll_lead_score_contact",
   "enroll_sequence_contact",
   "ensure_ai_gateway_metrics_partition",
@@ -362,10 +397,16 @@
   "estimate_cost",
   "evaluate_ai_gateway_alerts",
   "evaluate_mql",
+  "eventos_finalizar",
+  "eventos_publicar",
+  "eventos_receber",
+  "eventos_reservar_lote",
   "execute_readonly_query",
   "export_companies_csv",
+  "export_companies_csv_v2",
   "export_contacts_csv",
   "find_cheapest_model",
+  "find_companies_same_city",
   "find_contacts_by_role",
   "find_duplicate_emails",
   "fn_apply_auto_tag_rules",
@@ -377,15 +418,26 @@
   "fn_carrier_bulk_recalc",
   "fn_carrier_cron_endpoint",
   "fn_carrier_daily_check",
+  "fn_carrier_pracas_manual_vence",
+  "fn_carrier_pracas_sync_arrays",
   "fn_carrier_stats",
+  "fn_carteira_situacao",
+  "fn_carteira_teve_contato",
   "fn_cf_collect_sm_legacy_dispatch",
   "fn_cf_collect_sm_legacy_harvest",
+  "fn_chave_pix_publicar_evento",
+  "fn_chave_pix_tem_papel",
   "fn_check_carrier_homologation_expiry",
   "fn_check_carrier_score_alerts",
   "fn_check_supplier_homologation_expiry",
   "fn_check_supplier_score_alerts",
+  "fn_company_regime_tributario_sync",
+  "fn_contato_de_empresa_reprovada_ic",
+  "fn_cooperativa_indicadores_append_only",
   "fn_cron_daily_endpoint",
+  "fn_eh_gestor_ou_admin",
   "fn_eh_inteligencia_comercial",
+  "fn_empresa_reprovada_ic",
   "fn_get_product_ai_context",
   "fn_homologar_carrier",
   "fn_homologar_fornecedor",
@@ -396,7 +448,9 @@
   "fn_proximo_sdr",
   "fn_recalcular_carrier_score",
   "fn_recalcular_supplier_score",
+  "fn_regime_tributario_label",
   "fn_rodizio_cliente_retido",
+  "fn_rodizio_sem_vaga_teto",
   "fn_rodizio_trava_motivo",
   "fn_segmento_cliente",
   "fn_set_novelty_updated_at",
@@ -413,23 +467,45 @@
   "fn_usuario_app_id",
   "fn_valida_dominio_signup",
   "fn_validate_deal_stage_transition",
+  "form_submissions_link_contact",
+  "form_submissions_touchpoint_contact",
   "fuzzy_search_companies",
+  "generate_auto_daily_report",
   "generate_daily_digest",
+  "generate_daily_report",
   "generate_pre_contact_briefing",
   "generate_rapport_suggestions",
+  "generate_smart_alerts",
+  "generate_weekly_report",
+  "get_abc_analysis",
+  "get_active_conversations",
   "get_activity_overview",
   "get_ai_gateway_health",
   "get_ai_gateway_partition_stats",
   "get_ai_recommendation_logs",
   "get_all_tasks",
+  "get_at_risk_accounts",
   "get_behavioral_regen_cron_health",
   "get_best_closing_moment",
   "get_best_contact_times",
+  "get_birthday_contacts",
+  "get_bottleneck_analysis",
   "get_buyer_document_path",
   "get_channel_analysis",
+  "get_channel_effectiveness",
+  "get_churn_analysis",
+  "get_churn_prediction_list",
+  "get_churn_risk_analysis",
+  "get_cold_leads_analysis",
+  "get_commission_dashboard",
+  "get_commission_ranking",
   "get_companies_by_phones_batch",
+  "get_companies_without_cnpj",
   "get_company_360_view",
+  "get_company_full_report",
+  "get_company_notes",
   "get_company_social_media",
+  "get_company_stats",
   "get_company_timeline",
   "get_connection_metrics",
   "get_contact_360_by_phone",
@@ -441,36 +517,127 @@
   "get_contact_social_media",
   "get_contacts_by_role",
   "get_conversion_funnel",
+  "get_crosssell_opportunities",
+  "get_customer_concentration",
+  "get_customer_ranking",
+  "get_customer_summary",
+  "get_customers_report",
+  "get_daily_agenda",
+  "get_daily_productivity",
   "get_daily_summary",
   "get_dashboard_data",
   "get_data_quality_metrics",
   "get_deal_room_by_token",
   "get_duplicate_contacts",
+  "get_efficiency_metrics",
+  "get_efficiency_report",
+  "get_executive_kpis",
+  "get_executive_summary",
+  "get_expansion_potential",
+  "get_first_purchase_analysis",
+  "get_full_performance_report",
+  "get_funnel_leakage_analysis",
+  "get_gamified_leaderboard",
+  "get_geographic_analysis",
+  "get_goals_tracking",
   "get_health_check",
+  "get_heatmap_by_uf",
+  "get_hot_leads_ranked",
+  "get_inactive_companies",
   "get_incomplete_companies",
   "get_instant_kpis",
+  "get_interaction_counts_by_type",
   "get_interaction_history",
+  "get_interaction_stats",
+  "get_interactions_analysis",
+  "get_interactions_by_salesperson",
+  "get_interactions_report",
+  "get_latest_records",
+  "get_lead_grade_distribution",
+  "get_leads_by_score",
+  "get_lost_opportunities_analysis",
+  "get_low_touch_customers",
+  "get_ltv_analysis",
   "get_marketing_funnel_stats",
+  "get_month_closing_projection",
+  "get_monthly_performance_report",
+  "get_new_customers_report",
+  "get_next_recommended_action",
   "get_notification_summary",
+  "get_orphan_contacts",
   "get_overdue_tasks",
+  "get_pareto_customers",
+  "get_pending_callbacks",
+  "get_pending_duplicates",
   "get_pending_followups",
+  "get_pending_notifications",
   "get_pending_tasks",
+  "get_performance_analysis",
+  "get_pipeline_by_salesperson",
   "get_pipeline_summary",
+  "get_portfolio_balance_suggestion",
+  "get_portfolio_saturation",
   "get_public_csat_survey",
+  "get_quick_counts",
   "get_ragas_avg",
+  "get_reactivation_candidates",
+  "get_realtime_metrics",
+  "get_realtime_performance",
+  "get_recent_activity",
+  "get_recovery_list",
+  "get_regional_coverage",
+  "get_related_companies",
+  "get_response_rate_by_salesperson",
+  "get_response_time_analysis",
+  "get_revenue_forecast",
   "get_rpc_catalog",
   "get_rpc_perf_stats",
   "get_rpc_plan_change_counts",
   "get_rpc_plan_churn_timeline",
   "get_rpc_plan_diff",
   "get_rpc_plan_snapshots",
+  "get_sales_analysis",
+  "get_sales_forecasts",
+  "get_sales_leaderboard",
+  "get_salespeople_activity",
+  "get_salespeople_ranking",
+  "get_salespeople_ranking_v2",
+  "get_salesperson_achievements",
+  "get_salesperson_agenda",
+  "get_salesperson_dashboard",
+  "get_salesperson_history",
+  "get_salesperson_mobile_summary",
   "get_score_explicability",
   "get_seasonality_analysis",
+  "get_sla_monitoring",
   "get_slow_rpc_trend",
+  "get_smart_suggestions",
+  "get_stale_companies",
+  "get_stats_by_city",
+  "get_stats_by_uf",
+  "get_system_activity_summary",
   "get_system_config_num",
+  "get_system_snapshot",
   "get_tasks_by_contact",
+  "get_team_efficiency",
   "get_team_member_ids",
+  "get_team_productivity_report",
+  "get_team_quota_status",
+  "get_team_ranking",
+  "get_territories",
+  "get_territory_performance",
+  "get_ticket_analysis",
+  "get_top_companies_by_interactions",
+  "get_top_customers",
   "get_top_slow_rpcs",
+  "get_unassigned_companies",
+  "get_upsell_candidates",
+  "get_upsell_opportunities",
+  "get_urgent_actions",
+  "get_urgent_next_actions",
+  "get_weekly_agenda",
+  "get_weekly_plan",
+  "get_whatsapp_stats",
   "guard_contact_relation_write",
   "guard_contact_sequence_archive",
   "guard_sequence_enrollment_write",
@@ -479,7 +646,9 @@
   "handle_recurring_life_event",
   "handle_updated_at",
   "has_role",
+  "has_role_interno",
   "ic_aprovar",
+  "ic_fila_listar",
   "ic_reprovar",
   "immutable_unaccent",
   "inativar_cliente",
@@ -491,12 +660,20 @@
   "increment_version_column",
   "increment_webhook_quota",
   "increment_workflow_completed",
+  "ingest_zapp_whatsapp_messages",
+  "landing_page_submissions_link_contact",
+  "list_companies_by_region",
+  "list_companies_by_value_range",
+  "list_interactions_paginated",
+  "list_salespeople_with_metrics",
   "log_activity",
+  "log_audit",
   "log_behavioral_change",
   "log_contact_relationship_changes",
   "log_contact_tag_changes",
   "log_deal_forecast_category_change",
   "log_deal_status_change",
+  "log_entity_change",
   "mark_deal_lost",
   "merge_companies",
   "merge_contacts",
@@ -512,6 +689,7 @@
   "multiplix_list_ufs",
   "multiplix_resolve_recipients",
   "multiplix_search_audience",
+  "normalize_phone_capture",
   "notify_admins_on_critical_behavioral_alert",
   "notify_connection_failures",
   "notify_critical_next_action",
@@ -528,6 +706,8 @@
   "process_interactions_audit",
   "process_reframing_audit",
   "publish_mtta_sla_breach_alert",
+  "rate_limit_hit",
+  "recalcular_rfm_metrics",
   "recalculate_rfm_for_company",
   "record_buyer_view",
   "record_family_history",
@@ -536,6 +716,9 @@
   "refresh_daily_kpis",
   "refresh_daily_stats",
   "refresh_sequence_enrollment_count",
+  "register_call",
+  "register_email",
+  "register_visit",
   "registrar_compra",
   "registrar_pedido_erp",
   "reject_follow_up",
@@ -544,8 +727,10 @@
   "remove_tag",
   "reopen_task",
   "requeue_social_sync_stuck",
+  "reschedule_followup",
   "reserve_sequence_email_send",
   "reset_daily_lead_counts",
+  "resolve_alert",
   "resolve_alerts_batch",
   "respond_to_proposal",
   "restore_company",
@@ -565,8 +750,11 @@
   "rpc_plan_structure",
   "save_behavioral_profile_if_fresh",
   "save_contact_family_history",
+  "save_custom_report",
+  "schedule_visit",
   "sdr_qualificar_cliente",
   "search_companies",
+  "search_companies_advanced",
   "search_companies_semantic",
   "search_companies_unaccent",
   "search_contacts",
@@ -577,12 +765,14 @@
   "search_contacts_unaccent",
   "search_interactions_semantic",
   "search_interactions_unaccent",
+  "search_notes",
   "search_products_semantic",
   "seed_conversation_topics",
   "seed_deal_room",
   "seed_forecast_period",
   "seed_lead_score_defaults",
   "seed_playbook_defaults",
+  "seed_playbook_defaults_on_profile",
   "seed_win_loss_defaults",
   "sequence_event_to_intent_signal",
   "sequence_pause_on_interaction_reply",
@@ -609,6 +799,7 @@
   "soft_delete_contact",
   "submit_public_csat_survey",
   "submit_public_form",
+  "sync_contact_fields_dynamic",
   "sync_contact_last_interaction",
   "sync_interaction_from_zapp",
   "sync_nlp_to_contact",
@@ -634,7 +825,11 @@
   "trg_normalizar_email",
   "trg_normalizar_telefone",
   "trg_normalizar_telefone_contact",
+  "trg_pix_accounts_historico_e_eventos",
+  "trg_pix_accounts_historico_somente_insere",
+  "trg_pix_accounts_imutavel",
   "trg_pix_accounts_updated_at",
+  "trg_rfm_analysis_consolida",
   "trigger_aggregate_nlp_to_company",
   "trigger_lead_score_recompute",
   "trigger_log_interaction_activity",
@@ -653,10 +848,12 @@
   "update_updated_at_column",
   "upsert_company",
   "upsert_company_email",
+  "upsert_company_from_champion",
   "upsert_company_google_maps",
   "upsert_company_phone",
   "upsert_company_social_media",
   "upsert_contact_email",
+  "upsert_contact_from_capture",
   "upsert_contact_phone",
   "upsert_contact_social_media",
   "upsert_driver",
@@ -664,6 +861,10 @@
   "validate_entity_relationship",
   "vincular_empresa_grupo",
   "vincular_sdr_closer",
+  "whatsapp_phone_key",
+  "widget_alerts",
+  "zapp_disc_concluir",
+  "zapp_disc_pendentes",
   "zapp_history"
  ],
  "triggers": [
@@ -864,6 +1065,27 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_carrier_pracas_manual_vence",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "carrier_pracas",
+   "funcao": "fn_carrier_pracas_manual_vence"
+  },
+  {
+   "nome": "trg_carrier_pracas_sync_arrays",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "carrier_pracas",
+   "funcao": "fn_carrier_pracas_sync_arrays"
+  },
+  {
+   "nome": "trg_carrier_pracas_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "carrier_pracas",
+   "funcao": "set_updated_at"
+  },
+  {
    "nome": "trg_carrier_qualification_config_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1011,6 +1233,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_company_regime_tributario_sync",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "company_regime_tributario",
+   "funcao": "fn_company_regime_tributario_sync"
+  },
+  {
+   "nome": "trg_company_regime_tributario_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "company_regime_tributario",
+   "funcao": "set_updated_at"
+  },
+  {
    "nome": "set_updated_at_compatibility_settings",
    "quando": "before",
    "evento": "update",
@@ -1151,6 +1387,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_contact_education_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "contact_education",
+   "funcao": "set_updated_at"
+  },
+  {
    "nome": "trg_singu_sync_contact_email",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -1270,6 +1513,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_contact_professional_history_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "contact_professional_history",
+   "funcao": "set_updated_at"
+  },
+  {
    "nome": "log_contact_rapport_change",
    "quando": "after",
    "evento": "update",
@@ -1317,6 +1567,13 @@
    "evento": "update",
    "tabela": "contact_report_overrides",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_contact_sensitive_personal_data_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "contact_sensitive_personal_data",
+   "funcao": "set_updated_at"
   },
   {
    "nome": "on_contact_time_analysis_change",
@@ -1382,6 +1639,13 @@
    "funcao": "record_family_history"
   },
   {
+   "nome": "trg_sync_contact_fields_dynamic",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "contacts",
+   "funcao": "sync_contact_fields_dynamic"
+  },
+  {
    "nome": "trigger_log_contact_relationship_changes",
    "quando": "after",
    "evento": "update",
@@ -1408,6 +1672,13 @@
    "evento": "update",
    "tabela": "conversation_topics_catalog",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_cooperativa_indicadores_append_only",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "cooperativa_indicadores_ifdata",
+   "funcao": "fn_cooperativa_indicadores_append_only"
   },
   {
    "nome": "update_crm_objection_intelligence_updated_at",
@@ -1459,6 +1730,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_custom_reports_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "custom_reports",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_customer_purchases_after_insert",
    "quando": "after",
    "evento": "insert",
@@ -1478,6 +1756,13 @@
    "evento": "insert",
    "tabela": "customer_purchases",
    "funcao": "trg_fn_carteira_protecao_compra"
+  },
+  {
+   "nome": "dashboard_layouts_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "dashboard_layouts",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "update_data_retention_policies_updated_at",
@@ -1690,6 +1975,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_form_submissions_link_contact",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "form_submissions",
+   "funcao": "form_submissions_link_contact"
+  },
+  {
+   "nome": "trg_form_submissions_touchpoint_contact",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "form_submissions",
+   "funcao": "form_submissions_touchpoint_contact"
+  },
+  {
    "nome": "trg_forms_updated",
    "quando": "before",
    "evento": "update",
@@ -1856,6 +2155,13 @@
    "evento": "insert",
    "tabela": "interactions",
    "funcao": "sequence_pause_on_interaction_reply"
+  },
+  {
+   "nome": "trg_landing_page_submissions_link_contact",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "landing_page_submissions",
+   "funcao": "landing_page_submissions_link_contact"
   },
   {
    "nome": "set_landing_pages_updated_at",
@@ -2089,11 +2395,32 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "pix_accounts_historico_e_eventos",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "pix_accounts",
+   "funcao": "trg_pix_accounts_historico_e_eventos"
+  },
+  {
+   "nome": "pix_accounts_imutavel",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "pix_accounts",
+   "funcao": "trg_pix_accounts_imutavel"
+  },
+  {
    "nome": "pix_accounts_set_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "pix_accounts",
    "funcao": "trg_pix_accounts_updated_at"
+  },
+  {
+   "nome": "pix_accounts_historico_somente_insere",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "pix_accounts_historico",
+   "funcao": "trg_pix_accounts_historico_somente_insere"
   },
   {
    "nome": "tg_playbook_usage_increment",
@@ -2122,6 +2449,13 @@
    "evento": "update",
    "tabela": "products",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "on_profile_created_seed_playbooks",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "profiles",
+   "funcao": "seed_playbook_defaults_on_profile"
   },
   {
    "nome": "set_updated_at_profiles",
@@ -2886,6 +3220,11 @@
    "migration": "20261111233000_reagenda_rotinas_sql_e_rpc_nurturing.sql"
   },
   {
+   "nome": "rate-limit-windows-gc",
+   "agenda": "*/15 * * * *",
+   "migration": "20261205190000_rate_limit_persistente.sql"
+  },
+  {
    "nome": "revalidate-stale-emails",
    "agenda": "0 4 * * *",
    "migration": "20261111233000_reagenda_rotinas_sql_e_rpc_nurturing.sql"
@@ -2896,6 +3235,11 @@
    "migration": "20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03.sql"
   },
   {
+   "nome": "singu-carteira-alertas",
+   "agenda": "40 7 * * *",
+   "migration": "20261206220200_carteira_alertas_saida_e_primeiro_contato.sql"
+  },
+  {
    "nome": "singu-carteira-protecoes",
    "agenda": "20 7 * * *",
    "migration": "20261206210300_carteira_20_protegidas.sql"
@@ -2904,6 +3248,12 @@
    "nome": "singu-carteira-validacao-ic",
    "agenda": "30 7 * * *",
    "migration": "20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+  },
+  {
+   "nome": "singu-edge-automation-runner",
+   "agenda": "7-59/30 * * * *",
+   "migration": "20261205181000_cron_automation_runner.sql",
+   "chama_edge": "automation-runner"
   },
   {
    "nome": "singu-edge-check-health-alerts",
@@ -2954,6 +3304,12 @@
    "chama_edge": "nurturing-runner"
   },
   {
+   "nome": "singu-edge-process-behavioral-regen-queue",
+   "agenda": "*/5 * * * *",
+   "migration": "20261207090000_historico_whatsapp_zapp_web.sql",
+   "chama_edge": "process-behavioral-regen-queue"
+  },
+  {
    "nome": "singu-edge-process-webhook-dlq",
    "agenda": "1-59/5 * * * *",
    "migration": "20261111210500_agenda_edge_functions_cron.sql",
@@ -2972,6 +3328,12 @@
    "chama_edge": "sequence-processor"
   },
   {
+   "nome": "singu-edge-smart-notify",
+   "agenda": "0 */4 * * *",
+   "migration": "20261204004500_cron_smart_notify_canonico.sql",
+   "chama_edge": "smart-notify"
+  },
+  {
    "nome": "singu-edge-template-success-notifications",
    "agenda": "13 12 * * *",
    "migration": "20261111210500_agenda_edge_functions_cron.sql",
@@ -2988,6 +3350,12 @@
    "agenda": "23 11 * * 1",
    "migration": "20261111210500_agenda_edge_functions_cron.sql",
    "chama_edge": "weekly-digest"
+  },
+  {
+   "nome": "singu-edge-zapp-messages-sync",
+   "agenda": "*/3 * * * *",
+   "migration": "20261207090000_historico_whatsapp_zapp_web.sql",
+   "chama_edge": "zapp-messages-sync"
   },
   {
    "nome": "singu-rodizio-bloqueios",
@@ -3029,12 +3397,6 @@
    "agenda": "0 */4 * * *",
    "migration": "20260512105729_9e0ffd45-400f-45c7-b371-7437029a5de3.sql",
    "chama_edge": "smart-notify"
-  },
-  {
-   "nome": "validation-queue-drain",
-   "agenda": "*/5 * * * *",
-   "migration": "20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03.sql",
-   "chama_edge": "validation-queue-worker"
   },
   {
    "nome": "zapp-cleanup-expired-media",
@@ -3106,12 +3468,17 @@
   {
    "nome": "contact-avatars",
    "criado_em_sql": true,
-   "usado_em": 0
+   "usado_em": 1
   },
   {
    "nome": "documents",
    "criado_em_sql": true,
    "usado_em": 2
+  },
+  {
+   "nome": "fornecedor-gravacoes-pix",
+   "criado_em_sql": true,
+   "usado_em": 0
   },
   {
    "nome": "interaction-attachments",
@@ -3427,7 +3794,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -3435,7 +3802,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "abm_account_plans": {
@@ -4558,8 +4925,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "access_denied_logs_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "access_denied_logs_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -4568,7 +4948,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "access_security_settings": {
@@ -4927,8 +5307,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "active_power_ups_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "active_power_ups_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -4937,7 +5330,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "active_sessions": {
@@ -5027,8 +5420,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "active_sessions_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "active_sessions_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -5037,7 +5443,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "activities": {
@@ -5305,8 +5711,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "activity_feed_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "activity_feed_delete",
      "comando": "delete",
@@ -5316,6 +5728,12 @@
     {
      "nome": "activity_feed_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "activity_feed_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -5359,7 +5777,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "activity_goals": {
@@ -5771,6 +6189,69 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "ai_gateway_budget": {
+   "colunas": {
+    "enabled": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "function_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "max_calls": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "note": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "window_minutes": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "60",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Service role manages ai_gateway_budget",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261205150000_ai_gateway_budget.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "ai_gateway_metrics": {
    "colunas": {
@@ -6665,8 +7146,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "alert_rules_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "alert_rules_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000001_compat_colunas_producao.sql",
@@ -6697,7 +7191,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "alerts": {
@@ -6956,6 +7450,7 @@
    },
    "usada_no_front": 7,
    "usada_em_edges": [
+    "_shared",
     "client-notifications",
     "cs-health-recalc",
     "health-aggregate",
@@ -7535,6 +8030,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "audit_log_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "System can insert audit logs",
      "comando": "insert",
      "para": "authenticated",
@@ -7831,7 +8332,9 @@
     ]
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -7988,7 +8491,10 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared",
+    "automation-runner"
+   ],
    "triggers": [
     "set_updated_at_automation_rules",
     "update_automation_rules_updated_at"
@@ -8097,8 +8603,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "automations_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "automations_delete",
      "comando": "delete",
@@ -8109,6 +8621,12 @@
      "nome": "automations_insert",
      "comando": "insert",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "automations_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -8158,7 +8676,7 @@
    "triggers": [
     "trg_automations_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "available_spins": {
@@ -8206,8 +8724,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "available_spins_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "available_spins_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -8216,7 +8747,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "badges": {
@@ -8285,8 +8816,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "badges_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "badges_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -8308,7 +8852,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "battle_cards": {
@@ -8560,8 +9104,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "battle_participants_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "battle_participants_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "battle_id->sales_battles",
@@ -8571,7 +9128,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "behavioral_insight_feedback": {
@@ -8963,15 +9520,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "bitrix24_sync_logs_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "bitrix24_sync_logs_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "blocked_ips": {
@@ -9047,7 +9617,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [
@@ -9057,7 +9627,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "brain_dominance_analysis": {
@@ -9276,8 +9846,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "cadence_enrollments_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "cadence_enrollments_delete",
      "comando": "delete",
@@ -9287,6 +9863,12 @@
     {
      "nome": "cadence_enrollments_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cadence_enrollments_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -9348,7 +9930,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "cadence_steps": {
@@ -9417,8 +9999,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cadence_steps_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cadence_steps_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "cadence_id->cadences"
@@ -9427,7 +10022,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "cadence_tasks": {
@@ -9489,8 +10084,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cadence_tasks_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cadence_tasks_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "cadence_step_id->cadence_steps",
@@ -9500,7 +10108,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "cadences": {
@@ -10849,6 +11457,173 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "carrier_pracas": {
+   "colunas": {
+    "atendida": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "carrier_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "carriers"
+    },
+    "cidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "codigo_ibge": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conferida": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "conferida_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conferida_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
+    "prazo_dias": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "uf": {
+     "tipo": "char(2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "carrier_pracas_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "carrier_pracas_owner_or_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_carrier_pracas_carrier",
+     "colunas": "carrier_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_carrier_pracas_uf",
+     "colunas": "uf",
+     "unico": false
+    },
+    {
+     "nome": "uq_carrier_pracas_praca",
+     "colunas": "carrier_id, uf, lower(btrim(cidade",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "carrier_id->carriers"
+   ],
+   "criada_em": "20261207150000_carrier_pracas.sql",
+   "colunas_types": {
+    "atendida": "boolean",
+    "carrier_id": "string",
+    "cidade": "string",
+    "codigo_ibge": "string | null",
+    "conferida": "boolean",
+    "conferida_em": "string | null",
+    "conferida_por": "string | null",
+    "created_at": "string",
+    "id": "string",
+    "observacoes": "string | null",
+    "origem": "string",
+    "prazo_dias": "number | null",
+    "uf": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_carrier_pracas_manual_vence",
+    "trg_carrier_pracas_sync_arrays",
+    "trg_carrier_pracas_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "carrier_qualification_config": {
    "colunas": {
     "color": {
@@ -11624,11 +12399,196 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_carriers_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "carteira_alertas": {
+   "colunas": {
+    "company_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "customer_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "customers"
+    },
+    "devolvido_ao_gestor": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "marco": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "referencia": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vendedor_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "carteira_alertas_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_carteira_alertas_company",
+     "colunas": "company_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_carteira_alertas_vendedor",
+     "colunas": "vendedor_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "customer_id->customers"
+   ],
+   "criada_em": "20261206220200_carteira_alertas_saida_e_primeiro_contato.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "carteira_pesquisas_existencia": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "resultados": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "termo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vendedor_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vereditos": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "carteira_pesquisas_existencia_select_gestor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_carteira_pesquisas_data",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_carteira_pesquisas_usuario_data",
+     "colunas": "user_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261206220000_carteira_pesquisa_existencia.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -11875,8 +12835,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "challenge_progress_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "challenge_progress_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "challenge_id->weekly_challenges",
@@ -11886,7 +12859,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "chat_conversations": {
@@ -11927,8 +12900,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "chat_conversations_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "chat_conversations_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -11937,7 +12923,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "chat_messages": {
@@ -11999,8 +12985,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "chat_messages_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "chat_messages_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "conversation_id->chat_conversations"
@@ -12009,7 +13008,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "churn_predictions": {
@@ -12141,8 +13140,20 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "churn_predictions_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "churn_predictions_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "churn_predictions_select",
      "comando": "select",
@@ -12196,7 +13207,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "churn_risk_factors": {
@@ -12659,15 +13670,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "circuit_breaker_events_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "circuit_breaker_events_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321125922_salespro_mig_007_security_bi_supply_remaining.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "city_whitelist": {
@@ -12850,8 +13874,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "client_portfolio_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "client_portfolio_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "assigned_by->salespeople",
@@ -12862,7 +13899,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "client_values": {
@@ -13216,8 +14253,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cnaes_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cnaes_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -13238,7 +14288,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "cnpj_cache": {
@@ -13735,8 +14785,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "commission_rules_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "commission_rules_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -13759,7 +14822,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "commissions": {
@@ -13842,8 +14905,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "commissions_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "commissions_delete",
      "comando": "delete",
@@ -13853,6 +14922,12 @@
     {
      "nome": "commissions_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "commissions_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -13917,7 +14992,7 @@
     "comissoes-gestao"
    ],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": false
   },
   "communication_preferences": {
@@ -14806,6 +15881,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "companies_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "companies_ic_fila_select",
      "comando": "select",
      "para": "authenticated",
@@ -14905,6 +15986,11 @@
     {
      "nome": "idx_companies_cnpj_base",
      "colunas": "cnpj_base",
+     "unico": false
+    },
+    {
+     "nome": "idx_companies_cnpj_digitos",
+     "colunas": "(regexp_replace(cnpj, '\\D', '', 'g'",
      "unico": false
     },
     {
@@ -15061,7 +16147,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 25,
+   "usada_no_front": 26,
    "usada_em_edges": [
     "ai-assistant",
     "coop004-pacs-report",
@@ -15291,6 +16377,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_company_addresses_canonico",
+     "colunas": "company_id, is_primary DESC, updated_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_company_addresses_cep",
      "colunas": "cep",
      "unico": false
@@ -15449,8 +16540,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "company_cadences_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "company_cadences_delete",
      "comando": "delete",
@@ -15460,6 +16557,12 @@
     {
      "nome": "company_cadences_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "company_cadences_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -15524,7 +16627,7 @@
    "triggers": [
     "trg_company_cadences_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "company_cnaes": {
@@ -15589,6 +16692,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_company_cnaes_canonico",
+     "colunas": "company_id, is_principal DESC, updated_at DESC",
+     "unico": false
+    },
     {
      "nome": "idx_company_cnaes_cnae",
      "colunas": "cnae_codigo",
@@ -15767,6 +16875,11 @@
      "nome": "company_emails_company_id_lower_email_unique",
      "colunas": "company_id, lower(email",
      "unico": true
+    },
+    {
+     "nome": "idx_company_emails_canonico",
+     "colunas": "company_id, is_primary DESC, updated_at DESC",
+     "unico": false
     },
     {
      "nome": "idx_company_emails_company_id",
@@ -15959,6 +17072,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_company_phones_canonico",
+     "colunas": "company_id, is_primary DESC, updated_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_company_phones_created_at",
      "colunas": "created_at",
      "unico": false
@@ -16008,6 +17126,157 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "company_regime_tributario": {
+   "colunas": {
+    "ano_base": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coletado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "fonte": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
+    "fonte_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "opcao_mei": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "opcao_simples": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "regime": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "company_regime_tributario_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "company_regime_tributario_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "company_regime_tributario_owner_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_company_regime_tributario_company",
+     "colunas": "company_id, ano_base DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_company_regime_tributario_regime",
+     "colunas": "regime, ano_base DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies"
+   ],
+   "criada_em": "20261207152000_company_regime_tributario.sql",
+   "colunas_types": {
+    "ano_base": "number",
+    "coletado_em": "string",
+    "company_id": "string",
+    "created_at": "string",
+    "fonte": "string",
+    "fonte_url": "string | null",
+    "id": "string",
+    "observacoes": "string | null",
+    "opcao_mei": "boolean | null",
+    "opcao_simples": "boolean | null",
+    "regime": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_company_regime_tributario_sync",
+    "trg_company_regime_tributario_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16140,8 +17409,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "company_rfm_scores_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "company_rfm_scores_delete",
      "comando": "delete",
@@ -16151,6 +17426,12 @@
     {
      "nome": "company_rfm_scores_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "company_rfm_scores_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -16218,7 +17499,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "company_social_media": {
@@ -16530,8 +17811,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "company_stakeholder_map_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "company_stakeholder_map_delete",
      "comando": "delete",
@@ -16541,6 +17828,12 @@
     {
      "nome": "company_stakeholder_map_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "company_stakeholder_map_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -16606,7 +17899,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "company_territories": {
@@ -16930,8 +18223,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "competitive_chat_messages_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "competitive_chat_messages_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -16940,7 +18246,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "competitive_losses": {
@@ -17020,15 +18326,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "competitive_seasons_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "competitive_seasons_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321125846_salespro_mig_006_competitive_security_supply.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "competitors": {
@@ -17212,7 +18531,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -17231,7 +18550,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": false
   },
   "connection_anomalies": {
@@ -17601,7 +18920,8 @@
     "connection-introspect",
     "connection-tester",
     "health-aggregate",
-    "mcp-server"
+    "mcp-server",
+    "system-health"
    ],
    "triggers": [
     "trg_audit_connection_configs",
@@ -17825,7 +19145,8 @@
    "usada_no_front": 3,
    "usada_em_edges": [
     "connection-tester",
-    "health-aggregate"
+    "health-aggregate",
+    "system-health"
    ],
    "triggers": [
     "trg_notify_connection_failures"
@@ -18177,6 +19498,12 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "contact_addresses_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -19464,6 +20791,174 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "contact_education": {
+   "colunas": {
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "course": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "end_year": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "institution": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "level": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'outro'",
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
+    "source_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "start_year": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'concluido'",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "contact_education_manager_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "contact_education_owner_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_contact_education_contact",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contact_education_user",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261207140000_contatos_formacao_historico_religiao.sql",
+   "colunas_types": {
+    "contact_id": "string",
+    "course": "string | null",
+    "created_at": "string",
+    "end_year": "number | null",
+    "id": "string",
+    "institution": "string | null",
+    "level": "string",
+    "notes": "string | null",
+    "source": "string",
+    "source_date": "string | null",
+    "source_url": "string | null",
+    "start_year": "number | null",
+    "status": "string",
+    "updated_at": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_contact_education_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "contact_emails": {
    "colunas": {
     "confiabilidade": {
@@ -19564,6 +21059,12 @@
      "comando": "insert",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "contact_emails_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "contact_emails_select",
@@ -20822,6 +22323,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "contact_phones_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "contact_phones_select",
      "comando": "select",
      "para": "public",
@@ -20883,13 +22390,15 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "nurturing-runner"
+   ],
    "triggers": [
     "trg_contact_phones_normalizar",
     "trg_singu_sync_contact_phone"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "contact_predictive_roadmap": {
    "colunas": {
@@ -21294,6 +22803,174 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "contact_professional_history": {
+   "colunas": {
+    "area": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contacts"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "end_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_current": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "role_title": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
+    "source_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "start_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "contact_professional_history_manager_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "contact_professional_history_owner_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_contact_professional_history_contact",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contact_professional_history_user",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261207140000_contatos_formacao_historico_religiao.sql",
+   "colunas_types": {
+    "area": "string | null",
+    "company_name": "string",
+    "contact_id": "string",
+    "created_at": "string",
+    "description": "string | null",
+    "end_date": "string | null",
+    "id": "string",
+    "is_current": "boolean",
+    "role_title": "string | null",
+    "source": "string",
+    "source_date": "string | null",
+    "source_url": "string | null",
+    "start_date": "string | null",
+    "updated_at": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_contact_professional_history_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "contact_rapport_strategy": {
    "colunas": {
     "auditory_preference_score": {
@@ -21557,6 +23234,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "contact_relatives_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Users can delete their own contact_relatives",
      "comando": "delete",
      "para": "public",
@@ -21611,7 +23294,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "check-notifications"
    ],
@@ -21814,6 +23497,115 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "contact_sensitive_personal_data": {
+   "colunas": {
+    "contact_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": "contacts"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "religiao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "religiao_consentimento_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "religiao_consentimento_evidencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "religiao_consentimento_forma": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "contact_sensitive_personal_data_manager_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "contact_sensitive_personal_data_owner_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "contact_id->contacts"
+   ],
+   "criada_em": "20261207140000_contatos_formacao_historico_religiao.sql",
+   "colunas_types": {
+    "contact_id": "string",
+    "created_at": "string",
+    "observacoes": "string | null",
+    "religiao": "string | null",
+    "religiao_consentimento_em": "string | null",
+    "religiao_consentimento_evidencia": "string | null",
+    "religiao_consentimento_forma": "string | null",
+    "updated_at": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_contact_sensitive_personal_data_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "contact_social_media": {
    "colunas": {
     "confiabilidade": {
@@ -21949,6 +23741,12 @@
      "comando": "insert",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "contact_social_media_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "contact_social_media_select",
@@ -22729,10 +24527,22 @@
      "tipo": "permissive"
     },
     {
+     "nome": "contacts_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "contacts_insert",
      "comando": "insert",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "contacts_reprovada_ic_restrita",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "contacts_select",
@@ -22793,6 +24603,11 @@
     {
      "nome": "idx_contacts_assigned_by_id",
      "colunas": "assigned_by_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contacts_bitrix_contact_id",
+     "colunas": "bitrix_contact_id",
      "unico": false
     },
     {
@@ -22959,10 +24774,11 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 65,
+   "usada_no_front": 67,
    "usada_em_edges": [
     "_shared",
     "ai-assistant",
+    "automation-runner",
     "bitrix24-webhook",
     "bulk-revalidate",
     "check-health-alerts",
@@ -22994,7 +24810,8 @@
     "sync-social-interests",
     "template-success-notifications",
     "weekly-digest",
-    "whatsapp-import"
+    "whatsapp-import",
+    "zapp-messages-sync"
    ],
    "triggers": [
     "audit_contacts",
@@ -23005,6 +24822,7 @@
     "tr_increment_contact_version",
     "trg_detect_contact_intel",
     "trg_record_family_history",
+    "trg_sync_contact_fields_dynamic",
     "trigger_log_contact_relationship_changes"
    ],
    "sem_rls": false,
@@ -23624,8 +25442,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "coop_sistemas_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "coop_sistemas_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_coop_sistemas_grupo_economico_id",
@@ -23660,8 +25491,208 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
+  },
+  "cooperativa_indicadores_ifdata": {
+   "colunas": {
+    "ativo_total": {
+     "tipo": "numeric(20,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "captacoes": {
+     "tipo": "numeric(20,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "carteira_credito": {
+     "tipo": "numeric(20,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coletado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_base": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "depositos": {
+     "tipo": "numeric(20,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fonte": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'bcb_ifdata'",
+     "ref": null
+    },
+    "fonte_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "indicadores_extra": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "indice_basileia": {
+     "tipo": "numeric(8,4)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "numero_associados": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "numero_pas": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "patrimonio_liquido": {
+     "tipo": "numeric(20,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ranking": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recursos_custodia": {
+     "tipo": "numeric(20,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revisao": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cooperativa_indicadores_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cooperativa_indicadores_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_cooperativa_indicadores_company",
+     "colunas": "company_id, data_base DESC",
+     "unico": false
+    },
+    {
+     "nome": "uq_cooperativa_indicadores_ifdata",
+     "colunas": "company_id, data_base, revisao",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "company_id->companies"
+   ],
+   "criada_em": "20261207151000_cooperativa_indicadores_ifdata.sql",
+   "colunas_types": {
+    "ativo_total": "number | null",
+    "captacoes": "number | null",
+    "carteira_credito": "number | null",
+    "coletado_em": "string",
+    "company_id": "string",
+    "created_at": "string",
+    "data_base": "string",
+    "depositos": "number | null",
+    "fonte": "string",
+    "fonte_url": "string | null",
+    "id": "string",
+    "indicadores_extra": "Json",
+    "indice_basileia": "number | null",
+    "numero_associados": "number | null",
+    "numero_pas": "number | null",
+    "patrimonio_liquido": "number | null",
+    "ranking": "number | null",
+    "recursos_custodia": "number | null",
+    "revisao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_cooperativa_indicadores_append_only"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "crm_alerts": {
    "colunas": {
@@ -25981,6 +28012,139 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "custom_reports": {
+   "colunas": {
+    "columns": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_public": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "last_run_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "query_config": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "report_type": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": "'table'",
+     "ref": null
+    },
+    "run_count": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "custom_reports_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "custom_reports_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "custom_reports_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "custom_reports_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_custom_reports_user",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->profiles"
+   ],
+   "criada_em": "20261207030000_tabelas_custom_reports_entity_change_logs.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_custom_reports_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "customer_events": {
    "colunas": {},
    "rls": false,
@@ -26165,8 +28329,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "customer_ownership_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "customer_ownership_history_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_customer_ownership_history_company_id",
@@ -26222,7 +28399,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "customer_purchases": {
@@ -26662,8 +28839,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "customer_sdr_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "customer_sdr_history_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_customer_sdr_history_closer_destino_id",
@@ -26723,7 +28913,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "customer_surveys": {
@@ -27046,6 +29236,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "customers_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "customers_insert",
      "comando": "insert",
      "para": "public",
@@ -27226,8 +29422,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "daily_challenge_progress_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "daily_challenge_progress_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "challenge_id->daily_challenges",
@@ -27237,7 +29446,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "daily_challenges": {
@@ -27483,8 +29692,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "daily_streak_achievements_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "daily_streak_achievements_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -27493,13 +29715,13 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "dashboard_layouts": {
    "colunas": {
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -27527,7 +29749,7 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -27548,17 +29770,57 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "dashboard_layouts_owner_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dashboard_layouts_owner_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dashboard_layouts_owner_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dashboard_layouts_owner_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
    ],
    "criada_em": "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "id": "string",
+    "is_active": "boolean",
+    "layout_name": "string",
+    "updated_at": "string",
+    "user_id": "string",
+    "widgets": "Json"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": true,
+   "triggers": [
+    "dashboard_layouts_set_updated_at"
+   ],
+   "sem_rls": false,
    "nao_usada": true
   },
   "data_quality_audits": {
@@ -27669,8 +29931,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "data_quality_audits_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "data_quality_audits_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321191111_create_data_quality_audits.sql",
@@ -27698,7 +29973,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "data_retention_policies": {
@@ -27931,8 +30206,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "deal_competitors_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "deal_competitors_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_deal_competitors_competitor_id",
@@ -27962,7 +30250,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "deal_forecasts": {
@@ -29333,8 +31621,20 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "deal_velocity_analysis_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "deal_velocity_analysis_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "deal_velocity_analysis_select",
      "comando": "select",
@@ -29385,7 +31685,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "deals": {
@@ -29530,6 +31830,12 @@
      "nome": "deals_delete",
      "comando": "delete",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "deals_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -29841,8 +32147,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "demand_forecasts_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "demand_forecasts_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "product_id->products"
@@ -29851,7 +32170,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "device_login_notifications": {
@@ -30082,8 +32401,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "digital_signatures_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "digital_signatures_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "created_by->salespeople"
@@ -30092,7 +32424,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "disc_analysis_history": {
@@ -31224,8 +33556,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "disc_templates_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "disc_templates_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_disc_templates_created_by",
@@ -31259,7 +33604,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "document_signatures": {
@@ -31689,8 +34034,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "document_signers_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "document_signers_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "document_id->digital_signatures"
@@ -31699,7 +34057,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "document_templates": {
@@ -33302,8 +35660,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "email_tracking_events_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "email_tracking_events_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "email_id->email_logs"
@@ -33312,7 +35683,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "email_verifications": {
@@ -33931,6 +36302,106 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "entity_change_logs": {
+   "colunas": {
+    "action": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "changed_fields": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "entity_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entity_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "new_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "old_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "entity_change_logs_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_change_logs_date",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
+     "nome": "idx_change_logs_entity",
+     "colunas": "entity_type, entity_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_change_logs_user",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261207030000_tabelas_custom_reports_entity_change_logs.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "entity_relationships": {
    "colunas": {
     "created_at": {
@@ -34536,7 +37007,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -34611,6 +37082,145 @@
     "so_na_migration": [],
     "so_no_types": []
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_destinos": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "max_tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "8",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "segredo_env": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipos": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "url": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261207015200_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_inbox": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_tipo_idx",
+     "colunas": "tipo, recebido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261207015200_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -34824,8 +37434,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "favorites_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "favorites_delete",
      "comando": "delete",
@@ -34841,6 +37457,12 @@
     {
      "nome": "favorites_select",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "favorites_self_all",
+     "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -34871,11 +37493,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
-   "nao_usada": true
+   "sem_rls": false,
+   "nao_usada": false
   },
   "feature_flags": {
    "colunas": {
@@ -34965,7 +37587,9 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "dual-write-proxy"
+   ],
    "triggers": [
     "feature_flags_updated_at"
    ],
@@ -35010,8 +37634,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "feed_comments_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "feed_comments_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "feed_item_id->victory_feed",
@@ -35021,7 +37658,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "feed_reactions": {
@@ -35062,8 +37699,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "feed_reactions_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "feed_reactions_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "feed_item_id->victory_feed",
@@ -35073,7 +37723,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "ficha360_conversation_summaries": {
@@ -35998,7 +38648,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
+     "ref": "contacts"
     },
     "created_at": {
      "tipo": "timestamptz",
@@ -36116,6 +38766,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_form_submissions_contact",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
      "nome": "idx_fs_contact",
      "colunas": "contact_id",
      "unico": false
@@ -36132,6 +38787,7 @@
     }
    ],
    "fks": [
+    "contact_id->contacts",
     "form_id->forms"
    ],
    "criada_em": "20260417011613_40e57206-6feb-4bd8-a3f0-110e3a2cb8e1.sql",
@@ -36158,7 +38814,10 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_form_submissions_link_contact",
+    "trg_form_submissions_touchpoint_contact"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -37200,6 +39859,13 @@
      "default": "'critical'",
      "ref": null
     },
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "contact_id": {
      "tipo": "uuid",
      "nn": true,
@@ -37315,6 +39981,11 @@
      "nome": "idx_health_alerts_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "ux_health_alerts_um_aberto_por_contato",
+     "colunas": "user_id, contact_id, alert_type",
+     "unico": true
     }
    ],
    "fks": [
@@ -37336,7 +40007,9 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "arquivado_em"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -37591,8 +40264,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "icp_data_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "icp_data_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "client_id->clients"
@@ -37601,7 +40287,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "import_jobs": {
@@ -37795,6 +40481,13 @@
      "default": "0",
      "ref": null
     },
+    "claim_token": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -37811,6 +40504,13 @@
     },
     "last_error": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "lease_expires_at": {
+     "tipo": "timestamp with time zone",
      "nn": false,
      "pk": false,
      "default": null,
@@ -37921,7 +40621,10 @@
     "webhook_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "lease_expires_at",
+     "claim_token"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -38062,7 +40765,8 @@
    "usada_em_edges": [
     "connection-anomaly-detector",
     "health-aggregate",
-    "incoming-webhook"
+    "incoming-webhook",
+    "system-health"
    ],
    "triggers": [
     "trg_notify_webhook_errors"
@@ -39319,8 +42023,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "interaction_templates_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "interaction_templates_delete",
      "comando": "delete",
@@ -39330,6 +42040,12 @@
     {
      "nome": "interaction_templates_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "interaction_templates_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -39380,7 +42096,7 @@
    "triggers": [
     "trg_interaction_templates_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "interactions": {
@@ -39697,6 +42413,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "interactions_gestor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "mcp_interactions_read",
      "comando": "select",
      "para": "public",
@@ -39841,7 +42563,7 @@
      "updated_at"
     ]
    },
-   "usada_no_front": 50,
+   "usada_no_front": 52,
    "usada_em_edges": [
     "_shared",
     "abm-account-scorer",
@@ -40056,8 +42778,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "inventory_levels_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "inventory_levels_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "product_id->products"
@@ -40066,7 +42801,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "ip_whitelist": {
@@ -40493,8 +43228,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "known_devices_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "known_devices_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -40503,7 +43251,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "kudos": {
@@ -40551,8 +43299,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "kudos_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "kudos_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "from_salesperson_id->salespeople",
@@ -40562,7 +43323,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lalamove_dead_letter": {
@@ -40631,7 +43392,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [
     {
@@ -40645,7 +43406,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lalamove_drivers": {
@@ -40749,7 +43510,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [
     {
@@ -40768,7 +43529,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lalamove_position_log": {
@@ -40872,7 +43633,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [
     {
@@ -40891,7 +43652,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lalamove_route_cache": {
@@ -40967,15 +43728,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lalamove_route_cache_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "lalamove_route_cache_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260309231822_create_lalamove_plus_tables.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "landing_page_submissions": {
@@ -40999,7 +43773,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
+     "ref": "contacts"
     },
     "country": {
      "tipo": "text",
@@ -41206,6 +43980,11 @@
      "unico": false
     },
     {
+     "nome": "idx_lp_submissions_contact",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
      "nome": "idx_lp_submissions_lp",
      "colunas": "landing_page_id",
      "unico": false
@@ -41217,6 +43996,7 @@
     }
    ],
    "fks": [
+    "contact_id->contacts",
     "landing_page_id->landing_pages"
    ],
    "criada_em": "20260416193918_2ab4e7fb-e095-44c9-aad7-00fcff26517d.sql",
@@ -41257,7 +44037,9 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_landing_page_submissions_link_contact"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -42242,8 +45024,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lead_routing_log_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "lead_routing_log_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "client_id->clients",
@@ -42254,7 +45049,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lead_routing_rules": {
@@ -43891,8 +46686,20 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "lead_sources_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "lead_sources_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "mcp_lead_sources_read",
      "comando": "select",
@@ -43919,7 +46726,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "leads": {
@@ -44288,8 +47095,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "login_alerts_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "login_alerts_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -44298,7 +47118,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "login_attempts": {
@@ -44530,8 +47350,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "loss_reasons_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "loss_reasons_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -44551,7 +47384,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lux_intelligence": {
@@ -45966,8 +48799,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "meetings_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "meetings_delete",
      "comando": "delete",
@@ -45978,6 +48817,12 @@
      "nome": "meetings_insert",
      "comando": "insert",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "meetings_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -46044,7 +48889,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "message_templates": {
@@ -46536,8 +49381,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mfa_verification_attempts_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "mfa_verification_attempts_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -46546,7 +49404,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "model_pricing_v2": {
@@ -47911,6 +50769,8 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [
+    "_shared",
+    "send-push-notification",
     "social-events-detector"
    ],
    "triggers": [],
@@ -48472,7 +51332,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -48493,7 +51353,7 @@
     "evolution-bitrix-connector"
    ],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": false
   },
   "objection_example_feedback": {
@@ -48679,8 +51539,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "objections_library_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "objections_library_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "created_by->salespeople"
@@ -48689,7 +51562,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "offer_suggestions": {
@@ -48902,6 +51775,161 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261006120000_least_privilege_canonical.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "outbox": {
+   "colunas": {
+    "chave_unica": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "outbox_tipo_idx",
+     "colunas": "tipo, ocorrido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261207015200_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "outbox_entregas": {
+   "colunas": {
+    "destino": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "evento_destinos"
+    },
+    "entregue_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "outbox"
+    },
+    "proxima_tentativa_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "reservado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "outbox_entregas_vez_idx",
+     "colunas": "proxima_tentativa_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "destino->evento_destinos",
+    "evento_id->outbox"
+   ],
+   "criada_em": "20261207015200_promo_eventos.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -49335,8 +52363,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "performance_bets_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "performance_bets_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "bettor_id->salespeople",
@@ -49346,7 +52387,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "permissions": {
@@ -49982,6 +53023,20 @@
   },
   "pix_accounts": {
    "colunas": {
+    "bloqueada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "bloqueada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "company_id": {
      "tipo": "uuid",
      "nn": true,
@@ -50003,6 +53058,48 @@
      "default": null,
      "ref": null
     },
+    "gravacao_arquivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_plataforma": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_realizada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_registrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_registrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -50015,6 +53112,20 @@
      "nn": true,
      "pk": false,
      "default": "true",
+     "ref": null
+    },
+    "liberada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_bloqueio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "pix_chave": {
@@ -50038,6 +53149,20 @@
      "default": null,
      "ref": null
     },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'cadastrada'",
+     "ref": null
+    },
+    "titular_documento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -50051,11 +53176,43 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "validada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "validada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pix_accounts_leitura_papeis",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "service_role_full_pix_accounts",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
+    {
+     "nome": "idx_pix_accounts_status",
+     "colunas": "company_id, status",
+     "unico": false
+    },
     {
      "nome": "idx_pix_active",
      "colunas": "company_id",
@@ -50079,9 +53236,111 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "pix_accounts_historico_e_eventos",
+    "pix_accounts_imutavel",
     "pix_accounts_set_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "pix_accounts_historico": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "detalhes": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "feito_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "feito_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "pix_account_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "pix_accounts"
+    },
+    "status_anterior": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status_novo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pix_accounts_historico_leitura_papeis",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "pix_accounts_historico_service_role",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_pix_accounts_historico_company",
+     "colunas": "company_id, feito_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "pix_account_id->pix_accounts"
+   ],
+   "criada_em": "20261207015300_chave_pix_fornecedor.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "pix_accounts_historico_somente_insere"
+   ],
+   "sem_rls": false,
    "nao_usada": true
   },
   "playbook_items": {
@@ -50136,8 +53395,21 @@
      "ref": "playbooks"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "playbook_items_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "playbook_items_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "playbook_id->playbooks"
@@ -50146,7 +53418,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "playbook_progress": {
@@ -50187,8 +53459,21 @@
      "ref": "sales"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "playbook_progress_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "playbook_progress_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "completed_by->salespeople",
@@ -50199,7 +53484,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "playbook_usage_log": {
@@ -50429,8 +53714,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "portfolio_settings_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "portfolio_settings_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql",
@@ -50448,7 +53746,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "price_alerts": {
@@ -50517,8 +53815,21 @@
      "ref": "suppliers"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "price_alerts_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "price_alerts_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "product_id->products",
@@ -50528,7 +53839,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "price_history": {
@@ -50590,8 +53901,21 @@
      "ref": "supplier_products"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "price_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "price_history_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "product_id->products",
@@ -50602,7 +53926,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "prize_wheel_spins": {
@@ -50650,8 +53974,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "prize_wheel_spins_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "prize_wheel_spins_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -50660,7 +53997,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "product_novelties": {
@@ -50841,6 +54178,13 @@
      "default": "'subscription'",
      "ref": null
     },
+    "cost_price": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -50848,11 +54192,46 @@
      "default": "now()",
      "ref": null
     },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
      "pk": true,
      "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "margin_pct": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "metadata": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "min_stock": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "name": {
@@ -50883,11 +54262,32 @@
      "default": "0",
      "ref": null
     },
+    "sku": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "status": {
      "tipo": "text",
      "nn": true,
      "pk": false,
      "default": "'ativo'",
+     "ref": null
+    },
+    "stock_qty": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "unit_price": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "updated_at": {
@@ -50933,17 +54333,7 @@
      "rating",
      "status"
     ],
-    "so_no_types": [
-     "cost_price",
-     "description",
-     "is_active",
-     "margin_pct",
-     "metadata",
-     "min_stock",
-     "sku",
-     "stock_qty",
-     "unit_price"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [
@@ -51229,6 +54619,7 @@
     "weekly-digest"
    ],
    "triggers": [
+    "on_profile_created_seed_playbooks",
     "set_updated_at_profiles"
    ],
    "sem_rls": false,
@@ -51300,8 +54691,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "progressive_goals_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "progressive_goals_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -51310,7 +54714,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "proposals": {
@@ -51470,8 +54874,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "proposals_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "proposals_delete",
      "comando": "delete",
@@ -51482,6 +54892,12 @@
      "nome": "proposals_insert",
      "comando": "insert",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "proposals_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -51559,7 +54975,7 @@
    "triggers": [
     "trg_proposals_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "prospect_cadences": {
@@ -51642,8 +55058,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "prospect_cadences_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "prospect_cadences_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "cadence_id->cadences",
@@ -51654,7 +55083,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "proximo_passo_feedback": {
@@ -52189,7 +55618,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_push_subscriptions_user_id",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "user_id->auth.users"
    ],
@@ -52468,8 +55903,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "quick_notes_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "quick_notes_delete",
      "comando": "delete",
@@ -52486,6 +55927,12 @@
      "nome": "quick_notes_select",
      "comando": "select",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "quick_notes_self_all",
+     "comando": "all",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -52529,7 +55976,7 @@
    "triggers": [
     "trg_quick_notes_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "quote_sync_logs": {
@@ -52591,8 +56038,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "quote_sync_logs_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "quote_sync_logs_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "quote_id->quotes"
@@ -52601,7 +56061,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "quotes": {
@@ -52719,8 +56179,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "quotes_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "quotes_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "client_id->clients",
@@ -52730,7 +56203,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "ragas_scores": {
@@ -52954,8 +56427,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "rank_change_notifications_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "rank_change_notifications_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -52964,7 +56450,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "rate_limit_logs": {
@@ -53033,7 +56519,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -53041,7 +56527,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "rate_limit_settings": {
@@ -53103,7 +56589,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -53111,7 +56597,62 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "rate_limit_windows": {
+   "colunas": {
+    "bucket": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "hits": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "window_start": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "rate_limit_windows_service_only",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_rate_limit_windows_expires",
+     "colunas": "expires_at",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261205190000_rate_limit_persistente.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
    "nao_usada": true
   },
   "realtime.messages": {
@@ -53193,8 +56734,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "reauthentication_requests_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "reauthentication_requests_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -53203,7 +56757,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "redistribution_log": {
@@ -53829,8 +57383,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "relationship_score_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "relationship_score_history_delete",
      "comando": "delete",
@@ -53840,6 +57400,12 @@
     {
      "nome": "relationship_score_history_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "relationship_score_history_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -53902,7 +57468,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "reminders": {
@@ -53992,8 +57558,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "reminders_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "reminders_delete",
      "comando": "delete",
@@ -54004,6 +57576,12 @@
      "nome": "reminders_insert",
      "comando": "insert",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "reminders_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -54059,7 +57637,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "report_executions": {
@@ -56419,15 +59997,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sales_battles_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sales_battles_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321125846_salespro_mig_006_competitive_security_supply.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "sales_cadences": {
@@ -56496,8 +60087,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sales_cadences_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sales_cadences_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_sales_cadences_created_by",
@@ -56527,7 +60131,7 @@
    "triggers": [
     "trg_sales_cadences_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "sales_forecasts": {
@@ -57191,8 +60795,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sales_streaks_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sales_streaks_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -57201,7 +60818,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "sales_tasks": {
@@ -57797,8 +61414,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sales_territories_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sales_territories_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -57807,7 +61437,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "salespeople": {
@@ -57995,8 +61625,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "salesperson_badges_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "salesperson_badges_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "badge_id->collectible_badges",
@@ -58006,7 +61649,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "salesperson_leagues": {
@@ -58061,8 +61704,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "salesperson_leagues_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "salesperson_leagues_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople",
@@ -58072,7 +61728,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "salesperson_preferences": {
@@ -58134,7 +61790,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [
@@ -58144,7 +61800,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "salesperson_xp": {
@@ -58446,8 +62102,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "scheduled_visits_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "scheduled_visits_delete",
      "comando": "delete",
@@ -58457,6 +62119,12 @@
     {
      "nome": "scheduled_visits_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "scheduled_visits_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -58513,7 +62181,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "schema_drift_alerts": {
@@ -58947,8 +62615,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sdr_alert_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sdr_alert_history_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql",
@@ -58969,7 +62650,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "sdr_closer_assignments": {
@@ -59066,8 +62747,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sdr_closer_assignments_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sdr_closer_assignments_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_sdr_closer_assignments_criado_por_id",
@@ -59113,7 +62807,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "search_products_cache": {
@@ -59537,8 +63231,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "security_alert_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "security_alert_history_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -59547,7 +63254,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "security_alert_settings": {
@@ -59623,8 +63330,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "security_alert_settings_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "security_alert_settings_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -59633,7 +63353,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "seller_daily_metrics": {
@@ -60430,6 +64150,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "sequence-processor"
    ],
    "triggers": [
@@ -61183,6 +64904,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "sequence-processor"
    ],
    "triggers": [
@@ -61453,8 +65175,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sla_rules_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sla_rules_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -61476,7 +65211,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "sla_violations": {
@@ -61552,8 +65287,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "sla_violations_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "sla_violations_delete",
      "comando": "delete",
@@ -61563,6 +65304,12 @@
     {
      "nome": "sla_violations_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sla_violations_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -61614,7 +65361,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "sleight_of_mouth_examples": {
@@ -62844,8 +66591,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sms_verification_codes_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sms_verification_codes_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -62854,7 +66614,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "social_behavior_analysis": {
@@ -64247,7 +68007,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -64255,7 +68015,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "staging_portal_sicoob": {
@@ -64415,7 +68175,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [
     {
@@ -64457,7 +68217,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "stakeholder_alerts": {
@@ -64815,7 +68575,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [
@@ -64825,7 +68585,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "stg_pesquisa_singulares": {
@@ -65125,7 +68885,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [
@@ -65135,7 +68895,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "stg_portal_sicoob": {
@@ -65365,7 +69125,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [
@@ -65375,7 +69135,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "stg_site_sicoob_pacs": {
@@ -65493,7 +69253,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [],
    "indices": [],
    "fks": [],
@@ -65501,7 +69261,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "stock_movements": {
@@ -65563,8 +69323,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "stock_movements_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "stock_movements_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "product_id->products"
@@ -65573,7 +69346,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "storage.objects": {
@@ -65619,6 +69392,18 @@
     {
      "nome": "deal_rooms_owner_write_docs",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fornecedor_gravacoes_pix_envio",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fornecedor_gravacoes_pix_leitura",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -66456,8 +70241,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "supplier_order_items_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "supplier_order_items_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "order_id->supplier_orders",
@@ -66467,7 +70265,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "supplier_orders": {
@@ -66557,8 +70355,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "supplier_orders_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "supplier_orders_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "supplier_id->suppliers"
@@ -66567,7 +70378,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "supplier_products": {
@@ -66643,8 +70454,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "supplier_products_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "supplier_products_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "product_id->products",
@@ -66654,7 +70478,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "supplier_qualification_config": {
@@ -66896,8 +70720,21 @@
      "ref": "suppliers"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "supplier_risk_assessments_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "supplier_risk_assessments_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "supplier_id->suppliers"
@@ -66906,7 +70743,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "supplier_score_history": {
@@ -67973,7 +71810,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "bitrix-outbound"
    ],
@@ -68517,6 +72354,8 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [
+    "_shared",
+    "automation-runner",
     "lead-score-threshold-runner",
     "nurturing-runner"
    ],
@@ -68728,8 +72567,33 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "territorios_criacao_gestao",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "territorios_edicao_gestao_ou_responsavel",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "territorios_exclusao_gestao",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "territorios_leitura_autenticada",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_territories_manager_id",
@@ -68757,7 +72621,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": false
   },
   "territory_assignments": {
@@ -68791,8 +72655,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "territory_assignments_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "territory_assignments_delete",
      "comando": "delete",
@@ -68802,6 +72672,12 @@
     {
      "nome": "territory_assignments_insert",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "territory_assignments_read_authenticated",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -68847,7 +72723,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "territory_history": {
@@ -68895,8 +72771,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "territory_history_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "territory_history_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "from_salesperson_id->salespeople",
@@ -68907,7 +72796,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "ticket_comments": {
@@ -69125,8 +73014,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tournament_matches_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tournament_matches_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "player1_id->salespeople",
@@ -69138,7 +73040,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "tournament_participants": {
@@ -69200,8 +73102,21 @@
      "ref": "tournaments"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tournament_participants_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tournament_participants_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople",
@@ -69211,7 +73126,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "tournaments": {
@@ -69315,15 +73230,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tournaments_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tournaments_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321125846_salespro_mig_006_competitive_security_supply.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "trigger_ab_tests": {
@@ -70344,7 +74272,19 @@
      "tipo": "permissive"
     },
     {
+     "nome": "trigger_templates_delete_own",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "trigger_templates_insert_admin",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trigger_templates_insert_own",
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
@@ -70356,7 +74296,19 @@
      "tipo": "permissive"
     },
     {
+     "nome": "trigger_templates_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "trigger_templates_update_admin",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trigger_templates_update_own",
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
@@ -70886,8 +74838,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "user_badges_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "user_badges_delete",
      "comando": "delete",
@@ -70898,6 +74856,12 @@
      "nome": "user_badges_insert",
      "comando": "insert",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_badges_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -70942,7 +74906,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "user_goals": {
@@ -71032,8 +74996,14 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
+    {
+     "nome": "user_goals_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "user_goals_delete",
      "comando": "delete",
@@ -71044,6 +75014,12 @@
      "nome": "user_goals_insert",
      "comando": "insert",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_goals_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -71096,7 +75072,7 @@
    "triggers": [
     "trg_user_goals_updated_at"
    ],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "user_known_devices": {
@@ -71374,8 +75350,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "user_mfa_settings_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_mfa_settings_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -71384,7 +75373,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "user_roles": {
@@ -71484,7 +75473,8 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "ask-crm",
-    "comissoes-gestao"
+    "comissoes-gestao",
+    "smart-notify"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -71708,7 +75698,7 @@
      "ref": null
     }
    },
-   "rls": false,
+   "rls": true,
    "policies": [
     {
      "nome": "admin_select",
@@ -71719,6 +75709,24 @@
     {
      "nome": "admin_update",
      "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "users_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "users_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "users_select_autenticado",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -71751,7 +75759,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": false
   },
   "vak_analysis_history": {
@@ -72745,8 +76753,21 @@
      "ref": "auth.users"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "webauthn_challenges_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "webauthn_challenges_self_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "user_id->auth.users"
@@ -72755,7 +76776,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "webauthn_credentials": {
@@ -73181,8 +77202,21 @@
      "ref": "salespeople"
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "weekly_matchups_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "weekly_matchups_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "player1_id->salespeople",
@@ -73193,7 +77227,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "weekly_report_settings": {
@@ -74225,6 +78259,16 @@
      "nome": "idx_whatsapp_messages_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "whatsapp_messages_disc_pendente_idx",
+     "colunas": "contact_id",
+     "unico": false
+    },
+    {
+     "nome": "whatsapp_messages_user_instance_msg_uidx",
+     "colunas": "user_id, instance_name, message_id",
+     "unico": true
     }
    ],
    "fks": [
@@ -74410,6 +78454,64 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "whatsapp_sync_cursor": {
+   "colunas": {
+    "last_created_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_stats": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "whatsapp_sync_cursor_admin_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261207090000_historico_whatsapp_zapp_web.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "zapp-messages-sync"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -74995,15 +79097,28 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "workflow_rules_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "workflow_rules_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260321130011_salespro_mig_008_bi_chat_supply_quotes_final.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "workspace_accounts": {
@@ -75219,8 +79334,21 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "workspace_accounts_admin_all",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "workspace_accounts_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260110000000_baseline_tabelas_base.sql",
@@ -75263,7 +79391,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "xbz_upload_mapping": {
@@ -79067,6 +83195,7 @@
   "information_schema.columns",
   "information_schema.tables",
   "logs",
+  "messages",
   "migration_password_reset_log",
   "vw_churn_risk_ranking",
   "vw_communication_dashboard"
@@ -79089,16 +83218,46 @@
   },
   {
    "nome": "calculate_all_rfm",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "calculate_closing_score",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "calculate_relationship_metrics_for_contact",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "chave_pix_bloquear",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "chave_pix_cadastrar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "chave_pix_listar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "chave_pix_registrar_gravacao",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "chave_pix_validar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "check_ai_gateway_budget",
    "definida": true,
    "usada_em": 1
   },
@@ -79124,6 +83283,11 @@
   },
   {
    "nome": "claim_validation_batch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "claim_webhook_dlq_batch",
    "definida": true,
    "usada_em": 1
   },
@@ -79204,7 +83368,7 @@
   },
   {
    "nome": "get_bottleneck_analysis",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79214,17 +83378,17 @@
   },
   {
    "nome": "get_churn_analysis",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_commission_dashboard",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_companies_without_cnpj",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79249,7 +83413,7 @@
   },
   {
    "nome": "get_customer_concentration",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79259,32 +83423,32 @@
   },
   {
    "nome": "get_executive_kpis",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_funnel_leakage_analysis",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_inactive_companies",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_lead_grade_distribution",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_leads_by_score",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_low_touch_customers",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79294,17 +83458,17 @@
   },
   {
    "nome": "get_month_closing_projection",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_orphan_contacts",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_pareto_customers",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79314,12 +83478,12 @@
   },
   {
    "nome": "get_reactivation_candidates",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_revenue_forecast",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79359,38 +83523,38 @@
   },
   {
    "nome": "get_stale_companies",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_team_quota_status",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_territories",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_territory_performance",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_top_companies_by_interactions",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "get_upsell_candidates",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
    "nome": "has_role",
    "definida": true,
-   "usada_em": 9
+   "usada_em": 10
   },
   {
    "nome": "increment_form_view",
@@ -79418,8 +83582,13 @@
    "usada_em": 1
   },
   {
+   "nome": "ingest_zapp_whatsapp_messages",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_audit",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -79434,6 +83603,11 @@
   },
   {
    "nome": "publish_mtta_sla_breach_alert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rate_limit_hit",
    "definida": true,
    "usada_em": 1
   },
@@ -79514,6 +83688,16 @@
   },
   {
    "nome": "validate_behavioral_consistency",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "zapp_disc_concluir",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "zapp_disc_pendentes",
    "definida": true,
    "usada_em": 1
   }

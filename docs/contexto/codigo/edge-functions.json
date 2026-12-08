@@ -2,10 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 114,
+ "total": 117,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
+  "automation-runner",
   "bitrix-outbound",
   "bitrix24-webhook",
   "check-health-alerts",
@@ -15,6 +16,7 @@
   "coop004-pacs-report",
   "cs-health-recalc",
   "deal-room-buyer-view",
+  "dual-write-proxy",
   "evolution-bitrix-connector",
   "evolution-webhook",
   "forecast-snapshot-cron",
@@ -44,16 +46,23 @@
   "sync-social-interests",
   "template-success-notifications",
   "validation-queue-worker",
-  "weekly-digest"
+  "weekly-digest",
+  "zapp-messages-sync"
  ],
  "shared": [
   "supabase/functions/_shared/abm-scoring.ts",
   "supabase/functions/_shared/abm-scoring_test.ts",
   "supabase/functions/_shared/admin-guard.ts",
   "supabase/functions/_shared/admin-guard_test.ts",
+  "supabase/functions/_shared/ai-gateway-budget_test.ts",
+  "supabase/functions/_shared/aiGatewayBudget.ts",
   "supabase/functions/_shared/aiGatewayLogger.ts",
   "supabase/functions/_shared/auth.ts",
   "supabase/functions/_shared/auth_test.ts",
+  "supabase/functions/_shared/automation-runner.ts",
+  "supabase/functions/_shared/automation-runner_test.ts",
+  "supabase/functions/_shared/automation.ts",
+  "supabase/functions/_shared/automation_test.ts",
   "supabase/functions/_shared/behavioral-generation-mock.ts",
   "supabase/functions/_shared/behavioral-retry-contract_test.ts",
   "supabase/functions/_shared/best-effort-write.ts",
@@ -70,6 +79,7 @@
   "supabase/functions/_shared/fetch-utils_test.ts",
   "supabase/functions/_shared/insert-payload_test.ts",
   "supabase/functions/_shared/lead-score-contract.ts",
+  "supabase/functions/_shared/lead-score-cron-contract_test.ts",
   "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
   "supabase/functions/_shared/notification-delivery.ts",
   "supabase/functions/_shared/notification-delivery_test.ts",
@@ -77,6 +87,8 @@
   "supabase/functions/_shared/pagination_test.ts",
   "supabase/functions/_shared/push.ts",
   "supabase/functions/_shared/push_test.ts",
+  "supabase/functions/_shared/queue-claim.test.ts",
+  "supabase/functions/_shared/queue-claim.ts",
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/rate-limit_test.ts",
   "supabase/functions/_shared/resend.ts",
@@ -110,7 +122,7 @@
    "nome": "abm-account-scorer",
    "entrada": "supabase/functions/abm-account-scorer/index.ts",
    "arquivos": 1,
-   "linhas": 138,
+   "linhas": 183,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -128,7 +140,6 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "abm-scoring.ts",
     "auth.ts",
     "rate-limit.ts",
     "tracing.ts",
@@ -319,7 +330,7 @@
    "nome": "ask-crm",
    "entrada": "supabase/functions/ask-crm/index.ts",
    "arquivos": 3,
-   "linhas": 345,
+   "linhas": 353,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -341,6 +352,7 @@
     "ai.gateway.lovable.dev"
    ],
    "usa_shared": [
+    "aiGatewayBudget.ts",
     "auth.ts",
     "fetch-utils.ts",
     "rate-limit.ts",
@@ -422,7 +434,7 @@
    "nome": "auto-rebatch-behavioral",
    "entrada": "supabase/functions/auto-rebatch-behavioral/index.ts",
    "arquivos": 1,
-   "linhas": 156,
+   "linhas": 173,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -456,7 +468,7 @@
    "nome": "auto-regen-behavioral-profiles",
    "entrada": "supabase/functions/auto-regen-behavioral-profiles/index.ts",
    "arquivos": 1,
-   "linhas": 180,
+   "linhas": 181,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -485,6 +497,40 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "automation-runner",
+   "entrada": "supabase/functions/automation-runner/index.ts",
+   "arquivos": 1,
+   "linhas": 176,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "automation_rules",
+    "contacts",
+    "tasks"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "automation-runner.ts",
+    "rate-limit.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAutomationRules.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },
@@ -585,8 +631,8 @@
   {
    "nome": "check-health-alerts",
    "entrada": "supabase/functions/check-health-alerts/index.ts",
-   "arquivos": 1,
-   "linhas": 310,
+   "arquivos": 3,
+   "linhas": 500,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -609,6 +655,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "pagination.ts",
     "resend.ts",
     "tracing.ts"
    ],
@@ -662,7 +709,7 @@
    "nome": "clear-must-reset-flag",
    "entrada": "supabase/functions/clear-must-reset-flag/index.ts",
    "arquivos": 1,
-   "linhas": 85,
+   "linhas": 86,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -836,7 +883,7 @@
    "nome": "connection-tester",
    "entrada": "supabase/functions/connection-tester/index.ts",
    "arquivos": 2,
-   "linhas": 344,
+   "linhas": 360,
    "verify_jwt": true,
    "metodos": [
     "GET"
@@ -874,7 +921,7 @@
    "nome": "conversation-analyzer",
    "entrada": "supabase/functions/conversation-analyzer/index.ts",
    "arquivos": 1,
-   "linhas": 364,
+   "linhas": 365,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1078,7 +1125,7 @@
    "nome": "cs-health-recalc",
    "entrada": "supabase/functions/cs-health-recalc/index.ts",
    "arquivos": 1,
-   "linhas": 125,
+   "linhas": 126,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1346,8 +1393,39 @@
     "src/hooks/useInteractions.ts"
    ],
    "chamada_por_edges": [
-    "evolution-webhook"
+    "evolution-webhook",
+    "zapp-messages-sync"
    ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "dual-write-proxy",
+   "entrada": "supabase/functions/dual-write-proxy/index.ts",
+   "arquivos": 1,
+   "linhas": 97,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [
+    "feature_flags"
+   ],
+   "rpcs": [],
+   "env": [
+    "DUAL_WRITE_TABLES",
+    "LEGACY_SERVICE_ROLE_KEY",
+    "LEGACY_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
@@ -1554,7 +1632,7 @@
    "nome": "enrich-contacts",
    "entrada": "supabase/functions/enrich-contacts/index.ts",
    "arquivos": 1,
-   "linhas": 184,
+   "linhas": 196,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1686,7 +1764,7 @@
    "nome": "evolution-bitrix-connector",
    "entrada": "supabase/functions/evolution-bitrix-connector/index.ts",
    "arquivos": 1,
-   "linhas": 483,
+   "linhas": 487,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -1771,7 +1849,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 8,
-   "linhas": 1256,
+   "linhas": 1268,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -1965,7 +2043,7 @@
    "nome": "forecast-snapshot-cron",
    "entrada": "supabase/functions/forecast-snapshot-cron/index.ts",
    "arquivos": 1,
-   "linhas": 70,
+   "linhas": 71,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1996,7 +2074,7 @@
    "nome": "form-submit-handler",
    "entrada": "supabase/functions/form-submit-handler/index.ts",
    "arquivos": 1,
-   "linhas": 68,
+   "linhas": 77,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2154,7 +2232,7 @@
    "nome": "get-signature",
    "entrada": "supabase/functions/get-signature/index.ts",
    "arquivos": 1,
-   "linhas": 102,
+   "linhas": 107,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2186,10 +2264,12 @@
   {
    "nome": "health",
    "entrada": "supabase/functions/health/index.ts",
-   "arquivos": 1,
-   "linhas": 71,
+   "arquivos": 2,
+   "linhas": 149,
    "verify_jwt": true,
    "metodos": [
+    "GET",
+    "HEAD",
     "OPTIONS"
    ],
    "tabelas": [
@@ -2222,7 +2302,7 @@
    "nome": "health-aggregate",
    "entrada": "supabase/functions/health-aggregate/index.ts",
    "arquivos": 1,
-   "linhas": 219,
+   "linhas": 229,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2265,7 +2345,7 @@
    "nome": "incoming-webhook",
    "entrada": "supabase/functions/incoming-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 400,
+   "linhas": 440,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2306,7 +2386,7 @@
    "nome": "intent-aggregator",
    "entrada": "supabase/functions/intent-aggregator/index.ts",
    "arquivos": 1,
-   "linhas": 130,
+   "linhas": 143,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2338,7 +2418,7 @@
    "nome": "intent-pixel-snippet",
    "entrada": "supabase/functions/intent-pixel-snippet/index.ts",
    "arquivos": 1,
-   "linhas": 44,
+   "linhas": 45,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -2406,7 +2486,7 @@
    "nome": "lead-score-cron",
    "entrada": "supabase/functions/lead-score-cron/index.ts",
    "arquivos": 1,
-   "linhas": 61,
+   "linhas": 76,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2422,7 +2502,9 @@
     "SUPABASE_URL"
    ],
    "buckets": [],
-   "chama_edges": [],
+   "chama_edges": [
+    "lead-scorer"
+   ],
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts"
@@ -2475,7 +2557,7 @@
    "nome": "lead-scorer",
    "entrada": "supabase/functions/lead-scorer/index.ts",
    "arquivos": 1,
-   "linhas": 377,
+   "linhas": 452,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2508,7 +2590,9 @@
    "chamada_pelo_front": [
     "src/hooks/useLeadScoring.ts"
    ],
-   "chamada_por_edges": [],
+   "chamada_por_edges": [
+    "lead-score-cron"
+   ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
@@ -2665,7 +2749,7 @@
    "nome": "mql-evaluator",
    "entrada": "supabase/functions/mql-evaluator/index.ts",
    "arquivos": 1,
-   "linhas": 130,
+   "linhas": 131,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2739,12 +2823,13 @@
    "nome": "nurturing-runner",
    "entrada": "supabase/functions/nurturing-runner/index.ts",
    "arquivos": 1,
-   "linhas": 366,
+   "linhas": 461,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "contact_phones",
     "contacts",
     "interactions",
     "nurturing_executions",
@@ -2755,6 +2840,9 @@
     "increment_workflow_completed"
    ],
    "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EVOLUTION_INSTANCE_NAME",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2764,7 +2852,8 @@
    "usa_shared": [
     "admin-guard.ts",
     "auth.ts",
-    "best-effort-write.ts"
+    "best-effort-write.ts",
+    "queue-claim.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useNurturingExecutions.ts"
@@ -2977,7 +3066,7 @@
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },
@@ -2985,7 +3074,7 @@
    "nome": "process-webhook-dlq",
    "entrada": "supabase/functions/process-webhook-dlq/index.ts",
    "arquivos": 3,
-   "linhas": 228,
+   "linhas": 264,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2995,7 +3084,9 @@
     "incoming_webhook_dlq",
     "incoming_webhooks"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "claim_webhook_dlq_batch"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -3170,10 +3261,11 @@
    "nome": "send-push-notification",
    "entrada": "supabase/functions/send-push-notification/index.ts",
    "arquivos": 1,
-   "linhas": 108,
+   "linhas": 132,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
+    "notifications",
     "push_subscriptions"
    ],
    "rpcs": [],
@@ -3203,8 +3295,8 @@
   {
    "nome": "send-sms-campaign",
    "entrada": "supabase/functions/send-sms-campaign/index.ts",
-   "arquivos": 1,
-   "linhas": 236,
+   "arquivos": 3,
+   "linhas": 393,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3311,7 +3403,7 @@
    "nome": "sequence-processor",
    "entrada": "supabase/functions/sequence-processor/index.ts",
    "arquivos": 1,
-   "linhas": 529,
+   "linhas": 589,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3338,7 +3430,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "auth.ts"
+    "auth.ts",
+    "queue-claim.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSequenceProcessor.ts"
@@ -3385,7 +3478,7 @@
    "nome": "smart-notify",
    "entrada": "supabase/functions/smart-notify/index.ts",
    "arquivos": 3,
-   "linhas": 399,
+   "linhas": 455,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3394,7 +3487,8 @@
     "contact_automation_settings",
     "contact_next_actions",
     "notification_logs",
-    "profiles"
+    "profiles",
+    "user_roles"
    ],
    "rpcs": [],
    "env": [
@@ -3727,7 +3821,7 @@
    "nome": "system-health",
    "entrada": "supabase/functions/system-health/index.ts",
    "arquivos": 1,
-   "linhas": 195,
+   "linhas": 249,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3735,7 +3829,10 @@
    "tabelas": [
     "alerts",
     "companies",
+    "connection_configs",
+    "connection_test_logs",
     "email_logs",
+    "incoming_webhook_logs",
     "profiles",
     "system_health_snapshots"
    ],
@@ -3849,8 +3946,8 @@
   {
    "nome": "validate-access",
    "entrada": "supabase/functions/validate-access/index.ts",
-   "arquivos": 1,
-   "linhas": 94,
+   "arquivos": 3,
+   "linhas": 258,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -4062,7 +4159,7 @@
    "nome": "weekly-digest",
    "entrada": "supabase/functions/weekly-digest/index.ts",
    "arquivos": 1,
-   "linhas": 394,
+   "linhas": 412,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4200,6 +4297,45 @@
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "zapp-messages-sync",
+   "entrada": "supabase/functions/zapp-messages-sync/index.ts",
+   "arquivos": 3,
+   "linhas": 243,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "contacts",
+    "messages",
+    "whatsapp_sync_cursor"
+   ],
+   "rpcs": [
+    "ingest_zapp_whatsapp_messages",
+    "zapp_disc_concluir",
+    "zapp_disc_pendentes"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_WEB_SERVICE_ROLE_KEY",
+    "ZAPP_WEB_SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "disc-analyzer"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   }

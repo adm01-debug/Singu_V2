@@ -1,60 +1,60 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2089,
- "arestas": 9124,
+ "nos": 2157,
+ "arestas": 9374,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 617
+   "importado_por": 630
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 576
+   "importado_por": 586
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 564
+   "importado_por": 585
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 429
+   "importado_por": 434
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 358
+   "importado_por": 370
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 348
-  },
-  {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 231
+   "importado_por": 362
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 224
+   "importado_por": 234
+  },
+  {
+   "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 234
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 165
+   "importado_por": 166
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 151
+   "importado_por": 162
   },
   {
    "arquivo": "src/lib/externalData.ts",
-   "importado_por": 150
+   "importado_por": 152
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 138
+   "importado_por": 144
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 136
+   "importado_por": 141
   },
   {
    "arquivo": "src/types/index.ts",
@@ -62,11 +62,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 119
+   "importado_por": 122
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 114
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -74,15 +74,15 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 100
+   "importado_por": 107
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 104
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 98
-  },
-  {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 97
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -90,15 +90,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
-   "importado_por": 90
+   "importado_por": 91
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 86
-  },
-  {
-   "arquivo": "src/components/layout/AppLayout.tsx",
-   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
@@ -106,11 +102,15 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 48
+   "importado_por": 54
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 41
+   "importado_por": 42
+  },
+  {
+   "arquivo": "supabase/functions/_shared/validate.ts",
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
@@ -121,16 +121,16 @@
    "importado_por": 39
   },
   {
-   "arquivo": "supabase/functions/_shared/validate.ts",
-   "importado_por": 39
-  },
-  {
    "arquivo": "src/types/vak.ts",
    "importado_por": 36
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 34
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 31
   },
   {
    "arquivo": "src/components/ui/external-data-card.tsx",
@@ -149,16 +149,16 @@
    "importado_por": 28
   },
   {
+   "arquivo": "supabase/functions/_shared/best-effort-write.ts",
+   "importado_por": 28
+  },
+  {
    "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 27
   },
   {
-   "arquivo": "supabase/functions/_shared/best-effort-write.ts",
+   "arquivo": "src/hooks/use-toast.ts",
    "importado_por": 27
-  },
-  {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 26
   },
   {
    "arquivo": "src/hooks/useCompanies.ts",
@@ -169,20 +169,20 @@
   "total": 6,
   "maiores": [
    {
-    "tamanho": 26,
+    "tamanho": 12,
     "arquivos": [
      "src/components/layout/AppLayout.tsx",
      "src/components/layout/AppSidebar.tsx",
      "src/components/navigation/PrefetchLink.tsx",
-     "src/pages/ABM.tsx",
      "src/pages/Analytics.tsx",
-     "src/pages/Automacoes.tsx",
-     "src/pages/BIAvancado.tsx",
      "src/pages/Calendario.tsx",
      "src/pages/Configuracoes.tsx",
      "src/pages/Contatos.tsx",
-     "src/pages/ConversationIntelligence.tsx",
-     "src/pages/Documentos.tsx"
+     "src/pages/Empresas.tsx",
+     "src/pages/Insights.tsx",
+     "src/pages/Interacoes.tsx",
+     "src/pages/NLPAnalytics.tsx",
+     "src/pages/Network.tsx"
     ]
    },
    {
@@ -226,22 +226,24 @@
  },
  "orfaos": [
   "public/sw-push.js",
-  "src/components/admin/AccessSecurityManager.tsx",
-  "src/components/admin/EmailPipelineStatus.tsx",
+  "src/components/admin/PasswordResetApproval.tsx",
   "src/components/celebrations/index.ts",
   "src/components/conversation-intel/TopicsChart.tsx",
-  "src/components/crm/ContactBehaviorExtended.tsx",
+  "src/components/crm/behavior/BusinessContextSubTab.tsx",
+  "src/components/crm/behavior/CommunicationSubTab.tsx",
+  "src/components/crm/behavior/DISCSubTab.tsx",
+  "src/components/crm/behavior/DecisionMakingSubTab.tsx",
+  "src/components/crm/behavior/InfluencePowerSubTab.tsx",
+  "src/components/crm/behavior/MotivationsSubTab.tsx",
   "src/components/crm/copywriting/PerformanceHistory.tsx",
   "src/components/dashboard/SmartNotificationsCard.tsx",
   "src/components/dashboard/your-day/FollowUpItem.tsx",
   "src/components/disc/DISCCompatibilityAlertSettings.tsx",
   "src/components/docs/TechTooltip.tsx",
-  "src/components/docs/VersionBadge.tsx",
-  "src/components/help/ContextualHelpTooltip.tsx",
   "src/components/hoc/withProviderCheck.tsx",
   "src/components/interactions/DensityChips.tsx",
   "src/components/interactions/InteractionCardMemo.tsx",
-  "src/components/lead-scoring/LeadScoreCard.tsx",
+  "src/components/lead-score/LeadScoreWidget.tsx",
   "src/components/triggers/salesperson/MetaprogramRadioGroup.tsx",
   "src/components/triggers/smart-template/TemplatePreviewContent.tsx",
   "src/components/ui/density-toggle.tsx",
@@ -249,54 +251,58 @@
   "src/domain/dealState.ts",
   "src/hooks/useBulkSelection.ts",
   "src/hooks/useFocusTrap.ts",
-  "src/hooks/useSavedFilters.ts",
   "src/lib/validationSchemas.ts",
   "src/stores/useUIStore.ts",
   "supabase/functions/ask-crm/sql-guard_test.ts",
+  "supabase/functions/check-health-alerts/health_test.ts",
   "supabase/functions/connection-tester/index_test.ts",
   "supabase/functions/external-data/actor-writes_test.ts",
   "supabase/functions/external-data/cloudflare-fallback_test.ts",
   "supabase/functions/external-data/optimistic-locking_test.ts",
+  "supabase/functions/health/probe_test.ts",
   "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",
+  "supabase/functions/send-sms-campaign/recipients_test.ts",
   "supabase/functions/smart-notify/notification_state_test.ts",
   "supabase/functions/smart-notify/provider_config_test.ts",
+  "supabase/functions/validate-access/politica_test.ts",
+  "supabase/functions/zapp-messages-sync/mapear_test.ts",
   "tmp_view_check.js"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
    "depende_de": 16,
-   "importado_por": 108
+   "importado_por": 111
   },
   {
    "modulo": "components/ui",
-   "depende_de": 5,
-   "importado_por": 118
+   "depende_de": 6,
+   "importado_por": 120
   },
   {
    "modulo": "pages",
-   "depende_de": 109,
+   "depende_de": 111,
    "importado_por": 3
   },
   {
    "modulo": "lib",
    "depende_de": 7,
-   "importado_por": 101
+   "importado_por": 104
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 42
+   "importado_por": 44
   },
   {
    "modulo": "components/contact-detail",
-   "depende_de": 22,
+   "depende_de": 23,
    "importado_por": 4
   },
   {
    "modulo": "types",
    "depende_de": 0,
-   "importado_por": 25
+   "importado_por": 26
   },
   {
    "modulo": "components/dashboard",
@@ -304,14 +310,14 @@
    "importado_por": 10
   },
   {
+   "modulo": "components/layout",
+   "depende_de": 19,
+   "importado_por": 3
+  },
+  {
    "modulo": "app",
    "depende_de": 20,
    "importado_por": 0
-  },
-  {
-   "modulo": "components/layout",
-   "depende_de": 16,
-   "importado_por": 4
   },
   {
    "modulo": "data",
@@ -329,14 +335,14 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/analytics",
+   "depende_de": 8,
+   "importado_por": 5
+  },
+  {
    "modulo": "pages/empresas",
    "depende_de": 12,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/analytics",
-   "depende_de": 7,
-   "importado_por": 5
   },
   {
    "modulo": "components/interactions",

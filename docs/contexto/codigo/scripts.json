@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 308,
+ "total": 310,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -354,6 +354,17 @@
    "arquivo": "scripts/check-orphan-modules.mjs",
    "descricao": "* Ratchet de m?dulos ?rf?os: impede que o n?mero de m?dulos sem importador cres?a.",
    "linhas": 86,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 89,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -975,7 +986,9 @@
    "descricao": "* Script de lint para validar a ordem dos providers em App.tsx.",
    "linhas": 185,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:providers"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -1506,6 +1519,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/migration/dr/replay-from-empty.sh",
+   "descricao": "BD-1 / H-04 ? replay desde banco vazio. Prova que as migrations em supabase/migrations/ sobem do zero, na ordem, sem",
+   "linhas": 127,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "restore-drill.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/migration/dr/restore-drill.sh",
    "descricao": "Backup Restore Drill — restaura o backup mais recente em instância efêmera, roda smoke queries e compara contagens com o snapshot do dump.",
    "linhas": 219,
@@ -1546,7 +1570,7 @@
   {
    "arquivo": "scripts/migration/functions/deploy-all.sh",
    "descricao": "============================================================================= deploy-all.sh — deploya todas as Edge Functions no NOVO Supabase.",
-   "linhas": 171,
+   "linhas": 173,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -1575,10 +1599,12 @@
   {
    "arquivo": "scripts/migration/functions/secrets-leak-scan.sh",
    "descricao": "============================================================================ secrets-leak-scan.sh — bloqueia o deploy se houver segredo hardcoded nas",
-   "linhas": 81,
+   "linhas": 87,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -1620,7 +1646,7 @@
   {
    "arquivo": "scripts/migration/monitoring/post-cutover-watch.sh",
    "descricao": "============================================================================ post-cutover-watch.sh — vigília pós-cutover (somente leitura): fila de",
-   "linhas": 103,
+   "linhas": 104,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -1722,7 +1748,7 @@
   {
    "arquivo": "scripts/migration/storage/_lib.ts",
    "descricao": "Utilitários compartilhados pelos scripts de migração de Storage. Deno 2. Sem dependências externas (só built-ins do Deno).",
-   "linhas": 334,
+   "linhas": 333,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -2477,7 +2503,7 @@
   {
    "arquivo": "scripts/migration/verify/rls-coverage.sql",
    "descricao": null,
-   "linhas": 69,
+   "linhas": 83,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -2951,7 +2977,7 @@
   {
    "arquivo": "scripts/rls-matrix/check-rls-baseline.mjs",
    "descricao": "Etapa 84 do plano banco-unico: detector de regressao de exposicao RLS. Mede via PostgREST (o mesmo caminho do front), nao via SQL direto — e o que o cliente real enxerga.",
-   "linhas": 162,
+   "linhas": 186,
    "env": [
     "RLS_BASELINE_FILE",
     "RLS_RETRY_DELAY_MS",
@@ -2975,7 +3001,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
-   "linhas": 1910,
+   "linhas": 1913,
    "env": [],
    "npm_scripts": [
     "contexto:banco"

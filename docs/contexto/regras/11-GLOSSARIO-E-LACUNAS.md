@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e289cc3a42` · branch `main` · 2026-12-07 13:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `391dee53c1` · branch `main` · 2026-12-08 14:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -12,7 +12,7 @@
 | `_migration_cdc_checkpoint` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_migration_schema_snapshot` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_seq_gap_report` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `_stg_pac_nums` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `_stg_pac_nums` | Staging de carga de numeros PAC. RLS ligada sem policy (nega tudo) e sem grant para anon/authenticated (SEGU-034). | 2 colunas | migration |
 | `abm_account_plans` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `abm_accounts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `abm_buying_committee` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -21,6 +21,7 @@
 | `access_blocked_log` | SINGU: Log append-only de bloqueios de acesso (brute force, IP, geo, device). Base para dashboards de segurança. | 16 colunas | migration |
 | `access_denied_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `access_security_settings` | SINGU: Config de segurança por usuário (MFA, IP whitelist, device trust, password policy, brute force thresholds). | 19 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `active_power_ups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -29,6 +30,7 @@
 | `activity_goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `ai_chat_messages` | SINGU: Mensagens do Ask CRM Chat. Role user/assistant/system/tool. Mensagens assistant podem carregar generated_sql + query_result para auditoria. | 13 colunas | migration |
 | `ai_chat_threads` | SINGU: Threads do Ask CRM Chat (IA flutuante para consultar dados em linguagem natural via SQL gerado). Cada thread mantém contexto. | 14 colunas | migration |
+| `ai_gateway_budget` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `ai_gateway_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `ai_recommendation_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `ai_recommendation_audit_logs_v2` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -66,10 +68,13 @@
 | `canned_responses` | SINGU: Respostas prontas/templates curtos acessíveis por shortcut (/ola, /encerrar, etc). is_shared=true para disponibilizar ao time. | 12 colunas | migration |
 | `carrier_evaluations` | Avaliações de transportadoras (append-only). 5 critérios: pontualidade, conservação, preço_frete, rastreamento, cobertura. Notas 1-5. | 13 colunas | migration |
 | `carrier_homologations` | Histórico de homologação de transportadoras. Homologador: Logística (Thiago id=80). Status via enum carrier_homologation_status. | 12 colunas | migration |
+| `carrier_pracas` | Pracas (cidades atendidas) da transportadora. Fonte da verdade: carriers.cidades_atendidas e  | 14 colunas | migration |
 | `carrier_qualification_config` | Segmentos de classificação de transportadoras (Excelente a Crítico) com faixas de score e ações recomendadas | 13 colunas | migration |
 | `carrier_score_history` | Histórico de evolução do score de transportadoras. Append-only, 1 registro por recálculo. | 17 colunas | migration |
 | `carrier_scores` | Score consolidado de transportadoras (1 registro por carrier). Recalculado via trigger após cada avaliação. | 17 colunas | migration |
 | `carriers` | Transportadoras vinculadas a companies (1:1 via company_id UNIQUE). 112 registros. Campos de qualificação: homologado, data_homologacao, score_geral (caches atualizados por triggers). Homologação: Logística (Thiago id=80). 5 critérios: pontualidade(30%), conservação(25%), preço_frete(20%), cobertura(15%), rastreamento(10%). | 19 colunas | migration |
+| `carteira_alertas` | Marcos de alerta já emitidos por cliente: SAIDA (90/60/30/15 dias, referencia = data de saída) e  | 9 colunas | migration |
+| `carteira_pesquisas_existencia` | Auditoria da pesquisa de existência de empresa (quem, quando, termo, veredito). Escrita só pela RPC  | 8 colunas | migration |
 | `carteira_protecoes` | 20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra.  | 11 colunas | migration |
 | `category_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `challenge_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -96,6 +101,7 @@
 | `company_cnaes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `company_emails` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `company_phones` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `company_regime_tributario` | Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real,  | 12 colunas | migration |
 | `company_rfm_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `company_social_media` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `company_stakeholder_map` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -119,6 +125,7 @@
 | `contact_cadence` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `contact_cadence_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_decision_making` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `contact_education` | Formacao academica do contato (multipla). Guarda a fonte e a data do dado (linkedin/importacao/manual). | 15 colunas | migration |
 | `contact_emails` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `contact_family_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `contact_influence` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -131,10 +138,12 @@
 | `contact_predictive_roadmap` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `contact_preferences_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `contact_professional_history` | Historico profissional do contato (multiplas empresas/cargos). Guarda a fonte e a data do dado. | 15 colunas | migration |
 | `contact_rapport_strategy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `contact_relatives` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `contact_relatives_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_report_overrides` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `contact_sensitive_personal_data` | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao  | 9 colunas | migration |
 | `contact_social_media` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `contact_time_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_time_analysis_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -143,6 +152,7 @@
 | `conversation_topics_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `conversational_search_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `coop_sistemas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `cooperativa_indicadores_ifdata` | Bureau de cooperativas: numeros oficiais do Banco Central (IF.data) por data-base trimestral.  | 19 colunas | migration |
 | `crm_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `crm_automation_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `crm_automation_reprocess_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -160,6 +170,7 @@
 | `csat_surveys` | SINGU: Pesquisas de satisfação (CSAT 1-5, NPS 0-10, CES 1-7). Vinculadas opcionalmente a ticket/contact/company. | 16 colunas | migration |
 | `custom_field_values` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `custom_fields` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `custom_reports` | Relatórios personalizados (save_custom_report / get_available_reports / run_custom_report). user_id NULL só por service_role (visível só a admin). | 12 colunas | migration |
 | `customer_ownership_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `customer_purchases` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `customer_rotation_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -211,11 +222,14 @@
 | `embedding_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `emotional_anchors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `emotional_states_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `entity_change_logs` | Histórico de alterações por entidade (log_entity_change / get_entity_history / compare_entity_versions). Append-only; escrita só service_role; leitura só admin. user_id sem FK de propósito. | 9 colunas | migration |
 | `entity_relationships` | Relacionamentos polimórficos entre Empresa/Pessoa com papel (comprador, gerente, proprietário, ...). | 14 colunas | migration |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `eq_analysis_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `error_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `estados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `external_data_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `favorite_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `favorites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -236,11 +250,11 @@
 | `guardrail_ml_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `handoff_requests` | SINGU: Fila de handoff SDR→Closer com qualificação BANT (Budget/Authority/Need/Timing), SLA de aceite de 4h (configurável) e tracking completo. Estados: pending → accepted/rejected/expired. | 26 colunas | migration |
 | `health_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `health_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `health_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `hidden_objections` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `icp_data` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `inactivity_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `incoming_webhook_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `incoming_webhook_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `incoming_webhook_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `incoming_webhook_nonces` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `incoming_webhooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -293,25 +307,19 @@
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `metaprogram_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `mfa_verification_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `migration_password_reset_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `model_pricing_v2` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `mql_classifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `mql_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `neuro_behavioral_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `neuro_pnl_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `nlp_extractions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `nlp_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `notification_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `notification_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `nurturing_enrollments` | SINGU: Contatos em workflows de nurturing. Context carrega estado entre steps. | 12 colunas | migration |
-| `nurturing_executions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `nurturing_workflows` | SINGU: Fluxos de nutrição long-term (mais complexos que sequences). Trigger-based (score/segment/inactivity/event). | 14 colunas | migration |
-| … +475 linhas — lista completa em `context.json` | | | |
+| … +518 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
-_nenhum item encontrado_
+| Tabela | Colunas | Valores | Origem |
+|---|---|---|---|
+| `feature_flags` | `name, enabled, description, roles` | `( 'dual_write_enabled', false, 'Kill-switch do dual-write-proxy: liga o espelhamento para o banco legado durante o bake. Desligada automaticamente quando a divergencia passa do limite.', '{}' ) on conflict (name) do nothing` | `supabase/migrations/20261204003000_seed_flag_killswitch_dual_write.sql` |
+| `sales_playbooks` | `user_id, name, description, scenario, stage_target, content, tags` | `( _user_id, 'Discovery Inicial — SPIN', 'Roteiro estruturado para primeira conversa de descoberta usando framework SPIN (Situation, Problem, Implication, Need-payoff).', 'discovery', 'qualified', jsonb_build_object('sections', jsonb_build_array( jsonb_build_object( 'title', 'Abertura (2 min)', 'type', 'talktrack', 'body', 'Agradeça o tempo, confirme duração da call, defina objetivo conjunto: "Hoje …` | `supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql` |
+| `sales_playbooks` | `user_id, name, description, scenario, stage_target, content, tags` | `( _user_id, 'Demo Personalizada de Alto Impacto', 'Estrutura de demo focada em casos do cliente, não em features.', 'demo', 'demo', jsonb_build_object('sections', jsonb_build_array( jsonb_build_object( 'title', 'Pré-Demo (preparação)', 'type', 'next_steps', 'body', 'Faça lição de casa antes.', 'items', jsonb_build_array( 'Reler notas do discovery', 'Preparar 2-3 cenários espelhando dores citadas', …` | `supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql` |
+| `sales_playbooks` | `user_id, name, description, scenario, content, tags` | `( _user_id, 'Objeção: "Está caro"', 'Roteiro para tratar objeção de preço sem dar desconto reflexo.', 'objection', jsonb_build_object('sections', jsonb_build_array( jsonb_build_object( 'title', 'Não reaja com desconto', 'type', 'talktrack', 'body', 'Antes de qualquer coisa, valide e investigue: "Quando você diz caro, caro comparado a quê?"', 'items', jsonb_build_array() ), jsonb_build_object( 'tit …` | `supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql` |
+| `sales_playbooks` | `user_id, name, description, scenario, stage_target, content, tags` | `( _user_id, 'Fechamento Assumptivo', 'Como conduzir o fechamento assumindo o sim, com técnicas de closing.', 'closing', 'negotiation', jsonb_build_object('sections', jsonb_build_array( jsonb_build_object( 'title', 'Sinais de compra', 'type', 'talktrack', 'body', 'Reconheça quando o cliente já decidiu.', 'items', jsonb_build_array( 'Pergunta sobre implementação ou onboarding', 'Pergunta sobre trein …` | `supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql` |
+| `battle_cards` | `user_id, competitor_name, summary, our_strengths, their_strengths, weaknesses, pricing_comparison, win_themes, landmines, proof_points` | `( _user_id, 'Concorrente Genérico A', 'Player tradicional, foco em grandes contas, processo de venda lento.', jsonb_build_array( jsonb_build_object('title','Implementação rápida','detail','Onboarding em 2 semanas vs 3+ meses deles'), jsonb_build_object('title','Suporte humano','detail','Atendimento dedicado em português 24/7'), jsonb_build_object('title','Preço transparente','detail','Sem custos o …` | `supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql` |
+| `battle_cards` | `user_id, competitor_name, summary, our_strengths, their_strengths, weaknesses, pricing_comparison, win_themes, landmines, proof_points` | `( _user_id, 'Concorrente Low-Cost B', 'Solução barata, foco em SMB, pouca profundidade.', jsonb_build_array( jsonb_build_object('title','Profundidade funcional','detail','Recursos avançados que escalam com a empresa'), jsonb_build_object('title','Confiabilidade enterprise','detail','SLA 99.9%, ISO 27001'), jsonb_build_object('title','Customer Success','detail','CSM dedicado a partir do plano Pro') …` | `supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql` |
 
 ## Auditoria de consistência (código × schema) — trate como NÃO VERIFICADO
 
@@ -338,10 +346,12 @@ _nenhum item encontrado_
 | status | valor `perdido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDealsAtRisk.ts`<br>`compara:src/hooks/useReportWidgets.ts`<br>`compara:src/lib/dealClosing.ts` |
 | status | valor `declined` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDocumentTemplates.ts`<br>`compara:src/pages/PublicSignaturePage.tsx`<br>`escreve:src/hooks/useDocumentTemplates.ts`<br>`escreve:supabase/functions/submit-signature/index.ts` |
 | status | valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Clientes.tsx` |
+| status | valor `PENDING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/edge-types-contract_test.ts` |
 | status | valor `ignored` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/bitrix24-webhook/index.ts`<br>`escreve:supabase/functions/evolution-webhook/events.ts`<br>`escreve:supabase/functions/evolution-webhook/index.ts` |
 | status | valor `logged` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/evolution-webhook/events.ts` |
 | status | valor `recebida` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts` |
 | status | valor `READ` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/_shared/evolution-ownership-contract_test.ts` |
+| status | valor `retry_scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts`<br>`escreve:supabase/functions/process-webhook-dlq/index.ts` |
 | status | valor `fechado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/abm-account-scorer/index.ts` |
 | status | valor `not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enrich-contacts/index.ts` |
 | status | valor `enriched` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enrich-contacts/index.ts` |
@@ -349,9 +359,8 @@ _nenhum item encontrado_
 | status | valor `DELIVERY_ACK` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts` |
 | status | valor `PLAYED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts` |
 | status | valor `ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts` |
-| status | valor `PENDING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts` |
 | status | valor `not_configured` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health-aggregate/index.ts`<br>`compara:supabase/functions/system-health/index.ts`<br>`escreve:supabase/functions/health-aggregate/index.ts`<br>`escreve:supabase/functions/health/index.ts` |
-| status | valor `retry_scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/process-webhook-dlq/index.ts` |
+| status | valor `configured` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health/index.ts` |
 | status | valor `recording` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/VoiceAITestPanel.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/layout/AppSidebar.tsx`<br>`compara:src/components/ui/sidebar/sidebar-layout.tsx`<br>`compara:src/components/ui/sidebar/sidebar-menu.tsx` |
 | status | valor `object` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/NavigationStackContext.tsx` |
@@ -383,8 +392,11 @@ _nenhum item encontrado_
 | status | valor `perdido` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FunilVendas.tsx` |
 | status | valor `upsert` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
 | status | valor `alerts` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
-| status | valor `text-primary` para `next_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conversation-intel/KeyMomentsTimeline.tsx` |
 | status | valor `todas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useParceiros.ts` |
+| status | valor `EX_CLIENTE` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
+| status | valor `PROSPECT` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
+| status | valor `SEM_DADOS_COMPRA` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
+| status | valor `text-primary` para `next_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conversation-intel/KeyMomentsTimeline.tsx` |
 | status | valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useQualidadeCadastral.ts` |
 | status | valor `Confiança` para `emotional_state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useRapportIntelMutation.ts` |
 | coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
@@ -399,9 +411,11 @@ _nenhum item encontrado_
 | coluna | coluna `razao_social` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `status` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `tipo_cooperativa` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `anonymized_at` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `cargo` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `metaprogram_profile` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `name` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `objection_patterns` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `status` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `difference_score` usada no código não existe no schema de `metaprogram_analysis` |  |
@@ -542,7 +556,6 @@ _nenhum item encontrado_
 | coluna | coluna `claim_expires_at` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `claim_token` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
-| coluna | coluna `is_active` usada no código não existe no schema de `products` |  |
 | coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
 | coluna | coluna `key_benefits` usada no código não existe no schema de `products` |  |
 | coluna | coluna `order_count` usada no código não existe no schema de `products` |  |
@@ -552,6 +565,12 @@ _nenhum item encontrado_
 | coluna | coluna `tags` usada no código não existe no schema de `products` |  |
 | coluna | coluna `target_audience` usada no código não existe no schema de `products` |  |
 | coluna | coluna `use_cases` usada no código não existe no schema de `products` |  |
+| coluna | coluna `anonymized_at` usada no código não existe no schema de `messages` |  |
+| coluna | coluna `caption` usada no código não existe no schema de `messages` |  |
+| coluna | coluna `is_deleted` usada no código não existe no schema de `messages` |  |
+| coluna | coluna `sender` usada no código não existe no schema de `messages` |  |
+| coluna | coluna `sender_display_name` usada no código não existe no schema de `messages` |  |
+| coluna | coluna `whatsapp_group_id` usada no código não existe no schema de `messages` |  |
 | tabela | tabela `__proto__` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.test.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `alfa` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
@@ -586,14 +605,12 @@ _nenhum item encontrado_
 | tabela | tabela `vw_communication_dashboard` usada no código não existe nas migrations/types do repo | `src/hooks/useNLPClosingProbability.ts` |
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
 | tabela | tabela `zeta` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
-| rls | `commissions`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCommissions.ts` |
-| rls | `config_regras_negocio`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useRodizioEquipe.ts` |
+| rls | `config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts` |
 | rls | `crm_automation_logs`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | rls | `crm_automation_reprocess_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
+| rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
-| rls | `territories`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useTerritories.ts` |
-| rls | `users`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useRodizioEquipe.ts` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `envia-email` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-repo.test.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -606,20 +623,11 @@ _nenhum item encontrado_
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `batch_calculate_customer_health` chamada mas não definida nas migrations/types | `src/hooks/useRecalculoEmLote.ts` |
-| rpc | RPC `calculate_all_rfm` chamada mas não definida nas migrations/types | `src/hooks/useRecalculoEmLote.ts` |
-| rpc | RPC `calculate_closing_score` chamada mas não definida nas migrations/types | `src/hooks/useCalcularClosingScore.ts` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
-| rpc | RPC `get_bottleneck_analysis` chamada mas não definida nas migrations/types | `src/hooks/useManagementPanel.ts` |
-| rpc | RPC `get_churn_analysis` chamada mas não definida nas migrations/types | `src/hooks/useRiscoChurn.ts` |
-| rpc | RPC `get_commission_dashboard` chamada mas não definida nas migrations/types | `src/hooks/useCommissions.ts` |
-| rpc | RPC `get_companies_without_cnpj` chamada mas não definida nas migrations/types | `src/hooks/usePendenciasCadastro.ts` |
-| rpc | RPC `get_customer_concentration` chamada mas não definida nas migrations/types | `src/hooks/useConcentracaoCarteira.ts` |
-| rpc | RPC `get_executive_kpis` chamada mas não definida nas migrations/types | `src/hooks/useManagementPanel.ts` |
-| rpc | RPC `get_funnel_leakage_analysis` chamada mas não definida nas migrations/types | `src/hooks/useVazamentosFunil.ts` |
-| … +96 linhas — lista completa em `context.json` | | |
+| … +83 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -727,6 +735,7 @@ _nenhum item encontrado_
 - `stg_portal_sicoob.match_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `stg_bcb_sicoob.match_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `stg_site_sicoob_pacs.match_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `pix_accounts.status` tem valores ['^https://', 'bloqueada', 'cadastrada', 'em_validacao', 'google_meet', 'outro', 'validada', 'whatsapp_video'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `sales.status` tem valores ['cancelled', 'completed', 'discovery', 'lead', 'negotiation', 'pending', 'proposal', 'qualification'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `products.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `deal_stage_history.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -796,7 +805,14 @@ _nenhum item encontrado_
 - `sequence_email_reservations.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_email_reservations.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `validacoes_ic.status` tem valores ['APROVADA', 'CANCELADA', 'PENDENTE', 'REPROVADA'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 422/504 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- `outbox_entregas.status` tem valores ['entregue', 'enviando', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `pix_accounts_historico.status_anterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `pix_accounts_historico.status_novo` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `contact_education.status` tem valores ['concluido', 'cursando', 'outro', 'trancado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- 437/532 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

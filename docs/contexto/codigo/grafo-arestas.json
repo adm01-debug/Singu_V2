@@ -336,6 +336,7 @@
   ],
   "src/app/AppRoutes.tsx": [
    "src/app/lazyPages.tsx",
+   "src/components/auth/RequireAnyRole.tsx",
    "src/components/auth/RequirePermission.tsx",
    "src/components/feedback/ErrorBoundary.tsx",
    "src/components/feedback/PageLoadingFallback.tsx",
@@ -404,12 +405,14 @@
    "src/pages/DesignSystem.tsx",
    "src/pages/DocsPage.tsx",
    "src/pages/Documentos.tsx",
+   "src/pages/EmbedDashboard.tsx",
    "src/pages/EmpresaDetalhe.tsx",
    "src/pages/Empresas.tsx",
    "src/pages/Enrichment.tsx",
    "src/pages/ErpViewer.tsx",
    "src/pages/EventosCliente.tsx",
    "src/pages/Ficha360.tsx",
+   "src/pages/FilaInteligenciaComercial.tsx",
    "src/pages/Forecasting.tsx",
    "src/pages/ForecastingSetup.tsx",
    "src/pages/FunilVendas.tsx",
@@ -433,6 +436,7 @@
    "src/pages/MarketingHub.tsx",
    "src/pages/MarketingMagnetDetail.tsx",
    "src/pages/Metas.tsx",
+   "src/pages/MinhaCarteira.tsx",
    "src/pages/NLPAnalytics.tsx",
    "src/pages/NPS.tsx",
    "src/pages/Network.tsx",
@@ -560,11 +564,6 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useABM.ts"
-  ],
-  "src/components/admin/AccessSecurityManager.tsx": [
-   "src/components/admin/PasswordResetApproval.tsx",
-   "src/components/security/SecurityDashboard.tsx",
-   "src/components/security/SecuritySettings.tsx"
   ],
   "src/components/admin/AdminLayout.tsx": [
    "src/components/admin/AdminSidebar.tsx"
@@ -1103,9 +1102,11 @@
   "src/components/analytics/DiscDashboardWidget.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/collapsible.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useDiscDashboardView.ts",
+   "src/hooks/useDiscProfileConfig.ts",
    "src/lib/utils.ts"
   ],
   "src/components/analytics/EmotionalIntelligencePanel.tsx": [
@@ -1179,9 +1180,11 @@
    "src/components/analytics/YoyComparisonWidget.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useReportsAnalytics.ts"
+   "src/hooks/useReportsAnalytics.ts",
+   "src/lib/chartExport.ts"
   ],
   "src/components/analytics/RfmExternalDashboard.tsx": [
    "src/components/ui/badge.tsx",
@@ -1214,6 +1217,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/analytics/YoyComparisonWidget.tsx": [
+   "src/components/charts/AccessibleChart.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -1257,6 +1261,7 @@
    "src/types/index.ts"
   ],
   "src/components/analytics/neuro-portfolio/NeuroPortfolioTabs.tsx": [
+   "src/components/charts/AccessibleChart.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
@@ -1290,6 +1295,10 @@
    "src/components/ui/button.tsx",
    "src/hooks/useMFAGuard.ts"
   ],
+  "src/components/auth/RequireAnyRole.tsx": [
+   "src/components/feedback/PageLoadingFallback.tsx",
+   "src/hooks/useRBAC.tsx"
+  ],
   "src/components/auth/RequirePermission.tsx": [
    "src/hooks/useRBAC.tsx"
   ],
@@ -1310,6 +1319,13 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useAutomationRules.ts"
+  ],
+  "src/components/bi/BiLayoutEditor.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/use-toast.ts"
   ],
   "src/components/bi/CohortAnalysisAdvanced.tsx": [
    "src/components/ui/badge.tsx",
@@ -1548,12 +1564,75 @@
    "src/components/carnegie/VulnerabilityPanel.tsx",
    "src/components/carnegie/WarmthAnalyzerPanel.tsx"
   ],
+  "src/components/carteira/AlertasCarteiraCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useMinhaCarteira.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/types/carteira.ts"
+  ],
+  "src/components/carteira/CarteiraSeloBadges.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/hooks/useCarteiraSelo.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/lib/utils.ts",
+   "src/types/carteira.ts"
+  ],
+  "src/components/carteira/MinhaCarteiraTabela.tsx": [
+   "src/components/carteira/CarteiraSeloBadges.tsx",
+   "src/components/carteira/ProtegerEmpresaButton.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useDebounce.ts",
+   "src/hooks/useMinhaCarteira.ts"
+  ],
+  "src/components/carteira/PainelCarteiraEmpresa.tsx": [
+   "src/components/carteira/CarteiraSeloBadges.tsx",
+   "src/components/carteira/ProtegerEmpresaButton.tsx",
+   "src/hooks/useCarteiraSelo.ts"
+  ],
+  "src/components/carteira/PesquisaExistenciaCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useMinhaCarteira.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/carteira/ProtegerEmpresaButton.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useMinhaCarteira.ts"
+  ],
+  "src/components/carteira/ValidacaoIcLinha.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useFilaIc.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/lib/utils.ts",
+   "src/types/carteira.ts"
+  ],
   "src/components/celebrations/MiniCelebration.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/celebrations/index.ts": [
    "src/components/celebrations/CelebrationProvider.tsx",
    "src/components/celebrations/MiniCelebration.tsx"
+  ],
+  "src/components/charts/AccessibleChart.tsx": [
+   "src/lib/utils.ts"
   ],
   "src/components/churn-risk/ChurnRiskPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -1643,6 +1722,7 @@
    "src/hooks/useCompanyProfileAnalytics.ts"
   ],
   "src/components/company-card/CompanyCardWithContext.tsx": [
+   "src/components/carteira/CarteiraSeloBadges.tsx",
    "src/components/company-card/CompanyInteractionsModal.tsx",
    "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
    "src/components/context-menu/QuickActionsMenu.tsx",
@@ -1851,6 +1931,18 @@
    "src/integrations/supabase/types.ts",
    "src/types/index.ts"
   ],
+  "src/components/company-detail/cooperativa/CooperativaIndicadoresCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useCooperativaIndicadores.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/company-detail/insights/Company360Card.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx"
@@ -1867,6 +1959,34 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx"
   ],
+  "src/components/company-detail/pix/SupplierPixDialogs.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useChavesPix.ts"
+  ],
+  "src/components/company-detail/pix/SupplierPixKeysCard.tsx": [
+   "src/components/company-detail/pix/SupplierPixDialogs.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/hooks/useActionToast.ts",
+   "src/hooks/useChavesPix.ts"
+  ],
+  "src/components/company-detail/pracas/CarrierPracasCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useCarrierPracas.ts"
+  ],
   "src/components/company-detail/profile/BusinessInfoCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -1875,6 +1995,17 @@
   "src/components/company-detail/profile/FiscalDataCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx"
+  ],
+  "src/components/company-detail/regime/RegimeTributarioCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useCompanyRegimeTributario.ts"
   ],
   "src/components/company-detail/timeline/UnifiedTimelineSection.tsx": [
    "src/components/ui/badge.tsx",
@@ -1889,6 +2020,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/contact-card/ContactCardWithContext.tsx": [
+   "src/components/carteira/CarteiraSeloBadges.tsx",
    "src/components/context-menu/QuickActionsMenu.tsx",
    "src/components/inline-edit/InlineEdit.tsx",
    "src/components/ui/badge.tsx",
@@ -2030,6 +2162,7 @@
    "src/hooks/useRapportSources.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/contactCanonicalFields.ts",
    "src/lib/externalData.ts",
    "src/types/behavior.ts",
    "src/types/index.ts"
@@ -2069,16 +2202,20 @@
    "src/components/contact-detail/data-tab/ConsentAuditCard.tsx",
    "src/components/contact-detail/data-tab/ContactEnrichedCard.tsx",
    "src/components/contact-detail/data-tab/DataSummaryStrip.tsx",
+   "src/components/contact-detail/data-tab/EducationCard.tsx",
    "src/components/contact-detail/data-tab/EmailsCard.tsx",
    "src/components/contact-detail/data-tab/ExtraDataCards.tsx",
    "src/components/contact-detail/data-tab/PhonesCard.tsx",
+   "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx",
    "src/components/contact-detail/data-tab/RelativesCard.tsx",
+   "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx",
    "src/components/contact-detail/data-tab/SocialMediaExternalCard.tsx",
    "src/components/contact-detail/data-tab/SocialsCard.tsx",
    "src/components/contact-detail/data-tab/TimeHeatmapCard.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useContactDetail.ts",
+   "src/hooks/useContactPersonalData.ts",
    "src/hooks/useContactRelationalData.ts",
    "src/hooks/useExternalRelationalMutations.ts",
    "src/lib/errorMessages.ts"
@@ -2091,6 +2228,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/contact-detail/ContactDetailHeader.tsx": [
+   "src/components/carteira/CarteiraSeloBadges.tsx",
    "src/components/contact-detail/ContactIntelligenceStrip.tsx",
    "src/components/contact-detail/DuplicateManagementPanel.tsx",
    "src/components/contact-detail/NextBestActionCard.tsx",
@@ -2142,7 +2280,7 @@
    "src/components/crm/commercial/DecisionCriteriaElite.tsx",
    "src/components/crm/relationship/RelationshipAuditPanel.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
-   "src/components/lead-score/LeadScoreWidget.tsx",
+   "src/components/lead-scoring/LeadScoreCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
@@ -2210,6 +2348,7 @@
    "src/hooks/useContactRelationalData.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/familyInfo.ts",
    "src/types/index.ts"
   ],
   "src/components/contact-detail/ContactStatisticsWidget.tsx": [
@@ -2488,6 +2627,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/textarea.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/familyInfo.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contact-detail/behavioral-tab/DecisionMakingSubTab.tsx": [
@@ -2550,7 +2690,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/hooks/useFamilyHistory.ts"
+   "src/hooks/useFamilyHistory.ts",
+   "src/lib/familyInfo.ts"
   ],
   "src/components/contact-detail/behavioral-tab/InfluencersSubTab.tsx": [
    "src/components/ui/button.tsx",
@@ -2828,6 +2969,18 @@
    "src/components/ui/separator.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/contact-detail/data-tab/EducationCard.tsx": [
+   "src/components/contact-detail/data-tab/PersonalDataSourceBadge.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useContactPersonalData.ts"
+  ],
   "src/components/contact-detail/data-tab/EmailsCard.tsx": [
    "src/components/contact-detail/data-tab/helpers.ts",
    "src/components/contact-detail/data-tab/shared-badges.tsx",
@@ -2850,6 +3003,9 @@
    "src/components/ui/card.tsx",
    "src/hooks/useContactDetail.ts"
   ],
+  "src/components/contact-detail/data-tab/PersonalDataSourceBadge.tsx": [
+   "src/hooks/useContactPersonalData.ts"
+  ],
   "src/components/contact-detail/data-tab/PhonesCard.tsx": [
    "src/components/contact-detail/data-tab/helpers.ts",
    "src/components/contact-detail/data-tab/shared-badges.tsx",
@@ -2866,6 +3022,19 @@
    "src/hooks/useEnrichmentSuite.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx": [
+   "src/components/contact-detail/data-tab/PersonalDataSourceBadge.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useContactPersonalData.ts"
+  ],
   "src/components/contact-detail/data-tab/RelativeDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -2879,6 +3048,17 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useContactPersonalData.ts"
   ],
   "src/components/contact-detail/data-tab/SocialMediaExternalCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3109,20 +3289,6 @@
    "src/lib/errorMessages.ts",
    "src/types/index.ts"
   ],
-  "src/components/crm/ContactBehaviorExtended.tsx": [
-   "src/components/crm/behavior/BusinessContextSubTab.tsx",
-   "src/components/crm/behavior/CommunicationSubTab.tsx",
-   "src/components/crm/behavior/DISCSubTab.tsx",
-   "src/components/crm/behavior/DecisionMakingSubTab.tsx",
-   "src/components/crm/behavior/InfluencePowerSubTab.tsx",
-   "src/components/crm/behavior/MotivationsSubTab.tsx",
-   "src/components/crm/behavior/NeuromarketingTimeline.tsx",
-   "src/components/crm/behavior/PredictiveRoadmap.tsx",
-   "src/components/crm/consent/ConsentAuditLog.tsx",
-   "src/components/crm/relationship/RelationshipReportExport.tsx",
-   "src/components/ui/tabs.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
   "src/components/crm/EscalationAutomation.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3334,7 +3500,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
-   "src/hooks/useContactSegmentation.ts"
+   "src/hooks/useContactSegmentation.ts",
+   "src/lib/export-utils.ts"
   ],
   "src/components/crm/marketing/components/FormList.tsx": [
    "src/components/ui/button.tsx",
@@ -4143,6 +4310,13 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useEnrichmentExport.ts"
   ],
+  "src/components/enrichment/ExternalSyncCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/components/enrichment/PeopleIntelTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -4181,6 +4355,11 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useErpData.ts"
+  ],
+  "src/components/favorites/FavoriteToggleButton.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/useFavoriteEntities.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/features/WhatsNewModal.tsx": [
    "src/components/ui/badge.tsx",
@@ -4389,6 +4568,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useNLPAnalysisValidation.ts",
@@ -4600,6 +4780,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/command.tsx",
    "src/components/ui/popover.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useSavedFilters.ts",
    "src/lib/utils.ts"
   ],
   "src/components/forecasting/AccuracyChart.tsx": [
@@ -4657,6 +4839,7 @@
    "src/components/forms/company/CompanySocialMediaForm.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/form.tsx",
+   "src/components/ui/loading-button.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useCompanies.ts",
    "src/hooks/useCompanyRelatedData.ts",
@@ -4667,12 +4850,14 @@
   "src/components/forms/CompanyLogoUpload.tsx": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/fileValidation.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
   "src/components/forms/ContactAvatarUpload.tsx": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/fileValidation.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
@@ -4681,9 +4866,11 @@
    "src/components/forms/contact-form/ContactFormTabs.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/form.tsx",
+   "src/components/ui/loading-button.tsx",
    "src/hooks/useCompanies.ts",
    "src/hooks/useContacts.ts",
-   "src/hooks/useFormDraft.ts"
+   "src/hooks/useFormDraft.ts",
+   "src/hooks/useUnsavedChangesGuard.ts"
   ],
   "src/components/forms/InteractionForm.tsx": [
    "src/components/nlp/NLPRealtimeCoach.tsx",
@@ -4691,6 +4878,7 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/loading-button.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/components/voice/VoiceInput.tsx",
@@ -4698,7 +4886,9 @@
    "src/hooks/useContacts.ts",
    "src/hooks/useFormDraft.ts",
    "src/hooks/useInteractions.ts",
+   "src/hooks/useUnsavedChangesGuard.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/fileValidation.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
@@ -4751,6 +4941,7 @@
    "src/components/forms/company/CompanyFormSection.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/masked-input.tsx",
    "src/components/ui/select.tsx"
   ],
   "src/components/forms/company/CompanyFormSchema.ts": [
@@ -5130,6 +5321,10 @@
    "src/hooks/useInteractionsAdvancedFilter.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/interactions/AtualizarFiltrosPresetDialog.tsx": [
+   "src/components/search/PresetFiltersDiff.tsx",
+   "src/components/ui/alert-dialog.tsx"
+  ],
   "src/components/interactions/CanaisQuickFilter.tsx": [
    "src/components/interactions/RecentChannelCombos.tsx",
    "src/components/ui/alert-dialog.tsx",
@@ -5182,9 +5377,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/interactions/InteracoesPresetsMenu.tsx": [
+   "src/components/interactions/AtualizarFiltrosPresetDialog.tsx",
    "src/components/interactions/ImportPresetsDialog.tsx",
    "src/components/search/PresetFiltersDiff.tsx",
-   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
@@ -5199,7 +5394,11 @@
   "src/components/interactions/InteractionBatchActions.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/hooks/useInteractions.ts"
+   "src/components/ui/input.tsx",
+   "src/components/ui/popover.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useInteractions.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/interactions/InteractionCardMemo.tsx": [
    "src/components/ui/badge.tsx",
@@ -5333,6 +5532,8 @@
    "src/hooks/useInteractionsInsights.ts"
   ],
   "src/components/interactions/insights/ObjectionExamplesModal.tsx": [
+   "src/components/interactions/insights/objection-examples-buckets.ts",
+   "src/components/interactions/insights/objection-examples-text.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -5473,8 +5674,10 @@
    "src/components/navigation/SwipeBackIndicator.tsx",
    "src/components/notifications/NotificationCenter.tsx",
    "src/components/onboarding/OnboardingTourWrapper.tsx",
+   "src/components/pwa/PWAComponents.tsx",
    "src/components/quick-add/QuickAddButton.tsx",
    "src/components/search/GlobalSearch.tsx",
+   "src/components/theme/ThemeProvider.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/sidebar.tsx",
    "src/hooks/useAiGatewayCriticalToast.ts",
@@ -5486,6 +5689,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/layout/AppSidebar.tsx": [
+   "src/components/docs/VersionBadge.tsx",
+   "src/components/layout/SidebarPendingBadge.tsx",
+   "src/components/layout/SidebarQuickAccess.tsx",
    "src/components/layout/sidebarPendingBadges.ts",
    "src/components/navigation/PrefetchLink.tsx",
    "src/components/quick-add/QuickAddMenuTrigger.tsx",
@@ -5535,6 +5741,11 @@
    "src/hooks/useTasks.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/layout/SidebarQuickAccess.tsx": [
+   "src/components/ui/sidebar.tsx",
+   "src/hooks/useFavoriteEntities.ts",
+   "src/lib/recentItems.ts"
+  ],
   "src/components/layout/sidebarPendingBadges.ts": [
    "src/components/layout/SidebarPendingBadge.tsx"
   ],
@@ -5547,7 +5758,6 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/useRodizioBloqueios.ts",
    "src/hooks/useRodizioEquipe.ts"
   ],
   "src/components/lead-routing/QuickDistributeWidget.tsx": [
@@ -5562,15 +5772,18 @@
    "src/types/rodizio.ts"
   ],
   "src/components/lead-routing/tabs/HandoffQueueTab.tsx": [
+   "src/components/carteira/ProtegerEmpresaButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/components/ui/textarea.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/useMinhaCarteira.ts",
    "src/hooks/useRodizioBloqueios.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/types/carteira.ts",
    "src/types/rodizio.ts"
   ],
   "src/components/lead-routing/tabs/RoutingMetricsTab.tsx": [
@@ -5908,6 +6121,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useNetworkGraph.ts",
+   "src/lib/graphPath.ts",
    "src/lib/utils.ts"
   ],
   "src/components/network/network-parts/NetworkSelectedNodePanel.tsx": [
@@ -6415,6 +6629,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/hooks/useNotificationPreferences.ts",
    "src/hooks/useRealtimeNotifications.ts",
    "src/hooks/useReducedMotion.ts"
   ],
@@ -6784,7 +6999,10 @@
    "src/lib/externalData.ts",
    "src/lib/formatters.ts",
    "src/lib/logger.ts",
-   "src/lib/utils.ts"
+   "src/lib/recentItems.ts",
+   "src/lib/searchPrefixes.ts",
+   "src/lib/utils.ts",
+   "src/lib/uxSignals.ts"
   ],
   "src/components/search/PresetFiltersDiff.tsx": [
    "src/lib/utils.ts"
@@ -6808,6 +7026,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/fileValidation.ts",
    "src/lib/logger.ts"
   ],
   "src/components/search/VoiceSearchOverlay.tsx": [
@@ -7778,12 +7997,15 @@
    "src/components/theme/ThemeProvider.tsx"
   ],
   "src/components/ui/stat-card.tsx": [
+   "src/components/help/ContextualHelpTooltip.tsx",
+   "src/hooks/useReducedMotion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/surface.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/swipeable-list-item.tsx": [
+   "src/hooks/useHapticFeedback.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/switch.tsx": [
@@ -7865,6 +8087,7 @@
    "src/hooks/useWinLoss.ts"
   ],
   "src/components/win-loss/LossReasonsChart.tsx": [
+   "src/components/charts/AccessibleChart.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useWinLoss.ts"
   ],
@@ -8174,6 +8397,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useApplyFoundEmail.ts": [
+   "src/hooks/useAuth.tsx",
    "src/lib/errorMessages.ts",
    "src/lib/externalData.ts",
    "src/lib/logger.ts"
@@ -8318,11 +8542,22 @@
    "src/types/carnegie.ts",
    "src/types/index.ts"
   ],
+  "src/hooks/useCarrierPracas.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/hooks/useCarteira.ts": [
    "src/lib/externalData.ts"
   ],
   "src/hooks/useCarteiraParada.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useCarteiraSelo.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/lib/carteiraRpc.ts",
+   "src/types/carteira.ts"
   ],
   "src/hooks/useChannelHistory.ts": [
    "src/hooks/useAuth.tsx"
@@ -8334,6 +8569,10 @@
   ],
   "src/hooks/useChannelSyncMode.ts": [
    "src/hooks/useAuth.tsx"
+  ],
+  "src/hooks/useChavesPix.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
   ],
   "src/hooks/useChurnPrediction.ts": [
    "src/hooks/useContacts.ts",
@@ -8453,6 +8692,12 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useCompanyRegimeTributario.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/hooks/useCompanyRelatedData.ts": [
    "src/lib/errorMessages.ts",
    "src/lib/externalData.ts",
@@ -8545,6 +8790,12 @@
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useContactPersonalData.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/hooks/useContactProposals.ts": [
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
@@ -8632,6 +8883,12 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useCooperativaIndicadores.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/errorMessages.ts"
+  ],
   "src/hooks/useCopywritingAdvanced.ts": [
    "src/data/copywritingAdvancedData.ts",
    "src/lib/contact-utils.ts",
@@ -8706,6 +8963,10 @@
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useDashboardLayout.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/lib/externalData.ts"
+  ],
   "src/hooks/useDashboardMappedData.ts": [
    "src/integrations/supabase/types.ts",
    "src/types/behavior.ts",
@@ -8769,6 +9030,10 @@
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useDiscProfileConfig.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/lib/externalData.ts"
+  ],
   "src/hooks/useDocumentTemplates.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -8798,6 +9063,7 @@
   ],
   "src/hooks/useEmailCampaigns.ts": [
    "src/hooks/useAuth.tsx",
+   "src/hooks/useContactSegmentation.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/errorMessages.ts"
@@ -8913,6 +9179,10 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useFavoriteEntities.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useFavoriteTemplates.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -8922,7 +9192,9 @@
    "src/hooks/useAuth.tsx"
   ],
   "src/hooks/useFeatureFlag.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useFicha360.ts": [
    "src/hooks/useContactIntelligence.ts",
@@ -8982,6 +9254,13 @@
    "src/hooks/useProximosPassosFilters.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/hooks/useFilaIc.ts": [
+   "src/hooks/useActionToast.ts",
+   "src/hooks/useAuth.tsx",
+   "src/lib/carteiraRpc.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/types/carteira.ts"
   ],
   "src/hooks/useFollowUpApprovals.ts": [
    "src/hooks/useAuth.tsx",
@@ -9226,6 +9505,14 @@
    "src/lib/logger.ts",
    "src/types/metaprograms.ts"
   ],
+  "src/hooks/useMinhaCarteira.ts": [
+   "src/hooks/useActionToast.ts",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useCarteiraSelo.ts",
+   "src/lib/carteiraRpc.ts",
+   "src/lib/carteiraTextos.ts",
+   "src/types/carteira.ts"
+  ],
   "src/hooks/useMttaSlaBreachSnapshot.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
@@ -9415,7 +9702,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useRageClickDetector.ts": [
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/uxSignals.ts"
   ],
   "src/hooks/useRapportGenerator.ts": [
    "src/data/nlpAdvancedData.ts",
@@ -9428,11 +9716,13 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
-   "src/lib/externalData.ts"
+   "src/lib/externalData.ts",
+   "src/lib/familyInfo.ts"
   ],
   "src/hooks/useRapportIntelView.ts": [
    "src/hooks/useAuth.tsx",
-   "src/lib/externalData.ts"
+   "src/lib/externalData.ts",
+   "src/lib/familyInfo.ts"
   ],
   "src/hooks/useRapportPoints.ts": [
    "src/lib/externalData.ts"
@@ -9485,12 +9775,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useRodizioBloqueios.ts": [
-   "src/hooks/useAppUserId.ts",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/errorMessages.ts",
    "src/lib/logger.ts",
-   "src/lib/rodizioRpc.ts",
    "src/types/rodizio.ts"
   ],
   "src/hooks/useRodizioEquipe.ts": [
@@ -9899,6 +10186,12 @@
    "src/data/carnegieYesLadder.ts",
    "src/types/carnegie-extended.ts"
   ],
+  "src/lib/carteiraRpc.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/lib/carteiraTextos.ts": [
+   "src/types/carteira.ts"
+  ],
   "src/lib/channelCountsCache.ts": [
    "src/lib/countByChannel.ts"
   ],
@@ -9998,6 +10291,10 @@
    "src/data/triggersAdvancedData.ts",
    "src/types/triggers.ts"
   ],
+  "src/lib/uxSignals.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/lib/validationSchemas.ts": [
    "src/domain/validationSchemas.ts"
   ],
@@ -10013,7 +10310,6 @@
   "src/pages/ABM.tsx": [
    "src/components/abm/AccountTierBadge.tsx",
    "src/components/abm/CreateAccountDialog.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10031,7 +10327,6 @@
    "src/components/abm/AccountTierBadge.tsx",
    "src/components/abm/BuyingCommitteeBoard.tsx",
    "src/components/abm/WhitespaceOpportunities.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10042,7 +10337,6 @@
   ],
   "src/pages/ABMCampaigns.tsx": [
    "src/components/abm/ABMCampaignDialog.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10064,7 +10358,6 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/AdminAutomacoes.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10119,10 +10412,12 @@
   "src/pages/AdminDashboard.tsx": [
    "src/components/admin/AdminLayout.tsx",
    "src/components/admin/AdminQuickActions.tsx",
+   "src/components/admin/EmailPipelineStatus.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/useIsAdmin.ts",
+   "src/hooks/usePasswordResetRequests.ts",
    "src/hooks/useSecretRotation.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/secretRotation.ts"
@@ -10135,7 +10430,6 @@
    "src/lib/utils.ts"
   ],
   "src/pages/AdminFieldMapping.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10166,7 +10460,6 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/AdminReadiness.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10198,7 +10491,6 @@
   ],
   "src/pages/AdminTelemetria.tsx": [
    "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
@@ -10275,7 +10567,6 @@
    "src/hooks/useFollowUpApprovals.ts"
   ],
   "src/pages/Assistente.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10305,7 +10596,6 @@
    "src/components/crm/CRMAutomationAuditLog.tsx",
    "src/components/crm/CadenceRulesConfig.tsx",
    "src/components/crm/RelationshipKPIsDashboard.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/card.tsx",
@@ -10313,19 +10603,23 @@
    "src/hooks/useAutomationRules.ts",
    "src/hooks/usePageTitle.ts",
    "src/pages/automacoes/AutomacoesRulesList.tsx",
-   "src/pages/automacoes/RuleFormDialog.tsx"
+   "src/pages/automacoes/RuleFormDialog.tsx",
+   "src/pages/automacoes/RuleRunDialog.tsx"
   ],
   "src/pages/BIAvancado.tsx": [
+   "src/components/bi/BiLayoutEditor.tsx",
    "src/components/bi/CohortAnalysisAdvanced.tsx",
    "src/components/bi/DemandForecastPanel.tsx",
    "src/components/bi/EmbeddableDashboards.tsx",
    "src/components/bi/GeoSalesHeatmap.tsx",
    "src/components/bi/ProfitabilityPanel.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/components/ui/tabs.tsx"
+   "src/components/ui/tabs.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useDashboardLayout.ts"
   ],
   "src/pages/BattleCardDetail.tsx": [
    "src/components/navigation/SmartBackButton.tsx",
@@ -10371,7 +10665,6 @@
    "src/components/campaigns/CampaignDetailDrawer.tsx",
    "src/components/email-builder/EmailBuilder.tsx",
    "src/components/email-builder/types.ts",
-   "src/components/layout/AppLayout.tsx",
    "src/components/segmentation/SegmentBuilderPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10380,13 +10673,14 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useContactSegmentation.ts",
    "src/hooks/useEmailCampaigns.ts",
    "src/lib/emailBuilderRenderer.ts"
   ],
   "src/pages/Carteira.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10396,7 +10690,6 @@
    "src/hooks/useCarteira.ts"
   ],
   "src/pages/Clientes.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10428,6 +10721,7 @@
    "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/seo/SEOHead.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCompanyProfileAnalytics.ts"
@@ -10458,6 +10752,7 @@
    "src/hooks/useUnsavedChangesGuard.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
+   "src/lib/fileValidation.ts",
    "src/lib/logger.ts",
    "src/pages/configuracoes/ConfigNotificationsTab.tsx",
    "src/pages/configuracoes/ConfigSecurityTab.tsx"
@@ -10484,6 +10779,7 @@
    "src/components/documents/DocumentsPanel.tsx",
    "src/components/enrichment/PeopleIntelTimeline.tsx",
    "src/components/enrichment/ValidateAllButton.tsx",
+   "src/components/favorites/FavoriteToggleButton.tsx",
    "src/components/feedback/FeatureSpotlight.tsx",
    "src/components/intent/IntentSignalCard.tsx",
    "src/components/interactions/UnifiedCommunicationHistory.tsx",
@@ -10515,14 +10811,14 @@
    "src/components/quick-actions/FloatingQuickActions.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/dialog.tsx",
+   "src/components/ui/responsive-dialog.tsx",
    "src/components/ui/view-mode-switcher.tsx",
    "src/components/views/SavedViewsBar.tsx",
    "src/hooks/useAccessibleToast.ts",
    "src/hooks/useActionToast.ts",
    "src/hooks/useCompanies.ts",
    "src/hooks/useContacts.ts",
-   "src/hooks/useFuzzySearch.ts",
+   "src/hooks/useDebounce.ts",
    "src/hooks/useInteractions.ts",
    "src/hooks/useKeyboardShortcutsEnhanced.ts",
    "src/hooks/usePageTitle.ts",
@@ -10536,7 +10832,6 @@
   ],
   "src/pages/ConversationIntelligence.tsx": [
    "src/components/conversation-intel/ConversationAnalysesTable.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
@@ -10547,11 +10842,9 @@
   "src/pages/ConversationIntelligenceSetup.tsx": [
    "src/components/conversation-intel/ScorecardEditor.tsx",
    "src/components/conversation-intel/TopicsEditor.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/button.tsx"
   ],
   "src/pages/CustomReports.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/reports/ReportConfigPanel.tsx",
    "src/components/reports/ReportResultView.tsx",
@@ -10618,7 +10911,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useDealRooms.ts"
+   "src/hooks/useDealRooms.ts",
+   "src/hooks/useFeatureFlag.ts"
   ],
   "src/pages/Deduplicacao.tsx": [
    "src/components/feedback/index.ts",
@@ -10655,7 +10949,6 @@
    "src/lib/utils.ts"
   ],
   "src/pages/Documentos.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10667,8 +10960,14 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useDocumentTemplates.ts"
   ],
+  "src/pages/EmbedDashboard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useCompleteDashboard.ts"
+  ],
   "src/pages/EmpresaDetalhe.tsx": [
    "src/components/bitrix/BitrixSyncButton.tsx",
+   "src/components/carteira/PainelCarteiraEmpresa.tsx",
    "src/components/company-detail/CompanyCommercialTab.tsx",
    "src/components/company-detail/CompanyDataTab.tsx",
    "src/components/company-detail/CompanyDuplicatesPanel.tsx",
@@ -10679,11 +10978,16 @@
    "src/components/company-detail/CompanyProfileCard.tsx",
    "src/components/company-detail/QuickFollowUpGenerator.tsx",
    "src/components/company-detail/contacts/RelatedContactsSection.tsx",
+   "src/components/company-detail/cooperativa/CooperativaIndicadoresCard.tsx",
+   "src/components/company-detail/pix/SupplierPixKeysCard.tsx",
+   "src/components/company-detail/pracas/CarrierPracasCard.tsx",
+   "src/components/company-detail/regime/RegimeTributarioCard.tsx",
    "src/components/company-detail/timeline/UnifiedTimelineSection.tsx",
    "src/components/custom-fields/CustomFieldsDisplay.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
    "src/components/documents/DocumentsPanel.tsx",
    "src/components/erp/CompanyErpProposalsWidget.tsx",
+   "src/components/favorites/FavoriteToggleButton.tsx",
    "src/components/forms/CompanyForm.tsx",
    "src/components/forms/ContactForm.tsx",
    "src/components/intent/IntentSignalCard.tsx",
@@ -10726,7 +11030,7 @@
    "src/components/quick-actions/FloatingQuickActions.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/dialog.tsx",
+   "src/components/ui/responsive-dialog.tsx",
    "src/components/ui/view-mode-switcher.tsx",
    "src/components/views/SavedViewsBar.tsx",
    "src/hooks/useActionToast.ts",
@@ -10749,6 +11053,7 @@
    "src/components/enrichment/EmailVerifierWidget.tsx",
    "src/components/enrichment/EnrichmentCoverageCard.tsx",
    "src/components/enrichment/EnrichmentExportButton.tsx",
+   "src/components/enrichment/ExternalSyncCard.tsx",
    "src/components/enrichment/PeopleIntelTimeline.tsx",
    "src/components/enrichment/PhoneValidatorWidget.tsx",
    "src/components/enrichment/ValidationQueueCard.tsx",
@@ -10768,7 +11073,6 @@
    "src/hooks/useErpData.ts"
   ],
   "src/pages/EventosCliente.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10829,6 +11133,17 @@
    "src/stores/useProntidaoWeightsStore.ts",
    "src/stores/useSimulationStore.ts"
   ],
+  "src/pages/FilaInteligenciaComercial.tsx": [
+   "src/components/carteira/ValidacaoIcLinha.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/useFilaIc.ts",
+   "src/hooks/useRBAC.tsx"
+  ],
   "src/pages/Forecasting.tsx": [
    "src/components/forecasting/AccuracyChart.tsx",
    "src/components/forecasting/CategoryColumn.tsx",
@@ -10862,7 +11177,6 @@
   ],
   "src/pages/GovernancaIA.tsx": [
    "src/components/governanca-ia/TelemetriaGateway.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10872,7 +11186,6 @@
    "src/hooks/useGovernancaIA.ts"
   ],
   "src/pages/GruposEconomicos.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10898,7 +11211,6 @@
    "src/pages/cadastro/EntityPicker.tsx"
   ],
   "src/pages/Inbox.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/badge.tsx",
@@ -10924,7 +11236,6 @@
    "src/components/dashboard/tabs/IntelligenceTab.tsx",
    "src/components/dashboard/tabs/OverviewTab.tsx",
    "src/components/dashboard/tabs/RelationshipsTab.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/quick-actions/FloatingQuickActions.tsx",
    "src/components/seo/JsonLd.tsx",
    "src/components/seo/SEOHead.tsx",
@@ -10937,8 +11248,11 @@
    "src/hooks/useDashboardMappedData.ts",
    "src/hooks/useDashboardStats.ts",
    "src/hooks/useInteractions.ts",
+   "src/hooks/useLeadScoring.ts",
    "src/hooks/usePageTitle.ts",
+   "src/hooks/usePipeline.ts",
    "src/hooks/useReducedMotion.ts",
+   "src/hooks/useSequences.ts",
    "src/hooks/useStaggerAnimation.ts"
   ],
   "src/pages/Insights.tsx": [
@@ -10991,7 +11305,6 @@
    "src/components/intelligence/CrossRefTab.tsx",
    "src/components/intelligence/Entity360Tab.tsx",
    "src/components/intelligence/GraphTab.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tabs.tsx",
@@ -11006,7 +11319,6 @@
   "src/pages/Intent.tsx": [
    "src/components/intent/HotAccountsTable.tsx",
    "src/components/intent/IntentSignalsTimeline.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -11016,7 +11328,6 @@
   ],
   "src/pages/IntentSetup.tsx": [
    "src/components/intent/PixelSetupCard.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/SmartBackButton.tsx"
   ],
   "src/pages/Interacoes.tsx": [
@@ -11039,12 +11350,12 @@
    "src/hooks/useNLPAutoAnalysis.ts",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useSearchPresets.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/errorMessages.ts",
    "src/lib/searchPresetTransport.ts",
    "src/pages/interacoes/InteracoesContent.tsx"
   ],
   "src/pages/KnowledgeBase.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -11060,7 +11371,6 @@
   "src/pages/LandingPages.tsx": [
    "src/components/email-builder/EmailBuilder.tsx",
    "src/components/email-builder/types.ts",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11101,7 +11411,6 @@
    "src/hooks/useLeadScoring.ts"
   ],
   "src/pages/MapaEmpresas.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/badge.tsx",
@@ -11176,8 +11485,13 @@
    "src/components/gamification/LeaderboardWidget.tsx",
    "src/components/gamification/QuotaStatusWidget.tsx",
    "src/components/gamification/UserGoalsWidget.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/skeleton.tsx"
+  ],
+  "src/pages/MinhaCarteira.tsx": [
+   "src/components/carteira/AlertasCarteiraCard.tsx",
+   "src/components/carteira/MinhaCarteiraTabela.tsx",
+   "src/components/carteira/PesquisaExistenciaCard.tsx",
+   "src/hooks/useRBAC.tsx"
   ],
   "src/pages/NLPAnalytics.tsx": [
    "src/components/layout/AppLayout.tsx",
@@ -11196,7 +11510,6 @@
    "src/types/index.ts"
   ],
   "src/pages/NPS.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/nps/AnswerSurveyDialog.tsx",
    "src/components/nps/SendSurveyDialog.tsx",
@@ -11224,7 +11537,6 @@
    "src/lib/logger.ts"
   ],
   "src/pages/Notificacoes.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/smart-reminders/SmartRemindersPanel.tsx",
@@ -11250,7 +11562,6 @@
   ],
   "src/pages/Nurturing.tsx": [
    "src/components/enroll/EnrollContactDialog.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -11268,7 +11579,6 @@
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/Parceiros.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11292,7 +11602,6 @@
    "src/hooks/useBehavioralProfilesList.ts"
   ],
   "src/pages/Performance.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/performance/ManagementPanel.tsx",
    "src/components/performance/SellerCoachingPanel.tsx",
    "src/components/ui/badge.tsx",
@@ -11311,7 +11620,6 @@
   ],
   "src/pages/Pipeline.tsx": [
    "src/components/dashboard/DashboardErrorBoundary.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/pipeline/DealConfidenceBadge.tsx",
    "src/components/pipeline/DealDetailDrawer.tsx",
    "src/components/pipeline/DealDialog.tsx",
@@ -11408,7 +11716,6 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/QualidadeCadastral.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11419,7 +11726,6 @@
    "src/hooks/useQualidadeCadastral.ts"
   ],
   "src/pages/RecommendationAudit.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/layout/Header.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -11443,7 +11749,6 @@
   ],
   "src/pages/ReportBuilder.tsx": [
    "src/components/dashboard/DashboardErrorBoundary.tsx",
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/reports/widgets/index.ts",
    "src/components/ui/button.tsx",
@@ -11515,7 +11820,6 @@
   ],
   "src/pages/Sequencias.tsx": [
    "src/components/feedback/index.ts",
-   "src/components/layout/AppLayout.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/sequences/SequenceCard.tsx",
    "src/components/sequences/SequenceDetailDrawer.tsx",
@@ -11551,7 +11855,6 @@
    "src/lib/utils.ts"
   ],
   "src/pages/Suporte.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/navigation/PageHeader.tsx",
    "src/components/support/CannedResponsesPanel.tsx",
    "src/components/support/SLABadge.tsx",
@@ -11635,7 +11938,6 @@
    "src/components/win-loss/ReasonsEditor.tsx"
   ],
   "src/pages/Workspaces.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11669,7 +11971,6 @@
    "src/lib/logger.ts"
   ],
   "src/pages/admin/ComponentGallery.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11737,16 +12038,9 @@
    "src/lib/logger.ts"
   ],
   "src/pages/admin/Observability.tsx": [
-   "src/components/layout/AppLayout.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
-  ],
-  "src/pages/admin/TelemetryTable.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/hooks/useTelemetryExport.ts"
   ],
   "src/pages/analytics/AnalyticsEngagementTab.tsx": [
    "src/components/analytics/AnalyticsShared.tsx",
@@ -11785,6 +12079,14 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAutomationRules.ts"
+  ],
+  "src/pages/automacoes/RuleRunDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/useAutomationRules.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/cadastro/EmpresaForm.tsx": [
    "src/components/ui/button.tsx",
@@ -12077,8 +12379,21 @@
   "supabase/functions/_shared/admin-guard_test.ts": [
    "supabase/functions/_shared/admin-guard.ts"
   ],
+  "supabase/functions/_shared/ai-gateway-budget_test.ts": [
+   "supabase/functions/_shared/aiGatewayBudget.ts"
+  ],
   "supabase/functions/_shared/auth_test.ts": [
    "supabase/functions/_shared/auth.ts"
+  ],
+  "supabase/functions/_shared/automation-runner.ts": [
+   "supabase/functions/_shared/automation.ts",
+   "supabase/functions/_shared/best-effort-write.ts"
+  ],
+  "supabase/functions/_shared/automation-runner_test.ts": [
+   "supabase/functions/_shared/automation-runner.ts"
+  ],
+  "supabase/functions/_shared/automation_test.ts": [
+   "supabase/functions/_shared/automation.ts"
   ],
   "supabase/functions/_shared/behavioral-generation-mock.ts": [
    "supabase/functions/generate-behavioral-profile/index.ts"
@@ -12108,6 +12423,9 @@
   "supabase/functions/_shared/insert-payload_test.ts": [
    "supabase/functions/_shared/best-effort-write.ts"
   ],
+  "supabase/functions/_shared/lead-score-cron-contract_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/_shared/notification-delivery.ts": [
    "supabase/functions/_shared/best-effort-write.ts"
   ],
@@ -12133,7 +12451,8 @@
    "supabase/functions/_shared/safe-http.ts"
   ],
   "supabase/functions/_shared/sdk-runtime-contract_test.ts": [
-   "supabase/functions/_shared/aiGatewayLogger.ts"
+   "supabase/functions/_shared/aiGatewayLogger.ts",
+   "supabase/functions/_shared/edge-test-harness.ts"
   ],
   "supabase/functions/_shared/search-filter.ts": [
    "supabase/functions/_shared/tenant-guard.ts"
@@ -12175,7 +12494,6 @@
    "supabase/functions/_shared/write-error.ts"
   ],
   "supabase/functions/abm-account-scorer/index.ts": [
-   "supabase/functions/_shared/abm-scoring.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/tracing.ts",
@@ -12212,6 +12530,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/ask-crm/index.ts": [
+   "supabase/functions/_shared/aiGatewayBudget.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts",
@@ -12241,6 +12560,12 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
   ],
+  "supabase/functions/automation-runner/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/automation-runner.ts",
+   "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/validate.ts"
+  ],
   "supabase/functions/bitrix-outbound/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
@@ -12255,10 +12580,15 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
+  "supabase/functions/check-health-alerts/health_test.ts": [
+   "supabase/functions/check-health-alerts/health.ts"
+  ],
   "supabase/functions/check-health-alerts/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/pagination.ts",
    "supabase/functions/_shared/resend.ts",
-   "supabase/functions/_shared/tracing.ts"
+   "supabase/functions/_shared/tracing.ts",
+   "supabase/functions/check-health-alerts/health.ts"
   ],
   "supabase/functions/check-notifications/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -12361,6 +12691,9 @@
    "supabase/functions/_shared/best-effort-write.ts",
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts"
+  ],
+  "supabase/functions/dual-write-proxy/index.ts": [
+   "supabase/functions/_shared/auth.ts"
   ],
   "supabase/functions/elevenlabs-scribe-token/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -12590,7 +12923,8 @@
   "supabase/functions/nurturing-runner/index.ts": [
    "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/best-effort-write.ts"
+   "supabase/functions/_shared/best-effort-write.ts",
+   "supabase/functions/_shared/queue-claim.ts"
   ],
   "supabase/functions/objection-context-summary/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -12661,7 +12995,11 @@
   "supabase/functions/send-sms-campaign/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
-   "supabase/functions/_shared/validate.ts"
+   "supabase/functions/_shared/validate.ts",
+   "supabase/functions/send-sms-campaign/recipients.ts"
+  ],
+  "supabase/functions/send-sms-campaign/recipients_test.ts": [
+   "supabase/functions/send-sms-campaign/recipients.ts"
   ],
   "supabase/functions/send-survey/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -12673,7 +13011,8 @@
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/sequence-processor/index.ts": [
-   "supabase/functions/_shared/auth.ts"
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/queue-claim.ts"
   ],
   "supabase/functions/sequence-track/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -12748,7 +13087,11 @@
   "supabase/functions/validate-access/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/best-effort-write.ts",
-   "supabase/functions/_shared/rate-limit.ts"
+   "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/validate-access/politica.ts"
+  ],
+  "supabase/functions/validate-access/politica_test.ts": [
+   "supabase/functions/validate-access/politica.ts"
   ],
   "supabase/functions/validation-queue-worker/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -12799,6 +13142,13 @@
   "supabase/functions/win-loss-record-deal/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts"
+  ],
+  "supabase/functions/zapp-messages-sync/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/zapp-messages-sync/mapear.ts"
+  ],
+  "supabase/functions/zapp-messages-sync/mapear_test.ts": [
+   "supabase/functions/zapp-messages-sync/mapear.ts"
   ]
  }
 }

@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2265)",
-   "SQL (1333)",
-   "Markdown (173)",
-   "Shell (149)",
-   "JavaScript (148)",
+   "TypeScript (2354)",
+   "SQL (1431)",
+   "Markdown (179)",
+   "Shell (151)",
+   "JavaScript (150)",
    "Python (25)",
-   "JSON (23)",
+   "JSON (24)",
    "YAML (20)"
   ],
   "linguagem_principal": "TypeScript",
@@ -59,6 +59,7 @@
    "build:dev": "vite build --mode development",
    "check:edge-imports": "node scripts/check-edge-imports.mjs",
    "check:jwt-parity": "node scripts/check-jwt-parity.mjs && node --test scripts/check-jwt-parity.test.mjs",
+   "check:providers": "node scripts/lint-providers.cjs && node --test scripts/lint-providers.test.mjs",
    "contexto:banco": "python3 scripts/supabase_snapshot/snapshot.py",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
@@ -88,20 +89,20 @@
   "dependencias": 75,
   "dev_dependencias": 29,
   "principais": {
-   "@supabase/supabase-js": "^2.119.2",
-   "@tanstack/react-query": "^5.108.1",
+   "@supabase/supabase-js": "^2.120.0",
+   "@tanstack/react-query": "^5.108.4",
    "date-fns": "^3.6.0",
    "framer-motion": "^12.43.0",
    "next-themes": "^0.4.6",
    "react": "^18.3.1",
    "react-day-picker": "^8.10.2",
    "react-dom": "^18.3.1",
-   "react-force-graph-2d": "^1.29.2",
-   "react-helmet-async": "^3.1.0",
+   "react-force-graph-2d": "^1.29.3",
+   "react-helmet-async": "^3.2.0",
    "react-hook-form": "^7.92.0",
    "react-leaflet": "4.2.1",
    "react-router-dom": "^7.18.6",
-   "react-window": "^2.5.3",
+   "react-window": "^2.5.4",
    "recharts": "^2.15.4",
    "zod": "^4.6.7",
    "zustand": "^5.1.0"
@@ -173,18 +174,24 @@
     "main"
    ],
    "jobs": [
+    "secret-scan",
     "build-and-test"
    ],
-   "permissoes": [],
+   "permissoes": [
+    "contents: read"
+   ],
    "scripts_usados": [
     "scripts/check-bundle-size.mjs",
     "scripts/check-edge-cors.mjs",
-    "scripts/check-orphan-modules.mjs"
+    "scripts/check-orphan-modules.mjs",
+    "scripts/check-promo-tarefas.mjs",
+    "scripts/migration/functions/secrets-leak-scan.sh"
    ],
    "npm_scripts": [
     "build",
     "check:edge-imports",
     "check:jwt-parity",
+    "check:providers",
     "test:coverage",
     "typecheck"
    ],
@@ -373,7 +380,9 @@
    "jobs": [
     "fix-verify-jwt"
    ],
-   "permissoes": [],
+   "permissoes": [
+    "contents: read"
+   ],
    "scripts_usados": [],
    "npm_scripts": [],
    "secrets": [
@@ -468,7 +477,9 @@
     "runbook-coverage",
     "secret-leak-scan"
    ],
-   "permissoes": [],
+   "permissoes": [
+    "contents: read"
+   ],
    "scripts_usados": [
     "scripts/monitoring/check-runbook-coverage.sh",
     "scripts/monitoring/scan-hardcoded-secrets.sh"
@@ -492,6 +503,8 @@
    "branches": [],
    "jobs": [
     "integration",
+    "replay-empty",
+    "verify-suite",
     "restore"
    ],
    "permissoes": [
@@ -500,7 +513,9 @@
    "scripts_usados": [
     "scripts/migration/dr/backup-encryption-check.sh",
     "scripts/migration/dr/create-drill-backup.mjs",
-    "scripts/migration/dr/restore-drill.sh"
+    "scripts/migration/dr/replay-from-empty.sh",
+    "scripts/migration/dr/restore-drill.sh",
+    "scripts/migration/verify/tests/run-all.sh"
    ],
    "npm_scripts": [],
    "secrets": [
@@ -534,7 +549,9 @@
    "jobs": [
     "rls-baseline"
    ],
-   "permissoes": [],
+   "permissoes": [
+    "contents: read"
+   ],
    "scripts_usados": [
     "scripts/rls-matrix/check-rls-baseline.mjs"
    ],
@@ -716,6 +733,11 @@
    "linhas": 389
   },
   {
+   "arquivo": "docs/FONTE-DE-DADOS-PRODUTOS-E-CADASTROS.md",
+   "titulo": "Fonte única de dados: Produtos (Promo Gifts V4), Empresas/Contatos (Singu V2) e Colaboradores (Depar",
+   "linhas": 182
+  },
+  {
    "arquivo": "docs/GET_CONTACT_SIDEBAR_BY_PHONE.md",
    "titulo": "RPC `get_contact_sidebar_by_phone(p_phone text)`",
    "linhas": 94
@@ -744,6 +766,11 @@
    "arquivo": "docs/HOTFIX_PROCEDURE.md",
    "titulo": "🚨 Procedimento de Hotfix",
    "linhas": 16
+  },
+  {
+   "arquivo": "docs/KPIs_GESTAO.md",
+   "titulo": "KPIs de Gestão (Singu V2)",
+   "linhas": 97
   },
   {
    "arquivo": "docs/LOAD_TESTING.md",
@@ -796,9 +823,14 @@
    "linhas": 147
   },
   {
+   "arquivo": "docs/POPs_PROCESSOS.md",
+   "titulo": "POPs — Procedimentos Operacionais Padrão (Singu V2)",
+   "linhas": 111
+  },
+  {
    "arquivo": "docs/PR3_CLOSED_REFERENCE.md",
    "titulo": "PR #3 — Fechado como referência histórica",
-   "linhas": 25
+   "linhas": 28
   },
   {
    "arquivo": "docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md",
@@ -909,6 +941,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/incidents",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/runbooks",
    "arquivos_md": 2
   },
@@ -950,6 +986,7 @@
    "BITRIX_WEBHOOK_URL",
    "CRON_SECRET",
    "DEEPSEEK_API_KEY",
+   "DUAL_WRITE_TABLES",
    "ELEVENLABS_API_KEY",
    "ENRICHLAYER_API_KEY",
    "ERP_SUPABASE_SERVICE_ROLE_KEY",
@@ -964,6 +1001,8 @@
    "EXTERNAL_SUPABASE_URL",
    "FIRECRAWL_API_KEY",
    "HOME",
+   "LEGACY_SERVICE_ROLE_KEY",
+   "LEGACY_SUPABASE_URL",
    "LOVABLE_API_KEY",
    "LUX_WEBHOOK_SECRET",
    "N8N_LUX_WEBHOOK_URL",
@@ -976,7 +1015,9 @@
    "TEST_USER_JWT",
    "TWILIO_API_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
-   "VITE_SUPABASE_URL"
+   "VITE_SUPABASE_URL",
+   "ZAPP_WEB_SERVICE_ROLE_KEY",
+   "ZAPP_WEB_SUPABASE_URL"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -1042,7 +1083,7 @@
    "build": null,
    "rewrites": 1,
    "redirects": 0,
-   "headers": 3,
+   "headers": 4,
    "ignore_command": null,
    "crons": []
   }
@@ -1052,17 +1093,17 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.23.1"
+    "versao": "^1.24.0"
    },
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.1"
+    "versao": "^5.108.4"
    },
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.119.2"
+    "versao": "^2.120.0"
    },
    {
     "pacote": "zod",
@@ -1132,6 +1173,10 @@
     "arquivos": 3
    },
    {
+    "host": "linkedin.com",
+    "arquivos": 3
+   },
+   {
     "host": "api.resend.com",
     "arquivos": 2
    },
@@ -1157,10 +1202,6 @@
    },
    {
     "host": "fixture.invalid",
-    "arquivos": 2
-   },
-   {
-    "host": "linkedin.com",
     "arquivos": 2
    },
    {
@@ -1229,6 +1270,10 @@
    },
    {
     "host": "br.linkedin.com",
+    "arquivos": 1
+   },
+   {
+    "host": "cdn.exemplo.com",
     "arquivos": 1
    },
    {
@@ -1305,6 +1350,10 @@
    },
    {
     "host": "maps.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "meet.example",
     "arquivos": 1
    },
    {
@@ -1400,6 +1449,10 @@
     "arquivos": 1
    },
    {
+    "host": "www.bcb.gov.br",
+    "arquivos": 1
+   },
+   {
     "host": "www.coanorp.com.br",
     "arquivos": 1
    },
@@ -1416,15 +1469,15 @@
     "arquivos": 1
    },
    {
-    "host": "x.dev",
-    "arquivos": 1
-   },
-   {
     "host": "x.invalid",
     "arquivos": 1
    },
    {
     "host": "xxx.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "xyz.supabase.co",
     "arquivos": 1
    }
   ],
@@ -1453,6 +1506,7 @@
   "webhooks_recebidos": [
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
+   "automation-runner",
    "bitrix-outbound",
    "bitrix24-webhook",
    "check-health-alerts",
@@ -1462,6 +1516,7 @@
    "coop004-pacs-report",
    "cs-health-recalc",
    "deal-room-buyer-view",
+   "dual-write-proxy",
    "evolution-bitrix-connector",
    "evolution-webhook",
    "forecast-snapshot-cron",
@@ -1491,7 +1546,8 @@
    "sync-social-interests",
    "template-success-notifications",
    "validation-queue-worker",
-   "weekly-digest"
+   "weekly-digest",
+   "zapp-messages-sync"
   ],
   "realtime": [
    "cadence-updates:${user.id}",
@@ -1504,28 +1560,28 @@
  "permissoes": {
   "papeis_no_codigo": [
    {
+    "papel": "alert",
+    "ocorrencias": 41
+   },
+   {
     "papel": "user",
     "ocorrencias": 39
    },
    {
-    "papel": "alert",
-    "ocorrencias": 32
+    "papel": "status",
+    "ocorrencias": 33
    },
    {
     "papel": "system",
     "ocorrencias": 32
    },
    {
-    "papel": "status",
-    "ocorrencias": 31
-   },
-   {
     "papel": "group",
-    "ocorrencias": 20
+    "ocorrencias": 21
    },
    {
     "papel": "button",
-    "ocorrencias": 10
+    "ocorrencias": 12
    },
    {
     "papel": "img",
@@ -1538,6 +1594,10 @@
    {
     "papel": "region",
     "ocorrencias": 5
+   },
+   {
+    "papel": "admin",
+    "ocorrencias": 4
    },
    {
     "papel": "decision_maker",
@@ -1556,16 +1616,16 @@
     "ocorrencias": 3
    },
    {
+    "papel": "navigation",
+    "ocorrencias": 3
+   },
+   {
     "papel": "radio",
     "ocorrencias": 3
    },
    {
     "papel": "radiogroup",
     "ocorrencias": 3
-   },
-   {
-    "papel": "admin",
-    "ocorrencias": 2
    },
    {
     "papel": "authenticated",
@@ -1576,15 +1636,19 @@
     "ocorrencias": 2
    },
    {
+    "papel": "inteligencia_comercial",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "manager",
+    "ocorrencias": 2
+   },
+   {
     "papel": "menuitem",
     "ocorrencias": 2
    },
    {
     "papel": "menuitemcheckbox",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "navigation",
     "ocorrencias": 2
    },
    {
@@ -1640,10 +1704,6 @@
     "ocorrencias": 1
    },
    {
-    "papel": "manager",
-    "ocorrencias": 1
-   },
-   {
     "papel": "menu",
     "ocorrencias": 1
    },
@@ -1656,7 +1716,15 @@
     "ocorrencias": 1
    },
    {
+    "papel": "roles",
+    "ocorrencias": 1
+   },
+   {
     "papel": "salesperson",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "search",
     "ocorrencias": 1
    },
    {
@@ -1689,7 +1757,9 @@
      "user",
      "moderator",
      "user",
-     "inteligencia_comercial"
+     "inteligencia_comercial",
+     "compras",
+     "financeiro"
     ]
    },
    {
@@ -1719,7 +1789,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 118,
+  "rotas_protegidas": 122,
   "rotas_publicas": [
    "/*",
    "/auth",
@@ -1734,144 +1804,34 @@
    "/status",
    "/survey/:token"
   ],
-  "menu_com_papeis": [],
+  "menu_com_papeis": [
+   {
+    "rotulo": "Fila da IC",
+    "papeis": [
+     "admin",
+     "inteligencia_comercial",
+     "manager"
+    ]
+   }
+  ],
   "tabelas_sem_rls": [
-   "_stg_pac_nums",
-   "access_denied_logs",
-   "active_power_ups",
-   "active_sessions",
-   "activity_feed",
-   "alert_rules",
    "audit_log_default",
-   "automations",
-   "available_spins",
-   "badges",
-   "battle_participants",
-   "bitrix24_sync_logs",
-   "blocked_ips",
-   "cadence_enrollments",
-   "cadence_steps",
-   "cadence_tasks",
    "calendar_events",
    "campaign_members",
    "campaigns",
-   "challenge_progress",
-   "chat_conversations",
-   "chat_messages",
-   "churn_predictions",
-   "circuit_breaker_events",
-   "client_portfolio",
-   "cnaes",
-   "commission_rules",
-   "commissions",
-   "company_cadences",
-   "company_rfm_scores",
-   "company_stakeholder_map",
-   "competitive_chat_messages",
-   "competitive_seasons",
-   "config_regras_negocio",
-   "coop_sistemas",
-   "customer_ownership_history",
-   "customer_sdr_history",
-   "daily_challenge_progress",
-   "daily_streak_achievements",
-   "dashboard_layouts",
-   "data_quality_audits",
-   "deal_competitors",
-   "deal_velocity_analysis",
-   "demand_forecasts",
-   "digital_signatures",
-   "disc_templates",
-   "document_signers",
    "economic_group_members",
    "economic_groups",
-   "email_tracking_events",
-   "favorites",
-   "feed_comments",
-   "feed_reactions",
-   "icp_data",
-   "interaction_templates",
-   "inventory_levels",
-   "known_devices",
-   "kudos",
-   "lalamove_dead_letter",
-   "lalamove_drivers",
-   "lalamove_position_log",
-   "lalamove_route_cache",
-   "lead_routing_log",
-   "lead_sources",
-   "login_alerts",
-   "loss_reasons",
-   "meetings",
-   "mfa_verification_attempts",
-   "oauth_tokens",
-   "objections_library",
-   "performance_bets",
-   "pix_accounts",
-   "playbook_items",
-   "playbook_progress",
-   "portfolio_settings",
-   "price_alerts",
-   "price_history",
-   "prize_wheel_spins",
-   "progressive_goals",
-   "proposals",
-   "prospect_cadences",
-   "quick_notes",
-   "quote_sync_logs",
-   "quotes",
-   "rank_change_notifications",
-   "rate_limit_logs",
-   "rate_limit_settings",
-   "reauthentication_requests",
-   "relationship_score_history",
-   "reminders",
-   "sales_battles",
-   "sales_cadences",
-   "sales_streaks",
-   "sales_territories",
-   "salesperson_badges",
-   "salesperson_leagues",
-   "salesperson_preferences",
-   "scheduled_visits",
-   "sdr_alert_history",
-   "sdr_closer_assignments",
-   "security_alert_history",
-   "security_alert_settings",
-   "seller_daily_metrics",
-   "sla_rules",
-   "sla_violations",
-   "sms_verification_codes",
-   "staging_bitrix_companies",
-   "staging_portal_sicoob",
-   "stg_bcb_sicoob",
-   "stg_pesquisa_singulares",
-   "stg_portal_sicoob",
-   "stg_site_sicoob_pacs",
-   "stock_movements",
-   "supplier_order_items",
-   "supplier_orders",
-   "supplier_products",
-   "supplier_risk_assessments",
-   "territories",
-   "territory_assignments",
-   "territory_history",
-   "tournament_matches",
-   "tournament_participants",
-   "tournaments",
-   "user_badges",
-   "user_goals",
-   "user_mfa_settings",
-   "users",
-   "webauthn_challenges",
-   "weekly_matchups",
-   "workflow_rules",
-   "workspace_accounts"
+   "seller_daily_metrics"
   ]
  },
  "feature_flags": {
-  "total": 0,
-  "flags": [],
+  "total": 1,
+  "flags": [
+   {
+    "flag": "deal_rooms",
+    "arquivos": 1
+   }
+  ],
   "tabelas_de_flag": [
    "_dormant.portfolio_settings",
    "access_security_settings",

@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 350,
+ "total": 374,
  "por_tipo": {
-  "contrato": 60,
+  "contrato": 61,
   "e2e": 12,
   "pytest": 10,
-  "unit": 266
+  "unit": 288
  },
  "onde_ficam": [
   {
-   "padrao": "co-localizado (*.test)",
-   "arquivos": 149
+   "padrao": "co-localizado (__tests__)",
+   "arquivos": 164
   },
   {
-   "padrao": "co-localizado (__tests__)",
-   "arquivos": 145
+   "padrao": "co-localizado (*.test)",
+   "arquivos": 152
   },
   {
    "padrao": "tests/",
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 22
+   "arquivos": 23
   },
   {
    "padrao": "e2e/",
@@ -52,7 +52,7 @@
   {
    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
    "tipo": "e2e",
-   "linhas": 151,
+   "linhas": 153,
    "testa": [],
    "casos": 3
   },
@@ -66,7 +66,7 @@
   {
    "arquivo": "e2e/support/auth.ts",
    "tipo": "e2e",
-   "linhas": 24,
+   "linhas": 38,
    "testa": [],
    "casos": 2
   },
@@ -138,7 +138,7 @@
   {
    "arquivo": "scripts/automation.unit.mjs",
    "tipo": "unit",
-   "linhas": 5,
+   "linhas": 6,
    "testa": [
     "scripts/automation-tests/dispatch.mjs",
     "scripts/automation-tests/hooks.mjs",
@@ -192,6 +192,15 @@
     "scripts/check-orphan-modules.mjs"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.unit.mjs",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "scripts/check-promo-tarefas.mjs"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "scripts/check-publish-gates.test.mjs",
@@ -417,9 +426,11 @@
   {
    "arquivo": "scripts/lint-providers.test.mjs",
    "tipo": "unit",
-   "linhas": 162,
-   "testa": [],
-   "casos": 12
+   "linhas": 56,
+   "testa": [
+    "scripts/lint-providers.cjs"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "scripts/maintenance/maintenance.unit.mjs",
@@ -550,9 +561,9 @@
   {
    "arquivo": "scripts/rls-matrix/check-rls-baseline.test.mjs",
    "tipo": "unit",
-   "linhas": 232,
+   "linhas": 273,
    "testa": [],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "scripts/sql-raiz.test.mjs",
@@ -652,7 +663,7 @@
   {
    "arquivo": "src/__tests__/ui-improvements-verification.test.ts",
    "tipo": "unit",
-   "linhas": 959,
+   "linhas": 961,
    "testa": [
     "src/lib/formatters.ts"
    ],
@@ -668,7 +679,7 @@
   {
    "arquivo": "src/app/__tests__/rotas-protegidas.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 70,
    "testa": [],
    "casos": 3
   },
@@ -684,7 +695,7 @@
   {
    "arquivo": "src/app/__tests__/shell-de-rotas.test.ts",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 119,
    "testa": [
     "src/components/layout/pageTitles.ts"
    ],
@@ -764,6 +775,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/bi/__tests__/BiLayoutEditor.drag.test.tsx",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/components/bi/BiLayoutEditor.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx",
    "tipo": "unit",
    "linhas": 113,
@@ -781,6 +801,24 @@
     "src/components/carnegie/MessageReviewPanel.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/carteira/__tests__/PesquisaExistenciaCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/carteira/PesquisaExistenciaCard.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/charts/__tests__/AccessibleChart.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/charts/AccessibleChart.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx",
@@ -862,7 +900,7 @@
   {
    "arquivo": "src/components/contact-detail/ContactDetailHeader.test.tsx",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 65,
    "testa": [
     "src/components/contact-detail/ContactDetailHeader.tsx",
     "src/components/ui/tooltip.tsx",
@@ -879,6 +917,18 @@
     "src/components/contact-detail/data-tab/ExtraDataCards.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/components/contact-detail/data-tab/EducationCard.tsx",
+    "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx",
+    "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx",
+    "src/hooks/useContactPersonalData.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/contact-detail/SalesActivitiesWidget.test.tsx",
@@ -989,12 +1039,12 @@
   {
    "arquivo": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 99,
    "testa": [
     "src/components/feedback/ErrorBoundary.tsx",
     "src/lib/chunkLoadError.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
@@ -1036,11 +1086,11 @@
   {
    "arquivo": "src/components/import/__tests__/BulkImportDialog.progresso.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 85,
    "testa": [
     "src/components/import/BulkImportDialog.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/interactions/__tests__/ActiveFiltersBar.onAfterRemove.test.tsx",
@@ -1154,6 +1204,16 @@
     "src/components/interactions/ViewModeChips.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/interactions/insights/__tests__/objection-examples-text.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/components/interactions/insights/objection-examples-buckets.ts",
+    "src/components/interactions/insights/objection-examples-text.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/interactions/insights/__tests__/SentimentDistributionChart.a11y.test.tsx",
@@ -1330,6 +1390,15 @@
     "src/data/triggerBundles.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/optimized-image-srcset.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/components/ui/optimized-image.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/contexts/NavigationStackContext.test.tsx",
@@ -1659,6 +1728,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/hooks/__tests__/apply-found-email-validation.test.tsx",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/hooks/useApplyFoundEmail.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/auth-logger.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 62,
@@ -1752,7 +1830,7 @@
   {
    "arquivo": "src/hooks/__tests__/canonical-related-recovery-contracts.test.tsx",
    "tipo": "contrato",
-   "linhas": 128,
+   "linhas": 129,
    "testa": [
     "src/hooks/useBehavioralProfilesList.ts",
     "src/hooks/useContactSegmentation.ts",
@@ -1775,7 +1853,7 @@
   {
    "arquivo": "src/hooks/__tests__/canonical-side-effect-contracts.test.tsx",
    "tipo": "contrato",
-   "linhas": 185,
+   "linhas": 186,
    "testa": [
     "src/hooks/useDashboardMappedData.ts",
     "src/hooks/useEmailCampaigns.ts",
@@ -1906,6 +1984,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/ficha360-filters-url.test.tsx",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/hooks/useFicha360Filters.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/hooks/__tests__/janelaDeIntervalo.test.ts",
    "tipo": "unit",
    "linhas": 36,
@@ -1984,6 +2071,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useBirthdayContacts.test.tsx",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/hooks/useBirthdayContacts.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/hooks/__tests__/useCarteiraParada.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 115,
@@ -1991,6 +2087,24 @@
     "src/hooks/useCarteiraParada.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCarteiraSelo.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/hooks/useCarteiraSelo.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useChavesPix.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/useChavesPix.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useCommissions.contract.test.tsx",
@@ -2013,7 +2127,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
    "tipo": "contrato",
-   "linhas": 64,
+   "linhas": 68,
    "testa": [
     "src/hooks/useDISCConversionData.ts"
    ],
@@ -2065,14 +2179,23 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useRageClickDetector.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/hooks/useRageClickDetector.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 145,
    "testa": [
     "src/hooks/useRapportIntelMutation.ts",
     "src/hooks/useRapportIntelView.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
@@ -2109,6 +2232,15 @@
     "src/hooks/useVazamentosFunil.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWinLoss.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 188,
+   "testa": [
+    "src/hooks/useWinLoss.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/dashboard/__tests__/topCompanies.test.ts",
@@ -2439,6 +2571,43 @@
    "casos": 12
   },
   {
+   "arquivo": "src/lib/__tests__/carteiraTextos.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/lib/carteiraTextos.ts",
+    "src/types/carteira.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/lib/__tests__/chartExport.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "src/lib/chartExport.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/__tests__/contactCanonicalFields.test.ts",
+   "tipo": "unit",
+   "linhas": 15,
+   "testa": [
+    "src/lib/contactCanonicalFields.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/lib/__tests__/familyInfo.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/familyInfo.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/__tests__/leadScoreContract.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -2478,11 +2647,11 @@
   {
    "arquivo": "src/lib/__tests__/routePermissions.test.ts",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 80,
    "testa": [
     "src/lib/routePermissions.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "src/lib/__tests__/rpcChurn.test.ts",
@@ -2505,11 +2674,20 @@
   {
    "arquivo": "src/lib/__tests__/sanitize.test.ts",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 111,
    "testa": [
     "src/lib/sanitize.ts"
    ],
-   "casos": 12
+   "casos": 14
+  },
+  {
+   "arquivo": "src/lib/__tests__/searchPrefixes.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/searchPrefixes.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/socialPlatform.test.ts",
@@ -2531,6 +2709,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/uxSignals.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/lib/uxSignals.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/__tests__/validation-schemas.test.ts",
    "tipo": "unit",
    "linhas": 57,
@@ -2542,7 +2729,7 @@
   {
    "arquivo": "src/lib/chunkLoadError.test.ts",
    "tipo": "unit",
-   "linhas": 16,
+   "linhas": 39,
    "testa": [
     "src/lib/chunkLoadError.ts"
    ],
@@ -2585,7 +2772,7 @@
   {
    "arquivo": "src/lib/errorReporting.unload.test.ts",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 108,
    "testa": [
     "src/lib/errorReporting.ts"
    ],
@@ -2685,6 +2872,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/graphPath.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/lib/graphPath.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/insights/__tests__/extractExcerpts.test.ts",
    "tipo": "unit",
    "linhas": 73,
@@ -2749,6 +2945,13 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/docs-template-edge.test.tsx",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/Comissoes.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 92,
@@ -2772,7 +2975,7 @@
   {
    "arquivo": "src/pages/Contatos.search.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 119,
    "testa": [
     "src/components/layout/Header.tsx",
     "src/pages/Contatos.tsx",
@@ -2965,6 +3168,15 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/_shared/queue-claim.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "supabase/functions/_shared/queue-claim.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/external-data/index.test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -3065,7 +3277,7 @@
   {
    "arquivo": "tests/e2e/navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 84,
+   "linhas": 90,
    "testa": [],
    "casos": 7
   },
@@ -3199,7 +3411,8 @@
  ],
  "sql": [
   "supabase/tests/check-rls-coverage.sql",
-  "supabase/tests/get_contact_sidebar_by_phone.sql"
+  "supabase/tests/get_contact_sidebar_by_phone.sql",
+  "supabase/tests/replay/stub.sql"
  ],
  "cobertura_por_arquivo": {
   "scripts/apply-all.js": 1,
@@ -3211,6 +3424,7 @@
   "scripts/automation-tests/snapshot.mjs": 1,
   "scripts/check-jwt-parity.mjs": 1,
   "scripts/check-orphan-modules.mjs": 1,
+  "scripts/check-promo-tarefas.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/check-claude-md-integrity.mjs": 1,
@@ -3234,6 +3448,7 @@
   "scripts/lib/seguranca-processo.mjs": 1,
   "scripts/lib/sql-split.mjs": 3,
   "scripts/lib/supabase-mgmt.mjs": 5,
+  "scripts/lint-providers.cjs": 1,
   "scripts/maintenance/lib.mjs": 7,
   "scripts/maintenance/run.mjs": 7,
   "scripts/retry-failed.js": 1,
@@ -3249,8 +3464,11 @@
   "src/components/ask-crm/AskCrmChat.tsx": 1,
   "src/components/auth/MFAGuard.tsx": 1,
   "src/components/auth/RequirePermission.tsx": 1,
+  "src/components/bi/BiLayoutEditor.tsx": 1,
   "src/components/campaigns/CampaignDetailDrawer.tsx": 1,
   "src/components/carnegie/MessageReviewPanel.tsx": 1,
+  "src/components/carteira/PesquisaExistenciaCard.tsx": 1,
+  "src/components/charts/AccessibleChart.tsx": 1,
   "src/components/comissoes/ComissoesGestaoTable.tsx": 1,
   "src/components/command/GlobalCommandBar.tsx": 2,
   "src/components/company-detail/CompanyCommercialTab.tsx": 1,
@@ -3262,7 +3480,10 @@
   "src/components/contact-detail/SoftDeletePanel.tsx": 1,
   "src/components/contact-detail/commercial-tab/ClosingScoreCard.tsx": 1,
   "src/components/contact-detail/commercial-tab/ProposalActions.tsx": 1,
+  "src/components/contact-detail/data-tab/EducationCard.tsx": 1,
   "src/components/contact-detail/data-tab/ExtraDataCards.tsx": 1,
+  "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx": 1,
+  "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx": 1,
   "src/components/crm/NextBestAction.tsx": 1,
   "src/components/crm/commercial/OfferSuggestionsElite.tsx": 1,
   "src/components/crm/commercial/components/SocialMatchDetails.tsx": 2,
@@ -3292,6 +3513,8 @@
   "src/components/interactions/SortChips.tsx": 1,
   "src/components/interactions/ViewModeChips.tsx": 1,
   "src/components/interactions/insights/SentimentDistributionChart.tsx": 1,
+  "src/components/interactions/insights/objection-examples-buckets.ts": 1,
+  "src/components/interactions/insights/objection-examples-text.ts": 1,
   "src/components/interactions/insights/weekUtils.ts": 1,
   "src/components/layout/Header.tsx": 2,
   "src/components/layout/MobileBottomNav.tsx": 1,
@@ -3316,6 +3539,7 @@
   "src/components/ui/badge.tsx": 1,
   "src/components/ui/button.tsx": 1,
   "src/components/ui/empty-state.tsx": 1,
+  "src/components/ui/optimized-image.tsx": 1,
   "src/components/ui/sidebar.tsx": 1,
   "src/components/ui/toaster.tsx": 1,
   "src/components/ui/tooltip.tsx": 4,
@@ -3365,13 +3589,17 @@
   "src/hooks/useActivityLogger.ts": 1,
   "src/hooks/useActivityOverview.ts": 1,
   "src/hooks/useAdvancedTriggers.ts": 1,
+  "src/hooks/useApplyFoundEmail.ts": 1,
   "src/hooks/useAuth.tsx": 3,
   "src/hooks/useBIAdvanced.ts": 1,
   "src/hooks/useBehavioralProfilesList.ts": 2,
+  "src/hooks/useBirthdayContacts.ts": 1,
   "src/hooks/useBulkImport.ts": 2,
   "src/hooks/useCSATSurveys.ts": 2,
   "src/hooks/useCarnegieAnalysis.ts": 1,
   "src/hooks/useCarteiraParada.ts": 1,
+  "src/hooks/useCarteiraSelo.ts": 1,
+  "src/hooks/useChavesPix.ts": 1,
   "src/hooks/useComissoesGestao.ts": 1,
   "src/hooks/useCommissions.ts": 2,
   "src/hooks/useCompanies.ts": 3,
@@ -3381,6 +3609,7 @@
   "src/hooks/useCompanyIntelligence.ts": 1,
   "src/hooks/useConcentracaoCarteira.ts": 1,
   "src/hooks/useContactDetail.ts": 7,
+  "src/hooks/useContactPersonalData.ts": 1,
   "src/hooks/useContactProposals.ts": 1,
   "src/hooks/useContactSegmentation.ts": 1,
   "src/hooks/useContacts.ts": 13,
@@ -3396,6 +3625,7 @@
   "src/hooks/useEmailCampaigns.ts": 4,
   "src/hooks/useEmpresasPorScore.ts": 1,
   "src/hooks/useErpData.ts": 1,
+  "src/hooks/useFicha360Filters.ts": 1,
   "src/hooks/useGamification.ts": 1,
   "src/hooks/useImportantDates.ts": 2,
   "src/hooks/useInteractionsAdvancedFilter.ts": 4,
@@ -3419,6 +3649,7 @@
   "src/hooks/useProactiveIntelligence.ts": 1,
   "src/hooks/useProposalActions.ts": 1,
   "src/hooks/useRFMAnalysis.ts": 2,
+  "src/hooks/useRageClickDetector.ts": 1,
   "src/hooks/useRapportIntelMutation.ts": 1,
   "src/hooks/useRapportIntelView.ts": 1,
   "src/hooks/useRapportSources.ts": 1,
@@ -3436,20 +3667,25 @@
   "src/hooks/useUnifiedHistory.ts": 1,
   "src/hooks/useVazamentosFunil.ts": 1,
   "src/hooks/useWhatsAppImport.ts": 1,
-  "src/hooks/useWinLoss.ts": 1,
+  "src/hooks/useWinLoss.ts": 2,
   "src/hooks/useYourDay.ts": 1,
   "src/hooks/voice/auth.ts": 1,
   "src/hooks/voice/retry.ts": 1,
   "src/integrations/supabase/client.ts": 2,
   "src/lib/behavioralAlertStats.ts": 1,
   "src/lib/carnegieMessageReview.ts": 1,
+  "src/lib/carteiraTextos.ts": 1,
+  "src/lib/chartExport.ts": 1,
   "src/lib/chunkLoadError.ts": 2,
   "src/lib/circuitBreaker.ts": 4,
   "src/lib/contactBehaviorAudit.ts": 1,
+  "src/lib/contactCanonicalFields.ts": 1,
   "src/lib/dealClosing.ts": 1,
   "src/lib/errorReporting.ts": 2,
   "src/lib/externalData.ts": 28,
+  "src/lib/familyInfo.ts": 1,
   "src/lib/formatters.ts": 1,
+  "src/lib/graphPath.ts": 1,
   "src/lib/insights/extractExcerpts.ts": 1,
   "src/lib/insights/pickTopPassages.ts": 1,
   "src/lib/logger.ts": 2,
@@ -3462,9 +3698,11 @@
   "src/lib/rpcChurn.ts": 1,
   "src/lib/rpcPlanDiff.ts": 1,
   "src/lib/sanitize.ts": 1,
+  "src/lib/searchPrefixes.ts": 1,
   "src/lib/socialPlatform.ts": 1,
   "src/lib/systemHealth.ts": 1,
   "src/lib/triggerPlaybook.ts": 1,
+  "src/lib/uxSignals.ts": 1,
   "src/pages/AdminCatalogoRpc.tsx": 1,
   "src/pages/Comissoes.tsx": 1,
   "src/pages/ContatoDetalhe.tsx": 1,
@@ -3482,12 +3720,14 @@
   "src/pages/mapa/companyQueries.ts": 1,
   "src/pages/mapa/geocoding.ts": 1,
   "src/pages/mapa/relationshipScores.ts": 1,
+  "src/types/carteira.ts": 1,
   "src/types/index.ts": 4,
   "src/types/rfm.ts": 1,
   "src/types/triggers.ts": 1,
   "src/types/vak.ts": 1,
   "supabase/functions/_shared/lead-score-contract.ts": 1,
   "supabase/functions/_shared/push.ts": 1,
+  "supabase/functions/_shared/queue-claim.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 2,
   "supabase/functions/_shared/search-filter.ts": 2,
   "supabase/functions/_shared/tenant-guard.ts": 2,
@@ -3540,11 +3780,13 @@
    "src/pages/DesignSystem.tsx",
    "src/pages/DocsPage.tsx",
    "src/pages/Documentos.tsx",
+   "src/pages/EmbedDashboard.tsx",
    "src/pages/EmpresaDetalhe.tsx",
    "src/pages/Enrichment.tsx",
    "src/pages/ErpViewer.tsx",
    "src/pages/EventosCliente.tsx",
    "src/pages/Ficha360.tsx",
+   "src/pages/FilaInteligenciaComercial.tsx",
    "src/pages/Forecasting.tsx",
    "src/pages/ForecastingSetup.tsx",
    "src/pages/FunilVendas.tsx",
@@ -3566,6 +3808,7 @@
    "src/pages/MarketingHub.tsx",
    "src/pages/MarketingMagnetDetail.tsx",
    "src/pages/Metas.tsx",
+   "src/pages/MinhaCarteira.tsx",
    "src/pages/NLPAnalytics.tsx",
    "src/pages/Network.tsx",
    "src/pages/NotFound.tsx",
@@ -3652,7 +3895,6 @@
    "src/hooks/useAIWritingAssistant.ts",
    "src/hooks/useAllowedIPs.ts",
    "src/hooks/useAppliedResponses.ts",
-   "src/hooks/useApplyFoundEmail.ts",
    "src/hooks/useApproachRecommendation.ts",
    "src/hooks/useAppUserId.ts",
    "src/hooks/useAskCrm.ts",
@@ -3668,7 +3910,6 @@
    "src/hooks/useBestContactTime.ts",
    "src/hooks/useBestTimeHeatmap.ts",
    "src/hooks/useBestTimeToContact.ts",
-   "src/hooks/useBirthdayContacts.ts",
    "src/hooks/useBulkRevalidate.ts",
    "src/hooks/useBulkSelection.ts",
    "src/hooks/useBusinessAlerts.ts",
@@ -3676,6 +3917,7 @@
    "src/hooks/useCalcularClosingScore.ts",
    "src/hooks/useCampaignRecipients.ts",
    "src/hooks/useCannedResponses.ts",
+   "src/hooks/useCarrierPracas.ts",
    "src/hooks/useCarteira.ts",
    "src/hooks/useChannelHistory.ts",
    "src/hooks/useChannelPerformanceMatrix.ts",
@@ -3700,6 +3942,7 @@
    "src/hooks/useCompanyCommercial.ts",
    "src/hooks/useCompanyFilterOptions.ts",
    "src/hooks/useCompanyProfileAnalytics.ts",
+   "src/hooks/useCompanyRegimeTributario.ts",
    "src/hooks/useCompanyRelatedData.ts",
    "src/hooks/useCompanyViews.ts",
    "src/hooks/useCompatibilityAlerts.ts",
@@ -3734,6 +3977,7 @@
    "src/hooks/useContactView360.ts",
    "src/hooks/useContextualSuggestions.ts",
    "src/hooks/useConversationalSearch.ts",
+   "src/hooks/useCooperativaIndicadores.ts",
    "src/hooks/useCopywritingAdvanced.ts",
    "src/hooks/useCopywritingTools.ts",
    "src/hooks/useCreateMeeting.ts",
@@ -3741,6 +3985,7 @@
    "src/hooks/useCrossReference.ts",
    "src/hooks/useCustomerSuccess.ts",
    "src/hooks/useCustomFields.ts",
+   "src/hooks/useDashboardLayout.ts",
    "src/hooks/useDashboardStats.ts",
    "src/hooks/useDealForecastConfidence.ts",
    "src/hooks/useDealRooms.ts",
@@ -3757,6 +4002,7 @@
    "src/hooks/useDiscCompatibility.ts",
    "src/hooks/useDISCConversionMetrics.ts",
    "src/hooks/useDiscDashboardView.ts",
+   "src/hooks/useDiscProfileConfig.ts",
    "src/hooks/useDocumentTemplates.ts",
    "src/hooks/useDuplicateContacts.ts",
    "src/hooks/useEasterEggs.ts",
@@ -3786,6 +4032,7 @@
    "src/hooks/useExternalLookup.ts",
    "src/hooks/useExternalRelationalMutations.ts",
    "src/hooks/useFamilyHistory.ts",
+   "src/hooks/useFavoriteEntities.ts",
    "src/hooks/useFavoriteTemplates.ts",
    "src/hooks/useFeatureDiscovery.ts",
    "src/hooks/useFeatureFlag.ts",
@@ -3797,11 +4044,11 @@
    "src/hooks/useFicha360DraftFilters.ts",
    "src/hooks/useFicha360FilterFavorites.ts",
    "src/hooks/useFicha360FilterPresets.ts",
-   "src/hooks/useFicha360Filters.ts",
    "src/hooks/useFicha360FilterShortcuts.ts",
    "src/hooks/useFicha360NLP.ts",
    "src/hooks/useFicha360PreferencesSync.ts",
    "src/hooks/useFicha360Sort.ts",
+   "src/hooks/useFilaIc.ts",
    "src/hooks/useFocusTrap.ts",
    "src/hooks/useFollowUpApprovals.ts",
    "src/hooks/useForecasting.ts",
@@ -3851,6 +4098,7 @@
    "src/hooks/useMarkObjectionHandled.ts",
    "src/hooks/useMeetingSummary.ts",
    "src/hooks/useMFAGuard.ts",
+   "src/hooks/useMinhaCarteira.ts",
    "src/hooks/useMttaSlaBreachSnapshot.ts",
    "src/hooks/useMttaSlaThreshold.ts",
    "src/hooks/useNetworkGraph.ts",
@@ -3883,7 +4131,6 @@
    "src/hooks/useProximosPassosFilters.ts",
    "src/hooks/usePurchasePatterns.ts",
    "src/hooks/useQualidadeCadastral.ts",
-   "src/hooks/useRageClickDetector.ts",
    "src/hooks/useRapportGenerator.ts",
    "src/hooks/useRapportPoints.ts",
    "src/hooks/useRBAC.tsx",
@@ -3991,6 +4238,7 @@
    "audit-analytics",
    "auto-rebatch-behavioral",
    "auto-regen-behavioral-profiles",
+   "automation-runner",
    "bitrix-outbound",
    "bitrix24-webhook",
    "bulk-revalidate",
@@ -4016,6 +4264,7 @@
    "detect-churn-risk",
    "detect-new-device",
    "disc-analyzer",
+   "dual-write-proxy",
    "elevenlabs-scribe-token",
    "elevenlabs-tts",
    "email-finder",
@@ -4088,7 +4337,8 @@
    "weekly-digest",
    "whatsapp-import",
    "win-loss-analyzer",
-   "win-loss-record-deal"
+   "win-loss-record-deal",
+   "zapp-messages-sync"
   ],
   "servicos": []
  }

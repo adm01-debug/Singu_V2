@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e289cc3a42df90ad50323aa09a55c79cbdbe0785",
+  "commit": "391dee53c1f7060198d1cd7c13f4a60bfb2f3e31",
   "branch": "main",
-  "data_commit": "2026-12-07T10:12:23-03:00",
+  "data_commit": "2026-12-08T14:10:26Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "391dee5",
+    "data": "2026-12-08",
+    "assunto": "chore: absorve 21 PRs pendentes (carteira, PIX, LGPD, deps, docs) e destrava o CI da main (#591)"
+   },
    {
     "sha": "e289cc3",
     "data": "2026-12-07",
@@ -126,53 +131,52 @@
     "sha": "6400524",
     "data": "2026-12-06",
     "assunto": "feat: painel de vazamentos do funil e candidatas a reativação (#528)"
-   },
-   {
-    "sha": "521a0ac",
-    "data": "2026-12-06",
-    "assunto": "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 860,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 211
+    "mudancas": 213
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 151
+    "mudancas": 164
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 108
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 73
+    "mudancas": 80
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 66
+    "mudancas": 68
    },
    {
     "pasta": "src/components/interactions",
-    "mudancas": 60
+    "mudancas": 67
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 57
+    "mudancas": 63
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 56
+    "mudancas": 61
    },
    {
-    "pasta": ".lovable/memory/features",
-    "mudancas": 54
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 61
    },
    {
     "pasta": "src/components/admin",
+    "mudancas": 57
+   },
+   {
+    "pasta": ".lovable/memory/features",
     "mudancas": 54
    },
    {
@@ -180,34 +184,30 @@
     "mudancas": 54
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 50
-   },
-   {
     "pasta": "src/components/company-detail",
-    "mudancas": 46
+    "mudancas": 53
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 46
+    "mudancas": 51
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 42
+    "mudancas": 44
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -223,18 +223,22 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 8
    },
    {
@@ -246,11 +250,19 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 7
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 7
    },
    {
@@ -258,50 +270,38 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Insights.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/evolution-webhook/messages.ts",
-    "mudancas": 6
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 6
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/nurturing-runner/index.ts",
-    "mudancas": 6
+    "mudancas": 7
    },
    {
     "arquivo": "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
-    "mudancas": 5
+    "mudancas": 6
    },
    {
-    "arquivo": "docs/lacunas/B2_reverificacao_estado_05_10.md",
-    "mudancas": 5
+    "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/quick-add/QuickAddButton.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 297
+    "commits": 298
    },
    {
     "autor": "dependabot[bot]",
@@ -317,29 +317,29 @@
    },
    {
     "autor": "devin-ai-integration[bot]",
-    "commits": 2
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4158,
-  "arquivos_codigo": 2437,
-  "linhas_codigo": 443621,
-  "rotas": 130,
+  "arquivos_total": 4356,
+  "arquivos_codigo": 2528,
+  "linhas_codigo": 456406,
+  "rotas": 134,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 81,
-  "modulos": 152,
-  "componentes": 1119,
-  "hooks": 443,
-  "edge_functions": 114,
-  "tabelas": 547,
-  "migrations": 1153,
-  "cron_jobs": 49,
-  "testes": 350,
+  "itens_menu": 87,
+  "modulos": 155,
+  "componentes": 1143,
+  "hooks": 454,
+  "edge_functions": 117,
+  "tabelas": 565,
+  "migrations": 1225,
+  "cron_jobs": 54,
+  "testes": 374,
   "workflows": 14,
-  "scripts": 308,
-  "docs_md": 173
+  "scripts": 310,
+  "docs_md": 179
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -356,7 +356,7 @@
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "arquivos": 1,
-   "linhas": 151
+   "linhas": 153
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
@@ -364,11 +364,11 @@
   },
   "e2e/support": {
    "arquivos": 2,
-   "linhas": 38
+   "linhas": 52
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 146
+   "linhas": 160
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -468,7 +468,7 @@
   },
   "scripts/automation.unit.mjs": {
    "arquivos": 1,
-   "linhas": 5
+   "linhas": 6
   },
   "scripts/check-backend-linter-baseline.mjs": {
    "arquivos": 1,
@@ -517,6 +517,14 @@
   "scripts/check-orphan-modules.test.mjs": {
    "arquivos": 1,
    "linhas": 27
+  },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 89
+  },
+  "scripts/check-promo-tarefas.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 19
   },
   "scripts/check-publish-gates.test.mjs": {
    "arquivos": 1,
@@ -612,7 +620,7 @@
   },
   "scripts/lint-providers.test.mjs": {
    "arquivos": 1,
-   "linhas": 162
+   "linhas": 56
   },
   "scripts/maintenance": {
    "arquivos": 22,
@@ -620,7 +628,7 @@
   },
   "scripts/migration": {
    "arquivos": 40,
-   "linhas": 5231
+   "linhas": 5230
   },
   "scripts/receita": {
    "arquivos": 3,
@@ -636,7 +644,7 @@
   },
   "scripts/rls-matrix": {
    "arquivos": 2,
-   "linhas": 394
+   "linhas": 459
   },
   "scripts/run_explain_analyze.py": {
    "arquivos": 1,
@@ -648,7 +656,7 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 4,
-   "linhas": 3314
+   "linhas": 3317
   },
   "scripts/test_generate_docs.py": {
    "arquivos": 1,
@@ -664,15 +672,15 @@
   },
   "src/__tests__": {
    "arquivos": 9,
-   "linhas": 3069
+   "linhas": 3071
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 882
+   "linhas": 930
   },
   "src/components": {
-   "arquivos": 1062,
-   "linhas": 157143
+   "arquivos": 1091,
+   "linhas": 161271
   },
   "src/config": {
    "arquivos": 1,
@@ -684,31 +692,31 @@
   },
   "src/data": {
    "arquivos": 76,
-   "linhas": 22230
+   "linhas": 22227
   },
   "src/domain": {
    "arquivos": 11,
    "linhas": 1451
   },
   "src/hooks": {
-   "arquivos": 500,
-   "linhas": 64182
+   "arquivos": 518,
+   "linhas": 66490
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 69414
+   "linhas": 69931
   },
   "src/lib": {
-   "arquivos": 114,
-   "linhas": 9832
+   "arquivos": 130,
+   "linhas": 10937
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 178,
-   "linhas": 35544
+   "arquivos": 182,
+   "linhas": 36217
   },
   "src/store": {
    "arquivos": 1,
@@ -716,23 +724,23 @@
   },
   "src/stores": {
    "arquivos": 5,
-   "linhas": 303
+   "linhas": 302
   },
   "src/test": {
    "arquivos": 9,
    "linhas": 3493
   },
   "src/types": {
-   "arquivos": 21,
-   "linhas": 5976
+   "arquivos": 22,
+   "linhas": 6106
   },
   "supabase/functions": {
-   "arquivos": 196,
-   "linhas": 29976
+   "arquivos": 217,
+   "linhas": 33739
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 152
+   "linhas": 154
   },
   "tests/contacts-e2e.test.ts": {
    "arquivos": 1,
@@ -752,7 +760,7 @@
   },
   "tests/e2e": {
    "arquivos": 6,
-   "linhas": 299
+   "linhas": 305
   },
   "tests/integration": {
    "arquivos": 6,
@@ -780,17 +788,17 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 146
+   "linhas": 152
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 47
+   "linhas": 48
   }
  },
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 69352
+   "linhas": 69869
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -798,23 +806,19 @@
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1910
-  },
-  {
-   "arquivo": "src/components/interactions/insights/ObjectionExamplesModal.tsx",
-   "linhas": 973
+   "linhas": 1913
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
    "linhas": 972
   },
   {
-   "arquivo": "src/components/interactions/InteracoesPresetsMenu.tsx",
-   "linhas": 927
-  },
-  {
    "arquivo": "src/data/discAdvancedData.ts",
    "linhas": 904
+  },
+  {
+   "arquivo": "src/components/interactions/InteracoesPresetsMenu.tsx",
+   "linhas": 878
   },
   {
    "arquivo": "src/pages/admin/BehavioralRegenAudit.tsx",
@@ -823,6 +827,10 @@
   {
    "arquivo": "src/components/interactions/insights/SentimentTrendChart.tsx",
    "linhas": 815
+  },
+  {
+   "arquivo": "src/components/interactions/insights/ObjectionExamplesModal.tsx",
+   "linhas": 798
   },
   {
    "arquivo": "src/components/interactions/insights/ThemeExamplesDrawer.tsx",
@@ -849,6 +857,14 @@
    "linhas": 674
   },
   {
+   "arquivo": "src/components/ficha-360/DadosPessoaisCard.tsx",
+   "linhas": 665
+  },
+  {
+   "arquivo": "src/components/dashboard/StrategicNextStepsCard.tsx",
+   "linhas": 663
+  },
+  {
    "arquivo": "src/hooks/useInteractionsAdvancedFilter.ts",
    "linhas": 659
   },
@@ -857,20 +873,16 @@
    "linhas": 653
   },
   {
-   "arquivo": "src/components/dashboard/StrategicNextStepsCard.tsx",
-   "linhas": 652
+   "arquivo": "src/components/forms/InteractionForm.tsx",
+   "linhas": 635
   },
   {
    "arquivo": "src/data/copywritingData.ts",
    "linhas": 628
   },
   {
-   "arquivo": "src/components/forms/InteractionForm.tsx",
-   "linhas": 627
-  },
-  {
-   "arquivo": "src/components/ficha-360/DadosPessoaisCard.tsx",
-   "linhas": 613
+   "arquivo": "src/components/search/GlobalSearch.tsx",
+   "linhas": 624
   },
   {
    "arquivo": "src/data/sleightOfMouth.ts",
@@ -883,15 +895,11 @@
   {
    "arquivo": "src/data/triggerConflictsMatrix.ts",
    "linhas": 606
-  },
-  {
-   "arquivo": "src/hooks/useCompanies.ts",
-   "linhas": 600
   }
  ],
  "qualidade": {
-  "any": 30,
-  "console_log": 199,
+  "any": 33,
+  "console_log": 201,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
@@ -948,7 +956,9 @@
   }
  ],
  "alertas": {
-  "rotas_sem_arquivo": [],
+  "rotas_sem_arquivo": [
+   "/ficha-360/:id"
+  ],
   "componentes_ambiguos": [],
   "menu_sem_destino": [
    "1º Contato -> primeiro_contato",
@@ -974,142 +984,19 @@
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [
-   "_stg_pac_nums",
-   "access_denied_logs",
-   "active_power_ups",
-   "active_sessions",
-   "activity_feed",
-   "alert_rules",
    "audit_log_default",
-   "automations",
-   "available_spins",
-   "badges",
-   "battle_participants",
-   "bitrix24_sync_logs",
-   "blocked_ips",
-   "cadence_enrollments",
-   "cadence_steps",
-   "cadence_tasks",
    "calendar_events",
    "campaign_members",
    "campaigns",
-   "challenge_progress",
-   "chat_conversations",
-   "chat_messages",
-   "churn_predictions",
-   "circuit_breaker_events",
-   "client_portfolio",
-   "cnaes",
-   "commission_rules",
-   "commissions",
-   "company_cadences",
-   "company_rfm_scores",
-   "company_stakeholder_map",
-   "competitive_chat_messages",
-   "competitive_seasons",
-   "config_regras_negocio",
-   "coop_sistemas",
-   "customer_ownership_history",
-   "customer_sdr_history",
-   "daily_challenge_progress",
-   "daily_streak_achievements",
-   "dashboard_layouts",
-   "data_quality_audits",
-   "deal_competitors",
-   "deal_velocity_analysis",
-   "demand_forecasts",
-   "digital_signatures",
-   "disc_templates",
-   "document_signers",
    "economic_group_members",
    "economic_groups",
-   "email_tracking_events",
-   "favorites",
-   "feed_comments",
-   "feed_reactions",
-   "icp_data",
-   "interaction_templates",
-   "inventory_levels",
-   "known_devices",
-   "kudos",
-   "lalamove_dead_letter",
-   "lalamove_drivers",
-   "lalamove_position_log",
-   "lalamove_route_cache",
-   "lead_routing_log",
-   "lead_sources",
-   "login_alerts",
-   "loss_reasons",
-   "meetings",
-   "mfa_verification_attempts",
-   "oauth_tokens",
-   "objections_library",
-   "performance_bets",
-   "pix_accounts",
-   "playbook_items",
-   "playbook_progress",
-   "portfolio_settings",
-   "price_alerts",
-   "price_history",
-   "prize_wheel_spins",
-   "progressive_goals",
-   "proposals",
-   "prospect_cadences",
-   "quick_notes",
-   "quote_sync_logs",
-   "quotes",
-   "rank_change_notifications",
-   "rate_limit_logs",
-   "rate_limit_settings",
-   "reauthentication_requests",
-   "relationship_score_history",
-   "reminders",
-   "sales_battles",
-   "sales_cadences",
-   "sales_streaks",
-   "sales_territories",
-   "salesperson_badges",
-   "salesperson_leagues",
-   "salesperson_preferences",
-   "scheduled_visits",
-   "sdr_alert_history",
-   "sdr_closer_assignments",
-   "security_alert_history",
-   "security_alert_settings",
-   "seller_daily_metrics",
-   "sla_rules",
-   "sla_violations",
-   "sms_verification_codes",
-   "staging_bitrix_companies",
-   "staging_portal_sicoob",
-   "stg_bcb_sicoob",
-   "stg_pesquisa_singulares",
-   "stg_portal_sicoob",
-   "stg_site_sicoob_pacs",
-   "stock_movements",
-   "supplier_order_items",
-   "supplier_orders",
-   "supplier_products",
-   "supplier_risk_assessments",
-   "territories",
-   "territory_assignments",
-   "territory_history",
-   "tournament_matches",
-   "tournament_participants",
-   "tournaments",
-   "user_badges",
-   "user_goals",
-   "user_mfa_settings",
-   "users",
-   "webauthn_challenges",
-   "weekly_matchups",
-   "workflow_rules",
-   "workspace_accounts"
+   "seller_daily_metrics"
   ],
   "tabelas_usadas_sem_definicao": [
    "information_schema.columns",
    "information_schema.tables",
    "logs",
+   "messages",
    "migration_password_reset_log",
    "vw_churn_risk_ranking",
    "vw_communication_dashboard"
@@ -1132,6 +1019,8 @@
    "email_logs",
    "follow_up_approvals",
    "follow_up_approvals_v2",
+   "health_alerts",
+   "incoming_webhook_dlq",
    "interactions",
    "ip_whitelist",
    "lead_score_history",
@@ -1161,48 +1050,25 @@
    "whatsapp_messages"
   ],
   "rpcs_sem_definicao": [
-   "batch_calculate_customer_health",
-   "calculate_all_rfm",
-   "calculate_closing_score",
-   "get_bottleneck_analysis",
-   "get_churn_analysis",
-   "get_commission_dashboard",
-   "get_companies_without_cnpj",
-   "get_customer_concentration",
-   "get_executive_kpis",
-   "get_funnel_leakage_analysis",
-   "get_inactive_companies",
-   "get_lead_grade_distribution",
-   "get_leads_by_score",
-   "get_low_touch_customers",
-   "get_month_closing_projection",
-   "get_orphan_contacts",
-   "get_pareto_customers",
-   "get_reactivation_candidates",
-   "get_revenue_forecast",
-   "get_stale_companies",
-   "get_team_quota_status",
-   "get_territories",
-   "get_territory_performance",
-   "get_top_companies_by_interactions",
-   "get_upsell_candidates",
-   "log_audit"
+   "batch_calculate_customer_health"
   ],
   "componentes_orfaos": [
-   "src/components/admin/AccessSecurityManager.tsx",
-   "src/components/admin/EmailPipelineStatus.tsx",
+   "src/components/admin/PasswordResetApproval.tsx",
    "src/components/conversation-intel/TopicsChart.tsx",
-   "src/components/crm/ContactBehaviorExtended.tsx",
+   "src/components/crm/behavior/BusinessContextSubTab.tsx",
+   "src/components/crm/behavior/CommunicationSubTab.tsx",
+   "src/components/crm/behavior/DecisionMakingSubTab.tsx",
+   "src/components/crm/behavior/DISCSubTab.tsx",
+   "src/components/crm/behavior/InfluencePowerSubTab.tsx",
+   "src/components/crm/behavior/MotivationsSubTab.tsx",
    "src/components/crm/copywriting/PerformanceHistory.tsx",
    "src/components/dashboard/SmartNotificationsCard.tsx",
    "src/components/dashboard/your-day/FollowUpItem.tsx",
    "src/components/disc/DISCCompatibilityAlertSettings.tsx",
    "src/components/docs/TechTooltip.tsx",
-   "src/components/docs/VersionBadge.tsx",
-   "src/components/help/ContextualHelpTooltip.tsx",
    "src/components/interactions/DensityChips.tsx",
    "src/components/interactions/InteractionCardMemo.tsx",
-   "src/components/lead-scoring/LeadScoreCard.tsx",
+   "src/components/lead-score/LeadScoreWidget.tsx",
    "src/components/triggers/salesperson/MetaprogramRadioGroup.tsx",
    "src/components/triggers/smart-template/TemplatePreviewContent.tsx",
    "src/components/ui/density-toggle.tsx",
@@ -1212,6 +1078,7 @@
    "ABM",
    "ABMAccountDetail",
    "ABMCampaigns",
+   "AccessibleChart",
    "AdminAuditTrail",
    "AdminAutomacoes",
    "AdminCatalogoRpc",
@@ -1255,11 +1122,13 @@
    "DesignSystem",
    "DocsPage",
    "Documentos",
+   "EmbedDashboard",
    "EmpresaDetalhe",
    "Empresas",
    "ErpViewer",
    "EventosCliente",
    "Ficha360",
+   "FilaInteligenciaComercial",
    "FunilVendas",
    "GovernancaIA",
    "GruposEconomicos",
@@ -1283,6 +1152,7 @@
    "MarketingHub",
    "MarketingMagnetDetail",
    "Metas",
+   "MinhaCarteira",
    "MotivationsSubTab",
    "NLPAnalytics",
    "NPS",
@@ -1317,6 +1187,7 @@
    "SessionExpiryHandler",
    "SmartBreadcrumbs",
    "SmsMarketing",
+   "SourceBadge",
    "StakeholderCard",
    "StatCard",
    "StatusBadge",
@@ -1355,9 +1226,9 @@
    "scripts/ai-context/gerar.unit.mjs:42",
    "scripts/inventario/banco.test.mjs:40",
    "scripts/inventario/gerar-banco.test.mjs:274",
-   "supabase/functions/_shared/auth_test.ts:63",
-   "supabase/functions/_shared/auth_test.ts:70",
+   "supabase/functions/_shared/auth_test.ts:64",
    "supabase/functions/_shared/auth_test.ts:71",
+   "supabase/functions/_shared/auth_test.ts:72",
    "scripts/regras_negocio/test_generate_fatos.py:200",
    "scripts/supabase_snapshot/test_snapshot_pg.py:67",
    "scripts/supabase_snapshot/test_snapshot_pg.py:68",

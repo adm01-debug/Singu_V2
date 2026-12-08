@@ -3,50 +3,50 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (129)"
+   "src/pages (132)"
   ],
   "componentes": [
-   "src/components (953)",
-   "src/pages (157)",
+   "src/components (974)",
+   "src/pages (160)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (411)",
+   "src/hooks (422)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (79)",
+   "src/lib (88)",
    "src/data (46)",
    "src/domain (9)"
   ],
   "testes": [
-   "co-localizado (*.test) (149)",
-   "co-localizado (__tests__) (145)",
+   "co-localizado (__tests__) (164)",
+   "co-localizado (*.test) (152)",
    "tests/ (26)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/migration (178)",
+   "scripts/migration (179)",
    "scripts/maintenance (15)",
    "scripts/hardening (10)"
   ],
   "docs": [
-   "docs (41)",
+   "docs (44)",
    "(raiz) (17)"
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (93%)",
+  "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (88%)",
+  "servicos": "camelCase (89%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1119)"
+  ".tsx (1143)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: absorve 21 PRs pendentes (carteira, PIX, LGPD, deps, docs) e destrava o CI da main (#591)",
    "feat: catálogo de RPCs em /admin/catalogo-rpc com ratchet de órfãos (substitui #589) (#593)",
    "fix: deploy de edge functions volta ao supabase/setup-cli v1 (v3 usa setup-bun, bloqueada pela política de Actions) (#584)",
    "fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)",
-   "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)",
-   "feat(cadastro): script que padroniza o nome do PA em \"Singular | PA Cidade/UF - NN\" (#565)"
+   "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)"
   ]
  },
  "pr_template": null,
