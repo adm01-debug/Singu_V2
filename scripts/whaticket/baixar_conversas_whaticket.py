@@ -379,6 +379,7 @@ def main() -> int:
     ap.add_argument("--midia-completa", action="store_true",
                     help="processo de anexos separado (estado/midia.sqlite): ciclos sobre bruto/ sem API; no fim renova URLs (só GET)")
     ap.add_argument("--pasta-midia", type=Path, help="destino dos anexos do --midia-completa (padrão: <raiz>/midia)")
+    ap.add_argument("--paralelo-midia", type=int, default=24, help="downloads simultâneos de anexos (GCS, não é a API)")
     ap.add_argument("--enquanto-pid", type=int, help="--midia-completa repete a cada 5 min enquanto este processo (o texto) viver")
     ap.add_argument("--importar-amostra", type=Path, help="pasta antiga dos anexos já baixados (confere SHA-256 e reaproveita)")
     ap.add_argument("--so-midia", action="store_true", help="só os anexos das mensagens já baixadas (sem chamar a API)")
@@ -386,7 +387,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.midia_completa:
         from midia_whaticket import Midia
-        md = Midia(a.raiz, a.pasta_midia or a.raiz / "midia", limite_gb=a.limite_midia_gb)
+        md = Midia(a.raiz, a.pasta_midia or a.raiz / "midia", limite_gb=a.limite_midia_gb, paralelo=a.paralelo_midia)
         if a.importar_amostra:
             print(json.dumps({"amostra_importada": md.importar_amostra(a.raiz / "estado/estado.sqlite", a.importar_amostra)}),
                   file=sys.stderr, flush=True)
