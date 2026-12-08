@@ -168,7 +168,10 @@ def main() -> int:
         if alvo is not None:
             alvo[int(q["ENTITY_ID"])].append(q)
     apagados, sobrevivente = P.ler_apagados(a.apagados)
-    with psycopg.connect(dsn) as conn:
+    # autocommit no --aplicar: cada `with conn.transaction()` de lote vira uma transação própria e
+    # é salvo ao terminar (sem isso o psycopg aninha tudo numa transação só, segura as linhas por
+    # dezenas de minutos e perde tudo se cair). A gravação é idempotente: rodar de novo retoma.
+    with psycopg.connect(dsn, autocommit=a.aplicar) as conn:
         conn.read_only = not a.aplicar  # simulação: sessão só leitura no próprio Postgres
         # a leitura do audit_log (1,8 GB) passa do statement_timeout padrão do papel; vale só nesta sessão
         conn.execute("set statement_timeout = '15min'")
