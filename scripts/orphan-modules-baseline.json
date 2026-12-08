@@ -39,6 +39,7 @@
     "src/domain/demoEntities.ts",
     "src/domain/forecastSimulation.ts",
     "src/domain/nextStepLogic.ts",
+    "src/domain/supplierScore.ts",
     "src/hooks/approach/approachTypes.ts",
     "src/hooks/churnPredicao.regras.ts",
     "src/hooks/consoleDados.regras.ts",
