@@ -50,6 +50,7 @@ const sensitive: ContactSensitivePersonalData = {
   religiao_consentimento_em: '2026-03-12T10:00:00Z',
   religiao_consentimento_forma: 'verbal',
   religiao_consentimento_evidencia: 'e-mail de 12/03/2026',
+  religiao_origem: 'vendedor',
   observacoes: null,
   created_at: '2026-03-12T00:00:00Z',
   updated_at: '2026-03-12T00:00:00Z',
@@ -85,6 +86,25 @@ describe('PersonalDataCards', () => {
     expect(screen.getByText('Catolica')).toBeTruthy();
     expect(screen.getByText(/Consentimento Verbal/)).toBeTruthy();
     expect(screen.getByText(/Evidencia: e-mail de 12\/03\/2026/)).toBeTruthy();
+  });
+
+  it('avisa quando a religiao veio do Bitrix sem consentimento', () => {
+    render(
+      <SensitivePersonalDataCard
+        data={{
+          ...sensitive,
+          religiao_consentimento_em: null,
+          religiao_consentimento_forma: null,
+          religiao_consentimento_evidencia: null,
+          religiao_origem: 'bitrix_sem_consentimento',
+        }}
+        onSave={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByRole('alert').textContent).toMatch(/Veio do Bitrix sem consentimento registrado/);
+    expect(screen.queryByText(/Consentimento Verbal/)).toBeNull();
   });
 
   it('nao permite salvar religiao sem consentimento do titular', () => {

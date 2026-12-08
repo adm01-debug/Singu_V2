@@ -15112,6 +15112,7 @@ export type Database = {
           religiao_consentimento_em: string | null
           religiao_consentimento_evidencia: string | null
           religiao_consentimento_forma: string | null
+          religiao_origem: string | null
           updated_at: string
           user_id: string
         }
@@ -15123,6 +15124,7 @@ export type Database = {
           religiao_consentimento_em?: string | null
           religiao_consentimento_evidencia?: string | null
           religiao_consentimento_forma?: string | null
+          religiao_origem?: string | null
           updated_at?: string
           user_id: string
         }
@@ -15134,6 +15136,7 @@ export type Database = {
           religiao_consentimento_em?: string | null
           religiao_consentimento_evidencia?: string | null
           religiao_consentimento_forma?: string | null
+          religiao_origem?: string | null
           updated_at?: string
           user_id?: string
         }

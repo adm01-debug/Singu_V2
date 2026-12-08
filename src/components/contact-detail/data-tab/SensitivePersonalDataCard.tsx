@@ -17,6 +17,7 @@ export interface SensitivePersonalDataInput {
   religiao_consentimento_em: string | null;
   religiao_consentimento_forma: string | null;
   religiao_consentimento_evidencia: string | null;
+  religiao_origem: string | null;
   observacoes: string | null;
 }
 
@@ -35,6 +36,9 @@ export function SensitivePersonalDataCard({
   const [evidencia, setEvidencia] = useState(data?.religiao_consentimento_evidencia ?? '');
   const [observacoes, setObservacoes] = useState(data?.observacoes ?? '');
   const [consentiu, setConsentiu] = useState(!!data?.religiao_consentimento_em);
+  // Religiao importada do Bitrix sem consentimento registrado: falta o vendedor confirmar.
+  const semConsentimento = !!data?.religiao && !data?.religiao_consentimento_em
+    && data?.religiao_origem === 'bitrix_sem_consentimento';
 
   const podeSalvar = religiao.trim().length > 0 && consentiu;
 
@@ -45,6 +49,7 @@ export function SensitivePersonalDataCard({
       religiao_consentimento_em: data?.religiao_consentimento_em ?? new Date().toISOString(),
       religiao_consentimento_forma: forma,
       religiao_consentimento_evidencia: evidencia.trim() || null,
+      religiao_origem: 'vendedor',
       observacoes: observacoes.trim() || null,
     });
     setOpen(false);
@@ -150,12 +155,18 @@ export function SensitivePersonalDataCard({
                 <Trash2 className="h-3 w-3" />
               </button>
             </div>
+            {semConsentimento ? (
+              <p role="alert" className="text-[10px] font-medium text-warning">
+                Veio do Bitrix sem consentimento registrado. Confirme com o cliente e registre o consentimento, ou apague.
+              </p>
+            ) : (
             <p className="text-[10px] text-muted-foreground">
               Consentimento {CONSENT_FORM_LABELS[data.religiao_consentimento_forma ?? ''] ?? '—'}
               {data.religiao_consentimento_em
                 ? ` em ${new Date(data.religiao_consentimento_em).toLocaleDateString('pt-BR')}`
                 : ''}
             </p>
+            )}
             {data.religiao_consentimento_evidencia && (
               <p className="text-[10px] text-muted-foreground italic">Evidencia: {data.religiao_consentimento_evidencia}</p>
             )}
