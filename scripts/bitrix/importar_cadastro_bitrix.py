@@ -170,6 +170,8 @@ def main() -> int:
     apagados, sobrevivente = P.ler_apagados(a.apagados)
     with psycopg.connect(dsn) as conn:
         conn.read_only = not a.aplicar  # simulação: sessão só leitura no próprio Postgres
+        # a leitura do audit_log (1,8 GB) passa do statement_timeout padrão do papel; vale só nesta sessão
+        conn.execute("set statement_timeout = '15min'")
         s = P.carregar_singu(conn)
         if a.aplicar and not {"importacao_bitrix", "bitrix_requisite_id"} <= s["cols"]:
             print("--aplicar exige a migration 20261208150200 (companies.importacao_bitrix e bitrix_requisite_id)",
