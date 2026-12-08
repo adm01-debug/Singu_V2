@@ -81,6 +81,7 @@ export default function PublicLeadMagnet() {
              src={magnet.thumbnail_url} 
              alt={magnet.title} 
              className="w-full h-48 object-cover rounded-t-lg" 
+             sizes="(max-width: 672px) 100vw, 672px"
            />
          )}
         <CardHeader>

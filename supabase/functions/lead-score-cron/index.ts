@@ -1,14 +1,15 @@
 // Lead Score Cron — varre todos os contatos com atividade recente e recalcula.
 // Aciona-se via cron (header x-cron-secret) ou manualmente por admin.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, jsonError, jsonOk, requireCronSecret } from "../_shared/auth.ts";
+import { scopedCorsHeaders, jsonError, jsonOk, requireCronSecretOrAuth } from "../_shared/auth.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: scopedCorsHeaders(req) });
   if (req.method !== 'POST') return jsonError('Method not allowed', 405, req);
 
-  const guard = await requireCronSecret(req);
-  if (guard) return guard;
+  // Cron (x-cron-secret) ou admin autenticado clicando no painel.
+  const guard = await requireCronSecretOrAuth(req);
+  if (guard instanceof Response) return guard;
 
   try {
     const supabase = createClient(
@@ -52,7 +53,21 @@ Deno.serve(async (req: Request) => {
       if (insertError) throw insertError;
     }
 
-    return jsonOk({ ok: true, enqueued: rows.length }, req);
+    // F/MEM-F15: enfileirar sem drenar deixava o score congelado (a fila so era processada
+    // no clique manual). Drena em seguida, via modo cron (service_role) do lead-scorer.
+    let drained = 0;
+    if (rows.length > 0) {
+      const { data: drainData, error: drainError } = await supabase.functions.invoke("lead-scorer", {
+        body: { batch: true, limit: 200 },
+      });
+      if (drainError) {
+        console.error("lead-score-cron: drenagem da fila falhou:", drainError.message);
+      } else {
+        drained = (drainData as { processed?: number } | null)?.processed ?? 0;
+      }
+    }
+
+    return jsonOk({ ok: true, enqueued: rows.length, processed: drained }, req);
   } catch (err) {
     console.error('lead-score-cron error:', err);
     return jsonError("Internal server error", 500, req);

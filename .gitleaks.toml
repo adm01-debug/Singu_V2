@@ -1,0 +1,51 @@
+# SE-2 ? varredura de segredos no CI (job `secrets` de .github/workflows/ci.yml).
+#
+# O historico tem 87 achados, todos inspecionados um a um em 2026-12-05:
+#
+#   1. Canarios de teste (scripts/supabase_snapshot/test_snapshot_pg.py,
+#      scripts/ai-context/gerar.unit.mjs, scripts/ai-context/cenarios.mjs):
+#      valores escritos como `...CANARY...` / `...CANARIO...` de proposito,
+#      para exercitar o proprio scanner de snapshot. Nenhum e credencial real.
+#   2. `.env` de um commit de 2026-01-09: ja removido do repositorio, o
+#      .gitignore cobre .env desde entao. Continua no historico (o commit e
+#      imutavel); as chaves expostas naquela epoca foram rotacionadas.
+#   3. Chaves publicaveis (`VITE_SUPABASE_PUBLISHABLE_KEY`, anon key) em
+#      testes: sao publicas por definicao e vao para o bundle de qualquer forma.
+#
+# Regra: achado novo fora desta lista derruba o job. Nao adicione excecao sem
+# confirmar que o valor e canario/publico.
+title = "Singu V2"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Canarios de teste, chaves publicaveis e o .env historico ja rotacionado"
+paths = [
+  '''scripts/supabase_snapshot/test_snapshot_pg\.py''',
+  '''scripts/supabase_snapshot/test_snapshot_seguranca\.py''',
+  '''scripts/ai-context/gerar\.unit\.mjs''',
+  '''scripts/ai-context/cenarios\.mjs''',
+  '''scripts/lib/supabase-mgmt\.test\.mjs''',
+  '''scripts/regras_negocio/test_generate_fatos\.py''',
+  '''scripts/inventario/gerar-banco\.test\.mjs''',
+  '''src/lib/__tests__/pushNotifications-externalData\.test\.ts''',
+  '''src/components/command/commandRegistry\.ts''',
+  '''src/hooks/useGlobalDensity\.ts''',
+  '''supabase/functions/migrate-helper/index\.ts''',
+  '''supabase/functions/evolution-bitrix-connector/index\.ts''',
+  '''supabase/migrations/20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03\.sql''',
+]
+regexes = [
+  '''CANARIO''',
+  '''CANARY''',
+]
+# .env: continha apenas VITE_SUPABASE_PROJECT_ID, VITE_SUPABASE_PUBLISHABLE_KEY e
+# VITE_SUPABASE_URL ? as tres publicas (vai para o bundle). Nenhum segredo.
+# Commits em que o .env chegou a existir: o arquivo saiu do repo, o commit nao
+# pode ser reescrito e as chaves foram rotacionadas.
+commits = [
+  '5768944188d174a8dcbfd27ed34ea1069b567b61',
+  '18f91699b15089b89dcb1786da747f0da81d88a9',
+]
+

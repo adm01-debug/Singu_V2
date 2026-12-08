@@ -25,7 +25,24 @@ describe('Sanitize Lib', () => {
     });
   });
 
-  describe('sanitizeText', () => {
+    it('TQ-12: opcoes do caller nao reabrem tags nem atributos proibidos', () => {
+      const clean = sanitizeHtml('<img src="x" onerror="alert(1)"><script>alert(1)</script><b>ok</b>', {
+        ALLOWED_TAGS: ['img', 'b', 'script'],
+        ALLOWED_ATTR: ['src', 'onerror'],
+        FORBID_ATTR: [],
+      });
+      expect(clean).not.toContain('onerror');
+      expect(clean.toLowerCase()).not.toContain('<script');
+      expect(clean).toContain('<b>ok</b>');
+      expect(clean).not.toContain('<img');
+    });
+
+    it('TQ-12: caller pode restringir a allowlist padrao', () => {
+      const clean = sanitizeHtml('<b>a</b><i>b</i><span class="c">d</span>', { ALLOWED_TAGS: ['b'] });
+      expect(clean).toContain('<b>a</b>');
+      expect(clean).not.toContain('<i>');
+      expect(clean).not.toContain('<span');
+    });  describe('sanitizeText', () => {
     it('should remove all HTML tags', () => {
       const dirty = '<p>Hello <strong>World</strong></p>';
       const clean = sanitizeText(dirty);

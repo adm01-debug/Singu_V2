@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { captureError, clearUserContext, initGlobalErrorHandlers } from './errorReporting';
+import { captureError, clearUserContext, initGlobalErrorHandlers, resetGlobalErrorHandlersForTests } from './errorReporting';
 
 const mocks = vi.hoisted(() => ({ getSession: vi.fn(), onAuthStateChange: vi.fn(), fetch: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getSession: mocks.getSession, onAuthStateChange: mocks.onAuthStateChange } } }));
@@ -9,6 +9,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 beforeEach(() => {
+  resetGlobalErrorHandlersForTests();
   clearUserContext();
   vi.clearAllMocks();
   vi.useFakeTimers();

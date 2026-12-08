@@ -1,7 +1,9 @@
+/* eslint-disable max-lines -- processador de sequencias com reserva/confirmacao/liberacao de envio no mesmo arquivo; a edge e publicada como arquivo unico. */
 // Sequence Processor — cron a cada 5min
 // Avança enrollments, avalia branching condicional, envia emails e respeita pause-on-reply
 import { createClient, FunctionsHttpError, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { scopedCorsHeaders, requireCronSecret, withAuthOrServiceRole, isServiceRoleCaller } from "../_shared/auth.ts";
+import { claimDueRows, releaseClaim } from "../_shared/queue-claim.ts";
 
 interface Step {
   id: string;
@@ -122,8 +124,19 @@ Deno.serve(async (req) => {
       });
     }
 
+    // EF-6: claim exclusivo. Duas execucoes concorrentes (cron + retry manual) liam as
+    // mesmas linhas e enviavam o mesmo e-mail duas vezes. O UPDATE condicional abaixo
+    // move `next_action_at` para daqui a CLAIM_PREFIX_MINUTES; so entra no lote quem
+    // conseguiu o update. O CAS de `current_step` no fim do loop continua valendo.
+    const claimed = await claimDueRows(supabase, 'sequence_enrollments', enrollments as Enrollment[]);
+    if (claimed.length === 0) {
+      return new Response(JSON.stringify({ ok: true, message: 'Nada a processar', stats }), {
+        headers: { ...cors, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Pre-batch: eliminate N+1 — fetch all needed data in 5 queries instead of up to 500
-    const enrList = enrollments as Enrollment[];
+    const enrList = claimed;
     const enrollmentIds = enrList.map(e => e.id);
     const sequenceIds = [...new Set(enrList.map(e => e.sequence_id))];
     const contactIds = [...new Set(enrList.map(e => e.contact_id))];
@@ -317,6 +330,15 @@ Deno.serve(async (req) => {
       }
     }
 
+    const claimedIds = new Set<string>([
+      ...repliedRows.map(r => r.id),
+      ...pausedRows.map(r => r.id),
+      ...completedRows.map(r => r.id),
+      ...waitRows.map(r => r.id),
+      ...emailJobs.map(j => j.enr.id),
+    ]);
+    await releaseClaim(supabase, 'sequence_enrollments', enrList, claimedIds);
+
     return new Response(JSON.stringify({ ok: stats.errors === 0, stats }), {
       headers: { ...cors, 'Content-Type': 'application/json' },
     });
@@ -450,7 +472,17 @@ async function sendEmailStep(
     accepted = true;
     newlySent = true;
 
-    await completeEmailDelivery(supabase, enr, step, nextAction, delivery.messageId, trackingToken, subject);
+    const committed = await completeEmailDelivery(supabase, enr, step, nextAction, delivery.messageId, trackingToken, subject);
+    if (!committed) {
+      // Reserva ja consumida por outra execucao: o e-mail saiu, mas esta inscricao
+      // nao avancou. Pausa para revisao em vez de seguir sem registro.
+      console.error(`Inscricao ${enr.id} alterada durante o envio; e-mail sem avanco registrado`);
+      // O e-mail saiu de fato: conta como enviado, mas nao como avancado.
+      return { sent: newlySent, advanced: false, paused: await pauseForReview(supabase, enr, {
+        accepted: true, currentStep: enr.current_step, requireCas: false,
+        reason: 'Provedor confirmou o envio; confirmacao atomica nao gravou, revise antes de retomar',
+      }) };
+    }
     persisted = true;
     return { sent: newlySent, advanced: true, paused: false };
   } catch (e) {
@@ -515,6 +547,31 @@ async function requireLegacyEmailResume(supabase: SupabaseClient, enr: Enrollmen
   if (error || data?.id !== retry.receipt_id) throw new Error('Recibo de retomada do envio legado não confirmado');
 }
 
+/** Pausa a inscricao para revisao; devolve true so quando o CAS confirmou a pausa. */
+async function pauseForReview(supabase: SupabaseClient, enr: { id: string }, options: {
+  accepted?: boolean; reservationToken?: string; invocationStarted?: boolean;
+  reason?: string; currentStep?: number | null; requireCas?: boolean;
+} = {}): Promise<boolean> {
+  const { accepted = false, reservationToken, invocationStarted = false, reason, currentStep, requireCas = true } = options;
+  const update = supabase.from('sequence_enrollments').update({
+    status: 'paused',
+    paused_at: new Date().toISOString(),
+    paused_reason: reason ?? (accepted ? 'Provedor confirmou o envio; persist?ncia ou avan?o exigem revis?o'
+      : reservationToken && invocationStarted ? 'Envio sem confirma??o; reserva impede repeti??o e arquivamento at? revis?o do provedor'
+      : 'Envio n?o confirmado; revise a integra??o antes de retomar'),
+  })
+    .eq('id', enr.id).eq('status', 'active');
+  const scoped = requireCas
+    ? (currentStep === null ? update.is('current_step', null) : update.eq('current_step', currentStep))
+    : update;
+  const { data, error } = await scoped.select('id').maybeSingle();
+  if (error) {
+    console.error('N?o foi poss?vel pausar a inscri??o:', error);
+    return false;
+  }
+  return !!data;
+}
+
 async function completeEmailDelivery(
   supabase: SupabaseClient, enr: Enrollment, step: Step, nextAction: string | null,
   messageId: string, trackingToken: string, subject: string | null,
@@ -524,5 +581,8 @@ async function completeEmailDelivery(
     p_current_step: enr.current_step ?? 0, p_message_id: messageId,
     p_tracking_token: trackingToken, p_next_action_at: nextAction, p_subject: subject,
   });
-  if (error || data !== enr.id) throw error || new Error('Inscrição alterada durante o envio');
+  if (error) throw error;
+  // CAS sem linha = reserva ja consumida por outra execucao: o e-mail saiu, mas
+  // esta inscricao nao avancou. Nao pode contar como enviado/avancado.
+  return data === enr.id;
 }

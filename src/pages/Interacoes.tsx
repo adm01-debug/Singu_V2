@@ -22,6 +22,7 @@ import { InteracoesContent } from './interacoes/InteracoesContent';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { UnifiedTimelineView } from '@/components/interactions/UnifiedTimelineView';
 import { useSearchParams } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 import { List, Activity, Sparkles } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
@@ -114,6 +115,29 @@ const Interacoes = () => {
     const next = new URLSearchParams(searchParams);
     next.delete('novo');
     setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  // Entrada de fora com ?focus=<id> (historico de interacoes da empresa)
+  // abre a edicao daquela interacao; se ela ainda nao estiver carregada,
+  // busca o registro direto e so entao abre.
+  useEffect(() => {
+    const focusId = searchParams.get('focus');
+    if (!focusId) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete('focus');
+    setSearchParams(next, { replace: true });
+    const local = interactions.find((i) => i.id === focusId);
+    if (local) { setEditingInteraction(local); return; }
+    void (async () => {
+      const { data, error } = await supabase
+        .from('interactions')
+        .select('*')
+        .eq('id', focusId)
+        .maybeSingle();
+      if (error || !data) { toast.error('Interação não encontrada'); return; }
+      setEditingInteraction(data as Interaction);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, setSearchParams]);
 
   // Auto-import via ?preset=<base64url>

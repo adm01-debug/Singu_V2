@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, BadgeCheck, Building2, RefreshCw, Search, TrendingDown, Users } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -98,7 +97,7 @@ export default function Carteira() {
   const erro = painel.error;
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Carteira e ativação | SINGU</title>
         <meta
@@ -479,6 +478,6 @@ export default function Carteira() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

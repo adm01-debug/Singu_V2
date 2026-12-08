@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, BellRing, Bot, CheckCircle2, MessageSquare, RefreshCw, Search, UserRound } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -82,7 +81,7 @@ export default function AdminAutomacoes() {
   const erro = painel.error;
 
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Saúde das automações | SINGU</title>
         <meta
@@ -333,6 +332,6 @@ export default function AdminAutomacoes() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </>
   );
 }

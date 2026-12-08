@@ -57,10 +57,10 @@ const defaultFeatures: Feature[] = [
   },
   {
     id: '5',
-    title: 'Modo Offline Aprimorado',
-    description: 'Continue trabalhando sem conexão.',
+    title: 'Consciência de conexão',
+    description: 'O app avisa quando a conexão cai e quando volta — edições feitas offline não são enviadas, nada é salvo sem confirmação.',
     icon: Shield,
-    category: 'security',
+    category: 'improvement',
   },
   {
     id: '6',
@@ -88,9 +88,15 @@ export function WhatsNewModal({
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    try { localStorage.setItem(whatsNewKey, version); } catch { /* private browsing */ }
-    setIsVisible(false);
-    return undefined;
+    // PD-13.3: abria sempre gravando "já vista" e fechando; agora o modal abre quando
+    // a versão gravada é diferente da atual e o evento `show-whats-new` reabre sob demanda.
+    let jaVisto = false;
+    try { jaVisto = localStorage.getItem(whatsNewKey) === version; } catch { /* private browsing */ }
+    setIsVisible(!jaVisto);
+
+    const reabrir = () => setIsVisible(true);
+    window.addEventListener('show-whats-new', reabrir);
+    return () => window.removeEventListener('show-whats-new', reabrir);
   }, [version, whatsNewKey]);
 
   const handleDismiss = () => {

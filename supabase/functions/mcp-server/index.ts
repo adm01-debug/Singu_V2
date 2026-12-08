@@ -41,10 +41,10 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
   const limit = Math.min(Number(args.limit ?? 10), 100);
 
   if (name === "search_contacts") {
-    // Escape ilike wildcards AND PostgREST .or() syntax chars to prevent query manipulation
+    // Escape ilike wildcards AND every PostgREST .or() token separator/operator to prevent query manipulation
     const q = String(args.query ?? "").slice(0, 200)
       .replace(/%/g, "\\%").replace(/_/g, "\\_")
-      .replace(/[(),]/g, "");
+      .replace(/[(),.*:"'\\]/g, "");
     const { data } = await admin.from("contacts")
       .select("id,first_name,last_name,email,phone")
       .eq("user_id", ownerUserId)
@@ -55,7 +55,7 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
   if (name === "search_companies") {
     const q = String(args.query ?? "").slice(0, 200)
       .replace(/%/g, "\\%").replace(/_/g, "\\_")
-      .replace(/[(),]/g, "");
+      .replace(/[(),.*:"'\\]/g, "");
     const { data } = await admin.from("companies")
       .select("id,name,cnpj,industry")
       .eq("user_id", ownerUserId)
@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
     });
   }
 
-  const limited = limiter.check(`mcp:${token}`, req);
+  const limited = await limiter.checkAsync(`mcp:${token}`, req);
   if (limited) return limited;
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);

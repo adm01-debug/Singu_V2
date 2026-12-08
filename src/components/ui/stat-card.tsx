@@ -1,8 +1,10 @@
 import { ReactNode, useEffect, useRef } from 'react';
 import { motion, useSpring, useTransform, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ContextualHelpTooltip } from '@/components/help/ContextualHelpTooltip';
 import { cn } from '@/lib/utils';
 import { LucideIcon, TrendingUp, TrendingDown, Minus, ArrowRight } from 'lucide-react';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface StatCardProps {
   title: string;
@@ -21,12 +23,16 @@ interface StatCardProps {
   onClick?: () => void;
   emptyAction?: { label: string; href: string };
   subtitle?: string;
+  /** Explica??o opcional exibida num ?cone de ajuda ao lado do t?tulo. */
+  titleHelp?: string;
+  /** Dicas adicionais exibidas dentro da ajuda (lista). */
+  helpTips?: string[];
 }
 
-function AnimatedNumber({ value, className }: { value: number; className?: string }) {
+function AnimatedNumber({ value, className, suffix = '' }: { value: number; className?: string; suffix?: string }) {
   const motionValue = useMotionValue(0);
   const spring = useSpring(motionValue, { stiffness: 100, damping: 30, mass: 1 });
-  const display = useTransform(spring, (v) => Math.round(v).toLocaleString());
+  const display = useTransform(spring, (v) => `${Math.round(v).toLocaleString()}${suffix}`);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => { motionValue.set(value); }, [value, motionValue]);
@@ -35,7 +41,7 @@ function AnimatedNumber({ value, className }: { value: number; className?: strin
     return unsub;
   }, [display]);
 
-  return <span ref={ref} className={className}>0</span>;
+  return <span ref={ref} className={className}>{`0${suffix}`}</span>;
 }
 
 function MiniSparkline({ data, color }: { data: number[]; color: string }) {
@@ -75,12 +81,19 @@ const iconColorMap = {
 };
 
 export function StatCard({
-  title, value, change, changeType = 'neutral', icon: Icon,
+  title, titleHelp, helpTips, value, change, changeType = 'neutral', icon: Icon,
   className, delay = 0, animate = true, sparkline, onClick, emptyAction,
   gradientTone = 'primary', subtitle,
 }: StatCardProps) {
   const numericValue = typeof value === 'number' ? value : parseInt(value.toString().replace(/\D/g, ''));
   const isNumeric = typeof value === 'number' && !isNaN(numericValue);
+  // PD-7.4: valor formatado como "85%" também anima, preservando a unidade na tela e
+  // deixando o texto final legível para leitores de tela.
+  const formattedMatch = typeof value === 'string' ? value.match(/^\s*(-?\d+(?:[.,]\d+)?)\s*(%|[^\d\s%.,]+)\s*$/) : null;
+  const animatedSuffix = formattedMatch ? formattedMatch[2] : '';
+  const animatedFromString = formattedMatch ? Number(formattedMatch[1].replace(',', '.')) : NaN;
+  const canAnimateFormatted = !!formattedMatch && !Number.isNaN(animatedFromString);
+  const prefersReducedMotion = useReducedMotion();
 
   const ChangeIcon = changeType === 'positive' ? TrendingUp : changeType === 'negative' ? TrendingDown : Minus;
   const sparkColor = gradientTone === 'success' ? 'success' : gradientTone === 'warning' ? 'warning' : 'primary';
@@ -92,19 +105,32 @@ export function StatCard({
       transition={{ duration: 0.25, delay: delay * 0.04 }}
       onClick={onClick}
       className={cn(
-        'group relative rounded-xl border border-border bg-card p-5 transition-colors duration-200 hover:bg-muted/30 hover:border-border/80',
+        'group relative rounded-card border border-border bg-card p-5 transition-colors duration-200 hover:bg-muted/30 hover:border-border/80',
         onClick && 'cursor-pointer',
         className
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5 min-w-0 flex-1">
-          <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
-            {title}
-          </p>
+          <div className="flex items-center gap-1">
+            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+              {title}
+            </p>
+            {titleHelp && (
+              <ContextualHelpTooltip
+                title={title}
+                description={titleHelp}
+                tips={helpTips}
+                mode="popover"
+                ariaLabel={`Ajuda: ${title}`}
+              />
+            )}
+          </div>
           <div className="flex items-end gap-2.5">
             <p className="text-2xl font-bold tabular-nums tracking-tight text-foreground">
-              {isNumeric && animate ? <AnimatedNumber value={numericValue} /> : value}
+              {animate && !prefersReducedMotion ? (
+                isNumeric ? <AnimatedNumber value={numericValue} /> : canAnimateFormatted ? <AnimatedNumber value={animatedFromString} suffix={animatedSuffix} /> : <span aria-label={String(value)}>{value}</span>
+              ) : value}
             </p>
             {sparkline && sparkline.length > 1 && (
               <MiniSparkline data={sparkline} color={sparkColor} />

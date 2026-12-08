@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Plus, Zap, Trash2, Edit2, History,
+  Plus, Zap, Trash2, Edit2, History, Play,
   ChevronRight, AlertTriangle, CheckCircle2, XCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -28,12 +28,14 @@ interface AutomacoesRulesListProps {
   onDeleteConfirm: () => void;
   onViewLogs: (ruleId: string) => void;
   onCloseLogsRuleId: () => void;
+  /** FLX-07: abre o diálogo "Executar agora" para a regra. */
+  onRunRule: (rule: AutomationRule) => void;
 }
 
 export function AutomacoesRulesList({
   rules, logs, loading, deleteId, logsRuleId,
   onSetFormOpen, onEditRule, onToggleRule, onDeleteRequest, onDeleteConfirm,
-  onViewLogs, onCloseLogsRuleId,
+  onViewLogs, onCloseLogsRuleId, onRunRule,
 }: AutomacoesRulesListProps) {
   if (loading) {
     return (
@@ -114,6 +116,10 @@ export function AutomacoesRulesList({
                         )}
                       </div>
                       <div className="flex items-center gap-1">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onRunRule(rule)}
+                          aria-label={`Executar automação ${rule.name} agora`} title="Executar agora">
+                          <Play className="w-4 h-4" />
+                        </Button>
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onViewLogs(rule.id)}
                           aria-label="Ver logs">
                           <History className="w-4 h-4" />

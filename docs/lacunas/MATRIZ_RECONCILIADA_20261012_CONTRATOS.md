@@ -73,7 +73,7 @@ Passaram 15 regressões de componente/hook/transporte e sete provas com PostgreS
 | E-H04 | AINDA REPRODUZÍVEL | H/useEmotionalIntelligence.ts:53,73 | Força de indicador sorteada | Mesmo conjunto de interações, mesmo score |
 | E-H05 | AINDA REPRODUZÍVEL | H/useHiddenObjections.ts:30; painel inalcançável | Probabilidade aleatória em código não ligado | Não publicar essa análise como dado real |
 | E-H06 | AINDA REPRODUZÍVEL | H/useClosingScoreRanking.ts:52–63 | Campos constantes aparentam análise inexistente | Origem verificável para tendência/contagem/fraqueza |
-| E-H08 | AINDA REPRODUZÍVEL | H/useCompanyRelatedData.ts:91–99; H/useCompanyViews.ts:62–69 | Erro continua virando lista/null nesses hooks | Falha não renderiza “sem dados” |
+| E-H08 | ✅ RESOLVIDO (2026-12-05) | `useCompanyRelatedData` e `useCompanyViews` distinguem 'tabela/view ausente' (`PGRST205`/`42P01` -> lista vazia) de falha real, que agora sobe como erro do React Query | Erro continua virando lista/null nesses hooks | `tsc --noEmit` sem erro |
 | E-H09 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | src/domain/demoEntities.ts:1–5; C/nlp/MiltonianCalibration.tsx:179 | Distinguir treinamento demonstrativo de análise de cliente | Demo identificada ou estado sem contato |
 | E-H10 | AINDA REPRODUZÍVEL | L/rodizioRpc.ts:42–60; T:rodizio_sugerir_distribuicao | Tipos existem, mas helper mantém RPC dinâmica sem validar argumentos | Assinatura incorreta deve reprovar typecheck |
 | E-H11 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | src/stores/useProntidaoWeightsStore.ts:31,54 e stores irmãos | Preferências apenas locais; decidir sincronização por usuário | Configuração preservada conforme política escolhida |
@@ -109,7 +109,7 @@ Passaram 15 regressões de componente/hook/transporte e sete provas com PostgreS
 | C06 | AINDA REPRODUZÍVEL | H/useMergeRecords.ts:46–66 | Transação não cobre caminho da deduplicação | Falha intermediária deixa zero mudança parcial |
 | C07, C18 | AINDA REPRODUZÍVEL | H/useTasks.ts:238–243 | Mesmo E-R01: RPC barrada, fallback persiste | Reabertura autorizada pelo contrato |
 | C08, C17 | AINDA REPRODUZÍVEL | H/useNotifications.ts:313–334; H/useUnifiedNotifications.ts:30–49 | Sino lê outras fontes, não `notifications`; dedupe local | Notificação persistida/deduplicada entre dispositivos |
-| C09 | AINDA REPRODUZÍVEL | P/Configuracoes.tsx:46–48; P/configuracoes/ConfigNotificationsTab.tsx:47–50 | Quatro toggles apenas em memória | Recarregar mantém opção e produtor a respeita |
+| C09 | PARCIAL | P/Configuracoes.tsx:46–48; P/configuracoes/ConfigNotificationsTab.tsx:47–50 | Quatro toggles apenas em memória | Recarregar mantém opção e produtor a respeita | Configuracoes ja persiste em profiles.preferences.notifications; weekly-digest respeita weeklyDigest (7ef28a262). emailNotifications, pushNotifications e interactionReminders ainda não têm produtor que os leia | supabase/functions/weekly-digest/index.ts:44-70 | deno check NÃO VERIFICADO (lockfile v5 incompatível no ambiente) |
 | C10 | AINDA REPRODUZÍVEL | H/useDocumentTemplates.ts:190–214 | Gera registro/link, mas anuncia envio sem entrega | Mensagem honesta ou aceite do provedor |
 | C11, C16 | DECISÃO DE PRODUTO/INTEGRAÇÃO ADIADA | H/useErpData.ts:32–53; consolidado §10 | Mesmo E-T01; erro silencioso corrigido, contrato ERP não | Decisão de escopo precede integração |
 | C12, R16 | AINDA REPRODUZÍVEL | F/enrich-contacts/index.ts; ausência de chamadores de produção | Enriquecedor órfão; não confundir existência com uso | Ligar/remover por escopo; IA runtime adiada |

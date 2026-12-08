@@ -88,15 +88,24 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
 
         {!file ? (
           <div
-            className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-10 text-center cursor-pointer hover:border-primary/50 transition-colors"
+            role="button"
+            tabIndex={0}
+            aria-label="Selecionar arquivo CSV para importar"
+            className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-10 text-center cursor-pointer hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
             onClick={() => fileRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileRef.current?.click();
+              }
+            }}
           >
-            <Upload className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
+            <Upload className="h-10 w-10 mx-auto text-muted-foreground mb-3" aria-hidden="true" />
             <p className="text-sm font-medium text-foreground">Clique para selecionar um arquivo CSV</p>
             <p className="text-xs text-muted-foreground mt-1">
               Colunas aceitas: {validFields.slice(0, 6).join(', ')}...
             </p>
-            <input ref={fileRef} type="file" accept=".csv" className="hidden" onChange={handleFile} />
+            <input ref={fileRef} type="file" accept=".csv" aria-label="Arquivo CSV" className="sr-only" tabIndex={-1} onChange={handleFile} data-testid="bulk-import-file" />
           </div>
         ) : (
           <div className="space-y-4">
@@ -106,7 +115,7 @@ export function BulkImportDialog({ entityType, trigger, open: openProp, onOpenCh
                 <FileSpreadsheet className="h-4 w-4 text-primary" />
                 <span className="text-sm font-medium">{file.name}</span>
               </div>
-              <Button variant="ghost" size="icon" aria-label="Fechar" onClick={reset} disabled={isImporting} className="h-8 w-8">
+              <Button variant="ghost" size="icon" aria-label="Fechar" onClick={reset} disabled={isImporting} className="h-9 w-9">
                 <X className="h-4 w-4" />
               </Button>
             </div>

@@ -18,6 +18,6 @@ Deno.test("system-health nao devolve status fora do contrato do snapshot", async
     assertEquals(["healthy", "degraded", "unhealthy"].includes(body.status), true);
     assertEquals(typeof body.total_latency_ms, "number");
     assertEquals(Object.keys(body.components).sort(),
-      ["database_external", "database_local", "email_pipeline", "voice_ai", "whatsapp"]);
+      ["connections", "database_external", "database_local", "email_pipeline", "voice_ai", "whatsapp"]);
   });
 });

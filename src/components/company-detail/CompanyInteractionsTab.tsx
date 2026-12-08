@@ -1,5 +1,5 @@
 import { useMemo, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -48,6 +48,7 @@ interface CompanyInteractionsTabProps {
 }
 
 export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyInteractionsTabProps) {
+  const nav = useNavigate();
   const [params, setParams] = useSearchParams();
 
   const selectedContactId = params.get('pessoa');
@@ -160,6 +161,12 @@ export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyI
             return (
               <motion.div
                 key={interaction.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Abrir interação ${interaction.title}`}
+                className="cursor-pointer"
+                onClick={() => nav(`/interacoes?focus=${interaction.id}`)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav(`/interacoes?focus=${interaction.id}`); } }}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
@@ -233,7 +240,7 @@ export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyI
             <p className="text-muted-foreground mb-4">
               Registre suas interações para manter o histórico de relacionamento.
             </p>
-            <Button>
+            <Button onClick={() => nav('/interacoes?novo=1')}>
               <Plus className="w-4 h-4 mr-2" />
               Registrar Interação
             </Button>

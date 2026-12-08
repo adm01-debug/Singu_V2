@@ -92,7 +92,7 @@ export function maisLentos(jobs, { limite = 5, agora = Date.now() } = {}) {
 // nomear um workflow livremente) e entrava cru na celula da tabela markdown -- `|` quebra a
 // tabela, newline quebra a linha. Escapa os dois antes de montar a celula.
 function celulaSegura(texto) {
-  return String(texto).replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
+  return String(texto).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
 }
 
 export function tabela(agregado, { titulo = 'KPI do GitHub Actions — 7 dias' } = {}) {

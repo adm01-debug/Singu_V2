@@ -37,13 +37,15 @@ export function useBirthdayContacts(enabled = true) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       return raw.map((c) => {
-        const dateStr = c.data_nascimento || c.birthday;
-        if (!dateStr) return { ...c, days_until: undefined };
+        // get_birthday_contacts lê só contacts.birthday (coluna canônica) e devolve no campo
+        // `data_nascimento`, nome mantido por contrato. A tela usa apenas `birthday`.
+        const dateStr = c.data_nascimento ?? c.birthday;
+        if (!dateStr) return { ...c, birthday: undefined, days_until: undefined };
         const d = new Date(dateStr);
         const next = new Date(today.getFullYear(), d.getMonth(), d.getDate());
         if (next < today) next.setFullYear(today.getFullYear() + 1);
         const diff = Math.round((next.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-        return { ...c, days_until: diff };
+        return { ...c, birthday: dateStr, days_until: diff };
       }).sort((a, b) => (a.days_until ?? 9999) - (b.days_until ?? 9999));
     },
     enabled: enabled && !!user,

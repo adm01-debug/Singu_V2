@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
     req.headers.get("cf-connecting-ip") ??
     req.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
     "unknown";
-  const limited = limiter.check(ip, req);
+  const limited = await limiter.checkAsync(ip, req);
   if (limited) return limited;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 64 * 1024);
@@ -25,6 +25,15 @@ Deno.serve(async (req) => {
       ? rawBody as Record<string, unknown>
       : {};
     const { slug, data, utms = {}, page_url, user_agent } = body || {};
+
+    // AUDC-06: honeypot invisivel preenchido = bot. Responde ok sem gravar para nao
+    // ensinar o robo a detectar a armadilha.
+    const honeypot = body["_hp"] ?? body["website_url"];
+    if (typeof honeypot === "string" && honeypot.trim() !== "") {
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
 
     if (!slug || typeof slug !== "string" || slug.length > 128) {
       return new Response(JSON.stringify({ error: "slug required (string ≤128 chars)" }), {

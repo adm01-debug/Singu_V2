@@ -350,8 +350,8 @@ describe('CompanyForm — Submission', () => {
         </BrowserRouter>
       </QueryClientProvider>
     );
-    const submitBtn = screen.getByText('Criar Empresa');
-    expect(submitBtn.closest('button')).toBeDisabled();
+    const submitBtn = screen.getByRole('button', { name: /Salvando/i });
+    expect(submitBtn).toBeDisabled();
   });
 
   it('shows loading spinner when isSubmitting', () => {

@@ -9,6 +9,7 @@ import { ValidationQueueCard } from "@/components/enrichment/ValidationQueueCard
 import { BulkRevalidateCard } from "@/components/enrichment/BulkRevalidateCard";
 import { EnrichmentCoverageCard } from "@/components/enrichment/EnrichmentCoverageCard";
 import { EnrichmentExportButton } from "@/components/enrichment/EnrichmentExportButton";
+import { ExternalSyncCard } from "@/components/enrichment/ExternalSyncCard";
 import { useEmailVerifications, usePhoneValidations, useEmailFinderResults } from "@/hooks/useEnrichmentSuite";
 import { Badge } from "@/components/ui/badge";
 import { formatDistanceToNow } from "date-fns";
@@ -66,6 +67,7 @@ export default function Enrichment() {
       <section className="grid gap-4 lg:grid-cols-2">
         <div id="validation-queue-card"><ValidationQueueCard /></div>
         <BulkRevalidateCard />
+        <ExternalSyncCard />
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">

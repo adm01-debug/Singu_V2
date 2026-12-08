@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { guardBody, scopedCorsHeaders, requireInternalCaller, timingSafeStringEqual } from "../_shared/auth.ts";
+import { guardBody, scopedCorsHeaders, requireCronCaller, timingSafeStringEqual } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { validate } from "../_shared/validate.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
     let supabase;
 
     if (isInternal) {
-      const cronCheck = await requireInternalCaller(req);
+      const cronCheck = await requireCronCaller(req);
       if (cronCheck) return cronCheck;
       supabase = createClient(Deno.env.get('SUPABASE_URL')!, SERVICE_KEY);
       userId = body.user_id ?? null;
@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
     }
     userId = contact.user_id;
     if (!isInternal) {
-      const limited = limiter.check(userId, req);
+      const limited = await limiter.checkAsync(userId, req);
       if (limited) return limited;
     }
 

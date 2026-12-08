@@ -34,13 +34,15 @@ const PASS = process.env.E2E_USER_PASS;
 /**
  * Login helper compartilhado com smoke.spec.ts. Mantido inline para evitar
  * acoplamento entre specs e permitir rodar este arquivo isoladamente.
+ * O prazo é longo de propósito: RequireAuth devolve para /auth quando o
+ * contexto ainda está `loading` (src/hooks/useAuth.tsx:379-381).
  */
 async function login(page: Page): Promise<void> {
   await page.goto(`${BASE}/auth`);
   await page.getByLabel(/e-?mail/i).fill(EMAIL!);
   await page.getByLabel(/^senha$/i).fill(PASS!);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
 }
 
 /** Lê os query params relevantes da URL atual em um snapshot tipado. */

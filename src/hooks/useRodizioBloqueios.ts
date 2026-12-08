@@ -1,20 +1,17 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/useAuth';
-import { toast } from 'sonner';
 import { z } from 'zod';
 import { logger } from '@/lib/logger';
-import { parseApiError } from '@/lib/errorMessages';
-import { callRodizioRpc } from '@/lib/rodizioRpc';
 import { supabase } from '@/integrations/supabase/client';
-import { useAppUserId } from '@/hooks/useAppUserId';
-import type {
-  RodizioBloqueio,
-  RodizioBloquearResult,
-  RodizioAprovarBloqueioResult,
-} from '@/types/rodizio';
+import type { RodizioBloqueio } from '@/types/rodizio';
 
 /**
- * Substitui `useHandoffQueue.ts`. O conceito de "handoff SDR → Closer" não
+ * Histórico dos bloqueios do modelo antigo (somente leitura). Desde 06/12/2026 o bloqueio
+ * (`rodizio_bloquear_cliente` / `rodizio_aprovar_bloqueio`) foi substituído pelas 20 empresas
+ * protegidas por vendedor (`useProtecaoCarteira` em `useMinhaCarteira.ts`); as mutações de bloquear
+ * e aprovar saíram daqui porque a proteção faz o que o bloqueio fazia e a aprovação deixou de existir.
+ *
+ * Origem: substituiu `useHandoffQueue.ts`. O conceito de "handoff SDR → Closer" não
  * existe mais no motor novo; o que existe é bloqueio de cliente (protegendo
  * um cliente contra rotação por um período), com aprovação quando o pedido
  * excede a cota mensal do vendedor.
@@ -59,73 +56,5 @@ export function useRodizioBloqueios() {
     enabled: !!user,
     staleTime: 30_000,
     refetchOnWindowFocus: true,
-  });
-}
-
-export function useBloquearCliente() {
-  const qc = useQueryClient();
-  const { data: appUserId } = useAppUserId();
-
-  return useMutation({
-    mutationFn: async ({
-      customerId,
-      dias,
-      motivo,
-    }: {
-      customerId: string;
-      dias: number;
-      motivo: string;
-    }): Promise<RodizioBloquearResult> => {
-      if (!appUserId) {
-        throw new Error('Não foi possível identificar seu usuário interno (users.id) para registrar o bloqueio.');
-      }
-      return callRodizioRpc<RodizioBloquearResult>('rodizio_bloquear_cliente', {
-        p_customer_id: customerId,
-        p_dias: dias,
-        p_motivo: motivo,
-        p_solicitado_por_id: appUserId,
-      });
-    },
-    onSuccess: (result) => {
-      qc.invalidateQueries({ queryKey: BLOQUEIOS_KEY_BASE });
-      if (result.status === 'ok' || result.status === 'success') {
-        toast.success(
-          result.pendente_aprovacao
-            ? 'Bloqueio solicitado — aguardando aprovação'
-            : `Cliente bloqueado até ${result.bloqueado_ate ?? '—'}`,
-        );
-      } else {
-        toast.error(result.message ?? 'Não foi possível bloquear o cliente');
-      }
-    },
-    onError: (err) => {
-      logger.error('[BloquearCliente]', err);
-      toast.error(parseApiError(err, 'Erro ao bloquear cliente'));
-    },
-  });
-}
-
-export function useAprovarBloqueio() {
-  const qc = useQueryClient();
-  const { data: appUserId } = useAppUserId();
-
-  return useMutation({
-    mutationFn: async (customerId: string): Promise<RodizioAprovarBloqueioResult> =>
-      callRodizioRpc<RodizioAprovarBloqueioResult>('rodizio_aprovar_bloqueio', {
-        p_customer_id: customerId,
-        p_aprovado_por_id: appUserId ?? null,
-      }),
-    onSuccess: (result) => {
-      qc.invalidateQueries({ queryKey: BLOQUEIOS_KEY_BASE });
-      if (result.status === 'ok' || result.status === 'success') {
-        toast.success(result.message ?? 'Bloqueio aprovado');
-      } else {
-        toast.error(result.message ?? 'Não foi possível aprovar o bloqueio');
-      }
-    },
-    onError: (err) => {
-      logger.error('[AprovarBloqueio]', err);
-      toast.error(parseApiError(err, 'Erro ao aprovar bloqueio'));
-    },
   });
 }

@@ -13,15 +13,12 @@ export function UpdateAvailable({ onUpdate }: { onUpdate: () => void }) {
   const [updating, setUpdating] = useState(false);
 
   useEffect(() => {
+    // Contrato de main.tsx: o SW novo avisa por "pwa:update-available".
+    // "controllerchange" dispara em toda troca interna de SW e faria o
+    // banner aparecer sem haver versao nova para o usuario aceitar.
     const handleUpdate = () => setShow(true);
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', handleUpdate);
-    }
-    return () => {
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.removeEventListener('controllerchange', handleUpdate);
-      }
-    };
+    window.addEventListener('pwa:update-available', handleUpdate);
+    return () => window.removeEventListener('pwa:update-available', handleUpdate);
   }, []);
 
   const handleUpdateClick = async () => {

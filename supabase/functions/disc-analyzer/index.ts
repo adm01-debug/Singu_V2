@@ -126,7 +126,7 @@ Deno.serve(async (req) => {
 
   // ── Rate limit ──
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const limited = limiter.check(ip, req);
+  const limited = await limiter.checkAsync(ip, req);
   if (limited) return limited;
 
   // ── Auth guard: JWT ou service-role interno (F/F19) ──

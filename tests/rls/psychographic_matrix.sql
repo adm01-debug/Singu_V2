@@ -126,16 +126,29 @@ RESET ROLE;
 \echo '=== TEST 6: anon NAO pode executar SECURITY DEFINER funcoes sensiveis ==='
 SET LOCAL ROLE anon;
 DO $$
+DECLARE
+  f RECORD;
+  testadas INT := 0;
 BEGIN
-  IF to_regprocedure('public.execute_readonly_query(text)') IS NULL THEN
+  -- execute_readonly_query tem duas sobrecargas: (text) e (text, uuid DEFAULT, text DEFAULT).
+  -- Com os defaults, qualquer chamada textual de 1 argumento é ambígua ("function is not
+  -- unique"), e não há sintaxe de chamada por OID — por isso o privilégio é medido por
+  -- has_function_privilege, que é a invariante que este teste protege.
+  FOR f IN
+    SELECT p.oid, p.oid::regprocedure::text AS sig
+    FROM pg_proc p
+    WHERE p.pronamespace = 'public'::regnamespace
+      AND p.proname = 'execute_readonly_query'
+  LOOP
+    testadas := testadas + 1;
+    IF has_function_privilege('anon', f.oid, 'EXECUTE') THEN
+      RAISE EXCEPTION '❌ FAIL: anon tem EXECUTE em %', f.sig;
+    END IF;
+    RAISE NOTICE '✅ OK: anon sem EXECUTE em %', f.sig;
+  END LOOP;
+
+  IF testadas = 0 THEN
     RAISE NOTICE '✅ OK: execute_readonly_query não existe';
-  ELSE
-    BEGIN
-      PERFORM public.execute_readonly_query('SELECT 1');
-      RAISE EXCEPTION '❌ FAIL: anon conseguiu executar execute_readonly_query';
-    EXCEPTION WHEN insufficient_privilege THEN
-      RAISE NOTICE '✅ OK: anon bloqueado em execute_readonly_query';
-    END;
   END IF;
 
   BEGIN

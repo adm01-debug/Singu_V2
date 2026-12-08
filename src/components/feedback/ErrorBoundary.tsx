@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { getErrorMessage } from '@/lib/ux-messages';
 import { logger } from '@/lib/logger';
 import { captureError } from '@/lib/errorReporting';
-import { ehErroDeChunk, recarregarPagina } from '@/lib/chunkLoadError';
+import { ehErroDeChunk, recarregarPagina, recarregarUmaVezPorChunk } from '@/lib/chunkLoadError';
 
 interface Props {
   children: ReactNode;
@@ -43,12 +43,13 @@ export class ErrorBoundary extends Component<Props, State> {
     this.setState({ errorInfo });
     this.props.onError?.(error, errorInfo);
 
-    // Chunk antigo depois de deploy: o aviso "Nova versao disponivel" cuida do
-    // caso. Nao e erro critico e nao deve inundar error_logs nem mostrar
-    // "algo deu errado" ao usuario.
+    // Chunk antigo depois de deploy: recarregar resolve. Nao e erro critico e
+    // nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario.
     if (ehErroDeChunk(error)) {
+      const recarregou = recarregarUmaVezPorChunk();
       logger.warn('ErrorBoundary: chunk desatualizado apos deploy', {
         error: error.message,
+        recarregou,
       });
       return;
     }

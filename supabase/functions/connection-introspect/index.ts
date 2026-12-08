@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const limited = limiter.check(`introspect:${ip}`, req);
+  const limited = await limiter.checkAsync(`introspect:${ip}`, req);
   if (limited) return limited;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 64 * 1024);

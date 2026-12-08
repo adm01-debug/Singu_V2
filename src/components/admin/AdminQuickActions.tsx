@@ -33,9 +33,28 @@ export function AdminQuickActions() {
     }
   }, []);
 
-  const clearCache = useCallback(() => {
-    window.location.reload();
-    toast.success('Cache limpo — página recarregada');
+  // MEM-F01: recarregar a pagina e recarregar, nao limpar cache. Persistencia local (exceto o token
+  // de sessao) e storage do service worker sao de fato descartados antes do reload.
+  const clearCache = useCallback(async () => {
+    setActionLoading('cache', true);
+    let removidas = 0;
+    try {
+      for (const chave of Object.keys(window.localStorage)) {
+        if (chave.startsWith('sb-') && chave.includes('auth-token')) continue;
+        window.localStorage.removeItem(chave);
+        removidas += 1;
+      }
+      window.sessionStorage.clear();
+      if ('caches' in window) {
+        const nomes = await window.caches.keys();
+        await Promise.all(nomes.map((n) => window.caches.delete(n)));
+      }
+      toast.success(`Cache limpo (${removidas} entradas) - recarregando`);
+      window.location.reload();
+    } catch {
+      setActionLoading('cache', false);
+      toast.error('Erro ao limpar cache');
+    }
   }, []);
 
   const exportLogs = useCallback(async () => {
@@ -85,12 +104,12 @@ export function AdminQuickActions() {
       const failed = results.filter(r => !r.ok);
 
       if (failed.length === 0) {
-        toast.success(`✅ ${passed}/${results.length} testes passaram`);
+        toast.success(`Diagnostico: ${passed}/${results.length} verificacoes de dependencia passaram`);
       } else {
-        toast.warning(`⚠️ ${passed}/${results.length} — Falhas: ${failed.map(f => f.name).join(', ')}`);
+        toast.warning(`Diagnostico: ${passed}/${results.length} - falhas em ${failed.map(f => f.name).join(', ')}`);
       }
     } catch {
-      toast.error('Erro ao rodar testes');
+      toast.error('Erro ao rodar diagnostico');
     } finally {
       setActionLoading('tests', false);
     }
@@ -100,7 +119,7 @@ export function AdminQuickActions() {
     { key: 'health', label: 'Verificar Saúde', icon: HeartPulse, onClick: checkHealth, variant: 'outline' as const },
     { key: 'cache', label: 'Limpar Cache', icon: Trash2, onClick: clearCache, variant: 'outline' as const },
     { key: 'logs', label: 'Exportar Logs', icon: Download, onClick: exportLogs, variant: 'outline' as const },
-    { key: 'tests', label: 'Rodar Testes', icon: FlaskConical, onClick: runTests, variant: 'outline' as const },
+    { key: 'tests', label: 'Diagnostico de Dependencias', icon: FlaskConical, onClick: runTests, variant: 'outline' as const },
   ];
 
   return (

@@ -1,4 +1,4 @@
-import { SidebarMenuBadge } from '@/components/ui/sidebar';
+import { SidebarGroupLabel, SidebarMenuBadge } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useOverdueTasks } from '@/hooks/useTasks';
 import { useFollowUpApprovals } from '@/hooks/useFollowUpApprovals';
@@ -29,6 +29,39 @@ function PendingBadge({ count, label, tone }: { count: number; label: string; to
       {count > 9 ? '9+' : count}
     </SidebarMenuBadge>
   );
+}
+
+function SectionPendingTotal({ count, label, tone }: { count: number; label: string; tone: 'alerta' | 'neutro' }) {
+  if (count <= 0) return null;
+  return (
+    <SidebarGroupLabel
+      aria-label={label}
+      className={cn(
+        'ml-auto h-4 min-w-4 rounded-full px-1 text-center text-[10px] leading-4 font-medium pointer-events-none',
+        tone === 'alerta' ? 'bg-destructive/15 text-destructive' : 'bg-primary/15 text-primary',
+      )}
+    >
+      {count > 99 ? '99+' : count}
+    </SidebarGroupLabel>
+  );
+}
+
+/**
+ * PD-12.3b: total de pendências por seção, exibido ao lado do nome do grupo
+ * mesmo com a seção recolhida. Reaproveita os mesmos hooks dos badges por item
+ * — um único ponto de consulta para as três rotas com pendência.
+ */
+export function SectionPendingTotalBadge({ urls, tone }: { urls: string[]; tone: 'alerta' | 'neutro' }) {
+  const tarefas = useOverdueTasks();
+  const aprovacoes = useFollowUpApprovals();
+  const notificacoes = useSmartNotifications();
+  const counts: Record<string, { total: number; isLoading: boolean }> = {
+    '/tarefas': { total: tarefas.data?.length ?? 0, isLoading: tarefas.isLoading },
+    '/aprovacoes-follow-up': { total: aprovacoes.data?.length ?? 0, isLoading: aprovacoes.isLoading },
+    '/notificacoes': { total: notificacoes.unreadCount, isLoading: notificacoes.isLoading },
+  };
+  const total = urls.reduce((sum, url) => sum + (counts[url] && !counts[url].isLoading ? counts[url].total : 0), 0);
+  return <SectionPendingTotal count={total} tone={tone} label={`${total} pendência(s) nesta seção`} />;
 }
 
 export function TarefasAtrasadasBadge() {

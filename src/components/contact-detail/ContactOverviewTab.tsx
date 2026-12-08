@@ -31,6 +31,7 @@ import type { RelationshipStage } from '@/types';
 
 import { Interaction } from '@/hooks/useContactDetail';
 import { CRMAlertsWidget } from './CRMAlertsWidget';
+import { formatFamilyInfo } from '@/lib/familyInfo';
 
  import { NLPInsightsDashboard } from '@/components/nlp/NLPInsightsDashboard';
  
@@ -234,7 +235,7 @@ function PersonalInfoCard({ contact }: { contact: Contact }) {
         {contact.family_info && (
           <div>
             <span className="text-xs font-medium text-muted-foreground">Família</span>
-            <p className="text-foreground">{contact.family_info}</p>
+            <p className="text-foreground">{formatFamilyInfo(contact.family_info)}</p>
           </div>
         )}
         {contact.hobbies && contact.hobbies.length > 0 && (

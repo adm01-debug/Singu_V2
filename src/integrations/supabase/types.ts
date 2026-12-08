@@ -5268,6 +5268,72 @@ export type Database = {
           },
         ]
       }
+      carrier_pracas: {
+        Row: {
+          atendida: boolean
+          carrier_id: string
+          cidade: string
+          codigo_ibge: string | null
+          conferida: boolean
+          conferida_em: string | null
+          conferida_por: string | null
+          created_at: string
+          id: string
+          observacoes: string | null
+          origem: string
+          prazo_dias: number | null
+          uf: string
+          updated_at: string
+        }
+        Insert: {
+          atendida?: boolean
+          carrier_id: string
+          cidade: string
+          codigo_ibge?: string | null
+          conferida?: boolean
+          conferida_em?: string | null
+          conferida_por?: string | null
+          created_at?: string
+          id?: string
+          observacoes?: string | null
+          origem?: string
+          prazo_dias?: number | null
+          uf: string
+          updated_at?: string
+        }
+        Update: {
+          atendida?: boolean
+          carrier_id?: string
+          cidade?: string
+          codigo_ibge?: string | null
+          conferida?: boolean
+          conferida_em?: string | null
+          conferida_por?: string | null
+          created_at?: string
+          id?: string
+          observacoes?: string | null
+          origem?: string
+          prazo_dias?: number | null
+          uf?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carrier_pracas_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "carriers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "carrier_pracas_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "vw_carriers_completo"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
       carrier_qualification_config: {
         Row: {
           color: string | null
@@ -12327,6 +12393,68 @@ export type Database = {
           },
         ]
       }
+      contact_education: {
+        Row: {
+          contact_id: string
+          course: string | null
+          created_at: string
+          end_year: number | null
+          id: string
+          institution: string | null
+          level: string
+          notes: string | null
+          source: string
+          source_date: string | null
+          source_url: string | null
+          start_year: number | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_id: string
+          course?: string | null
+          created_at?: string
+          end_year?: number | null
+          id?: string
+          institution?: string | null
+          level?: string
+          notes?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_year?: number | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_id?: string
+          course?: string | null
+          created_at?: string
+          end_year?: number | null
+          id?: string
+          institution?: string | null
+          level?: string
+          notes?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_year?: number | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_education_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_emails: {
         Row: {
           confiabilidade: number | null
@@ -14641,6 +14769,68 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_professional_history: {
+        Row: {
+          area: string | null
+          company_name: string
+          contact_id: string
+          created_at: string
+          description: string | null
+          end_date: string | null
+          id: string
+          is_current: boolean
+          role_title: string | null
+          source: string
+          source_date: string | null
+          source_url: string | null
+          start_date: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area?: string | null
+          company_name: string
+          contact_id: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          is_current?: boolean
+          role_title?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_date?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          area?: string | null
+          company_name?: string
+          contact_id?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          is_current?: boolean
+          role_title?: string | null
+          source?: string
+          source_date?: string | null
+          source_url?: string | null
+          start_date?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_professional_history_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_relatives: {
         Row: {
           age: number | null
@@ -14912,6 +15102,50 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      contact_sensitive_personal_data: {
+        Row: {
+          contact_id: string
+          created_at: string
+          observacoes: string | null
+          religiao: string | null
+          religiao_consentimento_em: string | null
+          religiao_consentimento_evidencia: string | null
+          religiao_consentimento_forma: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          observacoes?: string | null
+          religiao?: string | null
+          religiao_consentimento_em?: string | null
+          religiao_consentimento_evidencia?: string | null
+          religiao_consentimento_forma?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          observacoes?: string | null
+          religiao?: string | null
+          religiao_consentimento_em?: string | null
+          religiao_consentimento_evidencia?: string | null
+          religiao_consentimento_forma?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_sensitive_personal_data_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: true
+            referencedRelation: "contacts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contact_social_media: {
         Row: {
@@ -19494,6 +19728,147 @@ export type Database = {
           },
         ]
       }
+      company_regime_tributario: {
+        Row: {
+          ano_base: number
+          coletado_em: string
+          company_id: string
+          created_at: string
+          fonte: string
+          fonte_url: string | null
+          id: string
+          observacoes: string | null
+          opcao_mei: boolean | null
+          opcao_simples: boolean | null
+          regime: string
+          updated_at: string
+        }
+        Insert: {
+          ano_base: number
+          coletado_em?: string
+          company_id: string
+          created_at?: string
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          observacoes?: string | null
+          opcao_mei?: boolean | null
+          opcao_simples?: boolean | null
+          regime: string
+          updated_at?: string
+        }
+        Update: {
+          ano_base?: number
+          coletado_em?: string
+          company_id?: string
+          created_at?: string
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          observacoes?: string | null
+          opcao_mei?: boolean | null
+          opcao_simples?: boolean | null
+          regime?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
+      cooperativa_indicadores_ifdata: {
+        Row: {
+          ativo_total: number | null
+          captacoes: number | null
+          carteira_credito: number | null
+          coletado_em: string
+          company_id: string
+          created_at: string
+          data_base: string
+          depositos: number | null
+          fonte: string
+          fonte_url: string | null
+          id: string
+          indicadores_extra: Json
+          indice_basileia: number | null
+          numero_associados: number | null
+          numero_pas: number | null
+          patrimonio_liquido: number | null
+          ranking: number | null
+          recursos_custodia: number | null
+          revisao: number
+        }
+        Insert: {
+          ativo_total?: number | null
+          captacoes?: number | null
+          carteira_credito?: number | null
+          coletado_em?: string
+          company_id: string
+          created_at?: string
+          data_base: string
+          depositos?: number | null
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          indicadores_extra?: Json
+          indice_basileia?: number | null
+          numero_associados?: number | null
+          numero_pas?: number | null
+          patrimonio_liquido?: number | null
+          ranking?: number | null
+          recursos_custodia?: number | null
+          revisao?: number
+        }
+        Update: {
+          ativo_total?: number | null
+          captacoes?: number | null
+          carteira_credito?: number | null
+          coletado_em?: string
+          company_id?: string
+          created_at?: string
+          data_base?: string
+          depositos?: number | null
+          fonte?: string
+          fonte_url?: string | null
+          id?: string
+          indicadores_extra?: Json
+          indice_basileia?: number | null
+          numero_associados?: number | null
+          numero_pas?: number | null
+          patrimonio_liquido?: number | null
+          ranking?: number | null
+          recursos_custodia?: number | null
+          revisao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
       customer_purchases: {
         Row: {
           company_id: string
@@ -23553,6 +23928,36 @@ export type Database = {
             referencedColumns: ["interaction_id"]
           },
         ]
+      }
+      dashboard_layouts: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          layout_name: string
+          updated_at: string
+          user_id: string
+          widgets: Json
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          layout_name?: string
+          updated_at?: string
+          user_id: string
+          widgets?: Json
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          layout_name?: string
+          updated_at?: string
+          user_id?: string
+          widgets?: Json
+        }
+        Relationships: []
       }
       disc_conversion_metrics: {
         Row: {
@@ -53000,6 +53405,77 @@ export type Database = {
           },
         ]
       }
+      vw_company_regime_atual: {
+        Row: {
+          ano_base: number | null
+          coletado_em: string | null
+          company_id: string | null
+          created_at: string | null
+          fonte: string | null
+          fonte_url: string | null
+          id: string | null
+          observacoes: string | null
+          opcao_mei: boolean | null
+          opcao_simples: boolean | null
+          regime: string | null
+          updated_at: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "company_regime_tributario_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
+      vw_cooperativa_indicadores_atual: {
+        Row: {
+          ativo_total: number | null
+          captacoes: number | null
+          carteira_credito: number | null
+          coletado_em: string | null
+          company_id: string | null
+          created_at: string | null
+          data_base: string | null
+          depositos: number | null
+          fonte: string | null
+          fonte_url: string | null
+          id: string | null
+          indicadores_extra: Json | null
+          indice_basileia: number | null
+          numero_associados: number | null
+          numero_pas: number | null
+          patrimonio_liquido: number | null
+          ranking: number | null
+          recursos_custodia: number | null
+          revisao: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cooperativa_indicadores_ifdata_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "vw_company_summary"
+            referencedColumns: ["id"]
+          },
+        ]
+      },
       vw_cooperativas_estrutura: {
         Row: {
           central: string | null
@@ -61495,6 +61971,32 @@ export type Database = {
         Args: { _reason?: string; _rpc_name: string }
         Returns: string
       }
+      chave_pix_bloquear: {
+        Args: { p_motivo: string; p_pix_id: string }
+        Returns: undefined
+      }
+      chave_pix_cadastrar: {
+        Args: {
+          p_company_id: string
+          p_favorecido: string
+          p_pix_chave: string
+          p_pix_tipo: string
+          p_titular_documento: string
+        }
+        Returns: string
+      }
+      chave_pix_listar: { Args: { p_company_id: string }; Returns: Json }
+      chave_pix_registrar_gravacao: {
+        Args: {
+          p_gravacao_arquivo?: string
+          p_gravacao_url?: string
+          p_pix_id: string
+          p_plataforma: string
+          p_realizada_em: string
+        }
+        Returns: undefined
+      }
+      chave_pix_validar: { Args: { p_pix_id: string }; Returns: undefined }
       check_and_award_badges: { Args: { p_user_id: string }; Returns: Json }
       check_at_risk_contacts: { Args: never; Returns: undefined }
       check_behavioral_regen_cron_staleness: {
@@ -68785,7 +69287,14 @@ export type Database = {
         | "linkedin"
         | "whatsapp"
         | "other"
-      app_role: "admin" | "manager" | "salesperson" | "moderator" | "user"
+      app_role:
+        | "admin"
+        | "manager"
+        | "salesperson"
+        | "moderator"
+        | "user"
+        | "compras"
+        | "financeiro"
       carrier_homologation_status:
         | "pendente"
         | "em_analise"
@@ -69131,7 +69640,15 @@ export const Constants = {
         "whatsapp",
         "other",
       ],
-      app_role: ["admin", "manager", "salesperson", "moderator", "user"],
+      app_role: [
+        "admin",
+        "manager",
+        "salesperson",
+        "moderator",
+        "user",
+        "compras",
+        "financeiro",
+      ],
       carrier_homologation_status: [
         "pendente",
         "em_analise",

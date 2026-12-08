@@ -111,16 +111,18 @@ const CONTACT_LISTING_SELECT = [
   'notes'
 ].join(',');
 
-async function fetchContactsPage(companyId?: string, page = 0) {
+async function fetchContactsPage(companyId?: string, page = 0, busca?: string) {
   const filters: NonNullable<Parameters<typeof queryExternalData>[0]['filters']> = [
     { type: 'is', column: 'deleted_at', value: null },
     ...(companyId ? [{ type: 'eq' as const, column: 'company_id', value: companyId }] : []),
+    // PD-10.1: a busca roda no servidor para alcancar contatos ainda no carregados.
   ];
 
   const isFirstPage = page === 0;
   const { data, count, error } = await queryExternalData<unknown>({
     table: 'contacts',
     select: CONTACT_LISTING_SELECT,
+    ...(busca && !companyId ? { search: { term: busca, columns: ['full_name', 'first_name', 'last_name', 'email', 'role_title'], matchAllTerms: true } } : {}),
     order: { column: 'updated_at', ascending: false },
     range: { from: page * PAGE_SIZE, to: (page + 1) * PAGE_SIZE - 1 },
     filters,
@@ -137,14 +139,19 @@ async function fetchContactsPage(companyId?: string, page = 0) {
 
 export function useContacts(
   companyId?: string,
-  options?: { enabled?: boolean; fetchAll?: boolean },
+  options?: { enabled?: boolean; fetchAll?: boolean; searchTerm?: string },
 ) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { logActivity } = useActivityLogger();
   const queryClient = useQueryClient();
 
-  const queryKey = useMemo(() => ['contacts', companyId ?? '__all__', user?.id], [companyId, user?.id]);
+  const busca = (options?.searchTerm ?? '').trim();
+  const queryKey = useMemo(
+    // PD-10.1: o termo entra na chave para cada busca ter seu proprio cache.
+    () => ['contacts', companyId ?? '__all__', user?.id, ...(busca ? [busca] : [])],
+    [companyId, user?.id, busca],
+  );
   const externalEnabled = options?.enabled ?? true;
 
   type Page = { items: Contact[]; totalCount: number | null; endReached?: boolean };
@@ -160,7 +167,7 @@ export function useContacts(
     error: queryError,
   } = useInfiniteQuery({
     queryKey,
-    queryFn: ({ pageParam = 0 }) => fetchContactsPage(companyId, pageParam as number),
+    queryFn: ({ pageParam = 0 }) => fetchContactsPage(companyId, pageParam as number, busca || undefined),
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) => {
       if (lastPage.endReached || lastPage.items.length === 0) return undefined;
@@ -195,10 +202,10 @@ export function useContacts(
 
   const fetchContacts = useCallback(async () => {
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey }),
+      queryClient.invalidateQueries({ queryKey: ['contacts'] }),
       queryClient.invalidateQueries({ queryKey: ['sequence-enroll-contacts', user?.id] }),
     ]);
-  }, [queryClient, queryKey, user?.id]);
+  }, [queryClient, user?.id]);
 
   const loadMore = useCallback(async () => {
     if (!hasNextPage || isFetchingNextPage) return;

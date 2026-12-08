@@ -81,7 +81,7 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
   const outcomes: Record<string, unknown> = {};
   await withHandler("process-webhook-dlq", async req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
-    if (req.method === "GET" && table === "incoming_webhook_dlq") {
+    if (req.method === "POST" && table === "claim_webhook_dlq_batch") {
       return Response.json(["ativo", "ausente", "inativo"].map((id, i) => ({ id, webhook_id: id,
         payload: { nome: "Maria" }, attempts: i, max_attempts: 5 })));
     }
@@ -92,16 +92,18 @@ Deno.test("DLQ mantém webhooks completos no Map e separa ativo, ausente e inati
     if (table === "incoming_webhook_dlq" && req.method === "PATCH") {
       const params = new URL(req.url).searchParams;
       const body = await req.json();
-      if (body.status === "processing") {
-        assertEquals(params.get("status"), "eq.pending");
-        return Response.json(["ativo", "ausente", "inativo"].map(id => ({ id })));
-      }
       assertEquals(params.get("status"), "eq.processing");
       const id = params.get("id")!.replace(/^eq\./, "");
       outcomes[id] = body.status;
       return Response.json([{ id }]);
     }
-    if (table === "contacts") inserts.push(await req.json());
+    if (table === "contacts") {
+      inserts.push(await req.json());
+      // EF-8: o handler exige que o insert devolva as linhas (select("id")).
+      return req.headers.get("prefer")?.includes("return=representation")
+        ? Response.json([{ id: "contato-1" }], { status: 201 })
+        : new Response(null, { status: 201 });
+    }
     return new Response(null, { status: 204 });
   }, async submit => {
     const response = await submit({}, { "x-cron-secret": "cron-teste" });
@@ -147,11 +149,14 @@ Deno.test("win-loss mantém relação razão muitos-para-um e razão nula sem as
 Deno.test("assinatura expirada ou pendente mantém resposta quando registro auxiliar falha", async () => {
   let expired = true;
   const writes: string[] = [];
-  await withHandler("get-signature", req => {
+  let viewPayload: Record<string, unknown> | null = null;
+  await withHandler("get-signature", async req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
-    if (req.method === "GET") return Response.json({ id: "assinatura-1", status: "pending",
+    if (req.method === "GET") return Response.json({ id: "assinatura-1", user_id: "usuario-1",
+      document_id: "documento-1", status: "pending",
       expires_at: expired ? "2000-01-01T00:00:00Z" : null });
     writes.push(table);
+    if (table === "document_views") viewPayload = JSON.parse(await req.text());
     return expired || table === "document_views" ? denied() : new Response(null, { status: 204 });
   }, async submit => {
     let response = await submit({ token: "token-teste-assinatura" });
@@ -162,6 +167,11 @@ Deno.test("assinatura expirada ou pendente mantém resposta quando registro auxi
     assertEquals(response.status, 200);
     assertEquals((await response.json()).status, "viewed");
     assertEquals(writes, ["document_signatures", "document_signatures", "document_views"]);
+    // document_id e user_id sao NOT NULL em document_views: sem eles o insert
+    // falhava silenciosamente e nenhuma visualizacao era registrada.
+    assertEquals(viewPayload?.document_id, "documento-1");
+    assertEquals(viewPayload?.user_id, "usuario-1");
+    assertEquals(viewPayload?.signature_id, "assinatura-1");
   });
 });
 
@@ -170,19 +180,32 @@ Deno.test("bloqueios IP e geográfico permanecem negados mesmo sem gravar log", 
   await withHandler("validate-access", req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
     if (table === "access_security_settings") return Response.json({ enable_ip_restriction: true, enable_geo_blocking: true });
-    if (table === "ip_whitelist") return Response.json([{ ip_address: "127.0.0.1" }]);
+    // O IP e o pais vem do servidor (x-forwarded-for / x-sb-country) desde
+    // FLX-16/N-6: o corpo e so fallback e nao pode furar o bloqueio.
+    if (table === "ip_whitelist") return Response.json([{ ip_address: "198.51.100.7" }]);
     if (table === "geo_allowed_countries") return Response.json([{ country_code: "BR" }]);
     if (table === "access_blocked_log") { logs++; return denied(); }
     throw new Error(`Consulta inesperada: ${table}`);
   }, async submit => {
-    for (const [body, reason] of [[{ ip: "203.0.113.1" }, "ip_blocked"], [{ country: "FR" }, "geo_blocked"]] as const) {
-      const response = await submit(body, { Authorization: "Bearer sessao-teste" });
+    // Fail-closed (politica.ts): IP/pais fora da allowlist recusa, e dado ausente
+    // tambem recusa com motivo *_indisponivel -- nunca libera por omissao.
+    const liberado = { "x-forwarded-for": "198.51.100.7" };
+    const casos = [
+      [{ ip: "203.0.113.1" }, { "x-sb-country": "BR" }, "ip_blocked"],
+      [{ country: "FR" }, { ...liberado, "x-sb-country": "FR" }, "geo_blocked"],
+      [{}, liberado, "geo_indisponivel"],
+    ] as const;
+    for (const [body, geography, reason] of casos) {
+      const response = await submit(body, {
+        Authorization: "Bearer sessao-teste",
+        ...geography,
+      });
       assertEquals(response.status, 200);
       const result = await response.json();
       assertEquals(result.allowed, false);
       assertEquals(result.reason, reason);
     }
-    assertEquals(logs, 2);
+    assertEquals(logs, 3);
   });
 });
 
@@ -247,6 +270,10 @@ Deno.test("error budget persiste os três limiares uma única vez", async () => 
   });
 });
 
+// O claim atomico (queue-claim.ts) faz PATCH com select("id") e espera a linha
+// devolvida; 204 sem corpo faria o processor achar que perdeu a corrida.
+const claimOk = (id: string) => Response.json([{ id }]);
+
 Deno.test("nurturing envia email real e aguarda builders e RPC mesmo com falhas best-effort", async () => {
   const writes: string[] = [];
   await withHandler("nurturing-runner", req => {
@@ -262,6 +289,7 @@ Deno.test("nurturing envia email real e aguarda builders e RPC mesmo com falhas 
     if (req.method === "GET" && table === "contacts") return Response.json([{ id: contact, first_name: "Maria", last_name: null, email: "maria@example.test" }]);
     if (req.method === "POST" && table === "send-transactional-email") { writes.push(table); return Response.json({ ok: true, messageId: "message-nurturing-1" }); }
     writes.push(table);
+    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
     return table === "nurturing_executions" ? new Response(null, { status: 204 }) : denied();
   }, async submit => {
     const response = await submit({}, { "x-cron-secret": "cron-teste" });
@@ -270,4 +298,77 @@ Deno.test("nurturing envia email real e aguarda builders e RPC mesmo com falhas 
     assertEquals(writes.filter(table => ["tasks", "interactions", "increment_workflow_completed", "send-transactional-email"].includes(table)).sort(),
       ["increment_workflow_completed", "increment_workflow_completed", "increment_workflow_completed", "interactions", "send-transactional-email", "tasks"]);
   });
+});
+
+Deno.test("nurturing so avanca passo de WhatsApp com id de mensagem devolvido pelo provedor", async () => {
+  const escritas: string[] = [];
+  const envios: unknown[] = [];
+  await withHandler("nurturing-runner", async req => {
+    const url = new URL(req.url);
+    const table = url.pathname.split("/").pop()!;
+    if (url.pathname.startsWith("/message/sendText/")) {
+      envios.push(await req.json());
+      return Response.json({ key: { id: "zap-msg-1" } });
+    }
+    if (req.method === "GET" && table === "nurturing_executions") return Response.json([
+      { id: "exec-zap", user_id: owner, contact_id: contact, workflow_id: "zap", current_step: 0 },
+    ]);
+    if (req.method === "GET" && table === "nurturing_workflows") return Response.json([
+      { id: "zap", steps: [{ type: "whatsapp", content: "Ola, tudo bem?" }, { type: "wait", delay_days: 2 }] },
+    ]);
+    if (req.method === "GET" && table === "contacts") return Response.json([
+      { id: contact, first_name: "Maria", last_name: null, email: "maria@example.test" },
+    ]);
+    if (req.method === "GET" && table === "contact_phones") return Response.json([
+      { contact_id: contact, numero_normalizado: "+55 11 99999-0000", is_primary: true, is_whatsapp: true },
+    ]);
+    escritas.push(table);
+    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
+    return table === "nurturing_executions" || table === "interactions"
+      ? new Response(null, { status: 204 })
+      : denied();
+  }, async submit => {
+    const response = await submit({}, { "x-cron-secret": "cron-teste" });
+    assertEquals(response.status, 200);
+    const stats = (await response.json()).stats;
+    assertEquals(stats.processed, 1);
+    assertEquals(stats.advanced, 1);
+    assertEquals(envios, [{ number: "5511999990000", text: "Ola, tudo bem?" }]);
+    assertEquals(escritas.includes("interactions"), true);
+    assertEquals(escritas.includes("nurturing_executions"), true);
+  }, false, base => ({ EVOLUTION_API_URL: base, EVOLUTION_API_KEY: "evolution-teste", EVOLUTION_INSTANCE_NAME: "teste" }));
+});
+
+Deno.test("nurturing nao avanca passo de WhatsApp quando o provedor nao confirma", async () => {
+  const pausas: string[] = [];
+  await withHandler("nurturing-runner", async req => {
+    const url = new URL(req.url);
+    const table = url.pathname.split("/").pop()!;
+    if (req.method === "GET" && table === "nurturing_executions") return Response.json([
+      { id: "exec-zap", user_id: owner, contact_id: contact, workflow_id: "zap", current_step: 0 },
+    ]);
+    if (req.method === "GET" && table === "nurturing_workflows") return Response.json([
+      { id: "zap", steps: [{ type: "whatsapp", content: "Ola" }, { type: "wait", delay_days: 2 }] },
+    ]);
+    if (req.method === "GET" && table === "contacts") return Response.json([
+      { id: contact, first_name: "Maria", last_name: null, email: "maria@example.test" },
+    ]);
+    if (req.method === "GET" && table === "contact_phones") return Response.json([
+      { contact_id: contact, numero_normalizado: "5511999990000", is_primary: true, is_whatsapp: true },
+    ]);
+    if (req.method === "POST" && url.pathname.startsWith("/message/sendText/")) {
+      return Response.json({ status: "PENDING" });
+    }
+    if (req.method === "POST") pausas.push(await req.text());
+    if (table === "nurturing_executions" && req.method === "PATCH") return claimOk("exec-claim");
+    return url.pathname.endsWith("/nurturing_executions") ? new Response(null, { status: 204 }) : denied();
+  }, async submit => {
+    const response = await submit({}, { "x-cron-secret": "cron-teste" });
+    assertEquals(response.status, 200);
+    const stats = (await response.json()).stats;
+    assertEquals(stats.failed, 1);
+    assertEquals(stats.advanced, 0);
+    assertEquals(pausas.length, 1, JSON.stringify(pausas));
+    assertEquals(pausas[0].includes("WhatsApp nao confirmado"), true, JSON.stringify(pausas));
+  }, false, base => ({ EVOLUTION_API_URL: base, EVOLUTION_API_KEY: "evolution-teste", EVOLUTION_INSTANCE_NAME: "teste" }));
 });

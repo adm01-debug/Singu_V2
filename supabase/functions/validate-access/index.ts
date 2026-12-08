@@ -3,6 +3,7 @@ import { jsonError, jsonOk, handleCorsAndMethod, withAuth, guardBody } from "../
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { z } from "npm:zod@3.23.8";
+import { avaliarAcesso, geolocalizacaoDoRequest, ipDoRequest, MENSAGENS_RECUSA } from "./politica.ts";
 
 const bodySchema = z.object({
   ip:         z.string().ip().max(45).optional(),
@@ -21,7 +22,7 @@ Deno.serve(async (req) => {
   if (authResult instanceof Response) return authResult;
   const userId = authResult;
 
-  const rl = limiter.check(userId, req);
+  const rl = await limiter.checkAsync(userId, req);
   if (rl) return rl;
 
   const { body: raw, error: bodyError } = await guardBody(req, 16 * 1024);
@@ -32,7 +33,13 @@ Deno.serve(async (req) => {
     if (!parsed.success) {
       return jsonError(parsed.error.issues[0]?.message ?? "Invalid request body", 400, req);
     }
-    const { ip, country, city, user_agent } = parsed.data;
+    // FLX-16/N-6/AQ-4: IP e pais vem do servidor. O corpo e so fallback:
+    // aceitar o valor do cliente permitia omitir o campo e furar o bloqueio.
+    const geo = geolocalizacaoDoRequest(req.headers);
+    const ip = ipDoRequest(req.headers) ?? parsed.data.ip ?? null;
+    const country = geo.country ?? parsed.data.country ?? null;
+    const city = geo.city ?? parsed.data.city;
+    const user_agent = parsed.data.user_agent ?? req.headers.get("user-agent")?.slice(0, 512);
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -48,42 +55,38 @@ Deno.serve(async (req) => {
 
     if (!settings) return jsonOk({ allowed: true, reason: "no_settings" }, req);
 
-    // IP restriction check
-    if (settings.enable_ip_restriction && ip) {
+    let whitelist: string[] = [];
+    if (settings.enable_ip_restriction) {
       const { data: allowedIPs } = await supabase
         .from("ip_whitelist")
         .select("ip_address")
         .eq("user_id", userId)
         .eq("is_active", true);
-
-      if (Array.isArray(allowedIPs) && allowedIPs.length > 0) {
-        const isAllowed = allowedIPs.some(r => r.ip_address === ip);
-        if (!isAllowed) {
-          await bestEffortWrite(supabase.from("access_blocked_log").insert({
-            user_id: userId, ip_address: ip, reason: "ip_not_whitelisted", user_agent,
-          }), "access_blocked_log insert error:");
-          return jsonOk({ allowed: false, reason: "ip_blocked" }, req);
-        }
-      }
+      whitelist = Array.isArray(allowedIPs) ? allowedIPs.map((r) => r.ip_address as string) : [];
     }
-
-    // Geo-blocking check
-    if (settings.enable_geo_blocking && country) {
+    let paisesPermitidos: string[] = [];
+    if (settings.enable_geo_blocking) {
       const { data: allowedCountries } = await supabase
         .from("geo_allowed_countries")
         .select("country_code")
         .eq("user_id", userId)
         .eq("is_active", true);
+      paisesPermitidos = Array.isArray(allowedCountries)
+        ? allowedCountries.map((c) => String(c.country_code).toUpperCase())
+        : [];
+    }
 
-      if (Array.isArray(allowedCountries) && allowedCountries.length > 0) {
-        const isAllowed = allowedCountries.some(c => c.country_code === country);
-        if (!isAllowed) {
-          await bestEffortWrite(supabase.from("access_blocked_log").insert({
-            user_id: userId, ip_address: ip, country_code: country, city, reason: "geo_blocked", user_agent,
-          }), "access_blocked_log insert error:");
-          return jsonOk({ allowed: false, reason: "geo_blocked" }, req);
-        }
-      }
+    const resultado = avaliarAcesso(settings, { ip, country }, whitelist, paisesPermitidos);
+    if (!resultado.allowed) {
+      await bestEffortWrite(supabase.from("access_blocked_log").insert({
+        user_id: userId,
+        ip_address: ip,
+        country_code: country,
+        city,
+        user_agent,
+        reason: resultado.reason.replace("_blocked", "_not_whitelisted").replace("_indisponivel", "_unavailable"),
+      }), "access_blocked_log insert error:");
+      return jsonOk({ allowed: false, reason: resultado.reason, message: MENSAGENS_RECUSA[resultado.reason] }, req);
     }
 
     return jsonOk({ allowed: true }, req);

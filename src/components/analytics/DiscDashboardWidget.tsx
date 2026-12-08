@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { Brain, Users } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useDiscDashboardView } from '@/hooks/useDiscDashboardView';
+import { useDiscProfileConfig } from '@/hooks/useDiscProfileConfig';
 import { cn } from '@/lib/utils';
 
 interface DiscRecord {
@@ -32,6 +35,8 @@ const DISC_LABELS: Record<string, string> = {
 
 export function DiscDashboardWidget() {
   const { data, isLoading, error } = useDiscDashboardView();
+  const [openProfile, setOpenProfile] = useState<string | null>(null);
+  const { data: profileConfig } = useDiscProfileConfig(openProfile ?? undefined);
 
   if (isLoading) {
     return (
@@ -90,7 +95,13 @@ export function DiscDashboardWidget() {
             const colorClass = DISC_COLORS[profile] || 'bg-muted';
 
             return (
-              <div key={r.profile_type || i} className="space-y-1.5">
+              <Collapsible
+                key={r.profile_type || i}
+                open={openProfile === profile}
+                onOpenChange={(open) => setOpenProfile(open ? profile : null)}
+                className="space-y-1.5"
+              >
+                <CollapsibleTrigger className="w-full text-left" aria-label={`Abrir guia tatico do perfil ${profile}`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className={cn('w-3 h-3 rounded-full', colorClass)} />
@@ -103,6 +114,7 @@ export function DiscDashboardWidget() {
                     <span className="text-xs text-muted-foreground w-8 text-right">{pct}%</span>
                   </div>
                 </div>
+                </CollapsibleTrigger>
                 <Progress value={pct} className="h-2" />
                 {(r.conversion_rate != null || r.avg_deal_size != null) && (
                   <div className="flex gap-4 text-xs text-muted-foreground pl-5">
@@ -114,7 +126,27 @@ export function DiscDashboardWidget() {
                     )}
                   </div>
                 )}
-              </div>
+                <CollapsibleContent className="pl-5 pt-1 text-xs text-muted-foreground space-y-1">
+                  {openProfile !== profile || !profileConfig ? (
+                    <span>{openProfile === profile ? 'Carregando guia tatico...' : 'Toque no perfil para ver o guia tatico de vendas.'}</span>
+                  ) : (
+                    <>
+                      <p className="text-foreground">{profileConfig.short_description}</p>
+                      <p><strong className="text-foreground">Motor:</strong> {profileConfig.core_drive}</p>
+                      <p><strong className="text-foreground">Sob pressao:</strong> {profileConfig.under_pressure}</p>
+                      {profileConfig.opening_strategies?.length > 0 && (
+                        <p><strong className="text-foreground">Abertura:</strong> {profileConfig.opening_strategies.join(' / ')}</p>
+                      )}
+                      {profileConfig.closing_techniques?.length > 0 && (
+                        <p><strong className="text-foreground">Fechamento:</strong> {profileConfig.closing_techniques.join(' / ')}</p>
+                      )}
+                      {profileConfig.avoid_words?.length > 0 && (
+                        <p><strong className="text-foreground">Evite:</strong> {profileConfig.avoid_words.join(', ')}</p>
+                      )}
+                    </>
+                  )}
+                </CollapsibleContent>
+              </Collapsible>
             );
           })}
         </div>

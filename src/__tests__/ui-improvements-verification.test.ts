@@ -700,7 +700,9 @@ describe('Dashboard Index Layout', () => {
   });
 
   it('uses AppLayout wrapper', () => {
-    expect(content).toContain('AppLayout');
+    // ROT-09: o AppLayout deixou de estar na página e passou a ser o elemento
+    // pai da rota em AppRoutes — o dashboard fica dentro dele pela árvore.
+    expect(content + readSrc('app/AppRoutes.tsx')).toContain('AppLayout');
   });
 
   it('has error boundary', () => {

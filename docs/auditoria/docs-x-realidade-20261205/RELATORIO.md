@@ -984,7 +984,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### SEGU-070 · [baixo] Aprovação de reset de senha pelo admin: produtor do pedido e ação real de reset
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:377, docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md:51, docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md:87, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:70
 - Status declarado nos docs: parcial (VITRINE) em 3 fontes; HF-27 abandonado/DESCONECTADO.
-- Evidência: src/hooks/usePasswordResetRequests.ts:30 e :42 só fazem update de status. Nenhum insert em password_reset_requests em src ou em supabase/functions, ou seja, ninguém cria os pedidos. A tela está montada via AccessSecurityManager.tsx:3 (PasswordResetApproval).
+- Evidência: src/hooks/usePasswordResetRequests.ts:30 e :42 só fazem update de status. Nenhum insert em password_reset_requests em src ou em supabase/functions, ou seja, ninguém cria os pedidos. A tela está montada em src/pages/admin/AdminSegurancaPage.tsx (PasswordResetApproval); o wrapper AccessSecurityManager foi removido em 07b1902 por ser órfão.
 - O que falta: Criar o produtor dos pedidos e fazer a aprovação disparar o reset por uma edge com service_role. Ou retirar a tela.
 
 ### SEGU-165 · [baixo] Policy escopada em realtime.messages (realtime.topic() LIKE '%uid%')
@@ -996,7 +996,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### SEGU-177 · [baixo] /seguranca '5/5 camadas' conta configurado, não efetivo
 - Fontes: docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md:114
 - Status declarado nos docs: implementado (com ressalva)
-- Evidência: src/components/security/SecurityDashboard.tsx:31-37 conta flags configuradas (settings.enable_device_detection, isEnabled etc.) e a linha 46 mostra '{activeCount}/5 camadas ativas'. O componente é usado em src/pages/Security.tsx e em AccessSecurityManager.tsx.
+- Evidência: src/components/security/SecurityDashboard.tsx:31-37 conta flags configuradas (settings.enable_device_detection, isEnabled etc.) e a linha 46 mostra '{activeCount}/5 camadas ativas'. O componente é usado em src/pages/Security.tsx e em src/pages/admin/AdminSegurancaPage.tsx.
 - O que falta: Calcular a partir de sinal efetivo ou trocar o rótulo para 'configuradas'.
 
 ### SEGU-178 · [baixo] Policy com nome enganoso em system_health_snapshots
@@ -2769,7 +2769,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-285 · [baixo] Banner de cadastro de MFA e órfãos diversos
 - Fontes: docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:83
 - Status declarado nos docs: implementado (AR; OK), com ressalva sobre duplicatas
-- Evidência: MFAEnrollmentBanner está montado em src/pages/configuracoes/ConfigSecurityTab.tsx. Continuam órfãos (grep só acha o próprio arquivo): AccessSecurityManager, PasswordResetApproval, EmailPipelineStatus e src/pages/admin/TelemetryTable.tsx.
+- Evidência: MFAEnrollmentBanner está montado em src/pages/configuracoes/ConfigSecurityTab.tsx. Continuavam órfãos em 05/12: AccessSecurityManager, PasswordResetApproval, EmailPipelineStatus e src/pages/admin/TelemetryTable.tsx. Resolvido depois: AccessSecurityManager e TelemetryTable foram removidos em 07b1902 (conteúdo já vivo em Security.tsx/SecurityDashboard/AdminSegurancaPage e AdminTelemetria).
 - O que falta: Apagar ou montar os órfãos que restam.
 
 ### FRON-286 · [baixo] Biblioteca de UX não usada
@@ -3417,16 +3417,16 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Evidência: src/app/AppRoutes.tsx:199 registra /admin/permissions (P.PermissionsPage). grep '/admin/permissions' só acha AppRoutes e pageTitles.ts:55. Nenhum link nem item de menu aponta para ela. 'Permissões' no menu leva a /admin/role-permissions.
 - O que falta: Remover a rota /admin/permissions e PermissionsPage.tsx, ou juntar as duas páginas e linkar a que ficar.
 
-### FRON-270 · [baixo] TelemetryTable órfã
+### FRON-270 · [baixo] TelemetryTable órfã (arquivo removido em 07b1902; a aba viva é /admin/telemetria → AdminTelemetria.tsx)
 - Fontes: docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md:208, docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md:69
 - Status declarado nos docs: abandonado / desconhecido
-- Evidência: grep TelemetryTable em src só encontra a própria definição em src/pages/admin/TelemetryTable.tsx:28,33. Nenhum import.
+- Evidência: grep TelemetryTable em src só encontrava a própria definição em src/pages/admin/TelemetryTable.tsx (removido em 07b1902). A tabela viva é src/pages/AdminTelemetria.tsx.
 - O que falta: Religar em AdminTelemetria ou apagar.
 
-### FRON-271 · [baixo] AccessSecurityManager e PasswordResetApproval órfãos
+### FRON-271 · [baixo] AccessSecurityManager e PasswordResetApproval órfãos (AccessSecurityManager removido em 07b1902; PasswordResetApproval vivo em AdminSegurancaPage)
 - Fontes: docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md:209, docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md:70, docs·contexto/codigo/baseline.json:1160
 - Status declarado nos docs: abandonado / desconhecido
-- Evidência: grep em src (fora de testes): AccessSecurityManager só aparece em src/components/admin/AccessSecurityManager.tsx; PasswordResetApproval só em PasswordResetApproval.tsx e em AccessSecurityManager.tsx. Nenhuma rota ou página importa os dois.
+- Evidência: grep em src (fora de testes): AccessSecurityManager só aparecia em src/components/admin/AccessSecurityManager.tsx (removido em 07b1902); PasswordResetApproval é importado por src/pages/admin/AdminSegurancaPage.tsx.
 - O que falta: Apagar AccessSecurityManager.tsx e PasswordResetApproval.tsx, ou montá-los se tiverem função diferente das telas já em uso.
 
 ### FRON-272 · [baixo] Widget EmailPipelineStatus órfão (dashboards admin)

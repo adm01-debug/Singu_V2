@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, TrendingUp, Users, Split, Merge, UserPlus, Scale } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { toast } from 'sonner';
 import type { TerritoryRecommendation } from '@/hooks/useTerritoryOptimization';
 
 const TYPE_ICON: Record<TerritoryRecommendation['type'], React.ElementType> = {
@@ -65,17 +65,21 @@ export function TerritoryRecommendationCard({ rec, index }: Props) {
           <span>{rec.impact}</span>
         </div>
 
-        <Button
-          size="sm"
-          variant="outline"
-          className="w-full mt-auto"
-          onClick={() => toast.info('Aplicação automática em breve', {
-            description: 'Por enquanto execute manualmente em Territórios ou Rodízio.',
-          })}
-        >
-          Aplicar
-          <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-        </Button>
+        {rec.territory_id ? (
+          <Button size="sm" variant="outline" className="w-full mt-auto" asChild>
+            <Link to={"/territorios?editar=" + encodeURIComponent(rec.territory_id)}>
+              Revisar territ\u00f3rio
+              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        ) : (
+          <Button size="sm" variant="outline" className="w-full mt-auto" asChild>
+            <Link to="/territorios?novo=1">
+              Criar territ\u00f3rio
+              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        )}
       </Card>
     </motion.div>
   );

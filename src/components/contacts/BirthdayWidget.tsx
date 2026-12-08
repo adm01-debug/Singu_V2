@@ -39,7 +39,7 @@ export function BirthdayWidget() {
       <CardContent>
         <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
           {birthdays.map((contact, i) => {
-            const date = contact.birthday || contact.data_nascimento;
+            const date = contact.birthday;
             return (
               <Link 
                 key={i} 

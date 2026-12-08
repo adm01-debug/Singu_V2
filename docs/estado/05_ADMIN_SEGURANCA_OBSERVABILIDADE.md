@@ -205,8 +205,8 @@ O handler original (removido) não usava `withAuth`, `withAuthOrServiceRole` nem
 |---|---|
 | `AdminObservability` / `src/pages/admin/Observability.tsx` | Exportado em `src/app/lazyPages.tsx:3`; **nenhuma rota** o consome (`grep -rn "AdminObservability" src/` → 1 resultado, a própria definição). Ainda contém métricas hardcoded (`:59`, `:70`, `:81`) e consulta colunas inexistentes `captured_at`/`avg_latency_ms` (`:22`) |
 | `src/pages/AdminConexoesLogs.tsx` | Página completa (304 linhas) **fora** de `lazyPages.tsx` e de `AppRoutes.tsx`. É o destino do link "Ver logs unificados" em `src/pages/AdminConexoes.tsx:44` → **link morto**, cai no catch-all `src/app/AppRoutes.tsx:181` |
-| `src/pages/admin/TelemetryTable.tsx` | Não referenciado por nenhuma rota nem por `lazyPages.tsx` |
-| `src/components/admin/AccessSecurityManager.tsx` | Zero consumidores; arrasta consigo `src/components/admin/PasswordResetApproval.tsx:8` (importado apenas por ele, `AccessSecurityManager.tsx:3`) |
+| `src/pages/AdminTelemetria.tsx` | Tabela de telemetria viva, ligada em `/admin/telemetria` (o antigo `admin/TelemetryTable.tsx` foi removido em 07b1902) |
+| `src/pages/admin/AdminSegurancaPage.tsx` | Página viva de `/admin/seguranca`; consome `src/components/admin/PasswordResetApproval.tsx` (o wrapper `AccessSecurityManager` foi removido em 07b1902) |
 | `src/components/admin/EmailPipelineStatus.tsx` | Zero consumidores |
 | `src/hooks/useRBAC.tsx` | Zero consumidores |
 | `src/hooks/useFeatureFlag.ts` (`useFeatureFlag`) | Zero consumidores |
@@ -258,10 +258,10 @@ O handler original (removido) não usava `withAuth`, `withAuthOrServiceRole` nem
 `src/hooks/useAuth.tsx`, `src/hooks/useMFAGuard.ts`, `src/hooks/useIsAdmin.ts`, `src/hooks/useRBAC.tsx`, `src/hooks/use2FA.ts`, `src/hooks/useWebAuthn.ts`, `src/hooks/useAllowedIPs.ts`, `src/hooks/useAccessSecurity.ts`, `src/hooks/usePasswordResetRequests.ts`, `src/hooks/useDeviceDetection.ts`, `src/components/auth/MFAGuard.tsx`, `src/components/admin/RequireAdmin.tsx`, `src/components/security/{SecurityDashboard,TwoFactorSetup,PasskeyManager,IPRestrictionManager,GeoBlockingManager}.tsx`, `src/pages/{Auth,Security,ResetPassword,SSOCallbackPage}.tsx`
 
 **Admin (páginas)**
-`src/pages/{AdminDashboard,AdminTelemetria,AdminSchemaDrift,AdminFieldMapping,AdminEmailDiagnostics,AdminVoiceDiagnostics,AdminLuxConfig,AdminSecretsManagement,AdminConexoes,AdminConexoesLogs,AdminAuditTrail,AdminKnowledgeExport,DocsPage,RolesPage,PermissionsPage,RolePermissionsPage,StatusPage}.tsx`, `src/pages/admin/{AdminSegurancaPage,ErrorBudget,ErrorLogs,ComponentGallery,FeatureFlagsPage,InsightFeedbackAnalytics,BehavioralRegenAudit,Observability,TelemetryTable}.tsx`
+`src/pages/{AdminDashboard,AdminTelemetria,AdminSchemaDrift,AdminFieldMapping,AdminEmailDiagnostics,AdminVoiceDiagnostics,AdminLuxConfig,AdminSecretsManagement,AdminConexoes,AdminConexoesLogs,AdminAuditTrail,AdminKnowledgeExport,DocsPage,RolesPage,PermissionsPage,RolePermissionsPage,StatusPage}.tsx`, `src/pages/admin/{AdminSegurancaPage,ErrorBudget,ErrorLogs,ComponentGallery,FeatureFlagsPage,InsightFeedbackAnalytics,BehavioralRegenAudit,Observability}.tsx`
 
 **Admin (componentes)**
-`src/components/admin/` — inventário completo listado; leitura detalhada de `AdminSidebar.tsx`, `AdminQuickActions.tsx`, `SystemHealthWidget.tsx`, `MttaAutoAckHeartbeatCard.tsx`, `RpcPerfCard.tsx`, `AccessSecurityManager.tsx`, `PasswordResetApproval.tsx`
+`src/components/admin/` — inventário completo listado; leitura detalhada de `AdminSidebar.tsx`, `AdminQuickActions.tsx`, `SystemHealthWidget.tsx`, `MttaAutoAckHeartbeatCard.tsx`, `RpcPerfCard.tsx`, `PasswordResetApproval.tsx`
 
 **Hooks de observabilidade**
 `src/hooks/{useErrorBudget,useErrorLogs,useHealthAlerts,useSchemaDriftAlerts,useSecretRotation,useSlowQueryDetector,useTelemetryExport,useAiGatewayHealth,useRpcPerfStats,useEmailPipelineHealth,useVoiceAIHealth,useConnections,useIncomingWebhooks,useConnectionAnomalies,useWebhookDlq,useSmartNotifications,useFeatureFlag,useCircuitBreakerHandler}.ts(x)`

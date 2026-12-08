@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { scopedCorsHeaders, requireCronCaller } from "../_shared/auth.ts";
+import { scopedCorsHeaders, requireCronSecretOrAuth, timingSafeStringEqual } from "../_shared/auth.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 
 
@@ -16,7 +16,7 @@ import { fetchAPI } from "../_shared/fetch-utils.ts";
  *  - Rate limit: DELAY_MS entre chamadas à edge function `generate-behavioral-profile`.
  *
  * Segurança:
- *  - Autenticacao por credencial interna de cron (x-cron-secret, x-cron-key, x-internal-key ou service role).
+ *  - Autenticação: `x-cron-secret` (CRON_SECRET) ou JWT de usuário autenticado.
  *  - Não retorna dados de contato — apenas contagens agregadas.
  */
 
@@ -24,6 +24,8 @@ const DOWN_THRESHOLD = 3;
 const BATCH_SIZE = 20;
 const MIN_INTERVAL_MIN = 30;
 const DELAY_MS = 800;
+const FB_PAGE_SIZE = 1000;
+const FB_MAX_PAGES = 50;
 
 Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
@@ -37,26 +39,41 @@ Deno.serve(async (req) => {
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
     if (!SERVICE_KEY || !SUPABASE_URL) return jsonWithCors({ error: 'Configuração ausente' }, 500);
 
-    // EF-15: a chamada do cron era recusada porque exigia x-cron-secret E x-cron-key na mesma
-    // requisicao. Agora basta uma credencial interna valida (x-cron-secret, x-cron-key,
-    // x-internal-key ou Bearer service role).
-    const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
-    const cronCheck = await requireCronCaller(req);
-    if (cronCheck) return cronCheck;
+    // Chamada interna (service role) vem da própria stack; as demais exigem
+    // x-cron-secret OU JWT válido, pelo mesmo guard usado pelas outras edges de cron.
+    const internalKey = req.headers.get('x-internal-key') ?? '';
+    const internalKeyValid = Boolean(internalKey) && await timingSafeStringEqual(internalKey, SERVICE_KEY);
+    if (!internalKeyValid) {
+      const guard = await requireCronSecretOrAuth(req);
+      if (guard instanceof Response) return guard;
+    }
 
-    // 1) Buscar feedback negativo dos últimos 30 dias
+    const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
+
+    // 1) Buscar feedback negativo dos ?ltimos 30 dias.
+    // O PostgREST devolve no m?ximo 1000 linhas por request: sem paginar, os
+    // contatos al?m da primeira p?gina nunca chegavam ao threshold e ficavam
+    // sem rean?lise (falha silenciosa).
     const cutoff = new Date(Date.now() - 30 * 86400_000).toISOString();
-    const { data: fbRows, error: fbErr } = await supabase
-      .from('behavioral_insight_feedback')
-      .select('contact_id, user_id, vote, created_at')
-      .gte('created_at', cutoff)
-      .eq('vote', -1);
-    if (fbErr) { console.error("auto-rebatch-behavioral feedback read error:", fbErr); return jsonWithCors({ error: "Internal server error" }, 500); }
+    const fbRows: Array<{ contact_id: string; user_id: string; created_at: string }> = [];
+    for (let page = 0; page < FB_MAX_PAGES; page++) {
+      const { data: batch, error: fbErr } = await supabase
+        .from('behavioral_insight_feedback')
+        .select('contact_id, user_id, vote, created_at')
+        .gte('created_at', cutoff)
+        .eq('vote', -1)
+        .order('id', { ascending: true })
+        .range(page * FB_PAGE_SIZE, page * FB_PAGE_SIZE + FB_PAGE_SIZE - 1);
+      if (fbErr) { console.error("auto-rebatch-behavioral feedback read error:", fbErr); return jsonWithCors({ error: "Internal server error" }, 500); }
+      const lot = (batch ?? []) as Array<{ contact_id: string; user_id: string; created_at: string }>;
+      fbRows.push(...lot);
+      if (lot.length < FB_PAGE_SIZE) break;
+    }
 
     // 2) Agregar por contato: contagem + último feedback negativo
     interface Agg { down: number; lastFb: string; userId: string }
     const agg = new Map<string, Agg>();
-    for (const r of (fbRows ?? []) as Array<{ contact_id: string; user_id: string; created_at: string }>) {
+    for (const r of fbRows) {
       const cur = agg.get(r.contact_id) ?? { down: 0, lastFb: r.created_at, userId: r.user_id };
       cur.down += 1;
       if (r.created_at > cur.lastFb) cur.lastFb = r.created_at;
@@ -113,9 +130,9 @@ Deno.serve(async (req) => {
           headers: {
             'Content-Type': 'application/json',
             'x-internal-key': SERVICE_KEY,
+            'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
             'Authorization': 'Bearer ' + SERVICE_KEY,
             'apikey': SERVICE_KEY,
-            'x-cron-secret': Deno.env.get('CRON_SECRET') ?? '',
           },
           body: JSON.stringify({ contact_id: item.contact_id, user_id: item.userId }),
         });

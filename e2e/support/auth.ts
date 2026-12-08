@@ -14,10 +14,24 @@ export function requireWritableEnvironment(): void {
   );
 }
 
+/**
+ * Espera a URL pós-login sair de /auth.
+ *
+ * Uma única asserção de URL logo após o clique perde a corrida com o
+ * RequireAuth (src/hooks/useAuth.tsx:379-381): no primeiro render o contexto de
+ * auth ainda está `loading`, `user` é null e o redirect para /auth acontece
+ * antes de o listener SIGNED_IN rodar. Por isso o prazo é longo.
+ */
+export const AUTHENTICATED_URL = /\/(dashboard|index|interacoes|$)/;
+
+export async function waitForAuthenticatedUrl(page: Page, timeout = 45_000): Promise<void> {
+  await expect(page).toHaveURL(AUTHENTICATED_URL, { timeout });
+}
+
 export async function loginWithTestUser(page: Page): Promise<void> {
   await page.goto('/auth');
   await page.getByLabel(/e-?mail/i).fill(EMAIL!);
   await page.getByLabel(/^senha$/i).fill(PASS!);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|$)/, { timeout: 15_000 });
+  await waitForAuthenticatedUrl(page);
 }

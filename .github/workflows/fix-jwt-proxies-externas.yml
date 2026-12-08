@@ -12,6 +12,9 @@ name: Fix JWT proxies externas
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   fix-verify-jwt:
     runs-on: ubuntu-latest

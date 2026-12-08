@@ -28,12 +28,17 @@ COMPATIBILITY_MIGRATION="$ROOT/supabase/migrations/20261011125900_align_report_s
 PSQL+=(-v "compatibility_migration=$(node "$TESTS/prepare-sql.mjs" migration "$COMPATIBILITY_MIGRATION")")
 
 MAXV="$("${PSQL[@]}" -At -c "SELECT coalesce(max(version), '0') FROM supabase_migrations.schema_migrations")"
+# Pendente = versao do arquivo AUSENTE do ledger, nao "versao > max". Comparar com max()
+# escondia buraco no meio do historico: em 2026-12-07 o ledger de producao tinha 1153
+# linhas com max=20261207090305 enquanto o repo tinha 1194 migrations, e este gate
+# reportava 0 pendentes — as 45 migrations das branches absorvidas nunca eram aplicadas.
+APPLIED="$("${PSQL[@]}" -At -c "SELECT version FROM supabase_migrations.schema_migrations")"
 PENDING=()
 for m in "$ROOT"/supabase/migrations/*.sql; do
   v="$(basename "$m")"; v="${v%%_*}"
-  if [[ "$v" > "$MAXV" ]]; then PENDING+=("$m"); fi
+  if ! grep -qxF -- "$v" <<< "$APPLIED"; then PENDING+=("$m"); fi
 done
-echo "ledger remoto: $MAXV — migrations pendentes aplicadas em transação: ${#PENDING[@]}"
+echo "ledger remoto: $MAXV ($(wc -l <<< "$APPLIED") versoes) — migrations pendentes aplicadas em transacao: ${#PENDING[@]}"
 NORMALIZED=()
 for m in "${PENDING[@]}"; do
   name="$(basename "$m")"
@@ -55,11 +60,18 @@ for f in "$TESTS"/*.sql; do
     # "canceling statement due to statement timeout", mensagem que o retry abaixo
     # não reconhece — a execução falhava em vez de tentar de novo.
     echo "SET LOCAL statement_timeout = '190s';"
+    # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
+    # improvisados: o fixture roda em savepoint revertido, sem deixar tabela temporaria
+    # public.zz_* visivel para a verificacao de cobertura (que falhava com a tabela de
+    # uma execucao anterior da propria matriz).
+    echo 'SAVEPOINT fixture_side_effects;'
+    echo '-- probe:fixture-savepoint'
     echo "SELECT pg_advisory_xact_lock(hashtext('singu-rls-gate'));"
     echo "SET LOCAL lock_timeout = '5s';"
     echo "SET LOCAL statement_timeout = '60s';"
     for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
     echo "\\i '$WORK/body_$name'"
+    echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
     echo 'ROLLBACK;'
   } > "$WORK/run_$name"
 

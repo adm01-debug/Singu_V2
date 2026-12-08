@@ -52,6 +52,7 @@ export const CompanyListItem = React.memo(function CompanyListItem({
               src={company.logo_url} 
               alt={company.name} 
               className="w-10 h-10 rounded-lg object-cover" 
+              sizes="40px"
             />
           ) : (
             ((company.name || 'E').replace(/^\d+\s*[-–—]\s*/, '')[0] || 'E').toUpperCase()

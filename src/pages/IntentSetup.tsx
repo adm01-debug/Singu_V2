@@ -1,12 +1,11 @@
 import { Helmet } from "react-helmet-async";
-import { AppLayout } from "@/components/layout/AppLayout";
 import { Radar } from "lucide-react";
 import { SmartBackButton } from "@/components/navigation/SmartBackButton";
 import { PixelSetupCard } from "@/components/intent/PixelSetupCard";
 
 export default function IntentSetupPage() {
   return (
-    <AppLayout>
+    <>
       <Helmet>
         <title>Configurar pixel · Intent Data — SINGU</title>
         <meta name="description" content="Gere e gerencie pixels de rastreamento first-party de intenção." />
@@ -27,6 +26,6 @@ export default function IntentSetupPage() {
 
         <PixelSetupCard />
       </div>
-    </AppLayout>
+    </>
   );
 }

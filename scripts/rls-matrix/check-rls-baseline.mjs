@@ -136,10 +136,34 @@ for (const [tabela, esperado] of Object.entries(baseline.tabelas)) {
   }
 }
 
+// A persona authenticated_sem_role precisa continuar SEM papel (scripts/rls-matrix/README.md): com
+// papel ela mede outra pessoa e user_roles [authenticated_sem_role] 0 -> 1 sai daqui como "regressao
+// de exposicao", mandando procurar policy afrouxada onde o que mudou foi a conta de teste. O JWT
+// dela so enxerga as proprias linhas de user_roles, entao ver linha ali significa exatamente isso.
+if (baseline.tabelas.user_roles?.authenticated_sem_role === 0 && atual.user_roles?.authenticated_sem_role > 0) {
+  console.error(`##[error]PERSONA INVALIDA: a conta de TEST_USER_EMAIL tem ${atual.user_roles.authenticated_sem_role} papel(is) em user_roles; o perfil authenticated_sem_role exige zero. Nao e policy afrouxada (nao se resolve com --update): remova o papel da conta de CI usada pelo job rls-baseline ou use outra conta.`);
+  process.exit(1);
+}
+
 if (falhas.length) {
   console.error(`VERIFICACAO INCOMPLETA (${falhas.length}):\n  ${falhas.join('\n  ')}\n`);
   process.exit(1);
 }
+// A persona authenticated_sem_role precisa continuar sem papel (scripts/rls-matrix/README.md):
+// um papel concedido a ela muda o que varias tabelas mostram e sai daqui como "regressao de
+// exposicao", mandando procurar policy afrouxada onde o que mudou foi a conta de teste. Com o JWT
+// dela o PostgREST so devolve as proprias linhas de user_roles, entao ver linha ali significa
+// exatamente isso — nao e exposicao de policy, e --update nao e a saida.
+if (baseline.tabelas.user_roles?.authenticated_sem_role === 0 && atual.user_roles?.authenticated_sem_role > 0) {
+  console.error(`PERSONA INVALIDA: a conta de TEST_USER_EMAIL passou a ter ${atual.user_roles.authenticated_sem_role} papel(is) em user_roles.`);
+  console.error('O perfil authenticated_sem_role existe para medir o usuario logado SEM papel; com papel ele mede'
+    + ' outra persona, e as contagens das outras tabelas deixam de ser comparaveis com o baseline.');
+  console.error('Nao e exposicao de policy e nao se resolve com --update: tire o papel da conta de CI'
+    + ' (DELETE FROM public.user_roles WHERE user_id = <conta de CI>) ou aponte TEST_USER_EMAIL para'
+    + ' uma conta sem papel.');
+  process.exit(1);
+}
+
 if (melhorias.length) console.log(`exposicao reduzida (rode com --update para fixar):\n  ${melhorias.join('\n  ')}\n`);
 
 if (atualizar) {

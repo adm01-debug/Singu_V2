@@ -3,7 +3,7 @@ import { usePrefetch } from "@/components/navigation/PrefetchLink";
 import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
-  Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign,
+  Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -20,7 +20,10 @@ import { useEffect, useState, useCallback, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { SIDEBAR_PENDING_BADGES } from "@/components/layout/sidebarPendingBadges";
+import { SectionPendingTotalBadge } from "@/components/layout/SidebarPendingBadge";
 import { QuickAddMenuTrigger } from "@/components/quick-add/QuickAddMenuTrigger";
+import { VersionBadge } from "@/components/docs/VersionBadge";
+import { SidebarQuickAccess } from "@/components/layout/SidebarQuickAccess";
 
 const navSections = [
   {
@@ -31,6 +34,8 @@ const navSections = [
       { title: "Dashboard", url: "/", icon: LayoutDashboard },
       { title: "Empresas", url: "/empresas", icon: Building2 },
       { title: "Clientes 360", url: "/clientes", icon: Users },
+      { title: "Minha carteira", url: "/minha-carteira", icon: Briefcase },
+      { title: "Fila da IC", url: "/fila-ic", icon: ClipboardCheck, roles: ["inteligencia_comercial", "manager", "admin"] },
       { title: "Contatos", url: "/contatos", icon: Users },
       { title: "Pipeline", url: "/pipeline", icon: Kanban },
       { title: "Conversas", url: "/interacoes", icon: MessageSquare },
@@ -67,6 +72,8 @@ const navSections = [
     items: [
       { title: "Mapa", url: "/mapa-empresas", icon: MapPin },
       { title: "Territórios", url: "/territorios", icon: Globe },
+      { title: "Otimização de territórios", url: "/territory-optimization", icon: MapPin },
+      { title: "Rodízio", url: "/rodizio", icon: Users },
       { title: "Aprovações Follow-up", url: "/aprovacoes-follow-up", icon: MessageSquareCheck },
       { title: "ABM", url: "/abm", icon: Target },
       { title: "Lead Scoring", url: "/lead-scoring", icon: Gauge },
@@ -80,6 +87,8 @@ const navSections = [
        { title: "Landing Pages", url: "/landing-pages", icon: Globe },
        { title: "Sequências", url: "/sequencias", icon: ListFilter },
        { title: "Documentos", url: "/documentos", icon: BookOpen },
+       { title: "Campanhas", url: "/campanhas", icon: Megaphone },
+       { title: "SMS Marketing", url: "/sms-marketing", icon: MessageSquare },
        { title: "Assistente IA", url: "/assistente", icon: Bot },
     ],
   },
@@ -113,6 +122,12 @@ const adminSection = {
     { title: "Qualidade cadastral", url: "/admin/qualidade-cadastral", icon: FileWarning },
   ],
 };
+
+/** Item com `roles` só aparece para quem tem um desses papéis (a rota tem a mesma guarda). */
+function itemVisivelPorPapel(item: object, userRoles: readonly string[]): boolean {
+  const roles = 'roles' in item ? (item as { roles?: readonly string[] }).roles : undefined;
+  return !roles || roles.some((r) => userRoles.includes(r));
+}
 
 const COLLAPSED_KEY_PREFIX = "nexus-sidebar-sections";
 
@@ -211,6 +226,7 @@ function AppSidebarInner() {
 
       {/* ─── Navigation ─── */}
       <SidebarContent className="px-2" role="navigation" aria-label="Menu principal">
+        {!collapsed && <SidebarQuickAccess userId={user?.id} enabled={!rbacLoading && !rbacError} />}
         {visibleSections.map((section, sectionIdx) => {
           const isCollapsedSection = sectionCollapsed[section.key] && !collapsed;
           return (
@@ -226,6 +242,15 @@ function AppSidebarInner() {
                   <SidebarGroupLabel className="text-[10px] uppercase tracking-widest text-muted-foreground/70 pointer-events-none p-0 h-auto font-medium">
                     {section.label}
                   </SidebarGroupLabel>
+                  {(() => {
+                    const urls = section.items.map(i => i.url).filter(u => SIDEBAR_PENDING_BADGES[u]);
+                    if (urls.length === 0) return null;
+                    return (
+                      <span className="ml-auto mr-1">
+                        <SectionPendingTotalBadge urls={urls} tone={section.key === "principal" ? "alerta" : "neutro"} />
+                      </span>
+                    );
+                  })()}
                   <ChevronDown
                     className={cn(
                       "h-3 w-3 text-muted-foreground/30 transition-transform duration-200",
@@ -247,6 +272,7 @@ function AppSidebarInner() {
                 <SidebarMenu>
                   {section.items
                     .filter((item) => canAccessRoute(item.url, hasPermission, userRoles, rbacLoading, rbacError))
+                    .filter((item) => itemVisivelPorPapel(item, userRoles))
                     .map((item) => {
                     const isActive = item.url === "/"
                       ? location.pathname === "/"
@@ -317,7 +343,7 @@ function AppSidebarInner() {
               </div>
             )}
             <div className="px-2 pt-0.5">
-              <p className="text-[10px] text-muted-foreground/40 select-none">SINGU v2.0</p>
+              <VersionBadge />
             </div>
           </>
         )}

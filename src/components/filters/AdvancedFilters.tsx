@@ -1,4 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { toast } from 'sonner';
+import { Save } from 'lucide-react';
+import { saveCurrentFilter, listSavedFilters, type SavedFilter } from '@/hooks/useSavedFilters';
+import { useAuth } from '@/hooks/useAuth';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Filter, 
@@ -76,6 +80,29 @@ export function AdvancedFilters({
 }: AdvancedFiltersProps) {
   const [openFilter, setOpenFilter] = useState<string | null>(null);
   const [sortOpen, setSortOpen] = useState(false);
+  const [presets, setPresets] = useState<SavedFilter[]>([]);
+
+  const { user } = useAuth();
+  // Presets salvos pelo usuário (localStorage) — reaplicáveis com um clique (PD-10.3).
+  useEffect(() => {
+    try {
+      setPresets(listSavedFilters('contacts', user?.id));
+    } catch {
+      setPresets([]);
+    }
+  }, [user?.id]);
+
+  const salvarComoPreset = () => {
+    const nome = window.prompt('Nome do filtro salvo:');
+    if (!nome?.trim()) return;
+    const novo = saveCurrentFilter(nome.trim(), activeFilters, 'contacts', user?.id);
+    if (!novo) {
+      toast.error('Não foi possível salvar o filtro neste navegador.');
+      return;
+    }
+    setPresets(prev => [...prev, novo]);
+    toast.success('Filtro salvo', { description: `"${novo.name}" aparece em Presets.` });
+  };
 
   const activeFilterCount = Object.values(activeFilters).reduce(
     (acc, arr) => acc + arr.length,
@@ -294,15 +321,56 @@ export function AdvancedFilters({
 
         {/* Clear All */}
         {activeFilterCount > 0 && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={clearAllFilters}
-            className="h-9 text-muted-foreground hover:text-foreground"
-          >
-            <X className="w-3.5 h-3.5 mr-1" />
-            Limpar tudo
-          </Button>
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={salvarComoPreset}
+              className="h-9 text-muted-foreground hover:text-foreground"
+              title="Salvar a combinação atual como preset reaplicável"
+            >
+              <Save className="w-3.5 h-3.5 mr-1" />
+              Salvar filtro
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={clearAllFilters}
+              className="h-9 text-muted-foreground hover:text-foreground"
+            >
+              <X className="w-3.5 h-3.5 mr-1" />
+              Limpar tudo
+            </Button>
+          </>
+        )}
+        {presets.length > 0 && (
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="sm" className="h-9 text-muted-foreground hover:text-foreground">
+                <ChevronDown className="w-3.5 h-3.5 mr-1" />
+                Presets
+                <Badge variant="secondary" className="ml-1 rounded-full px-1.5 py-0 text-xs font-medium">{presets.length}</Badge>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-64 p-0" align="start">
+              <Command>
+                <CommandList>
+                  <CommandGroup heading="Filtros salvos">
+                    {presets.map(preset => (
+                      <CommandItem
+                        key={preset.id}
+                        value={preset.name}
+                        onSelect={() => onFiltersChange(preset.filters as Record<string, string[]>)}
+                      >
+                        <Check className="w-3.5 h-3.5 mr-1 opacity-0" />
+                        <span className="truncate">{preset.name}</span>
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
         )}
       </div>
 

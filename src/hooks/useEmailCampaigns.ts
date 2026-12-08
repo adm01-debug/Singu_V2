@@ -4,6 +4,7 @@ import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import type { TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { parseApiError } from '@/lib/errorMessages';
+import { useContactSegmentation, type FlattenedContactLike } from './useContactSegmentation';
 
 export interface EmailCampaign {
   id: string;
@@ -27,6 +28,7 @@ export interface EmailCampaign {
 export function useEmailCampaigns() {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const { matchesSegment } = useContactSegmentation();
   const key = ['email-campaigns', user?.id];
 
   const { data: campaigns = [], isLoading, error } = useQuery({
@@ -109,12 +111,43 @@ export function useEmailCampaigns() {
       const eligible = allContacts.filter(c => c.email && c.email.includes('@'));
       if (eligible.length === 0) throw new Error('Nenhum contato com email válido foi encontrado');
 
+      // FLX-01: o segmento salvo na campanha decide quem entra. Sem esse filtro,
+      // contato fora do segmento virava destinatário da campanha.
+      const { data: campaign, error: campaignError } = await supabase
+        .from('email_campaigns')
+        .select('segment_filter')
+        .eq('user_id', user.id)
+        .eq('id', campaignId)
+        .maybeSingle();
+      if (campaignError) throw campaignError;
+      const segmentFilter = (campaign?.segment_filter ?? null) as { logic?: 'and' | 'or'; filters?: string[] } | null;
+      const temSegmento = Array.isArray(segmentFilter?.filters) && segmentFilter!.filters!.length > 0;
+
+      let noSegmento = eligible;
+      if (temSegmento) {
+        const { data: fullRows, error: fullErr } = await supabase
+          .from('contacts')
+          .select('*')
+          .eq('user_id', user.id)
+          .not('email', 'is', null);
+        if (fullErr) throw fullErr;
+        const permitidos = new Set(
+          ((fullRows ?? []) as Record<string, unknown>[])
+            .filter((row) => matchesSegment(row as unknown as FlattenedContactLike, segmentFilter!))
+            .map((row) => row.id as string),
+        );
+        noSegmento = eligible.filter(c => permitidos.has(c.id));
+        if (noSegmento.length === 0) {
+          throw new Error('Nenhum contato do segmento da campanha tem email válido');
+        }
+      }
+
       const { data: existing, error: existingError } = await supabase.from('campaign_recipients')
         .select('contact_id').eq('user_id', user.id).eq('campaign_id', campaignId).limit(10000);
       if (existingError) throw existingError;
       const existingIds = new Set((existing ?? []).map(r => r.contact_id));
 
-      const toInsert = eligible
+      const toInsert = noSegmento
         .filter(c => !existingIds.has(c.id))
         .map(c => ({
           campaign_id: campaignId,
@@ -133,11 +166,11 @@ export function useEmailCampaigns() {
       }
 
       const { error: updError } = await supabase.from('email_campaigns').update({
-        total_recipients: eligible.length,
+        total_recipients: noSegmento.length,
       }).eq('user_id', user.id).eq('id', campaignId);
       if (updError) throw updError;
 
-      return { recipientsCount: eligible.length, newlyAdded: toInsert.length, deliveryConfirmed: false };
+      return { recipientsCount: noSegmento.length, newlyAdded: toInsert.length, deliveryConfirmed: false };
     },
     onSuccess: ({ recipientsCount, newlyAdded }) => {
       qc.invalidateQueries({ queryKey: key });

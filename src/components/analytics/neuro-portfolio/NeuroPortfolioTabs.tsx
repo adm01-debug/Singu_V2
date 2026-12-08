@@ -10,6 +10,7 @@ import {
   Tooltip, Legend, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
 } from 'recharts';
 import type { BrainSystem } from '@/types/neuromarketing';
+import { AccessibleChart } from '@/components/charts/AccessibleChart';
 
 interface Props {
   activeTab: string;
@@ -53,7 +54,7 @@ export function NeuroPortfolioTabs(props: Props) {
             </motion.div>
           ))}
         </div>
-        <Card><CardHeader className="pb-2"><CardTitle className="text-base">Estratégias Recomendadas para o Portfólio</CardTitle></CardHeader><CardContent><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><RadarChart data={strategyRadarData}><PolarGrid stroke="hsl(var(--border))" /><PolarAngleAxis dataKey="strategy" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }} /><PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: 'hsl(var(--muted-foreground))' }} /><Radar name="Relevância" dataKey="value" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.3} strokeWidth={2} /><Legend /></RadarChart></ResponsiveContainer></div></CardContent></Card>
+        <Card><CardHeader className="pb-2"><CardTitle className="text-base">Estratégias Recomendadas para o Portfólio</CardTitle></CardHeader><CardContent><AccessibleChart title="Estrat?gias recomendadas para o portf?lio" summary="Relev?ncia de cada estrat?gia no portf?lio, escala 0 a 100." data={strategyRadarData} columns={[{ key: 'strategy', label: 'Estrat?gia' }, { key: 'value', label: 'Relev?ncia' }]}><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><RadarChart data={strategyRadarData}><PolarGrid stroke="hsl(var(--border))" /><PolarAngleAxis dataKey="strategy" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }} /><PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: 'hsl(var(--muted-foreground))' }} /><Radar name="Relevância" dataKey="value" stroke="hsl(var(--primary))" fill="hsl(var(--primary))" fillOpacity={0.3} strokeWidth={2} /><Legend /></RadarChart></ResponsiveContainer></div></AccessibleChart></CardContent></Card>
       </TabsContent>
 
       <TabsContent value="brain" className="space-y-6">
@@ -79,7 +80,7 @@ export function NeuroPortfolioTabs(props: Props) {
       </TabsContent>
 
       <TabsContent value="chemistry" className="space-y-6">
-        <Card><CardHeader className="pb-2"><CardTitle className="text-base">Perfil Neuroquímico do Portfólio</CardTitle><CardDescription>Neuroquímicos dominantes baseados nos perfis comportamentais</CardDescription></CardHeader><CardContent><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={neurochemicalBarData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" tick={{ fill: 'hsl(var(--muted-foreground))' }} /><YAxis type="category" dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))' }} width={100} /><Tooltip content={({ active, payload }) => active && payload?.length ? <div className="bg-popover border rounded-lg p-2 shadow-soft"><p className="font-medium">{payload[0].payload.icon} {payload[0].payload.name}</p><p className="text-sm text-muted-foreground">{payload[0].value} contatos</p></div> : null} /><Bar dataKey="count" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} /></BarChart></ResponsiveContainer></div></CardContent></Card>
+        <Card><CardHeader className="pb-2"><CardTitle className="text-base">Perfil Neuroquímico do Portfólio</CardTitle><CardDescription>Neuroquímicos dominantes baseados nos perfis comportamentais</CardDescription></CardHeader><CardContent><AccessibleChart title="Perfil neuroqu?mico do portf?lio" summary="Neuroqu?micos dominantes por n?mero de contatos." data={neurochemicalBarData} columns={[{ key: 'name', label: 'Neuroqu?mico' }, { key: 'count', label: 'Contatos' }]}><div className="h-[300px]"><ResponsiveContainer width="100%" height="100%"><BarChart data={neurochemicalBarData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" tick={{ fill: 'hsl(var(--muted-foreground))' }} /><YAxis type="category" dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))' }} width={100} /><Tooltip content={({ active, payload }) => active && payload?.length ? <div className="bg-popover border rounded-lg p-2 shadow-soft"><p className="font-medium">{payload[0].payload.icon} {payload[0].payload.name}</p><p className="text-sm text-muted-foreground">{payload[0].value} contatos</p></div> : null} /><Bar dataKey="count" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} /></BarChart></ResponsiveContainer></div></AccessibleChart></CardContent></Card>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {neurochemicalBarData.slice(0, 4).map((item, index) => {
             const chemKey = Object.entries(NEUROCHEMICAL_INFO).find(([_, info]) => info.namePt === item.name)?.[0] as string | undefined;
