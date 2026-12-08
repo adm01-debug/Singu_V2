@@ -52,6 +52,11 @@ class Propor(unittest.TestCase):
                                   "POST": " ", "BIRTHDATE": ""}, ROT)
         self.assertEqual((p, extra, sum(rel.values())), ({}, {}, 0))
 
+    def test_pessoa_interna_fica_de_fora(self):
+        p, extra, rel = m.propor({"UF_CRM_1759251627262": "54470", "UF_CRM_1761322493192": "Maria",
+                                  "UF_CRM_1633540810438": "74"}, ROT)
+        self.assertEqual((p, extra, dict(rel)), ({}, {}, {"pessoa_interna": 1}))
+
     def test_vazio_no_singu(self):
         self.assertTrue(m.vazio_no_singu("lista", []))
         self.assertTrue(m.vazio_no_singu("texto", "  "))

@@ -13,7 +13,8 @@ Regras (decisão do dono em 08/12/2026, docs em _docs/.../05_FICHA_DA_PESSOA.md)
 Sem --aplicar é só simulação. Campos cuja coluna ainda não existe no banco (migration
 20261208130000 não aplicada) aparecem como "aguarda migration" e não são gravados.
 
-Variáveis: BITRIX_WEBHOOK_URL (webhook de entrada, só leitura de crm) e SINGU_DB_URL.
+Variáveis: SINGU_DB_URL e uma destas para ler o Bitrix: BITRIX_WEBHOOK_URL (webhook de entrada)
+ou BITRIX_MCP_URL (servidor MCP do Bitrix, ferramenta b24_call).
 """
 from __future__ import annotations
 
@@ -55,6 +56,9 @@ UF = {
     "nascimento": ("UF_CRM_1761322859041",),
     "naturalidade_uf": ("UF_CRM_1761326493366",),
 }
+# "PESSOA | CONTATO": colaborador, ex-colaborador, candidato a vaga. Pessoa interna: o dado pessoal
+# dela é do DP, não da ficha de cliente — fica fora da importação.
+UF_PESSOA_INTERNA = ("UF_CRM_1759251627262", "UF_CRM_1759262180118")
 SO_RELATORIO = {
     "religiao": "sem consentimento registrado no Bitrix",
     "cpf": "sem consentimento registrado no Bitrix",
@@ -63,6 +67,7 @@ SO_RELATORIO = {
     "perfil": "sem destino 1:1 na ficha (perfil é calculado pela IA)",
     "comportamental": "sem destino 1:1 na ficha (perfil é calculado pela IA)",
     "comentarios": "texto livre; fica no Bitrix",
+    "pessoa_interna": "colaborador/candidato marcado no Bitrix; dado pessoal é do DP",
 }
 SIGNOS = ["Áries", "Touro", "Gêmeos", "Câncer", "Leão", "Virgem", "Libra",
           "Escorpião", "Sagitário", "Capricórnio", "Aquário", "Peixes"]
@@ -125,6 +130,9 @@ def valores(contato: dict, chave: str, rotulos: dict) -> list[str]:
 def propor(contato: dict, rotulos: dict) -> tuple[dict, dict, Counter]:
     """Bitrix -> (campos do Singu, extras: facebook/parentes, contagem só-relatório)."""
     p, extra, so_rel = {}, {}, Counter()
+    if any(nao_vazio(contato.get(uf)) for uf in UF_PESSOA_INTERNA):
+        so_rel["pessoa_interna"] += 1
+        return p, extra, so_rel
     if v := valores(contato, "time", rotulos):
         p["time_futebol"] = titulo(v[0])
     if v := valores(contato, "signo", rotulos):
@@ -174,6 +182,8 @@ def propor(contato: dict, rotulos: dict) -> tuple[dict, dict, Counter]:
 
 # ── Bitrix ───────────────────────────────────────────────────────────────────
 def b24(webhook: str, metodo: str, params: dict) -> dict:
+    if webhook.rstrip("/").endswith("/mcp"):
+        return b24_mcp(webhook, metodo, params)
     url = f"{webhook.rstrip('/')}/{metodo}.json"
     corpo = json.dumps(params).encode()
     for tentativa in range(6):
@@ -189,10 +199,40 @@ def b24(webhook: str, metodo: str, params: dict) -> dict:
     raise RuntimeError(f"Bitrix não respondeu: {metodo}")
 
 
+def b24_mcp(url: str, metodo: str, params: dict) -> dict:
+    """Mesma chamada REST, via ferramenta b24_call do servidor MCP (JSON-RPC tools/call)."""
+    corpo = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+        "name": "b24_call", "arguments": {"method": metodo, "params": params,
+                                          "compact": True, "max_chars": 5_000_000}}}).encode()
+    for tentativa in range(6):
+        req = urllib.request.Request(url, data=corpo, headers={
+            "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+            "User-Agent": "singu-importador/1.0"})  # o padrão Python-urllib leva 403 da Cloudflare
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                bruto = r.read().decode()
+            if bruto.startswith("event:") or bruto.startswith("data:"):  # resposta em SSE
+                bruto = next(l[5:] for l in bruto.splitlines() if l.startswith("data:"))
+            resp = json.loads(bruto)
+            if "error" in resp:
+                raise RuntimeError(f"MCP: {resp['error']}")
+            texto = resp["result"]["content"][0]["text"]
+            dados = json.loads(texto)
+            if "error" in dados and "result" not in dados:
+                raise RuntimeError(f"Bitrix: {dados['error']}")
+            return dados
+        except (urllib.error.URLError, json.JSONDecodeError, RuntimeError):
+            if tentativa == 5:
+                raise
+            time.sleep(2 ** tentativa)
+    raise RuntimeError(f"Bitrix não respondeu: {metodo}")
+
+
 def ler_bitrix(webhook: str) -> tuple[list[dict], dict]:
     campos = b24(webhook, "crm.contact.fields", {})["result"]
     rotulos = {k: {str(i["ID"]): i["VALUE"] for i in v.get("items", [])} for k, v in campos.items()}
-    select = ["ID", "POST", "BIRTHDATE", "COMMENTS"] + sorted({uf for ufs in UF.values() for uf in ufs})
+    select = (["ID", "POST", "BIRTHDATE", "COMMENTS", *UF_PESSOA_INTERNA]
+              + sorted({uf for ufs in UF.values() for uf in ufs}))
     contatos, ultimo = [], 0
     while True:
         r = b24(webhook, "crm.contact.list", {"select": select, "order": {"ID": "ASC"},
@@ -223,9 +263,10 @@ def main() -> int:
     ap.add_argument("--aplicar", action="store_true", help="grava (sem isto é só simulação)")
     ap.add_argument("--lote", type=int, default=200)
     a = ap.parse_args()
-    webhook, dsn = os.environ.get("BITRIX_WEBHOOK_URL"), os.environ.get("SINGU_DB_URL")
+    webhook = os.environ.get("BITRIX_WEBHOOK_URL") or os.environ.get("BITRIX_MCP_URL")
+    dsn = os.environ.get("SINGU_DB_URL")
     if not webhook or not dsn:
-        print("defina BITRIX_WEBHOOK_URL e SINGU_DB_URL", file=sys.stderr)
+        print("defina SINGU_DB_URL e BITRIX_WEBHOOK_URL (ou BITRIX_MCP_URL)", file=sys.stderr)
         return 2
     import psycopg  # noqa: PLC0415 — só quando roda de verdade (os testes não precisam)
     from psycopg.types.json import Jsonb  # noqa: PLC0415
