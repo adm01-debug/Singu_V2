@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 168,
+ "total": 169,
  "por_camada": {
   "config": 1,
   "data": 46,
   "domain": 9,
   "integrations": 3,
   "lib": 88,
-  "python": 15,
+  "python": 16,
   "store": 1,
   "stores": 5
  },
@@ -152,6 +152,55 @@
     "__future__",
     "dataclasses",
     "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "b24",
+    "b24_mcp",
+    "colunas_existentes",
+    "ler_bitrix",
+    "limpa",
+    "main",
+    "nao_vazio",
+    "propor",
+    "sem_acento",
+    "signo_canonico",
+    "titulo",
+    "valores",
+    "vazio_no_singu"
+   ],
+   "linhas": 382,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "csv",
+    "datetime",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "sys",
+    "time",
+    "unicodedata",
+    "urllib"
    ],
    "rotas_http": 0,
    "usado_por": 0,
@@ -348,7 +397,7 @@
     "uf_do_cep",
     "Base"
    ],
-   "linhas": 543,
+   "linhas": 558,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

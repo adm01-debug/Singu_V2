@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "391dee53c1f7060198d1cd7c13f4a60bfb2f3e31",
+  "sha": "916e9a246e5921a0ad097f0b0b37f712097ab202",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-08 14:19 UTC",
-  "files_total": 4462,
-  "code_files": 3960,
-  "code_lines": 538434
+  "generated_at": "2026-12-08 16:44 UTC",
+  "files_total": 4465,
+  "code_files": 3963,
+  "code_lines": 539029
  },
  "version": "1.3.2",
- "facts_hash": "5ea62c366bbb05c2",
+ "facts_hash": "c13a5460d2075a35",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,11 +274,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1431,
+   ".sql": 1432,
    ".tsx": 1306,
    ".ts": 1048,
    ".mjs": 130,
-   ".py": 25,
+   ".py": 27,
    ".js": 18,
    ".cjs": 3
   },
@@ -6647,10 +6647,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261013000821_merge_records_atomically.sql"
+     },
+     {
+      "name": "time_futebol",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql"
      }
     ],
     "constraints": [
-     "constraint chk_departamento CHECK ( departamento IS NULL OR departamento = ANY (ARRAY[ 'Compras','Marketing','RH','Diretoria','Financeiro','Comercial','Gestão' ]) )"
+     "constraint chk_departamento CHECK ( departamento IS NULL OR departamento = ANY (ARRAY[ 'Compras','Marketing','RH','Diretoria','Financeiro','Comercial','Gestão' ]) )",
+     "constraint contacts_signo_valido CHECK ( signo IS NULL OR signo IN ('Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra', 'Escorpião','Sagitário','Capricórnio','Aquário','Peixes')) NOT VALID",
+     "constraint contacts_naturalidade_uf_valida CHECK ( naturalidade_uf IS NULL OR naturalidade_uf ~ '^[A-Z]{2}$') NOT VALID",
+     "constraint contacts_pets_lista CHECK ( jsonb_typeof(pets) = 'array') NOT VALID"
     ],
     "src": "supabase/migrations/20260110000002_baseline_compat_idempotente.sql",
     "comment": "",
@@ -49133,10 +49143,18 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261207140000_contatos_formacao_historico_religiao.sql"
+     },
+     {
+      "name": "rg_numero",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql"
      }
     ],
     "constraints": [
-     "CONSTRAINT contact_sensitive_personal_data_consentimento_obrigatorio CHECK (religiao IS NULL OR (religiao_consentimento_em IS NOT NULL AND religiao_consentimento_forma IS NOT NULL))"
+     "CONSTRAINT contact_sensitive_personal_data_consentimento_obrigatorio CHECK (religiao IS NULL OR (religiao_consentimento_em IS NOT NULL AND religiao_consentimento_forma IS NOT NULL))",
+     "constraint contact_sensitive_documentos_forma_valida CHECK ( documentos_consentimento_forma IS NULL OR documentos_consentimento_forma IN ('verbal','escrito','digital','outro')), ADD CONSTRAINT contact_sensitive_documentos_consentimento_obrigatorio CHECK ( (rg_numero IS NULL AND cnh_numero IS NULL) O …"
     ],
     "src": "supabase/migrations/20261207140000_contatos_formacao_historico_religiao.sql",
     "comment": "Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao ",
@@ -97734,6 +97752,7 @@
    "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
    "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
    "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
+   "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
   ],
@@ -113711,7 +113730,13 @@
    "table:company_regime_tributario": "Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real, ",
    "column:company_regime_tributario.ano_base": "Exercicio a que o regime se refere. O regime de um ano nao vale para o outro.",
    "column:company_regime_tributario.opcao_simples": "Opcao pelo Simples Nacional no ano-base (fonte: Receita/CNPJa).",
-   "column:company_regime_tributario.opcao_mei": "Opcao pelo MEI no ano-base (fonte: Receita/CNPJa)."
+   "column:company_regime_tributario.opcao_mei": "Opcao pelo MEI no ano-base (fonte: Receita/CNPJa).",
+   "column:contacts.time_futebol": "Time de futebol (lista do Bitrix UF_CRM_1633540810438 ou texto livre).",
+   "column:contacts.signo": "Signo do zodiaco, um dos 12 nomes canonicos.",
+   "column:contacts.naturalidade_uf": "UF de nascimento, 2 letras maiusculas.",
+   "column:contacts.pets": "Lista de pets: [{\"nome\": \"...\", \"especie\": \"...\"}].",
+   "column:contacts.presente_preferencia": "O que a pessoa gosta de ganhar (e o que evitar).",
+   "column:contacts.presentes_recebidos": "Presentes ja dados pela Promo (Bitrix UF_CRM_1639050698)."
   },
   "types_file": ""
  },
@@ -124783,8 +124808,8 @@
   },
   {
    "module": "scripts",
-   "files": 324,
-   "lines": 53341,
+   "files": 326,
+   "lines": 53818,
    "tables": [
     "__proto__",
     "a",
@@ -124991,7 +125016,7 @@
     "scripts/automation-tests/hooks.mjs",
     "scripts/automation-tests/inventory.mjs",
     "scripts/automation-tests/snapshot.mjs",
-    "scripts/ci/actions-kpi.mjs"
+    "scripts/bitrix/importar_ficha_pessoal_bitrix.py"
    ]
   },
   {
@@ -126803,8 +126828,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1225,
-   "lines": 126347,
+   "files": 1226,
+   "lines": 126465,
    "tables": [
     "audit_log",
     "users"
@@ -133019,10 +133044,14 @@
    "BITRIX_CLIENT_SECRET": [
     "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
+   "BITRIX_MCP_URL": [
+    "scripts/bitrix/importar_ficha_pessoal_bitrix.py"
+   ],
    "BITRIX_PORTAL_URL": [
     "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
    "BITRIX_WEBHOOK_URL": [
+    "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "supabase/functions/bitrix-outbound/index.ts",
     "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
@@ -133483,6 +133512,7 @@
     "scripts/maintenance/tests/configuration.mjs"
    ],
    "SINGU_DB_URL": [
+    "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "scripts/receita/preencher_receita_bigquery.py",
     "scripts/receita/renomear_pa_padrao.py"
    ],
@@ -149213,6 +149243,21 @@
     "table": "contacts",
     "column": "(tabela)",
     "rule": "constraint chk_departamento CHECK ( departamento IS NULL OR departamento = ANY (ARRAY[ 'Compras','Marketing','RH','Diretoria','Financeiro','Comercial','Gestão' ]) )"
+   },
+   {
+    "table": "contacts",
+    "column": "(tabela)",
+    "rule": "constraint contacts_signo_valido CHECK ( signo IS NULL OR signo IN ('Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra', 'Escorpião','Sagitário','Capricórnio','Aquário','Peixes')) NOT VALID"
+   },
+   {
+    "table": "contacts",
+    "column": "(tabela)",
+    "rule": "constraint contacts_naturalidade_uf_valida CHECK ( naturalidade_uf IS NULL OR naturalidade_uf ~ '^[A-Z]{2}$') NOT VALID"
+   },
+   {
+    "table": "contacts",
+    "column": "(tabela)",
+    "rule": "constraint contacts_pets_lista CHECK ( jsonb_typeof(pets) = 'array') NOT VALID"
    },
    {
     "table": "conversation_analyses",
@@ -169253,6 +169298,11 @@
     "table": "contact_sensitive_personal_data",
     "column": "(tabela)",
     "rule": "CONSTRAINT contact_sensitive_personal_data_consentimento_obrigatorio CHECK (religiao IS NULL OR (religiao_consentimento_em IS NOT NULL AND religiao_consentimento_forma IS NOT NULL))"
+   },
+   {
+    "table": "contact_sensitive_personal_data",
+    "column": "(tabela)",
+    "rule": "constraint contact_sensitive_documentos_forma_valida CHECK ( documentos_consentimento_forma IS NULL OR documentos_consentimento_forma IN ('verbal','escrito','digital','outro')), ADD CONSTRAINT contact_sensitive_documentos_consentimento_obrigatorio CHECK ( (rg_numero IS NULL AND cnh_numero IS NULL) O …"
    },
    {
     "table": "carrier_pracas",
@@ -275102,6 +275152,42 @@
     "entrypoint original não deve executar"
    ]
   },
+  "scripts/bitrix/importar_ficha_pessoal_bitrix.py": {
+   "path": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+   "lines": 382,
+   "exports": [
+    "def limpa",
+    "def sem_acento",
+    "def signo_canonico",
+    "def titulo",
+    "def nao_vazio",
+    "def valores",
+    "def propor",
+    "def b24",
+    "def b24_mcp",
+    "def ler_bitrix",
+    "def colunas_existentes",
+    "def vazio_no_singu",
+    "def main"
+   ],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "with urllib.request.urlopen(req, timeout=120) as r:",
+    "with urllib.request.urlopen(req, timeout=60) as r:"
+   ]
+  },
+  "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py": {
+   "path": "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py",
+   "lines": 68,
+   "exports": [
+    "class Propor"
+   ]
+  },
   "scripts/ci/actions-kpi.mjs": {
    "path": "scripts/ci/actions-kpi.mjs",
    "lines": 259,
@@ -278308,7 +278394,7 @@
   },
   "scripts/receita/renomear_pa_padrao.py": {
    "path": "scripts/receita/renomear_pa_padrao.py",
-   "lines": 543,
+   "lines": 558,
    "exports": [
     "def norm",
     "def inteiro",
@@ -278342,7 +278428,7 @@
   },
   "scripts/receita/test_renomear_pa_padrao.py": {
    "path": "scripts/receita/test_renomear_pa_padrao.py",
-   "lines": 77,
+   "lines": 89,
    "exports": [
     "class BaseFalsa",
     "def pa",
@@ -347601,6 +347687,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql": {
+   "path": "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
+   "lines": 118
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -348510,10 +348600,32 @@
   }
  },
  "git": {
-  "sha": "391dee53c1f7060198d1cd7c13f4a60bfb2f3e31",
+  "sha": "916e9a246e5921a0ad097f0b0b37f712097ab202",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "916e9a2",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): campos pessoais da ficha (time, signo, RG, CNH, saúde...) e importador do Bitrix (#596)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+     "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py",
+     "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql"
+    ]
+   },
+   {
+    "sha": "610b198",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(receita): renomear_pa_padrao aceita extra_data_rf em lista (#595)",
+    "files": [
+     "scripts/receita/renomear_pa_padrao.py",
+     "scripts/receita/test_renomear_pa_padrao.py"
+    ]
+   },
    {
     "sha": "391dee5",
     "date": "2026-12-08",
@@ -349469,62 +349581,20 @@
      "src/lib/chunkLoadError.test.ts",
      "src/lib/chunkLoadError.ts"
     ]
-   },
-   {
-    "sha": "7a84d9f",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: tela branca por chunk antigo após deploy recarrega sozinha (#521)",
-    "files": [
-     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-     "src/components/feedback/ErrorBoundary.tsx",
-     "src/lib/chunkLoadError.test.ts",
-     "src/lib/chunkLoadError.ts"
-    ]
-   },
-   {
-    "sha": "2bd8532",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: estágios reais do funil nos KPIs de fechamento, conversão e DISC (FRON-168, VEND-062) (#516)",
-    "files": [
-     "src/components/nlp/NLPConversionMetrics.tsx",
-     "src/domain/__tests__/relationshipStages.test.ts",
-     "src/domain/relationshipStages.ts",
-     "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
-     "src/hooks/useDISCConversionData.ts",
-     "src/hooks/useDashboardStats.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/automation.config.json",
+    5
+   ],
    [
     ".github/workflows/ci.yml",
     4
    ],
    [
-    "scripts/automation.config.json",
-    4
-   ],
-   [
     "src/pages/CustomerSuccess.tsx",
     4
-   ],
-   [
-    "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-    3
-   ],
-   [
-    "src/components/feedback/ErrorBoundary.tsx",
-    3
-   ],
-   [
-    "src/lib/chunkLoadError.test.ts",
-    3
-   ],
-   [
-    "src/lib/chunkLoadError.ts",
-    3
    ],
    [
     "supabase/functions/external-data/tables.ts",
@@ -349533,6 +349603,14 @@
    [
     "docs/contexto/regras/manual/regras.md",
     3
+   ],
+   [
+    "scripts/receita/renomear_pa_padrao.py",
+    2
+   ],
+   [
+    "scripts/receita/test_renomear_pa_padrao.py",
+    2
    ],
    [
     ".github/workflows/estado-real.yml",
@@ -349576,6 +349654,14 @@
    ],
    [
     "src/app/lazyPages.tsx",
+    2
+   ],
+   [
+    "src/components/feedback/ErrorBoundary.chunk.test.tsx",
+    2
+   ],
+   [
+    "src/components/feedback/ErrorBoundary.tsx",
     2
    ]
   ]

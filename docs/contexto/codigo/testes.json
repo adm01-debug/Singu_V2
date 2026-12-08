@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 374,
+ "total": 375,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
-  "pytest": 10,
+  "pytest": 11,
   "unit": 288
  },
  "onde_ficam": [
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 23
+   "arquivos": 24
   },
   {
    "padrao": "e2e/",
@@ -145,6 +145,13 @@
     "scripts/automation-tests/inventory.mjs",
     "scripts/automation-tests/snapshot.mjs"
    ],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py",
+   "tipo": "pytest",
+   "linhas": 68,
+   "testa": [],
    "casos": 0
   },
   {
@@ -533,7 +540,7 @@
   {
    "arquivo": "scripts/receita/test_renomear_pa_padrao.py",
    "tipo": "pytest",
-   "linhas": 77,
+   "linhas": 89,
    "testa": [],
    "casos": 0
   },

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1225,
+ "migrations": 1226,
  "seeds": [],
  "avisos": [
   "348 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -23499,6 +23499,27 @@
   },
   "contact_sensitive_personal_data": {
    "colunas": {
+    "cnh_categoria": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnh_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnh_validade": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "contact_id": {
      "tipo": "uuid",
      "nn": true,
@@ -23511,6 +23532,27 @@
      "nn": true,
      "pk": false,
      "default": "now()",
+     "ref": null
+    },
+    "documentos_consentimento_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "documentos_consentimento_evidencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "documentos_consentimento_forma": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "observacoes": {
@@ -23546,6 +23588,69 @@
      "nn": false,
      "pk": false,
      "default": null,
+     "ref": null
+    },
+    "rg_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rg_orgao_emissor": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rg_uf": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saude_alergias": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "saude_consentimento_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saude_consentimento_evidencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saude_consentimento_forma": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saude_observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saude_restricoes_alimentares": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
      "ref": null
     },
     "updated_at": {
@@ -23595,7 +23700,23 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "rg_numero",
+     "rg_orgao_emissor",
+     "rg_uf",
+     "cnh_numero",
+     "cnh_categoria",
+     "cnh_validade",
+     "documentos_consentimento_em",
+     "documentos_consentimento_forma",
+     "documentos_consentimento_evidencia",
+     "saude_alergias",
+     "saude_restricoes_alimentares",
+     "saude_observacoes",
+     "saude_consentimento_em",
+     "saude_consentimento_forma",
+     "saude_consentimento_evidencia"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -24062,6 +24183,13 @@
      "default": null,
      "ref": null
     },
+    "bebidas_preferidas": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
     "behavior": {
      "tipo": "jsonb",
      "nn": false,
@@ -24335,6 +24463,20 @@
      "default": null,
      "ref": null
     },
+    "naturalidade_cidade": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "naturalidade_uf": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "nome_tratamento": {
      "tipo": "varchar",
      "nn": false,
@@ -24363,6 +24505,13 @@
      "default": null,
      "ref": null
     },
+    "pets": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
     "phone": {
      "tipo": "text",
      "nn": false,
@@ -24375,6 +24524,20 @@
      "nn": false,
      "pk": false,
      "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "presente_preferencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "presentes_recebidos": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
      "ref": null
     },
     "rapport_metadata": {
@@ -24440,6 +24603,13 @@
      "default": null,
      "ref": null
     },
+    "signo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "source": {
      "tipo": "data_source",
      "nn": false,
@@ -24456,6 +24626,20 @@
     },
     "tags_array": {
      "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tem_filhos": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "time_futebol": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -24770,7 +24954,16 @@
      "rapport_metadata",
      "interactions_count",
      "predictive_roadmap",
-     "future_needs_forecast"
+     "future_needs_forecast",
+     "time_futebol",
+     "signo",
+     "naturalidade_cidade",
+     "naturalidade_uf",
+     "tem_filhos",
+     "pets",
+     "bebidas_preferidas",
+     "presente_preferencia",
+     "presentes_recebidos"
     ],
     "so_no_types": []
    },

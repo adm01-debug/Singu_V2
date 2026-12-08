@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 310,
+ "total": 311,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -289,6 +289,15 @@
    "arquivo": "scripts/automation/runtime-copy.mjs",
    "descricao": null,
    "linhas": 36,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+   "descricao": "Importa do Bitrix24 os dados pessoais da ficha do contato para o Singu.",
+   "linhas": 382,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -2915,7 +2924,7 @@
   {
    "arquivo": "scripts/receita/renomear_pa_padrao.py",
    "descricao": "Padroniza o nome dos PAs no CRM: \"Sicoob X | PA Cidade/UF - NN\" (regra do dono, 06/12/2026).",
-   "linhas": 543,
+   "linhas": 558,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

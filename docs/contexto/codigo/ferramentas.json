@@ -4,11 +4,11 @@
  "stack": {
   "linguagens": [
    "TypeScript (2354)",
-   "SQL (1431)",
+   "SQL (1432)",
    "Markdown (179)",
    "Shell (151)",
    "JavaScript (150)",
-   "Python (25)",
+   "Python (27)",
    "JSON (24)",
    "YAML (20)"
   ],
@@ -1025,6 +1025,8 @@
    "AI_CONTEXT_PROFILE",
    "AI_CONTEXT_SCHEMA_SNAPSHOT",
    "ANTHROPIC_API_KEY",
+   "BITRIX_MCP_URL",
+   "BITRIX_WEBHOOK_URL",
    "CODE_SCAN_DIRS",
    "GEN_TYPES",
    "PATH",

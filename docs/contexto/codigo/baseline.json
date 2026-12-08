@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "391dee53c1f7060198d1cd7c13f4a60bfb2f3e31",
+  "commit": "916e9a246e5921a0ad097f0b0b37f712097ab202",
   "branch": "main",
-  "data_commit": "2026-12-08T14:10:26Z",
+  "data_commit": "2026-12-08T16:16:55Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "916e9a2",
+    "data": "2026-12-08",
+    "assunto": "feat(contatos): campos pessoais da ficha (time, signo, RG, CNH, saúde...) e importador do Bitrix (#596)"
+   },
+   {
+    "sha": "610b198",
+    "data": "2026-12-08",
+    "assunto": "fix(receita): renomear_pa_padrao aceita extra_data_rf em lista (#595)"
+   },
    {
     "sha": "391dee5",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "b316fa2",
     "data": "2026-12-06",
     "assunto": "feat: aba de risco de churn na tela de Customer Success (#531)"
-   },
-   {
-    "sha": "7df818b",
-    "data": "2026-12-06",
-    "assunto": "feat: painel de empresas por score na tela de Lead Scoring (#530)"
-   },
-   {
-    "sha": "6400524",
-    "data": "2026-12-06",
-    "assunto": "feat: painel de vazamentos do funil e candidatas a reativação (#528)"
    }
   ],
-  "arquivos_mudados_7d": 860,
+  "arquivos_mudados_7d": 846,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 108
+    "mudancas": 107
    },
    {
     "pasta": "src/components/ui",
@@ -226,20 +226,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 9
-   },
-   {
-    "arquivo": "inventario/estado/edges.json",
-    "mudancas": 8
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 299
    },
    {
     "autor": "dependabot[bot]",
@@ -314,17 +314,13 @@
    {
     "autor": "Joaquim Ataides",
     "commits": 4
-   },
-   {
-    "autor": "devin-ai-integration[bot]",
-    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4356,
-  "arquivos_codigo": 2528,
-  "linhas_codigo": 456406,
+  "arquivos_total": 4359,
+  "arquivos_codigo": 2530,
+  "linhas_codigo": 456883,
   "rotas": 134,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -334,11 +330,11 @@
   "hooks": 454,
   "edge_functions": 117,
   "tabelas": 565,
-  "migrations": 1225,
+  "migrations": 1226,
   "cron_jobs": 54,
-  "testes": 374,
+  "testes": 375,
   "workflows": 14,
-  "scripts": 310,
+  "scripts": 311,
   "docs_md": 179
  },
  "por_pasta": {
@@ -469,6 +465,10 @@
   "scripts/automation.unit.mjs": {
    "arquivos": 1,
    "linhas": 6
+  },
+  "scripts/bitrix": {
+   "arquivos": 2,
+   "linhas": 450
   },
   "scripts/check-backend-linter-baseline.mjs": {
    "arquivos": 1,
@@ -632,7 +632,7 @@
   },
   "scripts/receita": {
    "arquivos": 3,
-   "linhas": 885
+   "linhas": 912
   },
   "scripts/regras_negocio": {
    "arquivos": 5,
@@ -1008,6 +1008,7 @@
    "companies",
    "competitors",
    "contact_family_history",
+   "contact_sensitive_personal_data",
    "contacts",
    "custom_field_values",
    "custom_fields",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `391dee53c1` · branch `main` · 2026-12-08 14:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `916e9a246e` · branch `main` · 2026-12-08 16:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -143,11 +143,11 @@
 | `contact_relatives` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `contact_relatives_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_report_overrides` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `contact_sensitive_personal_data` | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao  | 9 colunas | migration |
+| `contact_sensitive_personal_data` | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao  | 10 colunas | migration |
 | `contact_social_media` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `contact_time_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_time_analysis_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 39 colunas | migration |
+| `contacts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 40 colunas | migration |
 | `conversation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `conversation_topics_catalog` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `conversational_search_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
