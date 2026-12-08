@@ -866,6 +866,14 @@
       "reason": "Padroniza o nome dos PAs (Sicoob X | PA Cidade/UF - NN). Execução manual com aprovação do dono; simulação por padrão, --aplicar grava e guarda o nome antigo. Ver scripts/receita/RENOMEAR_PA.md. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-bitrix-importar-ficha-pessoal",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/importar_ficha_pessoal_bitrix.py", "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py"],
+      "manual": ["python3", "scripts/bitrix/importar_ficha_pessoal_bitrix.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Importa do Bitrix24 os dados pessoais da ficha do contato (time, signo, filhos, hobbies, redes, mãe/pai...) só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Religião, RG, CNH e CPF não entram (sem consentimento). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-4db2dedb3a46bd6d",
       "kind": "legacy",
       "files": ["scripts/generate_data_dictionary.py"],

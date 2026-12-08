@@ -212,6 +212,7 @@ export function usePersonalDataMutations(contactId: string | undefined) {
       religiao_consentimento_em: string | null;
       religiao_consentimento_forma: string | null;
       religiao_consentimento_evidencia: string | null;
+      religiao_origem?: string | null;
       observacoes: string | null;
     }) => {
       if (!user || !contactId) throw new Error('Contato invalido');
