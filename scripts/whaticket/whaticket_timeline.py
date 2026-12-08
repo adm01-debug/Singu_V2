@@ -49,7 +49,8 @@ def normalizar(m: dict, ticket_id: str, usuarios: dict, anexos: dict) -> dict:
     anexo = anexos.get(m["id"]) if midia else None
     return {"id": m["id"], "atendimento": ticket_id, "data_utc": m.get("createdAt"), "data_local": hora_local(m.get("createdAt")),
             "autor": "atendente" if m.get("fromMe") else "cliente",
-            "atendente": usuarios.get(m.get("userId")) if m.get("fromMe") else None,
+            "atendente": (usuarios.get(m.get("userId")) or (f"usuário {m['userId'][:8]}" if m.get("userId") else None))
+            if m.get("fromMe") else None,
             "nota_interna": bool(m.get("isNote")), "apagada": bool(m.get("isDeleted")),
             "texto": m.get("body") or "", "tipo": m.get("mediaType") or "texto",
             "anexo": (anexo or {}).get("relativo") if midia else None,

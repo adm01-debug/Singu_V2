@@ -102,7 +102,7 @@ class Download(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             arq = novo_arquivo(d, srv)
             self.assertEqual(len(arq.listar()), 2)  # 2 páginas de /tickets
-            self.assertEqual(arq.listar_auxiliares(), {"contatos": 3})  # 3 páginas de /contacts
+            self.assertEqual(arq.listar_auxiliares(), {"contatos": 3, "sem_permissao": []})  # 3 páginas de /contacts
             r = arq.rodar(["t1", "t2"])
             self.assertEqual(sorted(linhas(d, "t1")), [m["id"] for m in srv.msgs])
             self.assertEqual(len(linhas(d, "t2")), 3)

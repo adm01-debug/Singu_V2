@@ -124,10 +124,13 @@ class Arquivo:
                 f.write(json.dumps(c, ensure_ascii=False) + "\n")
                 n += 1
         tmp.replace(self.raiz / "bruto/contatos.jsonl.gz")
-        usuarios = self.api.get("/users")
-        (self.raiz / "bruto/usuarios.json").write_text(json.dumps(usuarios, ensure_ascii=False), encoding="utf-8")
-        (self.raiz / "bruto/tags.json").write_text(json.dumps(self.api.get("/tags"), ensure_ascii=False), encoding="utf-8")
-        return {"contatos": n}
+        sem_permissao = []
+        for rota, nome in (("/users", "usuarios"), ("/tags", "tags")):
+            try:  # o token pode não ter users:view/tags:view (em 08/12/2026: /users devolve 401)
+                (self.raiz / f"bruto/{nome}.json").write_text(json.dumps(self.api.get(rota), ensure_ascii=False), encoding="utf-8")
+            except RuntimeError as e:
+                sem_permissao.append(f"{rota}: {e}")
+        return {"contatos": n, "sem_permissao": sem_permissao}
 
     # ---- mensagens ----
     def baixar_ticket(self, tid: str) -> int:
