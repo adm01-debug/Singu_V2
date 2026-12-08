@@ -1,3 +1,8 @@
+-- As 4 funcoes *_periodo/*_mensal/*_semanal/*_padrao vieram das PRs fechadas como
+-- SECURITY DEFINER. Elas agregam interactions/deals/companies do banco inteiro sem
+-- filtro por auth.uid() e por isso vazariam a receita de todos os usuarios para
+-- qualquer authenticated (mesma causa do 20261126220000). Ficam INVOKER, com o
+-- search_path que veio no dump original preservado.
 -- Recupera funcoes de PRs fechadas sem merge (auditoria byte-a-byte de
 -- refs/pull/*, 2026-12-08). 19 migrations cujo conteudo nunca chegou ao repo.
 -- Todas as definicoes abaixo foram calibradas contra o schema real de producao
@@ -1241,4 +1246,50 @@ BEGIN
 END;
 $function$
 ;
+
+-- ---------------------------------------------------------------------------
+-- Grants: as definicoes acima foram restauradas via DROP/CREATE e perderam o
+-- EXECUTE herdado dos grantors anteriores. Repoe o contrato (o mesmo dos pares
+-- compare_salespeople / get_salespeople_*), senao anon e authenticated param de
+-- enxergar as RPCs que o app chama.
+-- ---------------------------------------------------------------------------
+
+-- Grants: anon/public revogados e authenticated preservado. As definicoes acima voltam via CREATE OR REPLACE e preservam o EXECUTE
+-- existente; num banco novo (replay) as funcoes nascem sem grant, entao o
+-- contrato precisa ser declarado aqui com assinatura explicita.
+
+
+-- Grants: anon/public revogados e authenticated preservado. As definicoes acima voltam via CREATE OR REPLACE e preservam o EXECUTE
+-- existente; num banco novo (replay) as funcoes nascem sem grant, entao o
+-- contrato precisa ser declarado aqui, com assinatura de tipos (nome de
+-- parametro nao e aceito pelo GRANT).
+DO $gr$ BEGIN IF to_regprocedure('compare_users(integer[],integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION compare_users(integer[],integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION compare_users(integer[],integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION compare_users(integer[],integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('compare_users_detailed(integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION compare_users_detailed(integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION compare_users_detailed(integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION compare_users_detailed(integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('compare_users_performance(integer,integer,integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION compare_users_performance(integer,integer,integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION compare_users_performance(integer,integer,integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION compare_users_performance(integer,integer,integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_cep(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_cep(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_cep(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_cep(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_cidade(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_cidade(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_cidade(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_cidade(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_cnae(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_cnae(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_cnae(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_cnae(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_email(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_email(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_email(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_email(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_endereco_id(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_endereco_id(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_endereco_id(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_endereco_id(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_logradouro(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_logradouro(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_logradouro(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_logradouro(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_telefone(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_telefone(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_telefone(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_telefone(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('empresa_uf(uuid)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION empresa_uf(uuid) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION empresa_uf(uuid) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION empresa_uf(uuid) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('get_users_activity(integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION get_users_activity(integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION get_users_activity(integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION get_users_activity(integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('get_users_ranking(integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION get_users_ranking(integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION get_users_ranking(integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION get_users_ranking(integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('get_users_ranking_v2(integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION get_users_ranking_v2(integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION get_users_ranking_v2(integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION get_users_ranking_v2(integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('list_users_with_metrics()') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION list_users_with_metrics() FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION list_users_with_metrics() FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION list_users_with_metrics() TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('search_companies_unaccent(uuid,text,integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION search_companies_unaccent(uuid,text,integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION search_companies_unaccent(uuid,text,integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION search_companies_unaccent(uuid,text,integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('search_contacts_unaccent(uuid,text,integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION search_contacts_unaccent(uuid,text,integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION search_contacts_unaccent(uuid,text,integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION search_contacts_unaccent(uuid,text,integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('search_interactions_unaccent(uuid,text,integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION search_interactions_unaccent(uuid,text,integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION search_interactions_unaccent(uuid,text,integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION search_interactions_unaccent(uuid,text,integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('search_notes(text,integer)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION search_notes(text,integer) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION search_notes(text,integer) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION search_notes(text,integer) TO authenticated, service_role$q$; END IF; END $gr$;
+DO $gr$ BEGIN IF to_regprocedure('search_products_semantic(uuid,text,integer,real)') IS NOT NULL THEN EXECUTE $q$REVOKE ALL ON FUNCTION search_products_semantic(uuid,text,integer,real) FROM public$q$; EXECUTE $q$REVOKE ALL ON FUNCTION search_products_semantic(uuid,text,integer,real) FROM anon$q$; EXECUTE $q$GRANT EXECUTE ON FUNCTION search_products_semantic(uuid,text,integer,real) TO authenticated, service_role$q$; END IF; END $gr$;
+-- Overloads que a 20261206142000_resolve_overloads_ambiguos.sql renomeia (nada e
+-- apagado) herdam o SECURITY DEFINER da versao original. Estes 4 sao os aliases de
+-- analise agregada e, como os pares, agregam interactions/deals/companies do banco
+-- inteiro sem filtro por auth.uid(): sob DEFINER vazam a receita de todos os
+-- usuarios. Ficam INVOKER, igual aos pares em 20261126220000.
+DO $g$ BEGIN IF to_regprocedure('public.get_cohort_analysis_periodo(text)') IS NOT NULL THEN EXECUTE $s$alter function public.get_cohort_analysis_periodo(text) security invoker$s$; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_seasonality_analysis_mensal()') IS NOT NULL THEN EXECUTE $s$alter function public.get_seasonality_analysis_mensal() security invoker$s$; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_trend_analysis_semanal()') IS NOT NULL THEN EXECUTE $s$alter function public.get_trend_analysis_semanal() security invoker$s$; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_yoy_comparison_padrao()') IS NOT NULL THEN EXECUTE $s$alter function public.get_yoy_comparison_padrao() security invoker$s$; END IF; END $g$;
 
