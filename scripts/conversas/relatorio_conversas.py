@@ -16,7 +16,7 @@ def _tabela(cab: list[str], linhas: list[list]) -> list[str]:
     return out + ["| " + " | ".join(str(x) for x in ln) + " |" for ln in linhas]
 
 
-def escrever_relatorio(arq: Path, linhas, ex, fontes, wt, plano, gravados, ia: bool, ind) -> None:
+def escrever_relatorio(arq: Path, linhas, ex, fontes, wt, plano, gravados, ia: bool, ind, ia_info: dict | None = None) -> None:
     agora = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     r = ["# Extrator de conversas: nome, empresa e cargo por pessoa", "",
          f"- Modo: **{'APLICADO' if gravados is not None else 'SIMULAÇÃO (nada gravado)'}** — {agora}",
@@ -97,6 +97,23 @@ def escrever_relatorio(arq: Path, linhas, ex, fontes, wt, plano, gravados, ia: b
           f"empresa {campos['empresa']} (empresa dispara detect_contact_intel_changes -> people_intelligence_events)"]
     if gravados is not None:
         r += [f"- Gravado: {gravados}"]
+    if ia_info:
+        r += ["", "## Etapa IA executada (Message Batches; só evidência: Haiku sozinho = baixa, Sonnet até média)", ""]
+        if ia_info.get("abortado"):
+            r += [f"- **Abortada pelo teto:** {ia_info['abortado']}"]
+        r += [f"- Casos Haiku (sem empresa alta/média, com texto da pessoa): {ia_info.get('casos_haiku', 0)}; "
+              f"difíceis para o Sonnet: {ia_info.get('casos_sonnet_dificeis', 0)}, enviados: {ia_info.get('casos_sonnet_enviados', 0)}",
+              f"- Evidências geradas — Haiku: {ia_info.get('evidencias_haiku', {})}; Sonnet: {ia_info.get('evidencias_sonnet', {})}",
+              f"- **Custo real total: US$ {ia_info.get('gasto_total_usd', 0):.4f}** (Batch API, metade do preço)", ""]
+        r += _tabela(["nível", "casos", "do cache", "erros", "tokens entrada", "tokens saída", "US$"],
+                     [[n, g["casos"], g["do_cache"], g["erros"], g["in"], g["out"], f"{g['usd']:.4f}"] for n, g in ia_info.get("gasto", {}).items()]) + [""]
+        if ia_info.get("depois"):
+            linhas_d = []
+            for campo in ("empresa", "nome", "cargo"):
+                for cf in ("alta", "média", "baixa", "nenhuma"):
+                    a0, d0 = ia_info["antes"][campo].get(cf, 0), ia_info["depois"][campo].get(cf, 0)
+                    linhas_d.append([campo, cf, a0, d0, f"{d0 - a0:+d}"])
+            r += ["### Contagens antes × depois da IA", ""] + _tabela(["campo", "confiança", "antes", "depois", "diferença"], linhas_d) + [""]
     r += ["", "## Etapa IA opcional (--ia): estimativa, NÃO executada", ""]
     casos = [ln for ln in linhas if ln["texto_cliente"] and ln["empresa_conf"] not in ("alta", "média")]
     chars = sum(min(ln["texto_cliente"], 1200) for ln in casos)

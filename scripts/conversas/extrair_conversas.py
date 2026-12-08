@@ -55,6 +55,7 @@ class Extrator:
         self.ligacoes: dict[tuple, set] = defaultdict(set)  # e-mail <-> telefone (assinatura/citado)
         self.cnpj_saida: Counter = Counter()  # CNPJ nos e-mails que NÓS mandamos: é nosso, não do cliente
         self.texto_cliente: dict[tuple, int] = {}  # tamanho do trecho mínimo p/ estimativa da IA
+        self.trechos: dict[tuple, str] = {}  # trecho mínimo escrito pela pessoa (só em memória; vai para a IA se --ia-executar)
         self.cont: Counter = Counter()
 
     def _ev(self, pessoa, campo, valor, exibir, tipo, fonte, msg, prova_txt, qualidade="exata"):
@@ -144,6 +145,8 @@ class Extrator:
         alvos = [rem] if rem else []
         if rem:
             self.texto_cliente[rem] = max(self.texto_cliente.get(rem, 0), min(len(topo), 1200))
+            if len(topo) > len(self.trechos.get(rem, "")):
+                self.trechos[rem] = topo[-1200:]  # fim da parte nova: onde fica a assinatura
         dom_sig = {T.dominio(x) for x in sig["emails"] + sig["sites"]}
         mesmos_dom = [p for p in pessoas if p[0] == "email" and T.dominio(p[1]) in dom_sig]
         for p in alvos:
@@ -210,6 +213,8 @@ class Extrator:
             return
         for p in pessoas:
             self.texto_cliente[p] = max(self.texto_cliente.get(p, 0), min(len(texto), 1200))
+            if len(texto) > len(self.trechos.get(p, "")):
+                self.trechos[p] = texto[:1200]  # começo da conversa: onde o cliente se apresenta
             for a in T.autoapresentacoes(texto, lambda t: self.ind.casar_nome(t)[0] is not None):
                 self._auto(p, a, m)
             for c in T.achar_cnpjs(texto):
@@ -252,6 +257,10 @@ def main() -> int:
     ap.add_argument("--whaticket-json", type=Path, default=TMP / "whaticket/whaticket_contacts_raw.json")
     ap.add_argument("--whaticket-acoes", type=Path, default=TMP / "whaticket/simulacao/acoes.csv")
     ap.add_argument("--ia", action="store_true", help="só estima casos/tokens da etapa de IA (nunca chama IA)")
+    ap.add_argument("--ia-executar", action="store_true",
+                    help="roda a IA (Haiku em todos os casos sem resposta; Sonnet nos difíceis) via Message Batches; exige ANTHROPIC_API_KEY")
+    ap.add_argument("--ia-teto-usd", type=float, default=15.0)
+    ap.add_argument("--pasta-ia", type=Path, default=TMP / "extrator-conversas/ia")
     ap.add_argument("--aplicar", action="store_true", help="grava no Singu (só alta, só vazio)")
     a = ap.parse_args()
     url_db = os.environ.get("SINGU_DB_URL")
@@ -278,6 +287,11 @@ def main() -> int:
         for m in f.mensagens():
             ex.processar(m)
     resultados = ex.finalizar()
+    ia_info = None
+    if a.ia_executar:
+        ia_info = etapa_ia(ex, resultados, ind, a)
+        resultados = ex.finalizar()
+        ia_info["depois"] = _contagem(resultados)
     a.saida.mkdir(parents=True, exist_ok=True)
     linhas = montar_linhas(resultados, ex, singu, ind)
     escrever_csv(a.saida / "pessoas.csv", linhas)
@@ -287,9 +301,67 @@ def main() -> int:
     if a.aplicar:
         with psycopg.connect(url_db) as conn:
             gravados = aplicar(conn, plano)
-    escrever_relatorio(a.saida / "RELATORIO.md", linhas, ex, fontes, wt, plano, gravados, a.ia, ind)
+    escrever_relatorio(a.saida / "RELATORIO.md", linhas, ex, fontes, wt, plano, gravados, a.ia, ind, ia_info)
     print(f"pessoas: {len(linhas)} · relatório: {a.saida / 'RELATORIO.md'}", file=sys.stderr)
     return 0
+
+
+def _contagem(resultados) -> dict:
+    return {c: dict(Counter((r.get(c) or {}).get("conf") or "nenhuma" for r in resultados.values())) for c in ("empresa", "nome", "cargo")}
+
+
+def etapa_ia(ex: Extrator, resultados: dict, ind: IndiceEmpresas, a) -> dict:
+    """Haiku em todos os casos sem empresa alta/média; Sonnet nos difíceis. Respostas viram evidência fraca."""
+    import anthropic
+
+    from ia_conversas import EtapaIA, TetoExcedido, custo_estimado
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise SystemExit("--ia-executar exige ANTHROPIC_API_KEY no ambiente")
+    antes = _contagem(resultados)
+    etapa = EtapaIA(anthropic.Anthropic(), a.pasta_ia, a.ia_teto_usd)
+    casos = {p: t for p, t in ex.trechos.items() if t.strip() and p in resultados
+             and (resultados[p].get("empresa") or {}).get("conf") not in ("alta", "média")}
+    info = {"casos_haiku": len(casos), "antes": antes}
+
+    def evidencias(respostas, nivel):
+        tipo, n = f"ia_{nivel}", Counter()
+        for p, r in respostas.items():
+            prova = T.prova(r.get("prova") or "")
+            if (nome := T.nome_de_pessoa(r.get("nome"), permitir_um=True)):
+                ex._ev(p, "nome", T.sem_acento(nome), nome, tipo, "ia", f"ia:{nivel}", prova)
+                n["nome"] += 1
+            if r.get("empresa") and ex._empresa_txt(p, r["empresa"], tipo, "ia", f"ia:{nivel}", prova):
+                n["empresa"] += 1
+            if (cargo := T.detectar_cargo(r.get("cargo"))):
+                ex._ev(p, "cargo", T.sem_acento(cargo), cargo, tipo, "ia", f"ia:{nivel}", prova)
+                n["cargo"] += 1
+        return dict(n)
+
+    try:
+        haiku = etapa.rodar("haiku", casos)
+        info["evidencias_haiku"] = evidencias(haiku, "haiku")
+        dificeis = {}
+        for p, t in casos.items():
+            r = haiku.get(p)
+            det = resultados.get(p) or {}
+            conflito = any((det.get(c) or {}).get("conflito") for c in ("empresa", "nome"))
+            ambigua = bool(r and r.get("empresa") and ind.casar_nome(r["empresa"])[1] != "exata")
+            if not r or r.get("confianca") in ("baixa", "nenhuma") or conflito or ambigua:
+                dificeis[p] = t
+        # se não couber no teto, corta os casos com menos texto (menos chance de resposta)
+        ordem = sorted(dificeis, key=lambda p: -len(dificeis[p]))
+        restante = a.ia_teto_usd - etapa.total_gasto()
+        while ordem and custo_estimado("claude-sonnet-5-5", [dificeis[p] for p in ordem]) > restante * 0.95:
+            ordem = ordem[: int(len(ordem) * 0.9)]
+        info["casos_sonnet_dificeis"], info["casos_sonnet_enviados"] = len(dificeis), len(ordem)
+        sonnet = etapa.rodar("sonnet", {p: dificeis[p] for p in ordem}) if ordem else {}
+        info["evidencias_sonnet"] = evidencias(sonnet, "sonnet")
+    except TetoExcedido as e:
+        info["abortado"] = str(e)
+    info["gasto"] = etapa.gasto
+    info["gasto_total_usd"] = round(etapa.total_gasto(), 4)
+    return info
 
 
 def montar_linhas(resultados, ex, singu, ind) -> list[dict]:

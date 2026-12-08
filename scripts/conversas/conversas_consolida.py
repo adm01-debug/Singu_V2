@@ -19,8 +19,9 @@ ORDEM = {ALTA: 3, MEDIA: 2, BAIXA: 1, None: 0}
 PESO = {"dominio": 3.0, "cnpj": 3.0, "assinatura": 2.0, "cabecalho": 2.0, "autoapresentacao": 2.0,
         "site_assinatura": 2.0, "assinatura_email": 2.0, "email_citado": 2.0,
         "perfil_whatsapp": 1.0, "cadastro_bitrix": 1.0, "cadastro_zapp": 1.0, "cadastro_whaticket": 1.0,
-        "saudacao_atendente": 1.0}
-FRACOS = {"perfil_whatsapp", "cadastro_bitrix", "cadastro_zapp", "cadastro_whaticket", "saudacao_atendente"}
+        "saudacao_atendente": 1.0, "ia_haiku": 1.0, "ia_sonnet": 2.0}
+FRACOS = {"perfil_whatsapp", "cadastro_bitrix", "cadastro_zapp", "cadastro_whaticket", "saudacao_atendente",
+          "ia_haiku", "ia_sonnet"}
 
 
 @dataclass(frozen=True)
@@ -109,6 +110,8 @@ def consolidar_campo(evs: list[Evidencia]) -> dict | None:
         conf = MEDIA
     else:
         conf = BAIXA
+    if not conflito and "ia_sonnet" in g["tipos"]:  # Sonnet: média sozinho; alta só com fonte determinística concordando
+        conf = ALTA if n_fortes >= 1 else max(conf, MEDIA, key=ORDEM.get)
     exibir = max(g["exibir"], key=lambda x: (g["exibir"][x], len(x)))
     return {"valor": valor, "exibir": exibir, "conf": conf, "tipo": g["tipos"].most_common(1)[0][0],
             "tipos": "+".join(sorted(g["tipos"])), "fontes": "+".join(sorted(g["fontes"])),
