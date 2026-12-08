@@ -26299,3 +26299,26 @@ END;
 $function$;
 REVOKE ALL ON FUNCTION public.resolver_alertas_por_compra(uuid) FROM PUBLIC, anon, authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.resolver_alertas_por_compra(uuid) TO service_role;
+
+-- set_created_at: existia em producao e e citada pela checagem de saude da
+-- migration 20261207120000, mas nenhuma migration jamais criou a definicao.
+-- Sem ela o trigger de INSERT de interactions nao tem como ser recriado.
+CREATE OR REPLACE FUNCTION public.set_created_at()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+BEGIN
+  -- Define created_at se nao foi fornecido
+  IF NEW.created_at IS NULL THEN
+    NEW.created_at = NOW();
+  END IF;
+
+  -- Define updated_at igual a created_at no INSERT
+  IF NEW.updated_at IS NULL THEN
+    NEW.updated_at = NEW.created_at;
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
