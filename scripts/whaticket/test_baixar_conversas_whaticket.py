@@ -1,0 +1,176 @@
+"""Testes do arquivo do WhaTicket (servidor simulado; nada real). Rodar:
+python3 -m unittest scripts/whaticket/test_baixar_conversas_whaticket.py
+Teste com a API real (3 atendimentos pequenos, só leitura): WHATICKET_TESTE_REAL=1 e o token no ambiente.
+"""
+import gzip
+import hashlib
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+import urllib.error
+import urllib.parse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import whaticket_api as W  # noqa: E402
+from baixar_conversas_whaticket import Arquivo  # noqa: E402
+from whaticket_timeline import hora_local, linha_md, normalizar, sanitizar  # noqa: E402
+
+
+class Resp(io.BytesIO):
+    def __init__(self, dados: bytes, ctype="application/json"):
+        super().__init__(dados)
+        self.headers = {"Content-Type": ctype}
+
+
+class Servidor:
+    """Simula GET /tickets, /contacts, /users, /tags e /tickets/{id}/messages (20 por página)."""
+
+    def __init__(self, n_msgs=45, falhar_na_chamada=None):
+        self.msgs = [{"id": f"m{i:03d}", "body": f"texto {i}", "fromMe": i % 2 == 0, "isNote": False, "isDeleted": False,
+                      "mediaType": "image" if i == 7 else None, "mediaUrl": "https://gcs/x.png?Signature=1" if i == 7 else None,
+                      "ack": 3, "userId": "u1" if i % 2 == 0 else None, "createdAt": f"2026-01-01T{10 + i // 60:02d}:{i % 60:02d}:00.000Z"}
+                     for i in range(n_msgs)]
+        self.updated = "2026-01-02T00:00:00.000Z"
+        self.metodos, self.chamadas, self.falhar = [], 0, falhar_na_chamada
+
+    def __call__(self, metodo, url, headers=None, timeout=120):
+        self.metodos.append(metodo)
+        if url.startswith("https://gcs/"):
+            return Resp(b"\xff\xd8imagem", "image/jpeg")
+        self.chamadas += 1
+        if self.falhar and self.chamadas == self.falhar:
+            raise urllib.error.HTTPError(url, 400, "queda simulada", {}, None)
+        u = urllib.parse.urlparse(url)
+        q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+        caminho = u.path.replace("/api/v1", "")
+        if caminho == "/tickets":
+            t = [{"id": "t1", "isGroup": False, "updatedAt": self.updated, "createdAt": "2026-01-01T00:00:00Z",
+                  "contact": {"id": "c1", "name": "Ana Teste", "number": "5562999990000", "email": None, "tags": []}},
+                 {"id": "t2", "isGroup": False, "updatedAt": "2025-01-01T00:00:00Z", "createdAt": "2025-01-01T00:00:00Z",
+                  "contact": {"id": "c2", "name": "Bruno", "number": "5562988880000"}}]
+            return Resp(json.dumps({"tickets": t[:1] if "cursorId" not in q else t[1:], "hasMore": "cursorId" not in q}).encode())
+        if caminho == "/contacts":
+            pg = int(q.get("pageNumber", 1))
+            return Resp(json.dumps({"contacts": [{"id": f"k{pg}", "name": "x"}], "hasMore": pg < 3}).encode())
+        if caminho in ("/users", "/tags"):
+            return Resp(json.dumps({"users": [{"id": "u1", "name": "Joana"}]} if caminho == "/users" else {"tags": []}).encode())
+        tid = caminho.split("/")[2]
+        lista = self.msgs if tid == "t1" else self.msgs[:3]
+        if "cursorId" not in q:
+            pag = lista[-20:]
+            return Resp(json.dumps({"messages": pag, "hasMoreBefore": len(lista) > 20, "hasMoreAfter": False}).encode())
+        i = next(k for k, m in enumerate(lista) if m["id"] == q["cursorId"])
+        pag = lista[max(0, i - 20):i] if q.get("direction", "before") == "before" else lista[i + 1:i + 21]
+        return Resp(json.dumps({"messages": pag, "hasMoreBefore": i - 20 > 0, "hasMoreAfter": i + 21 < len(lista)}).encode())
+
+
+def novo_arquivo(raiz, srv):
+    arq = Arquivo(Path(raiz), W.Api("tok", por_segundo=1000, abrir=srv))
+    arq.abrir_midia = srv
+    return arq
+
+
+def linhas(raiz, tid):
+    with gzip.open(Path(raiz) / f"bruto/mensagens/{tid}.jsonl.gz", "rt") as f:
+        return [json.loads(x)["id"] for x in f]
+
+
+class SoGet(unittest.TestCase):
+    def test_recusa_metodo_que_nao_e_get(self):
+        for metodo in ("POST", "PUT", "PATCH", "DELETE", "HEAD"):
+            with self.assertRaises(W.SoLeitura):
+                W.requisitar(metodo, "https://api.whaticket.com/api/v1/tickets")
+
+    def test_tudo_sai_como_get(self):
+        srv = Servidor()
+        with tempfile.TemporaryDirectory() as d:
+            arq = novo_arquivo(d, srv)
+            arq.listar()
+            arq.listar_auxiliares()
+            arq.rodar(["t1", "t2"])
+        self.assertTrue(srv.metodos)
+        self.assertEqual(set(srv.metodos), {"GET"})
+
+
+class Download(unittest.TestCase):
+    def test_paginacao_completa_e_midia(self):
+        srv = Servidor(45)
+        with tempfile.TemporaryDirectory() as d:
+            arq = novo_arquivo(d, srv)
+            self.assertEqual(len(arq.listar()), 2)  # 2 páginas de /tickets
+            self.assertEqual(arq.listar_auxiliares(), {"contatos": 3})  # 3 páginas de /contacts
+            r = arq.rodar(["t1", "t2"])
+            self.assertEqual(sorted(linhas(d, "t1")), [m["id"] for m in srv.msgs])
+            self.assertEqual(len(linhas(d, "t2")), 3)
+            self.assertEqual(arq.est.ticket("t1")["completo"], 1)
+            rel, sha, n = arq.est.sql("select relativo, sha256, bytes from midia where msg_id = 'm007'")[0]
+            self.assertEqual(rel, "midia/5562999990000/m007.jpg")
+            self.assertEqual((sha, n), (hashlib.sha256(b"\xff\xd8imagem").hexdigest(), 8))
+            self.assertEqual(r["midia_ok"], 1)
+            t = arq.gerar_timelines()
+            self.assertEqual(t["mensagens"], 48)
+            md = (Path(d) / "timeline/5562999990000-ana-teste.md").read_text()
+            self.assertIn("Atendente Joana", md)
+            self.assertIn("[anexo: image, midia/5562999990000/m007.jpg]", md)
+            self.assertTrue((Path(d) / "timeline/INDICE.md").exists())
+            self.assertEqual(oct(os.stat(d).st_mode)[-3:], "700")
+
+    def test_retomada_sem_duplicar_e_incremental(self):
+        srv = Servidor(45, falhar_na_chamada=5)  # cai no meio do t1
+        with tempfile.TemporaryDirectory() as d:
+            arq = novo_arquivo(d, srv)
+            arq.listar()
+            arq.rodar(["t1"])
+            self.assertEqual(arq.est.ticket("t1")["completo"], 0)
+            antes = srv.chamadas
+            arq.rodar(["t1"])  # retoma de onde parou
+            self.assertEqual(sorted(linhas(d, "t1")), [m["id"] for m in srv.msgs])  # sem duplicar
+            self.assertLessEqual(srv.chamadas - antes, 2)
+            srv.msgs += [{**srv.msgs[1], "id": f"n{i}", "createdAt": f"2026-01-03T00:0{i}:00.000Z"} for i in range(3)]
+            srv.updated = "2026-01-03T00:05:00.000Z"
+            arq.listar()
+            antes = srv.chamadas
+            self.assertEqual(arq.rodar(["t1"])["mensagens_novas"], 3)  # só o que é novo
+            self.assertEqual(srv.chamadas - antes, 1)
+            self.assertEqual(len(linhas(d, "t1")), 48)
+
+
+class Timeline(unittest.TestCase):
+    def test_formatacao(self):
+        self.assertEqual(hora_local("2026-01-01T15:00:00.000Z"), "2026-01-01 12:00")
+        self.assertEqual(sanitizar("Ana Lúcia / Compras"), "ana-lucia-compras")
+        m = {"id": "1", "createdAt": "2026-01-01T15:00:00Z", "fromMe": True, "userId": "u1", "isNote": True,
+             "isDeleted": False, "body": "linha 1\nlinha 2", "mediaType": None}
+        self.assertEqual(linha_md(normalizar(m, "t", {"u1": "Joana"}, {})),
+                         "2026-01-01 12:00 — Atendente Joana — [nota interna] linha 1 ⏎ linha 2")
+        m2 = {**m, "fromMe": False, "isNote": False, "isDeleted": True, "body": "", "mediaType": "audio"}
+        self.assertEqual(linha_md(normalizar(m2, "t", {}, {"1": {"erro": "HTTPError: 403"}})),
+                         "2026-01-01 12:00 — Cliente — [apagada] [anexo: audio, não baixado: HTTPError: 403]")
+
+
+@unittest.skipUnless(os.environ.get("WHATICKET_TESTE_REAL") and (os.environ.get("WHATICKET_API_TOKEN") or os.environ.get("WHATICKET_MCP_TOKEN")),
+                     "teste real desligado (WHATICKET_TESTE_REAL=1 + token)")
+class Real(unittest.TestCase):
+    def test_tres_atendimentos_pequenos_batem_com_a_api(self):
+        api = W.Api(por_segundo=5)
+        pequenos = []
+        for t in api.tickets("closed"):
+            d = api.mensagens(t["id"])
+            if not d.get("hasMoreBefore") and 0 < len(d.get("messages") or []) < 20 and not t.get("isGroup"):
+                pequenos.append((t["id"], len(d["messages"])))
+            if len(pequenos) == 3:
+                break
+        with tempfile.TemporaryDirectory() as dd:
+            arq = Arquivo(Path(dd), api, midia=False)
+            arq.listar()
+            arq.rodar([t for t, _ in pequenos])
+            for tid, n in pequenos:
+                self.assertEqual(len(set(linhas(dd, tid))), n)
+
+
+if __name__ == "__main__":
+    unittest.main()
