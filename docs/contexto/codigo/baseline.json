@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "916e9a246e5921a0ad097f0b0b37f712097ab202",
+  "commit": "897209d2f0c7aac8b3a9f20c769d6a600f8aa2d7",
   "branch": "main",
-  "data_commit": "2026-12-08T16:16:55Z",
+  "data_commit": "2026-12-08T15:28:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "897209d",
+    "data": "2026-12-08",
+    "assunto": "feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)"
+   },
    {
     "sha": "916e9a2",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "3fcbb0d",
     "data": "2026-12-06",
     "assunto": "feat: aba de pendências na tela de Cadastro (#532)"
-   },
-   {
-    "sha": "b316fa2",
-    "data": "2026-12-06",
-    "assunto": "feat: aba de risco de churn na tela de Customer Success (#531)"
    }
   ],
-  "arquivos_mudados_7d": 846,
+  "arquivos_mudados_7d": 830,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 164
+    "mudancas": 166
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,10 +238,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/docs/citacoes-baseline.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 8
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 7
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4359,
+  "arquivos_total": 4360,
   "arquivos_codigo": 2530,
-  "linhas_codigo": 456883,
+  "linhas_codigo": 456946,
   "rotas": 134,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "hooks": 454,
   "edge_functions": 117,
   "tabelas": 565,
-  "migrations": 1226,
+  "migrations": 1227,
   "cron_jobs": 54,
   "testes": 375,
   "workflows": 14,
@@ -468,7 +468,7 @@
   },
   "scripts/bitrix": {
    "arquivos": 2,
-   "linhas": 450
+   "linhas": 478
   },
   "scripts/check-backend-linter-baseline.mjs": {
    "arquivos": 1,
@@ -680,7 +680,7 @@
   },
   "src/components": {
    "arquivos": 1091,
-   "linhas": 161271
+   "linhas": 161302
   },
   "src/config": {
    "arquivos": 1,
@@ -700,11 +700,11 @@
   },
   "src/hooks": {
    "arquivos": 518,
-   "linhas": 66490
+   "linhas": 66491
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 69931
+   "linhas": 69934
   },
   "src/lib": {
    "arquivos": 130,
@@ -798,7 +798,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 69869
+   "linhas": 69872
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -5179,7 +5179,7 @@
     "SensitivePersonalDataInput"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 183,
    "dominio": "components/contact-detail",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `916e9a246e` · branch `main` · 2026-12-08 16:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `897209d2f0` · branch `main` · 2026-12-08 18:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -143,7 +143,7 @@
 | `contact_relatives` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `contact_relatives_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_report_overrides` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `contact_sensitive_personal_data` | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao  | 10 colunas | migration |
+| `contact_sensitive_personal_data` | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao  | 11 colunas | migration |
 | `contact_social_media` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `contact_time_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contact_time_analysis_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |

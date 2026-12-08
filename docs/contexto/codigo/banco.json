@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1226,
+ "migrations": 1227,
  "seeds": [],
  "avisos": [
   "348 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -23590,6 +23590,13 @@
      "default": null,
      "ref": null
     },
+    "religiao_origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "rg_numero": {
      "tipo": "text",
      "nn": false,
@@ -23696,6 +23703,7 @@
     "religiao_consentimento_em": "string | null",
     "religiao_consentimento_evidencia": "string | null",
     "religiao_consentimento_forma": "string | null",
+    "religiao_origem": "string | null",
     "updated_at": "string",
     "user_id": "string"
    },

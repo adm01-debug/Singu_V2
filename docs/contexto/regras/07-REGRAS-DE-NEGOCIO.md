@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `916e9a246e` · branch `main` · 2026-12-08 16:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `897209d2f0` · branch `main` · 2026-12-08 18:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -762,7 +762,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +4436 linhas — lista completa em `context.json` | | |
+| … +4437 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -5258,6 +5258,7 @@ _nenhum item encontrado_
 | Restauração não confirmada | `src/components/contact-detail/SoftDeletePanel.tsx` |
 | Não foi possível atualizar a análise | `src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx` |
 | Por favor, insira um e-mail válido | `src/components/contact-detail/data-tab/RelativeDialog.tsx` |
+|  className= | `src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx` |
 | ;  interface LifeEventsGapChecklistProps {   lifeEvents: Tables< | `src/components/contact-detail/life-events/LifeEventsGapChecklist.tsx` |
 | Erro ao importar contato | `src/components/contacts/ExternalContactLookupDialog.tsx` |
 | Falha ao buscar na base externa | `src/components/contacts/ExternalContactLookupDialog.tsx` |
@@ -5325,8 +5326,7 @@ _nenhum item encontrado_
 | Aguarde antes de repetir | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
 | Não foi possível registrar | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
 | ; import {   Tooltip,   TooltipContent,   TooltipProvider,   TooltipTrigger, } from  | `src/components/ficha-360/ProntidaoWeightsEditor.tsx` |
-| Erro ao registrar interação | `src/components/ficha-360/ProximaAcaoCTA.tsx` |
-| … +931 linhas — lista completa em `context.json` | |
+| … +932 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5369,7 +5369,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (3829 testes em 346 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3830 testes em 346 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5548,6 +5548,7 @@ _nenhum item encontrado_
 | `src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx` | 6 | Comissões da equipe · mostra vendedor, negócio e valores · pendente oferece aprovar, e só aprovar · aprovada oferece pagar, e só pagar … |
 | `src/components/contact-detail/commercial-tab/ClosingScoreCard.contract.test.tsx` | 6 | ClosingScoreCard · nao chama calculate_closing_score ao renderizar · oferece calcular quando o contato ainda nao tem score · chama a RPC com o contato e mostra o score retornado … |
 | `src/components/contact-detail/commercial-tab/__tests__/ProposalActions.test.tsx` | 6 | Ações de proposta (máquina de estados das RPCs) · rascunho só oferece Enviar — send_proposal exige status rascunho · Enviar chama send_proposal com o id da proposta · Recusar pede confirmação e manda o motivo digitado … |
+| `src/components/contact-detail/data-tab/PersonalDataCards.test.tsx` | 6 | PersonalDataCards · mostra a formacao com a fonte do dado e permite remover · marca a experiencia atual sem exigir data de fim · mostra a religiao com forma e data do consentimento … |
 | `src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx` | 6 | MQLManager — critérios · oferece criar o primeiro critério quando a lista está vazia · salva um critério novo com o score mínimo digitado · não salva sem nome … |
 | `src/components/feedback/ErrorBoundary.chunk.test.tsx` | 6 | ErrorBoundary — chunk desatualizado apos deploy · reconhece as mensagens reais registradas em error_logs · recarrega a pagina na primeira ocorrencia · nao recarrega de novo na segunda ocorrencia da mesma rota (sem laco) … |
 | `src/components/interactions/__tests__/InfiniteScrollSentinel.test.tsx` | 6 | InfiniteScrollSentinel · não renderiza nada quando total=0 · exibe progressbar com aria-values e contador no estado hasMore · exibe estado final sem barra quando !hasMore … |
@@ -5584,7 +5585,6 @@ _nenhum item encontrado_
 | `src/app/__tests__/shell-de-rotas.test.ts` | 5 | AppRoutes: shell das rotas autenticadas · encontra as rotas e resolve a página de cada uma · nenhuma rota autenticada fica sem shell · nenhuma rota da rota-pai tem AppLayout também na página (shell duplicado) … |
 | `src/components/command/__tests__/GlobalCommandBar.rbac.test.tsx` | 5 | GlobalCommandBar RBAC · esconde as rotas gateadas quando o usuario nao tem papel (SEG-010) · anuncia as rotas gateadas quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |
 | `src/components/contact-detail/SoftDeletePanel.test.tsx` | 5 | confirmação da lixeira sem depender de realtime · fecha o diálogo e invalida somente a ficha correta após arquivamento confirmado · invalida a ficha após restauração confirmada · mantém o diálogo e não anuncia sucesso com resposta inválida: %j … |
-| `src/components/contact-detail/data-tab/PersonalDataCards.test.tsx` | 5 | PersonalDataCards · mostra a formacao com a fonte do dado e permite remover · marca a experiencia atual sem exigir data de fim · mostra a religiao com forma e data do consentimento … |
 | `src/components/interactions/__tests__/DateRangePopover.clear.integration.test.tsx` | 5 | DateRangePopover › Limpar período (integração com URL/hook) · remove  · remove apenas  · remove apenas  … |
 | `src/components/interactions/__tests__/ViewModeChips.test.tsx` | 5 | ViewModeChips · renderiza 3 chips · chip ativo tem aria-pressed=true · click chama onChange com a key correta … |
 | `src/components/layout/__tests__/MobileBottomNav.test.tsx` | 5 | MobileBottomNav · esconde rota gateada quando o usuario nao tem papel (SEG-010) · anuncia rota gateada quando a consulta de RBAC falhou · esconde a rota gateada quando o papel nao tem a permissao … |

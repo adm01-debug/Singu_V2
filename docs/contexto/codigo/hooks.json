@@ -3288,7 +3288,7 @@
     "useContactPersonalData",
     "usePersonalDataMutations"
    ],
-   "linhas": 262,
+   "linhas": 263,
    "dominio": "hooks",
    "tabelas": [
     "contact_education",

@@ -928,14 +928,14 @@
   {
    "arquivo": "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 125,
    "testa": [
     "src/components/contact-detail/data-tab/EducationCard.tsx",
     "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx",
     "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx",
     "src/hooks/useContactPersonalData.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/contact-detail/SalesActivitiesWidget.test.tsx",

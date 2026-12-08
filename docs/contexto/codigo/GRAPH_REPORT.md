@@ -1,17 +1,17 @@
 # Graph Report - Singu_V2  (2026-12-08)
 
 ## Corpus Check
-- 4419 files · ~3,127,550 words
+- 4420 files · ~3,128,073 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
 ## Summary
-- 30426 nodes · 47909 edges · 3514 communities (1560 shown, 1954 thin omitted)
+- 30428 nodes · 47909 edges · 3516 communities (1560 shown, 1956 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 1952 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `916e9a24`
+- Built from commit: `897209d2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2440,7 +2440,6 @@
 - public.company_social_media
 - public.competitive_chat_messages
 - public.competitive_seasons
-- public.contact_sensitive_personal_data
 - public.daily_challenge_progress
 - public.daily_streak_achievements
 - public.data_quality_audits
@@ -2772,7 +2771,9 @@
 - public.users
 - public.rodizio_execucoes
 - public.territories
+- public.contact_sensitive_personal_data
 - public.contacts
+- public.contact_sensitive_personal_data
 - public.pix_accounts
 - public.contact_emails
 - zapp_history.location_dictionary
@@ -2804,7 +2805,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3514 total, 1954 thin omitted)
+## Communities (3516 total, 1956 thin omitted)
 
 ### Community 0 - "ref_components"
 Cohesion: 0.01
@@ -9048,8 +9049,8 @@ Nodes (3): idx_whatsapp_instances_user, public.whatsapp_instances, whatsapp_inst
 
 ## Knowledge Gaps
 - **9601 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+9596 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 16473 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1954 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 16475 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1956 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

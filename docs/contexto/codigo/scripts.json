@@ -297,7 +297,7 @@
   {
    "arquivo": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
    "descricao": "Importa do Bitrix24 os dados pessoais da ficha do contato para o Singu.",
-   "linhas": 382,
+   "linhas": 410,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

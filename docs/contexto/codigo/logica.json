@@ -177,7 +177,7 @@
     "valores",
     "vazio_no_singu"
    ],
-   "linhas": 382,
+   "linhas": 410,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2438,7 +2438,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 69869,
+   "linhas": 69872,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

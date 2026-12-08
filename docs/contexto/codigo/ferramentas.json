@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2354)",
-   "SQL (1432)",
+   "SQL (1433)",
    "Markdown (179)",
    "Shell (151)",
    "JavaScript (150)",
@@ -1563,7 +1563,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 41
+    "ocorrencias": 42
    },
    {
     "papel": "user",
