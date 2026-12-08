@@ -222,7 +222,7 @@ class Arquivo:
             print(f"MÍDIA PARADA: {self.midia_parada}", file=sys.stderr, flush=True)
 
     def rodar(self, ids: list[str], paralelo: int = 6, rotulo: str = "") -> dict:
-        t0, feitos, msgs = time.time(), 0, 0
+        t0, feitos, msgs, ch0 = time.time(), 0, 0, self.api.chamadas
         self.pool_midia = ThreadPoolExecutor(4)
 
         def um(tid):
@@ -239,7 +239,7 @@ class Arquivo:
                 if feitos % 200 == 0:
                     el = time.time() - t0
                     print(f"{rotulo}{feitos}/{len(ids)} atendimentos · {msgs} msgs novas · {self.api.chamadas} chamadas "
-                          f"({self.api.chamadas / el * 60:.0f}/min) · mídia {self.cont['midia_ok']} ok / {self.cont['midia_falha']} falha "
+                          f"({(self.api.chamadas - ch0) / el * 60:.0f}/min) · mídia {self.cont['midia_ok']} ok / {self.cont['midia_falha']} falha "
                           f"{self.cont['midia_bytes'] / GB:.2f} GB · {el / 60:.0f} min", file=sys.stderr, flush=True)
         self.pool_midia.shutdown(wait=True)
         return {"atendimentos": feitos, "mensagens_novas": msgs, "chamadas": self.api.chamadas, "esperas_429_5xx": self.api.esperas,
