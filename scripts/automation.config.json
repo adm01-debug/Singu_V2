@@ -546,6 +546,14 @@
       "reason": "Completa dados vazios da Receita nos clientes (BigQuery). Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Ver scripts/receita/README.md. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-conversas-extrair-nome-empresa-cargo",
+      "kind": "legacy",
+      "files": ["scripts/conversas/extrair_conversas.py", "scripts/conversas/conversas_texto.py", "scripts/conversas/conversas_empresas.py", "scripts/conversas/conversas_consolida.py", "scripts/conversas/fontes_conversas.py", "scripts/conversas/fonte_whaticket.py", "scripts/conversas/gravar_conversas.py", "scripts/conversas/relatorio_conversas.py", "scripts/conversas/test_conversas.py", "scripts/conversas/test_gravar_conversas.py"],
+      "manual": ["python3", "scripts/conversas/extrair_conversas.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Lê as conversas de cada pessoa (e-mails e chats do Bitrix, Zapp e WhaTicket; só leitura) e propõe nome, empresa do Singu e cargo com prova e confiança. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava só confiança alta em campo vazio. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-19a315b6c4a6a564",
       "kind": "legacy",
       "files": ["scripts/_sqlseguro.py"],
