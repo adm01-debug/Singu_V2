@@ -850,6 +850,14 @@
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-whaticket-importar-contatos",
+      "kind": "legacy",
+      "files": ["scripts/whaticket/importar_contatos_whaticket.py", "scripts/whaticket/whaticket_lib.py", "scripts/whaticket/fontes_whaticket.py", "scripts/whaticket/gravar_whaticket.py", "scripts/whaticket/test_whaticket.py", "scripts/whaticket/test_gravar_whaticket.py"],
+      "manual": ["python3", "scripts/whaticket/importar_contatos_whaticket.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Importa os contatos do WhaTicket (exportação de 08/02/2026): descobre empresa, nome e cargo com fonte e confiança (Singu, Bitrix, backup, nome, e-mail), completa só o vazio e cria contato na empresa achada. Execução manual com aprovação do dono, depois do importador de cadastro do Bitrix; simulação por padrão, --aplicar grava. Contato sem empresa só com --criar-sem-empresa (decisão do dono). O dispatcher não executa esta operação."
+    },
+    {
       "id": "manual-receita-renomear-pa",
       "kind": "legacy",
       "files": ["scripts/receita/renomear_pa_padrao.py", "scripts/receita/test_renomear_pa_padrao.py"],
