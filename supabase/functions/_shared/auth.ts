@@ -84,7 +84,7 @@ function getOrigin(req?: Request): string {
   // So os previews da Vercel do proprio projeto. Os sufixos `.lovable.app` e
   // `.lovableproject.com` que existiam aqui liberavam qualquer app de terceiro
   // hospedado naquelas plataformas multi-tenant.
-  const isAllowedPreviewOrigin = /^https:\/\/singu-v2-[a-z0-9-]+-juca1\.vercel\.app$/.test(origin);
+  const isAllowedPreviewOrigin = /^https:\/\/singu-v2-[a-z0-9-]+-promo-brindes-2027\.vercel\.app$/.test(origin);
 
   if (isKnownOrigin || isAllowedPreviewOrigin) {
     return origin;
