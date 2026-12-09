@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0` (2026-12-09T12:42:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5ad68906b289981c47a067657016ff68b30c721` (2026-12-09T10:11:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4716 |
 | arquivos_codigo | 2877 |
-| linhas_codigo | 502495 |
+| linhas_codigo | 502499 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -511,7 +511,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 7 — ex.: information_schema.columns, information_schema.tables, logs
 - tabelas_com_drift_migration_vs_types: 47 — ex.: audit_log, automation_logs, behavioral_profile_regen_queue
 - rpcs_sem_definicao: 93 — ex.: activate_customer, add_quick_note, add_to_economic_group
-- componentes_orfaos: 20 — ex.: src/components/admin/PasswordResetApproval.tsx, src/components/conversation-intel/TopicsChart.tsx, src/components/crm/behavior/BusinessContextSubTab.tsx
+- componentes_orfaos: 19 — ex.: src/components/conversation-intel/TopicsChart.tsx, src/components/crm/behavior/BusinessContextSubTab.tsx, src/components/crm/behavior/CommunicationSubTab.tsx
 - componentes_com_nome_duplicado: 149 — ex.: ABM, ABMAccountDetail, ABMCampaigns
 - scripts_orfaos: 8 — ex.: scripts/hardening/check-client-tls.sql, scripts/hardening/check-extensions-hardening.sql, scripts/hardening/check-indexes-duplicated.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, PROD, VITE_APP_VERSION
@@ -519,7 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 33057 nós · 52798 arestas · 3541 comunidades · grafo do commit `01f4b2c8`
+- 33057 nós · 52798 arestas · 3541 comunidades · grafo do commit `b5ad6890`
 - comunidades maiores: Implementado OK (729) (730), ref_components (435), sonner (388), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (352), ref_lib (342), ref_integrations (305), framer-motion (301), lucide-react (291), react-router-dom (281), date-fns (277), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `b5ad689` feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)
 - 2026-12-09 `01f4b2c` fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)
 - 2026-12-09 `0317bf2` feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)
 - 2026-12-09 `a155ca7` feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `1addcd5` feat(bitrix): importador das atividades do Bitrix para interactions (#599)
 - 2026-12-09 `c59bcc1` fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)
 - 2026-12-09 `9bad23f` fix: corrige os 28 alertas de code scanning (issue #218) (#587)
-- 2026-12-08 `897209d` feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

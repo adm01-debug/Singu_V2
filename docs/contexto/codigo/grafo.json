@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2443,
- "arestas": 10702,
+ "arestas": 10703,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -267,7 +267,6 @@
   "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
   "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
   "public/sw-push.js",
-  "src/components/admin/PasswordResetApproval.tsx",
   "src/components/celebrations/index.ts",
   "src/components/conversation-intel/TopicsChart.tsx",
   "src/components/crm/behavior/BusinessContextSubTab.tsx",

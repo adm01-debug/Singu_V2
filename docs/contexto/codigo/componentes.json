@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1279,
- "orfaos": 20,
+ "orfaos": 19,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -1547,8 +1547,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/admin/PrivacidadeCard.tsx",
@@ -18792,7 +18792,7 @@
     "AdminDashboard"
    ],
    "export_default": "AdminDashboard",
-   "linhas": 308,
+   "linhas": 312,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin",

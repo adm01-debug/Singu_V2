@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0",
+  "sha": "b5ad68906b289981c47a067657016ff68b30c721",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 13:09 UTC",
+  "generated_at": "2026-12-09 13:25 UTC",
   "files_total": 4822,
   "code_files": 4317,
-  "code_lines": 584996
+  "code_lines": 585000
  },
  "version": "1.3.2",
- "facts_hash": "d6ee2a4ec7d6227c",
+ "facts_hash": "a085a62f932d27d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114185,7 +114185,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -128222,7 +128222,7 @@
   {
    "module": "src/pages",
    "files": 203,
-   "lines": 37592,
+   "lines": 37596,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -345464,7 +345464,7 @@
   },
   "src/pages/AdminDashboard.tsx": {
    "path": "src/pages/AdminDashboard.tsx",
-   "lines": 308,
+   "lines": 312,
    "exports": [
     "function AdminDashboard"
    ],
@@ -370759,10 +370759,19 @@
   }
  },
  "git": {
-  "sha": "01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0",
+  "sha": "b5ad68906b289981c47a067657016ff68b30c721",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b5ad689",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)",
+    "files": [
+     "src/pages/AdminDashboard.tsx"
+    ]
+   },
    {
     "sha": "01f4b2c",
     "date": "2026-12-09",
@@ -372093,18 +372102,6 @@
     "files": [
      "docs/contexto/regras/manual/regras.md"
     ]
-   },
-   {
-    "sha": "40d3d8e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)",
-    "files": [
-     "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
-     "src/hooks/useEdgeFunctionActions.ts",
-     "src/lib/__tests__/socialPlatform.test.ts",
-     "src/lib/socialPlatform.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -372149,6 +372146,10 @@
     3
    ],
    [
+    "src/pages/AdminDashboard.tsx",
+    2
+   ],
+   [
     "supabase/functions/ai-assistant/index.ts",
     2
    ],
@@ -372182,10 +372183,6 @@
    ],
    [
     "src/components/relatorios/FiltroRelatorio.tsx",
-    2
-   ],
-   [
-    "src/components/territories/TerritoryAssigneesDialog.tsx",
     2
    ]
   ]

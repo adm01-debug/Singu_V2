@@ -11971,6 +11971,7 @@
    "src/components/admin/AdminLayout.tsx",
    "src/components/admin/AdminQuickActions.tsx",
    "src/components/admin/EmailPipelineStatus.tsx",
+   "src/components/admin/PasswordResetApproval.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/separator.tsx",

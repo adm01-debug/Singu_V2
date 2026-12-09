@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0",
+  "commit": "b5ad68906b289981c47a067657016ff68b30c721",
   "branch": "main",
-  "data_commit": "2026-12-09T12:42:44Z",
+  "data_commit": "2026-12-09T10:11:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b5ad689",
+    "data": "2026-12-09",
+    "assunto": "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)"
+   },
    {
     "sha": "01f4b2c",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "a295a5a",
     "data": "2026-12-06",
     "assunto": "feat(receita): script que completa dados vazios da Receita pelo BigQuery (#564)"
-   },
-   {
-    "sha": "6e887be",
-    "data": "2026-12-06",
-    "assunto": "fix(rls): baseline de user_roles aceita a própria linha da conta de CI (#560)"
    }
   ],
   "arquivos_mudados_7d": 1188,
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 8
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 7
    },
    {
@@ -308,19 +308,19 @@
     "commits": 6
    },
    {
-    "autor": "Copilot App",
+    "autor": "Joaquim Ataides",
     "commits": 4
    },
    {
-    "autor": "Joaquim Ataides",
-    "commits": 4
+    "autor": "Copilot App",
+    "commits": 3
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4716,
   "arquivos_codigo": 2877,
-  "linhas_codigo": 502495,
+  "linhas_codigo": 502499,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 203,
-   "linhas": 37592
+   "linhas": 37596
   },
   "src/store": {
    "arquivos": 1,
@@ -1159,7 +1159,6 @@
    "validar_functions_implementacao"
   ],
   "componentes_orfaos": [
-   "src/components/admin/PasswordResetApproval.tsx",
    "src/components/conversation-intel/TopicsChart.tsx",
    "src/components/crm/behavior/BusinessContextSubTab.tsx",
    "src/components/crm/behavior/CommunicationSubTab.tsx",
