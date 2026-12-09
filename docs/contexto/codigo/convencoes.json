@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(rls): remove leitura aberta de tabelas de negocio (#626)",
    "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)",
    "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)",
    "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)",
-   "fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)",
-   "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)"
+   "fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)"
   ]
  },
  "pr_template": null,

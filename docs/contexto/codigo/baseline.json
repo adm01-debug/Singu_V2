@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "979d6610be31aed4d5e3de147e4a4019069fd290",
+  "commit": "633a1206263110179c43fe4bf6e309a73a8168ec",
   "branch": "main",
-  "data_commit": "2026-12-09T11:22:43-03:00",
+  "data_commit": "2026-12-09T14:44:33-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "633a120",
+    "data": "2026-12-09",
+    "assunto": "fix(rls): remove leitura aberta de tabelas de negocio (#626)"
+   },
    {
     "sha": "979d661",
     "data": "2026-12-09",
@@ -126,176 +131,171 @@
     "sha": "3b4a29f",
     "data": "2026-12-07",
     "assunto": "fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)"
-   },
-   {
-    "sha": "e8c0a26",
-    "data": "2026-12-06",
-    "assunto": "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)"
    }
   ],
-  "arquivos_mudados_7d": 1180,
+  "arquivos_mudados_7d": 1144,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 392
+    "mudancas": 198
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 287
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 159
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 152
+    "mudancas": 173
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 136
-   },
-   {
-    "pasta": "src/components/interactions",
-    "mudancas": 125
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 115
-   },
-   {
-    "pasta": "src/components/admin",
     "mudancas": 112
    },
    {
-    "pasta": ".lovable/memory/features",
-    "mudancas": 108
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 112
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 80
+   },
+   {
+    "pasta": "src/components/interactions",
+    "mudancas": 69
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 68
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 65
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 107
-   },
-   {
-    "pasta": "src/components/crm",
-    "mudancas": 97
+    "mudancas": 63
    },
    {
     "pasta": "src/components/company-detail",
-    "mudancas": 93
+    "mudancas": 63
+   },
+   {
+    "pasta": "src/components/crm",
+    "mudancas": 62
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 57
    },
    {
     "pasta": "src/components/triggers",
-    "mudancas": 89
+    "mudancas": 56
    },
    {
-    "pasta": "src/components/ficha-360",
-    "mudancas": 81
+    "pasta": ".lovable/memory/features",
+    "mudancas": 54
    },
    {
-    "pasta": ".lovable/memory/migration",
-    "mudancas": 74
+    "pasta": "docs/arquivo/functions-prod-only",
+    "mudancas": 45
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 26
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 25
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 24
    },
    {
+    "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 23
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/Analytics.tsx",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/nurturing-runner/index.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/contact-detail/ContactBehavioralTab.tsx",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/quick-add/QuickAddButton.tsx",
-    "mudancas": 7
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,15 +310,11 @@
    {
     "autor": "Joaquim Ataides",
     "commits": 4
-   },
-   {
-    "autor": "Copilot App",
-    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4718,
+  "arquivos_total": 4720,
   "arquivos_codigo": 2878,
   "linhas_codigo": 502348,
   "rotas": 155,
@@ -330,7 +326,7 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 565,
-  "migrations": 1234,
+  "migrations": 1235,
   "cron_jobs": 54,
   "testes": 437,
   "workflows": 14,
