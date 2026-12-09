@@ -19,7 +19,7 @@ function wrapper({ children }: { children: ReactNode }) {
 }
 
 const atividade = (tipo: AtividadeInput['tipo']): AtividadeInput => ({
-  tipo, vendedorId: 7, resumo: 'Cliente pediu proposta', data: '',
+  tipo, vendedorId: 7, resumo: 'Cliente pediu proposta', data: '2026-12-21',
 });
 
 describe('ações rápidas da empresa (comportamento)', () => {

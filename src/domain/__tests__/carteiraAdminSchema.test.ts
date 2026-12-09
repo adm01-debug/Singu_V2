@@ -14,8 +14,9 @@ describe('carteira-admin: contrato das ações administrativas', () => {
 
   it('rejeita ação desconhecida e nome curto', () => {
     expect(AcaoSchema.safeParse({ acao: 'apagar_tudo' }).success).toBe(false);
-    expect(AcaoSchema.safeParse({ acao: 'criar_grupo_economico', nome: 'a' }).success).toBe(false);
-    expect(AcaoSchema.safeParse({ acao: 'criar_grupo_economico', nome: 'Grupo Alfa' }).success).toBe(true);
+    expect(AcaoSchema.safeParse({ acao: 'criar_grupo_economico', nome: 'a', tipo: 'HOLDING' }).success).toBe(false);
+    expect(AcaoSchema.safeParse({ acao: 'criar_grupo_economico', nome: 'Grupo Alfa', tipo: 'HOLDING' }).success).toBe(true);
+    expect(AcaoSchema.safeParse({ acao: 'criar_grupo_economico', nome: 'Grupo Alfa', tipo: 'INVENTADO' }).success).toBe(false);
   });
 
   it('campo personalizado: seleção exige opções e nome técnico válido', () => {

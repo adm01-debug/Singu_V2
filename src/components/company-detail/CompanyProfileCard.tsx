@@ -11,6 +11,7 @@ import { BusinessInfoCard } from './profile/BusinessInfoCard';
 import { motion } from 'framer-motion';
 import type { Tables } from '@/integrations/supabase/types';
 import type { CompanyPhone, CompanyEmail, CompanyAddress, CompanySocialMedia } from '@/hooks/useCompanyRelatedData';
+import { TornarEnderecoPrincipalButton } from './TornarEnderecoPrincipalButton';
 import { toTitleCase } from '@/lib/formatters';
 
 type Company = Tables<'companies'>;
@@ -263,6 +264,7 @@ export function CompanyProfileCard({
                       .filter(Boolean).join(', ')}
                     {addr.cep && ` - ${addr.cep}`}
                   </span>
+                  <TornarEnderecoPrincipalButton companyId={company.id} endereco={addr} />
                 </div>
               ))}
             </CardContent>

@@ -55,11 +55,16 @@ Deno.serve(async (req) => {
     });
     const { data, error } = await admin.rpc(fn, args);
     if (error) {
-      console.error(`carteira-admin ${fn} falhou:`, error.message);
+      console.error(`carteira-admin ${fn} falhou:`, error.code, error.message);
+      if (error.code === "23505") return jsonError("Já existe um registro com esse nome", 409, req);
+      if (error.code === "23514" || error.code === "22003" || error.code === "23503") return jsonError("Os dados informados não são aceitos pelo sistema", 422, req);
       return jsonError("Não foi possível concluir a operação", 500, req);
     }
     if (data === false) return jsonError("Operação recusada: o registro ou o campo não existe", 422, req);
     const r = (data ?? {}) as { status?: string; success?: boolean; message?: string };
+    if (parsed.data.acao === "transferir_carteira" && (data as { clientes_transferidos?: number } | null)?.clientes_transferidos === 0) {
+      return jsonError("Nenhum cliente foi transferido: confira se o vendedor de origem tem carteira", 422, req);
+    }
     if (r.status === "error" || r.success === false) return jsonError(r.message ?? "Operação recusada", 422, req);
     console.info(`carteira-admin: ${parsed.data.acao} por ${userId}`);
     return jsonOk({ acao: parsed.data.acao, resultado: data }, req);

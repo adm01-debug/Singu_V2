@@ -62179,6 +62179,7 @@ export type Database = {
             }
             Returns: boolean
           }
+      complete_reminder_simples: { Args: { p_reminder_id: string }; Returns: boolean }
       complete_task:
         | { Args: { p_task_id: string }; Returns: boolean }
         | { Args: { p_notes?: string; p_task_id: string }; Returns: Json }
@@ -62529,6 +62530,17 @@ export type Database = {
             }
             Returns: string
           }
+      create_reminder_vinculos: {
+        Args: {
+          p_company_id?: string
+          p_contact_id?: string
+          p_deal_id?: string
+          p_reminder_date: string
+          p_title: string
+          p_user_id: string
+        }
+        Returns: string
+      }
       create_sales_opportunity: {
         Args: {
           p_assigned_to?: string
@@ -62670,6 +62682,10 @@ export type Database = {
             }
             Returns: string
           }
+      create_webhook_simples: {
+        Args: { p_events?: string[]; p_headers?: Json; p_name: string; p_secret?: string; p_url: string }
+        Returns: string
+      }
       criar_grupo_economico: {
         Args: { p_descricao?: string; p_nome: string; p_tipo?: string }
         Returns: Json
@@ -62884,6 +62900,33 @@ export type Database = {
               telefone: string
             }[]
           }
+      export_companies_csv_filtros: {
+        Args: { p_filters?: Json }
+        Returns: {
+          cidade: string
+          cnpj: string
+          email: string
+          lead_score: number
+          nome_fantasia: string
+          razao_social: string
+          status: string
+          telefone: string
+          uf: string
+          ultima_interacao: string
+        }[]
+      }
+      export_contacts_csv_por_empresa: {
+        Args: { p_company_id?: string }
+        Returns: {
+          cargo: string
+          criado_em: string
+          email: string
+          empresa: string
+          nome: string
+          telefone: string
+          whatsapp: string
+        }[]
+      }
       export_companies_csv_format: {
         Args: {
           filter_status?: string
@@ -67473,6 +67516,18 @@ export type Database = {
             }
             Returns: string
           }
+      log_whatsapp_message_simples: {
+        Args: {
+          p_company_id: string
+          p_contact_id?: string
+          p_content: string
+          p_direction: string
+          p_media_url?: string
+          p_message_type?: string
+          p_whatsapp_id?: string
+        }
+        Returns: string
+      }
       log_whatsapp_sent: {
         Args: {
           p_company_id: string
@@ -67509,6 +67564,7 @@ export type Database = {
             Args: { p_notification_id: string; p_user_id?: string }
             Returns: boolean
           }
+      mark_notification_read_simples: { Args: { p_notification_id: string }; Returns: Json }
       merge_companies: {
         Args: { p_company_keep: string; p_company_remove: string }
         Returns: Json
@@ -68119,6 +68175,7 @@ export type Database = {
           user_name: string
         }[]
       }
+      recalcular_rfm_metrics: { Args: { _periodo: string; _user_id: string }; Returns: number }
       recalculate_all_lead_scores: {
         Args: { p_batch_size?: number }
         Returns: Json
@@ -68330,6 +68387,7 @@ export type Database = {
         }
         Returns: Json
       }
+      rodizio_definir_liberado: { Args: { p_liberado: boolean }; Returns: Json }
       rodizio_expirar_bloqueios: { Args: never; Returns: number }
       rodizio_reverter_execucao: {
         Args: { p_execucao_id: string; p_revertido_por_id?: number }
@@ -69119,6 +69177,23 @@ export type Database = {
             }
             Returns: string
           }
+      upsert_company_address_por_id: {
+        Args: {
+          p_address_id?: string
+          p_bairro?: string
+          p_cep?: string
+          p_cidade?: string
+          p_company_id: string
+          p_complemento?: string
+          p_estado?: string
+          p_is_primary?: boolean
+          p_logradouro?: string
+          p_numero?: string
+          p_pais?: string
+          p_tipo?: string
+        }
+        Returns: string
+      }
       upsert_company_email: {
         Args: {
           p_company_id: string

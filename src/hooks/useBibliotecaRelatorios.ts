@@ -57,12 +57,16 @@ export function useBuscaEntidade(tipo: 'empresa' | 'contato', termo: string) {
     staleTime: 60_000,
     queryFn: async (): Promise<Opcao[]> => {
       if (tipo === 'empresa') {
-        const { data, error } = await supabase.from('companies').select('id, nome_crm').ilike('nome_crm', `%${q}%`).limit(10);
+        const { data, error } = await supabase.from('companies').select('id, nome_crm').is('deleted_at', null).ilike('nome_crm', `%${q}%`).limit(10);
         if (error) throw error;
         return (data ?? []).map((c) => ({ id: c.id, rotulo: c.nome_crm }));
       }
-      const { data, error } = await supabase.from('contacts').select('id, first_name, last_name')
-        .or(`first_name.ilike.%${q}%,last_name.ilike.%${q}%`).limit(10);
+      // vírgula e parênteses quebram a sintaxe do filtro .or() do PostgREST; cada palavra precisa aparecer no nome ou sobrenome
+      const palavras = q.replace(/[(),%*\\]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 4);
+      if (palavras.length === 0) return [];
+      let consulta = supabase.from('contacts').select('id, first_name, last_name');
+      for (const w of palavras) consulta = consulta.or(`first_name.ilike.%${w}%,last_name.ilike.%${w}%`);
+      const { data, error } = await consulta.limit(10);
       if (error) throw error;
       return (data ?? []).map((c) => ({ id: c.id, rotulo: `${c.first_name ?? ''} ${c.last_name ?? ''}`.trim() }));
     },

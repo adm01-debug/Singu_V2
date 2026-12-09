@@ -2,7 +2,13 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 166 DEFINERs (reconciliação com produção, 2026-12-07)
+## Baseline atual — 167 DEFINERs (166 reconciliados em 2026-12-07, +1 em 2026-12-09)
+
+O +1 de 2026-12-09 é `predict_churn(uuid)` (`20261209130000_corrige_predict_churn_e_update_goal_progress.sql`): passou a
+`SECURITY DEFINER` porque grava em `churn_predictions`, cuja RLS só permite escrita a admin/service_role. Trava
+`search_path`, exige `assert_contact_access` na entrada e não é executável por `anon`.
+
+Reconciliação de 2026-12-07 (166):
 
 O baseline anterior era 143. O delta de **+23** é o lote de migrations que existia apenas nas branches
 absorvidas pelo agregado e só passou a valer em produção em 2026-12-07 — o ledger de
