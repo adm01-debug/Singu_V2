@@ -57,7 +57,11 @@ export function validarTarefa(t: TarefaInput, hoje: string): string | null {
 
 export function estaAtrasada(t: Pick<SalesTask, 'due_date' | 'status'>, agora: Date): boolean {
   if (!t.due_date || t.status === 'completed' || t.status === 'cancelled') return false;
-  return new Date(t.due_date).getTime() < agora.getTime();
+  const prazo = new Date(t.due_date);
+  if (Number.isNaN(prazo.getTime())) return false;
+  // O dia do prazo inteiro é válido: só atrasa a partir da meia-noite seguinte (fuso local).
+  const inicioDoDiaSeguinte = new Date(prazo.getFullYear(), prazo.getMonth(), prazo.getDate() + 1);
+  return agora.getTime() >= inicioDoDiaSeguinte.getTime();
 }
 
 const PESO: Record<TaskPriority, number> = { high: 0, medium: 1, low: 2 };

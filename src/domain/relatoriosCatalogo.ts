@@ -105,7 +105,6 @@ export const RELATORIOS_CURADOS: Relatorio[] = [
   r('get_cold_leads_analysis', 'Leads frios', 'Risco e retenção', 'Leads parados que precisam ser reativados.', [dias('60')]),
   r('get_lost_opportunities_analysis', 'Oportunidades perdidas', 'Risco e retenção', 'Por que e onde perdemos negócios.', [dias('90')]),
   r('get_hot_leads_ranked', 'Leads quentes', 'Risco e retenção', 'Leads com maior score e engajamento.', [limite()]),
-  r('get_best_closing_moment', 'Melhor momento para fechar', 'Risco e retenção', 'Janela e abordagem recomendadas para um contato.', [{ nome: 'p_contact_id', rotulo: 'Contato', tipo: 'contato', obrigatorio: true }]),
 
   // Equipe e performance
   r('get_salespeople_ranking', 'Ranking de vendedores', 'Equipe e performance', 'Vendas, clientes e interações por vendedor.', [limite('10')]),
@@ -227,6 +226,11 @@ export function montarArgs(params: RelatorioParam[], valores: Record<string, str
     } else if (p.tipo === 'id') {
       if (!UUID.test(bruto)) throw new Error(`"${p.rotulo}" precisa ser um identificador válido (UUID).`);
       out[p.nome] = bruto;
+    } else if (p.tipo === 'date') {
+      // Meio-dia local: `YYYY-MM-DD` vira meia-noite UTC e o dia anterior no fuso do Brasil.
+      out[p.nome] = p.nome.endsWith('_end_date') || p.nome === 'p_end_date'
+        ? new Date(`${bruto}T23:59:59`).toISOString()
+        : new Date(`${bruto}T12:00:00`).toISOString();
     } else {
       out[p.nome] = bruto;
     }

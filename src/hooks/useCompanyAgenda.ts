@@ -29,17 +29,22 @@ export function validarMudancaNegocio(novo: StatusNegocio, motivo: string): stri
 
 export interface ItemInput { quantidade: string; preco: string; desconto: string }
 
+const MAX_QUANTIDADE = 1_000_000;
+
 export function validarItem(produtoId: string, i: ItemInput): string | null {
   if (!produtoId) return 'Escolha o produto.';
-  const q = Number(i.quantidade);
-  if (!Number.isInteger(q) || q < 1) return 'A quantidade precisa ser um inteiro a partir de 1.';
-  if (i.preco.trim() && (Number.isNaN(Number(i.preco.replace(',', '.'))) || Number(i.preco.replace(',', '.')) < 0)) return 'Preço inválido.';
+  const quantidade = i.quantidade.trim();
+  const q = Number(quantidade);
+  if (!/^\d+$/.test(quantidade) || !Number.isInteger(q) || q < 1) return 'A quantidade precisa ser um inteiro a partir de 1.';
+  if (q > MAX_QUANTIDADE) return `A quantidade vai até ${MAX_QUANTIDADE.toLocaleString('pt-BR')}.`;
+  const preco = i.preco.trim();
+  if (preco && !/^\d+([.,]\d{1,2})?$/.test(preco)) return 'Preço inválido.';
   const d = i.desconto.trim() ? Number(i.desconto.replace(',', '.')) : 0;
-  if (Number.isNaN(d) || d < 0 || d > 100) return 'O desconto vai de 0 a 100%.';
+  if (!Number.isFinite(d) || d < 0 || d > 100) return 'O desconto vai de 0 a 100%.';
   return null;
 }
 
-const paraIso = (data: string) => new Date(`${data}T12:00:00`).toISOString();
+export const paraIso = (data: string) => new Date(`${data}T12:00:00`).toISOString();
 
 export function useAgendaEmpresa(companyId: string) {
   const { user } = useAuth();
