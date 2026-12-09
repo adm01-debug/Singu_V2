@@ -44,6 +44,9 @@ import { ContactFamilyInterestsCard } from './behavioral-tab/ContactFamilyIntere
 import { EstiloComunicacaoCard } from './relacionamento/EstiloComunicacaoCard';
 import { InteressesEmComumCard } from './relacionamento/InteressesEmComumCard';
 import { SugestoesRapportCard } from './relacionamento/SugestoesRapportCard';
+import { SugestoesDeGatilhoCard } from '@/components/contact-detail/relacionamento/SugestoesDeGatilhoCard';
+import { HistoricoDeGatilhosCard } from '@/components/contact-detail/relacionamento/HistoricoDeGatilhosCard';
+import { PreferenciasDeGatilhoCard } from '@/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard';
 import { SatisfacaoDoContatoCard } from './relacionamento/SatisfacaoDoContatoCard';
 import { HealthScoreCard } from './relacionamento/HealthScoreCard';
 import { ValoresDoContatoCard } from './relacionamento/ValoresDoContatoCard';
@@ -363,7 +366,14 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
         <SleightOfMouthPanel contactId={contact.id} />
       </TabsContent>
 
-      <TabsContent value="approach">
+      <TabsContent value="approach" className="space-y-6">
+        {/* Catálogo medido no banco (trigger_types + histórico de uso), ao lado do catálogo
+            do navegador que o ApproachRecommendationPanel usa: perguntas diferentes. */}
+        <SugestoesDeGatilhoCard contactId={contact.id} />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <HistoricoDeGatilhosCard contactId={contact.id} />
+          <PreferenciasDeGatilhoCard contactId={contact.id} />
+        </div>
         {panelContact && (
           <div className="space-y-6">
             <ApproachRecommendationPanel contact={panelContact} interactions={panelInteractions} />

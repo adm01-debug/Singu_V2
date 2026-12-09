@@ -179,6 +179,19 @@ describe('Mensagem de erro das guardas do banco', () => {
     })).toBe('Não é possível executar em nome de outro usuário.');
   });
 
+  it('distingue falta de GRANT de falta de permissão na regra', () => {
+    // Enquanto 20261209160000 não for aplicada, as quatro funções consertadas respondem assim.
+    expect(mensagemDeErroRelacionamento({
+      code: '42501',
+      message: 'permission denied for function suggest_triggers_for_contact',
+    })).toBe('Este recurso ainda não foi liberado no banco. Fale com quem administra o sistema.');
+  });
+
+  it('42501 sem motivo conhecido continua genérico', () => {
+    expect(mensagemDeErroRelacionamento({ code: '42501', message: 'permission denied for table x' }))
+      .toBe('Permissão negada para esta operação.');
+  });
+
   it('cai no texto padrão para erro que não é da regra', () => {
     expect(mensagemDeErroRelacionamento({ code: '08006', message: 'connection failure' }))
       .toBe('Não foi possível concluir. Tente novamente.');

@@ -25,7 +25,9 @@ export type TabelaRelacionamento =
   | 'user_disc_profile'
   | 'smart_reminders'
   | 'custom_reports'
-  | 'trigger_templates';
+  | 'trigger_templates'
+  | 'trigger_types'
+  | 'digest_history';
 
 export type RpcRelacionamento =
   | 'calculate_client_health_score'
