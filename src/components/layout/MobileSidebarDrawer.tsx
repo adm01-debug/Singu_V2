@@ -37,6 +37,7 @@ import {
   Factory,
   BadgeDollarSign,
   PackagePlus,
+  FileBarChart,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
@@ -69,6 +70,7 @@ const navItems = [
   { icon: Target, label: 'Funil de vendas', path: '/funil-vendas', section: 'Análise' },
   { icon: Zap, label: 'Performance', path: '/performance', section: 'Análise' },
   { icon: BrainCircuit, label: 'BI Avançado', path: '/bi', section: 'Análise' },
+  { icon: FileBarChart, label: 'Biblioteca de relatórios', path: '/biblioteca-relatorios', section: 'Análise' },
   { icon: LifeBuoy, label: 'Suporte', path: '/suporte', section: 'Análise' },
   { icon: Star, label: 'NPS & Satisfação', path: '/nps', section: 'Análise' },
 

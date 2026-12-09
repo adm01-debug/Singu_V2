@@ -41,6 +41,7 @@ export const Metas = lazy(() => import("@/pages/Metas"));
 export const Comissoes = lazy(() => import("@/pages/Comissoes"));
 export const Tarefas = lazy(() => import("@/pages/Tarefas"));
 export const Inbox = lazy(() => import("@/pages/Inbox"));
+export const BibliotecaRelatorios = lazy(() => import("@/pages/BibliotecaRelatorios"));
 export const NovidadesProdutos = lazy(() => import("@/pages/NovidadesProdutos"));
 export const Territorios = lazy(() => import("@/pages/Territorios"));
 export const AprovacoesFollowUp = lazy(() => import("@/pages/AprovacoesFollowUp"));

@@ -27,6 +27,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/perfis-comportamentais': 'Perfis comportamentais',
   '/intelligence/relacionamento/auditoria': 'Auditoria de relacionamento',
   '/territorios': 'Territórios',
+  '/biblioteca-relatorios': 'Biblioteca de relatórios',
   '/novidades-produtos': 'Novidades de produtos',
   '/aprovacoes-follow-up': 'Aprovações de follow-up',
   '/territory-optimization': 'Otimização de territórios',
