@@ -3,6 +3,7 @@ import { AjusteEstoqueCard } from '@/components/admin/AjusteEstoqueCard';
 import { VerificacaoParceirosCard } from '@/components/admin/VerificacaoParceirosCard';
 import { StatusWhatsappCard } from '@/components/admin/StatusWhatsappCard';
 import { ExecutarAutomacaoCard } from '@/components/admin/ExecutarAutomacaoCard';
+import { PrivacidadeCard } from '@/components/admin/PrivacidadeCard';
 import { RotinaCard } from '@/components/admin/RotinaCard';
 
 export default function AdminSistema() {
@@ -40,6 +41,13 @@ export default function AdminSistema() {
           montar={() => ({ acao: 'normalizar_cnpj', simular: true })} rotuloBotao="Simular" />
         <RotinaCard titulo="Normalizar CNPJs (gravar)" descricao="Remove pontos, barra e traço dos CNPJs de todas as empresas. Rode a simulação antes."
           montar={() => ({ acao: 'normalizar_cnpj', simular: false, confirmar: true })} destrutiva rotuloBotao="Normalizar" />
+
+        <h2 className="pt-2 text-lg font-semibold">Privacidade e retenção</h2>
+        <PrivacidadeCard />
+        <RotinaCard titulo="Retenção de dados (simulação)" descricao="Mostra, por tabela, quantos registros vencidos pelas políticas de retenção seriam apagados. Não apaga nada."
+          montar={() => ({ acao: 'retencao_dados', simular: true })} rotuloBotao="Simular" />
+        <RotinaCard titulo="Retenção de dados (aplicar)" descricao="Apaga os registros vencidos de cada política de retenção ativa e atualiza a data da última execução. Rode a simulação antes."
+          montar={(_n, c) => ({ acao: 'retencao_dados', simular: false, confirmar: c })} destrutiva rotuloBotao="Aplicar" />
 
         <h2 className="pt-2 text-lg font-semibold">Estoque</h2>
         <AjusteEstoqueCard />

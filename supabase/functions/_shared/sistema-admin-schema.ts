@@ -35,6 +35,14 @@ const Base = z.discriminatedUnion("acao", [
     entidade_tipo: z.enum(["company", "contact", "deal", "interaction"]),
     entidade_id: z.string().uuid(),
   }),
+  z.object({ acao: z.literal("retencao_dados"), simular: z.boolean(), confirmar: z.boolean().optional() }),
+  z.object({ acao: z.literal("lgpd_exportar"), empresa_id: z.string().uuid() }),
+  z.object({
+    acao: z.literal("lgpd_anonimizar"),
+    empresa_id: z.string().uuid(),
+    motivo: z.string().trim().min(5).max(200),
+    confirmar: z.boolean(),
+  }),
   z.object({
     acao: z.literal("ajustar_estoque"),
     produto_id: z.string().uuid(),
@@ -51,6 +59,12 @@ export const AcaoSistemaSchema = Base.superRefine((v, ctx) => {
   }
   if (v.acao === "normalizar_cnpj" && !v.simular && v.confirmar !== true) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Para gravar a normalização de CNPJ confirme explicitamente (ou rode como simulação)" });
+  }
+  if (v.acao === "retencao_dados" && !v.simular && v.confirmar !== true) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Aplicar a retenção apaga dados vencidos sem volta: confirme explicitamente (ou rode como simulação)" });
+  }
+  if (v.acao === "lgpd_anonimizar" && v.confirmar !== true) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: "A anonimização é irreversível: confirme explicitamente" });
   }
   if (v.acao === "ajustar_estoque" && v.variacao === 0) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: "A variação de estoque não pode ser zero" });

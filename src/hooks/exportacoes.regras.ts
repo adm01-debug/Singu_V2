@@ -121,3 +121,19 @@ export function mensagemDeErroExportacao(e: unknown): string {
   if (/timeout|statement/i.test(t)) return 'A consulta demorou demais. Reduza a quantidade e tente de novo.';
   return t || 'Não foi possível concluir. Tente de novo.';
 }
+
+export const SITUACOES_EMPRESA = ['ativo', 'inativo', 'suspenso'] as const;
+
+/** Situação cadastral aceita pelo banco (enum company_status); vazio = todas. */
+export function validarSituacaoEmpresa(texto: string): string | null {
+  const t = texto.trim();
+  if (!t) return null;
+  return (SITUACOES_EMPRESA as readonly string[]).includes(t) ? null : 'Situação: escolha ativo, inativo ou suspenso.';
+}
+
+/** UF com duas letras; vazio = todas. */
+export function validarUf(texto: string): string | null {
+  const t = texto.trim();
+  if (!t) return null;
+  return /^[A-Za-z]{2}$/.test(t) ? null : 'UF: use duas letras, por exemplo SP.';
+}

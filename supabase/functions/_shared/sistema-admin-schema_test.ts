@@ -40,6 +40,21 @@ Deno.test("execução de automação: regra e registro precisam ser UUID", () =>
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "executar_automacao", regra_id: u, entidade_tipo: "tabela", entidade_id: u }).success, false);
 });
 
+Deno.test("retenção: gravar exige confirmação, simular não", () => {
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "retencao_dados", simular: true }).success, true);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "retencao_dados", simular: false }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "retencao_dados", simular: false, confirmar: true }).success, true);
+});
+
+Deno.test("LGPD: exportar pede só a empresa; anonimizar exige motivo e confirmação", () => {
+  const u = "3f6c8d3e-5b1a-4c8e-9a52-1f0c2d4e6a7b";
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "lgpd_exportar", empresa_id: u }).success, true);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "lgpd_exportar", empresa_id: "x" }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "lgpd_anonimizar", empresa_id: u, motivo: "Pedido do titular", confirmar: false }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "lgpd_anonimizar", empresa_id: u, motivo: "abc", confirmar: true }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "lgpd_anonimizar", empresa_id: u, motivo: "Pedido do titular", confirmar: true }).success, true);
+});
+
 Deno.test("rejeita ação desconhecida e limites fora da faixa", () => {
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "apagar_tudo" }).success, false);
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "alertas_inatividade", dias: 3 }).success, false);

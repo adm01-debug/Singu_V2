@@ -63,3 +63,17 @@ describe('sistema-admin — WhatsApp e automações', () => {
     expect(r.ehEntidadeAutomacao('deal')).toBe(true);
   });
 });
+
+describe('sistema-admin — LGPD', () => {
+  it('exige empresa, motivo e a palavra de confirmação para anonimizar', async () => {
+    const r = await import('@/hooks/sistemaAdmin.regras');
+    const u = '3f6c8d3e-5b1a-4c8e-9a52-1f0c2d4e6a7b';
+    expect(r.validarAnonimizacao(u, 'Pedido do titular', 'anonimizar')).toBeNull();
+    expect(r.validarAnonimizacao('', 'Pedido do titular', 'ANONIMIZAR')).toMatch(/empresa/);
+    expect(r.validarAnonimizacao(u, 'abc', 'ANONIMIZAR')).toMatch(/motivo/);
+    expect(r.validarAnonimizacao(u, 'Pedido do titular', 'sim')).toMatch(/ANONIMIZAR/);
+    expect(r.validarEmpresaLgpd(u)).toBeNull();
+    expect(r.validarEmpresaLgpd('x')).not.toBeNull();
+    expect(r.nomeArquivoLgpd(u, new Date('2026-12-09T10:00:00Z'))).toBe('lgpd-empresa-3f6c8d3e-2026-12-09.json');
+  });
+});

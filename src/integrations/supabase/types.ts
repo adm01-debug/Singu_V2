@@ -62900,6 +62900,33 @@ export type Database = {
               telefone: string
             }[]
           }
+      export_companies_csv_filtros: {
+        Args: { p_filters?: Json }
+        Returns: {
+          cidade: string
+          cnpj: string
+          email: string
+          lead_score: number
+          nome_fantasia: string
+          razao_social: string
+          status: string
+          telefone: string
+          uf: string
+          ultima_interacao: string
+        }[]
+      }
+      export_contacts_csv_por_empresa: {
+        Args: { p_company_id?: string }
+        Returns: {
+          cargo: string
+          criado_em: string
+          email: string
+          empresa: string
+          nome: string
+          telefone: string
+          whatsapp: string
+        }[]
+      }
       export_companies_csv_format: {
         Args: {
           filter_status?: string

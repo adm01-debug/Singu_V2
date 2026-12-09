@@ -33,6 +33,9 @@ export type AcaoSistema =
   | { acao: 'verificacao_parceiros'; parceiro: ParceiroVerificacao; etapa: EtapaVerificacao }
   | { acao: 'atualizar_status_whatsapp'; whatsapp_id: string; status: StatusWhatsapp }
   | { acao: 'executar_automacao'; regra_id: string; entidade_tipo: EntidadeAutomacao; entidade_id: string }
+  | { acao: 'retencao_dados'; simular: boolean; confirmar?: boolean }
+  | { acao: 'lgpd_exportar'; empresa_id: string }
+  | { acao: 'lgpd_anonimizar'; empresa_id: string; motivo: string; confirmar: boolean }
   | { acao: 'ajustar_estoque'; produto_id: string; variacao: number; motivo: string };
 
 export const PALAVRA_CONFIRMACAO = 'APAGAR';

@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { SeletorEmpresasExport } from '@/components/exportacoes/SeletorEmpresasExport';
 import { MAXIMO_EMPRESAS_LOTE, validarExportacao, type Campo, type Exportacao } from '@/hooks/exportacoesCatalogo';
-import { LIMITE_PADRAO } from '@/hooks/exportacoes.regras';
+import { LIMITE_PADRAO, SITUACOES_EMPRESA } from '@/hooks/exportacoes.regras';
 import { useExecutarExportacao } from '@/hooks/useExportacoes';
 import { useVendedores } from '@/hooks/useBibliotecaRelatorios';
 import type { OpcaoBusca } from '@/hooks/useRecalculos';
@@ -25,10 +25,25 @@ function CampoDoFormulario({ campo, idBase, valores, onValor, empresas, onEmpres
   switch (campo.chave) {
     case 'empresa': case 'empresas':
       return <SeletorEmpresasExport id={id} rotulo={campo.rotulo} maximo={campo.chave === 'empresa' ? 1 : MAXIMO_EMPRESAS_LOTE} escolhidas={empresas} onChange={onEmpresas} />;
-    case 'minhaCarteira':
+    case 'empresaOpcional':
+      return <SeletorEmpresasExport id={id} rotulo={campo.rotulo} maximo={1} escolhidas={empresas} onChange={onEmpresas} />;
+    case 'situacaoEmpresa':
+      return (
+        <div className="space-y-1">
+          <Label htmlFor={id}>{campo.rotulo}</Label>
+          <Select value={valores.situacaoEmpresa || TODOS} onValueChange={(v) => onValor('situacaoEmpresa', v === TODOS ? '' : v)}>
+            <SelectTrigger id={id} className="w-56"><SelectValue placeholder="Todas" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value={TODOS}>Todas</SelectItem>
+              {SITUACOES_EMPRESA.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+      );
+    case 'minhaCarteira': case 'soClientes':
       return (
         <div className="flex items-center gap-2">
-          <Switch id={id} checked={valores.minhaCarteira === 'sim'} onCheckedChange={(c) => onValor('minhaCarteira', c ? 'sim' : 'nao')} />
+          <Switch id={id} checked={valores[campo.chave] === 'sim'} onCheckedChange={(c) => onValor(campo.chave, c ? 'sim' : 'nao')} />
           <Label htmlFor={id}>{campo.rotulo}</Label>
         </div>
       );

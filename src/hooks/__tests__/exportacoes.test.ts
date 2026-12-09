@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   camposAlterados, celulaCsv, descreverAcaoAuditoria, linhasParaCsv, mensagemDeErroExportacao, nomeDoArquivo,
   resumoExportacao, validarDiasAuditoria, validarEmpresaEscolhida, validarInicio, validarPeriodoExportacao,
-  validarQuantidade, validarRegistroAuditoria, validarTabelaAuditoria,
+  validarQuantidade, validarRegistroAuditoria, validarSituacaoEmpresa, validarTabelaAuditoria, validarUf,
 } from '@/hooks/exportacoes.regras';
 import { EXPORTACOES, MAXIMO_EMPRESAS_LOTE, validarExportacao } from '@/hooks/exportacoesCatalogo';
 
@@ -112,7 +112,7 @@ describe('catálogo de exportações', () => {
   it('ids únicos e cada função do banco aparece no catálogo', () => {
     const ids = EXPORTACOES.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(EXPORTACOES.length).toBe(14);
+    expect(EXPORTACOES.length).toBe(16);
   });
   it('quantidade padrão é válida e excesso é recusado', () => {
     expect(validarExportacao(ex('empresas_basico'), { campos: {}, empresas: [], userId: 'u' })).toBeNull();
@@ -128,6 +128,20 @@ describe('catálogo de exportações', () => {
   it('período de interações é validado', () => {
     expect(validarExportacao(ex('interacoes_bi'), { campos: { de: '2026-03-01', ate: '2026-02-01' }, empresas: [], userId: 'u' })).not.toBeNull();
     expect(validarExportacao(ex('interacoes_bi'), { campos: {}, empresas: [], userId: 'u' })).toBeNull();
+  });
+  it('filtros de empresas: situação do enum e UF de duas letras', () => {
+    expect(validarSituacaoEmpresa('')).toBeNull();
+    expect(validarSituacaoEmpresa('suspenso')).toBeNull();
+    expect(validarSituacaoEmpresa('Ativo')).not.toBeNull();
+    expect(validarUf('sp')).toBeNull();
+    expect(validarUf('SPP')).not.toBeNull();
+    const e = ex('empresas_filtros');
+    expect(validarExportacao(e, { campos: { situacaoEmpresa: 'ativo', uf: 'SP' }, empresas: [], userId: 'u' })).toBeNull();
+    expect(validarExportacao(e, { campos: { situacaoEmpresa: 'x' }, empresas: [], userId: 'u' })).toContain('Situação');
+    expect(validarExportacao(e, { campos: { uf: '1' }, empresas: [], userId: 'u' })).toContain('UF');
+  });
+  it('contatos por empresa não exige empresa', () => {
+    expect(validarExportacao(ex('contatos_por_empresa'), { campos: {}, empresas: [], userId: 'u' })).toBeNull();
   });
   it('início inválido bloqueia paginação', () => {
     expect(validarExportacao(ex('empresas_completo'), { campos: { inicio: '-3' }, empresas: [], userId: 'u' })).not.toBeNull();

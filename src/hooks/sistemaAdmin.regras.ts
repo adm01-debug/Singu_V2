@@ -39,3 +39,26 @@ export function resumoExecucaoAutomacao(resultado: unknown): { ok: boolean; text
   }
   return { ok: false, texto: typeof r.error === 'string' ? r.error : 'A execução não foi registrada.' };
 }
+
+export const PALAVRA_ANONIMIZAR = 'ANONIMIZAR';
+
+export function confirmouAnonimizacao(digitado: string): boolean {
+  return digitado.trim().toUpperCase() === PALAVRA_ANONIMIZAR;
+}
+
+export function validarAnonimizacao(empresaId: string, motivo: string, digitado: string): string | null {
+  if (!UUID.test(empresaId.trim())) return 'Escolha a empresa.';
+  const m = motivo.trim();
+  if (m.length < 5) return 'Informe o motivo (ao menos 5 caracteres).';
+  if (m.length > 200) return 'O motivo pode ter no máximo 200 caracteres.';
+  return confirmouAnonimizacao(digitado) ? null : `Digite ${PALAVRA_ANONIMIZAR} para confirmar.`;
+}
+
+export function validarEmpresaLgpd(empresaId: string): string | null {
+  return UUID.test(empresaId.trim()) ? null : 'Escolha a empresa.';
+}
+
+/** Nome do arquivo da portabilidade LGPD (sem dados pessoais no nome). */
+export function nomeArquivoLgpd(empresaId: string, hoje: Date): string {
+  return `lgpd-empresa-${empresaId.slice(0, 8)}-${hoje.toISOString().slice(0, 10)}.json`;
+}

@@ -1,9 +1,10 @@
 import { supabase } from '@/integrations/supabase/client';
 import {
-  validarEmpresaEscolhida, validarInicio, validarPeriodoExportacao, validarQuantidade, LIMITE_PADRAO,
+  validarEmpresaEscolhida, validarInicio, validarPeriodoExportacao, validarQuantidade, validarSituacaoEmpresa, validarUf, LIMITE_PADRAO,
 } from '@/hooks/exportacoes.regras';
 
-export type CampoKind = 'quantidade' | 'inicio' | 'status' | 'de' | 'ate' | 'vendedor' | 'minhaCarteira' | 'empresa' | 'empresas';
+export type CampoKind = 'quantidade' | 'inicio' | 'status' | 'de' | 'ate' | 'vendedor' | 'minhaCarteira' | 'empresa' | 'empresas'
+  | 'empresaOpcional' | 'situacaoEmpresa' | 'uf' | 'soClientes';
 export type GrupoExportacao = 'Empresas' | 'Contatos' | 'Negócios e interações' | 'Uma empresa' | 'Backup';
 
 export interface Campo { chave: CampoKind; rotulo: string; ajuda?: string }
@@ -47,6 +48,16 @@ export const EXPORTACOES: Exportacao[] = [
   { id: 'empresas_bi', grupo: 'Empresas', titulo: 'Empresas — base para BI', formato: 'csv', campos: [Q],
     descricao: 'Contatos, interações, ticket médio e valor de compras para análise em planilha ou BI.',
     executar: (v) => supabase.rpc('export_bi_companies', { p_limit: qtd(v) }) },
+  { id: 'empresas_filtros', grupo: 'Empresas', titulo: 'Empresas — por situação, UF e clientes', formato: 'csv',
+    campos: [{ chave: 'situacaoEmpresa', rotulo: 'Situação (opcional)' }, { chave: 'uf', rotulo: 'UF do endereço principal (opcional)' }, { chave: 'soClientes', rotulo: 'Somente clientes' }],
+    descricao: 'CNPJ, nomes, e-mail, telefone, UF, cidade, situação e data da última interação, sem limite de linhas.',
+    executar: (v) => {
+      const situacao = texto(v, 'situacaoEmpresa');
+      const uf = texto(v, 'uf')?.toUpperCase();
+      return supabase.rpc('export_companies_csv_filtros', {
+        p_filters: { ...(situacao ? { status: situacao } : {}), ...(uf ? { uf } : {}), ...(v.campos.soClientes === 'sim' ? { is_customer: 'true' } : {}) },
+      });
+    } },
   { id: 'contatos_geral', grupo: 'Contatos', titulo: 'Contatos — lista com empresa', formato: 'csv', campos: [Q],
     descricao: 'Nome, cargo, e-mail e telefone principais e empresa.',
     executar: (v) => supabase.rpc('export_contacts_csv', { p_limit: qtd(v) }) },
@@ -56,6 +67,9 @@ export const EXPORTACOES: Exportacao[] = [
   { id: 'contatos_empresa', grupo: 'Contatos', titulo: 'Contatos de uma empresa', formato: 'csv', campos: [{ chave: 'empresa', rotulo: 'Empresa' }],
     descricao: 'Todos os contatos da empresa escolhida, com WhatsApp.',
     executar: (v) => supabase.rpc('export_contacts_csv', { p_company_id: v.empresas[0] }) },
+  { id: 'contatos_por_empresa', grupo: 'Contatos', titulo: 'Contatos por empresa (uma ou todas)', formato: 'csv', campos: [{ chave: 'empresaOpcional', rotulo: 'Empresa (em branco = todas)' }],
+    descricao: 'Nome, cargo, e-mail, telefone, WhatsApp, empresa e data de cadastro de cada contato.',
+    executar: (v) => supabase.rpc('export_contacts_csv_por_empresa', { p_company_id: v.empresas[0] }) },
   { id: 'negocios', grupo: 'Negócios e interações', titulo: 'Negócios', formato: 'csv', campos: [MINHA, S, Q],
     descricao: 'Título, empresa, valor, etapa, probabilidade, previsão de fechamento e responsável.',
     executar: (v) => supabase.rpc('export_deals_full', {
@@ -89,6 +103,10 @@ export function validarExportacao(e: Exportacao, v: Valores): string | null {
       if (v.empresas.length > MAXIMO_EMPRESAS_LOTE) return `Escolha no máximo ${MAXIMO_EMPRESAS_LOTE} empresas.`;
     }
   }
+  const situacao = validarSituacaoEmpresa(v.campos.situacaoEmpresa ?? '');
+  if (situacao) return situacao;
+  const uf = validarUf(v.campos.uf ?? '');
+  if (uf) return uf;
   if (e.campos.some((c) => c.chave === 'de')) {
     const m = validarPeriodoExportacao(v.campos.de ?? '', v.campos.ate ?? '');
     if (m) return m;

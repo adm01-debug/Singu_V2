@@ -26,6 +26,9 @@ function chamada(a: AcaoSistema): { fn: string; args: Record<string, unknown> } 
     }
     case "atualizar_status_whatsapp": return { fn: "update_whatsapp_status", args: { p_whatsapp_id: a.whatsapp_id, p_status: a.status } };
     case "executar_automacao": return { fn: "execute_automation_v2", args: { p_rule_id: a.regra_id, p_entity_type: a.entidade_tipo, p_entity_id: a.entidade_id, p_input_data: {} } };
+    case "retencao_dados": return { fn: "apply_retention_policies", args: { p_dry_run: a.simular } };
+    case "lgpd_exportar": return { fn: "export_customer_data_lgpd", args: { p_company_id: a.empresa_id } };
+    case "lgpd_anonimizar": return { fn: "anonymize_customer_data_lgpd", args: { p_company_id: a.empresa_id, p_reason: a.motivo } };
     case "ajustar_estoque": return { fn: "update_product_stock", args: { p_product_id: a.produto_id, p_qty_change: a.variacao, p_reason: a.motivo } };
   }
 }
