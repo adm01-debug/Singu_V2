@@ -39,7 +39,6 @@
     "src/domain/demoEntities.ts",
     "src/domain/forecastSimulation.ts",
     "src/domain/nextStepLogic.ts",
-    "src/domain/supplierScore.ts",
     "src/hooks/approach/approachTypes.ts",
     "src/hooks/voice/types.ts",
     "src/integrations/supabase/types.ts",
