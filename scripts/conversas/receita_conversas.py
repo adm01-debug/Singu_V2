@@ -142,7 +142,7 @@ class Receita:
         self.consultas.append((nome, round(gb, 2), len(linhas)))
         print(f"  BigQuery {nome}: {len(linhas)} linhas, {gb:.2f} GB (total {self.gb:.2f} GB)", flush=True)
         if arq:
-            self.cache.mkdir(parents=True, exist_ok=True)
+            self.cache.mkdir(mode=0o700, parents=True, exist_ok=True)
             g = self.cache / "gasto.json"
             total = (json.loads(g.read_text())["gb"] if g.exists() else 0.0) + gb
             g.write_text(json.dumps({"gb": round(total, 3)}))

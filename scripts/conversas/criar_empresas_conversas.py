@@ -179,6 +179,7 @@ def simular(a) -> int:
         escolhidos[ch] = (d, cid_existente, pp, ligar)
     det, sim = rf.detalhes(sorted({d.cnpj for d, cid, *_ in escolhidos.values() if not cid}), data_base)
 
+    por_cnpj_plano: dict[str, dict] = {}
     for ch, (d, cid_existente, pp, ligar) in escolhidos.items():
         g = grupos[ch]
         receita, reg = receita_do_estab(d.estab, det.get(d.cnpj, {}), sim, regime)
@@ -188,12 +189,24 @@ def simular(a) -> int:
               "categoria": CATEGORIA_SINGU.get(pp["categoria"] or ""), "tipo_atuacao": (pp["tipo_atuacao"] or None) if pp["tipo_atuacao"] != "outro" else None,
               "prova_papel": E.re.sub(r"\s+", " ", pp["prova"])[:80], "receita": receita, "regime": reg,
               "contatos": [{"contact_id": c.contact_id, "chave": c.chave_tel, "prova": c.prova[:80]} for c in ligar]}
+        if ja := por_cnpj_plano.get(d.cnpj):  # outro nome citado da mesma empresa: um item só, papéis e contatos somados
+            cont["grupos_juntados_no_mesmo_cnpj"] += 1
+            ja["contatos"] += [c for c in it["contatos"] if c["contact_id"] not in {x["contact_id"] for x in ja["contatos"]}]
+            ja["papeis"] = sorted(set(ja["papeis"]) | set(it["papeis"]))
+            ja["papel_fonte"] = ";".join(dict.fromkeys(ja["papel_fonte"].split(";") + it["papel_fonte"].split(";")))
+            ja["papel_confianca"] = E.ALTA if E.ALTA in (ja["papel_confianca"], it["papel_confianca"]) else ja["papel_confianca"]
+            if ja["cnpj_confianca"] != E.ALTA and it["cnpj_confianca"] == E.ALTA:
+                ja["cnpj_origem"], ja["cnpj_confianca"] = it["cnpj_origem"], it["cnpj_confianca"]
+            ja["categoria"], ja["tipo_atuacao"] = ja["categoria"] or it["categoria"], ja["tipo_atuacao"] or it["tipo_atuacao"]
+            continue
+        por_cnpj_plano[d.cnpj] = it
         plano.append(it)
+    for it in plano:
         cont[f"acao|{it['acao']}"] += 1
-        cont[f"contatos|{it['acao']}"] += len(ligar)
-        for p in pp["papeis"]:
-            cont[f"papel|{it['acao']}|{p}|{pp['confianca']}"] += 1
-        cont[f"situacao|{it['acao']}|{receita['situacao_rf']}"] += 1
+        cont[f"contatos|{it['acao']}"] += len(it["contatos"])
+        for p in it["papeis"]:
+            cont[f"papel|{it['acao']}|{p}|{it['papel_confianca']}"] += 1
+        cont[f"situacao|{it['acao']}|{it['receita']['situacao_rf']}"] += 1
 
     saida_csv = [{**it, **{k: it["receita"].get(k) for k in ("razao_social", "nome_fantasia", "situacao_rf", "cnae_principal")},
                   "uf": it["receita"]["endereco"]["uf"], "papeis": "+".join(it["papeis"]), "contatos": len(it["contatos"]),
@@ -219,7 +232,8 @@ def relatorio(arq: Path, cont: Counter, fora: Counter, revisao: list[dict], rf, 
           f"- Citações `fora_do_singu` no candidatos.csv: {c('citacoes', 0)}; contato já com empresa ou excluído hoje: "
           f"{c('contatos_ja_com_empresa_ou_excluidos', 0)}",
           f"- Descartadas antes da Receita: {sum(fora.values())} ({', '.join(f'{k}: {v}' for k, v in fora.most_common())})",
-          f"- Grupos (empresa = nome normalizado): {c('grupos', 0)}; contatos com CNPJ citado válido: {c('contatos_com_cnpj_citado', 0)}",
+          f"- Grupos (empresa = nome normalizado): {c('grupos', 0)}; contatos com CNPJ citado válido: {c('contatos_com_cnpj_citado', 0)}; "
+          f"grupos juntados por apontarem o mesmo CNPJ: {c('grupos_juntados_no_mesmo_cnpj', 0)}",
           f"- Receita: partição {data_base}; BigQuery {rf.gb:.2f} GB faturados nesta rodada, {rf.gb_acumulado():.2f} GB no total da pasta; {len(rf.consultas)} consultas "
           f"({'; '.join(f'{n} {g} GB' for n, g, _ in rf.consultas)})",
           f"- IA de papel (Haiku 5.5, Batch): {ia['casos']} casos, estimativa US$ {ia['estimativa_usd']}, gasto real US$ {ia['gasto_usd']}"
@@ -236,7 +250,11 @@ def relatorio(arq: Path, cont: Counter, fora: Counter, revisao: list[dict], rf, 
     mot = Counter()
     con = Counter()
     for r in revisao:
-        m = r["motivo"].split(" casa com ")[0] if " casa com " in r["motivo"] else r["motivo"]
+        m = r["motivo"]
+        if " casa com " in m:
+            m = m.split(" casa com ")[0] + " casa com várias empresas (ambíguo)"
+        elif "desempate" in m:
+            m += " — confiança baixa"
         mot[m] += 1
         con[m] += r["contatos"]
     md += [f"| {m} | {n} | {con[m]} |" for m, n in mot.most_common()]

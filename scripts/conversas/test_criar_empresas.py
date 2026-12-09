@@ -119,6 +119,8 @@ class Papel(unittest.TestCase):
         self.assertEqual(E.combinar_papel({"papeis": ["concorrente"], "confianca": "alta"}, None, "x")["motivo_revisao"],
                          "IA diz que é concorrente")
         self.assertEqual(E.combinar_papel({"papeis": ["cliente"], "confianca": "baixa"}, None, "acme")["motivo_revisao"], "papel incerto")
+        p = E.combinar_papel({"papeis": ["fornecedor"], "confianca": "baixa"}, None, "acme embalagens")
+        self.assertEqual((p["papeis"], p["confianca"]), (["fornecedor"], "média"))  # IA baixa + nome não chega a alta
 
 
 FIXTURE = r"""
