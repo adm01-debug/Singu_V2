@@ -562,6 +562,14 @@
       "reason": "Lê as conversas de cada pessoa (e-mails e chats do Bitrix, Zapp e WhaTicket; só leitura) e propõe nome, empresa do Singu e cargo com prova e confiança. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava só confiança alta em campo vazio. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-conversas-criar-empresas",
+      "kind": "legacy",
+      "files": ["scripts/conversas/criar_empresas_conversas.py", "scripts/conversas/empresas_novas.py", "scripts/conversas/receita_conversas.py", "scripts/conversas/papel_conversas.py", "scripts/conversas/gravar_empresas_novas.py", "scripts/conversas/test_criar_empresas.py"],
+      "manual": ["python3", "scripts/conversas/criar_empresas_conversas.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Cria no Singu as empresas citadas nas conversas do WhaTicket que não existem (CNPJ achado na Receita via BigQuery, casamento único), com o papel cliente/fornecedor/transportadora, e liga os contatos. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava o plano conferido. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-19a315b6c4a6a564",
       "kind": "legacy",
       "files": ["scripts/_sqlseguro.py"],
