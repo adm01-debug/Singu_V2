@@ -1,5 +1,9 @@
 import { z } from "npm:zod@3.23.8";
 
+const ID_INT4 = z.number().int().positive().max(2_147_483_647);
+// grupos_economicos_tipo_check no banco
+export const TIPOS_GRUPO = ["HOLDING", "COOPERATIVA_CREDITO", "COOPERATIVA_AGRO", "REDE_FRANQUIAS", "GRUPO_FAMILIAR", "GRUPO_EMPRESARIAL", "MATRIZ_FILIAIS"] as const;
+
 /**
  * Ações administrativas de carteira/estrutura. As RPCs por trás (transfer_portfolio,
  * vincular_sdr_closer, encerrar_vinculo_sdr_closer, criar_grupo_economico, create_custom_field,
@@ -9,27 +13,27 @@ import { z } from "npm:zod@3.23.8";
 const Base = z.discriminatedUnion("acao", [
   z.object({
     acao: z.literal("transferir_carteira"),
-    de_vendedor_id: z.number().int().positive(),
-    para_vendedor_id: z.number().int().positive(),
+    de_vendedor_id: ID_INT4,
+    para_vendedor_id: ID_INT4,
     company_ids: z.array(z.string().uuid()).min(1).max(500).optional(),
     confirmar_carteira_inteira: z.boolean().optional(),
   }),
   z.object({
     acao: z.literal("vincular_sdr_closer"),
-    sdr_id: z.number().int().positive(),
+    sdr_id: ID_INT4,
     sdr_nome: z.string().trim().min(2).max(120),
-    closer_id: z.number().int().positive(),
+    closer_id: ID_INT4,
     closer_nome: z.string().trim().min(2).max(120),
   }),
   z.object({
     acao: z.literal("encerrar_vinculo_sdr_closer"),
-    sdr_id: z.number().int().positive(),
-    closer_id: z.number().int().positive(),
+    sdr_id: ID_INT4,
+    closer_id: ID_INT4,
   }),
   z.object({
     acao: z.literal("criar_grupo_economico"),
     nome: z.string().trim().min(2).max(120),
-    tipo: z.string().trim().max(60).optional(),
+    tipo: z.enum(TIPOS_GRUPO),
     descricao: z.string().trim().max(500).optional(),
   }),
   z.object({

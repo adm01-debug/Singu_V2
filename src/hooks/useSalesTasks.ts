@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
+import { ErroDeRegra } from '@/lib/erroDeRegra';
 import { logger } from '@/lib/logger';
 import { ErroDeRegra } from '@/lib/erroDeRegra';
 import type { Tables, TablesInsert } from '@/integrations/supabase/types';
@@ -112,7 +113,7 @@ export function useSalesTaskActions() {
   const refresh = () => { void qc.invalidateQueries({ queryKey: ['sales-tasks'] }); };
   const falha = (acao: string) => (e: unknown) => {
     logger.error(`[sales_tasks] falha ao ${acao}`, e);
-    toast.error(`Não foi possível ${acao}.`);
+    toast.error(e instanceof ErroDeRegra ? e.message : `Não foi possível ${acao}.`);
   };
 
   const criar = useMutation({

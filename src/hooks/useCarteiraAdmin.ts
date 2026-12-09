@@ -8,9 +8,15 @@ export type AcaoCarteira =
   | { acao: 'transferir_carteira'; de_vendedor_id: number; para_vendedor_id: number; company_ids?: string[]; confirmar_carteira_inteira?: boolean }
   | { acao: 'vincular_sdr_closer'; sdr_id: number; sdr_nome: string; closer_id: number; closer_nome: string }
   | { acao: 'encerrar_vinculo_sdr_closer'; sdr_id: number; closer_id: number }
-  | { acao: 'criar_grupo_economico'; nome: string; tipo?: string; descricao?: string }
+  | { acao: 'criar_grupo_economico'; nome: string; tipo: TipoGrupo; descricao?: string }
   | { acao: 'criar_campo_personalizado'; entidade: EntidadeCampo; nome_campo: string; rotulo: string; tipo: TipoCampo; opcoes?: string[]; obrigatorio?: boolean }
   | { acao: 'criar_modelo_mensagem'; nome: string; conteudo: string; tipo: TipoModelo };
+
+export const TIPOS_GRUPO = {
+  HOLDING: 'Holding', COOPERATIVA_CREDITO: 'Cooperativa de crédito', COOPERATIVA_AGRO: 'Cooperativa agro', REDE_FRANQUIAS: 'Rede de franquias',
+  GRUPO_FAMILIAR: 'Grupo familiar', GRUPO_EMPRESARIAL: 'Grupo empresarial', MATRIZ_FILIAIS: 'Matriz e filiais',
+} as const;
+export type TipoGrupo = keyof typeof TIPOS_GRUPO;
 
 export type EntidadeCampo = 'company' | 'contact' | 'deal' | 'proposal';
 export type TipoCampo = 'text' | 'number' | 'date' | 'boolean' | 'select' | 'multiselect' | 'url' | 'email' | 'phone';
@@ -21,15 +27,16 @@ const NOME_TECNICO = /^[a-z][a-z0-9_]{1,39}$/;
 /** Espelha a edge: nome técnico em minúsculas; campos de seleção pedem 2+ opções; demais não aceitam opções. */
 export function validarCampoPersonalizado(nomeCampo: string, rotulo: string, tipo: TipoCampo, opcoes: string[]): string | null {
   if (!NOME_TECNICO.test(nomeCampo.trim())) return 'Nome técnico: minúsculas, números e _ (2 a 40 caracteres, começando por letra).';
-  if (rotulo.trim().length < 2) return 'Informe o rótulo do campo (ao menos 2 caracteres).';
+  if (rotulo.trim().length < 2 || rotulo.trim().length > 80) return 'O rótulo do campo precisa ter de 2 a 80 caracteres.';
   const comLista = tipo === 'select' || tipo === 'multiselect';
+  if (opcoes.length > 30 || opcoes.some((o) => o.length > 60)) return 'Use no máximo 30 opções, de até 60 caracteres cada.';
   if (comLista && opcoes.length < 2) return 'Campos de seleção precisam de ao menos 2 opções.';
   if (!comLista && opcoes.length > 0) return 'Opções só valem para campos de seleção.';
   return null;
 }
 
 export function validarModeloMensagem(nome: string, conteudo: string): string | null {
-  if (nome.trim().length < 2) return 'Informe o nome do modelo (ao menos 2 caracteres).';
+  if (nome.trim().length < 2 || nome.trim().length > 120) return 'O nome do modelo precisa ter de 2 a 120 caracteres.';
   if (conteudo.trim().length < 5) return 'O texto do modelo precisa de ao menos 5 caracteres.';
   if (conteudo.trim().length > 4000) return 'O texto pode ter no máximo 4000 caracteres.';
   return null;
@@ -54,8 +61,9 @@ export function validarVinculo(sdr: string, closer: string): string | null {
   return null;
 }
 
-export function validarGrupoNovo(nome: string): string | null {
+export function validarGrupoNovo(nome: string, tipo: string): string | null {
   const n = nome.trim();
+  if (!(tipo in TIPOS_GRUPO)) return 'Escolha o tipo do grupo.';
   if (n.length < 2) return 'Informe o nome do grupo (ao menos 2 caracteres).';
   if (n.length > 120) return 'O nome pode ter no máximo 120 caracteres.';
   return null;

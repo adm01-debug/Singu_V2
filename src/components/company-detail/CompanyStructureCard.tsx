@@ -14,6 +14,7 @@ export function CompanyStructureCard({ companyId }: { companyId: string }) {
   const { vincularGrupo, definirFilial } = useAcoesEstrutura(companyId);
   const [grupo, setGrupo] = useState('');
   const [matriz, setMatriz] = useState('');
+  const [chaveBusca, setChaveBusca] = useState(0);
   const [tocado, setTocado] = useState<'grupo' | 'matriz' | null>(null);
 
   const erroGrupo = tocado === 'grupo' ? validarGrupo(grupo, estrutura?.grupoId ?? null) : null;
@@ -28,7 +29,7 @@ export function CompanyStructureCard({ companyId }: { companyId: string }) {
   const salvarMatriz = () => {
     setTocado('matriz');
     if (validarMatriz(companyId, matriz)) return;
-    definirFilial.mutate(matriz, { onSuccess: () => { setMatriz(''); setTocado(null); } });
+    definirFilial.mutate(matriz, { onSuccess: () => { setMatriz(''); setChaveBusca((c) => c + 1); setTocado(null); } });
   };
 
   return (
@@ -54,7 +55,7 @@ export function CompanyStructureCard({ companyId }: { companyId: string }) {
           {erroGrupo && <p className="text-xs text-destructive">{erroGrupo}</p>}
         </div>
         <div className="space-y-1">
-          <FiltroRelatorio param={{ nome: 'matriz', rotulo: 'Definir como filial de', tipo: 'empresa' }} valor={matriz} onChange={setMatriz} />
+          <FiltroRelatorio key={chaveBusca} param={{ nome: 'matriz', rotulo: 'Definir como filial de', tipo: 'empresa' }} valor={matriz} onChange={setMatriz} />
           <div className="flex justify-end"><Button size="sm" variant="outline" onClick={salvarMatriz} disabled={definirFilial.isPending}>Definir matriz</Button></div>
           {erroMatriz && <p className="text-xs text-destructive">{erroMatriz}</p>}
         </div>
