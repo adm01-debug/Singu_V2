@@ -180,6 +180,35 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
+      # A conta de teste do E2E precisa da senha que esta em TEST_USER_PASSWORD.
+      # Quando a conta e criada ou trocada por outro caminho o hash diverge do
+      # secret, o GoTrue responde 400 invalid_credentials e o Playwright nunca
+      # sai de /auth (era a causa das 14 falhas de E2E de 2026-12-09). Este step
+      # alinha o hash da conta e2e* ao secret antes dos testes; para qualquer
+      # outra conta ele apenas avisa e nao toca na senha.
+      - name: Alinhar senha da conta de teste ao secret
+        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
+        env:
+          PGHOST: ${{ secrets.PGHOST }}
+          PGPORT: ${{ secrets.PGPORT }}
+          PGUSER: ${{ secrets.PGUSER }}
+          PGPASSWORD: ${{ secrets.PGPASSWORD }}
+          PGDATABASE: ${{ secrets.PGDATABASE }}
+          E2E_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          E2E_USER_PASS: ${{ secrets.TEST_USER_PASSWORD }}
+        run: |
+          case "$E2E_USER_EMAIL" in
+            e2e*) ;;
+            *) echo "::warning::TEST_USER_EMAIL nao e uma conta e2e*; senha nao alinhada"; exit 0 ;;
+          esac
+          sintaxe="update auth.users set encrypted_password = extensions.crypt(:'senha', extensions.gen_salt('bf', 10)), updated_at = now() where email = :'email' returning 1;"
+          afetadas=$(printf '%s\n' "$sintaxe" | psql -At -v ON_ERROR_STOP=1 -v email="$E2E_USER_EMAIL" -v senha="$E2E_USER_PASS" -f -)
+          if [ -z "$afetadas" ]; then
+            echo "::warning::conta $E2E_USER_EMAIL nao existe; o E2E vai falhar no login"
+          else
+            echo "senha da conta de teste alinhada ao secret"
+          fi
+
       - name: Install Playwright Browsers
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
         run: npx playwright install --with-deps
