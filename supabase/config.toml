@@ -51,6 +51,20 @@ verify_jwt = false
 [functions.evolution-bitrix-connector]
 verify_jwt = false
 
+# RB-004: recebedor generico do barramento de eventos (copia vendor do kit
+# promo-tarefas 0.4.0). Autentica pela assinatura HMAC (x-webhook-signature +
+# x-timestamp, segredos em PROMO_EVENTOS_WEBHOOK_SECRETS) conferida antes de ler
+# o corpo; sem segredo configurado recusa tudo.
+[functions.eventos-inbox]
+verify_jwt = false
+
+# RB-004: despachante da outbox, chamado pelo cron (copia vendor do kit
+# promo-tarefas 0.4.0). Autentica pelo x-cron-secret comparado em tempo constante
+# (iguais() em _shared/promo-tarefas/eventos.ts) antes de qualquer leitura da
+# fila; sem PROMO_EVENTOS_CRON_SECRET responde 500 e nao despacha nada.
+[functions.eventos-despachante]
+verify_jwt = false
+
 [functions.evolution-webhook]
 verify_jwt = false
 
