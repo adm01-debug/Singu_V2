@@ -57,18 +57,18 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
       .replace(/%/g, "\\%").replace(/_/g, "\\_")
       .replace(/[(),.*:"'\\]/g, "");
     const { data } = await admin.from("companies")
-      .select("id,name,cnpj,industry")
+      .select("id,nome_crm,cnpj,industry")
       .eq("user_id", ownerUserId)
-      .ilike("name", `%${q}%`)
+      .ilike("nome_crm", `%${q}%`)
       .limit(limit);
     return { content: [{ type: "text", text: JSON.stringify(data ?? [], null, 2) }] };
   }
   if (name === "list_deals") {
     const stage = args.stage ? String(args.stage).slice(0, 64) : null;
-    let q = admin.from("deals").select("id,title,value,stage,company_id")
+    let q = admin.from("deals").select("id,titulo,valor,pipeline_stage,company_id")
       .eq("user_id", ownerUserId)
       .limit(limit);
-    if (stage) q = q.eq("stage", stage);
+    if (stage) q = q.eq("pipeline_stage", stage);
     const { data } = await q;
     return { content: [{ type: "text", text: JSON.stringify(data ?? [], null, 2) }] };
   }
@@ -86,10 +86,10 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
   }
   if (name === "update_deal_stage") {
     const { data, error } = await admin.from("deals")
-      .update({ stage: String(args.stage).slice(0, 64) })
+      .update({ pipeline_stage: String(args.stage).slice(0, 64) })
       .eq("id", String(args.deal_id))
       .eq("user_id", ownerUserId) // prevent cross-tenant mutation
-      .select("id,stage").maybeSingle();
+      .select("id,pipeline_stage").maybeSingle();
     if (error) throw new Error(error.message);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
   }
@@ -111,22 +111,43 @@ async function callTool(name: string, args: Record<string, unknown>, admin: Admi
   }
   if (name === "search_companies_by_intent") {
     const min = Math.min(Math.max(Number(args.min_score ?? 70), 0), 100);
-    const { data, error } = await admin.from("companies")
-      .select("id,name,industry,intent_score")
+    // intent_score vive em intent_scores (scope 'account', scope_id = company id),
+    // nao em companies: a coluna companies.intent_score nao existe em producao.
+    const { data: scores, error } = await admin.from("intent_scores")
+      .select("scope_id,intent_score,score_trend,signal_count_30d")
       .eq("user_id", ownerUserId)
+      .eq("scope", "account")
       .gte("intent_score", min)
-      .limit(limit).order("intent_score", { ascending: false });
+      .order("intent_score", { ascending: false })
+      .limit(limit);
     if (error) throw new Error(error.message);
-    return { content: [{ type: "text", text: JSON.stringify({ min_score: min, results: data ?? [] }, null, 2) }] };
+    const ids = (scores ?? []).map((s) => s.scope_id);
+    const byId = new Map<string, { nome_crm: string | null; industry: string | null }>();
+    if (ids.length) {
+      const { data: companies } = await admin.from("companies")
+        .select("id,nome_crm,industry")
+        .eq("user_id", ownerUserId)
+        .in("id", ids);
+      for (const c of companies ?? []) byId.set(c.id, c);
+    }
+    const results = (scores ?? []).map((s) => ({
+      company_id: s.scope_id,
+      nome_crm: byId.get(s.scope_id)?.nome_crm ?? null,
+      industry: byId.get(s.scope_id)?.industry ?? null,
+      intent_score: s.intent_score,
+      score_trend: s.score_trend,
+      signal_count_30d: s.signal_count_30d,
+    }));
+    return { content: [{ type: "text", text: JSON.stringify({ min_score: min, results }, null, 2) }] };
   }
   if (name === "get_pipeline_summary") {
-    const { data } = await admin.from("deals").select("stage,value").eq("user_id", ownerUserId);
+    const { data } = await admin.from("deals").select("pipeline_stage,valor").eq("user_id", ownerUserId);
     const summary: Record<string, { count: number; total_value: number }> = {};
-    for (const d of (data ?? []) as { stage: string; value: number | null }[]) {
-      const s = d.stage ?? "unknown";
+    for (const d of (data ?? []) as { pipeline_stage: string | null; valor: number | null }[]) {
+      const s = d.pipeline_stage ?? "unknown";
       summary[s] = summary[s] ?? { count: 0, total_value: 0 };
       summary[s].count += 1;
-      summary[s].total_value += Number(d.value ?? 0);
+      summary[s].total_value += Number(d.valor ?? 0);
     }
     return { content: [{ type: "text", text: JSON.stringify(summary, null, 2) }] };
   }

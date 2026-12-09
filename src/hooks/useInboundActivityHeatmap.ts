@@ -36,7 +36,7 @@ const MIN_TOTAL = 10;
 
 interface InboundRow {
   id: string;
-  tipo: string | null;
+  type: string | null;
   created_at: string;
 }
 
@@ -72,7 +72,7 @@ export function useInboundActivityHeatmap(channel: InboundChannel = 'all') {
       const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
       const { data, error } = await supabase
         .from('interactions')
-        .select('id, tipo, created_at')
+        .select('id, type, created_at')
         .eq('user_id', user!.id)
         .eq('initiated_by', 'them')
         .gte('created_at', since)
@@ -83,7 +83,7 @@ export function useInboundActivityHeatmap(channel: InboundChannel = 'all') {
       const rows = (data || []) as unknown as InboundRow[];
       const filtered = channel === 'all'
         ? rows
-        : rows.filter(r => normalizeChannel(r.tipo) === channel);
+        : rows.filter(r => normalizeChannel(r.type) === channel);
 
       const cells = buildEmpty();
       const idx = (d: number, h: number) => d * (HOUR_END - HOUR_START + 1) + (h - HOUR_START);
@@ -98,7 +98,7 @@ export function useInboundActivityHeatmap(channel: InboundChannel = 'all') {
         const t = new Date(row.created_at);
         const h = t.getHours();
         const d = t.getDay();
-        byChannel[normalizeChannel(row.tipo)]++;
+        byChannel[normalizeChannel(row.type)]++;
         if (h < HOUR_START || h > HOUR_END) continue;
         const c = cells[idx(d, h)];
         c.count++;
