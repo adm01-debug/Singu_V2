@@ -123,6 +123,7 @@ const adminSection = {
     { title: "Governança de IA", url: "/admin/ia", icon: Brain },
     { title: "Contas do Workspace", url: "/admin/workspaces", icon: Building },
     { title: "Qualidade cadastral", url: "/admin/qualidade-cadastral", icon: FileWarning },
+    { title: "Carteira e estrutura", url: "/admin/carteira", icon: Briefcase },
   ],
 };
 
