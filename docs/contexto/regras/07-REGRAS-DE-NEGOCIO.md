@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `633a120626` · branch `main` · 2026-12-09 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab3f3f4e70` · branch `main` · 2026-12-09 18:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -201,7 +201,6 @@ Prospects e ex-clientes entram no **rodízio**:
 | `social_consent_audit` | Users can insert consent logs | INSERT | public | permissive |  | `((select auth.uid()) = user_id)` |
 | `social_consent_audit` | Users can view their own consent logs | SELECT | public | permissive | `((select auth.uid()) = user_id)` |  |
 | `whatsapp_messages` | Users can manage their own whatsapp messages | ALL | public | permissive | `((select auth.uid()) = user_id)` |  |
-| `migration_password_reset_log` | mprl_admin_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `profiles` | Users can view their own profile | SELECT | public | permissive | `((select auth.uid()) = id)` |  |
 | `profiles` | Users can update their own profile | UPDATE | public | permissive | `((select auth.uid()) = id)` |  |
 | `profiles` | Users can insert their own profile | INSERT | public | permissive |  | `((select auth.uid()) = id)` |
@@ -460,7 +459,8 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_update | UPDATE | public | permissive | `true` |  |
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
-| … +1249 linhas — lista completa em `context.json` | | | | | | |
+| `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
+| … +1334 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -547,7 +547,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `activities` | `id` | PK; default gen_random_uuid() |
 | `activities` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `activities` | `type` | obrigatório; CHECK type IN ('company_created', 'contact_created', 'interaction_added', 'insight_generated', 'tag_added', 'profile_updated', 'alert_triggered') |
-| `activities` | `entity_type` | obrigatório; CHECK entity_type IN ('company', 'contact', 'interaction', 'insight', 'alert') |
+| `activities` | `entity_type` | CHECK entity_type IN ('company', 'contact', 'interaction', 'insight', 'alert') |
 | `activities` | `created_at` | default NOW() |
 | `activities` | `contact_id` | FK → contacts.id |
 | `ai_chat_messages` | `id` | PK; default gen_random_uuid() |
@@ -766,13 +766,12 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +4437 linhas — lista completa em `context.json` | | |
+| … +5105 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
 | Trigger | Quando | Tabela | Executa | Condição |
 |---|---|---|---|---|
-| trg_mprl_touch | BEFORE UPDATE | `migration_password_reset_log` | `tg_mprl_touch_updated_at` |  |
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | trg_contact_phones_normalizar | BEFORE INSERT OR UPDATE | `contact_phones` | `trg_normalizar_telefone_contact` |  |
 | trg_uapi_sessions_updated_at | BEFORE UPDATE | `uapi_sessions` | `update_uapi_sessions_updated_at` |  |
@@ -1072,7 +1071,8 @@ Prospects e ex-clientes entram no **rodízio**:
 | a_singu_sync_legacy_company_name | BEFORE INSERT OR UPDATE | `companies` | `singu_sync_legacy_company_name` |  |
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
-| … +28 linhas — lista completa em `context.json` | | | | |
+| sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
+| … +55 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1095,7 +1095,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `seed_deal_room` | Forbidden | `supabase/migrations/20260417003149_4ff2385c-d333-41c5-9f8f-6a640545f215.sql` |
 | `buyer_add_comment` | Invalid comment | `supabase/migrations/20260417003149_4ff2385c-d333-41c5-9f8f-6a640545f215.sql` |
 | `submit_public_form` | Form not found or not published | `supabase/migrations/20260417011613_40e57206-6feb-4bd8-a3f0-110e3a2cb8e1.sql` |
-| `track_magnet_download` | Magnet not found | `supabase/migrations/20260417011613_40e57206-6feb-4bd8-a3f0-110e3a2cb8e1.sql` |
 | `enqueue_smart_notification` | Unauthorized | `supabase/migrations/20260417195323_b84a83b6-e3b8-4d98-be74-9c37a1bdfc21.sql` |
 | `encrypt_connection_config` | Apenas administradores podem cifrar configurações | `supabase/migrations/20260420120250_19397a25-edf3-4939-854a-9d4fdc534f65.sql` |
 | `decrypt_connection_config` | Apenas administradores podem descriptografar configurações | `supabase/migrations/20260420120250_19397a25-edf3-4939-854a-9d4fdc534f65.sql` |
@@ -1293,14 +1292,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rate_limit_hit` | rate_limit_hit: max deve ser > 0 | `supabase/migrations/20261205190000_rate_limit_persistente.sql` |
 | `recalcular_rfm_metrics` | usuário RFM não informado | `supabase/migrations/20261205230000_rfm_metrics_consolidadas.sql` |
 | `recalcular_rfm_metrics` | período RFM inválido: % | `supabase/migrations/20261205230000_rfm_metrics_consolidadas.sql` |
-| `execute_readonly_query` | Query size out of bounds | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | Only SELECT queries are allowed | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | Dollar-quoted strings are not allowed | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | Multiple statements are not allowed | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | SQL comments are not allowed | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | Query contains forbidden keywords | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | Query contains forbidden functions | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
-| `execute_readonly_query` | Access to system schemas is not allowed | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
 | `get_rpc_catalog` | acesso restrito a administradores | `supabase/migrations/20261206141500_catalogo_rpc_admin.sql` |
 | `upsert_company_from_champion` | upsert_company_from_champion: p_name obrigatorio | `supabase/migrations/20261206180000_upsert_company_from_champion.sql` |
 | `carteira_expirar_protecoes` | This function is reserved for the service role | `supabase/migrations/20261206210300_carteira_20_protegidas.sql` |
@@ -1348,12 +1339,46 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_cooperativa_indicadores_append_only` | cooperativa_indicadores_ifdata e historico append-only: DELETE bloqueado (company %, data-base %) | `supabase/migrations/20261207151000_cooperativa_indicadores_ifdata.sql` |
 | `resolve_alerts_batch` | Unauthorized: one or more alerts do not belong to you | `supabase/migrations/20261207192000_funcoes_metricas_alertas_interacao.sql` |
 | `generate_smart_alerts` | This function is reserved for the service role | `supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql` |
-| `assert_user_goal_access` | Unauthorized: goal % does not belong to the current user | `supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql` |
-| `predict_churn` | contato % sem responsavel para gravar a previsao | `supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql` |
-| `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
-| `tarefas_processar_evento` | evento sem evento_id ou tipo | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `ativar_cliente` | Acesso negado: exige admin com MFA ou service_role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `ativar_cliente` | customer_id obrigatório | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `ativar_cliente` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `get_dashboard_data` | Autenticação obrigatória | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `inativar_cliente` | Acesso negado: exige admin com MFA ou service_role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `inativar_cliente` | customer_id e motivo obrigatório | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `inativar_cliente` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `registrar_compra` | Acesso negado: exige admin com MFA ou service_role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `registrar_compra` | customer_id, valor não negativo e número do pedido são obrigatórios | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `registrar_compra` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `sdr_qualificar_cliente` | Acesso negado: exige admin com MFA ou service_role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `sdr_qualificar_cliente` | customer_id, SDR e closer são obrigatórios | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `sdr_qualificar_cliente` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `sdr_qualificar_cliente` | SDR não existe, está inativo ou não possui função SDR | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `sdr_qualificar_cliente` | Closer não existe, está inativo ou não possui função de vendedor | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `sync_interaction_from_zapp` | This function is reserved for the service role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `track_magnet_download` | Invalid magnet slug | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `track_magnet_download` | Invalid UTM payload | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `track_magnet_download` | Magnet not found | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `track_magnet_download` | Email is required for gated content | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `track_magnet_download` | Invalid email address | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `track_magnet_download` | Name is too long | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `transferir_cliente` | Acesso negado: exige admin com MFA ou service_role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `transferir_cliente` | customer_id e novo vendedor obrigatórios | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `transferir_cliente` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `transferir_cliente` | Novo vendedor não existe, está inativo ou não é closer | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
+| `approve_commission` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `archive_inactive_companies` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `bulk_assign_salesperson` | Unauthorized: one or more companies do not belong to you | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `bulk_create_interactions` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `check_sla_violations` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `cleanup_old_audit_logs` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `cleanup_old_notifications` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `cleanup_orphan_data` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `count_segment_companies` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `create_competitor` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `create_custom_field` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `create_message_template` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1395,7 +1420,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `forecast_quota_settings` | `health_weight_stage_age` | **livre (sem enum/CHECK)** | `25` |
 | `handoff_requests` | `status` | `accepted`, `cancelled`, `expired`, `pending`, `rejected` | `pending` |
 | `incoming_webhook_dlq` | `status` | `abandoned`, `failed`, `pending`, `processing`, `succeeded` | `pending` |
-| `incoming_webhook_logs` | `status` | **livre (sem enum/CHECK)** |  |
+| `incoming_webhook_logs` | `status` | **livre (sem enum/CHECK)** | `received` |
 | `incoming_webhook_logs` | `http_status` | **livre (sem enum/CHECK)** |  |
 | `interaction_summaries` | `negotiation_stage_summary` | **livre (sem enum/CHECK)** |  |
 | `interactions` | `status` | `agendado`, `cancelado`, `concluido`, `pendente` |  |
@@ -1426,7 +1451,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sequence_events` | `step_order` | **livre (sem enum/CHECK)** |  |
 | `sequence_send_log` | `step_order` | **livre (sem enum/CHECK)** |  |
 | `sequence_send_log` | `status` | `bounced`, `failed`, `sent`, `skipped` | `sent` |
-| `sequence_steps` | `step_number` | **livre (sem enum/CHECK)** |  |
 | `sequence_steps` | `step_order` | **livre (sem enum/CHECK)** | `1` |
 | `sequences` | `status` | `active`, `archived`, `draft`, `paused` | `draft` |
 | `smart_notifications` | `status` | `clicked`, `delivered`, `dismissed`, `pending`, `snoozed`, `suppressed` | `pending` |
@@ -1437,6 +1461,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `suggested_rapport_intel` | `status` | `approved`, `pending`, `rejected` | `pending` |
 | `support_tickets` | `status` | `cancelled`, `closed`, `in_progress`, `open`, `resolved`, `waiting_customer`, `waiting_internal` | `open` |
 | `system_health_snapshots` | `status` | `degraded`, `healthy`, `unhealthy` |  |
+| `trigger_ab_tests` | `status` | **livre (sem enum/CHECK)** | `draft` |
 | `validation_queue` | `status` | `pending`, `processing`, `done`, `error` | `pending` |
 | `whatsapp_ingestion_logs` | `status` | **livre (sem enum/CHECK)** |  |
 | `whatsapp_instances` | `status` | `connected`, `connecting`, `disconnected`, `error`, `qr_code` | `disconnected` |
@@ -1539,6 +1564,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pix_accounts_historico` | `status_anterior` | **livre (sem enum/CHECK)** |  |
 | `pix_accounts_historico` | `status_novo` | **livre (sem enum/CHECK)** |  |
 | `contact_education` | `status` | `concluido`, `cursando`, `outro`, `trancado` | `concluido` |
+| `cnpj_cache` | `situacao` | **livre (sem enum/CHECK)** |  |
+| `digest_history` | `delivery_status` | **livre (sem enum/CHECK)** |  |
+| `duplicate_candidates` | `status` | `ignored`, `merged`, `not_duplicate`, `pending` | `pending` |
+| `import_jobs` | `status` | `completed`, `failed`, `importing`, `pending`, `validating` | `pending` |
+| `integration_logs` | `status` | `error`, `pending`, `success` |  |
+| `leads` | `status` | `novo`, `contatado`, `qualificando`, `qualificado`, `desqualificado`, `convertido` | `novo` |
+| `leads` | `sla_status` | **livre (sem enum/CHECK)** | `ok` |
+| `notification_settings` | `notify_deal_stage_change` | **livre (sem enum/CHECK)** | `true` |
+| `report_executions` | `status` | `completed`, `failed`, `pending`, `running` | `pending` |
+| `sales_scripts` | `stage` | **livre (sem enum/CHECK)** |  |
+| `smart_reminders` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `webhook_logs` | `response_status` | **livre (sem enum/CHECK)** |  |
+| `_dormant.alertas_inativacao` | `status` | `EM_ANDAMENTO`, `EXPIRADO`, `IGNORADO`, `PENDENTE`, `RESOLVIDO`, `VISTO` | `PENDENTE` |
+| `_dormant.deals` | `status` | `aberto`, `ganho`, `perdido`, `cancelado`, `suspenso` | `aberto` |
+| `_dormant.deals` | `sla_status` | **livre (sem enum/CHECK)** | `ok` |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
 | `tarefas` | `status_mudou_em` | **livre (sem enum/CHECK)** | `now` |
@@ -1883,6 +1923,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | supplier_homologation_status | `pendente`, `em_analise`, `homologado`, `reprovado`, `suspenso`, `vencido` | banco |
 | supplier_alert_severity | `info`, `atencao`, `critico` | banco |
 | carrier_homologation_status | `pendente`, `em_analise`, `homologado`, `reprovado`, `suspenso`, `vencido` | banco |
+| channel_type | `whatsapp`, `email`, `telefone`, `sms`, `reuniao_presencial`, `reuniao_online`, `chat_site`, `redes_sociais`, `bitrix_chat` | banco |
+| company_size | `mei`, `micro`, `pequena`, `media`, `grande`, `enterprise` | banco |
+| company_type | `cliente`, `fornecedor`, `parceiro`, `transportadora`, `grafica`, `prospect`, `inativo` | banco |
+| contact_role | `decisor`, `comprador`, `financeiro`, `operacional`, `marketing`, `ti`, `juridico`, `recepcao`, `outros` | banco |
+| cor_grupo | `branco`, `preto`, `cinza`, `prata`, `dourado`, `vermelho`, `laranja`, `amarelo`, `verde`, `azul`, `azul_marinho`, `roxo`, `rosa`, `marrom`, `bege`, `transparente`, `multicolor` | banco |
+| deal_status | `aberto`, `ganho`, `perdido`, `cancelado`, `suspenso` | banco |
+| evento_tipo | `CADASTRO`, `ATIVACAO`, `INATIVACAO`, `REATIVACAO`, `PRIMEIRA_COMPRA`, `COMPRA`, `TRANSFERENCIA`, `RODIZIO`, `ATRIBUIDO_SDR`, `QUALIFICADO_SDR`, `TENTATIVA_CONTATO` | banco |
+| gender | `masculino`, `feminino`, `outro`, `nao_informado` | banco |
+| interaction_direction | `inbound`, `outbound` | banco |
+| interaction_status | `pendente`, `em_andamento`, `concluido`, `cancelado`, `sem_resposta`, `agendado` | banco |
+| lead_status | `novo`, `contatado`, `qualificando`, `qualificado`, `desqualificado`, `convertido` | banco |
+| motivo_carteira | `NOVO_CLIENTE`, `RODIZIO_ANUAL`, `TRANSFERENCIA`, `REATIVACAO`, `IMPORTACAO_INICIAL` | banco |
+| priority_level | `baixa`, `media`, `alta`, `urgente` | banco |
+| workflow_action_type | `send_email`, `send_whatsapp`, `create_task`, `change_stage`, `change_owner`, `add_tag`, `webhook`, `notify_user`, `create_activity` | banco |
+| workflow_trigger_type | `lead_created`, `lead_stage_changed`, `lead_status_changed`, `deal_created`, `deal_stage_changed`, `deal_status_changed`, `deal_value_changed`, `sla_warning`, `sla_expired`, `scheduled` | banco |
 | AcaoParceiro | avaliar \| homologar \| suspender | `src/components/avaliacao-parceiros/ParceirosTabela.tsx` |
 | EvidenceKind | preference \| hobby \| tone | `src/components/contacts/EvidenceDrillDownSheet.tsx` |
 | PeriodFilter | 7d \| 30d \| 90d | `src/components/dashboard/charts/ChartDataUtils.ts` |
@@ -2145,22 +2200,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AggregationFn | count \| sum \| avg \| min \| max | `src/lib/reports/reportEngine.ts` |
 | SimulationSentiment | positivo \| neutro \| misto \| negativo | `src/stores/useSimulationStore.ts` |
 | BigFiveTrait | O \| C \| E \| A \| N | `src/types/big-five.ts` |
-| DiscProfileKey | D \| I \| S \| C | `src/types/carnegie-extended.ts` |
-| CriticalLanguageType | direct_criticism \| passive_aggressive \| complaint \| condemnation \| blame \| sarcasm \| negative_comparison \| dismissive | `src/types/carnegie-extended.ts` |
-| DesireCategory | recognition \| security \| autonomy \| belonging \| achievement \| growth \| pleasure \| meaning | `src/types/carnegie-extended.ts` |
-| ArgumentIndicator | contradiction \| defensive_response \| escalation \| absolute_statement \| interruption \| dismissal | `src/types/carnegie-extended.ts` |
-| EmpathyType | validation \| mirroring \| normalization \| understanding \| support \| shared_experience | `src/types/carnegie-extended.ts` |
-| StoryType | hero_journey \| before_after \| problem_solution \| testimonial \| analogy \| contrast \| vision | `src/types/carnegie-extended.ts` |
-| LowMedHigh | low \| medium \| high | `src/types/carnegie.ts` |
-| IdentityLabelCategory | achiever \| innovator \| leader \| expert \| pioneer \| caregiver \| visionary \| perfectionist \| problem_solver \| connector \| mentor \| trailblazer | `src/types/carnegie.ts` |
-| AppreciationType | sincere_compliment \| specific_recognition \| effort_acknowledgment \| character_praise \| achievement_celebration \| growth_recognition \| contribution_thanks \| quality_admiration | `src/types/carnegie.ts` |
-| FaceSavingScenario | price_objection \| product_limitation \| missed_deadline \| service_failure \| misunderstanding \| competitor_comparison \| budget_constraint \| internal_resistance \| changed_requirements \| delayed_decision | `src/types/carnegie.ts` |
-| VulnerabilityType | admitting_mistake \| sharing_failure \| acknowledging_limitation \| expressing_uncertainty \| asking_for_help \| showing_learning \| revealing_struggle \| accepting_feedback | `src/types/carnegie.ts` |
-| ProgressType | milestone_reached \| goal_achieved \| improvement_noted \| challenge_overcome \| skill_developed \| decision_made \| step_completed \| habit_formed \| breakthrough \| consistency | `src/types/carnegie.ts` |
-| LowMedHigh | low \| medium \| high | `src/types/copywriting.ts` |
-| AIDAStage | attention \| interest \| desire \| action | `src/types/copywriting.ts` |
-| CTAVerb | descobrir \| garantir \| reservar \| acessar \| começar \| aproveitar \| experimentar \| transformar \| conquistar \| dominar \| liberar \| desbloquear \| ativar \| receber \| obter | `src/types/copywriting.ts` |
-| … +53 linhas — lista completa em `context.json` | | |
+| … +68 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3036,13 +3076,14 @@ _nenhum item encontrado_
 | `supplier_evaluations` | `nota_geral` | `(nota_preco + nota_prazo + nota_qualidade + nota_entrega)::numeric / 4.0` |
 | `carrier_evaluations` | `nota_geral` | `(nota_pontualidade + nota_conservacao + nota_preco_frete + nota_rastreamento + nota_cobertura)::numeric / 5.0` |
 | `sequence_email_reservations` | `idempotency_key` | `'seq-' \|\| enrollment_id::text \|\| '-step-' \|\| step_order::text` |
+| `nps_surveys` | `category` | `CASE WHEN (score >= 9) THEN 'promoter'::text WHEN (score >= 7) THEN 'passive'::text ELSE 'detractor'::text END` |
 
 ### G.2 Views (consultas derivadas)
 
 | View | SELECT |
 |---|---|
 | `csat_surveys_public` | `SELECT id, channel, status, score, sent_at, expires_at FROM public.csat_surveys WHERE public_token IS NOT NULL AND (expires_at IS NULL OR expires_at > now())` |
-| `document_signatures_public` | `SELECT id, signer_name, signer_email, rendered_html, status, viewed_at, signed_at, expires_at FROM public.document_signatures WHERE signature_token IS NOT NULL AND status <> ALL (ARRAY['declined'::text, 'expired'::text]) AND (expires_at IS NULL OR expires_at > now())` |
+| `document_signatures_public` | `SELECT id, signature_token, signer_name, signer_email, rendered_html, status, viewed_at, signed_at, expires_at FROM public.document_signatures WHERE ((signature_token IS NOT NULL) AND (status <> ALL (ARRAY['declined'::text, 'expired'::text])) AND ((expires_at IS NULL) OR (expires_at > now())))` |
 | `forms_public` | `SELECT id, slug, name, description, fields, redirect_url, success_message FROM public.forms WHERE is_published = true` |
 | `landing_pages_public` | `SELECT id, slug, title, description, blocks, theme, redirect_url FROM public.landing_pages WHERE is_published = true` |
 | `push_subscriptions_safe` | `SELECT id, user_id, endpoint, created_at FROM public.push_subscriptions WHERE user_id = (SELECT auth.uid())` |
@@ -3136,14 +3177,14 @@ _nenhum item encontrado_
 | `zapp_history.v_authority_funnel` | `SELECT decision_authority->>'level' AS nivel_autoridade, COUNT(*) AS total, COUNT(DISTINCT contact_id) AS contatos_unicos, AVG(lead_score)::numeric(5,2) AS score_medio, COUNT(*) FILTER (WHERE funnel_stage = 'fechamento') AS fechou, ROUND(100.0 * COUNT(*) FILTER (WHERE funnel_stage = 'fechamento') / …` |
 | `zapp_history.v_routing_queue` | `SELECT m.id AS message_id, m.created_at, ct.full_name AS contato, comp.razao_social AS empresa, m.lead_score, m.bant_score->>'classification' AS bant, m.priority_quadrant, (zapp_history.smart_routing(m.id))->>'queue' AS fila, ((zapp_history.smart_routing(m.id))->>'priority')::INT AS prioridade, (zap …` |
 | `zapp_history.v_audit_intelligence` | `SELECT m.id, m.created_at, m.contact_id, m.direction, m.content, m.lead_score, m.primary_intent, m.funnel_stage, m.priority_quadrant, m.quarantined, m.bant_score->>'classification' AS bant_class, (m.bant_score->>'bant_total')::INT AS bant_total, m.bant_score->'signals' AS bant_signals, m.bant_score- …` |
-| `mv_daily_kpis` | `SELECT * FROM reporting.mv_daily_kpis` |
-| `mv_daily_stats` | `SELECT * FROM reporting.mv_daily_stats` |
+| `mv_daily_kpis` | `SELECT snapshot_date, total_companies, total_contacts, total_customers, active_customers, total_revenue, interactions_today, total_salespeople FROM reporting.mv_daily_kpis` |
+| `mv_daily_stats` | `SELECT stats_date, total_companies, total_contacts, open_deals, pipeline_value, monthly_deals_won, monthly_revenue, monthly_interactions, monthly_proposals, overdue_tasks, overdue_followups, calculated_at FROM reporting.mv_daily_stats` |
 | `users_public` | `SELECT id, name, email, departamento, is_active, is_vendedor FROM public.users` |
-| `vw_rodizio_carga_closers` | `SELECT u.id AS closer_id, u.name AS closer_nome, u.is_active, u.ordem_rodizio, u.capacidade_max, u.afastado_ate, count(c.id) FILTER (WHERE COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'ATIVO'::text) AS total_ativo, count(c.id) FILTER (WHERE COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'NAO_ATIVADO …` |
-| `vw_rodizio_carga_sdrs` | `SELECT u.id AS sdr_id, u.name AS sdr_nome, u.is_active, u.ordem_rodizio, u.capacidade_max, u.afastado_ate, count(c.id) FILTER (WHERE COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'NAO_ATIVADO'::text) AS total_nao_ativado, count(c.id) AS total_carteira FROM users u LEFT JOIN customers c ON c.sdr_id = …` |
+| `vw_rodizio_carga_closers` | `SELECT u.id AS closer_id, u.name AS closer_nome, u.is_active, u.ordem_rodizio, u.capacidade_max, u.afastado_ate, count(c.id) FILTER (WHERE (COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'ATIVO'::text)) AS total_ativo, count(c.id) FILTER (WHERE (COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'NAO_ATIV …` |
+| `vw_rodizio_carga_sdrs` | `SELECT u.id AS sdr_id, u.name AS sdr_nome, u.is_active, u.ordem_rodizio, u.capacidade_max, u.afastado_ate, count(c.id) FILTER (WHERE (COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'NAO_ATIVADO'::text)) AS total_nao_ativado, count(c.id) AS total_carteira FROM ((public.users u LEFT JOIN public.custome …` |
 | `vw_rodizio_execucoes` | `SELECT e.id, e.tipo, e.modo, e.iniciado_em, e.finalizado_em, e.total_elegiveis, e.total_rotacionados, e.executado_por_id, u.name AS executado_por_nome, e.revertida_por_execucao_id, EXISTS (SELECT 1 FROM public.rodizio_execucoes r2 WHERE r2.revertida_por_execucao_id = e.id) AS foi_revertida, e.parame …` |
-| `vw_rodizio_bloqueios` | `SELECT s.customer_id, c.company_id, co.nome_crm AS company_nome, c.vendedor_id, c.vendedor_nome, s.bloqueado_ate, s.bloqueio_motivo, s.bloqueado_por_id, ub.name AS bloqueado_por_nome, s.bloqueio_aprovado_por_id, ua.name AS aprovado_por_nome, CASE WHEN s.bloqueado_ate IS NULL THEN 'NENHUM' WHEN s.blo …` |
-| `vw_rodizio_kpis` | `SELECT u.id AS closer_id, u.name AS closer_nome, count(c.id) FILTER (WHERE COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'ATIVO'::text) AS total_ativo, count(c.id) FILTER (WHERE COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'NAO_ATIVADO'::text) AS total_nao_ativado, count(c.id) FILTER (WHERE COALESC …` |
+| `vw_rodizio_bloqueios` | `SELECT s.customer_id, c.company_id, co.nome_crm AS company_nome, c.vendedor_id, c.vendedor_nome, s.bloqueado_ate, s.bloqueio_motivo, s.bloqueado_por_id, ub.name AS bloqueado_por_nome, s.bloqueio_aprovado_por_id, ua.name AS aprovado_por_nome, CASE WHEN (s.bloqueado_ate IS NULL) THEN 'NENHUM'::text WH …` |
+| `vw_rodizio_kpis` | `SELECT u.id AS closer_id, u.name AS closer_nome, count(c.id) FILTER (WHERE (COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'ATIVO'::text)) AS total_ativo, count(c.id) FILTER (WHERE (COALESCE(crs.segmento, 'NAO_ATIVADO'::text) = 'NAO_ATIVADO'::text)) AS total_nao_ativado, count(c.id) FILTER (WHERE (CO …` |
 | `vw_singu_data_health` | `WITH metrics AS ( SELECT (SELECT count(*) FROM public.companies WHERE user_id IS NOT NULL)::numeric / NULLIF((SELECT count(*) FROM public.companies), 0)::numeric * 100 AS pct_companies_uid, (SELECT count(*) FROM public.contacts WHERE user_id IS NOT NULL AND deleted_at IS NULL)::numeric / NULLIF((SEL …` |
 | `vw_active_alerts` | `SELECT ia.id, ia.alert_type, ia.contact_id, COALESCE(c.full_name, (c.first_name \|\| ' ') \|\| c.last_name) AS contact_name, ia.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, ia.days_inactive, ia.last_interaction_date, ia.severity, ia.risk_score, ia.recommended_actions, ia.urgency_r …` |
 | `vw_contacts_sem_apelido` | `SELECT ct.id AS contact_id, ct.full_name, ct.first_name, ct.nome_tratamento, ct.apelido, ct.cargo, (SELECT ce.email FROM public.contact_emails ce WHERE ce.contact_id = ct.id AND ce.is_primary = true LIMIT 1) AS email, (SELECT cp.numero_normalizado FROM public.contact_phones cp WHERE cp.contact_id = …` |
@@ -3153,6 +3194,95 @@ _nenhum item encontrado_
 | `vw_produtos` | `select p.id, coalesce(p.sku, p.id::text) as codigo, p.name as nome, p.description as descricao, p.category as categoria, p.unit_price as preco, p.stock_qty as estoque, p.min_stock as estoque_minimo, coalesce(p.is_active, true) as ativo, p.updated_at as atualizado_em from public.products p` |
 | `vw_cooperativa_indicadores_atual` | `SELECT DISTINCT ON (i.company_id, i.data_base) i.* FROM public.cooperativa_indicadores_ifdata i ORDER BY i.company_id, i.data_base DESC, i.revisao DESC` |
 | `vw_company_regime_atual` | `SELECT DISTINCT ON (r.company_id) r.* FROM public.company_regime_tributario r ORDER BY r.company_id, r.ano_base DESC` |
+| `v_channel_stats` | `SELECT channel, count(*) AS total, count(*) FILTER (WHERE (data_interacao >= (CURRENT_DATE - '30 days'::interval))) AS ultimos_30d, count(*) FILTER (WHERE (data_interacao >= (CURRENT_DATE - '7 days'::interval))) AS ultimos_7d, count(DISTINCT company_id) AS empresas_distintas, count(DISTINCT contact_ …` |
+| `v_companies_metrics` | `SELECT id, nome_fantasia, razao_social, cnpj, status, is_customer, is_supplier, ( SELECT count(*) AS count FROM public.contacts WHERE (contacts.company_id = c.id)) AS total_contatos, ( SELECT count(*) AS count FROM public.interactions WHERE (interactions.company_id = c.id)) AS total_interacoes, ( SE …` |
+| `v_company_summary` | `SELECT id, cnpj, COALESCE(nome_fantasia, nome_crm) AS nome, (status)::text AS status, user_id, is_customer, ( SELECT COALESCE(p.full_name, p.email) AS "coalesce" FROM public.profiles p WHERE (p.id = c.user_id)) AS responsavel, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce.company_id = c …` |
+| `v_contact_summary` | `SELECT id, COALESCE(full_name, first_name) AS nome, cargo, company_id, ( SELECT COALESCE(c.nome_fantasia, c.nome_crm) AS "coalesce" FROM public.companies c WHERE (c.id = ct.company_id)) AS empresa, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = ct.id) AND ce.is_primary) LIMI …` |
+| `v_daily_kpis` | `SELECT CURRENT_DATE AS date, ( SELECT count(*) AS count FROM public.companies WHERE (companies.deleted_at IS NULL)) AS total_companies, ( SELECT count(*) AS count FROM public.companies WHERE ((companies.is_customer = true) AND (companies.deleted_at IS NULL))) AS total_customers, ( SELECT count(*) AS …` |
+| `v_dashboard_kpis` | `SELECT ( SELECT count(*) AS count FROM public.companies) AS total_empresas, ( SELECT count(*) AS count FROM public.companies WHERE (companies.is_customer = true)) AS total_clientes, ( SELECT count(*) AS count FROM public.contacts) AS total_contatos, ( SELECT count(*) AS count FROM public.contacts WH …` |
+| `v_deal_summary` | `SELECT id, titulo, valor, status, pipeline_stage, probabilidade, company_id, ( SELECT COALESCE(c.nome_fantasia, c.nome_crm) AS "coalesce" FROM public.companies c WHERE (c.id = d.company_id)) AS empresa, user_id, ( SELECT COALESCE(p.full_name, p.email) AS "coalesce" FROM public.profiles p WHERE (p.id …` |
+| `v_pipeline_summary` | `SELECT ps.nome AS stage, ps.ordem, count(d.id) AS deals_count, COALESCE(sum(d.valor), (0)::numeric) AS total_value, COALESCE(avg(d.valor), (0)::numeric) AS avg_value FROM (public.pipeline_stages ps LEFT JOIN public.deals d ON (((d.pipeline_stage = (ps.nome)::text) AND (d.status <> ALL (ARRAY['ganho' …` |
+| `v_recent_interactions` | `SELECT i.id, i.company_id, c.nome_fantasia AS empresa_nome, i.contact_id, i.channel, i.direction, i.status, i.assunto, i.resumo, i.data_interacao, i.duracao_segundos FROM (public.interactions i LEFT JOIN public.companies c ON ((i.company_id = c.id))) ORDER BY i.data_interacao DESC LIMIT 1000` |
+| `vw_alertas_pendentes_vendedor` | `SELECT a.id AS alerta_id, a.vendedor_id, a.vendedor_nome, a.customer_id, a.company_id, c.nome_crm AS empresa, ( SELECT cp.numero FROM public.company_phones cp WHERE ((cp.company_id = c.id) AND (cp.is_primary = true)) LIMIT 1) AS phone, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce.compa …` |
+| `vw_alertas_vendedor` | `SELECT a.vendedor_id, a.vendedor_nome, a.tipo_alerta, CASE WHEN (a.severidade = 1) THEN '🔴'::text WHEN (a.severidade = 2) THEN '🟠'::text WHEN (a.severidade = 3) THEN '🟡'::text ELSE '🔵'::text END AS icone, a.severidade, a.customer_id, c.nome_crm AS empresa, ( SELECT cp.numero FROM public.company_phon …` |
+| `vw_apelidos_progresso` | `SELECT COALESCE(cu.vendedor_nome, 'Sem vendedor'::text) AS vendedor, count(*) AS total_contatos, count(c.apelido) AS com_apelido, (count(*) - count(c.apelido)) AS sem_apelido, round((((count(c.apelido))::numeric / (GREATEST(count(*), (1)::bigint))::numeric) * (100)::numeric), 1) AS percentual_preenc …` |
+| `vw_best_closing_moments` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, cma.rec …` |
+| `vw_carteira_sdr` | `SELECT cust.sdr_id, cust.sdr_nome, cust.company_id, c.nome_crm AS empresa, ( SELECT cp.numero FROM public.company_phones cp WHERE ((cp.company_id = c.id) AND (cp.is_primary = true)) LIMIT 1) AS phone, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce.company_id = c.id) AND (ce.is_primary = …` |
+| `vw_cliente_completo` | `SELECT cust.id AS customer_id, cust.company_id, c.nome_crm AS empresa, c.razao_social, c.nome_fantasia, c.cnpj, ( SELECT cp.numero FROM public.company_phones cp WHERE ((cp.company_id = c.id) AND (cp.is_primary = true)) LIMIT 1) AS telefone, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce. …` |
+| `vw_clientes_prioridade` | `SELECT cust.id AS customer_id, cust.company_id, c.nome_crm AS empresa, c.cnpj, ( SELECT cp.numero FROM public.company_phones cp WHERE ((cp.company_id = c.id) AND (cp.is_primary = true)) LIMIT 1) AS phone, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce.company_id = c.id) AND (ce.is_primar …` |
+| `vw_closing_score_alerts` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, rsh.sco …` |
+| `vw_closing_score_ranking` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social, co.nome_fantasia) AS com …` |
+| `vw_companies_completo` | `SELECT c.id, c.nome_crm AS title, c.razao_social, c.nome_fantasia, c.cnpj, c.status, c.tipo_cooperativa, c.is_customer, c.is_supplier, c.is_carrier, ge.nome AS grupo_economico, ge.tipo AS tipo_grupo, ( SELECT cp.numero FROM public.company_phones cp WHERE ((cp.company_id = c.id) AND (cp.is_primary = …` |
+| `vw_companies_contato` | `SELECT co.id, co.nome_crm AS title, co.razao_social, co.cnpj, cp_primary.numero AS phone, cp_primary.numero_normalizado AS phone_normalizado, cp_primary.is_whatsapp AS phone_is_whatsapp, cp_secondary.numero AS phone_secondary, cp_whatsapp.numero AS whatsapp, ce_primary.email, ce_primary.email_normal …` |
+| `vw_companies_cores` | `SELECT id, nome_crm AS title, cnpj, logo_url, cores_marca, status, is_customer, is_supplier, is_carrier FROM public.companies c WHERE ((cores_marca IS NOT NULL) AND (array_length(cores_marca, 1) > 0) AND (deleted_at IS NULL))` |
+| `vw_companies_duplicatas` | `SELECT c.id, c.razao_social, c.nome_crm AS title, c.cnpj, c.is_customer, c.is_supplier, c.is_carrier, c.grupo_economico_id, c.created_at, ( SELECT count(*) AS count FROM public.contacts ct WHERE ((ct.company_id = c.id) AND (ct.deleted_at IS NULL))) AS total_contacts, ( SELECT count(*) AS count FROM …` |
+| `vw_companies_stats` | `SELECT c.id, c.nome_crm AS title, c.razao_social, c.nome_fantasia, c.cnpj, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce.company_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, ( SELECT ce.email_normalizado FROM public.company_emails ce WHERE ((ce.company_id = c.id) AND (ce.is …` |
+| `vw_company_addresses` | `SELECT ca.id AS address_id, ca.company_id, c.nome_crm AS empresa_nome, c.razao_social, ca.tipo, ca.is_primary, ca.cep, ca.logradouro, ca.numero, ca.complemento, ca.bairro, ca.cidade, ca.estado, ca.pais, ca.latitude, ca.longitude, ca.ponto_referencia, ca.instrucoes_entrega, concat_ws(', '::text, NULL …` |
+| `vw_contacts_completo` | `SELECT c.id, c.full_name, c.first_name, c.last_name, c.nome_tratamento, c.assinatura_contato, c.apelido, c.cargo, c.sexo, c.relationship_stage, c.is_duplicate, c.company_id, co.nome_crm AS company_title, co.razao_social AS company_razao, co.tipo_cooperativa, g.nome AS grupo_economico, ( SELECT cp.nu …` |
+| `vw_contacts_contato` | `SELECT ct.id, ct.full_name, ct.nome_tratamento, ct.apelido, ct.company_id, cp_primary.numero_normalizado AS phone, cp_primary.numero_normalizado AS phone_normalizado, cp_whatsapp.numero_normalizado AS whatsapp, ce_primary.email, ce_primary.email_normalizado, ( SELECT count(*) AS count FROM public.co …` |
+| `vw_contacts_full` | `SELECT ct.id, ct.full_name, ct.first_name, ct.last_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = ct.id) AND (ce.is_primary = true)) LIMIT 1) AS email, ( SELECT ce.email_normalizado FROM public.contact_emails ce WHERE ((ce.contact_id = ct.id) AND (ce.is_primary = true) …` |
+| `vw_cooperativas_estrutura` | `WITH centrais AS ( SELECT co.id, co.nome_crm AS title, ge.nome AS grupo, co.grupo_economico_id FROM (public.companies co LEFT JOIN public.grupos_economicos ge ON ((co.grupo_economico_id = ge.id))) WHERE (co.tipo_cooperativa = 'CENTRAL'::text) ), singulares AS ( SELECT co.id, co.nome_crm AS title, co …` |
+| `vw_customers` | `SELECT c.id, c.bitrix_company_id, c.nome_crm AS title, c.cnpj, ( SELECT cp.numero FROM public.company_phones cp WHERE ((cp.company_id = c.id) AND (cp.is_primary = true)) LIMIT 1) AS phone, ( SELECT ce.email FROM public.company_emails ce WHERE ((ce.company_id = c.id) AND (ce.is_primary = true)) LIMIT …` |
+| `vw_customers_ativos` | `SELECT cu.id, cu.company_id, cu.ramo_atividade, cu.grupo_clientes, cu.tipo_cooperativa, cu.perfil_preco, cu.perfil_qualidade, cu.perfil_prazo, cu.poder_compra, cu.cliente_ativado, cu.ja_comprou, cu.vendedor_id, cu.data_entrada_carteira, cu.observacoes, cu.sobre, cu.spa_data, cu.created_at, cu.update …` |
+| `vw_customers_completo` | `SELECT cust.id, cust.company_id, cust.ramo_atividade, cust.grupo_clientes, cust.tipo_cooperativa, cust.perfil_preco, cust.perfil_qualidade, cust.perfil_prazo, cust.poder_compra, cust.cliente_ativado, cust.ja_comprou, cust.vendedor_id, cust.data_entrada_carteira, cust.observacoes, cust.sobre, cust.sp …` |
+| `vw_dashboard_sdr` | `SELECT sdr.id AS sdr_id, sdr.name AS sdr_nome, ( SELECT count(*) AS count FROM public.sdr_closer_assignments a WHERE ((a.sdr_id = sdr.id) AND (a.data_fim IS NULL))) AS qtd_closers, count(cu.id) AS total_prospectando, sum( CASE WHEN cu.ja_comprou THEN 1 ELSE 0 END) AS ex_clientes, sum( CASE WHEN (NOT …` |
+| `vw_dashboard_vendedor` | `SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) AS total_clientes, sum( CASE WHEN (cu.cliente_ativado AND cu.ja_comprou) THEN 1 ELSE 0 END) AS ativos, sum( CASE WHEN ((NOT cu.cliente_ativado) AND cu.ja_comprou) THEN 1 ELSE 0 END) AS ex_clientes, sum( CASE WHEN (NOT cu.ja_comprou) THEN 1 ELS …` |
+| `vw_dashboard_vendedor_v2` | `WITH metricas_base AS ( SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) AS total_clientes, count(*) FILTER (WHERE (cu.cliente_ativado = true)) AS ativos, count(*) FILTER (WHERE ((cu.cliente_ativado = false) AND (cu.ja_comprou = true))) AS ex_clientes, count(*) FILTER (WHERE ((cu.cliente_ati …` |
+| `vw_deal_velocity_benchmark` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, co.ramo …` |
+| `vw_deals_full` | `SELECT d.id, d.codigo, d.titulo, d.pipeline_id, d.stage_id, d.status, d.company_id, d.contact_id, d.lead_id, d.source_id, d.valor, d.valor_mensal_recorrente, d.desconto_percentual, d.desconto_valor, d.valor_final, d.probabilidade, d.valor_ponderado, d.data_previsao_fechamento, d.data_fechamento, d.o …` |
+| `vw_disc_compatibility` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS contact_email, da.primary_profile AS contact_disc, da.d_score AS conta …` |
+| `vw_emotional_trend_by_contact` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, ets.tre …` |
+| `vw_empresa_historico_completo` | `SELECT c.id AS company_id, cust.id AS customer_id, c.bitrix_company_id, c.nome_crm AS empresa, c.cnpj, c.created_at AS data_cadastro_sistema, c.bitrix_created_at AS data_cadastro_bitrix, c.created_by_id AS cadastrado_por, c.status AS status_empresa, cust.cliente_ativado, cust.ja_comprou, CASE WHEN ( …` |
+| `vw_empresa_timeline_completa` | `SELECT c.id AS company_id, c.nome_crm AS empresa, c.cnpj, ce.evento_tipo, ce.data_evento, ce.executado_por_nome, ce.motivo, ce.observacoes, ce.dados_extras FROM ((public.companies c LEFT JOIN public.customers cu ON ((cu.company_id = c.id))) LEFT JOIN public.customer_events ce ON ((ce.customer_id = c …` |
+| `vw_empresas_hierarquia` | `SELECT co.id, co.nome_crm AS empresa, co.cnpj, ge.nome AS grupo_economico, ge.tipo AS tipo_grupo, co.is_matriz, matriz.nome_crm AS matriz_nome, co.tipo_cooperativa, central.nome_crm AS central_nome, singular.nome_crm AS singular_nome, CASE WHEN (co.tipo_cooperativa = 'CENTRAL'::text) THEN 'Central C …` |
+| `vw_eq_dashboard` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, COALESCE(co.nome_crm, co.razao_social) AS company_name, eq.eq_score, eq.eq_level, eq.communication_style, ets.trend_direction AS emotional_trend, ets.avg_sentiment_score, cma.recommended_t …` |
+| `vw_eq_evolution` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, eq.eq_s …` |
+| `vw_forecast_mensal` | `SELECT date_trunc('month'::text, (d.data_previsao_fechamento)::timestamp with time zone) AS mes, d.pipeline_id, p.nome AS pipeline_nome, d.owner_id, count(*) AS total_deals, sum(d.valor_final) AS valor_total, sum(d.valor_ponderado) AS valor_ponderado, avg(d.probabilidade) AS probabilidade_media FROM …` |
+| `vw_grupos_economicos_resumo` | `SELECT ge.id AS grupo_id, ge.nome AS grupo_economico, ge.tipo AS tipo_grupo, count(co.id) AS total_empresas, sum( CASE WHEN (co.tipo_cooperativa = 'CENTRAL'::text) THEN 1 ELSE 0 END) AS centrais, sum( CASE WHEN (co.tipo_cooperativa = 'SINGULAR'::text) THEN 1 ELSE 0 END) AS singulares, sum( CASE WHEN …` |
+| `vw_historico_alertas` | `SELECT ai.id AS alerta_id, ai.vendedor_id, ai.vendedor_nome, c.nome_crm AS empresa, ai.tipo_alerta, ai.severidade, ai.dias_sem_compra, ai.valor_em_risco, ai.status, ai.data_referencia AS data_alerta, ai.created_at, ai.resolvido_em, ai.resolvido_por_nome, ai.observacao_resolucao, CASE WHEN (ai.resolv …` |
+| `vw_historico_carteira` | `SELECT coh.id, coh.customer_id, coh.company_id, coh.vendedor_id, coh.data_inicio, coh.data_fim, coh.motivo_entrada, coh.motivo_saida, coh.registrado_por_id, coh.registrado_por_nome, coh.observacoes, coh.created_at, coh.updated_at, c.nome_crm AS empresa_nome, c.cnpj AS empresa_cnpj FROM (public.custo …` |
+| `vw_historico_carteira_empresa` | `SELECT c.id AS company_id, c.nome_crm AS empresa, c.cnpj, coh.vendedor_id, coh.data_inicio, coh.data_fim, coh.motivo_entrada, coh.motivo_saida, coh.observacoes FROM (public.companies c JOIN public.customer_ownership_history coh ON ((coh.company_id = c.id))) ORDER BY c.id, coh.data_inicio DESC` |
+| `vw_historico_prospects` | `SELECT co.id AS company_id, co.nome_crm AS empresa, cu.id AS customer_id, count(h.id) AS total_vendedores, string_agg((((u.name \|\| ' ('::text) \|\| (h.data_inicio)::text) \|\| ')'::text), ' → '::text ORDER BY h.data_inicio) AS sequencia_vendedores FROM (((public.customer_ownership_history h JOIN public. …` |
+| `vw_historico_sdr_closer` | `SELECT sdr.name AS sdr_nome, closer.name AS closer_nome, a.data_inicio, a.data_fim, CASE WHEN (a.data_fim IS NULL) THEN '🟢 ATIVO'::text ELSE '⚪ ENCERRADO'::text END AS status, (COALESCE(a.data_fim, CURRENT_DATE) - a.data_inicio) AS dias_duracao, a.motivo_alteracao, uc.name AS criado_por FROM (((publ …` |
+| `vw_historico_sdr_empresa` | `SELECT co.id AS company_id, co.nome_crm AS empresa, co.cnpj, h.customer_id, h.sdr_id, sdr.name AS sdr_nome, h.data_inicio, h.data_fim, CASE WHEN (h.data_fim IS NULL) THEN '🟢 EM ANDAMENTO'::text ELSE '⚪ ENCERRADO'::text END AS status, h.resultado, h.closer_destino_id, closer.name AS closer_destino_no …` |
+| `vw_interaction_timeline` | `SELECT i.id, i.company_id, i.contact_id, i.channel, i.direction, i.status, i.assunto, i.resumo, i.data_interacao, i.duracao_segundos, i.created_at, ct.full_name AS contato_nome, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = ct.id) AND (ce.is_primary = true)) LIMIT 1) AS con …` |
+| `vw_leads_full` | `SELECT l.id, l.codigo, l.pipeline_id, l.stage_id, l.status, l.company_id, l.contact_id, l.empresa_nome, l.empresa_cnpj, l.contato_nome, l.contato_email, l.contato_telefone, l.contato_cargo, l.source_id, l.campanha, l.utm_source, l.utm_medium, l.utm_campaign, l.temperatura, l.score, l.prioridade, l.v …` |
+| `vw_matriz_filiais` | `SELECT matriz.id AS matriz_id, matriz.nome_crm AS matriz_nome, matriz.cnpj AS matriz_cnpj, ge.nome AS grupo_economico, count(filial.id) AS total_filiais, string_agg(filial.nome_crm, ', '::text ORDER BY filial.nome_crm) AS filiais FROM ((public.companies matriz LEFT JOIN public.companies filial ON (( …` |
+| `vw_notification_dashboard` | `SELECT p.id AS user_id, p.email, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = false) AND (n.is_dismissed = false))) AS unread_notifications, ( SELECT count(*) AS count FROM _dormant.notifications n WHERE ((n.user_id = p.id) AND (n.is_read = fals …` |
+| `vw_pending_notifications` | `SELECT n.id, n.user_id, n.notification_type, n.category, n.priority, n.title, n.message, n.icon, n.contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, n.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, n.action_url, n.action_label, n.sc …` |
+| `vw_pipeline_stats` | `SELECT p.id AS pipeline_id, p.nome AS pipeline_nome, ps.id AS stage_id, ps.nome AS stage_nome, ps.ordem, ps.cor, ps.probabilidade, count(DISTINCT l.id) FILTER (WHERE (l.deleted_at IS NULL)) AS total_leads, count(DISTINCT d.id) FILTER (WHERE ((d.deleted_at IS NULL) AND (d.status = 'aberto'::public.de …` |
+| `vw_primeiro_ativador` | `SELECT DISTINCT ON (ce.customer_id) ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS primeiro_ativador_id, ce.executado_por_nome AS primeiro_ativador_nome, ce.data_evento AS data_primeira_ativacao FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.compan …` |
+| `vw_quem_ativou` | `SELECT ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS ativador_id, ce.executado_por_nome AS ativador_nome, ce.data_evento AS data_ativacao, ce.evento_tipo, ce.observacoes FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.company_id = c.id))) WHERE (ce …` |
+| `vw_quem_inativou` | `SELECT ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS inativador_id, ce.executado_por_nome AS inativador_nome, ce.data_evento AS data_inativacao, ce.motivo AS motivo_inativacao, ce.observacoes FROM (public.customer_events ce LEFT JOIN public.companies c ON ((ce.company_ …` |
+| `vw_rapport_points` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, COALESCE(co.nome_crm, co.razao_social) AS company_name, ccs.pace, ccs.tone, ccs.detail_preference, ccs.decision_style, ccs.prefers_data, ccs.prefers_stories, ccs.prefers_visuals, ccs.frequ …` |
+| `vw_recommended_scripts` | `SELECT id AS script_id, script_name, script_code, script_type, stage, channel, description, objective, estimated_duration_minutes, success_rate, times_used, recommended_disc_types, ( SELECT count(*) AS count FROM public.script_sections WHERE (script_sections.script_id = ss.id)) AS total_sections, CA …` |
+| `vw_reframe_suggestions` | `SELECT id AS pattern_id, pattern_name, pattern_code, category, description, structure, example_objection, example_response, effectiveness_score, difficulty_level, recommended_contexts, disc_compatibility, ( SELECT jsonb_agg(jsonb_build_object('context', soe.context, 'objection', soe.objection_text, …` |
+| `vw_resumo_alertas_vendedor` | `SELECT vendedor_id, vendedor_nome, count(*) FILTER (WHERE ((tipo_alerta = 'INATIVAR'::text) AND (status = 'PENDENTE'::text))) AS alertas_inativar, count(*) FILTER (WHERE ((tipo_alerta = 'CRITICO'::text) AND (status = 'PENDENTE'::text))) AS alertas_criticos, count(*) FILTER (WHERE ((tipo_alerta = 'RI …` |
+| `vw_resumo_diario_vendedor` | `SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) FILTER (WHERE (cu.cliente_ativado = true)) AS total_ativos, count(*) FILTER (WHERE ((cu.cliente_ativado = false) AND (cu.ja_comprou = false))) AS total_prospects, count(*) FILTER (WHERE ((cu.cliente_ativado = true) AND (cu.data_ultima_compra I …` |
+| `vw_risco_inativacao` | `SELECT co.id AS company_id, co.nome_crm AS empresa, cu.vendedor_id, uv.name AS vendedor_nome, cu.data_ultima_compra, (CURRENT_DATE - cu.data_ultima_compra) AS dias_sem_compra, (180 - (CURRENT_DATE - cu.data_ultima_compra)) AS dias_para_inativar, CASE WHEN (cu.data_ultima_compra IS NULL) THEN '⚪ SEM …` |
+| `vw_satisfaction_trend` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, ss.over …` |
+| `vw_sdr_closer_atual` | `SELECT sdr.id AS sdr_id, sdr.name AS sdr_nome, closer.id AS closer_id, closer.name AS closer_nome, a.data_inicio, (CURRENT_DATE - a.data_inicio) AS dias_no_vinculo FROM ((public.sdr_closer_assignments a JOIN public.users sdr ON ((a.sdr_id = sdr.id))) JOIN public.users closer ON ((a.closer_id = close …` |
+| `vw_sdr_qtd_closers` | `SELECT sdr.id AS sdr_id, sdr.name AS sdr_nome, count(a.closer_id) AS qtd_closers, string_agg(closer.name, ', '::text ORDER BY closer.name) AS closers FROM ((public.users sdr LEFT JOIN public.sdr_closer_assignments a ON (((sdr.id = a.sdr_id) AND (a.data_fim IS NULL)))) LEFT JOIN public.users closer O …` |
+| `vw_search_contacts` | `SELECT c.id, c.full_name, c.nome_tratamento, c.relationship_stage, co.nome_crm AS company, ( SELECT cp.numero_normalizado FROM public.contact_phones cp WHERE ((cp.contact_id = c.id) AND (cp.is_primary = true)) LIMIT 1) AS phone, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = …` |
+| `vw_singu_automation_dashboard` | `SELECT user_id, id AS rule_id, name AS rule_name, trigger_type, is_active, execution_count, last_executed_at, last_error, ( SELECT count(*) AS count FROM public.automation_logs al WHERE ((al.rule_id = ar.id) AND (al.success = true))) AS successful_runs, ( SELECT count(*) AS count FROM public.automat …` |
+| `vw_singu_communication_intel` | `SELECT cta.user_id, cta.contact_id, c.full_name AS contact_name, cta.day_of_week, cta.hour_of_day, cta.total_attempts, cta.success_count, CASE WHEN (cta.total_attempts > 0) THEN round((((cta.success_count)::numeric / (cta.total_attempts)::numeric) * (100)::numeric), 1) ELSE (0)::numeric END AS succe …` |
+| `vw_singu_contact_360` | `SELECT c.id AS contact_id, c.user_id, c.full_name, c.first_name, c.last_name, c.cargo, c.departamento, c.relationship_score, c.relationship_stage, c.sentiment, c.company_id, co.nome_crm AS company_name, co.cnpj AS company_cnpj, dah.primary_profile AS disc_primary, dah.secondary_profile AS disc_secon …` |
+| `vw_singu_disc_dashboard` | `SELECT dcm.user_id, dcm.disc_profile, dcm.blend_profile, dcm.total_contacts, dcm.total_opportunities, dcm.converted_count, dcm.lost_count, dcm.conversion_rate, dcm.average_deal_size, dcm.average_sales_cycle_days, dcm.period_start, dcm.period_end, dpc.name AS profile_name, dpc.name_pt AS profile_name …` |
+| `vw_singu_emotional_trend` | `SELECT esh.user_id, esh.contact_id, c.full_name AS contact_name, esh.emotional_state, esh.confidence, esh.trigger, esh.context, esh.created_at, lag(esh.emotional_state) OVER (PARTITION BY esh.contact_id, esh.user_id ORDER BY esh.created_at) AS previous_state FROM (public.emotional_states_history esh …` |
+| `vw_singu_lux_status` | `SELECT user_id, id AS scan_id, entity_id, entity_type, request_type, status, started_at, completed_at, CASE entity_type WHEN 'contact'::text THEN ( SELECT c.full_name FROM public.contacts c WHERE (c.id = li.entity_id)) WHEN 'company'::text THEN ( SELECT co.nome_crm FROM public.companies co WHERE (co …` |
+| `vw_singu_rapport_intel` | `SELECT user_id, id AS contact_id, full_name, birthday, hobbies, interests_array AS interests, family_info, personal_notes, ( SELECT json_agg(json_build_object('title', le.title, 'event_type', le.event_type, 'event_date', le.event_date, 'recurring', le.recurring)) AS json_agg FROM public.life_events …` |
+| `vw_singu_readiness` | `WITH table_counts AS ( SELECT 'disc_analysis_history'::text AS tabela, count(*) AS registros FROM public.disc_analysis_history UNION ALL SELECT 'disc_communication_logs'::text, count(*) AS count FROM public.disc_communication_logs UNION ALL SELECT 'disc_conversion_metrics'::text, count(*) AS count F …` |
+| `vw_singu_usage_kpis` | `SELECT id AS user_id, full_name AS user_name, plan, ( SELECT count(*) AS count FROM public.contacts c WHERE ((c.user_id = p.id) AND (c.deleted_at IS NULL))) AS total_contacts, ( SELECT count(*) AS count FROM public.interactions i WHERE (i.user_id = p.id)) AS total_interactions, ( SELECT count(*) AS …` |
+| `vw_status_clientes` | `SELECT cu.id AS customer_id, co.id AS company_id, co.nome_crm AS empresa, cu.cliente_ativado, cu.ja_comprou, cu.data_ultima_compra, CASE WHEN ((cu.cliente_ativado = true) AND (cu.ja_comprou = true)) THEN 'CLIENTE_ATIVO'::text WHEN ((cu.cliente_ativado = false) AND (cu.ja_comprou = true)) THEN 'EX_CL …` |
+| `vw_timeline_cliente` | `SELECT ce.id, ce.customer_id, ce.company_id, ce.evento_tipo, ce.data_evento, ce.vendedor_id, ce.vendedor_nome, ce.executado_por_id, ce.executado_por_nome, ce.motivo, ce.observacoes, ce.dados_extras, ce.created_at, c.nome_crm AS empresa_nome, c.cnpj AS empresa_cnpj FROM (public.customer_events ce LEF …` |
+| `vw_timeline_empresa` | `SELECT ce.id, ce.customer_id, ce.company_id, ce.evento_tipo, ce.data_evento, ce.vendedor_id, ce.vendedor_nome, ce.executado_por_id, ce.executado_por_nome, ce.motivo, ce.observacoes, ce.dados_extras, ce.created_at, c.nome_crm AS empresa_nome FROM (public.customer_events ce LEFT JOIN public.companies …` |
+| `vw_todays_reminders` | `SELECT sr.id, sr.user_id, sr.reminder_type, sr.title, sr.description, sr.remind_at, sr.priority, sr.contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, sr.company_id, COALESCE(co.nome_crm, co.razao_social) AS company_name, sr.suggested_actions, sr.status, …` |
+| `vw_top_clientes_vendedor` | `SELECT cust.vendedor_id, cust.vendedor_nome, cust.id AS customer_id, cust.company_id, c.nome_crm AS empresa, addr.cidade, addr.estado, cust.cliente_ativado, cust.ja_comprou, cust.valor_total_compras, cust.total_pedidos, cust.ticket_medio, cust.data_primeira_compra, cust.data_ultima_compra, (rank() O …` |
+| `vw_ultimo_inativador` | `SELECT DISTINCT ON (ce.customer_id) ce.customer_id, ce.company_id, c.nome_crm AS empresa, ce.executado_por_id AS ultimo_inativador_id, ce.executado_por_nome AS ultimo_inativador_nome, ce.data_evento AS data_ultima_inativacao, ce.motivo AS motivo_inativacao FROM (public.customer_events ce LEFT JOIN p …` |
+| `vw_workspace_overview` | `SELECT email, display_name, account_type, CASE WHEN ((account_type = 'user'::public.workspace_account_type) AND is_admin) THEN '🔑 Admin'::text WHEN ((account_type = 'user'::public.workspace_account_type) AND is_active) THEN '✅ Ativo'::text WHEN ((account_type = 'user'::public.workspace_account_type) …` |
+| `vw_carteira_vendedores` | `SELECT cu.vendedor_id, u.name AS vendedor_nome, count(*) AS total_clientes, sum( CASE WHEN (cu.cliente_ativado AND cu.ja_comprou) THEN 1 ELSE 0 END) AS clientes_ativos, sum( CASE WHEN ((NOT cu.cliente_ativado) AND cu.ja_comprou) THEN 1 ELSE 0 END) AS ex_clientes, sum( CASE WHEN (NOT cu.ja_comprou) T …` |
+| `vw_churn_risk_ranking` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, ( SELECT ce.email FROM public.contact_emails ce WHERE ((ce.contact_id = c.id) AND (ce.is_primary = true)) LIMIT 1) AS email, COALESCE(co.nome_crm, co.razao_social) AS company_name, co.ramo …` |
+| `vw_communication_dashboard` | `SELECT c.id AS contact_id, COALESCE(c.full_name, ((c.first_name \|\| ' '::text) \|\| c.last_name)) AS contact_name, COALESCE(co.nome_crm, co.razao_social) AS company_name, da.primary_profile AS disc_type, vp.primary_modality AS vak_type, eq.eq_level, ccs.pace, ccs.tone, ccs.decision_style, rsh.rapport_s …` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -6073,7 +6203,7 @@ _nenhum item encontrado_
 | Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
 |  className= | `src/components/crm/behavior/BehavioralAuditSubTab.tsx` |
 |  className= | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
-| … +1035 linhas — lista completa em `context.json` | |
+| … +1036 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6614,6 +6744,18 @@ _nenhum item encontrado_
 | `notify` | `supabase/migrations/20261204004500_cron_smart_notify_canonico.sql` |
 | `notify` | `supabase/migrations/20261205160000_ask_crm_readonly_por_usuario.sql` |
 | `notify` | `supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql` |
+| `notify_churn_risk` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_closing_opportunity` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_contact_birthday` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_deal_stage_change` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_follow_up_due` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_inactivity_alert` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_meeting_reminder` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_mention` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_new_lead` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_task_assigned` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify_user` | `supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql` |
+| `notify` | `supabase/migrations/20261209170000_unifica_execute_readonly_query.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -6919,4 +7061,4 @@ _nenhum item encontrado_
 | swallow — telemetry must never break the caller | `supabase/functions/_shared/aiGatewayLogger.ts` |
 | * withAuthCaller - mesma validacao da withAuth, devolvendo tambem o e-mail do JWT. | `supabase/functions/_shared/auth.ts` |
 | Callers must await this function. | `supabase/functions/_shared/auth.ts` |
-| … +248 linhas — lista completa em `context.json` | |
+| … +252 linhas — lista completa em `context.json` | |

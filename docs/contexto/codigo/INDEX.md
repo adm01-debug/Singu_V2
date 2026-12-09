@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `633a1206263110179c43fe4bf6e309a73a8168ec` (2026-12-09T14:44:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab3f3f4e70885bc0f06dfc93f382121de699cf48` (2026-12-09T14:47:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2670), SQL (1442), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
+- linguagens: TypeScript (2670), SQL (1469), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4720 |
+| arquivos_total | 4747 |
 | arquivos_codigo | 2878 |
 | linhas_codigo | 502348 |
 | rotas | 155 |
@@ -45,8 +45,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1280 |
 | hooks | 508 |
 | edge_functions | 119 |
-| tabelas | 565 |
-| migrations | 1235 |
+| tabelas | 588 |
+| migrations | 1261 |
 | cron_jobs | 54 |
 | testes | 437 |
 | workflows | 14 |
@@ -497,7 +497,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Permissões / papéis
 - papéis no código: alert (64), user (43), system (36), status (35), group (21), button (12), img (7), contact (5), region (5), admin (4), assistant (4), decision_maker (4), dialog (4), main (3), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), closer (2), combobox (2), inteligencia_comercial (2), manager (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), sdr (2), service_role (2), a (1), anon (1), b (1), banner (1), branch (1), champion (1), figure (1), legado (1), link (1), list (1), menu (1), presentation (1), progressbar (1), roles (1), salesperson (1), search (1), tab (1), tablist (1)
-- enums de papel: salesperson_role: sdr|closer|hybrid; app_role: admin|manager|salesperson|moderator|user|moderator|user|moderator|user|inteligencia_comercial|compras|financeiro; entity_relationship_role: buyer|manager|owner|decision_maker|influencer|user|sponsor|partner|supplier|subsidiary|parent|employee_of|other
+- enums de papel: salesperson_role: sdr|closer|hybrid; app_role: admin|manager|salesperson|moderator|user|inteligencia_comercial|compras|financeiro; entity_relationship_role: buyer|manager|owner|decision_maker|influencer|user|sponsor|partner|supplier|subsidiary|parent|employee_of|other; contact_role: decisor|comprador|financeiro|operacional|marketing|ti|juridico|recepcao|outros
 - guards: src/app/lazyPages.tsx, src/components/auth/MFAGuard.tsx, src/hooks/useAuth.tsx · rotas protegidas: 143 · públicas: /*, /auth, /design-system, /dr/:token, /f/:slug, /lm/:slug, /lp/:slug, /reset-password, /signature/:token, /sso/callback, /status, /survey/:token
 - feature flags: deal_rooms
 
@@ -507,10 +507,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - menu_sem_destino: 6 — ex.: 1º Contato -> primeiro_contato, Fechamento -> fechamento, Negociação -> negociacao
 - edges_orfas: 13 — ex.: attribution-calculator, detect-new-device, email-verifier
 - edges_chamadas_sem_pasta: 0
-- tabelas_sem_rls: 7 — ex.: audit_log_default, calendar_events, campaign_members
-- tabelas_usadas_sem_definicao: 7 — ex.: information_schema.columns, information_schema.tables, logs
-- tabelas_com_drift_migration_vs_types: 47 — ex.: audit_log, automation_logs, behavioral_profile_regen_queue
-- rpcs_sem_definicao: 93 — ex.: activate_customer, add_quick_note, add_to_economic_group
+- tabelas_sem_rls: 8 — ex.: audit_log_default, calendar_events, campaign_members
+- tabelas_usadas_sem_definicao: 4 — ex.: information_schema.columns, information_schema.tables, logs
+- tabelas_com_drift_migration_vs_types: 51 — ex.: abm_whitespace_opportunities, alert_rules, behavioral_profile_regen_queue
+- rpcs_sem_definicao: 4 — ex.: complete_reminder_simples, create_reminder_vinculos, export_companies_csv_filtros
 - componentes_orfaos: 14 — ex.: src/components/crm/behavior/BusinessContextSubTab.tsx, src/components/crm/behavior/CommunicationSubTab.tsx, src/components/crm/behavior/DecisionMakingSubTab.tsx
 - componentes_com_nome_duplicado: 150 — ex.: ABM, ABMAccountDetail, ABMCampaigns
 - scripts_orfaos: 8 — ex.: scripts/hardening/check-client-tls.sql, scripts/hardening/check-extensions-hardening.sql, scripts/hardening/check-indexes-duplicated.sql
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 33062 nós · 52811 arestas · 3512 comunidades · grafo do commit `633a1206`
-- comunidades maiores: Implementado OK (729) (730), ref_components (418), Iniciado e parado no meio (360) (361), ref_lib (351), ref_types (323), react (301), functions/_shared/auth.ts (289), framer-motion (286), ref_hooks (281), useAuth (275), react-router-dom (272), date-fns (266)
+- 34388 nós · 55307 arestas · 3657 comunidades · grafo do commit `ab3f3f4e`
+- comunidades maiores: Implementado OK (729) (730), ref_hooks (559), 20261207261000_recupera_funcoes_somente_producao.sql (535), sonner (434), Iniciado e parado no meio (360) (361), ref_lib (352), framer-motion (327), ref_integrations (301), react (298), functions/_shared/auth.ts (281), react-router-dom (264), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -531,12 +531,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (21)
 - src/app/lazyPages.tsx (19)
 - scripts/automation.config.json (15)
+- docs/qa/security-definer-audit.md (11)
 - package-lock.json (11)
-- docs/qa/security-definer-audit.md (10)
 - package.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
+- tests/rls/security_definer_hardening.sql (10)
 - src/pages/ContatoDetalhe.tsx (9)
-- tests/rls/security_definer_hardening.sql (9)
 - src/pages/Empresas.tsx (8)
 - supabase/config.toml (8)
 - docs/estado/06_INTEGRACOES.md (7)
@@ -664,6 +664,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `ab3f3f4` feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)
+- 2026-12-09 `ada9c7b` fix(db): reordena controle transacional do seed de catalogos (#624)
 - 2026-12-09 `633a120` fix(rls): remove leitura aberta de tabelas de negocio (#626)
 - 2026-12-09 `979d661` fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)
 - 2026-12-09 `9001e3e` feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)
@@ -677,8 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `20e059e` feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)
 - 2026-12-09 `ce72e34` docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)
 - 2026-12-09 `23abc5d` fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)
-- 2026-12-09 `f7b2aad` fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)
-- 2026-12-08 `4d3b102` chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)",
+   "fix(db): reordena controle transacional do seed de catalogos (#624)",
    "fix(rls): remove leitura aberta de tabelas de negocio (#626)",
    "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)",
-   "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)",
-   "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)",
-   "fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)"
+   "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)"
   ]
  },
  "pr_template": null,

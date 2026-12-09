@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2670)",
-   "SQL (1442)",
+   "SQL (1469)",
    "Markdown (180)",
    "Shell (151)",
    "JavaScript (150)",
@@ -1872,10 +1872,6 @@
      "salesperson",
      "moderator",
      "user",
-     "moderator",
-     "user",
-     "moderator",
-     "user",
      "inteligencia_comercial",
      "compras",
      "financeiro"
@@ -1897,6 +1893,20 @@
      "parent",
      "employee_of",
      "other"
+    ]
+   },
+   {
+    "enum": "contact_role",
+    "valores": [
+     "decisor",
+     "comprador",
+     "financeiro",
+     "operacional",
+     "marketing",
+     "ti",
+     "juridico",
+     "recepcao",
+     "outros"
     ]
    }
   ],
@@ -1938,6 +1948,7 @@
    "calendar_events",
    "campaign_members",
    "campaigns",
+   "customer_health_scores",
    "economic_group_members",
    "economic_groups",
    "seller_daily_metrics"
@@ -1959,6 +1970,7 @@
    "feature_flags",
    "forecast_quota_settings",
    "health_alert_settings",
+   "notification_settings",
    "portfolio_settings",
    "rate_limit_settings",
    "security_alert_settings",
