@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LembretesPanel } from '@/components/meu-dia/LembretesPanel';
 import { ReunioesPanel } from '@/components/meu-dia/ReunioesPanel';
 import { MetasPanel } from '@/components/meu-dia/MetasPanel';
+import { SmartNotificationsCard } from '@/components/dashboard/SmartNotificationsCard';
 
 export default function MeuDia() {
   return (
@@ -16,10 +17,12 @@ export default function MeuDia() {
             <TabsTrigger value="lembretes">Lembretes</TabsTrigger>
             <TabsTrigger value="reunioes">Reuniões</TabsTrigger>
             <TabsTrigger value="metas">Metas</TabsTrigger>
+            <TabsTrigger value="notificacoes">Notificações</TabsTrigger>
           </TabsList>
           <TabsContent value="lembretes" className="mt-4"><LembretesPanel /></TabsContent>
           <TabsContent value="reunioes" className="mt-4"><ReunioesPanel /></TabsContent>
           <TabsContent value="metas" className="mt-4"><MetasPanel /></TabsContent>
+          <TabsContent value="notificacoes" className="mt-4"><SmartNotificationsCard /></TabsContent>
         </Tabs>
       </div>
     </>
