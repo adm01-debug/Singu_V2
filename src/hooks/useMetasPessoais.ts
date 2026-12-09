@@ -40,6 +40,22 @@ export function validarMetaVendas(i: MetaVendasInput): string | null {
   return null;
 }
 
+/** Valor atual de uma meta pessoal: número >= 0 (aceita vírgula), até 1 bilhão. */
+export function validarValorMeta(texto: string): string | null {
+  const n = Number(texto.trim().replace(',', '.'));
+  if (!texto.trim() || !Number.isFinite(n)) return 'Informe o valor atual como número.';
+  if (n < 0) return 'O valor atual não pode ser negativo.';
+  if (n > 1_000_000_000) return 'O valor é grande demais.';
+  return null;
+}
+
+/** Lê o jsonb de update_goal_progress: {error} vira ErroDeRegra; sucesso devolve se a meta foi batida. */
+export function lerProgressoAtualizado(retorno: unknown): { batida: boolean } {
+  const r = (retorno && typeof retorno === 'object' ? retorno : {}) as { error?: unknown; achieved?: unknown };
+  if (typeof r.error === 'string') throw new ErroDeRegra(r.error);
+  return { batida: r.achieved === true };
+}
+
 const dia = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 /** Início do período corrente (semana começa na segunda), em yyyy-MM-dd, para a RPC calcular o fim corretamente. */
@@ -117,5 +133,17 @@ export function useMetasAcoes() {
     onError: falha('definir a meta de vendas'),
   });
 
-  return { criarMeta, definirMetaVendas };
+  const atualizarValor = useMutation({
+    mutationFn: async ({ metaId, valor }: { metaId: string; valor: string }) => {
+      const erro = validarValorMeta(valor);
+      if (erro) throw new ErroDeRegra(erro);
+      const r = await supabase.rpc('update_goal_progress', { p_goal_id: metaId, p_new_value: Number(valor.trim().replace(',', '.')) });
+      if (r.error) throw new Error(r.error.message);
+      return lerProgressoAtualizado(r.data);
+    },
+    onSuccess: ({ batida }) => { toast.success(batida ? 'Valor atualizado: meta batida!' : 'Valor da meta atualizado.'); refresh(); },
+    onError: falha('atualizar o valor da meta'),
+  });
+
+  return { criarMeta, definirMetaVendas, atualizarValor };
 }

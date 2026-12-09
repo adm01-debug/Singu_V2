@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
-  PERIODOS_META, TIPOS_META, percentual, useMetasAcoes, useMetasPessoais, validarMeta, validarMetaVendas,
+  PERIODOS_META, TIPOS_META, percentual, useMetasAcoes, useMetasPessoais, validarMeta, validarMetaVendas, validarValorMeta,
 } from '@/hooks/useMetasPessoais';
 
 const rotuloTipo = (v: string) => TIPOS_META.find((t) => t.value === v)?.label ?? v;
@@ -24,13 +24,27 @@ function SeletorTipo({ valor, onChange }: { valor: string; onChange: (v: string)
   );
 }
 
-function Barra({ rotulo, atual, alvo, periodo }: { rotulo: string; atual: number | null; alvo: number; periodo: string }) {
+function AtualizarValor({ metaId, atual }: { metaId: string; atual: number | null }) {
+  const { atualizarValor } = useMetasAcoes();
+  const [valor, setValor] = useState(String(atual ?? 0));
+  const erro = validarValorMeta(valor);
+  return (
+    <div className="flex items-center gap-2 pt-1">
+      <Label htmlFor={`val-${metaId}`} className="text-xs">Valor atual</Label>
+      <Input id={`val-${metaId}`} className="h-7 w-28" inputMode="decimal" value={valor} onChange={(e) => setValor(e.target.value)} aria-invalid={!!erro} />
+      <Button size="sm" variant="outline" className="h-7" disabled={!!erro || atualizarValor.isPending} onClick={() => atualizarValor.mutate({ metaId, valor })}>Atualizar</Button>
+    </div>
+  );
+}
+
+function Barra({ rotulo, atual, alvo, periodo, acao }: { rotulo: string; atual: number | null; alvo: number; periodo: string; acao?: React.ReactNode }) {
   const pct = percentual(atual, alvo);
   return (
     <li className="space-y-1 rounded-md border px-3 py-2 text-sm">
       <div className="flex justify-between"><span className="font-medium">{rotulo}</span><span className="text-xs text-muted-foreground">{periodo}</span></div>
       <Progress value={pct} aria-label={`${rotulo}: ${pct}%`} />
       <p className="text-xs text-muted-foreground">{atual ?? 0} de {alvo} ({pct}%)</p>
+      {acao}
     </li>
   );
 }
@@ -96,7 +110,7 @@ export function MetasPanel() {
       {!isLoading && !isError && (data?.pessoais.length ?? 0) + (data?.vendas.length ?? 0) === 0 && <p className="text-sm text-muted-foreground">Nenhuma meta cadastrada ainda.</p>}
       <ul className="space-y-2">
         {(data?.pessoais ?? []).map((g) => (
-          <Barra key={g.id} rotulo={rotuloTipo(g.goal_type)} atual={g.current_value} alvo={g.target_value}
+          <Barra key={g.id} rotulo={rotuloTipo(g.goal_type)} atual={g.current_value} alvo={g.target_value} acao={<AtualizarValor metaId={g.id} atual={g.current_value} />}
             periodo={`${PERIODOS_META.find((p) => p.value === g.period_type)?.label ?? g.period_type} · ${dataBr(g.period_start)} a ${dataBr(g.period_end)}`} />
         ))}
         {(data?.vendas ?? []).map((g) => (

@@ -40,6 +40,8 @@
     "src/domain/forecastSimulation.ts",
     "src/domain/nextStepLogic.ts",
     "src/hooks/approach/approachTypes.ts",
+    "src/hooks/churnPredicao.regras.ts",
+    "src/hooks/emailEngajamento.regras.ts",
     "src/hooks/enderecoPrincipal.regras.ts",
     "src/hooks/exportacoes.regras.ts",
     "src/hooks/notificacoesEventosRegras.ts",
