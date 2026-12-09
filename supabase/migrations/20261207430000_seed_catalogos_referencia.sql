@@ -27,6 +27,8 @@
 -- colunas reais). Duas delas sao NOT NULL e impedem qualquer INSERT em banco novo. Aqui o
 -- NOT NULL e relaxado apenas onde a coluna existe; em producao o bloco e no-op.
 
+BEGIN;
+
 DO $seed$
 BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.columns
@@ -45,7 +47,6 @@ END
 $seed$;
 
 
-BEGIN;
 
 -- ===== estados (27) =====
 INSERT INTO public.estados (ibge_code, uf, nome, regiao_sigla, regiao_nome, created_at) VALUES (12, 'AC', 'Acre', 'N ', 'Norte', '2026-02-14 15:02:49.930784+00')
@@ -11893,7 +11894,6 @@ ON CONFLICT DO NOTHING;
 INSERT INTO public.interaction_templates (id, name, type, subject, content, tags, is_public, user_id, usage_count, created_at, updated_at, variables, for_stage, auto_suggest) VALUES ('a829ef66-0a59-4077-9a4e-788c304b58e7', 'Agradecimento Compra', 'whatsapp', NULL, 'Obrigado pela compra! Foi um prazer atender {{nome_empresa}}.', '{}', true, NULL, 0, '2026-04-12 19:07:25.81936+00', '2026-04-12 19:07:25.81936+00', '[]', NULL, false)
 ON CONFLICT DO NOTHING;
 
-COMMIT;
 
 -- disc_profile_config: as 4 linhas de producao substituem o seed antigo (formato jsonb)
 -- removido em 20261207420000_alinhamento_tipos_pendentes.sql.
@@ -11906,3 +11906,5 @@ INSERT INTO public.disc_profile_config (id, profile_type, name, name_pt, descrip
 ON CONFLICT DO NOTHING;
 INSERT INTO public.disc_profile_config (id, profile_type, name, name_pt, description, description_pt, strengths, strengths_pt, weaknesses, weaknesses_pt, motivators, motivators_pt, fears, fears_pt, communication_style, communication_style_pt, communication_tips, communication_tips_pt, sales_approach, sales_approach_pt, objection_handling, objection_handling_pt, closing_techniques, closing_techniques_pt, effective_triggers, effective_triggers_pt, keywords_to_use, keywords_to_avoid, color, icon, is_active, sort_order, created_at, updated_at, short_description, detailed_description, core_drive, core_fear, under_pressure, ideal_environment, preferred_pace, decision_making_style, opening_strategies, presentation_tips, follow_up_approach, power_words, avoid_words, detection_keywords, typical_phrases, compatibility_matrix, color_scheme) VALUES ('d79e0420-f5e7-42aa-ab9f-8e7de4b804ee', 'C', 'Conscientiousness', 'Conformidade', 'Analytical, precise, quality-focused. Values accuracy, expertise and systematic approaches.', 'Analítico, preciso, focado em qualidade. Valoriza precisão, expertise e abordagens sistemáticas.', '{Analytical,Detail-oriented,Systematic,Quality-focused,Accurate}', '{Analítico,Detalhista,Sistemático,"Focado em qualidade",Preciso}', '{"Overly critical","Analysis paralysis",Perfectionist,"Too cautious"}', '{"Muito crítico","Paralisia por análise",Perfeccionista,"Muito cauteloso"}', '{Quality,Accuracy,Expertise,"Systematic approach","Being right"}', '{Qualidade,Precisão,Expertise,"Abordagem sistemática","Estar certo"}', '{"Being wrong",Criticism,"Lack of standards",Unpredictability}', '{"Estar errado",Críticas,"Falta de padrões",Imprevisibilidade}', 'Detailed, precise, data-driven. Wants documentation and specifications.', 'Detalhada, precisa, baseada em dados. Quer documentação e especificações.', '{"Provide detailed information","Be accurate and precise","Give time for analysis","Provide documentation","Avoid exaggeration"}', '{"Forneça informações detalhadas","Seja preciso","Dê tempo para análise","Forneça documentação","Evite exageros"}', 'Provide specs, data, documentation. Show systematic implementation process. Be thorough.', 'Forneça especificações, dados, documentação. Mostre processo sistemático. Seja minucioso.', 'Address with facts, data, logic. Provide documentation. Never dismiss concerns as trivial.', 'Responda com fatos, dados, lógica. Forneça documentação. Nunca descarte preocupações.', '{"Evidence close","Logical next step close","Documentation close"}', '{"Fechamento por evidência","Fechamento por próximo passo lógico","Fechamento com documentação"}', '{authority,logic,evidence}', '{autoridade,lógica,evidência}', '{accurate,precise,proven,documented,quality,tested,specifications}', '{"trust me",approximately,roughly,"gut feeling","dont worry about details"}', '#2196F3', 'clipboard-check', true, 4, '2026-02-04 14:15:58.581838+00', '2026-02-04 14:15:58.581838+00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[]', '[]', '[]', '[]', '[]', '[]', '[]', '{}', '{}')
 ON CONFLICT DO NOTHING;
+
+COMMIT;
