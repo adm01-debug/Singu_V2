@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `897209d2f0` · branch `main` · 2026-12-08 18:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1addcd516c` · branch `main` · 2026-12-09 01:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5045,6 +5045,7 @@ _nenhum item encontrado_
 | falha fixture | `scripts/automation-tests/dispatch.mjs` |
 | arquivo de terceiro | `scripts/automation-tests/snapshot.mjs` |
 | entrypoint original não deve executar | `scripts/automation-tests/snapshot.mjs` |
+| ])),   constraint interactions_initiated_by_check check (initiated_by = any (array[ | `scripts/bitrix/test_gravacao_atividades_pg.py` |
 | ${metodo} ${caminho} -> ${r.status} | `scripts/ci/actions-kpi.mjs` |
 | PR sem headRefName | `scripts/ci/branch-podaveis.mjs` |
 | a lista de PRs abertas não é um array | `scripts/ci/branch-podaveis.mjs` |
@@ -5325,8 +5326,7 @@ _nenhum item encontrado_
 | Análise sem histórico para validar | `src/components/ficha-360/NLPAnalysisCard.tsx` |
 | Aguarde antes de repetir | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
 | Não foi possível registrar | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
-| ; import {   Tooltip,   TooltipContent,   TooltipProvider,   TooltipTrigger, } from  | `src/components/ficha-360/ProntidaoWeightsEditor.tsx` |
-| … +932 linhas — lista completa em `context.json` | |
+| … +933 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

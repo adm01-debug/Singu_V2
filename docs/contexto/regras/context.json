@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "897209d2f0c7aac8b3a9f20c769d6a600f8aa2d7",
+  "sha": "1addcd516cfc3c166de4522b29d8802f3d59f6c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-08 18:29 UTC",
-  "files_total": 4466,
-  "code_files": 3964,
-  "code_lines": 539132
+  "generated_at": "2026-12-09 01:22 UTC",
+  "files_total": 4471,
+  "code_files": 3969,
+  "code_lines": 539985
  },
  "version": "1.3.2",
- "facts_hash": "0ce8eb018cc1a3a6",
+ "facts_hash": "f714d7a01d23c7ef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,11 +274,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1433,
+   ".sql": 1434,
    ".tsx": 1306,
    ".ts": 1048,
    ".mjs": 130,
-   ".py": 27,
+   ".py": 31,
    ".js": 18,
    ".cjs": 3
   },
@@ -95727,6 +95727,14 @@
     "src": "supabase/migrations/20261207183000_empresa_contato_endereco_canonico.sql"
    },
    {
+    "name": "uq_interactions_bitrix_activity_id",
+    "table": "interactions",
+    "columns": "bitrix_activity_id",
+    "unique": true,
+    "where": "WHERE bitrix_activity_id IS NOT NULL",
+    "src": "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -97761,6 +97769,7 @@
    "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
    "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
    "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
+   "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
    "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -124818,8 +124827,8 @@
   },
   {
    "module": "scripts",
-   "files": 326,
-   "lines": 53846,
+   "files": 330,
+   "lines": 54679,
    "tables": [
     "__proto__",
     "a",
@@ -125026,7 +125035,7 @@
     "scripts/automation-tests/hooks.mjs",
     "scripts/automation-tests/inventory.mjs",
     "scripts/automation-tests/snapshot.mjs",
-    "scripts/bitrix/importar_ficha_pessoal_bitrix.py"
+    "scripts/bitrix/atividades_bitrix_mapa.py"
    ]
   },
   {
@@ -126838,8 +126847,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1227,
-   "lines": 126508,
+   "files": 1228,
+   "lines": 126528,
    "tables": [
     "audit_log",
     "users"
@@ -133055,12 +133064,14 @@
     "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
    "BITRIX_MCP_URL": [
+    "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py"
    ],
    "BITRIX_PORTAL_URL": [
     "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
    "BITRIX_WEBHOOK_URL": [
+    "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "supabase/functions/bitrix-outbound/index.ts",
     "supabase/functions/evolution-bitrix-connector/index.ts"
@@ -133455,6 +133466,9 @@
     "scripts/migration/sql/sql.test.mjs",
     "scripts/supabase_snapshot/test_snapshot_pg.py"
    ],
+   "PG_TESTE_URL": [
+    "scripts/bitrix/test_gravacao_atividades_pg.py"
+   ],
    "PROD": [
     "src/lib/logger.ts",
     "src/lib/pushNotifications.ts",
@@ -133522,6 +133536,7 @@
     "scripts/maintenance/tests/configuration.mjs"
    ],
    "SINGU_DB_URL": [
+    "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "scripts/receita/preencher_receita_bigquery.py",
     "scripts/receita/renomear_pa_padrao.py"
@@ -139328,6 +139343,10 @@
    {
     "file": "scripts/automation-tests/snapshot.mjs",
     "msg": "entrypoint original não deve executar"
+   },
+   {
+    "file": "scripts/bitrix/test_gravacao_atividades_pg.py",
+    "msg": "])),\n  constraint interactions_initiated_by_check check (initiated_by = any (array["
    },
    {
     "file": "scripts/ci/actions-kpi.mjs",
@@ -275175,6 +275194,50 @@
     "entrypoint original não deve executar"
    ]
   },
+  "scripts/bitrix/atividades_bitrix_mapa.py": {
+   "path": "scripts/bitrix/atividades_bitrix_mapa.py",
+   "lines": 236,
+   "exports": [
+    "def tipo_canal",
+    "def direcao",
+    "def data",
+    "def data_interacao",
+    "def duracao_segundos",
+    "class _Texto",
+    "def _arruma_espacos",
+    "def texto_simples",
+    "def comunicacoes",
+    "def _int",
+    "def candidatos",
+    "def vincular",
+    "def anexos",
+    "def assunto"
+   ],
+   "doc": "Funções puras do importador de atividades do Bitrix (crm.activity -> public.interactions). Sem rede e sem banco: só transforma o registro do Bitrix no que vai para o Singu. Testes em test_importar_atividades_bitrix.py."
+  },
+  "scripts/bitrix/importar_atividades_bitrix.py": {
+   "path": "scripts/bitrix/importar_atividades_bitrix.py",
+   "lines": 371,
+   "exports": [
+    "def _gz_linhas",
+    "def _baixar_faixa",
+    "def _baixar_simples",
+    "def baixar",
+    "def ler_cache",
+    "def montar",
+    "def mapas_singu",
+    "def gravar",
+    "def _tabela",
+    "def relatorio",
+    "def main"
+   ],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
   "scripts/bitrix/importar_ficha_pessoal_bitrix.py": {
    "path": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
    "lines": 410,
@@ -275202,6 +275265,32 @@
    "temporal": [
     "with urllib.request.urlopen(req, timeout=120) as r:",
     "with urllib.request.urlopen(req, timeout=60) as r:"
+   ]
+  },
+  "scripts/bitrix/test_gravacao_atividades_pg.py": {
+   "path": "scripts/bitrix/test_gravacao_atividades_pg.py",
+   "lines": 117,
+   "exports": [
+    "def _atv",
+    "class Gravacao"
+   ],
+   "env": [
+    "PG_TESTE_URL"
+   ],
+   "errors": [
+    "])),\n  constraint interactions_initiated_by_check check (initiated_by = any (array["
+   ],
+   "doc": "Teste do SQL de gravação do importador de atividades num Postgres DESCARTÁVEL. Só roda com PG_TESTE_URL definido (nunca aponte para produção), ex.: docker run -d --rm --name pg-teste -e POSTGRES_PASSWORD=t -p 55491:5432 postgres:17-alpine PG_TESTE_URL=[REDACTED]localhost:55491/postgres python -m uni …"
+  },
+  "scripts/bitrix/test_importar_atividades_bitrix.py": {
+   "path": "scripts/bitrix/test_importar_atividades_bitrix.py",
+   "lines": 109,
+   "exports": [
+    "class TipoDirecao",
+    "class Datas",
+    "class Texto",
+    "class Vinculo",
+    "class Anexos"
    ]
   },
   "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py": {
@@ -347721,6 +347810,10 @@
    "path": "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
    "lines": 118
   },
+  "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql": {
+   "path": "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
+   "lines": 20
+  },
   "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql": {
    "path": "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "lines": 43
@@ -348634,10 +348727,38 @@
   }
  },
  "git": {
-  "sha": "897209d2f0c7aac8b3a9f20c769d6a600f8aa2d7",
+  "sha": "1addcd516cfc3c166de4522b29d8802f3d59f6c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "1addcd5",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(bitrix): importador das atividades do Bitrix para interactions (#599)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/bitrix/atividades_bitrix_mapa.py",
+     "scripts/bitrix/importar_atividades_bitrix.py",
+     "scripts/bitrix/test_gravacao_atividades_pg.py",
+     "scripts/bitrix/test_importar_atividades_bitrix.py",
+     "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql"
+    ]
+   },
+   {
+    "sha": "c59bcc1",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)",
+    "files": []
+   },
+   {
+    "sha": "9bad23f",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: corrige os 28 alertas de code scanning (issue #218) (#587)",
+    "files": []
+   },
    {
     "sha": "897209d",
     "date": "2026-12-08",
@@ -349581,56 +349702,15 @@
      "src/hooks/useEmpresasPorScore.ts",
      "src/pages/LeadScoring.tsx"
     ]
-   },
-   {
-    "sha": "6400524",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: painel de vazamentos do funil e candidatas a reativação (#528)",
-    "files": [
-     "src/components/pipeline/VazamentosFunilPanel.tsx",
-     "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
-     "src/hooks/useVazamentosFunil.ts",
-     "src/pages/FunilVendas.tsx"
-    ]
-   },
-   {
-    "sha": "521a0ac",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: painel de concentração de carteira e curva ABC no Customer Success (#527)",
-    "files": [
-     "src/components/customer-success/ConcentracaoCarteiraPanel.tsx",
-     "src/hooks/__tests__/useConcentracaoCarteira.contract.test.tsx",
-     "src/hooks/useConcentracaoCarteira.ts",
-     "src/pages/CustomerSuccess.tsx"
-    ]
-   },
-   {
-    "sha": "f3e8270",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: recalculo em lote de health score e RFM na interface (#525)",
-    "files": [
-     "src/components/recalculo/BotoesRecalculoEmLote.tsx",
-     "src/hooks/__tests__/useRecalculoEmLote.contract.test.tsx",
-     "src/hooks/useRecalculoEmLote.ts",
-     "src/pages/Analytics.tsx",
-     "src/pages/CustomerSuccess.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    5
+    6
    ],
    [
     ".github/workflows/ci.yml",
-    4
-   ],
-   [
-    "src/pages/CustomerSuccess.tsx",
     4
    ],
    [
@@ -349699,6 +349779,10 @@
    ],
    [
     "docs/qa/security-definer-audit.md",
+    2
+   ],
+   [
+    "scripts/orphan-modules-baseline.json",
     2
    ]
   ]

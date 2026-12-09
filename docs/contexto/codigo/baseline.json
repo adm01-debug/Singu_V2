@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "897209d2f0c7aac8b3a9f20c769d6a600f8aa2d7",
+  "commit": "1addcd516cfc3c166de4522b29d8802f3d59f6c5",
   "branch": "main",
-  "data_commit": "2026-12-08T15:28:24-03:00",
+  "data_commit": "2026-12-09T01:14:32Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1addcd5",
+    "data": "2026-12-09",
+    "assunto": "feat(bitrix): importador das atividades do Bitrix para interactions (#599)"
+   },
+   {
+    "sha": "c59bcc1",
+    "data": "2026-12-09",
+    "assunto": "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)"
+   },
+   {
+    "sha": "9bad23f",
+    "data": "2026-12-09",
+    "assunto": "fix: corrige os 28 alertas de code scanning (issue #218) (#587)"
+   },
    {
     "sha": "897209d",
     "data": "2026-12-08",
@@ -116,28 +131,13 @@
     "sha": "842f0e0",
     "data": "2026-12-06",
     "assunto": "fix: widget de alertas do dashboard volta a mostrar alertas (#550)"
-   },
-   {
-    "sha": "9b8820e",
-    "data": "2026-12-06",
-    "assunto": "feat: aba Carteira parada em Insights, com quem precisa de contato (#540)"
-   },
-   {
-    "sha": "2955ba4",
-    "data": "2026-12-06",
-    "assunto": "feat: aba de oportunidades da carteira em Customer Success (#535)"
-   },
-   {
-    "sha": "3fcbb0d",
-    "data": "2026-12-06",
-    "assunto": "feat: aba de pendências na tela de Cadastro (#532)"
    }
   ],
-  "arquivos_mudados_7d": 830,
+  "arquivos_mudados_7d": 835,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 213
+    "mudancas": 198
    },
    {
     "pasta": "src/components/contact-detail",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "inventario/estado/edges.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 7
    },
@@ -290,11 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/quick-add/QuickAddButton.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/routePermissions.ts",
     "mudancas": 6
    }
   ],
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4360,
-  "arquivos_codigo": 2530,
-  "linhas_codigo": 456946,
+  "arquivos_total": 4365,
+  "arquivos_codigo": 2534,
+  "linhas_codigo": 457779,
   "rotas": 134,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -330,11 +330,11 @@
   "hooks": 454,
   "edge_functions": 117,
   "tabelas": 565,
-  "migrations": 1227,
+  "migrations": 1228,
   "cron_jobs": 54,
-  "testes": 375,
+  "testes": 377,
   "workflows": 14,
-  "scripts": 311,
+  "scripts": 313,
   "docs_md": 179
  },
  "por_pasta": {
@@ -467,8 +467,8 @@
    "linhas": 6
   },
   "scripts/bitrix": {
-   "arquivos": 2,
-   "linhas": 478
+   "arquivos": 6,
+   "linhas": 1311
   },
   "scripts/check-backend-linter-baseline.mjs": {
    "arquivos": 1,

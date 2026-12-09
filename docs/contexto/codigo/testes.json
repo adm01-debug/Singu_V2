@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 375,
+ "total": 377,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
-  "pytest": 11,
+  "pytest": 13,
   "unit": 288
  },
  "onde_ficam": [
@@ -22,12 +22,12 @@
    "arquivos": 152
   },
   {
-   "padrao": "tests/",
+   "padrao": "outro",
    "arquivos": 26
   },
   {
-   "padrao": "outro",
-   "arquivos": 24
+   "padrao": "tests/",
+   "arquivos": 26
   },
   {
    "padrao": "e2e/",
@@ -145,6 +145,20 @@
     "scripts/automation-tests/inventory.mjs",
     "scripts/automation-tests/snapshot.mjs"
    ],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/bitrix/test_gravacao_atividades_pg.py",
+   "tipo": "pytest",
+   "linhas": 117,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/bitrix/test_importar_atividades_bitrix.py",
+   "tipo": "pytest",
+   "linhas": 109,
+   "testa": [],
    "casos": 0
   },
   {

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1227,
+ "migrations": 1228,
  "seeds": [],
  "avisos": [
   "348 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -42702,6 +42702,11 @@
      "nome": "idx_interactions_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "uq_interactions_bitrix_activity_id",
+     "colunas": "bitrix_activity_id",
+     "unico": true
     }
    ],
    "fks": [

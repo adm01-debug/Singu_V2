@@ -4,11 +4,11 @@
  "stack": {
   "linguagens": [
    "TypeScript (2354)",
-   "SQL (1433)",
+   "SQL (1434)",
    "Markdown (179)",
    "Shell (151)",
    "JavaScript (150)",
-   "Python (27)",
+   "Python (31)",
    "JSON (24)",
    "YAML (20)"
   ],
@@ -1036,6 +1036,7 @@
    "PGPASSWORD",
    "PGPORT",
    "PGUSER",
+   "PG_TESTE_URL",
    "REPO_ROOT",
    "SB_PAT",
    "SB_REF",

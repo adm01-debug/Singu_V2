@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 311,
+ "total": 313,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -289,6 +289,24 @@
    "arquivo": "scripts/automation/runtime-copy.mjs",
    "descricao": null,
    "linhas": 36,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/atividades_bitrix_mapa.py",
+   "descricao": "Funções puras do importador de atividades do Bitrix (crm.activity -> public.interactions).",
+   "linhas": 236,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_atividades_bitrix.py",
+   "descricao": "Importa as atividades do Bitrix24 (crm.activity: ligações, e-mails, reuniões, tarefas, chats)",
+   "linhas": 371,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
