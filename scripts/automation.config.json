@@ -3334,6 +3334,22 @@
       "manual": ["node", "scripts/check-promo-tarefas.mjs"],
       "triggers": ["manual"],
       "reason": "Copia vendor do promo-tarefas (vendor-sync); roda direto no ci.yml e na suite check-promo-tarefas.unit.mjs, fora do motor de automacao"
+    },
+    {
+      "id": "legacy-320665ad879f803f",
+      "kind": "legacy",
+      "files": ["scripts/migration/verify/psql-com-retry.sh"],
+      "manual": ["bash", "scripts/migration/verify/psql-com-retry.sh"],
+      "triggers": ["manual"],
+      "reason": "Wrapper de retry para indisponibilidade do pooler; chamado pelos guards de banco do ci.yml e pelo teste psql-com-retry_test.sh, fora do motor de automacao"
+    },
+    {
+      "id": "legacy-9eb330e2997e6548",
+      "kind": "legacy",
+      "files": ["scripts/migration/verify/psql-com-retry_test.sh"],
+      "manual": ["bash", "scripts/migration/verify/psql-com-retry_test.sh"],
+      "triggers": ["manual"],
+      "reason": "Teste do wrapper psql-com-retry.sh com psql falso; roda com bash, fora do motor de automacao"
     }  ],
   "ci": [
     {
