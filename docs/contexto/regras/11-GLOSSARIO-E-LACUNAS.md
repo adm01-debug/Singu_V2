@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce72e34559` · branch `main` · 2026-12-09 07:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20e059ec08` · branch `main` · 2026-12-09 08:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `metaprogram_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `mfa_verification_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +518 linhas — lista completa em `context.json` | | | |
+| … +533 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -328,7 +328,6 @@
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `queued` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/conexoes/IncomingWebhookLogsDialog.tsx` |
-| status | valor `ganho` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contact-detail/commercial-tab/DealsCard.tsx`<br>`compara:src/hooks/useDealsAtRisk.ts`<br>`compara:src/hooks/useReportWidgets.ts`<br>`compara:src/lib/dealClosing.ts` |
 | status | valor `reprocessing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/CRMAutomationAuditLog.tsx`<br>`escreve:src/components/crm/CRMAutomationAuditLog.tsx` |
 | status | valor `presented` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/commercial/OfferSuggestionsElite.tsx`<br>`escreve:src/components/crm/commercial/OfferSuggestionsElite.tsx` |
 | status | valor `granted` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/consent/ConsentAuditLog.tsx` |
@@ -343,7 +342,6 @@
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/use2FA.ts` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useContactCadence.ts` |
 | status | valor `on_track` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactCadence.ts` |
-| status | valor `perdido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDealsAtRisk.ts`<br>`compara:src/hooks/useReportWidgets.ts`<br>`compara:src/lib/dealClosing.ts` |
 | status | valor `declined` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDocumentTemplates.ts`<br>`compara:src/pages/PublicSignaturePage.tsx`<br>`escreve:src/hooks/useDocumentTemplates.ts`<br>`escreve:supabase/functions/submit-signature/index.ts` |
 | status | valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Clientes.tsx` |
 | status | valor `PENDING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/edge-types-contract_test.ts` |
@@ -389,7 +387,6 @@
 | status | valor `engaged` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `new` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `cliente` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FunilVendas.tsx` |
-| status | valor `perdido` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FunilVendas.tsx` |
 | status | valor `upsert` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
 | status | valor `alerts` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
 | status | valor `todas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useParceiros.ts` |
@@ -404,11 +401,13 @@
 | coluna | coluna `extra_data_rf` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `grupo_economico_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `intent_score` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `matriz_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_crm` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_fantasia` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `ramo_atividade` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `razao_social` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `status` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `tags_array` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `tipo_cooperativa` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `anonymized_at` usada no código não existe no schema de `contacts` |  |
@@ -444,10 +443,13 @@
 | coluna | coluna `total_score` usada no código não existe no schema de `rfm_analysis` |  |
 | coluna | coluna `assunto` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `conteudo` usada no código não existe no schema de `interactions` |  |
+| coluna | coluna `data_followup` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `direction` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `duracao_segundos` usada no código não existe no schema de `interactions` |  |
+| coluna | coluna `followup_concluido` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `metadata` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `outcome` usada no código não existe no schema de `interactions` |  |
+| coluna | coluna `requer_followup` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `resumo` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `tipo` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `language_complexity_score` usada no código não existe no schema de `neuro_behavioral_history` |  |
@@ -463,6 +465,8 @@
 | coluna | coluna `enable_geo_blocking` usada no código não existe no schema de `access_security_settings` |  |
 | coluna | coluna `max_sessions` usada no código não existe no schema de `access_security_settings` |  |
 | coluna | coluna `notify_new_device` usada no código não existe no schema de `access_security_settings` |  |
+| coluna | coluna `actioned_at` usada no código não existe no schema de `alerts` |  |
+| coluna | coluna `message` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `archived` usada no código não existe no schema de `ai_chat_threads` |  |
 | coluna | coluna `context_entity_id` usada no código não existe no schema de `ai_chat_threads` |  |
 | coluna | coluna `pinned` usada no código não existe no schema de `ai_chat_threads` |  |
@@ -480,6 +484,18 @@
 | coluna | coluna `recommendations` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `score_trend` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `sentiment_trend` usada no código não existe no schema de `churn_risk_scores` |  |
+| coluna | coluna `stage` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `titulo` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
+| coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
+| coluna | coluna `key_benefits` usada no código não existe no schema de `products` |  |
+| coluna | coluna `order_count` usada no código não existe no schema de `products` |  |
+| coluna | coluna `sale_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `stock_quantity` usada no código não existe no schema de `products` |  |
+| coluna | coluna `suggested_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `tags` usada no código não existe no schema de `products` |  |
+| coluna | coluna `target_audience` usada no código não existe no schema de `products` |  |
+| coluna | coluna `use_cases` usada no código não existe no schema de `products` |  |
 | coluna | coluna `discovered_at` usada no código não existe no schema de `connection_configs` |  |
 | coluna | coluna `content_html` usada no código não existe no schema de `document_templates` |  |
 | coluna | coluna `merge_fields` usada no código não existe no schema de `document_templates` |  |
@@ -527,8 +543,6 @@
 | coluna | coluna `created_at` usada no código não existe no schema de `password_reset_requests` |  |
 | coluna | coluna `reason` usada no código não existe no schema de `password_reset_requests` |  |
 | coluna | coluna `resolved_at` usada no código não existe no schema de `password_reset_requests` |  |
-| coluna | coluna `stage` usada no código não existe no schema de `deals` |  |
-| coluna | coluna `titulo` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `branch_on_no_step` usada no código não existe no schema de `sequence_steps` |  |
 | coluna | coluna `branch_on_yes_step` usada no código não existe no schema de `sequence_steps` |  |
 | coluna | coluna `condition_wait_hours` usada no código não existe no schema de `sequence_steps` |  |
@@ -555,16 +569,6 @@
 | coluna | coluna `metadata` usada no código não existe no schema de `competitors` |  |
 | coluna | coluna `claim_expires_at` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `claim_token` usada no código não existe no schema de `notification_logs` |  |
-| coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
-| coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
-| coluna | coluna `key_benefits` usada no código não existe no schema de `products` |  |
-| coluna | coluna `order_count` usada no código não existe no schema de `products` |  |
-| coluna | coluna `sale_price` usada no código não existe no schema de `products` |  |
-| coluna | coluna `stock_quantity` usada no código não existe no schema de `products` |  |
-| coluna | coluna `suggested_price` usada no código não existe no schema de `products` |  |
-| coluna | coluna `tags` usada no código não existe no schema de `products` |  |
-| coluna | coluna `target_audience` usada no código não existe no schema de `products` |  |
-| coluna | coluna `use_cases` usada no código não existe no schema de `products` |  |
 | coluna | coluna `anonymized_at` usada no código não existe no schema de `messages` |  |
 | coluna | coluna `caption` usada no código não existe no schema de `messages` |  |
 | coluna | coluna `is_deleted` usada no código não existe no schema de `messages` |  |
@@ -623,194 +627,93 @@
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `batch_calculate_customer_health` chamada mas não definida nas migrations/types | `src/hooks/useRecalculoEmLote.ts` |
-| … +88 linhas — lista completa em `context.json` | | |
+| … +100 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
-- `abm_account_plans.status` tem valores ['active', 'archived', 'completed', 'draft'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `abm_accounts.status` tem valores ['active', 'closed_lost', 'closed_won', 'nurture', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `abm_campaigns.status` tem valores ['active', 'archived', 'completed', 'draft', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `abm_whitespace_opportunities.status` tem valores ['dismissed', 'identified', 'lost', 'pursuing', 'won'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `call_logs.status` tem valores ['busy', 'completed', 'failed', 'missed', 'no-answer'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `campaign_recipients.status` tem valores ['bounced', 'clicked', 'complained', 'delivered', 'failed', 'opened', 'pending', 'sent', 'unsubscribed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `companies.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `connection_configs.last_test_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `connection_test_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `contact_behavior.career_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `contact_next_actions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `contacts.relationship_stage` tem valores ['advocate', 'at_risk', 'customer', 'lost', 'loyal_customer', 'negotiation', 'opportunity', 'prospect', 'qualified_lead', 'unknown'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `crm_automation_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `crm_automation_reprocess_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `crm_cadence_rules.relationship_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `crm_consent_audit_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `cs_accounts.lifecycle_stage` tem valores ['adopting', 'at_risk', 'churned', 'mature', 'onboarding'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `cs_qbrs.status` tem valores ['cancelled', 'completed', 'no_show', 'scheduled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `cs_renewals.status` tem valores ['churned', 'downgraded', 'expanded', 'in_negotiation', 'renewed', 'upcoming'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `deal_forecasts.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `deal_room_milestones.status` tem valores ['blocked', 'done', 'in_progress', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `deal_rooms.status` tem valores ['active', 'lost', 'paused', 'won'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `document_signatures.status` tem valores ['cancelled', 'expired', 'pending', 'rejected', 'sent', 'signed', 'viewed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `documents.status` tem valores ['active', 'archived', 'draft'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `email_campaigns.status` tem valores ['cancelled', 'draft', 'failed', 'paused', 'scheduled', 'sending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `email_verifications.status` tem valores ['catchall', 'invalid', 'risky', 'unknown', 'valid'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `emotional_anchors.emotional_state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `emotional_states_history.emotional_state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `follow_up_approvals.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `follow_up_approvals_v2.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `forecast_periods.status` tem valores ['closed', 'open'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `forecast_quota_settings.health_weight_stage_age` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `handoff_requests.status` tem valores ['accepted', 'cancelled', 'expired', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `incoming_webhook_dlq.status` tem valores ['abandoned', 'failed', 'pending', 'processing', 'succeeded'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `incoming_webhook_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `incoming_webhook_logs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `interaction_summaries.negotiation_stage_summary` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `interactions.status` tem valores ['agendado', 'cancelado', 'concluido', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `knowledge_base_articles.status` tem valores ['archived', 'draft', 'published'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `landing_pages.status` tem valores ['archived', 'draft', 'published'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `lead_assignments.status` tem valores ['accepted', 'active', 'completed', 'expired', 'reassigned', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `lead_assignments.sla_status` tem valores ['breached', 'na', 'warning', 'within'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `lux_intelligence.status` tem valores ['completed', 'error', 'pending', 'processing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `mcp_tool_calls.status` tem valores ['denied', 'error', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `mql_classifications.status` tem valores ['customer', 'disqualified', 'mql', 'sql'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `neuro_pnl_sessions.emotional_state_before` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `neuro_pnl_sessions.emotional_state_after` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `notification_logs.delivery_status` tem valores ['pending', 'rejected', 'sent', 'unknown'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `nurturing_enrollments.status` tem valores ['active', 'cancelled', 'completed', 'failed', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `nurturing_enrollments.current_step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `nurturing_enrollments.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `nurturing_executions.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `nurturing_executions.status` tem valores ['active', 'cancelled', 'completed', 'failed', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `offer_suggestions.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `phone_validations.status` tem valores ['invalid', 'unknown', 'unreachable', 'valid'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `reframing_analysis.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `revops_snapshots.funnel_stage` tem valores ['customer', 'lead', 'mql', 'opportunity', 'sql', 'visitor'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `sales_playbooks.stage_target` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `sequence_enrollments.status` tem valores ['active', 'cancelled', 'completed', 'failed', 'meeting_booked', 'paused', 'replied'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `sequence_enrollments.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_enrollments.last_step_completed_at` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_enrollments.last_step_sent_at` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_events.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_send_log.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `sequence_send_log.status` tem valores ['bounced', 'failed', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `sequence_steps.step_number` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_steps.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `sequences.status` tem valores ['active', 'archived', 'draft', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `smart_notifications.status` tem valores ['clicked', 'delivered', 'dismissed', 'pending', 'snoozed', 'suppressed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `sms_campaign_recipients.status` tem valores ['delivered', 'failed', 'opted_out', 'pending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `sms_campaigns.status` tem valores ['cancelled', 'draft', 'failed', 'paused', 'scheduled', 'sending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `social_sync_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `suggested_life_events.status` tem valores ['accepted', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `suggested_rapport_intel.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `support_tickets.status` tem valores ['cancelled', 'closed', 'in_progress', 'open', 'resolved', 'waiting_customer', 'waiting_internal'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `system_health_snapshots.status` tem valores ['degraded', 'healthy', 'unhealthy'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `validation_queue.status` tem valores ['pending', 'processing', 'done', 'error'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `whatsapp_ingestion_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `whatsapp_instances.status` tem valores ['connected', 'connecting', 'disconnected', 'error', 'qr_code'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `whatsapp_messages.status` tem valores ['delivered', 'failed', 'pending', 'played', 'read', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `migration_password_reset_log.status` tem valores ['failed', 'pending', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `calendar_events.status` tem valores ['cancelled', 'completed', 'confirmed', 'scheduled', 'tentative'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `campaigns.status` tem valores ['active', 'archived', 'cancelled', 'completed', 'draft', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `commissions.status` tem valores ['approved', 'cancelled', 'paid', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `company_addresses.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `deal_competitors.status` tem valores ['competing', 'lost_to', 'won_against'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `deal_velocity_analysis.stage_velocity` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `deal_velocity_analysis.bottleneck_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `interaction_templates.for_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `meetings.status` tem valores ['cancelled', 'completed', 'confirmed', 'no_show', 'scheduled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `proposals.status` tem valores ['aceita', 'enviada', 'expirada', 'rascunho', 'rejeitada', 'visualizada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `relationship_score_history.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `relationship_score_history.previous_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `scheduled_visits.status` tem valores ['cancelled', 'completed', 'no_show', 'rescheduled', 'scheduled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `sync_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cadence_enrollments.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `cadence_enrollments.status` tem valores ['active', 'bounced', 'completed', 'opted_out', 'paused', 'replied'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `campaign_members.status` tem valores ['active', 'bounced', 'completed', 'opted_out', 'pending', 'unsubscribed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `company_cadences.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `company_cadences.status` tem valores ['active', 'archived', 'completed', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `contact_addresses.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `stg_portal_sicoob.match_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `stg_bcb_sicoob.match_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `stg_site_sicoob_pacs.match_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `pix_accounts.status` tem valores ['^https://', 'bloqueada', 'cadastrada', 'em_validacao', 'google_meet', 'outro', 'validada', 'whatsapp_video'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `sales.status` tem valores ['cancelled', 'completed', 'discovery', 'lead', 'negotiation', 'pending', 'proposal', 'qualification'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `products.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `deal_stage_history.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `playbooks.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `sales_tasks.status` tem valores ['pending', 'in_progress', 'completed', 'cancelled'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `cadence_steps.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `prospect_cadences.status` tem valores ['active', 'cancelled', 'completed', 'paused'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `prospect_cadences.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `cadence_tasks.status` tem valores ['completed', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `sales_battles.status` tem valores ['active', 'completed', 'upcoming'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `competitive_seasons.status` tem valores ['active', 'completed', 'upcoming'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `weekly_matchups.status` tem valores ['active', 'completed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `tournaments.status` tem valores ['active', 'cancelled', 'completed', 'registration'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `tournament_participants.status` tem valores ['active', 'eliminated', 'runner_up', 'winner'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `tournament_matches.status` tem valores ['active', 'completed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `performance_bets.status` tem valores ['active', 'cancelled', 'lost', 'won'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `reauthentication_requests.status` tem valores ['expired', 'failed', 'pending', 'verified'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `webauthn_credentials.backup_state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `password_reset_requests.status` tem valores ['approved', 'expired', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `client_portfolio.status` tem valores ['active', 'inactive'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `bitrix24_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `email_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `quotes.status` tem valores ['approved', 'draft', 'expired', 'rejected', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `quote_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `supplier_orders.status` tem valores ['cancelled', 'confirmed', 'delivered', 'pending', 'shipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `digital_signatures.status` tem valores ['draft', 'expired', 'pending', 'rejected', 'signed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `document_signers.status` tem valores ['pending', 'rejected', 'signed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `stg_pesquisa_singulares.situacao_cadastral_rfb` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `stg_pesquisa_singulares.status_pesquisa` tem valores ['CLONE_MERGEADO', 'CNPJ_TERCEIRO', 'INCORPORADA', 'INVESTIGAR', 'PAC_DISFARÇADO', 'RECLASSIFICADO', 'SINGULAR_LEGÍTIMA'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `data_quality_audits.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `staging_portal_sicoob.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `supplier_homologations.status` tem valores ['pendente', 'em_analise', 'homologado', 'reprovado', 'suspenso', 'vencido'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `carrier_homologations.status` tem valores ['pendente', 'em_analise', 'homologado', 'reprovado', 'suspenso', 'vencido'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `zapp_history.whatsapp_connections.status` tem valores ['banned', 'connected', 'connecting', 'disconnected', 'error', 'qr_pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `zapp_history.conversations.status` tem valores ['archived', 'closed', 'open', 'pending', 'resolved', 'spam'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `zapp_history.messages.embedding_status` tem valores ['done', 'failed', 'pending', 'processing', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `zapp_history.messages.delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `zapp_history.messages.funnel_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `zapp_history.messages.journey_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `zapp_history.messages.emotional_state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `zapp_history.messages.relationship_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `zapp_history.message_media.download_status` tem valores ['downloaded', 'downloading', 'expired', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `zapp_history.message_audio.transcription_status` tem valores ['done', 'failed', 'pending', 'processing', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `zapp_history.message_links.fetch_status` tem valores ['blocked', 'done', 'failed', 'fetching', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `zapp_history.async_request_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `zapp_history.location_dictionary.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `singu_migration._checklist.step_number` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `singu_migration._checklist.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `singu_migration._checklist.status` tem valores ['done', 'error', 'in_progress', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `deals.status` tem valores ['lost', 'on_hold', 'open', 'won'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `deals.pipeline_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pipeline_stage_transitions.from_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pipeline_stage_transitions.to_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sm_upload_mapping.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `xbz_upload_mapping.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `asia_upload_mapping.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `tasks.status` tem valores ['cancelled', 'completed', 'in_progress', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `inactivity_alerts.status` tem valores ['active', 'dismissed', 'resolved', 'snoozed'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `automation_executions.status` tem valores ['cancelled', 'completed', 'failed', 'pending', 'running'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `integrations.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `sales_opportunities.status` tem valores ['identified', 'lost', 'negotiation', 'on_hold', 'proposal', 'qualified', 'won'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `ai_gateway_metrics.status` tem valores ['error', 'rate_limited', 'success', 'timeout'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `ai_gateway_metrics.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `rodizio_distribuicao_staging.status` tem valores ['APLICADO', 'APROVADO', 'RASCUNHO', 'REJEITADO'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `cidades.estado_ibge` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_dormant.inactivity_alerts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_email_reservations.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sequence_email_reservations.step_order` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `validacoes_ic.status` tem valores ['APROVADA', 'CANCELADA', 'PENDENTE', 'REPROVADA'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `outbox_entregas.status` tem valores ['entregue', 'enviando', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `pix_accounts_historico.status_anterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pix_accounts_historico.status_novo` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `contact_education.status` tem valores ['concluido', 'cursando', 'outro', 'trancado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - 437/532 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.

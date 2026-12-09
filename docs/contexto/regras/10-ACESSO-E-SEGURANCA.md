@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce72e34559` · branch `main` · 2026-12-09 07:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20e059ec08` · branch `main` · 2026-12-09 08:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 528 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 529 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -431,6 +431,7 @@
 - `supabase/functions/bitrix-outbound/index.ts`
 - `supabase/functions/bitrix24-webhook/index.ts`
 - `supabase/functions/bulk-revalidate/index.ts`
+- `supabase/functions/carteira-admin/index.ts`
 - `supabase/functions/check-health-alerts/index.ts`
 - `supabase/functions/check-notifications/index.ts`
 - `supabase/functions/clear-must-reset-flag/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/forecast-snapshot-cron/index.ts`
 - `supabase/functions/form-submit-handler/index.ts`
 - `supabase/functions/generate-behavioral-profile/index.ts`
-- `supabase/functions/generate-insights/index.ts`
-- … +378 (lista completa em `context.json`)
+- … +379 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -836,6 +836,7 @@
 | /assistente | Protected |  | `src/app/AppRoutes.tsx` |
 | /automacoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /bi | Protected |  | `src/app/AppRoutes.tsx` |
+| /biblioteca-relatorios | Protected |  | `src/app/AppRoutes.tsx` |
 | /cadastro | Protected |  | `src/app/AppRoutes.tsx` |
 | /campanhas | Protected |  | `src/app/AppRoutes.tsx` |
 | /clientes | Protected |  | `src/app/AppRoutes.tsx` |
@@ -879,6 +880,7 @@
 | /minha-carteira | Protected |  | `src/app/AppRoutes.tsx` |
 | /notificacoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /notificacoes/configuracoes | Protected |  | `src/app/AppRoutes.tsx` |
+| /novidades-produtos | Protected |  | `src/app/AppRoutes.tsx` |
 | /nps | Protected |  | `src/app/AppRoutes.tsx` |
 | /nurturing | Protected |  | `src/app/AppRoutes.tsx` |
 | /onboarding | Protected |  | `src/app/AppRoutes.tsx` |
@@ -898,6 +900,7 @@
 | /sms-marketing | Protected |  | `src/app/AppRoutes.tsx` |
 | /suporte | Protected |  | `src/app/AppRoutes.tsx` |
 | /tarefas | Protected |  | `src/app/AppRoutes.tsx` |
+| /tarefas-vendas | Protected |  | `src/app/AppRoutes.tsx` |
 | /territorios | Protected |  | `src/app/AppRoutes.tsx` |
 | /territory-optimization | Protected |  | `src/app/AppRoutes.tsx` |
 | /whatsapp | RequireAuth |  | `scripts/inventario/gerar-rotas.test.mjs` |

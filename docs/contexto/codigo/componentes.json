@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1143,
+ "total": 1167,
  "orfaos": 20,
  "nomes_duplicados": {
   "ABM": [
@@ -27,6 +27,10 @@
   "AdminAutomacoes": [
    "src/app/lazyPages.tsx",
    "src/pages/AdminAutomacoes.tsx"
+  ],
+  "AdminCarteira": [
+   "src/app/lazyPages.tsx",
+   "src/pages/AdminCarteira.tsx"
   ],
   "AdminCatalogoRpc": [
    "src/app/lazyPages.tsx",
@@ -99,6 +103,10 @@
   "BIAvancado": [
    "src/app/lazyPages.tsx",
    "src/pages/BIAvancado.tsx"
+  ],
+  "BibliotecaRelatorios": [
+   "src/app/lazyPages.tsx",
+   "src/pages/BibliotecaRelatorios.tsx"
   ],
   "BusinessContextSubTab": [
    "src/components/contact-detail/behavioral-tab/BusinessContextSubTab.tsx",
@@ -203,6 +211,10 @@
   "Empresas": [
    "src/app/lazyPages.tsx",
    "src/pages/Empresas.tsx"
+  ],
+  "EmpresasLixeira": [
+   "src/app/lazyPages.tsx",
+   "src/pages/EmpresasLixeira.tsx"
   ],
   "ErpViewer": [
    "src/app/lazyPages.tsx",
@@ -343,6 +355,10 @@
   "NotificacoesConfig": [
    "src/app/lazyPages.tsx",
    "src/pages/NotificacoesConfig.tsx"
+  ],
+  "NovidadesProdutos": [
+   "src/app/lazyPages.tsx",
+   "src/pages/NovidadesProdutos.tsx"
   ],
   "Onboarding": [
    "src/app/lazyPages.tsx",
@@ -487,6 +503,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/Tarefas.tsx"
   ],
+  "TarefasVendas": [
+   "src/app/lazyPages.tsx",
+   "src/pages/TarefasVendas.tsx"
+  ],
   "Territorios": [
    "src/app/lazyPages.tsx",
    "src/pages/Territorios.tsx"
@@ -567,7 +587,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 247,
+   "linhas": 252,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
@@ -589,6 +609,7 @@
     "AdminAuditTrail",
     "AdminAutomacoes",
     "AdminBehavioralRegenAudit",
+    "AdminCarteira",
     "AdminCatalogoRpc",
     "AdminComponentGallery",
     "AdminConexoes",
@@ -616,6 +637,7 @@
     "Automacoes",
     "BIAvancado",
     "BattleCardDetailPage",
+    "BibliotecaRelatorios",
     "CRMRelationshipAudit",
     "Cadastro",
     "Calendario",
@@ -643,6 +665,7 @@
     "EmbedDashboard",
     "EmpresaDetalhe",
     "Empresas",
+    "EmpresasLixeira",
     "EnrichmentPage",
     "ErpViewer",
     "EventosCliente",
@@ -680,6 +703,7 @@
     "NotFound",
     "Notificacoes",
     "NotificacoesConfig",
+    "NovidadesProdutos",
     "Nurturing",
     "Onboarding",
     "PWAShell",
@@ -715,6 +739,7 @@
     "StatusPage",
     "Suporte",
     "Tarefas",
+    "TarefasVendas",
     "Territorios",
     "TerritoryOptimization",
     "WhatsAppImport",
@@ -724,7 +749,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 191,
+   "linhas": 196,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -873,6 +898,23 @@
     "useGenerateWhitespace",
     "useUpdateWhitespaceStatus",
     "useWhitespaceOpportunities"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/AdminCamposModelos.tsx",
+   "exports": [
+    "AdminCamposModelos"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAcaoCarteira",
+    "useCamposEModelos"
    ],
    "tabelas": [],
    "edges": [],
@@ -1430,7 +1472,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -1658,6 +1700,23 @@
    "dominio": "components/ai",
    "hooks_locais": [
     "useEmailThreadSummary"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/alerts/AlertasPendentesPanel.tsx",
+   "exports": [
+    "AlertasPendentesPanel"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "dominio": "components/alerts",
+   "hooks_locais": [
+    "useAlertasPendentes",
+    "useResolverAlertasEmLote"
    ],
    "tabelas": [],
    "edges": [],
@@ -3322,6 +3381,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/company-detail/CompanyAgendaCard.tsx",
+   "exports": [
+    "CompanyAgendaCard"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useAcoesAgenda",
+    "useAgendaEmpresa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/company-detail/CompanyBenchmarkRadar.tsx",
    "exports": [
     "CompanyBenchmarkRadar"
@@ -3331,6 +3407,24 @@
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompany360"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/CompanyCommercialActionsCard.tsx",
+   "exports": [
+    "CompanyCommercialActionsCard"
+   ],
+   "export_default": null,
+   "linhas": 109,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useAcoesComerciais",
+    "useVendedorDaEmpresa",
+    "useVendedores"
    ],
    "tabelas": [],
    "edges": [],
@@ -3365,6 +3459,23 @@
    "linhas": 180,
    "dominio": "components/company-detail",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/CompanyDealItemForm.tsx",
+   "exports": [
+    "CompanyDealItemForm"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useAcoesAgenda",
+    "useProdutosAtivos"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3499,6 +3610,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/company-detail/CompanyQuickActionsPanel.tsx",
+   "exports": [
+    "CompanyQuickActionsPanel"
+   ],
+   "export_default": null,
+   "linhas": 165,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useAcoesEmpresa",
+    "useEstadoEmpresa",
+    "useVendedores"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/company-detail/CompanyStatisticsWidget.tsx",
    "exports": [
     "CompanyStatisticsWidget"
@@ -3508,6 +3637,24 @@
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useCompanyStatistics"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/CompanyStructureCard.tsx",
+   "exports": [
+    "CompanyStructureCard"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useAcoesEstrutura",
+    "useEstruturaEmpresa",
+    "useGruposEconomicos"
    ],
    "tabelas": [],
    "edges": [],
@@ -4869,6 +5016,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contact-detail/ContactNotesPanel.tsx",
+   "exports": [
+    "ContactNotesPanel"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useContactNoteActions",
+    "useContactNotes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contact-detail/ContactOverviewTab.tsx",
    "exports": [
     "ContactOverviewTab"
@@ -5375,6 +5539,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contact-detail/InteractionSummariesPanel.tsx",
+   "exports": [
+    "InteractionSummariesPanel"
+   ],
+   "export_default": null,
+   "linhas": 130,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useInteractionSummaries",
+    "useInteractionSummaryActions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contact-detail/life-events/LifeEventsAuditTrail.tsx",
    "exports": [
     "LifeEventsAuditTrail"
@@ -5500,6 +5681,23 @@
    "tabelas": [
     "neuro_behavioral_history"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contact-detail/NeuroPnlSessionsPanel.tsx",
+   "exports": [
+    "NeuroPnlSessionsPanel"
+   ],
+   "export_default": null,
+   "linhas": 113,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useCreateNeuroPnlSession",
+    "useNeuroPnlSessions"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -6596,7 +6794,8 @@
    "dominio": "components/crm",
    "hooks_locais": [
     "useAuth",
-    "useEdgeFunctionActions"
+    "useEdgeFunctionActions",
+    "useRecommendationLog"
    ],
    "tabelas": [
     "contact_predictive_roadmap",
@@ -10994,7 +11193,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -11003,7 +11202,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 372,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -11069,7 +11268,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 248,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -11629,6 +11828,23 @@
    "linhas": 112,
    "dominio": "components/marketing",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/marketing/MarketingRoiPanel.tsx",
+   "exports": [
+    "MarketingRoiPanel"
+   ],
+   "export_default": null,
+   "linhas": 126,
+   "dominio": "components/marketing",
+   "hooks_locais": [
+    "useCreateMarketingRoi",
+    "useMarketingRoi"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12505,6 +12721,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/nlp/NLPFeedbackPanel.tsx",
+   "exports": [
+    "NLPFeedbackPanel"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "components/nlp",
+   "hooks_locais": [
+    "useNlpFeedback",
+    "useSubmitNlpFeedback"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/nlp/NLPInsightsDashboard.tsx",
    "exports": [
     "NLPInsightsDashboard"
@@ -12794,6 +13027,23 @@
    "hooks_locais": [
     "useContacts",
     "useNpsSurveys"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/nurturing/NurturingEnrollmentsPanel.tsx",
+   "exports": [
+    "NurturingEnrollmentsPanel"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "dominio": "components/nurturing",
+   "hooks_locais": [
+    "useChangeEnrollmentStatus",
+    "useNurturingEnrollments"
    ],
    "tabelas": [],
    "edges": [],
@@ -13360,6 +13610,38 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/relatorios/FiltroRelatorio.tsx",
+   "exports": [
+    "FiltroRelatorio"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "dominio": "components/relatorios",
+   "hooks_locais": [
+    "useBuscaEntidade",
+    "useTeamUsers",
+    "useVendedores"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/relatorios/ResultadoObjeto.tsx",
+   "exports": [
+    "ResultadoObjeto"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "dominio": "components/relatorios",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/reports/ReportConfigPanel.tsx",
    "exports": [
     "ReportConfigPanel"
@@ -13731,6 +14013,22 @@
    "linhas": 99,
    "dominio": "components/security",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/security/CityWhitelistManager.tsx",
+   "exports": [
+    "CityWhitelistManager"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useCityWhitelist"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14439,6 +14737,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/territories/TerritoryAssigneesDialog.tsx",
+   "exports": [
+    "TerritoryAssigneesDialog"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "dominio": "components/territories",
+   "hooks_locais": [
+    "useTeamUsers",
+    "useTerritoryAssignees",
+    "useTerritoryAssignmentActions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/territories/TerritoryCard.tsx",
    "exports": [
     "TerritoryCard"
@@ -15019,7 +15335,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -15069,7 +15385,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 585,
+   "usado_por": 598,
    "orfao": false
   },
   {
@@ -15084,7 +15400,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 584,
+   "usado_por": 606,
    "orfao": false
   },
   {
@@ -15119,7 +15435,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 630,
+   "usado_por": 650,
    "orfao": false
   },
   {
@@ -15133,7 +15449,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -15249,7 +15565,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -15398,7 +15714,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 234,
+   "usado_por": 250,
    "orfao": false
   },
   {
@@ -15440,7 +15756,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 162,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -15745,7 +16061,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 144,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -15905,7 +16221,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 234,
+   "usado_por": 252,
    "orfao": false
   },
   {
@@ -15998,7 +16314,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -16033,7 +16349,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 47,
    "orfao": false
   },
   {
@@ -16050,7 +16366,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -16079,7 +16395,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 115,
    "orfao": false
   },
   {
@@ -16165,6 +16481,42 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/vendas/ClientesAvulsosPanel.tsx",
+   "exports": [
+    "ClientesAvulsosPanel"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "dominio": "components/vendas",
+   "hooks_locais": [
+    "useClientesAvulsos",
+    "useClientesAvulsosActions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/vendas/SalesTasksPanel.tsx",
+   "exports": [
+    "SalesTasksPanel"
+   ],
+   "export_default": null,
+   "linhas": 125,
+   "dominio": "components/vendas",
+   "hooks_locais": [
+    "useClientesAvulsos",
+    "useSalesTaskActions",
+    "useSalesTasks",
+    "useSalespeople"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -16420,7 +16772,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 359,
+   "usado_por": 379,
    "orfao": false
   },
   {
@@ -16642,6 +16994,24 @@
    "dominio": "pages",
    "hooks_locais": [
     "useAutomacoesPainel"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AdminCarteira.tsx",
+   "exports": [
+    "AdminCarteira"
+   ],
+   "export_default": "AdminCarteira",
+   "linhas": 159,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAcaoCarteira",
+    "useVendedores",
+    "useVinculosSdrCloser"
    ],
    "tabelas": [],
    "edges": [],
@@ -17083,6 +17453,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/BibliotecaRelatorios.tsx",
+   "exports": [
+    "BibliotecaRelatorios"
+   ],
+   "export_default": "BibliotecaRelatorios",
+   "linhas": 106,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useRodarRelatorio"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/Cadastro.tsx",
    "exports": [
     "Cadastro"
@@ -17386,7 +17772,7 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 413,
+   "linhas": 425,
    "dominio": "pages",
    "hooks_locais": [
     "useContactDetail",
@@ -17697,7 +18083,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 398,
+   "linhas": 401,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -17726,7 +18112,7 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 320,
+   "linhas": 323,
    "dominio": "pages",
    "hooks_locais": [
     "useActionToast",
@@ -17757,6 +18143,23 @@
     "useCompanyGroups",
     "useGroupExpansion",
     "useIsAdmin"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/EmpresasLixeira.tsx",
+   "exports": [
+    "EmpresasLixeira"
+   ],
+   "export_default": "EmpresasLixeira",
+   "linhas": 64,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useEmpresasExcluidas",
+    "useRestaurarEmpresa"
    ],
    "tabelas": [],
    "edges": [],
@@ -18314,7 +18717,7 @@
     "MarketingHub"
    ],
    "export_default": "MarketingHub",
-   "linhas": 606,
+   "linhas": 612,
    "dominio": "pages",
    "hooks_locais": [
     "useAttribution",
@@ -18407,7 +18810,7 @@
     "NLPAnalytics"
    ],
    "export_default": "NLPAnalytics",
-   "linhas": 441,
+   "linhas": 446,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -18442,7 +18845,7 @@
     "Notificacoes"
    ],
    "export_default": "Notificacoes",
-   "linhas": 191,
+   "linhas": 193,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -18502,6 +18905,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/NovidadesProdutos.tsx",
+   "exports": [
+    "NovidadesProdutos"
+   ],
+   "export_default": "NovidadesProdutos",
+   "linhas": 111,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useProductNovelties"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/NPS.tsx",
    "exports": [
     "NPS"
@@ -18523,7 +18942,7 @@
     "NurturingPage"
    ],
    "export_default": "NurturingPage",
-   "linhas": 265,
+   "linhas": 268,
    "dominio": "pages",
    "hooks_locais": [
     "useEnrollContact",
@@ -18959,7 +19378,7 @@
     "Security"
    ],
    "export_default": "Security",
-   "linhas": 81,
+   "linhas": 83,
    "dominio": "pages",
    "hooks_locais": [
     "useIPMaskingPreference"
@@ -19127,18 +19546,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/TarefasVendas.tsx",
+   "exports": [
+    "TarefasVendas"
+   ],
+   "export_default": "TarefasVendas",
+   "linhas": 22,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/Territorios.tsx",
    "exports": [
     "Territorios"
    ],
    "export_default": "Territorios",
-   "linhas": 243,
+   "linhas": 263,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteTerritory",
     "useIsAdmin",
     "useTerritories",
-    "useTerritoriesPerformance"
+    "useTerritoriesPerformance",
+    "useTerritoryAssigneeCounts"
    ],
    "tabelas": [],
    "edges": [],

@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 171,
+ "total": 173,
  "por_camada": {
   "config": 1,
   "data": 46,
-  "domain": 9,
+  "domain": 10,
   "integrations": 3,
-  "lib": 88,
+  "lib": 89,
   "python": 18,
   "store": 1,
   "stores": 5
@@ -2382,6 +2382,40 @@
    "orfao": false
   },
   {
+   "arquivo": "src/domain/relatoriosCatalogo.ts",
+   "camada": "domain",
+   "exports": [
+    "DOMINIOS",
+    "Dominio",
+    "ParamKind",
+    "RELATORIOS",
+    "RELATORIOS_CURADOS",
+    "Relatorio",
+    "RelatorioParam",
+    "montarArgs",
+    "relatoriosDoDominio",
+    "valorPadrao"
+   ],
+   "export_default": null,
+   "linhas": 240,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/relatorios",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/domain/validationSchemas.ts",
    "camada": "domain",
    "exports": [
@@ -2466,7 +2500,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 368,
+   "usado_por": 388,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2531,12 +2565,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 119,
+   "usado_por": 131,
    "usado_por_modulos": [
     "components/company-detail",
     "components/contact-detail",
     "components/crm",
     "components/forms",
+    "components/nlp",
     "components/quick-add",
     "components/stakeholders",
     "components/triggers",
@@ -3208,6 +3243,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/erroDeRegra.ts",
+   "camada": "lib",
+   "exports": [
+    "ErroDeRegra"
+   ],
+   "export_default": null,
+   "linhas": 8,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/errorMessages.ts",
    "camada": "lib",
    "exports": [
@@ -3223,7 +3281,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -3313,10 +3371,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/admin",
     "components/crm",
+    "components/relatorios",
     "hooks",
     "pages/analytics",
     "pages/contatos"
@@ -3979,7 +4038,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 164,
+   "usado_por": 183,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",

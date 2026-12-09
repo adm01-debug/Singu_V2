@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce72e34559d5bd1f41a2405ca808cfe2d8c874ef",
+  "commit": "20e059ec0883d539189bc3d31d93b8390b773102",
   "branch": "main",
-  "data_commit": "2026-12-09T04:18:11-03:00",
+  "data_commit": "2026-12-09T04:52:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "20e059e",
+    "data": "2026-12-09",
+    "assunto": "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)"
+   },
    {
     "sha": "ce72e34",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "2186b65",
     "data": "2026-12-06",
     "assunto": "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)"
-   },
-   {
-    "sha": "92538d3",
-    "data": "2026-12-06",
-    "assunto": "docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)"
    }
   ],
-  "arquivos_mudados_7d": 881,
+  "arquivos_mudados_7d": 969,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,11 +141,15 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 166
+    "mudancas": 170
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 107
+    "mudancas": 108
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ui",
@@ -165,31 +169,27 @@
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 61
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 57
+    "mudancas": 58
+   },
+   {
+    "pasta": "src/components/company-detail",
+    "mudancas": 58
    },
    {
     "pasta": ".lovable/memory/features",
     "mudancas": 54
    },
    {
-    "pasta": "src/components/triggers",
+    "pasta": "src/components/layout",
     "mudancas": 54
    },
    {
-    "pasta": "src/components/company-detail",
-    "mudancas": 53
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 51
+    "pasta": "src/components/triggers",
+    "mudancas": 54
    },
    {
     "pasta": "docs/arquivo/functions-prod-only",
@@ -199,6 +199,10 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 24
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 23
    },
    {
@@ -206,20 +210,16 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 22
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/prod-readiness.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package-lock.json",
@@ -239,10 +239,14 @@
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 8
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/pages/Analytics.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 7
    },
    {
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4410,
-  "arquivos_codigo": 2577,
-  "linhas_codigo": 468254,
-  "rotas": 134,
+  "arquivos_total": 4491,
+  "arquivos_codigo": 2657,
+  "linhas_codigo": 474348,
+  "rotas": 139,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 87,
-  "modulos": 155,
-  "componentes": 1143,
-  "hooks": 454,
-  "edge_functions": 117,
+  "itens_menu": 91,
+  "modulos": 159,
+  "componentes": 1167,
+  "hooks": 474,
+  "edge_functions": 118,
   "tabelas": 565,
   "migrations": 1228,
   "cron_jobs": 54,
-  "testes": 377,
+  "testes": 409,
   "workflows": 14,
   "scripts": 313,
   "docs_md": 180
@@ -680,11 +680,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 930
+   "linhas": 940
   },
   "src/components": {
-   "arquivos": 1091,
-   "linhas": 161302
+   "arquivos": 1110,
+   "linhas": 163169
   },
   "src/config": {
    "arquivos": 1,
@@ -699,28 +699,28 @@
    "linhas": 22227
   },
   "src/domain": {
-   "arquivos": 11,
-   "linhas": 1451
+   "arquivos": 14,
+   "linhas": 1777
   },
   "src/hooks": {
-   "arquivos": 518,
-   "linhas": 66491
+   "arquivos": 567,
+   "linhas": 69698
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 69934
   },
   "src/lib": {
-   "arquivos": 130,
-   "linhas": 10937
+   "arquivos": 132,
+   "linhas": 10958
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 182,
-   "linhas": 36217
+   "arquivos": 187,
+   "linhas": 36735
   },
   "src/store": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 6106
   },
   "supabase/functions": {
-   "arquivos": 217,
-   "linhas": 33739
+   "arquivos": 219,
+   "linhas": 33884
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -893,12 +893,12 @@
    "linhas": 612
   },
   {
-   "arquivo": "src/data/cognitiveBiasesData.ts",
-   "linhas": 609
+   "arquivo": "src/pages/MarketingHub.tsx",
+   "linhas": 612
   },
   {
-   "arquivo": "src/data/triggerConflictsMatrix.ts",
-   "linhas": 606
+   "arquivo": "src/data/cognitiveBiasesData.ts",
+   "linhas": 609
   }
  ],
  "qualidade": {
@@ -1055,7 +1055,15 @@
    "whatsapp_messages"
   ],
   "rpcs_sem_definicao": [
-   "batch_calculate_customer_health"
+   "activate_customer",
+   "assign_salesperson",
+   "batch_calculate_customer_health",
+   "complete_visit",
+   "deactivate_customer",
+   "list_deleted_companies",
+   "log_customer_feedback",
+   "register_purchase",
+   "reschedule_visit"
   ],
   "componentes_orfaos": [
    "src/components/admin/PasswordResetApproval.tsx",
@@ -1086,6 +1094,7 @@
    "AccessibleChart",
    "AdminAuditTrail",
    "AdminAutomacoes",
+   "AdminCarteira",
    "AdminCatalogoRpc",
    "AdminConexoes",
    "AdminConexoesLogs",
@@ -1104,6 +1113,7 @@
    "Auth",
    "Automacoes",
    "BIAvancado",
+   "BibliotecaRelatorios",
    "BusinessContextSubTab",
    "Cadastro",
    "Calendario",
@@ -1130,6 +1140,7 @@
    "EmbedDashboard",
    "EmpresaDetalhe",
    "Empresas",
+   "EmpresasLixeira",
    "ErpViewer",
    "EventosCliente",
    "Ficha360",
@@ -1165,6 +1176,7 @@
    "NotFound",
    "Notificacoes",
    "NotificacoesConfig",
+   "NovidadesProdutos",
    "Onboarding",
    "Parceiros",
    "PerfisComportamentais",
@@ -1200,6 +1212,7 @@
    "StatusPage",
    "Suporte",
    "Tarefas",
+   "TarefasVendas",
    "Territorios",
    "TerritoryOptimization",
    "Toaster",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 454,
+ "total": 474,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1047,6 +1047,34 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useAlertasPendentes.ts",
+   "hooks_exportados": [
+    "useAlertasPendentes",
+    "useResolverAlertasEmLote"
+   ],
+   "linhas": 73,
+   "dominio": "hooks",
+   "tabelas": [
+    "alerts"
+   ],
+   "rpcs": [
+    "resolve_alerts_batch"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/alerts/AlertasPendentesPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useAllowedIPs.ts",
    "hooks_exportados": [
     "useAllowedIPs"
@@ -1267,7 +1295,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 359,
+   "usado_por": 379,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -1618,6 +1646,37 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useBibliotecaRelatorios.ts",
+   "hooks_exportados": [
+    "useBuscaEntidade",
+    "useRodarRelatorio",
+    "useVendedores"
+   ],
+   "linhas": 71,
+   "dominio": "hooks",
+   "tabelas": [
+    "companies",
+    "contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/company-detail/CompanyCommercialActionsCard.tsx",
+    "src/components/company-detail/CompanyQuickActionsPanel.tsx",
+    "src/components/relatorios/FiltroRelatorio.tsx",
+    "src/pages/AdminCarteira.tsx",
+    "src/pages/BibliotecaRelatorios.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useBirthdayContacts.ts",
    "hooks_exportados": [
     "useBirthdayContacts"
@@ -1902,6 +1961,38 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useCarteiraAdmin.ts",
+   "hooks_exportados": [
+    "useAcaoCarteira",
+    "useCamposEModelos",
+    "useVinculosSdrCloser"
+   ],
+   "linhas": 135,
+   "dominio": "hooks",
+   "tabelas": [
+    "custom_fields",
+    "interaction_templates",
+    "sdr_closer_assignments"
+   ],
+   "rpcs": [],
+   "edges": [
+    "carteira-admin"
+   ],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/AdminCamposModelos.tsx",
+    "src/pages/AdminCarteira.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useCarteiraParada.ts",
    "hooks_exportados": [
     "useEmpresasInativas",
@@ -2128,6 +2219,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useCityWhitelist.ts",
+   "hooks_exportados": [
+    "useCityWhitelist"
+   ],
+   "linhas": 78,
+   "dominio": "hooks",
+   "tabelas": [
+    "city_whitelist"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/security/CityWhitelistManager.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useClientes.ts",
    "hooks_exportados": [
     "useClientesKpis",
@@ -2150,6 +2266,33 @@
     "src/pages/Clientes.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useClientesAvulsos.ts",
+   "hooks_exportados": [
+    "useClientesAvulsos",
+    "useClientesAvulsosActions"
+   ],
+   "linhas": 110,
+   "dominio": "hooks",
+   "tabelas": [
+    "clients"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/vendas/ClientesAvulsosPanel.tsx",
+    "src/components/vendas/SalesTasksPanel.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useClientHealth.ts",
@@ -2604,6 +2747,43 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useCompanyAgenda.ts",
+   "hooks_exportados": [
+    "useAcoesAgenda",
+    "useAgendaEmpresa",
+    "useProdutosAtivos"
+   ],
+   "linhas": 156,
+   "dominio": "hooks",
+   "tabelas": [
+    "deals",
+    "interactions",
+    "products",
+    "scheduled_visits"
+   ],
+   "rpcs": [
+    "add_item_to_deal",
+    "complete_visit",
+    "reschedule_followup",
+    "reschedule_visit",
+    "update_deal_status"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/company-detail/CompanyAgendaCard.tsx",
+    "src/components/company-detail/CompanyDealItemForm.tsx"
+   ],
+   "coberto_por_testes": 3
+  },
+  {
    "arquivo": "src/hooks/useCompanyCommercial.ts",
    "hooks_exportados": [
     "useCompanyDeals",
@@ -2625,6 +2805,38 @@
     "src/components/company-detail/CompanyCommercialTab.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCompanyCommercialActions.ts",
+   "hooks_exportados": [
+    "useAcoesComerciais",
+    "useVendedorDaEmpresa"
+   ],
+   "linhas": 107,
+   "dominio": "hooks",
+   "tabelas": [
+    "customers"
+   ],
+   "rpcs": [
+    "activate_customer",
+    "assign_salesperson",
+    "deactivate_customer",
+    "log_customer_feedback",
+    "register_purchase"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/company-detail/CompanyCommercialActionsCard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCompanyFilterOptions.ts",
@@ -2721,6 +2933,40 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useCompanyQuickActions.ts",
+   "hooks_exportados": [
+    "useAcoesEmpresa",
+    "useEstadoEmpresa"
+   ],
+   "linhas": 149,
+   "dominio": "hooks",
+   "tabelas": [
+    "companies"
+   ],
+   "rpcs": [
+    "bulk_add_tag",
+    "register_call",
+    "register_email",
+    "register_visit",
+    "remove_company_tag",
+    "schedule_visit",
+    "update_company_status"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/company-detail/CompanyQuickActionsPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useCompanyRegimeTributario.ts",
    "hooks_exportados": [
     "useCompanyRegimeTributario",
@@ -2780,6 +3026,37 @@
     "src/pages/EmpresaDetalhe.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCompanyStructure.ts",
+   "hooks_exportados": [
+    "useAcoesEstrutura",
+    "useEstruturaEmpresa",
+    "useGruposEconomicos"
+   ],
+   "linhas": 87,
+   "dominio": "hooks",
+   "tabelas": [
+    "companies",
+    "grupos_economicos"
+   ],
+   "rpcs": [
+    "definir_como_filial",
+    "vincular_empresa_grupo"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/company-detail/CompanyStructureCard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCompanyViews.ts",
@@ -3260,6 +3537,32 @@
     "src/hooks/useUnifiedTimeline.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useContactNotes.ts",
+   "hooks_exportados": [
+    "useContactNoteActions",
+    "useContactNotes"
+   ],
+   "linhas": 94,
+   "dominio": "hooks",
+   "tabelas": [
+    "contact_notes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/ContactNotesPanel.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useContactNpsSurveys.ts",
@@ -5030,6 +5333,33 @@
     "src/components/contact-detail/EmotionalTrendByContactWidget.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useEmpresasExcluidas.ts",
+   "hooks_exportados": [
+    "useEmpresasExcluidas",
+    "useRestaurarEmpresa"
+   ],
+   "linhas": 53,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "list_deleted_companies",
+    "restore_company"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/EmpresasLixeira.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useEmpresasPorScore.ts",
@@ -6983,6 +7313,32 @@
    "coberto_por_testes": 3
   },
   {
+   "arquivo": "src/hooks/useInteractionSummaries.ts",
+   "hooks_exportados": [
+    "useInteractionSummaries",
+    "useInteractionSummaryActions"
+   ],
+   "linhas": 93,
+   "dominio": "hooks",
+   "tabelas": [
+    "interaction_summaries"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/InteractionSummariesPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useIPMaskingPreference.ts",
    "hooks_exportados": [
     "useIPMaskingPreference"
@@ -7472,6 +7828,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useMarketingRoi.ts",
+   "hooks_exportados": [
+    "useCreateMarketingRoi",
+    "useMarketingRoi"
+   ],
+   "linhas": 85,
+   "dominio": "hooks",
+   "tabelas": [
+    "marketing_roi_data"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/marketing/MarketingRoiPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useMarkObjectionHandled.ts",
    "hooks_exportados": [
     "useMarkObjectionHandled"
@@ -7798,6 +8180,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useNeuroPnlSessions.ts",
+   "hooks_exportados": [
+    "useCreateNeuroPnlSession",
+    "useNeuroPnlSessions"
+   ],
+   "linhas": 72,
+   "dominio": "hooks",
+   "tabelas": [
+    "neuro_pnl_sessions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/NeuroPnlSessionsPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useNextBestAction.ts",
    "hooks_exportados": [
     "useNextBestAction"
@@ -7961,6 +8369,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useNlpFeedback.ts",
+   "hooks_exportados": [
+    "useNlpFeedback",
+    "useSubmitNlpFeedback"
+   ],
+   "linhas": 78,
+   "dominio": "hooks",
+   "tabelas": [
+    "nlp_feedback"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/nlp/NLPFeedbackPanel.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useNotificationPreferences.ts",
    "hooks_exportados": [
     "useNotificationDelivery",
@@ -8043,13 +8477,43 @@
    "coberto_por_testes": 3
   },
   {
+   "arquivo": "src/hooks/useNurturingEnrollments.ts",
+   "hooks_exportados": [
+    "useChangeEnrollmentStatus",
+    "useNurturingEnrollments"
+   ],
+   "linhas": 110,
+   "dominio": "hooks",
+   "tabelas": [
+    "contacts",
+    "nurturing_enrollments",
+    "nurturing_executions",
+    "nurturing_workflows"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/nurturing/NurturingEnrollmentsPanel.tsx",
+    "src/hooks/useNurturingExecutions.ts"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useNurturingExecutions.ts",
    "hooks_exportados": [
     "useEnrollContact",
     "useNurturingExecutions",
     "useRunNurturing"
    ],
-   "linhas": 66,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [
     "nurturing_executions"
@@ -8645,6 +9109,30 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useProductNovelties.ts",
+   "hooks_exportados": [
+    "useProductNovelties"
+   ],
+   "linhas": 76,
+   "dominio": "hooks",
+   "tabelas": [
+    "product_novelties",
+    "products"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/NovidadesProdutos.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useProposalActions.ts",
    "hooks_exportados": [
     "useCriarProposta",
@@ -9047,6 +9535,29 @@
     "src/components/dashboard/StrategicNextStepsCard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRecommendationLog.ts",
+   "hooks_exportados": [
+    "useRecommendationLog"
+   ],
+   "linhas": 64,
+   "dominio": "hooks",
+   "tabelas": [
+    "ai_recommendation_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/crm/NextBestAction.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useReducedMotion.ts",
@@ -9464,9 +9975,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/admin/rpc-catalog/RpcArgsForm.tsx",
+    "src/components/relatorios/ResultadoObjeto.tsx",
+    "src/hooks/useBibliotecaRelatorios.ts",
     "src/pages/AdminCatalogoRpc.tsx"
    ],
    "coberto_por_testes": 2
@@ -9581,6 +10094,34 @@
     "src/components/admin/RpcPlanSnapshotsCard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSalesTasks.ts",
+   "hooks_exportados": [
+    "useSalesTaskActions",
+    "useSalesTasks",
+    "useSalespeople"
+   ],
+   "linhas": 161,
+   "dominio": "hooks",
+   "tabelas": [
+    "sales_tasks",
+    "salespeople"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/vendas/SalesTasksPanel.tsx"
+   ],
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSatisfactionTrend.ts",
@@ -10620,6 +11161,37 @@
     "src/pages/Territorios.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useTerritoryAssignments.ts",
+   "hooks_exportados": [
+    "useTeamUsers",
+    "useTerritoryAssigneeCounts",
+    "useTerritoryAssignees",
+    "useTerritoryAssignmentActions"
+   ],
+   "linhas": 110,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles",
+    "territory_assignments"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/relatorios/FiltroRelatorio.tsx",
+    "src/components/territories/TerritoryAssigneesDialog.tsx",
+    "src/pages/Territorios.tsx"
+   ],
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useTerritoryOptimization.ts",

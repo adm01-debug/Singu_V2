@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2397)",
+   "TypeScript (2477)",
    "SQL (1434)",
    "Markdown (180)",
    "Shell (151)",
    "JavaScript (150)",
    "Python (31)",
-   "JSON (25)",
+   "JSON (26)",
    "YAML (20)"
   ],
   "linguagem_principal": "TypeScript",
@@ -1631,12 +1631,12 @@
  "permissoes": {
   "papeis_no_codigo": [
    {
-    "papel": "user",
+    "papel": "alert",
     "ocorrencias": 43
    },
    {
-    "papel": "alert",
-    "ocorrencias": 42
+    "papel": "user",
+    "ocorrencias": 43
    },
    {
     "papel": "system",
@@ -1860,7 +1860,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 122,
+  "rotas_protegidas": 127,
   "rotas_publicas": [
    "/*",
    "/auth",

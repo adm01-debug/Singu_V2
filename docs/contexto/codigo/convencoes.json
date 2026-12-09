@@ -3,26 +3,26 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (132)"
+   "src/pages (137)"
   ],
   "componentes": [
-   "src/components (974)",
-   "src/pages (160)",
+   "src/components (993)",
+   "src/pages (165)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (422)",
+   "src/hooks (442)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (88)",
+   "src/lib (89)",
    "src/data (46)",
-   "src/domain (9)"
+   "src/domain (10)"
   ],
   "testes": [
-   "co-localizado (__tests__) (164)",
-   "co-localizado (*.test) (152)",
+   "co-localizado (__tests__) (195)",
+   "co-localizado (*.test) (153)",
    "outro (26)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,22 +46,23 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1143)"
+  ".tsx (1167)"
  ],
  "alias_imports": {
   "(raiz)": {
    "@/": "src/",
+   "npm:zod@3.23.8": "node_modules/zod",
    "~/": "src/"
   }
  },
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)",
    "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)",
    "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)",
    "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)",
-   "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)",
-   "feat(bitrix): importador das atividades do Bitrix para interactions (#599)"
+   "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)"
   ]
  },
  "pr_template": null,

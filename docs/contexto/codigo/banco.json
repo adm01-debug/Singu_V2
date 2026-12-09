@@ -6925,11 +6925,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "ai_tone_preferences": {
    "colunas": {
@@ -7448,7 +7448,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "_shared",
     "client-notifications",
@@ -13795,11 +13795,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "client_portfolio": {
    "colunas": {
@@ -14163,11 +14163,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "closing_score_config": {
    "colunas": {},
@@ -16147,7 +16147,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 26,
+   "usada_no_front": 29,
    "usada_em_edges": [
     "ai-assistant",
     "coop004-pacs-report",
@@ -21876,13 +21876,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_contact_notes_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "contact_objection_scripts": {
    "colunas": {
@@ -24975,7 +24975,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 67,
+   "usada_no_front": 69,
    "usada_em_edges": [
     "_shared",
     "ai-assistant",
@@ -28205,7 +28205,7 @@
      "options"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_custom_fields_updated_at"
@@ -29558,11 +29558,11 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "daily_challenge_progress": {
    "colunas": {
@@ -32126,7 +32126,7 @@
      "titulo"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "abm-account-scorer",
     "comissoes-gestao",
@@ -39384,11 +39384,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "guardrail_ml_logs": {
    "colunas": {
@@ -42115,13 +42115,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "update_interaction_summaries_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "interaction_templates": {
    "colunas": {
@@ -42292,13 +42292,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_interaction_templates_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "interactions": {
    "colunas": {
@@ -42769,7 +42769,7 @@
      "updated_at"
     ]
    },
-   "usada_no_front": 52,
+   "usada_no_front": 53,
    "usada_em_edges": [
     "_shared",
     "abm-account-scorer",
@@ -48449,11 +48449,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "mcp_tool_calls": {
    "colunas": {
@@ -50295,13 +50295,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "set_updated_at_neuro_pnl_sessions"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "nlp_extractions": {
    "colunas": {
@@ -50564,11 +50564,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "notification_logs": {
    "colunas": {
@@ -51155,11 +51155,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "nurturing_executions": {
    "colunas": {
@@ -51312,7 +51312,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "nurturing-runner"
    ],
@@ -51492,7 +51492,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "nurturing-runner"
    ],
@@ -54366,14 +54366,14 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_novelty_updated_at",
     "trg_sync_novelty_to_product"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "products": {
    "colunas": {
@@ -54541,7 +54541,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "generate-offer-suggestions",
     "sync-product-catalog"
@@ -54814,7 +54814,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 14,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "comissoes-gestao",
     "health",
@@ -61197,11 +61197,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sales_team_members": {
    "colunas": {
@@ -61787,11 +61787,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "salesperson_badges": {
    "colunas": {
@@ -62384,11 +62384,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "schema_drift_alerts": {
    "colunas": {
@@ -63010,11 +63010,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "search_products_cache": {
    "colunas": {
@@ -72926,11 +72926,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "territory_history": {
    "colunas": {
@@ -83408,8 +83408,28 @@
  ],
  "rpcs_usadas_no_codigo": [
   {
+   "nome": "activate_customer",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "add_item_to_deal",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "assign_salesperson",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "batch_calculate_customer_health",
    "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "bulk_add_tag",
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -83513,6 +83533,11 @@
    "usada_em": 2
   },
   {
+   "nome": "complete_visit",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "compute_account_health",
    "definida": true,
    "usada_em": 1
@@ -83534,6 +83559,16 @@
   },
   {
    "nome": "cs_renewal_pipeline",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "deactivate_customer",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "definir_como_filial",
    "definida": true,
    "usada_em": 1
   },
@@ -83793,8 +83828,18 @@
    "usada_em": 1
   },
   {
+   "nome": "list_deleted_companies",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "log_audit",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "log_customer_feedback",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83823,8 +83868,43 @@
    "usada_em": 1
   },
   {
+   "nome": "register_call",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "register_email",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "register_purchase",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "register_visit",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "release_sequence_email_send",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "remove_company_tag",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "reschedule_followup",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "reschedule_visit",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83833,7 +83913,22 @@
    "usada_em": 1
   },
   {
+   "nome": "resolve_alerts_batch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "restore_company",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "save_behavioral_profile_if_fresh",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "schedule_visit",
    "definida": true,
    "usada_em": 1
   },
@@ -83893,7 +83988,22 @@
    "usada_em": 1
   },
   {
+   "nome": "update_company_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_deal_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "validate_behavioral_consistency",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "vincular_empresa_grupo",
    "definida": true,
    "usada_em": 1
   },

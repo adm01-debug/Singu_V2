@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 117,
+ "total": 118,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -67,6 +67,7 @@
   "supabase/functions/_shared/behavioral-retry-contract_test.ts",
   "supabase/functions/_shared/best-effort-write.ts",
   "supabase/functions/_shared/best-effort-write_test.ts",
+  "supabase/functions/_shared/carteira-admin-schema.ts",
   "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
   "supabase/functions/_shared/edge-test-harness.ts",
   "supabase/functions/_shared/edge-types-contract_test.ts",
@@ -622,6 +623,36 @@
    ],
    "chamada_pelo_front": [
     "src/hooks/useBulkRevalidate.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "carteira-admin",
+   "entrada": "supabase/functions/carteira-admin/index.ts",
+   "arquivos": 1,
+   "linhas": 71,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "carteira-admin-schema.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useCarteiraAdmin.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
