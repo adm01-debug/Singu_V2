@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 186,
+ "total": 191,
  "por_camada": {
   "config": 1,
   "data": 46,
   "domain": 10,
   "integrations": 3,
-  "lib": 89,
-  "python": 31,
+  "lib": 90,
+  "python": 35,
   "store": 1,
   "stores": 5
  },
@@ -1094,6 +1094,49 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/whaticket/baixar_conversas_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_ids_gravados",
+    "estimar",
+    "main",
+    "Arquivo",
+    "Estado"
+   ],
+   "linhas": 426,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "WHATICKET_API_TOKEN",
+    "WHATICKET_MCP_TOKEN"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "concurrent",
+    "gzip",
+    "json",
+    "midia_whaticket",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time",
+    "whaticket_api",
+    "whaticket_timeline"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/whaticket/fontes_whaticket.py",
    "camada": "python",
    "exports": [
@@ -1196,6 +1239,81 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/whaticket/midia_whaticket.py",
+   "camada": "python",
+   "exports": [
+    "_agora",
+    "_expirada",
+    "_sha",
+    "_vivo",
+    "Midia"
+   ],
+   "linhas": 257,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "concurrent",
+    "csv",
+    "datetime",
+    "gzip",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "shutil",
+    "sqlite3",
+    "sys",
+    "threading",
+    "time",
+    "urllib",
+    "whaticket_api",
+    "whaticket_timeline"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_api.py",
+   "camada": "python",
+   "exports": [
+    "baixar_arquivo",
+    "extensao",
+    "requisitar",
+    "Api",
+    "Limitador",
+    "SoLeitura"
+   ],
+   "linhas": 147,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "WHATICKET_API_TOKEN",
+    "WHATICKET_MCP_TOKEN"
+   ],
+   "externos": [
+    "__future__",
+    "hashlib",
+    "json",
+    "os",
+    "threading",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/whaticket/whaticket_lib.py",
    "camada": "python",
    "exports": [
@@ -1227,6 +1345,41 @@
     "collections",
     "re",
     "unicodedata"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_timeline.py",
+   "camada": "python",
+   "exports": [
+    "cabecalho",
+    "digitos",
+    "escrever_contato",
+    "escrever_indice",
+    "hora_local",
+    "linha_md",
+    "normalizar",
+    "pasta_contato",
+    "sanitizar"
+   ],
+   "linhas": 126,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "csv",
+    "datetime",
+    "json",
+    "pathlib",
+    "re",
+    "unicodedata",
+    "zoneinfo"
    ],
    "rotas_http": 0,
    "usado_por": 0,
@@ -2851,7 +3004,7 @@
     "valorPadrao"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 242,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2954,7 +3107,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 388,
+   "usado_por": 423,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3010,7 +3163,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 69872,
+   "linhas": 69947,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3019,7 +3172,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 131,
+   "usado_por": 137,
    "usado_por_modulos": [
     "components/company-detail",
     "components/contact-detail",
@@ -3040,6 +3193,30 @@
     "pages/empresa-detalhe",
     "pages/insights",
     "pages/relatorio"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/baixarArquivo.ts",
+   "camada": "lib",
+   "exports": [
+    "baixarArquivo"
+   ],
+   "export_default": null,
+   "linhas": 14,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -3200,10 +3377,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/carteira",
     "components/lead-routing",
+    "components/rodizio-acoes",
     "hooks"
    ],
    "coberto_por_testes": 1,
@@ -3712,11 +3890,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 26,
    "usado_por_modulos": [
+    "components/avaliacao-parceiros",
+    "components/modelos-webhooks",
     "hooks"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -3735,7 +3915,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 142,
+   "usado_por": 147,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -3869,7 +4049,7 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "usado_por_modulos": [
     "components/contact-detail",
     "components/contacts",
@@ -4492,7 +4672,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 183,
+   "usado_por": 213,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -4887,8 +5067,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 7,
    "usado_por_modulos": [
+    "components/relatorios-agendados",
     "components/reports",
     "hooks",
     "pages"
@@ -5526,10 +5707,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 434,
+   "usado_por": 436,
    "usado_por_modulos": [
     "components/abm",
     "components/admin",
+    "components/agenda-documentos",
     "components/ai",
     "components/analytics",
     "components/ask-crm",
@@ -5577,6 +5759,7 @@
     "components/network",
     "components/neuromarketing",
     "components/nlp",
+    "components/notificacoes-eventos",
     "components/notifications",
     "components/nps",
     "components/onboarding",

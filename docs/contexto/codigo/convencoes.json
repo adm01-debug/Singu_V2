@@ -3,27 +3,27 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (137)"
+   "src/pages (153)"
   ],
   "componentes": [
-   "src/components (993)",
-   "src/pages (165)",
+   "src/components (1089)",
+   "src/pages (181)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (442)",
+   "src/hooks (476)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (89)",
+   "src/lib (90)",
    "src/data (46)",
    "src/domain (10)"
   ],
   "testes": [
-   "co-localizado (__tests__) (195)",
+   "co-localizado (__tests__) (215)",
    "co-localizado (*.test) (153)",
-   "outro (31)"
+   "outro (32)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -40,13 +40,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (81%)",
+  "servicos": "camelCase (80%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1167)"
+  ".tsx (1279)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)",
+   "feat(whaticket): arquivo completo das conversas com timeline por contato (#605)",
    "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)",
    "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)",
-   "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)",
-   "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)",
-   "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)"
+   "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)"
   ]
  },
  "pr_template": null,

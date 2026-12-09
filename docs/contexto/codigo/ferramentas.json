@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2477)",
-   "SQL (1434)",
+   "TypeScript (2668)",
+   "SQL (1438)",
    "Markdown (180)",
    "Shell (151)",
    "JavaScript (150)",
-   "Python (49)",
+   "Python (54)",
    "JSON (26)",
    "YAML (20)"
   ],
@@ -1055,6 +1055,7 @@
    "SUPABASE_SNAPSHOT_PUBLICACAO",
    "WHATICKET_API_TOKEN",
    "WHATICKET_MCP_TOKEN",
+   "WHATICKET_TESTE_REAL",
    "ZAPP_DB_URL"
   ],
   "usadas_mas_nao_declaradas": [
@@ -1127,6 +1128,10 @@
     "arquivos": 36
    },
    {
+    "host": "x.com",
+    "arquivos": 7
+   },
+   {
     "host": "api.elevenlabs.io",
     "arquivos": 6
    },
@@ -1144,6 +1149,10 @@
    },
    {
     "host": "api-inference.huggingface.co",
+    "arquivos": 5
+   },
+   {
+    "host": "exemplo.com",
     "arquivos": 5
    },
    {
@@ -1179,6 +1188,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.com.br",
+    "arquivos": 3
+   },
+   {
     "host": "fcm.googleapis.com",
     "arquivos": 3
    },
@@ -1189,6 +1202,10 @@
    {
     "host": "linkedin.com",
     "arquivos": 3
+   },
+   {
+    "host": "a.com",
+    "arquivos": 2
    },
    {
     "host": "api.resend.com",
@@ -1220,6 +1237,10 @@
    },
    {
     "host": "fixture.invalid",
+    "arquivos": 2
+   },
+   {
+    "host": "maps.app.goo.gl",
     "arquivos": 2
    },
    {
@@ -1264,10 +1285,6 @@
    },
    {
     "host": "www.linkedin.com",
-    "arquivos": 2
-   },
-   {
-    "host": "x.com",
     "arquivos": 2
    },
    {
@@ -1331,6 +1348,10 @@
     "arquivos": 1
    },
    {
+    "host": "drive.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "edge.example.test",
     "arquivos": 1
    },
@@ -1344,10 +1365,6 @@
    },
    {
     "host": "example.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 1
    },
    {
@@ -1376,6 +1393,10 @@
    },
    {
     "host": "imagedelivery.net",
+    "arquivos": 1
+   },
+   {
+    "host": "impressora.local",
     "arquivos": 1
    },
    {
@@ -1416,6 +1437,10 @@
    },
    {
     "host": "nominatim.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "notgoogle.com",
     "arquivos": 1
    },
    {
@@ -1507,6 +1532,10 @@
     "arquivos": 1
    },
    {
+    "host": "srv.internal",
+    "arquivos": 1
+   },
+   {
     "host": "suaempresa.bitrix24.com.br",
     "arquivos": 1
    },
@@ -1532,6 +1561,10 @@
    },
    {
     "host": "www.google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.google.com.br",
     "arquivos": 1
    },
    {
@@ -1635,7 +1668,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 43
+    "ocorrencias": 64
    },
    {
     "papel": "user",
@@ -1647,7 +1680,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 33
+    "ocorrencias": 35
    },
    {
     "papel": "group",
@@ -1686,6 +1719,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "main",
+    "ocorrencias": 3
+   },
+   {
     "papel": "meter",
     "ocorrencias": 3
    },
@@ -1703,6 +1740,10 @@
    },
    {
     "papel": "authenticated",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "closer",
     "ocorrencias": 2
    },
    {
@@ -1734,6 +1775,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "sdr",
+    "ocorrencias": 2
+   },
+   {
     "papel": "service_role",
     "ocorrencias": 2
    },
@@ -1754,6 +1799,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "branch",
+    "ocorrencias": 1
+   },
+   {
     "papel": "champion",
     "ocorrencias": 1
    },
@@ -1771,10 +1820,6 @@
    },
    {
     "papel": "list",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "main",
     "ocorrencias": 1
    },
    {
@@ -1863,7 +1908,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 127,
+  "rotas_protegidas": 143,
   "rotas_publicas": [
    "/*",
    "/auth",

@@ -1,95 +1,95 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2264,
- "arestas": 9657,
+ "nos": 2439,
+ "arestas": 10702,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 650
+   "importado_por": 716
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 607
+   "importado_por": 700
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 599
+   "importado_por": 637
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 434
+   "importado_por": 436
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 390
+   "importado_por": 425
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 382
-  },
-  {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 252
+   "importado_por": 415
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 250
+   "importado_por": 304
   },
   {
-   "arquivo": "src/lib/logger.ts",
-   "importado_por": 185
+   "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 290
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 175
+   "importado_por": 237
+  },
+  {
+   "arquivo": "src/lib/logger.ts",
+   "importado_por": 215
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 158
+   "importado_por": 203
   },
   {
    "arquivo": "src/lib/externalData.ts",
-   "importado_por": 152
+   "importado_por": 153
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 142
+   "importado_por": 147
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 146
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 131
+   "importado_por": 137
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 123
+   "importado_por": 124
   },
   {
    "arquivo": "src/types/index.ts",
    "importado_por": 122
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 116
+  },
+  {
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 115
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 112
-  },
-  {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 105
-  },
-  {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 100
-  },
-  {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 92
+   "importado_por": 114
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
+   "importado_por": 93
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 92
   },
   {
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 57
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
@@ -106,7 +106,15 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 47
+   "importado_por": 54
+  },
+  {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 43
+  },
+  {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 40
   },
   {
    "arquivo": "supabase/functions/_shared/validate.ts",
@@ -121,24 +129,28 @@
    "importado_por": 39
   },
   {
+   "arquivo": "src/components/ui/checkbox.tsx",
+   "importado_por": 37
+  },
+  {
+   "arquivo": "src/components/ui/popover.tsx",
+   "importado_por": 36
+  },
+  {
    "arquivo": "src/types/vak.ts",
    "importado_por": 36
   },
   {
-   "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 35
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 33
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 31
+   "arquivo": "src/lib/erroDeRegra.ts",
+   "importado_por": 32
   },
   {
    "arquivo": "src/components/ui/external-data-card.tsx",
    "importado_por": 31
-  },
-  {
-   "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 29
   },
   {
    "arquivo": "src/hooks/useIsAdmin.ts",
@@ -149,20 +161,8 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 28
-  },
-  {
    "arquivo": "supabase/functions/_shared/best-effort-write.ts",
    "importado_por": 28
-  },
-  {
-   "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 27
-  },
-  {
-   "arquivo": "src/hooks/useCompanies.ts",
-   "importado_por": 26
   }
  ],
  "ciclos": {
@@ -313,22 +313,22 @@
   {
    "modulo": "hooks",
    "depende_de": 16,
-   "importado_por": 115
+   "importado_por": 130
   },
   {
    "modulo": "components/ui",
    "depende_de": 6,
-   "importado_por": 124
+   "importado_por": 139
   },
   {
    "modulo": "pages",
-   "depende_de": 115,
+   "depende_de": 130,
    "importado_por": 3
   },
   {
    "modulo": "lib",
    "depende_de": 7,
-   "importado_por": 105
+   "importado_por": 110
   },
   {
    "modulo": "integrations/supabase",
@@ -361,6 +361,11 @@
    "importado_por": 0
   },
   {
+   "modulo": "components/admin",
+   "depende_de": 9,
+   "importado_por": 8
+  },
+  {
    "modulo": "data",
    "depende_de": 3,
    "importado_por": 13
@@ -389,11 +394,6 @@
    "modulo": "pages/empresas",
    "depende_de": 12,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/admin",
-   "depende_de": 7,
-   "importado_por": 5
   },
   {
    "modulo": "components/company-detail",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "060b082e17506a77de841585a4e671a8d5d7b32a",
+  "commit": "a155ca707cfa152ef81e2f4e923a10fb95391128",
   "branch": "main",
-  "data_commit": "2026-12-09T09:36:16Z",
+  "data_commit": "2026-12-09T11:38:44Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a155ca7",
+    "data": "2026-12-09",
+    "assunto": "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)"
+   },
+   {
+    "sha": "4c8cefa",
+    "data": "2026-12-09",
+    "assunto": "feat(whaticket): arquivo completo das conversas com timeline por contato (#605)"
+   },
    {
     "sha": "060b082",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "40ebce5",
     "data": "2026-12-06",
     "assunto": "feat(performance): painel \"Visão da gestão\" com KPIs, fechamento do mês, metas e gargalos (#575)"
-   },
-   {
-    "sha": "2bca238",
-    "data": "2026-12-06",
-    "assunto": "fix(ficha-360): salvar dados pessoais grava âncoras em emotional_anchors (#568)"
-   },
-   {
-    "sha": "de4b112",
-    "data": "2026-12-06",
-    "assunto": "docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)"
    }
   ],
-  "arquivos_mudados_7d": 987,
+  "arquivos_mudados_7d": 1190,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,30 +141,38 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 170
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 108
+    "mudancas": 171
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 90
+    "mudancas": 112
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 112
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 80
    },
    {
+    "pasta": "src/components/interactions",
+    "mudancas": 69
+   },
+   {
     "pasta": "src/components/dashboard",
     "mudancas": 68
    },
    {
-    "pasta": "src/components/interactions",
-    "mudancas": 67
+    "pasta": "src/components/admin",
+    "mudancas": 65
    },
    {
     "pasta": "src/components/analytics",
+    "mudancas": 63
+   },
+   {
+    "pasta": "src/components/company-detail",
     "mudancas": 63
    },
    {
@@ -172,19 +180,11 @@
     "mudancas": 62
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 58
-   },
-   {
-    "pasta": "src/components/company-detail",
-    "mudancas": 58
+    "pasta": "src/components/layout",
+    "mudancas": 57
    },
    {
     "pasta": ".lovable/memory/features",
-    "mudancas": 54
-   },
-   {
-    "pasta": "src/components/layout",
     "mudancas": 54
    },
    {
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -211,38 +211,42 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 12
+    "mudancas": 14
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/prod-readiness.md",
     "mudancas": 10
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 9
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 9
    },
    {
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 8
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/quick-add/QuickAddButton.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/routePermissions.ts",
     "mudancas": 6
    }
   ],
@@ -318,23 +318,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4509,
-  "arquivos_codigo": 2675,
-  "linhas_codigo": 478091,
-  "rotas": 139,
+  "arquivos_total": 4709,
+  "arquivos_codigo": 2871,
+  "linhas_codigo": 501533,
+  "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 91,
-  "modulos": 159,
-  "componentes": 1167,
-  "hooks": 474,
-  "edge_functions": 118,
+  "itens_menu": 107,
+  "modulos": 174,
+  "componentes": 1279,
+  "hooks": 508,
+  "edge_functions": 119,
   "tabelas": 565,
-  "migrations": 1228,
+  "migrations": 1232,
   "cron_jobs": 54,
-  "testes": 414,
+  "testes": 435,
   "workflows": 14,
-  "scripts": 326,
+  "scripts": 330,
   "docs_md": 180
  },
  "por_pasta": {
@@ -675,8 +675,8 @@
    "linhas": 282
   },
   "scripts/whaticket": {
-   "arquivos": 6,
-   "linhas": 1204
+   "arquivos": 11,
+   "linhas": 2410
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -688,11 +688,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 940
+   "linhas": 972
   },
   "src/components": {
-   "arquivos": 1110,
-   "linhas": 163169
+   "arquivos": 1206,
+   "linhas": 172456
   },
   "src/config": {
    "arquivos": 1,
@@ -708,27 +708,27 @@
   },
   "src/domain": {
    "arquivos": 14,
-   "linhas": 1777
+   "linhas": 1780
   },
   "src/hooks": {
-   "arquivos": 567,
-   "linhas": 69698
+   "arquivos": 641,
+   "linhas": 81406
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 69934
+   "linhas": 70009
   },
   "src/lib": {
-   "arquivos": 132,
-   "linhas": 10958
+   "arquivos": 133,
+   "linhas": 10972
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 187,
-   "linhas": 36735
+   "arquivos": 203,
+   "linhas": 37592
   },
   "src/store": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 6106
   },
   "supabase/functions": {
-   "arquivos": 219,
-   "linhas": 33884
+   "arquivos": 223,
+   "linhas": 34144
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -810,7 +810,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 69872
+   "linhas": 69947
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -991,6 +991,7 @@
    "phone-validator",
    "rfm-analyzer",
    "send-transactional-email",
+   "sistema-admin",
    "suggest-next-action",
    "whatsapp-import"
   ],
@@ -1064,14 +1065,98 @@
   ],
   "rpcs_sem_definicao": [
    "activate_customer",
+   "add_quick_note",
+   "add_to_economic_group",
+   "advance_lead_status",
+   "apply_template",
+   "archive_note",
+   "assign_company_to_territory",
    "assign_salesperson",
+   "atribuir_sdr_cliente",
+   "attach_document",
+   "atualizar_apelido",
+   "atualizar_apelidos_batch",
+   "auto_assign_territory",
    "batch_calculate_customer_health",
+   "batch_recalculate_lead_scores",
+   "bulk_assign_salesperson",
+   "bulk_schedule_followups",
+   "calculate_goal_progress",
+   "complete_reminder_simples",
    "complete_visit",
+   "create_automation_rule_v2",
+   "create_cadence",
+   "create_calendar_event",
+   "create_customer",
+   "create_import_job",
+   "create_interaction_template",
+   "create_meeting",
+   "create_reactivation_campaign",
+   "create_reminder_vinculos",
+   "create_sales_opportunity",
+   "create_user_goal",
    "deactivate_customer",
+   "detect_inactive_contacts",
+   "determine_relationship_stage",
+   "enroll_in_cadence",
+   "evaluate_alert_rules",
+   "export_bi_companies",
+   "export_bi_interactions",
+   "export_companies_batch",
+   "export_companies_csv_filtros",
+   "export_companies_csv_format",
+   "export_companies_full",
+   "export_company_full",
+   "export_company_json",
+   "export_contacts_csv_por_empresa",
+   "export_contacts_to_csv",
+   "export_deals_full",
+   "export_full_backup",
+   "generate_pipeline_forecast",
+   "generate_proposal_number",
+   "get_access_audit_log",
+   "get_audit_history",
+   "get_audit_stats",
+   "get_singu_allowed_tables",
+   "importar_apelidos_bitrix",
    "list_deleted_companies",
    "log_customer_feedback",
+   "log_whatsapp_message_simples",
+   "log_whatsapp_sent",
+   "mark_all_notifications_read",
+   "mark_as_purchased",
+   "mark_company_reactivated",
+   "mark_notification_read",
+   "rebalance_portfolio",
+   "recalculate_all_lead_scores",
+   "redistribute_portfolio",
+   "register_competitive_loss",
+   "register_nps_response",
    "register_purchase",
-   "reschedule_visit"
+   "remove_document",
+   "reschedule_visit",
+   "resolve_sla_violation",
+   "schedule_automated_task",
+   "schedule_company_visit",
+   "schedule_mass_email",
+   "schedule_recurring_report",
+   "set_sales_goal",
+   "sync_bitrix_company",
+   "sync_conversation_status",
+   "toggle_favorite",
+   "toggle_note_pin",
+   "track_email_click",
+   "track_email_open",
+   "trigger_workflow_event",
+   "update_all_lead_scores",
+   "update_event_status",
+   "update_forecast_actual",
+   "update_opportunity_status",
+   "update_user_goals_progress",
+   "upsert_company_address_por_id",
+   "use_interaction_template",
+   "use_template",
+   "validar_functions_implementacao"
   ],
   "componentes_orfaos": [
    "src/components/admin/PasswordResetApproval.tsx",
@@ -1106,6 +1191,7 @@
    "AdminCatalogoRpc",
    "AdminConexoes",
    "AdminConexoesLogs",
+   "AdminConsoleDados",
    "AdminDashboard",
    "AdminEmailDiagnostics",
    "AdminKnowledgeExport",
@@ -1114,19 +1200,25 @@
    "AdminSchemaDrift",
    "AdminSecretsManagement",
    "AdminSegurancaPage",
+   "AdminSistema",
    "AdminVoiceDiagnostics",
+   "AgendaDocumentos",
    "Analytics",
    "AprovacoesFollowUp",
    "Assistente",
    "Auth",
    "Automacoes",
+   "AvaliacaoParceiros",
    "BIAvancado",
    "BibliotecaRelatorios",
    "BusinessContextSubTab",
    "Cadastro",
+   "CadenciasAutomacoes",
    "Calendario",
    "Campanhas",
    "Carteira",
+   "CarteiraLote",
+   "CentralNotificacoes",
    "ChurnRiskWidget",
    "Clientes",
    "CollapsibleSection",
@@ -1151,6 +1243,7 @@
    "EmpresasLixeira",
    "ErpViewer",
    "EventosCliente",
+   "Exportacoes",
    "Ficha360",
    "FilaInteligenciaComercial",
    "FunilVendas",
@@ -1176,7 +1269,9 @@
    "MarketingHub",
    "MarketingMagnetDetail",
    "Metas",
+   "MeuDia",
    "MinhaCarteira",
+   "ModelosWebhooks",
    "MotivationsSubTab",
    "NLPAnalytics",
    "NPS",
@@ -1186,7 +1281,9 @@
    "NotificacoesConfig",
    "NovidadesProdutos",
    "Onboarding",
+   "Oportunidades",
    "Parceiros",
+   "ParceirosRotinas",
    "PerfisComportamentais",
    "Performance",
    "PermissionsPage",
@@ -1197,16 +1294,21 @@
    "PublicSignaturePage",
    "PublicSurvey",
    "QualidadeCadastral",
+   "QualidadeCadastro",
    "React",
+   "Recalculos",
    "RecommendationAudit",
    "RelationshipScoreChart",
    "RelatorioContato",
+   "RelatoriosAgendados",
    "ReportBuilder",
    "ResetPassword",
    "Rodizio",
+   "RodizioAcoes",
    "RolePermissionsPage",
    "RolesPage",
    "SSOCallbackPage",
+   "SeletorEmpresa",
    "SentimentTrendChart",
    "Sequencias",
    "SessionExpiryHandler",

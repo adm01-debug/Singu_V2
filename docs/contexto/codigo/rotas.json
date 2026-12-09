@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 139,
+  "urls": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 91,
-  "lazy": 243
+  "itens_menu": 107,
+  "lazy": 259
  },
  "urls": [
   {
@@ -1275,6 +1275,68 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/admin/console-dados",
+   "componente": "AdminConsoleDados",
+   "arquivo": "src/pages/AdminConsoleDados.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useConsultaConsole",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useGravacoesConsole",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useTabelasPermitidas"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useConsultaConsole",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useGravacoesConsole",
+    "useTabelasPermitidas"
+   ],
+   "tabelas": [
+    "error_logs"
+   ],
+   "rpcs": [
+    "get_singu_allowed_tables",
+    "singu_delete",
+    "singu_insert",
+    "singu_query",
+    "singu_update"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 25
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Admin"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/admin/docs",
    "componente": "DocsPage",
    "arquivo": "src/pages/DocsPage.tsx",
@@ -2234,6 +2296,105 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/admin/sistema",
+   "componente": "AdminSistema",
+   "arquivo": "src/pages/AdminSistema.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAcaoCarteira",
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaEmpresas",
+    "useCallback",
+    "useCamposEModelos",
+    "useConsolidarMetricasRfm",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useExecutarRotina",
+    "useGerarPrevisaoPipeline",
+    "useIsAdmin",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useProdutosEstoque",
+    "useQuery",
+    "useQueryClient",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useRef",
+    "useRegrasAtivas",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState",
+    "useVinculosSdrCloser"
+   ],
+   "hooks_locais": [
+    "useAcaoCarteira",
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaEmpresas",
+    "useCamposEModelos",
+    "useConsolidarMetricasRfm",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useExecutarRotina",
+    "useGerarPrevisaoPipeline",
+    "useIsAdmin",
+    "useProdutosEstoque",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useRegrasAtivas",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useVinculosSdrCloser"
+   ],
+   "tabelas": [
+    "automation_rules",
+    "companies",
+    "custom_fields",
+    "error_logs",
+    "interaction_templates",
+    "products",
+    "sdr_closer_assignments"
+   ],
+   "rpcs": [
+    "batch_recalculate_lead_scores",
+    "evaluate_alert_rules",
+    "generate_pipeline_forecast",
+    "has_role",
+    "recalcular_rfm_metrics",
+    "recalculate_all_lead_scores",
+    "recalculate_rfm_for_company",
+    "update_all_lead_scores",
+    "update_user_goals_progress"
+   ],
+   "edges": [
+    "carteira-admin",
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 38
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Admin"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/admin/telemetria",
    "componente": "AdminTelemetria",
    "arquivo": "src/pages/AdminTelemetria.tsx",
@@ -2335,6 +2496,146 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 15
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/agenda-documentos",
+   "componente": "AgendaDocumentos",
+   "arquivo": "src/pages/AgendaDocumentos.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAlertasPendentes",
+    "useAnexarDocumento",
+    "useAplicarModelo",
+    "useAuth",
+    "useBuscaEntidade",
+    "useCallback",
+    "useContext",
+    "useCriarAviso",
+    "useCriarEvento",
+    "useDeviceDetection",
+    "useDocumentosRecentes",
+    "useEffect",
+    "useErrorReporter",
+    "useEstimarCusto",
+    "useEventosProximos",
+    "useIsAdmin",
+    "useLembretesPendentes",
+    "useLocation",
+    "useMemo",
+    "useMeuDiaAcoes",
+    "useModelosIa",
+    "useModelosMensagem",
+    "useMutation",
+    "useNavigate",
+    "useNpsPendentes",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRegistrarAtividade",
+    "useRegistrarNps",
+    "useRemoverDocumento",
+    "useReservarNumeroProposta",
+    "useResolverAlerta",
+    "useResolverAlertasEmLote",
+    "useReunioesProximas",
+    "useRodarRelatorio",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState",
+    "useTeamUsers",
+    "useTerritoryAssigneeCounts",
+    "useTerritoryAssignees",
+    "useTerritoryAssignmentActions",
+    "useVendedores"
+   ],
+   "hooks_locais": [
+    "useAlertasPendentes",
+    "useAnexarDocumento",
+    "useAplicarModelo",
+    "useAuth",
+    "useBuscaEntidade",
+    "useCriarAviso",
+    "useCriarEvento",
+    "useDeviceDetection",
+    "useDocumentosRecentes",
+    "useErrorReporter",
+    "useEstimarCusto",
+    "useEventosProximos",
+    "useIsAdmin",
+    "useLembretesPendentes",
+    "useMeuDiaAcoes",
+    "useModelosIa",
+    "useModelosMensagem",
+    "useNpsPendentes",
+    "useRegistrarAtividade",
+    "useRegistrarNps",
+    "useRemoverDocumento",
+    "useReservarNumeroProposta",
+    "useResolverAlerta",
+    "useResolverAlertasEmLote",
+    "useReunioesProximas",
+    "useRodarRelatorio",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useTeamUsers",
+    "useTerritoryAssigneeCounts",
+    "useTerritoryAssignees",
+    "useTerritoryAssignmentActions",
+    "useVendedores"
+   ],
+   "tabelas": [
+    "alerts",
+    "calendar_events",
+    "companies",
+    "contacts",
+    "documents",
+    "error_logs",
+    "meetings",
+    "message_templates",
+    "model_pricing_v2",
+    "nps_surveys",
+    "profiles",
+    "reminders",
+    "territory_assignments"
+   ],
+   "rpcs": [
+    "apply_template",
+    "attach_document",
+    "complete_reminder",
+    "complete_reminder_simples",
+    "create_calendar_event",
+    "create_meeting",
+    "create_notification",
+    "create_reminder_vinculos",
+    "create_smart_reminder",
+    "estimate_cost",
+    "generate_proposal_number",
+    "has_role",
+    "log_activity",
+    "record_nps_response",
+    "remove_document",
+    "resolve_alert",
+    "resolve_alerts_batch"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -3279,7 +3580,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -3351,7 +3653,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -3605,6 +3907,85 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/avaliacao-parceiros",
+   "componente": "AvaliacaoParceiros",
+   "arquivo": "src/pages/AvaliacaoParceiros.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useAvaliadorAtual",
+    "useAvaliarParceiro",
+    "useCallback",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useHomologarParceiro",
+    "useInvalidarParceiros",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useParceiroControleHomologacao",
+    "useParceiroFilaHomologacao",
+    "useParceiroRanking",
+    "useParceiroResumo",
+    "useParceirosParaAvaliar",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useSuspenderParceiro"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAvaliadorAtual",
+    "useAvaliarParceiro",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useHomologarParceiro",
+    "useParceiroControleHomologacao",
+    "useParceiroFilaHomologacao",
+    "useParceiroRanking",
+    "useParceiroResumo",
+    "useParceirosParaAvaliar",
+    "useSuspenderParceiro"
+   ],
+   "tabelas": [
+    "activities",
+    "error_logs",
+    "users"
+   ],
+   "rpcs": [
+    "fn_avaliar_carrier",
+    "fn_avaliar_fornecedor",
+    "fn_homologar_carrier",
+    "fn_homologar_fornecedor",
+    "fn_suspend_carrier",
+    "fn_suspend_supplier"
+   ],
+   "edges": [
+    "external-data",
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 32
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/bi",
    "componente": "BIAvancado",
    "arquivo": "src/pages/BIAvancado.tsx",
@@ -3839,6 +4220,97 @@
     "status"
    ],
    "arquivos_puxados": 36
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/cadencias-automacoes",
+   "componente": "CadenciasAutomacoes",
+   "arquivo": "src/pages/CadenciasAutomacoes.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAgendarTarefaAutomatica",
+    "useAuth",
+    "useAutomationRules",
+    "useCadencias",
+    "useCallback",
+    "useContatosDaEmpresa",
+    "useContext",
+    "useCriarCadencia",
+    "useCriarRegraV2",
+    "useDeviceDetection",
+    "useEffect",
+    "useEmpresasDoUsuario",
+    "useErrorReporter",
+    "useEventosWorkflow",
+    "useInscreverNaCadencia",
+    "useInscricoes",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useNomesEmpresas",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRegistrarEventoWorkflow",
+    "useRegrasAutomacao",
+    "useState",
+    "useTarefasAgendadas"
+   ],
+   "hooks_locais": [
+    "useAgendarTarefaAutomatica",
+    "useAuth",
+    "useAutomationRules",
+    "useCadencias",
+    "useContatosDaEmpresa",
+    "useCriarCadencia",
+    "useCriarRegraV2",
+    "useDeviceDetection",
+    "useEmpresasDoUsuario",
+    "useErrorReporter",
+    "useEventosWorkflow",
+    "useInscreverNaCadencia",
+    "useInscricoes",
+    "useNomesEmpresas",
+    "useRegistrarEventoWorkflow",
+    "useRegrasAutomacao",
+    "useTarefasAgendadas"
+   ],
+   "tabelas": [
+    "automation_logs",
+    "automation_rules",
+    "cadence_enrollments",
+    "companies",
+    "contacts",
+    "error_logs",
+    "interactions",
+    "sales_cadences"
+   ],
+   "rpcs": [
+    "create_automation_rule_v2",
+    "create_cadence",
+    "enroll_in_cadence",
+    "schedule_automated_task",
+    "trigger_workflow_event"
+   ],
+   "edges": [
+    "automation-runner",
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -4782,7 +5254,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -4854,7 +5327,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -4951,6 +5424,204 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 14
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/carteira-lote",
+   "componente": "CarteiraLote",
+   "arquivo": "src/pages/CarteiraLote.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAdicionarAoGrupo",
+    "useAgendarFollowupsLote",
+    "useAlterarStatusLote",
+    "useAtribuirSdr",
+    "useAtribuirTerritorio",
+    "useAtribuirVendedorLote",
+    "useAuth",
+    "useBuscarEmpresas",
+    "useCallback",
+    "useClienteDaEmpresa",
+    "useContext",
+    "useCriarCliente",
+    "useCriarGrupoEconomico",
+    "useDebounce",
+    "useDefinirHierarquia",
+    "useDeviceDetection",
+    "useEffect",
+    "useEnderecosEmpresa",
+    "useErrorReporter",
+    "useGruposEconomicos",
+    "useInvalidarCarteira",
+    "useLocation",
+    "useMembrosGrupo",
+    "useMemo",
+    "useMesclarEmpresas",
+    "useMutation",
+    "useNavigate",
+    "usePerfisDestino",
+    "useQuery",
+    "useQueryClient",
+    "useRebalanceamento",
+    "useRedistribuirCarteira",
+    "useRef",
+    "useState",
+    "useSugestaoTerritorioPorUf",
+    "useTerritorios",
+    "useTotalMinhasEmpresas",
+    "useUsuariosComercial"
+   ],
+   "hooks_locais": [
+    "useAdicionarAoGrupo",
+    "useAgendarFollowupsLote",
+    "useAlterarStatusLote",
+    "useAtribuirSdr",
+    "useAtribuirTerritorio",
+    "useAtribuirVendedorLote",
+    "useAuth",
+    "useBuscarEmpresas",
+    "useClienteDaEmpresa",
+    "useCriarCliente",
+    "useCriarGrupoEconomico",
+    "useDebounce",
+    "useDefinirHierarquia",
+    "useDeviceDetection",
+    "useEnderecosEmpresa",
+    "useErrorReporter",
+    "useGruposEconomicos",
+    "useInvalidarCarteira",
+    "useMembrosGrupo",
+    "useMesclarEmpresas",
+    "usePerfisDestino",
+    "useRebalanceamento",
+    "useRedistribuirCarteira",
+    "useSugestaoTerritorioPorUf",
+    "useTerritorios",
+    "useTotalMinhasEmpresas",
+    "useUsuariosComercial"
+   ],
+   "tabelas": [
+    "companies",
+    "company_addresses",
+    "customers",
+    "economic_group_members",
+    "economic_groups",
+    "error_logs",
+    "profiles",
+    "territories",
+    "users"
+   ],
+   "rpcs": [
+    "add_to_economic_group",
+    "assign_company_to_territory",
+    "atribuir_sdr_cliente",
+    "auto_assign_territory",
+    "bulk_assign_salesperson",
+    "bulk_schedule_followups",
+    "bulk_update_status",
+    "create_customer",
+    "create_economic_group",
+    "definir_hierarquia_cooperativa",
+    "merge_duplicate_companies",
+    "rebalance_portfolio",
+    "redistribute_portfolio"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "img",
+    "main",
+    "status"
+   ],
+   "arquivos_puxados": 39
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/central-notificacoes",
+   "componente": "CentralNotificacoes",
+   "arquivo": "src/pages/CentralNotificacoes.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtualizarStatusEvento",
+    "useAuth",
+    "useCallback",
+    "useContatosDaEmpresa",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useEventosAgenda",
+    "useLocation",
+    "useMemo",
+    "useMinhasEmpresas",
+    "useMutation",
+    "useNavigate",
+    "useNotificacoesLista",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRegistrarMensagemWhatsapp",
+    "useRegistrarWhatsapp",
+    "useSincronizarConversa",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAtualizarStatusEvento",
+    "useAuth",
+    "useContatosDaEmpresa",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useEventosAgenda",
+    "useMinhasEmpresas",
+    "useNotificacoesLista",
+    "useRegistrarMensagemWhatsapp",
+    "useRegistrarWhatsapp",
+    "useSincronizarConversa"
+   ],
+   "tabelas": [
+    "calendar_events",
+    "companies",
+    "contacts",
+    "error_logs",
+    "notifications"
+   ],
+   "rpcs": [
+    "log_whatsapp_message_simples",
+    "log_whatsapp_sent",
+    "mark_all_notifications_read",
+    "mark_notification_read",
+    "sync_conversation_status",
+    "update_event_status"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -6013,7 +6684,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -6085,7 +6757,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -7029,7 +7701,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -7101,7 +7774,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -7166,6 +7839,7 @@
     "useCSATSurveys",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularChurn",
     "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCallback",
@@ -7696,6 +8370,7 @@
     "useCSATSurveys",
     "useCadenceEnrollments",
     "useCadenceMutation",
+    "useCalcularChurn",
     "useCalcularClosingScore",
     "useCalculateLeadScore",
     "useCannedResponses",
@@ -8344,11 +9019,13 @@
     "has_role",
     "log_audit",
     "persist_lead_score_results",
+    "predict_churn",
     "search_companies_unaccent",
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "toggle_favorite",
     "validate_behavioral_consistency"
    ],
    "edges": [
@@ -8434,7 +9111,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1152
+   "arquivos_puxados": 1155
   },
   {
    "protegida": true,
@@ -9448,7 +10125,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -9525,7 +10203,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 926
+   "arquivos_puxados": 927
   },
   {
    "protegida": true,
@@ -11131,7 +11809,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -11203,7 +11882,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 851
+   "arquivos_puxados": 852
   },
   {
    "protegida": true,
@@ -12362,7 +13041,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -12434,7 +13114,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -13393,7 +14073,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -13465,7 +14146,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 858
+   "arquivos_puxados": 859
   },
   {
    "protegida": true,
@@ -13787,6 +14468,8 @@
     "useNeuromarketing",
     "useNextBestAction",
     "useNlpFeedback",
+    "useNotasNpsAcoes",
+    "useNotasRapidas",
     "useNotificationDelivery",
     "useNotificationPreferences",
     "useNpsSurveys",
@@ -13850,6 +14533,7 @@
     "useReportInfiniteScrollProgress",
     "useRescoreAccounts",
     "useResponderProposta",
+    "useRespostasNps",
     "useRestoreEntity",
     "useRfmDashboard",
     "useRodarRelatorio",
@@ -13912,6 +14596,7 @@
     "useTopLeads",
     "useTopRelationships",
     "useTopicsCatalog",
+    "useTornarEnderecoPrincipal",
     "useTouchpointSummary",
     "useTouchpoints",
     "useTranscriptProcessor",
@@ -14200,6 +14885,7 @@
     "useInteractions",
     "useInteractionsAdvancedFilter",
     "useInteractionsInsights",
+    "useInvalidarCarteira",
     "useIsAdmin",
     "useIsMobile",
     "useKeyContacts",
@@ -14245,6 +14931,8 @@
     "useNeuromarketing",
     "useNextBestAction",
     "useNlpFeedback",
+    "useNotasNpsAcoes",
+    "useNotasRapidas",
     "useNotificationDelivery",
     "useNotificationPreferences",
     "useNpsSurveys",
@@ -14303,6 +14991,7 @@
     "useReportInfiniteScrollProgress",
     "useRescoreAccounts",
     "useResponderProposta",
+    "useRespostasNps",
     "useRestoreEntity",
     "useRfmDashboard",
     "useRodarRelatorio",
@@ -14361,6 +15050,7 @@
     "useTopLeads",
     "useTopRelationships",
     "useTopicsCatalog",
+    "useTornarEnderecoPrincipal",
     "useTouchpointSummary",
     "useTouchpoints",
     "useTranscriptProcessor",
@@ -14450,6 +15140,7 @@
     "custom_field_values",
     "custom_fields",
     "customer_health_scores",
+    "customer_surveys",
     "customers",
     "deals",
     "disc_analysis_history",
@@ -14500,6 +15191,7 @@
     "profiles",
     "purchase_history",
     "push_subscriptions",
+    "quick_notes",
     "reframing_analysis",
     "rfm_analysis",
     "rfm_history",
@@ -14536,6 +15228,8 @@
    "rpcs": [
     "activate_customer",
     "add_item_to_deal",
+    "add_quick_note",
+    "archive_note",
     "assign_salesperson",
     "batch_calculate_customer_health",
     "bulk_add_tag",
@@ -14568,6 +15262,7 @@
     "persist_lead_score_results",
     "register_call",
     "register_email",
+    "register_nps_response",
     "register_purchase",
     "register_visit",
     "remove_company_tag",
@@ -14579,8 +15274,11 @@
     "search_interactions_unaccent",
     "seed_conversation_topics",
     "seed_win_loss_defaults",
+    "toggle_favorite",
+    "toggle_note_pin",
     "update_company_status",
     "update_deal_status",
+    "upsert_company_address_por_id",
     "vincular_empresa_grupo"
    ],
    "edges": [
@@ -14656,7 +15354,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 949
+   "arquivos_puxados": 955
   },
   {
    "protegida": true,
@@ -15606,7 +16304,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -15678,7 +16377,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -15859,6 +16558,120 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 15
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/exportacoes",
+   "componente": "Exportacoes",
+   "arquivo": "src/pages/Exportacoes.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaEmpresas",
+    "useBuscaEntidade",
+    "useCallback",
+    "useConsolidarMetricasRfm",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useExecutarExportacao",
+    "useGerarPrevisaoPipeline",
+    "useHistoricoDoRegistro",
+    "useIsAdmin",
+    "useLocation",
+    "useLogDeAcessos",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useRef",
+    "useResumoAuditoria",
+    "useRodarRelatorio",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState",
+    "useVendedores"
+   ],
+   "hooks_locais": [
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaEmpresas",
+    "useBuscaEntidade",
+    "useConsolidarMetricasRfm",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useExecutarExportacao",
+    "useGerarPrevisaoPipeline",
+    "useHistoricoDoRegistro",
+    "useIsAdmin",
+    "useLogDeAcessos",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useResumoAuditoria",
+    "useRodarRelatorio",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useVendedores"
+   ],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "error_logs"
+   ],
+   "rpcs": [
+    "batch_recalculate_lead_scores",
+    "evaluate_alert_rules",
+    "export_bi_companies",
+    "export_bi_interactions",
+    "export_companies_batch",
+    "export_companies_csv",
+    "export_companies_csv_filtros",
+    "export_companies_csv_format",
+    "export_companies_csv_v2",
+    "export_companies_full",
+    "export_company_full",
+    "export_company_json",
+    "export_contacts_csv",
+    "export_contacts_csv_por_empresa",
+    "export_contacts_to_csv",
+    "export_deals_full",
+    "export_full_backup",
+    "generate_pipeline_forecast",
+    "get_access_audit_log",
+    "get_audit_history",
+    "get_audit_stats",
+    "has_role",
+    "recalcular_rfm_metrics",
+    "recalculate_all_lead_scores",
+    "recalculate_rfm_for_company",
+    "update_all_lead_scores",
+    "update_user_goals_progress"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -17125,7 +17938,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -17197,7 +18011,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 852
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -18367,7 +19181,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -18439,7 +19254,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -19387,7 +20202,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -19459,7 +20275,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -20785,7 +21601,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -20857,7 +21674,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -21711,6 +22528,125 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/meu-dia",
+   "componente": "MeuDia",
+   "arquivo": "src/pages/MeuDia.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaEmpresas",
+    "useBuscaEntidade",
+    "useCallback",
+    "useConsolidarMetricasRfm",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useGerarPrevisaoPipeline",
+    "useIsAdmin",
+    "useLembretesPendentes",
+    "useLocation",
+    "useMemo",
+    "useMetasAcoes",
+    "useMetasPessoais",
+    "useMeuDiaAcoes",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useRef",
+    "useReunioesProximas",
+    "useRodarRelatorio",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState",
+    "useTeamUsers",
+    "useTerritoryAssigneeCounts",
+    "useTerritoryAssignees",
+    "useTerritoryAssignmentActions",
+    "useVendedores"
+   ],
+   "hooks_locais": [
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaEmpresas",
+    "useBuscaEntidade",
+    "useConsolidarMetricasRfm",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useGerarPrevisaoPipeline",
+    "useIsAdmin",
+    "useLembretesPendentes",
+    "useMetasAcoes",
+    "useMetasPessoais",
+    "useMeuDiaAcoes",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useReunioesProximas",
+    "useRodarRelatorio",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useTeamUsers",
+    "useTerritoryAssigneeCounts",
+    "useTerritoryAssignees",
+    "useTerritoryAssignmentActions",
+    "useVendedores"
+   ],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "error_logs",
+    "meetings",
+    "profiles",
+    "reminders",
+    "sales_goals",
+    "territory_assignments",
+    "user_goals"
+   ],
+   "rpcs": [
+    "batch_recalculate_lead_scores",
+    "complete_reminder",
+    "complete_reminder_simples",
+    "create_meeting",
+    "create_reminder_vinculos",
+    "create_smart_reminder",
+    "create_user_goal",
+    "evaluate_alert_rules",
+    "generate_pipeline_forecast",
+    "has_role",
+    "recalcular_rfm_metrics",
+    "recalculate_all_lead_scores",
+    "recalculate_rfm_for_company",
+    "set_sales_goal",
+    "update_all_lead_scores",
+    "update_goal_progress",
+    "update_user_goals_progress"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 37
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/minha-carteira",
    "componente": "MinhaCarteira",
    "arquivo": "src/pages/MinhaCarteira.tsx",
@@ -21753,6 +22689,7 @@
     "useDebounce",
     "useDeviceDetection",
     "useErrorReporter",
+    "useInvalidarCarteira",
     "useMinhaCarteiraLista",
     "useMinhasVagas",
     "usePesquisaExistencia",
@@ -21780,6 +22717,81 @@
     "status"
    ],
    "arquivos_puxados": 32
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/modelos-webhooks",
+   "componente": "ModelosWebhooks",
+   "arquivo": "src/pages/ModelosWebhooks.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContatosDaEmpresa",
+    "useContext",
+    "useCriarModeloInteracao",
+    "useCriarWebhook",
+    "useDeviceDetection",
+    "useEffect",
+    "useEmpresasDaCarteira",
+    "useErrorReporter",
+    "useLocation",
+    "useMemo",
+    "useModelosInteracao",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRegistrarInteracaoDoModelo",
+    "useState",
+    "useTextoDoModelo",
+    "useWebhooksSaida"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useContatosDaEmpresa",
+    "useCriarModeloInteracao",
+    "useCriarWebhook",
+    "useDeviceDetection",
+    "useEmpresasDaCarteira",
+    "useErrorReporter",
+    "useModelosInteracao",
+    "useRegistrarInteracaoDoModelo",
+    "useTextoDoModelo",
+    "useWebhooksSaida"
+   ],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "error_logs",
+    "interaction_templates",
+    "webhooks"
+   ],
+   "rpcs": [
+    "create_interaction_template",
+    "create_webhook",
+    "use_interaction_template",
+    "use_template"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -22723,7 +23735,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -22795,7 +23808,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -23740,7 +24753,8 @@
     "search_contacts_unaccent",
     "search_interactions_unaccent",
     "seed_conversation_topics",
-    "seed_win_loss_defaults"
+    "seed_win_loss_defaults",
+    "toggle_favorite"
    ],
    "edges": [
     "abm-account-scorer",
@@ -23812,7 +24826,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -23845,6 +24859,7 @@
     "useNavigate",
     "useNavigationStack",
     "useNavigationType",
+    "useNotificacoesLista",
     "useNotifications",
     "usePageTitle",
     "useQuery",
@@ -23867,6 +24882,7 @@
     "useGlobalDensity",
     "useIsAdmin",
     "useNavigationStack",
+    "useNotificacoesLista",
     "useNotifications",
     "usePageTitle",
     "useReducedMotion",
@@ -23883,6 +24899,7 @@
     "csat_surveys",
     "error_logs",
     "interactions",
+    "notifications",
     "profiles",
     "push_subscriptions",
     "smart_notifications",
@@ -23890,6 +24907,8 @@
    ],
    "rpcs": [
     "has_role",
+    "mark_all_notifications_read",
+    "mark_notification_read",
     "resolve_alerts_batch"
    ],
    "edges": [
@@ -23905,7 +24924,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -24210,6 +25229,91 @@
   {
    "protegida": true,
    "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/oportunidades",
+   "componente": "Oportunidades",
+   "arquivo": "src/pages/Oportunidades.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtualizarStatusOportunidade",
+    "useAuth",
+    "useAvancarLead",
+    "useBuscaMinhasEmpresas",
+    "useCallback",
+    "useConcorrentesAtivos",
+    "useContext",
+    "useCriarOportunidade",
+    "useDeviceDetection",
+    "useEffect",
+    "useEmpresaCiclo",
+    "useErrorReporter",
+    "useInvalidarCiclo",
+    "useLocation",
+    "useMemo",
+    "useMinhasOportunidades",
+    "useMutation",
+    "useNavigate",
+    "useNegociosParaPerda",
+    "useQuery",
+    "useQueryClient",
+    "useReativarEmpresa",
+    "useRef",
+    "useRegistrarCompra",
+    "useRegistrarPerdaCompetitiva",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAtualizarStatusOportunidade",
+    "useAuth",
+    "useAvancarLead",
+    "useBuscaMinhasEmpresas",
+    "useConcorrentesAtivos",
+    "useCriarOportunidade",
+    "useDeviceDetection",
+    "useEmpresaCiclo",
+    "useErrorReporter",
+    "useMinhasOportunidades",
+    "useNegociosParaPerda",
+    "useReativarEmpresa",
+    "useRegistrarCompra",
+    "useRegistrarPerdaCompetitiva"
+   ],
+   "tabelas": [
+    "companies",
+    "competitors",
+    "customers",
+    "deals",
+    "error_logs",
+    "sales_opportunities"
+   ],
+   "rpcs": [
+    "advance_lead_status",
+    "create_sales_opportunity",
+    "mark_as_purchased",
+    "mark_company_reactivated",
+    "register_competitive_loss",
+    "update_opportunity_status"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 32
+  },
+  {
+   "protegida": true,
+   "wrappers": [
     "Admin"
    ],
    "pai": null,
@@ -24249,6 +25353,84 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 17
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Admin"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/parceiros-rotinas",
+   "componente": "ParceirosRotinas",
+   "arquivo": "src/pages/ParceirosRotinas.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useBuscaParceiros",
+    "useCallback",
+    "useContext",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useEstatisticasParceiro",
+    "useIsAdmin",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRecalcularEmLote",
+    "useRecalcularScore",
+    "useRef",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useSegmentosParceiro",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useBuscaParceiros",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useEstatisticasParceiro",
+    "useIsAdmin",
+    "useRecalcularEmLote",
+    "useRecalcularScore",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useSegmentosParceiro"
+   ],
+   "tabelas": [
+    "carrier_qualification_config",
+    "error_logs",
+    "supplier_qualification_config"
+   ],
+   "rpcs": [
+    "fn_buscar_carriers",
+    "fn_buscar_fornecedores",
+    "fn_carrier_bulk_recalc",
+    "fn_carrier_stats",
+    "fn_recalcular_carrier_score",
+    "fn_recalcular_supplier_score",
+    "fn_supplier_bulk_recalc",
+    "fn_supplier_stats",
+    "has_role"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -24810,6 +25992,212 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/qualidade-cadastro",
+   "componente": "QualidadeCadastro",
+   "arquivo": "src/pages/QualidadeCadastro.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAgendarVisita",
+    "useAtualizarRealizadoPrevisao",
+    "useAuth",
+    "useBuscaContatos",
+    "useBuscaEmpresas",
+    "useCallback",
+    "useContactsSemApelido",
+    "useContext",
+    "useDesativarRedeSocial",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useGerarBriefing",
+    "useImportarApelidosBitrix",
+    "useLocation",
+    "useMemo",
+    "useMetasUsuario",
+    "useMutation",
+    "useNavigate",
+    "usePrevisoesVendas",
+    "useQuery",
+    "useQueryClient",
+    "useRecalcularMetas",
+    "useRedesSociais",
+    "useRef",
+    "useRemoverTagEmpresa",
+    "useResolverViolacaoSla",
+    "useSalvarApelido",
+    "useSalvarApelidosLote",
+    "useSalvarGoogleMaps",
+    "useState",
+    "useSugestoesRapport",
+    "useViolacoesSlaAbertas"
+   ],
+   "hooks_locais": [
+    "useAgendarVisita",
+    "useAtualizarRealizadoPrevisao",
+    "useAuth",
+    "useBuscaContatos",
+    "useBuscaEmpresas",
+    "useContactsSemApelido",
+    "useDesativarRedeSocial",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useGerarBriefing",
+    "useImportarApelidosBitrix",
+    "useMetasUsuario",
+    "usePrevisoesVendas",
+    "useRecalcularMetas",
+    "useRedesSociais",
+    "useRemoverTagEmpresa",
+    "useResolverViolacaoSla",
+    "useSalvarApelido",
+    "useSalvarApelidosLote",
+    "useSalvarGoogleMaps",
+    "useSugestoesRapport",
+    "useViolacoesSlaAbertas"
+   ],
+   "tabelas": [
+    "activities",
+    "companies",
+    "company_social_media",
+    "contact_social_media",
+    "contacts",
+    "error_logs",
+    "sales_forecasts",
+    "sla_violations",
+    "user_goals"
+   ],
+   "rpcs": [
+    "atualizar_apelido",
+    "atualizar_apelidos_batch",
+    "calculate_goal_progress",
+    "deactivate_social_media",
+    "generate_pre_contact_briefing",
+    "generate_rapport_suggestions",
+    "importar_apelidos_bitrix",
+    "remove_tag",
+    "resolve_sla_violation",
+    "schedule_company_visit",
+    "update_forecast_actual",
+    "upsert_company_google_maps"
+   ],
+   "edges": [
+    "external-data",
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 37
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/recalculos",
+   "componente": "Recalculos",
+   "arquivo": "src/pages/Recalculos.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaContatos",
+    "useBuscaEmpresas",
+    "useCallback",
+    "useConsolidarMetricasRfm",
+    "useContatosInativos",
+    "useContext",
+    "useDefinirEtapaRelacionamento",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useGerarAlertasDeSaude",
+    "useGerarPrevisaoPipeline",
+    "useIsAdmin",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "usePreviaEtapa",
+    "useQuery",
+    "useQueryClient",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useRef",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAtualizarProgressoMetas",
+    "useAuth",
+    "useAvaliarRegrasAlerta",
+    "useBuscaContatos",
+    "useBuscaEmpresas",
+    "useConsolidarMetricasRfm",
+    "useContatosInativos",
+    "useDefinirEtapaRelacionamento",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useGerarAlertasDeSaude",
+    "useGerarPrevisaoPipeline",
+    "useIsAdmin",
+    "usePreviaEtapa",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads",
+    "useRpcCatalog",
+    "useRunRpc"
+   ],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "crm_alerts",
+    "error_logs",
+    "purchase_history"
+   ],
+   "rpcs": [
+    "batch_recalculate_lead_scores",
+    "check_contact_health_alerts",
+    "detect_inactive_contacts",
+    "determine_relationship_stage",
+    "evaluate_alert_rules",
+    "generate_pipeline_forecast",
+    "has_role",
+    "recalcular_rfm_metrics",
+    "recalculate_all_lead_scores",
+    "recalculate_rfm_for_company",
+    "update_all_lead_scores",
+    "update_user_goals_progress"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 35
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/relatorio/:id",
    "componente": "RelatorioContato",
    "arquivo": "src/pages/RelatorioContato.tsx",
@@ -24859,6 +26247,90 @@
     "status"
    ],
    "arquivos_puxados": 23
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Protected"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/relatorios-agendados",
+   "componente": "RelatoriosAgendados",
+   "arquivo": "src/pages/RelatoriosAgendados.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAgendarEmailEmMassa",
+    "useAgendarRelatorioRecorrente",
+    "useAlternarRelatorioAgendado",
+    "useAuth",
+    "useBuscaEmpresas",
+    "useCallback",
+    "useContext",
+    "useCriarTrabalhoImportacao",
+    "useDebounce",
+    "useDeviceDetection",
+    "useEffect",
+    "useErrorReporter",
+    "useLocation",
+    "useMemo",
+    "useModelosEmail",
+    "useMutation",
+    "useNavigate",
+    "useNavigationStack",
+    "useNavigationType",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRelatoriosAgendadosLista",
+    "useSalvarRelatorioPersonalizado",
+    "useSimularReativacao",
+    "useState",
+    "useTrabalhosImportacao"
+   ],
+   "hooks_locais": [
+    "useAgendarEmailEmMassa",
+    "useAgendarRelatorioRecorrente",
+    "useAlternarRelatorioAgendado",
+    "useAuth",
+    "useBuscaEmpresas",
+    "useCriarTrabalhoImportacao",
+    "useDebounce",
+    "useDeviceDetection",
+    "useErrorReporter",
+    "useModelosEmail",
+    "useNavigationStack",
+    "useRelatoriosAgendadosLista",
+    "useSalvarRelatorioPersonalizado",
+    "useSimularReativacao",
+    "useTrabalhosImportacao"
+   ],
+   "tabelas": [
+    "companies",
+    "error_logs",
+    "import_jobs",
+    "interaction_templates",
+    "scheduled_reports"
+   ],
+   "rpcs": [
+    "create_import_job",
+    "create_reactivation_campaign",
+    "save_custom_report",
+    "schedule_mass_email",
+    "schedule_recurring_report"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -25185,6 +26657,7 @@
     "useDecidirStaging",
     "useDeviceDetection",
     "useErrorReporter",
+    "useInvalidarCarteira",
     "useMinhaCarteiraLista",
     "useMinhasVagas",
     "usePesquisaExistencia",
@@ -25224,6 +26697,91 @@
     "status"
    ],
    "arquivos_puxados": 44
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "Admin"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/rodizio-acoes",
+   "componente": "RodizioAcoes",
+   "arquivo": "src/pages/RodizioAcoes.tsx",
+   "definida_em": "src/app/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useBuscarClientesRodizio",
+    "useBuscarEmpresas",
+    "useCallback",
+    "useContext",
+    "useDefinirRodizioLiberado",
+    "useDeviceDetection",
+    "useDiagnosticoFunctions",
+    "useEffect",
+    "useErrorReporter",
+    "useEstadoRotacao",
+    "useIsAdmin",
+    "useLocation",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRodizioLiberado",
+    "useRotacionarCliente",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useState",
+    "useVincularBitrix"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useBuscarClientesRodizio",
+    "useBuscarEmpresas",
+    "useDefinirRodizioLiberado",
+    "useDeviceDetection",
+    "useDiagnosticoFunctions",
+    "useErrorReporter",
+    "useEstadoRotacao",
+    "useIsAdmin",
+    "useRodizioLiberado",
+    "useRotacionarCliente",
+    "useRpcCatalog",
+    "useRunRpc",
+    "useVincularBitrix"
+   ],
+   "tabelas": [
+    "companies",
+    "config_regras_negocio",
+    "customer_rotation_state",
+    "customers",
+    "error_logs"
+   ],
+   "rpcs": [
+    "has_role",
+    "rodizio_closer_rotacionar_cliente",
+    "rodizio_definir_liberado",
+    "rodizio_sdr_rotacionar_cliente",
+    "sync_bitrix_company",
+    "validar_functions_implementacao"
+   ],
+   "edges": [
+    "validate-access"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "closer",
+    "sdr",
+    "status"
+   ],
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -26329,6 +27887,24 @@
    "resolve_para": "src/pages/ABM.tsx"
   },
   {
+   "rotulo": "Ações do rodízio",
+   "destino": "/rodizio-acoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/RodizioAcoes.tsx"
+  },
+  {
+   "rotulo": "Agenda e documentos",
+   "destino": "/agenda-documentos",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/AgendaDocumentos.tsx"
+  },
+  {
    "rotulo": "Análise PNL",
    "destino": "/nlp-analytics",
    "grupo": null,
@@ -26410,6 +27986,15 @@
    "resolve_para": "src/pages/Automacoes.tsx"
   },
   {
+   "rotulo": "Avaliação de parceiros",
+   "destino": "/avaliacao-parceiros",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/AvaliacaoParceiros.tsx"
+  },
+  {
    "rotulo": "BI Avançado",
    "destino": "/bi",
    "grupo": null,
@@ -26435,6 +28020,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/Cadastro.tsx"
+  },
+  {
+   "rotulo": "Cadências e automações",
+   "destino": "/cadencias-automacoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/CadenciasAutomacoes.tsx"
   },
   {
    "rotulo": "Calendário",
@@ -26473,6 +28067,24 @@
    "resolve_para": "src/pages/AdminCarteira.tsx"
   },
   {
+   "rotulo": "Carteira em lote",
+   "destino": "/carteira-lote",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/CarteiraLote.tsx"
+  },
+  {
+   "rotulo": "Central de notificações",
+   "destino": "/central-notificacoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/CentralNotificacoes.tsx"
+  },
+  {
    "rotulo": "Clientes 360",
    "destino": "/clientes",
    "grupo": null,
@@ -26507,6 +28119,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
    "resolve_para": "src/pages/Configuracoes.tsx"
+  },
+  {
+   "rotulo": "Console de dados",
+   "destino": "/admin/console-dados",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/AdminConsoleDados.tsx"
   },
   {
    "rotulo": "Contas do Workspace",
@@ -26633,6 +28254,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/EventosCliente.tsx"
+  },
+  {
+   "rotulo": "Exportações e auditoria",
+   "destino": "/exportacoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/Exportacoes.tsx"
   },
   {
    "rotulo": "Feature Flags",
@@ -26846,6 +28476,15 @@
    "resolve_para": "src/pages/Metas.tsx"
   },
   {
+   "rotulo": "Meu dia",
+   "destino": "/meu-dia",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/MeuDia.tsx"
+  },
+  {
    "rotulo": "Minha carteira",
    "destino": "/minha-carteira",
    "grupo": null,
@@ -26853,6 +28492,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/MinhaCarteira.tsx"
+  },
+  {
+   "rotulo": "Modelos e webhooks",
+   "destino": "/modelos-webhooks",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/ModelosWebhooks.tsx"
   },
   {
    "rotulo": "Negociação",
@@ -26916,6 +28564,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/admin/Observability.tsx"
+  },
+  {
+   "rotulo": "Oportunidades",
+   "destino": "/oportunidades",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/Oportunidades.tsx"
   },
   {
    "rotulo": "Otimização de territórios",
@@ -26990,6 +28647,15 @@
    "resolve_para": "src/pages/QualidadeCadastral.tsx"
   },
   {
+   "rotulo": "Qualidade do cadastro",
+   "destino": "/qualidade-cadastro",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/QualidadeCadastro.tsx"
+  },
+  {
    "rotulo": "Qualificação",
    "destino": "qualificacao",
    "grupo": null,
@@ -27008,6 +28674,24 @@
    "resolve_para": "src/pages/AdminReadiness.tsx"
   },
   {
+   "rotulo": "Recálculos",
+   "destino": "/recalculos",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/Recalculos.tsx"
+  },
+  {
+   "rotulo": "Relatórios agendados",
+   "destino": "/relatorios-agendados",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/RelatoriosAgendados.tsx"
+  },
+  {
    "rotulo": "Rodízio",
    "destino": "/rodizio",
    "grupo": null,
@@ -27015,6 +28699,24 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/Rodizio.tsx"
+  },
+  {
+   "rotulo": "Rotinas de parceiros",
+   "destino": "/parceiros-rotinas",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/ParceirosRotinas.tsx"
+  },
+  {
+   "rotulo": "Rotinas do sistema",
+   "destino": "/admin/sistema",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/AdminSistema.tsx"
   },
   {
    "rotulo": "Saúde das automações",
@@ -27152,6 +28854,7 @@
   "AdminComponentGallery": "src/pages/admin/ComponentGallery.tsx",
   "AdminConexoes": "src/pages/AdminConexoes.tsx",
   "AdminConexoesLogs": "src/pages/AdminConexoesLogs.tsx",
+  "AdminConsoleDados": "src/pages/AdminConsoleDados.tsx",
   "AdminDashboard": "src/pages/AdminDashboard.tsx",
   "AdminEmailDiagnostics": "src/pages/AdminEmailDiagnostics.tsx",
   "AdminErrorBudget": "src/pages/admin/ErrorBudget.tsx",
@@ -27166,15 +28869,18 @@
   "AdminSchemaDrift": "src/pages/AdminSchemaDrift.tsx",
   "AdminSecretsManagement": "src/pages/AdminSecretsManagement.tsx",
   "AdminSegurancaPage": "src/pages/admin/AdminSegurancaPage.tsx",
+  "AdminSistema": "src/pages/AdminSistema.tsx",
   "AdminTelemetria": "src/pages/AdminTelemetria.tsx",
   "AdminVoiceDiagnostics": "src/pages/AdminVoiceDiagnostics.tsx",
   "AdvancedAnalyticsTab": "src/components/analytics/AdvancedAnalyticsTab.tsx",
+  "AgendaDocumentos": "src/pages/AgendaDocumentos.tsx",
   "Analytics": "src/pages/Analytics.tsx",
   "AprovacoesFollowUp": "src/pages/AprovacoesFollowUp.tsx",
   "AskCrmChat": "src/components/ask-crm/AskCrmChat.tsx",
   "Assistente": "src/pages/Assistente.tsx",
   "Auth": "src/pages/Auth.tsx",
   "Automacoes": "src/pages/Automacoes.tsx",
+  "AvaliacaoParceiros": "src/pages/AvaliacaoParceiros.tsx",
   "BIAvancado": "src/pages/BIAvancado.tsx",
   "BadgesWidget": "src/components/gamification/BadgesWidget.tsx",
   "BattleCardDetailPage": "src/pages/BattleCardDetail.tsx",
@@ -27187,9 +28893,12 @@
   "CRMRelationshipAudit": "src/pages/CRMRelationshipAuditPage.tsx",
   "Cadastro": "src/pages/Cadastro.tsx",
   "CadenceAlertWidget": "src/components/contact-detail/CadenceAlertWidget.tsx",
+  "CadenciasAutomacoes": "src/pages/CadenciasAutomacoes.tsx",
   "Calendario": "src/pages/Calendario.tsx",
   "Campanhas": "src/pages/Campanhas.tsx",
   "Carteira": "src/pages/Carteira.tsx",
+  "CarteiraLote": "src/pages/CarteiraLote.tsx",
+  "CentralNotificacoes": "src/pages/CentralNotificacoes.tsx",
   "ChurnPredictionPanel": "src/components/analytics/ChurnPredictionPanel.tsx",
   "ChurnPredictionsWidget": "src/components/contact-detail/ChurnPredictionsWidget.tsx",
   "ChurnRiskReportWidget": "src/components/dashboard/widgets/ChurnRiskReportWidget.tsx",
@@ -27249,6 +28958,7 @@
   "ErpViewer": "src/pages/ErpViewer.tsx",
   "EventosCliente": "src/pages/EventosCliente.tsx",
   "ExecutiveKpisWidget": "src/components/dashboard/widgets/ExecutiveKpisWidget.tsx",
+  "Exportacoes": "src/pages/Exportacoes.tsx",
   "ExternalContactLookupDialog": "src/components/contacts/ExternalContactLookupDialog.tsx",
   "Ficha360": "src/pages/Ficha360.tsx",
   "FilaInteligenciaComercial": "src/pages/FilaInteligenciaComercial.tsx",
@@ -27290,7 +29000,9 @@
   "MarketingHub": "src/pages/MarketingHub.tsx",
   "MarketingMagnetDetail": "src/pages/MarketingMagnetDetail.tsx",
   "Metas": "src/pages/Metas.tsx",
+  "MeuDia": "src/pages/MeuDia.tsx",
   "MinhaCarteira": "src/pages/MinhaCarteira.tsx",
+  "ModelosWebhooks": "src/pages/ModelosWebhooks.tsx",
   "MonthlyReportWidget": "src/components/analytics/MonthlyReportWidget.tsx",
   "NLPAnalytics": "src/pages/NLPAnalytics.tsx",
   "NLPAnalyticsPanel": "src/components/analytics/NLPAnalyticsPanel.tsx",
@@ -27304,9 +29016,11 @@
   "Nurturing": "src/pages/Nurturing.tsx",
   "Onboarding": "src/pages/Onboarding.tsx",
   "OnboardingTourWrapper": "src/components/onboarding/OnboardingTourWrapper.tsx",
+  "Oportunidades": "src/pages/Oportunidades.tsx",
   "OptimalContactWindowsWidget": "src/components/company-detail/OptimalContactWindowsWidget.tsx",
   "PWAShell": "src/components/pwa/PWAComponents.tsx",
   "Parceiros": "src/pages/Parceiros.tsx",
+  "ParceirosRotinas": "src/pages/ParceirosRotinas.tsx",
   "PendingFollowupsWidget": "src/components/dashboard/widgets/PendingFollowupsWidget.tsx",
   "PendingNotificationsWidget": "src/components/dashboard/widgets/PendingNotificationsWidget.tsx",
   "PerfisComportamentais": "src/pages/PerfisComportamentais.tsx",
@@ -27327,16 +29041,19 @@
   "PublicSurvey": "src/pages/PublicSurvey.tsx",
   "PurchasePatternsPanel": "src/components/analytics/PurchasePatternsPanel.tsx",
   "QualidadeCadastral": "src/pages/QualidadeCadastral.tsx",
+  "QualidadeCadastro": "src/pages/QualidadeCadastro.tsx",
   "QuickActionsWidget": "src/components/company-detail/QuickActionsWidget.tsx",
   "QuickDistributeWidget": "src/components/lead-routing/QuickDistributeWidget.tsx",
   "QuotaStatusWidget": "src/components/gamification/QuotaStatusWidget.tsx",
   "RFMAnalysisPanel": "src/components/analytics/RFMAnalysisPanel.tsx",
+  "Recalculos": "src/pages/Recalculos.tsx",
   "RecommendationAudit": "src/pages/RecommendationAudit.tsx",
   "RelationshipEvolutionChart": "src/components/dashboard/DashboardCharts.tsx",
   "RelationshipKPIsDashboard": "src/components/crm/RelationshipKPIsDashboard.tsx",
   "RelationshipScoreChart": "src/components/dashboard/DashboardCharts.tsx",
   "RelationshipStatsPanel": "src/components/dashboard/RelationshipStatsPanel.tsx",
   "RelatorioContato": "src/pages/RelatorioContato.tsx",
+  "RelatoriosAgendados": "src/pages/RelatoriosAgendados.tsx",
   "ReportBuilder": "src/pages/ReportBuilder.tsx",
   "ReportsTab": "src/components/analytics/ReportsTab.tsx",
   "RequireAdminLazy": "src/components/admin/RequireAdmin.tsx",
@@ -27344,6 +29061,7 @@
   "RevOpsPage": "src/pages/RevOps.tsx",
   "RfmExternalDashboard": "src/components/analytics/RfmExternalDashboard.tsx",
   "Rodizio": "src/pages/Rodizio.tsx",
+  "RodizioAcoes": "src/pages/RodizioAcoes.tsx",
   "RolePermissionsPage": "src/pages/RolePermissionsPage.tsx",
   "RolesPage": "src/pages/RolesPage.tsx",
   "RoutingMetricsTab": "src/components/lead-routing/tabs/RoutingMetricsTab.tsx",

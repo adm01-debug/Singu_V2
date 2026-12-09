@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1228,
+ "migrations": 1232,
  "seeds": [],
  "avisos": [
-  "348 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "349 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -252,6 +252,7 @@
   "add_tag",
   "advanced_company_search",
   "aggregate_nlp_to_company",
+  "anonymize_customer_data_lgpd",
   "approve_follow_up",
   "assert_alert_access",
   "assert_cadence_access",
@@ -269,6 +270,7 @@
   "assert_reminder_access",
   "assert_self_user_id",
   "assert_task_access",
+  "assert_user_goal_access",
   "assert_violation_access",
   "assert_visit_access",
   "assign_territory",
@@ -405,6 +407,7 @@
   "export_companies_csv",
   "export_companies_csv_v2",
   "export_contacts_csv",
+  "export_customer_data_lgpd",
   "find_cheapest_model",
   "find_companies_same_city",
   "find_contacts_by_role",
@@ -698,6 +701,7 @@
   "persist_company_composite",
   "persist_lead_score_results",
   "persist_rfm_analysis",
+  "predict_churn",
   "process_contact_cadence_audit",
   "process_contact_preferences_audit",
   "process_contact_relatives_audit",
@@ -842,6 +846,7 @@
   "update_contact_search_vector",
   "update_deal_amount",
   "update_deal_status",
+  "update_goal_progress",
   "update_nlp_updated_at_column",
   "update_territory",
   "update_uapi_sessions_updated_at",
@@ -8490,7 +8495,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
     "automation-runner"
@@ -9927,11 +9932,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "cadence_steps": {
    "colunas": {
@@ -10353,13 +10358,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_calendar_events_updated_at"
    ],
    "sem_rls": true,
-   "nao_usada": true
+   "nao_usada": false
   },
   "call_logs": {
    "colunas": {
@@ -11767,14 +11772,14 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_carrier_qualification_config_updated_at",
     "trg_protect_carrier_qualification_config_delete"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "carrier_score_history": {
    "colunas": {
@@ -16147,7 +16152,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 29,
+   "usada_no_front": 40,
    "usada_em_edges": [
     "ai-assistant",
     "coop004-pacs-report",
@@ -16452,7 +16457,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "trg_singu_sync_company_address"
@@ -17690,11 +17695,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "company_stakeholder_map": {
    "colunas": {
@@ -18485,7 +18490,7 @@
      "price_level"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_competitors_updated"
@@ -18547,7 +18552,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -23922,11 +23927,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "contact_time_analysis": {
    "colunas": {
@@ -24975,7 +24980,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 69,
+   "usada_no_front": 75,
    "usada_em_edges": [
     "_shared",
     "ai-assistant",
@@ -25999,7 +26004,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -28884,11 +28889,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "customer_sdr_history": {
    "colunas": {
@@ -29139,11 +29144,11 @@
     "survey_type": "string",
     "tags": "string[] | null"
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "customers": {
    "colunas": {
@@ -29558,7 +29563,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -32126,7 +32131,7 @@
      "titulo"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "abm-account-scorer",
     "comissoes-gestao",
@@ -34851,7 +34856,7 @@
      "file_type"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "trg_documents_updated_at"
@@ -34951,11 +34956,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": true,
-   "nao_usada": true
+   "nao_usada": false
   },
   "economic_groups": {
    "colunas": {
@@ -35041,13 +35046,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_economic_groups_updated_at"
    ],
    "sem_rls": true,
-   "nao_usada": true
+   "nao_usada": false
   },
   "email_campaigns": {
    "colunas": {
@@ -40517,11 +40522,11 @@
     "success_rows": "number | null",
     "total_rows": "number | null"
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "inactivity_alerts": {
    "colunas": {
@@ -42292,7 +42297,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "trg_interaction_templates_updated_at"
@@ -42769,7 +42774,7 @@
      "updated_at"
     ]
    },
-   "usada_no_front": 53,
+   "usada_no_front": 55,
    "usada_em_edges": [
     "_shared",
     "abm-account-scorer",
@@ -49092,11 +49097,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "message_templates": {
    "colunas": {
@@ -49208,13 +49213,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_message_templates_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "metaprogram_analysis": {
    "colunas": {
@@ -49722,11 +49727,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "mql_classifications": {
    "colunas": {
@@ -50973,7 +50978,7 @@
      "read_at"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "_shared",
     "send-push-notification",
@@ -51004,11 +51009,11 @@
     "score": "number | null",
     "sent_at": "string | null"
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "nurturing_enrollments": {
    "colunas": {
@@ -54541,7 +54546,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "generate-offer-suggestions",
     "sync-product-catalog"
@@ -54814,7 +54819,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 15,
+   "usada_no_front": 16,
    "usada_em_edges": [
     "comissoes-gestao",
     "health",
@@ -55721,7 +55726,7 @@
      "quantity"
     ]
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "client-notifications",
     "generate-offer-suggestions",
@@ -56177,13 +56182,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_quick_notes_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "quote_sync_logs": {
    "colunas": {
@@ -57840,11 +57845,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "report_executions": {
    "colunas": {},
@@ -60332,13 +60337,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_sales_cadences_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sales_forecasts": {
    "colunas": {
@@ -60434,13 +60439,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_sales_forecasts_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sales_goals": {
    "colunas": {
@@ -60551,13 +60556,13 @@
      "updated_at"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_sales_goals_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sales_opportunities": {
    "colunas": {
@@ -60715,13 +60720,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_sales_opportunities_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sales_playbooks": {
    "colunas": {
@@ -62215,11 +62220,11 @@
     "report_type": "string",
     "schedule_cron": "string"
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "scheduled_visits": {
    "colunas": {
@@ -65564,11 +65569,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sleight_of_mouth_examples": {
    "colunas": {},
@@ -70830,14 +70835,14 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_protect_qualification_config_delete",
     "trg_supplier_qualification_config_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "supplier_risk_assessments": {
    "colunas": {
@@ -72824,7 +72829,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -75273,13 +75278,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_user_goals_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "user_known_devices": {
    "colunas": {
@@ -75962,7 +75967,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -77214,11 +77219,11 @@
     "secret": "string | null",
     "url": "string"
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "weekly_challenges": {
    "colunas": {
@@ -83418,7 +83423,62 @@
    "usada_em": 1
   },
   {
+   "nome": "add_quick_note",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "add_to_economic_group",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "advance_lead_status",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "apply_template",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "archive_note",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "assign_company_to_territory",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "assign_salesperson",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "atribuir_sdr_cliente",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "attach_document",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "atualizar_apelido",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "atualizar_apelidos_batch",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "auto_assign_territory",
    "definida": false,
    "usada_em": 1
   },
@@ -83428,7 +83488,27 @@
    "usada_em": 1
   },
   {
+   "nome": "batch_recalculate_lead_scores",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "bulk_add_tag",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "bulk_assign_salesperson",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "bulk_schedule_followups",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "bulk_update_status",
    "definida": true,
    "usada_em": 1
   },
@@ -83450,6 +83530,11 @@
   {
    "nome": "calculate_closing_score",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "calculate_goal_progress",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83484,6 +83569,11 @@
   },
   {
    "nome": "check_ai_gateway_budget",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "check_contact_health_alerts",
    "definida": true,
    "usada_em": 1
   },
@@ -83523,6 +83613,16 @@
    "usada_em": 1
   },
   {
+   "nome": "complete_reminder",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "complete_reminder_simples",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "complete_sequence_email_delivery",
    "definida": true,
    "usada_em": 1
@@ -83558,6 +83658,81 @@
    "usada_em": 1
   },
   {
+   "nome": "create_automation_rule_v2",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_cadence",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_calendar_event",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_customer",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_economic_group",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_import_job",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_interaction_template",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_meeting",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_notification",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_reactivation_campaign",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_reminder_vinculos",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_sales_opportunity",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_smart_reminder",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_user_goal",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "create_webhook",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "cs_renewal_pipeline",
    "definida": true,
    "usada_em": 1
@@ -83568,8 +83743,28 @@
    "usada_em": 1
   },
   {
+   "nome": "deactivate_social_media",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "definir_como_filial",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "definir_hierarquia_cooperativa",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "detect_inactive_contacts",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "determine_relationship_stage",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83583,8 +83778,23 @@
    "usada_em": 1
   },
   {
+   "nome": "enroll_in_cadence",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "enroll_lead_score_contact",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "estimate_cost",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "evaluate_alert_rules",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83598,6 +83808,176 @@
    "usada_em": 1
   },
   {
+   "nome": "export_bi_companies",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_bi_interactions",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_companies_batch",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_companies_csv",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_companies_csv_filtros",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_companies_csv_format",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_companies_csv_v2",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_companies_full",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_company_full",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_company_json",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_contacts_csv",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_contacts_csv_por_empresa",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_contacts_to_csv",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_deals_full",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "export_full_backup",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_avaliar_carrier",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_avaliar_fornecedor",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_buscar_carriers",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_buscar_fornecedores",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_carrier_bulk_recalc",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_carrier_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_homologar_carrier",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_homologar_fornecedor",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_recalcular_carrier_score",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_recalcular_supplier_score",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_supplier_bulk_recalc",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_supplier_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_suspend_carrier",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "fn_suspend_supplier",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "generate_pipeline_forecast",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "generate_pre_contact_briefing",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "generate_proposal_number",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "generate_rapport_suggestions",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_access_audit_log",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_ai_gateway_health",
    "definida": true,
    "usada_em": 1
@@ -83605,6 +83985,16 @@
   {
    "nome": "get_ai_gateway_partition_stats",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_audit_history",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_audit_stats",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83758,6 +84148,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_singu_allowed_tables",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_slow_rpc_trend",
    "definida": true,
    "usada_em": 1
@@ -83798,6 +84193,11 @@
    "usada_em": 10
   },
   {
+   "nome": "importar_apelidos_bitrix",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "increment_form_view",
    "definida": true,
    "usada_em": 1
@@ -83833,6 +84233,11 @@
    "usada_em": 1
   },
   {
+   "nome": "log_activity",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_audit",
    "definida": true,
    "usada_em": 1
@@ -83843,12 +84248,52 @@
    "usada_em": 1
   },
   {
+   "nome": "log_whatsapp_message_simples",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "log_whatsapp_sent",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "mark_all_notifications_read",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "mark_as_purchased",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "mark_company_reactivated",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "mark_notification_read",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "merge_duplicate_companies",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "persist_lead_score_results",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "persist_rfm_analysis",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "predict_churn",
    "definida": true,
    "usada_em": 1
   },
@@ -83863,8 +84308,38 @@
    "usada_em": 1
   },
   {
+   "nome": "rebalance_portfolio",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "recalcular_rfm_metrics",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "recalculate_all_lead_scores",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "recalculate_rfm_for_company",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "record_buyer_view",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "record_nps_response",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "redistribute_portfolio",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83873,8 +84348,18 @@
    "usada_em": 1
   },
   {
+   "nome": "register_competitive_loss",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "register_email",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "register_nps_response",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83898,6 +84383,16 @@
    "usada_em": 1
   },
   {
+   "nome": "remove_document",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "remove_tag",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "reschedule_followup",
    "definida": true,
    "usada_em": 1
@@ -83913,8 +84408,18 @@
    "usada_em": 1
   },
   {
+   "nome": "resolve_alert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "resolve_alerts_batch",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "resolve_sla_violation",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83923,8 +84428,48 @@
    "usada_em": 1
   },
   {
+   "nome": "rodizio_closer_rotacionar_cliente",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rodizio_definir_liberado",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rodizio_sdr_rotacionar_cliente",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "save_behavioral_profile_if_fresh",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "save_custom_report",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "schedule_automated_task",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "schedule_company_visit",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "schedule_mass_email",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "schedule_recurring_report",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83973,6 +84518,31 @@
    "usada_em": 1
   },
   {
+   "nome": "set_sales_goal",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "singu_delete",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "singu_insert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "singu_query",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "singu_update",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "submit_public_csat_survey",
    "definida": true,
    "usada_em": 1
@@ -83983,8 +84553,48 @@
    "usada_em": 1
   },
   {
+   "nome": "sync_bitrix_company",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "sync_conversation_status",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "toggle_favorite",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "toggle_note_pin",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "track_email_click",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "track_email_open",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "track_magnet_download",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "trigger_workflow_event",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_all_lead_scores",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -83995,6 +84605,56 @@
   {
    "nome": "update_deal_status",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_event_status",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_forecast_actual",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_goal_progress",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_opportunity_status",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_user_goals_progress",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "upsert_company_address_por_id",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "upsert_company_google_maps",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "use_interaction_template",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "use_template",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "validar_functions_implementacao",
+   "definida": false,
    "usada_em": 1
   },
   {

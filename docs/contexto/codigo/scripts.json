@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 326,
+ "total": 330,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -3138,6 +3138,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/whaticket/baixar_conversas_whaticket.py",
+   "descricao": "Arquivo COMPLETO do WhaTicket (somente leitura): todos os atendimentos, o histórico inteiro de cada um,",
+   "linhas": 426,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/whaticket/fontes_whaticket.py",
    "descricao": "Fontes externas da descoberta (só leitura): Bitrix ao vivo (com cache) e backup antigo do staging.",
    "linhas": 179,
@@ -3165,9 +3174,36 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/whaticket/midia_whaticket.py",
+   "descricao": "Anexos do WhaTicket (\"nada para trás\"): processo separado do download do texto, com estado próprio.",
+   "linhas": 257,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_api.py",
+   "descricao": "Cliente SOMENTE LEITURA da API REST do WhaTicket (https://api.whaticket.com/api/v1).",
+   "linhas": 147,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/whaticket/whaticket_lib.py",
    "descricao": "Funções puras do importador do WhaTicket (sem banco, sem rede) — cobertas por test_whaticket.py.",
    "linhas": 276,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_timeline.py",
+   "descricao": "Timeline por contato para leitura por agentes de IA (funções puras + escrita dos arquivos).",
+   "linhas": 126,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

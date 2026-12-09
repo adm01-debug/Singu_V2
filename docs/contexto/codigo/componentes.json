@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1167,
+ "total": 1279,
  "orfaos": 20,
  "nomes_duplicados": {
   "ABM": [
@@ -44,6 +44,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/AdminConexoesLogs.tsx"
   ],
+  "AdminConsoleDados": [
+   "src/app/lazyPages.tsx",
+   "src/pages/AdminConsoleDados.tsx"
+  ],
   "AdminDashboard": [
    "src/app/lazyPages.tsx",
    "src/pages/AdminDashboard.tsx"
@@ -76,9 +80,17 @@
    "src/app/lazyPages.tsx",
    "src/pages/admin/AdminSegurancaPage.tsx"
   ],
+  "AdminSistema": [
+   "src/app/lazyPages.tsx",
+   "src/pages/AdminSistema.tsx"
+  ],
   "AdminVoiceDiagnostics": [
    "src/app/lazyPages.tsx",
    "src/pages/AdminVoiceDiagnostics.tsx"
+  ],
+  "AgendaDocumentos": [
+   "src/app/lazyPages.tsx",
+   "src/pages/AgendaDocumentos.tsx"
   ],
   "Analytics": [
    "src/app/lazyPages.tsx",
@@ -100,6 +112,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/Automacoes.tsx"
   ],
+  "AvaliacaoParceiros": [
+   "src/app/lazyPages.tsx",
+   "src/pages/AvaliacaoParceiros.tsx"
+  ],
   "BIAvancado": [
    "src/app/lazyPages.tsx",
    "src/pages/BIAvancado.tsx"
@@ -116,6 +132,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/Cadastro.tsx"
   ],
+  "CadenciasAutomacoes": [
+   "src/app/lazyPages.tsx",
+   "src/pages/CadenciasAutomacoes.tsx"
+  ],
   "Calendario": [
    "src/app/lazyPages.tsx",
    "src/pages/Calendario.tsx"
@@ -127,6 +147,14 @@
   "Carteira": [
    "src/app/lazyPages.tsx",
    "src/pages/Carteira.tsx"
+  ],
+  "CarteiraLote": [
+   "src/app/lazyPages.tsx",
+   "src/pages/CarteiraLote.tsx"
+  ],
+  "CentralNotificacoes": [
+   "src/app/lazyPages.tsx",
+   "src/pages/CentralNotificacoes.tsx"
   ],
   "ChurnRiskWidget": [
    "src/components/contact-detail/ChurnRiskWidget.tsx",
@@ -223,6 +251,10 @@
   "EventosCliente": [
    "src/app/lazyPages.tsx",
    "src/pages/EventosCliente.tsx"
+  ],
+  "Exportacoes": [
+   "src/app/lazyPages.tsx",
+   "src/pages/Exportacoes.tsx"
   ],
   "Ficha360": [
    "src/app/lazyPages.tsx",
@@ -324,9 +356,17 @@
    "src/app/lazyPages.tsx",
    "src/pages/Metas.tsx"
   ],
+  "MeuDia": [
+   "src/app/lazyPages.tsx",
+   "src/pages/MeuDia.tsx"
+  ],
   "MinhaCarteira": [
    "src/app/lazyPages.tsx",
    "src/pages/MinhaCarteira.tsx"
+  ],
+  "ModelosWebhooks": [
+   "src/app/lazyPages.tsx",
+   "src/pages/ModelosWebhooks.tsx"
   ],
   "MotivationsSubTab": [
    "src/components/contact-detail/behavioral-tab/MotivationsSubTab.tsx",
@@ -364,9 +404,17 @@
    "src/app/lazyPages.tsx",
    "src/pages/Onboarding.tsx"
   ],
+  "Oportunidades": [
+   "src/app/lazyPages.tsx",
+   "src/pages/Oportunidades.tsx"
+  ],
   "Parceiros": [
    "src/app/lazyPages.tsx",
    "src/pages/Parceiros.tsx"
+  ],
+  "ParceirosRotinas": [
+   "src/app/lazyPages.tsx",
+   "src/pages/ParceirosRotinas.tsx"
   ],
   "PerfisComportamentais": [
    "src/app/lazyPages.tsx",
@@ -408,12 +456,20 @@
    "src/app/lazyPages.tsx",
    "src/pages/QualidadeCadastral.tsx"
   ],
+  "QualidadeCadastro": [
+   "src/app/lazyPages.tsx",
+   "src/pages/QualidadeCadastro.tsx"
+  ],
   "React": [
    "src/components/gamification/BadgesWidget.tsx",
    "src/components/gamification/GoalsDashboardWidget.tsx",
    "src/components/gamification/LeaderboardWidget.tsx",
    "src/components/gamification/QuotaStatusWidget.tsx",
    "src/components/gamification/UserGoalsWidget.tsx"
+  ],
+  "Recalculos": [
+   "src/app/lazyPages.tsx",
+   "src/pages/Recalculos.tsx"
   ],
   "RecommendationAudit": [
    "src/app/lazyPages.tsx",
@@ -427,6 +483,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/RelatorioContato.tsx"
   ],
+  "RelatoriosAgendados": [
+   "src/app/lazyPages.tsx",
+   "src/pages/RelatoriosAgendados.tsx"
+  ],
   "ReportBuilder": [
    "src/app/lazyPages.tsx",
    "src/pages/ReportBuilder.tsx"
@@ -439,6 +499,10 @@
    "src/app/lazyPages.tsx",
    "src/pages/Rodizio.tsx"
   ],
+  "RodizioAcoes": [
+   "src/app/lazyPages.tsx",
+   "src/pages/RodizioAcoes.tsx"
+  ],
   "RolePermissionsPage": [
    "src/app/lazyPages.tsx",
    "src/pages/RolePermissionsPage.tsx"
@@ -450,6 +514,11 @@
   "SSOCallbackPage": [
    "src/app/lazyPages.tsx",
    "src/pages/SSOCallbackPage.tsx"
+  ],
+  "SeletorEmpresa": [
+   "src/components/cadencias-automacoes/SeletorEmpresa.tsx",
+   "src/components/notificacoes-eventos/SeletorEmpresa.tsx",
+   "src/components/qualidade-cadastro/SeletorEntidade.tsx"
   ],
   "SentimentTrendChart": [
    "src/components/contact-detail/SentimentTrendChart.tsx",
@@ -587,7 +656,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 252,
+   "linhas": 268,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
@@ -614,6 +683,7 @@
     "AdminComponentGallery",
     "AdminConexoes",
     "AdminConexoesLogs",
+    "AdminConsoleDados",
     "AdminDashboard",
     "AdminEmailDiagnostics",
     "AdminErrorBudget",
@@ -628,21 +698,27 @@
     "AdminSchemaDrift",
     "AdminSecretsManagement",
     "AdminSegurancaPage",
+    "AdminSistema",
     "AdminTelemetria",
     "AdminVoiceDiagnostics",
+    "AgendaDocumentos",
     "Analytics",
     "AprovacoesFollowUp",
     "Assistente",
     "Auth",
     "Automacoes",
+    "AvaliacaoParceiros",
     "BIAvancado",
     "BattleCardDetailPage",
     "BibliotecaRelatorios",
     "CRMRelationshipAudit",
     "Cadastro",
+    "CadenciasAutomacoes",
     "Calendario",
     "Campanhas",
     "Carteira",
+    "CarteiraLote",
+    "CentralNotificacoes",
     "Clientes",
     "Comissoes",
     "CompanyProfileAnalytics",
@@ -669,6 +745,7 @@
     "EnrichmentPage",
     "ErpViewer",
     "EventosCliente",
+    "Exportacoes",
     "Ficha360",
     "FilaInteligenciaComercial",
     "ForecastingPage",
@@ -696,7 +773,9 @@
     "MarketingHub",
     "MarketingMagnetDetail",
     "Metas",
+    "MeuDia",
     "MinhaCarteira",
+    "ModelosWebhooks",
     "NLPAnalytics",
     "NPS",
     "Network",
@@ -706,8 +785,10 @@
     "NovidadesProdutos",
     "Nurturing",
     "Onboarding",
+    "Oportunidades",
     "PWAShell",
     "Parceiros",
+    "ParceirosRotinas",
     "PerfisComportamentais",
     "Performance",
     "PermissionsPage",
@@ -721,13 +802,17 @@
     "PublicSignaturePage",
     "PublicSurvey",
     "QualidadeCadastral",
+    "QualidadeCadastro",
+    "Recalculos",
     "RecommendationAudit",
     "RelatorioContato",
+    "RelatoriosAgendados",
     "ReportBuilder",
     "RequireAdminLazy",
     "ResetPassword",
     "RevOpsPage",
     "Rodizio",
+    "RodizioAcoes",
     "RolePermissionsPage",
     "RolesPage",
     "SSOCallbackPage",
@@ -749,7 +834,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 212,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -1007,6 +1092,23 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useAiGatewayPartitionStats"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/AjusteEstoqueCard.tsx",
+   "exports": [
+    "AjusteEstoqueCard"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRotina",
+    "useProdutosEstoque"
    ],
    "tabelas": [],
    "edges": [],
@@ -1350,6 +1452,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/ExecutarAutomacaoCard.tsx",
+   "exports": [
+    "ExecutarAutomacaoCard"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRotina",
+    "useRegrasAtivas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/InsightFeedbackTrendChart.tsx",
    "exports": [
     "InsightFeedbackTrendChart"
@@ -1432,6 +1551,22 @@
    "orfao": true
   },
   {
+   "arquivo": "src/components/admin/PrivacidadeCard.tsx",
+   "exports": [
+    "PrivacidadeCard"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRotina"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/RequireAdmin.tsx",
    "exports": [
     "RequireAdmin"
@@ -1441,6 +1576,36 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/ResultadoRotina.tsx",
+   "exports": [
+    "ResultadoRotina"
+   ],
+   "export_default": null,
+   "linhas": 22,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 9,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/RotinaCard.tsx",
+   "exports": [
+    "RotinaCard"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRotina"
    ],
    "tabelas": [],
    "edges": [],
@@ -1472,7 +1637,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -1575,6 +1740,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/StatusWhatsappCard.tsx",
+   "exports": [
+    "StatusWhatsappCard"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRotina"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/SystemHealthWidget.tsx",
    "exports": [
     "SystemHealthWidget"
@@ -1621,6 +1802,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/VerificacaoParceirosCard.tsx",
+   "exports": [
+    "VerificacaoParceirosCard"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRotina"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/VoiceAITestPanel.tsx",
    "exports": [
     "VoiceAITestPanel"
@@ -1635,6 +1832,127 @@
     "voice-agent",
     "voice-to-text"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/AgendaPanel.tsx",
+   "exports": [
+    "AgendaPanel"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useCriarEvento",
+    "useEventosProximos"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/AlertasAvisosPanel.tsx",
+   "exports": [
+    "AlertasAvisosPanel"
+   ],
+   "export_default": null,
+   "linhas": 87,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useAlertasPendentes",
+    "useCriarAviso",
+    "useResolverAlerta"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/AtividadePanel.tsx",
+   "exports": [
+    "AtividadePanel"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useRegistrarAtividade"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/CustoIaPanel.tsx",
+   "exports": [
+    "CustoIaPanel"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useEstimarCusto",
+    "useModelosIa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/DocumentosPanel.tsx",
+   "exports": [
+    "DocumentosPanel"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useAnexarDocumento",
+    "useDocumentosRecentes",
+    "useRemoverDocumento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/ModelosPropostasPanel.tsx",
+   "exports": [
+    "ModelosPropostasPanel"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useAplicarModelo",
+    "useModelosMensagem",
+    "useReservarNumeroProposta"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/agenda-documentos/NpsPanel.tsx",
+   "exports": [
+    "NpsPanel"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "dominio": "components/agenda-documentos",
+   "hooks_locais": [
+    "useNpsPendentes",
+    "useRegistrarNps"
+   ],
+   "tabelas": [],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -2552,6 +2870,69 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/avaliacao-parceiros/AvaliarDialog.tsx",
+   "exports": [
+    "AvaliarDialog"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "dominio": "components/avaliacao-parceiros",
+   "hooks_locais": [
+    "useAvaliarParceiro"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/avaliacao-parceiros/HomologarDialog.tsx",
+   "exports": [
+    "HomologarDialog"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "dominio": "components/avaliacao-parceiros",
+   "hooks_locais": [
+    "useHomologarParceiro"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/avaliacao-parceiros/ParceirosTabela.tsx",
+   "exports": [
+    "AcaoParceiro",
+    "ParceirosTabela"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "dominio": "components/avaliacao-parceiros",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/avaliacao-parceiros/SuspenderDialog.tsx",
+   "exports": [
+    "SuspenderDialog"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "dominio": "components/avaliacao-parceiros",
+   "hooks_locais": [
+    "useSuspenderParceiro"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/bi/BiLayoutEditor.tsx",
    "exports": [
     "BiLayoutEditor",
@@ -2712,6 +3093,129 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/CadenciaFormDialog.tsx",
+   "exports": [
+    "CadenciaFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 149,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useCriarCadencia"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/CadenciasTab.tsx",
+   "exports": [
+    "CadenciasTab"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useCadencias",
+    "useInscricoes",
+    "useNomesEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/EventoWorkflowCard.tsx",
+   "exports": [
+    "EventoWorkflowCard"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useAuth",
+    "useEventosWorkflow",
+    "useNomesEmpresas",
+    "useRegistrarEventoWorkflow"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/InscreverCadenciaDialog.tsx",
+   "exports": [
+    "InscreverCadenciaDialog"
+   ],
+   "export_default": null,
+   "linhas": 114,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useAuth",
+    "useContatosDaEmpresa",
+    "useInscreverNaCadencia"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/RegrasTab.tsx",
+   "exports": [
+    "RegrasTab"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useCriarRegraV2",
+    "useRegrasAutomacao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/SeletorEmpresa.tsx",
+   "exports": [
+    "SeletorEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useEmpresasDoUsuario"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cadencias-automacoes/TarefaAgendadaCard.tsx",
+   "exports": [
+    "TarefaAgendadaCard"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "dominio": "components/cadencias-automacoes",
+   "hooks_locais": [
+    "useAgendarTarefaAutomatica",
+    "useAuth",
+    "useNomesEmpresas",
+    "useTarefasAgendadas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -2931,6 +3435,182 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/AcoesLotePainel.tsx",
+   "exports": [
+    "AcoesLotePainel"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useAgendarFollowupsLote",
+    "useAlterarStatusLote",
+    "useAtribuirVendedorLote",
+    "useUsuariosComercial"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/ClienteSdrCard.tsx",
+   "exports": [
+    "ClienteSdrCard"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useAtribuirSdr",
+    "useClienteDaEmpresa",
+    "useCriarCliente",
+    "useUsuariosComercial"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/ConfirmacaoDialog.tsx",
+   "exports": [
+    "ConfirmacaoDialog"
+   ],
+   "export_default": null,
+   "linhas": 61,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/EmpresaPicker.tsx",
+   "exports": [
+    "EmpresaPicker"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useBuscarEmpresas",
+    "useDebounce"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/GrupoEconomicoCard.tsx",
+   "exports": [
+    "GrupoEconomicoCard"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useAdicionarAoGrupo",
+    "useCriarGrupoEconomico",
+    "useGruposEconomicos",
+    "useMembrosGrupo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/HierarquiaCooperativaCard.tsx",
+   "exports": [
+    "HierarquiaCooperativaCard"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useDefinirHierarquia"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/LoteEmpresasCard.tsx",
+   "exports": [
+    "LoteEmpresasCard"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useBuscarEmpresas",
+    "useDebounce"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/MesclarEmpresasCard.tsx",
+   "exports": [
+    "MesclarEmpresasCard"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useMesclarEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/RedistribuicaoCard.tsx",
+   "exports": [
+    "RedistribuicaoCard"
+   ],
+   "export_default": null,
+   "linhas": 163,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "usePerfisDestino",
+    "useRebalanceamento",
+    "useRedistribuirCarteira",
+    "useTotalMinhasEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/carteira-lote/TerritorioCard.tsx",
+   "exports": [
+    "TerritorioCard"
+   ],
+   "export_default": null,
+   "linhas": 91,
+   "dominio": "components/carteira-lote",
+   "hooks_locais": [
+    "useAtribuirTerritorio",
+    "useAuth",
+    "useEnderecosEmpresa",
+    "useSugestaoTerritorioPorUf",
+    "useTerritorios"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -3595,13 +4275,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/company-detail/CompanyNotesNpsCard.tsx",
+   "exports": [
+    "CompanyNotesNpsCard"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useNotasNpsAcoes",
+    "useNotasRapidas",
+    "useRespostasNps"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/company-detail/CompanyProfileCard.tsx",
    "exports": [
     "CompanyProfileCard",
     "CompanyProfileCardProps"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 277,
    "dominio": "components/company-detail",
    "hooks_locais": [],
    "tabelas": [],
@@ -3615,7 +4313,7 @@
     "CompanyQuickActionsPanel"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 167,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useAcoesEmpresa",
@@ -3649,7 +4347,7 @@
     "CompanyStructureCard"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 66,
    "dominio": "components/company-detail",
    "hooks_locais": [
     "useAcoesEstrutura",
@@ -3989,6 +4687,64 @@
    "hooks_locais": [
     "useUnifiedCommunicationHistory"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/company-detail/TornarEnderecoPrincipalButton.tsx",
+   "exports": [
+    "TornarEnderecoPrincipalButton"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "dominio": "components/company-detail",
+   "hooks_locais": [
+    "useTornarEnderecoPrincipal"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/console-dados/ConsultaForm.tsx",
+   "exports": [
+    "ConsultaForm"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "dominio": "components/console-dados",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/console-dados/EditorLinha.tsx",
+   "exports": [
+    "EditorLinha"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "dominio": "components/console-dados",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/console-dados/ResultadoTabela.tsx",
+   "exports": [
+    "ResultadoTabela"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "dominio": "components/console-dados",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4465,9 +5221,10 @@
     "ChurnPredictionsWidget"
    ],
    "export_default": "ChurnPredictionsWidget",
-   "linhas": 47,
+   "linhas": 56,
    "dominio": "components/contact-detail",
    "hooks_locais": [
+    "useCalcularChurn",
     "useChurnPredictions"
    ],
    "tabelas": [],
@@ -8437,6 +9194,71 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/exportacoes/CartaoExportacao.tsx",
+   "exports": [
+    "CartaoExportacao"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "dominio": "components/exportacoes",
+   "hooks_locais": [
+    "useExecutarExportacao",
+    "useVendedores"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/exportacoes/PainelAuditoria.tsx",
+   "exports": [
+    "PainelAuditoria"
+   ],
+   "export_default": null,
+   "linhas": 175,
+   "dominio": "components/exportacoes",
+   "hooks_locais": [
+    "useHistoricoDoRegistro",
+    "useLogDeAcessos",
+    "useResumoAuditoria"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/exportacoes/PainelExportar.tsx",
+   "exports": [
+    "PainelExportar"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "dominio": "components/exportacoes",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/exportacoes/SeletorEmpresasExport.tsx",
+   "exports": [
+    "SeletorEmpresasExport"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "dominio": "components/exportacoes",
+   "hooks_locais": [
+    "useBuscaEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/favorites/FavoriteToggleButton.tsx",
    "exports": [
     "FavoriteToggleButton"
@@ -10637,6 +11459,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/interactions/EmailEngajamentoPopover.tsx",
+   "exports": [
+    "EmailEngajamentoPopover"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "dominio": "components/interactions",
+   "hooks_locais": [
+    "useEmailEngajamento",
+    "useRegistrarAberturaEmail",
+    "useRegistrarCliqueEmail"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/interactions/ImportPresetsDialog.tsx",
    "exports": [
     "ImportPresetsDialog"
@@ -10975,7 +11815,7 @@
     "InteractionCardMemo"
    ],
    "export_default": "InteractionCardMemo",
-   "linhas": 351,
+   "linhas": 354,
    "dominio": "components/interactions",
    "hooks_locais": [],
    "tabelas": [],
@@ -11202,7 +12042,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 372,
+   "linhas": 388,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -11268,7 +12108,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 270,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -11881,6 +12721,57 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/meu-dia/LembretesPanel.tsx",
+   "exports": [
+    "LembretesPanel"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "dominio": "components/meu-dia",
+   "hooks_locais": [
+    "useLembretesPendentes",
+    "useMeuDiaAcoes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/meu-dia/MetasPanel.tsx",
+   "exports": [
+    "MetasPanel"
+   ],
+   "export_default": null,
+   "linhas": 123,
+   "dominio": "components/meu-dia",
+   "hooks_locais": [
+    "useMetasAcoes",
+    "useMetasPessoais"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/meu-dia/ReunioesPanel.tsx",
+   "exports": [
+    "ReunioesPanel"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "dominio": "components/meu-dia",
+   "hooks_locais": [
+    "useMeuDiaAcoes",
+    "useReunioesProximas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/micro-interactions/AnimatedCounter.tsx",
    "exports": [
     "AnimatedBadge",
@@ -11962,6 +12853,90 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/modelos-webhooks/ModelosInteracaoPanel.tsx",
+   "exports": [
+    "ModelosInteracaoPanel"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "dominio": "components/modelos-webhooks",
+   "hooks_locais": [
+    "useModelosInteracao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/modelos-webhooks/NovoModeloDialog.tsx",
+   "exports": [
+    "NovoModeloDialog"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "dominio": "components/modelos-webhooks",
+   "hooks_locais": [
+    "useCriarModeloInteracao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/modelos-webhooks/NovoWebhookDialog.tsx",
+   "exports": [
+    "NovoWebhookDialog"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "dominio": "components/modelos-webhooks",
+   "hooks_locais": [
+    "useCriarWebhook"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/modelos-webhooks/UsarModeloDialog.tsx",
+   "exports": [
+    "ModoUso",
+    "UsarModeloDialog"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/modelos-webhooks",
+   "hooks_locais": [
+    "useContatosDaEmpresa",
+    "useEmpresasDaCarteira",
+    "useRegistrarInteracaoDoModelo",
+    "useTextoDoModelo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/modelos-webhooks/WebhooksPanel.tsx",
+   "exports": [
+    "WebhooksPanel"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "dominio": "components/modelos-webhooks",
+   "hooks_locais": [
+    "useWebhooksSaida"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/navigation/BackButton.tsx",
    "exports": [
     "BackButton"
@@ -12009,7 +12984,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -12937,6 +13912,121 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/notificacoes-eventos/ConversaStatusCard.tsx",
+   "exports": [
+    "ConversaStatusCard"
+   ],
+   "export_default": null,
+   "linhas": 116,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useSincronizarConversa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notificacoes-eventos/EventosAgendaCard.tsx",
+   "exports": [
+    "EventosAgendaCard"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useEventosAgenda"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notificacoes-eventos/EventoStatusSelect.tsx",
+   "exports": [
+    "EventoStatusSelect"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useAtualizarStatusEvento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notificacoes-eventos/NotificacoesListaCard.tsx",
+   "exports": [
+    "NotificacoesListaCard"
+   ],
+   "export_default": null,
+   "linhas": 170,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useNotificacoesLista"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notificacoes-eventos/RegistrarMensagemWhatsappCard.tsx",
+   "exports": [
+    "RegistrarMensagemWhatsappCard"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useContatosDaEmpresa",
+    "useRegistrarMensagemWhatsapp"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notificacoes-eventos/RegistrarWhatsappCard.tsx",
+   "exports": [
+    "RegistrarWhatsappCard"
+   ],
+   "export_default": null,
+   "linhas": 134,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useAuth",
+    "useContatosDaEmpresa",
+    "useRegistrarWhatsapp"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/notificacoes-eventos/SeletorEmpresa.tsx",
+   "exports": [
+    "SeletorEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "dominio": "components/notificacoes-eventos",
+   "hooks_locais": [
+    "useMinhasEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/notifications/NotificationCenter.tsx",
    "exports": [
     "NotificationCenter"
@@ -13172,6 +14262,188 @@
    "linhas": 102,
    "dominio": "components/onboarding",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/AcoesCicloCliente.tsx",
+   "exports": [
+    "AvancarLeadCard",
+    "ReativarEmpresaCard",
+    "RegistrarCompraCard"
+   ],
+   "export_default": null,
+   "linhas": 240,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useAvancarLead",
+    "useReativarEmpresa",
+    "useRegistrarCompra"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/CicloClienteCard.tsx",
+   "exports": [
+    "CicloClienteCard"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useEmpresaCiclo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/ConfirmarAcaoDialog.tsx",
+   "exports": [
+    "ConfirmarAcaoDialog"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/EmpresaSeletor.tsx",
+   "exports": [
+    "EmpresaSeletor"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useBuscaMinhasEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/ListaOportunidades.tsx",
+   "exports": [
+    "ListaOportunidades"
+   ],
+   "export_default": null,
+   "linhas": 145,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useMinhasOportunidades"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/MudarStatusDialog.tsx",
+   "exports": [
+    "MudarStatusDialog"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useAtualizarStatusOportunidade"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/NovaOportunidadeDialog.tsx",
+   "exports": [
+    "NovaOportunidadeDialog"
+   ],
+   "export_default": null,
+   "linhas": 225,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useCriarOportunidade"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/oportunidades/PerdaCompetitivaCard.tsx",
+   "exports": [
+    "PerdaCompetitivaCard"
+   ],
+   "export_default": null,
+   "linhas": 195,
+   "dominio": "components/oportunidades",
+   "hooks_locais": [
+    "useConcorrentesAtivos",
+    "useNegociosParaPerda",
+    "useRegistrarPerdaCompetitiva"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/parceiros-rotinas/BuscaParceiros.tsx",
+   "exports": [
+    "BuscaParceiros"
+   ],
+   "export_default": null,
+   "linhas": 109,
+   "dominio": "components/parceiros-rotinas",
+   "hooks_locais": [
+    "useBuscaParceiros",
+    "useSegmentosParceiro"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/parceiros-rotinas/FichaParceiroDialog.tsx",
+   "exports": [
+    "FichaParceiroDialog"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "dominio": "components/parceiros-rotinas",
+   "hooks_locais": [
+    "useEstatisticasParceiro",
+    "useRecalcularScore"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/parceiros-rotinas/RecalculoEmLoteCard.tsx",
+   "exports": [
+    "RecalculoEmLoteCard"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "dominio": "components/parceiros-rotinas",
+   "hooks_locais": [
+    "useRecalcularEmLote"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -13526,6 +14798,177 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/qualidade-cadastro/AgendarVisitaForm.tsx",
+   "exports": [
+    "AgendarVisitaForm"
+   ],
+   "export_default": null,
+   "linhas": 105,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useAgendarVisita",
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/ApelidosCard.tsx",
+   "exports": [
+    "ApelidosCard"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useContactsSemApelido",
+    "useSalvarApelido",
+    "useSalvarApelidosLote"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx",
+   "exports": [
+    "ContatoInteligenciaCard"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useGerarBriefing",
+    "useSugestoesRapport"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/EmpresaCard.tsx",
+   "exports": [
+    "EmpresaCard"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useRemoverTagEmpresa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/GoogleMapsForm.tsx",
+   "exports": [
+    "GoogleMapsForm"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useSalvarGoogleMaps"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx",
+   "exports": [
+    "ImportarApelidosBitrixCard"
+   ],
+   "export_default": null,
+   "linhas": 94,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useImportarApelidosBitrix"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/PrevisaoMetasCard.tsx",
+   "exports": [
+    "PrevisaoMetasCard"
+   ],
+   "export_default": null,
+   "linhas": 100,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useAtualizarRealizadoPrevisao",
+    "useMetasUsuario",
+    "usePrevisoesVendas",
+    "useRecalcularMetas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/RedesSociaisCard.tsx",
+   "exports": [
+    "RedesSociaisCard"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useDesativarRedeSocial",
+    "useRedesSociais"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/SeletorEntidade.tsx",
+   "exports": [
+    "SeletorContato",
+    "SeletorEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 129,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useBuscaContatos",
+    "useBuscaEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/qualidade-cadastro/SlaViolacoesCard.tsx",
+   "exports": [
+    "SlaViolacoesCard"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "dominio": "components/qualidade-cadastro",
+   "hooks_locais": [
+    "useResolverViolacaoSla",
+    "useViolacoesSlaAbertas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/quick-actions/FloatingQuickActions.tsx",
    "exports": [
     "FloatingQuickActions",
@@ -13594,6 +15037,91 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/recalculos/ConfirmarRotina.tsx",
+   "exports": [
+    "ConfirmarRotina"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "dominio": "components/recalculos",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/recalculos/PainelContatos.tsx",
+   "exports": [
+    "PainelContatos"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "dominio": "components/recalculos",
+   "hooks_locais": [
+    "useBuscaContatos",
+    "useContatosInativos",
+    "useDefinirEtapaRelacionamento",
+    "useGerarAlertasDeSaude",
+    "usePreviaEtapa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/recalculos/PainelMetas.tsx",
+   "exports": [
+    "PainelMetas"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "dominio": "components/recalculos",
+   "hooks_locais": [
+    "useAtualizarProgressoMetas",
+    "useAvaliarRegrasAlerta",
+    "useGerarPrevisaoPipeline"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/recalculos/PainelScores.tsx",
+   "exports": [
+    "PainelScores"
+   ],
+   "export_default": null,
+   "linhas": 135,
+   "dominio": "components/recalculos",
+   "hooks_locais": [
+    "useBuscaEmpresas",
+    "useConsolidarMetricasRfm",
+    "useRecalcularRfmEmpresa",
+    "useRecalcularScoreLeads"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/recalculos/SeletorBusca.tsx",
+   "exports": [
+    "SeletorBusca"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "components/recalculos",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/recently-viewed/RecentlyViewedSection.tsx",
    "exports": [
     "RecentlyViewedSection"
@@ -13610,12 +15138,113 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/relatorios-agendados/AgendarRelatorioCard.tsx",
+   "exports": [
+    "AgendarRelatorioCard"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "dominio": "components/relatorios-agendados",
+   "hooks_locais": [
+    "useAgendarRelatorioRecorrente"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/relatorios-agendados/EmailMassaCard.tsx",
+   "exports": [
+    "EmailMassaCard"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/relatorios-agendados",
+   "hooks_locais": [
+    "useAgendarEmailEmMassa",
+    "useBuscaEmpresas",
+    "useDebounce",
+    "useModelosEmail"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/relatorios-agendados/ImportacaoCard.tsx",
+   "exports": [
+    "ImportacaoCard"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "dominio": "components/relatorios-agendados",
+   "hooks_locais": [
+    "useCriarTrabalhoImportacao",
+    "useTrabalhosImportacao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/relatorios-agendados/ListaRelatoriosAgendados.tsx",
+   "exports": [
+    "ListaRelatoriosAgendados"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "dominio": "components/relatorios-agendados",
+   "hooks_locais": [
+    "useAlternarRelatorioAgendado",
+    "useRelatoriosAgendadosLista"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/relatorios-agendados/ReativacaoCard.tsx",
+   "exports": [
+    "ReativacaoCard"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "dominio": "components/relatorios-agendados",
+   "hooks_locais": [
+    "useSimularReativacao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/relatorios-agendados/SalvarRelatorioCard.tsx",
+   "exports": [
+    "SalvarRelatorioCard"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components/relatorios-agendados",
+   "hooks_locais": [
+    "useSalvarRelatorioPersonalizado"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/relatorios/FiltroRelatorio.tsx",
    "exports": [
     "FiltroRelatorio"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 103,
    "dominio": "components/relatorios",
    "hooks_locais": [
     "useBuscaEntidade",
@@ -13624,7 +15253,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -13638,7 +15267,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -13808,6 +15437,74 @@
    "dominio": "components/revops",
    "hooks_locais": [
     "useRevOpsSnapshots"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/rodizio-acoes/ChaveGeralRodizioCard.tsx",
+   "exports": [
+    "ChaveGeralRodizioCard"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "components/rodizio-acoes",
+   "hooks_locais": [
+    "useDefinirRodizioLiberado",
+    "useRodizioLiberado"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/rodizio-acoes/DiagnosticoFuncoesCard.tsx",
+   "exports": [
+    "DiagnosticoFuncoesCard"
+   ],
+   "export_default": null,
+   "linhas": 61,
+   "dominio": "components/rodizio-acoes",
+   "hooks_locais": [
+    "useDiagnosticoFunctions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/rodizio-acoes/RotacionarClienteCard.tsx",
+   "exports": [
+    "RotacionarClienteCard"
+   ],
+   "export_default": null,
+   "linhas": 159,
+   "dominio": "components/rodizio-acoes",
+   "hooks_locais": [
+    "useBuscarClientesRodizio",
+    "useEstadoRotacao",
+    "useRotacionarCliente"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/rodizio-acoes/VincularBitrixCard.tsx",
+   "exports": [
+    "VincularBitrixCard"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "dominio": "components/rodizio-acoes",
+   "hooks_locais": [
+    "useBuscarEmpresas",
+    "useVincularBitrix"
    ],
    "tabelas": [],
    "edges": [],
@@ -15335,7 +17032,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -15351,7 +17048,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -15385,7 +17082,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 598,
+   "usado_por": 636,
    "orfao": false
   },
   {
@@ -15400,7 +17097,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 606,
+   "usado_por": 699,
    "orfao": false
   },
   {
@@ -15435,7 +17132,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 650,
+   "usado_por": 716,
    "orfao": false
   },
   {
@@ -15449,7 +17146,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -15565,7 +17262,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -15648,7 +17345,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 32,
    "orfao": false
   },
   {
@@ -15714,7 +17411,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 250,
+   "usado_por": 304,
    "orfao": false
   },
   {
@@ -15756,7 +17453,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 237,
    "orfao": false
   },
   {
@@ -15862,7 +17559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -15891,7 +17588,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 112,
+   "usado_por": 114,
    "orfao": false
   },
   {
@@ -15935,7 +17632,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -16061,7 +17758,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 158,
+   "usado_por": 203,
    "orfao": false
   },
   {
@@ -16221,7 +17918,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 252,
+   "usado_por": 290,
    "orfao": false
   },
   {
@@ -16314,7 +18011,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -16349,7 +18046,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -16366,7 +18063,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 115,
    "orfao": false
   },
   {
@@ -16380,7 +18077,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -16395,7 +18092,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 115,
+   "usado_por": 146,
    "orfao": false
   },
   {
@@ -16772,7 +18469,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 379,
+   "usado_por": 412,
    "orfao": false
   },
   {
@@ -17006,7 +18703,7 @@
     "AdminCarteira"
    ],
    "export_default": "AdminCarteira",
-   "linhas": 159,
+   "linhas": 163,
    "dominio": "pages",
    "hooks_locais": [
     "useAcaoCarteira",
@@ -17067,6 +18764,24 @@
     "incoming_webhook_logs",
     "incoming_webhooks"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AdminConsoleDados.tsx",
+   "exports": [
+    "AdminConsoleDados"
+   ],
+   "export_default": "AdminConsoleDados",
+   "linhas": 89,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useConsultaConsole",
+    "useGravacoesConsole",
+    "useTabelasPermitidas"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -17212,6 +18927,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/AdminSistema.tsx",
+   "exports": [
+    "AdminSistema"
+   ],
+   "export_default": "AdminSistema",
+   "linhas": 66,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/AdminTelemetria.tsx",
    "exports": [
     "AdminTelemetriaPage"
@@ -17241,6 +18970,20 @@
     "useRefreshVoiceHealth",
     "useVoiceAIHealth"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AgendaDocumentos.tsx",
+   "exports": [
+    "AgendaDocumentos"
+   ],
+   "export_default": "AgendaDocumentos",
+   "linhas": 41,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -17399,7 +19142,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -17414,6 +19157,23 @@
    "tabelas": [
     "contacts"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AvaliacaoParceiros.tsx",
+   "exports": [
+    "AvaliacaoParceiros"
+   ],
+   "export_default": "AvaliacaoParceiros",
+   "linhas": 198,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAvaliadorAtual",
+    "useParceirosParaAvaliar"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -17579,6 +19339,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/CadenciasAutomacoes.tsx",
+   "exports": [
+    "CadenciasAutomacoes"
+   ],
+   "export_default": "CadenciasAutomacoes",
+   "linhas": 43,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/Calendario.tsx",
    "exports": [
     "Calendario"
@@ -17657,6 +19431,34 @@
    "hooks_locais": [
     "useCarteiraPainel"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CarteiraLote.tsx",
+   "exports": [
+    "CarteiraLote"
+   ],
+   "export_default": "CarteiraLote",
+   "linhas": 50,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CentralNotificacoes.tsx",
+   "exports": [
+    "CentralNotificacoes"
+   ],
+   "export_default": "CentralNotificacoes",
+   "linhas": 39,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -18220,6 +20022,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/Exportacoes.tsx",
+   "exports": [
+    "Exportacoes"
+   ],
+   "export_default": "Exportacoes",
+   "linhas": 30,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/Ficha360.tsx",
    "exports": [
     "Ficha360"
@@ -18773,6 +20589,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/MeuDia.tsx",
+   "exports": [
+    "MeuDia"
+   ],
+   "export_default": "MeuDia",
+   "linhas": 28,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/MinhaCarteira.tsx",
    "exports": [
     "MinhaCarteira"
@@ -18783,6 +20613,20 @@
    "hooks_locais": [
     "useRBAC"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ModelosWebhooks.tsx",
+   "exports": [
+    "ModelosWebhooks"
+   ],
+   "export_default": "ModelosWebhooks",
+   "linhas": 25,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -18845,7 +20689,7 @@
     "Notificacoes"
    ],
    "export_default": "Notificacoes",
-   "linhas": 193,
+   "linhas": 195,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -18970,6 +20814,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/Oportunidades.tsx",
+   "exports": [
+    "Oportunidades"
+   ],
+   "export_default": "Oportunidades",
+   "linhas": 44,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/Parceiros.tsx",
    "exports": [
     "Parceiros"
@@ -18983,6 +20841,20 @@
     "useParceiroRanking",
     "useParceiroResumo"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/ParceirosRotinas.tsx",
+   "exports": [
+    "ParceirosRotinas"
+   ],
+   "export_default": "ParceirosRotinas",
+   "linhas": 39,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -19215,6 +21087,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/QualidadeCadastro.tsx",
+   "exports": [
+    "QualidadeCadastro"
+   ],
+   "export_default": "QualidadeCadastro",
+   "linhas": 52,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/Recalculos.tsx",
+   "exports": [
+    "Recalculos"
+   ],
+   "export_default": "Recalculos",
+   "linhas": 33,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/RecommendationAudit.tsx",
    "exports": [
     "RecommendationAudit"
@@ -19264,6 +21164,20 @@
     "interactions",
     "social_consent_audit"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/RelatoriosAgendados.tsx",
+   "exports": [
+    "RelatoriosAgendados"
+   ],
+   "export_default": "RelatoriosAgendados",
+   "linhas": 40,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -19326,6 +21240,20 @@
    ],
    "export_default": "Rodizio",
    "linhas": 18,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/RodizioAcoes.tsx",
+   "exports": [
+    "RodizioAcoes"
+   ],
+   "export_default": "RodizioAcoes",
+   "linhas": 34,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `060b082e17` · branch `main` · 2026-12-09 09:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a155ca707c` · branch `main` · 2026-12-09 11:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `metaprogram_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `mfa_verification_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +533 linhas — lista completa em `context.json` | | | |
+| … +585 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -338,17 +338,19 @@
 | status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/feedback/LoadingStates.tsx` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/micro-interactions/StatusIndicators.tsx`<br>`compara:src/components/pwa/NetworkComponents.tsx`<br>`escreve:src/components/micro-interactions/StatusIndicators.tsx` |
 | status | valor `used` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/SleightOfMouthPanel.tsx`<br>`escreve:src/components/nlp/SleightOfMouthPanel.tsx` |
+| status | valor `reativado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/oportunidades/CicloClienteCard.tsx` |
 | status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pwa/NetworkComponents.tsx` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/use2FA.ts` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useContactCadence.ts` |
 | status | valor `on_track` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactCadence.ts` |
 | status | valor `declined` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDocumentTemplates.ts`<br>`compara:src/pages/PublicSignaturePage.tsx`<br>`escreve:src/hooks/useDocumentTemplates.ts`<br>`escreve:supabase/functions/submit-signature/index.ts` |
-| status | valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Clientes.tsx` |
+| status | valor `skip` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRodizioAcoes.ts` |
 | status | valor `PENDING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/edge-types-contract_test.ts` |
 | status | valor `ignored` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/bitrix24-webhook/index.ts`<br>`escreve:supabase/functions/evolution-webhook/events.ts`<br>`escreve:supabase/functions/evolution-webhook/index.ts` |
 | status | valor `logged` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/evolution-webhook/events.ts` |
 | status | valor `recebida` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts` |
 | status | valor `READ` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/_shared/evolution-ownership-contract_test.ts` |
+| status | valor `lido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/sistema-admin-schema_test.ts` |
 | status | valor `retry_scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhook-dlq-contract_test.ts`<br>`escreve:supabase/functions/process-webhook-dlq/index.ts` |
 | status | valor `fechado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/abm-account-scorer/index.ts` |
 | status | valor `not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enrich-contacts/index.ts` |
@@ -370,7 +372,6 @@
 | status | valor `Defensividade` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/anchorTrackingData.ts` |
 | status | valor `Fechamento` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/anchorTrackingData.ts` |
 | status | valor `Confusão` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/data/anchorTrackingData.ts` |
-| status | valor `SP` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DocsPage.tsx` |
 | status | valor `close` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/events.ts` |
 | status | valor `recording` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/VoiceAITestPanel.tsx` |
 | status | valor `test1` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/TOTEModelMapper.tsx` |
@@ -386,21 +387,22 @@
 | status | valor `converted` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `engaged` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `new` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
-| status | valor `cliente` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FunilVendas.tsx` |
 | status | valor `upsert` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
 | status | valor `alerts` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
-| status | valor `todas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useParceiros.ts` |
 | status | valor `EX_CLIENTE` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
 | status | valor `PROSPECT` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
 | status | valor `SEM_DADOS_COMPRA` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
 | status | valor `text-primary` para `next_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conversation-intel/KeyMomentsTimeline.tsx` |
 | status | valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useQualidadeCadastral.ts` |
 | status | valor `Confiança` para `emotional_state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useRapportIntelMutation.ts` |
+| status | valor `scores` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/sistema-admin-schema_test.ts` |
+| status | valor `tudo` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/sistema-admin-schema_test.ts` |
 | coluna | coluna `cnpj_base` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `extra_data_rf` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `grupo_economico_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `intent_score` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `lead_status` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `matriz_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_crm` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_fantasia` usada no código não existe no schema de `companies` |  |
@@ -411,6 +413,7 @@
 | coluna | coluna `tipo_cooperativa` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `anonymized_at` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `apelido` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `cargo` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `metaprogram_profile` usada no código não existe no schema de `contacts` |  |
@@ -443,6 +446,7 @@
 | coluna | coluna `total_score` usada no código não existe no schema de `rfm_analysis` |  |
 | coluna | coluna `assunto` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `conteudo` usada no código não existe no schema de `interactions` |  |
+| coluna | coluna `data_agendada` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `data_followup` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `direction` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `duracao_segundos` usada no código não existe no schema de `interactions` |  |
@@ -451,6 +455,7 @@
 | coluna | coluna `outcome` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `requer_followup` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `resumo` usada no código não existe no schema de `interactions` |  |
+| coluna | coluna `source_system` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `tipo` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `language_complexity_score` usada no código não existe no schema de `neuro_behavioral_history` |  |
 | coluna | coluna `response_synchronicity` usada no código não existe no schema de `neuro_behavioral_history` |  |
@@ -467,6 +472,8 @@
 | coluna | coluna `notify_new_device` usada no código não existe no schema de `access_security_settings` |  |
 | coluna | coluna `actioned_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `message` usada no código não existe no schema de `alerts` |  |
+| coluna | coluna `file_name` usada no código não existe no schema de `documents` |  |
+| coluna | coluna `file_type` usada no código não existe no schema de `documents` |  |
 | coluna | coluna `archived` usada no código não existe no schema de `ai_chat_threads` |  |
 | coluna | coluna `context_entity_id` usada no código não existe no schema de `ai_chat_threads` |  |
 | coluna | coluna `pinned` usada no código não existe no schema de `ai_chat_threads` |  |
@@ -506,8 +513,6 @@
 | coluna | coluna `rendered_html` usada no código não existe no schema de `document_signatures` |  |
 | coluna | coluna `signature_token` usada no código não existe no schema de `document_signatures` |  |
 | coluna | coluna `signature_typed` usada no código não existe no schema de `document_signatures` |  |
-| coluna | coluna `file_name` usada no código não existe no schema de `documents` |  |
-| coluna | coluna `file_type` usada no código não existe no schema de `documents` |  |
 | coluna | coluna `content_text` usada no código não existe no schema de `email_campaigns` |  |
 | coluna | coluna `tags` usada no código não existe no schema de `email_campaigns` |  |
 | coluna | coluna `scheduled_at` usada no código não existe no schema de `follow_up_approvals_v2` |  |
@@ -532,13 +537,22 @@
 | coluna | coluna `generated_by_model` usada no código não existe no schema de `meeting_summaries` |  |
 | coluna | coluna `sentiment_overview` usada no código não existe no schema de `meeting_summaries` |  |
 | coluna | coluna `topics` usada no código não existe no schema de `meeting_summaries` |  |
+| coluna | coluna `current_value` usada no código não existe no schema de `sales_goals` |  |
+| coluna | coluna `goal_type` usada no código não existe no schema de `sales_goals` |  |
+| coluna | coluna `period_end` usada no código não existe no schema de `sales_goals` |  |
+| coluna | coluna `period_start` usada no código não existe no schema de `sales_goals` |  |
+| coluna | coluna `target_value` usada no código não existe no schema de `sales_goals` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `contact_next_actions` |  |
 | coluna | coluna `completion_notes` usada no código não existe no schema de `contact_next_actions` |  |
 | coluna | coluna `contextual_tone` usada no código não existe no schema de `contact_next_actions` |  |
 | coluna | coluna `was_successful` usada no código não existe no schema de `contact_next_actions` |  |
+| coluna | coluna `is_read` usada no código não existe no schema de `notifications` |  |
+| coluna | coluna `read_at` usada no código não existe no schema de `notifications` |  |
 | coluna | coluna `completed_count` usada no código não existe no schema de `nurturing_workflows` |  |
 | coluna | coluna `enrolled_count` usada no código não existe no schema de `nurturing_workflows` |  |
 | coluna | coluna `steps` usada no código não existe no schema de `nurturing_workflows` |  |
+| coluna | coluna `is_active` usada no código não existe no schema de `competitors` |  |
+| coluna | coluna `metadata` usada no código não existe no schema de `competitors` |  |
 | coluna | coluna `approved_by` usada no código não existe no schema de `password_reset_requests` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `password_reset_requests` |  |
 | coluna | coluna `reason` usada no código não existe no schema de `password_reset_requests` |  |
@@ -565,8 +579,6 @@
 | coluna | coluna `check_out_at` usada no código não existe no schema de `visit_checkins` |  |
 | coluna | coluna `visit_type` usada no código não existe no schema de `visit_checkins` |  |
 | coluna | coluna `unique_contacts` usada no código não existe no schema de `whatsapp_kpis` |  |
-| coluna | coluna `is_active` usada no código não existe no schema de `competitors` |  |
-| coluna | coluna `metadata` usada no código não existe no schema de `competitors` |  |
 | coluna | coluna `claim_expires_at` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `claim_token` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `anonymized_at` usada no código não existe no schema de `messages` |  |
@@ -586,19 +598,23 @@
 | tabela | tabela `contact_fone` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
 | tabela | tabela `contacts_extra` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-repo.test.mjs` |
 | tabela | tabela `customer_health_scores` usada no código não existe nas migrations/types do repo | `src/pages/mapa/relationshipScores.ts` |
+| tabela | tabela `customer_surveys` usada no código não existe nas migrations/types do repo | `src/hooks/useCompanyNotesNps.ts` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `emails` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs`<br>`scripts/inventario/gerar-repo.test.mjs` |
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs`<br>`scripts/audit-ausentes.test.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `grande` usada no código não existe nas migrations/types do repo | `scripts/inventario/banco.test.mjs` |
+| tabela | tabela `import_jobs` usada no código não existe nas migrations/types do repo | `src/hooks/useCampanhasERelatorios.ts` |
 | tabela | tabela `logs` usada no código não existe nas migrations/types do repo | `supabase/functions/_shared/best-effort-write_test.ts` |
 | tabela | tabela `nao_conta_js` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
+| tabela | tabela `nps_surveys` usada no código não existe nas migrations/types do repo | `src/hooks/useModelosNpsCusto.ts` |
 | tabela | tabela `nunca_conta` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-edge-tabela.test.mjs` |
 | tabela | tabela `oculta` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-edge-tabela.test.mjs` |
 | tabela | tabela `orfa` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.test.mjs` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `scheduled_reports` usada no código não existe nas migrations/types do repo | `src/hooks/useRelatoriosAgendados.ts` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `t` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs`<br>`scripts/check-edge-cors.test.mjs` |
 | tabela | tabela `t1` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -610,24 +626,8 @@
 | tabela | tabela `usage_records` usada no código não existe nas migrations/types do repo | `docs/arquivo/functions-prod-only/cost-calculator/index.ts` |
 | tabela | tabela `vw_churn_risk_ranking` usada no código não existe nas migrations/types do repo | `src/hooks/useReportWidgets.ts` |
 | tabela | tabela `vw_communication_dashboard` usada no código não existe nas migrations/types do repo | `src/hooks/useNLPClosingProbability.ts` |
-| tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
-| tabela | tabela `zeta` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
-| rls | `config_regras_negocio`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts` |
-| rls | `crm_automation_logs`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
-| rls | `crm_automation_reprocess_queue`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
-| rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
-| rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
-| rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
-| rls | `staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa |  |
-| edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `envia-email` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-repo.test.mjs` |
-| edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| … +100 linhas — lista completa em `context.json` | | |
+| tabela | tabela `webhooks` usada no código não existe nas migrations/types do repo | `src/hooks/useWebhooksSaida.ts` |
+| … +208 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

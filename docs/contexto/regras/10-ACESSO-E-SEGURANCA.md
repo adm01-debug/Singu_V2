@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `060b082e17` · branch `main` · 2026-12-09 09:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a155ca707c` · branch `main` · 2026-12-09 11:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `assistant`, `buyer`, `champion`, `closer`, `comprador`, `compras`, `contact`, `decision_maker`, `default`, `denied`, `dono`, `employee_of`, `financeiro`, `granted`, `hybrid`, `influencer`, `inteligencia_comercial`, `manage_team`, `manager`, `moderator`, `other`, `owner`, `papel`, `parent`, `partner`, `role`, `salesperson`, `sdr`, `sponsor`, `subsidiary`, `supplier`, `user`
+`admin`, `assistant`, `buyer`, `champion`, `closer`, `comprador`, `compras`, `contact`, `decision_maker`, `default`, `denied`, `dono`, `employee_of`, `financeiro`, `granted`, `hybrid`, `influencer`, `inteligencia_comercial`, `main`, `manage_team`, `manager`, `moderator`, `other`, `owner`, `papel`, `parent`, `partner`, `role`, `salesperson`, `sdr`, `sponsor`, `subsidiary`, `supplier`, `user`
 
 - Tabelas de perfil/permissão: `sales_team_members`, `campaign_members`, `economic_group_members`, `user_roles`, `permissions`, `role_permissions`
 - Colunas de perfil: `ai_chat_messages.role` (text NOT NULL CHECK (role IN ('user','assistant','system','function','tool'))), `contacts.role` (TEXT CHECK (role IN ('owner', 'manager', 'buyer', 'contact', 'decision_maker', 'influencer')) DEFAULT 'contact'), `entity_relationships.role` (public.entity_relationship_role NOT NULL), `sales_team_members.role` (text NOT NULL CHECK (role IN ('sdr','closer','manager','admin'))), `workspace_accounts.is_admin` (bool NOT NULL DEFAULT false), `economic_group_members.role` (text DEFAULT 'member'::text), `salespeople.role` (public.salesperson_role NOT NULL DEFAULT 'hybrid'), `user_roles.role` (app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `chat_messages.role` (TEXT NOT NULL CHECK (role IN ('user','assistant')))
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 529 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 533 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -472,7 +472,7 @@
 - `supabase/functions/forecast-snapshot-cron/index.ts`
 - `supabase/functions/form-submit-handler/index.ts`
 - `supabase/functions/generate-behavioral-profile/index.ts`
-- … +379 (lista completa em `context.json`)
+- … +383 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -667,6 +667,7 @@
 - `notify_webhook_errors`
 - `onboard_new_company`
 - `parse_connector_log_to_messages`
+- `predict_churn`
 - `process_contact_cadence_audit`
 - `process_contact_preferences_audit`
 - `process_contact_relatives_audit`
@@ -831,14 +832,19 @@
 | /abm | Protected |  | `src/app/AppRoutes.tsx` |
 | /abm/:id | Protected |  | `src/app/AppRoutes.tsx` |
 | /abm/campanhas | Protected |  | `src/app/AppRoutes.tsx` |
+| /agenda-documentos | Protected |  | `src/app/AppRoutes.tsx` |
 | /app | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
 | /aprovacoes-follow-up | Protected |  | `src/app/AppRoutes.tsx` |
 | /assistente | Protected |  | `src/app/AppRoutes.tsx` |
 | /automacoes | Protected |  | `src/app/AppRoutes.tsx` |
+| /avaliacao-parceiros | Protected |  | `src/app/AppRoutes.tsx` |
 | /bi | Protected |  | `src/app/AppRoutes.tsx` |
 | /biblioteca-relatorios | Protected |  | `src/app/AppRoutes.tsx` |
 | /cadastro | Protected |  | `src/app/AppRoutes.tsx` |
+| /cadencias-automacoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /campanhas | Protected |  | `src/app/AppRoutes.tsx` |
+| /carteira-lote | Protected |  | `src/app/AppRoutes.tsx` |
+| /central-notificacoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /clientes | Protected |  | `src/app/AppRoutes.tsx` |
 | /comissoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /contatos | Protected |  | `scripts/inventario/gerar-rotas.test.mjs` |
@@ -856,6 +862,7 @@
 | /enrichment | Protected |  | `src/app/AppRoutes.tsx` |
 | /erp | Protected |  | `src/app/AppRoutes.tsx` |
 | /eventos | Protected |  | `src/app/AppRoutes.tsx` |
+| /exportacoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /fila-ic | Protected |  | `src/app/AppRoutes.tsx` |
 | /forecasting | Protected |  | `src/app/AppRoutes.tsx` |
 | /forecasting/setup | Protected |  | `src/app/AppRoutes.tsx` |
@@ -877,20 +884,26 @@
 | /marketing/forms/:id | Protected |  | `src/app/AppRoutes.tsx` |
 | /marketing/lead-magnets/:id | Protected |  | `src/app/AppRoutes.tsx` |
 | /metas | Protected |  | `src/app/AppRoutes.tsx` |
+| /meu-dia | Protected |  | `src/app/AppRoutes.tsx` |
 | /minha-carteira | Protected |  | `src/app/AppRoutes.tsx` |
+| /modelos-webhooks | Protected |  | `src/app/AppRoutes.tsx` |
 | /notificacoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /notificacoes/configuracoes | Protected |  | `src/app/AppRoutes.tsx` |
 | /novidades-produtos | Protected |  | `src/app/AppRoutes.tsx` |
 | /nps | Protected |  | `src/app/AppRoutes.tsx` |
 | /nurturing | Protected |  | `src/app/AppRoutes.tsx` |
 | /onboarding | Protected |  | `src/app/AppRoutes.tsx` |
+| /oportunidades | Protected |  | `src/app/AppRoutes.tsx` |
 | /perfis-comportamentais | Protected |  | `src/app/AppRoutes.tsx` |
 | /performance | Protected |  | `src/app/AppRoutes.tsx` |
 | /pipeline | Protected |  | `src/app/AppRoutes.tsx` |
 | /playbooks | Protected |  | `src/app/AppRoutes.tsx` |
 | /playbooks/:id | Protected |  | `src/app/AppRoutes.tsx` |
 | /playbooks/battle-cards/:id | Protected |  | `src/app/AppRoutes.tsx` |
+| /qualidade-cadastro | Protected |  | `src/app/AppRoutes.tsx` |
+| /recalculos | Protected |  | `src/app/AppRoutes.tsx` |
 | /relatorio/:id | Protected |  | `src/app/AppRoutes.tsx` |
+| /relatorios-agendados | Protected |  | `src/app/AppRoutes.tsx` |
 | /relatorios-customizaveis | Protected |  | `src/app/AppRoutes.tsx` |
 | /report-builder | Protected |  | `src/app/AppRoutes.tsx` |
 | /revops | Protected |  | `src/app/AppRoutes.tsx` |
@@ -932,10 +945,10 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert | `audit_log`, `rfm_history`, `cooperativa_indicadores_ifdata`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `migration_password_reset_log` |
 | grant | authenticated | select, insert, update, delete | `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` … +253 |
-| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +140 |
+| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +142 |
 | grant | authenticated, service_role | select | `vw_rodizio_carga_closers`, `vw_rodizio_carga_sdrs`, `vw_rodizio_execucoes`, `vw_rodizio_bloqueios`, `vw_rodizio_kpis`, `vw_rodizio_execucoes`, `vw_singu_data_health`, `_dormant.inactivity_alerts`, `vw_cooperativa_indicadores_atual`, `vw_company_regime_atual` |
 | grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +281 |
-| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +139 |
+| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +141 |
 | grant | service_role | insert | `connector_log` |
 | grant | service_role | select | `vw_timeline_cliente` |
 | grant | service_role | select, insert | `pix_accounts_historico` |
@@ -946,10 +959,10 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | all | `_migration_schema_snapshot`, `zapp_history.get_runtime_secret`, `get_connection_metrics`, `cleanup_behavioral_regen_queue`, `cleanup_simulated_alerts`, `assert_self_user_id`, `assert_self_user_id`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_self_user_id`, `assert_self_user_id` … +24 |
 | revoke | PUBLIC | execute | `execute_readonly_query`, `handle_new_user`, `publish_mtta_sla_breach_alert`, `execute_readonly_query`, `claim_validation_batch`, `claim_regen_batch`, `net`, `net`, `update_company_fields`, `update_company_fields`, `execute_readonly_query` |
 | revoke | PUBLIC | select | `mv_daily_kpis`, `mv_daily_stats`, `mv_daily_kpis`, `mv_daily_stats` |
-| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +74 |
+| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +76 |
 | revoke | PUBLIC, anon | execute | `ensure_audit_log_partition`, `ensure_audit_log_partition`, `get_ai_gateway_health`, `has_role`, `ativar_cliente`, `inativar_cliente`, `transferir_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `search_companies`, `search_contacts`, `rodizio_sugerir_distribuicao`, `rodizio_sugerir_distribuicao` |
 | revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +141 |
-| revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name` |
+| revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd` |
 | revoke | PUBLIC, anon, authenticated | truncate, references, trigger | `public` |
 | revoke | PUBLIC, anon, authenticated | update | `validation_queue`, `behavioral_profile_regen_queue` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `guard_contact_relation_write` |
@@ -992,12 +1005,19 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
-| `config_regras_negocio` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts` |
+| `calendar_events` | acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
+| `config_regras_negocio` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioEquipe.ts`<br>`src/hooks/useRodizioLiberado.ts` |
 | `crm_automation_logs` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
 | `crm_automation_reprocess_queue` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/components/crm/CRMAutomationAuditLog.tsx` |
+| `customer_rotation_state` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioAcoes.ts` |
+| `economic_group_members` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEstruturaComercial.ts` |
+| `economic_groups` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useEstruturaComercial.ts` |
+| `message_templates` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useModelosNpsCusto.ts` |
 | `neuro_behavioral_history` | front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | `oauth_tokens` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `rodizio_distribuicao_staging` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
+| `sales_forecasts` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
+| `sales_opportunities` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts` |
 | `staging_bitrix_companies` | RLS ligado sem nenhuma política → só service_role acessa |  |
 
 ## Multi-tenancy

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 118,
+ "total": 119,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -68,6 +68,7 @@
   "supabase/functions/_shared/best-effort-write.ts",
   "supabase/functions/_shared/best-effort-write_test.ts",
   "supabase/functions/_shared/carteira-admin-schema.ts",
+  "supabase/functions/_shared/carteira-admin-schema_test.ts",
   "supabase/functions/_shared/conversation-analyzer-contract_test.ts",
   "supabase/functions/_shared/edge-test-harness.ts",
   "supabase/functions/_shared/edge-types-contract_test.ts",
@@ -100,6 +101,8 @@
   "supabase/functions/_shared/select-projection.ts",
   "supabase/functions/_shared/select-projection_test.ts",
   "supabase/functions/_shared/sequence-contract_test.ts",
+  "supabase/functions/_shared/sistema-admin-schema.ts",
+  "supabase/functions/_shared/sistema-admin-schema_test.ts",
   "supabase/functions/_shared/system-health-contract_test.ts",
   "supabase/functions/_shared/tenant-guard.ts",
   "supabase/functions/_shared/tenant-guard_test.ts",
@@ -633,7 +636,7 @@
    "nome": "carteira-admin",
    "entrada": "supabase/functions/carteira-admin/index.ts",
    "arquivos": 1,
-   "linhas": 71,
+   "linhas": 76,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -3503,6 +3506,34 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sistema-admin",
+   "entrada": "supabase/functions/sistema-admin/index.ts",
+   "arquivos": 1,
+   "linhas": 78,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "admin-guard.ts",
+    "auth.ts",
+    "rate-limit.ts",
+    "sistema-admin-schema.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
    "testes": 0
   },
   {
