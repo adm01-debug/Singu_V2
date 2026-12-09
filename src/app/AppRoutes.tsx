@@ -137,6 +137,7 @@ export const AppRoutes = () => {
         <Route path="/perfis-comportamentais" element={<Protected><P.PerfisComportamentais /></Protected>} />
         <Route path="/notificacoes/configuracoes" element={<Protected><P.NotificacoesConfig /></Protected>} />
         <Route path="/intelligence/relacionamento/auditoria" element={<Protected><RequirePermission permission="view_audit"><P.CRMRelationshipAudit /></RequirePermission></Protected>} />
+        <Route path="/novidades-produtos" element={<Protected><P.NovidadesProdutos /></Protected>} />
         <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
         <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
         <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />

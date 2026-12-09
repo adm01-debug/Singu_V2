@@ -26,6 +26,7 @@ import { Header } from '@/components/layout/Header';
     NLPCalibrationCard,
     NeuroCommunicationHub
  } from '@/components/nlp';
+import { NLPFeedbackPanel } from '@/components/nlp/NLPFeedbackPanel';
   import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
    import { Brain, TrendingUp, Users, Search, Sparkles, Wand2, Activity, CheckCircle2, GraduationCap, Telescope, Fingerprint, Workflow, RefreshCcw, Anchor, Zap, Focus, SwatchBook } from 'lucide-react';
  import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -243,6 +244,10 @@ const NLPAnalytics = () => {
                          } : undefined}
                        />
                        <NLPInsightsDashboard contactId={selectedContact.id} />
+                       <NLPFeedbackPanel
+                         contactId={selectedContact.id}
+                         detection={JSON.parse(JSON.stringify(selectedContact.behavior ?? {}))}
+                       />
                      </div>
                    ) : (
                      <Card className="p-12 text-center border-dashed">

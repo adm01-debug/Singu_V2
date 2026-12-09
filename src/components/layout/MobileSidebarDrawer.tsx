@@ -36,6 +36,7 @@ import {
   Layers,
   Factory,
   BadgeDollarSign,
+  PackagePlus,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
@@ -73,6 +74,7 @@ const navItems = [
 
   { icon: MapPin, label: 'Mapa', path: '/mapa-empresas', section: 'Operacional' },
   { icon: Globe, label: 'Territórios', path: '/territorios', section: 'Operacional' },
+  { icon: PackagePlus, label: 'Novidades de produtos', path: '/novidades-produtos', section: 'Operacional' },
   { icon: Target, label: 'ABM', path: '/abm', section: 'Operacional' },
   { icon: Gauge, label: 'Lead Scoring', path: '/lead-scoring', section: 'Operacional' },
   { icon: Sparkles, label: 'Enriquecimento', path: '/enrichment', section: 'Operacional' },
