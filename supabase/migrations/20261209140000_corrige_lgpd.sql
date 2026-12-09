@@ -2,7 +2,6 @@
 --  * export_customer_data_lgpd: usava as tabelas inexistentes `addresses` e `activity_logs`.
 --  * anonymize_customer_data_lgpd: usava colunas inexistentes (companies.email/phone/observacoes,
 --    contacts.name/mobile) e a tabela `activity_logs`.
---  * schedule_report: só gravava no audit_log; passa a criar a linha real em scheduled_reports.
 -- As funções LGPD continuam exclusivas do service role (chamadas pela edge sistema-admin).
 -- ROLLBACK: reaplicar as definições anteriores (ver migrations que criaram as funções).
 
@@ -95,24 +94,7 @@ BEGIN
 END;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.schedule_report(p_report_type text, p_params jsonb, p_schedule text, p_recipients uuid[], p_user_id uuid)
-RETURNS uuid
-LANGUAGE plpgsql
-SET search_path TO 'public'
-AS $function$
-DECLARE
-  v_report_id uuid;
-BEGIN
-  PERFORM public.assert_self_user_id(p_user_id);
-  INSERT INTO scheduled_reports (name, report_type, parameters, schedule_cron, recipients, created_by)
-  VALUES (COALESCE(NULLIF(p_params->>'name', ''), p_report_type), p_report_type, COALESCE(p_params, '{}'::jsonb),
-          p_schedule, COALESCE(p_recipients, ARRAY[]::uuid[])::text[], p_user_id)
-  RETURNING id INTO v_report_id;
-  RETURN v_report_id;
-END;
-$function$;
-
--- Mantém as permissões: LGPD só service role; schedule_report para usuários autenticados.
+-- Mantém as permissões: LGPD só service role.
 REVOKE EXECUTE ON FUNCTION public.export_customer_data_lgpd(uuid) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.anonymize_customer_data_lgpd(uuid, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.export_customer_data_lgpd(uuid) TO service_role;
