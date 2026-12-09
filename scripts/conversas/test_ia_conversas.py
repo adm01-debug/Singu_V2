@@ -10,7 +10,7 @@ from types import SimpleNamespace as NS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conversas_consolida import ALTA, BAIXA, MEDIA, Evidencia, consolidar_campo  # noqa: E402
-from ia_conversas import EtapaIA, TetoExcedido, custo_estimado, requisicao  # noqa: E402
+from ia_conversas import EtapaIA, TetoExcedido, chave_caso, custo_estimado, requisicao  # noqa: E402
 
 
 class Lotes:
@@ -69,6 +69,31 @@ class Etapa(unittest.TestCase):
             with self.assertRaises(TetoExcedido):
                 e.rodar("sonnet", {("tel", str(i)): "x" * 1200 for i in range(50)})
             self.assertEqual(lotes.criados, 0)
+
+    def test_gasto_persiste_e_lote_interrompido_e_recolhido(self):
+        cli, lotes = cliente(lambda r: (OK, "end_turn"))
+        todos, por_lote = lotes.results, {}
+
+        def results(i):  # lote1: o 2º caso foi cancelado; lote2: só o reenviado
+            ja = sum(por_lote.values())
+            itens = list(todos(i))[ja:]
+            por_lote[i] = len(itens)
+            for k, r in enumerate(itens):
+                yield NS(custom_id=r.custom_id, result=r.result if (i != "lote1" or k == 0) else NS(type="canceled"))
+        lotes.results = results
+        casos = {("tel", "1"): "aqui é a Ana", ("tel", "2"): "oi"}
+        with tempfile.TemporaryDirectory() as d:
+            lotes.create(requests=[requisicao(chave_caso(p, t, "claude-haiku-5-5"), "claude-haiku-5-5", t) for p, t in casos.items()])
+            (Path(d) / "lote_haiku.json").write_text(json.dumps({"id": "lote1", "casos": 2}))  # rodada anterior morreu aqui
+            e = EtapaIA(cli, Path(d), teto_usd=15, espera_s=0)
+            r = e.rodar("haiku", casos)
+            self.assertEqual(len(r), 2)  # o cancelado foi reenviado num lote novo
+            self.assertEqual((lotes.criados, len(lotes.enviados)), (2, 3))
+            pago = e.total_gasto()
+            self.assertAlmostEqual(pago, 2 * (1000 * 0.10 + 200 * 0.50) / 1e6 / 2)
+            e2 = EtapaIA(cli, Path(d), teto_usd=15, espera_s=0)
+            self.assertAlmostEqual(e2.total_gasto(), pago)  # o teto conta o que já foi pago
+            self.assertGreater(e2.estimar("sonnet", ["x" * 1000]), e2.estimar("haiku", ["x" * 1000]))
 
     def test_requisicao_minima(self):
         r = requisicao("id1", "claude-haiku-5-5", "trecho")

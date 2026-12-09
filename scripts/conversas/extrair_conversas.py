@@ -13,6 +13,9 @@ Sem --aplicar é só simulação: nada é gravado. Saída (pasta --saida, fora d
 --aplicar: só confiança alta, só campo vazio (nome vazio/'Sem nome', cargo vazio, company_id vazio),
 só contato único; rastro em contacts.extra_data.descoberta_conversas (gravar_conversas.py).
 --ia: NÃO chama IA; só estima casos e tokens da etapa opcional.
+--ia-alvo whaticket-sem-empresa: IA nos contatos do WhaTicket sem empresa/nome (ia_whaticket.py); com --ia-executar chama a
+API, sem ele só mostra a estimativa. Saída: candidatos.csv, amostra_revisao.csv, RELATORIO.md (candidatos_whaticket.py).
+--aplicar-media: grava o candidatos.csv já conferido (alta + média, só vazio, só contato único); não roda a extração.
 
 Variáveis: SINGU_DB_URL (obrigatória); ZAPP_DB_URL (opcional: baixa o Zapp para --cache-zapp a cada rodada,
 conexão read_only); WHATICKET_API_TOKEN (só para --baixar-whaticket; sem ele lê o cache --cache-whaticket);
@@ -30,12 +33,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import candidatos_whaticket as CW  # noqa: E402
 import conversas_texto as T  # noqa: E402
 from conversas_consolida import ALTA, MEDIA, ORDEM, Evidencia, comparar, consolidar_pessoa  # noqa: E402
 from conversas_empresas import NOSSOS_DOMINIOS, IndiceEmpresas  # noqa: E402
 from fonte_whaticket import baixar_whaticket, saudacoes_atendente  # noqa: E402
 from fontes_conversas import FonteBitrixAtividades, FonteWhaticket, FonteZapp, baixar_chats  # noqa: E402
-from gravar_conversas import aplicar, carregar_singu  # noqa: E402
+from gravar_conversas import aplicar, aplicar_candidatos, carregar_singu  # noqa: E402
+from ia_whaticket import ArquivoWhaticket, carregar_alvos, etapa_whaticket  # noqa: E402
 from relatorio_conversas import escrever_relatorio  # noqa: E402
 
 TMP = Path.home() / "projetos/_tmp/claude"
@@ -262,11 +267,23 @@ def main() -> int:
     ap.add_argument("--ia-teto-usd", type=float, default=15.0)
     ap.add_argument("--pasta-ia", type=Path, default=TMP / "extrator-conversas/ia")
     ap.add_argument("--aplicar", action="store_true", help="grava no Singu (só alta, só vazio)")
+    ap.add_argument("--ia-alvo", choices=["whaticket-sem-empresa"], help="IA nos contatos do WhaTicket sem empresa/nome válido")
+    ap.add_argument("--arquivo-whaticket", type=Path, default=Path.home() / "projetos/_arquivos/whaticket")
+    ap.add_argument("--ia-max-chars", type=int, default=4000, help="tamanho máximo do trecho por contato (modo --ia-alvo)")
+    ap.add_argument("--aplicar-media", action="store_true", help="grava --candidatos (alta + média, só vazio); não extrai")
+    ap.add_argument("--candidatos", type=Path, help="candidatos.csv para --aplicar-media (padrão: --saida/candidatos.csv)")
     a = ap.parse_args()
     url_db = os.environ.get("SINGU_DB_URL")
     if not url_db:
         print("SINGU_DB_URL ausente", file=sys.stderr)
         return 2
+    if a.aplicar_media:
+        import psycopg
+
+        linhas = CW.ler_candidatos(a.candidatos or a.saida / "candidatos.csv")
+        with psycopg.connect(url_db) as conn:
+            print(aplicar_candidatos(conn, linhas), file=sys.stderr)
+        return 0
     if a.baixar_chats:
         url_b = os.environ.get("BITRIX_MCP_URL") or os.environ.get("BITRIX_WEBHOOK_URL")
         if not url_b:
@@ -280,6 +297,7 @@ def main() -> int:
     with psycopg.connect(url_db) as conn:
         conn.execute("set default_transaction_read_only = on" if not a.aplicar else "select 1")
         singu = carregar_singu(conn)
+        alvos = carregar_alvos(conn) if a.ia_alvo else []
     ind = IndiceEmpresas(singu["empresas"], singu["emails_empresa"], singu["cidades"])
     fontes = [FonteBitrixAtividades(a.cache_bitrix, a.cache_chats), FonteZapp(cache=a.cache_zapp), FonteWhaticket(a.cache_whaticket)]
     ex = Extrator(ind)
@@ -287,6 +305,8 @@ def main() -> int:
         for m in f.mensagens():
             ex.processar(m)
     resultados = ex.finalizar()
+    if a.ia_alvo:
+        return modo_whaticket(a, ex, ind, singu, alvos)
     ia_info = None
     if a.ia_executar:
         ia_info = etapa_ia(ex, resultados, ind, a)
@@ -303,6 +323,20 @@ def main() -> int:
             gravados = aplicar(conn, plano)
     escrever_relatorio(a.saida / "RELATORIO.md", linhas, ex, fontes, wt, plano, gravados, a.ia, ind, ia_info)
     print(f"pessoas: {len(linhas)} · relatório: {a.saida / 'RELATORIO.md'}", file=sys.stderr)
+    return 0
+
+
+def modo_whaticket(a, ex: Extrator, ind: IndiceEmpresas, singu: dict, alvos: list[dict]) -> int:
+    arquivo = ArquivoWhaticket(a.arquivo_whaticket)
+    r = etapa_whaticket(ex, ind, alvos, arquivo, a)
+    linhas, cont = CW.montar_candidatos(alvos, ex.finalizar(), r["extra"], singu, ind)
+    a.saida.mkdir(parents=True, exist_ok=True)
+    os.chmod(a.saida, 0o700)
+    CW.escrever_csv(a.saida / "candidatos.csv", linhas)
+    am = CW.amostra(linhas, alvos, arquivo)
+    CW.escrever_csv(a.saida / "amostra_revisao.csv", am, list(am[0]) if am else CW.COLS)
+    CW.escrever_relatorio(a.saida / "RELATORIO.md", cont, r["info"], len(alvos))
+    print(f"alvos: {len(alvos)} · candidatos: {len(linhas)} · relatório: {a.saida / 'RELATORIO.md'}", file=sys.stderr)
     return 0
 
 
