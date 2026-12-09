@@ -135,6 +135,12 @@ export function useScriptAdaptado(scriptId: string | undefined, contatoId: strin
 export function mensagemDeErroRelacionamento(erro: unknown): string {
   const obj = (erro ?? {}) as { code?: unknown; message?: unknown };
   if (obj.code === '42501' && typeof obj.message === 'string') {
+    // Falta o GRANT EXECUTE: a função existe mas `authenticated` não pode chamar.
+    // Acontece com as quatro consertadas em 20261209160000 enquanto a migration não
+    // for aplicada em produção. Dizer isso é mais útil que "permissão negada".
+    if (obj.message.includes('permission denied for function')) {
+      return 'Este recurso ainda não foi liberado no banco. Fale com quem administra o sistema.';
+    }
     if (obj.message.includes('does not belong to the current user')) {
       return 'Este contato não é da sua carteira.';
     }
