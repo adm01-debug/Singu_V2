@@ -36,6 +36,9 @@ import {
    ContactDataTab,
    LifeEventsTab,
    ContactTasksPanel,
+   ContactNotesPanel,
+   InteractionSummariesPanel,
+   NeuroPnlSessionsPanel,
  } from '@/components/contact-detail';
  import { NeuromarketingTimeline } from '@/components/crm/behavior/NeuromarketingTimeline';
 import { RelationshipTimeline } from '@/components/contact-detail/RelationshipTimeline';
@@ -243,6 +246,7 @@ const ContatoDetalhe = () => {
             <TabsTrigger value="inteligencia" className="text-xs sm:text-sm">Inteligência</TabsTrigger>
             <TabsTrigger value="comercial" className="text-xs sm:text-sm">Comercial</TabsTrigger>
             <TabsTrigger value="tarefas" className="text-xs sm:text-sm">Tarefas</TabsTrigger>
+            <TabsTrigger value="notas" className="text-xs sm:text-sm">Notas</TabsTrigger>
             <TabsTrigger value="lux" className="text-xs sm:text-sm">Lux Intelligence</TabsTrigger>
             <TabsTrigger value="touchpoints" className="text-xs sm:text-sm">Touchpoints</TabsTrigger>
             <TabsTrigger value="life-events" className="text-xs sm:text-sm">Marcos de Vida</TabsTrigger>
@@ -319,6 +323,7 @@ const ContatoDetalhe = () => {
              <DashboardErrorBoundary sectionName="Comportamental">
                <NeuromarketingTimeline contactId={contact.id} />
                <ContactBehavioralTab contact={contact} interactions={interactions} />
+               <NeuroPnlSessionsPanel contactId={contact.id} companyId={contact.company_id} />
              </DashboardErrorBoundary>
            </TabsContent>
 
@@ -360,6 +365,13 @@ const ContatoDetalhe = () => {
           <TabsContent value="tarefas">
             <DashboardErrorBoundary sectionName="Tarefas">
               <ContactTasksPanel contactId={contact.id} />
+            </DashboardErrorBoundary>
+          </TabsContent>
+
+          <TabsContent value="notas" className="space-y-4">
+            <DashboardErrorBoundary sectionName="Notas">
+              <ContactNotesPanel contactId={contact.id} />
+              <InteractionSummariesPanel contactId={contact.id} companyId={contact.company_id} />
             </DashboardErrorBoundary>
           </TabsContent>
 

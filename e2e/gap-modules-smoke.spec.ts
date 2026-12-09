@@ -19,7 +19,7 @@ const PASS = process.env.E2E_USER_PASS;
 
 // Requisições do documento anterior abortadas durante a navegação (ex.: WebKit) não são erros da rota.
 const NETWORK_FAILURE =
-  /Fetch API cannot load|due to access control checks|Failed to fetch|NetworkError when attempting to fetch resource|Load failed/;
+  /Fetch API cannot load|due to access control checks|Failed to fetch|NetworkError when attempting to fetch resource|Load failed|NS_BINDING_ABORTED/;
 
 async function login(page: Page) {
   await page.goto(`${BASE}/auth`);
@@ -27,6 +27,15 @@ async function login(page: Page) {
   await page.getByLabel(/^senha$/i).fill(PASS!);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
+}
+
+async function gotoComRetry(page: Page, url: string) {
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+  } catch (err) {
+    if (!/NS_BINDING_ABORTED|net::ERR_ABORTED/.test((err as Error).message)) throw err;
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+  }
 }
 
 async function assertRouteLoads(page: Page, path: string) {
@@ -37,7 +46,7 @@ async function assertRouteLoads(page: Page, path: string) {
     errors.push(err.message);
   };
   page.on('pageerror', onPageError);
-  await page.goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' });
+  await gotoComRetry(page, `${BASE}${path}`);
   leavingPreviousPage = false;
   // Aguarda algo interativo/estrutural renderizar
   await expect(page.locator('main, [role="main"], h1, h2').first()).toBeVisible({
