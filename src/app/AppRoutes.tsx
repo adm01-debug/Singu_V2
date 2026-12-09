@@ -141,6 +141,15 @@ export const AppRoutes = () => {
         <Route path="/biblioteca-relatorios" element={<Protected><P.BibliotecaRelatorios /></Protected>} />
         <Route path="/novidades-produtos" element={<Protected><P.NovidadesProdutos /></Protected>} />
         <Route path="/tarefas-vendas" element={<Protected><P.TarefasVendas /></Protected>} />
+        <Route path="/meu-dia" element={<Protected><P.MeuDia /></Protected>} />
+        <Route path="/oportunidades" element={<Protected><P.Oportunidades /></Protected>} />
+        <Route path="/cadencias-automacoes" element={<Protected><P.CadenciasAutomacoes /></Protected>} />
+        <Route path="/modelos-webhooks" element={<Protected><P.ModelosWebhooks /></Protected>} />
+        <Route path="/relatorios-agendados" element={<Protected><P.RelatoriosAgendados /></Protected>} />
+        <Route path="/central-notificacoes" element={<Protected><P.CentralNotificacoes /></Protected>} />
+        <Route path="/carteira-lote" element={<Protected><P.CarteiraLote /></Protected>} />
+        <Route path="/qualidade-cadastro" element={<Protected><P.QualidadeCadastro /></Protected>} />
+        <Route path="/avaliacao-parceiros" element={<Protected><P.AvaliacaoParceiros /></Protected>} />
         <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
         <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
         <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />
@@ -182,6 +191,13 @@ export const AppRoutes = () => {
         <Route path="/admin/seguranca" element={<Admin><P.AdminSegurancaPage /></Admin>} />
         <Route path="/admin/schema-drift" element={<Admin><P.AdminSchemaDrift /></Admin>} />
         <Route path="/admin/carteira" element={<Admin><P.AdminCarteira /></Admin>} />
+        <Route path="/admin/sistema" element={<Admin><P.AdminSistema /></Admin>} />
+        <Route path="/admin/console-dados" element={<Admin><P.AdminConsoleDados /></Admin>} />
+        <Route path="/recalculos" element={<Protected><P.Recalculos /></Protected>} />
+        <Route path="/exportacoes" element={<Protected><P.Exportacoes /></Protected>} />
+        <Route path="/agenda-documentos" element={<Protected><P.AgendaDocumentos /></Protected>} />
+        <Route path="/parceiros-rotinas" element={<Admin><P.ParceirosRotinas /></Admin>} />
+        <Route path="/rodizio-acoes" element={<Admin><P.RodizioAcoes /></Admin>} />
         <Route path="/admin/catalogo-rpc" element={<Admin><P.AdminCatalogoRpc /></Admin>} />
         <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />
         <Route path="/admin/voice-diagnostics" element={<Admin><P.AdminVoiceDiagnostics /></Admin>} />

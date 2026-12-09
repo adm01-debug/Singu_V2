@@ -117,7 +117,7 @@ export function useAcoesAgenda(companyId: string) {
 
   const reagendarFollowup = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: string }) => {
-      const r = await supabase.rpc('reschedule_followup', { p_interaction_id: id, p_new_date: data });
+      const r = await supabase.rpc('reschedule_followup', { p_interaction_id: id, p_new_date: paraIso(data) });
       checar(r.data, r.error, 'Follow-up não encontrado.');
     },
     onSuccess: () => { toast.success('Follow-up reagendado.'); refresh(); },

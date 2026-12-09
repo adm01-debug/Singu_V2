@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
+import { paraIso } from '@/hooks/useCompanyAgenda';
 import { logger } from '@/lib/logger';
 
 export type TipoAtividade = 'call' | 'email' | 'visit' | 'schedule_visit';
@@ -103,12 +104,12 @@ export function useAcoesEmpresa(companyId: string) {
       if (!user) throw new Error('Faça login para registrar atividades.');
       const base = { p_company_id: companyId, p_vendedor_id: i.vendedorId as number };
       const resumo = i.resumo.trim() || undefined;
-      const followup = i.data || undefined;
+      const followup = i.data ? paraIso(i.data) : undefined;
       const r =
         i.tipo === 'call' ? await supabase.rpc('register_call', { ...base, p_resumo: resumo, p_data_followup: followup })
         : i.tipo === 'email' ? await supabase.rpc('register_email', { ...base, p_resumo: resumo, p_data_followup: followup })
         : i.tipo === 'visit' ? await supabase.rpc('register_visit', { ...base, p_resumo: resumo, p_data_followup: followup })
-        : await supabase.rpc('schedule_visit', { ...base, p_data_agendada: i.data, p_observacao: resumo });
+        : await supabase.rpc('schedule_visit', { ...base, p_data_agendada: paraIso(i.data), p_observacao: resumo });
       checar(r.data, r.error, 'Não foi possível registrar a atividade.');
     },
     onSuccess: (_d, i) => { toast.success(i.tipo === 'schedule_visit' ? 'Visita agendada.' : 'Atividade registrada.'); refresh(); },

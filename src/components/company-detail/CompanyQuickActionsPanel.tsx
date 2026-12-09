@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { CompanyAgendaCard } from '@/components/company-detail/CompanyAgendaCard';
 import { CompanyStructureCard } from '@/components/company-detail/CompanyStructureCard';
+import { CompanyNotesNpsCard } from './CompanyNotesNpsCard';
 import { CompanyCommercialActionsCard } from '@/components/company-detail/CompanyCommercialActionsCard';
 import { useVendedores } from '@/hooks/useBibliotecaRelatorios';
 import {
@@ -146,6 +147,7 @@ export function CompanyQuickActionsPanel({ companyId }: { companyId: string }) {
       <CompanyAgendaCard companyId={companyId} />
       <CompanyCommercialActionsCard companyId={companyId} />
       <CompanyStructureCard companyId={companyId} />
+      <CompanyNotesNpsCard companyId={companyId} />
 
       <AlertDialog open={!!statusPendente} onOpenChange={(o) => { if (!o) setStatusPendente(null); }}>
         <AlertDialogContent>

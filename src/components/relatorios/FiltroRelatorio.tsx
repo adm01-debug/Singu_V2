@@ -17,7 +17,7 @@ const TODOS = '__todos__';
 function BuscaEntidade({ tipo, param, valor, onChange }: Props & { tipo: 'empresa' | 'contato' }) {
   const [termo, setTermo] = useState('');
   const [escolhido, setEscolhido] = useState('');
-  const { data: opcoes = [], isFetching } = useBuscaEntidade(tipo, termo);
+  const { data: opcoes = [], isFetching, isError } = useBuscaEntidade(tipo, termo);
   const mostrarLista = termo.trim().length >= 2 && escolhido !== termo;
 
   return (
@@ -32,7 +32,8 @@ function BuscaEntidade({ tipo, param, valor, onChange }: Props & { tipo: 'empres
       {mostrarLista && (
         <ul className="max-h-40 overflow-auto rounded-md border bg-popover text-sm">
           {isFetching && <li className="px-2 py-1 text-muted-foreground">Buscando…</li>}
-          {!isFetching && opcoes.length === 0 && <li className="px-2 py-1 text-muted-foreground">Nada encontrado.</li>}
+          {!isFetching && isError && <li className="px-2 py-1 text-destructive">Não foi possível buscar. Tente de novo.</li>}
+          {!isFetching && !isError && opcoes.length === 0 && <li className="px-2 py-1 text-muted-foreground">Nada encontrado.</li>}
           {opcoes.map((o) => (
             <li key={o.id}>
               <button type="button" className="w-full px-2 py-1 text-left hover:bg-accent"

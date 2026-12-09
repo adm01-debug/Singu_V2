@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
+import { ErroDeRegra } from '@/lib/erroDeRegra';
 import { logger } from '@/lib/logger';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -67,13 +68,13 @@ export function useClientesAvulsosActions() {
   const refresh = () => { void qc.invalidateQueries({ queryKey: ['clientes-avulsos'] }); };
   const falha = (acao: string) => (e: unknown) => {
     logger.error(`[clients] falha ao ${acao}`, e);
-    toast.error(`Não foi possível ${acao}.`);
+    toast.error(e instanceof ErroDeRegra ? e.message : `Não foi possível ${acao}.`);
   };
 
   const criar = useMutation({
     mutationFn: async (c: ClienteInput) => {
       const erro = validarCliente(c);
-      if (erro) throw new Error(erro);
+      if (erro) throw new ErroDeRegra(erro);
       const { error } = await supabase.from('clients').insert(paraLinha(c));
       if (error) throw error;
     },
@@ -84,7 +85,7 @@ export function useClientesAvulsosActions() {
   const atualizar = useMutation({
     mutationFn: async ({ id, c }: { id: string; c: ClienteInput }) => {
       const erro = validarCliente(c);
-      if (erro) throw new Error(erro);
+      if (erro) throw new ErroDeRegra(erro);
       const { error } = await supabase.from('clients').update(paraLinha(c)).eq('id', id);
       if (error) throw error;
     },
@@ -95,7 +96,7 @@ export function useClientesAvulsosActions() {
   const excluir = useMutation({
     mutationFn: async ({ id, motivo }: { id: string; motivo: string }) => {
       const erro = validarMotivoExclusao(motivo);
-      if (erro) throw new Error(erro);
+      if (erro) throw new ErroDeRegra(erro);
       if (!user) throw new Error('Faça login.');
       const { error } = await supabase.from('clients')
         .update({ deleted_at: new Date().toISOString(), deleted_by: user.id, delete_reason: motivo.trim() }).eq('id', id);

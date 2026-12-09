@@ -112,7 +112,7 @@ export function useSalesTaskActions() {
   const refresh = () => { void qc.invalidateQueries({ queryKey: ['sales-tasks'] }); };
   const falha = (acao: string) => (e: unknown) => {
     logger.error(`[sales_tasks] falha ao ${acao}`, e);
-    toast.error(`Não foi possível ${acao}.`);
+    toast.error(e instanceof ErroDeRegra ? e.message : `Não foi possível ${acao}.`);
   };
 
   const criar = useMutation({

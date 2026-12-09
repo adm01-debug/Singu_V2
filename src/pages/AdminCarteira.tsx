@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { AdminCamposModelos } from '@/components/admin/AdminCamposModelos';
 import { useVendedores } from '@/hooks/useBibliotecaRelatorios';
 import {
-  useAcaoCarteira, useVinculosSdrCloser, validarGrupoNovo, validarTransferencia, validarVinculo,
+  TIPOS_GRUPO, useAcaoCarteira, useVinculosSdrCloser, validarGrupoNovo, type TipoGrupo, validarTransferencia, validarVinculo,
 } from '@/hooks/useCarteiraAdmin';
 
 function SelectVendedor({ valor, onChange, rotulo }: { valor: string; onChange: (v: string) => void; rotulo: string }) {
@@ -115,12 +115,12 @@ function NovoGrupoEconomico() {
   const [nome, setNome] = useState('');
   const [tipo, setTipo] = useState('');
   const [tocado, setTocado] = useState(false);
-  const erro = tocado ? validarGrupoNovo(nome) : null;
+  const erro = tocado ? validarGrupoNovo(nome, tipo) : null;
 
   const enviar = () => {
     setTocado(true);
-    if (validarGrupoNovo(nome)) return;
-    criar.mutate({ acao: 'criar_grupo_economico', nome: nome.trim(), tipo: tipo.trim() || undefined },
+    if (validarGrupoNovo(nome, tipo)) return;
+    criar.mutate({ acao: 'criar_grupo_economico', nome: nome.trim(), tipo: tipo as TipoGrupo },
       { onSuccess: () => { setNome(''); setTipo(''); setTocado(false); } });
   };
 
@@ -130,7 +130,11 @@ function NovoGrupoEconomico() {
       <CardContent className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1"><Label htmlFor="ge-nome">Nome do grupo</Label><Input id="ge-nome" value={nome} onChange={(e) => setNome(e.target.value)} aria-invalid={!!erro} /></div>
-          <div className="space-y-1"><Label htmlFor="ge-tipo">Tipo (opcional)</Label><Input id="ge-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} /></div>
+          <div className="space-y-1"><Label>Tipo</Label>
+            <Select value={tipo} onValueChange={setTipo}>
+              <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+              <SelectContent>{Object.entries(TIPOS_GRUPO).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
+            </Select></div>
         </div>
         {erro && <p className="text-xs text-destructive">{erro}</p>}
         <div className="flex justify-end"><Button size="sm" variant="outline" onClick={enviar} disabled={criar.isPending}>Criar grupo</Button></div>
