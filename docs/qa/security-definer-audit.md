@@ -2,7 +2,12 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 167 DEFINERs (166 reconciliados em 2026-12-07, +1 em 2026-12-09)
+## Baseline atual — 166 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09)
+
+O -1 de 2026-12-09 é a sobrecarga `execute_readonly_query(text, uuid, text)`
+(`20261209170000_unifica_execute_readonly_query.sql`, resgatada da #612): ficou uma única assinatura,
+`execute_readonly_query(text)`, só para `service_role`. A de 3 argumentos coexistia por overload e dava
+PGRST203 no `ask-crm`; além disso fazia `set_config('role', ...)` dentro de DEFINER, que o Postgres recusa.
 
 O +1 de 2026-12-09 é `predict_churn(uuid)` (`20261209130000_corrige_predict_churn_e_update_goal_progress.sql`): passou a
 `SECURITY DEFINER` porque grava em `churn_predictions`, cuja RLS só permite escrita a admin/service_role. Trava
