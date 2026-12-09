@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
-import { ErroDeRegra } from '@/lib/erroDeRegra';
 import { logger } from '@/lib/logger';
 import { ErroDeRegra } from '@/lib/erroDeRegra';
 import type { Tables, TablesInsert } from '@/integrations/supabase/types';
