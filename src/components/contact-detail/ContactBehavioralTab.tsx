@@ -43,6 +43,7 @@ import { ContactFamilyInterestsCard } from './behavioral-tab/ContactFamilyIntere
 import { EstiloComunicacaoCard } from './relacionamento/EstiloComunicacaoCard';
 import { InteressesEmComumCard } from './relacionamento/InteressesEmComumCard';
 import { SugestoesRapportCard } from './relacionamento/SugestoesRapportCard';
+import { AvaliacaoDeRapportCard } from '@/components/contact-detail/relacionamento/AvaliacaoDeRapportCard';
 import { SugestoesDeGatilhoCard } from '@/components/contact-detail/relacionamento/SugestoesDeGatilhoCard';
 import { HistoricoDeGatilhosCard } from '@/components/contact-detail/relacionamento/HistoricoDeGatilhosCard';
 import { PreferenciasDeGatilhoCard } from '@/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard';
@@ -309,6 +310,8 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
           <RapportStrategySubTab contactId={contact.id} />
           <RapportCard contactId={contact.id} />
           <SugestoesRapportCard contactId={contact.id} />
+          {/* Escritor de rapport_score_history: sem ele o cartão acima mostra o padrão 50. */}
+          <AvaliacaoDeRapportCard contactId={contact.id} />
           <div className="grid gap-6 lg:grid-cols-2">
             <EstiloComunicacaoCard contactId={contact.id} />
             <InteressesEmComumCard contactId={contact.id} />

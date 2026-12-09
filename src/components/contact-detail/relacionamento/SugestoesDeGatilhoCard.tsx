@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { mensagemDeErroRelacionamento } from '@/hooks/useInteligenciaRelacionamento';
 import { useSugestoesDeGatilho } from '@/hooks/useGatilhosMedidos';
+import { useModelosDeGatilho } from '@/hooks/useModelosDeGatilho';
 
 interface Props {
   contactId: string;
@@ -27,6 +28,9 @@ const QUANTAS_MOSTRAR = 6;
  */
 export function SugestoesDeGatilhoCard({ contactId, contexto }: Props) {
   const { data, isLoading, error } = useSugestoesDeGatilho(contactId, contexto);
+  // `suggested_template_id` vem da propria funcao (ela escolhe o modelo ativo de maior taxa).
+  // Buscar a lista inteira uma vez e casar por id evita hook dentro de laco.
+  const modelos = useModelosDeGatilho();
 
   const sugestoes = data ?? [];
   const semBase =
@@ -78,6 +82,20 @@ export function SugestoesDeGatilhoCard({ contactId, contexto }: Props) {
               {s.example_application && (
                 <p className="text-[10px] italic text-muted-foreground">“{s.example_application}”</p>
               )}
+              {(() => {
+                const modelo = s.suggested_template_id
+                  ? (modelos.data ?? []).find((m) => m.id === s.suggested_template_id)
+                  : undefined;
+                if (!modelo) return null;
+                return (
+                  <div className="rounded-md border border-border/60 bg-muted/20 p-2">
+                    <p className="text-[10px] font-medium">Modelo: {modelo.title}</p>
+                    <p className="text-[10px] text-muted-foreground whitespace-pre-wrap">
+                      {modelo.content}
+                    </p>
+                  </div>
+                );
+              })()}
             </li>
           ))}
         </ul>

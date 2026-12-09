@@ -2,10 +2,15 @@
  * Acesso às tabelas e funções do motor de relacionamento do contato (DISC, estilo de
  * comunicação, interesses em comum, satisfação, valores, gatilhos, lembretes e briefing).
  *
- * Elas existem em produção mas ainda não entraram em `@/integrations/supabase/types`
+ * A maioria existe em produção e ainda não entrou em `@/integrations/supabase/types`
  * (o gerador está 39 tabelas atrás; a PR #603 recupera os objetos para o repositório).
  * Como em `carteiraRpc.ts` e `rodizioRpc.ts`, o cast fica isolado aqui e cada chamador
  * valida o retorno com Zod — nada de `any` escapando para os hooks.
+ *
+ * Duas exceções, ditas aqui para ninguém se enganar: `trigger_types` e `audit_log` JÁ estão
+ * nos tipos gerados. Elas entram nesta lista só para esta fatia ter um caminho de acesso,
+ * com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar
+ * ao cliente tipado sem mudar nenhum hook.
  *
  * Usa o cliente com o JWT do usuário de propósito: o RLS dessas tabelas é dona-escopado
  * (`contacts.user_id = auth.uid()`), então é o banco que decide o que cada um vê e grava.
@@ -27,7 +32,10 @@ export type TabelaRelacionamento =
   | 'custom_reports'
   | 'trigger_templates'
   | 'trigger_types'
-  | 'digest_history';
+  | 'digest_history'
+  | 'rapport_score_history'
+  | 'user_contacts_link'
+  | 'audit_log';
 
 export type RpcRelacionamento =
   | 'calculate_client_health_score'
@@ -41,7 +49,8 @@ export type RpcRelacionamento =
   | 'get_available_reports'
   | 'save_custom_report'
   | 'get_entity_history'
-  | 'compare_entity_versions';
+  | 'compare_entity_versions'
+  | 'fn_listar_colegas';
 
 interface ErroPostgrest {
   message: string;
