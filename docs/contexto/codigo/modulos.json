@@ -16797,8 +16797,8 @@
   {
    "modulo": "lib/reports",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 266,
+   "testes": 1,
+   "linhas": 264,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

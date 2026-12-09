@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 436,
+ "total": 437,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 20,
-  "unit": 340
+  "unit": 341
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 153
+   "arquivos": 154
   },
   {
    "padrao": "outro",
@@ -3483,6 +3483,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/reports/reportEngine.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/lib/reports/reportEngine.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/resilientFetch.test.ts",
    "tipo": "unit",
    "linhas": 40,
@@ -4309,6 +4318,7 @@
   "src/lib/navigationLabels.ts": 1,
   "src/lib/providerGuard.ts": 2,
   "src/lib/pushNotifications.ts": 2,
+  "src/lib/reports/reportEngine.ts": 1,
   "src/lib/resilientFetch.ts": 1,
   "src/lib/roleAssignment.ts": 1,
   "src/lib/routePermissions.ts": 1,

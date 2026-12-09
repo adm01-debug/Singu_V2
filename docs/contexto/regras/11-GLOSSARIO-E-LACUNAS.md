@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0317bf247a` · branch `main` · 2026-12-09 12:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01f4b2c8b0` · branch `main` · 2026-12-09 13:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -401,7 +401,6 @@
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `extra_data_rf` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `grupo_economico_id` usada no código não existe no schema de `companies` |  |
-| coluna | coluna `intent_score` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `lead_status` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `matriz_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `nome_crm` usada no código não existe no schema de `companies` |  |
@@ -456,7 +455,6 @@
 | coluna | coluna `requer_followup` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `resumo` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `source_system` usada no código não existe no schema de `interactions` |  |
-| coluna | coluna `tipo` usada no código não existe no schema de `interactions` |  |
 | coluna | coluna `language_complexity_score` usada no código não existe no schema de `neuro_behavioral_history` |  |
 | coluna | coluna `response_synchronicity` usada no código não existe no schema de `neuro_behavioral_history` |  |
 | coluna | coluna `auditory_words` usada no código não existe no schema de `vak_analysis_history` |  |
@@ -491,7 +489,6 @@
 | coluna | coluna `recommendations` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `score_trend` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `sentiment_trend` usada no código não existe no schema de `churn_risk_scores` |  |
-| coluna | coluna `stage` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `titulo` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
 | coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
@@ -627,7 +624,10 @@
 | tabela | tabela `vw_churn_risk_ranking` usada no código não existe nas migrations/types do repo | `src/hooks/useReportWidgets.ts` |
 | tabela | tabela `vw_communication_dashboard` usada no código não existe nas migrations/types do repo | `src/hooks/useNLPClosingProbability.ts` |
 | tabela | tabela `webhooks` usada no código não existe nas migrations/types do repo | `src/hooks/useWebhooksSaida.ts` |
-| … +208 linhas — lista completa em `context.json` | | |
+| tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
+| tabela | tabela `zeta` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
+| rls | `calendar_events`: acessada do front (2 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useAgendaDocumentos.ts`<br>`src/hooks/useEventoStatus.ts` |
+| … +205 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -41688,7 +41688,8 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "intent-aggregator"
+    "intent-aggregator",
+    "mcp-server"
    ],
    "triggers": [
     "update_intent_scores_updated_at"

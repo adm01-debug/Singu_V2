@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0317bf247a5949473910d43a64491333e1c6aa50` (2026-12-09T12:20:46Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0` (2026-12-09T12:42:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2668), SQL (1439), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
+- linguagens: TypeScript (2669), SQL (1439), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4715 |
-| arquivos_codigo | 2876 |
-| linhas_codigo | 502426 |
+| arquivos_total | 4716 |
+| arquivos_codigo | 2877 |
+| linhas_codigo | 502495 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 565 |
 | migrations | 1233 |
 | cron_jobs | 54 |
-| testes | 436 |
+| testes | 437 |
 | workflows | 14 |
 | scripts | 334 |
 | docs_md | 180 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1089), src/pages (181), src/app (4)
 - hooks: src/hooks (476), src/components (19), src/stores (5)
 - servicos_logica: src/lib (90), src/data (46), src/domain (10)
-- testes: co-localizado (__tests__) (215), co-localizado (*.test) (153), outro (33)
+- testes: co-localizado (__tests__) (215), co-localizado (*.test) (154), outro (33)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/maintenance (15), scripts/hardening (10)
@@ -386,7 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `lead-scorer` — tabelas: contacts, intent_signals, interactions, lead_score_recompute_queue, lead_score_rules, lead_score_thresholds, lead_scores; chamada por 1 arquivo(s) do front
 - `lux-trigger` — tabelas: lux_intelligence, lux_webhook_config; chamada por 1 arquivo(s) do front
 - `lux-webhook` (verify_jwt=false) — tabelas: contacts, lux_intelligence; chamada por 0 arquivo(s) do front
-- `mcp-server` (verify_jwt=false) — tabelas: companies, connection_configs, contacts, deals, interactions, mcp_tool_calls; chamada por 0 arquivo(s) do front
+- `mcp-server` (verify_jwt=false) — tabelas: companies, connection_configs, contacts, deals, intent_scores, interactions, mcp_tool_calls; chamada por 0 arquivo(s) do front
 - `meeting-summary` — tabelas: interactions, meeting_summaries; chamada por 1 arquivo(s) do front
 - `mql-evaluator` (verify_jwt=false) — tabelas: lead_scores, mql_classifications, mql_criteria; chamada por 0 arquivo(s) do front, por SQL/cron
 - `next-best-action` — tabelas: contact_analytical_profiles, contact_next_actions, contacts, interactions, neuro_behavioral_history, whatsapp_messages; chamada por 1 arquivo(s) do front
@@ -519,27 +519,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 33054 nós · 52792 arestas · 3521 comunidades · grafo do commit `0317bf24`
-- comunidades maiores: Implementado OK (729) (730), ref_components (427), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (339), ref_lib (332), react (282), framer-motion (279), ref_types (278), useAuth (268), lucide-react (267), Planejado, nunca iniciado (263) (264), ref_hooks (260)
+- 33057 nós · 52798 arestas · 3541 comunidades · grafo do commit `01f4b2c8`
+- comunidades maiores: Implementado OK (729) (730), ref_components (435), sonner (388), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (352), ref_lib (342), ref_integrations (305), framer-motion (301), lucide-react (291), react-router-dom (281), date-fns (277), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/app/AppRoutes.tsx (25)
-- src/components/layout/AppSidebar.tsx (24)
-- supabase/functions/external-data/tables.ts (23)
-- .github/workflows/ci.yml (21)
-- src/app/lazyPages.tsx (19)
-- scripts/automation.config.json (15)
-- package-lock.json (11)
-- docs/qa/security-definer-audit.md (10)
-- package.json (10)
-- src/components/layout/MobileSidebarDrawer.tsx (10)
-- docs/prod-readiness.md (9)
-- src/pages/ContatoDetalhe.tsx (9)
-- tests/rls/security_definer_hardening.sql (9)
-- src/pages/Empresas.tsx (8)
-- supabase/config.toml (8)
+- src/app/AppRoutes.tsx (26)
+- src/components/layout/AppSidebar.tsx (25)
+- supabase/functions/external-data/tables.ts (24)
+- .github/workflows/ci.yml (22)
+- src/app/lazyPages.tsx (20)
+- scripts/automation.config.json (16)
+- package-lock.json (12)
+- docs/qa/security-definer-audit.md (11)
+- package.json (11)
+- src/components/layout/MobileSidebarDrawer.tsx (11)
+- src/pages/ContatoDetalhe.tsx (10)
+- tests/rls/security_definer_hardening.sql (10)
+- src/pages/Empresas.tsx (9)
+- supabase/config.toml (9)
+- docs/estado/06_INTEGRACOES.md (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `01f4b2c` fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)
 - 2026-12-09 `0317bf2` feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)
 - 2026-12-09 `a155ca7` feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)
 - 2026-12-09 `4c8cefa` feat(whaticket): arquivo completo das conversas com timeline por contato (#605)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `c59bcc1` fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)
 - 2026-12-09 `9bad23f` fix: corrige os 28 alertas de code scanning (issue #218) (#587)
 - 2026-12-08 `897209d` feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)
-- 2026-12-08 `916e9a2` feat(contatos): campos pessoais da ficha (time, signo, RG, CNH, saúde...) e importador do Bitrix (#596)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

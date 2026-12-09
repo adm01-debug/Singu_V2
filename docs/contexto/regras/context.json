@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0317bf247a5949473910d43a64491333e1c6aa50",
+  "sha": "01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 12:29 UTC",
-  "files_total": 4821,
-  "code_files": 4316,
-  "code_lines": 584927
+  "generated_at": "2026-12-09 13:09 UTC",
+  "files_total": 4822,
+  "code_files": 4317,
+  "code_lines": 584996
  },
  "version": "1.3.2",
- "facts_hash": "b2267b18978a0aee",
+ "facts_hash": "d6ee2a4ec7d6227c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".tsx": 1447,
    ".sql": 1439,
-   ".ts": 1221,
+   ".ts": 1222,
    ".mjs": 130,
    ".py": 59,
    ".js": 18,
@@ -119629,6 +119629,7 @@
      "connection_configs",
      "contacts",
      "deals",
+     "intent_scores",
      "interactions",
      "mcp_tool_calls"
     ],
@@ -128049,8 +128050,8 @@
   },
   {
    "module": "src/lib",
-   "files": 133,
-   "lines": 10972,
+   "files": 134,
+   "lines": 11020,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -128588,7 +128589,7 @@
   {
    "module": "supabase/functions",
    "files": 223,
-   "lines": 34144,
+   "lines": 34165,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -130970,7 +130971,8 @@
    },
    "intent_scores": {
     "select": [
-     "src/hooks/useIntent.ts"
+     "src/hooks/useIntent.ts",
+     "supabase/functions/mcp-server/index.ts"
     ],
     "upsert": [
      "supabase/functions/intent-aggregator/index.ts"
@@ -133164,7 +133166,6 @@
     "annual_revenue",
     "bitrix_company_id",
     "challenges",
-    "city",
     "cnpj",
     "cnpj_base",
     "deleted_at",
@@ -133174,18 +133175,15 @@
     "grupo_economico_id",
     "id",
     "industry",
-    "intent_score",
     "lead_status",
     "logo_url",
     "matriz_id",
     "merge_notes",
-    "name",
     "nome_crm",
     "nome_fantasia",
     "notes",
     "ramo_atividade",
     "razao_social",
-    "state",
     "status",
     "tags_array",
     "tipo_cooperativa",
@@ -133844,13 +133842,10 @@
     "company_id",
     "id",
     "pipeline_stage",
-    "stage",
     "status",
-    "title",
     "titulo",
     "user_id",
-    "valor",
-    "value"
+    "valor"
    ],
    "decision_criteria": [
     "contact_id",
@@ -134253,8 +134248,11 @@
     "user_id"
    ],
    "intent_scores": [
+    "intent_score",
     "scope",
     "scope_id",
+    "score_trend",
+    "signal_count_30d",
     "user_id"
    ],
    "intent_signals": [
@@ -134317,7 +134315,6 @@
     "source_system",
     "status",
     "tags",
-    "tipo",
     "title",
     "transcription",
     "type",
@@ -138947,10 +138944,6 @@
    },
    {
     "table": "companies",
-    "column": "intent_score"
-   },
-   {
-    "table": "companies",
     "column": "lead_status"
    },
    {
@@ -139166,10 +139159,6 @@
     "column": "source_system"
    },
    {
-    "table": "interactions",
-    "column": "tipo"
-   },
-   {
     "table": "neuro_behavioral_history",
     "column": "language_complexity_score"
    },
@@ -139304,10 +139293,6 @@
    {
     "table": "churn_risk_scores",
     "column": "sentiment_trend"
-   },
-   {
-    "table": "deals",
-    "column": "stage"
    },
    {
     "table": "deals",
@@ -184978,18 +184963,6 @@
    {
     "file": "src/lib/reports/reportEngine.ts",
     "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/reports/reportEngine.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/reports/reportEngine.ts",
-    "field": "type",
     "value": "boolean",
     "kind": "escreve"
    },
@@ -213094,6 +213067,30 @@
    {
     "file": "src/lib/insights/__tests__/pickTopPassages.test.ts",
     "name": "ignora fontes inválidas (id vazio, text vazio)"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "reportEngine: colunas existem em produção"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "empresas usam nome_crm e não colunas legadas"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "os selects de empresa embutida pedem nome_crm, nunca name"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "cidade e estado do contato vêm de company_addresses"
+   },
+   {
+    "file": "src/lib/reports/reportEngine.test.ts",
+    "name": "empresa sem endereço devolve undefined em vez de quebrar"
    },
    {
     "file": "src/pages/Comissoes.contract.test.tsx",
@@ -281925,11 +281922,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `intent_score` usada no código não existe no schema de `companies`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `lead_status` usada no código não existe no schema de `companies`",
     "where": []
    },
@@ -282200,11 +282192,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `tipo` usada no código não existe no schema de `interactions`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `language_complexity_score` usada no código não existe no schema de `neuro_behavioral_history`",
     "where": []
    },
@@ -282371,11 +282358,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `sentiment_trend` usada no código não existe no schema de `churn_risk_scores`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `stage` usada no código não existe no schema de `deals`",
     "where": []
    },
    {
@@ -328867,7 +328849,7 @@
      "created_at",
      "id",
      "initiated_by",
-     "tipo",
+     "type",
      "user_id"
     ]
    },
@@ -345019,9 +345001,22 @@
     "ignora fontes inválidas (id vazio, text vazio)"
    ]
   },
+  "src/lib/reports/reportEngine.test.ts": {
+   "path": "src/lib/reports/reportEngine.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "reportEngine: colunas existem em produção",
+    "empresas usam nome_crm e não colunas legadas",
+    "oportunidades usam titulo/valor/pipeline_stage/probabilidade/previsao_fechamento",
+    "os selects de empresa embutida pedem nome_crm, nunca name",
+    "cidade e estado do contato vêm de company_addresses",
+    "empresa sem endereço devolve undefined em vez de quebrar"
+   ]
+  },
   "src/lib/reports/reportEngine.ts": {
    "path": "src/lib/reports/reportEngine.ts",
-   "lines": 266,
+   "lines": 264,
    "exports": [
     "type EntityKey",
     "type FieldType",
@@ -345108,16 +345103,6 @@
     {
      "field": "type",
      "value": "date",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
      "kind": "escreve"
     },
     {
@@ -353430,13 +353415,11 @@
     "companies": [
      "annual_revenue",
      "challenges",
-     "city",
      "employee_count",
      "id",
      "industry",
-     "name",
+     "nome_crm",
      "notes",
-     "state",
      "user_id"
     ],
     "ai_chat_messages": [
@@ -359231,7 +359214,7 @@
   },
   "supabase/functions/mcp-server/index.ts": {
    "path": "supabase/functions/mcp-server/index.ts",
-   "lines": 254,
+   "lines": 275,
    "tables": [
     {
      "table": "contacts",
@@ -359260,6 +359243,10 @@
     {
      "table": "interactions",
      "op": "insert,select"
+    },
+    {
+     "table": "intent_scores",
+     "op": "select"
     },
     {
      "table": "companies",
@@ -359295,21 +359282,28 @@
      "cnpj",
      "id",
      "industry",
-     "intent_score",
-     "name",
+     "nome_crm",
      "user_id"
     ],
     "deals": [
      "company_id",
      "id",
-     "stage",
-     "title",
+     "pipeline_stage",
+     "titulo",
      "user_id",
-     "value"
+     "valor"
     ],
     "interactions": [
      "id",
      "type"
+    ],
+    "intent_scores": [
+     "intent_score",
+     "scope",
+     "scope_id",
+     "score_trend",
+     "signal_count_30d",
+     "user_id"
     ],
     "connection_configs": [
      "config",
@@ -370765,10 +370759,23 @@
   }
  },
  "git": {
-  "sha": "0317bf247a5949473910d43a64491333e1c6aa50",
+  "sha": "01f4b2c8b0d8277ff2d9ff3826b7a7d0c9240bf0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "01f4b2c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)",
+    "files": [
+     "src/hooks/useInboundActivityHeatmap.ts",
+     "src/lib/reports/reportEngine.test.ts",
+     "src/lib/reports/reportEngine.ts",
+     "supabase/functions/ai-assistant/index.ts",
+     "supabase/functions/mcp-server/index.ts"
+    ]
+   },
    {
     "sha": "0317bf2",
     "date": "2026-12-09",
@@ -372098,26 +372105,6 @@
      "src/lib/__tests__/socialPlatform.test.ts",
      "src/lib/socialPlatform.ts"
     ]
-   },
-   {
-    "sha": "2186b65",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)",
-    "files": [
-     "docs/qa/functions-authenticated-allowlist.md",
-     "docs/qa/security-definer-audit.md",
-     "src/hooks/useRodizioOndas.ts",
-     "src/types/rodizio.ts",
-     "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
-     "supabase/migrations/20261206210100_rodizio_gira_para_sempre.sql",
-     "supabase/migrations/20261206210200_rodizio_teto_onda_100.sql",
-     "supabase/migrations/20261206210300_carteira_20_protegidas.sql",
-     "supabase/migrations/20261206210400_app_role_inteligencia_comercial.sql",
-     "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql",
-     "tests/rls/functions_authenticated_allowlist.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -372142,14 +372129,6 @@
     3
    ],
    [
-    "docs/qa/functions-authenticated-allowlist.md",
-    3
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
-    3
-   ],
-   [
     "src/components/layout/AppSidebar.tsx",
     3
    ],
@@ -372166,16 +372145,24 @@
     3
    ],
    [
-    "tests/rls/functions_authenticated_allowlist.sql",
-    3
-   ],
-   [
-    "tests/rls/security_definer_hardening.sql",
-    3
-   ],
-   [
     "supabase/functions/external-data/tables.ts",
     3
+   ],
+   [
+    "supabase/functions/ai-assistant/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/mcp-server/index.ts",
+    2
+   ],
+   [
+    "docs/qa/functions-authenticated-allowlist.md",
+    2
+   ],
+   [
+    "docs/qa/security-definer-audit.md",
+    2
    ],
    [
     "src/components/company-detail/CompanyProfileCard.tsx",

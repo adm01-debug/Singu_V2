@@ -2709,7 +2709,7 @@
    "nome": "mcp-server",
    "entrada": "supabase/functions/mcp-server/index.ts",
    "arquivos": 1,
-   "linhas": 254,
+   "linhas": 275,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2719,6 +2719,7 @@
     "connection_configs",
     "contacts",
     "deals",
+    "intent_scores",
     "interactions",
     "mcp_tool_calls"
    ],
