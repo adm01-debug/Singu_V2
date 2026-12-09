@@ -108,6 +108,10 @@ Prospects e ex-clientes entram no **rodízio**:
   **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.
 - **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.
 - **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.
+  - **O cadastro de empresas do Bitrix está desatualizado em relação ao Singu (dono, 08/12/2026).** Em qualquer divergência, **vale o Singu**; o Bitrix nunca sobrescreve um dado do Singu.
+  - O Bitrix será desligado em cerca de 6 meses (dono, 08/12/2026). Até lá, o que existir só no Bitrix é importado para o Singu **apenas em campo vazio**, com o rastro da origem (campo e data da importação).
+  - Divergência entre o Bitrix e o Singu (CNPJ, razão social, nome fantasia, inscrição estadual, dono da carteira) **não é gravada**: vai para o relatório de revisão. CNPJ diferente pode indicar empresa vinculada errada e é revisado um a um.
+  - Para dado fiscal (CNPJ, razão social, situação, natureza, porte, capital, CNAE), a fonte é a **Receita** (BigQuery `br_me_cnpj`), não o Bitrix.
 - **Bureau de cooperativas (dono, 06/12/2026):** o Singu guarda, para confederação, central e singular, os números oficiais do Banco Central (IF.data):
   - ranking;
   - ativo total e carteira de crédito;
