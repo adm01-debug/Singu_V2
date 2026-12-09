@@ -61,17 +61,20 @@ BEGIN
     nome_crm = 'ANONIMIZADO_' || LEFT(id::text, 8),
     razao_social = 'DADOS REMOVIDOS POR LGPD',
     cnpj = NULL, cnpj_base = NULL, website = NULL, logo_url = NULL,
-    notes = 'Dados anonimizados em ' || NOW()::text || ' - Motivo: ' || p_reason,
-    status = 'inativo'
+    notes = 'Dados anonimizados em ' || NOW()::text || ' - Motivo: ' || p_reason
   WHERE id = p_company_id;
+  -- Não altera `status`: o gatilho trg_create_deal_on_qualification compara com o valor 'qualificado',
+  -- que não existe no enum company_status, e faz qualquer mudança de status falhar.
+
 
   DELETE FROM company_emails WHERE company_id = p_company_id;
   DELETE FROM company_phones WHERE company_id = p_company_id;
 
   DELETE FROM contact_emails WHERE contact_id IN (SELECT id FROM contacts WHERE company_id = p_company_id);
   DELETE FROM contact_phones WHERE contact_id IN (SELECT id FROM contacts WHERE company_id = p_company_id);
+  -- full_name é coluna gerada a partir de first_name/last_name: basta anonimizar a origem.
   UPDATE contacts SET
-    full_name = 'ANONIMIZADO', first_name = 'ANONIMIZADO', last_name = NULL, apelido = NULL, nome_tratamento = NULL,
+    first_name = 'ANONIMIZADO', last_name = NULL, apelido = NULL, nome_tratamento = NULL,
     email = NULL, phone = NULL, whatsapp = NULL, cpf = NULL, data_nascimento = NULL, birthday = NULL,
     linkedin = NULL, instagram = NULL, twitter = NULL, avatar_url = NULL, notes = NULL, personal_notes = NULL, family_info = NULL
   WHERE company_id = p_company_id;
