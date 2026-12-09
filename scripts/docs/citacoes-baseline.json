@@ -1,14 +1,13 @@
 {
   "fonte": "scripts/docs/verificar-citacoes.mjs --baseline",
   "o_que_e": "citacoes arquivo:linha que já estavam quebradas quando a catraca foi criada. A lista só pode encolher: quebra nova reprova. Corrigiu uma? rode --baseline e commite.",
-  "total": 183,
+  "total": 179,
   "quebras": [
     "AGENTS.md -> docs/contexto/00-INDEX.md (arquivo nao existe)",
     "AUDITORIA.md -> src/main.tsx:103-123 (arquivo tem 97 linhas)",
     "AUDITORIA.md -> src/sw.ts (arquivo nao existe)",
     "AUDITORIA.md -> supabase/functions/migrate-helper/index.ts (arquivo nao existe)",
     "AUDITORIA.md -> supabase/functions/migrate-helper/index.ts:5-29 (arquivo nao existe)",
-    "AUDITORIA.md -> supabase/functions/send-push-notification/index.ts:72-119 (arquivo tem 108 linhas)",
     "AUDITORIA.md -> supabase/migrations/20260512105729_ef6418c0-874e-4693-984f-b720410c6c2c.sql:10 (arquivo nao existe)",
     "AUDITORIA_COMPLETA_SISTEMA.md -> src/lib/queryClient.ts (arquivo nao existe)",
     "ESTADO_ATUAL.md -> src/hooks/useLeadRoutingServer.ts:96 (arquivo nao existe)",
@@ -130,7 +129,6 @@
     "docs/estado/02_INTELIGENCIA_IA.md -> supabase/migrations/20260512151247_371fdb19-...sql (arquivo nao existe)",
     "docs/estado/02_INTELIGENCIA_IA.md -> supabase/migrations/20260723150429_f81c4021-...sql:33 (arquivo nao existe)",
     "docs/estado/02_INTELIGENCIA_IA.md -> supabase/migrations/20260723154109_ad0a12c4-...sql:128-138 (arquivo nao existe)",
-    "docs/estado/03_MARKETING_AUTOMACAO.md -> src/hooks/useEmailCampaigns.ts:27-166 (arquivo tem 165 linhas)",
     "docs/estado/03_MARKETING_AUTOMACAO.md -> src/hooks/useLandingPages.ts:41-146 (arquivo tem 145 linhas)",
     "docs/estado/04_REVOPS_VENDAS.md -> src/hooks/useLeadRoutingServer.ts:34 (arquivo nao existe)",
     "docs/estado/04_REVOPS_VENDAS.md -> src/hooks/useLeadRoutingServer.ts:96 (arquivo nao existe)",
@@ -145,7 +143,6 @@
     "docs/estado/08_INFRA_CI_TESTES_DOCS.md -> supabase/functions/lead-routing/index.test.ts (arquivo nao existe)",
     "docs/estado/11_VERIFICACAO_ADVERSARIAL_MARKETING.md -> supabase/migrations/20260720000025_missing_user_fk_indexes.sql:52 (arquivo tem 50 linhas)",
     "docs/estado/12_VALIDACAO_DA_AUDITORIA.md -> src/sw.ts (arquivo nao existe)",
-    "docs/lacunas/A_docs_raiz_e_memoria_lovable.md -> src/lib/graphPath.ts (arquivo nao existe)",
     "docs/lacunas/A_docs_raiz_e_memoria_lovable.md -> supabase/migrations/20260417120721_...sql:19 (arquivo nao existe)",
     "docs/lacunas/A_docs_raiz_e_memoria_lovable.md -> supabase/migrations/20260417120721_823eaa43-...sql:14-21 (arquivo nao existe)",
     "docs/lacunas/B1_reverificacao_estado_01_04.md -> src/hooks/useLeadRoutingServer.ts (arquivo nao existe)",
@@ -184,7 +181,6 @@
     "docs/lacunas/H_ci_testes_deploy_infra.md -> monitoring/check-runbook-coverage.sh (arquivo nao existe)",
     "docs/lacunas/H_ci_testes_deploy_infra.md -> src/sw.ts (arquivo nao existe)",
     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_BANCO_CI.md -> tests/run-all.sh (arquivo nao existe)",
-    "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md -> src/hooks/useUnsavedChangesGuard.ts:7-31 (arquivo tem 29 linhas)",
     "docs/postmortem-template.md -> docs/postmortems/AAAA-MM-DD-slug.md (arquivo nao existe)"
   ]
 }

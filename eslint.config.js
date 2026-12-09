@@ -6,7 +6,12 @@ import tseslint from "typescript-eslint";
 import sonarjs from "eslint-plugin-sonarjs";
 
 export default tseslint.config(
-  { ignores: ["coverage", "dist", "src/integrations/supabase/types.ts"] },
+  // `docs/arquivo/**`: copia verbatim de codigo que so existia deployado em producao
+  // (ver docs/arquivo/functions-prod-only/README.md: "Nada deste diretorio e deployado nem
+  // buildado"). O valor do arquivo e ser fiel ao que roda la; reformatar para o lint passar
+  // destruiria isso. Nao entra no build (vite), nos tsconfig nem no deploy-all.sh. Ao reativar
+  // uma funcao, mova a pasta para `supabase/functions/<slug>` e ela volta a ser analisada.
+  { ignores: ["coverage", "dist", "src/integrations/supabase/types.ts", "docs/arquivo/**"] },
   // PLT-011: antes daqui `files` cobria so ts/tsx, entao os 126 .mjs/.cjs de scripts/,
   // e2e/ e da raiz nao eram analisados — apesar de rodarem no CI e na manutencao.
   // `ignoreRestSiblings` porque `const { a, b, ...resto } = x` e o idioma de OMITIR
