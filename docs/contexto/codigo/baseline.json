@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a155ca707cfa152ef81e2f4e923a10fb95391128",
+  "commit": "0317bf247a5949473910d43a64491333e1c6aa50",
   "branch": "main",
-  "data_commit": "2026-12-09T11:38:44Z",
+  "data_commit": "2026-12-09T12:20:46Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "0317bf2",
+    "data": "2026-12-09",
+    "assunto": "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)"
+   },
    {
     "sha": "a155ca7",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "8b8060a",
     "data": "2026-12-06",
     "assunto": "fix(erp): cria vw_produtos e libera na external-data para a aba Produtos carregar (#573)"
-   },
-   {
-    "sha": "40ebce5",
-    "data": "2026-12-06",
-    "assunto": "feat(performance): painel \"Visão da gestão\" com KPIs, fechamento do mês, metas e gargalos (#575)"
    }
   ],
-  "arquivos_mudados_7d": 1190,
+  "arquivos_mudados_7d": 1196,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -219,15 +219,11 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -240,6 +236,10 @@
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4709,
-  "arquivos_codigo": 2871,
-  "linhas_codigo": 501533,
+  "arquivos_total": 4715,
+  "arquivos_codigo": 2876,
+  "linhas_codigo": 502426,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -330,11 +330,11 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 565,
-  "migrations": 1232,
+  "migrations": 1233,
   "cron_jobs": 54,
-  "testes": 435,
+  "testes": 436,
   "workflows": 14,
-  "scripts": 330,
+  "scripts": 334,
   "docs_md": 180
  },
  "por_pasta": {
@@ -471,8 +471,8 @@
    "linhas": 6
   },
   "scripts/bitrix": {
-   "arquivos": 6,
-   "linhas": 1311
+   "arquivos": 11,
+   "linhas": 2204
   },
   "scripts/check-backend-linter-baseline.mjs": {
    "arquivos": 1,

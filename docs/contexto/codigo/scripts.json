@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 330,
+ "total": 334,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -304,6 +304,24 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/bitrix/bitrix_leitura.py",
+   "descricao": "Leitura paginada do Bitrix24 com cache local em JSONL (usada pelos importadores de leads e SPAs).",
+   "linhas": 62,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/bitrix_spas_ficha.py",
+   "descricao": "Ficha normalizada dos smart processes (SPAs) de cadastro do Bitrix24: mapeamento dos campos UF e",
+   "linhas": 164,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/bitrix/importar_atividades_bitrix.py",
    "descricao": "Importa as atividades do Bitrix24 (crm.activity: ligações, e-mails, reuniões, tarefas, chats)",
    "linhas": 371,
@@ -316,6 +334,24 @@
    "arquivo": "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
    "descricao": "Importa do Bitrix24 os dados pessoais da ficha do contato para o Singu.",
    "linhas": 410,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_leads_bitrix.py",
+   "descricao": "Importa os leads do Bitrix24 (crm.lead.list) para public.leads do Singu.",
+   "linhas": 287,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_spas_cadastro_bitrix.py",
+   "descricao": "Importa os smart processes (SPAs) de cadastro do Bitrix24 para o Singu.",
+   "linhas": 274,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

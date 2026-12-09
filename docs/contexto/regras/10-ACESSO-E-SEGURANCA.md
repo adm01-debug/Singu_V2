@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a155ca707c` · branch `main` · 2026-12-09 11:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0317bf247a` · branch `main` · 2026-12-09 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -301,6 +301,7 @@
 | `lead_score_thresholds` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `lead_scores` | enabled | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true |
 | `lead_sources` | enabled | public: true<br>authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
+| `leads` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `life_events` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
 | `life_events_history` | enabled | authenticated: ((select auth.uid()) = user_id) | — | — | — |
 | `login_alerts` | enabled | authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
@@ -315,8 +316,7 @@
 | `meetings` | enabled | public: auth.uid() = user_id<br>authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | public: auth.uid() = user_id<br>authenticated: public.has_role(auth.uid(), 'admin') | public: auth.uid() = user_id<br>authenticated: public.has_role(auth.uid(), 'admin') | public: auth.uid() = user_id<br>authenticated: public.has_role(auth.uid(), 'admin') |
 | `message_templates` | enabled | — | — | — | — |
 | `metaprogram_analysis` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) |
-| `mfa_verification_attempts` | enabled | authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| … +232 linhas — lista completa em `context.json` | | | | | |
+| … +233 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 

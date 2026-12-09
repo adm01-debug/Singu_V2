@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a155ca707cfa152ef81e2f4e923a10fb95391128` (2026-12-09T11:38:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0317bf247a5949473910d43a64491333e1c6aa50` (2026-12-09T12:20:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2668), SQL (1438), Markdown (180), Shell (151), JavaScript (150), Python (54), JSON (26), YAML (20)
+- linguagens: TypeScript (2668), SQL (1439), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4709 |
-| arquivos_codigo | 2871 |
-| linhas_codigo | 501533 |
+| arquivos_total | 4715 |
+| arquivos_codigo | 2876 |
+| linhas_codigo | 502426 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 508 |
 | edge_functions | 119 |
 | tabelas | 565 |
-| migrations | 1232 |
+| migrations | 1233 |
 | cron_jobs | 54 |
-| testes | 435 |
+| testes | 436 |
 | workflows | 14 |
-| scripts | 330 |
+| scripts | 334 |
 | docs_md | 180 |
 
 ## Onde ficam as coisas
@@ -58,12 +58,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1089), src/pages (181), src/app (4)
 - hooks: src/hooks (476), src/components (19), src/stores (5)
 - servicos_logica: src/lib (90), src/data (46), src/domain (10)
-- testes: co-localizado (__tests__) (215), co-localizado (*.test) (153), outro (32)
+- testes: co-localizado (__tests__) (215), co-localizado (*.test) (153), outro (33)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/maintenance (15), scripts/hardening (10)
 - docs: docs (44), (raiz) (17)
-- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (80%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 32978 nós · 52629 arestas · 3540 comunidades · grafo do commit `a155ca70`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (450), ref_components (433), sonner (380), Iniciado e parado no meio (360) (361), ref_lib (352), framer-motion (332), react (311), functions/_shared/auth.ts (291), react-router-dom (282), date-fns (273), Planejado, nunca iniciado (263) (264)
+- 33054 nós · 52792 arestas · 3521 comunidades · grafo do commit `0317bf24`
+- comunidades maiores: Implementado OK (729) (730), ref_components (427), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (339), ref_lib (332), react (282), framer-motion (279), ref_types (278), useAuth (268), lucide-react (267), Planejado, nunca iniciado (263) (264), ref_hooks (260)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -530,12 +530,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/external-data/tables.ts (23)
 - .github/workflows/ci.yml (21)
 - src/app/lazyPages.tsx (19)
-- scripts/automation.config.json (14)
+- scripts/automation.config.json (15)
 - package-lock.json (11)
-- docs/prod-readiness.md (10)
 - docs/qa/security-definer-audit.md (10)
 - package.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
+- docs/prod-readiness.md (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - tests/rls/security_definer_hardening.sql (9)
 - src/pages/Empresas.tsx (8)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `0317bf2` feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)
 - 2026-12-09 `a155ca7` feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)
 - 2026-12-09 `4c8cefa` feat(whaticket): arquivo completo das conversas com timeline por contato (#605)
 - 2026-12-09 `060b082` feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `9bad23f` fix: corrige os 28 alertas de code scanning (issue #218) (#587)
 - 2026-12-08 `897209d` feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)
 - 2026-12-08 `916e9a2` feat(contatos): campos pessoais da ficha (time, signo, RG, CNH, saúde...) e importador do Bitrix (#596)
-- 2026-12-08 `610b198` fix(receita): renomear_pa_padrao aceita extra_data_rf em lista (#595)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

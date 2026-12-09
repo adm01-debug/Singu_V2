@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 191,
+ "total": 195,
  "por_camada": {
   "config": 1,
   "data": 46,
   "domain": 10,
   "integrations": 3,
   "lib": 90,
-  "python": 35,
+  "python": 39,
   "store": 1,
   "stores": 5
  },
@@ -196,6 +196,67 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/bitrix/bitrix_leitura.py",
+   "camada": "python",
+   "exports": [
+    "_com_cache",
+    "listar",
+    "listar_itens"
+   ],
+   "linhas": 62,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "importar_ficha_pessoal_bitrix",
+    "json",
+    "pathlib",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/bitrix_spas_ficha.py",
+   "camada": "python",
+   "exports": [
+    "a_preencher_empresa",
+    "bitrix_id",
+    "cnpj",
+    "data_br",
+    "dinheiro",
+    "endereco",
+    "falhou",
+    "ficha",
+    "fone_normalizado",
+    "limpo",
+    "rotulo_sem_codigo",
+    "so_digitos",
+    "unico"
+   ],
+   "linhas": 164,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "collections",
+    "datetime",
+    "re"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/bitrix/importar_atividades_bitrix.py",
    "camada": "python",
    "exports": [
@@ -285,6 +346,85 @@
     "time",
     "unicodedata",
     "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_leads_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "a_preencher",
+    "inteiro",
+    "main",
+    "origem_singu",
+    "primeiro_multi",
+    "propor",
+    "status_singu",
+    "texto",
+    "unico"
+   ],
+   "linhas": 287,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "bitrix_leitura",
+    "collections",
+    "csv",
+    "datetime",
+    "html",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_spas_cadastro_bitrix.py",
+   "camada": "python",
+   "exports": [
+    "etapas",
+    "main",
+    "rotulos"
+   ],
+   "linhas": 274,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "bitrix_leitura",
+    "bitrix_spas_ficha",
+    "collections",
+    "csv",
+    "datetime",
+    "os",
+    "pathlib",
+    "psycopg",
+    "sys"
    ],
    "rotas_http": 0,
    "usado_por": 0,

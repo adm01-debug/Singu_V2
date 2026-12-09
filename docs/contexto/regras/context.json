@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a155ca707cfa152ef81e2f4e923a10fb95391128",
+  "sha": "0317bf247a5949473910d43a64491333e1c6aa50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 11:44 UTC",
-  "files_total": 4815,
-  "code_files": 4310,
-  "code_lines": 583998
+  "generated_at": "2026-12-09 12:29 UTC",
+  "files_total": 4821,
+  "code_files": 4316,
+  "code_lines": 584927
  },
  "version": "1.3.2",
- "facts_hash": "533c9cf080c43140",
+ "facts_hash": "b2267b18978a0aee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,10 +275,10 @@
   "package_manager": "npm",
   "languages": {
    ".tsx": 1447,
-   ".sql": 1438,
+   ".sql": 1439,
    ".ts": 1221,
    ".mjs": 130,
-   ".py": 54,
+   ".py": 59,
    ".js": 18,
    ".cjs": 3
   },
@@ -49512,6 +49512,21 @@
     "comment": "Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real, ",
     "origin": "migration"
    },
+   "leads": {
+    "columns": [
+     {
+      "name": "bitrix_lead_id",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "acesso_usuario": {
     "columns": [
      {
@@ -95819,6 +95834,14 @@
     "src": "supabase/migrations/20261207183000_empresa_contato_endereco_canonico.sql"
    },
    {
+    "name": "leads_bitrix_lead_id_key",
+    "table": "leads",
+    "columns": "bitrix_lead_id",
+    "unique": true,
+    "where": "WHERE bitrix_lead_id IS NOT NULL",
+    "src": "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql"
+   },
+   {
     "name": "uq_interactions_bitrix_activity_id",
     "table": "interactions",
     "columns": "bitrix_activity_id",
@@ -97861,6 +97884,7 @@
    "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
    "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
    "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
+   "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql",
    "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
    "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
@@ -113925,6 +113949,7 @@
    "column:contacts.pets": "Lista de pets: [{\"nome\": \"...\", \"especie\": \"...\"}].",
    "column:contacts.presente_preferencia": "O que a pessoa gosta de ganhar (e o que evitar).",
    "column:contacts.presentes_recebidos": "Presentes ja dados pela Promo (Bitrix UF_CRM_1639050698).",
+   "column:leads.bitrix_lead_id": "ID do lead no Bitrix24 (crm.lead). Preenchido so na importacao; unico quando preenchido.",
    "column:contact_sensitive_personal_data.religiao_origem": "De onde veio a religiao: vendedor (com consentimento) ou bitrix_sem_consentimento (importada, falta confirmar)."
   },
   "types_file": ""
@@ -126786,8 +126811,8 @@
   },
   {
    "module": "scripts",
-   "files": 353,
-   "lines": 59628,
+   "files": 358,
+   "lines": 60521,
    "tables": [
     "__proto__",
     "a",
@@ -128858,8 +128883,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1232,
-   "lines": 126859,
+   "files": 1233,
+   "lines": 126895,
    "tables": [
     "audit_log",
     "users"
@@ -135832,6 +135857,8 @@
    "BITRIX_MCP_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+    "scripts/bitrix/importar_leads_bitrix.py",
+    "scripts/bitrix/importar_spas_cadastro_bitrix.py",
     "scripts/conversas/extrair_conversas.py",
     "scripts/whaticket/importar_contatos_whaticket.py"
    ],
@@ -135841,6 +135868,8 @@
    "BITRIX_WEBHOOK_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+    "scripts/bitrix/importar_leads_bitrix.py",
+    "scripts/bitrix/importar_spas_cadastro_bitrix.py",
     "scripts/conversas/extrair_conversas.py",
     "scripts/whaticket/importar_contatos_whaticket.py",
     "supabase/functions/bitrix-outbound/index.ts",
@@ -136329,6 +136358,8 @@
    "SINGU_DB_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+    "scripts/bitrix/importar_leads_bitrix.py",
+    "scripts/bitrix/importar_spas_cadastro_bitrix.py",
     "scripts/conversas/extrair_conversas.py",
     "scripts/receita/preencher_receita_bigquery.py",
     "scripts/receita/renomear_pa_padrao.py",
@@ -138788,6 +138819,7 @@
    "lead_routing_log",
    "lead_routing_rules",
    "lead_sources",
+   "leads",
    "life_events_history",
    "location_dictionary",
    "login_alerts",
@@ -258923,6 +258955,13 @@
      "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
    },
+   "leads": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "life_events": {
     "rls": "enabled",
     "SELECT": [
@@ -280488,6 +280527,7 @@
     "created_at",
     "updated_at"
    ],
+   "leads": [],
    "acesso_usuario": [
     "atualizado_em"
    ],
@@ -284645,7 +284685,7 @@
    "`pix_accounts_historico.status_anterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`pix_accounts_historico.status_novo` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "437/532 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
+   "438/533 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -287738,6 +287778,36 @@
    ],
    "doc": "Funções puras do importador de atividades do Bitrix (crm.activity -> public.interactions). Sem rede e sem banco: só transforma o registro do Bitrix no que vai para o Singu. Testes em test_importar_atividades_bitrix.py."
   },
+  "scripts/bitrix/bitrix_leitura.py": {
+   "path": "scripts/bitrix/bitrix_leitura.py",
+   "lines": 62,
+   "exports": [
+    "def _com_cache",
+    "def listar",
+    "def listar_itens"
+   ],
+   "doc": "Leitura paginada do Bitrix24 com cache local em JSONL (usada pelos importadores de leads e SPAs). Reaproveita b24()/b24_mcp() de importar_ficha_pessoal_bitrix (webhook de entrada ou servidor MCP). Paginação por ID crescente com \"start\": -1 (sem contagem), como recomenda a documentação do Bitrix. Com …"
+  },
+  "scripts/bitrix/bitrix_spas_ficha.py": {
+   "path": "scripts/bitrix/bitrix_spas_ficha.py",
+   "lines": 164,
+   "exports": [
+    "def limpo",
+    "def so_digitos",
+    "def fone_normalizado",
+    "def cnpj",
+    "def data_br",
+    "def dinheiro",
+    "def rotulo_sem_codigo",
+    "def endereco",
+    "def ficha",
+    "def falhou",
+    "def bitrix_id",
+    "def a_preencher_empresa",
+    "def unico"
+   ],
+   "doc": "Ficha normalizada dos smart processes (SPAs) de cadastro do Bitrix24: mapeamento dos campos UF e funções puras de limpeza (CNPJ, data, dinheiro, endereço, telefone). Usado por importar_spas_cadastro_bitrix.py."
+  },
   "scripts/bitrix/importar_atividades_bitrix.py": {
    "path": "scripts/bitrix/importar_atividades_bitrix.py",
    "lines": 371,
@@ -287790,6 +287860,42 @@
     "with urllib.request.urlopen(req, timeout=60) as r:"
    ]
   },
+  "scripts/bitrix/importar_leads_bitrix.py": {
+   "path": "scripts/bitrix/importar_leads_bitrix.py",
+   "lines": 287,
+   "exports": [
+    "def texto",
+    "def primeiro_multi",
+    "def status_singu",
+    "def origem_singu",
+    "def inteiro",
+    "def propor",
+    "def a_preencher",
+    "def unico",
+    "def main"
+   ],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/bitrix/importar_spas_cadastro_bitrix.py": {
+   "path": "scripts/bitrix/importar_spas_cadastro_bitrix.py",
+   "lines": 274,
+   "exports": [
+    "def rotulos",
+    "def etapas",
+    "def main"
+   ],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
   "scripts/bitrix/test_gravacao_atividades_pg.py": {
    "path": "scripts/bitrix/test_gravacao_atividades_pg.py",
    "lines": 117,
@@ -287821,6 +287927,14 @@
    "lines": 68,
    "exports": [
     "class Propor"
+   ]
+  },
+  "scripts/bitrix/test_importar_leads_spas_bitrix.py": {
+   "path": "scripts/bitrix/test_importar_leads_spas_bitrix.py",
+   "lines": 106,
+   "exports": [
+    "class Leads",
+    "class Spas"
    ]
   },
   "scripts/ci/actions-kpi.mjs": {
@@ -369711,6 +369825,10 @@
    "path": "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
    "lines": 118
   },
+  "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql": {
+   "path": "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql",
+   "lines": 36
+  },
   "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql": {
    "path": "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
    "lines": 20
@@ -370647,10 +370765,25 @@
   }
  },
  "git": {
-  "sha": "a155ca707cfa152ef81e2f4e923a10fb95391128",
+  "sha": "0317bf247a5949473910d43a64491333e1c6aa50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "0317bf2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/bitrix/bitrix_leitura.py",
+     "scripts/bitrix/bitrix_spas_ficha.py",
+     "scripts/bitrix/importar_leads_bitrix.py",
+     "scripts/bitrix/importar_spas_cadastro_bitrix.py",
+     "scripts/bitrix/test_importar_leads_spas_bitrix.py",
+     "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql"
+    ]
+   },
    {
     "sha": "a155ca7",
     "date": "2026-12-09",
@@ -371985,21 +372118,12 @@
      "tests/rls/functions_authenticated_allowlist.sql",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "92538d3",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)",
-    "files": [
-     "docs/contexto/regras/manual/regras.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    9
+    10
    ],
    [
     "scripts/orphan-modules-baseline.json",
@@ -372050,10 +372174,6 @@
     3
    ],
    [
-    "docs/contexto/regras/manual/regras.md",
-    3
-   ],
-   [
     "supabase/functions/external-data/tables.ts",
     3
    ],
@@ -372075,6 +372195,10 @@
    ],
    [
     "src/components/relatorios/FiltroRelatorio.tsx",
+    2
+   ],
+   [
+    "src/components/territories/TerritoryAssigneesDialog.tsx",
     2
    ]
   ]

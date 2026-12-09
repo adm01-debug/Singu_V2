@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a155ca707c` · branch `main` · 2026-12-09 11:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0317bf247a` · branch `main` · 2026-12-09 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -292,6 +292,7 @@
 | `lead_score_thresholds` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `lead_scores` | SINGU: Score atual de lead por contato. 4 dimensões ponderadas (Engagement 30%, Fit 20%, Intent 25%, Relationship 25%). Grade automática. 1 registro por contato. Série temporal em lead_score_history. | 19 colunas | migration |
 | `lead_sources` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `leads` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `life_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `life_events_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `login_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -306,8 +307,7 @@
 | `meetings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `metaprogram_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
-| `mfa_verification_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +585 linhas — lista completa em `context.json` | | | |
+| … +586 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -715,7 +715,7 @@
 - `pix_accounts_historico.status_anterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pix_accounts_historico.status_novo` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 437/532 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 438/533 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (215)",
    "co-localizado (*.test) (153)",
-   "outro (32)"
+   "outro (33)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -40,7 +40,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (80%)",
+  "servicos": "camelCase (78%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)",
    "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)",
    "feat(whaticket): arquivo completo das conversas com timeline por contato (#605)",
    "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)",
-   "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)",
-   "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)"
+   "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)"
   ]
  },
  "pr_template": null,

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1232,
+ "migrations": 1233,
  "seeds": [],
  "avisos": [
   "349 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -46941,10 +46941,24 @@
    "nao_usada": true
   },
   "leads": {
-   "colunas": {},
+   "colunas": {
+    "bitrix_lead_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
    "rls": false,
    "policies": [],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "leads_bitrix_lead_id_key",
+     "colunas": "bitrix_lead_id",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": null,
    "usada_no_front": 0,
