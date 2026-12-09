@@ -8,6 +8,7 @@ import { daysSince, getSecretHealth } from '@/lib/secretRotation';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { AdminQuickActions } from '@/components/admin/AdminQuickActions';
 import { EmailPipelineStatus } from '@/components/admin/EmailPipelineStatus';
+import { PasswordResetApproval } from '@/components/admin/PasswordResetApproval';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -229,6 +230,9 @@ export default function AdminDashboard() {
               : 'Secrets atualizados'}
           />
         </div>
+
+        {/* Pedidos de reset de senha aguardando decisao (o componente ja se omitia quando vazio) */}
+        <PasswordResetApproval />
 
         {/* Row 1.5: Quick Actions */}
         <AdminQuickActions />
