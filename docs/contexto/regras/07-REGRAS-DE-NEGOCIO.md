@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5ad68906b` · branch `main` · 2026-12-09 13:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9001e3e6be` · branch `main` · 2026-12-09 14:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5268,7 +5268,6 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => setBootingTimedOut(true), 10000);` | `src/components/search/VoiceSearchOverlay.tsx` |
 | `const DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 dias` | `src/components/security/MFAEnrollmentBanner.tsx` |
 | `const diffHours = diffMs / (1000 * 60 * 60);` | `src/components/support/SLABadge.tsx` |
-| `.then(() => { setCopied(true); toast.success('Mensagem copiada!'); onUse(template); setTimeout(() => setCopied(false), 2000); })` | `src/components/triggers/SmartTemplateSuggestions.tsx` |
 | `.then(() => { setCopied(true); toast.success('Mensagem copiada!'); onCopy(); setTimeout(() => setCopied(false), 2000); })` | `src/components/triggers/profile-based/TemplatePreviewDialog.tsx` |
 | `.then(() => { setCopied(true); toast.success('Mensagem copiada!'); onUse(template); setTimeout(() => setCopied(false), 2000); })` | `src/components/triggers/smart-template/TemplatePreviewContent.tsx` |
 | `const startDate = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);` | `src/components/triggers/trigger-analytics/useTriggerAnalyticsData.ts` |
@@ -5461,7 +5460,8 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
-| … +320 linhas — lista completa em `context.json` | |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
+| … +319 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6030,7 +6030,7 @@ _nenhum item encontrado_
 |  className= | `src/components/console-dados/ConsultaForm.tsx` |
 |  className= | `src/components/console-dados/EditorLinha.tsx` |
 |  className= | `src/components/console-dados/ResultadoTabela.tsx` |
-| Não autenticado | `src/components/contact-detail/ContactBehavioralTab.tsx` |
+| NÃ£o autenticado | `src/components/contact-detail/ContactBehavioralTab.tsx` |
 | Erro ao atualizar estágio | `src/components/contact-detail/ContactDetailHeader.tsx` |
 | Erro ao registrar interação | `src/components/contact-detail/ContactInteractionsTab.tsx` |
 | Erro ao marcar como duplicado | `src/components/contact-detail/DuplicateManagementPanel.tsx` |
@@ -6073,7 +6073,7 @@ _nenhum item encontrado_
 | Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
 |  className= | `src/components/crm/behavior/BehavioralAuditSubTab.tsx` |
 |  className= | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
-| … +1036 linhas — lista completa em `context.json` | |
+| … +1035 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

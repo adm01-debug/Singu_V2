@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5ad68906b289981c47a067657016ff68b30c721",
+  "sha": "9001e3e6be514392e5e8f08823e10b7509b5f07b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 13:25 UTC",
-  "files_total": 4822,
-  "code_files": 4317,
-  "code_lines": 585000
+  "generated_at": "2026-12-09 14:00 UTC",
+  "files_total": 4823,
+  "code_files": 4318,
+  "code_lines": 584849
  },
  "version": "1.3.2",
- "facts_hash": "a085a62f932d27d7",
+ "facts_hash": "55df23b41d758fe8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".tsx": 1447,
+   ".tsx": 1448,
    ".sql": 1439,
    ".ts": 1222,
    ".mjs": 130,
@@ -114444,7 +114444,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 306
+    "deps_count": 307
    },
    {
     "path": "",
@@ -114936,7 +114936,7 @@
      "log_audit",
      "toggle_favorite"
     ],
-    "deps_count": 182
+    "deps_count": 183
    },
    {
     "path": "",
@@ -115045,7 +115045,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 319
+    "deps_count": 320
    },
    {
     "path": "",
@@ -116383,11 +116383,13 @@
      "profiles",
      "reminders",
      "sales_goals",
+     "smart_notifications",
      "territory_assignments",
      "user_goals"
     ],
     "invokes_transitive": [
      "detect-new-device",
+     "smart-notify",
      "validate-access"
     ],
     "rpc_transitive": [
@@ -116408,7 +116410,7 @@
      "update_goal_progress",
      "update_user_goals_progress"
     ],
-    "deps_count": 34
+    "deps_count": 37
    },
    {
     "path": "",
@@ -117760,7 +117762,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 482
+    "deps_count": 485
    },
    {
     "path": "/survey/:token",
@@ -122242,7 +122244,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1206,
+  "components_count": 1207,
   "hooks": [
    {
     "name": "useContacts",
@@ -127129,8 +127131,8 @@
   },
   {
    "module": "src/components",
-   "files": 1206,
-   "lines": 172456,
+   "files": 1207,
+   "lines": 172302,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -128222,7 +128224,7 @@
   {
    "module": "src/pages",
    "files": 203,
-   "lines": 37596,
+   "lines": 37599,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -144459,7 +144461,7 @@
    },
    {
     "file": "src/components/contact-detail/ContactBehavioralTab.tsx",
-    "msg": "Não autenticado"
+    "msg": "NÃ£o autenticado"
    },
    {
     "file": "src/components/contact-detail/ContactDetailHeader.tsx",
@@ -145376,10 +145378,6 @@
    {
     "file": "src/components/triggers/SalespersonProfileSettings.tsx",
     "msg": "Erro ao salvar perfil"
-   },
-   {
-    "file": "src/components/triggers/SmartTemplateSuggestions.tsx",
-    "msg": "Não foi possível copiar"
    },
    {
     "file": "src/components/triggers/TemplateNotificationSettings.tsx",
@@ -194619,10 +194617,6 @@
    {
     "file": "src/components/support/SLABadge.tsx",
     "line": "const diffHours = diffMs / (1000 * 60 * 60);"
-   },
-   {
-    "file": "src/components/triggers/SmartTemplateSuggestions.tsx",
-    "line": ".then(() => { setCopied(true); toast.success('Mensagem copiada!'); onUse(template); setTimeout(() => setCopied(false), 2000); })"
    },
    {
     "file": "src/components/triggers/profile-based/TemplatePreviewDialog.tsx",
@@ -297467,7 +297461,7 @@
   },
   "src/components/contact-detail/ContactBehavioralTab.tsx": {
    "path": "src/components/contact-detail/ContactBehavioralTab.tsx",
-   "lines": 476,
+   "lines": 482,
    "tables": [
     {
      "table": "disc_analysis_history",
@@ -297521,7 +297515,7 @@
     ]
    },
    "errors": [
-    "Não autenticado"
+    "NÃ£o autenticado"
    ],
    "status_values": [
     {
@@ -298355,6 +298349,13 @@
    "lines": 44,
    "exports": [
     "function CommunicationDashboardCard"
+   ]
+  },
+  "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx": {
+   "path": "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
+   "lines": 97,
+   "exports": [
+    "function CommunicationSubTab"
    ]
   },
   "src/components/contact-detail/behavioral-tab/ContactFamilyInterestsCard.tsx": {
@@ -299332,7 +299333,7 @@
   },
   "src/components/conversation-intel/ConversationAnalysisCard.tsx": {
    "path": "src/components/conversation-intel/ConversationAnalysisCard.tsx",
-   "lines": 104,
+   "lines": 106,
    "exports": [
     "function ConversationAnalysisCard"
    ]
@@ -301431,7 +301432,7 @@
   },
   "src/components/disc/DISCCompatibilityAlerts.tsx": {
    "path": "src/components/disc/DISCCompatibilityAlerts.tsx",
-   "lines": 407,
+   "lines": 330,
    "exports": [
     "default DISCCompatibilityAlerts"
    ],
@@ -310393,7 +310394,7 @@
   },
   "src/components/triggers/SalespersonProfileSettings.tsx": {
    "path": "src/components/triggers/SalespersonProfileSettings.tsx",
-   "lines": 410,
+   "lines": 296,
    "exports": [
     "function SalespersonProfileSettings"
    ],
@@ -310419,15 +310420,9 @@
   },
   "src/components/triggers/SmartTemplateSuggestions.tsx": {
    "path": "src/components/triggers/SmartTemplateSuggestions.tsx",
-   "lines": 198,
+   "lines": 130,
    "exports": [
     "function SmartTemplateSuggestions"
-   ],
-   "errors": [
-    "Não foi possível copiar"
-   ],
-   "temporal": [
-    ".then(() => { setCopied(true); toast.success('Mensagem copiada!'); onUse(template); setTimeout(() => setCopied(false), 2000); })"
    ]
   },
   "src/components/triggers/TemplateHistoryByProfile.tsx": {
@@ -347192,7 +347187,7 @@
   },
   "src/pages/MeuDia.tsx": {
    "path": "src/pages/MeuDia.tsx",
-   "lines": 28,
+   "lines": 31,
    "exports": [
     "function MeuDia"
    ]
@@ -370759,10 +370754,25 @@
   }
  },
  "git": {
-  "sha": "b5ad68906b289981c47a067657016ff68b30c721",
+  "sha": "9001e3e6be514392e5e8f08823e10b7509b5f07b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "9001e3e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)",
+    "files": [
+     "src/components/contact-detail/ContactBehavioralTab.tsx",
+     "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
+     "src/components/conversation-intel/ConversationAnalysisCard.tsx",
+     "src/components/disc/DISCCompatibilityAlerts.tsx",
+     "src/components/triggers/SalespersonProfileSettings.tsx",
+     "src/components/triggers/SmartTemplateSuggestions.tsx",
+     "src/pages/MeuDia.tsx"
+    ]
+   },
    {
     "sha": "b5ad689",
     "date": "2026-12-09",
@@ -372093,15 +372103,6 @@
      "src/hooks/useRapportIntelMutation.ts",
      "src/hooks/useRapportIntelView.ts"
     ]
-   },
-   {
-    "sha": "de4b112",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)",
-    "files": [
-     "docs/contexto/regras/manual/regras.md"
-    ]
    }
   ],
   "hot_files": [
@@ -372146,6 +372147,14 @@
     3
    ],
    [
+    "src/components/contact-detail/ContactBehavioralTab.tsx",
+    2
+   ],
+   [
+    "src/pages/MeuDia.tsx",
+    2
+   ],
+   [
     "src/pages/AdminDashboard.tsx",
     2
    ],
@@ -372175,14 +372184,6 @@
    ],
    [
     "src/components/company-detail/CompanyStructureCard.tsx",
-    2
-   ],
-   [
-    "src/components/layout/MobileSidebarDrawer.tsx",
-    2
-   ],
-   [
-    "src/components/relatorios/FiltroRelatorio.tsx",
     2
    ]
   ]

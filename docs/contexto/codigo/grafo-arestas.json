@@ -2632,6 +2632,7 @@
    "src/components/contact-detail/behavioral-tab/BiasesSubTab.tsx",
    "src/components/contact-detail/behavioral-tab/BusinessContextSubTab.tsx",
    "src/components/contact-detail/behavioral-tab/CommunicationDashboardCard.tsx",
+   "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
    "src/components/contact-detail/behavioral-tab/ContactFamilyInterestsCard.tsx",
    "src/components/contact-detail/behavioral-tab/DecisionMakingSubTab.tsx",
    "src/components/contact-detail/behavioral-tab/DiscCompatibilityCard.tsx",
@@ -3160,6 +3161,15 @@
    "src/components/ui/card.tsx",
    "src/components/ui/external-data-card.tsx",
    "src/hooks/useCommunicationDashboard.ts"
+  ],
+  "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/slider.tsx",
+   "src/hooks/useContactBehavior.ts"
   ],
   "src/components/contact-detail/behavioral-tab/ContactFamilyInterestsCard.tsx": [
    "src/components/contact-detail/behavioral-tab/FamilyHistoryDialog.tsx",
@@ -3778,6 +3788,7 @@
    "src/components/conversation-intel/ObjectionsList.tsx",
    "src/components/conversation-intel/SentimentTimeline.tsx",
    "src/components/conversation-intel/TalkRatioBar.tsx",
+   "src/components/conversation-intel/TopicsChart.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4700,14 +4711,11 @@
    "src/components/ui/switch.tsx"
   ],
   "src/components/disc/DISCCompatibilityAlerts.tsx": [
+   "src/components/disc/DISCCompatibilityAlertSettings.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/label.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/components/ui/separator.tsx",
-   "src/components/ui/slider.tsx",
-   "src/components/ui/switch.tsx",
    "src/data/discAdvancedData.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useAuth.tsx",
@@ -8686,6 +8694,7 @@
    "src/types/vak.ts"
   ],
   "src/components/triggers/SalespersonProfileSettings.tsx": [
+   "src/components/triggers/salesperson/MetaprogramRadioGroup.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
@@ -8697,20 +8706,16 @@
    "src/lib/logger.ts",
    "src/lib/utils.ts",
    "src/types/index.ts",
-   "src/types/metaprograms.ts",
    "src/types/vak.ts"
   ],
   "src/components/triggers/SmartTemplateSuggestions.tsx": [
+   "src/components/triggers/smart-template/TemplatePreviewContent.tsx",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/components/ui/textarea.tsx",
    "src/hooks/useSmartTemplateSuggestions.ts",
    "src/lib/utils.ts",
    "src/types/index.ts",
@@ -13134,6 +13139,7 @@
    "src/components/ui/skeleton.tsx"
   ],
   "src/pages/MeuDia.tsx": [
+   "src/components/dashboard/SmartNotificationsCard.tsx",
    "src/components/meu-dia/LembretesPanel.tsx",
    "src/components/meu-dia/MetasPanel.tsx",
    "src/components/meu-dia/ReunioesPanel.tsx",

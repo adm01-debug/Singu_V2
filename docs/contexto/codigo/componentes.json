@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1279,
- "orfaos": 19,
+ "total": 1280,
+ "orfaos": 14,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -171,6 +171,10 @@
   "Comissoes": [
    "src/app/lazyPages.tsx",
    "src/pages/Comissoes.tsx"
+  ],
+  "CommunicationSubTab": [
+   "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
+   "src/components/crm/behavior/CommunicationSubTab.tsx"
   ],
   "CompanyProfileAnalytics": [
    "src/app/lazyPages.tsx",
@@ -4844,6 +4848,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
+   "exports": [
+    "CommunicationSubTab"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "dominio": "components/contact-detail",
+   "hooks_locais": [
+    "useContactBehavior"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contact-detail/behavioral-tab/ContactFamilyInterestsCard.tsx",
    "exports": [
     "ContactFamilyInterestsCard"
@@ -5592,7 +5612,7 @@
     "ContactBehavioralTab"
    ],
    "export_default": null,
-   "linhas": 476,
+   "linhas": 482,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAuth",
@@ -6928,7 +6948,7 @@
     "ConversationAnalysisCard"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 106,
    "dominio": "components/conversation-intel",
    "hooks_locais": [
     "useConversationAnalysis"
@@ -7022,8 +7042,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/conversation-intel/TopicsEditor.tsx",
@@ -8198,8 +8218,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/dashboard/StrategicNextStepsCard.tsx",
@@ -8787,7 +8807,7 @@
     "DISCCompatibilityAlerts"
    ],
    "export_default": "DISCCompatibilityAlerts",
-   "linhas": 407,
+   "linhas": 330,
    "dominio": "components/disc",
    "hooks_locais": [
     "useAuth",
@@ -8812,8 +8832,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/disc/DISCConversionMetrics.tsx",
@@ -16767,8 +16787,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/triggers/SalespersonProfileSettings.tsx",
@@ -16776,7 +16796,7 @@
     "SalespersonProfileSettings"
    ],
    "export_default": null,
-   "linhas": 410,
+   "linhas": 296,
    "dominio": "components/triggers",
    "hooks_locais": [
     "useAuth"
@@ -16799,8 +16819,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/triggers/SmartTemplateSuggestions.tsx",
@@ -16808,7 +16828,7 @@
     "SmartTemplateSuggestions"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 130,
    "dominio": "components/triggers",
    "hooks_locais": [
     "useSmartTemplateSuggestions"
@@ -17132,7 +17152,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 716,
+   "usado_por": 717,
    "orfao": false
   },
   {
@@ -17453,7 +17473,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 237,
+   "usado_por": 236,
    "orfao": false
   },
   {
@@ -17758,7 +17778,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 203,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -17786,7 +17806,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -18011,7 +18031,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -18092,7 +18112,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 145,
    "orfao": false
   },
   {
@@ -20594,7 +20614,7 @@
     "MeuDia"
    ],
    "export_default": "MeuDia",
-   "linhas": 28,
+   "linhas": 31,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

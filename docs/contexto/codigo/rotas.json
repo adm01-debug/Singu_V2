@@ -3653,7 +3653,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -5327,7 +5327,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -6757,7 +6757,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -7774,7 +7774,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -9111,7 +9111,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1155
+   "arquivos_puxados": 1160
   },
   {
    "protegida": true,
@@ -10203,7 +10203,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 927
+   "arquivos_puxados": 929
   },
   {
    "protegida": true,
@@ -11882,7 +11882,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 852
+   "arquivos_puxados": 854
   },
   {
    "protegida": true,
@@ -13114,7 +13114,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -14146,7 +14146,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 859
+   "arquivos_puxados": 861
   },
   {
    "protegida": true,
@@ -15354,7 +15354,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 955
+   "arquivos_puxados": 957
   },
   {
    "protegida": true,
@@ -16377,7 +16377,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 851
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -18011,7 +18011,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -19254,7 +19254,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -20275,7 +20275,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 851
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -21674,7 +21674,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -22564,6 +22564,7 @@
     "useRodarRelatorio",
     "useRpcCatalog",
     "useRunRpc",
+    "useSmartNotifications",
     "useState",
     "useTeamUsers",
     "useTerritoryAssigneeCounts",
@@ -22592,6 +22593,7 @@
     "useRodarRelatorio",
     "useRpcCatalog",
     "useRunRpc",
+    "useSmartNotifications",
     "useTeamUsers",
     "useTerritoryAssigneeCounts",
     "useTerritoryAssignees",
@@ -22606,6 +22608,7 @@
     "profiles",
     "reminders",
     "sales_goals",
+    "smart_notifications",
     "territory_assignments",
     "user_goals"
    ],
@@ -22629,14 +22632,17 @@
     "update_user_goals_progress"
    ],
    "edges": [
+    "smart-notify",
     "validate-access"
    ],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "smart-notif:${user.id}"
+   ],
    "flags": [],
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -23808,7 +23814,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,
@@ -24826,7 +24832,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 851
   },
   {
    "protegida": true,

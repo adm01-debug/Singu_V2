@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2443,
- "arestas": 10703,
+ "nos": 2444,
+ "arestas": 10707,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 716
+   "importado_por": 717
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 237
+   "importado_por": 236
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 203
+   "importado_por": 204
   },
   {
    "arquivo": "src/lib/externalData.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 146
+   "importado_por": 145
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 60
+   "importado_por": 59
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
@@ -121,12 +121,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "src/components/ui/separator.tsx",
+   "arquivo": "src/hooks/useContacts.ts",
    "importado_por": 39
   },
   {
-   "arquivo": "src/hooks/useContacts.ts",
-   "importado_por": 39
+   "arquivo": "src/components/ui/separator.tsx",
+   "importado_por": 38
   },
   {
    "arquivo": "src/components/ui/checkbox.tsx",
@@ -268,7 +268,6 @@
   "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
   "public/sw-push.js",
   "src/components/celebrations/index.ts",
-  "src/components/conversation-intel/TopicsChart.tsx",
   "src/components/crm/behavior/BusinessContextSubTab.tsx",
   "src/components/crm/behavior/CommunicationSubTab.tsx",
   "src/components/crm/behavior/DISCSubTab.tsx",
@@ -276,16 +275,12 @@
   "src/components/crm/behavior/InfluencePowerSubTab.tsx",
   "src/components/crm/behavior/MotivationsSubTab.tsx",
   "src/components/crm/copywriting/PerformanceHistory.tsx",
-  "src/components/dashboard/SmartNotificationsCard.tsx",
   "src/components/dashboard/your-day/FollowUpItem.tsx",
-  "src/components/disc/DISCCompatibilityAlertSettings.tsx",
   "src/components/docs/TechTooltip.tsx",
   "src/components/hoc/withProviderCheck.tsx",
   "src/components/interactions/DensityChips.tsx",
   "src/components/interactions/InteractionCardMemo.tsx",
   "src/components/lead-score/LeadScoreWidget.tsx",
-  "src/components/triggers/salesperson/MetaprogramRadioGroup.tsx",
-  "src/components/triggers/smart-template/TemplatePreviewContent.tsx",
   "src/components/ui/density-toggle.tsx",
   "src/domain/closingScore.ts",
   "src/domain/dealState.ts",

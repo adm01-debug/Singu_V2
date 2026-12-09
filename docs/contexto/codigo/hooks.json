@@ -3699,9 +3699,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/contact-detail/behavioral-tab/BusinessContextSubTab.tsx",
+    "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
     "src/components/contact-detail/behavioral-tab/DecisionMakingSubTab.tsx",
     "src/components/contact-detail/behavioral-tab/DiscSubTab.tsx",
     "src/components/contact-detail/behavioral-tab/InfluencersSubTab.tsx",

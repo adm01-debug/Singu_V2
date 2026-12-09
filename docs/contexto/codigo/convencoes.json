@@ -6,7 +6,7 @@
    "src/pages (153)"
   ],
   "componentes": [
-   "src/components (1089)",
+   "src/components (1090)",
    "src/pages (181)",
    "src/app (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1279)"
+  ".tsx (1280)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)",
    "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)",
    "fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)",
    "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)",
-   "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)",
-   "feat(whaticket): arquivo completo das conversas com timeline por contato (#605)"
+   "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)"
   ]
  },
  "pr_template": null,
