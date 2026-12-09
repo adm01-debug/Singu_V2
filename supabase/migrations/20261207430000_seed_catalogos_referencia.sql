@@ -27,6 +27,8 @@
 -- colunas reais). Duas delas sao NOT NULL e impedem qualquer INSERT em banco novo. Aqui o
 -- NOT NULL e relaxado apenas onde a coluna existe; em producao o bloco e no-op.
 
+BEGIN;
+
 DO $seed$
 BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.columns
@@ -43,9 +45,6 @@ BEGIN
   END IF;
 END
 $seed$;
-
-
-BEGIN;
 
 -- ===== estados (27) =====
 INSERT INTO public.estados (ibge_code, uf, nome, regiao_sigla, regiao_nome, created_at) VALUES (12, 'AC', 'Acre', 'N ', 'Norte', '2026-02-14 15:02:49.930784+00')
@@ -102,7 +101,6 @@ INSERT INTO public.estados (ibge_code, uf, nome, regiao_sigla, regiao_nome, crea
 ON CONFLICT DO NOTHING;
 INSERT INTO public.estados (ibge_code, uf, nome, regiao_sigla, regiao_nome, created_at) VALUES (17, 'TO', 'Tocantins', 'N ', 'Norte', '2026-02-14 15:02:49.930784+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== cidades (5571) =====
 INSERT INTO public.cidades (ibge_code, nome, estado_ibge, uf, mesorregiao, microrregiao, regiao_imediata, regiao_intermediaria, latitude, longitude, created_at) VALUES (1200013, 'Acrelândia', 12, 'AC', 'Vale do Acre', 'Rio Branco', 'Rio Branco', 'Rio Branco', NULL, NULL, '2026-02-14 15:03:02.287991+00')
 ON CONFLICT DO NOTHING;
@@ -11246,7 +11244,6 @@ INSERT INTO public.cidades (ibge_code, nome, estado_ibge, uf, mesorregiao, micro
 ON CONFLICT DO NOTHING;
 INSERT INTO public.cidades (ibge_code, nome, estado_ibge, uf, mesorregiao, microrregiao, regiao_imediata, regiao_intermediaria, latitude, longitude, created_at) VALUES (4219853, 'Zortéa', 42, 'SC', 'Serrana', 'Curitibanos', 'Joaçaba - Herval d''Oeste', 'Chapecó', NULL, NULL, '2026-02-14 15:06:15.946449+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== permissions (29) =====
 INSERT INTO public.permissions (id, name, description, resource, action, created_at, module) VALUES ('e7c07278-f7be-4fb7-8013-3285e2c7d6db', 'view_dashboard', 'Visualizar dashboard principal', 'dashboard', 'view', '2025-12-31 12:56:34.829053+00', NULL)
 ON CONFLICT DO NOTHING;
@@ -11306,7 +11303,6 @@ INSERT INTO public.permissions (id, name, description, resource, action, created
 ON CONFLICT DO NOTHING;
 INSERT INTO public.permissions (id, name, description, resource, action, created_at, module) VALUES ('c221b160-efd0-4e7c-89da-653805433353', 'manage_cadences', 'Gerenciar cadências', 'cadences', 'manage', '2025-12-31 12:56:34.829053+00', NULL)
 ON CONFLICT DO NOTHING;
-
 -- ===== role_permissions (66) =====
 INSERT INTO public.role_permissions (id, role, permission_id, created_at) VALUES ('77b2072f-c774-49a1-a202-2e667a50c4f4', 'admin', 'e7c07278-f7be-4fb7-8013-3285e2c7d6db', '2025-12-31 12:56:34.829053+00')
 ON CONFLICT DO NOTHING;
@@ -11440,11 +11436,9 @@ INSERT INTO public.role_permissions (id, role, permission_id, created_at) VALUES
 ON CONFLICT DO NOTHING;
 INSERT INTO public.role_permissions (id, role, permission_id, created_at) VALUES ('56e7c422-653f-4a08-80d3-324accd8ea1f', 'manager', '137a22c8-3bc6-43b3-99b4-62932157da9c', '2026-11-25 12:45:47.130885+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== pipelines (1) =====
 INSERT INTO public.pipelines (id, nome, descricao, tipo, is_active, is_default, permite_multiplos_deals, valor_meta_mensal, ordem, created_by, created_at, updated_at) VALUES ('a0000000-0000-0000-0000-000000000001', 'Pipeline de Vendas', 'Funil principal de vendas B2B', 'vendas', true, true, true, NULL, 1, NULL, '2026-02-05 22:43:59.412312+00', '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== pipeline_stages (8) =====
 INSERT INTO public.pipeline_stages (id, pipeline_id, nome, descricao, cor, ordem, probabilidade, is_initial, is_won, is_lost, sla_horas, campos_obrigatorios, created_at, updated_at) VALUES ('a623df88-6c07-4dd6-a06d-c68840c9d8b6', 'a0000000-0000-0000-0000-000000000001', 'Novo Lead', NULL, '#95a5a6', 1, 10, true, false, false, 24, '[]', '2026-02-05 22:43:59.412312+00', '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
@@ -11462,7 +11456,6 @@ INSERT INTO public.pipeline_stages (id, pipeline_id, nome, descricao, cor, ordem
 ON CONFLICT DO NOTHING;
 INSERT INTO public.pipeline_stages (id, pipeline_id, nome, descricao, cor, ordem, probabilidade, is_initial, is_won, is_lost, sla_horas, campos_obrigatorios, created_at, updated_at) VALUES ('99c7a79d-e0d3-443d-afd5-a48ea5677e54', 'a0000000-0000-0000-0000-000000000001', 'Perdido', NULL, '#e74c3c', 8, 0, false, false, true, NULL, '[]', '2026-02-05 22:43:59.412312+00', '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== loss_reasons (8) =====
 INSERT INTO public.loss_reasons (id, nome, descricao, categoria, is_active, requer_detalhes, created_at) VALUES ('186eab0a-c5bb-4c79-8bc8-0ca7052c2806', 'Preço alto', NULL, 'preco', true, false, '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
@@ -11480,7 +11473,6 @@ INSERT INTO public.loss_reasons (id, nome, descricao, categoria, is_active, requ
 ON CONFLICT DO NOTHING;
 INSERT INTO public.loss_reasons (id, nome, descricao, categoria, is_active, requer_detalhes, created_at) VALUES ('efca8571-6311-4a59-8c6f-50b72d3c85de', 'Desistiu da compra', NULL, 'cliente', true, false, '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== lead_sources (10) =====
 INSERT INTO public.lead_sources (id, nome, descricao, categoria, custo_por_lead, is_active, created_at) VALUES ('3e6a384a-31dc-466b-b0d5-a2539e3927c8', 'Site', NULL, 'inbound', NULL, true, '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
@@ -11502,7 +11494,6 @@ INSERT INTO public.lead_sources (id, nome, descricao, categoria, custo_por_lead,
 ON CONFLICT DO NOTHING;
 INSERT INTO public.lead_sources (id, nome, descricao, categoria, custo_por_lead, is_active, created_at) VALUES ('20c3663c-468b-4de0-bd37-4252db85da6a', 'Parceiro', NULL, 'indicacao', NULL, true, '2026-02-05 22:43:59.412312+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== tags (10) =====
 INSERT INTO public.tags (id, nome, descricao, cor, categoria, created_at) VALUES ('9126b4cd-8f50-472e-a2d9-683324c7e9a3', 'VIP', 'Cliente VIP com atendimento prioritário', '#FFD700', 'cliente', '2026-02-03 14:31:35.595034+00')
 ON CONFLICT DO NOTHING;
@@ -11524,7 +11515,6 @@ INSERT INTO public.tags (id, nome, descricao, cor, categoria, created_at) VALUES
 ON CONFLICT DO NOTHING;
 INSERT INTO public.tags (id, nome, descricao, cor, categoria, created_at) VALUES ('5aa32034-d57b-4ba0-9fda-1ea329f9c7eb', 'Compras', 'Contato do setor de compras', '#20B2AA', 'contato', '2026-02-03 14:31:35.595034+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== rfm_segment_config (11) =====
 INSERT INTO public.rfm_segment_config (id, segment_code, name, name_pt, description, description_pt, recency_min, recency_max, frequency_min, frequency_max, monetary_min, monetary_max, recommended_actions, recommended_actions_pt, communication_frequency, communication_channels, effective_triggers, offer_types, color, icon, priority, is_active, created_at, updated_at, user_id, segment_name, segment_key, email_template) VALUES ('d26d1100-9952-407b-a6b1-3d2a41a518c0', 'champions', 'Champions', 'Campeões', 'Best customers - bought recently, buy often, spend most', 'Melhores clientes - compraram recentemente, compram frequentemente, gastam mais', 4, 5, 4, 5, 4, 5, '{"Reward them","Early access to new products","Ask for reviews"}', '{Recompense-os,"Acesso antecipado a novos produtos","Peça avaliações"}', NULL, '{}', '{}', '{}', '#4CAF50', NULL, 1, true, '2026-02-04 14:15:58.581838+00', '2026-02-04 14:15:58.581838+00', NULL, NULL, NULL, NULL)
 ON CONFLICT DO NOTHING;
@@ -11548,7 +11538,6 @@ INSERT INTO public.rfm_segment_config (id, segment_code, name, name_pt, descript
 ON CONFLICT DO NOTHING;
 INSERT INTO public.rfm_segment_config (id, segment_code, name, name_pt, description, description_pt, recency_min, recency_max, frequency_min, frequency_max, monetary_min, monetary_max, recommended_actions, recommended_actions_pt, communication_frequency, communication_channels, effective_triggers, offer_types, color, icon, priority, is_active, created_at, updated_at, user_id, segment_name, segment_key, email_template) VALUES ('ccc71ead-f268-4c93-807b-8b81832ff9f0', 'lost', 'Lost', 'Perdidos', 'Lowest recency, frequency and monetary scores', 'Menores scores de recência, frequência e valor', 1, 1, 1, 1, 1, 1, '{"Revive interest with reach out campaign","Ignore otherwise"}', '{"Reviva interesse com campanha de reativação","Caso contrário ignore"}', NULL, '{}', '{}', '{}', '#607D8B', NULL, 11, true, '2026-02-04 14:15:58.581838+00', '2026-02-04 14:15:58.581838+00', NULL, NULL, NULL, NULL)
 ON CONFLICT DO NOTHING;
-
 -- ===== compatibility_settings (23) =====
 INSERT INTO public.compatibility_settings (id, user_id, alert_threshold, alert_only_important, important_min_relationship_score, email_notifications, created_at, updated_at) VALUES ('111763f6-84c7-45a5-bf56-d49b8e317ed7', 'd7fb1bd7-4007-4970-83cf-ea7ed7409cf7', 50, true, 70, false, '2026-03-30 20:55:43.456499+00', '2026-03-30 20:55:43.456499+00')
 ON CONFLICT DO NOTHING;
@@ -11596,7 +11585,6 @@ INSERT INTO public.compatibility_settings (id, user_id, alert_threshold, alert_o
 ON CONFLICT DO NOTHING;
 INSERT INTO public.compatibility_settings (id, user_id, alert_threshold, alert_only_important, important_min_relationship_score, email_notifications, created_at, updated_at) VALUES ('e03612ce-f2a1-403a-ab3a-e7b57aa1a2ba', 'ffa967b8-194c-4482-8ca4-0382770bbaab', 50, true, 70, false, '2026-11-24 10:44:36.87264+00', '2026-11-24 10:44:36.87264+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== health_alert_settings (23) =====
 INSERT INTO public.health_alert_settings (id, user_id, warning_threshold, critical_threshold, check_frequency_hours, notify_on_warning, notify_on_critical, email_notifications, push_notifications, email_address, created_at, updated_at) VALUES ('eff3bfa5-1feb-4630-9960-e2f92d5609e2', 'd7fb1bd7-4007-4970-83cf-ea7ed7409cf7', 50, 30, 24, false, true, true, true, NULL, '2026-03-30 20:55:43.456499+00', '2026-03-30 20:55:43.456499+00')
 ON CONFLICT DO NOTHING;
@@ -11644,7 +11632,6 @@ INSERT INTO public.health_alert_settings (id, user_id, warning_threshold, critic
 ON CONFLICT DO NOTHING;
 INSERT INTO public.health_alert_settings (id, user_id, warning_threshold, critical_threshold, check_frequency_hours, notify_on_warning, notify_on_critical, email_notifications, push_notifications, email_address, created_at, updated_at) VALUES ('2bdbdba1-f682-456a-90a3-19a48efa0622', 'ffa967b8-194c-4482-8ca4-0382770bbaab', 50, 30, 24, false, true, true, true, NULL, '2026-11-24 10:44:36.87264+00', '2026-11-24 10:44:36.87264+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== trigger_types (18) =====
 INSERT INTO public.trigger_types (id, code, name, name_pt, description, description_pt, category, examples, examples_pt, message_templates, effective_for_disc, avoid_for_disc, use_cases, default_intensity, is_active, sort_order, created_at, updated_at) VALUES ('5db63842-8582-4301-bd4a-8f1390e4a548', 'unexpected_gift', 'Unexpected Gift', 'Presente Inesperado', 'Offer something valuable unexpectedly to create obligation', 'Oferecer algo valioso inesperadamente para criar obrigação', 'reciprocity', '{"I prepared this special report just for you","Here is a free sample"}', '{"Preparei este relatório especial só para você","Aqui está uma amostra grátis"}', '[]', '{I,S}', '{}', '{"Starting relationships","Re-engaging cold leads","Building rapport"}', 4, true, 1, '2026-02-04 14:15:58.581838+00', '2026-02-04 14:15:58.581838+00')
 ON CONFLICT DO NOTHING;
@@ -11682,7 +11669,6 @@ INSERT INTO public.trigger_types (id, code, name, name_pt, description, descript
 ON CONFLICT DO NOTHING;
 INSERT INTO public.trigger_types (id, code, name, name_pt, description, description_pt, category, examples, examples_pt, message_templates, effective_for_disc, avoid_for_disc, use_cases, default_intensity, is_active, sort_order, created_at, updated_at) VALUES ('cf11c36d-d585-422f-bd3c-a6452be10036', 'pain_vs_pleasure', 'Pain vs Pleasure', 'Dor vs Prazer', 'Highlight pain of inaction vs pleasure of action', 'Destacar dor da inação vs prazer da ação', 'value', '{"The cost of doing nothing is...","Imagine how much easier it would be if..."}', '{"O custo de não fazer nada é...","Imagine como seria mais fácil se..."}', '[]', '{D,S}', '{}', '{"When prospect procrastinates",Closing,Reactivation}', 4, true, 18, '2026-02-04 14:15:58.581838+00', '2026-02-04 14:15:58.581838+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== vak_keywords (36) =====
 INSERT INTO public.vak_keywords (id, vak_type, keyword, category, example_phrase, weight, is_active, created_at) VALUES ('99645da5-25ae-4ee9-bf17-a223ae267671', 'V', 'ver', 'verbo', 'Você precisa ver isso', 1.00, true, '2026-02-04 17:51:04.053605+00')
 ON CONFLICT DO NOTHING;
@@ -11756,7 +11742,6 @@ INSERT INTO public.vak_keywords (id, vak_type, keyword, category, example_phrase
 ON CONFLICT DO NOTHING;
 INSERT INTO public.vak_keywords (id, vak_type, keyword, category, example_phrase, weight, is_active, created_at) VALUES ('20a3a405-6f56-4145-ad7c-fa5e4ea9702a', 'K', 'abraçar', 'verbo', 'Abraçar a ideia', 0.90, true, '2026-02-04 17:51:04.053605+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== eq_assessment_questions (12) =====
 INSERT INTO public.eq_assessment_questions (id, pillar, subcomponent, question_text, question_type, options, weight, max_score, measures_indicator, is_active, display_order, created_at) VALUES ('fa3754f9-bed0-4bfb-b063-6d5ac542b192', 'self_awareness', 'emotional_awareness', 'O contato demonstra consciência de suas próprias emoções?', 'scale', NULL, 1.00, 5, 'emotional_recognition', true, 1, '2026-02-04 19:57:56.615908+00')
 ON CONFLICT DO NOTHING;
@@ -11782,7 +11767,6 @@ INSERT INTO public.eq_assessment_questions (id, pillar, subcomponent, question_t
 ON CONFLICT DO NOTHING;
 INSERT INTO public.eq_assessment_questions (id, pillar, subcomponent, question_text, question_type, options, weight, max_score, measures_indicator, is_active, display_order, created_at) VALUES ('f091e8c7-77cc-4d58-902b-1f74265dd5a5', 'relationship_management', 'teamwork', 'O contato colabora bem com outros na decisão?', 'scale', NULL, 1.00, 5, 'collaboration', true, 12, '2026-02-04 19:57:56.615908+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== sleight_of_mouth_patterns (10) =====
 INSERT INTO public.sleight_of_mouth_patterns (id, pattern_name, pattern_code, category, description, when_to_use, structure, example_objection, example_response, effectiveness_score, difficulty_level, recommended_contexts, disc_compatibility, is_active, display_order, created_at) VALUES ('ba3ecb3b-e4e8-4ccc-8406-64fbb8ea5603', 'Redefinição', 'redefine', 'reframe', 'Muda o significado usando palavra diferente', 'Quando usa palavra negativa', 'Substitua a palavra-chave', 'É muito caro', 'Entendo que é um investimento significativo. E é - um investimento com retorno.', 85.00, 'easy', '{price}', '{D,I,S,C}', true, 1, '2026-02-04 21:12:59.956063+00')
 ON CONFLICT DO NOTHING;
@@ -11804,7 +11788,6 @@ INSERT INTO public.sleight_of_mouth_patterns (id, pattern_name, pattern_code, ca
 ON CONFLICT DO NOTHING;
 INSERT INTO public.sleight_of_mouth_patterns (id, pattern_name, pattern_code, category, description, when_to_use, structure, example_objection, example_response, effectiveness_score, difficulty_level, recommended_contexts, disc_compatibility, is_active, display_order, created_at) VALUES ('062da52b-b98b-4395-81bb-fe929bf0ee9c', 'Aplicar a Si Mesmo', 'apply_to_self', 'reframe', 'Aplica lógica ao próprio cliente', 'Com cuidado, quando lógica não se sustenta', 'Se seus clientes pensassem assim sobre você?', 'Vocês são novos no mercado', 'Quando seus clientes escolhem vocês, o que valorizam?', 70.00, 'hard', '{credibility}', '{D}', true, 10, '2026-02-04 21:12:59.956063+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== sales_scripts (3) =====
 INSERT INTO public.sales_scripts (id, script_name, script_code, script_type, stage, channel, description, objective, estimated_duration_minutes, prerequisites, success_rate, times_used, recommended_disc_types, is_active, is_template, created_at, updated_at) VALUES ('78168793-8e2d-427d-b003-2d5234cd17b0', 'Primeira Ligação - Prospecção', 'first_call', 'cold_call', 'prospecting', 'phone', 'Script para primeira ligação', 'Despertar interesse e agendar reunião', 5, NULL, 35.00, 0, '{D,I,S,C}', true, true, '2026-02-04 21:12:59.956063+00', '2026-02-04 21:12:59.956063+00')
 ON CONFLICT DO NOTHING;
@@ -11812,77 +11795,51 @@ INSERT INTO public.sales_scripts (id, script_name, script_code, script_type, sta
 ON CONFLICT DO NOTHING;
 INSERT INTO public.sales_scripts (id, script_name, script_code, script_type, stage, channel, description, objective, estimated_duration_minutes, prerequisites, success_rate, times_used, recommended_disc_types, is_active, is_template, created_at, updated_at) VALUES ('70f35473-069b-4c19-b2d8-1652574490e5', 'Fechamento Consultivo', 'closing', 'closing', 'closing', 'meeting', 'Script para reunião de fechamento', 'Resolver objeções e fechar', 30, NULL, 60.00, 0, '{D,I,S,C}', true, true, '2026-02-04 21:12:59.956063+00', '2026-02-04 21:12:59.956063+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== script_sections (1) =====
 INSERT INTO public.script_sections (id, script_id, section_name, section_order, section_type, content_template, content_disc_d, content_disc_i, content_disc_s, content_disc_c, content_vak_visual, content_vak_auditivo, content_vak_cinestesico, delivery_tips, estimated_duration_seconds, is_required, is_active, created_at) VALUES ('a3eee153-cdcd-4733-b231-46c563bb951b', '78168793-8e2d-427d-b003-2d5234cd17b0', 'Abertura', 1, 'opening', 'Olá {{nome}}, aqui é {{vendedor}} da Promo Brindes. Como vai?', 'Olá {{nome}}, {{vendedor}} da Promo Brindes. Vou direto ao ponto: temos solução para aumentar visibilidade da {{empresa}}.', 'Olá {{nome}}! {{vendedor}} da Promo Brindes! Tudo bem? Tenho uma novidade incrível!', 'Olá {{nome}}, {{vendedor}} da Promo Brindes. Espero não interromper. Gostaria de falar sobre uma parceria...', 'Olá {{nome}}, {{vendedor}} da Promo Brindes. Pesquisei sobre a {{empresa}} e identifiquei pontos onde podemos agregar valor.', NULL, NULL, NULL, '{"Seja confiante","Sorria ao falar"}', 30, true, true, '2026-02-04 21:12:59.956063+00')
 ON CONFLICT DO NOTHING;
-
 -- ===== disc_templates (5) =====
 INSERT INTO public.disc_templates (id, disc_type, template_type, title, content, tone, key_phrases, avoid_phrases, example_subject, is_active, success_rate, usage_count, created_at, updated_at, created_by) VALUES ('c365c22f-b9b7-4f6f-8905-1a1e74939c6a', 'D', 'email_abertura', 'Abertura Direta - Perfil D', 'Olá [NOME],
-
 Direto ao ponto: posso aumentar [BENEFÍCIO PRINCIPAL] em [X]% para sua empresa.
-
 3 resultados que entregamos:
 • [Resultado 1 com número]
 • [Resultado 2 com número]  
 • [Resultado 3 com número]
-
 Disponível para uma conversa de 15 minutos esta semana?
-
 [ASSINATURA]', 'direto', '{"direto ao ponto",resultados,números,"15 minutos"}', '{"gostaria de","seria possível","quando você puder"}', 'Resultados: +X% em [benefício] para [empresa similar]', true, 0.00, 0, '2026-02-04 17:51:04.053605+00', '2026-02-04 17:51:04.053605+00', NULL)
 ON CONFLICT DO NOTHING;
 INSERT INTO public.disc_templates (id, disc_type, template_type, title, content, tone, key_phrases, avoid_phrases, example_subject, is_active, success_rate, usage_count, created_at, updated_at, created_by) VALUES ('50755d19-d31f-4f29-aa8a-5ef07ccaa410', 'D', 'whatsapp_inicial', 'WhatsApp Direto - Perfil D', 'Oi [NOME], aqui é [SEU NOME] da [EMPRESA].
-
 Vi que vocês estão [SITUAÇÃO/DOR].
-
 Tenho uma solução que resolveu isso para [CLIENTE SIMILAR] em [PRAZO].
-
 Posso te ligar em 5min pra explicar?', 'direto', '{solução,resolveu,5min}', '{"desculpe incomodar","quando tiver um tempinho"}', NULL, true, 0.00, 0, '2026-02-04 17:51:04.053605+00', '2026-02-04 17:51:04.053605+00', NULL)
 ON CONFLICT DO NOTHING;
 INSERT INTO public.disc_templates (id, disc_type, template_type, title, content, tone, key_phrases, avoid_phrases, example_subject, is_active, success_rate, usage_count, created_at, updated_at, created_by) VALUES ('d4a1e7f6-c660-4ca3-b1fd-19c0c5d1affc', 'I', 'email_abertura', 'Abertura Entusiasmada - Perfil I', 'Oi [NOME]! 👋
-
 Acabei de ver seu post sobre [ASSUNTO] e achei incrível sua visão!
-
 Isso me lembrou de um projeto que fizemos com [CLIENTE CONHECIDO] - eles conseguiram [RESULTADO IMPRESSIONANTE] e ficaram super felizes com a repercussão.
-
 Adoraria trocar uma ideia sobre como podemos fazer algo ainda mais legal juntos!
-
 Que tal um café virtual essa semana? ☕
-
 [ASSINATURA]', 'entusiasmado', '{incrível,legal,adoraria,juntos}', '{formal,técnico,obrigatório}', 'Amei sua ideia sobre [assunto]! 🚀', true, 0.00, 0, '2026-02-04 17:51:04.053605+00', '2026-02-04 17:51:04.053605+00', NULL)
 ON CONFLICT DO NOTHING;
 INSERT INTO public.disc_templates (id, disc_type, template_type, title, content, tone, key_phrases, avoid_phrases, example_subject, is_active, success_rate, usage_count, created_at, updated_at, created_by) VALUES ('da9d3b06-4d97-4e02-864a-b5dcca21d56b', 'S', 'email_abertura', 'Abertura Acolhedora - Perfil S', 'Olá [NOME],
-
 Espero que esteja tudo bem com você e sua equipe.
-
 Trabalho há [X anos] ajudando empresas como a [EMPRESA DO CLIENTE] a [BENEFÍCIO], sempre com foco em parceria de longo prazo.
-
 Alguns dos nossos clientes estão conosco há mais de [X anos], o que mostra nosso compromisso com relacionamentos duradouros.
-
 Gostaria de conhecer melhor suas necessidades e entender como podemos ajudar. Podemos marcar uma conversa sem compromisso?
-
 Fico à disposição.
-
 [ASSINATURA]', 'acolhedor', '{parceria,"longo prazo",compromisso,"sem compromisso","à disposição"}', '{urgente,"última chance",agora}', 'Parceria de longo prazo: como podemos ajudar', true, 0.00, 0, '2026-02-04 17:51:04.053605+00', '2026-02-04 17:51:04.053605+00', NULL)
 ON CONFLICT DO NOTHING;
 INSERT INTO public.disc_templates (id, disc_type, template_type, title, content, tone, key_phrases, avoid_phrases, example_subject, is_active, success_rate, usage_count, created_at, updated_at, created_by) VALUES ('1eb4f9b7-adb7-4206-928d-7325d6360f72', 'C', 'email_abertura', 'Abertura Técnica - Perfil C', 'Prezado [NOME],
-
 Após análise do mercado de [SEGMENTO], identificamos que empresas com o perfil da [EMPRESA] podem otimizar [PROCESSO] em até [X]%.
-
 Dados do nosso último estudo:
 • Amostra: [N] empresas analisadas
 • Resultado médio: [X]% de melhoria
 • Tempo de implementação: [X] semanas
 • ROI médio: [X] meses
-
 Anexo documentação técnica completa com metodologia e cases detalhados.
-
 Disponível para esclarecer qualquer dúvida técnica.
-
 Atenciosamente,
 [ASSINATURA]', 'detalhado', '{análise,dados,estudo,documentação,metodologia}', '{acredito,acho,"mais ou menos"}', 'Análise técnica: otimização de [processo] - dados e metodologia', true, 0.00, 0, '2026-02-04 17:51:04.053605+00', '2026-02-04 17:51:04.053605+00', NULL)
 ON CONFLICT DO NOTHING;
-
 -- ===== interaction_templates (4) =====
 INSERT INTO public.interaction_templates (id, name, type, subject, content, tags, is_public, user_id, usage_count, created_at, updated_at, variables, for_stage, auto_suggest) VALUES ('7166853e-ca70-439e-b484-9fcb5c6f2f52', 'Boas-vindas Cliente Novo', 'email', 'Bem-vindo!', 'Seja bem-vindo! Estamos felizes em tê-lo como cliente.', '{onboarding,boas-vindas}', true, NULL, 1, '2026-04-12 15:21:53.552452+00', '2026-04-12 15:21:53.552452+00', '[]', NULL, false)
 ON CONFLICT DO NOTHING;
@@ -11892,8 +11849,6 @@ INSERT INTO public.interaction_templates (id, name, type, subject, content, tags
 ON CONFLICT DO NOTHING;
 INSERT INTO public.interaction_templates (id, name, type, subject, content, tags, is_public, user_id, usage_count, created_at, updated_at, variables, for_stage, auto_suggest) VALUES ('a829ef66-0a59-4077-9a4e-788c304b58e7', 'Agradecimento Compra', 'whatsapp', NULL, 'Obrigado pela compra! Foi um prazer atender {{nome_empresa}}.', '{}', true, NULL, 0, '2026-04-12 19:07:25.81936+00', '2026-04-12 19:07:25.81936+00', '[]', NULL, false)
 ON CONFLICT DO NOTHING;
-
-COMMIT;
 
 -- disc_profile_config: as 4 linhas de producao substituem o seed antigo (formato jsonb)
 -- removido em 20261207420000_alinhamento_tipos_pendentes.sql.
@@ -11906,3 +11861,5 @@ INSERT INTO public.disc_profile_config (id, profile_type, name, name_pt, descrip
 ON CONFLICT DO NOTHING;
 INSERT INTO public.disc_profile_config (id, profile_type, name, name_pt, description, description_pt, strengths, strengths_pt, weaknesses, weaknesses_pt, motivators, motivators_pt, fears, fears_pt, communication_style, communication_style_pt, communication_tips, communication_tips_pt, sales_approach, sales_approach_pt, objection_handling, objection_handling_pt, closing_techniques, closing_techniques_pt, effective_triggers, effective_triggers_pt, keywords_to_use, keywords_to_avoid, color, icon, is_active, sort_order, created_at, updated_at, short_description, detailed_description, core_drive, core_fear, under_pressure, ideal_environment, preferred_pace, decision_making_style, opening_strategies, presentation_tips, follow_up_approach, power_words, avoid_words, detection_keywords, typical_phrases, compatibility_matrix, color_scheme) VALUES ('d79e0420-f5e7-42aa-ab9f-8e7de4b804ee', 'C', 'Conscientiousness', 'Conformidade', 'Analytical, precise, quality-focused. Values accuracy, expertise and systematic approaches.', 'Analítico, preciso, focado em qualidade. Valoriza precisão, expertise e abordagens sistemáticas.', '{Analytical,Detail-oriented,Systematic,Quality-focused,Accurate}', '{Analítico,Detalhista,Sistemático,"Focado em qualidade",Preciso}', '{"Overly critical","Analysis paralysis",Perfectionist,"Too cautious"}', '{"Muito crítico","Paralisia por análise",Perfeccionista,"Muito cauteloso"}', '{Quality,Accuracy,Expertise,"Systematic approach","Being right"}', '{Qualidade,Precisão,Expertise,"Abordagem sistemática","Estar certo"}', '{"Being wrong",Criticism,"Lack of standards",Unpredictability}', '{"Estar errado",Críticas,"Falta de padrões",Imprevisibilidade}', 'Detailed, precise, data-driven. Wants documentation and specifications.', 'Detalhada, precisa, baseada em dados. Quer documentação e especificações.', '{"Provide detailed information","Be accurate and precise","Give time for analysis","Provide documentation","Avoid exaggeration"}', '{"Forneça informações detalhadas","Seja preciso","Dê tempo para análise","Forneça documentação","Evite exageros"}', 'Provide specs, data, documentation. Show systematic implementation process. Be thorough.', 'Forneça especificações, dados, documentação. Mostre processo sistemático. Seja minucioso.', 'Address with facts, data, logic. Provide documentation. Never dismiss concerns as trivial.', 'Responda com fatos, dados, lógica. Forneça documentação. Nunca descarte preocupações.', '{"Evidence close","Logical next step close","Documentation close"}', '{"Fechamento por evidência","Fechamento por próximo passo lógico","Fechamento com documentação"}', '{authority,logic,evidence}', '{autoridade,lógica,evidência}', '{accurate,precise,proven,documented,quality,tested,specifications}', '{"trust me",approximately,roughly,"gut feeling","dont worry about details"}', '#2196F3', 'clipboard-check', true, 4, '2026-02-04 14:15:58.581838+00', '2026-02-04 14:15:58.581838+00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[]', '[]', '[]', '[]', '[]', '[]', '[]', '{}', '{}')
 ON CONFLICT DO NOTHING;
+
+COMMIT;
