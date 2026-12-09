@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { validarGrupoNovo, validarTransferencia, validarVinculo } from '../useCarteiraAdmin';
+import {
+  separarOpcoes, validarCampoPersonalizado, validarGrupoNovo, validarModeloMensagem, validarTransferencia, validarVinculo,
+} from '../useCarteiraAdmin';
 
 describe('carteira e estrutura (admin)', () => {
   it('transferência: origem/destino diferentes e confirmação da carteira inteira', () => {
@@ -18,5 +20,22 @@ describe('carteira e estrutura (admin)', () => {
     expect(validarGrupoNovo(' a ')).toMatch(/ao menos 2/);
     expect(validarGrupoNovo('x'.repeat(121))).toMatch(/120/);
     expect(validarGrupoNovo('Grupo Alfa')).toBeNull();
+  });
+  it('campo personalizado: nome técnico, rótulo e opções coerentes com o tipo', () => {
+    expect(validarCampoPersonalizado('Meu Campo', 'Segmento', 'text', [])).toMatch(/Nome técnico/);
+    expect(validarCampoPersonalizado('segmento', 'S', 'text', [])).toMatch(/rótulo/);
+    expect(validarCampoPersonalizado('segmento', 'Segmento', 'select', ['A'])).toMatch(/2 opções/);
+    expect(validarCampoPersonalizado('segmento', 'Segmento', 'text', ['A', 'B'])).toMatch(/só valem/);
+    expect(validarCampoPersonalizado('segmento', 'Segmento', 'select', ['A', 'B'])).toBeNull();
+    expect(validarCampoPersonalizado('segmento', 'Segmento', 'text', [])).toBeNull();
+  });
+  it('modelo de mensagem: nome e texto', () => {
+    expect(validarModeloMensagem('a', 'Olá, tudo bem?')).toMatch(/nome/);
+    expect(validarModeloMensagem('Boas-vindas', 'oi')).toMatch(/5 caracteres/);
+    expect(validarModeloMensagem('Boas-vindas', 'x'.repeat(4001))).toMatch(/4000/);
+    expect(validarModeloMensagem('Boas-vindas', 'Olá, tudo bem?')).toBeNull();
+  });
+  it('separarOpcoes tira vazios e repetidos', () => {
+    expect(separarOpcoes('A, B ;A\n C,,')).toEqual(['A', 'B', 'C']);
   });
 });

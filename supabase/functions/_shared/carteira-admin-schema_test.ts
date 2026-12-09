@@ -16,3 +16,16 @@ Deno.test("rejeita ação desconhecida e nome curto", () => {
   assertEquals(AcaoSchema.safeParse({ acao: "criar_grupo_economico", nome: "a" }).success, false);
   assertEquals(AcaoSchema.safeParse({ acao: "criar_grupo_economico", nome: "Grupo Alfa" }).success, true);
 });
+
+Deno.test("campo personalizado: seleção exige opções e nome técnico válido", () => {
+  const base = { acao: "criar_campo_personalizado", entidade: "company", rotulo: "Segmento", nome_campo: "segmento" };
+  assertEquals(AcaoSchema.safeParse({ ...base, tipo: "select" }).success, false);
+  assertEquals(AcaoSchema.safeParse({ ...base, tipo: "select", opcoes: ["A", "B"] }).success, true);
+  assertEquals(AcaoSchema.safeParse({ ...base, tipo: "text", opcoes: ["A", "B"] }).success, false);
+  assertEquals(AcaoSchema.safeParse({ ...base, tipo: "text", nome_campo: "Meu Campo" }).success, false);
+});
+
+Deno.test("modelo de mensagem: tipo e tamanho do conteúdo", () => {
+  assertEquals(AcaoSchema.safeParse({ acao: "criar_modelo_mensagem", nome: "Boas-vindas", conteudo: "Olá, tudo bem?", tipo: "whatsapp" }).success, true);
+  assertEquals(AcaoSchema.safeParse({ acao: "criar_modelo_mensagem", nome: "Boas-vindas", conteudo: "Olá", tipo: "sms" }).success, false);
+});

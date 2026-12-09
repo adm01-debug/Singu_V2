@@ -20,6 +20,13 @@ function chamada(a: Acao): { fn: string; args: Record<string, unknown> } {
       return { fn: "encerrar_vinculo_sdr_closer", args: { p_sdr_id: a.sdr_id, p_closer_id: a.closer_id } };
     case "criar_grupo_economico":
       return { fn: "criar_grupo_economico", args: { p_nome: a.nome, p_tipo: a.tipo, p_descricao: a.descricao } };
+    case "criar_campo_personalizado":
+      return { fn: "create_custom_field", args: {
+        p_entity_type: a.entidade, p_field_name: a.nome_campo, p_field_label: a.rotulo, p_field_type: a.tipo,
+        p_options: a.opcoes ?? null, p_is_required: a.obrigatorio ?? false,
+      } };
+    case "criar_modelo_mensagem":
+      return { fn: "create_message_template", args: { p_name: a.nome, p_content: a.conteudo, p_type: a.tipo } };
   }
 }
 
@@ -51,6 +58,7 @@ Deno.serve(async (req) => {
       console.error(`carteira-admin ${fn} falhou:`, error.message);
       return jsonError("Não foi possível concluir a operação", 500, req);
     }
+    if (data === false) return jsonError("Operação recusada: o registro ou o campo não existe", 422, req);
     const r = (data ?? {}) as { status?: string; success?: boolean; message?: string };
     if (r.status === "error" || r.success === false) return jsonError(r.message ?? "Operação recusada", 422, req);
     console.info(`carteira-admin: ${parsed.data.acao} por ${userId}`);

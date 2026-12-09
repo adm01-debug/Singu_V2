@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { AdminCamposModelos } from '@/components/admin/AdminCamposModelos';
 import { useVendedores } from '@/hooks/useBibliotecaRelatorios';
 import {
   useAcaoCarteira, useVinculosSdrCloser, validarGrupoNovo, validarTransferencia, validarVinculo,
@@ -150,6 +151,7 @@ export default function AdminCarteira() {
         <TransferirCarteira />
         <VinculosSdrCloser />
         <NovoGrupoEconomico />
+        <AdminCamposModelos />
       </div>
     </>
   );
