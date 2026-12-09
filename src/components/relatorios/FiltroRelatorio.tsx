@@ -3,6 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useBuscaEntidade, useVendedores } from '@/hooks/useBibliotecaRelatorios';
+import { useTeamUsers } from '@/hooks/useTerritoryAssignments';
 import type { RelatorioParam } from '@/domain/relatoriosCatalogo';
 
 interface Props {
@@ -48,6 +49,7 @@ function BuscaEntidade({ tipo, param, valor, onChange }: Props & { tipo: 'empres
 export function FiltroRelatorio(props: Props) {
   const { param, valor, onChange } = props;
   const vendedores = useVendedores();
+  const usuarios = useTeamUsers(param.tipo === 'usuario');
 
   let campo: React.ReactNode;
   if (param.tipo === 'empresa' || param.tipo === 'contato') {
@@ -62,6 +64,16 @@ export function FiltroRelatorio(props: Props) {
         </SelectContent>
       </Select>
     );
+  } else if (param.tipo === 'usuario') {
+    campo = (
+      <Select value={valor || TODOS} onValueChange={(v) => onChange(v === TODOS ? '' : v)}>
+        <SelectTrigger id={`f-${param.nome}`}><SelectValue placeholder="Eu" /></SelectTrigger>
+        <SelectContent>
+          {!param.obrigatorio && <SelectItem value={TODOS}>Eu (usuário logado)</SelectItem>}
+          {(usuarios.data ?? []).map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    );
   } else if (param.tipo === 'select') {
     campo = (
       <Select value={valor || TODOS} onValueChange={(v) => onChange(v === TODOS ? '' : v)}>
@@ -73,7 +85,7 @@ export function FiltroRelatorio(props: Props) {
       </Select>
     );
   } else {
-    const type = param.tipo === 'date' ? 'date' : param.tipo === 'text' ? 'text' : 'number';
+    const type = param.tipo === 'date' ? 'date' : ['text', 'id', 'listaInt'].includes(param.tipo) ? 'text' : 'number';
     campo = <Input id={`f-${param.nome}`} type={type} step={param.tipo === 'num' ? 'any' : undefined} value={valor} onChange={(e) => onChange(e.target.value)} />;
   }
 

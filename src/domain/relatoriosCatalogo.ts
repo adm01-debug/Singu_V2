@@ -9,7 +9,7 @@
 
 import relatoriosAuto from './relatoriosAuto.json';
 
-export type ParamKind = 'int' | 'num' | 'text' | 'date' | 'select' | 'vendedor' | 'empresa' | 'contato';
+export type ParamKind = 'int' | 'num' | 'text' | 'date' | 'select' | 'vendedor' | 'empresa' | 'contato' | 'usuario' | 'id' | 'listaInt';
 
 export interface RelatorioParam {
   /** Nome do argumento da função no banco. */
@@ -185,6 +185,8 @@ const AUTOMATICOS: Relatorio[] = (relatoriosAuto as Relatorio[])
 
 export const RELATORIOS: Relatorio[] = [...RELATORIOS_CURADOS, ...AUTOMATICOS];
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export function relatoriosDoDominio(d: Dominio): Relatorio[] {
   return RELATORIOS.filter((x) => x.dominio === d);
 }
@@ -218,6 +220,13 @@ export function montarArgs(params: RelatorioParam[], valores: Record<string, str
       const n = Number(bruto.replace(',', '.'));
       if (!Number.isFinite(n)) throw new Error(`"${p.rotulo}" precisa ser um número.`);
       out[p.nome] = n;
+    } else if (p.tipo === 'listaInt') {
+      const itens = bruto.split(/[,;\s]+/).filter(Boolean).map(Number);
+      if (itens.length === 0 || itens.some((n) => !Number.isInteger(n))) throw new Error(`"${p.rotulo}" precisa ser uma lista de números inteiros separados por vírgula.`);
+      out[p.nome] = itens;
+    } else if (p.tipo === 'id') {
+      if (!UUID.test(bruto)) throw new Error(`"${p.rotulo}" precisa ser um identificador válido (UUID).`);
+      out[p.nome] = bruto;
     } else {
       out[p.nome] = bruto;
     }
