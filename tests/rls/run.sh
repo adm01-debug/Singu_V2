@@ -78,8 +78,10 @@ for f in "$TESTS"/*.sql; do
   ok=0
   for attempt in 1 2 3; do
     if (cd "$TESTS" && "${PSQL[@]}" -f "$WORK/run_$name") > "$WORK/out_$name" 2>&1; then ok=1; break; fi
-    grep -qE 'deadlock detected|lock timeout' "$WORK/out_$name" || break
-    echo "↻  $name: conflito de lock com tráfego do banco — tentativa $((attempt + 1))"; sleep 5
+    # Falha passageira de conexao/pooler tambem merece nova tentativa: nao e o resultado
+    # do fixture, e o gate nao pode reprovar por indisponibilidade do banco.
+    grep -qE 'deadlock detected|lock timeout|ECHECKOUTTIMEOUT|unable to check out connection|PGRST002|could not connect to server|server closed the connection|connection to server .* failed' "$WORK/out_$name" || break
+    echo "↻  $name: indisponibilidade do banco ou conflito de lock — tentativa $((attempt + 1))"; sleep 5
   done
   if [ "$ok" = 1 ]; then
     if grep -q 'SKIP:' "$WORK/out_$name"; then
