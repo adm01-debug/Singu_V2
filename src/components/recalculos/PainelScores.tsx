@@ -5,15 +5,16 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ResultadoRotina } from '@/components/admin/ResultadoRotina';
 import { ConfirmarRotina } from '@/components/recalculos/ConfirmarRotina';
 import { SeletorBusca } from '@/components/recalculos/SeletorBusca';
 import {
-  LIMITE_LOTE_PADRAO, MODOS_SCORE, ehModoScore, validarLimiteLote, type ModoScore,
+  LIMITE_LOTE_PADRAO, MODOS_SCORE, PERIODOS_RFM, ehModoScore, ehPeriodoRfm, validarLimiteLote, type ModoScore, type PeriodoRfm,
 } from '@/hooks/recalculos.regras';
 import {
-  useBuscaEmpresas, useRecalcularRfmEmpresa, useRecalcularScoreLeads, type OpcaoBusca,
+  useBuscaEmpresas, useConsolidarMetricasRfm, useRecalcularRfmEmpresa, useRecalcularScoreLeads, type OpcaoBusca,
 } from '@/hooks/useRecalculos';
 
 function CardScoreLeads() {
@@ -92,11 +93,42 @@ function CardRfmEmpresa() {
   );
 }
 
+function CardMetricasRfm() {
+  const consolidar = useConsolidarMetricasRfm();
+  const [periodo, setPeriodo] = useState<PeriodoRfm>('monthly');
+  return (
+    <Card>
+      <CardHeader><CardTitle className="text-base">Métricas RFM do período</CardTitle></CardHeader>
+      <CardContent className="space-y-3">
+        <p className="text-sm text-muted-foreground">
+          Consolida as análises RFM da sua carteira no período: quantas empresas em cada segmento (campeões, em risco, perdidas…), nota média e receita. Substitui o consolidado já gravado para o mesmo período.
+        </p>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="space-y-1">
+            <Label htmlFor="periodo-rfm">Período</Label>
+            <Select value={periodo} onValueChange={(v) => { if (ehPeriodoRfm(v)) setPeriodo(v); }}>
+              <SelectTrigger id="periodo-rfm" className="w-48"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {(Object.keys(PERIODOS_RFM) as PeriodoRfm[]).map((p) => <SelectItem key={p} value={p}>{PERIODOS_RFM[p]}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button size="sm" disabled={consolidar.isPending} onClick={() => consolidar.mutate(periodo)}>
+            {consolidar.isPending ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <Play className="mr-1 h-4 w-4" />}Consolidar
+          </Button>
+        </div>
+        {consolidar.data && <ResultadoRotina nome="rfm-metricas" resultado={consolidar.data.resultado} ms={consolidar.data.ms} />}
+      </CardContent>
+    </Card>
+  );
+}
+
 export function PainelScores() {
   return (
     <div className="space-y-4">
       <CardScoreLeads />
       <CardRfmEmpresa />
+      <CardMetricasRfm />
     </div>
   );
 }

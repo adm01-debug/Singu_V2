@@ -11,7 +11,10 @@ import {
   termoDeBuscaSeguro,
   validarLimiteLote,
   validarMesesPrevisao,
+  resumoConsolidacaoRfm,
+  ehPeriodoRfm,
   type ModoScore,
+  type PeriodoRfm,
 } from '@/hooks/recalculos.regras';
 
 /** Retorno de uma rotina: o valor devolvido pela RPC e o tempo gasto, para o ResultadoRotina. */
@@ -69,6 +72,25 @@ export function useRecalcularRfmEmpresa() {
       void qc.invalidateQueries({ queryKey: ['company_rfm_scores'] });
     },
     onError: falhaDeRotina('recalcular o RFM da empresa'),
+  });
+}
+
+/** recalcular_rfm_metrics: consolida as análises RFM do período em rfm_metrics (segmentos, média, receita). */
+export function useConsolidarMetricasRfm() {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (periodo: PeriodoRfm) => {
+      if (!user?.id) throw new ErroDeRegra('Faça login para consolidar.');
+      if (!ehPeriodoRfm(periodo)) throw new ErroDeRegra('Escolha o período.');
+      const exec = await cronometrar(() => supabase.rpc('recalcular_rfm_metrics', { _user_id: user.id, _periodo: periodo }));
+      return { ...exec, periodo };
+    },
+    onSuccess: ({ resultado, periodo }) => {
+      toast.success(resumoConsolidacaoRfm(resultado, periodo));
+      void qc.invalidateQueries({ queryKey: ['rfm-metrics'] });
+    },
+    onError: falhaDeRotina('consolidar as métricas RFM'),
   });
 }
 

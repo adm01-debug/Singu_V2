@@ -108,3 +108,22 @@ export function resumoScore(modo: ModoScore, retorno: unknown): string {
   const n = modo === 'completo' ? r.companies_processed : r.updated;
   return typeof n === 'number' ? `${n.toLocaleString('pt-BR')} empresa(s) recalculada(s).` : 'Recálculo concluído.';
 }
+
+export const PERIODOS_RFM = {
+  daily: 'Hoje',
+  weekly: 'Esta semana',
+  monthly: 'Este mês',
+  quarterly: 'Este trimestre',
+} as const;
+export type PeriodoRfm = keyof typeof PERIODOS_RFM;
+
+export function ehPeriodoRfm(v: string): v is PeriodoRfm {
+  return Object.prototype.hasOwnProperty.call(PERIODOS_RFM, v);
+}
+
+/** Resumo do consolidado de métricas RFM; 0 = nenhuma análise RFM no período para consolidar. */
+export function resumoConsolidacaoRfm(gravadas: unknown, periodo: PeriodoRfm): string {
+  if (typeof gravadas !== 'number') return 'Consolidação concluída.';
+  if (gravadas === 0) return `Nenhuma análise RFM de "${PERIODOS_RFM[periodo].toLowerCase()}" para consolidar. Recalcule o RFM das empresas antes.`;
+  return `Métricas RFM consolidadas (${PERIODOS_RFM[periodo].toLowerCase()}).`;
+}

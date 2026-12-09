@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { NotificacoesListaCard } from '@/components/notificacoes-eventos/NotificacoesListaCard';
 import { EventosAgendaCard } from '@/components/notificacoes-eventos/EventosAgendaCard';
 import { ConversaStatusCard } from '@/components/notificacoes-eventos/ConversaStatusCard';
+import { RegistrarMensagemWhatsappCard } from '@/components/notificacoes-eventos/RegistrarMensagemWhatsappCard';
 import { RegistrarWhatsappCard } from '@/components/notificacoes-eventos/RegistrarWhatsappCard';
 
 /** Central de notificações, eventos e registros de conversa do usuário. */
@@ -27,7 +28,7 @@ const CentralNotificacoes = () => (
         </TabsList>
         <TabsContent value="notificacoes"><NotificacoesListaCard /></TabsContent>
         <TabsContent value="eventos"><EventosAgendaCard /></TabsContent>
-        <TabsContent value="whatsapp"><RegistrarWhatsappCard /></TabsContent>
+        <TabsContent value="whatsapp" className="space-y-4"><RegistrarWhatsappCard /><RegistrarMensagemWhatsappCard /></TabsContent>
         <TabsContent value="conversas"><ConversaStatusCard /></TabsContent>
       </Tabs>
     </div>
