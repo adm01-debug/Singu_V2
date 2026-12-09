@@ -1639,7 +1639,11 @@ CREATE TABLE IF NOT EXISTS _dormant.notifications (
 );
 
 
-SELECT pg_catalog.set_config('search_path', '', false);
+-- Preambulo do pg_dump removido: esta linha zerava o search_path da SESSAO (is_local=false),
+-- e o gate de RLS aplica todas as migrations pendentes numa unica sessao psql. Com search_path
+-- vazio, a migration seguinte (20261207261000) morria em
+-- 'type cor_grupo does not exist' ao declarar find_companies_by_cor(p_cor cor_grupo), e as 64
+-- fixtures de tests/rls reprovavam. O resto deste arquivo e o dump usam nomes qualificados.
 
 
 
