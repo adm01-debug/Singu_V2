@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_data_quality_report()
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE v_result jsonb;

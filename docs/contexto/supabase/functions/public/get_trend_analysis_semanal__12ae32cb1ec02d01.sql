@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_trend_analysis_semanal()
  RETURNS TABLE(metric text, current_week numeric, previous_week numeric, change_pct numeric, trend text)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   SELECT 'Revenue'::text, 

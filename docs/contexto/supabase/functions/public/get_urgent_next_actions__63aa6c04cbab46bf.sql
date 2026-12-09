@@ -11,13 +11,13 @@ BEGIN
     'followups_atrasados', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT i.id, c.nome_crm, i.data_followup, i.resumo_interacao,
-               EXTRACT(DAY FROM now() - i.data_followup)::int as dias_atraso
+        SELECT i.id, c.nome_crm, COALESCE(i.data_followup, i.follow_up_date), COALESCE(i.resumo, i.assunto),
+               EXTRACT(DAY FROM now() - COALESCE(i.data_followup, i.follow_up_date))::int as dias_atraso
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
-        WHERE i.followup_pendente = true AND i.data_followup < now()
+        WHERE (COALESCE(i.follow_up_required, i.requer_followup, false) AND NOT COALESCE(i.followup_concluido, false)) = true AND COALESCE(i.data_followup, i.follow_up_date) < now()
         AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
-        ORDER BY i.data_followup
+        ORDER BY COALESCE(i.data_followup, i.follow_up_date)
         LIMIT p_limit
       ) t
     ),

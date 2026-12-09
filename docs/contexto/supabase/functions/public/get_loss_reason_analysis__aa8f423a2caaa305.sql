@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_loss_reason_analysis(p_days integer DEFAULT 90)
  RETURNS TABLE(reason_id uuid, reason_name text, category text, count bigint, total_value numeric, pct_of_total numeric)
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `20e059ec08` · branch `main` · 2026-12-09 08:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `060b082e17` · branch `main` · 2026-12-09 09:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5243,6 +5243,8 @@ _nenhum item encontrado_
 | argumento inválido: ${chave} | `scripts/ci/branch-podaveis.mjs` |
 | falta --${obrigatorio} | `scripts/ci/branch-podaveis.mjs` |
 | ${arquivo}: bloco  | `scripts/ci/render-workflow-docs.mjs` |
+| WhaTicket não respondeu | `scripts/conversas/fonte_whaticket.py` |
+| Bitrix não respondeu | `scripts/conversas/fontes_conversas.py` |
 | SQL de cenário falhou: ${r.stderr \|\| r.erro} | `scripts/hardening/_pg-teste.mjs` |
 | ${flag} exige o caminho de um arquivo | `scripts/inventario/gerar-banco.mjs` |
 | --functions: o arquivo nao e JSON | `scripts/inventario/gerar-banco.mjs` |
@@ -5488,9 +5490,7 @@ _nenhum item encontrado_
 | Erro ao gerar follow-up | `src/components/dashboard/StrategicNextStepsCard.tsx` |
 | Erro na exportação | `src/components/dashboard/StrategicNextStepsCard.tsx` |
 | >         <p className= | `src/components/dashboard/YourDaySection.tsx` |
-|  className= | `src/components/dashboard/widgets/PendingFollowupsWidget.tsx` |
-| Nenhum dado para exportar | `src/components/data-export/AdvancedDataExporter.tsx` |
-| … +985 linhas — lista completa em `context.json` | |
+| … +987 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 313,
+ "total": 326,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -527,6 +527,87 @@
   {
    "arquivo": "scripts/ci/workflow-test-support.mjs",
    "descricao": "Leitores restritos ao formato em blocos dos workflows deste repositorio. Nao sao um parser YAML geral: formatos nao reconhecidos falham nos contratos.",
+   "linhas": 134,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/conversas_consolida.py",
+   "descricao": "Consolidação por pessoa: votos de várias mensagens/fontes -> valor + confiança (sem banco).",
+   "linhas": 153,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/conversas_empresas.py",
+   "descricao": "Casamento de texto/domínio/CNPJ com public.companies do Singu (sem banco: recebe as linhas prontas).",
+   "linhas": 194,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/conversas_texto.py",
+   "descricao": "Regras determinísticas de leitura de texto (sem banco, sem rede) — cobertas por test_conversas.py.",
+   "linhas": 372,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/extrair_conversas.py",
+   "descricao": "Extrator de nome, empresa e cargo a partir das conversas de cada pessoa (e-mail, chat, WhatsApp).",
+   "linhas": 456,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/fonte_whaticket.py",
+   "descricao": "WhaTicket (API REST pública, só GET): baixa os atendimentos e o histórico de mensagens para cache local.",
+   "linhas": 205,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/fontes_conversas.py",
+   "descricao": "Fontes de conversa do extrator (só leitura). Cada fonte entrega `Mensagem` no mesmo formato.",
+   "linhas": 358,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/gravar_conversas.py",
+   "descricao": "Banco do Singu para o extrator: leitura de referência (empresas/contatos) e a gravação do --aplicar.",
+   "linhas": 100,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/ia_conversas.py",
+   "descricao": "Etapa de IA (opcional, só com --ia-executar): pessoas sem resposta determinística, via Message Batches.",
+   "linhas": 119,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/relatorio_conversas.py",
+   "descricao": "RELATORIO.md do extrator: só contagens (nenhum nome, e-mail, telefone ou texto de mensagem).\"\"\" Etapa IA opcional (NÃO executada): preço por milhão de tokens (tabela da API em 2026-11-03).",
    "linhas": 134,
    "env": [],
    "npm_scripts": [],
@@ -3051,6 +3132,42 @@
    "arquivo": "scripts/test_unified_comm2.sql",
    "descricao": null,
    "linhas": 72,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/fontes_whaticket.py",
+   "descricao": "Fontes externas da descoberta (só leitura): Bitrix ao vivo (com cache) e backup antigo do staging.",
+   "linhas": 179,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/gravar_whaticket.py",
+   "descricao": "SQL de gravação do importador do WhaTicket. Só completa vazio; idempotente pela chave do número.",
+   "linhas": 98,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/importar_contatos_whaticket.py",
+   "descricao": "Importa para o Singu os contatos do WhaTicket (exportação de 08/02/2026).",
+   "linhas": 361,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/whaticket/whaticket_lib.py",
+   "descricao": "Funções puras do importador do WhaTicket (sem banco, sem rede) — cobertas por test_whaticket.py.",
+   "linhas": 276,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

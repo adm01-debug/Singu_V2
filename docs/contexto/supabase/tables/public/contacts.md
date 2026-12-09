@@ -84,6 +84,15 @@
 | 71 | `last_interaction_at` | `timestamp with time zone` | sim |  |  | Data e hora da última interação registrada para o contato, timestamptz. |
 | 72 | `objection_patterns` | `jsonb` | sim |  |  | Padrões de objeções em JSONB; estrutura interna não formalizada. |
 | 73 | `version` | `integer` | não | `0` |  | Contador inteiro de versão do registro; DEFAULT 0. Regra de incremento não declarada. |
+| 74 | `time_futebol` | `text` | sim |  |  | Time de futebol (lista do Bitrix UF_CRM_1633540810438 ou texto livre). |
+| 75 | `signo` | `text` | sim |  |  | Signo do zodiaco, um dos 12 nomes canonicos. |
+| 76 | `naturalidade_cidade` | `text` | sim |  |  |  |
+| 77 | `naturalidade_uf` | `text` | sim |  |  | UF de nascimento, 2 letras maiusculas. |
+| 78 | `tem_filhos` | `boolean` | sim |  |  |  |
+| 79 | `pets` | `jsonb` | não | `'[]'::jsonb` |  | Lista de pets: [{"nome": "...", "especie": "..."}]. |
+| 80 | `bebidas_preferidas` | `text[]` | não | `'{}'::text[]` |  |  |
+| 81 | `presente_preferencia` | `text` | sim |  |  | O que a pessoa gosta de ganhar (e o que evitar). |
+| 82 | `presentes_recebidos` | `text[]` | não | `'{}'::text[]` |  | Presentes ja dados pela Promo (Bitrix UF_CRM_1639050698). |
 
 
 ## Constraints
@@ -96,11 +105,14 @@
 | contacts_assigned_by_id_fkey | FOREIGN KEY | `FOREIGN KEY (assigned_by_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
 | contacts_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | contacts_duplicate_of_fkey | FOREIGN KEY | `FOREIGN KEY (duplicate_of) REFERENCES contacts(id)` | NO ACTION | NO ACTION | sim |
+| contacts_naturalidade_uf_valida | CHECK | `CHECK (naturalidade_uf IS NULL OR naturalidade_uf ~ '^[A-Z]{2}$'::text)` |  |  | sim |
+| contacts_pets_lista | CHECK | `CHECK (jsonb_typeof(pets) = 'array'::text)` |  |  | sim |
 | contacts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | contacts_relationship_score_check | CHECK | `CHECK (relationship_score >= 0 AND relationship_score <= 100)` |  |  | sim |
 | contacts_relationship_stage_check | CHECK | `CHECK (relationship_stage = ANY (ARRAY['unknown'::text, 'prospect'::text, 'qualified_lead'::text, 'opportunity'::text, 'negotiation'::text, 'customer'::text, 'loyal_customer'::text, 'advocate'::text, 'at_risk'::text, 'lost'::text]))` |  |  | sim |
 | contacts_role_check | CHECK | `CHECK (role = ANY (ARRAY['owner'::text, 'manager'::text, 'buyer'::text, 'contact'::text, 'decision_maker'::text, 'influencer'::text]))` |  |  | sim |
 | contacts_sentiment_check | CHECK | `CHECK (sentiment = ANY (ARRAY['positive'::text, 'neutral'::text, 'negative'::text]))` |  |  | sim |
+| contacts_signo_valido | CHECK | `CHECK (signo IS NULL OR (signo = ANY (ARRAY['Áries'::text, 'Touro'::text, 'Gêmeos'::text, 'Câncer'::text, 'Leão'::text, 'Virgem'::text, 'Libra'::text, 'Escorpião'::text, 'Sagitário'::text, 'Capricórnio'::text, 'Aquário'::text, 'Peixes'::text])))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

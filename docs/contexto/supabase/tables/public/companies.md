@@ -103,6 +103,8 @@
 | 124 | `ic_reprovada_em` | `timestamp with time zone` | sim |  |  | Preenchido = reprovada pela Inteligência Comercial (fora do IPC): sem acesso de vendedor e fora do rodízio. |
 | 125 | `ic_reprovada_motivo` | `text` | sim |  |  |  |
 | 126 | `ic_reprovada_por` | `uuid` | sim |  |  |  |
+| 127 | `bitrix_requisite_id` | `integer` | sim |  |  | Id do requisito principal (crm.requisite, ENTITY_TYPE_ID=4) da empresa no Bitrix24. |
+| 128 | `importacao_bitrix` | `jsonb` | sim |  |  | Rastro do importador de cadastro do Bitrix: o que foi gravado (campos) e quando. |
 
 
 ## Constraints
@@ -210,6 +212,7 @@
 | companies_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX companies_pkey ON public.companies USING btree (id)` |
 | idx_companies_active | btree | id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_companies_active ON public.companies USING btree (id) WHERE (deleted_at IS NULL)` |
 | idx_companies_ativo | btree | id | não | sim | `(status = 'ativo'::company_status)` | `CREATE INDEX idx_companies_ativo ON public.companies USING btree (id) WHERE (status = 'ativo'::company_status)` |
+| idx_companies_bitrix_requisite_id | btree | bitrix_requisite_id | não | sim | `(bitrix_requisite_id IS NOT NULL)` | `CREATE INDEX idx_companies_bitrix_requisite_id ON public.companies USING btree (bitrix_requisite_id) WHERE (bitrix_requisite_id IS NOT NULL)` |
 | idx_companies_carrier | btree | is_carrier | não | sim | `(is_carrier = true)` | `CREATE INDEX idx_companies_carrier ON public.companies USING btree (is_carrier) WHERE (is_carrier = true)` |
 | idx_companies_central | btree | central_id | não | sim |  | `CREATE INDEX idx_companies_central ON public.companies USING btree (central_id)` |
 | idx_companies_cnpj | btree | cnpj | não | sim | `((cnpj IS NOT NULL) AND (cnpj <> ''::text))` | `CREATE INDEX idx_companies_cnpj ON public.companies USING btree (cnpj) WHERE ((cnpj IS NOT NULL) AND (cnpj <> ''::text))` |

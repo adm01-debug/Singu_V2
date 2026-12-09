@@ -501,6 +501,7 @@ Uso e tamanho em `stats.md`.
 | public.companies | companies_pkey | btree | id | sim | sim |  |
 | public.companies | idx_companies_active | btree | id | não | sim | `(deleted_at IS NULL)` |
 | public.companies | idx_companies_ativo | btree | id | não | sim | `(status = 'ativo'::company_status)` |
+| public.companies | idx_companies_bitrix_requisite_id | btree | bitrix_requisite_id | não | sim | `(bitrix_requisite_id IS NOT NULL)` |
 | public.companies | idx_companies_carrier | btree | is_carrier | não | sim | `(is_carrier = true)` |
 | public.companies | idx_companies_central | btree | central_id | não | sim |  |
 | public.companies | idx_companies_cnpj | btree | cnpj | não | sim | `((cnpj IS NOT NULL) AND (cnpj <> ''::text))` |

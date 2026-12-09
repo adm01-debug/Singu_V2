@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_seasonality_analysis_mensal()
  RETURNS TABLE(month_num integer, month_name text, avg_revenue numeric, deal_count bigint)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   SELECT 

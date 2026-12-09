@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_cohort_analysis(p_months integer DEFAULT 6)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE

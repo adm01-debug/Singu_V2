@@ -12,7 +12,7 @@ BEGIN
     'hoje', jsonb_build_object(
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at::date = CURRENT_DATE),
       'empresas_atendidas', (SELECT COUNT(DISTINCT company_id) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at::date = CURRENT_DATE),
-      'followups_pendentes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND followup_pendente = true AND data_followup::date = CURRENT_DATE)
+      'followups_pendentes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND (COALESCE(follow_up_required, requer_followup, false) AND NOT COALESCE(followup_concluido, false)) = true AND COALESCE(data_followup, follow_up_date)::date = CURRENT_DATE)
     ),
     'semana', jsonb_build_object(
       'interacoes', (SELECT COUNT(*) FROM interactions WHERE usuario_responsavel_id = p_vendedor_id AND created_at >= date_trunc('week', now())),
@@ -27,13 +27,13 @@ BEGIN
     'proximos_followups', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.data_followup)
       FROM (
-        SELECT i.id, c.nome_crm, i.data_followup, i.tipo_interacao
+        SELECT i.id, c.nome_crm, COALESCE(i.data_followup, i.follow_up_date) AS data_followup, i.type
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
         WHERE i.usuario_responsavel_id = p_vendedor_id
-        AND i.followup_pendente = true
-        AND i.data_followup >= now()
-        ORDER BY i.data_followup
+        AND (COALESCE(i.follow_up_required, i.requer_followup, false) AND NOT COALESCE(i.followup_concluido, false)) = true
+        AND COALESCE(i.data_followup, i.follow_up_date) >= now()
+        ORDER BY COALESCE(i.data_followup, i.follow_up_date)
         LIMIT 5
       ) t
     )

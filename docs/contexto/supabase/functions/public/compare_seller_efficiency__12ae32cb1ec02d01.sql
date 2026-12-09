@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.compare_seller_efficiency()
  RETURNS TABLE(user_name text, interactions_per_deal numeric, conversion_rate numeric, avg_cycle_days numeric, efficiency_rank integer)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   WITH stats AS (

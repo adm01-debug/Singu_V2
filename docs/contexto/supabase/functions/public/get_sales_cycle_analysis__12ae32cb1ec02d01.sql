@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_sales_cycle_analysis()
  RETURNS TABLE(metric text, value numeric)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   SELECT 'avg_cycle_days'::text, ROUND(AVG(EXTRACT(EPOCH FROM (closed_at - created_at))/86400), 1)

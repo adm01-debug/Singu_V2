@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_best_industries()
  RETURNS TABLE(ramo text, quality_score numeric)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   SELECT COALESCE(c.ramo_atividade, 'Não informado'),

@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (195)",
    "co-localizado (*.test) (153)",
-   "outro (26)"
+   "outro (31)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -40,7 +40,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (87%)",
+  "servicos": "camelCase (81%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)",
+   "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)",
    "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)",
    "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)",
-   "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)",
-   "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)",
-   "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)"
+   "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)"
   ]
  },
  "pr_template": null,

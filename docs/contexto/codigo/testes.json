@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 409,
+ "total": 414,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
-  "pytest": 13,
+  "pytest": 18,
   "unit": 320
  },
  "onde_ficam": [
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 26
+   "arquivos": 31
   },
   {
    "padrao": "tests/",
@@ -307,6 +307,27 @@
    "linhas": 108,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "scripts/conversas/test_conversas.py",
+   "tipo": "pytest",
+   "linhas": 222,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/conversas/test_gravar_conversas.py",
+   "tipo": "pytest",
+   "linhas": 131,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/conversas/test_ia_conversas.py",
+   "tipo": "pytest",
+   "linhas": 95,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "scripts/docs/verificar-citacoes.test.mjs",
@@ -627,6 +648,20 @@
    "arquivo": "scripts/test_run_explain_analyze.py",
    "tipo": "pytest",
    "linhas": 282,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/whaticket/test_gravar_whaticket.py",
+   "tipo": "pytest",
+   "linhas": 154,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/whaticket/test_whaticket.py",
+   "tipo": "pytest",
+   "linhas": 136,
    "testa": [],
    "casos": 0
   },

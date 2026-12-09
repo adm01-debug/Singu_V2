@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_channel_conversion()
  RETURNS TABLE(channel text, first_contact_count bigint, converted_count bigint, conversion_rate numeric)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   WITH first_contact AS (

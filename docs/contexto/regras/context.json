@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "20e059ec0883d539189bc3d31d93b8390b773102",
+  "sha": "060b082e17506a77de841585a4e671a8d5d7b32a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 08:05 UTC",
-  "files_total": 4597,
-  "code_files": 4092,
-  "code_lines": 556554
+  "generated_at": "2026-12-09 09:46 UTC",
+  "files_total": 4615,
+  "code_files": 4110,
+  "code_lines": 560297
  },
  "version": "1.3.2",
- "facts_hash": "9fd3dba28ac2e594",
+ "facts_hash": "adf5be4f473ab008",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
    ".tsx": 1335,
    ".ts": 1142,
    ".mjs": 130,
-   ".py": 31,
+   ".py": 49,
    ".js": 18,
    ".cjs": 3
   },
@@ -125298,8 +125298,8 @@
   },
   {
    "module": "scripts",
-   "files": 330,
-   "lines": 54679,
+   "files": 348,
+   "lines": 58422,
    "tables": [
     "__proto__",
     "a",
@@ -133885,6 +133885,7 @@
     "scripts/regras_negocio/generate.py"
    ],
    "ANTHROPIC_API_KEY": [
+    "scripts/conversas/extrair_conversas.py",
     "scripts/regras_negocio/generate.py"
    ],
    "APP_PUBLIC_URL": [
@@ -133907,7 +133908,9 @@
    ],
    "BITRIX_MCP_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
-    "scripts/bitrix/importar_ficha_pessoal_bitrix.py"
+    "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+    "scripts/conversas/extrair_conversas.py",
+    "scripts/whaticket/importar_contatos_whaticket.py"
    ],
    "BITRIX_PORTAL_URL": [
     "supabase/functions/evolution-bitrix-connector/index.ts"
@@ -133915,6 +133918,8 @@
    "BITRIX_WEBHOOK_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+    "scripts/conversas/extrair_conversas.py",
+    "scripts/whaticket/importar_contatos_whaticket.py",
     "supabase/functions/bitrix-outbound/index.ts",
     "supabase/functions/evolution-bitrix-connector/index.ts"
    ],
@@ -134293,6 +134298,7 @@
    ],
    "PGHOST": [
     "scripts/_pgteste.py",
+    "scripts/conversas/test_gravar_conversas.py",
     "scripts/hardening/_pg-teste.mjs",
     "scripts/inventario/banco.test.mjs",
     "scripts/lib/mgmt-mock.test.mjs",
@@ -134301,6 +134307,7 @@
     "scripts/migration/sql/sql.test.mjs",
     "scripts/migration/verify/ledger-sync.mjs",
     "scripts/supabase_snapshot/test_snapshot_pg.py",
+    "scripts/whaticket/test_gravar_whaticket.py",
     "tests/rls/contact-relation-concurrency.mjs"
    ],
    "PGPASSWORD": [
@@ -134399,8 +134406,10 @@
    "SINGU_DB_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
+    "scripts/conversas/extrair_conversas.py",
     "scripts/receita/preencher_receita_bigquery.py",
-    "scripts/receita/renomear_pa_padrao.py"
+    "scripts/receita/renomear_pa_padrao.py",
+    "scripts/whaticket/importar_contatos_whaticket.py"
    ],
    "SINGU_REPO_ROOT": [
     "scripts/check-supabase-project-ref.test.mjs"
@@ -134850,12 +134859,21 @@
    "VITE_VAPID_PUBLIC_KEY": [
     "src/lib/pushNotifications.ts"
    ],
+   "WHATICKET_API_TOKEN": [
+    "scripts/conversas/fonte_whaticket.py"
+   ],
+   "WHATICKET_MCP_TOKEN": [
+    "scripts/conversas/fonte_whaticket.py"
+   ],
    "XBZ_WEBHOOK_SECRET": [
     "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
     "docs/arquivo/functions-prod-only/xbz-unified/index.ts"
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
+   ],
+   "ZAPP_DB_URL": [
+    "scripts/conversas/fontes_conversas.py"
    ],
    "ZAPP_WEB_SERVICE_ROLE_KEY": [
     "supabase/functions/zapp-messages-sync/index.ts"
@@ -140625,6 +140643,14 @@
    {
     "file": "scripts/ci/render-workflow-docs.mjs",
     "msg": "${arquivo}: bloco "
+   },
+   {
+    "file": "scripts/conversas/fonte_whaticket.py",
+    "msg": "WhaTicket não respondeu"
+   },
+   {
+    "file": "scripts/conversas/fontes_conversas.py",
+    "msg": "Bitrix não respondeu"
    },
    {
     "file": "scripts/hardening/_pg-teste.mjs",
@@ -279855,6 +279881,216 @@
    ],
    "doc": "Leitores restritos ao formato em blocos dos workflows deste repositorio. Nao sao um parser YAML geral: formatos nao reconhecidos falham nos contratos. Isolar job/step evita que comentarios e passos vizinhos satisfaçam garantias."
   },
+  "scripts/conversas/conversas_consolida.py": {
+   "path": "scripts/conversas/conversas_consolida.py",
+   "lines": 153,
+   "exports": [
+    "class Evidencia",
+    "def chave_nome",
+    "def _compativel",
+    "def _palavras_cargo",
+    "def consolidar_campo",
+    "def consolidar_pessoa",
+    "def comparar"
+   ],
+   "percents": [
+    "ou 2+ fracas concordando; baixa = conflito (outro valor com 34%+ do peso) ou só 1 fraca."
+   ]
+  },
+  "scripts/conversas/conversas_empresas.py": {
+   "path": "scripts/conversas/conversas_empresas.py",
+   "lines": 194,
+   "exports": [
+    "def norm_empresa",
+    "def sem_cidade_numero",
+    "def dominio_util",
+    "class IndiceEmpresas"
+   ],
+   "doc": "Casamento de texto/domínio/CNPJ com public.companies do Singu (sem banco: recebe as linhas prontas). Qualidade do casamento: 'exata' (uma empresa só), 'raiz' (várias da mesma rede/singular -> a raiz), 'ambigua' (várias sem raiz comum: não aponta empresa). Só 'exata' conta como evidência forte. Coope …"
+  },
+  "scripts/conversas/conversas_texto.py": {
+   "path": "scripts/conversas/conversas_texto.py",
+   "lines": 372,
+   "exports": [
+    "def sem_acento",
+    "def normalizar_br",
+    "def chave_tel",
+    "def eh_celular",
+    "def normalizar_email",
+    "def dominio",
+    "def cnpj_valido",
+    "def achar_cnpjs",
+    "def achar_telefones",
+    "def html_para_texto",
+    "def separar_citacao",
+    "def cabecalhos_remetente",
+    "def tirar_rodape_legal",
+    "def nome_de_pessoa",
+    "def detectar_cargo",
+    "def bloco_assinatura",
+    "def ler_assinatura",
+    "def _limpar_empresa",
+    "def autoapresentacoes",
+    "def separar_nome_perfil",
+    "def prova"
+   ],
+   "doc": "Regras determinísticas de leitura de texto (sem banco, sem rede) — cobertas por test_conversas.py. HTML do e-mail -> texto; separa a parte nova da citação (\"Em ... escreveu:\", \"De: ... Enviado:\"); tira rodapé legal; acha o bloco de assinatura e lê nome, cargo, empresa, telefones, sites e CNPJ; lê au …"
+  },
+  "scripts/conversas/extrair_conversas.py": {
+   "path": "scripts/conversas/extrair_conversas.py",
+   "lines": 456,
+   "exports": [
+    "class Extrator",
+    "def main",
+    "def _contagem",
+    "def etapa_ia",
+    "def montar_linhas",
+    "def escrever_csv",
+    "def cruzar_whaticket"
+   ],
+   "env": [
+    "ANTHROPIC_API_KEY",
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "rule_comments": [
+    "tamanho do trecho mínimo p/ estimativa da IA",
+    "trecho mínimo escrito pela pessoa (só em memória; vai para a IA se --ia-executar)"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "percents": [
+    "ordem = ordem[: int(len(ordem) * 0.9)]",
+    "while ordem and custo_estimado(\"claude-sonnet-5-5\", [dificeis[p] for p in ordem]) > restante * 0.95:"
+   ]
+  },
+  "scripts/conversas/fonte_whaticket.py": {
+   "path": "scripts/conversas/fonte_whaticket.py",
+   "lines": 205,
+   "exports": [
+    "class Cliente",
+    "def _ler",
+    "def listar_tickets",
+    "def _guardar",
+    "def historico",
+    "def baixar_whaticket",
+    "def saudacoes_atendente"
+   ],
+   "env": [
+    "WHATICKET_API_TOKEN",
+    "WHATICKET_MCP_TOKEN"
+   ],
+   "errors": [
+    "WhaTicket não respondeu"
+   ],
+   "rule_comments": [
+    "). Aqui: no máximo 9/s, espera em 429."
+   ],
+   "temporal": [
+    "with urllib.request.urlopen(req, timeout=60) as r:"
+   ]
+  },
+  "scripts/conversas/fontes_conversas.py": {
+   "path": "scripts/conversas/fontes_conversas.py",
+   "lines": 358,
+   "exports": [
+    "class Mensagem",
+    "def _ler_jsonl_gz",
+    "def _cadastro_bitrix",
+    "def _pessoa_com",
+    "def chave_im",
+    "class FonteBitrixAtividades",
+    "def _sessoes_chat",
+    "def _limpar_bbcode",
+    "def compactar_historico",
+    "def _b24_uma",
+    "def baixar_chats",
+    "class FonteZapp",
+    "class FonteWhaticket"
+   ],
+   "env": [
+    "ZAPP_DB_URL"
+   ],
+   "errors": [
+    "Bitrix não respondeu"
+   ],
+   "rule_comments": [
+    "o último registro de cada sessão vale; limite de taxa e página faltando são refeitos"
+   ],
+   "temporal": [
+    "with urllib.request.urlopen(req, timeout=120) as r:"
+   ]
+  },
+  "scripts/conversas/gravar_conversas.py": {
+   "path": "scripts/conversas/gravar_conversas.py",
+   "lines": 100,
+   "exports": [
+    "def carregar_singu",
+    "def parametros",
+    "def aplicar"
+   ]
+  },
+  "scripts/conversas/ia_conversas.py": {
+   "path": "scripts/conversas/ia_conversas.py",
+   "lines": 119,
+   "exports": [
+    "class TetoExcedido",
+    "def chave_caso",
+    "def requisicao",
+    "def custo_estimado",
+    "def custo_real",
+    "class EtapaIA"
+   ]
+  },
+  "scripts/conversas/relatorio_conversas.py": {
+   "path": "scripts/conversas/relatorio_conversas.py",
+   "lines": 134,
+   "exports": [
+    "def _tabela",
+    "def escrever_relatorio"
+   ],
+   "doc": "RELATORIO.md do extrator: só contagens (nenhum nome, e-mail, telefone ou texto de mensagem)."
+  },
+  "scripts/conversas/test_conversas.py": {
+   "path": "scripts/conversas/test_conversas.py",
+   "lines": 222,
+   "exports": [
+    "class Texto",
+    "def _indice",
+    "class Empresas",
+    "def ev",
+    "class Consolidacao",
+    "class Fontes",
+    "class Gravacao"
+   ],
+   "doc": "Testes das regras do extrator (exemplos sintéticos, sem dado real). Rodar: python3 -m unittest discover -s scripts/conversas -p 'test_conversas.py'"
+  },
+  "scripts/conversas/test_gravar_conversas.py": {
+   "path": "scripts/conversas/test_gravar_conversas.py",
+   "lines": 131,
+   "exports": [
+    "class Banco"
+   ],
+   "env": [
+    "PGHOST"
+   ],
+   "doc": "Testa num Postgres descartável o UPDATE do --aplicar (com as triggers reais de contacts que ele aciona, copiadas da produção em 08/12/2026) e a consulta do conector do Zapp (schema do Zapp_Web_V2). Rodar: PGHOST=localhost PGPORT=55440 PGUSER=postgres PGPASSWORD=x python3 -m unittest scripts/conversa …"
+  },
+  "scripts/conversas/test_ia_conversas.py": {
+   "path": "scripts/conversas/test_ia_conversas.py",
+   "lines": 95,
+   "exports": [
+    "class Lotes",
+    "def cliente",
+    "class Etapa",
+    "def ev",
+    "class Confianca"
+   ],
+   "doc": "Etapa de IA com o cliente da API simulado (nenhuma chamada real). Rodar: python3 -m unittest discover -s scripts/conversas -p 'test_ia_conversas.py'",
+   "percents": [
+    "self.assertAlmostEqual(e.gasto[\"haiku\"][\"usd\"], (2000 * 0.10 + 400 * 0.50) / 1e6 / 2)"
+   ]
+  },
   "scripts/diag/anon_crm_probe.sql": {
    "path": "scripts/diag/anon_crm_probe.sql",
    "lines": 37
@@ -283209,6 +283445,106 @@
     "self.assertEqual(snapshot.redact_settings([\"app.settings.jwt_secret=abc\", \"statement_timeout=8s\", \"search_path=public\", \"sem_igual\"]),"
    ],
    "uses_service_role": true
+  },
+  "scripts/whaticket/fontes_whaticket.py": {
+   "path": "scripts/whaticket/fontes_whaticket.py",
+   "lines": 179,
+   "exports": [
+    "def b24",
+    "def _b24_mcp",
+    "def _listar",
+    "def carregar_bitrix",
+    "def indexar_bitrix",
+    "def cargo_bitrix",
+    "def carregar_backup_staging",
+    "def _tuplas"
+   ],
+   "doc": "Fontes externas da descoberta (só leitura): Bitrix ao vivo (com cache) e backup antigo do staging. O cliente do Bitrix é o mesmo de scripts/bitrix/importar_ficha_pessoal_bitrix.py (webhook de entrada ou servidor MCP com a ferramenta b24_call). O cache fica fora do repositório.",
+   "temporal": [
+    "with urllib.request.urlopen(req, timeout=120) as r:",
+    "with urllib.request.urlopen(req, timeout=60) as r:"
+   ]
+  },
+  "scripts/whaticket/gravar_whaticket.py": {
+   "path": "scripts/whaticket/gravar_whaticket.py",
+   "lines": 98,
+   "exports": [
+    "def separar_primeiro",
+    "def incluir_telefone",
+    "def completar_contato",
+    "def criar_contato"
+   ],
+   "temporal": [
+    "%(criado_em)s::timestamptz) - interval '1 second')"
+   ]
+  },
+  "scripts/whaticket/importar_contatos_whaticket.py": {
+   "path": "scripts/whaticket/importar_contatos_whaticket.py",
+   "lines": 361,
+   "exports": [
+    "def carregar_singu",
+    "def vivo",
+    "def empresa_de_ids",
+    "def descobrir",
+    "def aceita",
+    "def homonimo",
+    "def classificar",
+    "def main",
+    "def escrever"
+   ],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/whaticket/test_gravar_whaticket.py": {
+   "path": "scripts/whaticket/test_gravar_whaticket.py",
+   "lines": 154,
+   "exports": [
+    "class GravacaoNoBanco"
+   ],
+   "env": [
+    "PGHOST"
+   ],
+   "doc": "Testa o SQL de gravação do importador num Postgres descartável, com as triggers reais de telefone do Singu (normalização e sincronia contacts.phone/whatsapp, copiadas da produção em 08/12/2026). Rodar: PGHOST=localhost PGPORT=55439 PGUSER=postgres PGPASSWORD=x python3 -m unittest scripts/whaticket/t …"
+  },
+  "scripts/whaticket/test_whaticket.py": {
+   "path": "scripts/whaticket/test_whaticket.py",
+   "lines": 136,
+   "exports": [
+    "class Numero",
+    "class Nome",
+    "class Empresa",
+    "class Consolidacao",
+    "class Backup"
+   ],
+   "doc": "Testes das regras puras do importador do WhaTicket. Rodar: python3 -m unittest scripts/whaticket/test_whaticket.py"
+  },
+  "scripts/whaticket/whaticket_lib.py": {
+   "path": "scripts/whaticket/whaticket_lib.py",
+   "lines": 276,
+   "exports": [
+    "def sem_acento",
+    "def normalizar_br",
+    "def chave",
+    "def nome_invalido",
+    "def norm_empresa",
+    "def eh_cidade_uf",
+    "def nome_indexavel",
+    "def eh_cargo",
+    "def limpar_nome_pessoa",
+    "def separar_nome",
+    "def confianca_nome",
+    "def casar_empresa",
+    "def dominio_email",
+    "def dominio_site",
+    "def ultima_mensagem",
+    "def consolidar",
+    "def melhor"
+   ],
+   "doc": "Funções puras do importador do WhaTicket (sem banco, sem rede) — cobertas por test_whaticket.py. Chave de telefone: DDD + 8 últimos dígitos. Assim o mesmo celular com e sem o 9º dígito (WhatsApp antigo grava sem o 9) vira a mesma chave."
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
@@ -355426,10 +355762,46 @@
   }
  },
  "git": {
-  "sha": "20e059ec0883d539189bc3d31d93b8390b773102",
+  "sha": "060b082e17506a77de841585a4e671a8d5d7b32a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "060b082",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/whaticket/fontes_whaticket.py",
+     "scripts/whaticket/gravar_whaticket.py",
+     "scripts/whaticket/importar_contatos_whaticket.py",
+     "scripts/whaticket/test_gravar_whaticket.py",
+     "scripts/whaticket/test_whaticket.py",
+     "scripts/whaticket/whaticket_lib.py"
+    ]
+   },
+   {
+    "sha": "85930c1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/conversas/conversas_consolida.py",
+     "scripts/conversas/conversas_empresas.py",
+     "scripts/conversas/conversas_texto.py",
+     "scripts/conversas/extrair_conversas.py",
+     "scripts/conversas/fonte_whaticket.py",
+     "scripts/conversas/fontes_conversas.py",
+     "scripts/conversas/gravar_conversas.py",
+     "scripts/conversas/ia_conversas.py",
+     "scripts/conversas/relatorio_conversas.py",
+     "scripts/conversas/test_conversas.py",
+     "scripts/conversas/test_gravar_conversas.py",
+     "scripts/conversas/test_ia_conversas.py"
+    ]
+   },
    {
     "sha": "20e059e",
     "date": "2026-12-09",
@@ -356508,43 +356880,15 @@
      "supabase/functions/process-webhook-dlq/index.ts",
      "supabase/functions/revops-snapshot-builder/index.ts"
     ]
-   },
-   {
-    "sha": "84823ff",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "docs/lacunas/A_docs_raiz_e_memoria_lovable.md",
-     "supabase/functions/ask-crm/index.ts",
-     "supabase/functions/ask-crm/sql-guard.ts",
-     "supabase/functions/ask-crm/sql-guard_test.ts"
-    ]
-   },
-   {
-    "sha": "842f0e0",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: widget de alertas do dashboard volta a mostrar alertas (#550)",
-    "files": [
-     "src/hooks/__tests__/dashboard-session.test.tsx",
-     "src/hooks/useActiveAlerts.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    6
+    8
    ],
    [
     "docs/contexto/regras/manual/regras.md",
-    4
-   ],
-   [
-    ".github/workflows/ci.yml",
     4
    ],
    [
@@ -356557,6 +356901,10 @@
    ],
    [
     "src/app/lazyPages.tsx",
+    3
+   ],
+   [
+    ".github/workflows/ci.yml",
     3
    ],
    [

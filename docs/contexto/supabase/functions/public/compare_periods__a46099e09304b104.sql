@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.compare_periods(p_period1_start date, p_period1_end date, p_period2_start date, p_period2_end date)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE

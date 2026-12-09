@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_sales_funnel()
  RETURNS TABLE(stage text, stage_order integer, count bigint, value numeric)
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 BEGIN

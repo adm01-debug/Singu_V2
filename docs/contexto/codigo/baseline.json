@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "20e059ec0883d539189bc3d31d93b8390b773102",
+  "commit": "060b082e17506a77de841585a4e671a8d5d7b32a",
   "branch": "main",
-  "data_commit": "2026-12-09T04:52:24-03:00",
+  "data_commit": "2026-12-09T09:36:16Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "060b082",
+    "data": "2026-12-09",
+    "assunto": "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)"
+   },
+   {
+    "sha": "85930c1",
+    "data": "2026-12-09",
+    "assunto": "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)"
+   },
    {
     "sha": "20e059e",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "de4b112",
     "data": "2026-12-06",
     "assunto": "docs: nome do PA, empresas encerradas e bureau de cooperativas (#563)"
-   },
-   {
-    "sha": "40d3d8e",
-    "data": "2026-12-06",
-    "assunto": "fix(inteligencia): botão de coletar perfil social envia platform e profileUrl (#566)"
-   },
-   {
-    "sha": "2186b65",
-    "data": "2026-12-06",
-    "assunto": "feat(rodizio): trava sem compras, gira pra sempre, teto 100, 20 protegidas e validação da IC (#557)"
    }
   ],
-  "arquivos_mudados_7d": 969,
+  "arquivos_mudados_7d": 987,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -218,15 +218,15 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/prod-readiness.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4491,
-  "arquivos_codigo": 2657,
-  "linhas_codigo": 474348,
+  "arquivos_total": 4509,
+  "arquivos_codigo": 2675,
+  "linhas_codigo": 478091,
   "rotas": 139,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -332,9 +332,9 @@
   "tabelas": 565,
   "migrations": 1228,
   "cron_jobs": 54,
-  "testes": 409,
+  "testes": 414,
   "workflows": 14,
-  "scripts": 313,
+  "scripts": 326,
   "docs_md": 180
  },
  "por_pasta": {
@@ -550,6 +550,10 @@
    "arquivos": 16,
    "linhas": 2783
   },
+  "scripts/conversas": {
+   "arquivos": 12,
+   "linhas": 2539
+  },
   "scripts/diag-sb-inventory.py": {
    "arquivos": 1,
    "linhas": 47
@@ -669,6 +673,10 @@
   "scripts/test_run_explain_analyze.py": {
    "arquivos": 1,
    "linhas": 282
+  },
+  "scripts/whaticket": {
+   "arquivos": 6,
+   "linhas": 1204
   },
   "src/App.tsx": {
    "arquivos": 1,

@@ -8,7 +8,7 @@
    "Markdown (180)",
    "Shell (151)",
    "JavaScript (150)",
-   "Python (31)",
+   "Python (49)",
    "JSON (26)",
    "YAML (20)"
   ],
@@ -1052,7 +1052,10 @@
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "SUPABASE_PROJECT_REF",
-   "SUPABASE_SNAPSHOT_PUBLICACAO"
+   "SUPABASE_SNAPSHOT_PUBLICACAO",
+   "WHATICKET_API_TOKEN",
+   "WHATICKET_MCP_TOKEN",
+   "ZAPP_DB_URL"
   ],
   "usadas_mas_nao_declaradas": [
    "DEV",

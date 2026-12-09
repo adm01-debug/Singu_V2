@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_channel_analysis(p_days integer DEFAULT 30)
  RETURNS jsonb
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   WITH recent AS (

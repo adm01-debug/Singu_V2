@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_churn_risk_report()
  RETURNS TABLE(risk_level text, customer_count bigint, total_revenue numeric, pct_total numeric)
  LANGUAGE sql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
   WITH data AS (

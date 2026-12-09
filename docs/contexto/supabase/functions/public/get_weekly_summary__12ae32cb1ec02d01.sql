@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_weekly_summary()
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 BEGIN

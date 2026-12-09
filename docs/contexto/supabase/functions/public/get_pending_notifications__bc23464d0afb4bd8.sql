@@ -13,26 +13,26 @@ BEGIN
     'followups_hoje', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT i.id, c.nome_crm, i.resumo_interacao, i.data_followup
+        SELECT i.id, c.nome_crm, COALESCE(i.resumo, i.assunto), COALESCE(i.data_followup, i.follow_up_date)
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
         WHERE i.usuario_responsavel_id = p_vendedor_id
-        AND i.followup_pendente = true
-        AND i.data_followup::date = CURRENT_DATE
-        ORDER BY i.data_followup
+        AND (COALESCE(i.follow_up_required, i.requer_followup, false) AND NOT COALESCE(i.followup_concluido, false)) = true
+        AND COALESCE(i.data_followup, i.follow_up_date)::date = CURRENT_DATE
+        ORDER BY COALESCE(i.data_followup, i.follow_up_date)
         LIMIT 10
       ) t
     ),
     'followups_atrasados', (
       SELECT jsonb_agg(row_to_json(t))
       FROM (
-        SELECT i.id, c.nome_crm, i.data_followup, EXTRACT(DAY FROM now() - i.data_followup)::int as dias_atraso
+        SELECT i.id, c.nome_crm, COALESCE(i.data_followup, i.follow_up_date), EXTRACT(DAY FROM now() - COALESCE(i.data_followup, i.follow_up_date))::int as dias_atraso
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
         WHERE i.usuario_responsavel_id = p_vendedor_id
-        AND i.followup_pendente = true
-        AND i.data_followup < CURRENT_DATE
-        ORDER BY i.data_followup
+        AND (COALESCE(i.follow_up_required, i.requer_followup, false) AND NOT COALESCE(i.followup_concluido, false)) = true
+        AND COALESCE(i.data_followup, i.follow_up_date) < CURRENT_DATE
+        ORDER BY COALESCE(i.data_followup, i.follow_up_date)
         LIMIT 10
       ) t
     ),

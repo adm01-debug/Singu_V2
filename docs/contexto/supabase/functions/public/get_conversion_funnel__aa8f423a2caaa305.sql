@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.get_conversion_funnel(p_days integer DEFAULT 30)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE

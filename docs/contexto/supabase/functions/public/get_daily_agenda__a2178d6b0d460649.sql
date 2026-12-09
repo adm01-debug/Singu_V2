@@ -13,13 +13,13 @@ BEGIN
     'followups_agendados', (
       SELECT jsonb_agg(row_to_json(t) ORDER BY t.data_followup)
       FROM (
-        SELECT i.id, c.nome_crm, i.data_followup, i.resumo_interacao, i.canal
+        SELECT i.id, c.nome_crm, COALESCE(i.data_followup, i.follow_up_date) AS data_followup, COALESCE(i.resumo, i.assunto) AS resumo, i.channel
         FROM interactions i
         JOIN companies c ON c.id = i.company_id
-        WHERE i.followup_pendente = true
-        AND i.data_followup::date = p_date
+        WHERE (COALESCE(i.follow_up_required, i.requer_followup, false) AND NOT COALESCE(i.followup_concluido, false)) = true
+        AND COALESCE(i.data_followup, i.follow_up_date)::date = p_date
         AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
-        ORDER BY i.data_followup
+        ORDER BY COALESCE(i.data_followup, i.follow_up_date)
       ) t
     ),
     'alertas_urgentes', (
@@ -37,7 +37,7 @@ BEGIN
     'followups_atrasados', (
       SELECT COUNT(*) FROM interactions i
       LEFT JOIN customers cu ON cu.company_id = i.company_id
-      WHERE i.followup_pendente = true AND i.data_followup < p_date
+      WHERE (COALESCE(i.follow_up_required, i.requer_followup, false) AND NOT COALESCE(i.followup_concluido, false)) = true AND COALESCE(i.data_followup, i.follow_up_date) < p_date
       AND (p_vendedor_id IS NULL OR i.usuario_responsavel_id = p_vendedor_id)
     )
   ) INTO result;

@@ -1227,3 +1227,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207190000 | [funcoes_empresa_restantes](migrations/20261207190000_funcoes_empresa_restantes.sql) | 0 |
 | 20261207192000 | [funcoes_metricas_alertas_interacao](migrations/20261207192000_funcoes_metricas_alertas_interacao.sql) | 0 |
 | 20261207200000 | [](migrations/20261207200000.sql) | 0 |
+| 20261207220000 | [fix_agenda_dashboard_alertas](migrations/20261207220000_fix_agenda_dashboard_alertas.sql) | 0 |
+| 20261207230000 | [recupera_objetos_somente_producao](migrations/20261207230000_recupera_objetos_somente_producao.sql) | 0 |
+| 20261208130000 | [ficha_pessoa_campos_pessoais](migrations/20261208130000_ficha_pessoa_campos_pessoais.sql) | 20 |
+| 20261208150200 | [companies_vinculo_bitrix_cadastro](migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql) | 0 |
+| 20261208170000 | [religiao_bitrix_sem_consentimento](migrations/20261208170000_religiao_bitrix_sem_consentimento.sql) | 0 |
