@@ -38,6 +38,7 @@ import {
   BadgeDollarSign,
   PackagePlus,
   ListChecks,
+  CalendarCheck,
   FileBarChart,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -79,6 +80,7 @@ const navItems = [
   { icon: Globe, label: 'Territórios', path: '/territorios', section: 'Operacional' },
   { icon: PackagePlus, label: 'Novidades de produtos', path: '/novidades-produtos', section: 'Operacional' },
   { icon: ListChecks, label: 'Tarefas de vendas', path: '/tarefas-vendas', section: 'Operacional' },
+  { icon: CalendarCheck, label: 'Meu dia', path: '/meu-dia', section: 'Operacional' },
   { icon: Target, label: 'ABM', path: '/abm', section: 'Operacional' },
   { icon: Gauge, label: 'Lead Scoring', path: '/lead-scoring', section: 'Operacional' },
   { icon: Sparkles, label: 'Enriquecimento', path: '/enrichment', section: 'Operacional' },

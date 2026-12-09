@@ -45,6 +45,7 @@ export const Inbox = lazy(() => import("@/pages/Inbox"));
 export const BibliotecaRelatorios = lazy(() => import("@/pages/BibliotecaRelatorios"));
 export const NovidadesProdutos = lazy(() => import("@/pages/NovidadesProdutos"));
 export const TarefasVendas = lazy(() => import("@/pages/TarefasVendas"));
+export const MeuDia = lazy(() => import("@/pages/MeuDia"));
 export const Territorios = lazy(() => import("@/pages/Territorios"));
 export const AprovacoesFollowUp = lazy(() => import("@/pages/AprovacoesFollowUp"));
 export const TerritoryOptimization = lazy(() => import("@/pages/TerritoryOptimization"));

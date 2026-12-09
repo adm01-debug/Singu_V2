@@ -141,6 +141,7 @@ export const AppRoutes = () => {
         <Route path="/biblioteca-relatorios" element={<Protected><P.BibliotecaRelatorios /></Protected>} />
         <Route path="/novidades-produtos" element={<Protected><P.NovidadesProdutos /></Protected>} />
         <Route path="/tarefas-vendas" element={<Protected><P.TarefasVendas /></Protected>} />
+        <Route path="/meu-dia" element={<Protected><P.MeuDia /></Protected>} />
         <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
         <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
         <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />
