@@ -29,6 +29,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/territorios': 'Territórios',
   '/biblioteca-relatorios': 'Biblioteca de relatórios',
   '/novidades-produtos': 'Novidades de produtos',
+  '/tarefas-vendas': 'Tarefas de vendas',
   '/empresas/lixeira': 'Empresas excluídas',
   '/aprovacoes-follow-up': 'Aprovações de follow-up',
   '/territory-optimization': 'Otimização de territórios',
