@@ -194,3 +194,96 @@ export function resultadoDerivado(args: {
   if (args.respondeu) return 'neutral';
   return 'no_response';
 }
+
+// ---------------------------------------------------------------------------
+// trigger_templates — os textos prontos de cada gatilho.
+//
+// A tabela existia com 14 colunas, 0 linhas e nenhum leitor. Ela tem um uso exato e
+// comprovado: `suggest_triggers_for_contact` devolve, em `suggested_template_id`, o modelo
+// ATIVO de maior `success_rate` do tipo de gatilho sugerido
+// (20261209160000, linhas 156-160). Sem nenhuma linha aqui, essa coluna vem sempre nula.
+//
+// `template_type` é varchar SEM CHECK no banco: a lista abaixo é a convenção do repositório.
+// `success_rate` e `usage_count` são preenchidos à mão de propósito — `trigger_usage_log` não
+// tem coluna de modelo (15 colunas, nenhuma aponta para `trigger_templates`), então nenhum uso
+// registrado pode ser atribuído a um modelo. A tela diz isso em vez de mostrar um número que
+// pareceria calculado.
+// ---------------------------------------------------------------------------
+
+export const TIPOS_MODELO_GATILHO = ['message', 'email', 'call', 'meeting', 'proposal'] as const;
+export type TipoModeloGatilho = (typeof TIPOS_MODELO_GATILHO)[number];
+
+export const ROTULO_TIPO_MODELO: Record<TipoModeloGatilho, string> = {
+  message: 'Mensagem (WhatsApp/chat)',
+  email: 'E-mail',
+  call: 'Roteiro de ligação',
+  meeting: 'Fala de reunião',
+  proposal: 'Trecho de proposta',
+};
+
+/** `best_for` guarda perfis DISC, como `trigger_types.effective_for_disc`. */
+export const PERFIS_DISC_MODELO = ['D', 'I', 'S', 'C'] as const;
+export type PerfilDiscModelo = (typeof PERFIS_DISC_MODELO)[number];
+
+export const modeloDeGatilhoSchema = z.object({
+  id: z.string(),
+  trigger_type_id: z.string().nullable(),
+  template_type: z.string(),
+  title: z.string(),
+  content: z.string(),
+  trigger_application: z.string().nullable(),
+  best_for: z.array(z.string()).nullable(),
+  combine_with: z.array(z.string()).nullable(),
+  is_active: z.boolean().nullable(),
+  success_rate: z.coerce.number().nullable(),
+  usage_count: z.number().nullable(),
+  created_by: z.string().nullable(),
+  created_at: z.string().nullable(),
+});
+export type ModeloDeGatilho = z.infer<typeof modeloDeGatilhoSchema>;
+
+export const SUCESSO_MINIMO = 0;
+export const SUCESSO_MAXIMO = 100;
+
+export interface EntradaDeModelo {
+  trigger_type_id: string;
+  template_type: TipoModeloGatilho;
+  title: string;
+  content: string;
+  trigger_application: string;
+  best_for: PerfilDiscModelo[];
+  combine_with: string[];
+  success_rate: number;
+  is_active: boolean;
+}
+
+/**
+ * Regras que o banco não impõe: `title` e `content` são NOT NULL mas aceitariam espaço em
+ * branco, `success_rate` é numeric sem faixa, e sem `trigger_type_id` o modelo nunca seria
+ * alcançado pela sugestão (a subconsulta casa por `trigger_type_id`).
+ */
+export function problemasDoModelo(entrada: EntradaDeModelo): string[] {
+  const problemas: string[] = [];
+  if (!entrada.trigger_type_id) problemas.push('Escolha o gatilho a que este modelo pertence.');
+  if (entrada.title.trim().length < 3) problemas.push('O título precisa de pelo menos 3 letras.');
+  if (entrada.content.trim().length < 10) problemas.push('O texto do modelo está curto demais.');
+  if (
+    !Number.isFinite(entrada.success_rate) ||
+    entrada.success_rate < SUCESSO_MINIMO ||
+    entrada.success_rate > SUCESSO_MAXIMO
+  ) {
+    problemas.push('A taxa de sucesso vai de 0 a 100.');
+  }
+  return problemas;
+}
+
+/** Qual modelo a sugestão escolheria: ativo, do tipo pedido, maior taxa primeiro. */
+export function modeloQueASugestaoEscolhe(
+  modelos: readonly ModeloDeGatilho[],
+  triggerTypeId: string,
+): ModeloDeGatilho | null {
+  const candidatos = modelos
+    .filter((m) => m.trigger_type_id === triggerTypeId && m.is_active === true)
+    .sort((a, b) => (b.success_rate ?? 0) - (a.success_rate ?? 0));
+  return candidatos[0] ?? null;
+}

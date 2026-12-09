@@ -134,6 +134,12 @@ export function useScriptAdaptado(scriptId: string | undefined, contatoId: strin
  */
 export function mensagemDeErroRelacionamento(erro: unknown): string {
   const obj = (erro ?? {}) as { code?: unknown; message?: unknown };
+  // PGRST202 = o PostgREST nao encontrou a funcao no schema cacheado; 42883 = o Postgres
+  // nao a encontrou. Acontece com `fn_listar_colegas` enquanto 20261209170000 nao for
+  // aplicada em producao. Dizer "ainda nao liberado" e honesto; "erro inesperado" nao.
+  if (obj.code === 'PGRST202' || obj.code === '42883') {
+    return 'Este recurso ainda não foi liberado no banco. Fale com quem administra o sistema.';
+  }
   if (obj.code === '42501' && typeof obj.message === 'string') {
     // Falta o GRANT EXECUTE: a função existe mas `authenticated` não pode chamar.
     // Acontece com as quatro consertadas em 20261209160000 enquanto a migration não
