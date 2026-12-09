@@ -95,6 +95,22 @@ INSERT INTO _definer_auth(sig) VALUES
   ('chave_pix_registrar_gravacao(p_pix_id uuid, p_plataforma text, p_realizada_em timestamp with time zone, p_gravacao_url text, p_gravacao_arquivo text)'),
   ('chave_pix_validar(p_pix_id uuid)'),
   ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)');
+-- Desempenho do vendedor (migration 20261209174600): as 8 tabelas do SalesPro saíram do schema
+-- `_dormant` e a escrita delas não passa por `authenticated` (só SELECT). Estas RPCs checam
+-- auth.uid() e a ponte salespeople.auth_user_id por dentro; fn_vendas_meu_vendedor é o helper que
+-- as policies usam, então authenticated precisa de EXECUTE. As funções de gatilho
+-- (fn_sales_historico_estagio, fn_sales_desfecho_e_xp, fn_sales_activities_xp, fn_achievements_xp),
+-- o motor de XP (fn_xp_conceder) e os ajudantes de curva ficam fora de propósito: foram revogados
+-- de public/anon/authenticated e rodam só como dono.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_vendas_meu_vendedor()'),
+  ('fn_vendas_desempenho_painel()'),
+  ('fn_vendas_definir_metas_atividade(p_calls integer, p_emails integer, p_meetings integer, p_linkedin integer, p_whatsapp integer)'),
+  ('fn_vendas_definir_preferencias(p_sound_enabled boolean, p_sound_volume numeric, p_celebration_sound text, p_notification_sound text)'),
+  ('fn_vendas_registrar_desfecho(p_sale uuid, p_outcome text, p_reason text, p_notes text)'),
+  ('fn_vendas_registrar_pergunta(p_sale uuid, p_question text)'),
+  ('fn_vendas_responder_pergunta(p_id uuid, p_response text)'),
+  ('fn_vendas_metricas_categoria_recalcular(p_data date)');
 -- Retenção LGPD fica FORA da allowlist de propósito: apply_retention_policies(p_dry_run boolean)
 -- é destrutiva e roda por cron; 20261203120500 a revogou de anon/authenticated e só o
 -- service_role executa. Se alguém conceder EXECUTE a authenticated, este teste falha.
