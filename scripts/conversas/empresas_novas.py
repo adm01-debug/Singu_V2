@@ -277,7 +277,7 @@ def tipo_atuacao_cnae(cnae: str | None) -> str | None:
 def combinar_papel(ia: dict | None, cnae: str | None, chave: str) -> dict:
     """Soma das fontes por papel: IA (alta 2, média 1,5, baixa 0,5), CNAE (transporte de carga 1,5; passageiros 0,5),
     palavra no nome (1). Papel aceito com soma >= 1,5; confiança alta com 2 fontes concordando ou IA alta; média com
-    soma >= 1,5. Concorrente ou nenhum papel aceito -> revisão."""
+    soma >= 1,5 (ex.: IA baixa + nome = média; IA média + CNAE = alta). Concorrente ou nenhum papel aceito -> revisão."""
     pontos: dict[str, float] = defaultdict(float)
     fontes: dict[str, list[str]] = defaultdict(list)
     ia = ia or {}
@@ -296,7 +296,7 @@ def combinar_papel(ia: dict | None, cnae: str | None, chave: str) -> dict:
     aceitos = sorted(p for p, v in pontos.items() if v >= 1.5)
     conf = None
     if aceitos:
-        alta = any(len({f.split("_")[0] for f in fontes[p]}) >= 2 or "ia_alta" in fontes[p] for p in aceitos)
+        alta = any("ia_alta" in fontes[p] or (pontos[p] >= 2.5 and len({f.split("_")[0] for f in fontes[p]}) >= 2) for p in aceitos)
         conf = ALTA if alta else MEDIA
     motivo = None
     if "concorrente" in (ia.get("papeis") or []):
