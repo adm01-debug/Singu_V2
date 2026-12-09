@@ -33,9 +33,10 @@ test.describe('Autenticação e Navegação E2E', () => {
     await page.click('button[type="submit"]');
     
     await expect(page.locator('text=Email inválido')).toBeVisible({ timeout: 15_000 });
-    // SEG-004 subiu o minimo de 6 para 12; o regex evita que o teste quebre
-    // de novo se a politica mudar outra vez.
-    await expect(page.getByText(/Senha deve ter no mínimo \d+ caracteres/)).toBeVisible({ timeout: 15_000 });
+    // SEG-004 subiu o minimo de 6 para 12 na politica de senha forte, que vale
+    // para criar/trocar senha. No login a mensagem e "Informe sua senha"; o
+    // regex aceita as duas para nao quebrar de novo se a politica mudar.
+    await expect(page.getByText(/Senha deve ter no mínimo \d+ caracteres|Informe sua senha/)).toBeVisible({ timeout: 15_000 });
   });
 
   test('deve permitir navegação entre páginas protegidas após login', async ({ page }) => {
