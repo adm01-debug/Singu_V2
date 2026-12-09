@@ -8,16 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Switch } from '@/components/ui/switch';
-import { Slider } from '@/components/ui/slider';
-import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
 import {
   AlertTriangle, Bell, BellOff, Settings, Check,
   X, Zap,
   Shield, RefreshCw, ExternalLink
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DISCCompatibilityAlertSettings } from './DISCCompatibilityAlertSettings';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -215,85 +212,11 @@ const DISCCompatibilityAlerts: React.FC<DISCCompatibilityAlertsProps> = ({
         {/* Settings Panel */}
         <AnimatePresence>
           {showSettings && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="bg-muted/30 rounded-lg p-4 space-y-4"
-            >
-              <h4 className="font-medium flex items-center gap-2">
-                <Settings className="w-4 h-4" />
-                Configurações de Alertas
-              </h4>
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="enabled">Alertas ativos</Label>
-                  <Switch
-                    id="enabled"
-                    checked={settings.enabled}
-                    onCheckedChange={(enabled) => setSettings(s => ({ ...s, enabled }))}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label>Limiar de compatibilidade</Label>
-                    <span className="text-sm font-mono">{settings.threshold}%</span>
-                  </div>
-                  <Slider
-                    value={[settings.threshold]}
-                    onValueChange={([threshold]) => setSettings(s => ({ ...s, threshold }))}
-                    min={20}
-                    max={80}
-                    step={5}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    Alertas para contatos com compatibilidade abaixo de {settings.threshold}%
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="important">Apenas contatos importantes</Label>
-                  <Switch
-                    id="important"
-                    checked={settings.onlyImportantContacts}
-                    onCheckedChange={(onlyImportantContacts) => 
-                      setSettings(s => ({ ...s, onlyImportantContacts }))
-                    }
-                  />
-                </div>
-
-                {settings.onlyImportantContacts && (
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label>Score mínimo de relacionamento</Label>
-                      <span className="text-sm font-mono">{settings.importantMinScore}</span>
-                    </div>
-                    <Slider
-                      value={[settings.importantMinScore]}
-                      onValueChange={([importantMinScore]) => 
-                        setSettings(s => ({ ...s, importantMinScore }))
-                      }
-                      min={50}
-                      max={90}
-                      step={5}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <Separator />
-
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => setShowSettings(false)}
-                className="w-full"
-              >
-                Fechar Configurações
-              </Button>
-            </motion.div>
+            <DISCCompatibilityAlertSettings
+              settings={settings}
+              onChange={setSettings}
+              onClose={() => setShowSettings(false)}
+            />
           )}
         </AnimatePresence>
 
