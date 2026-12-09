@@ -46,6 +46,14 @@ export const BibliotecaRelatorios = lazy(() => import("@/pages/BibliotecaRelator
 export const NovidadesProdutos = lazy(() => import("@/pages/NovidadesProdutos"));
 export const TarefasVendas = lazy(() => import("@/pages/TarefasVendas"));
 export const MeuDia = lazy(() => import("@/pages/MeuDia"));
+export const Oportunidades = lazy(() => import("@/pages/Oportunidades"));
+export const CadenciasAutomacoes = lazy(() => import("@/pages/CadenciasAutomacoes"));
+export const ModelosWebhooks = lazy(() => import("@/pages/ModelosWebhooks"));
+export const RelatoriosAgendados = lazy(() => import("@/pages/RelatoriosAgendados"));
+export const CentralNotificacoes = lazy(() => import("@/pages/CentralNotificacoes"));
+export const CarteiraLote = lazy(() => import("@/pages/CarteiraLote"));
+export const QualidadeCadastro = lazy(() => import("@/pages/QualidadeCadastro"));
+export const AvaliacaoParceiros = lazy(() => import("@/pages/AvaliacaoParceiros"));
 export const Territorios = lazy(() => import("@/pages/Territorios"));
 export const AprovacoesFollowUp = lazy(() => import("@/pages/AprovacoesFollowUp"));
 export const TerritoryOptimization = lazy(() => import("@/pages/TerritoryOptimization"));

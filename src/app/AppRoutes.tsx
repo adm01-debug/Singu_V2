@@ -142,6 +142,14 @@ export const AppRoutes = () => {
         <Route path="/novidades-produtos" element={<Protected><P.NovidadesProdutos /></Protected>} />
         <Route path="/tarefas-vendas" element={<Protected><P.TarefasVendas /></Protected>} />
         <Route path="/meu-dia" element={<Protected><P.MeuDia /></Protected>} />
+        <Route path="/oportunidades" element={<Protected><P.Oportunidades /></Protected>} />
+        <Route path="/cadencias-automacoes" element={<Protected><P.CadenciasAutomacoes /></Protected>} />
+        <Route path="/modelos-webhooks" element={<Protected><P.ModelosWebhooks /></Protected>} />
+        <Route path="/relatorios-agendados" element={<Protected><P.RelatoriosAgendados /></Protected>} />
+        <Route path="/central-notificacoes" element={<Protected><P.CentralNotificacoes /></Protected>} />
+        <Route path="/carteira-lote" element={<Protected><P.CarteiraLote /></Protected>} />
+        <Route path="/qualidade-cadastro" element={<Protected><P.QualidadeCadastro /></Protected>} />
+        <Route path="/avaliacao-parceiros" element={<Protected><P.AvaliacaoParceiros /></Protected>} />
         <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
         <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
         <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />

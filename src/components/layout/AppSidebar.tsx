@@ -3,7 +3,7 @@ import { usePrefetch } from "@/components/navigation/PrefetchLink";
 import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
-  PackagePlus, ListChecks, CalendarCheck, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
+  PackagePlus, ListChecks, CalendarCheck, Handshake, FileText, BellRing, DatabaseZap, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -76,6 +76,14 @@ const navSections = [
       { title: "Novidades de produtos", url: "/novidades-produtos", icon: PackagePlus },
       { title: "Tarefas de vendas", url: "/tarefas-vendas", icon: ListChecks },
       { title: "Meu dia", url: "/meu-dia", icon: CalendarCheck },
+      { title: "Oportunidades", url: "/oportunidades", icon: Handshake },
+      { title: "Cadências e automações", url: "/cadencias-automacoes", icon: Workflow },
+      { title: "Modelos e webhooks", url: "/modelos-webhooks", icon: FileText },
+      { title: "Relatórios agendados", url: "/relatorios-agendados", icon: CalendarClock },
+      { title: "Central de notificações", url: "/central-notificacoes", icon: BellRing },
+      { title: "Carteira em lote", url: "/carteira-lote", icon: Layers },
+      { title: "Qualidade do cadastro", url: "/qualidade-cadastro", icon: DatabaseZap },
+      { title: "Avaliação de parceiros", url: "/avaliacao-parceiros", icon: Truck },
       { title: "Otimização de territórios", url: "/territory-optimization", icon: MapPin },
       { title: "Rodízio", url: "/rodizio", icon: Users },
       { title: "Aprovações Follow-up", url: "/aprovacoes-follow-up", icon: MessageSquareCheck },
