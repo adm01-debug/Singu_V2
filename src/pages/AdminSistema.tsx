@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { AjusteEstoqueCard } from '@/components/admin/AjusteEstoqueCard';
+import { VerificacaoParceirosCard } from '@/components/admin/VerificacaoParceirosCard';
 import { RotinaCard } from '@/components/admin/RotinaCard';
 
 export default function AdminSistema() {
@@ -25,6 +26,8 @@ export default function AdminSistema() {
           parametro={{ rotulo: 'Meses à frente', padrao: '6', min: 1, max: 24 }} montar={(n) => ({ acao: 'previsao_historica', meses: n })} rotuloBotao="Projetar" />
         <RotinaCard titulo="Processar ações agendadas" descricao="Marca como “em processamento” as tarefas agendadas cujo horário já chegou, em lote (não envia nada sozinha)."
           parametro={{ rotulo: 'Tamanho do lote', padrao: '50', min: 1, max: 200 }} montar={(n) => ({ acao: 'processar_acoes_agendadas', lote: n })} rotuloBotao="Processar" />
+
+        <VerificacaoParceirosCard />
 
         <h2 className="pt-2 text-lg font-semibold">Qualidade de dados</h2>
         <RotinaCard titulo="Procurar empresas duplicadas por CNPJ" descricao="Registra como candidatas a duplicata (100% de similaridade) os pares de empresas com o mesmo CNPJ; a mescla é feita em Carteira em lote."

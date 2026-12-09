@@ -20,6 +20,11 @@ const Base = z.discriminatedUnion("acao", [
   z.object({ acao: z.literal("limpar_auditoria"), dias: z.number().int().min(90).max(3650), confirmar: z.boolean() }),
   z.object({ acao: z.literal("limpar_orfaos"), confirmar: z.boolean() }),
   z.object({
+    acao: z.literal("verificacao_parceiros"),
+    parceiro: z.enum(["transportadora", "fornecedor"]),
+    etapa: z.enum(["completa", "diaria", "homologacao", "scores"]),
+  }),
+  z.object({
     acao: z.literal("ajustar_estoque"),
     produto_id: z.string().uuid(),
     variacao: z.number().int().min(-100000).max(100000),

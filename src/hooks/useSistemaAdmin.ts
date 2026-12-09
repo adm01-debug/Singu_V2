@@ -5,6 +5,18 @@ import { toast } from 'sonner';
 import { mensagemDaEdge } from '@/hooks/useCarteiraAdmin';
 import { logger } from '@/lib/logger';
 
+export const PARCEIROS_VERIFICACAO = { transportadora: 'Transportadoras', fornecedor: 'Fornecedores' } as const;
+export type ParceiroVerificacao = keyof typeof PARCEIROS_VERIFICACAO;
+export const ETAPAS_VERIFICACAO = {
+  completa: 'Rotina completa (verificações, painel e qualidade dos dados)',
+  diaria: 'Verificação diária (homologações e scores)',
+  homologacao: 'Só homologações vencidas ou a vencer',
+  scores: 'Só alertas de score baixo ou destaque',
+} as const;
+export type EtapaVerificacao = keyof typeof ETAPAS_VERIFICACAO;
+export const ehParceiroVerificacao = (v: string): v is ParceiroVerificacao => Object.prototype.hasOwnProperty.call(PARCEIROS_VERIFICACAO, v);
+export const ehEtapaVerificacao = (v: string): v is EtapaVerificacao => Object.prototype.hasOwnProperty.call(ETAPAS_VERIFICACAO, v);
+
 export type AcaoSistema =
   | { acao: 'verificar_sla' }
   | { acao: 'alertas_inatividade'; dias: number }
@@ -17,6 +29,7 @@ export type AcaoSistema =
   | { acao: 'limpar_notificacoes'; dias: number; confirmar: boolean }
   | { acao: 'limpar_auditoria'; dias: number; confirmar: boolean }
   | { acao: 'limpar_orfaos'; confirmar: boolean }
+  | { acao: 'verificacao_parceiros'; parceiro: ParceiroVerificacao; etapa: EtapaVerificacao }
   | { acao: 'ajustar_estoque'; produto_id: string; variacao: number; motivo: string };
 
 export const PALAVRA_CONFIRMACAO = 'APAGAR';

@@ -21,6 +21,12 @@ Deno.test("estoque: variação diferente de zero e motivo", () => {
   assertEquals(AcaoSistemaSchema.safeParse({ ...base, variacao: -5, motivo: "Inventário" }).success, true);
 });
 
+Deno.test("verificação de parceiros: só parceiro e etapa conhecidos", () => {
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "verificacao_parceiros", parceiro: "fornecedor", etapa: "scores" }).success, true);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "verificacao_parceiros", parceiro: "cliente", etapa: "scores" }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "verificacao_parceiros", parceiro: "fornecedor", etapa: "tudo" }).success, false);
+});
+
 Deno.test("rejeita ação desconhecida e limites fora da faixa", () => {
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "apagar_tudo" }).success, false);
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "alertas_inatividade", dias: 3 }).success, false);

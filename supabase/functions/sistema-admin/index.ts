@@ -19,6 +19,11 @@ function chamada(a: AcaoSistema): { fn: string; args: Record<string, unknown> } 
     case "limpar_notificacoes": return { fn: "cleanup_old_notifications", args: { p_days_old: a.dias } };
     case "limpar_auditoria": return { fn: "cleanup_old_audit_logs", args: { p_days_to_keep: a.dias } };
     case "limpar_orfaos": return { fn: "cleanup_orphan_data", args: {} };
+    case "verificacao_parceiros": {
+      const p = a.parceiro === "transportadora" ? "carrier" : "supplier";
+      const fn = { completa: `fn_${p}_cron_endpoint`, diaria: `fn_${p}_daily_check`, homologacao: `fn_check_${p}_homologation_expiry`, scores: `fn_check_${p}_score_alerts` }[a.etapa];
+      return { fn, args: {} };
+    }
     case "ajustar_estoque": return { fn: "update_product_stock", args: { p_product_id: a.produto_id, p_qty_change: a.variacao, p_reason: a.motivo } };
   }
 }

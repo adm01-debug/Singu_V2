@@ -25,3 +25,14 @@ describe('rotinas do sistema (admin)', () => {
     expect(validarEstoque({ ...ok, motivo: 'abc' })).toMatch(/motivo/);
   });
 });
+
+import { ETAPAS_VERIFICACAO, PARCEIROS_VERIFICACAO, ehEtapaVerificacao, ehParceiroVerificacao } from '@/hooks/useSistemaAdmin';
+
+describe('verificação de parceiros', () => {
+  it('reconhece só parceiros e etapas do catálogo', () => {
+    for (const k of Object.keys(PARCEIROS_VERIFICACAO)) expect(ehParceiroVerificacao(k)).toBe(true);
+    for (const k of Object.keys(ETAPAS_VERIFICACAO)) expect(ehEtapaVerificacao(k)).toBe(true);
+    for (const k of ['cliente', '', 'toString', '__proto__']) expect(ehParceiroVerificacao(k)).toBe(false);
+    for (const k of ['tudo', '', 'constructor']) expect(ehEtapaVerificacao(k)).toBe(false);
+  });
+});
