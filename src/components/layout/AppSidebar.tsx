@@ -3,7 +3,7 @@ import { usePrefetch } from "@/components/navigation/PrefetchLink";
 import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
-  Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
+  PackagePlus, ListChecks, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -63,6 +63,7 @@ const navSections = [
       { title: "NPS & Satisfação", url: "/nps", icon: Star },
       { title: "Histórico Unificado", url: "/historico", icon: History },
       { title: "Eventos de cliente", url: "/eventos", icon: CalendarClock },
+      { title: "Biblioteca de relatórios", url: "/biblioteca-relatorios", icon: FileBarChart },
       { title: "Perfis Comportamentais", url: "/perfis-comportamentais", icon: Brain },
     ],
   },
@@ -72,6 +73,8 @@ const navSections = [
     items: [
       { title: "Mapa", url: "/mapa-empresas", icon: MapPin },
       { title: "Territórios", url: "/territorios", icon: Globe },
+      { title: "Novidades de produtos", url: "/novidades-produtos", icon: PackagePlus },
+      { title: "Tarefas de vendas", url: "/tarefas-vendas", icon: ListChecks },
       { title: "Otimização de territórios", url: "/territory-optimization", icon: MapPin },
       { title: "Rodízio", url: "/rodizio", icon: Users },
       { title: "Aprovações Follow-up", url: "/aprovacoes-follow-up", icon: MessageSquareCheck },
@@ -120,6 +123,7 @@ const adminSection = {
     { title: "Governança de IA", url: "/admin/ia", icon: Brain },
     { title: "Contas do Workspace", url: "/admin/workspaces", icon: Building },
     { title: "Qualidade cadastral", url: "/admin/qualidade-cadastral", icon: FileWarning },
+    { title: "Carteira e estrutura", url: "/admin/carteira", icon: Briefcase },
   ],
 };
 

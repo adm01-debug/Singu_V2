@@ -9,6 +9,7 @@ export const AdminObservability = lazy(() => import("@/pages/admin/Observability
 
 export const Analytics = lazy(() => import("@/pages/Analytics"));
 export const Empresas = lazy(() => import("@/pages/Empresas"));
+export const EmpresasLixeira = lazy(() => import("@/pages/EmpresasLixeira"));
 export const GruposEconomicos = lazy(() => import("@/pages/GruposEconomicos"));
 export const Cadastro = lazy(() => import("@/pages/Cadastro"));
 export const WhatsAppImport = lazy(() => import("@/pages/WhatsAppImport"));
@@ -41,6 +42,9 @@ export const Metas = lazy(() => import("@/pages/Metas"));
 export const Comissoes = lazy(() => import("@/pages/Comissoes"));
 export const Tarefas = lazy(() => import("@/pages/Tarefas"));
 export const Inbox = lazy(() => import("@/pages/Inbox"));
+export const BibliotecaRelatorios = lazy(() => import("@/pages/BibliotecaRelatorios"));
+export const NovidadesProdutos = lazy(() => import("@/pages/NovidadesProdutos"));
+export const TarefasVendas = lazy(() => import("@/pages/TarefasVendas"));
 export const Territorios = lazy(() => import("@/pages/Territorios"));
 export const AprovacoesFollowUp = lazy(() => import("@/pages/AprovacoesFollowUp"));
 export const TerritoryOptimization = lazy(() => import("@/pages/TerritoryOptimization"));
@@ -74,6 +78,7 @@ export const PublicLeadMagnet = lazy(() => import("@/pages/PublicLeadMagnet"));
 export const AdminTelemetria = lazy(() => import("@/pages/AdminTelemetria"));
 export const AdminSchemaDrift = lazy(() => import("@/pages/AdminSchemaDrift"));
 export const AdminCatalogoRpc = lazy(() => import("@/pages/AdminCatalogoRpc"));
+export const AdminCarteira = lazy(() => import("@/pages/AdminCarteira"));
 export const AdminReadiness = lazy(() => import("@/pages/AdminReadiness"));
 export const Parceiros = lazy(() => import("@/pages/Parceiros"));
 export const Carteira = lazy(() => import("@/pages/Carteira"));
