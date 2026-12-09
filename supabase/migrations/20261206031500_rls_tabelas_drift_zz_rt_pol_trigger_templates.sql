@@ -29,6 +29,7 @@
 --     FOR ALL TO authenticated USING (true) WITH CHECK (true);
 --   GRANT SELECT, INSERT, UPDATE, DELETE ON public._stg_pac_nums TO authenticated;
 
+-- ---------------------------------------------------------------- zz_rt_pol
 DO $$
 BEGIN
   IF to_regclass('public.zz_rt_pol') IS NULL THEN
