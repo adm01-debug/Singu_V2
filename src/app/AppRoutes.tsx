@@ -95,6 +95,7 @@ export const AppRoutes = () => {
 
       {/* Protected — core */}
       <Route path="/empresas" element={<Protected fallback={<CompaniesPageSkeleton />}><P.Empresas /></Protected>} />
+      <Route path="/empresas/lixeira" element={<Protected fallback={<CompaniesPageSkeleton />}><P.EmpresasLixeira /></Protected>} />
       <Route path="/empresas/:id" element={<Protected fallback={<CompaniesPageSkeleton />}><P.EmpresaDetalhe /></Protected>} />
       <Route path="/empresas/:companyId/analytics" element={<Protected fallback={<CompaniesPageSkeleton />}><P.CompanyProfileAnalytics /></Protected>} />
       <Route path="/contatos" element={<Protected fallback={<ContactsPageSkeleton />}><P.Contatos /></Protected>} />
