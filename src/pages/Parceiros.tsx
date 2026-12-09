@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SUPPLIER_BLOCK_BELOW } from '../domain/supplierScore';
 import {
   PARCEIROS_PAGE_SIZE,
   PARCEIRO_CONFIG,
@@ -356,7 +357,19 @@ export default function Parceiros() {
                         <TableCell className="tabular-nums text-muted-foreground">{linha.ranking ?? indice + 1}</TableCell>
                         <TableCell className="font-medium">{nomeDoParceiro(tipo, linha)}</TableCell>
                         <TableCell className="font-mono text-xs">{linha.cnpj ?? '—'}</TableCell>
-                        <TableCell className="text-right tabular-nums">{formatScore(linha.score_geral)}</TableCell>
+                        <TableCell className="text-right tabular-nums">
+                          <div className="flex items-center justify-end gap-2">
+                            <span>{formatScore(linha.score_geral)}</span>
+                            {tipo === 'fornecedor' && typeof linha.score_geral === 'number' && linha.score_geral < SUPPLIER_BLOCK_BELOW ? (
+                              <Badge
+                                variant="destructive"
+                                title={`Nota abaixo de ${SUPPLIER_BLOCK_BELOW}: fornecedor bloqueado para novas compras (DD-137)`}
+                              >
+                                Bloqueado
+                              </Badge>
+                            ) : null}
+                          </div>
+                        </TableCell>
                         <TableCell>
                           {linha.classificacao ? <Badge variant="secondary">{linha.classificacao}</Badge> : <span className="text-muted-foreground">—</span>}
                         </TableCell>
