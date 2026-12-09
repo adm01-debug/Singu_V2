@@ -6,7 +6,17 @@ import tseslint from "typescript-eslint";
 import sonarjs from "eslint-plugin-sonarjs";
 
 export default tseslint.config(
-  { ignores: ["coverage", "dist", "src/integrations/supabase/types.ts"] },
+  // docs/arquivo guarda copia de codigo que rodou em producao e nao e executada
+  // daqui (ver docs/arquivo/functions-prod-only/README.md): lint nela acusaria a
+  // qualidade do original, nao a deste repositorio.
+  {
+    ignores: [
+      "coverage",
+      "dist",
+      "src/integrations/supabase/types.ts",
+      "docs/arquivo/**",
+    ],
+  },
   // PLT-011: antes daqui `files` cobria so ts/tsx, entao os 126 .mjs/.cjs de scripts/,
   // e2e/ e da raiz nao eram analisados — apesar de rodarem no CI e na manutencao.
   // `ignoreRestSiblings` porque `const { a, b, ...resto } = x` e o idioma de OMITIR
