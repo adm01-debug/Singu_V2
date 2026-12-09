@@ -40,9 +40,14 @@ export function useRecommendationLog(contactId: string) {
 
   const registrar = useCallback(async (s: RecomendacaoInput) => {
     if (!user) return;
-    const { data, error } = await supabase.from('ai_recommendation_logs').insert(montarLinhaLog(user.id, contactId, s)).select('id').single();
-    if (error) { logger.error('[ai_recommendation_logs] falha ao registrar', error); ultimoId.current = null; return; }
-    ultimoId.current = data.id;
+    ultimoId.current = null;
+    try { // o log é secundário: nunca pode quebrar a sugestão mostrada ao vendedor
+      const { data, error } = await supabase.from('ai_recommendation_logs').insert(montarLinhaLog(user.id, contactId, s)).select('id').single();
+      if (error) { logger.error('[ai_recommendation_logs] falha ao registrar', error); return; }
+      ultimoId.current = data.id;
+    } catch (e) {
+      logger.error('[ai_recommendation_logs] falha ao registrar', e);
+    }
   }, [user, contactId]);
 
   const resolver = useCallback(async (acao: AcaoRecomendacao) => {
