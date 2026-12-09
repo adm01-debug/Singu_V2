@@ -23,7 +23,10 @@ function PainelRelatorio({ relatorio }: { relatorio: Relatorio }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{relatorio.titulo}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base">
+          {relatorio.titulo}
+          {relatorio.automatico && <Badge variant="outline">Automático</Badge>}
+        </CardTitle>
         <CardDescription>{relatorio.descricao}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -63,7 +66,7 @@ export default function BibliotecaRelatorios() {
         {itens.map((r) => (
           <button key={r.rpc} type="button" onClick={() => setAberto(r.rpc)}
             className={`rounded-lg border p-3 text-left transition-colors hover:border-primary/50 ${aberto === r.rpc ? 'border-primary bg-primary/5' : ''}`}>
-            <p className="text-sm font-medium">{r.titulo}</p>
+            <p className="text-sm font-medium">{r.titulo}{r.automatico && <span className="ml-1 text-[10px] font-normal text-muted-foreground">(automático)</span>}</p>
             <p className="line-clamp-2 text-xs text-muted-foreground">{r.descricao}</p>
           </button>
         ))}

@@ -7,6 +7,8 @@
  * (verificado no banco em 2026-12-09). Mutação nunca entra neste catálogo.
  */
 
+import relatoriosAuto from './relatoriosAuto.json';
+
 export type ParamKind = 'int' | 'num' | 'text' | 'date' | 'select' | 'vendedor' | 'empresa' | 'contato';
 
 export interface RelatorioParam {
@@ -31,6 +33,8 @@ export interface Relatorio {
   dominio: Dominio;
   descricao: string;
   params: RelatorioParam[];
+  /** true = gerado a partir da assinatura da função no banco (título/rótulos não são curados). */
+  automatico?: boolean;
 }
 
 export const DOMINIOS: Dominio[] = [
@@ -49,7 +53,7 @@ const periodo = (): RelatorioParam[] => [
 const r = (rpc: string, titulo: string, dominio: Dominio, descricao: string, params: RelatorioParam[] = []): Relatorio =>
   ({ rpc, titulo, dominio, descricao, params });
 
-export const RELATORIOS: Relatorio[] = [
+export const RELATORIOS_CURADOS: Relatorio[] = [
   // Visão executiva
   r('get_executive_summary', 'Resumo executivo', 'Visão executiva', 'Panorama do CRM para a diretoria.'),
   r('get_dashboard_data', 'Dados do painel principal', 'Visão executiva', 'Números agregados que alimentam o painel inicial.'),
@@ -170,6 +174,16 @@ export const RELATORIOS: Relatorio[] = [
   r('get_company_social_media', 'Redes sociais da empresa', 'Busca e cadastro', 'Perfis conhecidos da empresa.', [empresa()]),
   r('get_contact_social_media', 'Redes sociais do contato', 'Busca e cadastro', 'Perfis conhecidos do contato.', [{ nome: 'p_contact_id', rotulo: 'Contato', tipo: 'contato', obrigatorio: true }]),
 ];
+
+/**
+ * Funções de leitura restantes, geradas da assinatura real no banco (nome, tipos, DEFAULTs).
+ * Ficam atrás do mesmo executor da biblioteca; erros de execução aparecem na tela.
+ */
+const AUTOMATICOS: Relatorio[] = (relatoriosAuto as Relatorio[])
+  .filter((a) => !RELATORIOS_CURADOS.some((c) => c.rpc === a.rpc))
+  .map((a) => ({ ...a, automatico: true }));
+
+export const RELATORIOS: Relatorio[] = [...RELATORIOS_CURADOS, ...AUTOMATICOS];
 
 export function relatoriosDoDominio(d: Dominio): Relatorio[] {
   return RELATORIOS.filter((x) => x.dominio === d);

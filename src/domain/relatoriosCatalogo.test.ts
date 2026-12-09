@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DOMINIOS, RELATORIOS, montarArgs, valorPadrao } from './relatoriosCatalogo';
+import { DOMINIOS, RELATORIOS, RELATORIOS_CURADOS, montarArgs, valorPadrao } from './relatoriosCatalogo';
 
 describe('catálogo de relatórios', () => {
   it('não repete RPC e todo relatório tem domínio válido', () => {
@@ -7,14 +7,18 @@ describe('catálogo de relatórios', () => {
     expect(new Set(rpcs).size).toBe(rpcs.length);
     for (const r of RELATORIOS) expect(DOMINIOS).toContain(r.dominio);
   });
-  it('só contém leitura (get_/list_/search_)', () => {
-    for (const r of RELATORIOS) expect(r.rpc).toMatch(/^(get|list|search)_/);
+  it('os curados só contêm leitura (get_/list_/search_)', () => {
+    for (const r of RELATORIOS_CURADOS) expect(r.rpc).toMatch(/^(get|list|search)_/);
+  });
+  it('os automáticos nunca têm nome de escrita', () => {
+    const verbosEscrita = ['create', 'insert', 'update', 'delete', 'remove', 'set', 'add', 'register', 'record', 'resolve', 'restore', 'assign', 'apply', 'merge', 'import', 'enroll', 'log', 'upsert', 'bulk', 'complete', 'cancel', 'archive', 'activate', 'atribuir', 'atualizar', 'vincular', 'encerrar'];
+    for (const r of RELATORIOS.filter((x) => x.automatico)) expect(verbosEscrita).not.toContain(r.rpc.split('_')[0]);
   });
   it('parâmetros começam com p_ e não se repetem dentro do relatório', () => {
     for (const r of RELATORIOS) {
       const nomes = r.params.map((p) => p.nome);
       expect(new Set(nomes).size).toBe(nomes.length);
-      for (const n of nomes) expect(n).toMatch(/^p_/);
+      if (!r.automatico) for (const n of nomes) expect(n).toMatch(/^p_/);
     }
   });
 });
