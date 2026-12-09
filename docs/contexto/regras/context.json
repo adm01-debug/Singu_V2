@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9001e3e6be514392e5e8f08823e10b7509b5f07b",
+  "sha": "979d6610be31aed4d5e3de147e4a4019069fd290",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 14:00 UTC",
-  "files_total": 4823,
-  "code_files": 4318,
-  "code_lines": 584849
+  "generated_at": "2026-12-09 14:34 UTC",
+  "files_total": 4824,
+  "code_files": 4319,
+  "code_lines": 584889
  },
  "version": "1.3.2",
- "facts_hash": "55df23b41d758fe8",
+ "facts_hash": "2fb376c0f9e5f7ac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".tsx": 1448,
-   ".sql": 1439,
+   ".sql": 1440,
    ".ts": 1222,
    ".mjs": 130,
    ".py": 59,
@@ -97883,6 +97883,7 @@
    "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
    "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
    "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
+   "supabase/migrations/20261207360000_agenda_revalidacao_telefones.sql",
    "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
    "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql",
    "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
@@ -128886,8 +128887,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1233,
-   "lines": 126895,
+   "files": 1234,
+   "lines": 126935,
    "tables": [
     "audit_log",
     "users"
@@ -369810,6 +369811,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261207360000_agenda_revalidacao_telefones.sql": {
+   "path": "supabase/migrations/20261207360000_agenda_revalidacao_telefones.sql",
+   "lines": 40
+  },
   "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql": {
    "path": "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
    "lines": 118
@@ -370754,10 +370759,19 @@
   }
  },
  "git": {
-  "sha": "9001e3e6be514392e5e8f08823e10b7509b5f07b",
+  "sha": "979d6610be31aed4d5e3de147e4a4019069fd290",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "979d661",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)",
+    "files": [
+     "supabase/migrations/20261207360000_agenda_revalidacao_telefones.sql"
+    ]
+   },
    {
     "sha": "9001e3e",
     "date": "2026-12-09",
@@ -372091,17 +372105,6 @@
      "src/hooks/__tests__/useManagementPanel.test.ts",
      "src/hooks/useManagementPanel.ts",
      "src/pages/Performance.tsx"
-    ]
-   },
-   {
-    "sha": "2bca238",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(ficha-360): salvar dados pessoais grava âncoras em emotional_anchors (#568)",
-    "files": [
-     "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
-     "src/hooks/useRapportIntelMutation.ts",
-     "src/hooks/useRapportIntelView.ts"
     ]
    }
   ],

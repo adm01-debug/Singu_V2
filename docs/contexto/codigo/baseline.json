@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9001e3e6be514392e5e8f08823e10b7509b5f07b",
+  "commit": "979d6610be31aed4d5e3de147e4a4019069fd290",
   "branch": "main",
-  "data_commit": "2026-12-09T10:50:54-03:00",
+  "data_commit": "2026-12-09T11:22:43-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "979d661",
+    "data": "2026-12-09",
+    "assunto": "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)"
+   },
    {
     "sha": "9001e3e",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "e8c0a26",
     "data": "2026-12-06",
     "assunto": "fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)"
-   },
-   {
-    "sha": "4182290",
-    "data": "2026-12-06",
-    "assunto": "feat(cadastro): script que padroniza o nome do PA em \"Singular | PA Cidade/UF - NN\" (#565)"
    }
   ],
-  "arquivos_mudados_7d": 1185,
+  "arquivos_mudados_7d": 1180,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -313,12 +313,12 @@
    },
    {
     "autor": "Copilot App",
-    "commits": 2
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4717,
+  "arquivos_total": 4718,
   "arquivos_codigo": 2878,
   "linhas_codigo": 502348,
   "rotas": 155,
@@ -330,7 +330,7 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 565,
-  "migrations": 1233,
+  "migrations": 1234,
   "cron_jobs": 54,
   "testes": 437,
   "workflows": 14,
