@@ -1,4 +1,4 @@
--- Busca semântica (20261209160000_cria_busca_semantica_invoker.sql):
+-- Busca semântica (20261209165000_cria_busca_semantica_invoker.sql):
 --   1) as 3 funções search_*_semantic são SECURITY INVOKER, executáveis por authenticated e não por anon;
 --   2) o dono encontra o próprio contato e a própria empresa;
 --   3) outro usuário autenticado não lê dados do dono, nem passando p_user_id do dono.
