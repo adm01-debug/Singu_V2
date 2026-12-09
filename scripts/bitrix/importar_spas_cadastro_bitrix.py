@@ -94,7 +94,10 @@ def main() -> int:  # noqa: C901, PLR0912, PLR0915 — orquestração linear: le
         cont[et][f"fora: {motivo}"] += 1
         acoes.append((et, iid, "", "fora", motivo))
 
-    with psycopg.connect(dsn) as conn:
+    # autocommit no --aplicar: cada `with conn.transaction()` de lote vira transação própria e é salvo
+    # ao terminar (sem isso o psycopg aninha tudo numa transação só). Gravação idempotente: rodar de novo retoma.
+    with psycopg.connect(dsn, autocommit=a.aplicar) as conn:
+        conn.execute("set statement_timeout = '15min'")
         por_cnpj = unico(conn.execute("select regexp_replace(cnpj, '\\D', '', 'g'), id from public.companies "
                                       "where deleted_at is null and cnpj is not null").fetchall())
         ambiguos = {r[0] for r in conn.execute("select regexp_replace(cnpj, '\\D', '', 'g') from public.companies where "

@@ -186,7 +186,10 @@ def main() -> int:
 
     agora = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     cont, por_status, por_origem, acoes, novos, preencher = Counter(), Counter(), Counter(), [], [], []
-    with psycopg.connect(dsn) as conn:
+    # autocommit no --aplicar: cada `with conn.transaction()` de lote vira transação própria e é salvo
+    # ao terminar (sem isso o psycopg aninha tudo numa transação só). Gravação idempotente: rodar de novo retoma.
+    with psycopg.connect(dsn, autocommit=a.aplicar) as conn:
+        conn.execute("set statement_timeout = '15min'")
         tem_coluna = conn.execute("select 1 from information_schema.columns where table_schema='public' "
                                   "and table_name='leads' and column_name='bitrix_lead_id'").fetchone()
         if a.aplicar and not tem_coluna:
