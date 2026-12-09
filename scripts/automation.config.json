@@ -922,6 +922,14 @@
       "reason": "Liga os leads do Bitrix (public.leads) aos contatos e empresas do Singu (só vínculo vazio, fonte e confiança), propõe criar a empresa (Receita, cliente sem dono) e o contato que faltam e mede as atividades de lead que passam a entrar. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava o plano conferido. O dispatcher não executa esta operação."
 },
 {
+      "id": "manual-bitrix-ia-leads",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/ia_leads_bitrix.py", "scripts/bitrix/ia_leads_regras.py", "scripts/bitrix/test_ia_leads.py"],
+      "manual": ["python3", "scripts/bitrix/ia_leads_bitrix.py", "--saida", "<pasta>", "--ia-executar"],
+      "triggers": ["manual"],
+      "reason": "Etapa de IA do ligar-leads: para os leads do Bitrix ainda sem contato e sem empresa, o Claude Haiku (Batch API, teto de custo) lê os dados e trechos das atividades e extrai empresa/CNPJ/domínio/pessoa; as regras conferem contra o texto e casam com o Singu (CNPJ, domínio, nome único com segunda pista), e a empresa nova só nasce por CNPJ da Receita. Só simulação: gera o plano.jsonl que o ligar_leads_bitrix.py --aplicar grava depois da conferência do dono. O dispatcher não executa esta operação."
+},
+{
       "id": "manual-bitrix-importar-atividades",
       "kind": "legacy",
       "files": ["scripts/bitrix/importar_atividades_bitrix.py", "scripts/bitrix/atividades_bitrix_mapa.py", "scripts/bitrix/test_importar_atividades_bitrix.py", "scripts/bitrix/test_gravacao_atividades_pg.py"],
