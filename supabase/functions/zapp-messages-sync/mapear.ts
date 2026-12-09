@@ -42,10 +42,11 @@ const ROTULO_MIDIA: Record<string, string> = {
   contact: '[Contato]',
 };
 
-/** Filtro keyset do PostgREST: tudo depois de (created_at, id). Valores entre aspas para o `+` do fuso. */
+/** Filtro keyset do PostgREST: tudo depois de (created_at, id). O `+` do fuso vai encodado: cru ele
+ *  vira espaço na URL e o Postgres rejeita o timestamp com 22007, travando o sync no cursor salvo. */
 export function filtroDepoisDoCursor(cursor: Cursor): string | null {
   if (!cursor.last_created_at || !cursor.last_id) return null;
-  const ts = `"${cursor.last_created_at}"`;
+  const ts = `"${encodeURIComponent(cursor.last_created_at)}"`;
   return `created_at.gt.${ts},and(created_at.eq.${ts},id.gt.${cursor.last_id})`;
 }
 
