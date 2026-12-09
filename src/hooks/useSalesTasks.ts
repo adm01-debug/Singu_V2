@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { ErroDeRegra } from '@/lib/erroDeRegra';
 import type { Tables, TablesInsert } from '@/integrations/supabase/types';
 
 export type SalesTask = Tables<'sales_tasks'>;
@@ -134,7 +135,7 @@ export function useSalesTaskActions() {
 
   const mudarStatus = useMutation({
     mutationFn: async ({ task, status }: { task: SalesTask; status: TaskStatus }) => {
-      if (!transicoesPermitidas(task.status).includes(status)) throw new Error('Transição de status não permitida.');
+      if (!transicoesPermitidas(task.status).includes(status)) throw new ErroDeRegra('Transição de status não permitida.');
       const { error } = await supabase.from('sales_tasks')
         .update({ status, completed_at: status === 'completed' ? new Date().toISOString() : null }).eq('id', task.id);
       if (error) throw error;
@@ -145,7 +146,7 @@ export function useSalesTaskActions() {
 
   const excluir = useMutation({
     mutationFn: async ({ id, motivo }: { id: string; motivo: string }) => {
-      if (motivo.trim().length < 3) throw new Error('Informe o motivo da exclusão.');
+      if (motivo.trim().length < 3) throw new ErroDeRegra('Informe o motivo da exclusão.');
       if (!user) throw new Error('Faça login.');
       const { error } = await supabase.from('sales_tasks')
         .update({ deleted_at: new Date().toISOString(), deleted_by: user.id, delete_reason: motivo.trim() }).eq('id', id);

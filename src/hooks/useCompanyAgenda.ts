@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { ErroDeRegra } from '@/lib/erroDeRegra';
 
 export type StatusNegocio = 'aberto' | 'ganho' | 'perdido';
 
@@ -126,7 +127,7 @@ export function useAcoesAgenda(companyId: string) {
   const mudarNegocio = useMutation({
     mutationFn: async ({ id, status, motivo }: { id: string; status: StatusNegocio; motivo: string }) => {
       const erro = validarMudancaNegocio(status, motivo);
-      if (erro) throw new Error(erro);
+      if (erro) throw new ErroDeRegra(erro);
       const { data, error } = await supabase.rpc('update_deal_status', { p_deal_id: id, p_status: status, p_motivo: motivo.trim() || undefined });
       if (error) throw new Error(error.message);
       if (!data) throw new Error('Negócio não encontrado ou você não é o responsável.');
@@ -138,7 +139,7 @@ export function useAcoesAgenda(companyId: string) {
   const adicionarItem = useMutation({
     mutationFn: async ({ dealId, produtoId, item }: { dealId: string; produtoId: string; item: ItemInput }) => {
       const erro = validarItem(produtoId, item);
-      if (erro) throw new Error(erro);
+      if (erro) throw new ErroDeRegra(erro);
       const r = await supabase.rpc('add_item_to_deal', {
         p_deal_id: dealId, p_product_id: produtoId, p_quantity: Number(item.quantidade),
         p_unit_price: item.preco.trim() ? Number(item.preco.replace(',', '.')) : undefined,
