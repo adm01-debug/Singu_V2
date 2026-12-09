@@ -3,6 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
   globalTimeout: process.env.CI ? 30 * 60 * 1000 : undefined,
+  // As assercoes de pos-login ja esperam 45s (o contexto de auth pode devolver
+  // para /auth antes do listener SIGNED_IN). Com o padrao de 30s o proprio
+  // beforeEach morria antes, e o job inteiro caia junto.
+  timeout: process.env.CI ? 90_000 : 30_000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

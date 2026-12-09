@@ -54,7 +54,8 @@ describe('MFA administrativo', () => {
   it('permite configurar MFA em AAL1 e preserva a URL sem mostrar a administração', async () => {
     render(<Harness />);
     await screen.findByText(/Configurar MFA/);
-    expect(screen.getByText('/admin?tab=usuarios#permissoes')).toBeInTheDocument();
+    // O guarda pode renderizar a tela antes do redirect: esperar o estado chegar evita corrida.
+    expect(await screen.findByText('/admin?tab=usuarios#permissoes')).toBeInTheDocument();
     expect(screen.queryByText('Conteúdo administrativo')).not.toBeInTheDocument();
     expect(screen.queryByText('Configurações completas')).not.toBeInTheDocument();
   });

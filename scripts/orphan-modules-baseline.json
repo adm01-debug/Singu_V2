@@ -52,6 +52,7 @@
     "src/lib/emailBuilderRenderer.ts",
     "src/lib/entityDiff.ts",
     "src/lib/errorMessages.ts",
+    "src/lib/erroDeRegra.ts",
     "src/lib/export-utils.ts",
     "src/lib/ficha360Formatters.ts",
     "src/lib/fileValidation.ts",

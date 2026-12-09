@@ -17,7 +17,7 @@ import { motion } from 'framer-motion';
 import {
   Building2, Users, Edit, Plus, MessageSquare,
   Network, BarChart3, Sparkles, Database, ShoppingCart,
-  AlertTriangle, RotateCcw, Target, PieChart, KeyRound
+  AlertTriangle, RotateCcw, Target, PieChart, KeyRound, Zap
 } from 'lucide-react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { EntityDetailPageSkeleton } from '@/components/skeletons/PageSkeletons';
@@ -57,6 +57,7 @@ import { CompanyExecutiveSummary } from '@/components/company-detail/CompanyExec
 import { SupplierPixKeysCard } from '@/components/company-detail/pix/SupplierPixKeysCard';
 import { CarrierPracasCard } from '@/components/company-detail/pracas/CarrierPracasCard';
 import { CooperativaIndicadoresCard } from '@/components/company-detail/cooperativa/CooperativaIndicadoresCard';
+import { CompanyQuickActionsPanel } from '@/components/company-detail/CompanyQuickActionsPanel';
 import { RegimeTributarioCard } from '@/components/company-detail/regime/RegimeTributarioCard';
 
 type Interaction = Tables<'interactions'>;
@@ -313,6 +314,7 @@ const EmpresaDetalhe = () => {
                   <TabsTrigger value="interactions" className="flex items-center gap-2"><MessageSquare className="w-4 h-4" /><span className="hidden sm:inline">Histórico ({stats.total})</span><span className="sm:hidden">{stats.total}</span></TabsTrigger>
                   <TabsTrigger value="commercial" className="flex items-center gap-2"><ShoppingCart className="w-4 h-4" /><span className="hidden sm:inline">Comercial</span></TabsTrigger>
                   <TabsTrigger value="insights" className="flex items-center gap-2"><BarChart3 className="w-4 h-4" /><span className="hidden sm:inline">Insights</span></TabsTrigger>
+                  <TabsTrigger value="acoes" className="flex items-center gap-2"><Zap className="w-4 h-4" /><span className="hidden sm:inline">Ações</span></TabsTrigger>
                   <TabsTrigger value="lux" className="flex items-center gap-2 text-accent-foreground"><Sparkles className="w-4 h-4" /><span className="hidden sm:inline">Lux</span></TabsTrigger>
                   {company.is_supplier && <TabsTrigger value="pix" className="flex items-center gap-2"><KeyRound className="w-4 h-4" /><span className="hidden sm:inline">Chave PIX</span></TabsTrigger>}
                 </TabsList>
@@ -324,6 +326,7 @@ const EmpresaDetalhe = () => {
                 <TabsContent value="commercial" className="mt-4 space-y-4"><DashboardErrorBoundary sectionName="Comercial"><CompanyCommercialTab companyId={id!} /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Propostas ERP"><CompanyErpProposalsWidget companyId={id!} /></DashboardErrorBoundary></TabsContent>
                 <TabsContent value="insights" className="mt-4 space-y-4"><DashboardErrorBoundary sectionName="Sinais de Intenção"><IntentSignalCard scope="account" scopeId={id} title="Sinais de Intenção" /></DashboardErrorBoundary><DashboardErrorBoundary sectionName="Insights"><CompanyInsightsTab companyId={company.id} contacts={contacts} avgRelationshipScore={stats.avgScore} totalInteractions={stats.total} positiveInteractions={stats.positive} pendingFollowUps={stats.pending} /></DashboardErrorBoundary></TabsContent>
                 {company.is_supplier && <TabsContent value="pix" className="mt-4"><DashboardErrorBoundary sectionName="Chave PIX"><SupplierPixKeysCard companyId={company.id} cnpjFornecedor={company.cnpj ?? ''} /></DashboardErrorBoundary></TabsContent>}
+                <TabsContent value="acoes" className="mt-4"><DashboardErrorBoundary sectionName="Ações rápidas"><CompanyQuickActionsPanel companyId={company.id} /></DashboardErrorBoundary></TabsContent>
                  <TabsContent value="lux" className="mt-4">
                    <DashboardErrorBoundary sectionName="Lux Intelligence">
                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
