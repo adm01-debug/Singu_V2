@@ -51,6 +51,9 @@ jobs:
     runs-on: ubuntu-latest
     # Sem isto o job herdava o limite padrao de 6 h do GitHub: um login E2E pendurado
     # num banco saturado segurava conexoes do pooler por horas em cada execucao.
+    # Dimensionado com as 56 execucoes de CI de 09/12: verde mediana 28,7 min e
+    # maxima 44,2 min; as vermelhas chegavam a 71,5 min grindando no banco fora.
+    # 90 min da ~2x de folga sobre a verde mais lenta e ainda corta o job pendurado.
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
