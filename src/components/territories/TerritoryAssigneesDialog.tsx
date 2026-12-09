@@ -24,7 +24,7 @@ export function TerritoryAssigneesDialog({ territory, canEdit, onClose }: Props)
   const available = users.filter((u) => !alreadyAssigned(assignees, u.id));
 
   return (
-    <Dialog open={!!territory} onOpenChange={(o) => !o && onClose()}>
+    <Dialog open={!!territory} onOpenChange={(o) => { if (!o) { setPick(''); onClose(); } }}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Responsáveis — {territory?.name}</DialogTitle>

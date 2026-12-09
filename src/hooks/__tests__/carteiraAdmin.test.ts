@@ -17,13 +17,17 @@ describe('carteira e estrutura (admin)', () => {
     expect(validarVinculo('3', '4')).toBeNull();
   });
   it('grupo: nome de 2 a 120 caracteres', () => {
-    expect(validarGrupoNovo(' a ')).toMatch(/ao menos 2/);
-    expect(validarGrupoNovo('x'.repeat(121))).toMatch(/120/);
-    expect(validarGrupoNovo('Grupo Alfa')).toBeNull();
+    expect(validarGrupoNovo(' a ', 'HOLDING')).toMatch(/ao menos 2/);
+    expect(validarGrupoNovo('Grupo Alfa', '')).toMatch(/tipo/);
+    expect(validarGrupoNovo('Grupo Alfa', 'Outros')).toMatch(/tipo/);
+    expect(validarGrupoNovo('x'.repeat(121), 'HOLDING')).toMatch(/120/);
+    expect(validarGrupoNovo('Grupo Alfa', 'HOLDING')).toBeNull();
   });
   it('campo personalizado: nome técnico, rótulo e opções coerentes com o tipo', () => {
     expect(validarCampoPersonalizado('Meu Campo', 'Segmento', 'text', [])).toMatch(/Nome técnico/);
     expect(validarCampoPersonalizado('segmento', 'S', 'text', [])).toMatch(/rótulo/);
+    expect(validarCampoPersonalizado('segmento', 'R'.repeat(81), 'text', [])).toMatch(/rótulo/);
+    expect(validarCampoPersonalizado('segmento', 'Segmento', 'select', Array.from({ length: 31 }, (_, i) => `o${i}`))).toMatch(/30 opções/);
     expect(validarCampoPersonalizado('segmento', 'Segmento', 'select', ['A'])).toMatch(/2 opções/);
     expect(validarCampoPersonalizado('segmento', 'Segmento', 'text', ['A', 'B'])).toMatch(/só valem/);
     expect(validarCampoPersonalizado('segmento', 'Segmento', 'select', ['A', 'B'])).toBeNull();
