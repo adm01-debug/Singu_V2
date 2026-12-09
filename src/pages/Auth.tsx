@@ -47,7 +47,14 @@ const Auth = () => {
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
     try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; }
-    try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; }
+    // A politica de senha forte (#400) vale para criar/trocar senha. Aplicada no
+    // login, ela barra contas cuja senha foi definida antes da politica: o
+    // formulario trava em /auth sem nem chamar o Supabase.
+    if (mode === 'signup') {
+      try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; }
+    } else if (!password) {
+      newErrors.password = 'Informe sua senha';
+    }
     if (mode === 'signup') {
       try { nameSchema.parse(firstName); } catch (e) { if (e instanceof z.ZodError) newErrors.firstName = e.issues[0].message; }
       try { nameSchema.parse(lastName); } catch (e) { if (e instanceof z.ZodError) newErrors.lastName = e.issues[0].message; }
