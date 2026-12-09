@@ -35,6 +35,7 @@ import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { useRecommendationLog } from '@/hooks/useRecommendationLog';
 
 interface Props {
   contactId: string;
@@ -66,13 +67,13 @@ interface PredictiveRoadmapItem {
 export function NextBestAction({ contactId }: Props) {
   const { user } = useAuth();
   const { loading, suggestNextAction, invoke } = useEdgeFunctionActions();
+  const recLog = useRecommendationLog(contactId);
   const [suggestion, setSuggestion] = useState<NextActionSuggestion | null>(null);
   const [script, setScript] = useState('');
   const [feedback, setFeedback] = useState('');
    const [isSubmitting, setIsSubmitting] = useState(false);
    const [isHandlingObjection, setIsHandlingObjection] = useState(false);
    const [activeTab, setActiveTab] = useState('action');
- 
    const { data: roadmap, isLoading: roadmapLoading } = useQuery({
      queryKey: ['predictive-roadmap', contactId],
      queryFn: async () => {
@@ -82,7 +83,6 @@ export function NextBestAction({ contactId }: Props) {
          .eq('contact_id', contactId)
          .order('forecast_month', { ascending: true })
          .limit(24);
-       
        if (error) throw error;
        return data;
      },
@@ -103,8 +103,9 @@ export function NextBestAction({ contactId }: Props) {
     if (result && result.suggestion) {
       setSuggestion(result.suggestion);
       setScript(result.suggestion.suggested_message || '');
+      void recLog.registrar(result.suggestion);
     }
-  }, [contactId, suggestNextAction]);
+  }, [contactId, suggestNextAction, recLog]);
 
   const handleObjection = async (objectionId: string) => {
     setIsHandlingObjection(true);
@@ -113,6 +114,7 @@ export function NextBestAction({ contactId }: Props) {
       if (result && result.suggestion) {
         setSuggestion(result.suggestion);
         setScript(result.suggestion.suggested_message || '');
+        void recLog.registrar(result.suggestion);
       }
     } catch {
       toast.error('Erro ao processar objeção');
@@ -156,6 +158,7 @@ export function NextBestAction({ contactId }: Props) {
 
       if (intError) throw intError;
 
+      void recLog.resolver('aceita');
       toast.success('Ação marcada como concluída e histórico alimentado!');
       setSuggestion(null);
       setFeedback('');
@@ -188,7 +191,6 @@ export function NextBestAction({ contactId }: Props) {
              </div>
            </div>
          </div>
-         
          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
            <TabsList className="grid w-full grid-cols-2 h-8 bg-background/50">
              <TabsTrigger value="action" className="text-[10px] py-1">Próxima Ação</TabsTrigger>
@@ -196,7 +198,6 @@ export function NextBestAction({ contactId }: Props) {
            </TabsList>
          </Tabs>
        </CardHeader>
- 
        <CardContent className="pt-4">
          <Tabs value={activeTab} className="w-full">
            <TabsContent value="action" className="mt-0 space-y-4">
@@ -219,7 +220,6 @@ export function NextBestAction({ contactId }: Props) {
                        ))}
                      </DropdownMenuContent>
                    </DropdownMenu>
- 
                    <Button 
                      size="sm" 
                      className="h-7 gap-2 text-[10px]" 
@@ -308,7 +308,7 @@ export function NextBestAction({ contactId }: Props) {
                      <Button 
                        variant="outline" 
                        className="flex-1 h-9 text-xs" 
-                       onClick={() => setSuggestion(null)}
+                       onClick={() => { void recLog.resolver('descartada'); setSuggestion(null); }}
                      >
                        Descartar
                      </Button>

@@ -1,0 +1,332 @@
+[
+  {
+    "slug": "agent-card-generator",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "ai-compliance",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "autotrain-config-generator",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "bigquery-cnpj-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "bigquery-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "bitrix-extract-companies",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "bitrix24-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "_shared/auth.ts",
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "bling-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "cloudflare-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "comtele-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "context-optimizer",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "cost-calculator",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "doc-layout-analyzer",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "eval-engine-v2",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "evolution-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "_shared/auth.ts",
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "fornecedores-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "guardrails-ml",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "health-monitor",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "hf-space-tool",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "hf-toolbox",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "lalamove-uapi-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "lalamove-unified",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "lalamove-v3-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "leadcontact-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "lusha-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "mapbox-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "mcp-query",
+    "verify_jwt": false,
+    "atualizado_em": "2026-09-09",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "media-pipeline",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "nlp-pipeline",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "phantombuster-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "product-description-gen",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "rag-embed-v2",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "rag-rerank-v2",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "rodonaves-unified",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "sentence-similarity",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "smart-model-router",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "smolagent-runtime-v2",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "spot-unified",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "synthetic-data-gen",
+    "verify_jwt": true,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "xbz-api-proxy",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  },
+  {
+    "slug": "xbz-unified",
+    "verify_jwt": false,
+    "atualizado_em": "2026-04-11",
+    "arquivos": [
+      "index.ts"
+    ]
+  }
+]

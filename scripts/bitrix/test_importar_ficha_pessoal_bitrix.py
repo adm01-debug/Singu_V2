@@ -26,12 +26,12 @@ class Propor(unittest.TestCase):
         self.assertEqual(m.signo_canonico("♒Aquario"), "Aquário")
         self.assertIsNone(m.signo_canonico("Serpentário"))
 
-    def test_religiao_e_documentos_nao_viram_campo(self):
+    def test_religiao_vai_em_extra_e_documentos_nao_viram_campo(self):
         p, extra, rel = m.propor({"UF_CRM_1633542112237": "136", "UF_CRM_1761321611242": "MG-123",
                                   "UF_CRM_1761321632373": "999", "COMMENTS": "x"}, ROT)
         self.assertEqual(p, {})
-        self.assertEqual(extra, {})
-        self.assertEqual(rel, {"religiao": 1, "rg": 1, "cnh": 1, "comentarios": 1})
+        self.assertEqual(extra, {"religiao": "Católica"})  # religião vai marcada sem consentimento
+        self.assertEqual(rel, {"rg": 1, "cnh": 1, "comentarios": 1})
 
     def test_sexo_nao_informado_fica_de_fora(self):
         self.assertNotIn("sexo", m.propor({"UF_CRM_1758982463413": "40174"}, ROT)[0])

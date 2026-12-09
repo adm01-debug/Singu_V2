@@ -3,6 +3,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
+import { logger } from '@/lib/logger';
+import { recordEnrollment } from './useNurturingEnrollments';
 
 export interface NurturingExecution {
   id: string;
@@ -37,13 +39,19 @@ export function useNurturingExecutions(workflowId?: string) {
 
 export function useEnrollContact() {
   const qc = useQueryClient();
+  const { user } = useAuth();
   return useMutation({
     mutationFn: async ({ workflow_id, contact_id }: { workflow_id: string; contact_id: string }) => {
       const { data, error } = await supabase.rpc('enroll_contact_in_workflow', { _workflow_id: workflow_id, _contact_id: contact_id });
       if (error) throw error;
+      if (user) {
+        // O histórico de inscrição não pode derrubar a inscrição em si: a execução já foi criada.
+        await recordEnrollment(user.id, workflow_id, contact_id).catch((e) => logger.error('[nurturing] registro da inscrição falhou', e));
+      }
       return data;
     },
     onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['nurturing-enrollments'] });
       qc.invalidateQueries({ queryKey: ['nurturing-executions'] });
       qc.invalidateQueries({ queryKey: ['nurturing-workflows'] });
       toast.success('Contato enrolado no workflow');
