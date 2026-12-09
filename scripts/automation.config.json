@@ -895,7 +895,21 @@
       "files": ["scripts/bitrix/importar_cadastro_bitrix.py", "scripts/bitrix/cadastro_bitrix_plano.py", "scripts/bitrix/cadastro_bitrix_regras.py", "scripts/bitrix/cadastro_bitrix_gravacao.py", "scripts/bitrix/test_importar_cadastro_bitrix.py"],
       "manual": ["python3", "scripts/bitrix/importar_cadastro_bitrix.py", "--saida", "<pasta>"],
       "triggers": ["manual"],
-      "reason": "Traz do Bitrix24 as empresas e os contatos que faltam no Singu (com busca de duplicata por CNPJ, e-mail, CPF e celular), preenche CNPJ/IE/IM/razão social dos requisitos e as datas do Bitrix, só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Só o grupo 'ok' é criado por padrão; contatos apagados de propósito em 21/03/2026 e pessoas internas não voltam. O dispatcher não executa esta operação."
+      "reason": "Traz do Bitrix24 as empresas e os contatos que faltam no Singu (com busca de duplicata por CNPJ, e-mail, CPF e celular), preenche CNPJ/IE/IM/razão social dos requisitos e as datas do Bitrix, só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Só o grupo 'ok' é criado por padrão; contatos apagados de propósito em 21/03/2026 e pessoas internas não voltam. O dispatcher não executa esta operação.",
+      "id": "manual-bitrix-importar-leads",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/importar_leads_bitrix.py", "scripts/bitrix/bitrix_leitura.py", "scripts/bitrix/test_importar_leads_spas_bitrix.py"],
+      "manual": ["python3", "scripts/bitrix/importar_leads_bitrix.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Importa os leads do Bitrix24 para public.leads (chave bitrix_lead_id, migration 20261208150000), ligando contato e empresa pelo id do Bitrix e só preenchendo campo vazio em reprocessamento. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava em lotes. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "manual-bitrix-importar-spas-cadastro",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/importar_spas_cadastro_bitrix.py", "scripts/bitrix/bitrix_spas_ficha.py", "scripts/bitrix/bitrix_leitura.py", "scripts/bitrix/test_importar_leads_spas_bitrix.py"],
+      "manual": ["python3", "scripts/bitrix/importar_spas_cadastro_bitrix.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Importa os smart processes de cadastro do Bitrix24 (1316 clientes, 1320 fornecedores, 1324 transportadoras, 1328 stakeholders) para companies, suppliers, carriers e company_stakeholder_map pelo CNPJ ou id do Bitrix, só em campo vazio e sem criar empresa. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. O dispatcher não executa esta operação."
 },
 {
       "id": "manual-bitrix-importar-atividades",

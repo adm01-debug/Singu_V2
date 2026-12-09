@@ -107,14 +107,14 @@ Deno.serve(async (req) => {
       context_entity_type === "contact" && context_entity_id
         ? supabase
             .from("contacts")
-            .select("first_name, last_name, email, phone, role_title, sentiment, relationship_score, notes, company:companies(name, industry)")
+            .select("first_name, last_name, email, phone, role_title, sentiment, relationship_score, notes, company:companies(nome_crm, industry)")
             .eq("id", context_entity_id)
             .eq("user_id", userId)
             .maybeSingle()
         : context_entity_type === "company" && context_entity_id
           ? supabase
               .from("companies")
-              .select("name, industry, city, state, employee_count, annual_revenue, notes, challenges")
+              .select("nome_crm, industry, employee_count, annual_revenue, notes, challenges, company_addresses(cidade, estado)")
               .eq("id", context_entity_id)
               .eq("user_id", userId)
               .maybeSingle()

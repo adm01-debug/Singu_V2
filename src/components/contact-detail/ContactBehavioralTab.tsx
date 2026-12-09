@@ -8,6 +8,7 @@ import { DiscCompatibilityCard } from './behavioral-tab/DiscCompatibilityCard';
 import { RapportCard } from './behavioral-tab/RapportCard';
 import { EmotionalTrendCard } from './behavioral-tab/EmotionalTrendCard';
 import { CommunicationDashboardCard } from './behavioral-tab/CommunicationDashboardCard';
+import { CommunicationSubTab } from './behavioral-tab/CommunicationSubTab';
 import { EqEvolutionCard } from './behavioral-tab/EqEvolutionCard';
 import { EqDashboardCard } from './behavioral-tab/EqDashboardCard';
 import { DiscSubTab } from './behavioral-tab/DiscSubTab';
@@ -246,7 +247,7 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
         familyInfo={contact.family_info || undefined}
         metadata={{ hobbies: fontesDeRapport.hobby, interests: fontesDeRapport.interest }}
         onUpdate={async (data) => {
-          if (!user) throw new Error('Não autenticado');
+          if (!user) throw new Error('NÃ£o autenticado');
           const { error } = await supabase.from('contacts').update(canonicalInterestsPatch(data)).eq('id', contact.id).eq('user_id', user.id);
           if (error) throw error;
           return { success: true };
@@ -258,10 +259,11 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
         <TabsList className="flex-wrap h-auto gap-1">
           <TabsTrigger value="disc" className="text-xs">DISC</TabsTrigger>
           <TabsTrigger value="vak" className="text-xs">VAK</TabsTrigger>
+          <TabsTrigger value="communication" className="text-xs">Comunicação</TabsTrigger>
           <TabsTrigger value="motivations" className="text-xs">Motivadores</TabsTrigger>
           <TabsTrigger value="rapport" className="text-xs">Rapport & NLP</TabsTrigger>
-           <TabsTrigger value="decision" className="text-xs">Decisão</TabsTrigger>
-           <TabsTrigger value="influence" className="text-xs">Influência</TabsTrigger>
+           <TabsTrigger value="decision" className="text-xs">DecisÃ£o</TabsTrigger>
+           <TabsTrigger value="influence" className="text-xs">InfluÃªncia</TabsTrigger>
            <TabsTrigger value="business" className="text-xs">Contexto Business</TabsTrigger>
            <TabsTrigger value="roadmap" className="text-xs">Roadmap 6m</TabsTrigger>
            <TabsTrigger value="audit" className="text-xs">Auditoria & Gaps</TabsTrigger>
@@ -271,9 +273,9 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
            <TabsTrigger value="reframing" className="text-xs">Sleight of Mouth</TabsTrigger>
            <TabsTrigger value="personality" className="text-xs">Big Five/MBTI</TabsTrigger>
            <TabsTrigger value="approach" className="text-xs">Abordagem IA</TabsTrigger>
-           <TabsTrigger value="sugestoes" className="text-xs">Sugestões por Perfil</TabsTrigger>
+           <TabsTrigger value="sugestoes" className="text-xs">SugestÃµes por Perfil</TabsTrigger>
            <TabsTrigger value="compatibilidade" className="text-xs">Compatibilidade</TabsTrigger>
-           <TabsTrigger value="health" className="text-xs">Saúde do Cliente</TabsTrigger>
+           <TabsTrigger value="health" className="text-xs">SaÃºde do Cliente</TabsTrigger>
            <TabsTrigger value="neuro" className="text-xs">Neuro</TabsTrigger>
            <TabsTrigger value="lgpd" className="text-xs">Consentimento & Export</TabsTrigger>
          </TabsList>
@@ -287,6 +289,10 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
 
       <TabsContent value="vak">
         <VakSubTab contactId={contact.id} />
+      </TabsContent>
+
+      <TabsContent value="communication">
+        <CommunicationSubTab contactId={contact.id} />
       </TabsContent>
       
       <TabsContent value="motivations">
@@ -450,19 +456,19 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
       <CommunicationDashboardCard contactId={contact.id} />
       <EqEvolutionCard contactId={contact.id} />
       <EqDashboardCard contactId={contact.id} />
-      <DashboardErrorBoundary sectionName="Inteligência de Comunicação">
+      <DashboardErrorBoundary sectionName="InteligÃªncia de ComunicaÃ§Ã£o">
         <Suspense fallback={<Skeleton className="h-40 rounded-lg" />}>
           <CommunicationIntelWidget contactId={contact.id} />
         </Suspense>
       </DashboardErrorBoundary>
-      <DashboardErrorBoundary sectionName="Tendência Emocional">
+      <DashboardErrorBoundary sectionName="TendÃªncia Emocional">
         <Suspense fallback={<Skeleton className="h-40 rounded-lg" />}>
           <EmotionalTrendWidget contactId={contact.id} />
         </Suspense>
       </DashboardErrorBoundary>
     </div>
 
-    <DashboardErrorBoundary sectionName="Evolução Emocional por Contato">
+    <DashboardErrorBoundary sectionName="EvoluÃ§Ã£o Emocional por Contato">
       <Suspense fallback={<Skeleton className="h-12 rounded-lg" />}>
         <EmotionalTrendByContactWidget contactId={contact.id} />
       </Suspense>
