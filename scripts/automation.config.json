@@ -874,6 +874,14 @@
       "reason": "Importa do Bitrix24 os dados pessoais da ficha do contato (time, signo, filhos, hobbies, redes, mãe/pai...) só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Religião, RG, CNH e CPF não entram (sem consentimento). O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-bitrix-importar-atividades",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/importar_atividades_bitrix.py", "scripts/bitrix/atividades_bitrix_mapa.py", "scripts/bitrix/test_importar_atividades_bitrix.py", "scripts/bitrix/test_gravacao_atividades_pg.py"],
+      "manual": ["python3", "scripts/bitrix/importar_atividades_bitrix.py", "--cache", "<pasta-cache>", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Importa o histórico de atividades do Bitrix24 (crm.activity: ligações, e-mails, reuniões, tarefas, chats) para interactions, idempotente por bitrix_activity_id e sem disparar os triggers de interactions. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-4db2dedb3a46bd6d",
       "kind": "legacy",
       "files": ["scripts/generate_data_dictionary.py"],

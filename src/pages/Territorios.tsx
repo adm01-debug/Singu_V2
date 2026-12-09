@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { MapPin, Plus, Search, LayoutGrid, Map, Trash2 } from 'lucide-react';
+import { MapPin, Plus, Search, LayoutGrid, Map, Trash2, Users } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -20,6 +20,8 @@ import { TerritoryCard } from '@/components/territories/TerritoryCard';
 import { TerritoryForm } from '@/components/territories/TerritoryForm';
 import { TerritoryMap } from '@/components/territories/TerritoryMap';
 import { InlineError } from '@/components/feedback';
+import { TerritoryAssigneesDialog } from '@/components/territories/TerritoryAssigneesDialog';
+import { useTerritoryAssigneeCounts } from '@/hooks/useTerritoryAssignments';
 import { BRAZILIAN_STATES } from '@/lib/brazilianStates';
 
 export default function Territorios() {
@@ -35,6 +37,8 @@ export default function Territorios() {
   const [editing, setEditing] = useState<Territory | null>(null);
   const [deleting, setDeleting] = useState<Territory | null>(null);
   const [view, setView] = useState<'cards' | 'map'>('cards');
+  const [assigneesFor, setAssigneesFor] = useState<Territory | null>(null);
+  const { data: assigneeCounts = {} } = useTerritoryAssigneeCounts();
 
   // Recomendacoes de /territorios otimizados abrem esta tela com ?novo=1 ou ?editar=<id>.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -185,6 +189,16 @@ export default function Territorios() {
                   performance={perfMap[t.id]}
                   onClick={() => openEdit(t)}
                 />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Responsáveis do território ${t.name}`}
+                  className="absolute bottom-2 right-2 h-7 gap-1 px-2 text-xs text-muted-foreground"
+                  onClick={(e) => { e.stopPropagation(); setAssigneesFor(t); }}
+                >
+                  <Users className="h-3.5 w-3.5" /> {assigneeCounts[t.id] ?? 0}
+                </Button>
                 {isAdmin && (
                   <Button
                     type="button"
@@ -213,6 +227,12 @@ export default function Territorios() {
           initial={editing ?? undefined}
         />
       )}
+
+      <TerritoryAssigneesDialog
+        territory={assigneesFor}
+        canEdit={isAdmin}
+        onClose={() => setAssigneesFor(null)}
+      />
 
       <AlertDialog open={!!deleting} onOpenChange={v => !v && setDeleting(null)}>
         <AlertDialogContent>

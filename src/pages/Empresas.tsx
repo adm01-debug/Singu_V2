@@ -5,7 +5,9 @@ import { useSuccessCelebration } from '@/hooks/useSuccessCelebration';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { toast } from 'sonner';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { FloatingQuickActions } from '@/components/quick-actions/FloatingQuickActions';
 import { Header } from '@/components/layout/Header';
@@ -247,6 +249,7 @@ const Empresas = () => {
           }}
         />
         <CompaniesExportButton />
+        <Button asChild variant="outline" size="sm"><Link to="/empresas/lixeira"><Trash2 className="mr-1 h-4 w-4" />Excluídas</Link></Button>
       </div>
 
       <div className="px-4 md:px-6 mb-3">

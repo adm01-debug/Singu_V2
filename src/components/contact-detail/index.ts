@@ -7,3 +7,6 @@ export { ContactCommercialTab } from './ContactCommercialTab';
 export { ContactDataTab } from './ContactDataTab';
 export { LifeEventsTab } from './LifeEventsTab';
 export { ContactTasksPanel } from './ContactTasksPanel';
+export { ContactNotesPanel } from './ContactNotesPanel';
+export { InteractionSummariesPanel } from './InteractionSummariesPanel';
+export { NeuroPnlSessionsPanel } from './NeuroPnlSessionsPanel';

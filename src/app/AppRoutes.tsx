@@ -95,6 +95,7 @@ export const AppRoutes = () => {
 
       {/* Protected — core */}
       <Route path="/empresas" element={<Protected fallback={<CompaniesPageSkeleton />}><P.Empresas /></Protected>} />
+      <Route path="/empresas/lixeira" element={<Protected fallback={<CompaniesPageSkeleton />}><P.EmpresasLixeira /></Protected>} />
       <Route path="/empresas/:id" element={<Protected fallback={<CompaniesPageSkeleton />}><P.EmpresaDetalhe /></Protected>} />
       <Route path="/empresas/:companyId/analytics" element={<Protected fallback={<CompaniesPageSkeleton />}><P.CompanyProfileAnalytics /></Protected>} />
       <Route path="/contatos" element={<Protected fallback={<ContactsPageSkeleton />}><P.Contatos /></Protected>} />
@@ -137,6 +138,9 @@ export const AppRoutes = () => {
         <Route path="/perfis-comportamentais" element={<Protected><P.PerfisComportamentais /></Protected>} />
         <Route path="/notificacoes/configuracoes" element={<Protected><P.NotificacoesConfig /></Protected>} />
         <Route path="/intelligence/relacionamento/auditoria" element={<Protected><RequirePermission permission="view_audit"><P.CRMRelationshipAudit /></RequirePermission></Protected>} />
+        <Route path="/biblioteca-relatorios" element={<Protected><P.BibliotecaRelatorios /></Protected>} />
+        <Route path="/novidades-produtos" element={<Protected><P.NovidadesProdutos /></Protected>} />
+        <Route path="/tarefas-vendas" element={<Protected><P.TarefasVendas /></Protected>} />
         <Route path="/territorios" element={<Protected><P.Territorios /></Protected>} />
         <Route path="/aprovacoes-follow-up" element={<Protected><P.AprovacoesFollowUp /></Protected>} />
         <Route path="/territory-optimization" element={<Protected><P.TerritoryOptimization /></Protected>} />
@@ -177,6 +181,7 @@ export const AppRoutes = () => {
         <Route path="/admin/role-permissions" element={<Admin><P.RolePermissionsPage /></Admin>} />
         <Route path="/admin/seguranca" element={<Admin><P.AdminSegurancaPage /></Admin>} />
         <Route path="/admin/schema-drift" element={<Admin><P.AdminSchemaDrift /></Admin>} />
+        <Route path="/admin/carteira" element={<Admin><P.AdminCarteira /></Admin>} />
         <Route path="/admin/catalogo-rpc" element={<Admin><P.AdminCatalogoRpc /></Admin>} />
         <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />
         <Route path="/admin/voice-diagnostics" element={<Admin><P.AdminVoiceDiagnostics /></Admin>} />
