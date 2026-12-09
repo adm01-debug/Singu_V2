@@ -22,6 +22,13 @@
 --   2445 process-webhook-dlq                 (*/5)  retentativa de webhook na DLQ
 --   2446 sequence-processor                  (*/5)  cadencia de envio de sequencias
 --
+-- ATENCAO ao testar: o BEGIN/COMMIT abaixo e' exigido pelo gate
+-- (tests/rls/prepare-sql.mjs). Um BEGIN aberto por fora NAO protege: o COMMIT daqui
+-- commita a transacao do chamador e a alteracao fica aplicada. Para testar sem aplicar,
+-- use a versao normalizada dentro de uma transacao revertida:
+--   node tests/rls/prepare-sql.mjs migration <este arquivo> > /tmp/m.sql
+--   psql -v ON_ERROR_STOP=1 -c 'BEGIN' -f /tmp/m.sql -c 'ROLLBACK'
+--
 -- ROLLBACK:
 --   SELECT cron.alter_job(288,  schedule := '*/5 * * * *');
 --   SELECT cron.alter_job(289,  schedule := '2-59/5 * * * *');
