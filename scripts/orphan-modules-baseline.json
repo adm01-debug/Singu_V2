@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-07",
+  "atualizadoEm": "2026-12-08",
   "orfos": [
     "src/components/intel/GraphLegend.tsx",
     "src/components/navigation/SkipNav.tsx",
