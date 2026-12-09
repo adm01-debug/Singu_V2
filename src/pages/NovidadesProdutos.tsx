@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { PackagePlus, Search, Star } from 'lucide-react';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -33,7 +32,7 @@ export default function NovidadesProdutos() {
   const highlighted = rows.filter((r) => isNoveltyLive(r) && r.is_highlighted).length;
 
   return (
-    <AppLayout>
+    <>
       <Helmet><title>Novidades de produtos | SINGU</title></Helmet>
       <div className="mx-auto max-w-6xl space-y-4 p-4 md:p-6">
         <header>
@@ -106,6 +105,6 @@ export default function NovidadesProdutos() {
           </Table>
         )}
       </div>
-    </AppLayout>
+    </>
   );
 }
