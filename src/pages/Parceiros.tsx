@@ -369,6 +369,20 @@ export default function Parceiros() {
                               </Badge>
                             ) : null}
                           </div>
+                          {tipo === 'fornecedor' ? (
+                            <div className="mt-1 flex flex-wrap justify-end gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
+                              {config.scores.map(({ coluna, label, peso }) => {
+                                const componente = linha[coluna];
+                                if (componente === null || componente === undefined) return null;
+                                return (
+                                  <span key={coluna} title={peso ? `Peso ${peso}% na nota (DD-137)` : 'Informativo, fora da nota (DD-137)'}>
+                                    {label} {formatScore(Number(componente))}
+                                    {peso ? ` (${peso}%)` : ''}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          ) : null}
                         </TableCell>
                         <TableCell>
                           {linha.classificacao ? <Badge variant="secondary">{linha.classificacao}</Badge> : <span className="text-muted-foreground">—</span>}
