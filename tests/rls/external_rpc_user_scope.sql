@@ -1,6 +1,6 @@
 -- RPCs da edge function external-data executadas com o JWT do usuário
 -- (20261007100000_external_rpc_user_scope.sql):
---   1) os 18 guards assert_* são SECURITY INVOKER, executáveis por authenticated e não por anon;
+--   1) os 19 guards assert_* são SECURITY INVOKER, executáveis por authenticated e não por anon;
 --      nenhum outro assert_* é executável por authenticated;
 --   2) o dono passa nos guards e executa RPCs que dependem deles;
 --   3) outro usuário autenticado é barrado pelos guards nos dados do dono.
@@ -18,7 +18,7 @@ CREATE FUNCTION pg_temp.act_as(_uid text) RETURNS void LANGUAGE sql AS $$
          set_config('request.jwt.claims', json_build_object('sub', _uid, 'role', 'authenticated')::text, true);
 $$;
 
-\echo 'TEST: authenticated executa exatamente os 18 guards assert_* INVOKER, anon nenhum'
+\echo 'TEST: authenticated executa exatamente os 19 guards assert_* INVOKER, anon nenhum'
 DO $$
 DECLARE bad text;
 BEGIN
@@ -29,7 +29,8 @@ BEGIN
       'assert_event_access', 'assert_goal_access', 'assert_interaction_access',
       'assert_note_access', 'assert_notification_access', 'assert_opportunity_access',
       'assert_proposal_access', 'assert_reminder_access', 'assert_task_access',
-      'assert_violation_access', 'assert_visit_access', 'assert_self_user_id'])
+      'assert_violation_access', 'assert_visit_access', 'assert_self_user_id',
+      'assert_user_goal_access'])
   )
   SELECT string_agg(p.oid::regprocedure::text, ', ') INTO bad
   FROM pg_proc p
