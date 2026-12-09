@@ -89,6 +89,7 @@ export const AdminSchemaDrift = lazy(() => import("@/pages/AdminSchemaDrift"));
 export const AdminCatalogoRpc = lazy(() => import("@/pages/AdminCatalogoRpc"));
 export const AdminSistema = lazy(() => import("@/pages/AdminSistema"));
 export const Recalculos = lazy(() => import("@/pages/Recalculos"));
+export const Exportacoes = lazy(() => import("@/pages/Exportacoes"));
 export const AgendaDocumentos = lazy(() => import("@/pages/AgendaDocumentos"));
 export const ParceirosRotinas = lazy(() => import("@/pages/ParceirosRotinas"));
 export const RodizioAcoes = lazy(() => import("@/pages/RodizioAcoes"));

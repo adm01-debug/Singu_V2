@@ -3,7 +3,7 @@ import { usePrefetch } from "@/components/navigation/PrefetchLink";
 import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
-  PackagePlus, ListChecks, RefreshCw, FolderKanban, Shuffle, CalendarCheck, Wrench, Handshake, FileText, BellRing, DatabaseZap, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
+  PackagePlus, ListChecks, RefreshCw, FileDown, FolderKanban, Shuffle, CalendarCheck, Wrench, Handshake, FileText, BellRing, DatabaseZap, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -77,6 +77,7 @@ const navSections = [
       { title: "Tarefas de vendas", url: "/tarefas-vendas", icon: ListChecks },
       { title: "Meu dia", url: "/meu-dia", icon: CalendarCheck },
       { title: "Recálculos", url: "/recalculos", icon: RefreshCw },
+      { title: "Exportações e auditoria", url: "/exportacoes", icon: FileDown },
       { title: "Agenda e documentos", url: "/agenda-documentos", icon: FolderKanban },
       { title: "Oportunidades", url: "/oportunidades", icon: Handshake },
       { title: "Cadências e automações", url: "/cadencias-automacoes", icon: Workflow },

@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-07",
+  "atualizadoEm": "2026-12-09",
   "orfos": [
     "src/components/intel/GraphLegend.tsx",
     "src/components/navigation/SkipNav.tsx",
@@ -40,8 +40,13 @@
     "src/domain/forecastSimulation.ts",
     "src/domain/nextStepLogic.ts",
     "src/hooks/approach/approachTypes.ts",
+    "src/hooks/exportacoes.regras.ts",
+    "src/hooks/notificacoesEventosRegras.ts",
+    "src/hooks/oportunidadesRegras.ts",
+    "src/hooks/recalculos.regras.ts",
     "src/hooks/voice/types.ts",
     "src/integrations/supabase/types.ts",
+    "src/lib/baixarArquivo.ts",
     "src/lib/brazilianStates.ts",
     "src/lib/canaisInteracao.ts",
     "src/lib/carteiraTextos.ts",
@@ -51,6 +56,7 @@
     "src/lib/deal-risk-constants.ts",
     "src/lib/emailBuilderRenderer.ts",
     "src/lib/entityDiff.ts",
+    "src/lib/erroDeRegra.ts",
     "src/lib/errorMessages.ts",
     "src/lib/erroDeRegra.ts",
     "src/lib/export-utils.ts",
