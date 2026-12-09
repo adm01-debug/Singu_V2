@@ -2,6 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "arestas": {
+  "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts": [
+   "docs/arquivo/functions-prod-only/bitrix24-proxy/_shared/auth.ts"
+  ],
+  "docs/arquivo/functions-prod-only/evolution-proxy/index.ts": [
+   "docs/arquivo/functions-prod-only/evolution-proxy/_shared/auth.ts"
+  ],
   "scripts/ai-context/cenarios.mjs": [
    "src/pages/Auth.tsx",
    "src/types/index.ts"

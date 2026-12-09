@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1addcd516cfc3c166de4522b29d8802f3d59f6c5` (2026-12-09T01:14:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce72e34559d5bd1f41a2405ca808cfe2d8c874ef` (2026-12-09T04:18:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2354), SQL (1434), Markdown (179), Shell (151), JavaScript (150), Python (31), JSON (24), YAML (20)
+- linguagens: TypeScript (2397), SQL (1434), Markdown (180), Shell (151), JavaScript (150), Python (31), JSON (25), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4365 |
-| arquivos_codigo | 2534 |
-| linhas_codigo | 457779 |
+| arquivos_total | 4410 |
+| arquivos_codigo | 2577 |
+| linhas_codigo | 468254 |
 | rotas | 134 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 377 |
 | workflows | 14 |
 | scripts | 313 |
-| docs_md | 179 |
+| docs_md | 180 |
 
 ## Onde ficam as coisas
 - telas: src/pages (132)
@@ -458,12 +458,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, api.elevenlabs.io, canonical.supabase.co, example.test, x.supabase.co, singu-v2.vercel.app, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev, api.supabase.com, fcm.googleapis.com, instagram.com
+- hosts mais citados: ai.gateway.lovable.dev, api.elevenlabs.io, canonical.supabase.co, example.test, x.supabase.co, api-inference.huggingface.co, singu-v2.vercel.app, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev, api.supabase.com, fcm.googleapis.com
 - webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
-- papéis no código: alert (42), user (39), status (33), system (32), group (21), button (12), img (7), contact (5), region (5), admin (4), decision_maker (4), dialog (4), assistant (3), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), combobox (2), inteligencia_comercial (2), manager (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), service_role (2), a (1), anon (1), b (1), banner (1), champion (1), figure (1), legado (1), link (1), list (1), main (1), menu (1), presentation (1), progressbar (1), roles (1), salesperson (1), search (1), tab (1), tablist (1)
+- papéis no código: user (43), alert (42), system (36), status (33), group (21), button (12), img (7), contact (5), region (5), admin (4), assistant (4), decision_maker (4), dialog (4), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), combobox (2), inteligencia_comercial (2), manager (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), service_role (2), a (1), anon (1), b (1), banner (1), champion (1), figure (1), legado (1), link (1), list (1), main (1), menu (1), presentation (1), progressbar (1), roles (1), salesperson (1), search (1), tab (1), tablist (1)
 - enums de papel: salesperson_role: sdr|closer|hybrid; app_role: admin|manager|salesperson|moderator|user|moderator|user|moderator|user|inteligencia_comercial|compras|financeiro; entity_relationship_role: buyer|manager|owner|decision_maker|influencer|user|sponsor|partner|supplier|subsidiary|parent|employee_of|other
 - guards: src/app/lazyPages.tsx, src/components/auth/MFAGuard.tsx, src/hooks/useAuth.tsx · rotas protegidas: 122 · públicas: /*, /auth, /design-system, /dr/:token, /f/:slug, /lm/:slug, /lp/:slug, /reset-password, /signature/:token, /sso/callback, /status, /survey/:token
 - feature flags: deal_rooms
@@ -486,8 +486,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 30522 nós · 48077 arestas · 3450 comunidades · grafo do commit `1addcd51`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (466), Iniciado e parado no meio (360) (361), ref_components (347), sonner (341), _shared/auth.ts (328), ref_lib (318), framer-motion (291), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), react (255), react-router-dom (251)
+- 30838 nós · 48433 arestas · 3520 comunidades · grafo do commit `ce72e345`
+- comunidades maiores: Implementado OK (729) (730), @tanstack/react-query (588), ref_hooks (563), Iniciado e parado no meio (360) (361), ref_lib (348), functions/_shared/auth.ts (335), react (292), framer-motion (286), ref_types (274), Planejado, nunca iniciado (263) (264), 02_tables.sql (259), ref_components (255)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh), .iniciar() (scripts/migration/_mock_supabase.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -497,7 +497,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (22)
 - .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (17)
-- docs/prod-readiness.md (15)
+- docs/prod-readiness.md (14)
 - package-lock.json (11)
 - scripts/automation.config.json (11)
 - package.json (10)
@@ -627,10 +627,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
 - `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (327 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
-- subpastas de docs/: docs/adr (25), docs/auditoria (19), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/ci (1), docs/pendencias (1), docs/perf (1)
+- subpastas de docs/: docs/adr (25), docs/auditoria (19), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `ce72e34` docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)
+- 2026-12-09 `23abc5d` fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)
+- 2026-12-09 `f7b2aad` fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)
+- 2026-12-08 `4d3b102` chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)
 - 2026-12-09 `1addcd5` feat(bitrix): importador das atividades do Bitrix para interactions (#599)
 - 2026-12-09 `c59bcc1` fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)
 - 2026-12-09 `9bad23f` fix: corrige os 28 alertas de code scanning (issue #218) (#587)
@@ -642,10 +646,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `bc04df6` fix: deploy de edge functions volta ao supabase/setup-cli v1 (v3 usa setup-bun, bloqueada pela política de Actions) (#58
 - 2026-12-07 `3b4a29f` fix(rls): fecha escrita aberta em zz_rt_pol, trigger_templates e _stg_pac_nums (#577)
 - 2026-12-06 `e8c0a26` fix(qualidade-cadastral): cria v_bitrix_coverage para a aba Vínculo Bitrix sair do erro (#574)
-- 2026-12-06 `4182290` feat(cadastro): script que padroniza o nome do PA em "Singular | PA Cidade/UF - NN" (#565)
-- 2026-12-06 `a295a5a` feat(receita): script que completa dados vazios da Receita pelo BigQuery (#564)
-- 2026-12-06 `6e887be` fix(rls): baseline de user_roles aceita a própria linha da conta de CI (#560)
-- 2026-12-06 `8b8060a` fix(erp): cria vw_produtos e libera na external-data para a aba Produtos carregar (#573)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

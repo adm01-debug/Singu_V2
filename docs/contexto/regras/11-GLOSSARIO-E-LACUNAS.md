@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1addcd516c` · branch `main` · 2026-12-09 01:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce72e34559` · branch `main` · 2026-12-09 07:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -399,7 +399,6 @@
 | status | valor `text-primary` para `next_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conversation-intel/KeyMomentsTimeline.tsx` |
 | status | valor `Estado` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useQualidadeCadastral.ts` |
 | status | valor `Confiança` para `emotional_state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useRapportIntelMutation.ts` |
-| coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `cnpj_base` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `extra_data_rf` usada no código não existe no schema de `companies` |  |
@@ -411,6 +410,7 @@
 | coluna | coluna `razao_social` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `status` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `tipo_cooperativa` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `anonymized_at` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `cargo` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `contacts` |  |
@@ -573,6 +573,8 @@
 | coluna | coluna `whatsapp_group_id` usada no código não existe no schema de `messages` |  |
 | tabela | tabela `__proto__` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.test.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `agent_sessions` usada no código não existe nas migrations/types do repo | `docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts` |
+| tabela | tabela `agents` usada no código não existe nas migrations/types do repo | `docs/arquivo/functions-prod-only/agent-card-generator/index.ts` |
 | tabela | tabela `alfa` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
 | tabela | tabela `anexos` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.test.mjs` |
 | tabela | tabela `com_rls` usada no código não existe nas migrations/types do repo | `scripts/inventario/banco.test.mjs`<br>`scripts/inventario/gerar-banco.test.mjs` |
@@ -601,6 +603,7 @@
 | tabela | tabela `toString` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.test.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `usage_records` usada no código não existe nas migrations/types do repo | `docs/arquivo/functions-prod-only/cost-calculator/index.ts` |
 | tabela | tabela `vw_churn_risk_ranking` usada no código não existe nas migrations/types do repo | `src/hooks/useReportWidgets.ts` |
 | tabela | tabela `vw_communication_dashboard` usada no código não existe nas migrations/types do repo | `src/hooks/useNLPClosingProbability.ts` |
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/audit-ausentes.mjs`<br>`scripts/audit-ausentes.test.mjs`<br>`scripts/diff-tables.mjs`<br>`scripts/inventario/gerar-edge-tabela.mjs` |
@@ -611,6 +614,7 @@
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
+| rls | `staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `envia-email` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-repo.test.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -623,11 +627,7 @@
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `batch_calculate_customer_health` chamada mas não definida nas migrations/types | `src/hooks/useRecalculoEmLote.ts` |
-| rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
-| rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
-| … +83 linhas — lista completa em `context.json` | | |
+| … +88 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1addcd516c` · branch `main` · 2026-12-09 01:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce72e34559` · branch `main` · 2026-12-09 07:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,8 +320,34 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 502 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 528 arquivo(s)
 
+- `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
+- `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts`
+- `docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/bling-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/comtele-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/cost-calculator/index.ts`
+- `docs/arquivo/functions-prod-only/eval-engine-v2/index.ts`
+- `docs/arquivo/functions-prod-only/evolution-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/health-monitor/index.ts`
+- `docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/lalamove-unified/index.ts`
+- `docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/lusha-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/mapbox-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/mcp-query/index.ts`
+- `docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts`
+- `docs/arquivo/functions-prod-only/product-description-gen/index.ts`
+- `docs/arquivo/functions-prod-only/rodonaves-unified/index.ts`
+- `docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts`
+- `docs/arquivo/functions-prod-only/spot-unified/index.ts`
+- `docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts`
+- `docs/arquivo/functions-prod-only/xbz-unified/index.ts`
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
 - `scripts/check_unified_comm.sql`
@@ -446,33 +472,7 @@
 - `supabase/functions/form-submit-handler/index.ts`
 - `supabase/functions/generate-behavioral-profile/index.ts`
 - `supabase/functions/generate-insights/index.ts`
-- `supabase/functions/generate-offer-suggestions/index.ts`
-- `supabase/functions/get-signature/index.ts`
-- `supabase/functions/health-aggregate/index.ts`
-- `supabase/functions/health/index.ts`
-- `supabase/functions/incoming-webhook/index.ts`
-- `supabase/functions/intent-aggregator/index.ts`
-- `supabase/functions/intent-tracker/index.ts`
-- `supabase/functions/lead-score-cron/index.ts`
-- `supabase/functions/lead-score-threshold-runner/index.ts`
-- `supabase/functions/lead-scorer/index.ts`
-- `supabase/functions/lux-trigger/index.ts`
-- `supabase/functions/lux-webhook/index.ts`
-- `supabase/functions/mcp-server/index.ts`
-- `supabase/functions/mql-evaluator/index.ts`
-- `supabase/functions/next-best-action/index.ts`
-- `supabase/functions/nurturing-runner/index.ts`
-- `supabase/functions/objection-handler/index.ts`
-- `supabase/functions/process-behavioral-regen-queue/index.ts`
-- `supabase/functions/process-webhook-dlq/index.ts`
-- `supabase/functions/retry-behavioral-profile/index.ts`
-- `supabase/functions/revops-snapshot-builder/index.ts`
-- `supabase/functions/rfm-analyzer/index.ts`
-- `supabase/functions/send-push-notification/index.ts`
-- `supabase/functions/send-sms-campaign/index.ts`
-- `supabase/functions/send-survey/index.ts`
-- `supabase/functions/sequence-processor/index.ts`
-- … +352 (lista completa em `context.json`)
+- … +378 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -995,6 +995,7 @@ Middleware matcher (Next.js): nenhum
 | `neuro_behavioral_history` | front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | `oauth_tokens` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `rodizio_distribuicao_staging` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
+| `staging_bitrix_companies` | RLS ligado sem nenhuma política → só service_role acessa |  |
 
 ## Multi-tenancy
 

@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2354)",
+   "TypeScript (2397)",
    "SQL (1434)",
-   "Markdown (179)",
+   "Markdown (180)",
    "Shell (151)",
    "JavaScript (150)",
    "Python (31)",
-   "JSON (24)",
+   "JSON (25)",
    "YAML (20)"
   ],
   "linguagem_principal": "TypeScript",
@@ -949,6 +949,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/arquivo",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/ci",
    "arquivos_md": 1
   },
@@ -1136,6 +1140,10 @@
     "arquivos": 6
    },
    {
+    "host": "api-inference.huggingface.co",
+    "arquivos": 5
+   },
+   {
     "host": "singu-v2.vercel.app",
     "arquivos": 5
    },
@@ -1188,6 +1196,10 @@
     "arquivos": 2
    },
    {
+    "host": "bigquery.googleapis.com",
+    "arquivos": 2
+   },
+   {
     "host": "cdnjs.cloudflare.com",
     "arquivos": 2
    },
@@ -1208,6 +1220,10 @@
     "arquivos": 2
    },
    {
+    "host": "oauth2.googleapis.com",
+    "arquivos": 2
+   },
+   {
     "host": "openrouter.ai",
     "arquivos": 2
    },
@@ -1224,6 +1240,10 @@
     "arquivos": 2
    },
    {
+    "host": "web.lalamove.com",
+    "arquivos": 2
+   },
+   {
     "host": "web.push.apple.com",
     "arquivos": 2
    },
@@ -1233,6 +1253,10 @@
    },
    {
     "host": "www.empresa.com.br",
+    "arquivos": 2
+   },
+   {
+    "host": "www.googleapis.com",
     "arquivos": 2
    },
    {
@@ -1256,11 +1280,19 @@
     "arquivos": 1
    },
    {
+    "host": "api.e2b.dev",
+    "arquivos": 1
+   },
+   {
     "host": "api.pwnedpasswords.com",
     "arquivos": 1
    },
    {
     "host": "app.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.leadcontact.ai",
     "arquivos": 1
    },
    {
@@ -1281,6 +1313,10 @@
    },
    {
     "host": "connector-gateway.lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "customer-apigateway.rte.com.br",
     "arquivos": 1
    },
    {
@@ -1329,6 +1365,14 @@
    },
    {
     "host": "google.com",
+    "arquivos": 1
+   },
+   {
+    "host": "huggingface.co",
+    "arquivos": 1
+   },
+   {
+    "host": "imagedelivery.net",
     "arquivos": 1
    },
    {
@@ -1396,6 +1440,14 @@
     "arquivos": 1
    },
    {
+    "host": "phantombuster.s3.amazonaws.com",
+    "arquivos": 1
+   },
+   {
+    "host": "pickup-apigateway.rte.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "placehold.co",
     "arquivos": 1
    },
@@ -1412,6 +1464,10 @@
     "arquivos": 1
    },
    {
+    "host": "promobrindes.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "public.test",
     "arquivos": 1
    },
@@ -1421,6 +1477,10 @@
    },
    {
     "host": "qualquer-coisa.lovableproject.com",
+    "arquivos": 1
+   },
+   {
+    "host": "quotation-apigateway.rte.com.br",
     "arquivos": 1
    },
    {
@@ -1448,11 +1508,19 @@
     "arquivos": 1
    },
    {
+    "host": "tracking-apigateway.rte.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "twitter.com",
     "arquivos": 1
    },
    {
     "host": "www.bcb.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.bling.com.br",
     "arquivos": 1
    },
    {
@@ -1563,20 +1631,20 @@
  "permissoes": {
   "papeis_no_codigo": [
    {
+    "papel": "user",
+    "ocorrencias": 43
+   },
+   {
     "papel": "alert",
     "ocorrencias": 42
    },
    {
-    "papel": "user",
-    "ocorrencias": 39
+    "papel": "system",
+    "ocorrencias": 36
    },
    {
     "papel": "status",
     "ocorrencias": 33
-   },
-   {
-    "papel": "system",
-    "ocorrencias": 32
    },
    {
     "papel": "group",
@@ -1603,16 +1671,16 @@
     "ocorrencias": 4
    },
    {
+    "papel": "assistant",
+    "ocorrencias": 4
+   },
+   {
     "papel": "decision_maker",
     "ocorrencias": 4
    },
    {
     "papel": "dialog",
     "ocorrencias": 4
-   },
-   {
-    "papel": "assistant",
-    "ocorrencias": 3
    },
    {
     "papel": "meter",

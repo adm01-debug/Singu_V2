@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1addcd516c` · branch `main` · 2026-12-09 01:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce72e34559` · branch `main` · 2026-12-09 07:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -117,6 +117,10 @@ Prospects e ex-clientes entram no **rodízio**:
   **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.
 - **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.
 - **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.
+  - **O cadastro de empresas do Bitrix está desatualizado em relação ao Singu (dono, 08/12/2026).** Em qualquer divergência, **vale o Singu**; o Bitrix nunca sobrescreve um dado do Singu.
+  - O Bitrix será desligado em cerca de 6 meses (dono, 08/12/2026). Até lá, o que existir só no Bitrix é importado para o Singu **apenas em campo vazio**, com o rastro da origem (campo e data da importação).
+  - Divergência entre o Bitrix e o Singu (CNPJ, razão social, nome fantasia, inscrição estadual, dono da carteira) **não é gravada**: vai para o relatório de revisão. CNPJ diferente pode indicar empresa vinculada errada e é revisado um a um.
+  - Para dado fiscal (CNPJ, razão social, situação, natureza, porte, capital, CNAE), a fonte é a **Receita** (BigQuery `br_me_cnpj`), não o Bitrix.
 - **Bureau de cooperativas (dono, 06/12/2026):** o Singu guarda, para confederação, central e singular, os números oficiais do Banco Central (IF.data):
   - ranking;
   - ativo total e carteira de crédito;
@@ -5027,6 +5031,32 @@ _nenhum item encontrado_
 | Mensagem | Arquivo |
 |---|---|
 | SUPABASE_ACCESS_TOKEN obrigatório; forneça pelo ambiente seguro | `tmp_view_check.js` |
+| No active bitrix24 session: ${error?.message} | `docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts` |
+| No session for ${provider}: ${error?.message} | `docs/arquivo/functions-prod-only/bling-proxy/index.ts` |
+| Token pendente para ${s.label} | `docs/arquivo/functions-prod-only/bling-proxy/index.ts` |
+| No active cloudflare session: ${error?.message} | `docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts` |
+| No active comtele session: ${error?.message} | `docs/arquivo/functions-prod-only/comtele-proxy/index.ts` |
+| No active evolution session: ${error?.message} | `docs/arquivo/functions-prod-only/evolution-proxy/index.ts` |
+| No active ${provider} session: ${error?.message} | `docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts` |
+| No active session: ${error?.message} | `docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts` |
+| No active ${provider} session: ${error?.message} | `docs/arquivo/functions-prod-only/lalamove-unified/index.ts` |
+| No active v3 session: ${error?.message} | `docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts` |
+| No active leadcontact session: ${error?.message} | `docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts` |
+| No active lusha session: ${error?.message} | `docs/arquivo/functions-prod-only/lusha-proxy/index.ts` |
+| No active mapbox session: ${error?.message} | `docs/arquivo/functions-prod-only/mapbox-proxy/index.ts` |
+| No active phantombuster session: ${error?.message} | `docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts` |
+| API ${r.status}: ${e} | `docs/arquivo/functions-prod-only/rag-embed-v2/index.ts` |
+| Unknown provider: ${provider} | `docs/arquivo/functions-prod-only/rag-embed-v2/index.ts` |
+| Reranker ${r.status} | `docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts` |
+| Unknown reranker: ${model} | `docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts` |
+| Auth failed on ${gateway} | `docs/arquivo/functions-prod-only/rodonaves-unified/index.ts` |
+| No active rodonaves session: ${error?.message} | `docs/arquivo/functions-prod-only/rodonaves-unified/index.ts` |
+| Unknown gateway: ${gateway} | `docs/arquivo/functions-prod-only/rodonaves-unified/index.ts` |
+| Server ${sn} not found | `docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts` |
+| No active ${provider} session: ${error?.message} | `docs/arquivo/functions-prod-only/spot-unified/index.ts` |
+| Portal login failed: no PHPSESSID | `docs/arquivo/functions-prod-only/spot-unified/index.ts` |
+| SPOT auth failed: ${data.ErrorMessage \|\|  | `docs/arquivo/functions-prod-only/spot-unified/index.ts` |
+| No active ${provider} session: ${error?.message} | `docs/arquivo/functions-prod-only/xbz-unified/index.ts` |
 | ) {     targetUrl =  | `public/sw-push.js` |
 | :       return [         { action:  | `public/sw-push.js` |
 | :     case  | `public/sw-push.js` |
@@ -5300,33 +5330,7 @@ _nenhum item encontrado_
 | >         <p className= | `src/components/dashboard/YourDaySection.tsx` |
 |  className= | `src/components/dashboard/widgets/PendingFollowupsWidget.tsx` |
 | Nenhum dado para exportar | `src/components/data-export/AdvancedDataExporter.tsx` |
-| Selecione pelo menos uma coluna para exportar | `src/components/data-export/AdvancedDataExporter.tsx` |
-| Não foi possível copiar | `src/components/deal-rooms/ShareDialog.tsx` |
-| Não foi possível copiar | `src/components/disc/DISCSalesScriptGenerator.tsx` |
-| Não foi possível copiar | `src/components/disc/DISCTemplateLibrary.tsx` |
-| Resposta vazia do enriquecimento | `src/components/enrichment/ExternalSyncCard.tsx` |
-|  className= | `src/components/enroll/EnrollContactDialog.tsx` |
-|  className= | `src/components/erp/CompanyErpProposalsWidget.tsx` |
-| Não foi possível atualizar os favoritos | `src/components/favorites/FavoriteToggleButton.tsx` |
-|          aria-live= | `src/components/feedback/AriaLiveRegion.tsx` |
-| useAriaLiveRegion must be used within an AriaLiveProvider | `src/components/feedback/AriaLiveRegion.tsx` |
-|        aria-live= | `src/components/feedback/ErrorState.tsx` |
-|      >       <AlertCircle className= | `src/components/feedback/ErrorState.tsx` |
-| Algumas operações estão mais lentas que o normal | `src/components/feedback/SlowQueryIndicator.tsx` |
-| A data/hora deve ser no futuro | `src/components/ficha-360/AgendarReuniaoForm.tsx` |
-| Informe data e hora | `src/components/ficha-360/AgendarReuniaoForm.tsx` |
-| Não foi possível copiar | `src/components/ficha-360/AgendarReuniaoForm.tsx` |
-| Filtro aplicado, mas não foi possível salvar (limite atingido). | `src/components/ficha-360/AplicarFavoritoCompartilhadoDialog.tsx` |
-| Não foi possível copiar o link | `src/components/ficha-360/CopiarLinkFiltrosButton.tsx` |
-|              className= | `src/components/ficha-360/CopyScriptMenu.tsx` |
-| Não foi possível copiar | `src/components/ficha-360/CopyScriptMenu.tsx` |
-| Erro na sincronização social. Verifique as configurações. | `src/components/ficha-360/DadosPessoaisCard.tsx` |
-| Nenhum link de rede social encontrado para sincronizar. | `src/components/ficha-360/DadosPessoaisCard.tsx` |
-| Não foi possível copiar o link. | `src/components/ficha-360/FavoritosFiltrosMenu.tsx` |
-| Análise sem histórico para validar | `src/components/ficha-360/NLPAnalysisCard.tsx` |
-| Aguarde antes de repetir | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
-| Não foi possível registrar | `src/components/ficha-360/PassoFeedbackMenu.tsx` |
-| … +933 linhas — lista completa em `context.json` | |
+| … +959 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

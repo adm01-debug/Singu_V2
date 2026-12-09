@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1addcd516cfc3c166de4522b29d8802f3d59f6c5",
+  "commit": "ce72e34559d5bd1f41a2405ca808cfe2d8c874ef",
   "branch": "main",
-  "data_commit": "2026-12-09T01:14:32Z",
+  "data_commit": "2026-12-09T04:18:11-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce72e34",
+    "data": "2026-12-09",
+    "assunto": "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)"
+   },
+   {
+    "sha": "23abc5d",
+    "data": "2026-12-09",
+    "assunto": "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)"
+   },
+   {
+    "sha": "f7b2aad",
+    "data": "2026-12-09",
+    "assunto": "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)"
+   },
+   {
+    "sha": "4d3b102",
+    "data": "2026-12-08",
+    "assunto": "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)"
+   },
    {
     "sha": "1addcd5",
     "data": "2026-12-09",
@@ -111,29 +131,9 @@
     "sha": "92538d3",
     "data": "2026-12-06",
     "assunto": "docs: 20 empresas protegidas e alertas de saída da carteira (90/60/30/15 dias) (#556)"
-   },
-   {
-    "sha": "d1a0283",
-    "data": "2026-12-06",
-    "assunto": "docs(regras): regras do dono para carteira, status do cliente e cadastro de empresas (#555)"
-   },
-   {
-    "sha": "62a2708",
-    "data": "2026-12-06",
-    "assunto": "fix: edges de efeito global deixam de aceitar qualquer JWT (SEGU-176) (#514)"
-   },
-   {
-    "sha": "84823ff",
-    "data": "2026-12-06",
-    "assunto": "fix: ask-crm recusa SQL capaz de ler dados de outro usuário (BANC-028, IA_I-023) (#517)"
-   },
-   {
-    "sha": "842f0e0",
-    "data": "2026-12-06",
-    "assunto": "fix: widget de alertas do dashboard volta a mostrar alertas (#550)"
    }
   ],
-  "arquivos_mudados_7d": 835,
+  "arquivos_mudados_7d": 881,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -192,8 +192,8 @@
     "mudancas": 51
    },
    {
-    "pasta": "src/components/ficha-360",
-    "mudancas": 44
+    "pasta": "docs/arquivo/functions-prod-only",
+    "mudancas": 45
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/prod-readiness.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package-lock.json",
@@ -286,7 +286,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "e2e/gap-modules-smoke.spec.ts",
     "mudancas": 6
    },
    {
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4365,
-  "arquivos_codigo": 2534,
-  "linhas_codigo": 457779,
+  "arquivos_total": 4410,
+  "arquivos_codigo": 2577,
+  "linhas_codigo": 468254,
   "rotas": 134,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -335,12 +335,16 @@
   "testes": 377,
   "workflows": 14,
   "scripts": 313,
-  "docs_md": 179
+  "docs_md": 180
  },
  "por_pasta": {
   "commitlint.config.cjs": {
    "arquivos": 1,
    "linhas": 3
+  },
+  "docs/arquivo": {
+   "arquivos": 43,
+   "linhas": 10452
   },
   "e2e/contacts-rapport.spec.ts": {
    "arquivos": 1,
@@ -348,7 +352,7 @@
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 102
+   "linhas": 111
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "arquivos": 1,
@@ -364,11 +368,11 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 160
+   "linhas": 170
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 46
+   "linhas": 50
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -899,16 +903,16 @@
  ],
  "qualidade": {
   "any": 33,
-  "console_log": 201,
+  "console_log": 202,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 50
+  "arquivos_acima_500_linhas": 52
  },
  "todos": [
   {
    "arquivo": "eslint.config.js",
-   "linha": 65,
+   "linha": 75,
    "tipo": "TODO",
    "texto": "tags are expected during active development; treat as warning."
   },

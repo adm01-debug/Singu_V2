@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1addcd516cfc3c166de4522b29d8802f3d59f6c5",
+  "sha": "ce72e34559d5bd1f41a2405ca808cfe2d8c874ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-09 01:22 UTC",
-  "files_total": 4471,
-  "code_files": 3969,
-  "code_lines": 539985
+  "generated_at": "2026-12-09 07:23 UTC",
+  "files_total": 4516,
+  "code_files": 4012,
+  "code_lines": 550460
  },
  "version": "1.3.2",
- "facts_hash": "f714d7a01d23c7ef",
+ "facts_hash": "b914f63d1f15b0ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1434,
    ".tsx": 1306,
-   ".ts": 1048,
+   ".ts": 1091,
    ".mjs": 130,
    ".py": 31,
    ".js": 18,
@@ -124741,7 +124741,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 645,
+   "lines": 659,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -124785,9 +124785,82 @@
    ]
   },
   {
+   "module": "docs",
+   "files": 43,
+   "lines": 10452,
+   "tables": [
+    "agent_sessions",
+    "agents",
+    "companies",
+    "model_pricing_v2",
+    "ragas_scores",
+    "staging_bitrix_companies",
+    "uapi_sessions",
+    "usage_records"
+   ],
+   "exports": [
+    "auth.ts: corsHeaders",
+    "auth.ts: corsHeaders"
+   ],
+   "docs": [
+    "index.ts: mcp-query — Gateway MCP para SUPABASE PROMO LUX V2 Suporta: sql, sql_b64, admin (storage/auth proxy) Autenticação: x-mcp-secret header Deploy: supabase functions deploy mcp-query --project-ref pttzwlbidamibjssqiqb --no-verify-jwt"
+   ],
+   "deps": [
+    "@huggingface/transformers",
+    "https:",
+    "jsr:@supabase"
+   ],
+   "imports_modules": [],
+   "file_list": [
+    "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+    "docs/arquivo/functions-prod-only/ai-compliance/index.ts",
+    "docs/arquivo/functions-prod-only/autotrain-config-generator/index.ts",
+    "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix24-proxy/_shared/auth.ts",
+    "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/context-optimizer/index.ts",
+    "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+    "docs/arquivo/functions-prod-only/doc-layout-analyzer/index.ts",
+    "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+    "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/evolution-proxy/_shared/auth.ts",
+    "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/guardrails-ml/index.ts",
+    "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+    "docs/arquivo/functions-prod-only/hf-space-tool/index.ts",
+    "docs/arquivo/functions-prod-only/hf-toolbox/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+    "docs/arquivo/functions-prod-only/media-pipeline/index.ts",
+    "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts",
+    "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+    "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+    "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
+    "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+    "docs/arquivo/functions-prod-only/sentence-similarity/index.ts",
+    "docs/arquivo/functions-prod-only/smart-model-router/index.ts",
+    "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+    "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+    "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+    "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/xbz-unified/index.ts"
+   ]
+  },
+  {
    "module": "e2e",
    "files": 6,
-   "lines": 456,
+   "lines": 465,
    "tables": [],
    "exports": [
     "auth.ts: requireTestCredentials, requireWritableEnvironment, AUTHENTICATED_URL, waitForAuthenticatedUrl, loginWithTestUser",
@@ -127192,6 +127265,16 @@
      "src/lib/externalData.ts"
     ]
    },
+   "agent_sessions": {
+    "insert": [
+     "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts"
+    ]
+   },
+   "agents": {
+    "select": [
+     "docs/arquivo/functions-prod-only/agent-card-generator/index.ts"
+    ]
+   },
    "ai_chat_messages": {
     "select": [
      "src/hooks/useAiAssistant.ts",
@@ -127498,6 +127581,7 @@
    },
    "companies": {
     "select": [
+     "docs/arquivo/functions-prod-only/health-monitor/index.ts",
      "scripts/inventario/gerar-edge-tabela.test.mjs",
      "src/components/analytics/DISCAnalyticsPanel.tsx",
      "src/components/interactions/insights/ObjectionExamplesModal.tsx",
@@ -129177,6 +129261,11 @@
      "supabase/functions/clear-must-reset-flag/index.ts"
     ]
    },
+   "model_pricing_v2": {
+    "select": [
+     "docs/arquivo/functions-prod-only/cost-calculator/index.ts"
+    ]
+   },
    "mql_classifications": {
     "select": [
      "src/hooks/useMQL.ts",
@@ -129470,6 +129559,11 @@
     ],
     "delete": [
      "src/pages/AdminTelemetria.tsx"
+    ]
+   },
+   "ragas_scores": {
+    "insert": [
+     "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts"
     ]
    },
    "reframing_analysis": {
@@ -129828,6 +129922,14 @@
      "supabase/functions/sync-social-interests/index.ts"
     ]
    },
+   "staging_bitrix_companies": {
+    "delete": [
+     "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts"
+    ],
+    "upsert": [
+     "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts"
+    ]
+   },
    "stakeholder_alerts": {
     "select": [
      "src/hooks/useNotifications.ts",
@@ -130036,6 +130138,49 @@
    "tx": {
     "ref": [
      "scripts/ai-context/cenarios.mjs"
+    ]
+   },
+   "uapi_sessions": {
+    "select": [
+     "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+     "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+     "docs/arquivo/functions-prod-only/xbz-unified/index.ts"
+    ],
+    "update": [
+     "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+     "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+     "docs/arquivo/functions-prod-only/xbz-unified/index.ts"
+    ]
+   },
+   "usage_records": {
+    "select": [
+     "docs/arquivo/functions-prod-only/cost-calculator/index.ts"
     ]
    },
    "user_known_devices": {
@@ -130406,6 +130551,9 @@
     "notify_new_device",
     "session_timeout_minutes",
     "user_id"
+   ],
+   "agents": [
+    "id"
    ],
    "ai_chat_messages": [
     "content",
@@ -132652,6 +132800,9 @@
     "status",
     "updated_at"
    ],
+   "staging_bitrix_companies": [
+    "bitrix_id"
+   ],
    "stakeholder_alerts": [
     "contact_id",
     "created_at",
@@ -132782,6 +132933,14 @@
     "trigger_type",
     "used_at",
     "user_id"
+   ],
+   "uapi_sessions": [
+    "id",
+    "is_active",
+    "provider"
+   ],
+   "usage_records": [
+    "created_at"
    ],
    "user_known_devices": [
     "browser",
@@ -133108,6 +133267,7 @@
     "scripts/migration/dr/create-drill-backup.mjs"
    ],
    "CRON_SECRET": [
+    "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
     "supabase/functions/_shared/admin-guard_test.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
@@ -133204,6 +133364,9 @@
    ],
    "DUMP_CONTAINER": [
     "scripts/migration/dr/create-drill-backup.mjs"
+   ],
+   "E2B_API_KEY": [
+    "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts"
    ],
    "E2E_ALLOW_WRITES": [
     "e2e/support/auth.ts"
@@ -133348,6 +133511,13 @@
    "HTTP_CODE": [
     "scripts/check-publish-gates.test.mjs"
    ],
+   "HUGGINGFACE_API_KEY": [
+    "docs/arquivo/functions-prod-only/guardrails-ml/index.ts",
+    "docs/arquivo/functions-prod-only/hf-space-tool/index.ts",
+    "docs/arquivo/functions-prod-only/media-pipeline/index.ts",
+    "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+    "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts"
+   ],
    "INCLUDE_SKIPPED": [
     "scripts/migration/verify/row-diff.ts"
    ],
@@ -133361,6 +133531,11 @@
    ],
    "JANELA_DIAS": [
     "scripts/ci/actions-kpi.mjs"
+   ],
+   "LALAMOVE_WEBHOOK_SECRET": [
+    "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts"
    ],
    "LATENCY_SECONDS": [
     "scripts/check-publish-gates.test.mjs"
@@ -133393,6 +133568,9 @@
     "scripts/maintenance/tests/fixture.mjs",
     "scripts/maintenance/tests/hooks.mjs",
     "scripts/maintenance/tests/transaction.mjs"
+   ],
+   "MCP_SECRET": [
+    "docs/arquivo/functions-prod-only/mcp-query/index.ts"
    ],
    "MOCK_HEALTH_BODY": [
     "scripts/check-publish-gates.test.mjs"
@@ -133616,6 +133794,32 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_SERVICE_ROLE_KEY": [
+    "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+    "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+    "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+    "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+    "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+    "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+    "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+    "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+    "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+    "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
     "scripts/migration/verify/storage-public-guard.ts",
     "supabase/functions/_shared/admin-guard.ts",
     "supabase/functions/_shared/admin-guard_test.ts",
@@ -133726,6 +133930,32 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_URL": [
+    "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+    "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+    "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+    "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+    "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+    "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+    "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+    "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+    "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+    "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+    "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+    "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
     "scripts/ai-context/cenarios.mjs",
     "scripts/migration/verify/storage-public-guard.ts",
     "supabase/functions/_shared/admin-guard.ts",
@@ -133934,6 +134164,10 @@
    ],
    "VITE_VAPID_PUBLIC_KEY": [
     "src/lib/pushNotifications.ts"
+   ],
+   "XBZ_WEBHOOK_SECRET": [
+    "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/xbz-unified/index.ts"
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
@@ -134651,8 +134885,14 @@
     "scripts/maintenance/tests/hooks.mjs",
     "scripts/maintenance/tests/locking.mjs"
    ],
+   "https://api-inference.huggingface.co": [
+    "docs/arquivo/functions-prod-only/guardrails-ml/index.ts"
+   ],
    "https://api.bitrix24.com": [
     "src/lib/circuitBreaker.ts"
+   ],
+   "https://api.e2b.dev": [
+    "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts"
    ],
    "https://api.elevenlabs.io": [
     "supabase/functions/health-aggregate/index.ts",
@@ -134667,6 +134907,10 @@
    "https://api.x.com": [
     "scripts/ai-context/cenarios.mjs"
    ],
+   "https://bigquery.googleapis.com": [
+    "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts"
+   ],
    "https://ipapi.co": [
     "src/hooks/useIPValidation.ts"
    ],
@@ -134675,9 +134919,20 @@
    ],
    "https://oauth.bitrix.info": [
     "supabase/functions/evolution-bitrix-connector/index.ts"
+   ],
+   "https://oauth2.googleapis.com": [
+    "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+    "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts"
+   ],
+   "https://www.bling.com.br": [
+    "docs/arquivo/functions-prod-only/bling-proxy/index.ts"
    ]
   },
   "dynamic_from": [
+   {
+    "file": "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+    "count": 1
+   },
    {
     "file": "scripts/audit-ausentes.mjs",
     "count": 1
@@ -135269,6 +135524,8 @@
   "tables_only_in_code": [
    "__proto__",
    "a",
+   "agent_sessions",
+   "agents",
    "alfa",
    "anexos",
    "com_rls",
@@ -135297,6 +135554,7 @@
    "toString",
    "tools_runtime",
    "tx",
+   "usage_records",
    "vw_churn_risk_ranking",
    "vw_communication_dashboard",
    "x",
@@ -135455,7 +135713,6 @@
    "message_media",
    "message_templates",
    "mfa_verification_attempts",
-   "model_pricing_v2",
    "neuro_pnl_sessions",
    "nlp_extractions",
    "nlp_feedback",
@@ -135485,7 +135742,6 @@
    "quick_notes",
    "quote_sync_logs",
    "quotes",
-   "ragas_scores",
    "rank_change_notifications",
    "rate_limit_logs",
    "rate_limit_settings",
@@ -135528,7 +135784,6 @@
    "sm_upload_mapping",
    "smart_segments",
    "sms_verification_codes",
-   "staging_bitrix_companies",
    "staging_portal_sicoob",
    "stg_bcb_sicoob",
    "stg_pesquisa_singulares",
@@ -135560,7 +135815,6 @@
    "tournament_matches",
    "tournament_participants",
    "tournaments",
-   "uapi_sessions",
    "user_badges",
    "user_goals",
    "user_mfa_settings",
@@ -135576,10 +135830,6 @@
    "xp_history"
   ],
   "columns_unknown": [
-   {
-    "table": "profiles",
-    "column": "is_active"
-   },
    {
     "table": "companies",
     "column": "cnpj_base"
@@ -135623,6 +135873,10 @@
    {
     "table": "companies",
     "column": "tipo_cooperativa"
+   },
+   {
+    "table": "profiles",
+    "column": "is_active"
    },
    {
     "table": "contacts",
@@ -139271,6 +139525,110 @@
    {
     "file": "tmp_view_check.js",
     "msg": "SUPABASE_ACCESS_TOKEN obrigatório; forneça pelo ambiente seguro"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+    "msg": "No active bitrix24 session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+    "msg": "No session for ${provider}: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+    "msg": "Token pendente para ${s.label}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+    "msg": "No active cloudflare session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+    "msg": "No active comtele session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+    "msg": "No active evolution session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+    "msg": "No active ${provider} session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+    "msg": "No active session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+    "msg": "No active ${provider} session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+    "msg": "No active v3 session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+    "msg": "No active leadcontact session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+    "msg": "No active lusha session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+    "msg": "No active mapbox session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+    "msg": "No active phantombuster session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+    "msg": "API ${r.status}: ${e}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+    "msg": "Unknown provider: ${provider}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
+    "msg": "Reranker ${r.status}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
+    "msg": "Unknown reranker: ${model}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+    "msg": "Auth failed on ${gateway}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+    "msg": "No active rodonaves session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+    "msg": "Unknown gateway: ${gateway}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+    "msg": "Server ${sn} not found"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+    "msg": "No active ${provider} session: ${error?.message}"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+    "msg": "Portal login failed: no PHPSESSID"
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+    "msg": "SPOT auth failed: ${data.ErrorMessage || "
+   },
+   {
+    "file": "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
+    "msg": "No active ${provider} session: ${error?.message}"
    },
    {
     "file": "public/sw-push.js",
@@ -251960,9 +252318,40 @@
     "files": [
      "src/hooks/useRodizioOndas.ts"
     ]
+   },
+   {
+    "table": "staging_bitrix_companies",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
    }
   ],
   "service_role_files": [
+   "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+   "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+   "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+   "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+   "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+   "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+   "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+   "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+   "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+   "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+   "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+   "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+   "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+   "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/check_unified_comm.sql",
@@ -271075,11 +271464,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `is_active` usada no código não existe no schema de `profiles`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `cnpj_base` usada no código não existe no schema de `companies`",
     "where": []
    },
@@ -271131,6 +271515,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `tipo_cooperativa` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `is_active` usada no código não existe no schema de `profiles`",
     "where": []
    },
    {
@@ -271949,6 +272338,20 @@
    },
    {
     "kind": "tabela",
+    "msg": "tabela `agent_sessions` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `agents` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "docs/arquivo/functions-prod-only/agent-card-generator/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
     "msg": "tabela `alfa` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/audit-ausentes.test.mjs"
@@ -272151,6 +272554,13 @@
    },
    {
     "kind": "tabela",
+    "msg": "tabela `usage_records` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "docs/arquivo/functions-prod-only/cost-calculator/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
     "msg": "tabela `vw_churn_risk_ranking` usada no código não existe nas migrations/types do repo",
     "where": [
      "src/hooks/useReportWidgets.ts"
@@ -272221,6 +272631,11 @@
     "where": [
      "src/hooks/useRodizioOndas.ts"
     ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`staging_bitrix_companies`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
    },
    {
     "kind": "edge",
@@ -272410,6 +272825,13 @@
     "where": [
      "scripts/audit-ausentes.test.mjs",
      "scripts/diff-tables.mjs"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "docs/arquivo/functions-prod-only/health-monitor/index.ts"
     ]
    },
    {
@@ -273106,7 +273528,7 @@
  "manual": [
   {
    "file": "regras.md",
-   "content": "# Regras de negócio do dono: carteira, status do cliente e cadastro de empresas\n\n> **Fonte:** decisões do dono (Joaquim), reunidas em 06/12/2026 a partir das conversas com IAs (Acervo-IA) e das\n> respostas dele nesse dia. A evidência de cada regra, com data e local, está em\n> `_docs/analise-cadastro-empresas-cooperativas-2026-12-06/02_DECISOES_DO_DONO_NO_ACERVO.md` (cópia em\n> `\\\\192.168.1.200\\Gestão\\40 - SISTEMAS\\Singu\\02 - Planos e Análises\\`).\n> **Este arquivo vence o que foi extraído do código.** Regra marcada \"PENDENTE\" ainda não foi aprovada: não a\n> trate como decidida e não a implemente sem o dono.\n\n## 1. O que o sistema faz e para quem\nO Singu é o cadastro mestre de **empresas e contatos** da Promo Brindes: clientes, prospects, fornecedores,\nprestadores, transportadoras e parceiros. Guarda também a **carteira** de cada vendedor. Produtos ficam no\nPromo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especialidade da Promo são as\n**cooperativas de crédito** (decisão de 26/11/2026).\n\n## 2. Atores e o que cada um pode fazer\n| Perfil | Pode | Não pode |\n|---|---|---|\n| Vendedor (closer) | Ver e trabalhar **só a própria carteira**. Pesquisar uma empresa por nome ou CNPJ e saber se ela: não existe (e então cadastrá-la na própria carteira), é de outro vendedor, está sem responsável, já é dele ou está fora do perfil (reprovada pela Inteligência Comercial) | Ver qualquer dado de empresa fora da carteira (06/12/2026) |\n| SDR | Prospectar prospects e ex-clientes e entregar ao closer no orçamento. Comissão **só na 1ª compra** (24/09 e 27/11/2026) | Ficar com a carteira depois da ativação |\n| Gestor comercial | Ver tudo. Distribuir as empresas **sem responsável**, que ficam com ele (06/12/2026). Aprovar as ondas do rodízio e as trocas de carteira. Redistribuir em até **48 h** a carteira de vendedor desligado (27/11/2026) | — |\n| Admin | Ver tudo | — |\n| Inteligência Comercial | Validar, antes de entrar no rodízio, se a empresa cadastrada por um vendedor se encaixa no IPC (06/12/2026) | — |\n\n## 3. Glossário\n| Termo | Significa | Tabela/arquivo |\n|---|---|---|\n| **Ativo** | Cliente que compra **no mínimo a cada 6 meses** (03/02, 24/09 e 27/11/2026) | segmento `ATIVO` |\n| **Ex-cliente** | Já comprou ao menos 1 vez e parou: última compra há mais de 6 meses | hoje `INATIVO` (motor) / `EX_CLIENTE` (view) |\n| **Prospect** | Nunca comprou | hoje `NAO_ATIVADO` (motor) / `PROSPECT` (view) |\n| **IPC** | Marca do **prospect** que se encaixa no perfil de cliente ideal (ramo de atividade, capital social etc.) | ainda não existe |\n| ~~Inativo~~ | **Palavra aposentada em 06/12/2026.** Teve dois sentidos opostos ao longo do tempo. Não use em tela, relatório ou código novo | — |\n| Compra | **Pedido emitido no ERP** (Promo Champions, em construção). O relógio dos 6 meses conta do **fechamento do pedido no ERP** (24/09/2026, D3 e D7) | `customer_purchases`, `registrar_pedido_erp` |\n| Hierarquia de cooperativas | Confederação > Central > Singular > PA/PAC, tudo **dentro de `companies`**, sem tabelas `coop_*` (18–19/02/2026) | `companies` |\n| Singular × PA | **A singular possui os PAs.** A carteira da cooperativa é da singular e os PAs a acompanham (06/12/2026) | — |\n| Nome do PA no CRM | **\"Sicoob X \\| PA Cidade/UF - NN\"** (ex.: \"Sicoob Aliança \\| PA Manoel Ribas/PR - 13\"): nome da singular, barra vertical, \"PA\", cidade/UF e número do PA com 2 dígitos. Decisão do dono em 06/12/2026; substitui \"{fantasia} - PAC {Cidade}/{UF}\" (20/03/2026) e acrescenta a UF ao padrão aplicado em out/2026 | `companies.nome_crm` |\n\n## 4. Ciclo de vida do cliente\n**Empresa encerrada na Receita (dono, 06/12/2026):**\n- empresa com situação **baixada, inapta, nula ou suspensa** na Receita **sai do rodízio** e não é apagada;\n- continua acessível, com o **motivo** visível na ficha e nas listas: situação + data da Receita (ex.: \"Baixada na Receita em 12/03/2025\");\n- se a Receita voltar a mostrar \"ativa\", ela volta automaticamente às regras normais;\n- substitui a ordem de março/2026 de excluir as baixadas;\n- cooperativas seguem o Banco Central, não a Receita.\n\n**Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**\n- a empresa que não existia no banco e foi cadastrada por um vendedor **fica com ele por 6 meses**;\n- nesse período, quem pesquisar o nome ou o CNPJ vê que ela **está em outra carteira**;\n- se ele vender, ela vira ativa e continua com ele;\n- se não vender em 6 meses, ela **não vai direto ao rodízio**: antes, a **Inteligência Comercial** verifica se ela se encaixa no **IPC**;\n- **se a Inteligência Comercial reprovar** (não é IPC), a empresa **continua no banco, mas sem acesso de nenhum vendedor**, e não entra no rodízio. Ficam gravados: **reprovada pela Inteligência Comercial**, o **motivo**, **quem reprovou** e a data (dono, 06/12/2026);\n- para uma empresa reprovada, a pesquisa de existência responde **\"já cadastrada, fora do perfil, fale com o gestor\"**, sem mostrar nenhum dado dela, para o vendedor não cadastrá-la de novo (dono, 06/12/2026);\n- a Inteligência Comercial tem **até 7 dias** para validar; enquanto isso, a empresa **continua com o vendedor que a cadastrou** (dono, 06/12/2026).\n\n- prospect → **ativo** na 1ª compra;\n- ativo → **ex-cliente** depois de 6 meses sem compra;\n- ex-cliente → **ativo** na compra seguinte.\n\nProspects e ex-clientes entram no **rodízio**:\n- passam por todos os closers e só voltam ao primeiro depois de completar a volta (24/09/2026);\n- cada vendedor tem **6 meses para ativar ou reativar** (27/11/2026).\n\n## 5. Regras de crédito e comissão\n- **Crédito ao vendedor anterior:** o pedido feito até 30 dias depois da troca conta para o anterior, **só se o atual ainda não tiver entrado em contato** com o cliente (24/09/2026, D4).\n- **Comissão do SDR:** só na 1ª compra.\n\n## 6. Prazos e limites\n- **Ativo:** compra a cada 6 meses (180 dias).\n- **Prazo para ativar ou reativar:** 6 meses.\n- **Lead ou orçamento sem ação do vendedor por 15 dias:** volta ao gestor para redistribuir (27/11/2026).\n- **20 empresas protegidas por vendedor (06/12/2026, substitui o bloqueio):**\n  - cada vendedor escolhe até **20** prospects ou ex-clientes da própria carteira que **não saem no rodízio**;\n  - nessas 20 ele coloca primeiro os clientes com **negociação aberta**;\n  - **a proteção vale 6 meses**, contados do dia em que a empresa entrou na lista, como se ela tivesse virado cliente ativo naquele dia (dono, 06/12/2026);\n  - se a empresa comprar nesse período, vira ativa de verdade e libera a vaga;\n  - se não comprar em 6 meses, sai da proteção e entra no rodízio normal;\n  - **cada empresa só pode ser protegida UMA vez** (dono, 06/12/2026): se a proteção vencer sem compra, ela entra no rodízio e **não pode mais ser protegida**, por nenhum vendedor. A contagem recomeça só depois de uma nova compra, quando a empresa vira ativa e, mais tarde, ex-cliente de novo (interpretação, a confirmar);\n  - o vendedor pode tirar uma empresa da lista antes do prazo para usar a vaga em outra, e o gestor vê todas as listas com a data de vencimento de cada proteção;\n  - cliente ativo não ocupa vaga, porque já não roda;\n  - fora das 20, o prospect ou ex-cliente segue o rodízio normal.\n- **Limites do rodízio (todos decididos em 06/12/2026; o código ainda tem os valores antigos, e a troca vai por migration em PR):**\n  - **Bloqueio:** os parâmetros atuais (até 60 dias, 10 por mês aprovados automaticamente, `rodizio_bloquear_cliente`) foram **substituídos** pelas 20 protegidas (decisão de 06/12/2026). O código ainda segue o modelo antigo; a troca é por migration em PR.\n  - **Pool frio: NÃO EXISTE (dono, 06/12/2026, \"GIRA PRA SEMPRE\").** O prospect ou ex-cliente que não compra continua no rodízio indefinidamente, de vendedor em vendedor, até comprar. O parâmetro `RODIZIO_CICLOS_ATE_POOL_FRIO=2` e o segmento `POOL_FRIO` precisam sair do motor por migration em PR.\n  - **Teto por onda: 100** clientes novos por closer por semana (era 250; dono, 06/12/2026).\n  - **Primeiro contato:** com **7 dias** sem contato, o vendedor e o gestor recebem um aviso; com **15 dias** sem nenhuma ação, o cliente volta ao gestor para redistribuir (dono, 06/12/2026). Hoje `RODIZIO_SLA_PRIMEIRO_CONTATO_DIAS` não é usado por nenhuma função.\n  - Esses valores estão em `config_regras_negocio`, mas vieram de proposta da IA. O limite de 10 bloqueios por mês é a pergunta D10, que o dono respondeu \"NÃO ENTENDI\".\n\n## 6.1 Selos e alertas para o vendedor (decisão do dono em 06/12/2026)\n- **Selo na empresa e em cada contato (stakeholder) dela**, visível na ficha, nas listas e na conversa:\n  - **ex-cliente:** \"Ex-cliente há X dias\", contando da última compra;\n  - **ativo:** \"Última compra há X dias\";\n  - **prospect:** \"Na sua carteira há X dias\".\n  \n  O objetivo é o vendedor tentar vender de novo enquanto o cliente ainda é dele.\n- **Contagem para sair da carteira:** \"Sai da sua carteira em X dias\", até a data em que o cliente passa para outro vendedor no rodízio.\n- **Alertas ao vendedor faltando 90, 60, 30 e 15 dias** para o cliente sair da carteira. O gestor vê a mesma lista.\n- **Cliente nas 20 protegidas:** não recebe contagem de saída, mas mantém o selo de dias sem compra.\n- **Dependência:** o \"X dias\" de ativo e ex-cliente precisa das compras chegando ao Singu (seção 7). Para o prospect, conta da data em que ele entrou na carteira.\n- **Substitui** o alerta único de 150 dias (`DIAS_ALERTA_INATIVACAO`).\n\n\n## 7. Integrações\n- **Compras:** devem vir do pedido do ERP (Champions). Em 06/12/2026, **nenhuma compra entra no Singu**:\n  - `customer_purchases` = 0;\n  - `registrar_pedido_erp` não é chamado por ninguém;\n  - o Champions só tem dados de demonstração.\n  \n  **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.\n- **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.\n- **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.\n- **Bureau de cooperativas (dono, 06/12/2026):** o Singu guarda, para confederação, central e singular, os números oficiais do Banco Central (IF.data):\n  - ranking;\n  - ativo total e carteira de crédito;\n  - depósitos, captações e recursos sob custódia;\n  - patrimônio líquido e índice de Basileia;\n  - número de associados e de PAs.\n\n  Esses números são **atualizados automaticamente a cada trimestre** e mantêm o histórico por data-base. Nunca sobrescreva um trimestre anterior.\n  **Escopo = tudo o que o painel público do Bureau Cooperativo mostra** (https://bureau.coop.br/index.php/public-panel/, fonte BCB; o dono pediu \"tudo do bureau dentro do banco\", 06/12/2026), além do BI.COOP. Os indicadores que o IF.data do Banco Central não tiver são buscados no próprio painel.\n- **Regime tributário (dono, 06/12/2026):** detalhado, com ano-base: **MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta**.\n  - Hoje o Singu tem \"Lucro Real ou Presumido\" juntos (30.912 clientes), \"Simples Nacional\" (9.025) e vazio (14.982).\n  - Fontes: opção pelo Simples/MEI vem da Receita (BigQuery `br_me_cnpj.simples` ou CNPJá); Lucro Real/Presumido/Arbitrado/Imune vem dos dados abertos de \"regime tributário\" da Receita (anuais) ou do CNPJá.\n\n## 8. Exceções comerciais e decisões que não se mudam\n- **Troca de carteira:**\n  - o cliente pode pedir outro vendedor, por e-mail ao gestor, e a troca é imediata, mesmo se for ativo (regulamento de 2025 e 06/12/2026);\n  - vendedor que atende cliente de outro sem consentimento perde o cliente e a venda para o gerente da conta (regulamento de 2025).\n- **Disputa por cliente novo:** vence o **primeiro contato registrado** (27/11/2026).\n- **Fora da hierarquia de cooperativas:** Unimed, cooperativas agro e bancos são **clientes comuns**; ficam só com grupo econômico (06/12/2026).\n- **Uniprime:** as 6 cooperativas ligadas a ela ficam como **Independentes** na árvore, com **vínculo comercial** com a Uniprime (06/12/2026).\n- **Papéis de empresa:** cliente, prospect, fornecedor (revenda ou suprimentos, com tipo de atuação: importadora, fabricante, distribuidor…), prestador de serviço, transportadora e parceiro (06/12/2026).\n- **Transportadora:** tem matriz e filiais e **praças** (cidades atendidas). As praças vêm de API, de raspagem do site ou de cadastro manual; o manual vence, e o que é automático passa por conferência (06/12/2026).\n- **Membros estatutários do Banco Central viram contatos** da singular (06/12/2026).\n- **Dados pessoais do contato (dono, 06/12/2026):**\n  - **data de nascimento** como campo de destaque na ficha (hoje existem 2 campos duplicados, `data_nascimento` e `birthday`; vale um só);\n  - **formação acadêmica**: curso, instituição, nível (técnico, graduação, pós, MBA, mestrado…) e ano de conclusão; pode haver mais de uma;\n  - **histórico profissional**: empresa, cargo, data de início e de saída. Daí saem quando o contato entrou na empresa atual e sua trajetória no mercado;\n  - **tudo o que for possível coletar do LinkedIn**: URL do perfil, foto, título, localização, cargo e empresa atuais com data de início, experiências anteriores, formação, competências, idiomas, certificações e cursos, prêmios, trabalho voluntário e publicações/atividade recente. Cada dado guarda a fonte e a data da coleta. A coleta usa só serviços autorizados (Lusha, Apollo, datasets/APIs de dados públicos), com custo confirmado com o dono antes de cada lote;\n  - **religião** como campo opcional. Por ser **dado pessoal sensível na LGPD (art. 11)**, junto com ela ficam registrados o consentimento do contato (sim/não), a data e a forma como ele foi obtido. Só vendedor e gestor da carteira veem esse campo. Não aparece em listas nem em exportação.\n- **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como \"sistema estrangeiro\", **contraria a decisão de 06/12/2026**.\n\n## 9. Dúvidas em aberto\n- Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão \"pedir ao gestor\"?\n- Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?\n"
+   "content": "# Regras de negócio do dono: carteira, status do cliente e cadastro de empresas\n\n> **Fonte:** decisões do dono (Joaquim), reunidas em 06/12/2026 a partir das conversas com IAs (Acervo-IA) e das\n> respostas dele nesse dia. A evidência de cada regra, com data e local, está em\n> `_docs/analise-cadastro-empresas-cooperativas-2026-12-06/02_DECISOES_DO_DONO_NO_ACERVO.md` (cópia em\n> `\\\\192.168.1.200\\Gestão\\40 - SISTEMAS\\Singu\\02 - Planos e Análises\\`).\n> **Este arquivo vence o que foi extraído do código.** Regra marcada \"PENDENTE\" ainda não foi aprovada: não a\n> trate como decidida e não a implemente sem o dono.\n\n## 1. O que o sistema faz e para quem\nO Singu é o cadastro mestre de **empresas e contatos** da Promo Brindes: clientes, prospects, fornecedores,\nprestadores, transportadoras e parceiros. Guarda também a **carteira** de cada vendedor. Produtos ficam no\nPromo Gifts. Pedidos ficam no ERP em construção (Promo Champions). A especialidade da Promo são as\n**cooperativas de crédito** (decisão de 26/11/2026).\n\n## 2. Atores e o que cada um pode fazer\n| Perfil | Pode | Não pode |\n|---|---|---|\n| Vendedor (closer) | Ver e trabalhar **só a própria carteira**. Pesquisar uma empresa por nome ou CNPJ e saber se ela: não existe (e então cadastrá-la na própria carteira), é de outro vendedor, está sem responsável, já é dele ou está fora do perfil (reprovada pela Inteligência Comercial) | Ver qualquer dado de empresa fora da carteira (06/12/2026) |\n| SDR | Prospectar prospects e ex-clientes e entregar ao closer no orçamento. Comissão **só na 1ª compra** (24/09 e 27/11/2026) | Ficar com a carteira depois da ativação |\n| Gestor comercial | Ver tudo. Distribuir as empresas **sem responsável**, que ficam com ele (06/12/2026). Aprovar as ondas do rodízio e as trocas de carteira. Redistribuir em até **48 h** a carteira de vendedor desligado (27/11/2026) | — |\n| Admin | Ver tudo | — |\n| Inteligência Comercial | Validar, antes de entrar no rodízio, se a empresa cadastrada por um vendedor se encaixa no IPC (06/12/2026) | — |\n\n## 3. Glossário\n| Termo | Significa | Tabela/arquivo |\n|---|---|---|\n| **Ativo** | Cliente que compra **no mínimo a cada 6 meses** (03/02, 24/09 e 27/11/2026) | segmento `ATIVO` |\n| **Ex-cliente** | Já comprou ao menos 1 vez e parou: última compra há mais de 6 meses | hoje `INATIVO` (motor) / `EX_CLIENTE` (view) |\n| **Prospect** | Nunca comprou | hoje `NAO_ATIVADO` (motor) / `PROSPECT` (view) |\n| **IPC** | Marca do **prospect** que se encaixa no perfil de cliente ideal (ramo de atividade, capital social etc.) | ainda não existe |\n| ~~Inativo~~ | **Palavra aposentada em 06/12/2026.** Teve dois sentidos opostos ao longo do tempo. Não use em tela, relatório ou código novo | — |\n| Compra | **Pedido emitido no ERP** (Promo Champions, em construção). O relógio dos 6 meses conta do **fechamento do pedido no ERP** (24/09/2026, D3 e D7) | `customer_purchases`, `registrar_pedido_erp` |\n| Hierarquia de cooperativas | Confederação > Central > Singular > PA/PAC, tudo **dentro de `companies`**, sem tabelas `coop_*` (18–19/02/2026) | `companies` |\n| Singular × PA | **A singular possui os PAs.** A carteira da cooperativa é da singular e os PAs a acompanham (06/12/2026) | — |\n| Nome do PA no CRM | **\"Sicoob X \\| PA Cidade/UF - NN\"** (ex.: \"Sicoob Aliança \\| PA Manoel Ribas/PR - 13\"): nome da singular, barra vertical, \"PA\", cidade/UF e número do PA com 2 dígitos. Decisão do dono em 06/12/2026; substitui \"{fantasia} - PAC {Cidade}/{UF}\" (20/03/2026) e acrescenta a UF ao padrão aplicado em out/2026 | `companies.nome_crm` |\n\n## 4. Ciclo de vida do cliente\n**Empresa encerrada na Receita (dono, 06/12/2026):**\n- empresa com situação **baixada, inapta, nula ou suspensa** na Receita **sai do rodízio** e não é apagada;\n- continua acessível, com o **motivo** visível na ficha e nas listas: situação + data da Receita (ex.: \"Baixada na Receita em 12/03/2025\");\n- se a Receita voltar a mostrar \"ativa\", ela volta automaticamente às regras normais;\n- substitui a ordem de março/2026 de excluir as baixadas;\n- cooperativas seguem o Banco Central, não a Receita.\n\n**Empresa nova cadastrada pelo vendedor (dono, 06/12/2026):**\n- a empresa que não existia no banco e foi cadastrada por um vendedor **fica com ele por 6 meses**;\n- nesse período, quem pesquisar o nome ou o CNPJ vê que ela **está em outra carteira**;\n- se ele vender, ela vira ativa e continua com ele;\n- se não vender em 6 meses, ela **não vai direto ao rodízio**: antes, a **Inteligência Comercial** verifica se ela se encaixa no **IPC**;\n- **se a Inteligência Comercial reprovar** (não é IPC), a empresa **continua no banco, mas sem acesso de nenhum vendedor**, e não entra no rodízio. Ficam gravados: **reprovada pela Inteligência Comercial**, o **motivo**, **quem reprovou** e a data (dono, 06/12/2026);\n- para uma empresa reprovada, a pesquisa de existência responde **\"já cadastrada, fora do perfil, fale com o gestor\"**, sem mostrar nenhum dado dela, para o vendedor não cadastrá-la de novo (dono, 06/12/2026);\n- a Inteligência Comercial tem **até 7 dias** para validar; enquanto isso, a empresa **continua com o vendedor que a cadastrou** (dono, 06/12/2026).\n\n- prospect → **ativo** na 1ª compra;\n- ativo → **ex-cliente** depois de 6 meses sem compra;\n- ex-cliente → **ativo** na compra seguinte.\n\nProspects e ex-clientes entram no **rodízio**:\n- passam por todos os closers e só voltam ao primeiro depois de completar a volta (24/09/2026);\n- cada vendedor tem **6 meses para ativar ou reativar** (27/11/2026).\n\n## 5. Regras de crédito e comissão\n- **Crédito ao vendedor anterior:** o pedido feito até 30 dias depois da troca conta para o anterior, **só se o atual ainda não tiver entrado em contato** com o cliente (24/09/2026, D4).\n- **Comissão do SDR:** só na 1ª compra.\n\n## 6. Prazos e limites\n- **Ativo:** compra a cada 6 meses (180 dias).\n- **Prazo para ativar ou reativar:** 6 meses.\n- **Lead ou orçamento sem ação do vendedor por 15 dias:** volta ao gestor para redistribuir (27/11/2026).\n- **20 empresas protegidas por vendedor (06/12/2026, substitui o bloqueio):**\n  - cada vendedor escolhe até **20** prospects ou ex-clientes da própria carteira que **não saem no rodízio**;\n  - nessas 20 ele coloca primeiro os clientes com **negociação aberta**;\n  - **a proteção vale 6 meses**, contados do dia em que a empresa entrou na lista, como se ela tivesse virado cliente ativo naquele dia (dono, 06/12/2026);\n  - se a empresa comprar nesse período, vira ativa de verdade e libera a vaga;\n  - se não comprar em 6 meses, sai da proteção e entra no rodízio normal;\n  - **cada empresa só pode ser protegida UMA vez** (dono, 06/12/2026): se a proteção vencer sem compra, ela entra no rodízio e **não pode mais ser protegida**, por nenhum vendedor. A contagem recomeça só depois de uma nova compra, quando a empresa vira ativa e, mais tarde, ex-cliente de novo (interpretação, a confirmar);\n  - o vendedor pode tirar uma empresa da lista antes do prazo para usar a vaga em outra, e o gestor vê todas as listas com a data de vencimento de cada proteção;\n  - cliente ativo não ocupa vaga, porque já não roda;\n  - fora das 20, o prospect ou ex-cliente segue o rodízio normal.\n- **Limites do rodízio (todos decididos em 06/12/2026; o código ainda tem os valores antigos, e a troca vai por migration em PR):**\n  - **Bloqueio:** os parâmetros atuais (até 60 dias, 10 por mês aprovados automaticamente, `rodizio_bloquear_cliente`) foram **substituídos** pelas 20 protegidas (decisão de 06/12/2026). O código ainda segue o modelo antigo; a troca é por migration em PR.\n  - **Pool frio: NÃO EXISTE (dono, 06/12/2026, \"GIRA PRA SEMPRE\").** O prospect ou ex-cliente que não compra continua no rodízio indefinidamente, de vendedor em vendedor, até comprar. O parâmetro `RODIZIO_CICLOS_ATE_POOL_FRIO=2` e o segmento `POOL_FRIO` precisam sair do motor por migration em PR.\n  - **Teto por onda: 100** clientes novos por closer por semana (era 250; dono, 06/12/2026).\n  - **Primeiro contato:** com **7 dias** sem contato, o vendedor e o gestor recebem um aviso; com **15 dias** sem nenhuma ação, o cliente volta ao gestor para redistribuir (dono, 06/12/2026). Hoje `RODIZIO_SLA_PRIMEIRO_CONTATO_DIAS` não é usado por nenhuma função.\n  - Esses valores estão em `config_regras_negocio`, mas vieram de proposta da IA. O limite de 10 bloqueios por mês é a pergunta D10, que o dono respondeu \"NÃO ENTENDI\".\n\n## 6.1 Selos e alertas para o vendedor (decisão do dono em 06/12/2026)\n- **Selo na empresa e em cada contato (stakeholder) dela**, visível na ficha, nas listas e na conversa:\n  - **ex-cliente:** \"Ex-cliente há X dias\", contando da última compra;\n  - **ativo:** \"Última compra há X dias\";\n  - **prospect:** \"Na sua carteira há X dias\".\n  \n  O objetivo é o vendedor tentar vender de novo enquanto o cliente ainda é dele.\n- **Contagem para sair da carteira:** \"Sai da sua carteira em X dias\", até a data em que o cliente passa para outro vendedor no rodízio.\n- **Alertas ao vendedor faltando 90, 60, 30 e 15 dias** para o cliente sair da carteira. O gestor vê a mesma lista.\n- **Cliente nas 20 protegidas:** não recebe contagem de saída, mas mantém o selo de dias sem compra.\n- **Dependência:** o \"X dias\" de ativo e ex-cliente precisa das compras chegando ao Singu (seção 7). Para o prospect, conta da data em que ele entrou na carteira.\n- **Substitui** o alerta único de 150 dias (`DIAS_ALERTA_INATIVACAO`).\n\n\n## 7. Integrações\n- **Compras:** devem vir do pedido do ERP (Champions). Em 06/12/2026, **nenhuma compra entra no Singu**:\n  - `customer_purchases` = 0;\n  - `registrar_pedido_erp` não é chamado por ninguém;\n  - o Champions só tem dados de demonstração.\n  \n  **Não ligue a data de rotação do rodízio antes de as compras entrarem:** isso redistribuiria a carteira ativa.\n- **Histórico real de compras:** fica nas **notas fiscais de saída do Bling** (3 CNPJs emissores). O Bitrix **não é usado como CRM funcional** (dono, 06/12/2026), então negócio ganho no Bitrix não conta como compra. Enquanto o Champions não emitir pedidos reais, a compra do Singu vem da NF do Bling, ligada à empresa pelo CNPJ.\n- **Bitrix:** o Singu é a fonte de empresas e contatos; o Bitrix é o destino.\n  - **O cadastro de empresas do Bitrix está desatualizado em relação ao Singu (dono, 08/12/2026).** Em qualquer divergência, **vale o Singu**; o Bitrix nunca sobrescreve um dado do Singu.\n  - O Bitrix será desligado em cerca de 6 meses (dono, 08/12/2026). Até lá, o que existir só no Bitrix é importado para o Singu **apenas em campo vazio**, com o rastro da origem (campo e data da importação).\n  - Divergência entre o Bitrix e o Singu (CNPJ, razão social, nome fantasia, inscrição estadual, dono da carteira) **não é gravada**: vai para o relatório de revisão. CNPJ diferente pode indicar empresa vinculada errada e é revisado um a um.\n  - Para dado fiscal (CNPJ, razão social, situação, natureza, porte, capital, CNAE), a fonte é a **Receita** (BigQuery `br_me_cnpj`), não o Bitrix.\n- **Bureau de cooperativas (dono, 06/12/2026):** o Singu guarda, para confederação, central e singular, os números oficiais do Banco Central (IF.data):\n  - ranking;\n  - ativo total e carteira de crédito;\n  - depósitos, captações e recursos sob custódia;\n  - patrimônio líquido e índice de Basileia;\n  - número de associados e de PAs.\n\n  Esses números são **atualizados automaticamente a cada trimestre** e mantêm o histórico por data-base. Nunca sobrescreva um trimestre anterior.\n  **Escopo = tudo o que o painel público do Bureau Cooperativo mostra** (https://bureau.coop.br/index.php/public-panel/, fonte BCB; o dono pediu \"tudo do bureau dentro do banco\", 06/12/2026), além do BI.COOP. Os indicadores que o IF.data do Banco Central não tiver são buscados no próprio painel.\n- **Regime tributário (dono, 06/12/2026):** detalhado, com ano-base: **MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta**.\n  - Hoje o Singu tem \"Lucro Real ou Presumido\" juntos (30.912 clientes), \"Simples Nacional\" (9.025) e vazio (14.982).\n  - Fontes: opção pelo Simples/MEI vem da Receita (BigQuery `br_me_cnpj.simples` ou CNPJá); Lucro Real/Presumido/Arbitrado/Imune vem dos dados abertos de \"regime tributário\" da Receita (anuais) ou do CNPJá.\n\n## 8. Exceções comerciais e decisões que não se mudam\n- **Troca de carteira:**\n  - o cliente pode pedir outro vendedor, por e-mail ao gestor, e a troca é imediata, mesmo se for ativo (regulamento de 2025 e 06/12/2026);\n  - vendedor que atende cliente de outro sem consentimento perde o cliente e a venda para o gerente da conta (regulamento de 2025).\n- **Disputa por cliente novo:** vence o **primeiro contato registrado** (27/11/2026).\n- **Fora da hierarquia de cooperativas:** Unimed, cooperativas agro e bancos são **clientes comuns**; ficam só com grupo econômico (06/12/2026).\n- **Uniprime:** as 6 cooperativas ligadas a ela ficam como **Independentes** na árvore, com **vínculo comercial** com a Uniprime (06/12/2026).\n- **Papéis de empresa:** cliente, prospect, fornecedor (revenda ou suprimentos, com tipo de atuação: importadora, fabricante, distribuidor…), prestador de serviço, transportadora e parceiro (06/12/2026).\n- **Transportadora:** tem matriz e filiais e **praças** (cidades atendidas). As praças vêm de API, de raspagem do site ou de cadastro manual; o manual vence, e o que é automático passa por conferência (06/12/2026).\n- **Membros estatutários do Banco Central viram contatos** da singular (06/12/2026).\n- **Dados pessoais do contato (dono, 06/12/2026):**\n  - **data de nascimento** como campo de destaque na ficha (hoje existem 2 campos duplicados, `data_nascimento` e `birthday`; vale um só);\n  - **formação acadêmica**: curso, instituição, nível (técnico, graduação, pós, MBA, mestrado…) e ano de conclusão; pode haver mais de uma;\n  - **histórico profissional**: empresa, cargo, data de início e de saída. Daí saem quando o contato entrou na empresa atual e sua trajetória no mercado;\n  - **tudo o que for possível coletar do LinkedIn**: URL do perfil, foto, título, localização, cargo e empresa atuais com data de início, experiências anteriores, formação, competências, idiomas, certificações e cursos, prêmios, trabalho voluntário e publicações/atividade recente. Cada dado guarda a fonte e a data da coleta. A coleta usa só serviços autorizados (Lusha, Apollo, datasets/APIs de dados públicos), com custo confirmado com o dono antes de cada lote;\n  - **religião** como campo opcional. Por ser **dado pessoal sensível na LGPD (art. 11)**, junto com ela ficam registrados o consentimento do contato (sim/não), a data e a forma como ele foi obtido. Só vendedor e gestor da carteira veem esse campo. Não aparece em listas nem em exportação.\n- **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como \"sistema estrangeiro\", **contraria a decisão de 06/12/2026**.\n\n## 9. Dúvidas em aberto\n- Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão \"pedir ao gestor\"?\n- Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?\n"
   }
  ],
  "readme": "## 📄 Documentação Estratégica\n - [Estratégia de UX e Navegação](docs/ux_improvement_strategy.md) - Guia completo de melhorias de interface e fluxos.\n# SINGU CRM\n\n> **Sistema de Inteligência Relacional** — CRM enterprise com módulos avançados de análise comportamental, PNL, neuromarketing e automação de relacionamento.\n\n---\n\n## 🤖 Agentes de IA\n\nEstado real do sistema (código, banco e regras de negócio) é regerado sozinho a cada 10 minutos e\npublicado na branch `contexto`. Comece por [docs/agentes/contexto-ia.md](docs/agentes/contexto-ia.md).\n\n## 📌 Sobre\n\nSINGU é um CRM construído para equipes que tratam relacionamento como ativo estratégico. Vai além do CRM tradicional ao combinar gestão de contatos com análise comportamental profunda, frameworks de inteligência emocional e automações de comunicação.\n\n## 🧩 Módulos principais\n\n| Módulo | O que faz |\n|---|---|\n| **Empresas & Contatos** | Cadastro completo com saúde financeira, score de relacionamento, sentimento, eventos de vida, parentes, preferências e cadência de contato |\n| **Interações** | Registro multimídia (texto, áudio, anexos) com análise automática de emoção e sugestão de follow-up |\n| **DISC Enterprise** | Análise DISC automática, evolução temporal, geração de scripts de venda, alertas de compatibilidade, métricas de conversão |\n| **PNL/NLP Enterprise** | Rapport em tempo real, detecção de incongruência, calibração Miltoniana, posições perceptuais, modelo TOTE, hierarquia de critérios, âncoras emocionais, padrão Swish |\n| **Neuromarketing** | NeuroScore, mapas de gatilhos, decision path, A/B testing comportamental, heatmap de calendário, handler de objeções |\n| **Carnegie Enterprise** | 11 componentes baseados nos princípios de Dale Carnegie |\n| **Stakeholder Analysis** | Mapeamento de coalizões, simulador de stakeholders, alertas |\n| **Lux Intelligence** | Scan automatizado via webhook n8n com polling em tempo real |\n| **RFM Analysis** | Segmentação clássica de clientes |\n| **Sistema de Alertas** | Health alerts, compatibility alerts, behavior alerts, stakeholder alerts |\n| **Network Graph** | Visualização de rede de relacionamentos |\n| **Mapa de Empresas** | Geolocalização via Leaflet |\n| **Dashboard & Insights** | Estatísticas, gráficos, relatórios semanais, portfolio health |\n\n## 🛠️ Stack\n\n- **Frontend**: Vite 6 + React 18 + TypeScript 5.9 + Tailwind 3 + shadcn/ui (Radix)\n- **State**: TanStack Query 5 + Zustand 5\n- **Forms**: React Hook Form + Zod\n- **Backend**: Supabase (Postgres + Auth + Storage + Edge Functions)\n- **PWA**: Workbox via vite-plugin-pwa\n- **Testes**: Vitest + Testing Library\n- **Charts**: Recharts\n- **Mapas**: Leaflet + react-leaflet\n- **Animação**: Framer Motion\n- **Voz**: ElevenLabs\n- **Integrações**: Bitrix24, Evolution API (WhatsApp), Firecrawl, EnrichLayer (LinkedIn)\n\n## 🚀 Como rodar localmente\n\n```bash\n# 1. Clone o repo\ngit clone https://github.com/adm01-debug/singu.git\ncd singu\n\n# 2. Instale dependências (escolha um — npm OU bun, não os dois)\nnpm install\n# ou\nbun install\n\n# 3. Configure as variáveis de ambiente\ncp .env.example .env\n# edite .env com os valores do seu projeto Supabase\n\n# 4. Rode em modo dev\nnpm run dev\n# abre em http://localhost:8080\n```\n\n## 📜 Scripts disponíveis\n\n| Comando | O que faz |\n|---|---|\n| `npm run dev` | Servidor de desenvolvimento (Vite) na porta 8080 |\n| `npm run build` | Build de produção |\n| `npm run build:dev` | Build em modo development (mais rápido, menos otimizado) |\n| `npm run lint` | Roda ESLint |\n| `npm run preview` | Preview do build de produção |\n\n ## 📋 Auditoria Enterprise\n\n O sistema mantém auditorias técnicas versionadas. Selos históricos de “10/10” não\n representam certificação contínua: o estado atual deve ser comprovado pelos gates\n de CI e pelo relatório de auditoria mais recente.\n\n - **Relatório Completo (Markdown)**: [audit_report.md](./audit_report.md)\n - **Arquivo de Backup**: Disponível na pasta `docs/`\n\n ## 🗂️ Estrutura do projeto\n\n```\nsingu/\n├── src/\n│   ├── App.tsx                  # Rot …",
@@ -273122,7 +273544,7 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 160,
+   "lines": 170,
    "exports": [
     "default tseslint"
    ],
@@ -273135,7 +273557,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 46,
+   "lines": 50,
    "exports": [
     "default defineConfig"
    ],
@@ -273187,6 +273609,983 @@
     "and must not run under vitest. Vitest unit/integration tests live in src/ and"
    ]
   },
+  "docs/arquivo/functions-prod-only/agent-card-generator/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+   "lines": 89,
+   "tables": [
+    {
+     "table": "agents",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "agents": [
+     "id"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/ai-compliance/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/ai-compliance/index.ts",
+   "lines": 145,
+   "calc_fns": [
+    {
+     "name": "generateModelCard",
+     "params": "agent",
+     "body": "const config = agent.config || {}; const riskLevel = config.guardrails?.enabled ? 'limited' : 'high'; return { name: agent.name || 'Nexus Agent', version: agent.version || '1.0', description: config.identity?.description || 'AI agent built with Nexus Agents Studio', intended_use: config.identity?.persona ? `Designed for ${config.identity.persona} tasks in promotional merchandise industry` : 'General purpose AI assistant', limitations: [ 'May generate incorrect information (hallucination)', 'Know …"
+    },
+    {
+     "name": "generateLGPDReport",
+     "params": "agent",
+     "body": "const config = agent.config || {}; const checks = [ { check: 'Consent management', status: !!config.lgpd?.consent_required, detail: config.lgpd?.consent_required ? 'Consent required before processing' : 'No consent mechanism' }, { check: 'Data minimization', status: !!config.memory?.governance?.retention, detail: config.memory?.governance?.retention ? `Data retained for ${config.memory.governance.retention}` : 'No retention policy' }, { check: 'Right to erasure', status: true, detail: 'Supported …"
+    }
+   ]
+  },
+  "docs/arquivo/functions-prod-only/autotrain-config-generator/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/autotrain-config-generator/index.ts",
+   "lines": 162,
+   "calc_fns": [
+    {
+     "name": "generateConfig",
+     "params": "opts",
+     "body": "const trainer = opts.trainer || 'orpo'; const model = opts.base_model || 'meta-llama/Llama-3.1-8B-Instruct'; const peft = opts.use_peft ?? true; const quant = opts.quantization || 'int4'; const colMapping = { sft: { text_column: 'text' }, dpo: { text_column: 'chosen', rejected_text_column: 'rejected', prompt_text_column: 'prompt' }, orpo: { text_column: 'chosen', rejected_text_column: 'rejected', prompt_text_column: 'prompt' } }; return { task: `llm-${trainer}`, base_model: model, project_name: …"
+    },
+    {
+     "name": "generateCLI",
+     "params": "config",
+     "body": "const p = config.params; return `autotrain llm \\\\\\n --train \\\\\\n --model ${config.base_model} \\\\\\n --project-name ${config.project_name} \\\\\\n --data-path ${config.data.path} \\\\\\n --trainer ${config.task.replace('llm-', '')} \\\\\\n --chat-template ${config.data.chat_template} \\\\\\n --epochs ${p.epochs} \\\\\\n --batch-size ${p.batch_size} \\\\\\n --lr ${p.lr} \\\\\\n --block-size ${p.block_size} \\\\\\n --model-max-length ${p.model_max_length} \\\\\\n --warmup-ratio ${p.warmup_ratio} \\\\\\n --gradient-accumulation $ …"
+    }
+   ]
+  },
+  "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+   "lines": 279,
+   "external_urls": [
+    "https://bigquery.googleapis.com/bigquery/v2/projects/${PROJECT}/datasets/${DATASET}/tables/…",
+    "https://bigquery.googleapis.com/bigquery/v2/projects/${PROJECT}/datasets/${DATASET}/…",
+    "https://bigquery.googleapis.com/bigquery/v2/projects/${PROJECT}/…",
+    "https://oauth2.googleapis.com/token"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "SA_EMAIL",
+     "value": "'claude-ai@cnpj-matching.iam.gserviceaccount.com'"
+    },
+    {
+     "name": "PROJECT",
+     "value": "'cnpj-matching'"
+    },
+    {
+     "name": "DATASET",
+     "value": "'cnpj_matching'"
+    }
+   ],
+   "rule_comments": [
+    "FROM \\`${PROJECT}.${DATASET}.matches_${type}\\` LIMIT ${limit}`));"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts",
+   "lines": 146,
+   "external_urls": [
+    "https://bigquery.googleapis.com/bigquery/v2/projects/${SA.project_id}/…",
+    "https://oauth2.googleapis.com/token"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+   "lines": 132,
+   "tables": [
+    {
+     "table": "staging_bitrix_companies",
+     "op": "delete"
+    },
+    {
+     "table": "staging_bitrix_companies",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "staging_bitrix_companies": [
+     "bitrix_id"
+    ]
+   },
+   "env": [
+    "CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "BATCH_SIZE",
+     "value": "50"
+    },
+    {
+     "name": "DELAY_MS",
+     "value": "600"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+   "lines": 368,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active bitrix24 session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'bitrix24').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/bitrix24-proxy/_shared/auth.ts": {
+   "path": "docs/arquivo/functions-prod-only/bitrix24-proxy/_shared/auth.ts",
+   "lines": 52,
+   "exports": [
+    "const corsHeaders"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/bling-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+   "lines": 447,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "external_urls": [
+    "https://www.bling.com.br/Api/v3/oauth/…"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No session for ${provider}: ${error?.message}",
+    "Token pendente para ${s.label}"
+   ],
+   "rule_comments": [
+    "').eq('provider', provider).eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+   "lines": 245,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active cloudflare session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'cloudflare').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/comtele-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+   "lines": 304,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active comtele session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'comtele').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/context-optimizer/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/context-optimizer/index.ts",
+   "lines": 237,
+   "params": [
+    {
+     "name": "CACHE_TTL",
+     "value": "300"
+    }
+   ]
+  },
+  "docs/arquivo/functions-prod-only/cost-calculator/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+   "lines": 113,
+   "tables": [
+    {
+     "table": "model_pricing_v2",
+     "op": "select"
+    },
+    {
+     "table": "usage_records",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "usage_records": [
+     "created_at"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/doc-layout-analyzer/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/doc-layout-analyzer/index.ts",
+   "lines": 219
+  },
+  "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+   "lines": 186,
+   "tables": [
+    {
+     "table": "ragas_scores",
+     "op": "insert"
+    }
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "calc_fns": [
+    {
+     "name": "ragasScore",
+     "params": "prompt, llmUrl, srvKey, wsId",
+     "body": "try { const r = await fetch(llmUrl, { method: \"POST\", headers: { Authorization: `Bearer ${srvKey}`, \"Content-Type\": \"application/json\" }, body: JSON.stringify({ model: \"claude-haiku-4-5-20251001\", provider: \"anthropic\", messages: [ { role: \"system\", content: \"Rate 0.0-1.0. Return ONLY a number.\" }, { role: \"user\", content: prompt } ], temperature: 0, max_tokens: 20, workspace_id: wsId }) }); const result = await r.json(); const txt = result.content || result.choices?.[0]?.message?.content || \"0. …"
+    }
+   ],
+   "percents": [
+    "const overall = faith * 0.3 + rel * 0.25 + prec * 0.2 + rec * 0.15 + corr * 0.1;"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/evolution-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+   "lines": 300,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active evolution session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'evolution').eq('is_active', true).limit(1).single();"
+   ],
+   "side_effects": [
+    "sendWhatsAppAudio"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/evolution-proxy/_shared/auth.ts": {
+   "path": "docs/arquivo/functions-prod-only/evolution-proxy/_shared/auth.ts",
+   "lines": 41,
+   "exports": [
+    "const corsHeaders"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+   "lines": 290,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active ${provider} session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', provider).eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/guardrails-ml/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/guardrails-ml/index.ts",
+   "lines": 243,
+   "external_urls": [
+    "https://api-inference.huggingface.co/models/protectai/…",
+    "https://api-inference.huggingface.co/models/unitary/…"
+   ],
+   "env": [
+    "HUGGINGFACE_API_KEY"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/health-monitor/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+   "lines": 78,
+   "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "companies": [
+     "id"
+    ]
+   },
+   "dyn_from": 1,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/hf-space-tool/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/hf-space-tool/index.ts",
+   "lines": 156,
+   "env": [
+    "HUGGINGFACE_API_KEY"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/hf-toolbox/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/hf-toolbox/index.ts",
+   "lines": 198
+  },
+  "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+   "lines": 291,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "LALAMOVE_WEBHOOK_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'lalamove').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/lalamove-unified/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+   "lines": 533,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "LALAMOVE_WEBHOOK_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active ${provider} session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', provider).eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+   "lines": 300,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "LALAMOVE_WEBHOOK_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active v3 session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'lalamove_v3').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+   "lines": 291,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active leadcontact session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'leadcontact').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/lusha-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+   "lines": 364,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active lusha session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'lusha').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+   "lines": 243,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active mapbox session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'mapbox').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/mcp-query/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+   "lines": 129,
+   "env": [
+    "MCP_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "doc": "mcp-query — Gateway MCP para SUPABASE PROMO LUX V2 Suporta: sql, sql_b64, admin (storage/auth proxy) Autenticação: x-mcp-secret header Deploy: supabase functions deploy mcp-query --project-ref pttzwlbidamibjssqiqb --no-verify-jwt",
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/media-pipeline/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/media-pipeline/index.ts",
+   "lines": 139,
+   "env": [
+    "HUGGINGFACE_API_KEY"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts",
+   "lines": 307,
+   "percents": [
+    "score: Math.min(0.95, 0.7 + ng * 0.05),",
+    "score: Math.min(0.95, 0.7 + ps * 0.05),"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+   "lines": 294,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active phantombuster session: ${error?.message}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'phantombuster').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/product-description-gen/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+   "lines": 124,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+   "lines": 133,
+   "env": [
+    "HUGGINGFACE_API_KEY"
+   ],
+   "errors": [
+    "API ${r.status}: ${e}",
+    "Unknown provider: ${provider}"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
+   "lines": 134,
+   "env": [
+    "HUGGINGFACE_API_KEY"
+   ],
+   "errors": [
+    "Reranker ${r.status}",
+    "Unknown reranker: ${model}"
+   ],
+   "calc_fns": [
+    {
+     "name": "rerank",
+     "params": "query, docs, model, token",
+     "body": "const cfg = RERANKERS[model]; if (!cfg) throw new Error(`Unknown reranker: ${model}`); const pairs = docs.map((d)=>[ query, (d.content || \"\").slice(0, 2048) ]); const scores = []; for(let i = 0; i < pairs.length; i += cfg.maxPairs){ const batch = pairs.slice(i, i + cfg.maxPairs); const r = await fetch(cfg.endpoint, { method: \"POST\", headers: { Authorization: `Bearer ${token}`, \"Content-Type\": \"application/json\" }, body: JSON.stringify({ inputs: batch, parameters: { truncation: true } }) }); if ( …"
+    }
+   ]
+  },
+  "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+   "lines": 432,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "Auth failed on ${gateway}",
+    "No active rodonaves session: ${error?.message}",
+    "Unknown gateway: ${gateway}"
+   ],
+   "rule_comments": [
+    "').eq('provider', 'rodonaves').eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/sentence-similarity/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/sentence-similarity/index.ts",
+   "lines": 215,
+   "percents": [
+    "score: j * 0.4 + l * 0.6,"
+   ]
+  },
+  "docs/arquivo/functions-prod-only/smart-model-router/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/smart-model-router/index.ts",
+   "lines": 202
+  },
+  "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+   "lines": 323,
+   "tables": [
+    {
+     "table": "agent_sessions",
+     "op": "insert"
+    }
+   ],
+   "external_urls": [
+    "https://api.e2b.dev/v1/sandboxes/${box.id}/code/…",
+    "https://api.e2b.dev/v1/sandboxes/…",
+    "https://api.e2b.dev/v1/…"
+   ],
+   "env": [
+    "E2B_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "Server ${sn} not found"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/spot-unified/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+   "lines": 416,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "No active ${provider} session: ${error?.message}",
+    "Portal login failed: no PHPSESSID",
+    "SPOT auth failed: ${data.ErrorMessage || "
+   ],
+   "rule_comments": [
+    "').eq('provider', provider).eq('is_active', true).limit(1).single();"
+   ],
+   "temporal": [
+    "portalSessionExpiry = Date.now() + 20 * 60 * 1000;",
+    "tokenExpiry = Date.now() + 30 * 60 * 1000;"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+   "lines": 143,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "uses_service_role": true
+  },
+  "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
+   "lines": 459,
+   "env": [
+    "XBZ_WEBHOOK_SECRET"
+   ],
+   "params": [
+    {
+     "name": "BASE",
+     "value": "'https://api.minhaxbz.com.br:5001/api/clientes'"
+    }
+   ]
+  },
+  "docs/arquivo/functions-prod-only/xbz-unified/index.ts": {
+   "path": "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
+   "lines": 550,
+   "tables": [
+    {
+     "table": "uapi_sessions",
+     "op": "select"
+    },
+    {
+     "table": "uapi_sessions",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "uapi_sessions": [
+     "id",
+     "is_active",
+     "provider"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "XBZ_WEBHOOK_SECRET"
+   ],
+   "errors": [
+    "No active ${provider} session: ${error?.message}"
+   ],
+   "params": [
+    {
+     "name": "BASE",
+     "value": "'https://api.minhaxbz.com.br:5001'"
+    }
+   ],
+   "rule_comments": [
+    "').eq('provider', provider).eq('is_active', true).limit(1).single();"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
   "e2e/contacts-rapport.spec.ts": {
    "path": "e2e/contacts-rapport.spec.ts",
    "lines": 80,
@@ -273211,7 +274610,7 @@
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "path": "e2e/gap-modules-smoke.spec.ts",
-   "lines": 102,
+   "lines": 111,
    "is_test": true,
    "env": [
     "E2E_BASE_URL",
@@ -348727,10 +350126,91 @@
   }
  },
  "git": {
-  "sha": "1addcd516cfc3c166de4522b29d8802f3d59f6c5",
+  "sha": "ce72e34559d5bd1f41a2405ca808cfe2d8c874ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ce72e34",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)",
+    "files": [
+     "docs/contexto/regras/manual/regras.md"
+    ]
+   },
+   {
+    "sha": "23abc5d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)",
+    "files": [
+     "e2e/gap-modules-smoke.spec.ts"
+    ]
+   },
+   {
+    "sha": "f7b2aad",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)",
+    "files": [
+     "playwright.config.ts"
+    ]
+   },
+   {
+    "sha": "4d3b102",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)",
+    "files": [
+     "docs/arquivo/functions-prod-only/README.md",
+     "docs/arquivo/functions-prod-only/_index.json",
+     "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
+     "docs/arquivo/functions-prod-only/ai-compliance/index.ts",
+     "docs/arquivo/functions-prod-only/autotrain-config-generator/index.ts",
+     "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
+     "docs/arquivo/functions-prod-only/bitrix24-proxy/_shared/auth.ts",
+     "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/context-optimizer/index.ts",
+     "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
+     "docs/arquivo/functions-prod-only/doc-layout-analyzer/index.ts",
+     "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
+     "docs/arquivo/functions-prod-only/evolution-proxy/_shared/auth.ts",
+     "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/guardrails-ml/index.ts",
+     "docs/arquivo/functions-prod-only/health-monitor/index.ts",
+     "docs/arquivo/functions-prod-only/hf-space-tool/index.ts",
+     "docs/arquivo/functions-prod-only/hf-toolbox/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
+     "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/mcp-query/index.ts",
+     "docs/arquivo/functions-prod-only/media-pipeline/index.ts",
+     "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts",
+     "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
+     "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
+     "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
+     "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
+     "docs/arquivo/functions-prod-only/sentence-similarity/index.ts",
+     "docs/arquivo/functions-prod-only/smart-model-router/index.ts",
+     "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
+     "docs/arquivo/functions-prod-only/spot-unified/index.ts",
+     "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
+     "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
+     "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
+     "eslint.config.js"
+    ]
+   },
    {
     "sha": "1addcd5",
     "date": "2026-12-08",
@@ -349654,60 +351134,16 @@
      "src/hooks/useCarteiraParada.ts",
      "src/pages/Insights.tsx"
     ]
-   },
-   {
-    "sha": "2955ba4",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: aba de oportunidades da carteira em Customer Success (#535)",
-    "files": [
-     "src/components/customer-success/OportunidadesCarteiraPanel.tsx",
-     "src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx",
-     "src/hooks/useOportunidadesCarteira.ts",
-     "src/pages/CustomerSuccess.tsx"
-    ]
-   },
-   {
-    "sha": "3fcbb0d",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: aba de pendências na tela de Cadastro (#532)",
-    "files": [
-     "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
-     "src/hooks/usePendenciasCadastro.ts",
-     "src/pages/Cadastro.tsx",
-     "src/pages/cadastro/PendenciasPanel.tsx"
-    ]
-   },
-   {
-    "sha": "b316fa2",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: aba de risco de churn na tela de Customer Success (#531)",
-    "files": [
-     "src/components/customer-success/RiscoChurnPanel.tsx",
-     "src/hooks/__tests__/useRiscoChurn.contract.test.tsx",
-     "src/hooks/useRiscoChurn.ts",
-     "src/pages/CustomerSuccess.tsx"
-    ]
-   },
-   {
-    "sha": "7df818b",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: painel de empresas por score na tela de Lead Scoring (#530)",
-    "files": [
-     "src/components/lead-scoring/PainelEmpresasPorScore.tsx",
-     "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
-     "src/hooks/useEmpresasPorScore.ts",
-     "src/pages/LeadScoring.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
     6
+   ],
+   [
+    "docs/contexto/regras/manual/regras.md",
+    4
    ],
    [
     ".github/workflows/ci.yml",
@@ -349718,8 +351154,12 @@
     3
    ],
    [
-    "docs/contexto/regras/manual/regras.md",
-    3
+    "e2e/gap-modules-smoke.spec.ts",
+    2
+   ],
+   [
+    "eslint.config.js",
+    2
    ],
    [
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
@@ -349775,14 +351215,6 @@
    ],
    [
     "docs/qa/functions-authenticated-allowlist.md",
-    2
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
-    2
-   ],
-   [
-    "scripts/orphan-modules-baseline.json",
     2
    ]
   ]

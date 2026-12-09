@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "feat(bitrix): importador das atividades do Bitrix para interactions (#599)",
-   "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)",
-   "fix: corrige os 28 alertas de code scanning (issue #218) (#587)",
-   "feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)",
-   "feat(contatos): campos pessoais da ficha (time, signo, RG, CNH, saúde...) e importador do Bitrix (#596)"
+   "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)",
+   "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)",
+   "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)",
+   "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)",
+   "feat(bitrix): importador das atividades do Bitrix para interactions (#599)"
   ]
  },
  "pr_template": null,

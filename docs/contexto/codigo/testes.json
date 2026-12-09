@@ -45,9 +45,9 @@
   {
    "arquivo": "e2e/gap-modules-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 102,
+   "linhas": 111,
    "testa": [],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
