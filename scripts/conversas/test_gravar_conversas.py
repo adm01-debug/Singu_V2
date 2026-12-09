@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fontes_conversas import FonteZapp  # noqa: E402
-from gravar_conversas import aplicar  # noqa: E402
+from gravar_conversas import aplicar, aplicar_candidatos  # noqa: E402
 
 try:
     import psycopg
@@ -20,7 +20,7 @@ except ImportError:  # pragma: no cover
     psycopg = None
 
 FIXTURE_SINGU = r"""
-create table companies (id uuid primary key default gen_random_uuid());
+create table companies (id uuid primary key default gen_random_uuid(), deleted_at timestamptz);
 create table contacts (id uuid primary key default gen_random_uuid(), user_id uuid, company_id uuid references companies(id),
   first_name text, last_name text, cargo text, role_title text, nome_tratamento varchar, assinatura_contato varchar,
   extra_data jsonb, deleted_at timestamptz);
@@ -106,6 +106,42 @@ class Banco(unittest.TestCase):
         self.assertEqual(c.execute("select event_type from people_intelligence_events").fetchall(), [("company_change",)])
         r2 = aplicar(c, [linha(sem_nome)])  # 2ª rodada: idempotente
         self.assertEqual(r2, {"contatos_alterados": 0, "sem_mudanca": 1})
+
+    def test_aplicar_media_candidatos(self):
+        c = self.conn
+        c.execute(FIXTURE_SINGU)
+        emp, apagada, outra = (c.execute("insert into companies default values returning id::text").fetchone()[0] for _ in range(3))
+        c.execute("update companies set deleted_at = now() where id = %s", (apagada,))
+        alvo = c.execute("""insert into contacts (first_name, cargo, extra_data)
+            values ('Sem nome', '', '{"descoberta_conversas": {"fonte": "velha"}, "x": 1}') returning id::text""").fetchone()[0]
+        cheio = c.execute("insert into contacts (first_name, cargo, company_id) values ('Bruno', 'Diretor', %s) returning id::text",
+                          (outra,)).fetchone()[0]
+        so_apagada = c.execute("insert into contacts (first_name) values ('Carla') returning id::text").fetchone()[0]
+
+        def ln(cid, campo, valor, conf="média", comp="", aplic="sim", sit="preenche_vazio"):
+            return {"contact_id": cid, "chave": "6299990000", "campo": campo, "valor_proposto": valor, "company_id": comp,
+                    "confianca": conf, "fontes": "ia_sonnet", "n": "1", "prova": "p", "situacao": sit, "aplicavel_media": aplic}
+
+        linhas = [ln(alvo, "empresa", "Empresa X", comp=emp), ln(alvo, "nome", "Ana Paula Lima", conf="alta"),
+                  ln(alvo, "cargo", "Compras", conf="baixa", aplic="nao"),  # baixa: não grava
+                  ln(cheio, "empresa", "Outra", comp=emp), ln(cheio, "cargo", "Compras"),  # já preenchidos: não sobrescreve
+                  ln(so_apagada, "empresa", "Apagada", comp=apagada),  # empresa apagada: pula
+                  ln(so_apagada, "cargo", "", sit="pessoa_fisica", aplic="nao")]
+        r = aplicar_candidatos(c, linhas)
+        self.assertEqual(r, {"contatos_alterados": 1, "sem_mudanca": 1, "empresa_inexistente": 1})
+        fn, ln_, cargo, comp, extra = c.execute("select first_name, last_name, cargo, company_id::text, extra_data from contacts where id = %s",
+                                                (alvo,)).fetchone()
+        self.assertEqual((fn, ln_, cargo, comp), ("Ana", "Paula Lima", "", emp))
+        rastro = extra["descoberta_conversas"]
+        self.assertEqual((rastro["campos"]["empresa"]["nivel"], rastro["campos"]["nome"]["nivel"]), ("média", "alta"))
+        self.assertEqual((rastro["anterior"], rastro["fonte"], extra["x"]), ({"fonte": "velha"}, "extrator_conversas_ia_whaticket", 1))
+        self.assertNotIn("cargo", rastro["campos"])
+        self.assertEqual(c.execute("select first_name, cargo, company_id::text from contacts where id = %s", (cheio,)).fetchone(),
+                         ("Bruno", "Diretor", outra))
+        self.assertIsNone(c.execute("select company_id from contacts where id = %s", (so_apagada,)).fetchone()[0])
+        self.assertEqual(c.execute("select event_type, contact_id::text from people_intelligence_events").fetchall(),
+                         [("company_change", alvo)])
+        self.assertEqual(aplicar_candidatos(c, linhas[:2])["contatos_alterados"], 0)  # 2ª rodada: idempotente
 
     def test_conector_zapp(self):
         c = self.conn
