@@ -97,7 +97,7 @@ Callable sem sessão via token/slug; RLS por token dentro da função.
 | `search_interactions_unaccent(uuid, text, integer)` | `useGlobalSearch` |
 | `search_products_semantic(uuid, text, integer, real)` | `useProductSearch` |
 
-### 📊 Analytics/KPIs por usuário (authenticated) — 6
+### 📊 Analytics/KPIs por usuário (authenticated) — 7
 | Função | Consumo |
 |---|---|
 | `compute_account_health(uuid)` | Dashboard CS |
@@ -106,6 +106,7 @@ Callable sem sessão via token/slug; RLS por token dentro da função.
 | `get_connection_metrics(uuid)` | `/admin/conexoes` |
 | `get_marketing_funnel_stats(uuid, date, date)` | Marketing dashboard |
 | `get_score_explicability(uuid)` | `WhyScoreDrawer` |
+| `predict_churn(uuid)` | Previsão de churn do contato (DEFINER: grava em `churn_predictions`; exige `assert_contact_access`) |
 
 ### 🧠 Gaps comportamentais (authenticated) — 4
 | Função | Consumo |

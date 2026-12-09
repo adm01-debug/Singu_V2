@@ -3,7 +3,7 @@ import { usePrefetch } from "@/components/navigation/PrefetchLink";
 import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
-  PackagePlus, ListChecks, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
+  PackagePlus, ListChecks, RefreshCw, FileDown, FolderKanban, Shuffle, CalendarCheck, Wrench, Handshake, FileText, BellRing, DatabaseZap, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -75,6 +75,18 @@ const navSections = [
       { title: "Territórios", url: "/territorios", icon: Globe },
       { title: "Novidades de produtos", url: "/novidades-produtos", icon: PackagePlus },
       { title: "Tarefas de vendas", url: "/tarefas-vendas", icon: ListChecks },
+      { title: "Meu dia", url: "/meu-dia", icon: CalendarCheck },
+      { title: "Recálculos", url: "/recalculos", icon: RefreshCw },
+      { title: "Exportações e auditoria", url: "/exportacoes", icon: FileDown },
+      { title: "Agenda e documentos", url: "/agenda-documentos", icon: FolderKanban },
+      { title: "Oportunidades", url: "/oportunidades", icon: Handshake },
+      { title: "Cadências e automações", url: "/cadencias-automacoes", icon: Workflow },
+      { title: "Modelos e webhooks", url: "/modelos-webhooks", icon: FileText },
+      { title: "Relatórios agendados", url: "/relatorios-agendados", icon: CalendarClock },
+      { title: "Central de notificações", url: "/central-notificacoes", icon: BellRing },
+      { title: "Carteira em lote", url: "/carteira-lote", icon: Layers },
+      { title: "Qualidade do cadastro", url: "/qualidade-cadastro", icon: DatabaseZap },
+      { title: "Avaliação de parceiros", url: "/avaliacao-parceiros", icon: Truck },
       { title: "Otimização de territórios", url: "/territory-optimization", icon: MapPin },
       { title: "Rodízio", url: "/rodizio", icon: Users },
       { title: "Aprovações Follow-up", url: "/aprovacoes-follow-up", icon: MessageSquareCheck },
@@ -124,6 +136,10 @@ const adminSection = {
     { title: "Contas do Workspace", url: "/admin/workspaces", icon: Building },
     { title: "Qualidade cadastral", url: "/admin/qualidade-cadastral", icon: FileWarning },
     { title: "Carteira e estrutura", url: "/admin/carteira", icon: Briefcase },
+    { title: "Rotinas do sistema", url: "/admin/sistema", icon: Wrench },
+    { title: "Console de dados", url: "/admin/console-dados", icon: DatabaseZap },
+    { title: "Rotinas de parceiros", url: "/parceiros-rotinas", icon: Truck },
+    { title: "Ações do rodízio", url: "/rodizio-acoes", icon: Shuffle },
   ],
 };
 

@@ -21,6 +21,8 @@ export interface RelatorioParam {
   padrao?: string;
   opcoes?: { valor: string; rotulo: string }[];
   ajuda?: string;
+  /** Para `date` em parâmetros timestamptz de fim de período: envia 23:59:59.999 local para incluir o último dia. */
+  fimDoDia?: boolean;
 }
 
 export type Dominio =
@@ -131,7 +133,7 @@ export const RELATORIOS_CURADOS: Relatorio[] = [
   r('get_interaction_stats', 'Estatísticas de interações', 'Interações e canais', 'Volume e tipos de interação.', [dias()]),
   r('get_interactions_analysis', 'Análise de interações', 'Interações e canais', 'Interações detalhadas no período.', [dias()]),
   r('get_interactions_report', 'Relatório de interações', 'Interações e canais', 'Interações por período com quebra por tipo e canal.', [
-    { nome: 'p_start_date', rotulo: 'De', tipo: 'date' }, { nome: 'p_end_date', rotulo: 'Até', tipo: 'date' }, vendedor()]),
+    { nome: 'p_start_date', rotulo: 'De', tipo: 'date' }, { nome: 'p_end_date', rotulo: 'Até', tipo: 'date', fimDoDia: true }, vendedor()]),
   r('get_interaction_counts_by_type', 'Interações por tipo', 'Interações e canais', 'Contagem por tipo; opcionalmente de uma empresa.', [empresa(false)]),
   r('get_response_time_analysis', 'Tempo de resposta', 'Interações e canais', 'Quanto demoramos para responder.', [dias()]),
   r('get_channel_effectiveness', 'Efetividade por canal', 'Interações e canais', 'Qual canal converte melhor.', [dias('90')]),

@@ -1,3 +1,4 @@
+import { lerResultadoFavorito, validarFavorito } from '@/hooks/notificacoesEventosRegras';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -59,22 +60,14 @@ export function useFavoriteEntities(type: FavoriteEntityType, options: { enabled
   const toggle = useMutation({
     mutationFn: async (entityId: string) => {
       if (!user) throw new Error('Not authenticated');
-      const isFav = favorites.some(f => f.entityId === entityId);
-      if (isFav) {
-        const { error } = await supabase
-          .from('favorites')
-          .delete()
-          .eq('user_id', user.id)
-          .eq('entity_type', type)
-          .eq('entity_id', entityId);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from('favorites')
-          .insert([{ user_id: user.id, entity_type: type, entity_id: entityId }]);
-        if (error) throw error;
-      }
-      return { entityId, added: !isFav };
+      const v = validarFavorito(type, entityId, user.id);
+      // toggle_favorite decide no banco se adiciona ou remove (evita corrida entre abas)
+      const { data, error } = await supabase.rpc('toggle_favorite', {
+        p_entity_type: v.tipo, p_entity_id: v.entidadeId, p_user_id: v.userId,
+      });
+      if (error) throw error;
+      const isFavNow = lerResultadoFavorito(data);
+      return { entityId, added: isFavNow };
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: [FAVORITES_QUERY_KEY, type] });
