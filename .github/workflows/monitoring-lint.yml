@@ -20,9 +20,16 @@ on:
 permissions:
   contents: read
 
+# Sem grupo, cada push deixava a execucao anterior correndo em paralelo com a nova.
+# Nao toca o banco; o que se economiza aqui e runner, nao conexao.
+concurrency:
+  group: monitoring-lint-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   promtool:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: promtool check rules
@@ -32,6 +39,7 @@ jobs:
 
   amtool:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: amtool check-config
@@ -41,6 +49,7 @@ jobs:
 
   runbook-coverage:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: check-runbook-coverage
@@ -48,6 +57,7 @@ jobs:
 
   secret-leak-scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: scan for hardcoded secrets

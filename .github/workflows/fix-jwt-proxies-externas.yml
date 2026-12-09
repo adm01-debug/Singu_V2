@@ -15,9 +15,17 @@ on:
 permissions:
   contents: read
 
+# Escreve na API de administracao do projeto (verify_jwt das 23 proxies). Duas execucoes
+# simultaneas disputariam a mesma configuracao: a segunda espera, nunca cancela a primeira
+# no meio de uma escrita.
+concurrency:
+  group: fix-jwt-proxies-externas
+  cancel-in-progress: false
+
 jobs:
   fix-verify-jwt:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Verificar SUPABASE_ACCESS_TOKEN
         run: |

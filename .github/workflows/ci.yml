@@ -11,6 +11,16 @@ on:
 # usuario E2E, execucoes simultaneas disputavam o advisory lock `singu-rls-gate` e o login,
 # derrubando o job de PRs que nem tocavam no codigo em questao.
 # cancel-in-progress so em PR: um run de push em main nunca e cancelado.
+#
+# ATENCAO — por que este grupo NAO resolve a saturacao do pooler, medido em 09/12:
+# o grupo e por `github.ref`, logo N PRs abertas = N grupos = N execucoes simultaneas.
+# Com 45 refs de PR ativas houve 61 execucoes de CI em 12,7 h, cada uma abrindo 65
+# transacoes (uma por arquivo de tests/rls/) que esperavam ate 180s pelo advisory
+# lock `singu-rls-gate` segurando uma conexao do pooler. O Supavisor tem
+# max_connections=60: o pool esgotava, o psql morria com ECHECKOUTTIMEOUT e o
+# PostgREST passava a devolver PGRST002 — ou seja, a CI derrubava a producao.
+# Por isso os gates que consultam o banco de producao sairam do caminho de PR
+# (ver os `if:` abaixo) e rodam no push em main, onde o grupo ja serializa.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -39,6 +49,9 @@ jobs:
 
   build-and-test:
     runs-on: ubuntu-latest
+    # Sem isto o job herdava o limite padrao de 6 h do GitHub: um login E2E pendurado
+    # num banco saturado segurava conexoes do pooler por horas em cada execucao.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
         with:
@@ -83,6 +96,14 @@ jobs:
 
       - name: Validar falhas de coleta nos gates de RLS e publicação
         run: node --test scripts/check-publish-gates.test.mjs scripts/check-rls-profiles.test.mjs scripts/check-deploy-timeout.test.mjs scripts/check-supabase-project-ref.test.mjs
+
+      - name: Validar o comportamento dos gates de banco sem banco nenhum
+        # Os dois usam psql/node/sleep falsos no PATH: rodam em toda PR, sem conexao.
+        # Antes de 09/12 o psql-com-retry_test.sh existia no repositorio e nunca era
+        # executado por ninguem — um teste que nao roda nao e uma garantia.
+        run: |
+          bash scripts/migration/verify/psql-com-retry_test.sh
+          bash tests/rls/run-parada-antecipada_test.sh
 
       - name: Preparar Deno para os testes das funções
         uses: denoland/setup-deno@v2
@@ -141,7 +162,14 @@ jobs:
           exit "$missing"
 
       - name: Invalid indexes guard (public.*)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
+        # Consulta o banco de PRODUCAO. Fora do caminho de PR desde 09/12: com uma
+        # execucao por PR aberta o pool de 60 conexoes do Supavisor esgotava e a
+        # producao caia (ver a nota no `concurrency:` no topo). Este workflow so tem dois
+        # gatilhos (push em main e pull_request), entao na pratica isto quer dizer:
+        # roda em TODO push na main, antes do deploy. Nenhuma divergencia chega a
+        # producao sem passar por aqui; o que se perde e a deteccao durante a PR, que
+        # volta quando o gate tiver banco efemero proprio (ver a decisao do dono).
+        if: ${{ github.event_name != 'pull_request' }}
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGPORT: ${{ secrets.PGPORT }}
@@ -208,7 +236,14 @@ jobs:
         run: npm run test:coverage
 
       - name: Run RLS matrix tests (anon / user_a / user_b / user_admin)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
+        # Consulta o banco de PRODUCAO. Fora do caminho de PR desde 09/12: com uma
+        # execucao por PR aberta o pool de 60 conexoes do Supavisor esgotava e a
+        # producao caia (ver a nota no `concurrency:` no topo). Este workflow so tem dois
+        # gatilhos (push em main e pull_request), entao na pratica isto quer dizer:
+        # roda em TODO push na main, antes do deploy. Nenhuma divergencia chega a
+        # producao sem passar por aqui; o que se perde e a deteccao durante a PR, que
+        # volta quando o gate tiver banco efemero proprio (ver a decisao do dono).
+        if: ${{ github.event_name != 'pull_request' }}
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGPORT: ${{ secrets.PGPORT }}
@@ -221,7 +256,14 @@ jobs:
         run: bash tests/rls/run.sh
 
       - name: RLS coverage (public.* tables must have RLS + policy)
-        if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
+        # Consulta o banco de PRODUCAO. Fora do caminho de PR desde 09/12: com uma
+        # execucao por PR aberta o pool de 60 conexoes do Supavisor esgotava e a
+        # producao caia (ver a nota no `concurrency:` no topo). Este workflow so tem dois
+        # gatilhos (push em main e pull_request), entao na pratica isto quer dizer:
+        # roda em TODO push na main, antes do deploy. Nenhuma divergencia chega a
+        # producao sem passar por aqui; o que se perde e a deteccao durante a PR, que
+        # volta quando o gate tiver banco efemero proprio (ver a decisao do dono).
+        if: ${{ github.event_name != 'pull_request' }}
         env:
           PGHOST: ${{ secrets.PGHOST }}
           PGPORT: ${{ secrets.PGPORT }}

@@ -27,9 +27,18 @@ on:
 permissions:
   contents: read
 
+# Este guard faz login no projeto de PRODUCAO e varre as tabelas pelo PostgREST, com o
+# MESMO usuario de teste em toda execucao. Sem grupo, cada push numa PR somava uma
+# varredura simultanea sobre o pool de 60 conexoes do Supavisor — parte do incidente de
+# 09/12 (ECHECKOUTTIMEOUT / PGRST002). Push em main e o agendado nunca sao cancelados.
+concurrency:
+  group: rls-exposure-guard-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   rls-baseline:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:

@@ -47,19 +47,31 @@ for m in "${PENDING[@]}"; do
   NORMALIZED+=("$WORK/migration_$name")
 done
 
+# Padrao de indisponibilidade do banco (pooler/PostgREST), nao de resultado do fixture.
+# Em uma so definicao: o retry por arquivo e a parada antecipada leem a mesma lista.
+INFRA_RE='deadlock detected|lock timeout|ECHECKOUTTIMEOUT|unable to check out connection|PGRST002|could not connect to server|server closed the connection|connection to server .* failed'
+
 FAILED=(); SKIPPED=(); PASSED=0
+BANCO_FORA=''
 for f in "$TESTS"/*.sql; do
   name="$(basename "$f")"
   [ "$name" = "schema.sql" ] && continue
   node "$TESTS/prepare-sql.mjs" fixture "$f" > "$WORK/body_$name"
   {
     echo 'BEGIN;'
-    echo "SET LOCAL lock_timeout = '180s';"
-    # statement_timeout tem de cobrir os 180s de lock_timeout ANTES do advisory lock:
-    # com o default da role (menor que 180s) a espera pelo lock morria como
-    # "canceling statement due to statement timeout", mensagem que o retry abaixo
-    # não reconhece — a execução falhava em vez de tentar de novo.
-    echo "SET LOCAL statement_timeout = '190s';"
+    # Espera pelo advisory lock. Era 180s, dimensionado para a disputa de ate 45
+    # execucoes simultaneas de CI; essa disputa saiu na raiz em 09/12 (os gates de
+    # banco deixaram o caminho de PR), e 180s por arquivo x 65 arquivos x 3 tentativas
+    # significava, no pior caso, uma conexao do pooler presa por ~10 min por arquivo —
+    # com max_connections=60 era isso que esgotava o pool e derrubava a producao.
+    # Com uma execucao por vez o lock esta livre de imediato; 30s cobre so a disputa
+    # com o trafego real do banco. Diminuir aqui e seguro: o que falta vira retry.
+    echo "SET LOCAL lock_timeout = '30s';"
+    # INVARIANTE: statement_timeout tem de ser MAIOR que o lock_timeout acima. Com o
+    # default da role (menor) a espera pelo lock morria como "canceling statement due
+    # to statement timeout", mensagem que o retry abaixo nao reconhece — a execucao
+    # falhava em vez de tentar de novo. Mexeu num, mexa no outro.
+    echo "SET LOCAL statement_timeout = '40s';"
     # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
     # improvisados: o fixture roda em savepoint revertido, sem deixar tabela temporaria
     # public.zz_* visivel para a verificacao de cobertura (que falhava com a tabela de
@@ -76,12 +88,22 @@ for f in "$TESTS"/*.sql; do
   } > "$WORK/run_$name"
 
   ok=0
+  infra=''
   for attempt in 1 2 3; do
     if (cd "$TESTS" && "${PSQL[@]}" -f "$WORK/run_$name") > "$WORK/out_$name" 2>&1; then ok=1; break; fi
     # Falha passageira de conexao/pooler tambem merece nova tentativa: nao e o resultado
     # do fixture, e o gate nao pode reprovar por indisponibilidade do banco.
-    grep -qE 'deadlock detected|lock timeout|ECHECKOUTTIMEOUT|unable to check out connection|PGRST002|could not connect to server|server closed the connection|connection to server .* failed' "$WORK/out_$name" || break
-    echo "↻  $name: indisponibilidade do banco ou conflito de lock — tentativa $((attempt + 1))"; sleep 5
+    grep -qE "$INFRA_RE" "$WORK/out_$name" || break
+    infra=1
+    # Nao espera depois da ULTIMA tentativa: aquele sleep nao precede nada. Era assim
+    # no original (3 esperas de 5s para 3 tentativas) e so custava 5s; com a espera
+    # crescente custaria 25s por arquivo, atrasando justamente o relato do erro.
+    [ "$attempt" -lt 3 ] || break
+    # Espera crescente (5s, 15s): a espera fixa de 5s devolvia carga a um pool que
+    # ainda estava esgotado, e o retry virava parte do problema que tenta contornar.
+    espera=$((attempt * 10 - 5))
+    echo "↻  $name: indisponibilidade do banco ou conflito de lock — tentativa $((attempt + 1)) em ${espera}s"
+    sleep "$espera"
   done
   if [ "$ok" = 1 ]; then
     if grep -q 'SKIP:' "$WORK/out_$name"; then
@@ -92,8 +114,22 @@ for f in "$TESTS"/*.sql; do
     fi
   else
     FAILED+=("$name"); echo "❌ $name FALHOU"; cat "$WORK/out_$name"
+    # Banco fora nao se conserta percorrendo os arquivos restantes: cada um seria mais
+    # 3 tentativas e mais conexoes sobre um pool ja esgotado — foi assim que o gate
+    # passou de vitima a causa. Para aqui e diz o que e, sem mascarar como falha de RLS.
+    if [ -n "$infra" ]; then BANCO_FORA="$name"; break; fi
   fi
 done
+
+if [ -n "$BANCO_FORA" ]; then
+  # Contado por glob, nao por `ls | grep -c`: sob `set -euo pipefail` um grep sem acerto
+  # devolve 1 e mataria o script exatamente no caminho de erro que ele tenta reportar.
+  total=0
+  for g in "$TESTS"/*.sql; do [ "$(basename "$g")" = 'schema.sql' ] || total=$((total + 1)); done
+  restantes=$(( total - PASSED - ${#SKIPPED[@]} - ${#FAILED[@]} ))
+  echo "::error::Banco indisponivel em $BANCO_FORA depois de 3 tentativas — gate interrompido com $restantes arquivo(s) sem rodar. Nao e divergencia de RLS: ver o pool do Supavisor (max_connections=60) e as execucoes simultaneas de CI."
+  exit 1
+fi
 
 echo "Resumo: ${PASSED} OK, ${#SKIPPED[@]} pulado(s), ${#FAILED[@]} falha(s)"
 for s in "${SKIPPED[@]}"; do echo "::warning::RLS $s"; done
