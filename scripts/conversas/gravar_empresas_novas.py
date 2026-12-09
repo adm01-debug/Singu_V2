@@ -73,7 +73,7 @@ def fmt_cnpj(d: str) -> str:
 
 
 def _rastro(it: dict, agora: str) -> str:
-    return json.dumps({"fonte": "conversas_whaticket", "em": agora, "data_base_receita": it["data_base"],
+    return json.dumps({"fonte": it.get("fonte") or "conversas_whaticket", "em": agora, "data_base_receita": it["data_base"],
                        "cnpj_origem": it["cnpj_origem"], "cnpj_confianca": it["cnpj_confianca"], "nome_citado": it["nome_citado"],
                        "papeis": it["papeis"], "papel_fonte": it["papel_fonte"], "papel_confianca": it["papel_confianca"],
                        "contatos": len(it["contatos"])}, ensure_ascii=False)

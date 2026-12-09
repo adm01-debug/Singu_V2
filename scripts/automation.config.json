@@ -914,6 +914,14 @@
       "reason": "Importa os smart processes de cadastro do Bitrix24 (1316 clientes, 1320 fornecedores, 1324 transportadoras, 1328 stakeholders) para companies, suppliers, carriers e company_stakeholder_map pelo CNPJ ou id do Bitrix, só em campo vazio e sem criar empresa. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. O dispatcher não executa esta operação."
 },
 {
+      "id": "manual-bitrix-ligar-leads",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/ligar_leads_bitrix.py", "scripts/bitrix/ligar_leads_regras.py", "scripts/bitrix/ligar_leads_receita.py", "scripts/bitrix/gravar_ligar_leads.py", "scripts/bitrix/test_ligar_leads.py"],
+      "manual": ["python3", "scripts/bitrix/ligar_leads_bitrix.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Liga os leads do Bitrix (public.leads) aos contatos e empresas do Singu (só vínculo vazio, fonte e confiança), propõe criar a empresa (Receita, cliente sem dono) e o contato que faltam e mede as atividades de lead que passam a entrar. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava o plano conferido. O dispatcher não executa esta operação."
+},
+{
       "id": "manual-bitrix-importar-atividades",
       "kind": "legacy",
       "files": ["scripts/bitrix/importar_atividades_bitrix.py", "scripts/bitrix/atividades_bitrix_mapa.py", "scripts/bitrix/test_importar_atividades_bitrix.py", "scripts/bitrix/test_gravacao_atividades_pg.py"],
