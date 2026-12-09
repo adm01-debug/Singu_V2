@@ -40,6 +40,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/qualidade-cadastro': 'Qualidade do cadastro',
   '/avaliacao-parceiros': 'Avaliação de parceiros',
   '/admin/carteira': 'Carteira e estrutura comercial',
+  '/admin/sistema': 'Rotinas do sistema',
   '/empresas/lixeira': 'Empresas excluídas',
   '/aprovacoes-follow-up': 'Aprovações de follow-up',
   '/territory-optimization': 'Otimização de territórios',

@@ -61,7 +61,7 @@ export function validarGrupoNovo(nome: string): string | null {
   return null;
 }
 
-async function mensagemDaEdge(error: unknown): Promise<string> {
+export async function mensagemDaEdge(error: unknown): Promise<string> {
   const ctx = (error as { context?: Response } | null)?.context;
   if (ctx && typeof ctx.json === 'function') {
     try {

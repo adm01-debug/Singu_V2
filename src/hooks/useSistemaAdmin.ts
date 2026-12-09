@@ -1,0 +1,78 @@
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
+import { toast } from 'sonner';
+import { mensagemDaEdge } from '@/hooks/useCarteiraAdmin';
+import { logger } from '@/lib/logger';
+
+export type AcaoSistema =
+  | { acao: 'verificar_sla' }
+  | { acao: 'alertas_inatividade'; dias: number }
+  | { acao: 'oportunidades_cross_sell'; limite: number }
+  | { acao: 'oportunidades_upsell'; limite: number }
+  | { acao: 'previsao_historica'; meses: number }
+  | { acao: 'duplicatas_cnpj' }
+  | { acao: 'normalizar_cnpj'; simular: boolean; confirmar?: boolean }
+  | { acao: 'processar_acoes_agendadas'; lote: number }
+  | { acao: 'limpar_notificacoes'; dias: number; confirmar: boolean }
+  | { acao: 'limpar_auditoria'; dias: number; confirmar: boolean }
+  | { acao: 'limpar_orfaos'; confirmar: boolean }
+  | { acao: 'ajustar_estoque'; produto_id: string; variacao: number; motivo: string };
+
+export const PALAVRA_CONFIRMACAO = 'APAGAR';
+
+/** Inteiro dentro de [min, max]; devolve a mensagem de erro ou null. */
+export function validarInteiro(valor: string, rotulo: string, min: number, max: number): string | null {
+  const n = Number(valor);
+  if (valor.trim() === '' || !Number.isInteger(n)) return `"${rotulo}" precisa ser um número inteiro.`;
+  if (n < min || n > max) return `"${rotulo}" vai de ${min} a ${max}.`;
+  return null;
+}
+
+/** Limpezas que apagam dados exigem digitar a palavra de confirmação (maiúsculas ou minúsculas). */
+export function confirmouLimpeza(digitado: string): boolean {
+  return digitado.trim().toUpperCase() === PALAVRA_CONFIRMACAO;
+}
+
+export interface EstoqueInput { produtoId: string; variacao: string; motivo: string }
+
+export function validarEstoque(i: EstoqueInput): string | null {
+  if (!i.produtoId) return 'Escolha o produto.';
+  const erro = validarInteiro(i.variacao, 'Variação', -100000, 100000);
+  if (erro) return erro;
+  if (Number(i.variacao) === 0) return 'A variação de estoque não pode ser zero.';
+  if (i.motivo.trim().length < 5) return 'Explique o motivo do ajuste (ao menos 5 caracteres).';
+  if (i.motivo.trim().length > 200) return 'O motivo pode ter no máximo 200 caracteres.';
+  return null;
+}
+
+export function useExecutarRotina() {
+  return useMutation({
+    mutationFn: async (acao: AcaoSistema) => {
+      const t0 = performance.now();
+      const { data, error } = await supabase.functions.invoke<{ acao: string; resultado: unknown }>('sistema-admin', { body: acao });
+      if (error) throw new Error(await mensagemDaEdge(error));
+      return { resultado: data?.resultado ?? null, ms: Math.round(performance.now() - t0) };
+    },
+    onError: (e) => {
+      logger.error('[sistema-admin] falha', e);
+      toast.error(e instanceof Error ? e.message : 'Não foi possível executar a rotina.');
+    },
+  });
+}
+
+export function useProdutosEstoque(termo: string) {
+  const { user } = useAuth();
+  const q = termo.trim();
+  return useQuery({
+    queryKey: ['produtos-estoque', q],
+    enabled: !!user && q.length >= 2,
+    staleTime: 30_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('products').select('id, name, sku, stock_qty')
+        .or(`name.ilike.%${q.replace(/[(),%*\\]/g, ' ')}%,sku.ilike.%${q.replace(/[(),%*\\]/g, ' ')}%`).limit(10);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}

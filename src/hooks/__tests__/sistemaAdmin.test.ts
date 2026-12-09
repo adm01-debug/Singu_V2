@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+import { PALAVRA_CONFIRMACAO, confirmouLimpeza, validarEstoque, validarInteiro } from '../useSistemaAdmin';
+
+describe('rotinas do sistema (admin)', () => {
+  it('inteiro dentro da faixa', () => {
+    expect(validarInteiro('', 'Dias', 7, 365)).toMatch(/inteiro/);
+    expect(validarInteiro('7.5', 'Dias', 7, 365)).toMatch(/inteiro/);
+    expect(validarInteiro('3', 'Dias', 7, 365)).toMatch(/7 a 365/);
+    expect(validarInteiro('366', 'Dias', 7, 365)).toMatch(/7 a 365/);
+    expect(validarInteiro('30', 'Dias', 7, 365)).toBeNull();
+  });
+  it('limpeza só com a palavra de confirmação', () => {
+    expect(confirmouLimpeza('')).toBe(false);
+    expect(confirmouLimpeza('apagar tudo')).toBe(false);
+    expect(confirmouLimpeza(' apagar ')).toBe(true);
+    expect(confirmouLimpeza(PALAVRA_CONFIRMACAO)).toBe(true);
+  });
+  it('estoque: produto, variação diferente de zero e motivo', () => {
+    const ok = { produtoId: 'p1', variacao: '-5', motivo: 'Inventário de dezembro' };
+    expect(validarEstoque(ok)).toBeNull();
+    expect(validarEstoque({ ...ok, produtoId: '' })).toMatch(/produto/);
+    expect(validarEstoque({ ...ok, variacao: '0' })).toMatch(/zero/);
+    expect(validarEstoque({ ...ok, variacao: '1.5' })).toMatch(/inteiro/);
+    expect(validarEstoque({ ...ok, variacao: '100001' })).toMatch(/100000/);
+    expect(validarEstoque({ ...ok, motivo: 'abc' })).toMatch(/motivo/);
+  });
+});
