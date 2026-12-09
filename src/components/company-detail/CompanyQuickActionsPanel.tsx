@@ -13,6 +13,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { CompanyStructureCard } from '@/components/company-detail/CompanyStructureCard';
 import { CompanyCommercialActionsCard } from '@/components/company-detail/CompanyCommercialActionsCard';
 import { useVendedores } from '@/hooks/useBibliotecaRelatorios';
 import {
@@ -142,6 +143,7 @@ export function CompanyQuickActionsPanel({ companyId }: { companyId: string }) {
       </Card>
 
       <CompanyCommercialActionsCard companyId={companyId} />
+      <CompanyStructureCard companyId={companyId} />
 
       <AlertDialog open={!!statusPendente} onOpenChange={(o) => { if (!o) setStatusPendente(null); }}>
         <AlertDialogContent>
