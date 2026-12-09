@@ -36,3 +36,30 @@ describe('verificação de parceiros', () => {
     for (const k of ['tudo', '', 'constructor']) expect(ehEtapaVerificacao(k)).toBe(false);
   });
 });
+
+describe('sistema-admin — WhatsApp e automações', () => {
+  it('valida o id da mensagem', async () => {
+    const { validarIdWhatsapp } = await import('@/hooks/sistemaAdmin.regras');
+    expect(validarIdWhatsapp('wamid.123')).toBeNull();
+    expect(validarIdWhatsapp(' ab ')).not.toBeNull();
+    expect(validarIdWhatsapp('x'.repeat(201))).not.toBeNull();
+  });
+  it('valida a execução de automação', async () => {
+    const { validarExecucaoAutomacao } = await import('@/hooks/sistemaAdmin.regras');
+    const u = '3f6c8d3e-5b1a-4c8e-9a52-1f0c2d4e6a7b';
+    expect(validarExecucaoAutomacao(u, u)).toBeNull();
+    expect(validarExecucaoAutomacao('', u)).toMatch(/regra/);
+    expect(validarExecucaoAutomacao(u, '123')).toMatch(/UUID/);
+  });
+  it('interpreta os retornos', async () => {
+    const r = await import('@/hooks/sistemaAdmin.regras');
+    expect(r.resumoStatusWhatsapp(true, 'read')).toMatch(/Lida/);
+    expect(r.resumoStatusWhatsapp(false, 'read')).toMatch(/Nenhuma mensagem/);
+    expect(r.resumoExecucaoAutomacao({ success: true, rule_name: 'Boas-vindas' })).toEqual({ ok: true, texto: 'Execução da regra "Boas-vindas" registrada.' });
+    expect(r.resumoExecucaoAutomacao({ success: false, error: 'Regra não encontrada ou inativa' })).toEqual({ ok: false, texto: 'Regra não encontrada ou inativa' });
+    expect(r.resumoExecucaoAutomacao(null).ok).toBe(false);
+    expect(r.ehStatusWhatsapp('read')).toBe(true);
+    expect(r.ehStatusWhatsapp('lido')).toBe(false);
+    expect(r.ehEntidadeAutomacao('deal')).toBe(true);
+  });
+});

@@ -137,6 +137,7 @@ const adminSection = {
     { title: "Qualidade cadastral", url: "/admin/qualidade-cadastral", icon: FileWarning },
     { title: "Carteira e estrutura", url: "/admin/carteira", icon: Briefcase },
     { title: "Rotinas do sistema", url: "/admin/sistema", icon: Wrench },
+    { title: "Console de dados", url: "/admin/console-dados", icon: DatabaseZap },
     { title: "Rotinas de parceiros", url: "/parceiros-rotinas", icon: Truck },
     { title: "Ações do rodízio", url: "/rodizio-acoes", icon: Shuffle },
   ],

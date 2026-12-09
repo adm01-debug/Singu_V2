@@ -24,6 +24,8 @@ function chamada(a: AcaoSistema): { fn: string; args: Record<string, unknown> } 
       const fn = { completa: `fn_${p}_cron_endpoint`, diaria: `fn_${p}_daily_check`, homologacao: `fn_check_${p}_homologation_expiry`, scores: `fn_check_${p}_score_alerts` }[a.etapa];
       return { fn, args: {} };
     }
+    case "atualizar_status_whatsapp": return { fn: "update_whatsapp_status", args: { p_whatsapp_id: a.whatsapp_id, p_status: a.status } };
+    case "executar_automacao": return { fn: "execute_automation_v2", args: { p_rule_id: a.regra_id, p_entity_type: a.entidade_tipo, p_entity_id: a.entidade_id, p_input_data: {} } };
     case "ajustar_estoque": return { fn: "update_product_stock", args: { p_product_id: a.produto_id, p_qty_change: a.variacao, p_reason: a.motivo } };
   }
 }

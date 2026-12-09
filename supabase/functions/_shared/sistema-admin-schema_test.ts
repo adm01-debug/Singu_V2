@@ -27,6 +27,19 @@ Deno.test("verificação de parceiros: só parceiro e etapa conhecidos", () => {
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "verificacao_parceiros", parceiro: "fornecedor", etapa: "tudo" }).success, false);
 });
 
+Deno.test("status do WhatsApp: só status conhecido e id não vazio", () => {
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "atualizar_status_whatsapp", whatsapp_id: "wamid.ABC", status: "read" }).success, true);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "atualizar_status_whatsapp", whatsapp_id: "wamid.ABC", status: "lido" }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "atualizar_status_whatsapp", whatsapp_id: "ab", status: "read" }).success, false);
+});
+
+Deno.test("execução de automação: regra e registro precisam ser UUID", () => {
+  const u = "3f6c8d3e-5b1a-4c8e-9a52-1f0c2d4e6a7b";
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "executar_automacao", regra_id: u, entidade_tipo: "company", entidade_id: u }).success, true);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "executar_automacao", regra_id: "x", entidade_tipo: "company", entidade_id: u }).success, false);
+  assertEquals(AcaoSistemaSchema.safeParse({ acao: "executar_automacao", regra_id: u, entidade_tipo: "tabela", entidade_id: u }).success, false);
+});
+
 Deno.test("rejeita ação desconhecida e limites fora da faixa", () => {
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "apagar_tudo" }).success, false);
   assertEquals(AcaoSistemaSchema.safeParse({ acao: "alertas_inatividade", dias: 3 }).success, false);

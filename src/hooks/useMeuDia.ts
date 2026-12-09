@@ -101,9 +101,10 @@ export function useMeuDiaAcoes() {
 
   const concluirLembrete = useMutation({
     mutationFn: async ({ id, registrarInteracao, notas }: { id: string; registrarInteracao: boolean; notas: string }) => {
-      const r = await supabase.rpc('complete_reminder', {
-        p_reminder_id: id, p_create_interaction: registrarInteracao, p_interaction_notes: notas.trim() || undefined,
-      });
+      // Sem registro de interação, a função simples basta (só marca como concluído).
+      const r = registrarInteracao
+        ? await supabase.rpc('complete_reminder', { p_reminder_id: id, p_create_interaction: true, p_interaction_notes: notas.trim() || undefined })
+        : await supabase.rpc('complete_reminder_simples', { p_reminder_id: id });
       checar(r.data, r.error, 'Lembrete não encontrado ou já concluído.');
     },
     onSuccess: () => { toast.success('Lembrete concluído.'); void qc.invalidateQueries({ queryKey: ['meu-dia-lembretes'] }); },
@@ -111,17 +112,25 @@ export function useMeuDiaAcoes() {
   });
 
   const criarLembrete = useMutation({
-    mutationFn: async (i: LembreteInput & { prioridade: string }) => {
+    mutationFn: async (i: LembreteInput & { prioridade: string; empresaId?: string }) => {
       if (!user) throw new ErroDeRegra('Faça login para criar lembretes.');
       const erro = validarLembrete(i, new Date());
       if (erro) throw new ErroDeRegra(erro);
+      if (i.empresaId) {
+        // Lembrete vinculado a uma empresa (a função fixa a prioridade em "média").
+        const v = await supabase.rpc('create_reminder_vinculos', {
+          p_user_id: user.id, p_title: i.titulo.trim(), p_reminder_date: paraIsoLocal(i.quando) as string, p_company_id: i.empresaId,
+        });
+        if (v.error) throw new Error(v.error.message);
+        return;
+      }
       const r = await supabase.rpc('create_smart_reminder', {
         p_user_id: user.id, p_title: i.titulo.trim(), p_remind_at: paraIsoLocal(i.quando) as string,
         p_description: i.descricao.trim() || undefined, p_priority: i.prioridade, p_reminder_type: 'follow_up',
       });
       if (r.error) throw new Error(r.error.message);
     },
-    onSuccess: () => toast.success('Lembrete inteligente criado.'),
+    onSuccess: () => { toast.success('Lembrete criado.'); void qc.invalidateQueries({ queryKey: ['meu-dia-lembretes'] }); },
     onError: falha('criar o lembrete'),
   });
 

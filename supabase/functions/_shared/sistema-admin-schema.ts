@@ -25,6 +25,17 @@ const Base = z.discriminatedUnion("acao", [
     etapa: z.enum(["completa", "diaria", "homologacao", "scores"]),
   }),
   z.object({
+    acao: z.literal("atualizar_status_whatsapp"),
+    whatsapp_id: z.string().trim().min(3).max(200),
+    status: z.enum(["pending", "sent", "delivered", "read", "played", "failed"]),
+  }),
+  z.object({
+    acao: z.literal("executar_automacao"),
+    regra_id: z.string().uuid(),
+    entidade_tipo: z.enum(["company", "contact", "deal", "interaction"]),
+    entidade_id: z.string().uuid(),
+  }),
+  z.object({
     acao: z.literal("ajustar_estoque"),
     produto_id: z.string().uuid(),
     variacao: z.number().int().min(-100000).max(100000),

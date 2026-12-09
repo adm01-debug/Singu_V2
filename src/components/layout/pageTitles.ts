@@ -41,6 +41,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/avaliacao-parceiros': 'Avaliação de parceiros',
   '/admin/carteira': 'Carteira e estrutura comercial',
   '/admin/sistema': 'Rotinas do sistema',
+  '/admin/console-dados': 'Console de dados',
   '/recalculos': 'Recálculos',
   '/exportacoes': 'Exportações e auditoria',
   '/agenda-documentos': 'Agenda e documentos',

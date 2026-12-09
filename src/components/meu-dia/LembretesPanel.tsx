@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
+import { SeletorEmpresasExport } from '@/components/exportacoes/SeletorEmpresasExport';
+import type { OpcaoBusca } from '@/hooks/useRecalculos';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PRIORIDADES_LEMBRETE, lembreteVencido, useLembretesPendentes, useMeuDiaAcoes, validarLembrete } from '@/hooks/useMeuDia';
 
@@ -21,13 +23,14 @@ export function LembretesPanel() {
   const [form, setForm] = useState(vazio);
   const [tocado, setTocado] = useState(false);
   const [registrar, setRegistrar] = useState(true);
+  const [empresa, setEmpresa] = useState<OpcaoBusca[]>([]);
   const erro = tocado ? validarLembrete(form, new Date()) : null;
   const set = (k: keyof typeof vazio, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   const enviar = () => {
     setTocado(true);
     if (validarLembrete(form, new Date())) return;
-    criarLembrete.mutate(form, { onSuccess: () => { setForm(vazio); setTocado(false); } });
+    criarLembrete.mutate({ ...form, empresaId: empresa[0]?.id }, { onSuccess: () => { setForm(vazio); setEmpresa([]); setTocado(false); } });
   };
 
   return (
@@ -45,6 +48,8 @@ export function LembretesPanel() {
           </div>
           <div className="space-y-1"><Label htmlFor="lb-quando">Quando</Label><Input id="lb-quando" type="datetime-local" value={form.quando} onChange={(e) => set('quando', e.target.value)} /></div>
           <div className="space-y-1"><Label htmlFor="lb-desc">Descrição (opcional)</Label><Textarea id="lb-desc" rows={2} value={form.descricao} onChange={(e) => set('descricao', e.target.value)} /></div>
+          <SeletorEmpresasExport id="lb-empresa" rotulo="Vincular a uma empresa (opcional)" maximo={1} escolhidas={empresa} onChange={setEmpresa} />
+          {empresa.length > 0 && <p className="text-xs text-muted-foreground">Lembrete vinculado usa prioridade média e não leva a descrição.</p>}
           {erro && <p className="text-xs text-destructive">{erro}</p>}
           <div className="flex justify-end"><Button size="sm" onClick={enviar} disabled={criarLembrete.isPending}>Criar lembrete</Button></div>
         </CardContent>

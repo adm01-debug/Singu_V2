@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { mensagemDaEdge } from '@/hooks/useCarteiraAdmin';
 import { logger } from '@/lib/logger';
+import type { EntidadeAutomacao, StatusWhatsapp } from '@/hooks/sistemaAdmin.regras';
 
 export const PARCEIROS_VERIFICACAO = { transportadora: 'Transportadoras', fornecedor: 'Fornecedores' } as const;
 export type ParceiroVerificacao = keyof typeof PARCEIROS_VERIFICACAO;
@@ -30,6 +31,8 @@ export type AcaoSistema =
   | { acao: 'limpar_auditoria'; dias: number; confirmar: boolean }
   | { acao: 'limpar_orfaos'; confirmar: boolean }
   | { acao: 'verificacao_parceiros'; parceiro: ParceiroVerificacao; etapa: EtapaVerificacao }
+  | { acao: 'atualizar_status_whatsapp'; whatsapp_id: string; status: StatusWhatsapp }
+  | { acao: 'executar_automacao'; regra_id: string; entidade_tipo: EntidadeAutomacao; entidade_id: string }
   | { acao: 'ajustar_estoque'; produto_id: string; variacao: number; motivo: string };
 
 export const PALAVRA_CONFIRMACAO = 'APAGAR';
@@ -84,6 +87,21 @@ export function useProdutosEstoque(termo: string) {
     queryFn: async () => {
       const { data, error } = await supabase.from('products').select('id, name, sku, stock_qty')
         .or(`name.ilike.%${q.replace(/[(),%*\\]/g, ' ')}%,sku.ilike.%${q.replace(/[(),%*\\]/g, ' ')}%`).limit(10);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+/** Regras de automação ativas (para escolher qual execução registrar). */
+export function useRegrasAtivas() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['regras-automacao-ativas'],
+    enabled: !!user,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('automation_rules').select('id, name').eq('is_active', true).order('name').limit(200);
       if (error) throw error;
       return data ?? [];
     },
