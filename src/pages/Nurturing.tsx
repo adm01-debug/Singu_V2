@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useNurturingWorkflows, NurturingStep } from '@/hooks/useNurturingWorkflows';
 import { useEnrollContact } from '@/hooks/useNurturingExecutions';
+import { NurturingEnrollmentsPanel } from '@/components/nurturing/NurturingEnrollmentsPanel';
 import { EnrollContactDialog } from '@/components/enroll/EnrollContactDialog';
 
 const STEP_ICONS: Record<string, typeof Mail> = { email: Mail, whatsapp: MessageSquare, task: CheckSquare, wait: Clock };
@@ -134,6 +135,8 @@ export default function NurturingPage() {
             </Card>
           ))}
         </div>
+
+        <NurturingEnrollmentsPanel />
 
         {/* New Workflow Dialog */}
         <Dialog open={showNew} onOpenChange={setShowNew}>

@@ -5,6 +5,7 @@ import { TwoFactorSetup } from '@/components/security/TwoFactorSetup';
 import { PasskeyManager } from '@/components/security/PasskeyManager';
 import { IPRestrictionManager } from '@/components/security/IPRestrictionManager';
 import { GeoBlockingManager } from '@/components/security/GeoBlockingManager';
+import { CityWhitelistManager } from '@/components/security/CityWhitelistManager';
 import { SecuritySettings } from '@/components/security/SecuritySettings';
 import { PushNotificationSettings } from '@/components/security/PushNotificationSettings';
 import { Key, Globe, Settings } from 'lucide-react';
@@ -68,6 +69,7 @@ export default function Security({ recoveryOnly = false }: { recoveryOnly?: bool
           <TabsContent value="access" className="mt-4 space-y-4">
             <IPRestrictionManager />
             <GeoBlockingManager />
+            <CityWhitelistManager />
           </TabsContent>
           <TabsContent value="settings" className="mt-4 space-y-4">
             <SecuritySettings />

@@ -11,6 +11,8 @@ import { useNotifications } from '@/hooks/useNotifications';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { AlertasPendentesPanel } from '@/components/alerts/AlertasPendentesPanel';
+import { NotificacoesListaCard } from '@/components/notificacoes-eventos/NotificacoesListaCard';
 import { SmartRemindersPanel } from '@/components/smart-reminders/SmartRemindersPanel';
 import { logger } from "@/lib/logger";
 import { NotificationSettingsSection } from './notificacoes/NotificationSettingsSection';
@@ -178,7 +180,9 @@ const Notificacoes = () => {
           </Card>
         </motion.div>
 
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}><NotificacoesListaCard /></motion.div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}><SmartRemindersPanel /></motion.div>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}><AlertasPendentesPanel /></motion.div>
 
         <NotificationSettingsSection settings={notificationSettings} isSubscribed={isSubscribed} onSettingChange={handleSettingChange} />
         <NotificationInstructions />

@@ -9,6 +9,7 @@ import { ObjectionsList } from "./ObjectionsList";
 import { KeyMomentsTimeline } from "./KeyMomentsTimeline";
 import { Badge } from "@/components/ui/badge";
 import { AnalyzeButton } from "./AnalyzeButton";
+import { TopicsChart } from "./TopicsChart";
 
 interface Props {
   interactionId: string;
@@ -62,6 +63,7 @@ export function ConversationAnalysisCard({ interactionId, hasContent }: Props) {
                 </Badge>
               ))}
             </div>
+            <TopicsChart topics={data.topics} />
           </div>
         )}
 

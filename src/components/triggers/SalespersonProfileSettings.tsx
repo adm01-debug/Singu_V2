@@ -16,11 +16,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { MetaprogramRadioGroup } from './salesperson/MetaprogramRadioGroup';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { DISCProfile, DISC_LABELS } from '@/types';
 import { VAKType, VAK_LABELS } from '@/types/vak';
-import { METAPROGRAM_LABELS } from '@/types/metaprograms';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
@@ -228,173 +228,59 @@ export function SalespersonProfileSettings() {
             Como você naturalmente pensa e se comunica?
           </p>
 
-          {/* Motivation Direction */}
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground flex items-center gap-1">
-              <Zap className="w-3 h-3" /> Direção Motivacional
-            </Label>
-            <RadioGroup
-              value={profile.metaprograms.motivationDirection || ''}
-              onValueChange={(v) => updateMetaprogram('motivationDirection', v)}
-              className="flex flex-wrap gap-2"
-            >
-              {['toward', 'away_from', 'balanced'].map((option) => (
-                <Label
-                  key={option}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-all',
-                    profile.metaprograms.motivationDirection === option
-                      ? METAPROGRAM_LABELS.motivationDirection[option as keyof typeof METAPROGRAM_LABELS.motivationDirection].color
-                      : 'border-border hover:border-primary/50'
-                  )}
-                >
-                  <RadioGroupItem value={option} className="sr-only" />
-                  {METAPROGRAM_LABELS.motivationDirection[option as keyof typeof METAPROGRAM_LABELS.motivationDirection].icon}{' '}
-                  {METAPROGRAM_LABELS.motivationDirection[option as keyof typeof METAPROGRAM_LABELS.motivationDirection].name}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
+          <MetaprogramRadioGroup
+            icon={<Zap className="w-3 h-3" />}
+            label="Direção Motivacional"
+            metaprogramKey="motivationDirection"
+            value={profile.metaprograms.motivationDirection || null}
+            options={['toward', 'away_from', 'balanced']}
+            onChange={(v) => updateMetaprogram('motivationDirection', v)}
+          />
 
-          {/* Reference Frame */}
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground flex items-center gap-1">
-              <Compass className="w-3 h-3" /> Quadro de Referência
-            </Label>
-            <RadioGroup
-              value={profile.metaprograms.referenceFrame || ''}
-              onValueChange={(v) => updateMetaprogram('referenceFrame', v)}
-              className="flex flex-wrap gap-2"
-            >
-              {['internal', 'external', 'balanced'].map((option) => (
-                <Label
-                  key={option}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-all',
-                    profile.metaprograms.referenceFrame === option
-                      ? METAPROGRAM_LABELS.referenceFrame[option as keyof typeof METAPROGRAM_LABELS.referenceFrame].color
-                      : 'border-border hover:border-primary/50'
-                  )}
-                >
-                  <RadioGroupItem value={option} className="sr-only" />
-                  {METAPROGRAM_LABELS.referenceFrame[option as keyof typeof METAPROGRAM_LABELS.referenceFrame].icon}{' '}
-                  {METAPROGRAM_LABELS.referenceFrame[option as keyof typeof METAPROGRAM_LABELS.referenceFrame].name}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
+          <MetaprogramRadioGroup
+            icon={<Compass className="w-3 h-3" />}
+            label="Quadro de Referência"
+            metaprogramKey="referenceFrame"
+            value={profile.metaprograms.referenceFrame || null}
+            options={['internal', 'external', 'balanced']}
+            onChange={(v) => updateMetaprogram('referenceFrame', v)}
+          />
 
-          {/* Working Style */}
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground flex items-center gap-1">
-              <GitBranch className="w-3 h-3" /> Estilo de Trabalho
-            </Label>
-            <RadioGroup
-              value={profile.metaprograms.workingStyle || ''}
-              onValueChange={(v) => updateMetaprogram('workingStyle', v)}
-              className="flex flex-wrap gap-2"
-            >
-              {['options', 'procedures', 'balanced'].map((option) => (
-                <Label
-                  key={option}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-all',
-                    profile.metaprograms.workingStyle === option
-                      ? METAPROGRAM_LABELS.workingStyle[option as keyof typeof METAPROGRAM_LABELS.workingStyle].color
-                      : 'border-border hover:border-primary/50'
-                  )}
-                >
-                  <RadioGroupItem value={option} className="sr-only" />
-                  {METAPROGRAM_LABELS.workingStyle[option as keyof typeof METAPROGRAM_LABELS.workingStyle].icon}{' '}
-                  {METAPROGRAM_LABELS.workingStyle[option as keyof typeof METAPROGRAM_LABELS.workingStyle].name}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
+          <MetaprogramRadioGroup
+            icon={<GitBranch className="w-3 h-3" />}
+            label="Estilo de Trabalho"
+            metaprogramKey="workingStyle"
+            value={profile.metaprograms.workingStyle || null}
+            options={['options', 'procedures', 'balanced']}
+            onChange={(v) => updateMetaprogram('workingStyle', v)}
+          />
 
-          {/* Chunk Size */}
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground flex items-center gap-1">
-              <Search className="w-3 h-3" /> Tamanho do Chunk
-            </Label>
-            <RadioGroup
-              value={profile.metaprograms.chunkSize || ''}
-              onValueChange={(v) => updateMetaprogram('chunkSize', v)}
-              className="flex flex-wrap gap-2"
-            >
-              {['general', 'specific', 'balanced'].map((option) => (
-                <Label
-                  key={option}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-all',
-                    profile.metaprograms.chunkSize === option
-                      ? METAPROGRAM_LABELS.chunkSize[option as keyof typeof METAPROGRAM_LABELS.chunkSize].color
-                      : 'border-border hover:border-primary/50'
-                  )}
-                >
-                  <RadioGroupItem value={option} className="sr-only" />
-                  {METAPROGRAM_LABELS.chunkSize[option as keyof typeof METAPROGRAM_LABELS.chunkSize].icon}{' '}
-                  {METAPROGRAM_LABELS.chunkSize[option as keyof typeof METAPROGRAM_LABELS.chunkSize].name}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
+          <MetaprogramRadioGroup
+            icon={<Search className="w-3 h-3" />}
+            label="Tamanho do Chunk"
+            metaprogramKey="chunkSize"
+            value={profile.metaprograms.chunkSize || null}
+            options={['general', 'specific', 'balanced']}
+            onChange={(v) => updateMetaprogram('chunkSize', v)}
+          />
 
-          {/* Action Filter */}
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground flex items-center gap-1">
-              <Rocket className="w-3 h-3" /> Filtro de Ação
-            </Label>
-            <RadioGroup
-              value={profile.metaprograms.actionFilter || ''}
-              onValueChange={(v) => updateMetaprogram('actionFilter', v)}
-              className="flex flex-wrap gap-2"
-            >
-              {['proactive', 'reactive', 'balanced'].map((option) => (
-                <Label
-                  key={option}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-all',
-                    profile.metaprograms.actionFilter === option
-                      ? METAPROGRAM_LABELS.actionFilter[option as keyof typeof METAPROGRAM_LABELS.actionFilter].color
-                      : 'border-border hover:border-primary/50'
-                  )}
-                >
-                  <RadioGroupItem value={option} className="sr-only" />
-                  {METAPROGRAM_LABELS.actionFilter[option as keyof typeof METAPROGRAM_LABELS.actionFilter].icon}{' '}
-                  {METAPROGRAM_LABELS.actionFilter[option as keyof typeof METAPROGRAM_LABELS.actionFilter].name}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
+          <MetaprogramRadioGroup
+            icon={<Rocket className="w-3 h-3" />}
+            label="Filtro de Ação"
+            metaprogramKey="actionFilter"
+            value={profile.metaprograms.actionFilter || null}
+            options={['proactive', 'reactive', 'balanced']}
+            onChange={(v) => updateMetaprogram('actionFilter', v)}
+          />
 
-          {/* Comparison Style */}
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground flex items-center gap-1">
-              <Link className="w-3 h-3" /> Estilo de Comparação
-            </Label>
-            <RadioGroup
-              value={profile.metaprograms.comparisonStyle || ''}
-              onValueChange={(v) => updateMetaprogram('comparisonStyle', v)}
-              className="flex flex-wrap gap-2"
-            >
-              {['sameness', 'difference', 'balanced'].map((option) => (
-                <Label
-                  key={option}
-                  className={cn(
-                    'px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-all',
-                    profile.metaprograms.comparisonStyle === option
-                      ? METAPROGRAM_LABELS.comparisonStyle[option as keyof typeof METAPROGRAM_LABELS.comparisonStyle].color
-                      : 'border-border hover:border-primary/50'
-                  )}
-                >
-                  <RadioGroupItem value={option} className="sr-only" />
-                  {METAPROGRAM_LABELS.comparisonStyle[option as keyof typeof METAPROGRAM_LABELS.comparisonStyle].icon}{' '}
-                  {METAPROGRAM_LABELS.comparisonStyle[option as keyof typeof METAPROGRAM_LABELS.comparisonStyle].name}
-                </Label>
-              ))}
-            </RadioGroup>
-          </div>
+          <MetaprogramRadioGroup
+            icon={<Link className="w-3 h-3" />}
+            label="Estilo de Comparação"
+            metaprogramKey="comparisonStyle"
+            value={profile.metaprograms.comparisonStyle || null}
+            options={['sameness', 'difference', 'balanced']}
+            onChange={(v) => updateMetaprogram('comparisonStyle', v)}
+          />
         </div>
 
         <Separator />

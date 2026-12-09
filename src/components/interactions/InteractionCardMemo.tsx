@@ -34,6 +34,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { EmailEngajamentoPopover } from '@/components/interactions/EmailEngajamentoPopover';
 import { SentimentIndicator } from '@/components/ui/sentiment-indicator';
 import { cn } from '@/lib/utils';
 import type { Interaction } from '@/hooks/useInteractions';
@@ -331,6 +332,8 @@ export const InteractionCardMemo = memo(function InteractionCardMemo({
                      )}
                    </div>
                  )}
+
+                 {interaction.type === 'email' && <EmailEngajamentoPopover interacaoId={interaction.id} />}
 
                  {Boolean((interaction as { emotion_analysis?: unknown }).emotion_analysis) && (
                    <div className="ml-auto flex items-center gap-1 text-[10px] text-indigo-600/80 font-medium">

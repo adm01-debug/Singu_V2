@@ -25,6 +25,7 @@ import { useMQLCriteria, useMQLClassifications, useHandoffMQL } from '@/hooks/us
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { MarketingRoiPanel } from '@/components/marketing/MarketingRoiPanel';
 
 const slugify = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
@@ -119,6 +120,7 @@ export default function MarketingHub() {
               <TabsTrigger value="segmentation" className="gap-2 px-4"><Users className="w-4 h-4" /> Segmentação</TabsTrigger>
               <TabsTrigger value="mql" className="gap-2 px-4"><Target className="w-4 h-4" /> MQL → SQL</TabsTrigger>
               <TabsTrigger value="attribution" className="gap-2 px-4"><BarChart3 className="w-4 h-4" /> Attribution</TabsTrigger>
+              <TabsTrigger value="roi" className="gap-2 px-4"><TrendingUp className="w-4 h-4" /> ROI por canal</TabsTrigger>
            </TabsList>
          </div>
  
@@ -537,6 +539,10 @@ export default function MarketingHub() {
           </TabsContent>
 
           {/* ATTRIBUTION */}
+          <TabsContent value="roi" className="space-y-4">
+            <MarketingRoiPanel />
+          </TabsContent>
+
           <TabsContent value="attribution" className="space-y-4">
           <Card>
             <CardHeader>
