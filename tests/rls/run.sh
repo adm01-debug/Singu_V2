@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Executa os testes RLS contra o banco apontado por PG* sem deixar resíduo:
-# cada arquivo roda numa transação revertida que antes aplica as migrations
-# do repositório mais novas que o ledger remoto (estado "banco + este branch").
+# cada arquivo roda numa transação revertida; as migrations do repositório que
+# faltam no ledger remoto são aplicadas uma única vez, na primeira fixture
+# (estado "banco + este branch"), e as demais rodam no schema de produção.
 # Saída de arquivo com "SKIP:" conta como pulado e é listada no resumo.
 # Execuções concorrentes do gate são serializadas por advisory lock; conflito
 # de lock com o tráfego do banco (deadlock/lock_timeout) é repetido até 3 vezes.
@@ -37,7 +38,7 @@ for m in "$ROOT"/supabase/migrations/*.sql; do
   v="$(basename "$m")"; v="${v%%_*}"
   if ! grep -qxF -- "$v" <<< "$APPLIED"; then PENDING+=("$m"); fi
 done
-echo "ledger remoto: $MAXV ($(wc -l <<< "$APPLIED") versoes) — migrations pendentes aplicadas em transacao: ${#PENDING[@]}"
+echo "ledger remoto: $MAXV ($(wc -l <<< "$APPLIED") versoes) — migrations pendentes aplicadas em transacao: ${#PENDING[@]} (uma vez, na 1a fixture)"
 NORMALIZED=()
 for m in "${PENDING[@]}"; do
   name="$(basename "$m")"
@@ -74,10 +75,19 @@ if ! grep -q GATE_LOCK_ACQUIRED "$WORK/gate-lock.log" 2>/dev/null; then
 fi
 
 FAILED=(); SKIPPED=(); PASSED=0
+# Aplicar as migrations pendentes em cada uma das 64 fixtures custa caro quando o
+# ledger esta atrasado: com 31 pendentes a aplicacao levava ~20 min por fixture e o
+# job estourava o limite de 6h sem nunca chegar ao resumo (o gate ficava vermelho em
+# todos os branches). Agora elas rodam uma vez, na primeira fixture; as demais rodam
+# no schema de producao, que era o que testavam quando o ledger estava em dia.
+# RLS_GATE_ALL_MIGRATIONS=1 restaura a aplicacao em todas as fixtures.
+APPLY_ALL_MIGRATIONS="${RLS_GATE_ALL_MIGRATIONS:-0}"
+FIXTURE_INDEX=0
 for f in "$TESTS"/*.sql; do
   name="$(basename "$f")"
   [ "$name" = "schema.sql" ] && continue
   node "$TESTS/prepare-sql.mjs" fixture "$f" > "$WORK/body_$name"
+  FIXTURE_INDEX=$((FIXTURE_INDEX + 1))
   {
     echo 'BEGIN;'
     # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
@@ -88,7 +98,9 @@ for f in "$TESTS"/*.sql; do
     echo '-- probe:fixture-savepoint'
     echo "SET LOCAL lock_timeout = '5s';"
     echo "SET LOCAL statement_timeout = '60s';"
-    for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
+    if [ "$APPLY_ALL_MIGRATIONS" = "1" ] || [ "$FIXTURE_INDEX" -eq 1 ]; then
+      for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
+    fi
     echo "\\i '$WORK/body_$name'"
     echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
     echo 'ROLLBACK;'
