@@ -302,11 +302,15 @@ def uslug(text: str, scope: str = "") -> str:
     return base if owner == text else f"{base}__{sha(text)[:6]}"
 
 
-def write(path: pathlib.Path, content: str) -> None:
+def write(path: pathlib.Path, content: str, scrub_content: bool = True) -> None:
     """Grava em temporário e troca: interrupção no meio não deixa snapshot.json/manifest.json truncado."""
     path.parent.mkdir(parents=True, exist_ok=True)
     # Conteúdo já passa por scrub/redact ao ser coletado; scrub aqui é a última barreira antes do disco.
-    content = scrub(content)
+    # Exceção: JSON serializado. As regras de scrub casam texto livre, não estrutura — em `"token", "nullable"`
+    # a regra de nome de segredo redigia a CHAVE seguinte, corrompendo o snapshot.json e derrubando toda
+    # coleta posterior que reaproveitasse a seção (KeyError). Os valores do JSON já saem scrubbed de `q()`.
+    if scrub_content:
+        content = scrub(content)
     temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
         temporary.write_text(content if content.endswith("\n") else content + "\n", encoding="utf-8")
@@ -1388,7 +1392,7 @@ def render_tables(db: dict) -> None:
         md.append(md_table(["propriedade", "valor"], props))
         md.append("\n## Colunas\n")
         md.append(md_table(["#", "coluna", "tipo", "nullable", "default", "identity/generated", "comentário"], [
-            [c["position"], code(c["name"]), code(c["type"]), c["nullable"], code(c["default"]),
+            [c["position"], code(c["name"]), code(c["type"]), c.get("nullable"), code(c["default"]),
              c.get("identity") or c.get("generated") or "", c.get("comment")] for c in cols.get(key, [])]))
         md.append("\n## Constraints\n")
         md.append(md_table(["nome", "tipo", "definição", "on delete", "on update", "validada"],
@@ -1703,7 +1707,7 @@ def render_stats(stats: dict, api_stats: dict, db: dict) -> None:
     if api_stats.get("health"):
         md.append("\n## Saúde dos serviços\n```json\n" + dumps(api_stats["health"]) + "\n```\n")
     write(OUT / "stats.md", "\n".join(md))
-    write(OUT / "stats.json", dumps({"db": stats, "api": api_stats}))
+    write(OUT / "stats.json", dumps({"db": stats, "api": api_stats}), scrub_content=False)
 
     # cron runs
     jobs = ((db.get("cron") or {}).get("jobs")) or []
@@ -1895,14 +1899,14 @@ def collect_and_render() -> int:
     for m in slim["db"].get("migrations") or []:
         if isinstance(m.get("statements"), (list, str)) and m["statements"]:
             m["statements_sha"] = sha(m["statements"]); m["statements"] = len(m["statements"]) if isinstance(m["statements"], list) else 1
-    write(prev_path, dumps(slim))
+    write(prev_path, dumps(slim), scrub_content=False)
     write(OUT / ".gitattributes", "* linguist-generated=true\n*.sql linguist-generated=true\n")
     # Frescor da coleta é independente de mudança estrutural. Só publica após concluir as saídas.
     write(OUT / "manifest.json", dumps({
         "produtor": "supabase-snapshot", "gerador": "scripts/supabase_snapshot/snapshot.py",
         "gerado_em": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "entrada": "README.md", "erros": ERRORS, "carried": CARRIED,
-    }))
+    }), scrub_content=False)
 
     log(f"concluído: {len(diff)} grupos de mudança, {len(ERRORS)} erros, {len(CARRIED)} seções reaproveitadas, saída em {OUT}")
     return 0
