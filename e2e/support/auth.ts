@@ -121,20 +121,29 @@ export async function loginWithTestUser(page: Page): Promise<void> {
     if (!page.url().includes('/auth')) {
       await page.goto('/auth');
     }
+    // O submit só termina quando o /auth/v1/token responde: sincronizar no
+    // payload (e não em sleep) também deixa o código HTTP do erro visível.
+    const tokenResponse = page
+      .waitForResponse((response) => response.url().includes('/auth/v1/token'), { timeout: 30_000 })
+      .catch(() => null);
     await page.getByLabel(/^senha$/i).fill(PASS!);
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+    const resposta = await tokenResponse;
     try {
       await waitForAuthenticatedUrl(page, 20_000);
       writeSession(await page.context().storageState());
       return;
     } catch {
-      feedback = await readAuthFeedback(page);
+      const status = resposta ? `http ${resposta.status()}` : 'sem resposta de /auth/v1/token';
+      const aviso = await readAuthFeedback(page);
+      feedback = aviso ? `${status} — "${aviso}"` : status;
     }
-    await page.waitForTimeout(2_000 * attempt);
+    await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled({ timeout: 15_000 });
   }
 
   throw new Error(
-    `login não concluiu após ${LOGIN_ATTEMPTS} tentativas (url atual: ${page.url()})` +
-      (feedback ? `; aviso da tela: "${feedback}"` : '; nenhum aviso na tela'),
+    `login não concluiu após ${LOGIN_ATTEMPTS} tentativas (url atual: ${page.url()}` +
+      (feedback ? `; última resposta: ${feedback}` : '; nenhum aviso na tela') +
+      ')',
   );
 }
