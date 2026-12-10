@@ -73,6 +73,32 @@ class ScrubTests(base.SnapshotFixture):
             with self.subTest(text):
                 self.assertEqual(self.snapshot.scrub(text), text)
 
+    def test_json_output_is_written_without_scrubbing_the_structure(self):
+        # `"name": "session_token", "nullable": true` no snapshot.json: a regra de nome de segredo casava
+        # `token"` seguido de `, "` e redigia a CHAVE seguinte (`nullable` -> `[REDACTED]`). A coleta
+        # posterior que reaproveitasse `columns` morria com `KeyError: 'nullable'` e derrubava o job.
+        payload = self.snapshot.dumps([{"name": "session_token", "nullable": True, "default": None}])
+        path = self.out / "snapshot.json"
+        self.snapshot.write(path, payload, scrub_content=False)
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8")),
+                         [{"name": "session_token", "nullable": True, "default": None}])
+
+    def test_table_render_survives_a_previous_column_missing_nullable(self):
+        # Defesa: um snapshot.json anterior já corrompido não pode abortar a coleta inteira no render.
+        self.snapshot._SLUG_SEEN.clear()
+        db = {
+            "tables": [{"schema": "public", "name": "demo", "kind": "table", "is_partition": False,
+                        "rls_enabled": True, "rls_forced": False, "owner": "postgres", "comment": None,
+                        "partition_key": None, "partition_bound": None, "replica_identity": "default",
+                        "from_extension": False}],
+            "columns": [{"schema": "public", "table": "demo", "position": 1, "name": "token",
+                         "type": "text", "default": None, "identity": None, "generated": None, "comment": None,
+                         "is_enum": False}],
+        }
+        self.snapshot.render_tables(db)
+        rendered = (self.out / "tables" / "public" / "demo.md").read_text(encoding="utf-8")
+        self.assertIn("token", rendered)
+
     def test_scrub_stays_linear_on_megabyte_blobs(self):
         # `\w+://` reavaliava a palavra inteira a cada posição: 40 KB já levavam 2 s, 2 MB não terminavam.
         blobs = {"hex": "decode('" + "ff" * 500_000 + "','hex')", "palavra": "A" * 1_000_000,
