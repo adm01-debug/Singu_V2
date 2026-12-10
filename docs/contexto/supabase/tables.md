@@ -257,7 +257,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.carteira_alertas](tables/public/carteira_alertas.md) | table | sim | 1 | 9 | não | Marcos de alerta já emitidos por cliente: SAIDA (90/60/30/15 dias, referencia = data de saída) e PRIMEIRO_CONTATO (7/15 dias, referencia = início da posse). Escrita só por carteira_gerar_alertas(). |
 | [public.carteira_pesquisas_existencia](tables/public/carteira_pesquisas_existencia.md) | table | sim | 1 | 8 | não | Auditoria da pesquisa de existência de empresa (quem, quando, termo, veredito). Escrita só pela RPC carteira_pesquisar_existencia; leitura só admin/gestor (dono, 06/12/2026). |
 | [public.carteira_protecoes](tables/public/carteira_protecoes.md) | table | sim | 1 | 11 | não | 20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra. Escrita só por carteira_proteger/carteira_desproteger/carteira_expirar_protecoes e pela compra. |
-| [public.churn_predictions](tables/public/churn_predictions.md) | table | sim | 4 | 18 | não | Previsões de probabilidade de churn por contato |
+| [public.churn_predictions](tables/public/churn_predictions.md) | table | sim | 3 | 18 | não | Previsões de probabilidade de churn por contato |
 | [public.churn_risk_factors](tables/public/churn_risk_factors.md) | table | sim | 2 | 12 | não | Configuração dos fatores que indicam risco de churn |
 | [public.churn_risk_scores](tables/public/churn_risk_scores.md) | table | sim | 6 | 22 | não | SINGU: Histórico de scores de risco de churn (análise local, 5 fatores). Espelha feature churn-risk-detection das memories. is_current=true para score atual. |
 | [public.cidades](tables/public/cidades.md) | table | sim | 2 | 11 | não | Catálogo oficial de municípios brasileiros. Fonte: IBGE. Lat/lon para dashboards geográficos. |
@@ -271,7 +271,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.coaching_scorecards](tables/public/coaching_scorecards.md) | table | sim | 4 | 9 | não |  |
 | [public.cognitive_bias_history](tables/public/cognitive_bias_history.md) | table | sim | 8 | 13 | não | SINGU: Vieses cognitivos detectados em contatos para estratégias de vendas. |
 | [public.commission_rules](tables/public/commission_rules.md) | table | sim | 3 | 10 | não |  |
-| [public.commissions](tables/public/commissions.md) | table | sim | 6 | 11 | não |  |
+| [public.commissions](tables/public/commissions.md) | table | sim | 5 | 11 | não |  |
 | [public.communication_preferences](tables/public/communication_preferences.md) | table | sim | 8 | 13 | não | SINGU: Dados analíticos de comunicação com taxas de resposta por canal. |
 | [public.companies](tables/public/companies.md) | table | sim | 13 | 86 | sim | Cadastro mestre de organizações do CRM. Uma linha representa uma empresa, que pode atuar como cliente, fornecedor e/ou transportadora conforme os indicadores de papel. Centraliza identificação cadastral, vínculo com Bitrix24, hierarquia empresarial/cooperativista, dados de contato e atributos de qualificação comercial. PK: id. Relacionamentos confirmados: company_addresses.company_id, company_phones.company_id, company_emails.company_id, contacts.company_id, customers.company_id, suppliers.company_id, carriers.company_id e diversas tabelas operacionais apontam para companies.id. Valores monetários e métricas textuais devem ser interpretados conforme a unidade de origem; não inferir moeda ou escala quando não explicitadas. |
 | [public.company_addresses](tables/public/company_addresses.md) | table | sim | 6 | 24 | não | Endereços associados a empresas do CRM. Cada registro pertence a uma empresa e pode incluir tipo, endereço postal, coordenadas geográficas e referências de geocodificação. company_id referencia public.companies.id; cidade_ibge referencia public.cidades.ibge_code. A coluna tipo tem um DEFAULT legado cujo conteúdo é ambíguo; não interpretá-lo como lista oficial de categorias sem validar os dados. |
@@ -280,9 +280,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.company_emails](tables/public/company_emails.md) | table | sim | 6 | 14 | não | Endereços de e-mail associados a empresas, com finalidade, sinalização de principal/verificado e metadados de origem/contexto. Cada registro referencia public.companies.id. |
 | [public.company_phones](tables/public/company_phones.md) | table | sim | 6 | 16 | não | Telefones de empresas com tipo, número normalizado, ramal, departamento e indicadores de principal/WhatsApp. Cada registro referencia public.companies.id. |
 | [public.company_regime_tributario](tables/public/company_regime_tributario.md) | table | sim | 3 | 12 | não | Regime tributario da empresa por ANO-BASE (MEI, Simples Nacional, Lucro Presumido, Lucro Real, Lucro Arbitrado, Imune/Isenta), com a fonte do dado. Uma linha por empresa e ano-base. |
-| [public.company_rfm_scores](tables/public/company_rfm_scores.md) | table | sim | 6 | 18 | não | SINGU: Scores RFM agregados por empresa |
+| [public.company_rfm_scores](tables/public/company_rfm_scores.md) | table | sim | 5 | 18 | não | SINGU: Scores RFM agregados por empresa |
 | [public.company_social_media](tables/public/company_social_media.md) | table | sim | 2 | 16 | não |  |
-| [public.company_stakeholder_map](tables/public/company_stakeholder_map.md) | table | sim | 6 | 16 | não | SINGU: Mapa de stakeholders por empresa (poder/interesse) |
+| [public.company_stakeholder_map](tables/public/company_stakeholder_map.md) | table | sim | 5 | 16 | não | SINGU: Mapa de stakeholders por empresa (poder/interesse) |
 | [public.company_territories](tables/public/company_territories.md) | table | sim | 1 | 4 | não |  |
 | [public.compatibility_alerts](tables/public/compatibility_alerts.md) | table | sim | 8 | 11 | não | SINGU: Alertas quando compatibilidade DISC vendedor↔contato está abaixo do threshold. |
 | [public.compatibility_settings](tables/public/compatibility_settings.md) | table | sim | 8 | 8 | não | SINGU: Config do módulo de compatibilidade DISC por usuário. 1 registro por user. |
@@ -355,17 +355,17 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.custom_reports](tables/public/custom_reports.md) | table | sim | 4 | 12 | não | Relatórios personalizados (save_custom_report / get_available_reports / run_custom_report). user_id NULL só por service_role (visível só a admin). |
 | [public.customer_events](tables/public/customer_events.md) | table | sim | 5 | 13 | não | Todos os eventos do ciclo de vida do cliente |
 | [public.customer_health_scores](tables/public/customer_health_scores.md) | table | sim | 1 | 13 | não |  |
-| [public.customer_ownership_history](tables/public/customer_ownership_history.md) | table | sim | 9 | 17 | não | Histórico de qual vendedor foi dono de cada cliente |
+| [public.customer_ownership_history](tables/public/customer_ownership_history.md) | table | sim | 8 | 17 | não | Histórico de qual vendedor foi dono de cada cliente |
 | [public.customer_purchases](tables/public/customer_purchases.md) | table | sim | 2 | 12 | não |  |
 | [public.customer_rotation_state](tables/public/customer_rotation_state.md) | table | sim | 5 | 15 | não |  |
-| [public.customer_sdr_history](tables/public/customer_sdr_history.md) | table | sim | 8 | 21 | não | Histórico de prospecção SDR ↔ Cliente |
+| [public.customer_sdr_history](tables/public/customer_sdr_history.md) | table | sim | 7 | 21 | não | Histórico de prospecção SDR ↔ Cliente |
 | [public.customer_surveys](tables/public/customer_surveys.md) | table | sim | 1 | 13 | não |  |
 | [public.customers](tables/public/customers.md) | table | sim | 5 | 40 | não | Extensão comercial de public.companies para empresas qualificadas como clientes. Armazena carteira, responsável comercial, ativação, histórico agregado de compras e métricas de valor. company_id é UNIQUE e referencia public.companies.id; id é a PK. O soft delete é representado por deleted_at. |
 | [public.daily_challenges](tables/public/daily_challenges.md) | table | sim | 1 | 10 | não |  |
 | [public.dashboard_layouts](tables/public/dashboard_layouts.md) | table | sim | 4 | 7 | não |  |
 | [public.data_quality_audits](tables/public/data_quality_audits.md) | table | sim | 4 | 15 | não | Registro permanente de auditorias de qualidade de dados por sistema cooperativo |
 | [public.data_retention_policies](tables/public/data_retention_policies.md) | table | sim | 3 | 12 | não |  |
-| [public.deal_competitors](tables/public/deal_competitors.md) | table | sim | 3 | 6 | não |  |
+| [public.deal_competitors](tables/public/deal_competitors.md) | table | sim | 2 | 6 | não |  |
 | [public.deal_forecasts](tables/public/deal_forecasts.md) | table | sim | 4 | 21 | não |  |
 | [public.deal_items](tables/public/deal_items.md) | table | sim | 1 | 10 | não | Linhas de produto/serviço associadas a uma oportunidade de public.deals. Registra quantidade, preço, desconto e total calculado. deal_id referencia public.deals.id; product_id referencia public.products.id. |
 | [public.deal_room_activities](tables/public/deal_room_activities.md) | table | sim | 1 | 8 | não |  |
@@ -374,7 +374,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.deal_room_milestones](tables/public/deal_room_milestones.md) | table | sim | 1 | 13 | não |  |
 | [public.deal_room_stakeholders](tables/public/deal_room_stakeholders.md) | table | sim | 1 | 13 | não |  |
 | [public.deal_rooms](tables/public/deal_rooms.md) | table | sim | 1 | 19 | não |  |
-| [public.deal_velocity_analysis](tables/public/deal_velocity_analysis.md) | table | sim | 4 | 15 | não | Análise de velocidade de fechamento de deals |
+| [public.deal_velocity_analysis](tables/public/deal_velocity_analysis.md) | table | sim | 3 | 15 | não | Análise de velocidade de fechamento de deals |
 | [public.deals](tables/public/deals.md) | table | sim | 9 | 17 | não | Registro de oportunidade de venda do CRM. Cada linha representa um negócio vinculado opcionalmente a uma empresa e a um contato, com valor, etapa, probabilidade e previsão de fechamento. O status possui domínio fechado e os itens do negócio são relacionados em public.deal_items. Chaves principais: id; company_id → public.companies.id; contact_id → public.contacts.id; user_id → public.profiles.id; loss_reason_id → public.loss_reasons.id. |
 | [public.decision_criteria](tables/public/decision_criteria.md) | table | sim | 8 | 10 | não | SINGU: Critérios que o contato usa para decidir compras (preço, qualidade, confiança). |
 | [public.device_login_notifications](tables/public/device_login_notifications.md) | table | sim | 5 | 14 | não | SINGU: Notificações enviadas em eventos de login anômalos. Trackeia resposta do usuário (trusted/reported_fraud). |
@@ -464,7 +464,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lead_score_thresholds](tables/public/lead_score_thresholds.md) | table | sim | 4 | 6 | não |  |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 8 | 23 | não | SINGU: Score atual de lead por contato. 4 dimensões ponderadas (Engagement 30%, Fit 20%, Intent 25%, Relationship 25%). Grade automática. 1 registro por contato. Série temporal em lead_score_history. |
 | [public.lead_sources](tables/public/lead_sources.md) | table | sim | 4 | 7 | não | Catálogo de origens de leads utilizado por entidades comerciais que guardam source_id. Mantém nome, categoria, descrição, custo por lead e estado ativo. PK: id; nome é UNIQUE. |
-| [public.leads](tables/public/leads.md) | table | sim | 2 | 39 | não |  |
+| [public.leads](tables/public/leads.md) | table | sim | 2 | 40 | não |  |
 | [public.life_events](tables/public/life_events.md) | table | sim | 8 | 13 | não | SINGU: Eventos importantes (aniversários, promoções) para oportunidades de rapport. |
 | [public.life_events_history](tables/public/life_events_history.md) | table | sim | 1 | 12 | não |  |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 4 | 15 | não | SINGU: Log de TODAS as tentativas de login (success=true/false) para detecção de brute force via query nos últimos N minutos. |
@@ -475,7 +475,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.marketing_roi_data](tables/public/marketing_roi_data.md) | table | sim | 2 | 10 | não |  |
 | [public.mcp_tool_calls](tables/public/mcp_tool_calls.md) | table | sim | 2 | 8 | não |  |
 | [public.meeting_summaries](tables/public/meeting_summaries.md) | table | sim | 8 | 29 | não | SINGU: Resumos de reuniões gerados por IA. Edge Function meeting-summary extrai decisões, action items, participantes e next steps de transcript/audio/video. |
-| [public.meetings](tables/public/meetings.md) | table | sim | 6 | 18 | não |  |
+| [public.meetings](tables/public/meetings.md) | table | sim | 5 | 18 | não |  |
 | [public.message_templates](tables/public/message_templates.md) | table | sim | 1 | 12 | não |  |
 | [public.metaprogram_analysis](tables/public/metaprogram_analysis.md) | table | sim | 8 | 32 | não | SINGU: Análise de metaprogramas PNL (Toward/Away, Internal/External, Options/Procedures). |
 | [public.model_pricing_v2](tables/public/model_pricing_v2.md) | table | sim | 1 | 11 | não |  |
@@ -514,7 +514,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.product_novelties](tables/public/product_novelties.md) | table | sim | 2 | 13 | não | Ciclo de vida do selo NOVO. Pipeline popula via fn_populate_novelties_from_supplier. Trigger sincroniza products.is_new automaticamente. |
 | [public.products](tables/public/products.md) | table | sim | 1 | 14 | não | Catálogo de produtos/serviços comercializados. Contém SKU, preço, custo, estoque e metadados. PK: id; SKU é opcional e UNIQUE. Relaciona-se a itens de oportunidade por public.deal_items.product_id e a novidades por public.product_novelties.product_id. |
 | [public.profiles](tables/public/profiles.md) | table | sim | 8 | 26 | não | SINGU: Perfis de usuários do sistema, vinculados ao Supabase Auth |
-| [public.proposals](tables/public/proposals.md) | table | sim | 6 | 22 | não | Propostas comerciais/orçamentos vinculados opcionalmente a empresa, contato e oportunidade. Mantém totais, desconto, estado do ciclo de envio/resposta, validade e itens em JSONB. PK: id. Relacionamentos: company_id → public.companies.id; contact_id → public.contacts.id; deal_id → public.deals.id; user_id → public.profiles.id. |
+| [public.proposals](tables/public/proposals.md) | table | sim | 5 | 22 | não | Propostas comerciais/orçamentos vinculados opcionalmente a empresa, contato e oportunidade. Mantém totais, desconto, estado do ciclo de envio/resposta, validade e itens em JSONB. PK: id. Relacionamentos: company_id → public.companies.id; contact_id → public.contacts.id; deal_id → public.deals.id; user_id → public.profiles.id. |
 | [public.proximo_passo_feedback](tables/public/proximo_passo_feedback.md) | table | sim | 3 | 9 | não |  |
 | [public.psychographic_audit_log](tables/public/psychographic_audit_log.md) | table | sim | 1 | 8 | não |  |
 | [public.purchase_history](tables/public/purchase_history.md) | table | sim | 8 | 17 | não |  |
@@ -527,8 +527,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.redistribution_log](tables/public/redistribution_log.md) | table | sim | 5 | 19 | não | SINGU: Log append-only de redistribuições de carteira. Cada linha = 1 transferência de lead de um vendedor para outro, com motivo (inatividade, férias, cap excedido, manual, etc). Base para auditoria e analytics de rotação. |
 | [public.reframing_analysis](tables/public/reframing_analysis.md) | table | sim | 3 | 13 | não |  |
 | [public.reframing_analysis_audit](tables/public/reframing_analysis_audit.md) | table | sim | 1 | 9 | não |  |
-| [public.relationship_score_history](tables/public/relationship_score_history.md) | table | sim | 6 | 18 | não | SINGU: Histórico de evolução do score de relacionamento |
-| [public.reminders](tables/public/reminders.md) | table | sim | 7 | 12 | não |  |
+| [public.relationship_score_history](tables/public/relationship_score_history.md) | table | sim | 5 | 18 | não | SINGU: Histórico de evolução do score de relacionamento |
+| [public.reminders](tables/public/reminders.md) | table | sim | 6 | 12 | não |  |
 | [public.report_executions](tables/public/report_executions.md) | table | sim | 1 | 9 | não |  |
 | [public.revops_alerts](tables/public/revops_alerts.md) | table | sim | 4 | 10 | não |  |
 | [public.revops_benchmarks](tables/public/revops_benchmarks.md) | table | sim | 4 | 9 | não |  |
@@ -555,12 +555,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.salespeople](tables/public/salespeople.md) | table | sim | 2 | 10 | não | Cadastro de vendedores |
 | [public.satisfaction_scores](tables/public/satisfaction_scores.md) | table | sim | 2 | 16 | não | Scores de satisfação e NPS dos clientes |
 | [public.scheduled_reports](tables/public/scheduled_reports.md) | table | sim | 1 | 12 | não |  |
-| [public.scheduled_visits](tables/public/scheduled_visits.md) | table | sim | 6 | 12 | não |  |
+| [public.scheduled_visits](tables/public/scheduled_visits.md) | table | sim | 5 | 12 | não |  |
 | [public.schema_drift_alerts](tables/public/schema_drift_alerts.md) | table | sim | 7 | 11 | não |  |
 | [public.score_history](tables/public/score_history.md) | table | sim | 8 | 10 | não | Historical record of all calculated scores for contacts |
 | [public.script_sections](tables/public/script_sections.md) | table | sim | 2 | 18 | não |  |
-| [public.sdr_alert_history](tables/public/sdr_alert_history.md) | table | sim | 4 | 8 | não |  |
-| [public.sdr_closer_assignments](tables/public/sdr_closer_assignments.md) | table | sim | 4 | 13 | não | Histórico de vínculo SDR ↔ CLOSER |
+| [public.sdr_alert_history](tables/public/sdr_alert_history.md) | table | sim | 3 | 8 | não |  |
+| [public.sdr_closer_assignments](tables/public/sdr_closer_assignments.md) | table | sim | 3 | 13 | não | Histórico de vínculo SDR ↔ CLOSER |
 | [public.search_products_cache](tables/public/search_products_cache.md) | table | sim | 5 | 20 | não | SINGU: Cache de buscas de produtos por fornecedor (XBZ/Stricker/SPOT). TTL 6h. query_hash para dedup. |
 | [public.secret_rotation_log](tables/public/secret_rotation_log.md) | table | sim | 1 | 9 | não |  |
 | [public.seller_daily_metrics](tables/public/seller_daily_metrics.md) | table | sim | 1 | 16 | não |  |
@@ -651,7 +651,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.win_loss_insights](tables/public/win_loss_insights.md) | table | sim | 3 | 11 | não |  |
 | [public.win_loss_reasons](tables/public/win_loss_reasons.md) | table | sim | 1 | 9 | não |  |
 | [public.win_loss_records](tables/public/win_loss_records.md) | table | sim | 1 | 15 | não |  |
-| [public.workspace_accounts](tables/public/workspace_accounts.md) | table | sim | 3 | 30 | não |  |
+| [public.workspace_accounts](tables/public/workspace_accounts.md) | table | sim | 2 | 30 | não |  |
 | [public.xbz_upload_mapping](tables/public/xbz_upload_mapping.md) | table | sim | 1 | 8 | não | Rastreia requisições pg_net para upload de imagens XBZ ao Cloudflare Images |
 | [singu_migration._checklist](tables/singu_migration/checklist.md) | table | não | 0 | 10 | não | Controle de progresso da migração SINGU. Cada linha = 1 tabela ou 1 operação estrutural. |
 | [singu_migration._errors](tables/singu_migration/errors.md) | table | não | 0 | 6 | não |  |

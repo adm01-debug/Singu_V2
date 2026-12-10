@@ -77499,6 +77499,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "ID do lead no Bitrix24 (crm.lead). Preenchido so na importacao; unico quando preenchido.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_lead_id",
+        "nullable": true,
+        "position": 40,
+        "schema": "public",
+        "table": "leads",
+        "type": "integer"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -192193,8 +192206,13 @@
       {
         "args": "p_company_id uuid, p_content text, p_note_type text, p_is_pinned boolean, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCompanyNotesNps.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -192253,8 +192271,13 @@
       {
         "args": "p_group_id uuid, p_company_id uuid, p_role text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEstruturaComercial.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -192313,8 +192336,13 @@
       {
         "args": "p_company_id uuid, p_new_status text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCicloCliente.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -192389,9 +192417,13 @@
             {
               "file": "supabase/migrations/20260924144037_t203_fase1_fix_public_grant_gap_secdef_internal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.trigger_aggregate_nlp_to_company"
@@ -192559,7 +192591,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1f6b8172cda6afca",
+        "definition_sha": "1232f7b907370c22",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -192712,8 +192744,13 @@
       {
         "args": "p_template_id uuid, p_company_id uuid, p_contact_id uuid, p_extra_vars jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosNpsCusto.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -192839,11 +192876,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useCompanyNotesNps.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000075_fix_secdef_entity_ownership_guard.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -192933,9 +192974,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.advance_cadence_step"
@@ -193002,9 +193047,17 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 29
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.activate_customer",
@@ -193105,9 +193158,17 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.calculate_client_health_score",
@@ -193161,9 +193222,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.atribuir_sdr_cliente",
@@ -193256,9 +193321,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.update_event_status"
@@ -193301,13 +193370,19 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
-          "db": [
-            "public.update_goal_progress"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -193354,9 +193429,13 @@
             {
               "file": "supabase/migrations/20261207192000_funcoes_metricas_alertas_interacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.complete_followup",
@@ -193402,9 +193481,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.archive_note",
@@ -193448,9 +193531,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.mark_notification_read_simples"
@@ -193493,9 +193580,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.update_opportunity_status"
@@ -193538,9 +193629,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.send_proposal",
@@ -193592,9 +193687,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.complete_reminder",
@@ -193691,9 +193790,13 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 151
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.add_company_tag",
@@ -193918,9 +194021,13 @@
             {
               "file": "supabase/migrations/20261201013002_fix_complete_task_assinatura_unica.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.complete_task",
@@ -193952,6 +194059,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_goal_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.update_goal_progress"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "aa6790fb48061427",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assert_user_goal_access",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_violation_id uuid",
         "callers": {
           "code": [
@@ -193966,9 +194110,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.resolve_sla_violation"
@@ -194011,9 +194159,13 @@
             {
               "file": "supabase/migrations/20261007100000_external_rpc_user_scope.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.complete_visit",
@@ -194045,8 +194197,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraEstrutura.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -194156,9 +194313,13 @@
             {
               "file": "supabase/migrations/20261121154000_revoke_anon_exec_stubs_crm.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trg_after_purchase"
@@ -194189,8 +194350,13 @@
       {
         "args": "p_customer_id uuid, p_sdr_id integer, p_sdr_nome text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEstruturaComercial.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -194219,8 +194385,13 @@
       {
         "args": "p_entity_type text, p_entity_id uuid, p_file_name text, p_file_url text, p_file_type text, p_file_size integer, p_description text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -194249,8 +194420,13 @@
       {
         "args": "p_contact_id uuid, p_apelido text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -194279,8 +194455,13 @@
       {
         "args": "p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -194542,9 +194723,13 @@
             {
               "file": "supabase/migrations/20260721000073_fix_secdef_trigger_fn_revoke.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -194656,8 +194841,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraEstrutura.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -194690,9 +194880,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -194731,9 +194925,13 @@
             {
               "file": "supabase/migrations/20260721000073_fix_secdef_trigger_fn_revoke.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -194798,9 +194996,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -194925,9 +195127,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -195053,8 +195259,13 @@
       {
         "args": "p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -195118,8 +195329,13 @@
       {
         "args": "p_company_ids uuid[], p_vendedor_id integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraLote.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -195178,8 +195394,13 @@
       {
         "args": "p_company_ids uuid[], p_followup_date date, p_followup_type text, p_notes text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraLote.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -195238,8 +195459,13 @@
       {
         "args": "p_company_ids uuid[], p_status text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraLote.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -195380,9 +195606,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -195519,8 +195749,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_account_plan",
@@ -195723,8 +195958,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 8
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_account_plan",
@@ -195818,8 +196058,13 @@
       {
         "args": "p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.find_decision_makers_todos",
@@ -195852,8 +196097,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 10
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_cold_leads",
@@ -195888,8 +196138,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.batch_calculate_customer_health"
@@ -196014,9 +196269,13 @@
             {
               "file": "supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_company_360_view",
@@ -196085,8 +196344,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeOperacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -196216,8 +196480,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_leads_by_maturity",
@@ -196265,9 +196534,13 @@
             {
               "file": "supabase/migrations/20260409165738_zapp_history_98_fix_qty_match_after_orcamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.recalculate_all_lead_scores",
@@ -196303,9 +196576,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.batch_recalculate_lead_scores"
@@ -196407,8 +196684,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_master_dashboard",
@@ -196444,9 +196726,13 @@
             {
               "file": "supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_company_360_view",
@@ -196478,8 +196764,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_account_plan",
@@ -196652,9 +196943,17 @@
             {
               "file": "supabase/migrations/20260401192028_create_rpc_sync_interaction_from_zapp.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.sync_interaction_from_zapp",
@@ -196746,8 +197045,13 @@
       {
         "args": "p_user_id uuid, p_date date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.batch_calculate_seller_metrics"
@@ -197548,9 +197852,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -197682,6 +197990,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRecalculosContatos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260509173046_0804c068-faa0-46de-939b-bd5006dc2ba9.sql",
               "hits": 1
             },
@@ -197690,7 +198002,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "2458:check-contact-health-daily"
           ],
@@ -197842,9 +198154,13 @@
             {
               "file": "supabase/migrations/20261111233000_reagenda_rotinas_sql_e_rpc_nurturing.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "2460:mtta-auto-ack-heartbeat-watchdog"
           ],
@@ -197910,8 +198226,13 @@
       {
         "args": "p_hours_threshold integer, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_daily_alerts_summary"
@@ -198230,9 +198551,13 @@
             {
               "file": "supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -198624,9 +198949,13 @@
             {
               "file": "supabase/migrations/20260721000073_fix_secdef_trigger_fn_revoke.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -199209,6 +199538,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useMeuDia.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000076_fix_secdef_entity_ownership_guard_2.sql",
               "hits": 2
             },
@@ -199221,7 +199554,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -199250,8 +199583,13 @@
       {
         "args": "p_reminder_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useMeuDia.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -199504,9 +199842,13 @@
             {
               "file": "supabase/migrations/20261006130000_frontend_rpcs_authenticated.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -199783,9 +200125,13 @@
             {
               "file": "supabase/migrations/20260308171347_coop003_batch0_execute.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -199797,7 +200143,7 @@
         ],
         "definition": null,
         "definition_sha": "c5a01abe575efe1f",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -200024,8 +200370,13 @@
       {
         "args": "p_name text, p_trigger_type text, p_actions jsonb, p_description text, p_conditions jsonb, p_trigger_config jsonb, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCadenciasAutomacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200054,8 +200405,13 @@
       {
         "args": "p_name text, p_description text, p_steps jsonb, p_target_segment text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCadenciasAutomacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200084,8 +200440,13 @@
       {
         "args": "p_title text, p_start_time timestamp with time zone, p_user_id uuid, p_company_id uuid, p_contact_id uuid, p_deal_id uuid, p_event_type text, p_end_time timestamp with time zone, p_description text, p_location text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200264,8 +200625,13 @@
       {
         "args": "p_company_id uuid, p_vendedor_id integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEstruturaComercial.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200359,8 +200725,13 @@
       {
         "args": "p_name text, p_main_company_id uuid, p_description text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEstruturaComercial.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200389,8 +200760,13 @@
       {
         "args": "p_name text, p_entity_type text, p_file_name text, p_total_rows integer, p_mapping jsonb, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCampanhasERelatorios.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200419,8 +200795,13 @@
       {
         "args": "p_name text, p_type text, p_subject text, p_content text, p_tags text[], p_is_public boolean, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosInteracao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200449,8 +200830,13 @@
       {
         "args": "p_company_id uuid, p_title text, p_scheduled_at timestamp with time zone, p_meeting_type text, p_duration_minutes integer, p_contact_id uuid, p_deal_id uuid, p_description text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useMeuDia.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200509,8 +200895,17 @@
       {
         "args": "p_user_id uuid, p_type character varying, p_title character varying, p_message text, p_category character varying, p_contact_id uuid, p_action_url text, p_action_label character varying, p_metadata jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trigger_notify_deal_changes"
@@ -200541,8 +200936,17 @@
       {
         "args": "p_user_id uuid, p_type text, p_title text, p_message text, p_entity_type text, p_entity_id uuid, p_action_url text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trigger_notify_deal_changes"
@@ -200706,8 +201110,13 @@
       {
         "args": "p_name text, p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCampanhasERelatorios.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200771,8 +201180,13 @@
       {
         "args": "p_user_id uuid, p_title text, p_reminder_date timestamp with time zone, p_company_id uuid, p_contact_id uuid, p_deal_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useMeuDia.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200801,8 +201215,13 @@
       {
         "args": "p_company_id uuid, p_opportunity_type text, p_title text, p_estimated_value numeric, p_description text, p_priority text, p_assigned_to uuid, p_due_date date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOportunidades.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -200833,11 +201252,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useMeuDia.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201027,11 +201450,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useMetasPessoais.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201122,6 +201549,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useWebhooksSaida.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000077_fix_secdef_remaining_guards.sql",
               "hits": 2
             },
@@ -201132,9 +201563,13 @@
             {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209150000_remove_funcoes_duplicadas_orfas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201439,8 +201874,13 @@
       {
         "args": "p_entity_type character varying, p_entity_id uuid, p_plataforma social_media_platform",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201547,8 +201987,13 @@
       {
         "args": "p_company_id uuid, p_tipo_cooperativa text, p_central_id uuid, p_singular_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEstruturaComercial.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201648,8 +202093,13 @@
       {
         "args": "dias_inativo integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculosContatos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201678,8 +202128,13 @@
       {
         "args": "p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculosContatos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -201871,9 +202326,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.find_companies_near_cep",
@@ -201922,9 +202381,21 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 12
+            },
+            {
+              "file": "supabase/migrations/20261207280000_cria_busca_semantica.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209165000_cria_busca_semantica_invoker.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.export_companies_batch",
@@ -201980,9 +202451,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.search_by_cnae"
@@ -202025,9 +202500,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.export_companies_batch",
@@ -202121,9 +202600,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.find_companies_near_cep",
@@ -202167,9 +202650,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.export_companies_batch",
@@ -202217,9 +202704,21 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 16
+            },
+            {
+              "file": "supabase/migrations/20261207280000_cria_busca_semantica.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209165000_cria_busca_semantica_invoker.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.export_companies_batch",
@@ -202619,8 +203118,13 @@
       {
         "args": "p_cadence_id uuid, p_company_id uuid, p_contact_id uuid, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCadenciasAutomacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -202798,8 +203302,13 @@
       {
         "args": "p_model text, p_input_tokens integer, p_output_tokens integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosNpsCusto.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -202869,8 +203378,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203184,9 +203698,13 @@
             {
               "file": "supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209170000_unifica_execute_readonly_query.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203227,9 +203745,13 @@
             {
               "file": "supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209170000_unifica_execute_readonly_query.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203259,8 +203781,13 @@
       {
         "args": "p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203289,8 +203816,13 @@
       {
         "args": "p_start_date date, p_end_date date, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203319,8 +203851,13 @@
       {
         "args": "p_company_ids uuid[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203351,11 +203888,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203384,8 +203925,13 @@
       {
         "args": "p_filters jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203414,8 +203960,13 @@
       {
         "args": "filter_status text, max_limit integer, start_offset integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203444,8 +203995,13 @@
       {
         "args": "p_vendedor_id integer, p_status text, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203474,8 +204030,13 @@
       {
         "args": "filter_user_id uuid, max_limit integer, start_offset integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203504,8 +204065,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203534,8 +204100,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203566,11 +204137,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203599,8 +204174,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203629,8 +204209,13 @@
       {
         "args": "p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203671,7 +204256,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "849b2254484d1704",
+        "definition_sha": "935a28450929b647",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -203689,8 +204274,13 @@
       {
         "args": "p_filters jsonb, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -203719,8 +204309,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/exportacoesCatalogo.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204589,8 +205184,13 @@
       {
         "args": "p_carrier_id uuid, p_avaliador_id integer, p_nota_pontualidade integer, p_nota_conservacao integer, p_nota_preco_frete integer, p_nota_rastreamento integer, p_nota_cobertura integer, p_referencia text, p_comentario text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAvaliacaoParceiros.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204619,8 +205219,13 @@
       {
         "args": "p_supplier_id uuid, p_avaliador_id integer, p_nota_preco integer, p_nota_prazo integer, p_nota_qualidade integer, p_nota_entrega integer, p_referencia text, p_comentario text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAvaliacaoParceiros.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204649,8 +205254,13 @@
       {
         "args": "p_termo text, p_homologado boolean, p_segment_code text, p_estado text, p_limit integer, p_offset integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204679,8 +205289,13 @@
       {
         "args": "p_termo text, p_homologado boolean, p_segment_code text, p_estado text, p_limit integer, p_offset integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204733,9 +205348,13 @@
             {
               "file": "supabase/migrations/20261206211000_rodizio_teto_por_closer_por_execucao.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.fn_proximo_closer",
@@ -204767,8 +205386,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204945,8 +205569,13 @@
       {
         "args": "p_carrier_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -205676,8 +206305,13 @@
       {
         "args": "p_carrier_id uuid, p_avaliador_id integer, p_status text, p_criterios jsonb, p_observacoes text, p_motivo_reprovacao text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAvaliacaoParceiros.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -205706,8 +206340,13 @@
       {
         "args": "p_supplier_id uuid, p_avaliador_id integer, p_status text, p_criterios jsonb, p_observacoes text, p_motivo_reprovacao text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAvaliacaoParceiros.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -206029,9 +206668,13 @@
             {
               "file": "supabase/migrations/20260926191943_t222_destrava_rodizio_grants_e_rls_escrita_admin.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.rodizio_sdr_rotacionar_cliente"
@@ -206064,6 +206707,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260330121857_create_fn_carrier_bulk_recalc.sql",
               "hits": 1
             },
@@ -206072,7 +206719,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.fn_carrier_bulk_recalc",
@@ -206106,6 +206753,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260329181359_create_trigger_auto_recalc_score_on_evaluation.sql",
               "hits": 1
             },
@@ -206114,7 +206765,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.fn_supplier_bulk_recalc",
@@ -206467,8 +207118,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -206571,8 +207227,13 @@
       {
         "args": "p_supplier_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useParceirosRotinas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -206601,8 +207262,13 @@
       {
         "args": "p_carrier_id uuid, p_avaliador_id integer, p_motivo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAvaliacaoParceiros.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -206631,8 +207297,13 @@
       {
         "args": "p_supplier_id uuid, p_avaliador_id integer, p_motivo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAvaliacaoParceiros.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -206853,9 +207524,13 @@
             {
               "file": "supabase/migrations/20260925102411_t219_restringe_signup_por_dominio.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -207673,8 +208348,13 @@
       {
         "args": "p_user_id uuid, p_months_ahead integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -207735,11 +208415,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useQualidadeOperacao.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -207768,8 +208452,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosNpsCusto.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.create_proposal"
@@ -207835,8 +208528,13 @@
       {
         "args": "p_user_id uuid, p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeOperacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -208119,9 +208817,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -208156,9 +208858,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -208221,11 +208927,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useExportacoes.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261201102144_indice_audit_log_entity_id.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -209126,9 +209836,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.generate_morning_briefing",
@@ -209221,8 +209935,13 @@
       {
         "args": "p_table_name text, p_record_id text, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useExportacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -209251,8 +209970,13 @@
       {
         "args": "p_days integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useExportacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -209810,8 +210534,13 @@
       {
         "args": "p_days_ahead integer, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.generate_morning_briefing",
@@ -209918,8 +210647,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_complete_dashboard"
@@ -210831,8 +211565,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.suggest_next_contact_channel"
@@ -211421,9 +212160,13 @@
             {
               "file": "supabase/migrations/20261008120000_fix_frontend_rpcs_canonical.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_company_360_view",
@@ -213152,8 +213895,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_master_dashboard"
@@ -213893,8 +214641,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.generate_morning_briefing"
@@ -216499,9 +217252,13 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.generate_reactivation_tasks"
@@ -218218,8 +218975,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_account_plan",
@@ -218521,8 +219283,13 @@
       {
         "args": "p_months integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_nps_dashboard"
@@ -218613,8 +219380,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_lead_scoring_batch"
@@ -218714,8 +219486,13 @@
       {
         "args": "p_user_id uuid, p_days_overdue integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.generate_morning_briefing",
@@ -218816,9 +219593,13 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_at_risk_pareto_customers",
@@ -219009,9 +219790,13 @@
             {
               "file": "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.generate_morning_briefing",
@@ -220307,8 +221092,13 @@
       {
         "args": "p_quarter integer, p_year integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_annual_summary"
@@ -223393,6 +224183,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useConsoleDados.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000068_fix_singu_user_impersonation.sql",
               "hits": 4
             },
@@ -223405,7 +224199,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.singu_delete",
@@ -223741,9 +224535,13 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_ai_recommendations",
@@ -225359,8 +226157,13 @@
       {
         "args": "p_user_id uuid, p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_daily_alerts_summary"
@@ -226725,8 +227528,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_executive_dashboard"
@@ -227088,9 +227896,13 @@
             {
               "file": "supabase/migrations/20260722000091_wave177_restore_secdef_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -227443,7 +228255,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 117,
+          "code_total_files": 121,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -227741,9 +228553,17 @@
             {
               "file": "supabase/migrations/20261206155000_busca_global_unaccent.sql",
               "hits": 30
+            },
+            {
+              "file": "supabase/migrations/20261207280000_cria_busca_semantica.sql",
+              "hits": 30
+            },
+            {
+              "file": "supabase/migrations/20261209165000_cria_busca_semantica_invoker.sql",
+              "hits": 29
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.search_companies_unaccent",
@@ -227837,8 +228657,13 @@
       {
         "args": "p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -228858,11 +229683,19 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261005230000_fix_contacts_companies_write_triggers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trigger_log_deal_activity",
@@ -228900,11 +229733,19 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261005230000_fix_contacts_companies_write_triggers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trigger_log_deal_activity",
@@ -228942,11 +229783,19 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261005230000_fix_contacts_companies_write_triggers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trigger_log_deal_activity",
@@ -229285,9 +230134,13 @@
             {
               "file": "supabase/migrations/20260721000073_fix_secdef_trigger_fn_revoke.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -229573,8 +230426,13 @@
       {
         "args": "p_company_id uuid, p_direction text, p_content text, p_contact_id uuid, p_message_type text, p_whatsapp_id text, p_media_url text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRegistrarMensagemWhatsapp.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229603,8 +230461,13 @@
       {
         "args": "p_company_id uuid, p_contact_id uuid, p_phone text, p_message text, p_instance_id uuid, p_external_id text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRegistrarWhatsapp.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229633,8 +230496,13 @@
       {
         "args": "ch text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.sync_interaction_fields"
@@ -229665,8 +230533,13 @@
       {
         "args": "dir text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.sync_interaction_fields"
@@ -229697,8 +230570,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useNotificacoesLista.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229727,8 +230605,13 @@
       {
         "args": "p_company_id uuid, p_valor numeric, p_ticket numeric",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCicloCliente.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229757,8 +230640,13 @@
       {
         "args": "p_company_id uuid, p_user_id uuid, p_notes text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCicloCliente.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229795,9 +230683,13 @@
             {
               "file": "supabase/migrations/20260721000073_fix_secdef_trigger_fn_revoke.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -229860,11 +230752,19 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useNotificacoesLista.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209150000_remove_funcoes_duplicadas_orfas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -229983,8 +230883,13 @@
       {
         "args": "p_keep_id uuid, p_merge_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraEstrutura.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -230055,9 +230960,13 @@
             {
               "file": "supabase/migrations/20261013033435_guard_company_merge_name.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.merge_companies",
@@ -230263,8 +231172,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -230392,8 +231306,13 @@
       {
         "args": "p_scope_permissions text[], p_scope_vendedor_email text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.multiplix_count_audience",
@@ -230620,9 +231539,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.validar_functions_implementacao"
@@ -230657,9 +231580,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.validar_functions_implementacao"
@@ -230725,8 +231652,13 @@
       {
         "args": "phone character varying",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.normalize_contact_phone",
@@ -230758,8 +231690,13 @@
       {
         "args": "phone_number text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.normalize_contact_phone",
@@ -231277,8 +232214,17 @@
       {
         "args": "p_contact_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCalcularChurn.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -231289,7 +232235,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "fca396e951949e18",
+        "definition_sha": "a8817087269812de",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231300,7 +232246,7 @@
         "owner": "postgres",
         "returns": "TABLE(contact_id uuid, churn_probability numeric, risk_level character varying, risk_factors jsonb, recommended_actions text[], confidence_level numeric)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -231547,8 +232493,13 @@
       {
         "args": "p_company_id uuid, p_event_type text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -231577,8 +232528,13 @@
       {
         "args": "p_event_type text, p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -231607,8 +232563,13 @@
       {
         "args": "p_event_type text, p_entity_type text, p_entity_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232265,8 +233226,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraEstrutura.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232327,11 +233293,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261205230000_rfm_metrics_consolidadas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trg_rfm_analysis_consolida"
@@ -232362,8 +233332,13 @@
       {
         "args": "p_batch_size integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232394,11 +233369,19 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.calculate_all_rfm",
@@ -232518,8 +233501,13 @@
       {
         "args": "p_survey_id uuid, p_score integer, p_feedback text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosNpsCusto.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232629,8 +233617,13 @@
       {
         "args": "p_from_user_id uuid, p_to_user_ids uuid[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCarteiraEstrutura.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232795,8 +233788,13 @@
       {
         "args": "p_deal_id uuid, p_competitor_id uuid, p_competitor_name text, p_loss_reason text, p_price_difference numeric, p_notes text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOportunidades.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -232864,8 +233862,13 @@
       {
         "args": "p_company_id uuid, p_score integer, p_feedback text, p_contact_id uuid, p_sent_by uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCompanyNotesNps.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233092,9 +234095,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -233129,9 +234136,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -233306,8 +234317,13 @@
       {
         "args": "p_document_id uuid, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233336,8 +234352,13 @@
       {
         "args": "p_company_id uuid, p_tag text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233547,9 +234568,13 @@
             {
               "file": "supabase/migrations/20260924143556_t202_fase1_revoke_secdef_triggers_and_internal_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233578,8 +234603,13 @@
       {
         "args": "p_alert_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useAgendaDocumentos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233643,8 +234673,13 @@
       {
         "args": "p_violation_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeOperacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -233997,6 +235032,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRodizioAcoes.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
               "hits": 1
             },
@@ -234021,7 +235060,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.rodizio_closer_executar"
@@ -234054,6 +235093,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRodizioAcoes.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
               "hits": 1
             },
@@ -234078,7 +235121,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.rodizio_closer_executar"
@@ -234111,11 +235154,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRodizioLiberado.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261206210000_rodizio_trava_sem_compras_e_liberado.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -234267,6 +235314,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useRodizioAcoes.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260924181919_rodizio_bloco2_motor.sql",
               "hits": 1
             },
@@ -234279,7 +235330,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.rodizio_sdr_executar"
@@ -234608,8 +235659,13 @@
       {
         "args": "p_name text, p_description text, p_report_type text, p_query_config jsonb, p_columns jsonb, p_is_public boolean, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRelatoriosAgendados.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -234668,8 +235724,13 @@
       {
         "args": "p_company_id uuid, p_task_type text, p_scheduled_for timestamp with time zone, p_payload jsonb, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCadenciasAutomacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -234698,8 +235759,13 @@
       {
         "args": "p_company_id uuid, p_visit_date timestamp with time zone, p_visit_type text, p_duration_minutes integer, p_notes text, p_address_id uuid, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -234728,8 +235794,13 @@
       {
         "args": "p_template_id uuid, p_company_ids uuid[], p_scheduled_for timestamp with time zone, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCampanhasERelatorios.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -234758,8 +235829,17 @@
       {
         "args": "p_name text, p_report_type text, p_schedule_cron text, p_recipients text[], p_parameters jsonb, p_format text, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRelatoriosAgendados.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209150000_remove_funcoes_duplicadas_orfas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -235743,9 +236823,13 @@
             {
               "file": "supabase/migrations/20260924144037_t203_fase1_fix_public_grant_gap_secdef_internal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -235860,8 +236944,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -235873,7 +236962,7 @@
         ],
         "definition": null,
         "definition_sha": "0cca0ca451acd29f",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -235993,8 +237082,13 @@
       {
         "args": "p_segment jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.update_campaign_metrics"
@@ -236205,9 +237299,17 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261207245000_cria_tabelas_somente_producao.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -236292,8 +237394,13 @@
       {
         "args": "p_user_id uuid, p_goal_type text, p_target_value integer, p_period_start date, p_period_end date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useMetasPessoais.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -236354,9 +237461,21 @@
             {
               "file": "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207245000_cria_tabelas_somente_producao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 36
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 11,
           "cron": [],
           "db": [],
           "triggers": [
@@ -236686,9 +237805,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -236762,6 +237885,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useConsoleDados.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000068_fix_singu_user_impersonation.sql",
               "hits": 1
             },
@@ -236770,7 +237897,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -236801,6 +237928,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useConsoleDados.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000068_fix_singu_user_impersonation.sql",
               "hits": 1
             },
@@ -236809,7 +237940,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -236885,6 +238016,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useConsoleDados.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000068_fix_singu_user_impersonation.sql",
               "hits": 1
             },
@@ -236893,7 +238028,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -237176,6 +238311,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useConsoleDados.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721000068_fix_singu_user_impersonation.sql",
               "hits": 1
             },
@@ -237184,7 +238323,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -237596,8 +238735,13 @@
       {
         "args": "p_company_id uuid, p_bitrix_id integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRodizioAcoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -237630,9 +238774,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -237746,8 +238894,13 @@
       {
         "args": "p_company_id uuid, p_new_status text, p_channel text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useConversaStatus.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -237780,9 +238933,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -238066,9 +239223,13 @@
             {
               "file": "supabase/migrations/20260924142818_t201_fase1_containment_exec_sql_abm_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.title_case_pt"
@@ -238134,8 +239295,13 @@
       {
         "args": "p_entity_type text, p_entity_id uuid, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useFavoriteEntities.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -238164,8 +239330,13 @@
       {
         "args": "p_note_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCompanyNotesNps.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -238243,9 +239414,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -238277,8 +239452,13 @@
       {
         "args": "p_interaction_id uuid, p_link_url text, p_clicked_at timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEmailEngajamento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -238307,8 +239487,13 @@
       {
         "args": "p_interaction_id uuid, p_opened_at timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEmailEngajamento.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -239040,9 +240225,13 @@
             {
               "file": "supabase/migrations/20261011195900_company_relations_baseline.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239427,9 +240616,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239505,9 +240698,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239542,9 +240739,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239579,9 +240780,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239616,9 +240821,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239653,9 +240862,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -239686,8 +240899,13 @@
       {
         "args": "p_event_type text, p_entity_type text, p_entity_id uuid, p_payload jsonb, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useCadenciasAutomacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -239746,8 +240964,13 @@
       {
         "args": "p_limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -240030,9 +241253,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -240067,9 +241294,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -240174,8 +241405,13 @@
       {
         "args": "p_event_id uuid, p_status text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEventoStatus.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -240204,8 +241440,13 @@
       {
         "args": "p_month date, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeOperacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -240234,8 +241475,21 @@
       {
         "args": "p_goal_id uuid, p_new_value numeric",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useMetasPessoais.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.calculate_goal_progress"
@@ -240248,7 +241502,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "58420e93cb64b258",
+        "definition_sha": "3e47fb3fb8462070",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -240326,8 +241580,13 @@
       {
         "args": "p_opportunity_id uuid, p_status text, p_notes text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOportunidades.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -240390,9 +241649,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -240533,9 +241796,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -240693,7 +241960,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 101,
+          "code_total_files": 105,
           "cron": [],
           "db": [],
           "triggers": [
@@ -240924,8 +242191,17 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRecalculos.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_user_goals_dashboard"
@@ -240990,9 +242266,13 @@
             {
               "file": "supabase/migrations/20260924181300_t204_fase1_revoke_remaining_trigger_functions.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -241088,8 +242368,13 @@
       {
         "args": "p_company_id uuid, p_tipo character varying, p_cep character varying, p_logradouro character varying, p_numero character varying, p_complemento character varying, p_bairro character varying, p_cidade character varying, p_estado character varying, p_pais character varying, p_is_primary boolean, p_address_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useEnderecoPrincipal.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241178,8 +242463,13 @@
       {
         "args": "p_company_id uuid, p_google_maps_url text, p_handle text, p_latitude double precision, p_longitude double precision, p_google_place_id text, p_origem text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQualidadeCadastro.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241426,8 +242716,13 @@
       {
         "args": "p_template_id uuid, p_company_id uuid, p_contact_id uuid, p_custom_notes text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosInteracao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241456,8 +242751,13 @@
       {
         "args": "p_template_id uuid, p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useModelosInteracao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241486,8 +242786,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useRodizioAcoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -241751,8 +243056,13 @@
       {
         "args": "p_row jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.import_companies_batch"
@@ -242437,8 +243747,13 @@
       {
         "args": "p_message_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 10
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.get_cold_leads",
@@ -242489,9 +243804,13 @@
             {
               "file": "supabase/migrations/20260409165738_zapp_history_98_fix_qty_match_after_orcamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.recalculate_all_lead_scores",
@@ -247462,7 +248781,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 101,
+          "code_total_files": 105,
           "cron": [],
           "db": [],
           "triggers": [
@@ -274559,6 +275878,20 @@
       },
       {
         "columns": [
+          "bitrix_activity_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_interactions_bitrix_activity_id ON public.interactions USING btree (bitrix_activity_id) WHERE (bitrix_activity_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_interactions_bitrix_activity_id",
+        "predicate": "(bitrix_activity_id IS NOT NULL)",
+        "schema": "public",
+        "table": "interactions"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX interactions_audit_pkey ON public.interactions_audit USING btree (id)",
@@ -275297,6 +276630,20 @@
         "predicate": null,
         "schema": "public",
         "table": "lead_sources"
+      },
+      {
+        "columns": [
+          "bitrix_lead_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX leads_bitrix_lead_id_key ON public.leads USING btree (bitrix_lead_id) WHERE (bitrix_lead_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "leads_bitrix_lead_id_key",
+        "predicate": "(bitrix_lead_id IS NOT NULL)",
+        "schema": "public",
+        "table": "leads"
       },
       {
         "columns": [
@@ -295186,6 +296533,11 @@
         "version": "20261207152000"
       },
       {
+        "name": "rls_remove_leitura_aberta_tabelas_de_negocio",
+        "statements": null,
+        "version": "20261207160000"
+      },
+      {
         "name": "rate_limit_windows_service_policy",
         "statements": null,
         "version": "20261207170000"
@@ -295247,6 +296599,16 @@
         "version": "20261208130000"
       },
       {
+        "name": "leads_bitrix_lead_id",
+        "statements": null,
+        "version": "20261208150000"
+      },
+      {
+        "name": "interactions_bitrix_activity_id_unico",
+        "statements": null,
+        "version": "20261208150100"
+      },
+      {
         "name": "companies_vinculo_bitrix_cadastro",
         "statements": null,
         "version": "20261208150200"
@@ -295255,6 +296617,24 @@
         "name": "religiao_bitrix_sem_consentimento",
         "statements": null,
         "version": "20261208170000"
+      },
+      {
+        "name": "revoga_execute_diagnostico_e_teste",
+        "statements": 1,
+        "statements_sha": "174875ce27ba41c7",
+        "version": "20261209105050"
+      },
+      {
+        "name": "corrige_predict_churn_e_update_goal_progress",
+        "statements": 1,
+        "statements_sha": "124b9eb43f845328",
+        "version": "20261209105123"
+      },
+      {
+        "name": "corrige_lgpd",
+        "statements": 1,
+        "statements_sha": "c27ea6c2322d554a",
+        "version": "20261209105537"
       }
     ],
     "policies": [
@@ -299450,18 +300830,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "churn_predictions_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "churn_predictions",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "churn_predictions_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -300095,18 +301463,6 @@
         "table": "commissions",
         "using": null,
         "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "commissions_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "commissions",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -300770,18 +302126,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "company_rfm_scores_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "company_rfm_scores",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "company_rfm_scores_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -300863,18 +302207,6 @@
         "table": "company_stakeholder_map",
         "using": null,
         "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "company_stakeholder_map_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "company_stakeholder_map",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -303830,18 +305162,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "customer_ownership_history_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "customer_ownership_history",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "customer_ownership_history_select_admin",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -304006,18 +305326,6 @@
         "schema": "public",
         "table": "customer_sdr_history",
         "using": "((((customer_id IS NOT NULL) OR (company_id IS NOT NULL)) AND ((customer_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM (customers cu\n     JOIN companies co ON ((co.id = cu.company_id)))\n  WHERE ((cu.id = customer_sdr_history.customer_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid)))))) AND ((company_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM companies co\n  WHERE ((co.id = customer_sdr_history.company_id) AND (co.deleted_at IS NULL) AND (co.user_id = ( SELECT auth.uid() AS uid))))))) OR (( SELECT has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AS has_role) AND (( SELECT (auth.jwt() ->> 'aal'::text)) = 'aal2'::text)))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "customer_sdr_history_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "customer_sdr_history",
-        "using": "true",
         "with_check": null
       },
       {
@@ -304285,18 +305593,6 @@
         "with_check": "(( SELECT auth.uid() AS uid) IS NOT NULL)"
       },
       {
-        "cmd": "SELECT",
-        "name": "deal_competitors_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "deal_competitors",
-        "using": "true",
-        "with_check": null
-      },
-      {
         "cmd": "DELETE",
         "name": "own deal_forecasts delete",
         "permissive": "PERMISSIVE",
@@ -304439,18 +305735,6 @@
         "table": "deal_velocity_analysis",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "deal_velocity_analysis_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "deal_velocity_analysis",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -309559,18 +310843,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "meetings_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "meetings",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "meetings_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -310880,18 +312152,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "proposals_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "proposals",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "proposals_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -311540,18 +312800,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "relationship_score_history_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "relationship_score_history",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "relationship_score_history_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -311609,18 +312857,6 @@
         "table": "reminders",
         "using": null,
         "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "reminders_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "reminders",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -312668,18 +313904,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "scheduled_visits_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "scheduled_visits",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "scheduled_visits_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -312931,18 +314155,6 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "SELECT",
-        "name": "sdr_alert_history_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sdr_alert_history",
-        "using": "true",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "service_full",
         "permissive": "PERMISSIVE",
@@ -312977,18 +314189,6 @@
         "table": "sdr_closer_assignments",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "sdr_closer_assignments_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sdr_closer_assignments",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -317262,18 +318462,6 @@
         "table": "workspace_accounts",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "workspace_accounts_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "workspace_accounts",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "SELECT",

@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -96,16 +96,6 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
-
-### `relationship_score_history_read_authenticated`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `true` |
-| WITH CHECK |  |
 
 ### `relationship_score_history_select`
 

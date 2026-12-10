@@ -1218,6 +1218,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207150000 | [carrier_pracas](migrations/20261207150000_carrier_pracas.sql) | 0 |
 | 20261207151000 | [cooperativa_indicadores_ifdata](migrations/20261207151000_cooperativa_indicadores_ifdata.sql) | 0 |
 | 20261207152000 | [company_regime_tributario](migrations/20261207152000_company_regime_tributario.sql) | 0 |
+| 20261207160000 | [rls_remove_leitura_aberta_tabelas_de_negocio](migrations/20261207160000_rls_remove_leitura_aberta_tabelas_de_negocio.sql) | 0 |
 | 20261207170000 | [rate_limit_windows_service_policy](migrations/20261207170000_rate_limit_windows_service_policy.sql) | 0 |
 | 20261207180000 | [funcoes_salespeople_coluna_name](migrations/20261207180000_funcoes_salespeople_coluna_name.sql) | 0 |
 | 20261207181000 | [carteira_nome_empresa_canonico](migrations/20261207181000_carteira_nome_empresa_canonico.sql) | 0 |
@@ -1230,5 +1231,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207220000 | [fix_agenda_dashboard_alertas](migrations/20261207220000_fix_agenda_dashboard_alertas.sql) | 0 |
 | 20261207230000 | [recupera_objetos_somente_producao](migrations/20261207230000_recupera_objetos_somente_producao.sql) | 0 |
 | 20261208130000 | [ficha_pessoa_campos_pessoais](migrations/20261208130000_ficha_pessoa_campos_pessoais.sql) | 20 |
+| 20261208150000 | [leads_bitrix_lead_id](migrations/20261208150000_leads_bitrix_lead_id.sql) | 0 |
+| 20261208150100 | [interactions_bitrix_activity_id_unico](migrations/20261208150100_interactions_bitrix_activity_id_unico.sql) | 0 |
 | 20261208150200 | [companies_vinculo_bitrix_cadastro](migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql) | 0 |
 | 20261208170000 | [religiao_bitrix_sem_consentimento](migrations/20261208170000_religiao_bitrix_sem_consentimento.sql) | 0 |
+| 20261209105050 | [revoga_execute_diagnostico_e_teste](migrations/20261209105050_revoga_execute_diagnostico_e_teste.sql) | 1 |
+| 20261209105123 | [corrige_predict_churn_e_update_goal_progress](migrations/20261209105123_corrige_predict_churn_e_update_goal_progress.sql) | 1 |
+| 20261209105537 | [corrige_lgpd](migrations/20261209105537_corrige_lgpd.sql) | 1 |

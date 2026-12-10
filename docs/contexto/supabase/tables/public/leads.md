@@ -56,6 +56,7 @@
 | 37 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 38 | `updated_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 39 | `deleted_at` | `timestamp with time zone` | sim |  |  |  |
+| 40 | `bitrix_lead_id` | `integer` | sim |  |  | ID do lead no Bitrix24 (crm.lead). Preenchido so na importacao; unico quando preenchido. |
 
 
 ## Constraints
@@ -86,6 +87,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| leads_bitrix_lead_id_key | btree | bitrix_lead_id | sim | sim | `(bitrix_lead_id IS NOT NULL)` | `CREATE UNIQUE INDEX leads_bitrix_lead_id_key ON public.leads USING btree (bitrix_lead_id) WHERE (bitrix_lead_id IS NOT NULL)` |
 | leads_codigo_key | btree | codigo | sim | sim |  | `CREATE UNIQUE INDEX leads_codigo_key ON public.leads USING btree (codigo)` |
 | leads_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX leads_pkey ON public.leads USING btree (id)` |
 

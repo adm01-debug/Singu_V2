@@ -1053,6 +1053,7 @@ Uso e tamanho em `stats.md`.
 | public.interactions | idx_interactions_user_id | btree | user_id | não | sim |  |
 | public.interactions | idx_interactions_usuario_responsavel_id | btree | usuario_responsavel_id | não | sim |  |
 | public.interactions | interactions_pkey | btree | id | sim | sim |  |
+| public.interactions | uq_interactions_bitrix_activity_id | btree | bitrix_activity_id | sim | sim | `(bitrix_activity_id IS NOT NULL)` |
 | public.interactions_audit | interactions_audit_pkey | btree | id | sim | sim |  |
 | public.ip_whitelist | idx_ip_whitelist_user_id | btree | user_id | não | sim |  |
 | public.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |
@@ -1105,6 +1106,7 @@ Uso e tamanho em `stats.md`.
 | public.lead_scores | unique_lead_score_contact | btree | user_id, contact_id | sim | sim |  |
 | public.lead_sources | lead_sources_nome_key | btree | nome | sim | sim |  |
 | public.lead_sources | lead_sources_pkey | btree | id | sim | sim |  |
+| public.leads | leads_bitrix_lead_id_key | btree | bitrix_lead_id | sim | sim | `(bitrix_lead_id IS NOT NULL)` |
 | public.leads | leads_codigo_key | btree | codigo | sim | sim |  |
 | public.leads | leads_pkey | btree | id | sim | sim |  |
 | public.life_events | idx_life_events_contact | btree | contact_id | não | sim |  |
