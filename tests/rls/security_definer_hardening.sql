@@ -2,7 +2,7 @@
 --   1) search_path travado em TODO DEFINER
 --   2) DEFINER exposto a `anon` NUNCA pode usar auth.uid() (padrão inseguro:
 --      anon sem JWT resulta em auth.uid() = NULL e escreve linhas órfãs)
---   3) Baseline: 143 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
+--   3) Baseline: 167 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
 
 BEGIN;
 
@@ -48,18 +48,19 @@ BEGIN
     RAISE EXCEPTION 'DEFINER exposto a anon usando auth.uid() (padrao inseguro): %', uses_authuid;
   END IF;
 
-  -- baseline 166: +23 DEFINERs entram com as migrations de carteira, captura de
-  -- contatos, RFM, promo_eventos e chave_pix, +1 com predict_churn (20261209130000) e
+  -- baseline 167: +23 DEFINERs entram com as migrations de carteira, captura de
+  -- contatos, RFM, promo_eventos e chave_pix, +1 com predict_churn (20261209130000),
   -- -1 com a remocao da sobrecarga execute_readonly_query(text, uuid, text)
-  -- (20261209170000, que deixa uma unica assinatura)
-  -- (ver docs/qa/security-definer-audit.md).
-  RAISE NOTICE 'DEFINER total = % (baseline 166).', total;
+  -- (20261209170000, que deixa uma unica assinatura) e +1 com
+  -- tg_mprl_touch_updated_at (20261207270000, log de reset de senha). Producao medida
+  -- em 2026-12-10: 167 (ver docs/qa/security-definer-audit.md).
+  RAISE NOTICE 'DEFINER total = % (baseline 167).', total;
 
-  IF total <> 166 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 166; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 167 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 167; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 166/166 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 167/167 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
