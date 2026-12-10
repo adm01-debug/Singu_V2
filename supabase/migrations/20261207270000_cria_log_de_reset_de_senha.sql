@@ -54,6 +54,10 @@ BEGIN
 END;
 $$;
 
+-- Funcao de trigger nasce com EXECUTE para PUBLIC (padrao do CREATE FUNCTION); ela so
+-- roda pelo trigger, entao a ACL de producao e owner apenas.
+REVOKE ALL ON FUNCTION public.tg_mprl_touch_updated_at() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS trg_mprl_touch ON public.migration_password_reset_log;
 CREATE TRIGGER trg_mprl_touch
   BEFORE UPDATE ON public.migration_password_reset_log
