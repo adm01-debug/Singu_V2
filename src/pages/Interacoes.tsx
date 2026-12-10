@@ -47,11 +47,10 @@ const sortOptions: SortOption[] = [
 
 const Interacoes = () => {
   usePageTitle('Interações');
-  const { interactions, loading, hasMore, loadMore, isFetchingNextPage, totalCount, createInteraction, updateInteraction, deleteInteraction, fetchInteractions, error: loadError } = useInteractions();
+  const { interactions, loading, hasMore, loadMore, isFetchingNextPage, totalCount, createInteraction, updateInteraction, fetchInteractions, error: loadError } = useInteractions();
   const { contacts } = useContacts(undefined, { fetchAll: true });
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingInteraction, setEditingInteraction] = useState<Interaction | null>(null);
-  const [deletingInteraction, setDeletingInteraction] = useState<Interaction | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const celebration = useMiniCelebration();
   const { triggerAnalysis } = useNLPAutoAnalysis();
@@ -92,11 +91,6 @@ const Interacoes = () => {
     return true;
   };
 
-  const handleDelete = async () => {
-    if (!deletingInteraction) return;
-    await deleteInteraction(deletingInteraction.id);
-    setDeletingInteraction(null);
-  };
 
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
@@ -225,7 +219,7 @@ const Interacoes = () => {
               />
             </div>
           )}
-          <InteracoesContent interactions={interactions} loading={loading} hasMore={hasMore} loadMore={loadMore} isFetchingNextPage={isFetchingNextPage} totalCount={totalCount} contactMap={contactMap} stats={stats} onSetIsFormOpen={setIsFormOpen} onSetEditingInteraction={setEditingInteraction} onSetDeletingInteraction={setDeletingInteraction} filterConfigs={filterConfigs} sortOptions={sortOptions} />
+          <InteracoesContent interactions={interactions} loading={loading} hasMore={hasMore} loadMore={loadMore} isFetchingNextPage={isFetchingNextPage} totalCount={totalCount} contactMap={contactMap} stats={stats} onSetIsFormOpen={setIsFormOpen} onSetEditingInteraction={setEditingInteraction} filterConfigs={filterConfigs} sortOptions={sortOptions} />
           </>
           )}
         </TabsContent>
@@ -243,7 +237,6 @@ const Interacoes = () => {
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}><DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto"><InteractionForm contacts={contacts} onSubmit={handleCreate} onCancel={() => setIsFormOpen(false)} isSubmitting={isSubmitting} /></DialogContent></Dialog>
       <Dialog open={!!editingInteraction} onOpenChange={(open) => !open && setEditingInteraction(null)}><DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto"><InteractionForm interaction={editingInteraction} contacts={contacts} onSubmit={handleUpdate} onCancel={() => setEditingInteraction(null)} isSubmitting={isSubmitting} /></DialogContent></Dialog>
-      <AlertDialog open={!!deletingInteraction} onOpenChange={(open) => !open && setDeletingInteraction(null)}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Excluir interação?</AlertDialogTitle><AlertDialogDescription>Tem certeza que deseja excluir esta interação? Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Excluir</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
       <AlertDialog open={!!pendingBundle} onOpenChange={(open) => !open && clearPresetParam()}>
         <AlertDialogContent className="max-w-md">
           <AlertDialogHeader>

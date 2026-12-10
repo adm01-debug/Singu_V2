@@ -3,7 +3,7 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MessageSquare, Phone, Mail, Users, Edit, Calendar, MoreVertical,
-  Trash2, Video, FileText, Clock, AlertCircle, Plus, X,
+  Video, FileText, Clock, AlertCircle, Plus, X,
 } from 'lucide-react';
 import { InteractionsListSkeleton } from '@/components/skeletons/PageSkeletons';
 import { EmptyState, SearchEmptyState } from '@/components/ui/empty-state';
@@ -63,7 +63,6 @@ interface Props {
   stats: { total: number; followUp: number; thisWeek: number };
   onSetIsFormOpen: (open: boolean) => void;
   onSetEditingInteraction: (interaction: Interaction | null) => void;
-  onSetDeletingInteraction: (interaction: Interaction | null) => void;
   filterConfigs: FilterConfig[];
   sortOptions: SortOption[];
   hasMore?: boolean;
@@ -74,7 +73,7 @@ interface Props {
 
  export function InteracoesContent({ 
    interactions, loading, contactMap, stats, onSetIsFormOpen, 
-   onSetEditingInteraction, onSetDeletingInteraction, filterConfigs, 
+   onSetEditingInteraction, filterConfigs, 
    sortOptions, hasMore, loadMore, isFetchingNextPage, totalCount 
  }: Props) {
    const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>({});
@@ -222,7 +221,7 @@ interface Props {
     return m;
   }, [companies]);
 
-  // Map id -> Interaction usado pelos handlers de Editar/Excluir do modo agrupado
+  // Map id -> Interaction usado pelo handler de Editar do modo agrupado (interações nunca são apagadas)
   // (TimelineGroupCard só carrega o id do evento — aqui resolvemos para o objeto completo).
   const interactionById = useMemo(() => {
     const m = new Map<string, Interaction>();
@@ -622,10 +621,6 @@ interface Props {
                       const it = interactionById.get(id);
                       if (it) onSetEditingInteraction(it);
                     }}
-                    onDeleteEvent={(id) => {
-                      const it = interactionById.get(id);
-                      if (it) onSetDeletingInteraction(it);
-                    }}
                   />
                 ));
               })()}
@@ -679,7 +674,7 @@ interface Props {
                               {!isCompact && <div className="flex items-center gap-1 justify-end"><Calendar className="w-3 h-3" />{format(new Date(interaction.created_at ?? 0), "d MMM 'às' HH:mm", { locale: ptBR })}</div>}
                               <div>{formatDistanceToNow(new Date(interaction.created_at ?? 0), { locale: ptBR, addSuffix: true })}</div>
                             </div>
-                            <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Mais opções" className="opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8"><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onClick={() => onSetEditingInteraction(interaction)}><Edit className="w-4 h-4 mr-2" />Editar</DropdownMenuItem><DropdownMenuItem onClick={() => onSetDeletingInteraction(interaction)} className="text-destructive"><Trash2 className="w-4 h-4 mr-2" />Excluir</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+                            <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Mais opções" className="opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8"><MoreVertical className="w-4 h-4" /></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onClick={() => onSetEditingInteraction(interaction)}><Edit className="w-4 h-4 mr-2" />Editar</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
                           </div>
                         </div>
                         {interaction.content && <p className={`text-sm text-muted-foreground ${isCompact ? 'mb-1.5 line-clamp-1' : 'mb-4 line-clamp-2'}`}>{interaction.content}</p>}
