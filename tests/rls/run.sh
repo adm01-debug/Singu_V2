@@ -20,7 +20,6 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TESTS="$ROOT/tests/rls"
 node --test "$TESTS/prepare-sql.node-test.mjs"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
 
 PSQL=(psql -X -q -v ON_ERROR_STOP=1
   -v "user_a=${RLS_USER_A}" -v "user_b=${RLS_USER_B}" -v "user_admin=${RLS_USER_ADMIN}")
@@ -47,6 +46,33 @@ for m in "${PENDING[@]}"; do
   NORMALIZED+=("$WORK/migration_$name")
 done
 
+# GATE LOCK: uma sessao dedicada segura o advisory lock durante todo o gate.
+# Antes, pg_advisory_xact_lock era tomado em cada uma das 64 fixtures e cada uma
+# esperava ate 180s pelo run concorrente: com dois runs simultaneos o step ficou
+# mais de 3h sem erro e sem saida, travando a esteira inteira. O lock continua
+# global (a serializacao e necessaria: o gate aplica migrations em transacao),
+# mas a espera passa a ser uma so.
+# pg_sleep curto em serie, e nao um unico sleep longo, para o lock cair em ate
+# 30s se a sessao morrer: advisory lock de sessao sobrevive a morte do cliente.
+{
+  echo "SELECT pg_advisory_lock(hashtext('singu-rls-gate'));"
+  echo "\\echo GATE_LOCK_ACQUIRED"
+  for _ in $(seq 1 90); do echo "SELECT pg_sleep(30);"; done
+} | psql -X -q -At > "$WORK/gate-lock.log" 2>&1 &
+GATE_LOCK_PID=$!
+cleanup() { kill "$GATE_LOCK_PID" 2>/dev/null || true; rm -rf "$WORK"; }
+trap cleanup EXIT
+for _ in $(seq 1 300); do
+  grep -q GATE_LOCK_ACQUIRED "$WORK/gate-lock.log" 2>/dev/null && break
+  kill -0 "$GATE_LOCK_PID" 2>/dev/null || break
+  sleep 1
+done
+if ! grep -q GATE_LOCK_ACQUIRED "$WORK/gate-lock.log" 2>/dev/null; then
+  echo "::error::nao foi possivel tomar o lock do gate de RLS em 300s"
+  sed -n '1,5p' "$WORK/gate-lock.log" || true
+  exit 1
+fi
+
 FAILED=(); SKIPPED=(); PASSED=0
 for f in "$TESTS"/*.sql; do
   name="$(basename "$f")"
@@ -54,19 +80,12 @@ for f in "$TESTS"/*.sql; do
   node "$TESTS/prepare-sql.mjs" fixture "$f" > "$WORK/body_$name"
   {
     echo 'BEGIN;'
-    echo "SET LOCAL lock_timeout = '180s';"
-    # statement_timeout tem de cobrir os 180s de lock_timeout ANTES do advisory lock:
-    # com o default da role (menor que 180s) a espera pelo lock morria como
-    # "canceling statement due to statement timeout", mensagem que o retry abaixo
-    # não reconhece — a execução falhava em vez de tentar de novo.
-    echo "SET LOCAL statement_timeout = '190s';"
     # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
     # improvisados: o fixture roda em savepoint revertido, sem deixar tabela temporaria
     # public.zz_* visivel para a verificacao de cobertura (que falhava com a tabela de
     # uma execucao anterior da propria matriz).
     echo 'SAVEPOINT fixture_side_effects;'
     echo '-- probe:fixture-savepoint'
-    echo "SELECT pg_advisory_xact_lock(hashtext('singu-rls-gate'));"
     echo "SET LOCAL lock_timeout = '5s';"
     echo "SET LOCAL statement_timeout = '60s';"
     for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
