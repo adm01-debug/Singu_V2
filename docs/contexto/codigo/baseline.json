@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab3f3f4e70885bc0f06dfc93f382121de699cf48",
+  "commit": "2fe56fcf472b1b62aa15d8182c30d5e86bc7c0f3",
   "branch": "main",
-  "data_commit": "2026-12-09T14:47:16-03:00",
+  "data_commit": "2026-12-10T08:28:00-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2fe56fc",
+    "data": "2026-12-10",
+    "assunto": "ci(rls): destrava o gate com lock unico e matriz transacional (#638)"
+   },
    {
     "sha": "ab3f3f4",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "391dee5",
     "data": "2026-12-08",
     "assunto": "chore: absorve 21 PRs pendentes (carteira, PIX, LGPD, deps, docs) e destrava o CI da main (#591)"
-   },
-   {
-    "sha": "e289cc3",
-    "data": "2026-12-07",
-    "assunto": "feat: catálogo de RPCs em /admin/catalogo-rpc com ratchet de órfãos (substitui #589) (#593)"
    }
   ],
-  "arquivos_mudados_7d": 1171,
+  "arquivos_mudados_7d": 1164,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,59 +141,59 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 173
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 112
+    "mudancas": 159
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 112
    },
    {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 109
+   },
+   {
     "pasta": "src/components/ui",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "pasta": "src/components/interactions",
-    "mudancas": 69
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 68
+    "mudancas": 66
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
-    "pasta": "src/components/analytics",
+    "pasta": "src/components/dashboard",
     "mudancas": 63
    },
    {
     "pasta": "src/components/company-detail",
-    "mudancas": 63
+    "mudancas": 58
    },
    {
-    "pasta": "src/components/crm",
-    "mudancas": 62
+    "pasta": "src/components/analytics",
+    "mudancas": 57
    },
    {
     "pasta": "src/components/layout",
     "mudancas": 57
    },
    {
-    "pasta": "src/components/triggers",
-    "mudancas": 56
-   },
-   {
     "pasta": ".lovable/memory/features",
     "mudancas": 54
    },
    {
+    "pasta": "src/components/crm",
+    "mudancas": 53
+   },
+   {
     "pasta": "docs/arquivo/functions-prod-only",
     "mudancas": 45
+   },
+   {
+    "pasta": "src/components/ficha-360",
+    "mudancas": 44
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -223,10 +223,14 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
    },
    {
@@ -238,15 +242,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 8
    },
    {
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "src/pages/Analytics.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 7
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/quick-add/QuickAddButton.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    }
   ],

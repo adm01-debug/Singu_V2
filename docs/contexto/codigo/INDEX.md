@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab3f3f4e70885bc0f06dfc93f382121de699cf48` (2026-12-09T14:47:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2fe56fcf472b1b62aa15d8182c30d5e86bc7c0f3` (2026-12-10T08:28:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34388 nós · 55307 arestas · 3657 comunidades · grafo do commit `ab3f3f4e`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (559), 20261207261000_recupera_funcoes_somente_producao.sql (535), sonner (434), Iniciado e parado no meio (360) (361), ref_lib (352), framer-motion (327), ref_integrations (301), react (298), functions/_shared/auth.ts (281), react-router-dom (264), Planejado, nunca iniciado (263) (264)
+- 34389 nós · 55308 arestas · 3644 comunidades · grafo do commit `2fe56fcf`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (535), ref_hooks (471), ref_components (433), sonner (398), ref_lib (366), Iniciado e parado no meio (360) (361), ref_integrations (320), framer-motion (315), functions/_shared/auth.ts (293), react (289), react-router-dom (286)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -531,15 +531,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (21)
 - src/app/lazyPages.tsx (19)
 - scripts/automation.config.json (15)
-- docs/qa/security-definer-audit.md (11)
+- docs/qa/security-definer-audit.md (12)
 - package-lock.json (11)
+- tests/rls/security_definer_hardening.sql (11)
 - package.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
-- tests/rls/security_definer_hardening.sql (10)
-- src/pages/ContatoDetalhe.tsx (9)
-- src/pages/Empresas.tsx (8)
+- src/pages/ContatoDetalhe.tsx (8)
 - supabase/config.toml (8)
 - docs/estado/06_INTEGRACOES.md (7)
+- scripts/docs/citacoes-baseline.json (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `2fe56fc` ci(rls): destrava o gate com lock unico e matriz transacional (#638)
 - 2026-12-09 `ab3f3f4` feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)
 - 2026-12-09 `ada9c7b` fix(db): reordena controle transacional do seed de catalogos (#624)
 - 2026-12-09 `633a120` fix(rls): remove leitura aberta de tabelas de negocio (#626)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `85930c1` feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)
 - 2026-12-09 `20e059e` feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)
 - 2026-12-09 `ce72e34` docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)
-- 2026-12-09 `23abc5d` fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
