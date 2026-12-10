@@ -1639,7 +1639,10 @@ CREATE TABLE IF NOT EXISTS _dormant.notifications (
 );
 
 
-SELECT pg_catalog.set_config('search_path', '', false);
+-- Artefato de pg_dump removido: set_config('search_path', '', false) zera o
+-- search_path da sessao inteira e a migration seguinte (20261207261000) usa
+-- cor_grupo[] sem qualificar schema, quebrando com "type cor_grupo does not exist".
+-- Reproduzido no gate de RLS: 62 de 64 fixtures falhavam nesse ponto.
 
 
 
