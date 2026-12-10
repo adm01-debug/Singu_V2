@@ -1168,5 +1168,9 @@ $function$
 
 
 -- Repoe os privilegios removidos pelos DROP acima (em producao: somente service_role).
+-- CREATE FUNCTION concede EXECUTE a PUBLIC por padrao; sem o REVOKE abaixo as funcoes
+-- recriadas ficariam executaveis por anon/authenticated, contrariando a ACL de producao.
+REVOKE ALL ON FUNCTION public.multiplix_resolve_recipients(uuid[], uuid[], text[], text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.multiplix_resolve_recipients(uuid[], uuid[], text[], text) TO service_role;
+REVOKE ALL ON FUNCTION public.multiplix_search_audience(text[], text, text, text, text[], text, integer, integer) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.multiplix_search_audience(text[], text, text, text, text[], text, integer, integer) TO service_role;

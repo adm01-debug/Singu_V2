@@ -2,7 +2,13 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 166 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09)
+## Baseline atual — 167 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10)
+
+O +1 de 2026-12-10 é `tg_mprl_touch_updated_at()`
+(`20261207270000_cria_log_de_reset_de_senha.sql`): função de trigger que só mantém `updated_at` do
+log de reset de senha. Roda pelo trigger; `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`. Medido em
+produção em 2026-12-10: `count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace` =
+**167**.
 
 O -1 de 2026-12-09 é a sobrecarga `execute_readonly_query(text, uuid, text)`
 (`20261209170000_unifica_execute_readonly_query.sql`, resgatada da #612): ficou uma única assinatura,

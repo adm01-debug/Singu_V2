@@ -20,7 +20,6 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TESTS="$ROOT/tests/rls"
 node --test "$TESTS/prepare-sql.node-test.mjs"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
 
 PSQL=(psql -X -q -v ON_ERROR_STOP=1
   -v "user_a=${RLS_USER_A}" -v "user_b=${RLS_USER_B}" -v "user_admin=${RLS_USER_ADMIN}")
@@ -47,49 +46,97 @@ for m in "${PENDING[@]}"; do
   NORMALIZED+=("$WORK/migration_$name")
 done
 
+# GATE LOCK: uma sessao dedicada segura o advisory lock durante todo o gate.
+# Antes, pg_advisory_xact_lock era tomado em cada uma das 64 fixtures e cada uma
+# esperava ate 180s pelo run concorrente: com dois runs simultaneos o step ficou
+# mais de 3h sem erro e sem saida, travando a esteira inteira. O lock continua
+# global (a serializacao e necessaria: o gate aplica migrations em transacao),
+# mas a espera passa a ser uma so.
+# pg_sleep curto em serie, e nao um unico sleep longo, para o lock cair em ate
+# 30s se a sessao morrer: advisory lock de sessao sobrevive a morte do cliente.
+{
+  echo "SELECT pg_advisory_lock(hashtext('singu-rls-gate'));"
+  echo "\\echo GATE_LOCK_ACQUIRED"
+  for _ in $(seq 1 90); do echo "SELECT pg_sleep(30);"; done
+} | psql -X -q -At > "$WORK/gate-lock.log" 2>&1 &
+GATE_LOCK_PID=$!
+cleanup() { kill "$GATE_LOCK_PID" 2>/dev/null || true; rm -rf "$WORK"; }
+trap cleanup EXIT
+for _ in $(seq 1 300); do
+  grep -q GATE_LOCK_ACQUIRED "$WORK/gate-lock.log" 2>/dev/null && break
+  kill -0 "$GATE_LOCK_PID" 2>/dev/null || break
+  sleep 1
+done
+if ! grep -q GATE_LOCK_ACQUIRED "$WORK/gate-lock.log" 2>/dev/null; then
+  echo "::error::nao foi possivel tomar o lock do gate de RLS em 300s"
+  sed -n '1,5p' "$WORK/gate-lock.log" || true
+  exit 1
+fi
+
 FAILED=(); SKIPPED=(); PASSED=0
+# Reaplicar as migrations pendentes em cada uma das 64 fixtures custa caro quando o
+# ledger esta atrasado: no run 48462969607 as 31 pendentes levaram ~24 min por
+# fixture (~25 h no total, contra o limite de 6 h do job), e o gate ficou vermelho
+# em todos os branches. A matriz passa a rodar numa transacao unica: as pendentes
+# sao aplicadas uma vez e cada fixture roda em savepoint revertido, entao toda
+# fixture continua vendo o schema "banco + branch" sem pagar a aplicacao 64 vezes.
+FIXTURE_MARKER="GATE_FIXTURE_INICIO"
+FIXTURES=()
 for f in "$TESTS"/*.sql; do
   name="$(basename "$f")"
   [ "$name" = "schema.sql" ] && continue
   node "$TESTS/prepare-sql.mjs" fixture "$f" > "$WORK/body_$name"
-  {
-    echo 'BEGIN;'
-    echo "SET LOCAL lock_timeout = '180s';"
-    # statement_timeout tem de cobrir os 180s de lock_timeout ANTES do advisory lock:
-    # com o default da role (menor que 180s) a espera pelo lock morria como
-    # "canceling statement due to statement timeout", mensagem que o retry abaixo
-    # não reconhece — a execução falhava em vez de tentar de novo.
-    echo "SET LOCAL statement_timeout = '190s';"
-    # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
-    # improvisados: o fixture roda em savepoint revertido, sem deixar tabela temporaria
-    # public.zz_* visivel para a verificacao de cobertura (que falhava com a tabela de
-    # uma execucao anterior da propria matriz).
-    echo 'SAVEPOINT fixture_side_effects;'
-    echo '-- probe:fixture-savepoint'
-    echo "SELECT pg_advisory_xact_lock(hashtext('singu-rls-gate'));"
-    echo "SET LOCAL lock_timeout = '5s';"
-    echo "SET LOCAL statement_timeout = '60s';"
-    for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
+  FIXTURES+=("$name")
+done
+
+{
+  echo 'BEGIN;'
+  echo "SET LOCAL lock_timeout = '5s';"
+  echo "SET LOCAL statement_timeout = '60s';"
+  for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
+  # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
+  # improvisados: cada fixture roda em savepoint revertido, sem deixar tabela
+  # temporaria public.zz_* visivel para a verificacao de cobertura.
+  echo 'SAVEPOINT fixture_side_effects;'
+  for name in "${FIXTURES[@]}"; do
+    echo "\\echo $FIXTURE_MARKER $name"
     echo "\\i '$WORK/body_$name'"
     echo 'ROLLBACK TO SAVEPOINT fixture_side_effects;'
-    echo 'ROLLBACK;'
-  } > "$WORK/run_$name"
-
-  ok=0
-  for attempt in 1 2 3; do
-    if (cd "$TESTS" && "${PSQL[@]}" -f "$WORK/run_$name") > "$WORK/out_$name" 2>&1; then ok=1; break; fi
-    grep -qE 'deadlock detected|lock timeout' "$WORK/out_$name" || break
-    echo "↻  $name: conflito de lock com tráfego do banco — tentativa $((attempt + 1))"; sleep 5
   done
-  if [ "$ok" = 1 ]; then
-    if grep -q 'SKIP:' "$WORK/out_$name"; then
-      SKIPPED+=("$name: $(grep -o 'SKIP:.*' "$WORK/out_$name" | head -1)")
-      echo "⏭️  $name PULADO"
-    else
-      PASSED=$((PASSED + 1)); echo "✅ $name OK"
-    fi
+  echo 'ROLLBACK;'
+} > "$WORK/gate.sql"
+
+# ON_ERROR_STOP=0 porque a matriz inteira roda na mesma transacao: o erro de uma
+# fixture aborta o bloco, o ROLLBACK TO SAVEPOINT seguinte recupera e as demais
+# rodam normalmente. O desfecho de cada fixture sai da propria saida do psql.
+PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
+for attempt in 1 2 3; do
+  (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
+  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection' "$WORK/gate.out" || break
+  echo "↻  matriz: conflito de conexão/lock com o banco — tentativa $((attempt + 1))"; sleep 5
+done
+
+if grep -qE 'migration_[0-9]+_[a-z0-9_]+\.sql:[0-9]+: (ERROR|FATAL)' "$WORK/gate.out"; then
+  echo "::error::migrations pendentes não aplicaram no schema de teste"
+  grep -E 'migration_[0-9]+_[a-z0-9_]+\.sql:[0-9]+: (ERROR|FATAL)' "$WORK/gate.out" | head -5
+fi
+
+awk -F' ' -v out="$WORK" 'index($0, "GATE_FIXTURE_INICIO ")==1 {name=$2; next} name != "" {print > (out "/seg_" name)}' "$WORK/gate.out"
+
+if ! grep -q "^$FIXTURE_MARKER " "$WORK/gate.out"; then
+  echo "::error::a matriz não executou nenhuma fixture"
+  tail -30 "$WORK/gate.out"
+  exit 1
+fi
+
+for name in "${FIXTURES[@]}"; do
+  seg="$WORK/seg_$name"
+  if grep -qE "body_$name:[0-9]+: (ERROR|FATAL)" "$seg" 2>/dev/null; then
+    FAILED+=("$name"); echo "❌ $name FALHOU"; cat "$seg"
+  elif grep -q 'SKIP:' "$seg" 2>/dev/null; then
+    SKIPPED+=("$name: $(grep -o 'SKIP:.*' "$seg" | head -1)"); echo "⏭️  $name PULADO"
   else
-    FAILED+=("$name"); echo "❌ $name FALHOU"; cat "$WORK/out_$name"
+    PASSED=$((PASSED + 1)); echo "✅ $name OK"
   fi
 done
 

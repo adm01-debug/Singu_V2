@@ -194,7 +194,7 @@ BEGIN
     RAISE EXCEPTION 'Reserva esgotada sem confirmação ficou sem indicação de falha';
   END IF;
   UPDATE public.behavioral_profile_regen_queue
-  SET attempts = 0, next_run_at = now(), last_error = NULL
+  SET attempts = 0, next_run_at = '-infinity', last_error = NULL
   WHERE contact_id = fixture_contact_id;
   IF NOT EXISTS (
     SELECT 1 FROM public.claim_regen_batch(100, 1)
