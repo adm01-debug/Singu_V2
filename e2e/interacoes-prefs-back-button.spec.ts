@@ -26,6 +26,7 @@
  *   E2E_USER_PASS
  */
 import { test, expect, type Page } from '@playwright/test';
+import { loginWithTestUser } from './support/auth';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -38,11 +39,7 @@ const PASS = process.env.E2E_USER_PASS;
  * contexto ainda está `loading` (src/hooks/useAuth.tsx:379-381).
  */
 async function login(page: Page): Promise<void> {
-  await page.goto(`${BASE}/auth`);
-  await page.getByLabel(/e-?mail/i).fill(EMAIL!);
-  await page.getByLabel(/^senha$/i).fill(PASS!);
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
+  await loginWithTestUser(page);
 }
 
 /** Lê os query params relevantes da URL atual em um snapshot tipado. */
