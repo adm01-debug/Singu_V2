@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { loginWithTestUser, requireTestCredentials } from '../e2e/support/auth';
+import { gotoAuthenticated, loginWithTestUser, requireTestCredentials } from '../e2e/support/auth';
 
 test.describe('Contacts Module', () => {
   test.beforeEach(async ({ page }) => {
     requireTestCredentials();
     await loginWithTestUser(page);
-    await page.goto('/contatos');
+    await gotoAuthenticated(page, '/contatos');
   });
 
   test('should display the contacts list', async ({ page }) => {
