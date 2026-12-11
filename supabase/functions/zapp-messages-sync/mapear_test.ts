@@ -14,10 +14,10 @@ Deno.test('cursor vazio lê desde o começo', () => {
   assertEquals(filtroDepoisDoCursor({ last_created_at: null, last_id: null }), null);
 });
 
-Deno.test('cursor usa (created_at, id) entre aspas para não perder empates', () => {
+Deno.test('cursor usa (created_at, id) e encoda o + do fuso para não perder empates', () => {
   assertEquals(
     filtroDepoisDoCursor({ last_created_at: '2026-12-06T10:00:00.5+00:00', last_id: 'abc' }),
-    'created_at.gt."2026-12-06T10:00:00.5+00:00",and(created_at.eq."2026-12-06T10:00:00.5+00:00",id.gt.abc)',
+    'created_at.gt."2026-12-06T10%3A00%3A00.5%2B00%3A00",and(created_at.eq."2026-12-06T10%3A00%3A00.5%2B00%3A00",id.gt.abc)',
   );
 });
 
