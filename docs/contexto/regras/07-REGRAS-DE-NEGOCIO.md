@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fe56fcf47` · branch `main` · 2026-12-10 11:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4141be440` · branch `main` · 2026-12-11 00:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -151,6 +151,16 @@ Prospects e ex-clientes entram no **rodízio**:
   - **tudo o que for possível coletar do LinkedIn**: URL do perfil, foto, título, localização, cargo e empresa atuais com data de início, experiências anteriores, formação, competências, idiomas, certificações e cursos, prêmios, trabalho voluntário e publicações/atividade recente. Cada dado guarda a fonte e a data da coleta. A coleta usa só serviços autorizados (Lusha, Apollo, datasets/APIs de dados públicos), com custo confirmado com o dono antes de cada lote;
   - **religião** como campo opcional. Por ser **dado pessoal sensível na LGPD (art. 11)**, junto com ela ficam registrados o consentimento do contato (sim/não), a data e a forma como ele foi obtido. Só vendedor e gestor da carteira veem esse campo. Não aparece em listas nem em exportação.
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
+
+- **Interações nunca são apagadas (ordem do dono, 10/12/2026: "JAMAIS, PROIBIDO APAGAR").** Nenhuma interação
+  com cliente, fornecedor ou contato sai do Singu, por motivo nenhum: nem por idade, nem por retenção LGPD, nem
+  por limpeza, nem pela tela, nem por script, edge function ou cron. Vale para `interactions`,
+  `interactions_audit`, `whatsapp_messages` e `call_logs`, inclusive o histórico importado do Bitrix e do
+  WhaTicket. Conteúdo errado se corrige editando; pedido LGPD do titular se atende anonimizando (UPDATE), nunca
+  apagando. O banco recusa DELETE e TRUNCATE nessas tabelas (gatilho `bloqueia_exclusao`) e não aceita política
+  de retenção ativa para elas (`data_retention_policies_interacoes_nunca_apagadas`), migration
+  `20261210213000_retencao_mantem_historico_de_interacoes.sql`. Motivo: em 10/12/2026 a retenção de 3 anos
+  apagou 12.027 atividades do Bitrix, que foram restauradas pela auditoria.
 
 ## 9. Dúvidas em aberto
 - Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão "pedir ao gestor"?
@@ -766,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5105 linhas — lista completa em `context.json` | | |
+| … +5106 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1378,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_custom_field` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_message_template` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +57 linhas — lista completa em `context.json` | | |
+| … +58 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 

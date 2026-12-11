@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)",
    "ci(rls): destrava o gate com lock unico e matriz transacional (#638)",
    "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)",
    "fix(db): reordena controle transacional do seed de catalogos (#624)",
-   "fix(rls): remove leitura aberta de tabelas de negocio (#626)",
-   "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)"
+   "fix(rls): remove leitura aberta de tabelas de negocio (#626)"
   ]
  },
  "pr_template": null,

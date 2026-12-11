@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2fe56fcf472b1b62aa15d8182c30d5e86bc7c0f3",
+  "commit": "a4141be4405140e914463d72b81a5e199590a434",
   "branch": "main",
-  "data_commit": "2026-12-10T08:28:00-03:00",
+  "data_commit": "2026-12-10T21:52:26-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a4141be",
+    "data": "2026-12-10",
+    "assunto": "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)"
+   },
    {
     "sha": "2fe56fc",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "610b198",
     "data": "2026-12-08",
     "assunto": "fix(receita): renomear_pa_padrao aceita extra_data_rf em lista (#595)"
-   },
-   {
-    "sha": "391dee5",
-    "data": "2026-12-08",
-    "assunto": "chore: absorve 21 PRs pendentes (carteira, PIX, LGPD, deps, docs) e destrava o CI da main (#591)"
    }
   ],
-  "arquivos_mudados_7d": 1164,
+  "arquivos_mudados_7d": 1154,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4747,
+  "arquivos_total": 4748,
   "arquivos_codigo": 2878,
   "linhas_codigo": 502348,
   "rotas": 155,
@@ -326,7 +326,7 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 588,
-  "migrations": 1261,
+  "migrations": 1262,
   "cron_jobs": 54,
   "testes": 437,
   "workflows": 14,

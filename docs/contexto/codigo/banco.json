@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1261,
+ "migrations": 1262,
  "seeds": [],
  "avisos": [
-  "395 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "396 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -552,6 +552,7 @@
   "batch_calculate_customer_health",
   "batch_calculate_seller_metrics",
   "batch_recalculate_lead_scores",
+  "bloqueia_exclusao_de_interacao",
   "bulk_add_tag",
   "bulk_assign_salesperson",
   "bulk_create_interactions",
@@ -3654,6 +3655,20 @@
    "evento": "update",
    "tabela": "proposals",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "bloqueia_exclusao",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "bloqueia_exclusao_de_interacao"
+  },
+  {
+   "nome": "bloqueia_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "public",
+   "funcao": "bloqueia_exclusao_de_interacao"
   },
   {
    "nome": "serialize_contact_relation_write",
@@ -62739,6 +62754,8 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "bloqueia_exclusao",
+    "bloqueia_truncate",
     "serialize_contact_relation_write",
     "set_owner_from_contact"
    ],
