@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c420d8fb0` · branch `main` · 2026-12-11 07:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `deb689e08f` · branch `main` · 2026-12-11 13:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1982,6 +1982,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PassoFeedbackOutcomeHint | respondeu_positivo \| respondeu_neutro \| nao_respondeu \| nao_atendeu \| pulou | `src/domain/nextStepLogic.ts` |
 | ParamKind | int \| num \| text \| date \| select \| vendedor \| empresa \| contato \| usuario \| id \| listaInt | `src/domain/relatoriosCatalogo.ts` |
 | Dominio | Visão executiva \| Clientes e receita \| Risco e retenção \| Equipe e performance \| Interações e canais \| Agenda e próximas ações \| Geografia \| Busca e cadastro | `src/domain/relatoriosCatalogo.ts` |
+| SUPPLIER_SCORE_BANDS | { code: 'excelente', label: 'Excelente', above: 80 }, { code: 'bom', label: 'Bom', above: 60 }, { code: 'regular', label: 'Regular', above: 40 }, { code: 'insuficiente', label: 'Insuficiente', above: 20 }, { code: 'critico', label: 'Crítico', above: -Infinity }, | `src/domain/supplierScore.ts` |
 | CategoriaNps | promotor \| neutro \| detrator | `src/hooks/agendaDocumentosRegras.ts` |
 | TIPOS_EVENTO | { value: 'meeting', label: 'Reunião' }, { value: 'call', label: 'Ligação' }, { value: 'visit', label: 'Visita' }, { value: 'demo', label: 'Demonstração' }, { value: 'other', label: 'Outro' }, | `src/hooks/agendaDocumentosRegras.ts` |
 | TIPOS_NOTIFICACAO | { value: 'info', label: 'Informação' }, { value: 'action_required', label: 'Ação necessária' }, { value: 'warning', label: 'Atenção' }, { value: 'success', label: 'Sucesso' }, { value: 'error', label: 'Erro' }, | `src/hooks/agendaDocumentosRegras.ts` |
@@ -2209,8 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FilterOperator | eq \| neq \| gt \| gte \| lt \| lte \| contains \| starts_with \| is_null \| is_not_null | `src/lib/reports/reportEngine.ts` |
 | AggregationFn | count \| sum \| avg \| min \| max | `src/lib/reports/reportEngine.ts` |
 | SimulationSentiment | positivo \| neutro \| misto \| negativo | `src/stores/useSimulationStore.ts` |
-| BigFiveTrait | O \| C \| E \| A \| N | `src/types/big-five.ts` |
-| … +68 linhas — lista completa em `context.json` | | |
+| … +69 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3664,6 +3664,14 @@ _nenhum item encontrado_
   ```
   if (!stage) return CLOSING_STAGE_WEIGHTS.unknown; const peso = CLOSING_STAGE_WEIGHTS[stage as RelationshipStage]; return typeof peso === 'number' ? peso : CLOSING_STAGE_WEIGHTS.unknown;
   ```
+- **supplierScoreBand(score: number)** — `src/domain/supplierScore.ts`
+  ```
+  code: SupplierScoreBandCode; label: string
+  ```
+- **calculateSupplierScore(input: SupplierScoreInput)** — `src/domain/supplierScore.ts`
+  ```
+  const missing = COMPONENTS.filter((c) => !isValidComponent(input[c])); if (missing.length > 0) return { score: null, band: null, blocked: false, missing }; const weighted = COMPONENTS.reduce((sum, c) => sum + (input[c] as number) * SUPPLIER_SCORE_WEIGHTS[c], 0); // weighted = nota × 100, então arredondar o inteiro equivale a arredondar a nota em 2 casas. const score = Math.round(weighted) / 100; return { score, band: supplierScoreBand(score), blocked: score < SUPPLIER_BLOCK_BELOW, missing: [] };
+  ```
 - **validarEvento(i: EventoInput)** — `src/hooks/agendaDocumentosRegras.ts`
   ```
   const t = i.titulo.trim(); if (t.length < 3) return 'Informe o título (ao menos 3 caracteres).'; if (t.length > 200) return 'O título pode ter no máximo 200 caracteres.'; if (!TIPOS_EVENTO.some((x) => x.value === i.tipo)) return 'Escolha o tipo do compromisso.'; const inicio = paraIsoLocal(i.inicio); if (!inicio) return 'Escolha a data e a hora de início.'; if (i.fim) { const fim = paraIsoLocal(i.fim); if (!fim) return 'A data e a hora de término são inválidas.'; if (new Date(fim).getTime() <= n …
@@ -5067,6 +5075,7 @@ _nenhum item encontrado_
 | `MAX_STACK_SIZE` | `20` | `src/contexts/NavigationStackContext.tsx` |
 | `TOTAL_CANAIS` | `5` | `src/data/analyticsData.ts` |
 | `DAY_MS` | `86` | `src/domain/forecastSimulation.ts` |
+| `SUPPLIER_BLOCK_BELOW` | `50` | `src/domain/supplierScore.ts` |
 | `SENHA_MINIMO_CARACTERES` | `12` | `src/domain/validationSchemas.ts` |
 | `INT4_MAX` | `2` | `src/hooks/agendaDocumentosRegras.ts` |
 | `CAMBIO_FIXO_BRL` | `5.5` | `src/hooks/agendaDocumentosRegras.ts` |
@@ -5294,8 +5303,7 @@ _nenhum item encontrado_
 | `MAX_AVISOS_INDIVIDUAIS` | `5` | `supabase/functions/check-health-alerts/index.ts` |
 | `INSERT_CHUNK` | `500` | `supabase/functions/check-health-alerts/index.ts` |
 | `GRUPO_ECONOMICO_COOP` | `'45c6c11e-d898-4d98-a997-d427619d867d'` | `supabase/functions/coop004-pacs-report/index.ts` |
-| `EXT_PAGE_SIZE` | `1000` | `supabase/functions/enrich-contacts/index.ts` |
-| … +43 linhas — lista completa em `context.json` | | |
+| … +44 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6257,7 +6265,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4523 testes em 398 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4539 testes em 399 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6326,6 +6334,7 @@ _nenhum item encontrado_
 | `scripts/rls-matrix/check-rls-baseline.test.mjs` | 16 | aprova quando o que cada perfil enxerga bate com o baseline · reprova: ${nome} · exposição menor: aprova, avisa e --update fixa o novo patamar · --update com piora grava, mas deixa a regressão aceita escrita no stderr … |
 | `src/__tests__/performance-and-a11y.test.ts` | 16 | Performance Optimizations · CompanyListItem uses React.memo · CompaniesTableView uses React.memo · ContactsTableView uses React.memo … |
 | `src/__tests__/integration/auth-flow.test.ts` | 16 | should handle parallel refresh session requests (race condition simulation) · Auth Flow Integration · Session Management · should retrieve existing session on init … |
+| `src/domain/__tests__/supplierScore.test.ts` | 16 | calculateSupplierScore · pesos 30/25/20/15/10 somam 100 · todos 100 → 100 e todos 0 → 0 · pondera cada componente pelo seu peso … |
 | `src/hooks/__tests__/canonical-conversation-contracts.test.tsx` | 16 | Análises de conversa usam JSON validado, sem cast de compatibilidade · normaliza os campos JSON e preserva nulabilidade e sugestões reais · preserva a ausência legítima de análise · propaga JSON incompatível: %j … |
 | `src/hooks/__tests__/canonical-side-effect-contracts.test.tsx` | 16 | Operações secundárias não geram sucesso quando falham · a leitura de destinatários existentes não é tratada como lista vazia · expõe erro da consulta de campanhas · a inscrição não anuncia sucesso se a contagem falhar … |
 | `src/hooks/__tests__/emailEngajamento.test.ts` | 16 | lerEngajamento · lê abertura, clique e link do metadata · metadata %j vira tudo nulo · ignora datas inválidas e textos em branco … |
@@ -6560,8 +6569,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
-| `src/lib/externalSearchFilter.limits.test.ts` | 4 | Limites da busca composta · rejeita palavras excedentes sem descartar parte da pesquisa · aceita dez palavras e limita a expansão a cem predicados em dez colunas · preserva frases com mais palavras quando a busca composta não foi solicitada |
-| … +98 linhas — lista completa em `context.json` | | |
+| … +99 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6850,6 +6858,11 @@ _nenhum item encontrado_
 | * Catálogo curado de relatórios do banco (RPCs somente leitura) para a tela | `src/domain/relatoriosCatalogo.ts` |
 | "Biblioteca de relatórios". Cada item descreve o que o usuário de negócio vê: | `src/domain/relatoriosCatalogo.ts` |
 | * Regra: só entram aqui funções de LEITURA com EXECUTE para `authenticated` | `src/domain/relatoriosCatalogo.ts` |
+| * ESPELHO no front. A FONTE da regra é a função SQL `fn_recalcular_supplier_score` | `src/domain/supplierScore.ts` |
+| (CARRIER_PESO_* no banco): é uma regra separada. | `src/domain/supplierScore.ts` |
+| * Chave de cada peso/limite em config_regras_negocio (fonte dos valores). */ | `src/domain/supplierScore.ts` |
+| `above` é o limite inferior EXCLUSIVO; ordem do melhor para o pior. | `src/domain/supplierScore.ts` |
+| * Faixa de uma nota 0–100 (a mesma regra da tabela supplier_qualification_config). */ | `src/domain/supplierScore.ts` |
 | mesma regra evita o usuario descobrir a politica so no erro cru do servidor. | `src/domain/validationSchemas.ts` |
 | * Regras de negócio da página Agenda e documentos. | `src/hooks/agendaDocumentosRegras.ts` |
 | * Regras de negócio da avaliação, homologação e suspensão de fornecedores e transportadoras. | `src/hooks/avaliacaoParceirosRegras.ts` |
@@ -7066,9 +7079,4 @@ _nenhum item encontrado_
 | - data limite opcional, mas se informada deve ser hoje ou no futuro. | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | * Tipos e validação (Zod) das RPCs da carteira do vendedor. Nomes de situação novos | `src/types/carteira.ts` |
 | Regra do pico-fim | `src/types/cognitive-biases.ts` |
-| Beginning & End (Peak-End Rule) | `src/types/neuromarketing.ts` |
-| ─── Config (kill switches, somente leitura) ─── */ | `src/types/rodizio.ts` |
-| Regra pico-fim | `src/types/triggers-advanced.ts` |
-| swallow — telemetry must never break the caller | `supabase/functions/_shared/aiGatewayLogger.ts` |
-| * withAuthCaller - mesma validacao da withAuth, devolvendo tambem o e-mail do JWT. | `supabase/functions/_shared/auth.ts` |
-| … +253 linhas — lista completa em `context.json` | |
+| … +259 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c420d8fb0a24f0fe4ad539d29c1a08b546f9d36",
+  "sha": "deb689e08fbba574581f4f2a499770a3f26ab92b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-11 07:34 UTC",
-  "files_total": 4854,
-  "code_files": 4347,
-  "code_lines": 597928
+  "generated_at": "2026-12-11 13:13 UTC",
+  "files_total": 4859,
+  "code_files": 4352,
+  "code_lines": 598577
  },
  "version": "1.3.2",
- "facts_hash": "e267458abf9d0b9c",
+ "facts_hash": "733ff91335097ecd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1470,
+   ".sql": 1473,
    ".tsx": 1448,
-   ".ts": 1222,
+   ".ts": 1224,
    ".mjs": 130,
    ".py": 59,
    ".js": 18,
@@ -41647,6 +41647,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260329175403_create_supplier_evaluations.sql"
+     },
+     {
+      "name": "nota_rapidez_resposta",
+      "type": "numeric(5",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql"
      }
     ],
     "constraints": [],
@@ -79509,10 +79516,10 @@
     "args": "p_supplier_id uuid",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260330181213_improve_fn_recalcular_supplier_score_coalesce.sql",
+    "src": "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_peso_preco NUMERIC; v_peso_prazo NUMERIC; v_peso_qualidade NUMERIC; v_peso_entrega NUMERIC; v_soma_pesos NUMERIC; v_avg_preco NUMERIC; v_avg_prazo NUMERIC; v_avg_qualidade NUMERIC; v_avg_entrega NUMERIC; v_score_geral NUMERIC; v_total INTEGER; v_ultima DATE; v_prev_score NUMERIC; v_prev_segment TEXT; v_new_segment TEXT; v_new_classificacao TEXT; v_trend TEXT; BEGIN SELECT COALESCE(valor::numeric, 25) INTO v_peso_preco FROM config_regras_negocio WHERE chave = 'PESO_SCORE_PRECO'; IF v_peso_preco IS NULL THEN v_peso_preco := 25; END IF; SELECT COALESCE(valor::numeric, 25) INTO v_peso_prazo FROM config_regras_negocio WHERE chave = 'PESO_SCORE_PRAZO'; IF v_peso_prazo IS NULL THEN v_peso …",
+    "search_path": true,
+    "body": "DECLARE v_peso_pontualidade NUMERIC; v_peso_qualidade NUMERIC; v_peso_preco NUMERIC; v_peso_rapidez NUMERIC; v_peso_flexibilidade NUMERIC; v_soma_pesos NUMERIC; v_avg_pontualidade NUMERIC; v_avg_qualidade NUMERIC; v_avg_preco NUMERIC; v_avg_rapidez NUMERIC; v_avg_flexibilidade NUMERIC; v_avg_entrega NUMERIC; v_score_geral NUMERIC; v_total INTEGER; v_ultima DATE; v_prev_score NUMERIC; v_prev_segment TEXT; v_new_segment TEXT; v_new_classificacao TEXT; v_trend TEXT; BEGIN SELECT COALESCE((SELECT valor::numeric FROM config_regras_negocio WHERE chave = 'PESO_SCORE_PRAZO'), 30) INTO v_peso_pontualidade; SELECT COALESCE((SELECT valor::numeric FROM config_regras_negocio WHERE chave = 'PESO_SCORE_QUA …",
     "raises": [],
     "tables": [
      "SET",
@@ -79522,12 +79529,13 @@
      "supplier_score_history",
      "supplier_scores",
      "suppliers",
-     "v_avg_preco",
+     "v_avg_pontualidade",
      "v_new_segment",
-     "v_peso_entrega",
-     "v_peso_prazo",
+     "v_peso_flexibilidade",
+     "v_peso_pontualidade",
      "v_peso_preco",
      "v_peso_qualidade",
+     "v_peso_rapidez",
      "v_prev_score",
      "v_prev_segment"
     ]
@@ -117086,8 +117094,8 @@
     "src": "supabase/migrations/20260329181426_create_vw_supplier_qualification_dashboard.sql"
    },
    "vw_supplier_ranking": {
-    "body": "SELECT RANK() OVER (ORDER BY ss.score_geral DESC NULLS LAST) AS ranking, co.nome_crm AS fornecedor, co.cnpj, s.homologado, ss.score_geral, ss.score_preco, ss.score_prazo, ss.score_qualidade, ss.score_entrega, ss.classificacao, ss.segment_code, ss.trend, ss.total_avaliacoes, ss.ultima_avaliacao, ss.score_change, sqc.color AS segment_color, s.id AS supplier_id, s.company_id FROM suppliers s JOIN companies co ON co.id = s.company_id AND co.deleted_at IS NULL LEFT JOIN supplier_scores ss ON ss.supplier_id = s.id LEFT JOIN supplier_qualification_config sqc ON sqc.segment_code = ss.segment_code ORDE …",
-    "src": "supabase/migrations/20260329181521_create_vw_supplier_ranking.sql"
+    "body": "SELECT RANK() OVER (ORDER BY ss.score_geral DESC NULLS LAST) AS ranking, co.nome_crm AS fornecedor, co.cnpj, s.homologado, ss.score_geral, ss.score_preco, ss.score_prazo, ss.score_qualidade, ss.score_entrega, ss.classificacao, ss.segment_code, ss.trend, ss.total_avaliacoes, ss.ultima_avaliacao, ss.score_change, sqc.color AS segment_color, s.id AS supplier_id, s.company_id, e.score_rapidez, e.score_flexibilidade FROM suppliers s JOIN companies co ON co.id = s.company_id AND co.deleted_at IS NULL LEFT JOIN supplier_scores ss ON ss.supplier_id = s.id LEFT JOIN supplier_qualification_config sqc ON …",
+    "src": "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql"
    },
    "vw_supplier_homologation_control": {
     "body": "SELECT co.nome_crm AS fornecedor, co.cnpj, s.homologado, sh.status AS ultimo_status, sh.data_solicitacao, sh.data_decisao, sh.validade, CASE WHEN sh.validade IS NULL THEN NULL WHEN sh.validade < CURRENT_DATE THEN 0 - (CURRENT_DATE - sh.validade) ELSE sh.validade - CURRENT_DATE END AS dias_para_vencer, CASE WHEN sh.status IS NULL THEN 'NUNCA_SOLICITADA' WHEN sh.status = 'homologado' AND sh.validade < CURRENT_DATE THEN 'VENCIDA' WHEN sh.status = 'homologado' AND sh.validade BETWEEN CURRENT_DATE AND CURRENT_DATE + 30 THEN 'VENCENDO_EM_BREVE' WHEN sh.status = 'homologado' THEN 'VIGENTE' ELSE sh.st …",
@@ -119160,6 +119168,8 @@
    "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql",
    "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
    "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
+   "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
+   "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql",
    "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
    "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
    "supabase/migrations/20261209140000_corrige_lgpd.sql",
@@ -187281,7 +187291,9 @@
    "column:contacts.presente_preferencia": "O que a pessoa gosta de ganhar (e o que evitar).",
    "column:contacts.presentes_recebidos": "Presentes ja dados pela Promo (Bitrix UF_CRM_1639050698).",
    "column:leads.bitrix_lead_id": "ID do lead no Bitrix24 (crm.lead). Preenchido so na importacao; unico quando preenchido.",
-   "column:contact_sensitive_personal_data.religiao_origem": "De onde veio a religiao: vendedor (com consentimento) ou bitrix_sem_consentimento (importada, falta confirmar)."
+   "column:contact_sensitive_personal_data.religiao_origem": "De onde veio a religiao: vendedor (com consentimento) ou bitrix_sem_consentimento (importada, falta confirmar).",
+   "column:supplier_evaluations.nota_rapidez_resposta": "DD-137: rapidez de resposta do fornecedor, 0-100. NULL = nao medida.",
+   "column:supplier_evaluations.nota_flexibilidade": "DD-137: flexibilidade do fornecedor, 0-100. NULL = nao medida."
   },
   "types_file": ""
  },
@@ -190049,7 +190061,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -200876,8 +200888,8 @@
   },
   {
    "module": "src/domain",
-   "files": 14,
-   "lines": 1780,
+   "files": 16,
+   "lines": 2044,
    "tables": [],
    "exports": [
     "churnRisk.ts: ProntidaoFactorContribution, ProntidaoTrendPoint, computeProntidaoTrend, computeTrendSlope, TrendDirection, classifyTrend",
@@ -200888,6 +200900,7 @@
     "nextStepLogic.ts: ProximoPassoChannel, ProximoPassoPriority, ProximoPasso, PassoFeedbackOutcomeHint, FeedbackHint, ComputeProximosPassosInput",
     "relationshipStages.ts: CLOSING_STAGE_WEIGHTS, CONVERTED_STAGES, closingScoreWeight, isConvertedStage, OPPORTUNITY_STAGES, isOpportunityStage",
     "relatoriosCatalogo.ts: ParamKind, RelatorioParam, Dominio, Relatorio, DOMINIOS, RELATORIOS_CURADOS",
+    "supplierScore.ts: SUPPLIER_SCORE_WEIGHTS, SupplierScoreComponent, SUPPLIER_SCORE_CONFIG_KEYS, SUPPLIER_BLOCK_BELOW, SUPPLIER_SCORE_BANDS, SupplierScoreBandCode",
     "validationSchemas.ts: uuidSchema, SENHA_MINIMO_CARACTERES, passwordSchema, phoneSchema, cnpjSchema, urlSchema"
    ],
    "docs": [
@@ -200899,6 +200912,8 @@
     "relatoriosCatalogo.ts: Catálogo curado de relatórios do banco (RPCs somente leitura) para a tela \"Biblioteca de relatórios\". Cada item descreve o que o usuário de negócio vê: título, domínio, descrição e os filtros (com rótulo em português). Regra: só entram aqui funções de LEITURA com EXECUTE para `authenticated` (verifi …"
    ],
    "deps": [
+    "node:fs",
+    "node:path",
     "vitest",
     "zod"
    ],
@@ -200919,16 +200934,18 @@
     "src/domain/relationshipStages.ts",
     "src/domain/relatoriosCatalogo.test.ts",
     "src/domain/relatoriosCatalogo.ts",
+    "src/domain/supplierScore.ts",
     "src/domain/validationSchemas.ts",
     "src/domain/__tests__/carteiraAdminSchema.test.ts",
     "src/domain/__tests__/passwordSchema.test.ts",
-    "src/domain/__tests__/relationshipStages.test.ts"
+    "src/domain/__tests__/relationshipStages.test.ts",
+    "src/domain/__tests__/supplierScore.test.ts"
    ]
   },
   {
    "module": "src/hooks",
    "files": 641,
-   "lines": 81358,
+   "lines": 81365,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -201558,7 +201575,7 @@
   {
    "module": "src/pages",
    "files": 203,
-   "lines": 37587,
+   "lines": 37614,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -202220,8 +202237,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1260,
-   "lines": 139788,
+   "files": 1262,
+   "lines": 140008,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -202345,8 +202362,8 @@
   },
   {
    "module": "tests",
-   "files": 102,
-   "lines": 8846,
+   "files": 103,
+   "lines": 8977,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -202449,6 +202466,7 @@
     "tests/rls/merge_company_name_override.sql",
     "tests/rls/merge_records_atomic.sql",
     "tests/rls/mtta_sla_breach.sql",
+    "tests/rls/nota_fornecedor_dd137.sql",
     "tests/rls/pipeline_summary_contract.sql",
     "tests/rls/prepare-sql.mjs",
     "tests/rls/prepare-sql.node-test.mjs",
@@ -202457,8 +202475,7 @@
     "tests/rls/rate_limit_windows_interna.sql",
     "tests/rls/report_payload_contracts.sql",
     "tests/rls/report_schema_compatibility.sql",
-    "tests/rls/report_timezone.sql",
-    "tests/rls/retencao_e_catalogo_grants.sql"
+    "tests/rls/report_timezone.sql"
    ]
   }
  ],
@@ -215354,6 +215371,11 @@
     "values": "Visão executiva | Clientes e receita | Risco e retenção | Equipe e performance | Interações e canais | Agenda e próximas ações | Geografia | Busca e cadastro"
    },
    {
+    "file": "src/domain/supplierScore.ts",
+    "name": "SUPPLIER_SCORE_BANDS",
+    "values": "{ code: 'excelente', label: 'Excelente', above: 80 }, { code: 'bom', label: 'Bom', above: 60 }, { code: 'regular', label: 'Regular', above: 40 }, { code: 'insuficiente', label: 'Insuficiente', above: 20 }, { code: 'critico', label: 'Crítico', above: -Infinity },"
+   },
+   {
     "file": "src/hooks/agendaDocumentosRegras.ts",
     "name": "CategoriaNps",
     "values": "promotor | neutro | detrator"
@@ -222644,6 +222666,26 @@
     "text": "* Regra: só entram aqui funções de LEITURA com EXECUTE para `authenticated`"
    },
    {
+    "file": "src/domain/supplierScore.ts",
+    "text": "* ESPELHO no front. A FONTE da regra é a função SQL `fn_recalcular_supplier_score`"
+   },
+   {
+    "file": "src/domain/supplierScore.ts",
+    "text": "(CARRIER_PESO_* no banco): é uma regra separada."
+   },
+   {
+    "file": "src/domain/supplierScore.ts",
+    "text": "* Chave de cada peso/limite em config_regras_negocio (fonte dos valores). */"
+   },
+   {
+    "file": "src/domain/supplierScore.ts",
+    "text": "`above` é o limite inferior EXCLUSIVO; ordem do melhor para o pior."
+   },
+   {
+    "file": "src/domain/supplierScore.ts",
+    "text": "* Faixa de uma nota 0–100 (a mesma regra da tabela supplier_qualification_config). */"
+   },
+   {
     "file": "src/domain/validationSchemas.ts",
     "text": "mesma regra evita o usuario descobrir a politica so no erro cru do servidor."
    },
@@ -224538,6 +224580,10 @@
    {
     "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
     "text": "p_page_size LIMIT p_page_size;"
+   },
+   {
+    "file": "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
+    "text": "(nota da transportadora e outra regra)."
    }
   ],
   "db_constraints": [
@@ -251934,6 +251980,11 @@
     "value": "86"
    },
    {
+    "file": "src/domain/supplierScore.ts",
+    "name": "SUPPLIER_BLOCK_BELOW",
+    "value": "50"
+   },
+   {
     "file": "src/domain/validationSchemas.ts",
     "name": "SENHA_MINIMO_CARACTERES",
     "value": "12"
@@ -262448,6 +262499,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/Parceiros.tsx",
+    "field": "tipo",
+    "value": "fornecedor",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Parceiros.tsx",
+    "field": "tipo",
+    "value": "fornecedor",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/PublicDealRoom.tsx",
     "field": "status",
     "value": "done",
@@ -269270,6 +269333,18 @@
     "name": "closingScoreWeight",
     "params": "stage: string | null | undefined",
     "body": "if (!stage) return CLOSING_STAGE_WEIGHTS.unknown; const peso = CLOSING_STAGE_WEIGHTS[stage as RelationshipStage]; return typeof peso === 'number' ? peso : CLOSING_STAGE_WEIGHTS.unknown;"
+   },
+   {
+    "file": "src/domain/supplierScore.ts",
+    "name": "supplierScoreBand",
+    "params": "score: number",
+    "body": "code: SupplierScoreBandCode; label: string"
+   },
+   {
+    "file": "src/domain/supplierScore.ts",
+    "name": "calculateSupplierScore",
+    "params": "input: SupplierScoreInput",
+    "body": "const missing = COMPONENTS.filter((c) => !isValidComponent(input[c])); if (missing.length > 0) return { score: null, band: null, blocked: false, missing }; const weighted = COMPONENTS.reduce((sum, c) => sum + (input[c] as number) * SUPPLIER_SCORE_WEIGHTS[c], 0); // weighted = nota × 100, então arredondar o inteiro equivale a arredondar a nota em 2 casas. const score = Math.round(weighted) / 100; return { score, band: supplierScoreBand(score), blocked: score < SUPPLIER_BLOCK_BELOW, missing: [] };"
    },
    {
     "file": "src/hooks/agendaDocumentosRegras.ts",
@@ -283346,6 +283421,70 @@
    {
     "file": "src/domain/__tests__/relationshipStages.test.ts",
     "name": "trata null e undefined como fora do funil"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "calculateSupplierScore"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "pesos 30/25/20/15/10 somam 100"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "todos 100 → 100 e todos 0 → 0"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "pondera cada componente pelo seu peso"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "bloqueia abaixo de 50: 49,99 bloqueia e 50 não"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "faixa e bloqueio usam a nota arredondada em 2 casas"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "componente ausente → sem nota (nunca zero), sem bloqueio e lista o que falta"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "null, undefined, NaN e fora de 0–100 contam como ausentes"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "zero medido é nota válida, diferente de ausente"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "supplierScoreBand"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "nota %s → %s"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "o resultado traz a faixa da nota calculada"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "espelho do banco"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "pesos e limite de bloqueio iguais ao seed da migration"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "o COALESCE da função SQL usa os mesmos pesos (chave apagada não muda a regra)"
+   },
+   {
+    "file": "src/domain/__tests__/supplierScore.test.ts",
+    "name": "faixas iguais às de supplier_qualification_config"
    },
    {
     "file": "src/hooks/useActivityLogger.test.tsx",
@@ -314712,10 +314851,10 @@
     "args": "p_supplier_id uuid",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260330181213_improve_fn_recalcular_supplier_score_coalesce.sql",
+    "src": "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_peso_preco NUMERIC; v_peso_prazo NUMERIC; v_peso_qualidade NUMERIC; v_peso_entrega NUMERIC; v_soma_pesos NUMERIC; v_avg_preco NUMERIC; v_avg_prazo NUMERIC; v_avg_qualidade NUMERIC; v_avg_entrega NUMERIC; v_score_geral NUMERIC; v_total INTEGER; v_ultima DATE; v_prev_score NUMERIC; v_prev_segment TEXT; v_new_segment TEXT; v_new_classificacao TEXT; v_trend TEXT; BEGIN SELECT COALESCE(valor::numeric, 25) INTO v_peso_preco FROM config_regras_negocio WHERE chave = 'PESO_SCORE_PRECO'; IF v_peso_preco IS NULL THEN v_peso_preco := 25; END IF; SELECT COALESCE(valor::numeric, 25) INTO v_peso_prazo FROM config_regras_negocio WHERE chave = 'PESO_SCORE_PRAZO'; IF v_peso_prazo IS NULL THEN v_peso …",
+    "search_path": true,
+    "body": "DECLARE v_peso_pontualidade NUMERIC; v_peso_qualidade NUMERIC; v_peso_preco NUMERIC; v_peso_rapidez NUMERIC; v_peso_flexibilidade NUMERIC; v_soma_pesos NUMERIC; v_avg_pontualidade NUMERIC; v_avg_qualidade NUMERIC; v_avg_preco NUMERIC; v_avg_rapidez NUMERIC; v_avg_flexibilidade NUMERIC; v_avg_entrega NUMERIC; v_score_geral NUMERIC; v_total INTEGER; v_ultima DATE; v_prev_score NUMERIC; v_prev_segment TEXT; v_new_segment TEXT; v_new_classificacao TEXT; v_trend TEXT; BEGIN SELECT COALESCE((SELECT valor::numeric FROM config_regras_negocio WHERE chave = 'PESO_SCORE_PRAZO'), 30) INTO v_peso_pontualidade; SELECT COALESCE((SELECT valor::numeric FROM config_regras_negocio WHERE chave = 'PESO_SCORE_QUA …",
     "raises": [],
     "tables": [
      "SET",
@@ -314725,12 +314864,13 @@
      "supplier_score_history",
      "supplier_scores",
      "suppliers",
-     "v_avg_preco",
+     "v_avg_pontualidade",
      "v_new_segment",
-     "v_peso_entrega",
-     "v_peso_prazo",
+     "v_peso_flexibilidade",
+     "v_peso_pontualidade",
      "v_peso_preco",
      "v_peso_qualidade",
+     "v_peso_rapidez",
      "v_prev_score",
      "v_prev_segment"
     ]
@@ -338321,8 +338461,8 @@
     "src": "supabase/migrations/20260329181426_create_vw_supplier_qualification_dashboard.sql"
    },
    "vw_supplier_ranking": {
-    "body": "SELECT RANK() OVER (ORDER BY ss.score_geral DESC NULLS LAST) AS ranking, co.nome_crm AS fornecedor, co.cnpj, s.homologado, ss.score_geral, ss.score_preco, ss.score_prazo, ss.score_qualidade, ss.score_entrega, ss.classificacao, ss.segment_code, ss.trend, ss.total_avaliacoes, ss.ultima_avaliacao, ss.score_change, sqc.color AS segment_color, s.id AS supplier_id, s.company_id FROM suppliers s JOIN companies co ON co.id = s.company_id AND co.deleted_at IS NULL LEFT JOIN supplier_scores ss ON ss.supplier_id = s.id LEFT JOIN supplier_qualification_config sqc ON sqc.segment_code = ss.segment_code ORDE …",
-    "src": "supabase/migrations/20260329181521_create_vw_supplier_ranking.sql"
+    "body": "SELECT RANK() OVER (ORDER BY ss.score_geral DESC NULLS LAST) AS ranking, co.nome_crm AS fornecedor, co.cnpj, s.homologado, ss.score_geral, ss.score_preco, ss.score_prazo, ss.score_qualidade, ss.score_entrega, ss.classificacao, ss.segment_code, ss.trend, ss.total_avaliacoes, ss.ultima_avaliacao, ss.score_change, sqc.color AS segment_color, s.id AS supplier_id, s.company_id, e.score_rapidez, e.score_flexibilidade FROM suppliers s JOIN companies co ON co.id = s.company_id AND co.deleted_at IS NULL LEFT JOIN supplier_scores ss ON ss.supplier_id = s.id LEFT JOIN supplier_qualification_config sqc ON …",
+    "src": "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql"
    },
    "vw_supplier_homologation_control": {
     "body": "SELECT co.nome_crm AS fornecedor, co.cnpj, s.homologado, sh.status AS ultimo_status, sh.data_solicitacao, sh.data_decisao, sh.validade, CASE WHEN sh.validade IS NULL THEN NULL WHEN sh.validade < CURRENT_DATE THEN 0 - (CURRENT_DATE - sh.validade) ELSE sh.validade - CURRENT_DATE END AS dias_para_vencer, CASE WHEN sh.status IS NULL THEN 'NUNCA_SOLICITADA' WHEN sh.status = 'homologado' AND sh.validade < CURRENT_DATE THEN 'VENCIDA' WHEN sh.status = 'homologado' AND sh.validade BETWEEN CURRENT_DATE AND CURRENT_DATE + 30 THEN 'VENCENDO_EM_BREVE' WHEN sh.status = 'homologado' THEN 'VIGENTE' ELSE sh.st …",
@@ -344892,7 +345032,8 @@
       "compara:src/hooks/parceirosRotinasRegras.ts",
       "compara:src/hooks/useAvaliacaoParceiros.ts",
       "compara:src/hooks/useParceirosRotinas.ts",
-      "compara:src/pages/AvaliacaoParceiros.tsx"
+      "compara:src/pages/AvaliacaoParceiros.tsx",
+      "compara:src/pages/Parceiros.tsx"
      ],
      "SAIDA": [
       "compara:src/components/carteira/AlertasCarteiraCard.tsx"
@@ -422438,6 +422579,53 @@
    ],
    "doc": "Catálogo curado de relatórios do banco (RPCs somente leitura) para a tela \"Biblioteca de relatórios\". Cada item descreve o que o usuário de negócio vê: título, domínio, descrição e os filtros (com rótulo em português). Regra: só entram aqui funções de LEITURA com EXECUTE para `authenticated` (verifi …"
   },
+  "src/domain/supplierScore.ts": {
+   "path": "src/domain/supplierScore.ts",
+   "lines": 94,
+   "exports": [
+    "const SUPPLIER_SCORE_WEIGHTS",
+    "type SupplierScoreComponent",
+    "const SUPPLIER_SCORE_CONFIG_KEYS",
+    "const SUPPLIER_BLOCK_BELOW",
+    "const SUPPLIER_SCORE_BANDS",
+    "type SupplierScoreBandCode",
+    "type SupplierScoreInput",
+    "interface SupplierScoreResult",
+    "function supplierScoreBand",
+    "function calculateSupplierScore"
+   ],
+   "enums": [
+    {
+     "name": "SUPPLIER_SCORE_BANDS",
+     "values": "{ code: 'excelente', label: 'Excelente', above: 80 }, { code: 'bom', label: 'Bom', above: 60 }, { code: 'regular', label: 'Regular', above: 40 }, { code: 'insuficiente', label: 'Insuficiente', above: 20 }, { code: 'critico', label: 'Crítico', above: -Infinity },"
+    }
+   ],
+   "params": [
+    {
+     "name": "SUPPLIER_BLOCK_BELOW",
+     "value": "50"
+    }
+   ],
+   "rule_comments": [
+    "* ESPELHO no front. A FONTE da regra é a função SQL `fn_recalcular_supplier_score`",
+    "(CARRIER_PESO_* no banco): é uma regra separada.",
+    "* Chave de cada peso/limite em config_regras_negocio (fonte dos valores). */",
+    "`above` é o limite inferior EXCLUSIVO; ordem do melhor para o pior.",
+    "* Faixa de uma nota 0–100 (a mesma regra da tabela supplier_qualification_config). */"
+   ],
+   "calc_fns": [
+    {
+     "name": "supplierScoreBand",
+     "params": "score: number",
+     "body": "code: SupplierScoreBandCode; label: string"
+    },
+    {
+     "name": "calculateSupplierScore",
+     "params": "input: SupplierScoreInput",
+     "body": "const missing = COMPONENTS.filter((c) => !isValidComponent(input[c])); if (missing.length > 0) return { score: null, band: null, blocked: false, missing }; const weighted = COMPONENTS.reduce((sum, c) => sum + (input[c] as number) * SUPPLIER_SCORE_WEIGHTS[c], 0); // weighted = nota × 100, então arredondar o inteiro equivale a arredondar a nota em 2 casas. const score = Math.round(weighted) / 100; return { score, band: supplierScoreBand(score), blocked: score < SUPPLIER_BLOCK_BELOW, missing: [] };"
+    }
+   ]
+  },
   "src/domain/validationSchemas.ts": {
    "path": "src/domain/validationSchemas.ts",
    "lines": 150,
@@ -422578,6 +422766,36 @@
     "nao conta topo de funil, risco nem perdido",
     "nao conta os estagios inexistentes que o painel DISC usava",
     "trata null e undefined como fora do funil"
+   ]
+  },
+  "src/domain/__tests__/supplierScore.test.ts": {
+   "path": "src/domain/__tests__/supplierScore.test.ts",
+   "lines": 170,
+   "is_test": true,
+   "errors": [
+    "chave ${chave} não está no seed da migration"
+   ],
+   "rule_comments": [
+    "* O front espelha o banco: pesos, limite e faixas têm de bater com as migrations. */",
+    "limite inferior exclusivo no front = score_min do banco menos 0,01 (Crítico começa em 0,00)"
+   ],
+   "tests": [
+    "calculateSupplierScore",
+    "pesos 30/25/20/15/10 somam 100",
+    "todos 100 → 100 e todos 0 → 0",
+    "pondera cada componente pelo seu peso",
+    "bloqueia abaixo de 50: 49,99 bloqueia e 50 não",
+    "faixa e bloqueio usam a nota arredondada em 2 casas",
+    "componente ausente → sem nota (nunca zero), sem bloqueio e lista o que falta",
+    "null, undefined, NaN e fora de 0–100 contam como ausentes",
+    "zero medido é nota válida, diferente de ausente",
+    "supplierScoreBand",
+    "nota %s → %s",
+    "o resultado traz a faixa da nota calculada",
+    "espelho do banco",
+    "pesos e limite de bloqueio iguais ao seed da migration",
+    "o COALESCE da função SQL usa os mesmos pesos (chave apagada não muda a regra)",
+    "faixas iguais às de supplier_qualification_config"
    ]
   },
   "src/hooks/agendaDocumentosRegras.ts": {
@@ -440473,7 +440691,7 @@
   },
   "src/hooks/useParceiros.ts": {
    "path": "src/hooks/useParceiros.ts",
-   "lines": 303,
+   "lines": 310,
    "exports": [
     "type TipoParceiro",
     "type Percentual",
@@ -455149,7 +455367,7 @@
   },
   "src/pages/Parceiros.tsx": {
    "path": "src/pages/Parceiros.tsx",
-   "lines": 560,
+   "lines": 587,
    "exports": [
     "function Parceiros"
    ],
@@ -455157,6 +455375,18 @@
     {
      "name": "SEARCH_DEBOUNCE_MS",
      "value": "400"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "fornecedor",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "fornecedor",
+     "kind": "compara"
     }
    ]
   },
@@ -477653,6 +477883,17 @@
    "path": "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "lines": 43
   },
+  "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql": {
+   "path": "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
+   "lines": 179,
+   "rule_comments": [
+    "(nota da transportadora e outra regra)."
+   ]
+  },
+  "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql": {
+   "path": "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql",
+   "lines": 41
+  },
   "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql": {
    "path": "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
    "lines": 55,
@@ -478347,6 +478588,15 @@
     "now() - interval '48 hours');"
    ]
   },
+  "tests/rls/nota_fornecedor_dd137.sql": {
+   "path": "tests/rls/nota_fornecedor_dd137.sql",
+   "lines": 131,
+   "is_test": true,
+   "rule_comments": [
+    "pesos 30/25/20/15/10 e limite de bloqueio 50 em config_regras_negocio;",
+    "49,99 fica abaixo do limite de bloqueio e 50 não;"
+   ]
+  },
   "tests/rls/pipeline_summary_contract.sql": {
    "path": "tests/rls/pipeline_summary_contract.sql",
    "lines": 67,
@@ -478613,10 +478863,25 @@
   }
  },
  "git": {
-  "sha": "3c420d8fb0a24f0fe4ad539d29c1a08b546f9d36",
+  "sha": "deb689e08fbba574581f4f2a499770a3f26ab92b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "deb689e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)",
+    "files": [
+     "src/domain/__tests__/supplierScore.test.ts",
+     "src/domain/supplierScore.ts",
+     "src/hooks/useParceiros.ts",
+     "src/pages/Parceiros.tsx",
+     "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
+     "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql",
+     "tests/rls/nota_fornecedor_dd137.sql"
+    ]
+   },
    {
     "sha": "3c420d8",
     "date": "2026-12-11",
@@ -479351,701 +479616,35 @@
      "scripts/receita/renomear_pa_padrao.py",
      "scripts/receita/test_renomear_pa_padrao.py"
     ]
-   },
-   {
-    "sha": "391dee5",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore: absorve 21 PRs pendentes (carteira, PIX, LGPD, deps, docs) e destrava o CI da main (#591)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/docs-ci.yml",
-     ".github/workflows/estado-real.yml",
-     ".github/workflows/fix-jwt-proxies-externas.yml",
-     ".github/workflows/higiene-semanal.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/monitoring-lint.yml",
-     ".github/workflows/restore-drill.yml",
-     ".github/workflows/rls-exposure-guard.yml",
-     ".gitleaks.toml",
-     ".lovable/memory/standards/code-quality-and-engineering-standards.md",
-     ".lovable/plan.md",
-     ".promo-tarefas.lock",
-     "ARCHITECTURE.md",
-     "README.md",
-     "deno.lock",
-     "docs/ARCHITECTURE.md",
-     "docs/FONTE-DE-DADOS-PRODUTOS-E-CADASTROS.md",
-     "docs/KPIs_GESTAO.md",
-     "docs/POPs_PROCESSOS.md",
-     "docs/PR3_CLOSED_REFERENCE.md",
-     "docs/auditoria/MKT-041-motor-de-automacoes-medido.md",
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
-     "docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md",
-     "docs/incidents/2026-10-12-ask-crm-leitura-de-papeis.md",
-     "docs/incidents/README.md",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_SEGURANCA.md",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md",
-     "docs/qa/ficha360-deep-link-filtros.md",
-     "docs/qa/functions-authenticated-allowlist.md",
-     "docs/qa/security-definer-audit.md",
-     "e2e/contacts-rapport.spec.ts",
-     "e2e/gap-modules-smoke.spec.ts",
-     "e2e/interacoes-prefs-back-button.spec.ts",
-     "e2e/smoke.spec.ts",
-     "e2e/support/auth.ts",
-     "eslint-max-lines-baseline.json",
-     "eslint.config.js",
-     "index.html",
-     "inventario/estado/edge-tabela.json",
-     "inventario/estado/edges.json",
-     "package-lock.json",
-     "package.json",
-     "scripts/ai-context/gerar.mjs",
-     "scripts/audit-ausentes.mjs",
-     "scripts/automation.config.json",
-     "scripts/automation.unit.mjs",
-     "scripts/check-edge-cors.mjs",
-     "scripts/check-promo-tarefas.mjs",
-     "scripts/check-promo-tarefas.unit.mjs",
-     "scripts/ci/actions-kpi.mjs",
-     "scripts/docs/citacoes-baseline.json",
-     "scripts/lint-providers.test.mjs",
-     "scripts/migration/dr/replay-from-empty.sh",
-     "scripts/migration/functions/deploy-all.sh",
-     "scripts/migration/functions/secrets-leak-scan.sh",
-     "scripts/migration/monitoring/post-cutover-watch.sh",
-     "scripts/migration/monitoring/synthetic-checks.ts",
-     "scripts/migration/storage/_lib.ts",
-     "scripts/migration/verify/rls-coverage.sql",
-     "scripts/migration/verify/tests/run-all.sh",
-     "scripts/orphan-modules-baseline.json",
-     "scripts/rls-matrix/check-rls-baseline.mjs",
-     "scripts/rls-matrix/check-rls-baseline.test.mjs",
-     "scripts/rls-matrix/rls-baseline.json",
-     "scripts/supabase_snapshot/snapshot.py",
-     "src/__tests__/ui-improvements-verification.test.ts",
-     "src/app/AppRoutes.tsx",
-     "src/app/__tests__/rotas-protegidas.test.ts",
-     "src/app/__tests__/shell-de-rotas.render.test.tsx",
-     "src/app/__tests__/shell-de-rotas.test.ts",
-     "src/app/lazyPages.tsx",
-     "src/components/admin/AccessSecurityManager.tsx",
-     "src/components/admin/AdminQuickActions.tsx",
-     "src/components/admin/UptimeSparkline.tsx",
-     "src/components/analytics/BirthdayContactsWidget.tsx",
-     "src/components/analytics/DiscDashboardWidget.tsx",
-     "src/components/analytics/NeuroPortfolioDashboard.tsx",
-     "src/components/analytics/ReportsTab.tsx",
-     "src/components/analytics/YoyComparisonWidget.tsx",
-     "src/components/analytics/neuro-portfolio/NeuroPortfolioTabs.tsx",
-     "src/components/auth/RequireAnyRole.tsx",
-     "src/components/bi/BiLayoutEditor.tsx",
-     "src/components/bi/__tests__/BiLayoutEditor.drag.test.tsx",
-     "src/components/campaigns/CampaignDetailDrawer.tsx",
-     "src/components/campaigns/__tests__/CampaignDetailDrawer.test.tsx",
-     "src/components/carteira/AlertasCarteiraCard.tsx",
-     "src/components/carteira/CarteiraSeloBadges.tsx",
-     "src/components/carteira/MinhaCarteiraTabela.tsx",
-     "src/components/carteira/PainelCarteiraEmpresa.tsx",
-     "src/components/carteira/PesquisaExistenciaCard.tsx",
-     "src/components/carteira/ProtegerEmpresaButton.tsx",
-     "src/components/carteira/ValidacaoIcLinha.tsx",
-     "src/components/carteira/__tests__/PesquisaExistenciaCard.test.tsx",
-     "src/components/celebrations/CelebrationProvider.tsx",
-     "src/components/charts/AccessibleChart.tsx",
-     "src/components/charts/__tests__/AccessibleChart.test.tsx",
-     "src/components/command/commandRegistry.ts",
-     "src/components/companies/CompanyListItem.tsx",
-     "src/components/company-card/CompanyCardWithContext.tsx",
-     "src/components/company-detail/CompanyInteractionsTab.tsx",
-     "src/components/company-detail/CompanyProfileCard.tsx",
-     "src/components/company-detail/cooperativa/CooperativaIndicadoresCard.tsx",
-     "src/components/company-detail/pix/SupplierPixDialogs.tsx",
-     "src/components/company-detail/pix/SupplierPixKeysCard.tsx",
-     "src/components/company-detail/pracas/CarrierPracasCard.tsx",
-     "src/components/company-detail/regime/RegimeTributarioCard.tsx",
-     "src/components/contact-card/ContactCardWithContext.tsx",
-     "src/components/contact-detail/ContactBehavioralTab.tsx",
-     "src/components/contact-detail/ContactDataTab.tsx",
-     "src/components/contact-detail/ContactDetailHeader.test.tsx",
-     "src/components/contact-detail/ContactDetailHeader.tsx",
-     "src/components/contact-detail/ContactIntelligenceTab.tsx",
-     "src/components/contact-detail/ContactOverviewTab.tsx",
-     "src/components/contact-detail/behavioral-tab/ContactFamilyInterestsCard.tsx",
-     "src/components/contact-detail/behavioral-tab/FamilyHistoryDialog.tsx",
-     "src/components/contact-detail/data-tab/EducationCard.tsx",
-     "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
-     "src/components/contact-detail/data-tab/PersonalDataSourceBadge.tsx",
-     "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx",
-     "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx",
-     "src/components/contacts/BirthdayWidget.tsx",
-     "src/components/conversation-intel/ConversationAnalysesTable.tsx",
-     "src/components/crm/ContactBehaviorExtended.tsx",
-     "src/components/crm/RelationshipKPIsDashboard.tsx",
-     "src/components/crm/marketing/components/BehavioralSegmentation.tsx",
-     "src/components/crm/marketing/components/MQLManager.tsx",
-     "src/components/crm/marketing/components/MarketingStats.tsx",
-     "src/components/dashboard/DashboardStatsGrid.tsx",
-     "src/components/dashboard/StrategicNextStepsCard.tsx",
-     "src/components/docs/VersionBadge.tsx",
-     "src/components/enrichment/ExternalSyncCard.tsx",
-     "src/components/favorites/FavoriteToggleButton.tsx",
-     "src/components/features/WhatsNewModal.tsx",
-     "src/components/feedback/ErrorBoundary.chunk.test.tsx",
-     "src/components/feedback/ErrorBoundary.tsx",
-     "src/components/ficha-360/DadosPessoaisCard.tsx",
-     "src/components/ficha-360/NLPAnalysisCard.tsx",
-     "src/components/filters/AdvancedFilters.tsx",
-     "src/components/forms/CompanyForm.tsx",
-     "src/components/forms/CompanyLogoUpload.tsx",
-     "src/components/forms/ContactAvatarUpload.tsx",
-     "src/components/forms/ContactForm.tsx",
-     "src/components/forms/InteractionForm.tsx",
-     "src/components/forms/company/CompanyFormBasicTab.tsx",
-     "src/components/forms/company/CompanyFormFiscalTab.tsx",
-     "src/components/forms/contact-form/ContactFormTabs.tsx",
-     "src/components/import/BulkImportDialog.tsx",
-     "src/components/import/__tests__/BulkImportDialog.progresso.test.tsx",
-     "src/components/intelligence/GraphTab.tsx",
-     "src/components/interactions/AtualizarFiltrosPresetDialog.tsx",
-     "src/components/interactions/InteracoesPresetsMenu.tsx",
-     "src/components/interactions/InteractionBatchActions.tsx",
-     "src/components/interactions/insights/ObjectionExamplesModal.tsx",
-     "src/components/interactions/insights/__tests__/objection-examples-text.test.tsx",
-     "src/components/interactions/insights/objection-examples-buckets.ts",
-     "src/components/interactions/insights/objection-examples-text.ts",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/SidebarPendingBadge.tsx",
-     "src/components/layout/SidebarQuickAccess.tsx",
-     "src/components/layout/pageTitles.ts",
-     "src/components/lead-routing/LeadRoutingModule.tsx",
-     "src/components/lead-routing/tabs/HandoffQueueTab.tsx",
-     "src/components/network/NetworkVisualization.tsx",
-     "src/components/notifications/NotificationCenter.tsx",
-     "src/components/pipeline/DealDialog.tsx",
-     "src/components/playbooks/BattleCardListItem.tsx",
-     "src/components/pwa/NotificationAndMisc.tsx",
-     "src/components/quick-add/QuickAddButton.tsx",
-     "src/components/search/GlobalSearch.tsx",
-     "src/components/search/VisualSearchButton.tsx",
-     "src/components/search/voice/FloatingParticles.tsx",
-     "src/components/skeletons/SkeletonPrimitives.tsx",
-     "src/components/territory-optimization/TerritoryRecommendationCard.tsx",
-     "src/components/ui/__tests__/optimized-image-srcset.test.ts",
-     "src/components/ui/disc-badge.tsx",
-     "src/components/ui/loading-button.tsx",
-     "src/components/ui/optimized-image.tsx",
-     "src/components/ui/sidebar/sidebar-menu.tsx",
-     "src/components/ui/stat-card.tsx",
-     "src/components/ui/swipeable-list-item.tsx",
-     "src/components/voice/VoiceInput.tsx",
-     "src/components/win-loss/LossReasonsChart.tsx",
-     "src/data/carnegieEagerWant.ts",
-     "src/data/carnegieNobleCauses.ts",
-     "src/data/carnegieVulnerability.ts",
-     "src/hooks/__tests__/apply-found-email-validation.test.tsx",
-     "src/hooks/__tests__/canonical-related-recovery-contracts.test.tsx",
-     "src/hooks/__tests__/canonical-side-effect-contracts.test.tsx",
-     "src/hooks/__tests__/ficha360-filters-url.test.tsx",
-     "src/hooks/__tests__/useBirthdayContacts.test.tsx",
-     "src/hooks/__tests__/useCarteiraSelo.test.ts",
-     "src/hooks/__tests__/useChavesPix.test.ts",
-     "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
-     "src/hooks/__tests__/useRageClickDetector.test.tsx",
-     "src/hooks/__tests__/useRapportIntelMutation.test.tsx",
-     "src/hooks/__tests__/useWinLoss.contract.test.tsx",
-     "src/hooks/useApplyFoundEmail.ts",
-     "src/hooks/useAttribution.ts",
-     "src/hooks/useAuth.tsx",
-     "src/hooks/useAutomationRules.ts",
-     "src/hooks/useBirthdayContacts.ts",
-     "src/hooks/useCarrierPracas.ts",
-     "src/hooks/useCarteiraSelo.ts",
-     "src/hooks/useChavesPix.ts",
-     "src/hooks/useCompanies.ts",
-     "src/hooks/useCompanyRegimeTributario.ts",
-     "src/hooks/useCompanyRelatedData.ts",
-     "src/hooks/useCompanyViews.ts",
-     "src/hooks/useContactPersonalData.ts",
-     "src/hooks/useContactSegmentation.ts",
-     "src/hooks/useContacts.ts",
-     "src/hooks/useCooperativaIndicadores.ts",
-     "src/hooks/useDISCConversionData.ts",
-     "src/hooks/useDashboardLayout.ts",
-     "src/hooks/useDashboardStats.ts",
-     "src/hooks/useDiscProfileConfig.ts",
-     "src/hooks/useEasterEggs.ts",
-     "src/hooks/useEmailCampaigns.ts",
-     "src/hooks/useEmotionalStates.ts",
-     "src/hooks/useErrorBudget.ts",
-     "src/hooks/useFavoriteEntities.ts",
-     "src/hooks/useFeatureFlag.ts",
-     "src/hooks/useFicha360FilterPresets.ts",
-     "src/hooks/useFilaIc.ts",
-     "src/hooks/useGlobalSearch.ts",
-     "src/hooks/useHealthAlerts.ts",
-     "src/hooks/useMinhaCarteira.ts",
-     "src/hooks/useNotificationPreferences.ts",
-     "src/hooks/useNurturingWorkflows.ts",
-     "src/hooks/usePasswordResetRequests.ts",
-     "src/hooks/useRageClickDetector.ts",
-     "src/hooks/useRapportIntelMutation.ts",
-     "src/hooks/useRapportIntelView.ts",
-     "src/hooks/useRealtimeNotifications.ts",
-     "src/hooks/useRodizioBloqueios.ts",
-     "src/hooks/useSavedAskViews.ts",
-     "src/hooks/useSavedFilters.ts",
-     "src/hooks/useSavedViews.ts",
-     "src/hooks/useSequenceProcessor.ts",
-     "src/hooks/useStakeholderAnalysis.ts",
-     "src/hooks/useSuccessCelebration.ts",
-     "src/hooks/useTerritories.ts",
-     "src/hooks/useUnifiedTimeline.ts",
-     "src/hooks/useUnsavedChangesGuard.ts",
-     "src/hooks/useVAKAnalysis.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/carteiraTextos.test.ts",
-     "src/lib/__tests__/chartExport.test.ts",
-     "src/lib/__tests__/contactCanonicalFields.test.ts",
-     "src/lib/__tests__/familyInfo.test.ts",
-     "src/lib/__tests__/routePermissions.test.ts",
-     "src/lib/__tests__/sanitize.test.ts",
-     "src/lib/__tests__/searchPrefixes.test.ts",
-     "src/lib/__tests__/uxSignals.test.ts",
-     "src/lib/carteiraRpc.ts",
-     "src/lib/carteiraTextos.ts",
-     "src/lib/celebrate.ts",
-     "src/lib/chartExport.ts",
-     "src/lib/chunkLoadError.test.ts",
-     "src/lib/chunkLoadError.ts",
-     "src/lib/contactCanonicalFields.ts",
-     "src/lib/errorReporting.ts",
-     "src/lib/errorReporting.unload.test.ts",
-     "src/lib/familyInfo.ts",
-     "src/lib/graphPath.test.ts",
-     "src/lib/graphPath.ts",
-     "src/lib/intelExportUniversal.ts",
-     "src/lib/intelSnapshot.ts",
-     "src/lib/keyboardShortcutRegistry.ts",
-     "src/lib/logger.ts",
-     "src/lib/rateLimiter.ts",
-     "src/lib/recentItems.ts",
-     "src/lib/roleAssignment.ts",
-     "src/lib/routePermissions.ts",
-     "src/lib/sanitize.ts",
-     "src/lib/searchPrefixes.ts",
-     "src/lib/ux-messages.ts",
-     "src/lib/uxSignals.ts",
-     "src/pages/ABM.tsx",
-     "src/pages/ABMAccountDetail.tsx",
-     "src/pages/ABMCampaigns.tsx",
-     "src/pages/AdminAuditTrail.tsx",
-     "src/pages/AdminAutomacoes.tsx",
-     "src/pages/AdminDashboard.tsx",
-     "src/pages/AdminFieldMapping.tsx",
-     "src/pages/AdminReadiness.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Assistente.tsx",
-     "src/pages/Automacoes.tsx",
-     "src/pages/BIAvancado.tsx",
-     "src/pages/Campanhas.tsx",
-     "src/pages/Carteira.tsx",
-     "src/pages/Clientes.tsx",
-     "src/pages/CompanyProfileAnalytics.tsx",
-     "src/pages/Configuracoes.tsx",
-     "src/pages/ContatoDetalhe.tsx",
-     "src/pages/Contatos.search.test.tsx",
-     "src/pages/Contatos.tsx",
-     "src/pages/ConversationIntelligence.tsx",
-     "src/pages/ConversationIntelligenceSetup.tsx",
-     "src/pages/CustomReports.tsx",
-     "src/pages/DealRooms.tsx",
-     "src/pages/DocsPage.tsx",
-     "src/pages/Documentos.tsx",
-     "src/pages/EmbedDashboard.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "src/pages/Empresas.tsx",
-     "src/pages/Enrichment.tsx",
-     "src/pages/EventosCliente.tsx",
-     "src/pages/FilaInteligenciaComercial.tsx",
-     "src/pages/ForecastingSetup.tsx",
-     "src/pages/GovernancaIA.tsx",
-     "src/pages/GruposEconomicos.tsx",
-     "src/pages/Inbox.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/Intelligence.tsx",
-     "src/pages/Intent.tsx",
-     "src/pages/IntentSetup.tsx",
-     "src/pages/Interacoes.tsx",
-     "src/pages/KnowledgeBase.tsx",
-     "src/pages/LandingPages.tsx",
-     "src/pages/MapaEmpresas.tsx",
-     "src/pages/MarketingHub.tsx",
-     "src/pages/Metas.tsx",
-     "src/pages/MinhaCarteira.tsx",
-     "src/pages/NPS.tsx",
-     "src/pages/Notificacoes.tsx",
-     "src/pages/Nurturing.tsx",
-     "src/pages/Parceiros.tsx",
-     "src/pages/Performance.tsx",
-     "src/pages/Pipeline.tsx",
-     "src/pages/PublicForm.tsx",
-     "src/pages/PublicLeadMagnet.tsx",
-     "src/pages/QualidadeCadastral.tsx",
-     "src/pages/RecommendationAudit.tsx",
-     "src/pages/ReportBuilder.tsx",
-     "src/pages/Sequencias.tsx",
-     "src/pages/StatusPage.tsx",
-     "src/pages/Suporte.tsx",
-     "src/pages/Territorios.tsx",
-     "src/pages/Workspaces.tsx",
-     "src/pages/__tests__/docs-template-edge.test.tsx",
-     "src/pages/admin/ComponentGallery.tsx",
-     "src/pages/admin/Observability.tsx",
-     "src/pages/admin/TelemetryTable.tsx",
-     "src/pages/automacoes/AutomacoesRulesList.tsx",
-     "src/pages/automacoes/RuleRunDialog.tsx",
-     "src/stores/useCustomSimulationPresetsStore.ts",
-     "src/test/company-form-exhaustive.test.tsx",
-     "src/types/carteira.ts",
-     "src/types/vak.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/ai-gateway-budget_test.ts",
-     "supabase/functions/_shared/aiGatewayBudget.ts",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/_shared/auth_test.ts",
-     "supabase/functions/_shared/automation-runner.ts",
-     "supabase/functions/_shared/automation-runner_test.ts",
-     "supabase/functions/_shared/automation.ts",
-     "supabase/functions/_shared/automation_test.ts",
-     "supabase/functions/_shared/best-effort-write_test.ts",
-     "supabase/functions/_shared/edge-test-harness.ts",
-     "supabase/functions/_shared/edge-types-contract_test.ts",
-     "supabase/functions/_shared/lead-score-cron-contract_test.ts",
-     "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
-     "supabase/functions/_shared/push.ts",
-     "supabase/functions/_shared/push_test.ts",
-     "supabase/functions/_shared/queue-claim.test.ts",
-     "supabase/functions/_shared/queue-claim.ts",
-     "supabase/functions/_shared/rate-limit.ts",
-     "supabase/functions/_shared/rate-limit_test.ts",
-     "supabase/functions/_shared/sdk-runtime-contract_test.ts",
-     "supabase/functions/_shared/sequence-contract_test.ts",
-     "supabase/functions/_shared/system-health-contract_test.ts",
-     "supabase/functions/_shared/validation-contract_test.ts",
-     "supabase/functions/_shared/webhook-dlq-contract_test.ts",
-     "supabase/functions/_shared/webhook-signature.ts",
-     "supabase/functions/_shared/webhook-signature_test.ts",
-     "supabase/functions/abm-account-scorer/index.ts",
-     "supabase/functions/abm-whitespace-analyzer/index.ts",
-     "supabase/functions/ai-assistant/index.ts",
-     "supabase/functions/ai-email-refine/index.ts",
-     "supabase/functions/ai-suggest-mapping/index.ts",
-     "supabase/functions/ai-writing-assistant/index.ts",
-     "supabase/functions/ask-crm/index.ts",
-     "supabase/functions/attribution-calculator/index.ts",
-     "supabase/functions/audit-analytics/index.ts",
-     "supabase/functions/auto-rebatch-behavioral/index.ts",
-     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
-     "supabase/functions/automation-runner/index.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/bulk-revalidate/index.ts",
-     "supabase/functions/check-health-alerts/health.ts",
-     "supabase/functions/check-health-alerts/health_test.ts",
-     "supabase/functions/check-health-alerts/index.ts",
-     "supabase/functions/clear-must-reset-flag/index.ts",
-     "supabase/functions/comissoes-gestao/index.ts",
-     "supabase/functions/connection-anomaly-detector/index.ts",
-     "supabase/functions/connection-introspect/index.ts",
-     "supabase/functions/connection-tester/index.ts",
-     "supabase/functions/connection-tester/index_test.ts",
-     "supabase/functions/conversation-analyzer/index.ts",
-     "supabase/functions/conversation-coaching-digest/index.ts",
-     "supabase/functions/conversational-search/index.ts",
-     "supabase/functions/crm-automation-monitor/index.ts",
-     "supabase/functions/cs-health-recalc/index.ts",
-     "supabase/functions/deal-room-buyer-view/index.ts",
-     "supabase/functions/deal-room-health/index.ts",
-     "supabase/functions/deal-room-share/index.ts",
-     "supabase/functions/demand-forecast/index.ts",
-     "supabase/functions/detect-churn-risk/index.ts",
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/functions/disc-analyzer/index.ts",
-     "supabase/functions/dual-write-proxy/index.ts",
-     "supabase/functions/elevenlabs-scribe-token/index.ts",
-     "supabase/functions/elevenlabs-tts/index.ts",
-     "supabase/functions/email-finder/index.ts",
-     "supabase/functions/email-pipeline-health/index.ts",
-     "supabase/functions/email-thread-summary/index.ts",
-     "supabase/functions/email-verifier/index.ts",
-     "supabase/functions/enrich-contacts/index.ts",
-     "supabase/functions/enrichlayer-linkedin/index.ts",
-     "supabase/functions/error-budget/index.ts",
-     "supabase/functions/evolution-api/index.ts",
-     "supabase/functions/evolution-bitrix-connector/index.ts",
-     "supabase/functions/evolution-webhook/index.ts",
-     "supabase/functions/external-data/index.ts",
-     "supabase/functions/external-data/tables.ts",
-     "supabase/functions/ficha360-conversation-summary/index.ts",
-     "supabase/functions/firecrawl-scrape/index.ts",
-     "supabase/functions/forecast-analyzer/index.ts",
-     "supabase/functions/forecast-narrative/index.ts",
-     "supabase/functions/forecast-snapshot-cron/index.ts",
-     "supabase/functions/form-submit-handler/index.ts",
-     "supabase/functions/generate-behavioral-profile/index.ts",
-     "supabase/functions/generate-insights/index.ts",
-     "supabase/functions/generate-offer-suggestions/index.ts",
-     "supabase/functions/get-signature/index.ts",
-     "supabase/functions/health-aggregate/index.ts",
-     "supabase/functions/health/index.ts",
-     "supabase/functions/health/probe_test.ts",
-     "supabase/functions/incoming-webhook/index.ts",
-     "supabase/functions/intent-aggregator/index.ts",
-     "supabase/functions/intent-pixel-snippet/index.ts",
-     "supabase/functions/intent-tracker/index.ts",
-     "supabase/functions/lead-score-cron/index.ts",
-     "supabase/functions/lead-score-threshold-runner/index.ts",
-     "supabase/functions/lead-scorer/index.ts",
-     "supabase/functions/lux-trigger/index.ts",
-     "supabase/functions/lux-webhook/index.ts",
-     "supabase/functions/mcp-server/index.ts",
-     "supabase/functions/meeting-summary/index.ts",
-     "supabase/functions/mql-evaluator/index.ts",
-     "supabase/functions/next-best-action/index.ts",
-     "supabase/functions/nurturing-runner/index.ts",
-     "supabase/functions/objection-context-summary/index.ts",
-     "supabase/functions/objection-handler/index.ts",
-     "supabase/functions/phone-validator/index.ts",
-     "supabase/functions/playbook-generator/index.ts",
-     "supabase/functions/playbook-recommender/index.ts",
-     "supabase/functions/process-webhook-dlq/destino.ts",
-     "supabase/functions/process-webhook-dlq/dlq-destino_test.ts",
-     "supabase/functions/process-webhook-dlq/index.ts",
-     "supabase/functions/retry-behavioral-profile/index.ts",
-     "supabase/functions/rfm-analyzer/index.ts",
-     "supabase/functions/semantic-search/index.ts",
-     "supabase/functions/send-push-notification/index.ts",
-     "supabase/functions/send-sms-campaign/index.ts",
-     "supabase/functions/send-sms-campaign/recipients.ts",
-     "supabase/functions/send-sms-campaign/recipients_test.ts",
-     "supabase/functions/sequence-processor/index.ts",
-     "supabase/functions/sequence-track/index.ts",
-     "supabase/functions/smart-notify/index.ts",
-     "supabase/functions/smart-notify/notification_state_test.ts",
-     "supabase/functions/smart-notify/provider_config_test.ts",
-     "supabase/functions/smart-reminders/index.ts",
-     "supabase/functions/social-behavior-analyzer/index.ts",
-     "supabase/functions/social-profile-scraper/index.ts",
-     "supabase/functions/submit-signature/index.ts",
-     "supabase/functions/suggest-next-action/index.ts",
-     "supabase/functions/system-health/index.ts",
-     "supabase/functions/territory-optimization/index.ts",
-     "supabase/functions/validate-access/index.ts",
-     "supabase/functions/validate-access/politica.ts",
-     "supabase/functions/validate-access/politica_test.ts",
-     "supabase/functions/validation-queue-worker/index.ts",
-     "supabase/functions/visual-search/index.ts",
-     "supabase/functions/voice-agent/index.ts",
-     "supabase/functions/voice-ai-health/index.ts",
-     "supabase/functions/voice-to-text/index.ts",
-     "supabase/functions/weekly-digest/index.ts",
-     "supabase/functions/whatsapp-import/index.ts",
-     "supabase/functions/win-loss-analyzer/index.ts",
-     "supabase/functions/win-loss-record-deal/index.ts",
-     "supabase/functions/zapp-messages-sync/index.ts",
-     "supabase/functions/zapp-messages-sync/mapear.ts",
-     "supabase/functions/zapp-messages-sync/mapear_test.ts",
-     "supabase/migrations/20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03.sql",
-     "supabase/migrations/20261126220000_analytics_rpcs_security_definer.sql",
-     "supabase/migrations/20261202133157_territorios_escrita_restrita_a_gestao.sql",
-     "supabase/migrations/20261202134013_audit_log_leitura_do_admin.sql",
-     "supabase/migrations/20261202134740_retencao_lgpd_tabela_funcao_e_cron.sql",
-     "supabase/migrations/20261203120500_retencao_lgpd_restaura_e_corrige_politicas.sql",
-     "supabase/migrations/20261203180000_contacts_bitrix_key_and_dupe_guard.sql",
-     "supabase/migrations/20261203180100_contacts_bitrix_dedupe_cleanup.sql",
-     "supabase/migrations/20261204003000_seed_flag_killswitch_dual_write.sql",
-     "supabase/migrations/20261204004500_cron_smart_notify_canonico.sql",
-     "supabase/migrations/20261204010000_claim_webhook_dlq_batch.sql",
-     "supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql",
-     "supabase/migrations/20261205120000_seed_playbooks_no_onboarding.sql",
-     "supabase/migrations/20261205140000_drop_cron_com_jwt_literal.sql",
-     "supabase/migrations/20261205150000_ai_gateway_budget.sql",
-     "supabase/migrations/20261205160000_ask_crm_readonly_por_usuario.sql",
-     "supabase/migrations/20261205170000_dashboard_layouts_rls.sql",
-     "supabase/migrations/20261205180000_push_subscriptions_multi_dispositivo.sql",
-     "supabase/migrations/20261205181000_cron_automation_runner.sql",
-     "supabase/migrations/20261205190000_rate_limit_persistente.sql",
-     "supabase/migrations/20261205200000_captura_gera_contato.sql",
-     "supabase/migrations/20261205210000_nurturing_motor_de_gatilhos.sql",
-     "supabase/migrations/20261205220000_rls_cobertura_tabelas_sem_rls.sql",
-     "supabase/migrations/20261205230000_rfm_metrics_consolidadas.sql",
-     "supabase/migrations/20261206031500_rls_tabelas_drift_zz_rt_pol_trigger_templates.sql",
-     "supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql",
-     "supabase/migrations/20261206120000_zz_rt_pol_drop.sql",
-     "supabase/migrations/20261206140000_notas_empresa_tabela_correta.sql",
-     "supabase/migrations/20261206141000_fix_get_upsell_candidates_p_days.sql",
-     "supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql",
-     "supabase/migrations/20261206143000_revoga_execute_funcoes_quebradas.sql",
-     "supabase/migrations/20261206150000_funcoes_vendedor_tabela_users.sql",
-     "supabase/migrations/20261206151000_alertas_colunas_atuais.sql",
-     "supabase/migrations/20261206152000_alertas_prioridade_tipo_mensagem.sql",
-     "supabase/migrations/20261206153000_users_select_autenticado.sql",
-     "supabase/migrations/20261206155000_busca_global_unaccent.sql",
-     "supabase/migrations/20261206155500_view_bitrix_coverage.sql",
-     "supabase/migrations/20261206180000_upsert_company_from_champion.sql",
-     "supabase/migrations/20261206211000_rodizio_teto_por_closer_por_execucao.sql",
-     "supabase/migrations/20261206220000_carteira_pesquisa_existencia.sql",
-     "supabase/migrations/20261206220001_personas_qa_sem_papel.sql",
-     "supabase/migrations/20261206220002_territorios_escrita_gestao_ou_responsavel.sql",
-     "supabase/migrations/20261206220100_carteira_situacao_selos_e_listas.sql",
-     "supabase/migrations/20261206220200_carteira_alertas_saida_e_primeiro_contato.sql",
-     "supabase/migrations/20261206230000_gestor_comercial_ve_tudo.sql",
-     "supabase/migrations/20261206231000_contatos_empresa_reprovada_ic.sql",
-     "supabase/migrations/20261206235000_health_alerts_arquiva_duplicados.sql",
-     "supabase/migrations/20261206235500_contatos_colunas_canonicas_aniversario_interesses.sql",
-     "supabase/migrations/20261207000000_familia_json_para_contact_relatives.sql",
-     "supabase/migrations/20261207010254_vw_produtos_para_aba_erp.sql",
-     "supabase/migrations/20261207015100_app_role_compras_financeiro.sql",
-     "supabase/migrations/20261207015200_promo_eventos.sql",
-     "supabase/migrations/20261207015300_chave_pix_fornecedor.sql",
-     "supabase/migrations/20261207030000_tabelas_custom_reports_entity_change_logs.sql",
-     "supabase/migrations/20261207040000_liga_gatilho_espelho_contatos.sql",
-     "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql",
-     "supabase/migrations/20261207120000_revoga_execute_funcoes_de_trigger.sql",
-     "supabase/migrations/20261207121000_revoga_authenticated_upsert_company_from_champion.sql",
-     "supabase/migrations/20261207140000_contatos_formacao_historico_religiao.sql",
-     "supabase/migrations/20261207140100_endurece_policies_dados_pessoais.sql",
-     "supabase/migrations/20261207150000_carrier_pracas.sql",
-     "supabase/migrations/20261207151000_cooperativa_indicadores_ifdata.sql",
-     "supabase/migrations/20261207152000_company_regime_tributario.sql",
-     "supabase/migrations/20261207170000_rate_limit_windows_service_policy.sql",
-     "supabase/migrations/20261207180000_funcoes_salespeople_coluna_name.sql",
-     "supabase/migrations/20261207181000_carteira_nome_empresa_canonico.sql",
-     "supabase/migrations/20261207182000_funcoes_vendedor_users.sql",
-     "supabase/migrations/20261207183000_empresa_contato_endereco_canonico.sql",
-     "supabase/migrations/20261207188000_empresa_uf_sem_alias.sql",
-     "supabase/migrations/20261207190000_funcoes_empresa_restantes.sql",
-     "supabase/migrations/20261207192000_funcoes_metricas_alertas_interacao.sql",
-     "supabase/migrations/20261207200000_recupera_funcoes_prs_fechadas.sql",
-     "supabase/migrations/20261207220000_fix_agenda_dashboard_alertas.sql",
-     "supabase/migrations/20261207230000_recupera_objetos_somente_producao.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-     "supabase/tests/check-rls-coverage.sql",
-     "supabase/tests/get_contact_sidebar_by_phone.sql",
-     "supabase/tests/replay/stub.sql",
-     "tailwind.config.ts",
-     "tests/e2e/navigation.spec.ts",
-     "tests/rbac/README.md",
-     "tests/rbac/rbac_has_role_antes.sql",
-     "tests/rbac/rbac_has_role_nao_expoe_papeis.controle.sql",
-     "tests/rbac/rbac_has_role_nao_expoe_papeis.invariantes.sql",
-     "tests/rbac/rbac_has_role_nao_expoe_papeis.policies.sql",
-     "tests/rbac/rbac_has_role_nao_expoe_papeis.setup.sql",
-     "tests/rbac/rbac_has_role_nao_expoe_papeis.sql",
-     "tests/rbac/run.sh",
-     "tests/rbac/steps/00_preambulo.sql",
-     "tests/rbac/steps/A_admin.sql",
-     "tests/rbac/steps/B_simples.sql",
-     "tests/rbac/steps/C_sem_papel.sql",
-     "tests/rbac/steps/D_has_role_exposta.sql",
-     "tests/rls/admin.sql",
-     "tests/rls/audit_log_admin_scope.sql",
-     "tests/rls/carrier_pracas.sql",
-     "tests/rls/chave_pix_fornecedor.sql",
-     "tests/rls/company_regime_tributario.sql",
-     "tests/rls/contato_dados_pessoais.sql",
-     "tests/rls/contatos_empresa_reprovada_ic.sql",
-     "tests/rls/cooperativa_indicadores_ifdata.sql",
-     "tests/rls/custom_reports_entity_logs_scope.sql",
-     "tests/rls/data_retention_policies_admin_scope.sql",
-     "tests/rls/functions_authenticated_allowlist.sql",
-     "tests/rls/gestor_ve_tudo.sql",
-     "tests/rls/psychographic_matrix.sql",
-     "tests/rls/rate_limit_windows_interna.sql",
-     "tests/rls/run.sh",
-     "tests/rls/security_definer_hardening.sql",
-     "tests/rls/territories_owner_scope.sql",
-     "vercel.json",
-     "vite.config.ts",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    7
+    6
    ],
    [
     "docs/qa/security-definer-audit.md",
-    4
+    3
    ],
    [
     "tests/rls/security_definer_hardening.sql",
-    4
+    3
    ],
    [
     "e2e/interacoes-prefs-back-button.spec.ts",
-    3
+    2
    ],
    [
     "e2e/support/auth.ts",
-    3
-   ],
-   [
-    "e2e/gap-modules-smoke.spec.ts",
-    3
-   ],
-   [
-    "scripts/orphan-modules-baseline.json",
-    3
-   ],
-   [
-    "src/app/AppRoutes.tsx",
-    3
-   ],
-   [
-    "src/app/lazyPages.tsx",
-    3
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
-    3
-   ],
-   [
-    "src/components/layout/pageTitles.ts",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "src/pages/Notificacoes.tsx",
-    3
+    2
    ],
    [
     "tests/rls/report_payload_contracts.sql",
     2
    ],
    [
-    "src/pages/Interacoes.tsx",
-    2
-   ],
-   [
-    "e2e/contacts-rapport.spec.ts",
-    2
-   ],
-   [
-    "e2e/smoke.spec.ts",
+    "e2e/gap-modules-smoke.spec.ts",
     2
    ],
    [
@@ -480058,6 +479657,46 @@
    ],
    [
     "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261207270000_cria_log_de_reset_de_senha.sql",
+    2
+   ],
+   [
+    "src/pages/MeuDia.tsx",
+    2
+   ],
+   [
+    "scripts/orphan-modules-baseline.json",
+    2
+   ],
+   [
+    "src/app/AppRoutes.tsx",
+    2
+   ],
+   [
+    "src/app/lazyPages.tsx",
+    2
+   ],
+   [
+    "src/components/company-detail/CompanyQuickActionsPanel.tsx",
+    2
+   ],
+   [
+    "src/components/company-detail/CompanyStructureCard.tsx",
+    2
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    2
+   ],
+   [
+    "src/components/layout/MobileSidebarDrawer.tsx",
     2
    ]
   ]

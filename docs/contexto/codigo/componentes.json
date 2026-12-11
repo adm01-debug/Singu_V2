@@ -20853,7 +20853,7 @@
     "Parceiros"
    ],
    "export_default": "Parceiros",
-   "linhas": 560,
+   "linhas": 587,
    "dominio": "pages",
    "hooks_locais": [
     "useParceiroControleHomologacao",

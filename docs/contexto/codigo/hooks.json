@@ -9524,7 +9524,7 @@
     "useParceiroRanking",
     "useParceiroResumo"
    ],
-   "linhas": 303,
+   "linhas": 310,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 437,
+ "total": 438,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 20,
-  "unit": 341
+  "unit": 342
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 215
+   "arquivos": 216
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1805,6 +1805,15 @@
     "src/domain/relationshipStages.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/domain/__tests__/supplierScore.test.ts",
+   "tipo": "unit",
+   "linhas": 170,
+   "testa": [
+    "src/domain/supplierScore.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/domain/relatoriosCatalogo.test.ts",
@@ -4158,6 +4167,7 @@
   "src/data/vakTemplates.ts": 1,
   "src/domain/relationshipStages.ts": 1,
   "src/domain/relatoriosCatalogo.ts": 2,
+  "src/domain/supplierScore.ts": 1,
   "src/domain/validationSchemas.ts": 2,
   "src/hooks/agendaDocumentosRegras.ts": 1,
   "src/hooks/avaliacaoParceirosRegras.ts": 1,

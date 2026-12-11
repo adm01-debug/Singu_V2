@@ -13271,6 +13271,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/domain/supplierScore.ts",
    "src/hooks/useParceiros.ts"
   ],
   "src/pages/ParceirosRotinas.tsx": [

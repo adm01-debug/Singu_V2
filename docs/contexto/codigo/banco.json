@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1262,
+ "migrations": 1264,
  "seeds": [],
  "avisos": [
   "396 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -78882,6 +78882,13 @@
      "default": null,
      "ref": null
     },
+    "nota_flexibilidade": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "nota_geral": {
      "tipo": "numeric(4,2)",
      "nn": false,
@@ -78906,6 +78913,13 @@
     "nota_qualidade": {
      "tipo": "integer",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nota_rapidez_resposta": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -79005,7 +79019,10 @@
     "supplier_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "nota_rapidez_resposta",
+     "nota_flexibilidade"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,

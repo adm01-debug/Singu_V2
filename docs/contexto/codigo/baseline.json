@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c420d8fb0a24f0fe4ad539d29c1a08b546f9d36",
+  "commit": "deb689e08fbba574581f4f2a499770a3f26ab92b",
   "branch": "main",
-  "data_commit": "2026-12-11T00:45:33-03:00",
+  "data_commit": "2026-12-11T10:11:28-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "deb689e",
+    "data": "2026-12-11",
+    "assunto": "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)"
+   },
    {
     "sha": "3c420d8",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "1addcd5",
     "data": "2026-12-09",
     "assunto": "feat(bitrix): importador das atividades do Bitrix para interactions (#599)"
-   },
-   {
-    "sha": "c59bcc1",
-    "data": "2026-12-09",
-    "assunto": "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)"
    }
   ],
-  "arquivos_mudados_7d": 1145,
+  "arquivos_mudados_7d": 1143,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
@@ -301,22 +301,22 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 300
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 301
    },
    {
     "autor": "Joaquim Ataides",
+    "commits": 4
+   },
+   {
+    "autor": "dependabot[bot]",
     "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4748,
-  "arquivos_codigo": 2878,
-  "linhas_codigo": 502424,
+  "arquivos_total": 4753,
+  "arquivos_codigo": 2880,
+  "linhas_codigo": 502722,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 588,
-  "migrations": 1262,
+  "migrations": 1264,
   "cron_jobs": 54,
-  "testes": 437,
+  "testes": 438,
   "workflows": 14,
   "scripts": 334,
   "docs_md": 180
@@ -703,12 +703,12 @@
    "linhas": 22227
   },
   "src/domain": {
-   "arquivos": 14,
-   "linhas": 1780
+   "arquivos": 16,
+   "linhas": 2044
   },
   "src/hooks": {
    "arquivos": 641,
-   "linhas": 81358
+   "linhas": 81365
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 203,
-   "linhas": 37587
+   "linhas": 37614
   },
   "src/store": {
    "arquivos": 1,
@@ -1053,6 +1053,7 @@
    "sales_goals",
    "sequence_enrollments",
    "sequences",
+   "supplier_evaluations",
    "system_config",
    "user_roles",
    "validation_queue",
