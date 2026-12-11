@@ -40,6 +40,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_iwl_webhook | btree | webhook_id, created_at | não | sim |  | `CREATE INDEX idx_iwl_webhook ON public.incoming_webhook_logs USING btree (webhook_id, created_at DESC)` |
 | incoming_webhook_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX incoming_webhook_logs_pkey ON public.incoming_webhook_logs USING btree (id)` |
 
 

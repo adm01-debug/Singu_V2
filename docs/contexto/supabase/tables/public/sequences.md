@@ -38,6 +38,16 @@
 | 18 | `max_enrollments` | `integer` | sim | `100` |  |  |
 | 19 | `total_completed` | `integer` | não | `0` |  |  |
 | 20 | `total_replied` | `integer` | não | `0` |  |  |
+| 21 | `channel` | `text` | sim |  |  |  |
+| 22 | `subject` | `text` | sim |  |  |  |
+| 23 | `message_template` | `text` | sim |  |  |  |
+| 24 | `delay_hours` | `integer` | sim |  |  |  |
+| 25 | `delay_days` | `integer` | sim |  |  |  |
+| 26 | `condition_type` | `text` | sim |  |  |  |
+| 27 | `condition_wait_hours` | `integer` | sim |  |  |  |
+| 28 | `branch_on_yes_step` | `integer` | sim |  |  |  |
+| 29 | `branch_on_no_step` | `integer` | sim |  |  |  |
+| 30 | `notes` | `text` | sim |  |  |  |
 
 
 ## Constraints

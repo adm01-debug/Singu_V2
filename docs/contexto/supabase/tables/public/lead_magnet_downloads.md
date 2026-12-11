@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -46,6 +46,16 @@
 
 
 ## Policies (RLS)
+
+### `lead_magnet_downloads_owner_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 ### `lmd_owner_read`
 

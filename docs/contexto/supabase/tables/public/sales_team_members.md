@@ -53,7 +53,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | sales_team_members_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sales_team_members_role_check | CHECK | `CHECK (role = ANY (ARRAY['sdr'::text, 'closer'::text, 'manager'::text, 'admin'::text]))` |  |  | sim |
+| sales_team_members_role_check | CHECK | `CHECK (role = ANY (ARRAY['admin'::text, 'closer'::text, 'manager'::text, 'sdr'::text]))` |  |  | sim |
 | sales_team_members_weight_check | CHECK | `CHECK (weight >= 1 AND weight <= 10)` |  |  | sim |
 | unique_member_per_user | UNIQUE | `UNIQUE (user_id, member_user_id)` |  |  | sim |
 

@@ -45,7 +45,7 @@
 |---|---|---|---|---|---|
 | redistribution_log_from_member_id_fkey | FOREIGN KEY | `FOREIGN KEY (from_member_id) REFERENCES sales_team_members(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | redistribution_log_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| redistribution_log_reason_check | CHECK | `CHECK (reason = ANY (ARRAY['inactivity'::text, 'vacation'::text, 'cap_exceeded'::text, 'manual'::text, 'performance'::text, 'territory_change'::text, 'load_balance'::text, 'other'::text]))` |  |  | sim |
+| redistribution_log_reason_check | CHECK | `CHECK (reason = ANY (ARRAY['cap_exceeded'::text, 'capacity'::text, 'inactivity'::text, 'load_balance'::text, 'manual'::text, 'other'::text, 'performance'::text, 'territory_change'::text, 'vacation'::text]))` |  |  | sim |
 | redistribution_log_to_member_id_fkey | FOREIGN KEY | `FOREIGN KEY (to_member_id) REFERENCES sales_team_members(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | redistribution_log_triggered_by_check | CHECK | `CHECK (triggered_by = ANY (ARRAY['system'::text, 'manager'::text, 'admin'::text, 'automation'::text]))` |  |  | sim |
 

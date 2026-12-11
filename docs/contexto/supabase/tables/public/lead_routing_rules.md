@@ -42,7 +42,7 @@
 |---|---|---|---|---|---|
 | lead_routing_rules_fallback_rule_id_fkey | FOREIGN KEY | `FOREIGN KEY (fallback_rule_id) REFERENCES lead_routing_rules(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | lead_routing_rules_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| lead_routing_rules_rule_type_check | CHECK | `CHECK (rule_type = ANY (ARRAY['round_robin'::text, 'weighted'::text, 'territory'::text, 'industry'::text, 'source'::text, 'custom'::text]))` |  |  | sim |
+| lead_routing_rules_rule_type_check | CHECK | `CHECK (rule_type = ANY (ARRAY['custom'::text, 'industry'::text, 'load_balanced'::text, 'round_robin'::text, 'source'::text, 'specialization'::text, 'territory'::text, 'weighted'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

@@ -74,7 +74,7 @@
 | interactions_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | interactions_initiated_by_check | CHECK | `CHECK (initiated_by = ANY (ARRAY['us'::text, 'them'::text]))` |  |  | sim |
 | interactions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| interactions_type_check | CHECK | `CHECK (type = ANY (ARRAY['whatsapp'::text, 'call'::text, 'email'::text, 'meeting'::text, 'note'::text, 'social'::text, 'system'::text, 'commercial'::text, 'sdr_alert'::text]))` |  |  | sim |
+| interactions_type_check | CHECK | `CHECK (type = ANY (ARRAY['call'::text, 'commercial'::text, 'email'::text, 'meeting'::text, 'note'::text, 'sdr_alert'::text, 'social'::text, 'system'::text, 'whatsapp'::text]))` |  |  | sim |
 | interactions_usuario_responsavel_id_fkey | FOREIGN KEY | `FOREIGN KEY (usuario_responsavel_id) REFERENCES users(id)` | NO ACTION | NO ACTION | sim |
 
 
@@ -263,6 +263,8 @@
 |---|---|---|---|---|---|
 | a_singu_normalize_interactions | BEFORE | INSERT OR UPDATE | ROW | enabled | public.singu_interactions_compat_sync |
 | audit_interactions | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_fn |
+| bloqueia_exclusao | BEFORE | DELETE | ROW | enabled | public.bloqueia_exclusao_de_interacao |
+| bloqueia_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.bloqueia_exclusao_de_interacao |
 | on_interaction_before_insert | BEFORE | INSERT | ROW | enabled | public.calculate_interaction_response_time |
 | on_interaction_change | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_interactions_audit |
 | on_interaction_created | AFTER | INSERT | ROW | enabled | public.sync_contact_last_interaction |

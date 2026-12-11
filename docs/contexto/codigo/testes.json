@@ -66,9 +66,9 @@
   {
    "arquivo": "e2e/support/auth.ts",
    "tipo": "e2e",
-   "linhas": 150,
+   "linhas": 171,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "e2e/support/contacts.ts",

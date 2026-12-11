@@ -42,7 +42,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | nurturing_workflows_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| nurturing_workflows_trigger_type_check | CHECK | `CHECK (trigger_type = ANY (ARRAY['score_change'::text, 'segment_change'::text, 'inactivity'::text, 'event'::text, 'manual'::text, 'custom'::text]))` |  |  | sim |
+| nurturing_workflows_trigger_type_check | CHECK | `CHECK (trigger_type = ANY (ARRAY['custom'::text, 'event'::text, 'inactivity'::text, 'manual'::text, 'score_above'::text, 'score_below'::text, 'score_change'::text, 'segment_change'::text, 'stage_changed'::text, 'tag_added'::text]))` |  |  | sim |
 
 
 ## Índices

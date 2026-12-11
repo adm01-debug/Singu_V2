@@ -27,6 +27,15 @@
 | 9 | `priority` | `integer` | não | `0` |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `contact_id` | `uuid` | sim |  |  |  |
+| 13 | `criteria_id` | `uuid` | sim |  |  |  |
+| 14 | `status` | `text` | sim |  |  |  |
+| 15 | `reason` | `text` | sim |  |  |  |
+| 16 | `notes` | `text` | sim |  |  |  |
+| 17 | `score_snapshot` | `integer` | sim |  |  |  |
+| 18 | `qualified_at` | `timestamp with time zone` | sim |  |  |  |
+| 19 | `handoff_at` | `timestamp with time zone` | sim |  |  |  |
+| 20 | `handoff_to` | `text` | sim |  |  |  |
 
 
 ## Constraints

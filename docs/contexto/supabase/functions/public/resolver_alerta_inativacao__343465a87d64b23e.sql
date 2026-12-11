@@ -4,7 +4,7 @@ CREATE OR REPLACE FUNCTION public.resolver_alerta_inativacao(p_alerta_id uuid, p
  SET search_path TO 'public'
 AS $function$
 DECLARE
-    v_alerta alertas_inativacao%ROWTYPE;
+    v_alerta _dormant.alertas_inativacao%ROWTYPE;
 BEGIN
     -- Validar status
     IF p_status NOT IN ('VISTO', 'EM_ANDAMENTO', 'RESOLVIDO', 'IGNORADO') THEN
@@ -12,14 +12,14 @@ BEGIN
     END IF;
 
     -- Buscar alerta
-    SELECT * INTO v_alerta FROM alertas_inativacao WHERE id = p_alerta_id;
+    SELECT * INTO v_alerta FROM _dormant.alertas_inativacao WHERE id = p_alerta_id;
     
     IF NOT FOUND THEN
         RETURN jsonb_build_object('status', 'error', 'message', 'Alerta não encontrado');
     END IF;
 
     -- Atualizar alerta
-    UPDATE alertas_inativacao
+    UPDATE _dormant.alertas_inativacao
     SET 
         status = p_status,
         resolvido_em = CASE WHEN p_status IN ('RESOLVIDO', 'IGNORADO') THEN NOW() ELSE NULL END,

@@ -38,7 +38,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | ai_chat_messages_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| ai_chat_messages_role_check | CHECK | `CHECK (role = ANY (ARRAY['user'::text, 'assistant'::text, 'system'::text, 'function'::text, 'tool'::text]))` |  |  | sim |
+| ai_chat_messages_role_check | CHECK | `CHECK (role = ANY (ARRAY['assistant'::text, 'function'::text, 'system'::text, 'tool'::text, 'user'::text]))` |  |  | sim |
 
 
 ## Índices

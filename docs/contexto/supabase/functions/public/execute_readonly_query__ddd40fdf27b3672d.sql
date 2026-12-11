@@ -48,6 +48,12 @@ BEGIN
     RAISE EXCEPTION 'Access to system schemas is not allowed';
   END IF;
 
+  -- Papeis ficam fora do alcance da IA: a consulta roda como service_role,
+  -- entao sem esta guarda um SELECT em user_roles devolveria o papel de todos.
+  IF sem_literais ~* '\y(user_roles|has_role|has_permission)\y' THEN
+    RAISE EXCEPTION 'Roles are not queryable by AI';
+  END IF;
+
   EXECUTE 'SELECT coalesce(json_agg(row_to_json(t)), ''[]''::json) FROM ('
     || rtrim(consulta, ';') || ') t'
     INTO result;

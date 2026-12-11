@@ -52,14 +52,14 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | support_tickets_assigned_to_fkey | FOREIGN KEY | `FOREIGN KEY (assigned_to) REFERENCES sales_team_members(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| support_tickets_category_check | CHECK | `CHECK (category = ANY (ARRAY['bug'::text, 'question'::text, 'request'::text, 'complaint'::text, 'feedback'::text, 'billing'::text, 'other'::text]))` |  |  | sim |
+| support_tickets_category_check | CHECK | `CHECK (category = ANY (ARRAY['billing'::text, 'bug'::text, 'complaint'::text, 'feature'::text, 'feedback'::text, 'general'::text, 'onboarding'::text, 'other'::text, 'question'::text, 'request'::text, 'support'::text]))` |  |  | sim |
 | support_tickets_channel_check | CHECK | `CHECK (channel = ANY (ARRAY['email'::text, 'whatsapp'::text, 'phone'::text, 'chat'::text, 'form'::text, 'portal'::text, 'api'::text]))` |  |  | sim |
 | support_tickets_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | support_tickets_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | support_tickets_csat_score_check | CHECK | `CHECK (csat_score >= 1 AND csat_score <= 5)` |  |  | sim |
 | support_tickets_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| support_tickets_priority_check | CHECK | `CHECK (priority = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text, 'critical'::text]))` |  |  | sim |
-| support_tickets_status_check | CHECK | `CHECK (status = ANY (ARRAY['open'::text, 'in_progress'::text, 'waiting_customer'::text, 'waiting_internal'::text, 'resolved'::text, 'closed'::text, 'cancelled'::text]))` |  |  | sim |
+| support_tickets_priority_check | CHECK | `CHECK (priority = ANY (ARRAY['critical'::text, 'high'::text, 'low'::text, 'medium'::text, 'urgent'::text]))` |  |  | sim |
+| support_tickets_status_check | CHECK | `CHECK (status = ANY (ARRAY['cancelled'::text, 'closed'::text, 'in_progress'::text, 'open'::text, 'resolved'::text, 'waiting'::text, 'waiting_customer'::text, 'waiting_internal'::text]))` |  |  | sim |
 | support_tickets_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 

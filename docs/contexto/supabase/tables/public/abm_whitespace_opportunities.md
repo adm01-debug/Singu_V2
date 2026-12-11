@@ -28,6 +28,15 @@
 | 10 | `identified_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 12 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `objectives` | `jsonb` | sim |  |  |  |
+| 14 | `strategies` | `jsonb` | sim |  |  |  |
+| 15 | `milestones` | `jsonb` | sim |  |  |  |
+| 16 | `key_stakeholders` | `jsonb` | sim |  |  |  |
+| 17 | `target_revenue` | `numeric` | sim |  |  |  |
+| 18 | `goal` | `text` | sim |  |  |  |
+| 19 | `start_date` | `date` | sim |  |  |  |
+| 20 | `end_date` | `date` | sim |  |  |  |
+| 21 | `template_type` | `text` | sim |  |  |  |
 
 
 ## Constraints

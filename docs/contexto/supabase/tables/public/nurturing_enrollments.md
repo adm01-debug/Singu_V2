@@ -38,7 +38,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | nurturing_enrollments_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| nurturing_enrollments_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'paused'::text, 'completed'::text, 'cancelled'::text, 'failed'::text]))` |  |  | sim |
+| nurturing_enrollments_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'cancelled'::text, 'completed'::text, 'failed'::text, 'paused'::text]))` |  |  | sim |
 | uq_nurturing_enrollments_workflow_contact | UNIQUE | `UNIQUE (workflow_id, contact_id)` |  |  | sim |
 
 

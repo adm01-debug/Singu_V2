@@ -64,7 +64,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
+| USING | `(auth.uid() IS NOT NULL)` |
 | WITH CHECK |  |
 
 ### `service_full`

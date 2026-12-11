@@ -31,6 +31,11 @@
 | 13 | `recorded_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 16 | `label` | `text` | sim |  |  |  |
+| 17 | `category` | `text` | sim |  |  |  |
+| 18 | `active` | `boolean` | não | `true` |  |  |
+| 19 | `outcome_type` | `text` | sim |  |  |  |
+| 20 | `sort_order` | `integer` | não | `0` |  |  |
 
 
 ## Constraints

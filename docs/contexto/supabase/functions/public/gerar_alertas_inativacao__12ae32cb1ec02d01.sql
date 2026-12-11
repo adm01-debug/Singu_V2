@@ -27,13 +27,13 @@ BEGIN
     FROM config_regras_negocio WHERE chave = 'DIAS_PARA_INATIVACAO';
 
     -- Expirar alertas antigos
-    UPDATE alertas_inativacao
+    UPDATE _dormant.alertas_inativacao
     SET status = 'EXPIRADO', updated_at = NOW()
     WHERE status = 'PENDENTE'
       AND data_referencia < CURRENT_DATE - INTERVAL '7 days';
 
     -- ALERTAS INATIVAR (180+ dias)
-    INSERT INTO alertas_inativacao (
+    INSERT INTO _dormant.alertas_inativacao (
         customer_id, company_id, vendedor_id, vendedor_nome,
         tipo_alerta, severidade, dias_sem_compra, dias_para_inativar,
         valor_em_risco, titulo, mensagem, acao_sugerida
@@ -48,7 +48,7 @@ BEGIN
         (CURRENT_DATE - cu.data_ultima_compra)::INTEGER, 
         0,
         COALESCE(cu.valor_total_compras, 0),
-        '🔴 INATIVAR: ' || c.title,
+        '🔴 INATIVAR: ' || c.nome_crm,
         'Cliente há ' || (CURRENT_DATE - cu.data_ultima_compra)::INTEGER || ' dias sem comprar. Passou do prazo de ' || v_dias_inativar || ' dias.',
         'Inativar ou contato urgente para recuperação'
     FROM customers cu
@@ -61,7 +61,7 @@ BEGIN
     GET DIAGNOSTICS v_count_inativar = ROW_COUNT;
 
     -- ALERTAS CRÍTICOS (165-179 dias)
-    INSERT INTO alertas_inativacao (
+    INSERT INTO _dormant.alertas_inativacao (
         customer_id, company_id, vendedor_id, vendedor_nome,
         tipo_alerta, severidade, dias_sem_compra, dias_para_inativar,
         valor_em_risco, titulo, mensagem, acao_sugerida
@@ -76,7 +76,7 @@ BEGIN
         (CURRENT_DATE - cu.data_ultima_compra)::INTEGER,
         v_dias_inativar - (CURRENT_DATE - cu.data_ultima_compra)::INTEGER,
         COALESCE(cu.valor_total_compras, 0),
-        '🔴 CRÍTICO: ' || c.title,
+        '🔴 CRÍTICO: ' || c.nome_crm,
         'URGENTE: Faltam ' || (v_dias_inativar - (CURRENT_DATE - cu.data_ultima_compra)::INTEGER) || ' dias para inativação!',
         'Ligar URGENTE para o cliente'
     FROM customers cu
@@ -89,7 +89,7 @@ BEGIN
     GET DIAGNOSTICS v_count_critico = ROW_COUNT;
 
     -- ALERTAS RISCO (150-164 dias)
-    INSERT INTO alertas_inativacao (
+    INSERT INTO _dormant.alertas_inativacao (
         customer_id, company_id, vendedor_id, vendedor_nome,
         tipo_alerta, severidade, dias_sem_compra, dias_para_inativar,
         valor_em_risco, titulo, mensagem, acao_sugerida
@@ -104,7 +104,7 @@ BEGIN
         (CURRENT_DATE - cu.data_ultima_compra)::INTEGER,
         v_dias_inativar - (CURRENT_DATE - cu.data_ultima_compra)::INTEGER,
         COALESCE(cu.valor_total_compras, 0),
-        '🟠 EM RISCO: ' || c.title,
+        '🟠 EM RISCO: ' || c.nome_crm,
         'Cliente há ' || (CURRENT_DATE - cu.data_ultima_compra)::INTEGER || ' dias sem comprar. ' || (v_dias_inativar - (CURRENT_DATE - cu.data_ultima_compra)::INTEGER) || ' dias para inativação.',
         'Agendar contato esta semana'
     FROM customers cu

@@ -1637,7 +1637,7 @@ SELECT cu.vendedor_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.interaction_participants, public.churn_predictions, public.companies, public.contact_emails, public.contacts, public.interactions, public.profiles, public.user_contacts_link |
+| depende de | public.churn_predictions, public.companies, public.contact_emails, public.contacts, public.interactions, public.profiles, public.user_contacts_link |
 | populada | n/a |
 | comentário |  |
 
@@ -3227,7 +3227,7 @@ SELECT d.id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | _dormant.activity_log, public.contact_emails, public.contacts, public.disc_assessments, public.profiles, public.user_contacts_link, public.user_disc_profile |
+| depende de | public.contact_emails, public.contacts, public.disc_assessments, public.profiles, public.user_contacts_link, public.user_disc_profile |
 | populada | n/a |
 | comentário |  |
 
@@ -5402,131 +5402,131 @@ WITH table_counts AS (
             count(*) AS registros
            FROM disc_analysis_history
         UNION ALL
-         SELECT 'disc_communication_logs'::text,
+         SELECT 'disc_communication_logs'::text AS text,
             count(*) AS count
            FROM disc_communication_logs
         UNION ALL
-         SELECT 'disc_conversion_metrics'::text,
+         SELECT 'disc_conversion_metrics'::text AS text,
             count(*) AS count
            FROM disc_conversion_metrics
         UNION ALL
-         SELECT 'eq_analysis_history'::text,
+         SELECT 'eq_analysis_history'::text AS text,
             count(*) AS count
            FROM eq_analysis_history
         UNION ALL
-         SELECT 'cognitive_bias_history'::text,
+         SELECT 'cognitive_bias_history'::text AS text,
             count(*) AS count
            FROM cognitive_bias_history
         UNION ALL
-         SELECT 'metaprogram_analysis'::text,
+         SELECT 'metaprogram_analysis'::text AS text,
             count(*) AS count
            FROM metaprogram_analysis
         UNION ALL
-         SELECT 'emotional_states_history'::text,
+         SELECT 'emotional_states_history'::text AS text,
             count(*) AS count
            FROM emotional_states_history
         UNION ALL
-         SELECT 'emotional_anchors'::text,
+         SELECT 'emotional_anchors'::text AS text,
             count(*) AS count
            FROM emotional_anchors
         UNION ALL
-         SELECT 'hidden_objections'::text,
+         SELECT 'hidden_objections'::text AS text,
             count(*) AS count
            FROM hidden_objections
         UNION ALL
-         SELECT 'decision_criteria'::text,
+         SELECT 'decision_criteria'::text AS text,
             count(*) AS count
            FROM decision_criteria
         UNION ALL
-         SELECT 'client_values'::text,
+         SELECT 'client_values'::text AS text,
             count(*) AS count
            FROM client_values
         UNION ALL
-         SELECT 'offer_suggestions'::text,
+         SELECT 'offer_suggestions'::text AS text,
             count(*) AS count
            FROM offer_suggestions
         UNION ALL
-         SELECT 'insights'::text,
+         SELECT 'insights'::text AS text,
             count(*) AS count
            FROM insights
         UNION ALL
-         SELECT 'contact_cadence'::text,
+         SELECT 'contact_cadence'::text AS text,
             count(*) AS count
            FROM contact_cadence
         UNION ALL
-         SELECT 'contact_preferences'::text,
+         SELECT 'contact_preferences'::text AS text,
             count(*) AS count
            FROM contact_preferences
         UNION ALL
-         SELECT 'communication_preferences'::text,
+         SELECT 'communication_preferences'::text AS text,
             count(*) AS count
            FROM communication_preferences
         UNION ALL
-         SELECT 'contact_relatives'::text,
+         SELECT 'contact_relatives'::text AS text,
             count(*) AS count
            FROM contact_relatives
         UNION ALL
-         SELECT 'contact_time_analysis'::text,
+         SELECT 'contact_time_analysis'::text AS text,
             count(*) AS count
            FROM contact_time_analysis
         UNION ALL
-         SELECT 'life_events'::text,
+         SELECT 'life_events'::text AS text,
             count(*) AS count
            FROM life_events
         UNION ALL
-         SELECT 'compatibility_alerts'::text,
+         SELECT 'compatibility_alerts'::text AS text,
             count(*) AS count
            FROM compatibility_alerts
         UNION ALL
-         SELECT 'compatibility_settings'::text,
+         SELECT 'compatibility_settings'::text AS text,
             count(*) AS count
            FROM compatibility_settings
         UNION ALL
-         SELECT 'health_alerts'::text,
+         SELECT 'health_alerts'::text AS text,
             count(*) AS count
            FROM health_alerts
         UNION ALL
-         SELECT 'health_alert_settings'::text,
+         SELECT 'health_alert_settings'::text AS text,
             count(*) AS count
            FROM health_alert_settings
         UNION ALL
-         SELECT 'automation_rules'::text,
+         SELECT 'automation_rules'::text AS text,
             count(*) AS count
            FROM automation_rules
         UNION ALL
-         SELECT 'automation_logs'::text,
+         SELECT 'automation_logs'::text AS text,
             count(*) AS count
            FROM automation_logs
         UNION ALL
-         SELECT 'lux_intelligence'::text,
+         SELECT 'lux_intelligence'::text AS text,
             count(*) AS count
            FROM lux_intelligence
         UNION ALL
-         SELECT 'favorite_templates'::text,
+         SELECT 'favorite_templates'::text AS text,
             count(*) AS count
            FROM favorite_templates
         UNION ALL
-         SELECT 'companies (user_id)'::text,
+         SELECT 'companies (user_id)'::text AS text,
             count(companies.user_id) AS count
            FROM companies
         UNION ALL
-         SELECT 'contacts (user_id)'::text,
+         SELECT 'contacts (user_id)'::text AS text,
             count(contacts.user_id) AS count
            FROM contacts
         UNION ALL
-         SELECT 'interactions'::text,
+         SELECT 'interactions'::text AS text,
             count(*) AS count
            FROM interactions
         UNION ALL
-         SELECT 'activities'::text,
+         SELECT 'activities'::text AS text,
             count(*) AS count
            FROM activities
         UNION ALL
-         SELECT 'alerts'::text,
+         SELECT 'alerts'::text AS text,
             count(*) AS count
            FROM alerts
         UNION ALL
-         SELECT 'disc_profile_config'::text,
+         SELECT 'disc_profile_config'::text AS text,
             count(*) AS count
            FROM disc_profile_config
         )

@@ -7,7 +7,7 @@ DECLARE
     v_count INTEGER;
 BEGIN
   PERFORM public.assert_customer_access(p_customer_id);
-    UPDATE alertas_inativacao
+    UPDATE _dormant.alertas_inativacao
     SET 
         status = 'RESOLVIDO',
         resolvido_em = NOW(),

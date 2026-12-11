@@ -35,6 +35,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | data_retention_policies_action_check | CHECK | `CHECK (action = ANY (ARRAY['delete'::text, 'anonymize'::text]))` |  |  | sim |
+| data_retention_policies_interacoes_nunca_apagadas | CHECK | `CHECK (NOT is_active OR (table_name <> ALL (ARRAY['interactions'::text, 'interactions_audit'::text, 'whatsapp_messages'::text, 'call_logs'::text])))` |  |  | sim |
 | data_retention_policies_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | data_retention_policies_retention_days_check | CHECK | `CHECK (retention_days > 0)` |  |  | sim |
 | data_retention_policies_table_name_key | UNIQUE | `UNIQUE (table_name)` |  |  | sim |

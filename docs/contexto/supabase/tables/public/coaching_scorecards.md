@@ -25,6 +25,14 @@
 | 7 | `is_default` | `boolean` | não | `false` |  |  |
 | 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 9 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 10 | `contact_id` | `uuid` | sim |  |  |  |
+| 11 | `interaction_id` | `uuid` | sim |  |  |  |
+| 12 | `coaching_score` | `integer` | sim |  |  |  |
+| 13 | `sentiment_overall` | `text` | sim |  |  |  |
+| 14 | `talk_ratio_rep` | `numeric` | sim |  |  |  |
+| 15 | `topics` | `jsonb` | sim |  |  |  |
+| 16 | `objections` | `jsonb` | sim |  |  |  |
+| 17 | `analyzed_at` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints

@@ -29829,6 +29829,123 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "objectives",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "strategies",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "milestones",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "key_stakeholders",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "target_revenue",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "goal",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "start_date",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "end_date",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "template_type",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "abm_whitespace_opportunities",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -40320,6 +40437,110 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "interaction_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coaching_score",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sentiment_overall",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "talk_ratio_rep",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "topics",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "objections",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "analyzed_at",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "coaching_scorecards",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -50356,6 +50577,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "trigger_word",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "contact_relatives",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -56544,6 +56778,19 @@
       },
       {
         "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "customer_health_scores",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -59638,6 +59885,110 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "role_title",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "influence",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "side",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notes",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "engagement_score",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "deal_room_milestones",
+        "type": "integer"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -59804,6 +60155,71 @@
         "schema": "public",
         "table": "deal_room_stakeholders",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "title",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "deal_room_stakeholders",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "file_path",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "deal_room_stakeholders",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "file_size",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "deal_room_stakeholders",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "file_type",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "deal_room_stakeholders",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uploaded_by_side",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "deal_room_stakeholders",
+        "type": "text"
       },
       {
         "comment": null,
@@ -60051,6 +60467,58 @@
         "schema": "public",
         "table": "deal_rooms",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "due_date",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "deal_rooms",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_side",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "deal_rooms",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_at",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "deal_rooms",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_by_side",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "deal_rooms",
+        "type": "text"
       },
       {
         "comment": null,
@@ -61351,6 +61819,19 @@
         "schema": "public",
         "table": "disc_analysis_history",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "behavior",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "disc_analysis_history",
+        "type": "jsonb"
       },
       {
         "comment": null,
@@ -63600,6 +64081,19 @@
         "schema": "public",
         "table": "document_signatures",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "usage_count",
+        "nullable": false,
+        "position": 37,
+        "schema": "public",
+        "table": "document_signatures",
+        "type": "integer"
       },
       {
         "comment": null,
@@ -76187,6 +76681,32 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grade",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "lead_score_rules",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "min_score",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "lead_score_rules",
+        "type": "integer"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -76379,6 +76899,45 @@
         "schema": "public",
         "table": "lead_score_threshold_automations",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fired_at",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "lead_score_threshold_automations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "success",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "lead_score_threshold_automations",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "action_result",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "lead_score_threshold_automations",
+        "type": "jsonb"
       },
       {
         "comment": null,
@@ -80459,6 +81018,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email_hash",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attempts",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_code",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_message",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sent_at",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "model_pricing_v2",
         "type": "uuid"
       },
@@ -80916,6 +81631,123 @@
         "schema": "public",
         "table": "mql_criteria",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criteria_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reason",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notes",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "score_snapshot",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "qualified_at",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handoff_at",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handoff_to",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "mql_criteria",
+        "type": "text"
       },
       {
         "comment": null,
@@ -91540,6 +92372,19 @@
       },
       {
         "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "permissions",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "role_permissions",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
         "default": "nextval('rpc_perf_samples_id_seq'::regclass)",
         "generated": null,
         "identity": null,
@@ -97140,6 +97985,136 @@
         "schema": "public",
         "table": "sequences",
         "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "sequences",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "subject",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "sequences",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message_template",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "sequences",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "delay_hours",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "sequences",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "delay_days",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "sequences",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "condition_type",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "sequences",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "condition_wait_hours",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "sequences",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "branch_on_yes_step",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "sequences",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "branch_on_no_step",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "sequences",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notes",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "sequences",
+        "type": "text"
       },
       {
         "comment": null,
@@ -136325,6 +137300,71 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "label",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "win_loss_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "category",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "win_loss_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "active",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "win_loss_records",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "outcome_type",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "win_loss_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sort_order",
+        "nullable": false,
+        "position": 20,
+        "schema": "public",
+        "table": "win_loss_records",
+        "type": "integer"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -162482,7 +163522,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['contact_created'::text, 'contact_updated'::text, 'contact_deleted'::text, 'contact_viewed'::text, 'contact_merged'::text, 'company_created'::text, 'company_updated'::text, 'company_deleted'::text, 'company_viewed'::text, 'interaction_created'::text, 'interaction_updated'::text, 'interaction_deleted'::text, 'call_made'::text, 'message_sent'::text, 'email_sent'::text, 'meeting_scheduled'::text, 'note_added'::text, 'disc_analyzed'::text, 'sentiment_analyzed'::text, 'emotion_analyzed'::text, 'alert_created'::text, 'alert_actioned'::text, 'alert_dismissed'::text, 'login'::text, 'logout'::text, 'settings_changed'::text, 'export_data'::text, 'import_data'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['alert_actioned'::text, 'alert_created'::text, 'alert_dismissed'::text, 'alert_triggered'::text, 'call_made'::text, 'company_created'::text, 'company_deleted'::text, 'company_updated'::text, 'company_viewed'::text, 'contact_created'::text, 'contact_deleted'::text, 'contact_merged'::text, 'contact_updated'::text, 'contact_viewed'::text, 'disc_analyzed'::text, 'email_sent'::text, 'emotion_analyzed'::text, 'export_data'::text, 'import_data'::text, 'insight_generated'::text, 'interaction_added'::text, 'interaction_created'::text, 'interaction_deleted'::text, 'interaction_updated'::text, 'login'::text, 'logout'::text, 'meeting_scheduled'::text, 'message_sent'::text, 'note_added'::text, 'profile_updated'::text, 'sentiment_analyzed'::text, 'settings_changed'::text, 'tag_added'::text, '{contact_created,contact_updated,contact_deleted,contact_viewed,company_created,company_updated,company_deleted,company_viewed,interaction_created,interaction_updated,interaction_deleted,contact_merged,call_made,message_sent,email_sent,meeting_scheduled,note_added,disc_analyzed,sentiment_analyzed,emotion_analyzed,alert_created,alert_actioned,alert_dismissed,login,logout,settings_changed,export_data,import_data}'::text]))",
         "name": "activities_type_check",
         "on_delete": null,
         "on_update": null,
@@ -162571,7 +163611,7 @@
           "role"
         ],
         "deferrable": false,
-        "definition": "CHECK (role = ANY (ARRAY['user'::text, 'assistant'::text, 'system'::text, 'function'::text, 'tool'::text]))",
+        "definition": "CHECK (role = ANY (ARRAY['assistant'::text, 'function'::text, 'system'::text, 'tool'::text, 'user'::text]))",
         "name": "ai_chat_messages_role_check",
         "on_delete": null,
         "on_update": null,
@@ -163217,7 +164257,7 @@
           "priority"
         ],
         "deferrable": false,
-        "definition": "CHECK (priority = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'critical'::text]))",
+        "definition": "CHECK (priority = ANY (ARRAY['critical'::text, 'high'::text, 'low'::text, 'medium'::text]))",
         "name": "alerts_priority_check",
         "on_delete": null,
         "on_update": null,
@@ -164374,7 +165414,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'delivered'::text, 'opened'::text, 'clicked'::text, 'bounced'::text, 'complained'::text, 'unsubscribed'::text, 'failed'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['bounced'::text, 'clicked'::text, 'complained'::text, 'delivered'::text, 'failed'::text, 'opened'::text, 'pending'::text, 'sent'::text, 'unsubscribed'::text]))",
         "name": "campaign_recipients_status_check",
         "on_delete": null,
         "on_update": null,
@@ -172086,7 +173126,7 @@
           "field_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (field_type = ANY (ARRAY['text'::text, 'number'::text, 'date'::text, 'boolean'::text, 'select'::text, 'multiselect'::text, 'url'::text, 'email'::text, 'phone'::text]))",
+        "definition": "CHECK (field_type = ANY (ARRAY['boolean'::text, 'date'::text, 'email'::text, 'multiselect'::text, 'number'::text, 'phone'::text, 'select'::text, 'text'::text, 'url'::text]))",
         "name": "custom_fields_field_type_check",
         "on_delete": null,
         "on_update": null,
@@ -173119,6 +174159,24 @@
       },
       {
         "columns": [
+          "is_active",
+          "table_name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (NOT is_active OR (table_name <> ALL (ARRAY['interactions'::text, 'interactions_audit'::text, 'whatsapp_messages'::text, 'call_logs'::text])))",
+        "name": "data_retention_policies_interacoes_nunca_apagadas",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "data_retention_policies",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -173858,7 +174916,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['aberto'::text, 'negociando'::text, 'proposta'::text, 'ganho'::text, 'perdido'::text, 'arquivado'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['aberto'::text, 'arquivado'::text, 'ganho'::text, 'lost'::text, 'negociando'::text, 'on_hold'::text, 'open'::text, 'perdido'::text, 'proposta'::text, 'won'::text]))",
         "name": "deals_status_check",
         "on_delete": null,
         "on_update": null,
@@ -175018,7 +176076,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['draft'::text, 'scheduled'::text, 'sending'::text, 'sent'::text, 'paused'::text, 'cancelled'::text, 'failed'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['cancelled'::text, 'draft'::text, 'failed'::text, 'paused'::text, 'scheduled'::text, 'sending'::text, 'sent'::text]))",
         "name": "email_campaigns_status_check",
         "on_delete": null,
         "on_update": null,
@@ -177418,7 +178476,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['whatsapp'::text, 'call'::text, 'email'::text, 'meeting'::text, 'note'::text, 'social'::text, 'system'::text, 'commercial'::text, 'sdr_alert'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['call'::text, 'commercial'::text, 'email'::text, 'meeting'::text, 'note'::text, 'sdr_alert'::text, 'social'::text, 'system'::text, 'whatsapp'::text]))",
         "name": "interactions_type_check",
         "on_delete": null,
         "on_update": null,
@@ -177643,7 +178701,7 @@
           "assignment_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (assignment_type = ANY (ARRAY['automatic'::text, 'manual'::text, 'handoff'::text, 'redistribution'::text, 'reassignment'::text]))",
+        "definition": "CHECK (assignment_type = ANY (ARRAY['auto_round_robin'::text, 'auto_territory'::text, 'auto_weighted'::text, 'automatic'::text, 'handoff'::text, 'manual'::text, 'reassignment'::text, 'redistribution'::text]))",
         "name": "lead_assignments_assignment_type_check",
         "on_delete": null,
         "on_update": null,
@@ -177732,7 +178790,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'accepted'::text, 'rejected'::text, 'expired'::text, 'completed'::text, 'reassigned'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['accepted'::text, 'active'::text, 'completed'::text, 'expired'::text, 'reassigned'::text, 'rejected'::text]))",
         "name": "lead_assignments_status_check",
         "on_delete": null,
         "on_update": null,
@@ -177891,7 +178949,7 @@
           "rule_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (rule_type = ANY (ARRAY['round_robin'::text, 'weighted'::text, 'territory'::text, 'industry'::text, 'source'::text, 'custom'::text]))",
+        "definition": "CHECK (rule_type = ANY (ARRAY['custom'::text, 'industry'::text, 'load_balanced'::text, 'round_robin'::text, 'source'::text, 'specialization'::text, 'territory'::text, 'weighted'::text]))",
         "name": "lead_routing_rules_rule_type_check",
         "on_delete": null,
         "on_update": null,
@@ -179358,6 +180416,57 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "migration_password_reset_log_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'skipped'::text, 'failed'::text]))",
+        "name": "migration_password_reset_log_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (user_id)",
+        "name": "migration_password_reset_log_user_unique",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "model",
           "provider"
         ],
@@ -180001,7 +181110,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'paused'::text, 'completed'::text, 'cancelled'::text, 'failed'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'cancelled'::text, 'completed'::text, 'failed'::text, 'paused'::text]))",
         "name": "nurturing_enrollments_status_check",
         "on_delete": null,
         "on_update": null,
@@ -180105,7 +181214,7 @@
           "trigger_type"
         ],
         "deferrable": false,
-        "definition": "CHECK (trigger_type = ANY (ARRAY['score_change'::text, 'segment_change'::text, 'inactivity'::text, 'event'::text, 'manual'::text, 'custom'::text]))",
+        "definition": "CHECK (trigger_type = ANY (ARRAY['custom'::text, 'event'::text, 'inactivity'::text, 'manual'::text, 'score_above'::text, 'score_below'::text, 'score_change'::text, 'segment_change'::text, 'stage_changed'::text, 'tag_added'::text]))",
         "name": "nurturing_workflows_trigger_type_check",
         "on_delete": null,
         "on_update": null,
@@ -181865,7 +182974,7 @@
           "reason"
         ],
         "deferrable": false,
-        "definition": "CHECK (reason = ANY (ARRAY['inactivity'::text, 'vacation'::text, 'cap_exceeded'::text, 'manual'::text, 'performance'::text, 'territory_change'::text, 'load_balance'::text, 'other'::text]))",
+        "definition": "CHECK (reason = ANY (ARRAY['cap_exceeded'::text, 'capacity'::text, 'inactivity'::text, 'load_balance'::text, 'manual'::text, 'other'::text, 'performance'::text, 'territory_change'::text, 'vacation'::text]))",
         "name": "redistribution_log_reason_check",
         "on_delete": null,
         "on_update": null,
@@ -183675,7 +184784,7 @@
           "role"
         ],
         "deferrable": false,
-        "definition": "CHECK (role = ANY (ARRAY['sdr'::text, 'closer'::text, 'manager'::text, 'admin'::text]))",
+        "definition": "CHECK (role = ANY (ARRAY['admin'::text, 'closer'::text, 'manager'::text, 'sdr'::text]))",
         "name": "sales_team_members_role_check",
         "on_delete": null,
         "on_update": null,
@@ -184681,7 +185790,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'paused'::text, 'completed'::text, 'cancelled'::text, 'failed'::text, 'replied'::text, 'meeting_booked'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['active'::text, 'bounced'::text, 'cancelled'::text, 'completed'::text, 'failed'::text, 'meeting_booked'::text, 'paused'::text, 'replied'::text, 'unsubscribed'::text]))",
         "name": "sequence_enrollments_status_check",
         "on_delete": null,
         "on_update": null,
@@ -184896,7 +186005,7 @@
           "channel"
         ],
         "deferrable": false,
-        "definition": "CHECK (channel = ANY (ARRAY['email'::text, 'whatsapp'::text, 'sms'::text, 'call'::text, 'linkedin'::text, 'task'::text, 'wait'::text]))",
+        "definition": "CHECK (channel = ANY (ARRAY['call'::text, 'email'::text, 'linkedin'::text, 'sms'::text, 'task'::text, 'wait'::text, 'whatsapp'::text]))",
         "name": "sequence_steps_channel_check",
         "on_delete": null,
         "on_update": null,
@@ -185625,7 +186734,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['draft'::text, 'scheduled'::text, 'sending'::text, 'sent'::text, 'paused'::text, 'cancelled'::text, 'failed'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['cancelled'::text, 'draft'::text, 'failed'::text, 'paused'::text, 'scheduled'::text, 'sending'::text, 'sent'::text]))",
         "name": "sms_campaigns_status_check",
         "on_delete": null,
         "on_update": null,
@@ -186797,7 +187906,7 @@
           "category"
         ],
         "deferrable": false,
-        "definition": "CHECK (category = ANY (ARRAY['bug'::text, 'question'::text, 'request'::text, 'complaint'::text, 'feedback'::text, 'billing'::text, 'other'::text]))",
+        "definition": "CHECK (category = ANY (ARRAY['billing'::text, 'bug'::text, 'complaint'::text, 'feature'::text, 'feedback'::text, 'general'::text, 'onboarding'::text, 'other'::text, 'question'::text, 'request'::text, 'support'::text]))",
         "name": "support_tickets_category_check",
         "on_delete": null,
         "on_update": null,
@@ -186903,7 +188012,7 @@
           "priority"
         ],
         "deferrable": false,
-        "definition": "CHECK (priority = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text, 'critical'::text]))",
+        "definition": "CHECK (priority = ANY (ARRAY['critical'::text, 'high'::text, 'low'::text, 'medium'::text, 'urgent'::text]))",
         "name": "support_tickets_priority_check",
         "on_delete": null,
         "on_update": null,
@@ -186920,7 +188029,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['open'::text, 'in_progress'::text, 'waiting_customer'::text, 'waiting_internal'::text, 'resolved'::text, 'closed'::text, 'cancelled'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['cancelled'::text, 'closed'::text, 'in_progress'::text, 'open'::text, 'resolved'::text, 'waiting'::text, 'waiting_customer'::text, 'waiting_internal'::text]))",
         "name": "support_tickets_status_check",
         "on_delete": null,
         "on_update": null,
@@ -191947,6 +193056,15 @@
           "jobname": "singu-edge-process-behavioral-regen-queue",
           "schedule": "*/5 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    INSERT INTO public.validation_queue (user_id, contact_id, kind, value)\n    SELECT DISTINCT pv.user_id, pv.contact_id, 'phone'::public.validation_kind, pv.phone_input\n    FROM public.phone_validations pv\n    WHERE pv.validated_at < now() - INTERVAL '90 days'\n      AND NOT EXISTS (\n        SELECT 1 FROM public.validation_queue vq\n        WHERE vq.user_id = pv.user_id AND vq.value = pv.phone_input AND vq.kind = 'phone'\n          AND vq.status IN ('pending','processing')\n      )\n    LIMIT 500;\n  ",
+          "database": "postgres",
+          "jobid": 3843,
+          "jobname": "revalidate-stale-phones",
+          "schedule": "30 4 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -192591,7 +193709,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1232f7b907370c22",
+        "definition_sha": "18ac61120fd1e857",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -193539,9 +194657,7 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [
-            "public.mark_notification_read_simples"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -193965,7 +195081,6 @@
             "public.schedule_company_visit",
             "public.schedule_mass_email",
             "public.schedule_recurring_report",
-            "public.schedule_report",
             "public.search_companies_by_segment",
             "public.search_quick_notes",
             "public.set_sales_goal",
@@ -194437,7 +195552,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "475c40cf7c7725b4",
+        "definition_sha": "e84fa94924d40182",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -194472,7 +195587,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8b71be4f5e92ad57",
+        "definition_sha": "0bd3547254eb7bb6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -195292,6 +196407,50 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261210213000_retencao_mantem_historico_de_interacoes.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.call_logs.bloqueia_exclusao",
+            "public.call_logs.bloqueia_truncate",
+            "public.interactions.bloqueia_exclusao",
+            "public.interactions.bloqueia_truncate",
+            "public.interactions_audit.bloqueia_exclusao",
+            "public.interactions_audit.bloqueia_truncate",
+            "public.whatsapp_messages.bloqueia_exclusao",
+            "public.whatsapp_messages.bloqueia_truncate"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "af9cb06a88a7dc8c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "bloqueia_exclusao_de_interacao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_company_ids uuid[], p_tag text",
         "callers": {
           "code": [
@@ -195506,7 +196665,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "61e36344e3dfb044",
+        "definition_sha": "70318bee21cb9195",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -195625,7 +196784,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "946b37d092de9a5d",
+        "definition_sha": "7f6e70b7170efdff",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -195662,7 +196821,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "459c4aa7ea80cf95",
+        "definition_sha": "d9ce585c671b887f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -196967,7 +198126,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "5ebca7de337ba8a2",
+        "definition_sha": "1b96b86e846796ff",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -197871,7 +199030,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9fc43c9bec5283bf",
+        "definition_sha": "5ee5e8d00a861069",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -198517,7 +199676,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c1cb77cf7b03a5fd",
+        "definition_sha": "f831d75de54a7121",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -200292,7 +201451,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "abc4a54f1c11bae1",
+        "definition_sha": "25267b066aa52c73",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -201596,36 +202755,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_name text, p_url text, p_events text[], p_secret text, p_headers jsonb",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "96605723afa6bc47",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "create_webhook_simples",
-        "owner": "postgres",
-        "returns": "uuid",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_nome text, p_tipo text, p_descricao text",
         "callers": {
           "code": [],
@@ -202110,7 +203239,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a92c5433a573d956",
+        "definition_sha": "842104728bf6f60d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -202145,7 +203274,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a652cf4511b2679d",
+        "definition_sha": "8c7456e37db15f2e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -202415,7 +203544,8 @@
             "public.get_stats_by_uf",
             "public.list_companies_by_region",
             "public.search_by_cnae",
-            "public.search_companies_advanced"
+            "public.search_companies_advanced",
+            "public.search_companies_semantic"
           ],
           "triggers": [],
           "views": []
@@ -202742,7 +203872,8 @@
             "public.get_stats_by_uf",
             "public.list_companies_by_region",
             "public.search_by_cnae",
-            "public.search_companies_advanced"
+            "public.search_companies_advanced",
+            "public.search_companies_semantic"
           ],
           "triggers": [],
           "views": []
@@ -203715,7 +204846,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6876a0016b05f37b",
+        "definition_sha": "f02818914c43b213",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -203725,54 +204856,6 @@
         "name": "execute_readonly_query",
         "owner": "postgres",
         "returns": "json",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "query_text text, _user_id uuid, _user_email text",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/functions/ask-crm/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260924142818_t201_fase1_containment_exec_sql_abm_search_path.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261206044000_hardening_execute_readonly_query_rls.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261209170000_unifica_execute_readonly_query.sql",
-              "hits": 4
-            }
-          ],
-          "code_total_files": 4,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_temp",
-          "statement_timeout=5000"
-        ],
-        "definition": null,
-        "definition_sha": "777aaa202ff7b90e",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "execute_readonly_query",
-        "owner": "postgres",
-        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -204391,7 +205474,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "94e64a80ce7eec9b",
+        "definition_sha": "813693ad951bff68",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -204421,7 +205504,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "71f2cd6191d9aaa3",
+        "definition_sha": "28ece952ae4bd4d8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -204481,7 +205564,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9114fae4223fd270",
+        "definition_sha": "a527d28341dfa504",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -204511,7 +205594,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f77517b38c13018e",
+        "definition_sha": "ea4a9510885bb2e3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207616,7 +208699,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "eb9f19b0a04379b4",
+        "definition_sha": "d8a400c87212687e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207646,7 +208729,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "030049cf7a0c949b",
+        "definition_sha": "840f38f39ea0fed8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207676,7 +208759,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c9724ea191f02262",
+        "definition_sha": "b573a8b27032f68f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -207706,7 +208789,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "ea4ec7298e043f15",
+        "definition_sha": "f4592fc1b0b5be92",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -208510,7 +209593,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "40c577181e73b84d",
+        "definition_sha": "d0e55855409a8243",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -208765,7 +209848,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1c61278ec4f211f7",
+        "definition_sha": "60af4c5666886fb5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -208795,7 +209878,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f8e66337d988d9cc",
+        "definition_sha": "76f77584e21b6381",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -208836,7 +209919,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "28c00da357de6bf5",
+        "definition_sha": "d4d8009b3cdaf48a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -208877,7 +209960,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "390dc36548b73f29",
+        "definition_sha": "e2b891942dba2245",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -209316,7 +210399,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "ff1846bede78fe92",
+        "definition_sha": "d56cc357a615817c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -211988,7 +213071,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "916482bad314c967",
+        "definition_sha": "30803508e7aac047",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212249,7 +213332,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "236965cba3024c95",
+        "definition_sha": "e6d4ac09dfb4f028",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212279,7 +213362,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a841e5c02215471b",
+        "definition_sha": "e5a9bdeaa6bd960a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212309,7 +213392,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c0d5ab95d3763144",
+        "definition_sha": "b723c91750f4317d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -212464,7 +213547,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "40a306dadd7cd5fd",
+        "definition_sha": "81a121a9124fe733",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -213727,7 +214810,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "061227f4a523863c",
+        "definition_sha": "8339f26a4543476a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -214313,7 +215396,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "07c50e9f7cad7641",
+        "definition_sha": "f2d8c496ed574a75",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215387,7 +216470,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "9a2028064824c205",
+        "definition_sha": "cddef8669982ae82",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -215486,7 +216569,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "912d0c482d3b1ca4",
+        "definition_sha": "c5c5f1c77c7d3e4d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219085,7 +220168,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "bc7af7dddf231a43",
+        "definition_sha": "04f4976a0c41912c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -219115,7 +220198,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "ff29cecdf1dafd94",
+        "definition_sha": "ff91d9e870b05b1d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -220275,7 +221358,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f05c8975642f1bb5",
+        "definition_sha": "93efdff9bfd1c519",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -221635,7 +222718,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "f9b438473ac2f1b0",
+        "definition_sha": "ddcc58beacf1f678",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -226766,7 +227849,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "758d853417c79b30",
+        "definition_sha": "431f872033081e72",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -228566,8 +229649,11 @@
           "code_total_files": 15,
           "cron": [],
           "db": [
+            "public.search_companies_semantic",
             "public.search_companies_unaccent",
+            "public.search_contacts_semantic",
             "public.search_contacts_unaccent",
+            "public.search_interactions_semantic",
             "public.search_interactions_unaccent",
             "public.search_products_semantic"
           ],
@@ -228674,7 +229760,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "aa11a267df37ed81",
+        "definition_sha": "849e2078c1cfccdd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -229182,7 +230268,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "afb4019e59091954",
+        "definition_sha": "292e64e7c143c88c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -230515,7 +231601,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d4ce44a0e669f045",
+        "definition_sha": "e7ad80c83f560be3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -230552,7 +231638,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "70fbded46d5886ee",
+        "definition_sha": "fb76ca32f0081c9a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -230785,36 +231871,6 @@
         "name": "mark_notification_read",
         "owner": "postgres",
         "returns": "boolean",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_notification_id uuid",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "522fda96e873b5c1",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "mark_notification_read_simples",
-        "owner": "postgres",
-        "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -231357,7 +232413,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "b29680429efedb6c",
+        "definition_sha": "d625644903afc80c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231392,7 +232448,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "748bde8c484ac7e5",
+        "definition_sha": "bc955b8b4ad7ed9f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231422,7 +232478,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "0c0d2e3232062b7e",
+        "definition_sha": "b3b6ed6a8e35fbc3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231517,7 +232573,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "0cb649083d98247f",
+        "definition_sha": "f6a5e474f95a5096",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -231558,7 +232614,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8c7c6c1f3ee534be",
+        "definition_sha": "41efa50e016ef362",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -231599,7 +232655,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "168cffc8ed889785",
+        "definition_sha": "ac5184866431e583",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231634,7 +232690,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "14cb98d3b990f6e2",
+        "definition_sha": "da85649fecbe2e3c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -231672,7 +232728,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "440ab9703d3e4328",
+        "definition_sha": "883b2e02c4e48ab6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231710,7 +232766,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "5be31089009acb3a",
+        "definition_sha": "48b07159f5799fe2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -231812,7 +232868,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "5c72d851726ff879",
+        "definition_sha": "d30742f8fc53a819",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -234114,7 +235170,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d4a57104a9930c3c",
+        "definition_sha": "c426f5e9941a15b4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -234155,7 +235211,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9e0dc968dfa7c96d",
+        "definition_sha": "30f68ae9735d8d79",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -234725,7 +235781,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "33a6c5c0dd72fb1b",
+        "definition_sha": "7aa3d9cb9b476b49",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -234755,7 +235811,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "88e3aa828b0bce92",
+        "definition_sha": "f2e7bda693729f7e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -235866,36 +236922,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_report_type text, p_params jsonb, p_schedule text, p_recipients uuid[], p_user_id uuid",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "b779aca3970de89d",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "schedule_report",
-        "owner": "postgres",
-        "returns": "uuid",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_company_id uuid, p_vendedor_id integer, p_data_agendada timestamp with time zone, p_observacao text",
         "callers": {
           "code": [
@@ -236245,6 +237271,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_user_id uuid, p_query text, p_limit integer, p_min_similarity real",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "454bf90a49a85964",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "search_companies_semantic",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, name text, industry text, city text, state text, similarity real)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_user_id uuid, p_query text, p_limit integer",
         "callers": {
           "code": [
@@ -236383,6 +237439,36 @@
         "volatility": "stable"
       },
       {
+        "args": "p_user_id uuid, p_query text, p_limit integer, p_min_similarity real",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "67bec9d9b59ac45e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "search_contacts_semantic",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, first_name text, last_name text, email text, phone text, role_title text, company_id uuid, similarity real)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_user_id uuid, p_query text, p_limit integer",
         "callers": {
           "code": [
@@ -236420,6 +237506,36 @@
         "name": "search_contacts_unaccent",
         "owner": "postgres",
         "returns": "TABLE(id uuid, first_name text, last_name text, email text, phone text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_user_id uuid, p_query text, p_limit integer, p_min_similarity real",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6efb2c90755a5ef9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "search_interactions_semantic",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, title text, type text, created_at timestamp with time zone, contact_id uuid, similarity real)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -238489,7 +239605,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a927773e5fc1256e",
+        "definition_sha": "a0bdda914abec8ab",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -238717,7 +239833,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "9f74db84dd762498",
+        "definition_sha": "012a03551c839a14",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -238793,7 +239909,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "aad7904f4f2ef736",
+        "definition_sha": "fadcce20e94d88b4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -238952,7 +240068,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "05e25934a7192b59",
+        "definition_sha": "ea1ddb3439671cbb",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -239141,6 +240257,47 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/migration/sql/create-reset-log.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207270000_cria_log_de_reset_de_senha.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.migration_password_reset_log.trg_mprl_touch"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "355e8c7fec49e830",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tg_mprl_touch_updated_at",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "scripts/migration/ddl/09_triggers.sql",
               "hits": 1
             },
@@ -239201,7 +240358,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "0a7ca8298ac5c8ed",
+        "definition_sha": "ceccc8c4be98bc0d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -239242,7 +240399,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "b00fa50257c95e18",
+        "definition_sha": "30164fd0f6caa9ac",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -240551,7 +241708,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6d3e744f52bee331",
+        "definition_sha": "c6761d61f0c91fab",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -240881,7 +242038,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "ce79ddc36ebffd93",
+        "definition_sha": "c96f84429f286fb6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -241668,7 +242825,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "5cae328b01bd404b",
+        "definition_sha": "9048d16d7ee43ae9",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -242285,7 +243442,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "770dee706b76d7db",
+        "definition_sha": "58887b84df1f4339",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -242350,7 +243507,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9399f5dd9ad73440",
+        "definition_sha": "c29c25c95c10853e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -242385,7 +243542,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "084d134980310029",
+        "definition_sha": "a679c81b014f6915",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -242803,7 +243960,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8527750ca0900e34",
+        "definition_sha": "13326394fa979652",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -256233,6 +257390,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "migration_password_reset_log"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "migration_password_reset_log"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "model_pricing_v2"
         },
         {
@@ -259675,7 +260844,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "SELECT",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "vw_timeline_cliente"
         },
@@ -271933,6 +273102,34 @@
         "columns": [
           "company_id"
         ],
+        "definition": "CREATE INDEX idx_chs_company ON public.customer_health_scores USING btree (company_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_chs_company",
+        "predicate": null,
+        "schema": "public",
+        "table": "customer_health_scores"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_chs_user ON public.customer_health_scores USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_chs_user",
+        "predicate": null,
+        "schema": "public",
+        "table": "customer_health_scores"
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
         "definition": "CREATE INDEX idx_customer_health_scores_company_id ON public.customer_health_scores USING btree (company_id)",
         "is_primary": false,
         "is_unique": false,
@@ -275324,6 +276521,21 @@
       },
       {
         "columns": [
+          "webhook_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_iwl_webhook ON public.incoming_webhook_logs USING btree (webhook_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_iwl_webhook",
+        "predicate": null,
+        "schema": "public",
+        "table": "incoming_webhook_logs"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX incoming_webhook_logs_pkey ON public.incoming_webhook_logs USING btree (id)",
@@ -275985,6 +277197,21 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_lp_submissions_contact",
+        "predicate": null,
+        "schema": "public",
+        "table": "landing_page_submissions"
+      },
+      {
+        "columns": [
+          "landing_page_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_lps_page ON public.landing_page_submissions USING btree (landing_page_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_lps_page",
         "predicate": null,
         "schema": "public",
         "table": "landing_page_submissions"
@@ -277093,6 +278320,76 @@
         "predicate": null,
         "schema": "public",
         "table": "metaprogram_analysis"
+      },
+      {
+        "columns": [
+          "completed_at"
+        ],
+        "definition": "CREATE INDEX idx_mprl_completed ON public.migration_password_reset_log USING btree (completed_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_mprl_completed",
+        "predicate": null,
+        "schema": "public",
+        "table": "migration_password_reset_log"
+      },
+      {
+        "columns": [
+          "sent_at"
+        ],
+        "definition": "CREATE INDEX idx_mprl_sent_at ON public.migration_password_reset_log USING btree (sent_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_mprl_sent_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "migration_password_reset_log"
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "definition": "CREATE INDEX idx_mprl_status ON public.migration_password_reset_log USING btree (status)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_mprl_status",
+        "predicate": null,
+        "schema": "public",
+        "table": "migration_password_reset_log"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX migration_password_reset_log_pkey ON public.migration_password_reset_log USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "migration_password_reset_log_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "migration_password_reset_log"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX migration_password_reset_log_user_unique ON public.migration_password_reset_log USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "migration_password_reset_log_user_unique",
+        "predicate": null,
+        "schema": "public",
+        "table": "migration_password_reset_log"
       },
       {
         "columns": [
@@ -280708,6 +282005,21 @@
       },
       {
         "columns": [
+          "sequence_id",
+          "step_order"
+        ],
+        "definition": "CREATE INDEX idx_sequence_steps_seq ON public.sequence_steps USING btree (sequence_id, step_order)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sequence_steps_seq",
+        "predicate": null,
+        "schema": "public",
+        "table": "sequence_steps"
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "definition": "CREATE INDEX idx_sequence_steps_user_id ON public.sequence_steps USING btree (user_id)",
@@ -282544,6 +283856,21 @@
         "predicate": null,
         "schema": "public",
         "table": "territory_assignments"
+      },
+      {
+        "columns": [
+          "ticket_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_tc_ticket ON public.ticket_comments USING btree (ticket_id, created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_tc_ticket",
+        "predicate": null,
+        "schema": "public",
+        "table": "ticket_comments"
       },
       {
         "columns": [
@@ -287907,12 +289234,6 @@
       },
       {
         "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['ticket_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.ticket_comments.ticket_comments_ticket_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['contact_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.trigger_ab_tests.trigger_ab_tests_contact_id_fkey",
         "severity": "BAIXA"
@@ -288089,6 +289410,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.churn_predictions.churn_predictions_admin_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.cidades.read_only_auth",
         "severity": "BAIXA"
       },
       {
@@ -288298,6 +289625,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.contact_communication_style.contact_communication_style_owner_rw",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.contact_eq_scores.contact_eq_scores_owner_rw",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.contact_preferences.Users can create their own contact preferences",
         "severity": "BAIXA"
       },
@@ -288395,6 +289734,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.coop_sistemas.coop_sistemas_admin_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.customer_health_scores.customer_health_scores_owner_all",
         "severity": "BAIXA"
       },
       {
@@ -288509,6 +289854,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.disc_analysis_history.Users can view their own DISC analysis history",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.disc_assessments.disc_assessments_owner_rw",
         "severity": "BAIXA"
       },
       {
@@ -288629,6 +289980,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.error_logs.Authenticated users can insert error logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.estados.read_only_auth",
         "severity": "BAIXA"
       },
       {
@@ -288796,6 +290153,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.landing_page_submissions.landing_page_submissions_owner_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lead_magnet_downloads.lead_magnet_downloads_owner_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lead_sources.lead_sources_admin_all",
         "severity": "BAIXA"
       },
@@ -288881,6 +290250,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.metaprogram_analysis.Users can view their own metaprogram analysis",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.migration_password_reset_log.mprl_admin_read",
         "severity": "BAIXA"
       },
       {
@@ -289006,6 +290381,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.rapport_score_history.rapport_score_history_owner_rw",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.relationship_score_history.relationship_score_history_admin_all",
         "severity": "BAIXA"
       },
@@ -289103,6 +290484,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.sequence_enrollments.singu_sequence_enrollment_scope",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.sequence_steps.sequence_steps_owner_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.shared_interests.shared_interests_owner_rw",
         "severity": "BAIXA"
       },
       {
@@ -289270,6 +290663,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ticket_comments.ticket_comments_owner_all",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.trigger_ab_tests.Users can create their own AB tests",
         "severity": "BAIXA"
       },
@@ -289396,6 +290795,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_contacts_link.user_contacts_link_owner_rw",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_goals.user_goals_admin_all",
         "severity": "BAIXA"
       },
@@ -289427,6 +290832,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.vak_analysis_history.Users can view their own VAK analysis",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.vak_profiles.vak_profiles_owner_rw",
         "severity": "BAIXA"
       },
       {
@@ -296593,6 +298004,126 @@
         "version": "20261207230000"
       },
       {
+        "name": "recupera_corpos_de_producao",
+        "statements": null,
+        "version": "20261207240000"
+      },
+      {
+        "name": "cria_tabelas_somente_producao",
+        "statements": null,
+        "version": "20261207245000"
+      },
+      {
+        "name": "recupera_colunas_somente_producao",
+        "statements": null,
+        "version": "20261207250000"
+      },
+      {
+        "name": "recupera_tipos_de_coluna",
+        "statements": null,
+        "version": "20261207255000"
+      },
+      {
+        "name": "recupera_relacoes_somente_producao",
+        "statements": null,
+        "version": "20261207260000"
+      },
+      {
+        "name": "recupera_funcoes_somente_producao",
+        "statements": null,
+        "version": "20261207261000"
+      },
+      {
+        "name": "recupera_views_somente_producao",
+        "statements": null,
+        "version": "20261207262000"
+      },
+      {
+        "name": "cria_log_de_reset_de_senha",
+        "[REDACTED]": null,
+        "version": "20261207270000"
+      },
+      {
+        "name": "cria_busca_semantica",
+        "statements": null,
+        "version": "20261207280000"
+      },
+      {
+        "name": "reconcilia_colunas_consumidas_pela_ui",
+        "statements": null,
+        "version": "20261207290000"
+      },
+      {
+        "name": "recupera_views_producao_restantes",
+        "statements": null,
+        "version": "20261207300000"
+      },
+      {
+        "name": "recupera_triggers_producao",
+        "statements": null,
+        "version": "20261207310000"
+      },
+      {
+        "name": "rls_geo_paridade_producao",
+        "statements": null,
+        "version": "20261207320000"
+      },
+      {
+        "name": "recupera_constraints_producao",
+        "statements": null,
+        "version": "20261207330000"
+      },
+      {
+        "name": "alinhamento_constraints_divergentes",
+        "statements": null,
+        "version": "20261207340000"
+      },
+      {
+        "name": "recupera_indices_producao",
+        "statements": null,
+        "version": "20261207350000"
+      },
+      {
+        "name": "agenda_revalidacao_telefones",
+        "statements": null,
+        "version": "20261207360000"
+      },
+      {
+        "name": "grants_paridade_producao",
+        "statements": null,
+        "version": "20261207370000"
+      },
+      {
+        "name": "grants_tabelas_paridade_producao",
+        "statements": null,
+        "version": "20261207380000"
+      },
+      {
+        "name": "cria_bucket_logos",
+        "statements": null,
+        "version": "20261207390000"
+      },
+      {
+        "name": "alinhamento_nullability_producao",
+        "statements": null,
+        "version": "20261207410000"
+      },
+      {
+        "name": "alinhamento_tipos_pendentes",
+        "statements": null,
+        "version": "20261207420000"
+      },
+      {
+        "name": "seed_catalogos_referencia",
+        "statements": null,
+        "version": "20261207430000"
+      },
+      {
+        "name": "alinhamento_tipos_tamanho",
+        "statements": null,
+        "version": "20261207440000"
+      },
+      {
         "name": "ficha_pessoa_campos_pessoais",
         "statements": 20,
         "statements_sha": "2ac4ae178ad3d8a5",
@@ -296635,6 +298166,47 @@
         "statements": 1,
         "statements_sha": "c27ea6c2322d554a",
         "version": "20261209105537"
+      },
+      {
+        "name": "revoga_execute_diagnostico_e_teste",
+        "statements": null,
+        "version": "20261209120000"
+      },
+      {
+        "name": "corrige_predict_churn_e_update_goal_progress",
+        "statements": null,
+        "version": "20261209130000"
+      },
+      {
+        "name": "corrige_lgpd",
+        "statements": null,
+        "version": "20261209140000"
+      },
+      {
+        "name": "remove_funcoes_duplicadas_orfas",
+        "statements": null,
+        "version": "20261209150000"
+      },
+      {
+        "name": "cria_busca_semantica_invoker",
+        "statements": null,
+        "version": "20261209165000"
+      },
+      {
+        "name": "unifica_execute_readonly_query",
+        "statements": null,
+        "version": "20261209170000"
+      },
+      {
+        "name": "remove_duplicate_index_health_snapshots",
+        "statements": null,
+        "version": "20261209170100"
+      },
+      {
+        "name": "retencao_mantem_historico_de_interacoes",
+        "statements": 1,
+        "statements_sha": "1af6a6ba4341dba2",
+        "version": "20261210213000"
       }
     ],
     "policies": [
@@ -300957,7 +302529,7 @@
         ],
         "schema": "public",
         "table": "cidades",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
+        "using": "(auth.uid() IS NOT NULL)",
         "with_check": null
       },
       {
@@ -302918,6 +304490,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "contact_communication_style_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_communication_style",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "ALL",
         "name": "service_role_full_contact_communication_style",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -303095,6 +304679,18 @@
         "table": "contact_eq_scores",
         "using": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))",
         "with_check": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "contact_eq_scores_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contact_eq_scores",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -305077,6 +306673,18 @@
         "with_check": "true"
       },
       {
+        "cmd": "ALL",
+        "name": "customer_health_scores_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "customer_health_scores",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
         "cmd": "SELECT",
         "name": "customer_health_scores_owner_or_admin_mfa_select",
         "permissive": "PERMISSIVE",
@@ -306191,6 +307799,18 @@
         "table": "disc_assessments",
         "using": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))",
         "with_check": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "disc_assessments_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "disc_assessments",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -307545,7 +309165,7 @@
         ],
         "schema": "public",
         "table": "estados",
-        "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
+        "using": "(auth.uid() IS NOT NULL)",
         "with_check": null
       },
       {
@@ -309374,6 +310994,18 @@
         "with_check": null
       },
       {
+        "cmd": "ALL",
+        "name": "landing_page_submissions_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "landing_page_submissions",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
         "cmd": "SELECT",
         "name": "owners read submissions",
         "permissive": "PERMISSIVE",
@@ -309591,6 +311223,18 @@
         "table": "lead_assignments",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "lead_magnet_downloads_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_magnet_downloads",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "SELECT",
@@ -310971,6 +312615,18 @@
         "schema": "public",
         "table": "metaprogram_analysis",
         "using": "(auth.uid() = user_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "mprl_admin_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "migration_password_reset_log",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -312629,6 +314285,18 @@
         "table": "rapport_score_history",
         "using": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))",
         "with_check": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "rapport_score_history_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "rapport_score_history",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -314599,6 +316267,18 @@
         "with_check": "(EXISTS ( SELECT 1\n   FROM sequences s\n  WHERE ((s.id = sequence_steps.sequence_id) AND (s.user_id = ( SELECT auth.uid() AS uid)))))"
       },
       {
+        "cmd": "ALL",
+        "name": "sequence_steps_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sequence_steps",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
         "cmd": "DELETE",
         "name": "Users can delete own",
         "permissive": "PERMISSIVE",
@@ -314681,6 +316361,18 @@
         "table": "shared_interests",
         "using": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))",
         "with_check": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "shared_interests_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "shared_interests",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "ALL",
@@ -316460,6 +318152,18 @@
         "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
       },
       {
+        "cmd": "ALL",
+        "name": "ticket_comments_owner_all",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ticket_comments",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
         "cmd": "INSERT",
         "name": "Users can create their own AB tests",
         "permissive": "PERMISSIVE",
@@ -317205,6 +318909,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "user_contacts_link_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "user_contacts_link",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "ALL",
         "name": "service_role_full_user_disc_profile",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -317730,6 +319446,18 @@
         "table": "vak_profiles",
         "using": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))",
         "with_check": "(contact_id IN ( SELECT c.id\n   FROM contacts c\n  WHERE (c.user_id = ( SELECT auth.uid() AS uid))))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "vak_profiles_owner_rw",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "vak_profiles",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "SELECT",
@@ -326882,6 +328610,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "migration_password_reset_log",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "model_pricing_v2",
         "owner": "postgres",
         "parent": null,
@@ -330370,6 +332113,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER bloqueia_exclusao BEFORE DELETE ON call_logs FOR EACH ROW EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "DELETE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "ROW",
+        "name": "bloqueia_exclusao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "call_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER bloqueia_truncate BEFORE TRUNCATE ON call_logs FOR EACH STATEMENT EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "TRUNCATE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "STATEMENT",
+        "name": "bloqueia_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "call_logs",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_enqueue_bpr_calls AFTER INSERT ON call_logs FOR EACH ROW EXECUTE FUNCTION enqueue_behavioral_profile_regen()",
         "events": "INSERT",
         "function": "public.enqueue_behavioral_profile_regen",
@@ -333241,6 +335006,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER bloqueia_exclusao BEFORE DELETE ON interactions FOR EACH ROW EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "DELETE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "ROW",
+        "name": "bloqueia_exclusao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "interactions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER bloqueia_truncate BEFORE TRUNCATE ON interactions FOR EACH STATEMENT EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "TRUNCATE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "STATEMENT",
+        "name": "bloqueia_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "interactions",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER on_interaction_before_insert BEFORE INSERT ON interactions FOR EACH ROW EXECUTE FUNCTION calculate_interaction_response_time()",
         "events": "INSERT",
         "function": "public.calculate_interaction_response_time",
@@ -333382,6 +335169,28 @@
         "status": "enabled",
         "table": "interactions",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER bloqueia_exclusao BEFORE DELETE ON interactions_audit FOR EACH ROW EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "DELETE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "ROW",
+        "name": "bloqueia_exclusao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "interactions_audit",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER bloqueia_truncate BEFORE TRUNCATE ON interactions_audit FOR EACH STATEMENT EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "TRUNCATE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "STATEMENT",
+        "name": "bloqueia_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "interactions_audit",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER update_ip_whitelist_updated_at BEFORE UPDATE ON ip_whitelist FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -333745,6 +335554,17 @@
         "status": "enabled",
         "table": "metaprogram_analysis",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_mprl_touch BEFORE UPDATE ON migration_password_reset_log FOR EACH ROW EXECUTE FUNCTION tg_mprl_touch_updated_at()",
+        "events": "UPDATE",
+        "function": "public.tg_mprl_touch_updated_at",
+        "level": "ROW",
+        "name": "trg_mprl_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "migration_password_reset_log",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_mqlcls_updated BEFORE UPDATE ON mql_classifications FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -335152,6 +336972,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "whatsapp_instances",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER bloqueia_exclusao BEFORE DELETE ON whatsapp_messages FOR EACH ROW EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "DELETE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "ROW",
+        "name": "bloqueia_exclusao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "whatsapp_messages",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER bloqueia_truncate BEFORE TRUNCATE ON whatsapp_messages FOR EACH STATEMENT EXECUTE FUNCTION bloqueia_exclusao_de_interacao()",
+        "events": "TRUNCATE",
+        "function": "public.bloqueia_exclusao_de_interacao",
+        "level": "STATEMENT",
+        "name": "bloqueia_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "whatsapp_messages",
         "timing": "BEFORE"
       },
       {
@@ -337075,7 +338917,6 @@
         "comment": null,
         "definition": " SELECT c.id AS contact_id,\n    COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name,\n    ( SELECT ce.email\n           FROM contact_emails ce\n          WHERE ce.contact_id = c.id AND ce.is_primary = true\n         LIMIT 1) AS email,\n    COALESCE(co.nome_crm, co.razao_social) AS company_name,\n    co.ramo_atividade AS segment,\n    p.full_name AS owner_name,\n    cp.churn_probability,\n    cp.confidence_level,\n    cp.risk_level,\n    cp.risk_factors,\n    cp.recommended_actions,\n    rank() OVER (ORDER BY cp.churn_probability DESC NULLS LAST) AS churn_ranking,\n    c.relationship_score,\n    ( SELECT count(*) AS count\n           FROM interactions i\n          WHERE i.contact_id = c.id AND i.created_at > (now() - '30 days'::interval)) AS interactions_30d,\n    ( SELECT max(i.created_at) AS max\n           FROM interactions i\n          WHERE i.contact_id = c.id) AS last_interaction,\n    EXTRACT(day FROM now() - (( SELECT max(i.created_at) AS max\n           FROM interactions i\n          WHERE i.contact_id = c.id)))::integer AS days_since_contact,\n        CASE\n            WHEN cp.churn_probability >= 80::numeric THEN '🚨 CRÍTICO: Ação imediata necessária!'::text\n            WHEN cp.churn_probability >= 60::numeric THEN '⚠️ ALTO: Risco elevado de perda'::text\n            WHEN cp.churn_probability >= 40::numeric THEN '⚡ MÉDIO: Monitorar de perto'::text\n            ELSE '✅ BAIXO: Cliente estável'::text\n        END AS alert_message\n   FROM contacts c\n     LEFT JOIN companies co ON c.company_id = co.id\n     LEFT JOIN user_contacts_link ucl ON c.id = ucl.contact_id\n     LEFT JOIN profiles p ON ucl.user_id = p.id\n     LEFT JOIN churn_predictions cp ON c.id = cp.contact_id AND cp.is_current = true\n  WHERE cp.churn_probability IS NOT NULL\n  ORDER BY cp.churn_probability DESC;",
         "depends_on": [
-          "_dormant.interaction_participants",
           "public.churn_predictions",
           "public.companies",
           "public.contact_emails",
@@ -337635,7 +339476,6 @@
         "comment": null,
         "definition": " SELECT c.id AS contact_id,\n    COALESCE(c.full_name, (c.first_name || ' '::text) || c.last_name) AS contact_name,\n    ( SELECT ce.email\n           FROM contact_emails ce\n          WHERE ce.contact_id = c.id AND ce.is_primary = true\n         LIMIT 1) AS contact_email,\n    da.primary_profile AS contact_disc,\n    da.d_score AS contact_d,\n    da.i_score AS contact_i,\n    da.s_score AS contact_s,\n    da.c_score AS contact_c,\n    p.id AS user_id,\n    p.full_name AS user_name,\n    udp.primary_profile AS user_disc,\n        CASE\n            WHEN da.primary_profile IS NULL OR udp.primary_profile IS NULL THEN NULL::integer\n            WHEN da.primary_profile = udp.primary_profile THEN 90\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'I'::text OR da.primary_profile = 'I'::text AND udp.primary_profile = 'D'::text THEN 75\n            WHEN da.primary_profile = 'S'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'S'::text THEN 75\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'D'::text THEN 60\n            WHEN da.primary_profile = 'I'::text AND udp.primary_profile = 'S'::text OR da.primary_profile = 'S'::text AND udp.primary_profile = 'I'::text THEN 60\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'S'::text OR da.primary_profile = 'S'::text AND udp.primary_profile = 'D'::text THEN 40\n            WHEN da.primary_profile = 'I'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'I'::text THEN 40\n            ELSE 50\n        END AS compatibility_score,\n        CASE\n            WHEN da.primary_profile IS NULL THEN 'Perfil DISC não definido'::text\n            WHEN da.primary_profile = 'D'::text THEN 'Seja direto, objetivo e focado em resultados'::text\n            WHEN da.primary_profile = 'I'::text THEN 'Seja entusiasmado, crie conexão pessoal'::text\n            WHEN da.primary_profile = 'S'::text THEN 'Seja calmo, paciente, construa confiança'::text\n            WHEN da.primary_profile = 'C'::text THEN 'Seja preciso, detalhado, use dados'::text\n            ELSE 'Adapte-se ao perfil do cliente'::text\n        END AS communication_tips,\n        CASE\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'S'::text OR da.primary_profile = 'S'::text AND udp.primary_profile = 'D'::text THEN 'Ritmo: D é rápido, S é lento'::text\n            WHEN da.primary_profile = 'I'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'I'::text THEN 'Foco: I é social, C é técnico'::text\n            ELSE NULL::text\n        END AS potential_conflicts,\n        CASE\n            WHEN da.primary_profile = 'D'::text THEN 'Vá direto ao ponto, mostre ROI, dê opções'::text\n            WHEN da.primary_profile = 'I'::text THEN 'Crie rapport, use histórias, mostre reconhecimento'::text\n            WHEN da.primary_profile = 'S'::text THEN 'Construa confiança, dê garantias, não pressione'::text\n            WHEN da.primary_profile = 'C'::text THEN 'Forneça dados, documentação, dê tempo para análise'::text\n            ELSE 'Adapte-se ao perfil identificado'::text\n        END AS recommended_approach,\n        CASE\n            WHEN da.primary_profile IS NULL OR udp.primary_profile IS NULL THEN 'INDEFINIDO - Perfil incompleto'::text\n            WHEN da.primary_profile = udp.primary_profile THEN 'ALTA - Mesmo perfil'::text\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'I'::text OR da.primary_profile = 'I'::text AND udp.primary_profile = 'D'::text THEN 'MÉDIA-ALTA - Extrovertidos'::text\n            WHEN da.primary_profile = 'S'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'S'::text THEN 'MÉDIA-ALTA - Introvertidos'::text\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'S'::text OR da.primary_profile = 'S'::text AND udp.primary_profile = 'D'::text THEN 'BAIXA - Opostos (ritmo)'::text\n            WHEN da.primary_profile = 'I'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'I'::text THEN 'BAIXA - Opostos (foco)'::text\n            ELSE 'MÉDIA - Requer adaptação'::text\n        END AS compatibility_level,\n        CASE\n            WHEN da.primary_profile IS NULL OR udp.primary_profile IS NULL THEN false\n            WHEN da.primary_profile = 'D'::text AND udp.primary_profile = 'S'::text OR da.primary_profile = 'S'::text AND udp.primary_profile = 'D'::text OR da.primary_profile = 'I'::text AND udp.primary_profile = 'C'::text OR da.primary_profile = 'C'::text AND udp.primary_profile = 'I'::text THEN true\n            ELSE false\n        END AS needs_adaptation_alert\n   FROM contacts c\n     LEFT JOIN disc_assessments da ON c.id = da.contact_id AND (da.is_current = true OR da.is_current IS NULL)\n     LEFT JOIN user_contacts_link ucl ON c.id = ucl.contact_id\n     LEFT JOIN profiles p ON ucl.user_id = p.id\n     LEFT JOIN user_disc_profile udp ON p.id = udp.user_id;",
         "depends_on": [
-          "_dormant.activity_log",
           "public.contact_emails",
           "public.contacts",
           "public.disc_assessments",
@@ -338573,7 +340413,7 @@
       },
       {
         "comment": null,
-        "definition": " WITH table_counts AS (\n         SELECT 'disc_analysis_history'::text AS tabela,\n            count(*) AS registros\n           FROM disc_analysis_history\n        UNION ALL\n         SELECT 'disc_communication_logs'::text,\n            count(*) AS count\n           FROM disc_communication_logs\n        UNION ALL\n         SELECT 'disc_conversion_metrics'::text,\n            count(*) AS count\n           FROM disc_conversion_metrics\n        UNION ALL\n         SELECT 'eq_analysis_history'::text,\n            count(*) AS count\n           FROM eq_analysis_history\n        UNION ALL\n         SELECT 'cognitive_bias_history'::text,\n            count(*) AS count\n           FROM cognitive_bias_history\n        UNION ALL\n         SELECT 'metaprogram_analysis'::text,\n            count(*) AS count\n           FROM metaprogram_analysis\n        UNION ALL\n         SELECT 'emotional_states_history'::text,\n            count(*) AS count\n           FROM emotional_states_history\n        UNION ALL\n         SELECT 'emotional_anchors'::text,\n            count(*) AS count\n           FROM emotional_anchors\n        UNION ALL\n         SELECT 'hidden_objections'::text,\n            count(*) AS count\n           FROM hidden_objections\n        UNION ALL\n         SELECT 'decision_criteria'::text,\n            count(*) AS count\n           FROM decision_criteria\n        UNION ALL\n         SELECT 'client_values'::text,\n            count(*) AS count\n           FROM client_values\n        UNION ALL\n         SELECT 'offer_suggestions'::text,\n            count(*) AS count\n           FROM offer_suggestions\n        UNION ALL\n         SELECT 'insights'::text,\n            count(*) AS count\n           FROM insights\n        UNION ALL\n         SELECT 'contact_cadence'::text,\n            count(*) AS count\n           FROM contact_cadence\n        UNION ALL\n         SELECT 'contact_preferences'::text,\n            count(*) AS count\n           FROM contact_preferences\n        UNION ALL\n         SELECT 'communication_preferences'::text,\n            count(*) AS count\n           FROM communication_preferences\n        UNION ALL\n         SELECT 'contact_relatives'::text,\n            count(*) AS count\n           FROM contact_relatives\n        UNION ALL\n         SELECT 'contact_time_analysis'::text,\n            count(*) AS count\n           FROM contact_time_analysis\n        UNION ALL\n         SELECT 'life_events'::text,\n            count(*) AS count\n           FROM life_events\n        UNION ALL\n         SELECT 'compatibility_alerts'::text,\n            count(*) AS count\n           FROM compatibility_alerts\n        UNION ALL\n         SELECT 'compatibility_settings'::text,\n            count(*) AS count\n           FROM compatibility_settings\n        UNION ALL\n         SELECT 'health_alerts'::text,\n            count(*) AS count\n           FROM health_alerts\n        UNION ALL\n         SELECT 'health_alert_settings'::text,\n            count(*) AS count\n           FROM health_alert_settings\n        UNION ALL\n         SELECT 'automation_rules'::text,\n            count(*) AS count\n           FROM automation_rules\n        UNION ALL\n         SELECT 'automation_logs'::text,\n            count(*) AS count\n           FROM automation_logs\n        UNION ALL\n         SELECT 'lux_intelligence'::text,\n            count(*) AS count\n           FROM lux_intelligence\n        UNION ALL\n         SELECT 'favorite_templates'::text,\n            count(*) AS count\n           FROM favorite_templates\n        UNION ALL\n         SELECT 'companies (user_id)'::text,\n            count(companies.user_id) AS count\n           FROM companies\n        UNION ALL\n         SELECT 'contacts (user_id)'::text,\n            count(contacts.user_id) AS count\n           FROM contacts\n        UNION ALL\n         SELECT 'interactions'::text,\n            count(*) AS count\n           FROM interactions\n        UNION ALL\n         SELECT 'activities'::text,\n            count(*) AS count\n           FROM activities\n        UNION ALL\n         SELECT 'alerts'::text,\n            count(*) AS count\n           FROM alerts\n        UNION ALL\n         SELECT 'disc_profile_config'::text,\n            count(*) AS count\n           FROM disc_profile_config\n        )\n SELECT tabela,\n    registros,\n        CASE\n            WHEN (tabela = ANY (ARRAY['companies (user_id)'::text, 'contacts (user_id)'::text, 'disc_profile_config'::text])) AND registros > 0 THEN 'OK'::text\n            WHEN tabela = 'interactions'::text AND registros = 0 THEN 'AGUARDANDO IMPORT'::text\n            WHEN registros = 0 THEN 'PRONTO (vazio - sera populado pelo front)'::text\n            ELSE 'OK'::text\n        END AS status\n   FROM table_counts\n  ORDER BY tabela;",
+        "definition": " WITH table_counts AS (\n         SELECT 'disc_analysis_history'::text AS tabela,\n            count(*) AS registros\n           FROM disc_analysis_history\n        UNION ALL\n         SELECT 'disc_communication_logs'::text AS text,\n            count(*) AS count\n           FROM disc_communication_logs\n        UNION ALL\n         SELECT 'disc_conversion_metrics'::text AS text,\n            count(*) AS count\n           FROM disc_conversion_metrics\n        UNION ALL\n         SELECT 'eq_analysis_history'::text AS text,\n            count(*) AS count\n           FROM eq_analysis_history\n        UNION ALL\n         SELECT 'cognitive_bias_history'::text AS text,\n            count(*) AS count\n           FROM cognitive_bias_history\n        UNION ALL\n         SELECT 'metaprogram_analysis'::text AS text,\n            count(*) AS count\n           FROM metaprogram_analysis\n        UNION ALL\n         SELECT 'emotional_states_history'::text AS text,\n            count(*) AS count\n           FROM emotional_states_history\n        UNION ALL\n         SELECT 'emotional_anchors'::text AS text,\n            count(*) AS count\n           FROM emotional_anchors\n        UNION ALL\n         SELECT 'hidden_objections'::text AS text,\n            count(*) AS count\n           FROM hidden_objections\n        UNION ALL\n         SELECT 'decision_criteria'::text AS text,\n            count(*) AS count\n           FROM decision_criteria\n        UNION ALL\n         SELECT 'client_values'::text AS text,\n            count(*) AS count\n           FROM client_values\n        UNION ALL\n         SELECT 'offer_suggestions'::text AS text,\n            count(*) AS count\n           FROM offer_suggestions\n        UNION ALL\n         SELECT 'insights'::text AS text,\n            count(*) AS count\n           FROM insights\n        UNION ALL\n         SELECT 'contact_cadence'::text AS text,\n            count(*) AS count\n           FROM contact_cadence\n        UNION ALL\n         SELECT 'contact_preferences'::text AS text,\n            count(*) AS count\n           FROM contact_preferences\n        UNION ALL\n         SELECT 'communication_preferences'::text AS text,\n            count(*) AS count\n           FROM communication_preferences\n        UNION ALL\n         SELECT 'contact_relatives'::text AS text,\n            count(*) AS count\n           FROM contact_relatives\n        UNION ALL\n         SELECT 'contact_time_analysis'::text AS text,\n            count(*) AS count\n           FROM contact_time_analysis\n        UNION ALL\n         SELECT 'life_events'::text AS text,\n            count(*) AS count\n           FROM life_events\n        UNION ALL\n         SELECT 'compatibility_alerts'::text AS text,\n            count(*) AS count\n           FROM compatibility_alerts\n        UNION ALL\n         SELECT 'compatibility_settings'::text AS text,\n            count(*) AS count\n           FROM compatibility_settings\n        UNION ALL\n         SELECT 'health_alerts'::text AS text,\n            count(*) AS count\n           FROM health_alerts\n        UNION ALL\n         SELECT 'health_alert_settings'::text AS text,\n            count(*) AS count\n           FROM health_alert_settings\n        UNION ALL\n         SELECT 'automation_rules'::text AS text,\n            count(*) AS count\n           FROM automation_rules\n        UNION ALL\n         SELECT 'automation_logs'::text AS text,\n            count(*) AS count\n           FROM automation_logs\n        UNION ALL\n         SELECT 'lux_intelligence'::text AS text,\n            count(*) AS count\n           FROM lux_intelligence\n        UNION ALL\n         SELECT 'favorite_templates'::text AS text,\n            count(*) AS count\n           FROM favorite_templates\n        UNION ALL\n         SELECT 'companies (user_id)'::text AS text,\n            count(companies.user_id) AS count\n           FROM companies\n        UNION ALL\n         SELECT 'contacts (user_id)'::text AS text,\n            count(contacts.user_id) AS count\n           FROM contacts\n        UNION ALL\n         SELECT 'interactions'::text AS text,\n            count(*) AS count\n           FROM interactions\n        UNION ALL\n         SELECT 'activities'::text AS text,\n            count(*) AS count\n           FROM activities\n        UNION ALL\n         SELECT 'alerts'::text AS text,\n            count(*) AS count\n           FROM alerts\n        UNION ALL\n         SELECT 'disc_profile_config'::text AS text,\n            count(*) AS count\n           FROM disc_profile_config\n        )\n SELECT tabela,\n    registros,\n        CASE\n            WHEN (tabela = ANY (ARRAY['companies (user_id)'::text, 'contacts (user_id)'::text, 'disc_profile_config'::text])) AND registros > 0 THEN 'OK'::text\n            WHEN tabela = 'interactions'::text AND registros = 0 THEN 'AGUARDANDO IMPORT'::text\n            WHEN registros = 0 THEN 'PRONTO (vazio - sera populado pelo front)'::text\n            ELSE 'OK'::text\n        END AS status\n   FROM table_counts\n  ORDER BY tabela;",
         "depends_on": [
           "public.activities",
           "public.alerts",

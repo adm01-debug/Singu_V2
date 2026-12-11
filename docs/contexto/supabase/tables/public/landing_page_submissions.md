@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -63,6 +63,7 @@
 |---|---|---|---|---|---|---|
 | idx_landing_page_submissions_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_landing_page_submissions_user_id ON public.landing_page_submissions USING btree (user_id)` |
 | idx_lp_submissions_contact | btree | contact_id | não | sim |  | `CREATE INDEX idx_lp_submissions_contact ON public.landing_page_submissions USING btree (contact_id)` |
+| idx_lps_page | btree | landing_page_id, created_at | não | sim |  | `CREATE INDEX idx_lps_page ON public.landing_page_submissions USING btree (landing_page_id, created_at DESC)` |
 | landing_page_submissions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX landing_page_submissions_pkey ON public.landing_page_submissions USING btree (id)` |
 
 
@@ -107,6 +108,16 @@
 | roles | authenticated |
 | USING | `(( SELECT auth.uid() AS uid) = user_id)` |
 | WITH CHECK |  |
+
+### `landing_page_submissions_owner_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 ### `owners read submissions`
 

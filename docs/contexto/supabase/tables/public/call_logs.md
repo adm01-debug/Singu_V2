@@ -69,6 +69,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| bloqueia_exclusao | BEFORE | DELETE | ROW | enabled | public.bloqueia_exclusao_de_interacao |
+| bloqueia_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.bloqueia_exclusao_de_interacao |
 | trg_enqueue_bpr_calls | AFTER | INSERT | ROW | enabled | public.enqueue_behavioral_profile_regen |
 
 

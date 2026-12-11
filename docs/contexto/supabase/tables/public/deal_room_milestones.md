@@ -29,6 +29,14 @@
 | 11 | `completed_by_side` | `text` | sim |  |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 14 | `contact_id` | `uuid` | sim |  |  |  |
+| 15 | `email` | `text` | sim |  |  |  |
+| 16 | `role_title` | `text` | sim |  |  |  |
+| 17 | `influence` | `text` | sim |  |  |  |
+| 18 | `side` | `text` | sim |  |  |  |
+| 19 | `name` | `text` | sim |  |  |  |
+| 20 | `notes` | `text` | sim |  |  |  |
+| 21 | `engagement_score` | `integer` | sim |  |  |  |
 
 
 ## Constraints

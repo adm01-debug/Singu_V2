@@ -47,12 +47,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| lead_assignments_assignment_type_check | CHECK | `CHECK (assignment_type = ANY (ARRAY['automatic'::text, 'manual'::text, 'handoff'::text, 'redistribution'::text, 'reassignment'::text]))` |  |  | sim |
+| lead_assignments_assignment_type_check | CHECK | `CHECK (assignment_type = ANY (ARRAY['auto_round_robin'::text, 'auto_territory'::text, 'auto_weighted'::text, 'automatic'::text, 'handoff'::text, 'manual'::text, 'reassignment'::text, 'redistribution'::text]))` |  |  | sim |
 | lead_assignments_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | lead_assignments_previous_owner_fkey | FOREIGN KEY | `FOREIGN KEY (previous_owner) REFERENCES sales_team_members(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | lead_assignments_routing_rule_id_fkey | FOREIGN KEY | `FOREIGN KEY (routing_rule_id) REFERENCES lead_routing_rules(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | lead_assignments_sla_status_check | CHECK | `CHECK (sla_status = ANY (ARRAY['within'::text, 'warning'::text, 'breached'::text, 'na'::text]))` |  |  | sim |
-| lead_assignments_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'accepted'::text, 'rejected'::text, 'expired'::text, 'completed'::text, 'reassigned'::text]))` |  |  | sim |
+| lead_assignments_status_check | CHECK | `CHECK (status = ANY (ARRAY['accepted'::text, 'active'::text, 'completed'::text, 'expired'::text, 'reassigned'::text, 'rejected'::text]))` |  |  | sim |
 
 
 ## Índices

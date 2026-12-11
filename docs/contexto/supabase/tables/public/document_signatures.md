@@ -55,6 +55,7 @@
 | 34 | `signed_user_agent` | `text` | sim |  |  |  |
 | 35 | `declined_at` | `timestamp with time zone` | sim |  |  |  |
 | 36 | `declined_reason` | `text` | sim |  |  |  |
+| 37 | `usage_count` | `integer` | não | `0` |  |  |
 
 
 ## Constraints

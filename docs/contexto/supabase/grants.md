@@ -1144,6 +1144,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.message_templates | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.metaprogram_analysis | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.metaprogram_analysis | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.migration_password_reset_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.migration_password_reset_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.model_pricing_v2 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.model_pricing_v2 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mql_classifications | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -1718,7 +1720,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_supplier_qualification_dashboard | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_supplier_ranking | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_supplier_ranking | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_timeline_cliente | authenticated | SELECT |
+| public.vw_timeline_cliente | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_timeline_cliente | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.vw_timeline_empresa | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.vw_timeline_empresa | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

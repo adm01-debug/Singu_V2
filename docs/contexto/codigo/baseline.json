@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d37c30796b9b19897a5ed6338ef273d90bdacf8",
+  "commit": "3c420d8fb0a24f0fe4ad539d29c1a08b546f9d36",
   "branch": "main",
-  "data_commit": "2026-12-10T21:55:00-03:00",
+  "data_commit": "2026-12-11T00:45:33-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c420d8",
+    "data": "2026-12-11",
+    "assunto": "fix(e2e): reautentica quando a rota protegida cai em /auth (#644)"
+   },
+   {
+    "sha": "bbee934",
+    "data": "2026-12-11",
+    "assunto": "fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)"
+   },
    {
     "sha": "8d37c30",
     "data": "2026-12-10",
@@ -121,19 +131,9 @@
     "sha": "c59bcc1",
     "data": "2026-12-09",
     "assunto": "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)"
-   },
-   {
-    "sha": "9bad23f",
-    "data": "2026-12-09",
-    "assunto": "fix: corrige os 28 alertas de code scanning (issue #218) (#587)"
-   },
-   {
-    "sha": "897209d",
-    "data": "2026-12-08",
-    "assunto": "feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)"
    }
   ],
-  "arquivos_mudados_7d": 1157,
+  "arquivos_mudados_7d": 1145,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
@@ -290,22 +290,22 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/contact-detail/ContactBehavioralTab.tsx",
+    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "e2e/support/auth.ts",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 300
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "Joaquim Ataides",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4748,
   "arquivos_codigo": 2878,
-  "linhas_codigo": 502403,
+  "linhas_codigo": 502424,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -360,7 +360,7 @@
   },
   "e2e/support": {
    "arquivos": 2,
-   "linhas": 174
+   "linhas": 195
   },
   "eslint.config.js": {
    "arquivos": 1,

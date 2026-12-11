@@ -34,6 +34,7 @@
 | 13 | `notes` | `text` | sim |  |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 16 | `trigger_word` | `text` | sim |  |  |  |
 
 
 ## Constraints

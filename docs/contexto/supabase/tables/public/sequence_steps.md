@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -46,7 +46,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sequence_steps_channel_check | CHECK | `CHECK (channel = ANY (ARRAY['email'::text, 'whatsapp'::text, 'sms'::text, 'call'::text, 'linkedin'::text, 'task'::text, 'wait'::text]))` |  |  | sim |
+| sequence_steps_channel_check | CHECK | `CHECK (channel = ANY (ARRAY['call'::text, 'email'::text, 'linkedin'::text, 'sms'::text, 'task'::text, 'wait'::text, 'whatsapp'::text]))` |  |  | sim |
 | sequence_steps_condition_type_contract_check | CHECK | `CHECK (condition_type = ANY (ARRAY['always'::text, 'if_opened'::text, 'if_clicked'::text, 'if_not_opened'::text, 'if_not_replied'::text, 'if_replied'::text]))` |  |  | sim |
 | sequence_steps_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sequence_steps_sequence_id_fkey | FOREIGN KEY | `FOREIGN KEY (sequence_id) REFERENCES sequences(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -65,6 +65,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_sequence_steps_seq | btree | sequence_id, step_order | não | sim |  | `CREATE INDEX idx_sequence_steps_seq ON public.sequence_steps USING btree (sequence_id, step_order)` |
 | idx_sequence_steps_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_sequence_steps_user_id ON public.sequence_steps USING btree (user_id)` |
 | sequence_steps_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sequence_steps_pkey ON public.sequence_steps USING btree (id)` |
 | sequence_steps_sequence_id_step_order_key | btree | sequence_id, step_order | sim | sim |  | `CREATE UNIQUE INDEX sequence_steps_sequence_id_step_order_key ON public.sequence_steps USING btree (sequence_id, step_order)` |
@@ -122,6 +123,16 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM sequences s   WHERE ((s.id = sequence_steps.sequence_id) AND (s.user_id = ( SELECT auth.uid() AS uid)))))` |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM sequences s   WHERE ((s.id = sequence_steps.sequence_id) AND (s.user_id = ( SELECT auth.uid() AS uid)))))` |
+
+### `sequence_steps_owner_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 
 ## Triggers

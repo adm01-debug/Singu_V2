@@ -25,6 +25,8 @@
 | 7 | `active` | `boolean` | não | `true` |  |  |
 | 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 9 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 10 | `grade` | `text` | sim |  |  |  |
+| 11 | `min_score` | `integer` | sim |  |  |  |
 
 
 ## Constraints

@@ -46,7 +46,7 @@
 | campaign_recipients_campaign_id_fkey | FOREIGN KEY | `FOREIGN KEY (campaign_id) REFERENCES email_campaigns(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | campaign_recipients_contact_id_fkey | FOREIGN KEY | `FOREIGN KEY (contact_id) REFERENCES contacts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | campaign_recipients_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| campaign_recipients_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'delivered'::text, 'opened'::text, 'clicked'::text, 'bounced'::text, 'complained'::text, 'unsubscribed'::text, 'failed'::text]))` |  |  | sim |
+| campaign_recipients_status_check | CHECK | `CHECK (status = ANY (ARRAY['bounced'::text, 'clicked'::text, 'complained'::text, 'delivered'::text, 'failed'::text, 'opened'::text, 'pending'::text, 'sent'::text, 'unsubscribed'::text]))` |  |  | sim |
 | uq_campaign_recipients_campaign_email | UNIQUE | `UNIQUE (campaign_id, email)` |  |  | sim |
 
 

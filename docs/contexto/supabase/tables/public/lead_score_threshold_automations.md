@@ -31,6 +31,9 @@
 | 13 | `fired_count` | `integer` | não | `0` |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 16 | `fired_at` | `timestamp with time zone` | sim |  |  |  |
+| 17 | `success` | `boolean` | sim |  |  |  |
+| 18 | `action_result` | `jsonb` | sim |  |  |  |
 
 
 ## Constraints

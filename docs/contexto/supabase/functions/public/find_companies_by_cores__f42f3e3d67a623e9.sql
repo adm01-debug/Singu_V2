@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.find_companies_by_cores(p_cores cor_grupo[])
 AS $function$
     SELECT 
         c.id, 
-        c.title, 
+        c.nome_crm, 
         c.cnpj, 
         c.cores_marca, 
         -- Retorna apenas as cores que deram match
@@ -19,5 +19,5 @@ AS $function$
     FROM companies c
     WHERE c.cores_marca && p_cores
       AND c.deleted_at IS NULL
-    ORDER BY c.title;
+    ORDER BY c.nome_crm;
 $function$

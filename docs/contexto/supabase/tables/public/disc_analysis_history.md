@@ -42,6 +42,7 @@
 | 21 | `behavior_indicators` | `jsonb` | sim | `'[]'::jsonb` |  |  |
 | 22 | `analyzed_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 23 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 24 | `behavior` | `jsonb` | sim |  |  |  |
 
 
 ## Constraints

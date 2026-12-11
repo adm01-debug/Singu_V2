@@ -20,6 +20,7 @@
 | 2 | `role` | `app_role` | não |  |  |  |
 | 3 | `permission_id` | `uuid` | não |  |  |  |
 | 4 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 5 | `permissions` | `jsonb` | não | `'{}'::jsonb` |  |  |
 
 
 ## Constraints

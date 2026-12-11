@@ -35,6 +35,10 @@
 | 17 | `health_analyzed_at` | `timestamp with time zone` | sim |  |  |  |
 | 18 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 19 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 20 | `due_date` | `date` | sim |  |  |  |
+| 21 | `owner_side` | `text` | sim |  |  |  |
+| 22 | `completed_at` | `timestamp with time zone` | sim |  |  |  |
+| 23 | `completed_by_side` | `text` | sim |  |  |  |
 
 
 ## Constraints

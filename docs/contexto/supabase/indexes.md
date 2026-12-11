@@ -775,6 +775,8 @@ Uso e tamanho em `stats.md`.
 | public.customer_events | idx_events_customer | btree | customer_id | não | sim |  |
 | public.customer_health_scores | customer_health_scores_company_id_score_date_key | btree | company_id, score_date | sim | sim |  |
 | public.customer_health_scores | customer_health_scores_pkey | btree | id | sim | sim |  |
+| public.customer_health_scores | idx_chs_company | btree | company_id | não | sim |  |
+| public.customer_health_scores | idx_chs_user | btree | user_id | não | sim |  |
 | public.customer_health_scores | idx_customer_health_scores_company_id | btree | company_id | não | sim |  |
 | public.customer_ownership_history | customer_ownership_history_pkey | btree | id | sim | sim |  |
 | public.customer_ownership_history | idx_customer_ownership_history_company_id | btree | company_id | não | sim |  |
@@ -1014,6 +1016,7 @@ Uso e tamanho em `stats.md`.
 | public.incoming_webhook_dlq | idx_dlq_status_retry | btree | status, next_retry_at | não | sim |  |
 | public.incoming_webhook_dlq | idx_dlq_webhook_id | btree | webhook_id | não | sim |  |
 | public.incoming_webhook_dlq | incoming_webhook_dlq_pkey | btree | id | sim | sim |  |
+| public.incoming_webhook_logs | idx_iwl_webhook | btree | webhook_id, created_at | não | sim |  |
 | public.incoming_webhook_logs | incoming_webhook_logs_pkey | btree | id | sim | sim |  |
 | public.incoming_webhook_nonces | idx_incoming_webhook_nonces_expires_at | btree | expires_at | não | sim |  |
 | public.incoming_webhook_nonces | incoming_webhook_nonces_pkey | btree | webhook_id, idempotency_key | sim | sim |  |
@@ -1061,6 +1064,7 @@ Uso e tamanho em `stats.md`.
 | public.knowledge_base_articles | unique_slug_per_user | btree | user_id, slug | sim | sim |  |
 | public.landing_page_submissions | idx_landing_page_submissions_user_id | btree | user_id | não | sim |  |
 | public.landing_page_submissions | idx_lp_submissions_contact | btree | contact_id | não | sim |  |
+| public.landing_page_submissions | idx_lps_page | btree | landing_page_id, created_at | não | sim |  |
 | public.landing_page_submissions | landing_page_submissions_pkey | btree | id | sim | sim |  |
 | public.landing_pages | landing_pages_pkey | btree | id | sim | sim |  |
 | public.landing_pages | landing_pages_slug_key | btree | slug | sim | sim |  |
@@ -1139,6 +1143,11 @@ Uso e tamanho em `stats.md`.
 | public.metaprogram_analysis | idx_metaprogram_analysis_interaction_id | btree | interaction_id | não | sim |  |
 | public.metaprogram_analysis | idx_metaprogram_analysis_user_id | btree | user_id | não | sim |  |
 | public.metaprogram_analysis | metaprogram_analysis_pkey | btree | id | sim | sim |  |
+| public.migration_password_reset_log | idx_mprl_completed | btree | completed_at | não | sim |  |
+| public.migration_password_reset_log | idx_mprl_sent_at | btree | sent_at | não | sim |  |
+| public.migration_password_reset_log | idx_mprl_status | btree | status | não | sim |  |
+| public.migration_password_reset_log | migration_password_reset_log_pkey | btree | id | sim | sim |  |
+| public.migration_password_reset_log | migration_password_reset_log_user_unique | btree | user_id | sim | sim |  |
 | public.model_pricing_v2 | model_pricing_v2_model_provider_key | btree | model, provider | sim | sim |  |
 | public.model_pricing_v2 | model_pricing_v2_pkey | btree | id | sim | sim |  |
 | public.mql_classifications | idx_mqlcls_contact | btree | contact_id | não | sim |  |
@@ -1392,6 +1401,7 @@ Uso e tamanho em `stats.md`.
 | public.sequence_send_log | idx_seq_send_log_user | btree | user_id, sent_at | não | sim |  |
 | public.sequence_send_log | sequence_send_log_pkey | btree | id | sim | sim |  |
 | public.sequence_send_log | sequence_send_log_tracking_token_key | btree | tracking_token | sim | sim |  |
+| public.sequence_steps | idx_sequence_steps_seq | btree | sequence_id, step_order | não | sim |  |
 | public.sequence_steps | idx_sequence_steps_user_id | btree | user_id | não | sim |  |
 | public.sequence_steps | sequence_steps_pkey | btree | id | sim | sim |  |
 | public.sequence_steps | sequence_steps_sequence_id_step_order_key | btree | sequence_id, step_order | sim | sim |  |
@@ -1521,6 +1531,7 @@ Uso e tamanho em `stats.md`.
 | public.territory_assignments | idx_territory_assignments_user_id | btree | user_id | não | sim |  |
 | public.territory_assignments | territory_assignments_pkey | btree | id | sim | sim |  |
 | public.territory_assignments | territory_assignments_territory_id_user_id_key | btree | territory_id, user_id | sim | sim |  |
+| public.ticket_comments | idx_tc_ticket | btree | ticket_id, created_at | não | sim |  |
 | public.ticket_comments | idx_ticket_comments_user_id | btree | user_id | não | sim |  |
 | public.ticket_comments | ticket_comments_pkey | btree | id | sim | sim |  |
 | public.trigger_ab_tests | idx_trigger_ab_tests_active | btree | is_active | não | sim | `(is_active = true)` |

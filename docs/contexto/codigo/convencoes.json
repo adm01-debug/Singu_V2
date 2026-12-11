@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(e2e): reautentica quando a rota protegida cai em /auth (#644)",
+   "fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)",
    "fix(interacoes): tira a opção de excluir interação da tela (#643)",
    "fix(e2e): espera a rota montar em vez do evento load (#640)",
-   "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)",
-   "ci(rls): destrava o gate com lock unico e matriz transacional (#638)",
-   "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)"
+   "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)"
   ]
  },
  "pr_template": null,

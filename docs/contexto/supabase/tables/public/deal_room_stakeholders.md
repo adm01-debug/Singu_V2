@@ -29,6 +29,11 @@
 | 11 | `notes` | `text` | sim |  |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 14 | `title` | `text` | sim |  |  |  |
+| 15 | `file_path` | `text` | sim |  |  |  |
+| 16 | `file_size` | `bigint` | sim |  |  |  |
+| 17 | `file_type` | `text` | sim |  |  |  |
+| 18 | `uploaded_by_side` | `text` | sim |  |  |  |
 
 
 ## Constraints

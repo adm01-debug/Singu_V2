@@ -205,7 +205,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.abm_accounts](tables/public/abm_accounts.md) | table | sim | 4 | 15 | não |  |
 | [public.abm_buying_committee](tables/public/abm_buying_committee.md) | table | sim | 4 | 13 | não |  |
 | [public.abm_campaigns](tables/public/abm_campaigns.md) | table | sim | 4 | 14 | não |  |
-| [public.abm_whitespace_opportunities](tables/public/abm_whitespace_opportunities.md) | table | sim | 4 | 12 | não |  |
+| [public.abm_whitespace_opportunities](tables/public/abm_whitespace_opportunities.md) | table | sim | 4 | 21 | não |  |
 | [public.access_blocked_log](tables/public/access_blocked_log.md) | table | sim | 3 | 17 | não | SINGU: Log append-only de bloqueios de acesso (brute force, IP, geo, device). Base para dashboards de segurança. |
 | [public.access_security_settings](tables/public/access_security_settings.md) | table | sim | 5 | 23 | não | SINGU: Config de segurança por usuário (MFA, IP whitelist, device trust, password policy, brute force thresholds). |
 | [public.achievements](tables/public/achievements.md) | table | sim | 1 | 6 | não |  |
@@ -268,7 +268,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.closing_score_config](tables/public/closing_score_config.md) | table | sim | 2 | 10 | não | Configuração dos fatores que compõem o score de fechamento |
 | [public.cnaes](tables/public/cnaes.md) | table | sim | 4 | 8 | não | Catálogo oficial de CNAEs da Receita Federal. Fonte de verdade para códigos e descrições. |
 | [public.cnpj_cache](tables/public/cnpj_cache.md) | table | sim | 1 | 22 | não |  |
-| [public.coaching_scorecards](tables/public/coaching_scorecards.md) | table | sim | 4 | 9 | não |  |
+| [public.coaching_scorecards](tables/public/coaching_scorecards.md) | table | sim | 4 | 17 | não |  |
 | [public.cognitive_bias_history](tables/public/cognitive_bias_history.md) | table | sim | 8 | 13 | não | SINGU: Vieses cognitivos detectados em contatos para estratégias de vendas. |
 | [public.commission_rules](tables/public/commission_rules.md) | table | sim | 3 | 10 | não |  |
 | [public.commissions](tables/public/commissions.md) | table | sim | 5 | 11 | não |  |
@@ -302,11 +302,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_business_context](tables/public/contact_business_context.md) | table | sim | 4 | 9 | não |  |
 | [public.contact_cadence](tables/public/contact_cadence.md) | table | sim | 8 | 11 | não | SINGU: Cadência ideal de contato por lead/cliente. Auto-remind e next_contact_due. |
 | [public.contact_cadence_audit](tables/public/contact_cadence_audit.md) | table | sim | 1 | 9 | não |  |
-| [public.contact_communication_style](tables/public/contact_communication_style.md) | table | sim | 2 | 20 | não |  |
+| [public.contact_communication_style](tables/public/contact_communication_style.md) | table | sim | 3 | 20 | não |  |
 | [public.contact_decision_making](tables/public/contact_decision_making.md) | table | sim | 4 | 9 | não |  |
 | [public.contact_education](tables/public/contact_education.md) | table | sim | 2 | 15 | não | Formacao academica do contato (multipla). Guarda a fonte e a data do dado (linkedin/importacao/manual). |
 | [public.contact_emails](tables/public/contact_emails.md) | table | sim | 7 | 12 | não | Endereços de e-mail associados a contatos, permitindo múltiplos e-mails tipados e sinalização de principal/verificado. Cada registro referencia public.contacts.id. |
-| [public.contact_eq_scores](tables/public/contact_eq_scores.md) | table | sim | 2 | 25 | não | Scores de Inteligência Emocional (EQ) dos contatos - 4 pilares de Goleman |
+| [public.contact_eq_scores](tables/public/contact_eq_scores.md) | table | sim | 3 | 25 | não | Scores de Inteligência Emocional (EQ) dos contatos - 4 pilares de Goleman |
 | [public.contact_family_history](tables/public/contact_family_history.md) | table | sim | 2 | 5 | não |  |
 | [public.contact_influence](tables/public/contact_influence.md) | table | sim | 4 | 8 | não |  |
 | [public.contact_metaprograms](tables/public/contact_metaprograms.md) | table | sim | 4 | 15 | não |  |
@@ -320,7 +320,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contact_preferences_audit](tables/public/contact_preferences_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.contact_professional_history](tables/public/contact_professional_history.md) | table | sim | 2 | 15 | não | Historico profissional do contato (multiplas empresas/cargos). Guarda a fonte e a data do dado. |
 | [public.contact_rapport_strategy](tables/public/contact_rapport_strategy.md) | table | sim | 4 | 15 | não |  |
-| [public.contact_relatives](tables/public/contact_relatives.md) | table | sim | 9 | 15 | não | SINGU: Familiares e relacionados do contato para estratégias de rapport. |
+| [public.contact_relatives](tables/public/contact_relatives.md) | table | sim | 9 | 16 | não | SINGU: Familiares e relacionados do contato para estratégias de rapport. |
 | [public.contact_relatives_audit](tables/public/contact_relatives_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.contact_report_overrides](tables/public/contact_report_overrides.md) | table | sim | 3 | 6 | não |  |
 | [public.contact_sensitive_personal_data](tables/public/contact_sensitive_personal_data.md) | table | sim | 2 | 25 | não | Dado pessoal sensivel do contato (LGPD art. 11). Hoje: religiao. Tabela separada de contacts para nao aparecer em listas, exportacoes ou consultas amplas. Valor so existe com consentimento (data e forma) registrado. Visivel apenas ao dono da carteira e ao gestor. |
@@ -354,7 +354,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.custom_fields](tables/public/custom_fields.md) | table | sim | 5 | 13 | não |  |
 | [public.custom_reports](tables/public/custom_reports.md) | table | sim | 4 | 12 | não | Relatórios personalizados (save_custom_report / get_available_reports / run_custom_report). user_id NULL só por service_role (visível só a admin). |
 | [public.customer_events](tables/public/customer_events.md) | table | sim | 5 | 13 | não | Todos os eventos do ciclo de vida do cliente |
-| [public.customer_health_scores](tables/public/customer_health_scores.md) | table | sim | 1 | 13 | não |  |
+| [public.customer_health_scores](tables/public/customer_health_scores.md) | table | sim | 2 | 14 | não |  |
 | [public.customer_ownership_history](tables/public/customer_ownership_history.md) | table | sim | 8 | 17 | não | Histórico de qual vendedor foi dono de cada cliente |
 | [public.customer_purchases](tables/public/customer_purchases.md) | table | sim | 2 | 12 | não |  |
 | [public.customer_rotation_state](tables/public/customer_rotation_state.md) | table | sim | 5 | 15 | não |  |
@@ -371,23 +371,23 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.deal_room_activities](tables/public/deal_room_activities.md) | table | sim | 1 | 8 | não |  |
 | [public.deal_room_comments](tables/public/deal_room_comments.md) | table | sim | 1 | 7 | não |  |
 | [public.deal_room_documents](tables/public/deal_room_documents.md) | table | sim | 1 | 11 | não |  |
-| [public.deal_room_milestones](tables/public/deal_room_milestones.md) | table | sim | 1 | 13 | não |  |
-| [public.deal_room_stakeholders](tables/public/deal_room_stakeholders.md) | table | sim | 1 | 13 | não |  |
-| [public.deal_rooms](tables/public/deal_rooms.md) | table | sim | 1 | 19 | não |  |
+| [public.deal_room_milestones](tables/public/deal_room_milestones.md) | table | sim | 1 | 21 | não |  |
+| [public.deal_room_stakeholders](tables/public/deal_room_stakeholders.md) | table | sim | 1 | 18 | não |  |
+| [public.deal_rooms](tables/public/deal_rooms.md) | table | sim | 1 | 23 | não |  |
 | [public.deal_velocity_analysis](tables/public/deal_velocity_analysis.md) | table | sim | 3 | 15 | não | Análise de velocidade de fechamento de deals |
 | [public.deals](tables/public/deals.md) | table | sim | 9 | 17 | não | Registro de oportunidade de venda do CRM. Cada linha representa um negócio vinculado opcionalmente a uma empresa e a um contato, com valor, etapa, probabilidade e previsão de fechamento. O status possui domínio fechado e os itens do negócio são relacionados em public.deal_items. Chaves principais: id; company_id → public.companies.id; contact_id → public.contacts.id; user_id → public.profiles.id; loss_reason_id → public.loss_reasons.id. |
 | [public.decision_criteria](tables/public/decision_criteria.md) | table | sim | 8 | 10 | não | SINGU: Critérios que o contato usa para decidir compras (preço, qualidade, confiança). |
 | [public.device_login_notifications](tables/public/device_login_notifications.md) | table | sim | 5 | 14 | não | SINGU: Notificações enviadas em eventos de login anômalos. Trackeia resposta do usuário (trusted/reported_fraud). |
 | [public.digest_history](tables/public/digest_history.md) | table | sim | 2 | 21 | não | Histórico de digests enviados |
-| [public.disc_analysis_history](tables/public/disc_analysis_history.md) | table | sim | 8 | 23 | não | SINGU: Histórico de análises DISC por contato. Cada registro = 1 análise (manual ou IA). FK contacts(id). |
+| [public.disc_analysis_history](tables/public/disc_analysis_history.md) | table | sim | 8 | 24 | não | SINGU: Histórico de análises DISC por contato. Cada registro = 1 análise (manual ou IA). FK contacts(id). |
 | [public.disc_analysis_history_audit](tables/public/disc_analysis_history_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.disc_approach_recommendations](tables/public/disc_approach_recommendations.md) | table | sim | 2 | 13 | não | Recomendações estratégicas de abordagem por perfil DISC |
-| [public.disc_assessments](tables/public/disc_assessments.md) | table | sim | 2 | 20 | não | SINGU: Avaliações DISC realizadas para contatos |
+| [public.disc_assessments](tables/public/disc_assessments.md) | table | sim | 3 | 20 | não | SINGU: Avaliações DISC realizadas para contatos |
 | [public.disc_communication_logs](tables/public/disc_communication_logs.md) | table | sim | 8 | 12 | não | SINGU: Logs de comunicação adaptada ao perfil DISC. Registra se vendedor seguiu as dicas. |
 | [public.disc_conversion_metrics](tables/public/disc_conversion_metrics.md) | table | sim | 9 | 17 | não | SINGU: Métricas agregadas de conversão por perfil DISC. Dados periódicos. |
 | [public.disc_profile_config](tables/public/disc_profile_config.md) | table | sim | 2 | 51 | não | SINGU: Configuração e características de cada perfil DISC |
 | [public.disc_templates](tables/public/disc_templates.md) | table | sim | 4 | 15 | não | Templates de comunicação adaptados por perfil DISC |
-| [public.document_signatures](tables/public/document_signatures.md) | table | sim | 8 | 36 | não | SINGU: Assinaturas eletrônicas de documentos com multi-signer, ordering, tracking completo (IP, device, location) e métodos variados. |
+| [public.document_signatures](tables/public/document_signatures.md) | table | sim | 8 | 37 | não | SINGU: Assinaturas eletrônicas de documentos com multi-signer, ordering, tracking completo (IP, device, location) e métodos variados. |
 | [public.document_templates](tables/public/document_templates.md) | table | sim | 8 | 16 | não | SINGU: Templates reutilizáveis de documentos (contratos, propostas, NDAs) com variáveis substituíveis. |
 | [public.document_views](tables/public/document_views.md) | table | sim | 6 | 21 | não | SINGU: Rastreamento granular de visualizações de documentos (páginas vistas, duração, downloads, geo). |
 | [public.documents](tables/public/documents.md) | table | sim | 5 | 17 | não |  |
@@ -449,17 +449,17 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.interactions_audit](tables/public/interactions_audit.md) | table | sim | 1 | 9 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 5 | 12 | não | SINGU: IPs/CIDRs permitidos por usuário. Usado se access_security_settings.ip_whitelist_enabled=true. |
 | [public.knowledge_base_articles](tables/public/knowledge_base_articles.md) | table | sim | 5 | 20 | não | SINGU: Artigos da base de conhecimento público/interno. search_vector para busca full-text. Workflow draft→published→archived. |
-| [public.landing_page_submissions](tables/public/landing_page_submissions.md) | table | sim | 6 | 29 | não | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. |
+| [public.landing_page_submissions](tables/public/landing_page_submissions.md) | table | sim | 7 | 29 | não | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. |
 | [public.landing_pages](tables/public/landing_pages.md) | table | sim | 7 | 29 | não | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. |
 | [public.lead_assignments](tables/public/lead_assignments.md) | table | sim | 9 | 23 | não | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. |
-| [public.lead_magnet_downloads](tables/public/lead_magnet_downloads.md) | table | sim | 2 | 10 | não |  |
+| [public.lead_magnet_downloads](tables/public/lead_magnet_downloads.md) | table | sim | 3 | 10 | não |  |
 | [public.lead_magnets](tables/public/lead_magnets.md) | table | sim | 2 | 16 | não |  |
 | [public.lead_routing_rules](tables/public/lead_routing_rules.md) | table | sim | 9 | 16 | não | SINGU: Regras configuráveis de roteamento de leads (round-robin, ponderado, por território/indústria/fonte). Prioridade define ordem de avaliação. role_filter e team_pool definem o universo elegível. |
 | [public.lead_score_config](tables/public/lead_score_config.md) | table | sim | 7 | 16 | não | SINGU: Config de pesos e thresholds do lead scoring por usuário. Soma dos 4 pesos = 1.00. Thresholds ordenados crescente. |
 | [public.lead_score_history](tables/public/lead_score_history.md) | table | sim | 3 | 16 | não |  |
 | [public.lead_score_recompute_queue](tables/public/lead_score_recompute_queue.md) | table | sim | 2 | 6 | não |  |
-| [public.lead_score_rules](tables/public/lead_score_rules.md) | table | sim | 4 | 9 | não |  |
-| [public.lead_score_threshold_automations](tables/public/lead_score_threshold_automations.md) | table | sim | 4 | 15 | não |  |
+| [public.lead_score_rules](tables/public/lead_score_rules.md) | table | sim | 4 | 11 | não |  |
+| [public.lead_score_threshold_automations](tables/public/lead_score_threshold_automations.md) | table | sim | 4 | 18 | não |  |
 | [public.lead_score_threshold_log](tables/public/lead_score_threshold_log.md) | table | sim | 2 | 11 | não |  |
 | [public.lead_score_thresholds](tables/public/lead_score_thresholds.md) | table | sim | 4 | 6 | não |  |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 8 | 23 | não | SINGU: Score atual de lead por contato. 4 dimensões ponderadas (Engagement 30%, Fit 20%, Intent 25%, Relationship 25%). Grade automática. 1 registro por contato. Série temporal em lead_score_history. |
@@ -478,9 +478,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.meetings](tables/public/meetings.md) | table | sim | 5 | 18 | não |  |
 | [public.message_templates](tables/public/message_templates.md) | table | sim | 1 | 12 | não |  |
 | [public.metaprogram_analysis](tables/public/metaprogram_analysis.md) | table | sim | 8 | 32 | não | SINGU: Análise de metaprogramas PNL (Toward/Away, Internal/External, Options/Procedures). |
+| [public.migration_password_reset_log](tables/public/migration_password_reset_log.md) | table | sim | 1 | 12 | não |  |
 | [public.model_pricing_v2](tables/public/model_pricing_v2.md) | table | sim | 1 | 11 | não |  |
 | [public.mql_classifications](tables/public/mql_classifications.md) | table | sim | 1 | 14 | não |  |
-| [public.mql_criteria](tables/public/mql_criteria.md) | table | sim | 1 | 11 | não |  |
+| [public.mql_criteria](tables/public/mql_criteria.md) | table | sim | 1 | 20 | não |  |
 | [public.neuro_behavioral_history](tables/public/neuro_behavioral_history.md) | table | sim | 2 | 10 | não |  |
 | [public.neuro_pnl_sessions](tables/public/neuro_pnl_sessions.md) | table | sim | 3 | 13 | não |  |
 | [public.nlp_extractions](tables/public/nlp_extractions.md) | table | sim | 2 | 12 | não |  |
@@ -522,7 +523,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 7 | 13 | não |  |
 | [public.quick_notes](tables/public/quick_notes.md) | table | sim | 6 | 9 | não |  |
 | [public.ragas_scores](tables/public/ragas_scores.md) | table | sim | 2 | 15 | não |  |
-| [public.rapport_score_history](tables/public/rapport_score_history.md) | table | sim | 2 | 15 | não |  |
+| [public.rapport_score_history](tables/public/rapport_score_history.md) | table | sim | 3 | 15 | não |  |
 | [public.rate_limit_windows](tables/public/rate_limit_windows.md) | table | sim | 1 | 4 | não |  |
 | [public.redistribution_log](tables/public/redistribution_log.md) | table | sim | 5 | 19 | não | SINGU: Log append-only de redistribuições de carteira. Cada linha = 1 transferência de lead de um vendedor para outro, com motivo (inatividade, férias, cap excedido, manual, etc). Base para auditoria e analytics de rotação. |
 | [public.reframing_analysis](tables/public/reframing_analysis.md) | table | sim | 3 | 13 | não |  |
@@ -539,7 +540,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.rfm_segment_config](tables/public/rfm_segment_config.md) | table | sim | 5 | 28 | não | SINGU: Configuração dos segmentos RFM |
 | [public.rodizio_distribuicao_staging](tables/public/rodizio_distribuicao_staging.md) | table | sim | 4 | 12 | não |  |
 | [public.rodizio_execucoes](tables/public/rodizio_execucoes.md) | table | sim | 3 | 12 | não |  |
-| [public.role_permissions](tables/public/role_permissions.md) | table | sim | 4 | 4 | não |  |
+| [public.role_permissions](tables/public/role_permissions.md) | table | sim | 4 | 5 | não |  |
 | [public.rpc_perf_samples](tables/public/rpc_perf_samples.md) | table | sim | 1 | 4 | não |  |
 | [public.rpc_plan_snapshots](tables/public/rpc_plan_snapshots.md) | table | sim | 2 | 9 | não |  |
 | [public.sales](tables/public/sales.md) | table | sim | 2 | 13 | não | Registro simplificado de venda/atividade comercial legado, com nome de cliente e produto como snapshots textuais, valor e estado do ciclo comercial. Não confundir com public.deals, que é a entidade de oportunidade vinculada a company/contact. PK: id; salesperson_id → public.salespeople.id; deleted_by → auth.users.id. |
@@ -570,9 +571,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sequence_enrollments](tables/public/sequence_enrollments.md) | table | sim | 6 | 19 | não | SINGU: Matrículas de contatos em sequências. Pause automático on reply / on meeting_booked. 1 por contato por sequência (unique). |
 | [public.sequence_events](tables/public/sequence_events.md) | table | sim | 3 | 9 | não |  |
 | [public.sequence_send_log](tables/public/sequence_send_log.md) | table | sim | 2 | 16 | não |  |
-| [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 5 | 22 | não | SINGU: Passos individuais de uma sequência. Ordem via step_number. Delay em dias+horas. Canal: email/whatsapp/sms/call/linkedin/task/wait. |
-| [public.sequences](tables/public/sequences.md) | table | sim | 5 | 20 | não | SINGU: Sequências (cadências) multi-canal de contato. Mãe dos steps individuais em sequence_steps. |
-| [public.shared_interests](tables/public/shared_interests.md) | table | sim | 2 | 14 | não |  |
+| [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 6 | 22 | não | SINGU: Passos individuais de uma sequência. Ordem via step_number. Delay em dias+horas. Canal: email/whatsapp/sms/call/linkedin/task/wait. |
+| [public.sequences](tables/public/sequences.md) | table | sim | 5 | 30 | não | SINGU: Sequências (cadências) multi-canal de contato. Mãe dos steps individuais em sequence_steps. |
+| [public.shared_interests](tables/public/shared_interests.md) | table | sim | 3 | 14 | não |  |
 | [public.sla_rules](tables/public/sla_rules.md) | table | sim | 3 | 9 | não |  |
 | [public.sla_violations](tables/public/sla_violations.md) | table | sim | 6 | 10 | não |  |
 | [public.sleight_of_mouth_examples](tables/public/sleight_of_mouth_examples.md) | table | sim | 2 | 11 | não |  |
@@ -611,7 +612,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tasks](tables/public/tasks.md) | table | sim | 4 | 17 | não |  |
 | [public.territories](tables/public/territories.md) | table | sim | 4 | 9 | não |  |
 | [public.territory_assignments](tables/public/territory_assignments.md) | table | sim | 6 | 4 | não |  |
-| [public.ticket_comments](tables/public/ticket_comments.md) | table | sim | 5 | 10 | não | SINGU: Comentários/mensagens em tickets. is_internal=true = nota privada (não visível ao cliente). |
+| [public.ticket_comments](tables/public/ticket_comments.md) | table | sim | 6 | 10 | não | SINGU: Comentários/mensagens em tickets. is_internal=true = nota privada (não visível ao cliente). |
 | [public.trigger_ab_tests](tables/public/trigger_ab_tests.md) | table | sim | 8 | 33 | não |  |
 | [public.trigger_bundles](tables/public/trigger_bundles.md) | table | sim | 8 | 28 | não | SINGU: Combinações pré-configuradas de gatilhos mentais |
 | [public.trigger_channel_effectiveness](tables/public/trigger_channel_effectiveness.md) | table | sim | 8 | 23 | não |  |
@@ -622,7 +623,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.trigger_usage_log](tables/public/trigger_usage_log.md) | table | sim | 2 | 15 | não | SINGU: Log de uso de gatilhos mentais e seus resultados |
 | [public.uapi_sessions](tables/public/uapi_sessions.md) | table | sim | 1 | 28 | não | Sessões UAPI Lalamove - tokens e credenciais para integração com br-uapi.lalamove.com |
 | [public.user_badges](tables/public/user_badges.md) | table | sim | 6 | 4 | não |  |
-| [public.user_contacts_link](tables/public/user_contacts_link.md) | table | sim | 2 | 6 | não | SINGU: Vínculo de permissão entre usuários e contatos compartilhados |
+| [public.user_contacts_link](tables/public/user_contacts_link.md) | table | sim | 3 | 6 | não | SINGU: Vínculo de permissão entre usuários e contatos compartilhados |
 | [public.user_disc_profile](tables/public/user_disc_profile.md) | table | sim | 2 | 13 | não | SINGU: Perfil DISC do próprio usuário/vendedor |
 | [public.user_goals](tables/public/user_goals.md) | table | sim | 6 | 12 | não |  |
 | [public.user_known_devices](tables/public/user_known_devices.md) | table | sim | 5 | 18 | não | SINGU: Dispositivos conhecidos por usuário. Trust flag permite bypass de verificações extras. Revoke imediato em caso de comprometimento. |
@@ -631,7 +632,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.users](tables/public/users.md) | table | sim | 6 | 16 | não | Usuários/colaboradores sincronizados do Bitrix24 |
 | [public.vak_analysis_history](tables/public/vak_analysis_history.md) | table | sim | 8 | 28 | não | SINGU: Histórico de análises VAK (Visual/Auditivo/Cinestésico/Digital) por contato. Cada registro = 1 análise (manual, AI automática via keyword_match em vak_keywords, ou voice_analysis). Espelha o padrão de disc_analysis_history e eq_analysis_history. |
 | [public.vak_keywords](tables/public/vak_keywords.md) | table | sim | 2 | 8 | não | Dicionário de palavras-chave por modalidade VAK para detecção automática |
-| [public.vak_profiles](tables/public/vak_profiles.md) | table | sim | 2 | 16 | não | SINGU: Perfis VAK (Visual, Auditivo, Cinestésico) dos contatos |
+| [public.vak_profiles](tables/public/vak_profiles.md) | table | sim | 3 | 16 | não | SINGU: Perfis VAK (Visual, Auditivo, Cinestésico) dos contatos |
 | [public.validacoes_ic](tables/public/validacoes_ic.md) | table | sim | 1 | 11 | não | Fila da Inteligência Comercial: empresa nova do vendedor sem compra em 6 meses; 7 dias para validar (dono, 06/12/2026). |
 | [public.validation_queue](tables/public/validation_queue.md) | table | sim | 3 | 12 | não |  |
 | [public.visit_checkins](tables/public/visit_checkins.md) | table | sim | 5 | 22 | não | SINGU: Check-ins de visitas presenciais com GPS (lat/long/accuracy), duração computada, fotos e outcome. duration_minutes é computed. |
@@ -650,7 +651,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.whatsapp_transcriptions](tables/public/whatsapp_transcriptions.md) | table | sim | 1 | 7 | não |  |
 | [public.win_loss_insights](tables/public/win_loss_insights.md) | table | sim | 3 | 11 | não |  |
 | [public.win_loss_reasons](tables/public/win_loss_reasons.md) | table | sim | 1 | 9 | não |  |
-| [public.win_loss_records](tables/public/win_loss_records.md) | table | sim | 1 | 15 | não |  |
+| [public.win_loss_records](tables/public/win_loss_records.md) | table | sim | 1 | 20 | não |  |
 | [public.workspace_accounts](tables/public/workspace_accounts.md) | table | sim | 2 | 30 | não |  |
 | [public.xbz_upload_mapping](tables/public/xbz_upload_mapping.md) | table | sim | 1 | 8 | não | Rastreia requisições pg_net para upload de imagens XBZ ao Cloudflare Images |
 | [singu_migration._checklist](tables/singu_migration/checklist.md) | table | não | 0 | 10 | não | Controle de progresso da migração SINGU. Cada linha = 1 tabela ou 1 operação estrutural. |

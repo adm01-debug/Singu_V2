@@ -56,7 +56,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| bloqueia_exclusao | BEFORE | DELETE | ROW | enabled | public.bloqueia_exclusao_de_interacao |
+| bloqueia_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.bloqueia_exclusao_de_interacao |
 
 
 ## Grants

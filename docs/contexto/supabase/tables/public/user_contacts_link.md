@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -68,6 +68,16 @@
 | roles | authenticated |
 | USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
+
+### `user_contacts_link_owner_rw`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 
 ## Triggers

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d37c30796b9b19897a5ed6338ef273d90bdacf8` (2026-12-10T21:55:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3c420d8fb0a24f0fe4ad539d29c1a08b546f9d36` (2026-12-11T00:45:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4748 |
 | arquivos_codigo | 2878 |
-| linhas_codigo | 502403 |
+| linhas_codigo | 502424 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34399 nós · 55339 arestas · 3639 comunidades · grafo do commit `8d37c307`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (535), ref_hooks (529), ref_components (373), Iniciado e parado no meio (360) (361), ref_lib (330), ref_types (319), functions/_shared/auth.ts (313), framer-motion (311), date-fns (294), lucide-react (289), react-router-dom (274)
+- 34401 nós · 55345 arestas · 3677 comunidades · grafo do commit `3c420d8f`
+- comunidades maiores: ref_hooks (881), @tanstack/react-query (812), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (418), Iniciado e parado no meio (360) (361), ref_lib (356), useAuth (336), framer-motion (330), ref_components (302), ref_types (294), date-fns (286), functions/_shared/auth.ts (268)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -528,7 +528,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (25)
 - src/components/layout/AppSidebar.tsx (24)
 - supabase/functions/external-data/tables.ts (23)
-- .github/workflows/ci.yml (21)
+- .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (19)
 - scripts/automation.config.json (15)
 - docs/qa/security-definer-audit.md (12)
@@ -664,6 +664,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `3c420d8` fix(e2e): reautentica quando a rota protegida cai em /auth (#644)
+- 2026-12-11 `bbee934` fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)
 - 2026-12-10 `8d37c30` fix(interacoes): tira a opção de excluir interação da tela (#643)
 - 2026-12-10 `11f8c3d` fix(e2e): espera a rota montar em vez do evento load (#640)
 - 2026-12-10 `a4141be` fix(lgpd): interações nunca são apagadas (regra do dono) (#642)
@@ -677,8 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `01f4b2c` fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)
 - 2026-12-09 `0317bf2` feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)
 - 2026-12-09 `a155ca7` feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)
-- 2026-12-09 `4c8cefa` feat(whaticket): arquivo completo das conversas com timeline por contato (#605)
-- 2026-12-09 `060b082` feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

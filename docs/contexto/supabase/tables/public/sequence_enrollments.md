@@ -45,7 +45,7 @@
 |---|---|---|---|---|---|
 | sequence_enrollments_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sequence_enrollments_sequence_id_fkey | FOREIGN KEY | `FOREIGN KEY (sequence_id) REFERENCES sequences(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| sequence_enrollments_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'paused'::text, 'completed'::text, 'cancelled'::text, 'failed'::text, 'replied'::text, 'meeting_booked'::text]))` |  |  | sim |
+| sequence_enrollments_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'bounced'::text, 'cancelled'::text, 'completed'::text, 'failed'::text, 'meeting_booked'::text, 'paused'::text, 'replied'::text, 'unsubscribed'::text]))` |  |  | sim |
 | unique_enrollment | UNIQUE | `UNIQUE (sequence_id, contact_id)` |  |  | sim |
 
 

@@ -4,9 +4,9 @@ CREATE OR REPLACE FUNCTION public.find_companies_by_cor(p_cor cor_grupo)
  STABLE
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-    SELECT c.id, c.title, c.cnpj, c.cores_marca, c.status
+    SELECT c.id, c.nome_crm, c.cnpj, c.cores_marca, c.status
     FROM companies c
     WHERE ARRAY[p_cor] <@ c.cores_marca
       AND c.deleted_at IS NULL
-    ORDER BY c.title;
+    ORDER BY c.nome_crm;
 $function$

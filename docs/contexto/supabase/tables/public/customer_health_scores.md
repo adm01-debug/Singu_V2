@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -29,6 +29,7 @@
 | 11 | `opportunities` | `jsonb` | sim | `'[]'::jsonb` |  |  |
 | 12 | `recommended_actions` | `jsonb` | sim | `'[]'::jsonb` |  |  |
 | 13 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 14 | `user_id` | `uuid` | sim | `auth.uid()` |  |  |
 
 
 ## Constraints
@@ -46,10 +47,22 @@
 |---|---|---|---|---|---|---|
 | customer_health_scores_company_id_score_date_key | btree | company_id, score_date | sim | sim |  | `CREATE UNIQUE INDEX customer_health_scores_company_id_score_date_key ON public.customer_health_scores USING btree (company_id, score_date)` |
 | customer_health_scores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX customer_health_scores_pkey ON public.customer_health_scores USING btree (id)` |
+| idx_chs_company | btree | company_id | não | sim |  | `CREATE INDEX idx_chs_company ON public.customer_health_scores USING btree (company_id)` |
+| idx_chs_user | btree | user_id | não | sim |  | `CREATE INDEX idx_chs_user ON public.customer_health_scores USING btree (user_id)` |
 | idx_customer_health_scores_company_id | btree | company_id | não | sim |  | `CREATE INDEX idx_customer_health_scores_company_id ON public.customer_health_scores USING btree (company_id)` |
 
 
 ## Policies (RLS)
+
+### `customer_health_scores_owner_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 ### `customer_health_scores_owner_or_admin_mfa_select`
 

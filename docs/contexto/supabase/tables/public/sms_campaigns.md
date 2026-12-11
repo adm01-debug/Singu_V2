@@ -46,7 +46,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | sms_campaigns_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sms_campaigns_status_check | CHECK | `CHECK (status = ANY (ARRAY['draft'::text, 'scheduled'::text, 'sending'::text, 'sent'::text, 'paused'::text, 'cancelled'::text, 'failed'::text]))` |  |  | sim |
+| sms_campaigns_status_check | CHECK | `CHECK (status = ANY (ARRAY['cancelled'::text, 'draft'::text, 'failed'::text, 'paused'::text, 'scheduled'::text, 'sending'::text, 'sent'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

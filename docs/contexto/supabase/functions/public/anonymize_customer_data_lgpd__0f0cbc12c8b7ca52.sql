@@ -23,6 +23,7 @@ BEGIN
   -- Não altera `status`: o gatilho trg_create_deal_on_qualification compara com o valor 'qualificado',
   -- que não existe no enum company_status, e faz qualquer mudança de status falhar.
 
+
   DELETE FROM company_emails WHERE company_id = p_company_id;
   DELETE FROM company_phones WHERE company_id = p_company_id;
 

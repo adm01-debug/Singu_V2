@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -44,6 +44,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_tc_ticket | btree | ticket_id, created_at | não | sim |  | `CREATE INDEX idx_tc_ticket ON public.ticket_comments USING btree (ticket_id, created_at)` |
 | idx_ticket_comments_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_ticket_comments_user_id ON public.ticket_comments USING btree (user_id)` |
 | ticket_comments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ticket_comments_pkey ON public.ticket_comments USING btree (id)` |
 
@@ -99,6 +100,16 @@
 | roles | authenticated |
 | USING | `(( SELECT auth.uid() AS uid) = user_id)` |
 | WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+
+### `ticket_comments_owner_all`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = auth.uid())` |
 
 
 ## Triggers

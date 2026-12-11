@@ -142,6 +142,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| bloqueia_exclusao | BEFORE | DELETE | ROW | enabled | public.bloqueia_exclusao_de_interacao |
+| bloqueia_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.bloqueia_exclusao_de_interacao |
 | set_updated_at_whatsapp_messages | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_enqueue_bpr_whatsapp | AFTER | INSERT | ROW | enabled | public.enqueue_behavioral_profile_regen |
 | trg_whatsapp_messages_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |

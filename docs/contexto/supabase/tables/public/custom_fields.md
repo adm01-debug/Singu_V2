@@ -37,7 +37,7 @@
 |---|---|---|---|---|---|
 | custom_fields_entity_type_check | CHECK | `CHECK (entity_type = ANY (ARRAY['company'::text, 'contact'::text, 'deal'::text, 'proposal'::text]))` |  |  | sim |
 | custom_fields_entity_type_field_name_key | UNIQUE | `UNIQUE (entity_type, field_name)` |  |  | sim |
-| custom_fields_field_type_check | CHECK | `CHECK (field_type = ANY (ARRAY['text'::text, 'number'::text, 'date'::text, 'boolean'::text, 'select'::text, 'multiselect'::text, 'url'::text, 'email'::text, 'phone'::text]))` |  |  | sim |
+| custom_fields_field_type_check | CHECK | `CHECK (field_type = ANY (ARRAY['boolean'::text, 'date'::text, 'email'::text, 'multiselect'::text, 'number'::text, 'phone'::text, 'select'::text, 'text'::text, 'url'::text]))` |  |  | sim |
 | custom_fields_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

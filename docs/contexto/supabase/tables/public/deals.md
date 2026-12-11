@@ -47,7 +47,7 @@
 | deals_loss_reason_id_fkey | FOREIGN KEY | `FOREIGN KEY (loss_reason_id) REFERENCES loss_reasons(id)` | NO ACTION | NO ACTION | sim |
 | deals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | deals_probabilidade_check | CHECK | `CHECK (probabilidade >= 0 AND probabilidade <= 100)` |  |  | sim |
-| deals_status_check | CHECK | `CHECK (status = ANY (ARRAY['aberto'::text, 'negociando'::text, 'proposta'::text, 'ganho'::text, 'perdido'::text, 'arquivado'::text]))` |  |  | sim |
+| deals_status_check | CHECK | `CHECK (status = ANY (ARRAY['aberto'::text, 'arquivado'::text, 'ganho'::text, 'lost'::text, 'negociando'::text, 'on_hold'::text, 'open'::text, 'perdido'::text, 'proposta'::text, 'won'::text]))` |  |  | sim |
 | deals_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
