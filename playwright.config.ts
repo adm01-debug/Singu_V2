@@ -7,6 +7,12 @@ export default defineConfig({
   // para /auth antes do listener SIGNED_IN). Com o padrao de 30s o proprio
   // beforeEach morria antes, e o job inteiro caia junto.
   timeout: process.env.CI ? 90_000 : 30_000,
+  // O `expect` padrao do Playwright e 5s. Em CI a SPA roda contra o Supabase de
+  // producao: uma pagina que dispara fetch pos-render (ex.: /contatos) pode
+  // levar mais de 5s apenas para montar o heading, e o teste morria por
+  // lentidao do backend, nao por regressao de UI. 20s mantem o teste sensivel a
+  // quebra real e imune a picos de latencia do banco.
+  expect: { timeout: process.env.CI ? 20_000 : 5_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

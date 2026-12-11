@@ -1,8 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 
 export async function openContactsTable(page: Page): Promise<void> {
-  await page.goto('/contatos?view=table');
-  await expect(page.getByRole('region', { name: 'Tabela de contatos' })).toBeVisible({ timeout: 15_000 });
+  const table = page.getByRole('region', { name: 'Tabela de contatos' });
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    await page.goto('/contatos?view=table');
+    try {
+      await expect(table).toBeVisible({ timeout: 15_000 });
+      return;
+    } catch (error) {
+      // Devolvido para /auth ou ainda sem render: recarrega a rota uma vez
+      // antes de reprovar, em vez de marcar falha de UI por lentidao.
+      if (attempt === 2 || !page.url().includes('/contatos')) throw error;
+    }
+  }
 }
 
 export async function requireContactRows(page: Page): Promise<void> {

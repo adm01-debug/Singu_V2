@@ -12,6 +12,7 @@
  * Roda com:  npx playwright test e2e/gap-modules-smoke.spec.ts
  */
 import { test, expect, type Page } from '@playwright/test';
+import { loginWithTestUser } from './support/auth';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -22,11 +23,7 @@ const NETWORK_FAILURE =
   /Fetch API cannot load|due to access control checks|Failed to fetch|NetworkError when attempting to fetch resource|Load failed|NS_BINDING_ABORTED/;
 
 async function login(page: Page) {
-  await page.goto(`${BASE}/auth`);
-  await page.getByLabel(/e-?mail/i).fill(EMAIL!);
-  await page.getByLabel(/^senha$/i).fill(PASS!);
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
+  await loginWithTestUser(page);
 }
 
 async function gotoComRetry(page: Page, url: string) {
