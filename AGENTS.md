@@ -73,6 +73,7 @@ Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`** (o padrão dá 403 em write;
 
 ## Banco, Edge Functions, CI e código
 
+- **Interações nunca são apagadas** (regra do dono, 10/12/2026): nada de DELETE/TRUNCATE/retenção em `interactions`, `interactions_audit`, `whatsapp_messages`, `call_logs`; o banco recusa. Detalhe em `docs/contexto/regras/manual/regras.md` §8.
 - Migration idempotente, rollback comentado, RLS em toda tabela nova, mutação crítica em `SECURITY DEFINER`. CI exige RLS + policy em 100% de `public.*`.
 - Edge function: `withAuth()`, `requireCronSecret()`, `requireWebhookSecret()`, `withAuthOrServiceRole()`; CORS scoped (wildcard só com ADR); imports `npm:pacote@versao`, nunca `esm.sh`; payload com Zod.
 - CI: ESLint `--max-warnings=0` (nova violação só com `eslint-disable-next-line <regra> -- <motivo>`), `npm audit --audit-level=high`, Playwright, matriz RLS, bundle size, Lighthouse.

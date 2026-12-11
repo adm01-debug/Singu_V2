@@ -143,6 +143,16 @@ Prospects e ex-clientes entram no **rodízio**:
   - **religião** como campo opcional. Por ser **dado pessoal sensível na LGPD (art. 11)**, junto com ela ficam registrados o consentimento do contato (sim/não), a data e a forma como ele foi obtido. Só vendedor e gestor da carteira veem esse campo. Não aparece em listas nem em exportação.
 - **Não apagar** as tabelas de fornecedores e transportadoras (`suppliers`, `carriers`, `supplier_*`, `carrier_*`). A recomendação BANC-006 da auditoria, de removê-las como "sistema estrangeiro", **contraria a decisão de 06/12/2026**.
 
+- **Interações nunca são apagadas (ordem do dono, 10/12/2026: "JAMAIS, PROIBIDO APAGAR").** Nenhuma interação
+  com cliente, fornecedor ou contato sai do Singu, por motivo nenhum: nem por idade, nem por retenção LGPD, nem
+  por limpeza, nem pela tela, nem por script, edge function ou cron. Vale para `interactions`,
+  `interactions_audit`, `whatsapp_messages` e `call_logs`, inclusive o histórico importado do Bitrix e do
+  WhaTicket. Conteúdo errado se corrige editando; pedido LGPD do titular se atende anonimizando (UPDATE), nunca
+  apagando. O banco recusa DELETE e TRUNCATE nessas tabelas (gatilho `bloqueia_exclusao`) e não aceita política
+  de retenção ativa para elas (`data_retention_policies_interacoes_nunca_apagadas`), migration
+  `20261210213000_retencao_mantem_historico_de_interacoes.sql`. Motivo: em 10/12/2026 a retenção de 3 anos
+  apagou 12.027 atividades do Bitrix, que foram restauradas pela auditoria.
+
 ## 9. Dúvidas em aberto
 - Pesquisa de existência: mostrar o nome do vendedor dono? Ter um botão "pedir ao gestor"?
 - Carteira inicial: usar a que já está no Singu (`customers.vendedor_id`, 12 vendedores)?

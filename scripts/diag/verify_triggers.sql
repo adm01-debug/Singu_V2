@@ -25,7 +25,7 @@ SELECT relationship_score AS score_atual FROM public.contacts WHERE id = :'cid2'
 SELECT public.calculate_relationship_metrics_internal(:'cid2');
 SELECT relationship_score = :score_atual AS score_preservado FROM public.contacts WHERE id = :'cid2';
 SELECT count(*) AS cadencias FROM public.contact_cadence WHERE contact_id = :'cid2' AND user_id = :'uid2';
-DELETE FROM public.interactions WHERE id IN (:'iid1', :'iid2', :'iid3', :'iid4');
+-- Interações nunca são apagadas (regra do dono, 10/12/2026): o ROLLBACK final desfaz as de teste.
 SELECT 'interacoes ok' AS status;
 UPDATE public.contacts SET relationship_score = 25 WHERE id = :'cid2' RETURNING relationship_stage;
 UPDATE public.contacts SET relationship_score = 5 WHERE id = :'cid2' RETURNING relationship_stage;

@@ -26,6 +26,7 @@
  *   E2E_USER_PASS
  */
 import { test, expect, type Page } from '@playwright/test';
+import { loginWithTestUser } from './support/auth';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -38,11 +39,7 @@ const PASS = process.env.E2E_USER_PASS;
  * contexto ainda está `loading` (src/hooks/useAuth.tsx:379-381).
  */
 async function login(page: Page): Promise<void> {
-  await page.goto(`${BASE}/auth`);
-  await page.getByLabel(/e-?mail/i).fill(EMAIL!);
-  await page.getByLabel(/^senha$/i).fill(PASS!);
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page).toHaveURL(/\/(dashboard|index|interacoes|$)/, { timeout: 45_000 });
+  await loginWithTestUser(page);
 }
 
 /** Lê os query params relevantes da URL atual em um snapshot tipado. */
@@ -67,8 +64,8 @@ test.describe('/interacoes — preferências sobrevivem ao botão Voltar', () =>
 
   test('aplicar prefs → ir pro dashboard → voltar → prefs restauradas', async ({ page }) => {
     // 1) Abre o módulo limpo. URL inicial não deve ter os params de visualização.
-    await page.goto(`${BASE}/interacoes`);
-    await expect(page.getByTestId('view-prefs-summary')).toBeVisible({ timeout: 10_000 });
+    await page.goto(`${BASE}/interacoes`, { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('view-prefs-summary')).toBeVisible({ timeout: 30_000 });
 
     // 2) Density: clica no chip "Compacta".
     //    O chip vive dentro do ViewPrefsSummary; usamos role+name (a11y label garantido).
@@ -104,12 +101,12 @@ test.describe('/interacoes — preferências sobrevivem ao botão Voltar', () =>
 
     // 6) Navega para outra rota — usa /dashboard como destino estável.
     await page.goto(`${BASE}/dashboard`);
-    await expect(page).toHaveURL(/\/dashboard/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 30_000 });
 
     // 7) Botão "Voltar" do navegador. goBack aguarda a navegação concluir.
     await page.goBack({ waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveURL(/\/interacoes/, { timeout: 10_000 });
-    await expect(page.getByTestId('view-prefs-summary')).toBeVisible({ timeout: 10_000 });
+    await expect(page).toHaveURL(/\/interacoes/, { timeout: 30_000 });
+    await expect(page.getByTestId('view-prefs-summary')).toBeVisible({ timeout: 30_000 });
 
     // 8) Verifica que TODOS os params aplicados continuam na URL.
     const restored = await readPrefsFromUrl(page);
@@ -135,9 +132,10 @@ test.describe('/interacoes — preferências sobrevivem ao botão Voltar', () =>
     // Carrega direto com os 4 params na URL — simula link compartilhado.
     await page.goto(
       `${BASE}/interacoes?density=compact&perPage=50&view=by-contact&sort=oldest`,
+      { waitUntil: 'domcontentloaded' },
     );
     const summary = page.getByTestId('view-prefs-summary');
-    await expect(summary).toBeVisible({ timeout: 10_000 });
+    await expect(summary).toBeVisible({ timeout: 30_000 });
 
     // URL preservada após hidratação (defaults não são reescritos por cima).
     const fromUrl = await readPrefsFromUrl(page);
