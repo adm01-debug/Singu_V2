@@ -22,7 +22,7 @@ else
   command -v docker >/dev/null || { echo "::warning::sem docker e sem POSTGRESQL_URL - testes de RBAC pulados"; exit 0; }
   NOME="singu_rbac_$$"
   docker run -d --rm --name "$NOME" -e POSTGRES_PASSWORD=x -e POSTGRES_DB=postgres postgres:16-alpine >/dev/null
-  limpar() { docker rm -f "$NOME" >/dev/null 2>&1 || true; }
+  limpar() { docker rm -f -v "$NOME" >/dev/null 2>&1 || true; }
   :
   # pg_isready pode passar antes de o initdb terminar; quem confirma e uma consulta de verdade
   pronto=0

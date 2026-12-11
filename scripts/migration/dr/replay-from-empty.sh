@@ -31,7 +31,7 @@ fi
 [ -d "$MIGRATIONS" ] || { echo "FALHA: $MIGRATIONS nao existe" >&2; exit 1; }
 [ -f "$STUB" ] || { echo "FALHA: stub ausente em $STUB" >&2; exit 1; }
 
-limpar() { docker rm -f "$CONTAINER" >/dev/null 2>&1 || true; }
+limpar() { docker rm -f -v "$CONTAINER" >/dev/null 2>&1 || true; }
 trap limpar EXIT
 
 echo "== subindo $IMAGEM como $CONTAINER"
