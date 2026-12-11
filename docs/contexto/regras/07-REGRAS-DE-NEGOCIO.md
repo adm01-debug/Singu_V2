@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `807d3f8599` · branch `main` · 2026-12-11 13:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cf09242d9f` · branch `main` · 2026-12-11 13:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1904,7 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +245 linhas — lista completa em `context.json` | | | |
+| … +246 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -7079,4 +7079,4 @@ _nenhum item encontrado_
 | - data limite opcional, mas se informada deve ser hoje ou no futuro. | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | * Tipos e validação (Zod) das RPCs da carteira do vendedor. Nomes de situação novos | `src/types/carteira.ts` |
 | Regra do pico-fim | `src/types/cognitive-biases.ts` |
-| … +259 linhas — lista completa em `context.json` | |
+| … +260 linhas — lista completa em `context.json` | |

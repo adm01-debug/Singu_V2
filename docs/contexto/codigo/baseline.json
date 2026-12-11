@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "807d3f859996e757e06a589c393153672e9ab6bb",
+  "commit": "cf09242d9feaea47146d28b0797a299388b8958c",
   "branch": "main",
-  "data_commit": "2026-12-11T10:31:53-03:00",
+  "data_commit": "2026-12-11T10:32:02-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "cf09242",
+    "data": "2026-12-11",
+    "assunto": "chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)"
+   },
+   {
+    "sha": "a75d96b",
+    "data": "2026-12-11",
+    "assunto": "fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)"
+   },
    {
     "sha": "807d3f8",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "23abc5d",
     "data": "2026-12-09",
     "assunto": "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)"
-   },
-   {
-    "sha": "f7b2aad",
-    "data": "2026-12-09",
-    "assunto": "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)"
-   },
-   {
-    "sha": "4d3b102",
-    "data": "2026-12-08",
-    "assunto": "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)"
    }
   ],
-  "arquivos_mudados_7d": 1143,
+  "arquivos_mudados_7d": 1145,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -210,12 +210,12 @@
     "mudancas": 23
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 19
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 19
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -230,16 +230,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 9
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4753,
+  "arquivos_total": 4755,
   "arquivos_codigo": 2880,
   "linhas_codigo": 502722,
   "rotas": 155,
@@ -326,7 +326,7 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 588,
-  "migrations": 1264,
+  "migrations": 1266,
   "cron_jobs": 54,
   "testes": 438,
   "workflows": 14,

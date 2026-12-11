@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `807d3f859996e757e06a589c393153672e9ab6bb` (2026-12-11T10:31:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf09242d9feaea47146d28b0797a299388b8958c` (2026-12-11T10:32:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2672), SQL (1473), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
+- linguagens: TypeScript (2672), SQL (1475), Markdown (180), Shell (151), JavaScript (150), Python (59), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4753 |
+| arquivos_total | 4755 |
 | arquivos_codigo | 2880 |
 | linhas_codigo | 502722 |
 | rotas | 155 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 508 |
 | edge_functions | 119 |
 | tabelas | 588 |
-| migrations | 1264 |
+| migrations | 1266 |
 | cron_jobs | 54 |
 | testes | 438 |
 | workflows | 14 |
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34424 nós · 55377 arestas · 3639 comunidades · grafo do commit `807d3f85`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (529), ref_hooks (513), lucide-react (380), Iniciado e parado no meio (360) (361), ref_lib (354), ref_types (316), useAuth (279), ref_npm_supabase (279), framer-motion (271), Planejado, nunca iniciado (263) (264), react-router-dom (259)
+- 34427 nós · 55378 arestas · 3634 comunidades · grafo do commit `cf09242d`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (529), ref_hooks (437), ref_components (423), Iniciado e parado no meio (360) (361), ref_lib (351), functions/_shared/auth.ts (338), framer-motion (325), ref_types (322), react (293), react-router-dom (283), useAuth (276)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -528,14 +528,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (25)
 - src/components/layout/AppSidebar.tsx (24)
 - supabase/functions/external-data/tables.ts (23)
-- .github/workflows/ci.yml (19)
 - src/app/lazyPages.tsx (19)
+- .github/workflows/ci.yml (18)
 - scripts/automation.config.json (15)
 - docs/qa/security-definer-audit.md (12)
 - tests/rls/security_definer_hardening.sql (11)
-- package-lock.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
-- package.json (9)
+- package-lock.json (9)
+- package.json (8)
 - src/pages/ContatoDetalhe.tsx (8)
 - supabase/config.toml (8)
 - docs/estado/06_INTEGRACOES.md (7)
@@ -664,6 +664,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `cf09242` chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)
+- 2026-12-11 `a75d96b` fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)
 - 2026-12-11 `807d3f8` fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)
 - 2026-12-11 `deb689e` feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)
 - 2026-12-11 `3c420d8` fix(e2e): reautentica quando a rota protegida cai em /auth (#644)
@@ -677,8 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `633a120` fix(rls): remove leitura aberta de tabelas de negocio (#626)
 - 2026-12-09 `979d661` fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)
 - 2026-12-09 `9001e3e` feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)
-- 2026-12-09 `b5ad689` feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)
-- 2026-12-09 `01f4b2c` fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
