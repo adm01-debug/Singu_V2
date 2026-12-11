@@ -74,7 +74,7 @@ interface ParceiroConfig {
   camposNome: string[];
   camposBusca: string[];
   campoTotal: string;
-  scores: Array<{ coluna: string; label: string }>;
+  scores: Array<{ coluna: string; label: string; peso?: number }>;
   views: {
     dashboard: string;
     porEstado: string;
@@ -98,10 +98,17 @@ export const PARCEIRO_CONFIG: Record<TipoParceiro, ParceiroConfig> = {
     camposNome: ['fornecedor', 'razao_social'],
     camposBusca: ['fornecedor', 'cnpj'],
     campoTotal: 'total_fornecedores',
+    /**
+     * DD-137: a nota do fornecedor e a media ponderada destes 5 componentes.
+     * `peso` bate com config_regras_negocio (fonte: migration 20261208200000).
+     * Entrega fica como informacao, fora da nota (peso 0).
+     */
     scores: [
-      { coluna: 'score_preco', label: 'Preço' },
-      { coluna: 'score_prazo', label: 'Prazo' },
-      { coluna: 'score_qualidade', label: 'Qualidade' },
+      { coluna: 'score_prazo', label: 'Prazo', peso: 30 },
+      { coluna: 'score_qualidade', label: 'Qualidade', peso: 25 },
+      { coluna: 'score_preco', label: 'Preço', peso: 20 },
+      { coluna: 'score_rapidez', label: 'Rapidez', peso: 15 },
+      { coluna: 'score_flexibilidade', label: 'Flexibilidade', peso: 10 },
       { coluna: 'score_entrega', label: 'Entrega' },
     ],
     views: {
