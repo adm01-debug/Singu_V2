@@ -906,6 +906,14 @@
       "reason": "Importa do Bitrix24 os dados pessoais da ficha do contato (time, signo, filhos, hobbies, redes, mãe/pai...) só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Religião, RG, CNH e CPF não entram (sem consentimento). O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-bitrix-importar-cadastro",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/importar_cadastro_bitrix.py", "scripts/bitrix/cadastro_bitrix_plano.py", "scripts/bitrix/cadastro_bitrix_regras.py", "scripts/bitrix/cadastro_bitrix_gravacao.py", "scripts/bitrix/test_importar_cadastro_bitrix.py"],
+      "manual": ["python3", "scripts/bitrix/importar_cadastro_bitrix.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Traz do Bitrix24 as empresas e os contatos que faltam no Singu (com busca de duplicata por CNPJ, e-mail, CPF e celular), preenche CNPJ/IE/IM/razão social dos requisitos e as datas do Bitrix, só em campo vazio. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. Só o grupo 'ok' é criado por padrão; contatos apagados de propósito em 21/03/2026 e pessoas internas não voltam. O dispatcher não executa esta operação."
+    },
+    {
       "id": "manual-bitrix-importar-leads",
       "kind": "legacy",
       "files": ["scripts/bitrix/importar_leads_bitrix.py", "scripts/bitrix/bitrix_leitura.py", "scripts/bitrix/test_importar_leads_spas_bitrix.py"],
@@ -943,7 +951,8 @@
       "files": ["scripts/bitrix/importar_atividades_bitrix.py", "scripts/bitrix/atividades_bitrix_mapa.py", "scripts/bitrix/test_importar_atividades_bitrix.py", "scripts/bitrix/test_gravacao_atividades_pg.py"],
       "manual": ["python3", "scripts/bitrix/importar_atividades_bitrix.py", "--cache", "<pasta-cache>", "--saida", "<pasta>"],
       "triggers": ["manual"],
-      "reason": "Importa o histórico de atividades do Bitrix24 (crm.activity: ligações, e-mails, reuniões, tarefas, chats) para interactions, idempotente por bitrix_activity_id e sem disparar os triggers de interactions. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. O dispatcher não executa esta operação."    },
+      "reason": "Importa o histórico de atividades do Bitrix24 (crm.activity: ligações, e-mails, reuniões, tarefas, chats) para interactions, idempotente por bitrix_activity_id e sem disparar os triggers de interactions. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. O dispatcher não executa esta operação."
+    },
     {
       "id": "legacy-4db2dedb3a46bd6d",
       "kind": "legacy",
