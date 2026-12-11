@@ -55,7 +55,11 @@ CREATE TRIGGER update_data_retention_policies_updated_at
 INSERT INTO public.data_retention_policies (table_name, date_column, retention_days, description) VALUES
   ('whatsapp_messages',            'created_at',  730, 'Mensagens WhatsApp — 2 anos'),
   ('call_logs',                    'created_at',  730, 'Registros de ligações — 2 anos'),
-  ('interactions',                 'created_at', 1095, 'Interações comerciais — 3 anos'),
+  -- A última interação de cada contato NUNCA entra na retenção (ver apply_retention_policies):
+  -- apagá-la apagava o único elo que atualiza contacts.last_interaction_at (o gatilho
+  -- tr_update_relationship_metrics só roda em INSERT/UPDATE, nunca em DELETE) e o contato
+  -- ficava para sempre "falado há 3 anos", sem nunca ser reativado pelos lembretes.
+  ('interactions',                 'created_at', 1095, 'Interações comerciais — 3 anos; a última de cada contato é preservada'),
   ('social_profiles',              'updated_at',  365, 'Perfis sociais — 1 ano'),
   ('social_behavior_analysis',     'created_at',  365, 'Análise comportamental social — 1 ano'),
   ('ai_chat_messages',             'created_at',  180, 'Mensagens de chat da IA — 6 meses'),
