@@ -570,6 +570,14 @@
       "reason": "Cria no Singu as empresas citadas nas conversas do WhaTicket que não existem (CNPJ achado na Receita via BigQuery, casamento único), com o papel cliente/fornecedor/transportadora, e liga os contatos. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava o plano conferido. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-conversas-ia-whaticket-sem-empresa",
+      "kind": "legacy",
+      "files": ["scripts/conversas/candidatos_whaticket.py", "scripts/conversas/ia_whaticket.py", "scripts/conversas/test_ia_whaticket.py"],
+      "manual": ["python3", "scripts/conversas/candidatos_whaticket.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Modo --ia-alvo whaticket-sem-empresa: usa IA (Haiku/Sonnet) sobre o rastro de conversas do WhaTicket para propor empresa/nome/cargo em contatos sem company_id ou com nome inválido no Singu, com confiança e prova (<=80 caracteres). Execução manual com aprovação do dono; --aplicar-media grava só confiança alta/média sem conflito. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-19a315b6c4a6a564",
       "kind": "legacy",
       "files": ["scripts/_sqlseguro.py"],
