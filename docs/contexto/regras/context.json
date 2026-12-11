@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cf09242d9feaea47146d28b0797a299388b8958c",
+  "sha": "cc081bcdf3afa70f524d8c4b5102104e4ca928df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-11 13:52 UTC",
+  "generated_at": "2026-12-11 15:59 UTC",
   "files_total": 4861,
   "code_files": 4354,
-  "code_lines": 598685
+  "code_lines": 598715
  },
  "version": "1.3.2",
- "facts_hash": "500aa9538a74f280",
+ "facts_hash": "f7b9f9808a730584",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -200179,7 +200179,7 @@
   {
    "module": "scripts",
    "files": 358,
-   "lines": 60521,
+   "lines": 60551,
    "tables": [
     "__proto__",
     "a",
@@ -399548,7 +399548,7 @@
   },
   "scripts/supabase_snapshot/snapshot.py": {
    "path": "scripts/supabase_snapshot/snapshot.py",
-   "lines": 1913,
+   "lines": 1917,
    "exports": [
     "def env_int",
     "def log",
@@ -399654,6 +399654,7 @@
    ],
    "rule_comments": [
     "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout).",
+    "a regra de nome de segredo redigia a CHAVE seguinte, corrompendo o snapshot.json e derrubando toda",
     "Role sem SELECT em auth.* (ex.: role de leitura do workflow) nao pode derrubar a secao inteira:",
     "Auth\\n\", \"Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).\\n\"]",
     "Vault (somente nomes — valores nunca são exportados)\\n\\n\" + banner(\"vault\") + md_table(",
@@ -399737,13 +399738,15 @@
   },
   "scripts/supabase_snapshot/test_snapshot_seguranca.py": {
    "path": "scripts/supabase_snapshot/test_snapshot_seguranca.py",
-   "lines": 193,
+   "lines": 219,
    "exports": [
     "class ScrubTests",
     "class FailureModeTests"
    ],
    "rule_comments": [
-    "redação não pode disparar o guard"
+    "redação não pode disparar o guard",
+    "`\"name\": \"session_token\", \"nullable\": true` no snapshot.json: a regra de nome de segredo casava",
+    "Defesa: um snapshot.json anterior já corrompido não pode abortar a coleta inteira no render."
    ],
    "doc": "Redação de segredos e modos de falha do snapshot — offline (driver e rede substituídos por dublês). Cada caso de vazamento abaixo foi reproduzido contra um Postgres local com segredos plantados antes da correção (ver test_snapshot_pg.py para a prova de ponta a ponta).",
    "temporal": [
@@ -478930,10 +478933,20 @@
   }
  },
  "git": {
-  "sha": "cf09242d9feaea47146d28b0797a299388b8958c",
+  "sha": "cc081bcdf3afa70f524d8c4b5102104e4ca928df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "cc081bc",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)",
+    "files": [
+     "scripts/supabase_snapshot/snapshot.py",
+     "scripts/supabase_snapshot/test_snapshot_seguranca.py"
+    ]
+   },
    {
     "sha": "cf09242",
     "date": "2026-12-11",
@@ -479666,13 +479679,6 @@
     "date": "2026-12-08",
     "author": "adm01-debug",
     "subject": "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)",
-    "files": []
-   },
-   {
-    "sha": "9bad23f",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: corrige os 28 alertas de code scanning (issue #218) (#587)",
     "files": []
    }
   ],

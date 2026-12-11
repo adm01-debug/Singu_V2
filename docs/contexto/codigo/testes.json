@@ -633,7 +633,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/test_snapshot_seguranca.py",
    "tipo": "pytest",
-   "linhas": 193,
+   "linhas": 219,
    "testa": [],
    "casos": 0
   },

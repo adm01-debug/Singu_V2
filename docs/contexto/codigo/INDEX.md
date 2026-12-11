@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf09242d9feaea47146d28b0797a299388b8958c` (2026-12-11T10:32:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cc081bcdf3afa70f524d8c4b5102104e4ca928df` (2026-12-11T12:39:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4755 |
 | arquivos_codigo | 2880 |
-| linhas_codigo | 502722 |
+| linhas_codigo | 502752 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34427 nós · 55378 arestas · 3634 comunidades · grafo do commit `cf09242d`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (529), ref_hooks (437), ref_components (423), Iniciado e parado no meio (360) (361), ref_lib (351), functions/_shared/auth.ts (338), framer-motion (325), ref_types (322), react (293), react-router-dom (283), useAuth (276)
+- 34429 nós · 55380 arestas · 3662 comunidades · grafo do commit `cc081bcd`
+- comunidades maiores: Implementado OK (729) (730), ref_hooks (575), 20261207261000_recupera_funcoes_somente_producao.sql (529), ref_components (431), sonner (401), ref_lib (368), Iniciado e parado no meio (360) (361), framer-motion (329), lucide-react (290), functions/_shared/auth.ts (286), date-fns (283), react-router-dom (277)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -529,7 +529,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (24)
 - supabase/functions/external-data/tables.ts (23)
 - src/app/lazyPages.tsx (19)
-- .github/workflows/ci.yml (18)
+- .github/workflows/ci.yml (17)
 - scripts/automation.config.json (15)
 - docs/qa/security-definer-audit.md (12)
 - tests/rls/security_definer_hardening.sql (11)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `cc081bc` fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)
 - 2026-12-11 `cf09242` chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)
 - 2026-12-11 `a75d96b` fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)
 - 2026-12-11 `807d3f8` fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `ada9c7b` fix(db): reordena controle transacional do seed de catalogos (#624)
 - 2026-12-09 `633a120` fix(rls): remove leitura aberta de tabelas de negocio (#626)
 - 2026-12-09 `979d661` fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)
-- 2026-12-09 `9001e3e` feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)",
    "chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)",
    "fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)",
    "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)",
-   "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)",
-   "fix(e2e): reautentica quando a rota protegida cai em /auth (#644)"
+   "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)"
   ]
  },
  "pr_template": null,

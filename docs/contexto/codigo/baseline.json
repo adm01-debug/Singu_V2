@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf09242d9feaea47146d28b0797a299388b8958c",
+  "commit": "cc081bcdf3afa70f524d8c4b5102104e4ca928df",
   "branch": "main",
-  "data_commit": "2026-12-11T10:32:02-03:00",
+  "data_commit": "2026-12-11T12:39:22-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "cc081bc",
+    "data": "2026-12-11",
+    "assunto": "fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)"
+   },
    {
     "sha": "cf09242",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "ce72e34",
     "data": "2026-12-09",
     "assunto": "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)"
-   },
-   {
-    "sha": "23abc5d",
-    "data": "2026-12-09",
-    "assunto": "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)"
    }
   ],
-  "arquivos_mudados_7d": 1145,
+  "arquivos_mudados_7d": 1146,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4755,
   "arquivos_codigo": 2880,
-  "linhas_codigo": 502722,
+  "linhas_codigo": 502752,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -660,7 +660,7 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 4,
-   "linhas": 3317
+   "linhas": 3347
   },
   "scripts/test_generate_docs.py": {
    "arquivos": 1,
@@ -814,7 +814,7 @@
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1913
+   "linhas": 1917
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
