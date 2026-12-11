@@ -295,8 +295,11 @@ GRANT ALL ON public.vw_pipeline_stats TO service_role;
 -- anon e authenticated, e manter o GRANT evita que uma view de `public` que lê o
 -- arquivo passe a falhar com "permission denied" em vez de devolver vazio.
 -- service_role tem BYPASSRLS, então continua podendo ler o arquivo.
--- Só alcança quem está com RLS desligada — `_dormant.inactivity_alerts`, que a
--- 20261013033428 serve de propósito com policy de dono, já tem RLS e fica intacta.
+-- Alcança dois casos: tabela com RLS desligada e tabela com RLS ligada mas SEM
+-- policy nenhuma (`_dormant.company_tags` em producao, 11/12/2026) — nesse caso a
+-- tabela ja nega tudo por omissao, mas sem registro de intencao. Quem tem policy
+-- propria fica intacta: `_dormant.inactivity_alerts`, que a 20261013033428 serve de
+-- proposito com policy de dono.
 DO $$
 DECLARE
   t text;
@@ -308,7 +311,10 @@ BEGIN
     JOIN pg_namespace n ON n.oid = c.relnamespace
     WHERE n.nspname = '_dormant'
       AND c.relkind = 'r'
-      AND NOT c.relrowsecurity
+      AND (
+        NOT c.relrowsecurity
+        OR NOT EXISTS (SELECT 1 FROM pg_policy pol WHERE pol.polrelid = c.oid)
+      )
     ORDER BY c.relname
   LOOP
     EXECUTE format('ALTER TABLE _dormant.%I ENABLE ROW LEVEL SECURITY', t);
