@@ -76,7 +76,8 @@ NO_JWT_FUNCTIONS=(
   get-signature incoming-webhook
   intent-pixel-snippet intent-tracker lead-score-cron lux-webhook mcp-server
   mql-evaluator nurturing-runner
-  process-behavioral-regen-queue process-webhook-dlq retry-behavioral-profile
+  process-behavioral-regen-queue process-webhook-dlq relatorios-agendados
+  retry-behavioral-profile
   revops-snapshot-builder send-sms-campaign send-survey sequence-processor sequence-track
   smart-notify social-events-detector submit-signature sync-product-catalog sync-social-interests
   template-success-notifications validation-queue-worker weekly-digest

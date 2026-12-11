@@ -286,19 +286,24 @@ Deno.serve(async (req) => {
         // Accumulate life events
         allLifeEvents.push(...lifeEvents);
 
-        // Accumulate notifications for each detected event
+        // Accumulate notifications for each detected event.
+        //
+        // Medido em 09/12/2026: este insert NUNCA gravou nada. `notifications` tem 11 colunas
+        // (id, user_id, type, title, message, entity_type, entity_id, action_url, is_read,
+        // read_at, created_at) e nao tem `metadata`, e `notifications_type_check` so aceita
+        // info|warning|success|error|action_required -- 'social_event' nao esta na lista. O
+        // insert ia dentro de um Promise.all sem checagem, entao a funcao devolvia sucesso e
+        // nenhuma notificacao aparecia. O tipo do evento continua visivel: vai no titulo, e o
+        // contato vai em entity_type/entity_id, que e onde o schema guarda isso.
         for (const event of lifeEvents) {
           allNotifications.push({
             user_id: schedule.user_id,
             title: event.event_title,
             message: event.event_description,
-            type: 'social_event',
+            type: 'info',
+            entity_type: 'contacts',
+            entity_id: schedule.contact_id,
             action_url: `/contato/${schedule.contact_id}`,
-            metadata: {
-              event_type: event.event_type,
-              contact_id: schedule.contact_id,
-              platform: schedule.platform,
-            },
           });
         }
 
@@ -339,7 +344,7 @@ Deno.serve(async (req) => {
     }
 
     // Bulk-flush all accumulated DB writes in parallel
-    await Promise.all([
+    const escritas = await Promise.all([
       profileUpserts.length > 0
         ? supabaseAdmin.from('social_profiles').upsert(profileUpserts, { onConflict: 'contact_id,platform' })
         : Promise.resolve(),
@@ -350,6 +355,13 @@ Deno.serve(async (req) => {
         ? supabaseAdmin.from('notifications').insert(allNotifications)
         : Promise.resolve(),
     ]);
+
+    // O insert de notificacoes falhava em silencio: Promise.all nao olha o `error` do
+    // postgrest-js, que nao rejeita a promessa. Agora a falha aparece no log.
+    const erroNotificacoes = (escritas[2] as { error?: { message?: string } } | undefined)?.error;
+    if (erroNotificacoes) {
+      console.error('Falha ao gravar notificacoes de evento social:', erroNotificacoes.message);
+    }
 
     // Flush schedule updates (success + failure) in a single upsert
     const allScheduleRows = [...successScheduleRows, ...failureScheduleRows];
