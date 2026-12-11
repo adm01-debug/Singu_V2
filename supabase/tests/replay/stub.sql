@@ -180,6 +180,11 @@ CREATE TABLE IF NOT EXISTS public.trigger_templates (
   trigger_type text,
   conditions jsonb,
   actions jsonb,
+  -- trigger_type_id entra aqui porque 20261207245000 cria a FK
+  -- trigger_templates_trigger_type_id_fkey ANTES de 20261207250000 acrescentar a
+  -- coluna: sem ela no stub o replay quebra com "column trigger_type_id ...
+  -- does not exist". A forma real de producao tem a coluna.
+  trigger_type_id uuid,
   created_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
