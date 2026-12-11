@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cc1bd5403b277c1a4bfba21da5b6df7fdc119be3",
+  "sha": "02ade48313affc4aebfbcdd34b18c5fb15f5cba4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-11 17:30 UTC",
-  "files_total": 4861,
-  "code_files": 4354,
-  "code_lines": 598723
+  "generated_at": "2026-12-11 17:38 UTC",
+  "files_total": 4884,
+  "code_files": 4377,
+  "code_lines": 604091
  },
  "version": "1.3.2",
- "facts_hash": "0d0080c8a94986e8",
+ "facts_hash": "e7d53652fbf479ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.4",
+    "version": "^5.108.5",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -77,7 +77,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.65.1",
+    "version": "^1.65.2",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -274,11 +274,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1475,
+   ".sql": 1476,
    ".tsx": 1448,
    ".ts": 1224,
    ".mjs": 130,
-   ".py": 59,
+   ".py": 81,
    ".js": 18,
    ".cjs": 3
   },
@@ -3731,6 +3731,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261206210500_empresa_nova_vendedor_validacao_ic.sql"
+     },
+     {
+      "name": "bitrix_requisite_id",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql"
      }
     ],
     "constraints": [
@@ -116750,6 +116757,14 @@
     "src": "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql"
    },
    {
+    "name": "idx_companies_bitrix_requisite_id",
+    "table": "companies",
+    "columns": "bitrix_requisite_id",
+    "unique": false,
+    "where": "WHERE bitrix_requisite_id IS NOT NULL",
+    "src": "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -119167,6 +119182,7 @@
    "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql",
    "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql",
    "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
+   "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql",
    "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "supabase/migrations/20261208200000_nota_fornecedor_dd137.sql",
    "supabase/migrations/20261209103000_vw_supplier_ranking_dd137.sql",
@@ -187309,6 +187325,8 @@
    "column:contacts.presente_preferencia": "O que a pessoa gosta de ganhar (e o que evitar).",
    "column:contacts.presentes_recebidos": "Presentes ja dados pela Promo (Bitrix UF_CRM_1639050698).",
    "column:leads.bitrix_lead_id": "ID do lead no Bitrix24 (crm.lead). Preenchido so na importacao; unico quando preenchido.",
+   "column:companies.bitrix_requisite_id": "Id do requisito principal (crm.requisite, ENTITY_TYPE_ID=4) da empresa no Bitrix24.",
+   "column:companies.importacao_bitrix": "Rastro do importador de cadastro do Bitrix: o que foi gravado (campos) e quando.",
    "column:contact_sensitive_personal_data.religiao_origem": "De onde veio a religiao: vendedor (com consentimento) ou bitrix_sem_consentimento (importada, falta confirmar).",
    "column:supplier_evaluations.nota_rapidez_resposta": "DD-137: rapidez de resposta do fornecedor, 0-100. NULL = nao medida.",
    "column:supplier_evaluations.nota_flexibilidade": "DD-137: flexibilidade do fornecedor, 0-100. NULL = nao medida."
@@ -200178,8 +200196,8 @@
   },
   {
    "module": "scripts",
-   "files": 358,
-   "lines": 60551,
+   "files": 380,
+   "lines": 65889,
    "tables": [
     "__proto__",
     "a",
@@ -201960,7 +201978,7 @@
   {
    "module": "supabase/functions",
    "files": 223,
-   "lines": 34165,
+   "lines": 34166,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -202255,8 +202273,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1264,
-   "lines": 140116,
+   "files": 1265,
+   "lines": 140145,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -209223,6 +209241,7 @@
    ],
    "BITRIX_MCP_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
+    "scripts/bitrix/importar_cadastro_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "scripts/bitrix/importar_leads_bitrix.py",
     "scripts/bitrix/importar_spas_cadastro_bitrix.py",
@@ -209234,6 +209253,7 @@
    ],
    "BITRIX_WEBHOOK_URL": [
     "scripts/bitrix/importar_atividades_bitrix.py",
+    "scripts/bitrix/importar_cadastro_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "scripts/bitrix/importar_leads_bitrix.py",
     "scripts/bitrix/importar_spas_cadastro_bitrix.py",
@@ -209617,6 +209637,8 @@
    ],
    "PGHOST": [
     "scripts/_pgteste.py",
+    "scripts/bitrix/test_ligar_leads.py",
+    "scripts/conversas/test_criar_empresas.py",
     "scripts/conversas/test_gravar_conversas.py",
     "scripts/hardening/_pg-teste.mjs",
     "scripts/inventario/banco.test.mjs",
@@ -209723,10 +209745,14 @@
     "scripts/maintenance/tests/configuration.mjs"
    ],
    "SINGU_DB_URL": [
+    "scripts/bitrix/ia_leads_bitrix.py",
     "scripts/bitrix/importar_atividades_bitrix.py",
+    "scripts/bitrix/importar_cadastro_bitrix.py",
     "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
     "scripts/bitrix/importar_leads_bitrix.py",
     "scripts/bitrix/importar_spas_cadastro_bitrix.py",
+    "scripts/bitrix/ligar_leads_bitrix.py",
+    "scripts/conversas/criar_empresas_conversas.py",
     "scripts/conversas/extrair_conversas.py",
     "scripts/receita/preencher_receita_bigquery.py",
     "scripts/receita/renomear_pa_padrao.py",
@@ -210109,8 +210135,14 @@
    "TARGET_SUPABASE_URL": [
     "scripts/migration/reset-passwords.ts"
    ],
+   "TEST_PG_DSN": [
+    "scripts/bitrix/test_importar_cadastro_bitrix.py"
+   ],
    "TEST_USER_JWT": [
     "supabase/functions/external-data/optimistic-locking_test.ts"
+   ],
+   "TMPDIR": [
+    "scripts/bitrix/test_importar_cadastro_bitrix.py"
    ],
    "TWILIO_API_KEY": [
     "supabase/functions/send-sms-campaign/index.ts"
@@ -217094,6 +217126,10 @@
    {
     "file": "scripts/conversas/fontes_conversas.py",
     "msg": "Bitrix não respondeu"
+   },
+   {
+    "file": "scripts/conversas/receita_conversas.py",
+    "msg": "nenhuma partição legível da Receita nos últimos 24 meses"
    },
    {
     "file": "scripts/hardening/_pg-teste.mjs",
@@ -395625,7 +395661,7 @@
   },
   "scripts/bitrix/atividades_bitrix_mapa.py": {
    "path": "scripts/bitrix/atividades_bitrix_mapa.py",
-   "lines": 236,
+   "lines": 251,
    "exports": [
     "def tipo_canal",
     "def direcao",
@@ -395638,6 +395674,7 @@
     "def comunicacoes",
     "def _int",
     "def candidatos",
+    "def leads_da_atividade",
     "def vincular",
     "def anexos",
     "def assunto"
@@ -395674,9 +395711,134 @@
    ],
    "doc": "Ficha normalizada dos smart processes (SPAs) de cadastro do Bitrix24: mapeamento dos campos UF e funções puras de limpeza (CNPJ, data, dinheiro, endereço, telefone). Usado por importar_spas_cadastro_bitrix.py."
   },
+  "scripts/bitrix/cadastro_bitrix_gravacao.py": {
+   "path": "scripts/bitrix/cadastro_bitrix_gravacao.py",
+   "lines": 125,
+   "exports": [
+    "def _so_vazio",
+    "def _emails",
+    "def _fones",
+    "def criar_empresa",
+    "def vincular_empresa",
+    "def preencher_empresa",
+    "def criar_contato",
+    "def vincular_contato",
+    "def data_contato"
+   ]
+  },
+  "scripts/bitrix/cadastro_bitrix_plano.py": {
+   "path": "scripts/bitrix/cadastro_bitrix_plano.py",
+   "lines": 322,
+   "exports": [
+    "def ler",
+    "def ler_apagados",
+    "def carregar_singu",
+    "class Plano",
+    "def planejar_empresas",
+    "def valor_fiscal",
+    "def nova_empresa",
+    "def planejar_contatos"
+   ],
+   "doc": "Leitura do Bitrix e do Singu e planejamento do importador de cadastro (sem escrita). Veja importar_cadastro_bitrix.py para as regras de cada bloco."
+  },
+  "scripts/bitrix/cadastro_bitrix_regras.py": {
+   "path": "scripts/bitrix/cadastro_bitrix_regras.py",
+   "lines": 205,
+   "exports": [
+    "def digitos",
+    "def texto",
+    "def comparavel",
+    "def telefone",
+    "def celular",
+    "def email",
+    "def email_generico",
+    "def _dv",
+    "def cnpj_valido",
+    "def cpf_valido",
+    "def formata_cnpj",
+    "def multicampo",
+    "def inteiro",
+    "def meios_contato",
+    "def nome_contato",
+    "def classifica_contato",
+    "def classifica_empresa",
+    "def requisito_principal",
+    "def cnpj_da_empresa",
+    "def resolve_duplicata",
+    "def divergencia"
+   ],
+   "rule_comments": [
+    "Só \"ok\" é criado por padrão; os outros entram apenas com --grupos-contato."
+   ],
+   "doc": "Regras puras do importador de cadastro do Bitrix (sem rede e sem banco): normalização, classificação dos faltantes e busca de duplicata. Testadas em test_importar_cadastro_bitrix.py."
+  },
+  "scripts/bitrix/gravar_ligar_leads.py": {
+   "path": "scripts/bitrix/gravar_ligar_leads.py",
+   "lines": 132,
+   "exports": [
+    "def _vivo",
+    "def criar_contato",
+    "def ligar_lead",
+    "def aplicar_plano"
+   ]
+  },
+  "scripts/bitrix/ia_leads_bitrix.py": {
+   "path": "scripts/bitrix/ia_leads_bitrix.py",
+   "lines": 450,
+   "exports": [
+    "def log",
+    "def conectar",
+    "def carregar",
+    "def atividades_por_lead",
+    "def prefixo_em_cache",
+    "def tokens_cache",
+    "def contar_tokens",
+    "def receita_cnpjs",
+    "def simular",
+    "def contar_atividades",
+    "def _lead_cols",
+    "def saidas",
+    "def relatorio",
+    "def main"
+   ],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "return psycopg.connect(os.environ[\"SINGU_DB_URL\"], autocommit=True, connect_timeout=30)"
+   ],
+   "percents": [
+    "real = etapa.total_gasto() + (cw * 1.25 + cr * 0.1) * PRECO_LOTE[0] / 1e6"
+   ]
+  },
+  "scripts/bitrix/ia_leads_regras.py": {
+   "path": "scripts/bitrix/ia_leads_regras.py",
+   "lines": 301,
+   "exports": [
+    "def email_sistema",
+    "def _corta",
+    "def trecho_atividade",
+    "def texto_lead",
+    "def norm_txt",
+    "def cnpj_citado",
+    "def dominio_citado",
+    "def nome_valido",
+    "class Ctx",
+    "class Decisao",
+    "def segunda_pista",
+    "def decidir",
+    "def repetidos",
+    "def nome_confere_receita",
+    "def pode_criar_contato"
+   ],
+   "side_effects": [
+    "slack.com"
+   ]
+  },
   "scripts/bitrix/importar_atividades_bitrix.py": {
    "path": "scripts/bitrix/importar_atividades_bitrix.py",
-   "lines": 371,
+   "lines": 394,
    "exports": [
     "def _gz_linhas",
     "def _baixar_faixa",
@@ -395685,9 +395847,27 @@
     "def ler_cache",
     "def montar",
     "def mapas_singu",
+    "def leads_singu",
     "def gravar",
     "def _tabela",
     "def relatorio",
+    "def main"
+   ],
+   "env": [
+    "BITRIX_MCP_URL",
+    "BITRIX_WEBHOOK_URL",
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/bitrix/importar_cadastro_bitrix.py": {
+   "path": "scripts/bitrix/importar_cadastro_bitrix.py",
+   "lines": 205,
+   "exports": [
+    "def aplicar",
+    "def tabela",
+    "def relatorio",
+    "def _conta",
     "def main"
    ],
    "env": [
@@ -395762,6 +395942,57 @@
    ],
    "doc": "!/usr/bin/env python3"
   },
+  "scripts/bitrix/ligar_leads_bitrix.py": {
+   "path": "scripts/bitrix/ligar_leads_bitrix.py",
+   "lines": 323,
+   "exports": [
+    "def carregar",
+    "def ler_bitrix",
+    "def escrever",
+    "def contatos_a_criar",
+    "def atividades",
+    "def simular",
+    "def _lead_cols",
+    "def saidas",
+    "def relatorio",
+    "def main"
+   ],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/bitrix/ligar_leads_receita.py": {
+   "path": "scripts/bitrix/ligar_leads_receita.py",
+   "lines": 130,
+   "exports": [
+    "def grupos_dos_leads",
+    "def pista_nao_cliente",
+    "def detalhes",
+    "def resolver",
+    "def g_nome"
+   ],
+   "doc": "Etapa da Receita do ligar-leads: lead sem empresa no Singu -> CNPJ na Receita (mesma máquina do PR #625: receita_conversas.Receita + empresas_novas.decidir_cnpj; casamento ÚNICO por CNPJ escrito no lead, telefone do lead igual ao do estabelecimento com nome compatível, ou nome) -> liga a uma empresa …"
+  },
+  "scripts/bitrix/ligar_leads_regras.py": {
+   "path": "scripts/bitrix/ligar_leads_regras.py",
+   "lines": 292,
+   "exports": [
+    "class Lead",
+    "def email_robo",
+    "def montar_lead",
+    "class Referencia",
+    "class Vinculo",
+    "def primeiro_nome",
+    "def _decidir",
+    "def achar_contato",
+    "def achar_empresa",
+    "def vincular",
+    "def nome_para_contato",
+    "def pode_criar_contato",
+    "def chave_contato"
+   ]
+  },
   "scripts/bitrix/test_gravacao_atividades_pg.py": {
    "path": "scripts/bitrix/test_gravacao_atividades_pg.py",
    "lines": 117,
@@ -395777,6 +396008,20 @@
    ],
    "doc": "Teste do SQL de gravação do importador de atividades num Postgres DESCARTÁVEL. Só roda com PG_TESTE_URL definido (nunca aponte para produção), ex.: docker run -d --rm --name pg-teste -e POSTGRES_PASSWORD=t -p 55491:5432 postgres:17-alpine PG_TESTE_URL=[REDACTED]localhost:55491/postgres python -m uni …"
   },
+  "scripts/bitrix/test_ia_leads.py": {
+   "path": "scripts/bitrix/test_ia_leads.py",
+   "lines": 148,
+   "exports": [
+    "def ctx",
+    "def lead",
+    "def resp",
+    "class Texto",
+    "class Conferencia",
+    "class Decidir",
+    "class Lote"
+   ],
+   "doc": "Testes das regras puras da etapa de IA do ligar-leads (sem banco, sem rede, sem IA). Rodar: python3 -m unittest scripts/bitrix/test_ia_leads.py"
+  },
   "scripts/bitrix/test_importar_atividades_bitrix.py": {
    "path": "scripts/bitrix/test_importar_atividades_bitrix.py",
    "lines": 109,
@@ -395787,6 +396032,22 @@
     "class Vinculo",
     "class Anexos"
    ]
+  },
+  "scripts/bitrix/test_importar_cadastro_bitrix.py": {
+   "path": "scripts/bitrix/test_importar_cadastro_bitrix.py",
+   "lines": 248,
+   "exports": [
+    "class Normalizacao",
+    "class Classificacao",
+    "def singu",
+    "class Planejamento",
+    "class GravacaoSQL"
+   ],
+   "env": [
+    "TEST_PG_DSN",
+    "TMPDIR"
+   ],
+   "doc": "Testes do importador de cadastro do Bitrix. Funções puras: sempre. SQL de gravação: só com TEST_PG_DSN apontando para um Postgres DESCARTÁVEL (ex.: docker run --rm -p 55432:5432 -e POSTGRES_PASSWORD=x postgres:17-alpine), nunca produção."
   },
   "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py": {
    "path": "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py",
@@ -395801,6 +396062,24 @@
    "exports": [
     "class Leads",
     "class Spas"
+   ]
+  },
+  "scripts/bitrix/test_ligar_leads.py": {
+   "path": "scripts/bitrix/test_ligar_leads.py",
+   "lines": 334,
+   "exports": [
+    "def ref",
+    "def lead",
+    "class Regras",
+    "def empresa_nova",
+    "class Gravacao"
+   ],
+   "env": [
+    "PGHOST"
+   ],
+   "doc": "Testes do ligar-leads (regras puras + gravação num Postgres DESCARTÁVEL). Gravação: as funções de trigger de leads (registrar_lead_history), contact_phones e contact_emails são cópias da produção (09/12/2026); lead_history NÃO existe em public (em produção está em _dormant), como lá. Rodar: PGHOST=l …",
+   "side_effects": [
+    "mercadopago"
    ]
   },
   "scripts/ci/actions-kpi.mjs": {
@@ -396187,6 +396466,18 @@
    ],
    "doc": "Leitores restritos ao formato em blocos dos workflows deste repositorio. Nao sao um parser YAML geral: formatos nao reconhecidos falham nos contratos. Isolar job/step evita que comentarios e passos vizinhos satisfaçam garantias."
   },
+  "scripts/conversas/candidatos_whaticket.py": {
+   "path": "scripts/conversas/candidatos_whaticket.py",
+   "lines": 126,
+   "exports": [
+    "def _conf_ia",
+    "def montar_candidatos",
+    "def escrever_csv",
+    "def amostra",
+    "def escrever_relatorio",
+    "def ler_candidatos"
+   ]
+  },
   "scripts/conversas/conversas_consolida.py": {
    "path": "scripts/conversas/conversas_consolida.py",
    "lines": 153,
@@ -396242,12 +396533,55 @@
    ],
    "doc": "Regras determinísticas de leitura de texto (sem banco, sem rede) — cobertas por test_conversas.py. HTML do e-mail -> texto; separa a parte nova da citação (\"Em ... escreveu:\", \"De: ... Enviado:\"); tira rodapé legal; acha o bloco de assinatura e lê nome, cargo, empresa, telefones, sites e CNPJ; lê au …"
   },
+  "scripts/conversas/criar_empresas_conversas.py": {
+   "path": "scripts/conversas/criar_empresas_conversas.py",
+   "lines": 303,
+   "exports": [
+    "def ler_fora",
+    "def escrever",
+    "def receita_do_estab",
+    "def singu_por_cnpj",
+    "def simular",
+    "def relatorio",
+    "def main"
+   ],
+   "env": [
+    "SINGU_DB_URL"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "scripts/conversas/empresas_novas.py": {
+   "path": "scripts/conversas/empresas_novas.py",
+   "lines": 311,
+   "exports": [
+    "def chave_grupo",
+    "def motivo_fora",
+    "def tokens_sig",
+    "def token_chave",
+    "def uf_do_tel",
+    "class Contato",
+    "class Grupo",
+    "def agrupar",
+    "def norm_receita",
+    "def compativel",
+    "def contem",
+    "class Decisao",
+    "def _escolher_estab",
+    "def _ativa",
+    "def decidir_cnpj",
+    "def papel_por_cnae",
+    "def papel_por_nome",
+    "def tipo_atuacao_cnae",
+    "def combinar_papel"
+   ]
+  },
   "scripts/conversas/extrair_conversas.py": {
    "path": "scripts/conversas/extrair_conversas.py",
-   "lines": 456,
+   "lines": 490,
    "exports": [
     "class Extrator",
     "def main",
+    "def modo_whaticket",
     "def _contagem",
     "def etapa_ia",
     "def montar_linhas",
@@ -396329,16 +396663,33 @@
   },
   "scripts/conversas/gravar_conversas.py": {
    "path": "scripts/conversas/gravar_conversas.py",
-   "lines": 100,
+   "lines": 142,
    "exports": [
     "def carregar_singu",
     "def parametros",
-    "def aplicar"
+    "def aplicar",
+    "def aplicar_candidatos"
+   ]
+  },
+  "scripts/conversas/gravar_empresas_novas.py": {
+   "path": "scripts/conversas/gravar_empresas_novas.py",
+   "lines": 156,
+   "exports": [
+    "def nome_crm",
+    "def fmt_cnpj",
+    "def _rastro",
+    "def criar",
+    "def ligar_papel_existente",
+    "def ligar_contatos",
+    "def aplicar_plano"
+   ],
+   "rule_comments": [
+    ") desc limit 1),"
    ]
   },
   "scripts/conversas/ia_conversas.py": {
    "path": "scripts/conversas/ia_conversas.py",
-   "lines": 119,
+   "lines": 164,
    "exports": [
     "class TetoExcedido",
     "def chave_caso",
@@ -396346,6 +396697,47 @@
     "def custo_estimado",
     "def custo_real",
     "class EtapaIA"
+   ]
+  },
+  "scripts/conversas/ia_whaticket.py": {
+   "path": "scripts/conversas/ia_whaticket.py",
+   "lines": 250,
+   "exports": [
+    "def nome_valido",
+    "def carregar_alvos",
+    "class ArquivoWhaticket",
+    "def _linha",
+    "def montar_trecho",
+    "def cnpjs_cliente",
+    "def dificeis",
+    "def registrar",
+    "def etapa_whaticket"
+   ],
+   "percents": [
+    "ordem = ordem[: int(len(ordem) * 0.95)]",
+    "while ordem and etapa.estimar(\"sonnet\", [casos[p] for p in ordem]) > restante * 0.9:"
+   ]
+  },
+  "scripts/conversas/papel_conversas.py": {
+   "path": "scripts/conversas/papel_conversas.py",
+   "lines": 97,
+   "exports": [
+    "def ids_por_contato",
+    "def cnpjs_citados",
+    "def caso_papel"
+   ]
+  },
+  "scripts/conversas/receita_conversas.py": {
+   "path": "scripts/conversas/receita_conversas.py",
+   "lines": 256,
+   "exports": [
+    "def norm_sql",
+    "def fone_sql",
+    "class Receita",
+    "def regime"
+   ],
+   "errors": [
+    "nenhuma partição legível da Receita nos últimos 24 meses"
    ]
   },
   "scripts/conversas/relatorio_conversas.py": {
@@ -396371,9 +396763,26 @@
    ],
    "doc": "Testes das regras do extrator (exemplos sintéticos, sem dado real). Rodar: python3 -m unittest discover -s scripts/conversas -p 'test_conversas.py'"
   },
+  "scripts/conversas/test_criar_empresas.py": {
+   "path": "scripts/conversas/test_criar_empresas.py",
+   "lines": 258,
+   "exports": [
+    "def linha",
+    "def est",
+    "class Agrupamento",
+    "class Casamento",
+    "class Papel",
+    "def item",
+    "class Gravacao"
+   ],
+   "env": [
+    "PGHOST"
+   ],
+   "doc": "Testes da etapa de criar empresas citadas nas conversas (empresas_novas.py, gravar_empresas_novas.py). Regras puras rodam sempre. A gravação roda num Postgres descartável (com as triggers de companies que ela aciona, copiadas da produção em 09/12/2026): PGHOST=localhost PGPORT=55441 PGUSER=postgres …"
+  },
   "scripts/conversas/test_gravar_conversas.py": {
    "path": "scripts/conversas/test_gravar_conversas.py",
-   "lines": 131,
+   "lines": 167,
    "exports": [
     "class Banco"
    ],
@@ -396384,7 +396793,7 @@
   },
   "scripts/conversas/test_ia_conversas.py": {
    "path": "scripts/conversas/test_ia_conversas.py",
-   "lines": 95,
+   "lines": 120,
    "exports": [
     "class Lotes",
     "def cliente",
@@ -396394,8 +396803,21 @@
    ],
    "doc": "Etapa de IA com o cliente da API simulado (nenhuma chamada real). Rodar: python3 -m unittest discover -s scripts/conversas -p 'test_ia_conversas.py'",
    "percents": [
-    "self.assertAlmostEqual(e.gasto[\"haiku\"][\"usd\"], (2000 * 0.10 + 400 * 0.50) / 1e6 / 2)"
+    "self.assertAlmostEqual(e.gasto[\"haiku\"][\"usd\"], (2000 * 0.10 + 400 * 0.50) / 1e6 / 2)",
+    "self.assertAlmostEqual(pago, 2 * (1000 * 0.10 + 200 * 0.50) / 1e6 / 2)"
    ]
+  },
+  "scripts/conversas/test_ia_whaticket.py": {
+   "path": "scripts/conversas/test_ia_whaticket.py",
+   "lines": 146,
+   "exports": [
+    "def msg",
+    "class Trecho",
+    "class Alvo",
+    "def arquivo",
+    "class Etapa"
+   ],
+   "doc": "Modo --ia-alvo whaticket-sem-empresa: alvo, montagem do trecho, fila do Sonnet e consolidação, com o cliente da API simulado (nenhuma chamada real). Rodar: python3 -m unittest discover -s scripts/conversas -p 'test_ia_whaticket.py'"
   },
   "scripts/diag/anon_crm_probe.sql": {
    "path": "scripts/diag/anon_crm_probe.sql",
@@ -471844,7 +472266,7 @@
   },
   "supabase/functions/zapp-messages-sync/mapear.ts": {
    "path": "supabase/functions/zapp-messages-sync/mapear.ts",
-   "lines": 76,
+   "lines": 77,
    "exports": [
     "interface ZappMensagem",
     "interface ZappContato",
@@ -477930,6 +478352,10 @@
    "path": "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql",
    "lines": 20
   },
+  "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql": {
+   "path": "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql",
+   "lines": 29
+  },
   "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql": {
    "path": "supabase/migrations/20261208170000_religiao_bitrix_sem_consentimento.sql",
    "lines": 43
@@ -478933,10 +479359,87 @@
   }
  },
  "git": {
-  "sha": "cc1bd5403b277c1a4bfba21da5b6df7fdc119be3",
+  "sha": "02ade48313affc4aebfbcdd34b18c5fb15f5cba4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "02ade48",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore: atualiza dependencias minor/patch (absorve #629) (#657)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "7bc106e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: automacao Bitrix manual (rebase de #600) (#656)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/bitrix/cadastro_bitrix_gravacao.py",
+     "scripts/bitrix/cadastro_bitrix_plano.py",
+     "scripts/bitrix/cadastro_bitrix_regras.py",
+     "scripts/bitrix/importar_cadastro_bitrix.py",
+     "scripts/bitrix/test_importar_cadastro_bitrix.py",
+     "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql"
+    ]
+   },
+   {
+    "sha": "ff1a2cc",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
+   {
+    "sha": "8beaef8",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(conversas): cria no Singu as empresas citadas nas conversas que ainda nao existem (#653)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/bitrix/atividades_bitrix_mapa.py",
+     "scripts/bitrix/gravar_ligar_leads.py",
+     "scripts/bitrix/ia_leads_bitrix.py",
+     "scripts/bitrix/ia_leads_regras.py",
+     "scripts/bitrix/importar_atividades_bitrix.py",
+     "scripts/bitrix/ligar_leads_bitrix.py",
+     "scripts/bitrix/ligar_leads_receita.py",
+     "scripts/bitrix/ligar_leads_regras.py",
+     "scripts/bitrix/test_ia_leads.py",
+     "scripts/bitrix/test_ligar_leads.py",
+     "scripts/conversas/candidatos_whaticket.py",
+     "scripts/conversas/criar_empresas_conversas.py",
+     "scripts/conversas/empresas_novas.py",
+     "scripts/conversas/extrair_conversas.py",
+     "scripts/conversas/gravar_conversas.py",
+     "scripts/conversas/gravar_empresas_novas.py",
+     "scripts/conversas/ia_conversas.py",
+     "scripts/conversas/ia_whaticket.py",
+     "scripts/conversas/papel_conversas.py",
+     "scripts/conversas/receita_conversas.py",
+     "scripts/conversas/test_criar_empresas.py",
+     "scripts/conversas/test_gravar_conversas.py",
+     "scripts/conversas/test_ia_conversas.py",
+     "scripts/conversas/test_ia_whaticket.py"
+    ]
+   },
+   {
+    "sha": "90e0999",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(sync): encodar o + do cursor para o sync do Zapp não travar (#652)",
+    "files": [
+     "supabase/functions/zapp-messages-sync/mapear.ts",
+     "supabase/functions/zapp-messages-sync/mapear_test.ts"
+    ]
+   },
    {
     "sha": "cc1bd54",
     "date": "2026-12-11",
@@ -479588,107 +480091,12 @@
      "supabase/functions/carteira-admin/index.ts",
      "tsconfig.app.json"
     ]
-   },
-   {
-    "sha": "ce72e34",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)",
-    "files": [
-     "docs/contexto/regras/manual/regras.md"
-    ]
-   },
-   {
-    "sha": "23abc5d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): nao falha quando o Firefox aborta a navegacao (NS_BINDING_ABORTED) (#614)",
-    "files": [
-     "e2e/gap-modules-smoke.spec.ts"
-    ]
-   },
-   {
-    "sha": "f7b2aad",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): timeout por teste de 90s no CI para o login nao estourar o beforeEach (#611)",
-    "files": [
-     "playwright.config.ts"
-    ]
-   },
-   {
-    "sha": "4d3b102",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)",
-    "files": [
-     "docs/arquivo/functions-prod-only/README.md",
-     "docs/arquivo/functions-prod-only/_index.json",
-     "docs/arquivo/functions-prod-only/agent-card-generator/index.ts",
-     "docs/arquivo/functions-prod-only/ai-compliance/index.ts",
-     "docs/arquivo/functions-prod-only/autotrain-config-generator/index.ts",
-     "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/bitrix-extract-companies/index.ts",
-     "docs/arquivo/functions-prod-only/bitrix24-proxy/_shared/auth.ts",
-     "docs/arquivo/functions-prod-only/bitrix24-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/bling-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/cloudflare-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/comtele-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/context-optimizer/index.ts",
-     "docs/arquivo/functions-prod-only/cost-calculator/index.ts",
-     "docs/arquivo/functions-prod-only/doc-layout-analyzer/index.ts",
-     "docs/arquivo/functions-prod-only/eval-engine-v2/index.ts",
-     "docs/arquivo/functions-prod-only/evolution-proxy/_shared/auth.ts",
-     "docs/arquivo/functions-prod-only/evolution-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/fornecedores-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/guardrails-ml/index.ts",
-     "docs/arquivo/functions-prod-only/health-monitor/index.ts",
-     "docs/arquivo/functions-prod-only/hf-space-tool/index.ts",
-     "docs/arquivo/functions-prod-only/hf-toolbox/index.ts",
-     "docs/arquivo/functions-prod-only/lalamove-uapi-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/lalamove-unified/index.ts",
-     "docs/arquivo/functions-prod-only/lalamove-v3-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/leadcontact-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/lusha-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/mapbox-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/mcp-query/index.ts",
-     "docs/arquivo/functions-prod-only/media-pipeline/index.ts",
-     "docs/arquivo/functions-prod-only/nlp-pipeline/index.ts",
-     "docs/arquivo/functions-prod-only/phantombuster-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/product-description-gen/index.ts",
-     "docs/arquivo/functions-prod-only/rag-embed-v2/index.ts",
-     "docs/arquivo/functions-prod-only/rag-rerank-v2/index.ts",
-     "docs/arquivo/functions-prod-only/rodonaves-unified/index.ts",
-     "docs/arquivo/functions-prod-only/sentence-similarity/index.ts",
-     "docs/arquivo/functions-prod-only/smart-model-router/index.ts",
-     "docs/arquivo/functions-prod-only/smolagent-runtime-v2/index.ts",
-     "docs/arquivo/functions-prod-only/spot-unified/index.ts",
-     "docs/arquivo/functions-prod-only/synthetic-data-gen/index.ts",
-     "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
-     "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
-     "eslint.config.js"
-    ]
-   },
-   {
-    "sha": "1addcd5",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(bitrix): importador das atividades do Bitrix para interactions (#599)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/bitrix/atividades_bitrix_mapa.py",
-     "scripts/bitrix/importar_atividades_bitrix.py",
-     "scripts/bitrix/test_gravacao_atividades_pg.py",
-     "scripts/bitrix/test_importar_atividades_bitrix.py",
-     "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    5
+    7
    ],
    [
     "docs/qa/security-definer-audit.md",
@@ -479697,6 +480105,26 @@
    [
     "tests/rls/security_definer_hardening.sql",
     3
+   ],
+   [
+    "scripts/conversas/extrair_conversas.py",
+    2
+   ],
+   [
+    "scripts/conversas/gravar_conversas.py",
+    2
+   ],
+   [
+    "scripts/conversas/ia_conversas.py",
+    2
+   ],
+   [
+    "scripts/conversas/test_gravar_conversas.py",
+    2
+   ],
+   [
+    "scripts/conversas/test_ia_conversas.py",
+    2
    ],
    [
     "e2e/interacoes-prefs-back-button.spec.ts",
@@ -479708,18 +480136,6 @@
    ],
    [
     "tests/rls/report_payload_contracts.sql",
-    2
-   ],
-   [
-    "e2e/gap-modules-smoke.spec.ts",
-    2
-   ],
-   [
-    "playwright.config.ts",
-    2
-   ],
-   [
-    "docs/contexto/regras/manual/regras.md",
     2
    ],
    [
@@ -479756,14 +480172,6 @@
    ],
    [
     "src/components/company-detail/CompanyStructureCard.tsx",
-    2
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
-    2
-   ],
-   [
-    "src/components/layout/MobileSidebarDrawer.tsx",
     2
    ]
   ]

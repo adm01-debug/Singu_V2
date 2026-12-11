@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 334,
+ "total": 351,
  "scripts": [
   {
    "arquivo": "scripts/_pgdocs.py",
@@ -297,7 +297,7 @@
   {
    "arquivo": "scripts/bitrix/atividades_bitrix_mapa.py",
    "descricao": "Funções puras do importador de atividades do Bitrix (crm.activity -> public.interactions).",
-   "linhas": 236,
+   "linhas": 251,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -322,9 +322,72 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/bitrix/cadastro_bitrix_gravacao.py",
+   "descricao": "SQL de gravação do importador de cadastro do Bitrix (usado só com --aplicar).",
+   "linhas": 125,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/cadastro_bitrix_plano.py",
+   "descricao": "Leitura do Bitrix e do Singu e planejamento do importador de cadastro (sem escrita).",
+   "linhas": 322,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/cadastro_bitrix_regras.py",
+   "descricao": "Regras puras do importador de cadastro do Bitrix (sem rede e sem banco): normalização, Grupos dos contatos do Bitrix que não estão no Singu, na ordem em que são avaliados.",
+   "linhas": 205,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/gravar_ligar_leads.py",
+   "descricao": "Gravação (só com --aplicar) do plano de ligar leads do Bitrix: plano.jsonl -> Singu. Testado em Postgres descartável",
+   "linhas": 132,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/ia_leads_bitrix.py",
+   "descricao": "Etapa de IA do ligar-leads: os leads do Bitrix que continuam SEM contato e SEM empresa no Singu depois do",
+   "linhas": 450,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/ia_leads_regras.py",
+   "descricao": "Regras puras (sem banco, sem rede) da etapa de IA do ligar-leads: monta o texto que a IA lê de cada lead sem vínculo",
+   "linhas": 301,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/bitrix/importar_atividades_bitrix.py",
    "descricao": "Importa as atividades do Bitrix24 (crm.activity: ligações, e-mails, reuniões, tarefas, chats)",
-   "linhas": 371,
+   "linhas": 394,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/importar_cadastro_bitrix.py",
+   "descricao": "Leva do Bitrix24 para o Singu o cadastro que falta: empresas, contatos e requisitos (dados fiscais).",
+   "linhas": 205,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -352,6 +415,33 @@
    "arquivo": "scripts/bitrix/importar_spas_cadastro_bitrix.py",
    "descricao": "Importa os smart processes (SPAs) de cadastro do Bitrix24 para o Singu.",
    "linhas": 274,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/ligar_leads_bitrix.py",
+   "descricao": "Liga os leads do Bitrix (public.leads) aos contatos e às empresas do Singu; propõe criar a empresa (Receita) e o",
+   "linhas": 323,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/ligar_leads_receita.py",
+   "descricao": "Etapa da Receita do ligar-leads: lead sem empresa no Singu -> CNPJ na Receita (mesma máquina do PR #625:",
+   "linhas": 130,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/bitrix/ligar_leads_regras.py",
+   "descricao": "Regras puras (sem banco, sem rede) para ligar os leads do Bitrix (public.leads) aos contatos e empresas do Singu.",
+   "linhas": 292,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -570,6 +660,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/conversas/candidatos_whaticket.py",
+   "descricao": "Consolidação do modo --ia-alvo whaticket-sem-empresa: candidatos.csv, amostra_revisao.csv e RELATORIO.md.",
+   "linhas": 126,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/conversas/conversas_consolida.py",
    "descricao": "Consolidação por pessoa: votos de várias mensagens/fontes -> valor + confiança (sem banco).",
    "linhas": 153,
@@ -597,9 +696,27 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/conversas/criar_empresas_conversas.py",
+   "descricao": "Cria no Singu as empresas citadas nas conversas do WhaTicket que ainda não existem (fornecedores, transportadoras e",
+   "linhas": 303,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/empresas_novas.py",
+   "descricao": "Regras puras (sem banco, sem rede) da etapa que CRIA no Singu a empresa citada nas conversas e que ainda não existe.",
+   "linhas": 311,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/conversas/extrair_conversas.py",
    "descricao": "Extrator de nome, empresa e cargo a partir das conversas de cada pessoa (e-mail, chat, WhatsApp).",
-   "linhas": 456,
+   "linhas": 490,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -626,7 +743,16 @@
   {
    "arquivo": "scripts/conversas/gravar_conversas.py",
    "descricao": "Banco do Singu para o extrator: leitura de referência (empresas/contatos) e a gravação do --aplicar.",
-   "linhas": 100,
+   "linhas": 142,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/gravar_empresas_novas.py",
+   "descricao": "Gravação (só com --aplicar) do plano da etapa de criar empresas: plano.jsonl -> Singu.",
+   "linhas": 156,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -635,7 +761,34 @@
   {
    "arquivo": "scripts/conversas/ia_conversas.py",
    "descricao": "Etapa de IA (opcional, só com --ia-executar): pessoas sem resposta determinística, via Message Batches.",
-   "linhas": 119,
+   "linhas": 164,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/ia_whaticket.py",
+   "descricao": "IA nos contatos do Singu vindos do WhaTicket sem empresa (ou com nome inválido): --ia-alvo whaticket-sem-empresa.",
+   "linhas": 250,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/papel_conversas.py",
+   "descricao": "Conversa -> evidências para a etapa de criar empresas: CNPJ citado e papel da empresa (IA, opcional).",
+   "linhas": 97,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/conversas/receita_conversas.py",
+   "descricao": "Consulta em lote à Receita (BigQuery `basedosdados.br_me_cnpj`) para a etapa de criar empresas (empresas_novas.py).",
+   "linhas": 256,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 438,
+ "total": 443,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
-  "pytest": 20,
+  "pytest": 25,
   "unit": 342
  },
  "onde_ficam": [
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 33
+   "arquivos": 38
   },
   {
    "padrao": "tests/",
@@ -155,9 +155,23 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/bitrix/test_ia_leads.py",
+   "tipo": "pytest",
+   "linhas": 148,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/bitrix/test_importar_atividades_bitrix.py",
    "tipo": "pytest",
    "linhas": 109,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/bitrix/test_importar_cadastro_bitrix.py",
+   "tipo": "pytest",
+   "linhas": 248,
    "testa": [],
    "casos": 0
   },
@@ -172,6 +186,13 @@
    "arquivo": "scripts/bitrix/test_importar_leads_spas_bitrix.py",
    "tipo": "pytest",
    "linhas": 106,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/bitrix/test_ligar_leads.py",
+   "tipo": "pytest",
+   "linhas": 334,
    "testa": [],
    "casos": 0
   },
@@ -323,16 +344,30 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/conversas/test_criar_empresas.py",
+   "tipo": "pytest",
+   "linhas": 258,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/conversas/test_gravar_conversas.py",
    "tipo": "pytest",
-   "linhas": 131,
+   "linhas": 167,
    "testa": [],
    "casos": 0
   },
   {
    "arquivo": "scripts/conversas/test_ia_conversas.py",
    "tipo": "pytest",
-   "linhas": 95,
+   "linhas": 120,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/conversas/test_ia_whaticket.py",
+   "tipo": "pytest",
+   "linhas": 146,
    "testa": [],
    "casos": 0
   },

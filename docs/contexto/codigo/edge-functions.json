@@ -4367,7 +4367,7 @@
    "nome": "zapp-messages-sync",
    "entrada": "supabase/functions/zapp-messages-sync/index.ts",
    "arquivos": 3,
-   "linhas": 243,
+   "linhas": 244,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

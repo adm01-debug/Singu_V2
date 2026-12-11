@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cc1bd5403b` · branch `main` · 2026-12-11 17:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02ade48313` · branch `main` · 2026-12-11 17:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -102,7 +102,7 @@
 | `commission_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `commissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `communication_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
+| `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 35 colunas | migration |
 | `company_addresses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `company_cadences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `company_cnaes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |

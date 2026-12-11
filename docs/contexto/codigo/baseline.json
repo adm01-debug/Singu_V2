@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cc1bd5403b277c1a4bfba21da5b6df7fdc119be3",
+  "commit": "02ade48313affc4aebfbcdd34b18c5fb15f5cba4",
   "branch": "main",
-  "data_commit": "2026-12-11T14:23:40-03:00",
+  "data_commit": "2026-12-11T14:24:05-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "02ade48",
+    "data": "2026-12-11",
+    "assunto": "chore: atualiza dependencias minor/patch (absorve #629) (#657)"
+   },
+   {
+    "sha": "7bc106e",
+    "data": "2026-12-11",
+    "assunto": "fix: automacao Bitrix manual (rebase de #600) (#656)"
+   },
+   {
+    "sha": "ff1a2cc",
+    "data": "2026-12-11",
+    "assunto": "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)"
+   },
+   {
+    "sha": "8beaef8",
+    "data": "2026-12-11",
+    "assunto": "feat(conversas): cria no Singu as empresas citadas nas conversas que ainda nao existem (#653)"
+   },
+   {
+    "sha": "90e0999",
+    "data": "2026-12-11",
+    "assunto": "fix(sync): encodar o + do cursor para o sync do Zapp não travar (#652)"
+   },
    {
     "sha": "cc1bd54",
     "data": "2026-12-11",
@@ -106,34 +131,9 @@
     "sha": "0317bf2",
     "data": "2026-12-09",
     "assunto": "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)"
-   },
-   {
-    "sha": "a155ca7",
-    "data": "2026-12-09",
-    "assunto": "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)"
-   },
-   {
-    "sha": "4c8cefa",
-    "data": "2026-12-09",
-    "assunto": "feat(whaticket): arquivo completo das conversas com timeline por contato (#605)"
-   },
-   {
-    "sha": "060b082",
-    "data": "2026-12-09",
-    "assunto": "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)"
-   },
-   {
-    "sha": "85930c1",
-    "data": "2026-12-09",
-    "assunto": "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)"
-   },
-   {
-    "sha": "20e059e",
-    "data": "2026-12-09",
-    "assunto": "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)"
    }
   ],
-  "arquivos_mudados_7d": 1147,
+  "arquivos_mudados_7d": 1170,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "src/components/company-detail",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": ".lovable/memory/features",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -214,12 +214,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 18
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -230,16 +230,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4755,
-  "arquivos_codigo": 2880,
-  "linhas_codigo": 502760,
+  "arquivos_total": 4778,
+  "arquivos_codigo": 2902,
+  "linhas_codigo": 508099,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -326,11 +326,11 @@
   "hooks": 508,
   "edge_functions": 119,
   "tabelas": 588,
-  "migrations": 1266,
+  "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 438,
+  "testes": 443,
   "workflows": 14,
-  "scripts": 334,
+  "scripts": 351,
   "docs_md": 180
  },
  "por_pasta": {
@@ -467,8 +467,8 @@
    "linhas": 6
   },
   "scripts/bitrix": {
-   "arquivos": 11,
-   "linhas": 2204
+   "arquivos": 24,
+   "linhas": 5457
   },
   "scripts/check-backend-linter-baseline.mjs": {
    "arquivos": 1,
@@ -547,8 +547,8 @@
    "linhas": 2783
   },
   "scripts/conversas": {
-   "arquivos": 12,
-   "linhas": 2539
+   "arquivos": 21,
+   "linhas": 4624
   },
   "scripts/diag-sb-inventory.py": {
    "arquivos": 1,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 223,
-   "linhas": 34165
+   "linhas": 34166
   },
   "tailwind.config.ts": {
    "arquivos": 1,

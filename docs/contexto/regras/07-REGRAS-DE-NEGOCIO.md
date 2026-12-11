@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cc1bd5403b` · branch `main` · 2026-12-11 17:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02ade48313` · branch `main` · 2026-12-11 17:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5976,6 +5976,7 @@ _nenhum item encontrado_
 | ${arquivo}: bloco  | `scripts/ci/render-workflow-docs.mjs` |
 | WhaTicket não respondeu | `scripts/conversas/fonte_whaticket.py` |
 | Bitrix não respondeu | `scripts/conversas/fontes_conversas.py` |
+| nenhuma partição legível da Receita nos últimos 24 meses | `scripts/conversas/receita_conversas.py` |
 | SQL de cenário falhou: ${r.stderr \|\| r.erro} | `scripts/hardening/_pg-teste.mjs` |
 | ${flag} exige o caminho de um arquivo | `scripts/inventario/gerar-banco.mjs` |
 | --functions: o arquivo nao e JSON | `scripts/inventario/gerar-banco.mjs` |
@@ -6220,8 +6221,7 @@ _nenhum item encontrado_
 | Erro ao processar objeção | `src/components/crm/NextBestAction.tsx` |
 | Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
 |  className= | `src/components/crm/behavior/BehavioralAuditSubTab.tsx` |
-|  className= | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
-| … +1035 linhas — lista completa em `context.json` | |
+| … +1036 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

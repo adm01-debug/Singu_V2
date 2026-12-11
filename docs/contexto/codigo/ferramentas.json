@@ -4,11 +4,11 @@
  "stack": {
   "linguagens": [
    "TypeScript (2672)",
-   "SQL (1475)",
+   "SQL (1476)",
    "Markdown (180)",
    "Shell (151)",
    "JavaScript (150)",
-   "Python (59)",
+   "Python (81)",
    "JSON (26)",
    "YAML (20)"
   ],
@@ -90,7 +90,7 @@
   "dev_dependencias": 29,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
-   "@tanstack/react-query": "^5.108.4",
+   "@tanstack/react-query": "^5.108.5",
    "date-fns": "^3.6.0",
    "framer-motion": "^12.43.0",
    "next-themes": "^0.4.6",
@@ -1053,6 +1053,8 @@
    "SUPABASE_DB_URL",
    "SUPABASE_PROJECT_REF",
    "SUPABASE_SNAPSHOT_PUBLICACAO",
+   "TEST_PG_DSN",
+   "TMPDIR",
    "WHATICKET_API_TOKEN",
    "WHATICKET_MCP_TOKEN",
    "WHATICKET_TESTE_REAL",
@@ -1104,12 +1106,12 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.24.0"
+    "versao": "^1.25.1"
    },
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.4"
+    "versao": "^5.108.5"
    },
    {
     "pacote": "@supabase/supabase-js",

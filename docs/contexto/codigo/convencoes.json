@@ -18,19 +18,19 @@
   "servicos_logica": [
    "src/lib (90)",
    "src/data (46)",
-   "src/domain (11)"
+   "scripts/bitrix (17)"
   ],
   "testes": [
    "co-localizado (__tests__) (216)",
    "co-localizado (*.test) (154)",
-   "outro (33)"
+   "outro (38)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/migration (179)",
-   "scripts/maintenance (15)",
-   "scripts/hardening (10)"
+   "scripts/bitrix (17)",
+   "scripts/conversas (16)"
   ],
   "docs": [
    "docs (44)",
@@ -40,7 +40,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (78%)",
+  "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)",
-   "fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)",
-   "chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)",
-   "fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)",
-   "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)"
+   "chore: atualiza dependencias minor/patch (absorve #629) (#657)",
+   "fix: automacao Bitrix manual (rebase de #600) (#656)",
+   "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)",
+   "feat(conversas): cria no Singu as empresas citadas nas conversas que ainda nao existem (#653)",
+   "fix(sync): encodar o + do cursor para o sync do Zapp não travar (#652)"
   ]
  },
  "pr_template": null,
