@@ -107,6 +107,27 @@ async function loginWithStoredSession(page: Page): Promise<boolean> {
   }
 }
 
+/** Rota para onde o RequireAuth devolve quem não tem sessão válida. */
+export const AUTH_ROUTE = /\/auth(?:[?#]|$)/;
+
+/**
+ * Navega para uma rota protegida já autenticado.
+ *
+ * Com um único worker no CI, um teste que perde a sessão (storage limpo,
+ * sign-out, token não renovado) derruba todos os seguintes como "element(s) not
+ * found": o RequireAuth manda para /auth e o teste espera um elemento de uma
+ * tela que nunca monta. Aqui, cair em /auth dispara um novo login e repete a
+ * navegação uma única vez.
+ */
+export async function gotoAuthenticated(page: Page, path: string): Promise<void> {
+  await page.goto(path);
+  if (!AUTH_ROUTE.test(new URL(page.url()).pathname)) return;
+  dropSession();
+  await loginWithTestUser(page);
+  await page.goto(path);
+  await expect(page).not.toHaveURL(AUTH_ROUTE, { timeout: 45_000 });
+}
+
 export async function loginWithTestUser(page: Page): Promise<void> {
   if (await loginWithStoredSession(page)) return;
 

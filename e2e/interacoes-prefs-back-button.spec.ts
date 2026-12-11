@@ -26,7 +26,7 @@
  *   E2E_USER_PASS
  */
 import { test, expect, type Page } from '@playwright/test';
-import { loginWithTestUser } from './support/auth';
+import { gotoAuthenticated, loginWithTestUser } from './support/auth';
 
 const BASE = process.env.E2E_BASE_URL || 'http://localhost:8080';
 const EMAIL = process.env.E2E_USER_EMAIL;
@@ -64,7 +64,7 @@ test.describe('/interacoes — preferências sobrevivem ao botão Voltar', () =>
 
   test('aplicar prefs → ir pro dashboard → voltar → prefs restauradas', async ({ page }) => {
     // 1) Abre o módulo limpo. URL inicial não deve ter os params de visualização.
-    await page.goto(`${BASE}/interacoes`, { waitUntil: 'domcontentloaded' });
+    await gotoAuthenticated(page, `${BASE}/interacoes`);
     await expect(page.getByTestId('view-prefs-summary')).toBeVisible({ timeout: 30_000 });
 
     // 2) Density: clica no chip "Compacta".
