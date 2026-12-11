@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4141be4405140e914463d72b81a5e199590a434",
+  "commit": "8d37c30796b9b19897a5ed6338ef273d90bdacf8",
   "branch": "main",
-  "data_commit": "2026-12-10T21:52:26-03:00",
+  "data_commit": "2026-12-10T21:55:00-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d37c30",
+    "data": "2026-12-10",
+    "assunto": "fix(interacoes): tira a opção de excluir interação da tela (#643)"
+   },
+   {
+    "sha": "11f8c3d",
+    "data": "2026-12-10",
+    "assunto": "fix(e2e): espera a rota montar em vez do evento load (#640)"
+   },
    {
     "sha": "a4141be",
     "data": "2026-12-10",
@@ -121,19 +131,9 @@
     "sha": "897209d",
     "data": "2026-12-08",
     "assunto": "feat(contatos): religião do Bitrix sem consentimento, marcada e com aviso na ficha (#602)"
-   },
-   {
-    "sha": "916e9a2",
-    "data": "2026-12-08",
-    "assunto": "feat(contatos): campos pessoais da ficha (time, signo, RG, CNH, saúde...) e importador do Bitrix (#596)"
-   },
-   {
-    "sha": "610b198",
-    "data": "2026-12-08",
-    "assunto": "fix(receita): renomear_pa_padrao aceita extra_data_rf em lista (#595)"
    }
   ],
-  "arquivos_mudados_7d": 1154,
+  "arquivos_mudados_7d": 1157,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -226,20 +226,20 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
@@ -251,6 +251,10 @@
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "e2e/gap-modules-smoke.spec.ts",
     "mudancas": 7
    },
    {
@@ -286,10 +290,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/gap-modules-smoke.spec.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/contact-detail/ContactBehavioralTab.tsx",
     "mudancas": 6
    },
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4748,
   "arquivos_codigo": 2878,
-  "linhas_codigo": 502348,
+  "linhas_codigo": 502403,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -344,23 +344,23 @@
   },
   "e2e/contacts-rapport.spec.ts": {
    "arquivos": 1,
-   "linhas": 80
+   "linhas": 76
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 111
+   "linhas": 108
   },
   "e2e/interacoes-prefs-back-button.spec.ts": {
    "arquivos": 1,
-   "linhas": 153
+   "linhas": 151
   },
   "e2e/smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 69
+   "linhas": 65
   },
   "e2e/support": {
    "arquivos": 2,
-   "linhas": 52
+   "linhas": 174
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -368,7 +368,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 50
+   "linhas": 56
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 641,
-   "linhas": 81406
+   "linhas": 81358
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 203,
-   "linhas": 37599
+   "linhas": 37587
   },
   "src/store": {
    "arquivos": 1,
@@ -854,7 +854,7 @@
   },
   {
    "arquivo": "src/pages/interacoes/InteracoesContent.tsx",
-   "linhas": 739
+   "linhas": 734
   },
   {
    "arquivo": "src/data/triggersAdvancedData.ts",

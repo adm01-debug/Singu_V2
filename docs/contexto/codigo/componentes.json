@@ -20373,7 +20373,7 @@
     "Interacoes"
    ],
    "export_default": "Interacoes",
-   "linhas": 301,
+   "linhas": 294,
    "dominio": "pages",
    "hooks_locais": [
     "useContacts",
@@ -20396,7 +20396,7 @@
     "InteracoesContent"
    ],
    "export_default": null,
-   "linhas": 739,
+   "linhas": 734,
    "dominio": "pages/interacoes",
    "hooks_locais": [
     "useCompanies",

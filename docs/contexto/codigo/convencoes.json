@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(interacoes): tira a opção de excluir interação da tela (#643)",
+   "fix(e2e): espera a rota montar em vez do evento load (#640)",
    "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)",
    "ci(rls): destrava o gate com lock unico e matriz transacional (#638)",
-   "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)",
-   "fix(db): reordena controle transacional do seed de catalogos (#624)",
-   "fix(rls): remove leitura aberta de tabelas de negocio (#626)"
+   "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4141be440` · branch `main` · 2026-12-11 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d37c30796` · branch `main` · 2026-12-11 01:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1700,7 +1700,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `decay` | compara, escreve | `src/components/smart-reminders/smart-reminders-parts/ReminderCard.tsx`<br>`supabase/functions/smart-reminders/index.ts` |
 | `type` | `decision_made` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `delay_tactic` | escreve | `src/hooks/useAdvancedTriggers.ts` |
-| `type` | `deleted` | escreve | `src/hooks/useInteractions.ts` |
 | `type` | `direct_judgment` | escreve | `src/types/carnegie-extended.ts` |
 | `type` | `disc` | escreve | `src/components/nlp/CommunicationCoherencePanel.tsx`<br>`src/components/nlp/NLPRealtimeCoach.tsx` |
 | `type` | `divider` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
@@ -1904,7 +1903,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
-| … +246 linhas — lista completa em `context.json` | | | |
+| `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
+| … +245 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -6213,7 +6213,7 @@ _nenhum item encontrado_
 | Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
 |  className= | `src/components/crm/behavior/BehavioralAuditSubTab.tsx` |
 |  className= | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
-| … +1036 linhas — lista completa em `context.json` | |
+| … +1035 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6775,6 +6775,7 @@ _nenhum item encontrado_
 | SonarJS sinaliza padrões intencionais desses scripts: MD5 apenas para checksum de | `eslint.config.js` |
 | Ratchet do limite de 400 linhas por arquivo (regra do .lovable/memory/index.md, | `eslint.config.js` |
 | que ate agora nao tinha enforcement). Arquivos que ja passavam do limite ficam | `eslint.config.js` |
+| levar mais de 5s apenas para montar o heading, e o teste morria por | `playwright.config.ts` |
 | and must not run under vitest. Vitest unit/integration tests live in src/ and | `vitest.config.ts` |
 | • pushNotifications.ts must use navigator.serviceWorker.ready (the | `src/main.tsx` |
 | requires the user to re-grant Notification permission — browser policy | `src/main.tsx` |
@@ -7070,5 +7071,4 @@ _nenhum item encontrado_
 | Regra pico-fim | `src/types/triggers-advanced.ts` |
 | swallow — telemetry must never break the caller | `supabase/functions/_shared/aiGatewayLogger.ts` |
 | * withAuthCaller - mesma validacao da withAuth, devolvendo tambem o e-mail do JWT. | `supabase/functions/_shared/auth.ts` |
-| Callers must await this function. | `supabase/functions/_shared/auth.ts` |
-| … +252 linhas — lista completa em `context.json` | |
+| … +253 linhas — lista completa em `context.json` | |

@@ -38,42 +38,42 @@
   {
    "arquivo": "e2e/contacts-rapport.spec.ts",
    "tipo": "e2e",
-   "linhas": 80,
+   "linhas": 76,
    "testa": [],
    "casos": 5
   },
   {
    "arquivo": "e2e/gap-modules-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 111,
+   "linhas": 108,
    "testa": [],
    "casos": 7
   },
   {
    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
    "tipo": "e2e",
-   "linhas": 153,
+   "linhas": 151,
    "testa": [],
    "casos": 3
   },
   {
    "arquivo": "e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 69,
+   "linhas": 65,
    "testa": [],
    "casos": 4
   },
   {
    "arquivo": "e2e/support/auth.ts",
    "tipo": "e2e",
-   "linhas": 38,
+   "linhas": 150,
    "testa": [],
    "casos": 2
   },
   {
    "arquivo": "e2e/support/contacts.ts",
    "tipo": "e2e",
-   "linhas": 14,
+   "linhas": 24,
    "testa": [],
    "casos": 1
   },

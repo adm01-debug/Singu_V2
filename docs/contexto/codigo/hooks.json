@@ -7758,7 +7758,7 @@
    "hooks_exportados": [
     "useInteractions"
    ],
-   "linhas": 294,
+   "linhas": 246,
    "dominio": "hooks",
    "tabelas": [
     "interactions"
