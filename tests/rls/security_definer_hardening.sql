@@ -2,7 +2,7 @@
 --   1) search_path travado em TODO DEFINER
 --   2) DEFINER exposto a `anon` NUNCA pode usar auth.uid() (padrão inseguro:
 --      anon sem JWT resulta em auth.uid() = NULL e escreve linhas órfãs)
---   3) Baseline: 167 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
+--   3) Baseline: 174 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
 
 BEGIN;
 
@@ -53,14 +53,16 @@ BEGIN
   -- -1 com a remocao da sobrecarga execute_readonly_query(text, uuid, text)
   -- (20261209170000, que deixa uma unica assinatura) e +1 com
   -- tg_mprl_touch_updated_at (20261207270000, log de reset de senha). Producao medida
-  -- em 2026-12-10: 167 (ver docs/qa/security-definer-audit.md).
-  RAISE NOTICE 'DEFINER total = % (baseline 167).', total;
+  -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
+  -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
+  -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
+  RAISE NOTICE 'DEFINER total = % (baseline 174).', total;
 
-  IF total <> 167 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 167; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 174 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 174; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 167/167 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 174/174 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
