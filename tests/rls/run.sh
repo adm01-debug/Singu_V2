@@ -112,7 +112,9 @@ done
 PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
 for attempt in 1 2 3; do
   (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
-  grep -qE 'deadlock detected|lock timeout|ECHECKOUTTIMEOUT|unable to check out connection|PGRST002|could not connect|server closed the connection|connection to server .* failed' "$WORK/gate.out" || break
+  # statement timeout entra no retry: as 64 fixtures dividem uma transacao e uma unica
+  # query pesada (merge/auditoria) estoura os 60s sob contencao de outros agentes no pooler.
+  grep -qE 'deadlock detected|lock timeout|statement timeout|ECHECKOUTTIMEOUT|unable to check out connection|PGRST002|could not connect|server closed the connection|connection to server .* failed' "$WORK/gate.out" || break
   echo "↻  matriz: indisponibilidade do pooler/banco ou conflito de lock — tentativa $((attempt + 1))"; sleep 5
 done
 
