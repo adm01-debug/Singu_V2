@@ -73,10 +73,15 @@ BEGIN
   END IF;
   SELECT count(*) INTO log_count FROM public.crm_relationship_audit_logs
     WHERE contact_id = current_setting('rls.report_contact')::uuid;
-  DELETE FROM public.interactions WHERE id = current_setting('rls.report_interaction')::uuid;
-  IF (SELECT count(*) FROM public.crm_relationship_audit_logs
-      WHERE contact_id = current_setting('rls.report_contact')::uuid) <= log_count THEN
-    RAISE EXCEPTION 'Exclusão autenticada não gravou histórico de score';
+  -- Regra do dono (10/12/2026): nenhuma interação pode ser apagada.
+  BEGIN
+    DELETE FROM public.interactions WHERE id = current_setting('rls.report_interaction')::uuid;
+    RAISE EXCEPTION 'Exclusão de interação deveria ser bloqueada';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+  IF NOT EXISTS (SELECT 1 FROM public.interactions WHERE id = current_setting('rls.report_interaction')::uuid) THEN
+    RAISE EXCEPTION 'Interação sumiu apesar do bloqueio de exclusão';
   END IF;
   BEGIN
     INSERT INTO public.crm_relationship_audit_logs (user_id, contact_id, field_name, new_value, change_source)
