@@ -276,8 +276,8 @@ Deno.test("scopedCorsHeaders: autoriza os headers assinados de webhook", () => {
 Deno.test("scopedCorsHeaders: permite o site canônico e seus previews, sem aceitar domínios alheios", () => {
   for (const origin of [
     "https://singu-v2.vercel.app",
-    "https://singu-v2-git-fix-hermes-h761328-ux-navegacao-juca1.vercel.app",
-    "https://singu-v2-75ystiviarfvmcg-vk-juca1.vercel.app",
+    "https://singu-v2-git-fix-hermes-h761328-ux-navegacao-promo-brindes-2027.vercel.app",
+    "https://singu-v2-75ystiviarfvmcg-vk-promo-brindes-2027.vercel.app",
     "http://localhost:8080",
   ]) {
     const headers = scopedCorsHeaders(new Request("https://example.test", { headers: { Origin: origin } }));
@@ -287,8 +287,8 @@ Deno.test("scopedCorsHeaders: permite o site canônico e seus previews, sem acei
   for (const origin of [
     "http://127.0.0.1:8080",
     "https://singu-v2.vercel.app.evil.test",
-    "https://outro-projeto-juca1.vercel.app",
-    "https://singu-v2-git-hack-juca1.vercel.app.evil.test",
+    "https://outro-projeto-promo-brindes-2027.vercel.app",
+    "https://singu-v2-git-hack-promo-brindes-2027.vercel.app.evil.test",
     "https://qualquer-coisa.lovable.app",
     "https://dialogue-diamond.lovable.app",
     "https://qualquer-coisa.lovableproject.com",
