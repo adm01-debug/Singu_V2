@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cc081bcdf3` · branch `main` · 2026-12-11 15:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cc1bd5403b` · branch `main` · 2026-12-11 17:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4622,7 +4622,7 @@ _nenhum item encontrado_
   ```
 - **validateForm()** — `src/pages/Auth.tsx`
   ```
-  const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; } if (mode === 'signup') { try { nameSchema.parse(firstName); } catch (e) { if (e instanceof z.ZodError) newErrors.firstName = e.issues[0].message; } try { nameSchema.parse(lastName); } catch (e) { if (e instanceof …
+  const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } // A politica de senha forte (#400) vale para criar/trocar senha. Aplicada no // login, ela barra contas cuja senha foi definida antes da politica: o // formulario trava em /auth sem nem chamar o Supabase. if (mode === 'signup') { try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.iss …
   ```
 - **Comissoes()** — `src/pages/Comissoes.tsx`
   ```

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cc081bcdf3afa70f524d8c4b5102104e4ca928df",
+  "commit": "cc1bd5403b277c1a4bfba21da5b6df7fdc119be3",
   "branch": "main",
-  "data_commit": "2026-12-11T12:39:22-03:00",
+  "data_commit": "2026-12-11T14:23:40-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "cc1bd54",
+    "data": "2026-12-11",
+    "assunto": "fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)"
+   },
    {
     "sha": "cc081bc",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "20e059e",
     "data": "2026-12-09",
     "assunto": "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)"
-   },
-   {
-    "sha": "ce72e34",
-    "data": "2026-12-09",
-    "assunto": "docs(regras): vale o Singu quando o Bitrix divergir do cadastro (#615)"
    }
   ],
-  "arquivos_mudados_7d": 1146,
+  "arquivos_mudados_7d": 1147,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4755,
   "arquivos_codigo": 2880,
-  "linhas_codigo": 502752,
+  "linhas_codigo": 502760,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 203,
-   "linhas": 37614
+   "linhas": 37621
   },
   "src/store": {
    "arquivos": 1,
@@ -768,7 +768,7 @@
   },
   "tests/e2e": {
    "arquivos": 6,
-   "linhas": 305
+   "linhas": 306
   },
   "tests/integration": {
    "arquivos": 6,

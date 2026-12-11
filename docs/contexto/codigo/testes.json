@@ -3861,7 +3861,7 @@
   {
    "arquivo": "tests/e2e/navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 90,
+   "linhas": 91,
    "testa": [],
    "casos": 7
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cc081bcdf3afa70f524d8c4b5102104e4ca928df",
+  "sha": "cc1bd5403b277c1a4bfba21da5b6df7fdc119be3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-11 15:59 UTC",
+  "generated_at": "2026-12-11 17:30 UTC",
   "files_total": 4861,
   "code_files": 4354,
-  "code_lines": 598715
+  "code_lines": 598723
  },
  "version": "1.3.2",
- "facts_hash": "f7b9f9808a730584",
+ "facts_hash": "0d0080c8a94986e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201593,7 +201593,7 @@
   {
    "module": "src/pages",
    "files": 203,
-   "lines": 37614,
+   "lines": 37621,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -202381,7 +202381,7 @@
   {
    "module": "tests",
    "files": 103,
-   "lines": 8977,
+   "lines": 8978,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -270800,7 +270800,7 @@
     "file": "src/pages/Auth.tsx",
     "name": "validateForm",
     "params": "",
-    "body": "const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; } if (mode === 'signup') { try { nameSchema.parse(firstName); } catch (e) { if (e instanceof z.ZodError) newErrors.firstName = e.issues[0].message; } try { nameSchema.parse(lastName); } catch (e) { if (e instanceof …"
+    "body": "const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } // A politica de senha forte (#400) vale para criar/trocar senha. Aplicada no // login, ela barra contas cuja senha foi definida antes da politica: o // formulario trava em /auth sem nem chamar o Supabase. if (mode === 'signup') { try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.iss …"
    },
    {
     "file": "src/pages/Comissoes.tsx",
@@ -453852,7 +453852,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 245,
+   "lines": 252,
    "exports": [
     "default Auth"
    ],
@@ -453890,7 +453890,7 @@
     {
      "name": "validateForm",
      "params": "",
-     "body": "const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.issues[0].message; } if (mode === 'signup') { try { nameSchema.parse(firstName); } catch (e) { if (e instanceof z.ZodError) newErrors.firstName = e.issues[0].message; } try { nameSchema.parse(lastName); } catch (e) { if (e instanceof …"
+     "body": "const newErrors: Record<string, string> = {}; try { emailSchema.parse(email); } catch (e) { if (e instanceof z.ZodError) newErrors.email = e.issues[0].message; } // A politica de senha forte (#400) vale para criar/trocar senha. Aplicada no // login, ela barra contas cuja senha foi definida antes da politica: o // formulario trava em /auth sem nem chamar o Supabase. if (mode === 'signup') { try { passwordSchema.parse(password); } catch (e) { if (e instanceof z.ZodError) newErrors.password = e.iss …"
     }
    ]
   },
@@ -478153,7 +478153,7 @@
   },
   "tests/e2e/navigation.spec.ts": {
    "path": "tests/e2e/navigation.spec.ts",
-   "lines": 90,
+   "lines": 91,
    "is_test": true,
    "navigates": [
     "/contatos",
@@ -478161,7 +478161,7 @@
    ],
    "rule_comments": [
     "do render completo não dispara validação nenhuma.",
-    "SEG-004 subiu o minimo de 6 para 12; o regex evita que o teste quebre",
+    "SEG-004 subiu o minimo de 6 para 12 na politica de senha forte, que vale",
     "A landing só decide o 404 depois da consulta ao banco; sem prazo próprio",
     "o expect padrão (5s) expira antes do card aparecer."
    ],
@@ -478169,7 +478169,7 @@
     ".toBeVisible({ timeout: 20_000 });",
     "await expect(page.getByRole('heading', { name: /Contatos/i }).first()).toBeVisible({ timeout: 15_000 });",
     "await expect(page.getByRole('heading', { name: /Empresas/i }).first()).toBeVisible({ timeout: 15_000 });",
-    "await expect(page.getByText(/Senha deve ter no mínimo \\d+ caracteres/)).toBeVisible({ timeout: 15_000 });",
+    "await expect(page.getByText(/Senha deve ter no mínimo \\d+ caracteres|Informe sua senha/)).toBeVisible({ timeout: 15_000 });",
     "await expect(page.locator('text=Email inválido')).toBeVisible({ timeout: 15_000 });",
     "await expect(sidebar).toBeVisible({ timeout: 30_000 });",
     "await page.getByRole('heading', { name: 'Entrar', exact: true }).waitFor({ timeout: 15_000 });"
@@ -478933,10 +478933,20 @@
   }
  },
  "git": {
-  "sha": "cc081bcdf3afa70f524d8c4b5102104e4ca928df",
+  "sha": "cc1bd5403b277c1a4bfba21da5b6df7fdc119be3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "cc1bd54",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)",
+    "files": [
+     "src/pages/Auth.tsx",
+     "tests/e2e/navigation.spec.ts"
+    ]
+   },
    {
     "sha": "cc081bc",
     "date": "2026-12-11",
@@ -479673,13 +479683,6 @@
      "scripts/bitrix/test_importar_atividades_bitrix.py",
      "supabase/migrations/20261208150100_interactions_bitrix_activity_id_unico.sql"
     ]
-   },
-   {
-    "sha": "c59bcc1",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(rodizio): teto real de clientes novos por closer por execução e por onda (#561)",
-    "files": []
    }
   ],
   "hot_files": [
