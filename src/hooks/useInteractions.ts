@@ -230,53 +230,6 @@ export function useInteractions(contactId?: string, companyId?: string, options?
     }
   };
 
-  const deleteInteraction = async (id: string) => {
-    if (!user) return false;
-    const previous = queryClient.getQueryData<InteractionInfiniteData>(queryKey);
-
-    // Optimistic delete across all pages
-    queryClient.setQueryData<InteractionInfiniteData>(queryKey, prev => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        pages: prev.pages.map(page => ({
-          ...page,
-
-          data: page.data.filter(i => i.id !== id),
-          total: page.total > 0 ? page.total - 1 : 0,
-        })),
-      };
-    });
-
-    try {
-      const { error } = await supabase
-        .from('interactions')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('id', id);
-
-      if (error) throw error;
-
-      const deleted = previous?.pages.flatMap(p => p.data).find(i => i.id === id);
-      logActivity({ type: 'deleted', entityType: 'interaction', entityId: id, entityName: deleted?.title ?? undefined, description: 'Interação excluída' });
-      toast({
-        title: 'Interação removida',
-        description: 'A interação foi excluída com sucesso.',
-      });
-      return true;
-    } catch (error) {
-      if (previous) queryClient.setQueryData<InteractionInfiniteData>(queryKey, previous);
-      const msg = error instanceof Error ? error.message : 'Unknown error';
-      logger.error('Error deleting interaction:', { error: msg });
-      toast({
-        title: 'Erro ao excluir interação',
-        description: msg,
-        variant: 'destructive',
-      });
-      return false;
-    }
-  };
-
   return {
     interactions,
     loading,
@@ -288,6 +241,5 @@ export function useInteractions(contactId?: string, companyId?: string, options?
     loadMore,
     createInteraction,
     updateInteraction,
-    deleteInteraction,
   };
 }
