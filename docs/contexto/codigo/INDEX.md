@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `deb689e08fbba574581f4f2a499770a3f26ab92b` (2026-12-11T10:11:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `807d3f859996e757e06a589c393153672e9ab6bb` (2026-12-11T10:31:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -519,7 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34424 nós · 55377 arestas · 3639 comunidades · grafo do commit `deb689e0`
+- 34424 nós · 55377 arestas · 3639 comunidades · grafo do commit `807d3f85`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (529), ref_hooks (513), lucide-react (380), Iniciado e parado no meio (360) (361), ref_lib (354), ref_types (316), useAuth (279), ref_npm_supabase (279), framer-motion (271), Planejado, nunca iniciado (263) (264), react-router-dom (259)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `807d3f8` fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)
 - 2026-12-11 `deb689e` feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)
 - 2026-12-11 `3c420d8` fix(e2e): reautentica quando a rota protegida cai em /auth (#644)
 - 2026-12-11 `bbee934` fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `9001e3e` feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)
 - 2026-12-09 `b5ad689` feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)
 - 2026-12-09 `01f4b2c` fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)
-- 2026-12-09 `0317bf2` feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

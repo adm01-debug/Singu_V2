@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)",
    "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)",
    "fix(e2e): reautentica quando a rota protegida cai em /auth (#644)",
    "fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)",
-   "fix(interacoes): tira a opção de excluir interação da tela (#643)",
-   "fix(e2e): espera a rota montar em vez do evento load (#640)"
+   "fix(interacoes): tira a opção de excluir interação da tela (#643)"
   ]
  },
  "pr_template": null,

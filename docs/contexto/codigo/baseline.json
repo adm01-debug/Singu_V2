@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "deb689e08fbba574581f4f2a499770a3f26ab92b",
+  "commit": "807d3f859996e757e06a589c393153672e9ab6bb",
   "branch": "main",
-  "data_commit": "2026-12-11T10:11:28-03:00",
+  "data_commit": "2026-12-11T10:31:53-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "807d3f8",
+    "data": "2026-12-11",
+    "assunto": "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)"
+   },
    {
     "sha": "deb689e",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "4d3b102",
     "data": "2026-12-08",
     "assunto": "chore(arquivo): preserva 41 edge functions que so existiam em producao (#609)"
-   },
-   {
-    "sha": "1addcd5",
-    "data": "2026-12-09",
-    "assunto": "feat(bitrix): importador das atividades do Bitrix para interactions (#599)"
    }
   ],
   "arquivos_mudados_7d": 1143,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 112
+    "mudancas": 114
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/_shared/auth.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
     "mudancas": 7
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "e2e/support/auth.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 301
+    "commits": 302
    },
    {
     "autor": "Joaquim Ataides",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 3
    }
   ]
  },

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "deb689e08fbba574581f4f2a499770a3f26ab92b",
+  "sha": "807d3f859996e757e06a589c393153672e9ab6bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-11 13:13 UTC",
+  "generated_at": "2026-12-11 13:48 UTC",
   "files_total": 4859,
   "code_files": 4352,
   "code_lines": 598577
@@ -478863,10 +478863,20 @@
   }
  },
  "git": {
-  "sha": "deb689e08fbba574581f4f2a499770a3f26ab92b",
+  "sha": "807d3f859996e757e06a589c393153672e9ab6bb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "807d3f8",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)",
+    "files": [
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/_shared/auth_test.ts"
+    ]
+   },
    {
     "sha": "deb689e",
     "date": "2026-12-11",
@@ -479605,16 +479615,6 @@
      "scripts/bitrix/importar_ficha_pessoal_bitrix.py",
      "scripts/bitrix/test_importar_ficha_pessoal_bitrix.py",
      "supabase/migrations/20261208130000_ficha_pessoa_campos_pessoais.sql"
-    ]
-   },
-   {
-    "sha": "610b198",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(receita): renomear_pa_padrao aceita extra_data_rf em lista (#595)",
-    "files": [
-     "scripts/receita/renomear_pa_padrao.py",
-     "scripts/receita/test_renomear_pa_padrao.py"
     ]
    }
   ],
