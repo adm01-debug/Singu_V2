@@ -185,10 +185,20 @@ def candidatos(atv: dict, leads: dict, negocios: dict) -> tuple[list[int], list[
     return contatos, empresas
 
 
-def vincular(atv: dict, leads: dict, negocios: dict, contato_singu: dict, empresa_singu: dict):
+def leads_da_atividade(atv: dict) -> list[int]:
+    """Ids do Bitrix dos leads da atividade: o dono (OWNER_TYPE_ID=1) e os leads das COMMUNICATIONS."""
+    ids = [_int(atv.get("OWNER_ID"))] if str(atv.get("OWNER_TYPE_ID")) == "1" else []
+    ids += [c["id"] for c in comunicacoes(atv) if c["entidade"] == "lead"]
+    return list(dict.fromkeys(i for i in ids if i))
+
+
+def vincular(atv: dict, leads: dict, negocios: dict, contato_singu: dict, empresa_singu: dict,
+             lead_singu: dict | None = None):
     """-> (contact_id, company_id, como). contato_singu: bitrix_contact_id -> (uuid, company_id);
     empresa_singu: bitrix_company_id -> uuid. Contato achado herda a empresa dele se o Bitrix
-    não apontar uma empresa que exista no Singu. 'como' resume o caminho para o relatório."""
+    não apontar uma empresa que exista no Singu. 'como' resume o caminho para o relatório.
+    lead_singu (opcional): bitrix_lead_id -> (contact_id, company_id) do lead JÁ LIGADO no Singu
+    (public.leads, empresa herdada do contato se vazia); só é usado quando o caminho do Bitrix não acha nada."""
     contatos, empresas = candidatos(atv, leads, negocios)
     cid = comp = None
     for b in contatos:
@@ -204,6 +214,11 @@ def vincular(atv: dict, leads: dict, negocios: dict, contato_singu: dict, empres
     herdou = False
     if comp is None and comp_do_contato:
         comp, herdou = comp_do_contato, True
+    if cid is None and comp is None and lead_singu:
+        for b in leads_da_atividade(atv):
+            if b in lead_singu and any(lead_singu[b]):
+                cid, comp = lead_singu[b]
+                return cid, comp, "lead ligado no Singu (" + ("contato+empresa" if cid and comp else "só contato" if cid else "só empresa") + ")"
     if cid and comp:
         como = "contato+empresa (herdada do contato)" if herdou else "contato+empresa"
     elif cid:

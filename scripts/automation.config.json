@@ -562,6 +562,22 @@
       "reason": "Lê as conversas de cada pessoa (e-mails e chats do Bitrix, Zapp e WhaTicket; só leitura) e propõe nome, empresa do Singu e cargo com prova e confiança. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava só confiança alta em campo vazio. O dispatcher não executa esta operação."
     },
     {
+      "id": "manual-conversas-criar-empresas",
+      "kind": "legacy",
+      "files": ["scripts/conversas/criar_empresas_conversas.py", "scripts/conversas/empresas_novas.py", "scripts/conversas/receita_conversas.py", "scripts/conversas/papel_conversas.py", "scripts/conversas/gravar_empresas_novas.py", "scripts/conversas/test_criar_empresas.py"],
+      "manual": ["python3", "scripts/conversas/criar_empresas_conversas.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Cria no Singu as empresas citadas nas conversas do WhaTicket que não existem (CNPJ achado na Receita via BigQuery, casamento único), com o papel cliente/fornecedor/transportadora, e liga os contatos. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava o plano conferido. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "manual-conversas-ia-whaticket-sem-empresa",
+      "kind": "legacy",
+      "files": ["scripts/conversas/candidatos_whaticket.py", "scripts/conversas/ia_whaticket.py", "scripts/conversas/test_ia_whaticket.py"],
+      "manual": ["python3", "scripts/conversas/candidatos_whaticket.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Modo --ia-alvo whaticket-sem-empresa: usa IA (Haiku/Sonnet) sobre o rastro de conversas do WhaTicket para propor empresa/nome/cargo em contatos sem company_id ou com nome inválido no Singu, com confiança e prova (<=80 caracteres). Execução manual com aprovação do dono; --aplicar-media grava só confiança alta/média sem conflito. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-19a315b6c4a6a564",
       "kind": "legacy",
       "files": ["scripts/_sqlseguro.py"],
@@ -904,6 +920,22 @@
       "manual": ["python3", "scripts/bitrix/importar_spas_cadastro_bitrix.py", "--saida", "<pasta>"],
       "triggers": ["manual"],
       "reason": "Importa os smart processes de cadastro do Bitrix24 (1316 clientes, 1320 fornecedores, 1324 transportadoras, 1328 stakeholders) para companies, suppliers, carriers e company_stakeholder_map pelo CNPJ ou id do Bitrix, só em campo vazio e sem criar empresa. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava. O dispatcher não executa esta operação."
+},
+{
+      "id": "manual-bitrix-ligar-leads",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/ligar_leads_bitrix.py", "scripts/bitrix/ligar_leads_regras.py", "scripts/bitrix/ligar_leads_receita.py", "scripts/bitrix/gravar_ligar_leads.py", "scripts/bitrix/test_ligar_leads.py"],
+      "manual": ["python3", "scripts/bitrix/ligar_leads_bitrix.py", "--saida", "<pasta>"],
+      "triggers": ["manual"],
+      "reason": "Liga os leads do Bitrix (public.leads) aos contatos e empresas do Singu (só vínculo vazio, fonte e confiança), propõe criar a empresa (Receita, cliente sem dono) e o contato que faltam e mede as atividades de lead que passam a entrar. Execução manual com aprovação do dono; simulação por padrão, --aplicar grava o plano conferido. O dispatcher não executa esta operação."
+},
+{
+      "id": "manual-bitrix-ia-leads",
+      "kind": "legacy",
+      "files": ["scripts/bitrix/ia_leads_bitrix.py", "scripts/bitrix/ia_leads_regras.py", "scripts/bitrix/test_ia_leads.py"],
+      "manual": ["python3", "scripts/bitrix/ia_leads_bitrix.py", "--saida", "<pasta>", "--ia-executar"],
+      "triggers": ["manual"],
+      "reason": "Etapa de IA do ligar-leads: para os leads do Bitrix ainda sem contato e sem empresa, o Claude Haiku (Batch API, teto de custo) lê os dados e trechos das atividades e extrai empresa/CNPJ/domínio/pessoa; as regras conferem contra o texto e casam com o Singu (CNPJ, domínio, nome único com segunda pista), e a empresa nova só nasce por CNPJ da Receita. Só simulação: gera o plano.jsonl que o ligar_leads_bitrix.py --aplicar grava depois da conferência do dono. O dispatcher não executa esta operação."
 },
 {
       "id": "manual-bitrix-importar-atividades",

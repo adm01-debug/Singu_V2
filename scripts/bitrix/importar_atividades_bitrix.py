@@ -11,8 +11,9 @@ Etapas:
 Regras:
 - Idempotente pela chave bitrix_activity_id: o que já existe no Singu é pulado.
 - Vínculo: dono direto (contato/empresa); lead/negócio pelo CONTACT_ID/COMPANY_ID convertido;
-  COMMUNICATIONS. Contato achado herda a empresa dele. Sem contato e sem empresa = órfã, não entra
-  (CHECK chk_interaction_target). Lead/negócio ficam em metadata.bitrix.
+  COMMUNICATIONS; por último, o contato/empresa do lead já ligado no Singu (public.leads.contact_id/company_id,
+  ligar_leads_bitrix.py). Contato achado herda a empresa dele. Sem contato e sem empresa = órfã, não entra
+  (CHECK chk_interaction_target). Lead/negócio ficam em metadata.bitrix (lead_id) e metadata.lead_singu_id.
 - Os 15 triggers de interactions NÃO disparam: cada lote roda com
   SET LOCAL session_replication_role = replica (só nesta sessão). Por isso o script preenche os
   pares que os triggers espelhariam (type/channel, direction/initiated_by, title/assunto,
@@ -147,8 +148,9 @@ def ler_cache(cache: Path) -> tuple[dict, dict, dict, dict]:
 
 
 # ── Bitrix -> linha de interactions ──────────────────────────────────────────
-def montar(atv: dict, cid, comp, resp_singu, agora: str) -> dict:
-    """Linha pronta para o INSERT (já com os pares que os triggers espelhariam)."""
+def montar(atv: dict, cid, comp, resp_singu, agora: str, lead_singu_id: str | None = None) -> dict:
+    """Linha pronta para o INSERT (já com os pares que os triggers espelhariam). interactions não tem coluna de
+    lead: o lead do Bitrix fica em metadata.bitrix.lead_id e o public.leads.id em metadata.lead_singu_id."""
     tipo, canal = mapa.tipo_canal(atv)
     direction, iniciado = mapa.direcao(atv)
     quando = mapa.data_interacao(atv)
@@ -170,8 +172,10 @@ def montar(atv: dict, cid, comp, resp_singu, agora: str) -> dict:
             "responsavel_id": mapa._int(atv.get("RESPONSIBLE_ID")), "autor_id": mapa._int(atv.get("AUTHOR_ID")),
             "criado": atv.get("CREATED"), "fim": atv.get("END_TIME"), "prazo": atv.get("DEADLINE"),
             "origin_id": atv.get("ORIGIN_ID") or None, "comunicacoes": mapa.comunicacoes(atv) or None,
-            "anexos": len(arqs) or None}.items() if v not in (None, "")},
+            "anexos": len(arqs) or None, "lead_id": (mapa.leads_da_atividade(atv) or [None])[0]}.items() if v not in (None, "")},
     }
+    if lead_singu_id:
+        meta["lead_singu_id"] = lead_singu_id
     return {
         "contact_id": cid, "company_id": comp, "user_id": USUARIO_IMPORTACAO,
         "channel": canal, "direction": direction, "initiated_by": iniciado, "type": tipo,
@@ -208,6 +212,22 @@ def mapas_singu(conn) -> tuple[dict, dict, dict, set, bool]:
         "and a.attnum = any(i.indkey) where i.indrelid='public.interactions'::regclass and i.indisunique "
         "and i.indnatts=1 and a.attname='bitrix_activity_id')").fetchone()[0]
     return contato, empresa, usuario, existentes, unico
+
+
+def leads_singu(conn) -> tuple[dict, dict]:
+    """Leads do Bitrix já ligados no Singu: bitrix_lead_id -> (contact_id, company_id) e -> leads.id.
+    Só contato/empresa vivos (com replica a FK não é checada); empresa vazia herda a do contato."""
+    vinculo, ids = {}, {}
+    for bid, lid, cid, comp in conn.execute(
+            "select l.bitrix_lead_id, l.id::text, c.id::text, coalesce(e.id, ec.id)::text from public.leads l "
+            "left join public.contacts c on c.id = l.contact_id and c.deleted_at is null "
+            "left join public.companies e on e.id = l.company_id and e.deleted_at is null "
+            "left join public.companies ec on ec.id = c.company_id and ec.deleted_at is null "
+            "where l.bitrix_lead_id is not null and l.deleted_at is null"):
+        ids[int(bid)] = lid
+        if cid or comp:
+            vinculo[int(bid)] = (cid, comp)
+    return vinculo, ids
 
 
 SQL_INSERT = (f"insert into public.interactions ({', '.join(COLUNAS)}) values "
@@ -302,8 +322,11 @@ def main() -> int:
            "com_duracao": 0, "seg": 0, "min": None, "max": None}
     c = est["cont"]
     linhas = []
-    with psycopg.connect(dsn) as conn:
+    # autocommit no --aplicar: cada lote (`with conn.transaction()`) é uma transação própria, salva ao terminar
+    with psycopg.connect(dsn, autocommit=a.aplicar) as conn:
+        conn.execute("set statement_timeout = '15min'")
         contato, empresa, usuario_por_email, existentes, est["unico"] = mapas_singu(conn)
+        lead_vinc, lead_ids = leads_singu(conn)
         with (a.saida / "acoes.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["bitrix_activity_id", "type", "channel", "dono_bitrix", "dono_bitrix_id",
@@ -312,7 +335,7 @@ def main() -> int:
                 atv = atividades[i]
                 tipo, canal = mapa.tipo_canal(atv)
                 dono = mapa.DONO.get(str(atv.get("OWNER_TYPE_ID")), f"outro ({atv.get('OWNER_TYPE_ID')})")
-                cid, comp, como = mapa.vincular(atv, leads, negocios, contato, empresa)
+                cid, comp, como = mapa.vincular(atv, leads, negocios, contato, empresa, lead_vinc)
                 c["tipo"][f"{tipo} / {canal}"] += 1
                 c["provedor"][str(atv.get("PROVIDER_ID"))] += 1
                 c["dono"][dono] += 1
@@ -337,7 +360,7 @@ def main() -> int:
                 c["resp"]["achado" if resp else "sem par"] += 1
                 if not resp and bresp:
                     est["resp_sem_par"].add(bresp)
-                ln = montar(atv, cid, comp, resp, agora)
+                ln = montar(atv, cid, comp, resp, agora, lead_ids.get((mapa.leads_da_atividade(atv) or [0])[0]))
                 linhas.append(ln)
                 est["contatos"].update([cid] if cid else [])
                 est["empresas"].update([comp] if comp else [])

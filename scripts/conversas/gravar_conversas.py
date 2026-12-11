@@ -97,3 +97,45 @@ def aplicar(conn, plano: list[dict]) -> dict:
             ok = conn.execute(SQL_APLICAR, p).fetchone()
             cont["contatos_alterados" if ok else "sem_mudanca"] += 1
     return cont
+
+
+# --aplicar-media: mesmo UPDATE (só vazio, conferido de novo no banco), mas o rastro anterior, se houver, é guardado
+# em descoberta_conversas.anterior em vez de sobrescrito.
+SQL_APLICAR_MEDIA = SQL_APLICAR.replace(
+    f"jsonb_build_object('{CHAVE_RASTRO}', %(rastro)s::jsonb)",
+    f"jsonb_build_object('{CHAVE_RASTRO}', %(rastro)s::jsonb || case when extra_data ? '{CHAVE_RASTRO}' "
+    f"then jsonb_build_object('anterior', extra_data->'{CHAVE_RASTRO}') else '{{}}'::jsonb end)")
+assert SQL_APLICAR_MEDIA != SQL_APLICAR
+
+
+def aplicar_candidatos(conn, linhas: list[dict]) -> dict:
+    """candidatos.csv (modo whaticket-sem-empresa) -> grava alta + média, só aplicavel_media=sim, só campo vazio,
+    empresa só se ainda existe (deleted_at nulo). Uma transação só (tudo ou nada). Devolve contagens."""
+    agora = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    por_contato: dict[str, dict] = defaultdict(dict)
+    for ln in linhas:
+        if ln.get("aplicavel_media") == "sim" and ln.get("confianca") in ("alta", "média") and ln.get("situacao") == "preenche_vazio":
+            if ln["campo"] != "empresa" or ln.get("company_id"):
+                por_contato[ln["contact_id"]][ln["campo"]] = ln
+    cont = {"contatos_alterados": 0, "sem_mudanca": 0, "empresa_inexistente": 0}
+    ids_emp = list({c["empresa"]["company_id"] for c in por_contato.values() if "empresa" in c})
+    with conn.transaction():
+        vivas = {r[0] for r in conn.execute("select id::text from public.companies where id = any(%s::uuid[]) and deleted_at is null",
+                                            [ids_emp])} if ids_emp else set()
+        for cid, campos in por_contato.items():
+            if "empresa" in campos and campos["empresa"]["company_id"] not in vivas:
+                cont["empresa_inexistente"] += 1
+                campos = {k: v for k, v in campos.items() if k != "empresa"}
+                if not campos:
+                    continue
+            partes = campos["nome"]["valor_proposto"].split() if "nome" in campos else []
+            rastro = {"em": agora, "fonte": "extrator_conversas_ia_whaticket", "chave": f"tel:{next(iter(campos.values()))['chave']}",
+                      "campos": {k: {"valor": v["company_id"] if k == "empresa" else v["valor_proposto"], "nivel": v["confianca"],
+                                     "fontes": v["fontes"], "n": v["n"], "prova": v["prova"]} for k, v in campos.items()}}
+            p = {"cid": cid, "first": partes[0] if partes else None, "last": (" ".join(partes[1:]) or None) if partes else None,
+                 "cargo": campos["cargo"]["valor_proposto"] if "cargo" in campos else None,
+                 "company_id": campos["empresa"]["company_id"] if "empresa" in campos else None,
+                 "rastro": json.dumps(rastro, ensure_ascii=False)}
+            ok = conn.execute(SQL_APLICAR_MEDIA, p).fetchone()
+            cont["contatos_alterados" if ok else "sem_mudanca"] += 1
+    return cont
