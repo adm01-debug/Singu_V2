@@ -34,6 +34,7 @@ DECLARE
   seasons jsonb := public.get_seasonality_analysis(1);
   audit jsonb := public.check_relationship_consistency(current_setting('rls.report_contact')::uuid);
   log_count bigint;
+  v_sem_interacao uuid;
 BEGIN
   IF (daily->>'interactions_count')::bigint <> (before->>'interactions_count')::bigint
       + (SELECT count(*) FROM public.interactions WHERE company_id = current_setting('rls.report_company')::uuid)
@@ -90,12 +91,22 @@ BEGIN
     RAISE EXCEPTION 'Usuário pode forjar log de auditoria diretamente';
   EXCEPTION WHEN insufficient_privilege THEN NULL;
   END;
-  UPDATE public.contacts SET last_interaction_at = now() WHERE id = current_setting('rls.report_contact')::uuid;
+  -- now() e o created_at da interacao da fixture sao o transaction_timestamp do gate:
+  -- escrever now() aqui produziria exatamente max(created_at) e o orfao nao existiria.
+  UPDATE public.contacts SET last_interaction_at = now() - interval '1 day'
+    WHERE id = current_setting('rls.report_contact')::uuid;
   IF (public.check_relationship_consistency(current_setting('rls.report_contact')::uuid)->>'consistent')::boolean THEN
     RAISE EXCEPTION 'Auditoria não detectou última interação órfã';
   END IF;
-  UPDATE public.contacts SET last_interaction_at = NULL WHERE id = current_setting('rls.report_contact')::uuid;
-  IF NOT (public.check_relationship_consistency(current_setting('rls.report_contact')::uuid)->>'consistent')::boolean THEN
+  -- A interacao da fixture e preservada (regra do dono), entao "sem interacoes" precisa
+  -- de um contato proprio: escrever NULL no contato com interacao seria divida, nao fixture.
+  INSERT INTO public.contacts (first_name, user_id, company_id)
+  VALUES ('report-payload sem interacao', current_setting('rls.report_owner')::uuid,
+    current_setting('rls.report_company')::uuid)
+  RETURNING id INTO v_sem_interacao;
+  PERFORM set_config('rls.report_contact_sem_interacao', v_sem_interacao::text, true);
+  UPDATE public.contacts SET last_interaction_at = NULL WHERE id = v_sem_interacao;
+  IF NOT (public.check_relationship_consistency(v_sem_interacao)->>'consistent')::boolean THEN
     RAISE EXCEPTION 'Contato sem interações e sem última data é inconsistente';
   END IF;
 END $$;
