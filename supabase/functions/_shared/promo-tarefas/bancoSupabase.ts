@@ -6,6 +6,7 @@ import { travaDoErro, type BancoTarefas, type ResultadoAtualizacao, type Resulta
 
 export interface ClienteRpc {
   // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: any; error: any }>;
 }
 
