@@ -12,7 +12,7 @@
  *    `user_id`, não por `shared_by`.
  *
  * As três policies e a função de lista de colegas estão em
- * `supabase/migrations/20261209170000_habilita_compartilhamento_de_contato.sql`, NÃO aplicada em
+ * `supabase/migrations/20261209173000_habilita_compartilhamento_de_contato.sql`, NÃO aplicada em
  * produção — é decisão do dono, porque muda quem vê o que. Até lá estes hooks respondem 42501, e
  * a tela diz isso em vez de dar a entender que o colega recebeu acesso.
  */

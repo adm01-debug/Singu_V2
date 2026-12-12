@@ -3,7 +3,7 @@
  * que existia no banco sem nenhuma linha de código.
  *
  * O cartão diz na tela que o compartilhamento só passa a valer quando
- * `20261209170000_habilita_compartilhamento_de_contato.sql` for aplicada em produção. Essa
+ * `20261209173000_habilita_compartilhamento_de_contato.sql` for aplicada em produção. Essa
  * honestidade é o ponto: hoje nenhuma policy de `contacts` consulta o vínculo, então um
  * botão silencioso daria a entender que o colega passou a ver o contato — e ele não veria.
  */
