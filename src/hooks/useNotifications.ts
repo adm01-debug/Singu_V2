@@ -11,6 +11,8 @@ import {
   ensureCurrentPushSubscription
 } from '@/lib/pushNotifications';
 import { logger } from "@/lib/logger";
+import { useConfiguracoesDeNotificacao } from '@/hooks/useConfiguracoesDeNotificacao';
+import { podeAvisar, type EventoNotificacao } from '@/types/notificacoesDetalhadas';
 
 interface NotificationPermission {
   permission: 'default' | 'granted' | 'denied';
@@ -26,6 +28,23 @@ export const useNotifications = () => {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  // `notification_settings`: quais eventos avisam, em que dias e fora de qual silencio.
+  // A tabela existia no banco sem nenhum leitor; e aqui que ela passa a valer de verdade.
+  const { data: configuracoes } = useConfiguracoesDeNotificacao();
+
+  /**
+   * Enquanto as configuracoes nao carregam, avisa — e o comportamento que ja existia, e
+   * perder um aviso por causa de uma consulta lenta seria regressao. Com elas carregadas,
+   * manda o canal push estar ligado, o evento estar ligado e a janela permitir.
+   */
+  const avisoPermitido = useCallback(
+    (evento: EventoNotificacao): boolean => {
+      if (!configuracoes) return true;
+      if (!configuracoes.push_enabled) return false;
+      return podeAvisar(configuracoes, evento);
+    },
+    [configuracoes],
+  );
 
   // Check if notifications are supported and current subscription status
   useEffect(() => {
@@ -174,6 +193,7 @@ export const useNotifications = () => {
   // Check for upcoming follow-ups and show notifications
   const checkFollowUpAlerts = useCallback(async () => {
     if (permissionState.permission !== 'granted') return;
+    if (!avisoPermitido('notify_follow_up_due')) return;
 
     try {
       if (!user) return;
@@ -235,11 +255,12 @@ export const useNotifications = () => {
       const msg = error instanceof Error ? error.message : 'Unknown error';
       logger.error('Error checking follow-up alerts:', { error: msg });
     }
-  }, [permissionState.permission, showNotification, user]);
+  }, [avisoPermitido, permissionState.permission, showNotification, user]);
 
   // Check for contact birthdays
   const checkBirthdayAlerts = useCallback(async () => {
     if (permissionState.permission !== 'granted') return;
+    if (!avisoPermitido('notify_contact_birthday')) return;
 
     try {
       if (!user) return;
@@ -284,11 +305,12 @@ export const useNotifications = () => {
       const msg = error instanceof Error ? error.message : 'Unknown error';
       logger.error('Error checking birthday alerts:', { error: msg });
     }
-  }, [permissionState.permission, showNotification, user]);
+  }, [avisoPermitido, permissionState.permission, showNotification, user]);
 
   // Check for critical stakeholder alerts
   const checkStakeholderAlerts = useCallback(async () => {
     if (permissionState.permission !== 'granted') return;
+    if (!avisoPermitido('notify_churn_risk')) return;
 
     try {
       if (!user) return;
@@ -344,7 +366,7 @@ export const useNotifications = () => {
       const msg = error instanceof Error ? error.message : 'Unknown error';
       logger.error('Error checking stakeholder alerts:', { error: msg });
     }
-  }, [permissionState.permission, showNotification, user]);
+  }, [avisoPermitido, permissionState.permission, showNotification, user]);
 
   // Schedule periodic checks
   useEffect(() => {
