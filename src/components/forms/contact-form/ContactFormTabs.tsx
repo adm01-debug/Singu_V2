@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
  import { User, Briefcase, Tag, FileText, Heart, Palette, Target } from 'lucide-react';
  import { TagInput } from '@/components/ui/tag-input';
 import type { Company } from '@/hooks/useCompanies';
+import type { ContactFormData } from './contactFormSchema';
 
 const roleOptions = [
   { value: 'owner', label: 'Proprietário' }, { value: 'manager', label: 'Gerente' },
@@ -29,8 +30,7 @@ const sexoOptions = [
 ];
 
 interface Props {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Form schema varies across usages; typed at call sites
-  form: UseFormReturn<any>;
+  form: UseFormReturn<ContactFormData>;
   companies: Company[];
   suggestedRoleTitle: string | null;
   contact?: unknown;

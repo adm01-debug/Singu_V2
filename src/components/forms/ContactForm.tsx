@@ -1,6 +1,5 @@
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { useEffect, useMemo } from 'react';
 import { ContactAvatarUpload } from '@/components/forms/ContactAvatarUpload';
 import { useFormDraft } from '@/hooks/useFormDraft';
@@ -11,39 +10,7 @@ import type { Contact } from '@/hooks/useContacts';
 import type { Company } from '@/hooks/useCompanies';
 import { ContactFormTabs } from './contact-form/ContactFormTabs';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-
-const contactSchema = z.object({
-  first_name: z.string().trim().min(1, 'Nome é obrigatório').max(50),
-  last_name: z.string().trim().min(1, 'Sobrenome é obrigatório').max(50),
-  apelido: z.string().trim().max(50).optional().or(z.literal('')),
-  nome_tratamento: z.string().trim().max(50).optional().or(z.literal('')),
-  sexo: z.string().optional().or(z.literal('')),
-  cpf: z.string().trim().max(14).optional().or(z.literal('')),
-  birthday: z.string().optional(),
-  company_id: z.string().uuid('Selecione uma empresa').optional().nullable(),
-  role: z.string().optional(),
-  role_title: z.string().trim().max(100).optional(),
-  cargo: z.string().trim().max(100).optional().or(z.literal('')),
-  departamento: z.string().trim().max(100).optional().or(z.literal('')),
-  source: z.string().trim().max(100).optional().or(z.literal('')),
-  relationship_stage: z.string().optional(),
-  email: z.string().trim().email('Email inválido').optional().or(z.literal('')),
-  phone: z.string().trim().max(20).optional(),
-  whatsapp: z.string().trim().max(20).optional(),
-  linkedin: z.string().trim().max(200).optional(),
-  instagram: z.string().trim().max(50).optional(),
-  twitter: z.string().trim().max(50).optional().or(z.literal('')),
-  avatar_url: z.string().trim().max(500).optional().or(z.literal('').transform(() => undefined)),
-  notes: z.string().trim().max(2000).optional(),
-  personal_notes: z.string().trim().max(2000).optional().or(z.literal('')),
-  assinatura_contato: z.string().trim().max(500).optional().or(z.literal('')),
-   tags_array: z.array(z.string()).optional().default([]),
-   interests_array: z.array(z.string()).optional().default([]),
-   hobbies: z.array(z.string()).optional().default([]),
-  family_info: z.string().trim().max(2000).optional().or(z.literal('')),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import { contactSchema, type ContactFormData } from './contact-form/contactFormSchema';
 
 interface ContactFormProps {
   contact?: Contact | null;

@@ -2661,7 +2661,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-125 · [baixo] Erradicar ': any' no frontend
 - Fontes: CHANGELOG.md:179, CHANGELOG.md:360, docs/TECH_DEBT.md:36, docs/auditoria/03_ACHADOS_FRONTEND.md:20, docs/estado/08_INFRA_CI_TESTES_DOCS.md:290, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:99, docs·contexto/codigo/baseline.json:884-888
 - Status declarado nos docs: CONFLITO: CHANGELOG:360 diz '100% eliminado'; CHANGELOG:179 diz paralisado (~248); TECH_DEBT diz planejado (~240); FE-1a planejado (119, CRÍTICO); estado/08 diz que ainda existem 108-119; MATRIZ diz parcial; baseline conta 30
-- Evidência: Um grep em src/, fora de testes e de integrations/supabase·types.ts, achou só 3 any explícitos, todos com eslint-disable justificado: OverviewTab.tsx:69 (any[] x3), contact-form/ContactFormTabs.tsx:33 (UseFormReturn<any>) e useUnifiedTimeline.ts:19 (Record<string, any>). eslint.config:48 tem '@typescript-eslint/no-explicit-any': 'error', o que impede novas ocorrências. Todos os números dos docs (30 a 248) estão desatualizados.
+- Evidência: Um grep em src/, fora de testes e de integrations/supabase·types.ts, achou só 3 any explícitos, todos com eslint-disable justificado: OverviewTab.tsx:69 (any[] x3), contact-form/ContactFormTabs.tsx:33 (UseFormReturn<any>) agora tipado como ContactFormData e useUnifiedTimeline.ts:19 (Record<string, any>). eslint.config:48 tem '@typescript-eslint/no-explicit-any': 'error', o que impede novas ocorrências. Todos os números dos docs (30 a 248) estão desatualizados.
 - O que falta: Tipar os 3 casos restantes e remover os eslint-disable.
 
 ### FRON-129 · [baixo] Reduzir as 40 supressões @ts-ignore/@ts-nocheck/eslint-disable
@@ -6827,7 +6827,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-114 · [baixo] Rascunho perdido quando o salvamento falha
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:69, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:144
 - Status declarado nos docs: implementado_parcial (UX-033) x implementado (PD-8.1)
-- Evidência: src/components/forms/ContactForm.tsx:128-129 tem 'const gravou = await onSubmit(cleaned); if (gravou) clearDraft();'. src/pages/Contatos.tsx:229-246: handleCreate e handleUpdate retornam false quando o resultado é null. O bug descrito no doc já foi corrigido.
+- Evidência: src/components/forms/ContactForm.tsx:96-99 tem 'const gravou = await onSubmit(cleaned); ... if (gravou !== false) clearDraft();'. src/pages/Contatos.tsx:229-246: handleCreate e handleUpdate retornam false quando o resultado é null. O bug descrito no doc já foi corrigido.
 
 ### FRON-115 · [baixo] Ficha preserva os dados em falha; recomendações se atualizam na virada do dia
 - Fontes: CHANGELOG.md:10
