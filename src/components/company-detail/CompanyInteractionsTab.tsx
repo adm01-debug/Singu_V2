@@ -1,4 +1,4 @@
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -8,6 +8,14 @@ import { motion } from 'framer-motion';
 import { MessageSquare, Phone, Mail, Globe, Users, Edit, Plus, Clock, FilterX } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { InteractionForm } from '@/components/forms/InteractionForm';
+import { CreateTaskDialog } from '@/pages/tarefas/CreateTaskDialog';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
+import { useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { logger } from '@/lib/logger';
 import { InteracoesPessoaCargoBar } from './InteracoesPessoaCargoBar';
 import type { Tables } from '@/integrations/supabase/types';
 import type { SentimentType, ContactRole } from '@/types';
@@ -45,10 +53,24 @@ const VALID_ROLES: ReadonlySet<ContactRole> = new Set([
 interface CompanyInteractionsTabProps {
   interactions: Interaction[];
   contacts?: Contact[];
+  /** Empresa dona do histórico — usada para registrar interação e tarefa já vinculadas. */
+  companyId?: string;
+  companyName?: string;
+  onInteractionAdded?: () => void;
 }
 
-export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyInteractionsTabProps) {
+export function CompanyInteractionsTab({
+  interactions,
+  contacts = [],
+  companyId,
+  companyName,
+  onInteractionAdded,
+}: CompanyInteractionsTabProps) {
   const nav = useNavigate();
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [showForm, setShowForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [params, setParams] = useSearchParams();
 
   const selectedContactId = params.get('pessoa');
@@ -128,6 +150,72 @@ export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyI
     });
   }, [interactions, selectedContactId, selectedRoles, contactById]);
 
+  const contactsForForm = useMemo(
+    () =>
+      contacts.map(
+        (c) =>
+          ({
+            id: c.id,
+            first_name: c.first_name,
+            last_name: c.last_name,
+            company_id: c.company_id,
+          }) as unknown as import('@/hooks/useContacts').Contact,
+      ),
+    [contacts],
+  );
+
+  const handleSubmit = useCallback(
+    async (data: Record<string, unknown>) => {
+      if (!user || !companyId) return false;
+      setIsSubmitting(true);
+      try {
+        const { error } = await supabase
+          .from('interactions')
+          .insert({
+            title: String(data.title ?? ''),
+            type: String(data.type ?? 'note'),
+            contact_id: String(data.contact_id ?? ''),
+            company_id: companyId,
+            user_id: user.id,
+            content: data.content != null ? String(data.content) : null,
+            sentiment: data.sentiment != null ? String(data.sentiment) : null,
+            follow_up_required: data.follow_up_required != null ? Boolean(data.follow_up_required) : null,
+            follow_up_date: data.follow_up_date != null ? String(data.follow_up_date) : null,
+            duration: data.duration != null ? Number(data.duration) : null,
+            initiated_by: data.initiated_by != null ? String(data.initiated_by) : null,
+            tags: Array.isArray(data.tags) ? (data.tags as string[]) : null,
+            attachments: Array.isArray(data.attachments) ? (data.attachments as string[]) : null,
+            response_time: data.response_time != null ? Number(data.response_time) : null,
+            key_insights: Array.isArray(data.key_insights) ? (data.key_insights as string[]) : null,
+            audio_url: data.audio_url != null ? String(data.audio_url) : null,
+            transcription: data.transcription != null ? String(data.transcription) : null,
+            neuro_pnl_technique: data.neuro_pnl_technique != null ? String(data.neuro_pnl_technique) : null,
+            neuro_pnl_result: data.neuro_pnl_result != null ? String(data.neuro_pnl_result) : null,
+          } as never)
+          .select()
+          .maybeSingle();
+        if (error) throw error;
+        toast.success('Interação registrada');
+        setShowForm(false);
+        await queryClient.invalidateQueries({ queryKey: ['interactions'] });
+        onInteractionAdded?.();
+        return true;
+      } catch (err) {
+        logger.error(err instanceof Error ? err.message : String(err));
+        toast.error('Erro ao registrar interação');
+        return false;
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [user, companyId, queryClient, onInteractionAdded],
+  );
+
+  const empresaPadrao = useMemo(
+    () => (companyId ? { value: companyId, label: companyName ?? 'Esta empresa' } : undefined),
+    [companyId, companyName],
+  );
+  const semContatoParaRegistrar = contacts.length === 0;
   const hasFilters = selectedContactId !== null || selectedRoles.length > 0;
   const showFiltersBar = contacts.length > 0 && interactions.length > 0;
 
@@ -137,6 +225,28 @@ export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyI
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
+      {companyId && (
+        <div className="flex flex-wrap items-center justify-end gap-2 mb-3">
+          {interactions.length > 0 && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setShowForm(true)}
+              disabled={semContatoParaRegistrar}
+              title={semContatoParaRegistrar ? 'Cadastre um contato nesta empresa para registrar interações' : undefined}
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Registrar Interação
+            </Button>
+          )}
+          <CreateTaskDialog
+            defaultCompany={empresaPadrao}
+            triggerLabel="Criar tarefa"
+            triggerVariant="outline"
+          />
+        </div>
+      )}
+
       {showFiltersBar && (
         <InteracoesPessoaCargoBar
           contacts={contacts}
@@ -240,12 +350,29 @@ export function CompanyInteractionsTab({ interactions, contacts = [] }: CompanyI
             <p className="text-muted-foreground mb-4">
               Registre suas interações para manter o histórico de relacionamento.
             </p>
-            <Button onClick={() => nav('/interacoes?novo=1')}>
+            <Button
+              onClick={() => setShowForm(true)}
+              disabled={!companyId || semContatoParaRegistrar}
+              title={semContatoParaRegistrar ? 'Cadastre um contato nesta empresa para registrar interações' : undefined}
+            >
               <Plus className="w-4 h-4 mr-2" />
               Registrar Interação
             </Button>
           </CardContent>
         </Card>
+      )}
+      {companyId && (
+        <Dialog open={showForm} onOpenChange={setShowForm}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <InteractionForm
+              contacts={contactsForForm}
+              defaultCompanyId={companyId}
+              onSubmit={handleSubmit}
+              onCancel={() => setShowForm(false)}
+              isSubmitting={isSubmitting}
+            />
+          </DialogContent>
+        </Dialog>
       )}
     </motion.div>
   );
