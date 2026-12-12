@@ -202,8 +202,19 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Playwright E2E Tests
+        # A suite roda contra o Supabase de PRODUCAO. Com ~57 PRs abertas, cada run
+        # disparava 98 testes (3 navegadores) no mesmo gateway: o /auth/v1/token
+        # devolvia 504, o pooler recusava conexao (ECHECKOUTTIMEOUT) e a suite caia
+        # vermelha em PRs que nem tocavam no front — travando o merge de todos.
+        # PR: so o e2e-chromium (fluxos de fumaça em e2e/). O projeto
+        # regression-chromium (tests/) fica fora do PR porque 3 specs de
+        # tests/e2e (contacts 16/43/56 e navigation 42/83) esperam render de
+        # tabela e logout e passam de 30s quando o pooler esta dividido com
+        # outros jobs -- vermelho de PR que nao toca no front.
+        # Push na main: matriz completa (4 projetos), que e a rede de prova.
+        # Ver docs/auditoria/infra-20261212/CI-E2E.md.
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
-        run: npx playwright test
+        run: ${{ github.event_name == 'pull_request' && 'npx playwright test --project=e2e-chromium' || 'npx playwright test' }}
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
