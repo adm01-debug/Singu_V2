@@ -176,10 +176,20 @@ Deno.serve(async (req: Request) => {
       ? supabase.from("revops_alerts").insert(allAlertRows)
       : Promise.resolve({ error: null }),
   ]);
-  if (snapRes.error) console.error(JSON.stringify({ fn: "revops-snapshot-builder", stage: "upsert", error: snapRes.error.message }));
-  if (alertRes.error) console.error(JSON.stringify({ fn: "revops-snapshot-builder", stage: "alerts", error: alertRes.error.message }));
+  // VEND-003: o erro do upsert/insert era apenas logado e a funcao respondia 200,
+  // entao o botao "Atualizar snapshot" mostrava sucesso mesmo quando nada era
+  // gravado (revops_snapshots ficou com 0 linhas). Falha de gravar agora volta
+  // 500 com a mensagem real do banco.
+  if (snapRes.error || alertRes.error) {
+    const detalhe = [
+      snapRes.error ? `snapshots: ${snapRes.error.message}` : null,
+      alertRes.error ? `alerts: ${alertRes.error.message}` : null,
+    ].filter(Boolean).join(" | ");
+    console.error(JSON.stringify({ fn: "revops-snapshot-builder", stage: "flush", error: detalhe }));
+    return jsonError(`Falha ao gravar snapshot: ${detalhe}`, 500, req);
+  }
 
-  return new Response(JSON.stringify({ processed: results.length, results }), {
+  return new Response(JSON.stringify({ processed: results.length, written: allSnapshotRows.length, results }), {
     headers: { ...cors, "Content-Type": "application/json" },
   });
 });
