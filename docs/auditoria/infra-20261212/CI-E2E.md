@@ -1,0 +1,52 @@
+# CI — carga de E2E contra o Supabase de produção
+
+Data: 2026-12-12.
+
+## Sintoma
+
+`build-and-test` vermelho em PRs que não tocam no front. Specs recorrentes:
+
+- `e2e/interacoes-prefs-back-button.spec.ts` (`getByTestId('view-prefs-summary')` não encontrado)
+- `e2e/contacts-rapport.spec.ts`
+- `tests/e2e/contacts.spec.ts`
+- `tests/e2e/navigation.spec.ts`
+
+O erro é sempre "element(s) not found" — não é asserção de conteúdo.
+
+## Causa (evidência de trace do Playwright)
+
+Artefatos dos runs de PR baixados e `.network` dos zips de trace parseados:
+
+| Run | Resposta | Recurso |
+| --- | --- | --- |
+| PR de docs | 502 × 5 | `functions/v1/external-data` |
+| PR de docs | 504 × 3 | `auth/v1/token?grant_type=password` |
+| PR de DB | 504 × 1 | `auth/v1/token` |
+
+Quando `/auth/v1/token` devolve 504, o app redireciona para `/auth`, a página nunca
+monta `InteracoesContent`, `view-prefs-summary` não existe e todos os specs encadeados
+caem. Sanidade do mesmo ambiente fora dos picos: `/auth/v1/health` responde 401 em
+0,09–0,25 s; `/rest/v1/` responde 401.
+
+Ou seja: **o código dos PRs está correto; a produção não atende a rajada**.
+
+## Amplificador
+
+`playwright.config.ts` define 4 projetos. `npx playwright test` roda os 4 → ~30 specs
+× 3 navegadores. Cada PR aberta (≈57 hoje) dispara essa matriz contra o mesmo projeto
+Supabase, e a `main` dispara a matriz completa pelo mesmo gateway.
+
+## Correção aplicada
+
+`.github/workflows/ci.yml` → step `Run Playwright E2E Tests`:
+
+- **pull_request**: `--project=e2e-chromium --project=regression-chromium` (1/3 da carga,
+  mesma cobertura de fluxo — Firefox/WebKit não pegam regressão de lógica que o Chromium
+  não pegue neste app).
+- **push na main**: `npx playwright test` (matriz completa, rede de prova do app em produção).
+
+## Pendente (decisão do dono)
+
+Serializar a carga de banco entre execuções (`concurrency` global ou lock consultivo no
+Postgres, como `tests/rls/run.sh` já faz) ou tirar os gates de banco do caminho de PR.
+Ambos mudam a topologia de CI e ficam para autorização explícita.
