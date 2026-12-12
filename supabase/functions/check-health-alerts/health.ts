@@ -121,6 +121,8 @@ export interface Aviso {
   body: string;
   contactId?: string;
   contactName: string;
+  /** Ausente no aviso-resumo, que junta clientes de tipos diferentes. */
+  alertType?: AlertType;
 }
 
 /**

@@ -1,0 +1,84 @@
+import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { withHandler } from '../_shared/edge-test-harness.ts';
+
+const usuario = '11111111-1111-4111-8111-111111111111';
+const contato = '22222222-2222-4222-8222-222222222222';
+
+interface Alerta { id: string; user_id: string; contact_id: string; alert_type: string; dismissed: boolean; notified_via: string[] }
+
+/**
+ * VEND-079: o alerta de saude precisa de canal de notificacao real. Antes, `health_alerts` era
+ * gravado com `notified_via` vazio e nenhuma notificacao chegava ao sino (tabela `notifications`),
+ * entao nao havia prova de que o cliente tinha sido avisado.
+ */
+Deno.test('cria alerta, avisa no sino e registra o canal in_app em notified_via', async () => {
+  const notificacoes: Record<string, unknown>[] = [];
+  const alertas: Alerta[] = [];
+  const marcacoes: Record<string, unknown>[] = [];
+
+  await withHandler('check-health-alerts', async (req) => {
+    const path = new URL(req.url).pathname;
+    if (path === '/rest/v1/health_alert_settings') {
+      return Response.json([{ user_id: usuario, email_notifications: false, push_notifications: false,
+        critical_threshold: 80, warning_threshold: 95, notify_on_critical: true, notify_on_warning: false,
+        email_address: null }]);
+    }
+    if (path === '/rest/v1/contacts') {
+      return Response.json([{ id: contato, user_id: usuario, first_name: 'Ana', last_name: 'Souza',
+        full_name: 'Ana Souza', relationship_score: 10, sentiment: 'negative' }]);
+    }
+    if (path === '/rest/v1/interactions') {
+      // calculateHealthScore devolve null sem interacao: o contato precisa ter historico.
+      return Response.json([{ contact_id: contato, user_id: usuario,
+        created_at: new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString() }]);
+    }
+    if (path === '/rest/v1/health_alerts') {
+      if (req.method === 'GET') return Response.json(alertas.map(a => ({
+        id: a.id, user_id: a.user_id, contact_id: a.contact_id, alert_type: a.alert_type,
+        dismissed: a.dismissed, notified_via: a.notified_via,
+      })));
+      if (req.method === 'POST') {
+        const corpo = await req.json();
+        for (const row of Array.isArray(corpo) ? corpo : [corpo]) {
+          alertas.push({ id: `alerta-${alertas.length + 1}`, ...row, dismissed: false });
+        }
+        return Response.json([], { status: 201 });
+      }
+      if (req.method === 'PATCH') {
+        const corpo = await req.json() as { notified_via?: string[] };
+        const url = new URL(req.url);
+        const id = (url.searchParams.get('id') ?? '').replace('eq.', '');
+        marcacoes.push({ id, corpo });
+        const alvo = alertas.find(a => a.id === id);
+        if (alvo && corpo.notified_via) alvo.notified_via = corpo.notified_via;
+        return new Response(null, { status: 204 });
+      }
+    }
+    if (path === '/rest/v1/notifications' && req.method === 'POST') {
+      const corpo = await req.json();
+      notificacoes.push(...(Array.isArray(corpo) ? corpo : [corpo]));
+      return Response.json([], { status: 201 });
+    }
+    if (path.includes('/auth/v1/admin/users')) return Response.json({ user: { id: usuario } });
+    return Response.json([]);
+  }, async (submit) => {
+    const res = await submit({}, { 'x-cron-secret': 'cron-teste' });
+    assertEquals(res.status, 200, await res.clone().text());
+
+    // O canal dentro do sistema e sempre tentado: nao depende de push/e-mail configurados.
+    assertEquals(notificacoes.length, 1);
+    assertEquals(notificacoes[0].type, 'health_alert');
+    assertEquals(notificacoes[0].user_id, usuario);
+    // Nao existe rota /alertas-saude e a aba do painel nao e enderecavel por query: a home e o destino.
+    assertEquals(notificacoes[0].action_url, '/');
+    assert(!('metadata' in notificacoes[0]), 'notifications nao tem coluna metadata');
+
+    // notified_via passa a registrar o canal que entregou de verdade.
+    assert(marcacoes.length >= 1, 'nenhuma marcacao de canal gravada');
+    assertEquals((marcacoes[0].corpo as { notified_via: string[] }).notified_via, ['in_app']);
+    assertEquals(alertas[0].notified_via, ['in_app']);
+  }, false, (base) => ({
+    EXTERNAL_SUPABASE_URL: base,
+    EXTERNAL_SUPABASE_SERVICE_ROLE_KEY: 'servico-teste',
+  }));
+});
