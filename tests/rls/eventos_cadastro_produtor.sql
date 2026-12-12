@@ -157,7 +157,9 @@ BEGIN
           '123.456.789-09', 'gosta de vinho', v_b)
   RETURNING id INTO v_contato;
   SELECT tipo, dados, ids INTO v_tipo, v_dados, v_ids
-    FROM public.outbox WHERE ids ->> 'singu_contato_id' = v_contato::text;
+    FROM public.outbox WHERE ids ->> 'singu_contato_id' = v_contato::text
+   ORDER BY ocorrido_em, tipo
+   LIMIT 1;
   IF v_tipo <> 'contato.criado' THEN RAISE EXCEPTION 'tipo do contato: %', v_tipo; END IF;
   IF v_ids ->> 'singu_empresa_id' <> v_empresa::text THEN RAISE EXCEPTION 'ids do contato: %', v_ids; END IF;
   IF v_dados ? 'cpf' OR v_dados ? 'personal_notes' OR v_dados ? 'data_nascimento' THEN
@@ -169,15 +171,17 @@ BEGIN
   DELETE FROM public.outbox WHERE ids ->> 'singu_contato_id' = v_contato::text;
 
   -- 12. Contato do sincronismo do Bitrix nao publica.
-  INSERT INTO public.contacts (company_id, first_name, bitrix_contact_id)
-  VALUES (v_empresa, 'Prova Bitrix SI-02', 424242);
+  INSERT INTO public.contacts (company_id, first_name, bitrix_contact_id, user_id)
+  VALUES (v_empresa, 'Prova Bitrix SI-02', 424242, v_a);
   SELECT count(*) INTO v_n FROM public.outbox WHERE dados ->> 'primeiro_nome' = 'Prova Bitrix SI-02';
   IF v_n <> 0 THEN RAISE EXCEPTION 'contato do Bitrix publicou % evento(s)', v_n; END IF;
 
   -- 13. Mudanca de canal publica contato.atualizado; nota pessoal nao publica.
   UPDATE public.contacts SET whatsapp = '+5544988887777' WHERE id = v_contato;
   SELECT tipo, dados INTO v_tipo, v_dados
-    FROM public.outbox WHERE ids ->> 'singu_contato_id' = v_contato::text;
+    FROM public.outbox WHERE ids ->> 'singu_contato_id' = v_contato::text
+   ORDER BY ocorrido_em, tipo
+   LIMIT 1;
   IF v_tipo <> 'contato.atualizado' OR v_dados -> 'campos_alterados' <> '["whatsapp"]'::jsonb THEN
     RAISE EXCEPTION 'contato.atualizado: %, %', v_tipo, v_dados;
   END IF;
