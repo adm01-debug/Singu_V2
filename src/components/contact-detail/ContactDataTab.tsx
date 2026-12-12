@@ -18,6 +18,8 @@ import { SocialMediaExternalCard } from './data-tab/SocialMediaExternalCard';
 import { ContactEnrichedCard } from './data-tab/ContactEnrichedCard';
 import { ExtraDataCard, BitrixIntegrationCard } from './data-tab/ExtraDataCards';
 import { ConsentAuditCard } from './data-tab/ConsentAuditCard';
+import { CompartilharContatoCard } from './data-tab/CompartilharContatoCard';
+import { HistoricoDeAlteracoesCard } from './data-tab/HistoricoDeAlteracoesCard';
 import { EducationCard } from './data-tab/EducationCard';
 import { ProfessionalHistoryCard } from './data-tab/ProfessionalHistoryCard';
 import { SensitivePersonalDataCard } from './data-tab/SensitivePersonalDataCard';
@@ -165,6 +167,12 @@ export function ContactDataTab({ contact }: Props) {
         <ExtraDataCard contact={contact} />
         <BitrixIntegrationCard contact={contact} />
         <ConsentAuditCard contactId={contact.id} />
+        {/* Escritor de user_contacts_link: a tabela existia com RLS, CHECK e UNIQUE e nenhum
+            byte de codigo. O cartao avisa que a liberacao em producao ainda esta pendente. */}
+        <CompartilharContatoCard contactId={contact.id} />
+        {/* get_entity_history + compare_entity_versions: as duas tinham EXECUTE e nenhum
+            chamador, e liam entity_change_logs (vazia) em vez de audit_log (vivo). */}
+        <HistoricoDeAlteracoesCard entityType="contacts" entityId={contact.id} />
       </div>
     </div>
   );

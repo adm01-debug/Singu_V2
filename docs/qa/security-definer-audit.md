@@ -2,13 +2,20 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 167 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10)
+## Baseline atual — 174 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11)
 
 O +1 de 2026-12-10 é `tg_mprl_touch_updated_at()`
 (`20261207270000_cria_log_de_reset_de_senha.sql`): função de trigger que só mantém `updated_at` do
-log de reset de senha. Roda pelo trigger; `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`. Medido em
-produção em 2026-12-10: `count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace` =
-**167**.
+log de reset de senha. Roda pelo trigger; `EXECUTE` revogado de `PUBLIC`/`anon`/`authenticated`.
+
+O +7 de 2026-12-11 é o painel do barramento
+(`20261209123000_barramento_painel_rpc.sql`): `eventos_painel_resumo`, `eventos_painel_destinos`,
+`eventos_painel_fila`, `eventos_painel_entrada`, `eventos_reenfileirar`, `eventos_destino_salvar` e
+`eventos_destino_ativar`. Todas `SECURITY DEFINER` com `search_path` travado, `anon` revogado e
+`has_role_interno(auth.uid(),'admin')` na primeira linha; entram na allowlist de `authenticated`
+(`tests/rls/functions_authenticated_allowlist.sql`). Medido no banco do preview da PR #662 em
+2026-12-11: `count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace` = **174**;
+em produção o número só muda quando a migration for aplicada.
 
 O -1 de 2026-12-09 é a sobrecarga `execute_readonly_query(text, uuid, text)`
 (`20261209170000_unifica_execute_readonly_query.sql`, resgatada da #612): ficou uma única assinatura,
