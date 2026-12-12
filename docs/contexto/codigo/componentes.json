@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1306,
+ "total": 1308,
  "orfaos": 14,
  "nomes_duplicados": {
   "ABM": [
@@ -17553,7 +17553,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 659,
+   "usado_por": 661,
    "orfao": false
   },
   {
@@ -17568,7 +17568,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 720,
+   "usado_por": 722,
    "orfao": false
   },
   {
@@ -17603,7 +17603,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 740,
+   "usado_por": 742,
    "orfao": false
   },
   {
@@ -17882,7 +17882,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 315,
+   "usado_por": 317,
    "orfao": false
   },
   {
@@ -17924,7 +17924,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 254,
+   "usado_por": 256,
    "orfao": false
   },
   {
@@ -18059,7 +18059,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 118,
    "orfao": false
   },
   {
@@ -18229,7 +18229,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 218,
+   "usado_por": 219,
    "orfao": false
   },
   {
@@ -18389,7 +18389,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 298,
+   "usado_por": 300,
    "orfao": false
   },
   {
@@ -18482,7 +18482,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -18517,7 +18517,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -18563,7 +18563,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -18662,6 +18662,44 @@
    "hooks_locais": [
     "useClientesAvulsos",
     "useClientesAvulsosActions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/vendas/DesempenhoVendedorPanel.tsx",
+   "exports": [
+    "DesempenhoVendedorPanel"
+   ],
+   "export_default": null,
+   "linhas": 229,
+   "dominio": "components/vendas",
+   "hooks_locais": [
+    "useDesempenhoActions",
+    "useExtratoXp",
+    "usePainelDesempenho"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/vendas/NegocioHistoricoPanel.tsx",
+   "exports": [
+    "NegocioHistoricoPanel"
+   ],
+   "export_default": null,
+   "linhas": 235,
+   "dominio": "components/vendas",
+   "hooks_locais": [
+    "useDesempenhoActions",
+    "useDesfechos",
+    "useEstagiosDoNegocio",
+    "useParticipacaoPorCategoria",
+    "usePerguntasDoNegocio"
    ],
    "tabelas": [],
    "edges": [],
@@ -18940,7 +18978,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 425,
+   "usado_por": 426,
    "orfao": false
   },
   {
@@ -21968,7 +22006,7 @@
     "TarefasVendas"
    ],
    "export_default": "TarefasVendas",
-   "linhas": 22,
+   "linhas": 31,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

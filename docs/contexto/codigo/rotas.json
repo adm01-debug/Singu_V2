@@ -28311,13 +28311,20 @@
     "useClientesAvulsos",
     "useClientesAvulsosActions",
     "useContext",
+    "useDesempenhoActions",
+    "useDesfechos",
     "useDeviceDetection",
     "useEffect",
     "useErrorReporter",
+    "useEstagiosDoNegocio",
+    "useExtratoXp",
     "useLocation",
     "useMemo",
     "useMutation",
     "useNavigate",
+    "usePainelDesempenho",
+    "useParticipacaoPorCategoria",
+    "usePerguntasDoNegocio",
     "useQuery",
     "useQueryClient",
     "useRef",
@@ -28330,17 +28337,29 @@
     "useAuth",
     "useClientesAvulsos",
     "useClientesAvulsosActions",
+    "useDesempenhoActions",
+    "useDesfechos",
     "useDeviceDetection",
     "useErrorReporter",
+    "useEstagiosDoNegocio",
+    "useExtratoXp",
+    "usePainelDesempenho",
+    "useParticipacaoPorCategoria",
+    "usePerguntasDoNegocio",
     "useSalesTaskActions",
     "useSalesTasks",
     "useSalespeople"
    ],
    "tabelas": [
+    "category_metrics",
     "clients",
+    "deal_chat_history",
+    "deal_outcomes",
+    "deal_stage_history",
     "error_logs",
     "sales_tasks",
-    "salespeople"
+    "salespeople",
+    "xp_history"
    ],
    "rpcs": [],
    "edges": [
@@ -28351,7 +28370,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,

@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1274,
+ "migrations": 1275,
  "seeds": [],
  "avisos": [
-  "396 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "398 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -822,6 +822,7 @@
   "find_potential_duplicates",
   "find_potential_groups",
   "find_similar_companies_v2",
+  "fn_achievements_xp",
   "fn_apply_auto_tag_rules",
   "fn_avaliar_carrier",
   "fn_avaliar_fornecedor",
@@ -869,6 +870,9 @@
   "fn_rodizio_cliente_retido",
   "fn_rodizio_sem_vaga_teto",
   "fn_rodizio_trava_motivo",
+  "fn_sales_activities_xp",
+  "fn_sales_desfecho_e_xp",
+  "fn_sales_historico_estagio",
   "fn_segmento_cliente",
   "fn_set_novelty_updated_at",
   "fn_sm_promote_images_to_gold",
@@ -884,10 +888,22 @@
   "fn_usuario_app_id",
   "fn_valida_dominio_signup",
   "fn_validate_deal_stage_transition",
+  "fn_vendas_definir_metas_atividade",
+  "fn_vendas_definir_preferencias",
+  "fn_vendas_desempenho_painel",
+  "fn_vendas_garantir_conta",
+  "fn_vendas_metricas_categoria_recalcular",
+  "fn_vendas_meu_vendedor",
+  "fn_vendas_registrar_desfecho",
+  "fn_vendas_registrar_pergunta",
+  "fn_vendas_responder_pergunta",
   "fn_video_link_to_products",
   "fn_video_queue_next",
   "fn_video_queue_stats",
   "fn_video_queue_update",
+  "fn_xp_conceder",
+  "fn_xp_limiar",
+  "fn_xp_nivel",
   "forecast_revenue",
   "form_submissions_link_contact",
   "form_submissions_touchpoint_contact",
@@ -1981,6 +1997,13 @@
    "evento": "update",
    "tabela": "abm_whitespace_opportunities",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_achievements_xp",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "achievements",
+   "funcao": "fn_achievements_xp"
   },
   {
    "nome": "update_ai_chat_threads_updated_at",
@@ -3782,11 +3805,32 @@
    "funcao": "set_rpc_plan_changed"
   },
   {
+   "nome": "trg_sales_desfecho_e_xp",
+   "quando": "after",
+   "evento": "insert or update of status",
+   "tabela": "sales",
+   "funcao": "fn_sales_desfecho_e_xp"
+  },
+  {
+   "nome": "trg_sales_historico_estagio",
+   "quando": "after",
+   "evento": "insert or update of status",
+   "tabela": "sales",
+   "funcao": "fn_sales_historico_estagio"
+  },
+  {
    "nome": "update_sales_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "sales",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_sales_activities_xp",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "sales_activities",
+   "funcao": "fn_sales_activities_xp"
   },
   {
    "nome": "trg_sales_cadences_updated_at",
@@ -4679,6 +4723,11 @@
    "agenda": "0 */4 * * *",
    "migration": "20260512105729_9e0ffd45-400f-45c7-b371-7437029a5de3.sql",
    "chama_edge": "smart-notify"
+  },
+  {
+   "nome": "vendas-metricas-categoria-diario",
+   "agenda": "22 3 * * *",
+   "migration": "20261209174600_vendas_desempenho_e_historico_do_negocio.sql"
   },
   {
    "nome": "zapp-cleanup-expired-media",
@@ -7288,7 +7337,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_achievements_xp"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -7827,7 +7878,7 @@
      "ref": null
     },
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -7869,7 +7920,7 @@
      "ref": "salespeople"
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -7889,6 +7940,12 @@
      "nome": "activity_goals_all",
      "comando": "all",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "activity_goals_dono",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -14909,7 +14966,7 @@
      "ref": null
     },
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -14930,7 +14987,7 @@
      "ref": null
     },
     "percentage": {
-     "tipo": "decimal(5,2)",
+     "tipo": "numeric(5,2)",
      "nn": true,
      "pk": false,
      "default": "0",
@@ -14944,16 +15001,28 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "category_metrics_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "category_metrics_data",
+     "colunas": "date desc",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": "20260321125638_salespro_mig_002_core_sales_complete.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "challenge_progress": {
    "colunas": {
@@ -34434,7 +34503,7 @@
   "deal_chat_history": {
    "colunas": {
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -34483,19 +34552,31 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "deal_chat_history_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "deal_chat_history_deal_data",
+     "colunas": "deal_id, created_at desc",
+     "unico": false
+    }
+   ],
    "fks": [
     "deal_id->sales",
     "salesperson_id->salespeople"
    ],
    "criada_em": "20260321125705_salespro_mig_003_teams_clients_products.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "deal_competitors": {
    "colunas": {
@@ -34948,7 +35029,7 @@
   "deal_outcomes": {
    "colunas": {
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -35004,19 +35085,31 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "deal_outcomes_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "deal_outcomes_sale_unica",
+     "colunas": "sale_id",
+     "unico": true
+    }
+   ],
    "fks": [
     "sale_id->sales",
     "salesperson_id->salespeople"
    ],
    "criada_em": "20260321125705_salespro_mig_003_teams_clients_products.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "deal_room_activities": {
    "colunas": {
@@ -36029,14 +36122,14 @@
   "deal_stage_history": {
    "colunas": {
     "entered_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
      "ref": null
     },
     "exited_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,
@@ -36071,18 +36164,30 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "deal_stage_history_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "deal_stage_history_sale_aberto",
+     "colunas": "sale_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "sale_id->sales"
    ],
    "criada_em": "20260321125705_salespro_mig_003_teams_clients_products.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "deal_velocity_analysis": {
    "colunas": {
@@ -67592,6 +67697,8 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "trg_sales_desfecho_e_xp",
+    "trg_sales_historico_estagio",
     "update_sales_updated_at"
    ],
    "sem_rls": false,
@@ -67747,7 +67854,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_sales_activities_xp"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -69743,7 +69852,7 @@
      "ref": null
     },
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -69785,7 +69894,7 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -69793,7 +69902,14 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "salesperson_preferences_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "salesperson_id->salespeople"
@@ -69808,7 +69924,7 @@
   "salesperson_xp": {
    "colunas": {
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -69843,7 +69959,7 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -69859,6 +69975,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "salesperson_xp_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "xp_all",
      "comando": "all",
@@ -90063,7 +90185,7 @@
   "xp_history": {
    "colunas": {
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -90119,18 +90241,35 @@
      "comando": "all",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "xp_history_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "xp_history_fonte_unica",
+     "colunas": "salesperson_id, source_type, source_id",
+     "unico": true
+    },
+    {
+     "nome": "xp_history_vendedor_data",
+     "colunas": "salesperson_id, created_at desc",
+     "unico": false
+    }
+   ],
    "fks": [
     "salesperson_id->salespeople"
    ],
    "criada_em": "20260321125811_salespro_mig_005_gamification.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "zapp_history.admin_grants": {
    "colunas": {

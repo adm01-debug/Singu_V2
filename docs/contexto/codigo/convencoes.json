@@ -6,22 +6,22 @@
    "src/pages (154)"
   ],
   "componentes": [
-   "src/components (1115)",
+   "src/components (1117)",
    "src/pages (182)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (488)",
+   "src/hooks (489)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (93)",
+   "src/lib (94)",
    "src/data (46)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (229)",
+   "co-localizado (__tests__) (231)",
    "co-localizado (*.test) (160)",
    "outro (38)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1306)"
+  ".tsx (1308)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)",
    "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)",
    "feat: liga o motor de relacionamento, o catalogo de gatilhos e as orfas fatia 2 na UI (#694)",
    "feat(db): compartilhamento de contato passa a valer e historico le o log vivo (#701)",
-   "fix(time): painel do time soma pelos campos e status reais do negocio (#693)",
-   "chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)"
+   "fix(time): painel do time soma pelos campos e status reais do negocio (#693)"
   ]
  },
  "pr_template": null,

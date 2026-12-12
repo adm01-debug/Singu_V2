@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 520,
+ "total": 521,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1347,7 +1347,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 425,
+   "usado_por": 426,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -5325,6 +5325,42 @@
     "src/pages/Deduplicacao.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useDesempenhoVendas.ts",
+   "hooks_exportados": [
+    "useDesempenhoActions",
+    "useDesfechos",
+    "useEstagiosDoNegocio",
+    "useExtratoXp",
+    "usePainelDesempenho",
+    "useParticipacaoPorCategoria",
+    "usePerguntasDoNegocio"
+   ],
+   "linhas": 296,
+   "dominio": "hooks",
+   "tabelas": [
+    "category_metrics",
+    "deal_chat_history",
+    "deal_outcomes",
+    "deal_stage_history",
+    "xp_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/vendas/DesempenhoVendedorPanel.tsx",
+    "src/components/vendas/NegocioHistoricoPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useDeviceDetection.ts",

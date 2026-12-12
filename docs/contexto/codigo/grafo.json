@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2521,
- "arestas": 11031,
+ "nos": 2525,
+ "arestas": 11060,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 740
+   "importado_por": 742
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 721
+   "importado_por": 723
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 660
+   "importado_por": 662
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,35 +22,35 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 430
+   "importado_por": 431
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 428
+   "importado_por": 429
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 315
+   "importado_por": 317
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 298
+   "importado_por": 300
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 254
+   "importado_por": 256
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 218
+   "importado_por": 219
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 217
+   "importado_por": 218
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/lib/externalData.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 117
+   "importado_por": 118
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -98,11 +98,11 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 66
+   "importado_por": 67
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 56
+   "importado_por": 58
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-utils.ts",
@@ -146,7 +146,7 @@
   },
   {
    "arquivo": "src/lib/erroDeRegra.ts",
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -306,7 +306,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 16,
+   "depende_de": 17,
    "importado_por": 132
   },
   {

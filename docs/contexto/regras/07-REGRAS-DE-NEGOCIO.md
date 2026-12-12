@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1124ec90d3` · branch `main` · 2026-12-12 20:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86f51ab120` · branch `main` · 2026-12-12 21:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
-| … +1337 linhas — lista completa em `context.json` | | | | | | |
+| … +1345 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -776,7 +776,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `communication_preferences` | `preferred_channel` | default 'whatsapp' |
 | `communication_preferences` | `preferred_days` | default '{}' |
 | `communication_preferences` | `contact_frequency` | default 'weekly' |
-| … +5106 linhas — lista completa em `context.json` | | |
+| … +5105 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +57 linhas — lista completa em `context.json` | | | | |
+| … +61 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1388,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_custom_field` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_message_template` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +75 linhas — lista completa em `context.json` | | |
+| … +97 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2210,7 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
 | PerfilDisc | D \| I \| S \| C | `src/lib/triggerPlaybook.ts` |
 | PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
-| … +102 linhas — lista completa em `context.json` | | |
+| … +104 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3224,6 +3224,7 @@ _nenhum item encontrado_
 | `totp-factor` | disabled=isVerifying | `src/components/security/TwoFactorSetup.tsx` |
 | `manual-step-note` | step, max | `src/components/sequences/SequenceManualSteps.tsx` |
 | `cl-email` | type=email | `src/components/vendas/ClientesAvulsosPanel.tsx` |
+| `volume` | type=number, step=0.05, min=0, max=1 | `src/components/vendas/DesempenhoVendedorPanel.tsx` |
 | `tv-prazo` | type=date, min=hoje() | `src/components/vendas/SalesTasksPanel.tsx` |
 | `email` | type=email | `src/pages/Auth.tsx` |
 | `email` | disabled | `src/pages/Configuracoes.tsx` |
@@ -4784,6 +4785,26 @@ _nenhum item encontrado_
   ```
   return rows.filter(row => filters.every(f => { const v = getValue(row, f.fieldKey); switch (f.operator) { case 'eq': return v == f.value; case 'neq': return v != f.value; case 'gt': return typeof v === 'number' && typeof f.value === 'number' && v > f.value; case 'gte': return typeof v === 'number' && typeof f.value === 'number' && v >= f.value; case 'lt': return typeof v === 'number' && typeof f.value === 'number' && v < f.value; case 'lte': return typeof v === 'number' && typeof f.value === 'nu …
   ```
+- **canaisEmFalta(p: Pick<PainelDesempenho, 'metas' | 'realizado'>)** — `src/lib/vendas/xp.ts`
+  ```
+  return CANAIS .filter((c) => p.metas[c] > 0 && p.realizado[c] < p.metas[c]) .sort((a, b) => (p.metas[b] - p.realizado[b]) - (p.metas[a] - p.realizado[a]));
+  ```
+- **validarMetas(metas: Record<Canal, number>)** — `src/lib/vendas/xp.ts`
+  ```
+  for (const c of CANAIS) { const v = metas[c]; if (!Number.isInteger(v)) return `A meta de ${CANAL_LABEL[c].toLowerCase()} precisa ser um número inteiro.`; if (v < 0) return `A meta de ${CANAL_LABEL[c].toLowerCase()} não pode ser negativa.`; if (v > META_MAXIMA) return `A meta de ${CANAL_LABEL[c].toLowerCase()} não pode passar de ${META_MAXIMA}.`; } return null;
+  ```
+- **validarPreferencias(volume: number, celebracao: string, notificacao: string)** — `src/lib/vendas/xp.ts`
+  ```
+  if (!Number.isFinite(volume) || volume < 0 || volume > 1) return 'O volume precisa ficar entre 0 e 1.'; if (!(SONS as readonly string[]).includes(celebracao)) return 'Escolha um som de celebração da lista.'; if (!(SONS as readonly string[]).includes(notificacao)) return 'Escolha um som de notificação da lista.'; return null;
+  ```
+- **validarMotivoDesfecho(motivo: string)** — `src/lib/vendas/xp.ts`
+  ```
+  const m = motivo.trim(); if (m.length < 3) return 'Escreva o motivo (ao menos 3 caracteres).'; if (m.length > 500) return 'O motivo pode ter no máximo 500 caracteres.'; return null;
+  ```
+- **validarPergunta(pergunta: string)** — `src/lib/vendas/xp.ts`
+  ```
+  const p = pergunta.trim(); if (p.length < 3) return 'Escreva a pergunta (ao menos 3 caracteres).'; if (p.length > 2000) return 'A pergunta pode ter no máximo 2000 caracteres.'; return null;
+  ```
 - **generateMarkdown(sections: KnowledgeSection[])** — `src/pages/AdminKnowledgeExport.tsx`
   ```
   const grouped = new Map<string, KnowledgeSection[]>(); for (const s of sections) { const arr = grouped.get(s.category) || []; arr.push(s); grouped.set(s.category, arr); } let md = `# SINGU CRM — Knowledge Base Export\n\n`; md += `> Exportado em: ${new Date().toISOString()}\n`; md += `> Total de seções: ${sections.length}\n\n`; md += `## Índice\n\n`; for (const [cat, items] of grouped) { md += `### ${CATEGORY_LABELS[cat] || cat}\n`; for (const item of items) { md += `- [${item.title}](#${item.id} …
@@ -5360,6 +5381,13 @@ _nenhum item encontrado_
 | `TABLE` | `'dashboard_layouts'` | `src/hooks/useDashboardLayout.ts` |
 | `AVG_CYCLE_DAYS` | `60` | `src/hooks/useDealForecastConfidence.ts` |
 | `MS_PER_DAY` | `1000` | `src/hooks/useDealVelocity.ts` |
+| `CHAVE_PAINEL` | `'vendas-desempenho-painel'` | `src/hooks/useDesempenhoVendas.ts` |
+| `CHAVE_EXTRATO` | `'vendas-desempenho-extrato'` | `src/hooks/useDesempenhoVendas.ts` |
+| `CHAVE_ESTAGIOS` | `'vendas-negocio-estagios'` | `src/hooks/useDesempenhoVendas.ts` |
+| `CHAVE_DESFECHOS` | `'vendas-negocio-desfechos'` | `src/hooks/useDesempenhoVendas.ts` |
+| `CHAVE_PERGUNTAS` | `'vendas-negocio-perguntas'` | `src/hooks/useDesempenhoVendas.ts` |
+| `CHAVE_CATEGORIAS` | `'vendas-categorias'` | `src/hooks/useDesempenhoVendas.ts` |
+| `LIMITE_LISTA` | `50` | `src/hooks/useDesempenhoVendas.ts` |
 | `PAGE` | `1000` | `src/hooks/useEmailCampaigns.ts` |
 | `BATCH` | `500` | `src/hooks/useEmailCampaigns.ts` |
 | `FORCA_BASE_POSITIVA` | `7` | `src/hooks/useEmotionalIntelligence.ts` |
@@ -5469,6 +5497,9 @@ _nenhum item encontrado_
 | `FALLBACK_WINDOW_RATIO` | `1.6` | `src/lib/insights/excerptWindow.ts` |
 | `DEFAULT_EXCERPT_PRESET` | `"medium"` | `src/lib/insights/excerptWindow.ts` |
 | `MAX_TOTAL_CAP` | `5` | `src/lib/insights/pickTopPassages.ts` |
+| `DESEMPENHO_MIGRATION` | `'20261209174600_vendas_desempenho_e_historico_do_negocio'` | `src/lib/vendas/xp.ts` |
+| `NIVEL_MAXIMO` | `100` | `src/lib/vendas/xp.ts` |
+| `META_MAXIMA` | `500` | `src/lib/vendas/xp.ts` |
 | `SEARCH_DEBOUNCE_MS` | `400` | `src/pages/AvaliacaoParceiros.tsx` |
 | `CONCURRENCY` | `5` | `src/pages/CRMRelationshipAuditPage.tsx` |
 | `PAGE_SIZE` | `25` | `src/pages/GruposEconomicos.tsx` |
@@ -5497,17 +5528,7 @@ _nenhum item encontrado_
 | `SUCESSO_MINIMO` | `0` | `src/types/gatilhos.ts` |
 | `SUCESSO_MAXIMO` | `100` | `src/types/gatilhos.ts` |
 | `USUARIO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/_shared/admin-guard_test.ts` |
-| `SERVICE_ROLE_SENTINEL` | `"__SERVICE_ROLE__"` | `supabase/functions/_shared/auth.ts` |
-| `MS_PER_DAY` | `86` | `supabase/functions/_shared/automation.ts` |
-| `AI_TIMEOUT_MS` | `45` | `supabase/functions/_shared/fetch-utils.ts` |
-| `SCRAPE_TIMEOUT_MS` | `90` | `supabase/functions/_shared/fetch-utils.ts` |
-| `API_TIMEOUT_MS` | `30` | `supabase/functions/_shared/fetch-utils.ts` |
-| `HEALTH_TIMEOUT_MS` | `10` | `supabase/functions/_shared/fetch-utils.ts` |
-| `PUBLICA` | `"B"` | `supabase/functions/_shared/push_test.ts` |
-| `PRIVADA` | `"C"` | `supabase/functions/_shared/push_test.ts` |
-| `CLEANUP_INTERVAL` | `5` | `supabase/functions/_shared/rate-limit.ts` |
-| `DB_TIMEOUT_MS` | `300` | `supabase/functions/_shared/rate-limit.ts` |
-| … +72 linhas — lista completa em `context.json` | | |
+| … +82 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5813,7 +5834,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +325 linhas — lista completa em `context.json` | |
+| … +326 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6469,7 +6490,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4722 testes em 418 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4760 testes em 420 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6511,6 +6532,7 @@ _nenhum item encontrado_
 | `scripts/lib/supabase-mgmt.test.mjs` | 28 | config: padrões seguros e ref canônico igual ao do AGENTS.md · config: ref, URL e números vêm do ambiente e são validados · config: token com caractere inválido é recusado sem aparecer na mensagem · args: o padrão é simulação; --apply é explícito … |
 | `src/hooks/__tests__/notificacoesEventos.test.ts` | 28 | notificações · conta e filtra não lidas · valida ids ao marcar uma · só marca todas quando há não lidas … |
 | `src/hooks/__tests__/agendaDocumentos.test.ts` | 27 | Agenda — compromissos · aceita compromisso válido, com ou sem término · recusa título curto/longo, tipo inválido e data inválida · término precisa ser depois do início … |
+| `src/lib/vendas/__tests__/xp.test.ts` | 27 | curva de nível · limiar segue 50*L*(L-1) · nível acompanha o XP acumulado · XP negativo ou inválido não derruba o nível abaixo de 1 … |
 | `src/data/__tests__/triggerConflictsSynergiesMatrix.test.ts` | 25 | Trigger Conflicts Matrix: Data · has at least 40 conflicts · all conflicts have valid severity levels · all conflicts have reason and resolution … |
 | `src/test/telemetry/telemetry-charts.test.ts` | 25 | computeTimelineData · should return empty for empty rows · should bucket by 10-minute intervals for 1h filter · should bucket by 10-minute intervals for 6h filter … |
 | `src/data/__tests__/triggersAdvancedExtended.test.ts` | 24 | Advanced Mental Triggers · has at least 5 triggers · all triggers have matching id and key · all triggers have required fields … |
@@ -6593,6 +6615,7 @@ _nenhum item encontrado_
 | `scripts/inventario/gerar-edge-tabela.test.mjs` | 11 | constantesDeString pega const de modulo e ignora const dentro de funcao · constantesDeString nao deixa chave desbalanceada dentro de string cegar os consts seguintes · constantesDeString ignora chave dentro de template literal de uma linha · extrairChamadas separa tabela de bucket e aceita a URL direta … |
 | `scripts/migration/sql/sql.test.mjs` | 11 | create-reset-log: cria tudo, é idempotente (2ª e 3ª execução sem erro) e preserva os dados · create-reset-log: UNIQUE(user_id), CHECK de status, updated_at automático e RLS (só admin lê; authenticated não escreve) · create-reset-log: é atômico — sem has_role() falha e NÃO deixa tabela pela metade · mark-must-reset: marca só quem tem login por senha, preserva metadados e não aborta com valor estranho (antes:  … |
 | `src/components/interactions/__tests__/SentimentQuickFilter.a11y.test.tsx` | 11 | SentimentQuickFilter — acessibilidade · expõe role=radiogroup com aria-label descritivo · todos os chips têm role=radio com aria-checked refletindo o estado · roving tabindex: somente o item ativo é alcançável por Tab … |
+| `src/components/vendas/__tests__/DesempenhoVendedorPanel.test.tsx` | 11 | DesempenhoVendedorPanel · mostra XP, nível e placar do vendedor · mostra meta × realizado de cada canal · lista só os canais que ainda faltam, do maior buraco para o menor … |
 | `src/hooks/useMFAGuard.test.tsx` | 11 | MFA administrativo · permite configurar MFA em AAL1 e preserva a URL sem mostrar a administração · não monta a tela protegida durante o carregamento do guard ou da confirmação MFA · aguarda a consulta de papel antes de mostrar qualquer conteúdo protegido … |
 | `src/hooks/__tests__/canonical-hook-contracts.test.tsx` | 11 | Contratos canônicos dos históricos de interação · preserva registros legados com tipo, canal e data nulos sem fabricar uma data · produz os aliases de domínio a partir dos campos reais da RPC · normaliza o retorno distinto da RPC de histórico unificado … |
 | `src/hooks/__tests__/canonical-mutation-contracts.test.tsx` | 11 | Mesclagem valida overrides antes de qualquer operação · rejeita valores incompatíveis com o campo canônico · não permite sobrescrever a coluna gerada full_name · envia overrides validados à transação de mesclagem e auditoria … |
@@ -6771,9 +6794,7 @@ _nenhum item encontrado_
 | `src/components/carteira/__tests__/PesquisaExistenciaCard.test.tsx` | 4 | PesquisaExistenciaCard · empresa de outro vendedor: só o veredito, com o CNPJ digitado · empresa própria mostra o nome e o link para a ficha; não cadastrada oferece cadastro · erro de validação do banco aparece em português |
 | `src/components/contact-detail/__tests__/LifeEventsTab.test.tsx` | 4 | LifeEventsTab · renders correctly and shows the title · displays the gap checklist tab · displays the audit trail tab |
 | `src/components/crm/NextBestAction.contract.test.tsx` | 4 | Contrato canônico de conclusão de próxima ação · preserva o tipo permitido %s e informa canal e direção · registra %s como nota sem violar a constraint de tipo · não anuncia conclusão quando a gravação da interação falha |
-| `src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx` | 4 | UltimasInteracoesCard — falha da timeline · avisa do erro em vez de dizer que não há interações · oferece nova tentativa · sem erro, segue mostrando o estado de vazio de sempre |
-| `src/components/sequences/SequenceEnrollDialog.contract.test.tsx` | 4 | Inscrição com busca e cache da carteira · impede fechar pelo X ou Escape durante uma inscrição pendente · repete o mesmo termo depois de falha transitória e oferece o contato recuperado · não inscreve um contato selecionado que desapareceu do cache após arquivamento |
-| … +118 linhas — lista completa em `context.json` | | |
+| … +120 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1124ec90d3` · branch `main` · 2026-12-12 20:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86f51ab120` · branch `main` · 2026-12-12 21:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -30,7 +30,7 @@
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `activities` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `activity_feed` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `activity_goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `activity_goals` | Meta diaria de atividade por canal; os canais sao os valores do enum activity_type. | 9 colunas | migration |
 | `ai_chat_messages` | SINGU: Mensagens do Ask CRM Chat. Role user/assistant/system/tool. Mensagens assistant podem carregar generated_sql + query_result para auditoria. | 13 colunas | migration |
 | `ai_chat_threads` | SINGU: Threads do Ask CRM Chat (IA flutuante para consultar dados em linguagem natural via SQL gerado). Cada thread mantém contexto. | 14 colunas | migration |
 | `ai_gateway_budget` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -79,7 +79,7 @@
 | `carteira_alertas` | Marcos de alerta já emitidos por cliente: SAIDA (90/60/30/15 dias, referencia = data de saída) e  | 9 colunas | migration |
 | `carteira_pesquisas_existencia` | Auditoria da pesquisa de existência de empresa (quem, quando, termo, veredito). Escrita só pela RPC  | 8 colunas | migration |
 | `carteira_protecoes` | 20 empresas protegidas por vendedor (dono, 06/12/2026). Proteção de 6 meses; uma vez por ciclo de compra.  | 11 colunas | migration |
-| `category_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `category_metrics` | Participacao percentual de cada categoria de public.sales por dia. | 5 colunas | migration |
 | `challenge_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `chat_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `chat_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -199,18 +199,18 @@
 | `dashboard_layouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `data_quality_audits` | Registro permanente de auditorias de qualidade de dados por sistema cooperativo | 15 colunas | migration |
 | `data_retention_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `deal_chat_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `deal_chat_history` | Perguntas e respostas registradas sobre a venda. | 6 colunas | migration |
 | `deal_competitors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `deal_forecasts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `deal_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `deal_outcomes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `deal_outcomes` | Desfecho da venda (won/lost) com motivo. Uma linha por venda. | 7 colunas | migration |
 | `deal_room_activities` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `deal_room_comments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `deal_room_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `deal_room_milestones` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `deal_room_stakeholders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `deal_rooms` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
-| `deal_stage_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `deal_stage_history` | Trilha de estagio da venda: uma linha por status, com entrada e saida. | 5 colunas | migration |
 | `deal_velocity_analysis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `decision_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -307,7 +307,7 @@
 | `lead_magnet_downloads` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `lead_magnets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `lead_routing_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| … +684 linhas — lista completa em `context.json` | | | |
+| … +686 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -1017,7 +1017,7 @@
 - `webhook_logs.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `_dormant.deals.sla_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 480/582 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
+- 472/582 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `activities`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

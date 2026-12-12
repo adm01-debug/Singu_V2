@@ -9487,6 +9487,32 @@
    "src/components/ui/table.tsx",
    "src/hooks/useClientesAvulsos.ts"
   ],
+  "src/components/vendas/DesempenhoVendedorPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useDesempenhoVendas.ts",
+   "src/lib/vendas/xp.ts"
+  ],
+  "src/components/vendas/NegocioHistoricoPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useDesempenhoVendas.ts",
+   "src/lib/vendas/xp.ts"
+  ],
   "src/components/vendas/SalesTasksPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10662,6 +10688,13 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/fuzzyDedup.ts"
+  ],
+  "src/hooks/useDesempenhoVendas.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/erroDeRegra.ts",
+   "src/lib/logger.ts",
+   "src/lib/vendas/xp.ts"
   ],
   "src/hooks/useDiscCompatibility.ts": [
    "src/lib/externalData.ts"
@@ -13995,6 +14028,8 @@
   "src/pages/TarefasVendas.tsx": [
    "src/components/ui/tabs.tsx",
    "src/components/vendas/ClientesAvulsosPanel.tsx",
+   "src/components/vendas/DesempenhoVendedorPanel.tsx",
+   "src/components/vendas/NegocioHistoricoPanel.tsx",
    "src/components/vendas/SalesTasksPanel.tsx"
   ],
   "src/pages/Territorios.tsx": [

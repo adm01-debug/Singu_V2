@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1124ec90d3fa031384921df344b0cb06e72665c6",
+  "commit": "86f51ab120642abe58913cd2c306a0518dc3313a",
   "branch": "main",
-  "data_commit": "2026-12-12T17:08:12-03:00",
+  "data_commit": "2026-12-12T17:55:47-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "86f51ab",
+    "data": "2026-12-12",
+    "assunto": "feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)"
+   },
    {
     "sha": "1124ec9",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "90e0999",
     "data": "2026-12-11",
     "assunto": "fix(sync): encodar o + do cursor para o sync do Zapp não travar (#652)"
-   },
-   {
-    "sha": "cc1bd54",
-    "data": "2026-12-11",
-    "assunto": "fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)"
    }
   ],
-  "arquivos_mudados_7d": 1266,
+  "arquivos_mudados_7d": 1274,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/nurturing-runner/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4866,
-  "arquivos_codigo": 2980,
-  "linhas_codigo": 519776,
+  "arquivos_total": 4874,
+  "arquivos_codigo": 2986,
+  "linhas_codigo": 521058,
   "rotas": 156,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 108,
-  "modulos": 176,
-  "componentes": 1306,
-  "hooks": 520,
+  "modulos": 177,
+  "componentes": 1308,
+  "hooks": 521,
   "edge_functions": 122,
   "tabelas": 588,
-  "migrations": 1274,
-  "cron_jobs": 54,
-  "testes": 462,
+  "migrations": 1275,
+  "cron_jobs": 55,
+  "testes": 464,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -687,8 +687,8 @@
    "linhas": 974
   },
   "src/components": {
-   "arquivos": 1237,
-   "linhas": 177418
+   "arquivos": 1240,
+   "linhas": 178009
   },
   "src/config": {
    "arquivos": 1,
@@ -707,16 +707,16 @@
    "linhas": 2044
   },
   "src/hooks": {
-   "arquivos": 660,
-   "linhas": 84781
+   "arquivos": 661,
+   "linhas": 85077
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70076
   },
   "src/lib": {
-   "arquivos": 139,
-   "linhas": 11298
+   "arquivos": 141,
+   "linhas": 11684
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 37917
+   "linhas": 37926
   },
   "src/store": {
    "arquivos": 1,
