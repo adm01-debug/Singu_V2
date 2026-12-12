@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
+import { integrationEnabled } from "../_shared/integration-flags.ts";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
@@ -71,6 +72,12 @@ Deno.serve(async (req) => {
   const authResult = await withAuth(req);
   if (authResult instanceof Response) return authResult;
   const userId = authResult;
+
+  // Kill switch: `/admin/feature-flags` com `integration.enrichlayer` = false desliga
+  // a integracao sem deploy. Flag ausente mantem ligada (fail-open).
+  if (!(await integrationEnabled("enrichlayer"))) {
+    return jsonError("Enriquecimento desligado por feature flag", 503, req);
+  }
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 64 * 1024);
   if (bodyError) return bodyError;
