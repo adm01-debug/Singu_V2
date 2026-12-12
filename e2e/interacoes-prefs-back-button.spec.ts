@@ -130,9 +130,9 @@ test.describe('/interacoes — preferências sobrevivem ao botão Voltar', () =>
 
   test('reload da rota com prefs na URL ainda restaura o estado', async ({ page }) => {
     // Carrega direto com os 4 params na URL — simula link compartilhado.
-    await page.goto(
+    await gotoAuthenticated(
+      page,
       `${BASE}/interacoes?density=compact&perPage=50&view=by-contact&sort=oldest`,
-      { waitUntil: 'domcontentloaded' },
     );
     const summary = page.getByTestId('view-prefs-summary');
     await expect(summary).toBeVisible({ timeout: 30_000 });
