@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConsentRegisterDialog } from "./ConsentRegisterDialog";
 
 interface Props {
   contactId: string;
@@ -46,10 +47,13 @@ export function ConsentAuditLog({ contactId }: Props) {
   return (
     <Card>
       <CardHeader className="pb-3 border-b bg-muted/20">
-        <CardTitle className="text-sm font-bold flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-primary" />
-          Log de Auditoria de Consentimento (LGPD)
-        </CardTitle>
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle className="text-sm font-bold flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            Log de Auditoria de Consentimento (LGPD)
+          </CardTitle>
+          <ConsentRegisterDialog contactId={contactId} />
+        </div>
       </CardHeader>
       <CardContent className="pt-4">
         {!logs || logs.length === 0 ? (
