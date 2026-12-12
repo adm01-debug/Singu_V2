@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9398c91169` · branch `main` · 2026-12-12 20:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1124ec90d3` · branch `main` · 2026-12-12 20:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `lead_magnet_downloads` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `lead_magnets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `lead_routing_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| … +653 linhas — lista completa em `context.json` | | | |
+| … +684 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -639,6 +639,7 @@
 | status | valor `on_track` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactCadence.ts` |
 | status | valor `declined` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDocumentTemplates.ts`<br>`compara:src/pages/PublicSignaturePage.tsx`<br>`escreve:src/hooks/useDocumentTemplates.ts`<br>`escreve:supabase/functions/submit-signature/index.ts` |
 | status | valor `skip` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRodizioAcoes.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/types/relatoriosSalvos.ts` |
 | status | valor `PENDING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/evolution-webhook/messages.ts`<br>`escreve:supabase/functions/_shared/edge-types-contract_test.ts` |
 | status | valor `logged` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts`<br>`escreve:supabase/functions/evolution-webhook/events.ts` |
 | status | valor `recebida` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/evolution-dispatch-contract_test.ts` |
@@ -907,6 +908,7 @@
 | rls | `message_templates`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useModelosNpsCusto.ts` |
 | rls | `neuro_behavioral_history`: front faz SELECT mas nenhuma política RLS permite SELECT → vai falhar/retornar vazio para usuários | `src/components/contact-detail/NeuroEvolutionChart.tsx`<br>`src/components/crm/behavior/NeuromarketingTimeline.tsx`<br>`src/hooks/useUnifiedTimeline.ts` |
 | rls | `oauth_tokens`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `outbox`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useBarramento.ts` |
 | rls | `rodizio_distribuicao_staging`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useRodizioOndas.ts` |
 | rls | `sales_forecasts`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useQualidadeOperacao.ts` |
 | rls | `sales_opportunities`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useOportunidades.ts` |
@@ -919,9 +921,7 @@
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| … +93 linhas — lista completa em `context.json` | | |
+| … +95 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

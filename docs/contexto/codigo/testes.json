@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 451,
+ "total": 462,
  "por_tipo": {
-  "contrato": 61,
+  "contrato": 62,
   "e2e": 12,
   "pytest": 25,
-  "unit": 350
+  "unit": 360
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 218
+   "arquivos": 229
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2227,6 +2227,17 @@
    "casos": 8
   },
   {
+   "arquivo": "src/hooks/__tests__/configuracoesECompartilhamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 171,
+   "testa": [
+    "src/hooks/useCompartilharContato.ts",
+    "src/hooks/useConfiguracoesDeNotificacao.ts",
+    "src/lib/relacionamentoDb.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/hooks/__tests__/consoleDados.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -2366,6 +2377,31 @@
     "src/hooks/useFicha360Filters.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/gatilhosMedidos.test.tsx",
+   "tipo": "unit",
+   "linhas": 244,
+   "testa": [
+    "src/hooks/useGatilhosMedidos.ts",
+    "src/hooks/useResumoOperacional.ts",
+    "src/lib/relacionamentoDb.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/historicoModelosRelatorios.test.tsx",
+   "tipo": "unit",
+   "linhas": 185,
+   "testa": [
+    "src/hooks/useHistoricoDaEntidade.ts",
+    "src/hooks/useModelosDeGatilho.ts",
+    "src/hooks/useRelatoriosSalvos.ts",
+    "src/lib/relacionamentoDb.ts",
+    "src/types/gatilhos.ts",
+    "src/types/relatoriosSalvos.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/interactionSummaries.test.ts",
@@ -2515,6 +2551,28 @@
     "src/lib/erroDeRegra.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/hooks/__tests__/perfilRelacionamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 200,
+   "testa": [
+    "src/hooks/useInteligenciaRelacionamento.ts",
+    "src/hooks/usePerfilRelacionamento.ts",
+    "src/lib/relacionamentoDb.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/hooks/__tests__/perfilVendedorERapport.test.tsx",
+   "tipo": "unit",
+   "linhas": 214,
+   "testa": [
+    "src/hooks/useHistoricoRapport.ts",
+    "src/hooks/useMeuPerfilDisc.ts",
+    "src/lib/relacionamentoDb.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/productNovelties.test.ts",
@@ -2695,6 +2753,16 @@
     "src/hooks/useTerritoryAssignments.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useBarramento.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 186,
+   "testa": [
+    "src/hooks/useBarramento.ts",
+    "src/lib/erroDeRegra.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/__tests__/useBirthdayContacts.test.tsx",
@@ -3853,6 +3921,55 @@
    "casos": 60
   },
   {
+   "arquivo": "src/types/__tests__/gatilhos.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/types/gatilhos.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/types/__tests__/notificacoesDetalhadas.test.ts",
+   "tipo": "unit",
+   "linhas": 132,
+   "testa": [
+    "src/types/notificacoesDetalhadas.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/types/__tests__/rapportEDisc.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/types/discVendedor.ts",
+    "src/types/rapport.ts",
+    "src/types/relacionamento.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/types/__tests__/relacionamento.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/types/relacionamento.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/types/__tests__/relatoriosEHistorico.test.ts",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/types/gatilhos.ts",
+    "src/types/historicoEntidade.ts",
+    "src/types/relatoriosSalvos.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/types/__tests__/rfm.test.ts",
    "tipo": "unit",
    "linhas": 91,
@@ -4312,6 +4429,7 @@
   "src/hooks/useAuth.tsx": 3,
   "src/hooks/useAutomationRules.ts": 1,
   "src/hooks/useBIAdvanced.ts": 1,
+  "src/hooks/useBarramento.ts": 1,
   "src/hooks/useBehavioralProfilesList.ts": 2,
   "src/hooks/useBirthdayContacts.ts": 1,
   "src/hooks/useBulkImport.ts": 2,
@@ -4337,7 +4455,9 @@
   "src/hooks/useCompanyNotesNps.ts": 1,
   "src/hooks/useCompanyQuickActions.ts": 2,
   "src/hooks/useCompanyStructure.ts": 2,
+  "src/hooks/useCompartilharContato.ts": 1,
   "src/hooks/useConcentracaoCarteira.ts": 1,
+  "src/hooks/useConfiguracoesDeNotificacao.ts": 1,
   "src/hooks/useConsoleDados.ts": 1,
   "src/hooks/useContactDetail.ts": 8,
   "src/hooks/useContactNotes.ts": 2,
@@ -4360,7 +4480,11 @@
   "src/hooks/useErpData.ts": 1,
   "src/hooks/useFicha360Filters.ts": 1,
   "src/hooks/useGamification.ts": 1,
+  "src/hooks/useGatilhosMedidos.ts": 1,
+  "src/hooks/useHistoricoDaEntidade.ts": 1,
+  "src/hooks/useHistoricoRapport.ts": 1,
   "src/hooks/useImportantDates.ts": 2,
+  "src/hooks/useInteligenciaRelacionamento.ts": 1,
   "src/hooks/useInteractionSummaries.ts": 2,
   "src/hooks/useInteractionsAdvancedFilter.ts": 4,
   "src/hooks/useInteractionsInsights.ts": 1,
@@ -4375,7 +4499,9 @@
   "src/hooks/useMetaprogramAnalysis.ts": 1,
   "src/hooks/useMetasPessoais.ts": 2,
   "src/hooks/useMeuDia.ts": 1,
+  "src/hooks/useMeuPerfilDisc.ts": 1,
   "src/hooks/useModalHistory.ts": 2,
+  "src/hooks/useModelosDeGatilho.ts": 1,
   "src/hooks/useModelosInteracao.ts": 1,
   "src/hooks/useNeuroPnlSessions.ts": 2,
   "src/hooks/useNextBestAction.ts": 2,
@@ -4385,6 +4511,7 @@
   "src/hooks/useOportunidadesCarteira.ts": 1,
   "src/hooks/usePendenciasCadastro.ts": 1,
   "src/hooks/usePendingFollowups.ts": 2,
+  "src/hooks/usePerfilRelacionamento.ts": 1,
   "src/hooks/usePipeline.ts": 4,
   "src/hooks/usePortfolioCompatibility.ts": 1,
   "src/hooks/useProactiveIntelligence.ts": 1,
@@ -4397,8 +4524,10 @@
   "src/hooks/useRapportSources.ts": 1,
   "src/hooks/useRecalculoEmLote.ts": 1,
   "src/hooks/useRecommendationLog.ts": 1,
+  "src/hooks/useRelatoriosSalvos.ts": 1,
   "src/hooks/useReportsAnalytics.ts": 1,
   "src/hooks/useRestoreEntity.ts": 3,
+  "src/hooks/useResumoOperacional.ts": 1,
   "src/hooks/useRiscoChurn.ts": 1,
   "src/hooks/useRodizioAcoes.ts": 1,
   "src/hooks/useRpcCatalog.ts": 2,
@@ -4432,7 +4561,7 @@
   "src/lib/contactBehaviorAudit.ts": 1,
   "src/lib/contactCanonicalFields.ts": 1,
   "src/lib/dealClosing.ts": 1,
-  "src/lib/erroDeRegra.ts": 6,
+  "src/lib/erroDeRegra.ts": 7,
   "src/lib/errorReporting.ts": 2,
   "src/lib/externalData.ts": 28,
   "src/lib/familyInfo.ts": 1,
@@ -4444,6 +4573,7 @@
   "src/lib/navigationLabels.ts": 1,
   "src/lib/providerGuard.ts": 2,
   "src/lib/pushNotifications.ts": 2,
+  "src/lib/relacionamentoDb.ts": 5,
   "src/lib/relationshipKpis.ts": 1,
   "src/lib/reports/reportEngine.ts": 1,
   "src/lib/resilientFetch.ts": 1,
@@ -4476,7 +4606,14 @@
   "src/pages/mapa/geocoding.ts": 1,
   "src/pages/mapa/relationshipScores.ts": 1,
   "src/types/carteira.ts": 1,
+  "src/types/discVendedor.ts": 1,
+  "src/types/gatilhos.ts": 3,
+  "src/types/historicoEntidade.ts": 1,
   "src/types/index.ts": 4,
+  "src/types/notificacoesDetalhadas.ts": 1,
+  "src/types/rapport.ts": 1,
+  "src/types/relacionamento.ts": 2,
+  "src/types/relatoriosSalvos.ts": 2,
   "src/types/rfm.ts": 1,
   "src/types/triggers.ts": 1,
   "src/types/vak.ts": 1,
@@ -4498,6 +4635,7 @@
    "src/pages/ABMCampaigns.tsx",
    "src/pages/AdminAuditTrail.tsx",
    "src/pages/AdminAutomacoes.tsx",
+   "src/pages/AdminBarramento.tsx",
    "src/pages/AdminCarteira.tsx",
    "src/pages/AdminConexoes.tsx",
    "src/pages/AdminConexoesLogs.tsx",
@@ -5075,6 +5213,8 @@
    "enrich-contacts",
    "enrichlayer-linkedin",
    "error-budget",
+   "eventos-despachante",
+   "eventos-inbox",
    "evolution-api",
    "evolution-bitrix-connector",
    "evolution-webhook",

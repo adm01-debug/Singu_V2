@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9398c91169d43849a180fccccf02f3751e301bf9",
+  "commit": "1124ec90d3fa031384921df344b0cb06e72665c6",
   "branch": "main",
-  "data_commit": "2026-12-12T17:07:28-03:00",
+  "data_commit": "2026-12-12T17:08:12-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1124ec9",
+    "data": "2026-12-12",
+    "assunto": "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)"
+   },
+   {
+    "sha": "c302115",
+    "data": "2026-12-12",
+    "assunto": "feat: liga o motor de relacionamento, o catalogo de gatilhos e as orfas fatia 2 na UI (#694)"
+   },
+   {
+    "sha": "b76c255",
+    "data": "2026-12-12",
+    "assunto": "feat(db): compartilhamento de contato passa a valer e historico le o log vivo (#701)"
+   },
    {
     "sha": "9398c91",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "cc1bd54",
     "data": "2026-12-11",
     "assunto": "fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)"
-   },
-   {
-    "sha": "cc081bc",
-    "data": "2026-12-11",
-    "assunto": "fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)"
-   },
-   {
-    "sha": "cf09242",
-    "data": "2026-12-11",
-    "assunto": "chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)"
-   },
-   {
-    "sha": "a75d96b",
-    "data": "2026-12-11",
-    "assunto": "fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)"
    }
   ],
-  "arquivos_mudados_7d": 1186,
+  "arquivos_mudados_7d": 1266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,35 +141,31 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 158
+    "mudancas": 176
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 114
+    "mudancas": 121
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 110
+    "mudancas": 116
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 79
    },
    {
+    "pasta": "src/components/admin",
+    "mudancas": 69
+   },
+   {
     "pasta": "src/components/interactions",
     "mudancas": 68
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 64
-   },
-   {
     "pasta": "src/components/dashboard",
-    "mudancas": 61
-   },
-   {
-    "pasta": "src/components/company-detail",
-    "mudancas": 57
+    "mudancas": 63
    },
    {
     "pasta": "src/components/crm",
@@ -177,6 +173,10 @@
    },
    {
     "pasta": "src/components/analytics",
+    "mudancas": 56
+   },
+   {
+    "pasta": "src/components/company-detail",
     "mudancas": 56
    },
    {
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 44
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -210,11 +210,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 20
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 19
    },
    {
@@ -223,10 +223,14 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
    },
    {
@@ -238,7 +242,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "arquivo": "supabase/config.toml",
     "mudancas": 10
    },
    {
@@ -246,11 +250,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
+    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 7
    },
    {
@@ -259,6 +263,14 @@
    },
    {
     "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -282,20 +294,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "e2e/support/auth.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/docs/citacoes-baseline.json",
-    "mudancas": 6
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4791,
-  "arquivos_codigo": 2913,
-  "linhas_codigo": 508991,
-  "rotas": 155,
+  "arquivos_total": 4866,
+  "arquivos_codigo": 2980,
+  "linhas_codigo": 519776,
+  "rotas": 156,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 107,
-  "modulos": 174,
-  "componentes": 1281,
-  "hooks": 508,
-  "edge_functions": 119,
+  "itens_menu": 108,
+  "modulos": 176,
+  "componentes": 1306,
+  "hooks": 520,
+  "edge_functions": 122,
   "tabelas": 588,
-  "migrations": 1267,
+  "migrations": 1274,
   "cron_jobs": 54,
-  "testes": 451,
+  "testes": 462,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -364,7 +364,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 170
+   "linhas": 174
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -684,11 +684,11 @@
   },
   "src/app": {
    "arquivos": 9,
-   "linhas": 972
+   "linhas": 974
   },
   "src/components": {
-   "arquivos": 1212,
-   "linhas": 172814
+   "arquivos": 1237,
+   "linhas": 177418
   },
   "src/config": {
    "arquivos": 1,
@@ -707,24 +707,24 @@
    "linhas": 2044
   },
   "src/hooks": {
-   "arquivos": 642,
-   "linhas": 81489
+   "arquivos": 660,
+   "linhas": 84781
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 70009
+   "linhas": 70076
   },
   "src/lib": {
-   "arquivos": 138,
-   "linhas": 11132
+   "arquivos": 139,
+   "linhas": 11298
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 204,
-   "linhas": 37759
+   "arquivos": 205,
+   "linhas": 37917
   },
   "src/store": {
    "arquivos": 1,
@@ -739,12 +739,12 @@
    "linhas": 3493
   },
   "src/types": {
-   "arquivos": 22,
-   "linhas": 6106
+   "arquivos": 34,
+   "linhas": 7861
   },
   "supabase/functions": {
-   "arquivos": 223,
-   "linhas": 34166
+   "arquivos": 233,
+   "linhas": 34903
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -806,7 +806,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 69947
+   "linhas": 70014
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -906,17 +906,17 @@
   }
  ],
  "qualidade": {
-  "any": 33,
+  "any": 37,
   "console_log": 202,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 54
+  "arquivos_acima_500_linhas": 55
  },
  "todos": [
   {
    "arquivo": "eslint.config.js",
-   "linha": 75,
+   "linha": 79,
    "tipo": "TODO",
    "texto": "tags are expected during active development; treat as warning."
   },
@@ -1066,7 +1066,10 @@
    "complete_reminder_simples",
    "create_reminder_vinculos",
    "export_companies_csv_filtros",
-   "export_contacts_csv_por_empresa"
+   "export_contacts_csv_por_empresa",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento"
   ],
   "componentes_orfaos": [
    "src/components/crm/behavior/BusinessContextSubTab.tsx",
@@ -1091,6 +1094,7 @@
    "AccessibleChart",
    "AdminAuditTrail",
    "AdminAutomacoes",
+   "AdminBarramento",
    "AdminCarteira",
    "AdminCatalogoRpc",
    "AdminConexoes",

@@ -3,25 +3,25 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (153)"
+   "src/pages (154)"
   ],
   "componentes": [
-   "src/components (1091)",
-   "src/pages (181)",
+   "src/components (1115)",
+   "src/pages (182)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (476)",
+   "src/hooks (488)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (92)",
+   "src/lib (93)",
    "src/data (46)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (218)",
+   "co-localizado (__tests__) (229)",
    "co-localizado (*.test) (160)",
    "outro (38)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1281)"
+  ".tsx (1306)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)",
+   "feat: liga o motor de relacionamento, o catalogo de gatilhos e as orfas fatia 2 na UI (#694)",
+   "feat(db): compartilhamento de contato passa a valer e historico le o log vivo (#701)",
    "fix(time): painel do time soma pelos campos e status reais do negocio (#693)",
-   "chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)",
-   "ci(e2e): rodar o e2e de pr so no chromium para nao saturar o pooler (#726)",
-   "fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)",
-   "fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)"
+   "chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)"
   ]
  },
  "pr_template": null,

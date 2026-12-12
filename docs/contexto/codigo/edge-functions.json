@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 119,
+ "total": 122,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -17,6 +17,8 @@
   "cs-health-recalc",
   "deal-room-buyer-view",
   "dual-write-proxy",
+  "eventos-despachante",
+  "eventos-inbox",
   "evolution-bitrix-connector",
   "evolution-webhook",
   "forecast-snapshot-cron",
@@ -33,6 +35,7 @@
   "nurturing-runner",
   "process-behavioral-regen-queue",
   "process-webhook-dlq",
+  "relatorios-agendados",
   "retry-behavioral-profile",
   "revops-snapshot-builder",
   "send-sms-campaign",
@@ -87,6 +90,13 @@
   "supabase/functions/_shared/notification-delivery_test.ts",
   "supabase/functions/_shared/pagination.ts",
   "supabase/functions/_shared/pagination_test.ts",
+  "supabase/functions/_shared/promo-tarefas/api.ts",
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+  "supabase/functions/_shared/promo-tarefas/banco.ts",
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+  "supabase/functions/_shared/promo-tarefas/eventos.ts",
+  "supabase/functions/_shared/promo-tarefas/http.ts",
+  "supabase/functions/_shared/promo-tarefas/inbox.ts",
   "supabase/functions/_shared/push.ts",
   "supabase/functions/_shared/push_test.ts",
   "supabase/functions/_shared/queue-claim.test.ts",
@@ -1762,6 +1772,61 @@
    "testes": 0
   },
   {
+   "nome": "eventos-despachante",
+   "entrada": "supabase/functions/eventos-despachante/index.ts",
+   "arquivos": 1,
+   "linhas": 20,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "eventos-inbox",
+   "entrada": "supabase/functions/eventos-inbox/index.ts",
+   "arquivos": 1,
+   "linhas": 16,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/barramento/RotasBarramento.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "evolution-api",
    "entrada": "supabase/functions/evolution-api/index.ts",
    "arquivos": 1,
@@ -3143,6 +3208,38 @@
    "testes": 0
   },
   {
+   "nome": "relatorios-agendados",
+   "entrada": "supabase/functions/relatorios-agendados/index.ts",
+   "arquivos": 1,
+   "linhas": 120,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "custom_reports"
+   ],
+   "rpcs": [
+    "run_custom_report"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "tracing.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
    "nome": "retry-behavioral-profile",
    "entrada": "supabase/functions/retry-behavioral-profile/index.ts",
    "arquivos": 1,
@@ -3668,7 +3765,7 @@
    "nome": "social-events-detector",
    "entrada": "supabase/functions/social-events-detector/index.ts",
    "arquivos": 1,
-   "linhas": 380,
+   "linhas": 392,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

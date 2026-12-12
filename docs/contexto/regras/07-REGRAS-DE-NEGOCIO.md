@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9398c91169` · branch `main` · 2026-12-12 20:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1124ec90d3` · branch `main` · 2026-12-12 20:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
-| … +1334 linhas — lista completa em `context.json` | | | | | | |
+| … +1337 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1082,7 +1082,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | sequence_enrollment_write_guard | BEFORE INSERT OR UPDATE | `sequence_enrollments` | `guard_sequence_enrollment_write` |  |
 | sequence_enrollment_counter | AFTER INSERT OR DELETE | `sequence_enrollments` | `refresh_sequence_enrollment_count` |  |
 | sequence_status_send_guard | BEFORE UPDATE OF STATUS | `sequences` | `guard_sequence_status_while_send` |  |
-| … +55 linhas — lista completa em `context.json` | | | | |
+| … +57 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1388,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_custom_field` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_message_template` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
-| … +58 linhas — lista completa em `context.json` | | |
+| … +75 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1748,6 +1748,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `improvement_noted` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `in` | compara, escreve | `src/components/intelligence/CrossRefTab.tsx`<br>`src/hooks/useCrossReference.ts`<br>`src/hooks/useEventosCliente.ts`<br>`src/hooks/useExternalInteractions.ts`<br>`src/pages/cadastro/RelationshipList.tsx`<br>… +2 |
 | `type` | `influence` | compara, escreve | `src/components/stakeholders/CoalitionDetectionPanel.tsx`<br>`src/components/stakeholders/StakeholderInfluenceNetwork.tsx`<br>`src/components/stakeholders/stakeholder-network/NetworkHelpers.ts`<br>`src/hooks/useCoalitionDetection.ts` |
+| `type` | `info` | escreve | `supabase/functions/social-events-detector/index.ts` |
 | `type` | `input_file` | escreve | `supabase/functions/voice-to-text/index.ts` |
 | `type` | `insight` | compara, escreve | `public/sw-push.js`<br>`src/hooks/useRealtimeNotifications.ts`<br>`supabase/functions/check-notifications/index.ts` |
 | `type` | `integer` | compara, escreve | `supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/conversation-analyzer/index.ts`<br>`supabase/functions/conversation-coaching-digest/index.ts`<br>`supabase/functions/lead-scorer/index.ts`<br>… +2 |
@@ -1830,7 +1831,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `skepticism` | escreve | `src/types/triggers-advanced.ts` |
 | `type` | `skill_developed` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `social` | compara, escreve | `src/components/nlp/CopywritingSalesTools.tsx`<br>`src/data/copywritingData.ts` |
-| `type` | `social_event` | escreve | `supabase/functions/social-events-detector/index.ts` |
 | `type` | `soft` | compara, escreve | `src/components/nlp/CopywritingSalesTools.tsx`<br>`src/data/copywritingData.ts` |
 | `type` | `spacer` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
 | `type` | `spring` | escreve | `src/components/bulk-actions/BulkActionsBar.tsx`<br>`src/components/celebrations/CelebrationProvider.tsx`<br>`src/components/celebrations/MiniCelebration.tsx`<br>`src/components/dashboard/YourDaySection.tsx`<br>`src/components/data-export/AdvancedDataExporter.tsx`<br>… +19 |
@@ -1904,7 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +245 linhas — lista completa em `context.json` | | | |
+| … +248 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2035,6 +2035,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AttributionModel | first \| last \| linear \| u_shape \| w_shape \| time_decay | `src/hooks/useAttribution.ts` |
 | TriggerType | interaction_created \| contact_stage_changed \| score_changed \| tag_added \| no_contact_days \| sentiment_changed \| follow_up_due | `src/hooks/useAutomationRules.ts` |
 | ActionType | create_alert \| create_task \| update_stage \| add_tag \| send_notification \| update_score \| enroll_in_sequence | `src/hooks/useAutomationRules.ts` |
+| STATUS_ENTREGA | 'pendente', 'enviando', 'entregue', 'morto' | `src/hooks/useBarramento.ts` |
 | AlertType | sentiment_drop \| engagement_drop \| churn_risk \| purchase_overdue \| communication_gap \| relationship_score_drop \| positive_momentum | `src/hooks/useBehaviorAlerts.ts` |
 | AlertSeverity | low \| medium \| high \| critical | `src/hooks/useBehaviorAlerts.ts` |
 | ImportEntityType | contacts \| companies | `src/hooks/useBulkImport.ts` |
@@ -2059,6 +2060,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TIPOS_NOTA | { value: 'general', label: 'Geral' }, { value: 'important', label: 'Importante' }, { value: 'followup', label: 'Follow-up' }, | `src/hooks/useCompanyNotesNps.ts` |
 | TipoAtividade | call \| email \| visit \| schedule_visit | `src/hooks/useCompanyQuickActions.ts` |
 | StatusEmpresa | ativo \| inativo \| suspenso | `src/hooks/useCompanyQuickActions.ts` |
+| PERMISSOES_COMPARTILHAMENTO | 'view', 'edit', 'admin' | `src/hooks/useCompartilharContato.ts` |
 | AnomalyType | error_spike \| latency_degradation \| suspicious_window \| volume_drop \| volume_spike \| schema_drift | `src/hooks/useConnectionAnomalies.ts` |
 | AnomalySeverity | low \| medium \| high \| critical | `src/hooks/useConnectionAnomalies.ts` |
 | ConnectionType | supabase_external \| bitrix24 \| n8n \| mcp_claude \| custom | `src/hooks/useConnections.ts` |
@@ -2186,6 +2188,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MilestoneKind | first-call \| first-whatsapp \| first-email \| first-meeting \| peak | `src/lib/prontidaoTrendMilestones.ts` |
 | WeightsHealth | zero \| low \| ok | `src/lib/prontidaoWeightsHealth.ts` |
 | RecentEntityType | contact \| company \| interaction \| page | `src/lib/recentItems.ts` |
+| TabelaRelacionamento | disc_assessments \| contact_communication_style \| shared_interests \| satisfaction_scores \| contact_values \| contact_trigger_preferences \| trigger_usage_log \| notification_settings \| user_disc_profile \| smart_reminders \| custom_reports \| trigger_templates \| trigger_types \| digest_history \| rapport_score_history \| user_contacts_link \| audit_log | `src/lib/relacionamentoDb.ts` |
+| RpcRelacionamento | calculate_client_health_score \| generate_rapport_suggestions \| generate_pre_contact_briefing \| get_adapted_script \| suggest_triggers_for_contact \| create_smart_reminder \| generate_daily_digest \| get_notification_summary \| get_available_reports \| save_custom_report \| get_entity_history \| compare_entity_versions \| fn_listar_colegas | `src/lib/relacionamentoDb.ts` |
 | RodizioTable | vw_rodizio_carga_closers \| vw_rodizio_carga_sdrs \| vw_rodizio_execucoes \| vw_rodizio_bloqueios \| vw_rodizio_kpis \| rodizio_distribuicao_staging | `src/lib/rodizioRpc.ts` |
 | RodizioRpc | rodizio_sugerir_distribuicao \| rodizio_aplicar_onda \| rodizio_bloquear_cliente \| rodizio_aprovar_bloqueio \| rodizio_reverter_execucao \| rodizio_closer_executar \| rodizio_sdr_executar | `src/lib/rodizioRpc.ts` |
 | APP_ROLES | 'admin', 'manager', 'salesperson', 'moderator', 'user', 'compras', 'financeiro' | `src/lib/roleAssignment.ts` |
@@ -2206,11 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
 | PerfilDisc | D \| I \| S \| C | `src/lib/triggerPlaybook.ts` |
 | PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
-| MatchMode | exact \| partial | `src/lib/insights/extractExcerpts.ts` |
-| EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
-| FieldType | text \| number \| date \| enum \| boolean | `src/lib/reports/reportEngine.ts` |
-| FilterOperator | eq \| neq \| gt \| gte \| lt \| lte \| contains \| starts_with \| is_null \| is_not_null | `src/lib/reports/reportEngine.ts` |
-| … +71 linhas — lista completa em `context.json` | | |
+| … +102 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2413,6 +2413,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { _creation_recovered: z.boolean().optional() }
   ```
+- **vinculoSchema** (`src/hooks/useCompartilharContato.ts`, z.object):
+  ```ts
+  { id: z.string(), user_id: z.string(), contact_id: z.string(), permission: z.string(), shared_by: z.string().nullable(), created_at: z.string().nullable(), }
+  ```
+- **colegaSchema** (`src/hooks/useCompartilharContato.ts`, z.object):
+  ```ts
+  { id: z.string(), nome: z.string() }
+  ```
 - **clienteTopSchema** (`src/hooks/useConcentracaoCarteira.ts`, z.object):
   ```ts
   { nome_crm: z.string().nullable(), valor_total_compras: z.coerce.number().nullable(), percentual: z.coerce.number().nullable(), }
@@ -2424,6 +2432,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **paretoSchema** (`src/hooks/useConcentracaoCarteira.ts`, z.array):
   ```ts
   z.object({ company_id: z.string(), name: z.string().nullable(), revenue: z.coerce.number(), cumulative_pct: z.coerce.number(), pareto_group: z.string(), }),
+  ```
+- **linhaCruaSchema** (`src/hooks/useConfiguracoesDeNotificacao.ts`, z.object):
+  ```ts
+  { id: z.string(), user_id: z.string() }
   ```
 - **text** (`src/hooks/useContacts.ts`, z.string, encadeia default, nullable):
   ```ts
@@ -2493,6 +2505,22 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   z.object({ company_id: z.string(), nome_crm: z.string().nullable(), lead_score: z.coerce.number(), grade: z.string(), status: z.string().nullable(), is_customer: z.boolean().nullable(), last_interaction: z.string().nullable(), }),
   ```
+- **atual** (`src/hooks/useGatilhosMedidos.ts`, z.array):
+  ```ts
+  z.object({ id: z.string() })
+  ```
+- **pelaFuncao** (`src/hooks/useHistoricoDaEntidade.ts`, z.array):
+  ```ts
+  versaoDaEntidadeSchema
+  ```
+- **linhas** (`src/hooks/useInteligenciaRelacionamento.ts`, z.array):
+  ```ts
+  z.unknown()
+  ```
+- **trechoScriptSchema** (`src/hooks/useInteligenciaRelacionamento.ts`, z.object):
+  ```ts
+  { script_name: z.string().nullable(), section_name: z.string().nullable(), section_order: z.number().nullable(), adapted_content: z.string().nullable(), delivery_tips: z.array(z.string()).nullable(), estimated_duration: z.number().nullable(), }
+  ```
 - **rows** (`src/hooks/useMarketingInsights.ts`, z.array):
   ```ts
   z.object({ id: z.string(), disc_primary: z.string().nullable(), vak_primary: z.string().nullable(), motivation_primary: z.string().nullable(), })
@@ -2504,6 +2532,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **companyOverridesSchema** (`src/hooks/useMergeRecords.ts`, z.object):
   ```ts
   { nome_crm: z.string().regex(/\S/, 'Nome principal obrigatório'), cnpj: z.string().nullable(), industry: z.string().nullable(), website: z.string().nullable(), notes: z.string().nullable(), tags: z.array(z.string()).nullable(), }
+  ```
+- **perfilNlpSchema** (`src/hooks/useMeuPerfilDisc.ts`, z.object):
+  ```ts
+  { vakProfile: z.unknown().optional(), discProfile: z.unknown().optional(), metaprograms: z.unknown().optional(), }
   ```
 - **generatedActionSchema** (`src/hooks/useNextBestAction.ts`, z.object):
   ```ts
@@ -2552,6 +2584,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **retornoHealth** (`src/hooks/useRecalculoEmLote.ts`, z.object):
   ```ts
   { success: z.boolean(), customers_processed: z.number().int().nonnegative(), }
+  ```
+- **linhas** (`src/hooks/useResumoOperacional.ts`, z.array):
+  ```ts
+  z.unknown()
   ```
 - **clienteRiscoSchema** (`src/hooks/useRiscoChurn.ts`, z.object):
   ```ts
@@ -2706,6 +2742,114 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { validacao_id: z.string(), customer_id: z.string(), company_id: z.string(), empresa: nullableText, cnpj: nullableText, vendedor_nome: nullableText, entrou_em: z.string(), prazo: z.string(), dias_para_prazo: z.number().int(), atrasada: z.boolean(), status: z.enum(['PENDENTE', 'APROVADA', 'REPROVADA', 'CANCELADA']), motivo: nullableText, decidido_em: nullableText, }
   ```
+- **meuPerfilDiscSchema** (`src/types/discVendedor.ts`, z.object):
+  ```ts
+  { id: z.string(), user_id: z.string(), d_score: z.coerce.number(), i_score: z.coerce.number(), s_score: z.coerce.number(), c_score: z.coerce.number(), primary_profile: z.string().nullable(), secondary_profile: z.string().nullable(), assessment_method: z.string().nullable(), assessed_at: z.string().nullable(), is_current: z.boolean().nullable(), created_at: z.string().nullable(), }
+  ```
+- **gatilhoDoCatalogoSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { id: z.string(), code: z.string(), name: z.string().nullable(), name_pt: z.string().nullable(), description: z.string().nullable(), description_pt: z.string().nullable(), category: z.string().nullable(), examples: z.array(z.string()).nullable(), examples_pt: z.array(z.string()).nullable(), effective_for_disc: z.array(z.string()).nullable(), avoid_for_disc: z.array(z.string()).nullable(), default_intensity: z.number().nullable(), is_active: z.boolean().nullable(), }
+  ```
+- **sugestaoDeGatilhoSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { trigger_type_id: z.string(), trigger_name: z.string().nullable(), trigger_description: z.string().nullable(), effectiveness_score: z.coerce.number().nullable(), times_used: z.number().nullable(), last_used: z.string().nullable(), recommendation_reason: z.string().nullable(), example_application: z.string().nullable(), suggested_template_id: z.string().nullable(), }
+  ```
+- **usoDeGatilhoSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), trigger_code: z.string(), context: z.string().nullable(), intensity_used: z.number().nullable(), message_excerpt: z.string().nullable(), outcome: z.string().nullable(), response_received: z.boolean().nullable(), led_to_conversion: z.boolean().nullable(), notes: z.string().nullable(), created_at: z.string().nullable(), }
+  ```
+- **preferenciaDeGatilhoSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), effective_triggers: z.array(z.string()).nullable(), avoid_triggers: z.array(z.string()).nullable(), preferred_intensity: z.number().nullable(), notes: z.string().nullable(), updated_at: z.string().nullable(), }
+  ```
+- **resumoNotificacoesSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { total_unread: z.coerce.number(), urgent_count: z.coerce.number(), follow_ups_today: z.coerce.number(), meetings_today: z.coerce.number(), alerts_active: z.coerce.number(), reminders_overdue: z.coerce.number(), }
+  ```
+- **resumoDiarioSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { id: z.string(), digest_type: z.string().nullable(), period_start: z.string().nullable(), period_end: z.string().nullable(), total_interactions: z.number().nullable(), new_contacts: z.number().nullable(), follow_ups_completed: z.number().nullable(), follow_ups_pending: z.number().nullable(), highlights: z.array(z.string()).nullable(), alerts: z.array(z.string()).nullable(), created_at: z.string().nullable(), }
+  ```
+- **modeloDeGatilhoSchema** (`src/types/gatilhos.ts`, z.object):
+  ```ts
+  { id: z.string(), trigger_type_id: z.string().nullable(), template_type: z.string(), title: z.string(), content: z.string(), trigger_application: z.string().nullable(), best_for: z.array(z.string()).nullable(), combine_with: z.array(z.string()).nullable(), is_active: z.boolean().nullable(), success_rate: z.coerce.number().nullable(), usage_count: z.number().nullable(), created_by: z.string().nullable(), created_at: z.string().nullable(), }
+  ```
+- **versaoDaEntidadeSchema** (`src/types/historicoEntidade.ts`, z.object):
+  ```ts
+  { log_id: z.string(), action: z.string().nullable(), changed_fields: z.array(z.string()).nullable(), old_value: z.unknown().nullable(), new_value: z.unknown().nullable(), changed_by: z.string().nullable(), changed_at: z.string().nullable(), }
+  ```
+- **comparacaoSchema** (`src/types/historicoEntidade.ts`, z.object):
+  ```ts
+  { error: z.string().optional(), entity_type: z.string().optional(), entity_id: z.string().optional(), version1: z.object({ id: z.string(), action: z.string().nullable(), data: z.unknown().nullable(), date: z.string().nullable() }).optional(), version2: z.object({ id: z.string(), action: z.string().nullable(), data: z.unknown().nullable(), date: z.string().nullable() }).optional(), differences: z.record(z.string(), z.object({ de: z.unknown().nullable(), para: z.unknown().nullable() })).optional(), }
+  ```
+- **horaSchema** (`src/types/notificacoesDetalhadas.ts`, z.string):
+  ```ts
+  
+  ```
+- **configuracoesDeNotificacaoSchema** (`src/types/notificacoesDetalhadas.ts`, z.object):
+  ```ts
+  { id: z.string().optional(), user_id: z.string(), in_app_enabled: z.boolean(), push_enabled: z.boolean(), email_enabled: z.boolean(), sms_enabled: z.boolean(), whatsapp_enabled: z.boolean(), daily_digest_enabled: z.boolean(), daily_digest_time: horaSchema, weekly_digest_enabled: z.boolean(), weekly_digest_day: z.number().int().min(1).max(7), weekly_digest_time: horaSchema, notify_follow_up_due: z.boolean(), notify_meeting_reminder: z.boolean(), notify_deal_stage_change: z.boolean(), notify_contact_birthday: z.boolean(), notify_inactivity_alert: z.boolean(), notify_churn_risk: z.boolean(), notify_closing_opportunity: z.boolean(), notify_new_lead: z.boolean(), notify_task_assigned: z.boolean(), notify_mention: z.boolean(), quiet_hours_enabled: z.boolean(), quiet_hours_start: horaSchema, quie …
+  ```
+- **registroDeRapportSchema** (`src/types/rapport.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), rapport_score: z.coerce.number().nullable(), rapport_level: z.string().nullable(), trust_level: z.coerce.number().nullable(), comfort_level: z.coerce.number().nullable(), engagement_level: z.coerce.number().nullable(), mutual_understanding: z.coerce.number().nullable(), positive_indicators: z.array(z.string()).nullable(), negative_indicators: z.array(z.string()).nullable(), improvement_suggestions: z.array(z.string()).nullable(), assessed_at: z.string().nullable(), is_current: z.boolean().nullable(), }
+  ```
+- **texto** (`src/types/relacionamento.ts`, z.string, encadeia nullable, optional, transform):
+  ```ts
+  
+  ```
+- **data** (`src/types/relacionamento.ts`, z.string, encadeia nullable, optional, transform):
+  ```ts
+  
+  ```
+- **lista** (`src/types/relacionamento.ts`, z.array, encadeia nullable, optional, transform):
+  ```ts
+  z.string()
+  ```
+- **numero** (`src/types/relacionamento.ts`, z.number, encadeia nullable, optional, transform):
+  ```ts
+  
+  ```
+- **numerico** (`src/types/relacionamento.ts`, z.union, encadeia nullable, optional, transform):
+  ```ts
+  [z.number(), z.string()]
+  ```
+- **avaliacaoDiscSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), user_id: texto, d_score: z.number(), i_score: z.number(), s_score: z.number(), c_score: z.number(), primary_profile: z.string(), secondary_profile: texto, combined_profile: texto, confidence: numerico, assessment_method: z.string(), interactions_analyzed: numero, notes: texto, is_current: booleano, created_at: data, }
+  ```
+- **estiloComunicacaoSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), pace: texto, tone: texto, detail_preference: texto, decision_style: texto, prefers_data: booleano, prefers_stories: booleano, prefers_visuals: booleano, frequent_words: lista, favorite_expressions: lista, engagement_triggers: lista, disengagement_triggers: lista, mirroring_tips: lista, confidence_level: numerico, analyzed_at: data, is_current: booleano, }
+  ```
+- **interesseEmComumSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), interest_category: texto, interest_name: texto, interest_details: texto, source: texto, rapport_value: texto, times_mentioned: numero, last_mentioned_at: data, conversation_starters: lista, is_active: booleano, discovered_at: data, }
+  ```
+- **notaSatisfacaoSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), company_id: texto, overall_score: numero, product_score: numero, service_score: numero, support_score: numero, nps_score: numero, nps_category: texto, feedback_text: texto, improvement_suggestions: lista, survey_type: texto, survey_channel: texto, collected_at: data, }
+  ```
+- **valorDoContatoSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { id: z.string(), contact_id: z.string(), value_name: z.string(), category: texto, importance: numero, evidence: texto, confidence: numerico, created_at: data, }
+  ```
+- **healthScoreSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { contact_id: z.string(), health_score: z.number(), health_status: z.string(), components: z.object({ engagement: numero, recency: numero, satisfaction: numero, growth: numero, days_since_contact: numero, }), risk_alerts: z.array(z.string()), opportunities: z.array(z.string()), }
+  ```
+- **sugestaoRapportSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { contact_id: z.string(), rapport_score: z.number(), mirroring_tips: z.array(z.string()), shared_interests: z.array(z.object({ category: texto, name: texto, value: texto, })).catch([]), conversation_starters: z.array(z.string()), topics_to_avoid: z.array(z.string()), }
+  ```
+- **briefingSchema** (`src/types/relacionamento.ts`, z.object):
+  ```ts
+  { briefing_id: z.string(), contact_name: texto, company_name: texto, disc_profile: texto, approach_tips: z.array(z.string()), rapport_points: z.array(z.string()), key_questions: z.array(z.string()), anticipated_objections: z.array(z.string()), recommended_approach: texto, }
+  ```
+- **relatorioDisponivelSchema** (`src/types/relatoriosSalvos.ts`, z.object):
+  ```ts
+  { id: z.string(), name: z.string(), description: z.string().nullable(), report_type: z.string().nullable(), is_public: z.boolean().nullable(), owner_name: z.string().nullable(), run_count: z.number().nullable(), last_run_at: z.string().nullable(), }
+  ```
 - **ID_INT4** (`supabase/functions/_shared/carteira-admin-schema.ts`, z.number):
   ```ts
   
@@ -2717,6 +2861,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **Base** (`supabase/functions/_shared/sistema-admin-schema.ts`, z.discriminatedUnion):
   ```ts
   "acao", [ z.object({ acao: z.literal("verificar_sla") }), z.object({ acao: z.literal("alertas_inatividade"), dias: z.number().int().min(7).max(365) }), z.object({ acao: z.literal("oportunidades_cross_sell"), limite: z.number().int().min(1).max(500) }), z.object({ acao: z.literal("oportunidades_upsell"), limite: z.number().int().min(1).max(500) }), z.object({ acao: z.literal("previsao_historica"), meses: z.number().int().min(1).max(24) }), z.object({ acao: z.literal("duplicatas_cnpj") }), z.object({ acao: z.literal("normalizar_cnpj"), simular: z.boolean(), confirmar: z.boolean().optional() }), z.object({ acao: z.literal("processar_acoes_agendadas"), lote: z.number().int().min(1).max(200) }), z.object({ acao: z.literal("limpar_notificacoes"), dias: z.number().int().min(30).max(3650), confirm …
+  ```
+- **EnvelopeSchema** (`supabase/functions/_shared/promo-tarefas/eventos.ts`, z.object):
+  ```ts
+  { evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), }
   ```
 - **InputSchema** (`supabase/functions/ai-assistant/index.ts`, z.object):
   ```ts
@@ -2954,6 +3102,8 @@ _nenhum item encontrado_
 | Campo | Restrições | Arquivo |
 |---|---|---|
 | `sla-min` | min, type=number, min=1, max=1440 | `src/components/admin/MttaSlaThresholdEditor.tsx` |
+| `br-nome` | disabled=!!editando | `src/components/admin/barramento/RotasBarramento.tsx` |
+| `br-max` | max, type=number, min=1, max=20, max | `src/components/admin/barramento/RotasBarramento.tsx` |
 | `ag-inicio` | type=datetime-local | `src/components/agenda-documentos/AgendaPanel.tsx` |
 | `ag-fim` | type=datetime-local | `src/components/agenda-documentos/AgendaPanel.tsx` |
 | `reset-email` | type=email | `src/components/auth/ForgotPasswordForm.tsx` |
@@ -2998,12 +3148,16 @@ _nenhum item encontrado_
 | `nova-proposta-valor` | type=number, min=0, step=0.01 | `src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx` |
 | `nova-proposta-desconto` | type=number, min=0, max=100, step=0.01 | `src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx` |
 | `nova-proposta-validade` | type=number, min=1, step=1 | `src/components/contact-detail/commercial-tab/NovaPropostaForm.tsx` |
+| `gatilho-intensidade` | min=INTENSIDADE_MINIMA, max=INTENSIDADE_MAXIMA, step=1 | `src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx` |
+| `pref-intensidade` | min=INTENSIDADE_MINIMA, max=INTENSIDADE_MAXIMA, step=1 | `src/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard.tsx` |
 | `purchase-date` | type=date | `src/components/crm/commercial/PurchaseEntryDialog.tsx` |
 | `mql-score` | type=number, min=0, max=100, min | `src/components/crm/marketing/components/MQLCriteriaDialog.tsx` |
 | `mql-prioridade` | type=number, min=0 | `src/components/crm/marketing/components/MQLCriteriaDialog.tsx` |
 | `prontidao-target-input` | type=number, min=0, max=100 | `src/components/ficha-360/ProntidaoTrendChart.tsx` |
 | `rel-name` | max | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
 | `rel-desc` | max | `src/components/ficha-360/SalvarRelatorioDialog.tsx` |
+| `modelo-titulo` | max | `src/components/gatilhos/FormularioDeModelo.tsx` |
+| `modelo-taxa` | type=number, min=0, max=100 | `src/components/gatilhos/FormularioDeModelo.tsx` |
 | `saved-view-name` | max | `src/components/interactions/SavedViewsMenu.tsx` |
 | `objection-date-from` | type=date, max=dateTo \|\| undefined | `src/components/interactions/insights/ObjectionExamplesModal.tsx` |
 | `objection-date-to` | type=date, min=dateFrom \|\| undefined | `src/components/interactions/insights/ObjectionExamplesModal.tsx` |
@@ -3029,6 +3183,10 @@ _nenhum item encontrado_
 | `wh-headers` | disabled=criar.isPending | `src/components/modelos-webhooks/NovoWebhookDialog.tsx` |
 | `uso-notas` | max, disabled=ocupado | `src/components/modelos-webhooks/UsarModeloDialog.tsx` |
 | `uso-texto` | readOnly | `src/components/modelos-webhooks/UsarModeloDialog.tsx` |
+| `daily_digest_time` | disabled=salvando \|\| !configuracoes.daily_digest_enabled | `src/components/notificacoes-eventos/ConfiguracoesDetalhadasCards.tsx` |
+| `weekly_digest_time` | disabled=salvando \|\| !configuracoes.weekly_digest_enabled | `src/components/notificacoes-eventos/ConfiguracoesDetalhadasCards.tsx` |
+| `quiet_hours_start` | disabled=salvando \|\| !configuracoes.quiet_hours_enabled | `src/components/notificacoes-eventos/ConfiguracoesDetalhadasCards.tsx` |
+| `quiet_hours_end` | disabled=salvando \|\| !configuracoes.quiet_hours_enabled | `src/components/notificacoes-eventos/ConfiguracoesDetalhadasCards.tsx` |
 | `msg-conteudo` | max, disabled=registrar.isPending | `src/components/notificacoes-eventos/RegistrarMensagemWhatsappCard.tsx` |
 | `msg-id` | disabled=registrar.isPending | `src/components/notificacoes-eventos/RegistrarMensagemWhatsappCard.tsx` |
 | `msg-midia` | disabled=registrar.isPending | `src/components/notificacoes-eventos/RegistrarMensagemWhatsappCard.tsx` |
@@ -3051,6 +3209,8 @@ _nenhum item encontrado_
 | `vis-data` | type=datetime-local, disabled=agendar.isPending | `src/components/qualidade-cadastro/AgendarVisitaForm.tsx` |
 | `vis-dur` | type=number, min=DURACAO_VISITA_MIN, max=DURACAO_VISITA_MAX, disabled=agendar.isPending | `src/components/qualidade-cadastro/AgendarVisitaForm.tsx` |
 | `vis-obs` | disabled=agendar.isPending | `src/components/qualidade-cadastro/AgendarVisitaForm.tsx` |
+| `rel-nome` | max | `src/components/relatorios/RelatoriosSalvosCard.tsx` |
+| `rel-ramo` | max | `src/components/relatorios/RelatoriosSalvosCard.tsx` |
 | `ag-nome` | max | `src/components/relatorios-agendados/AgendarRelatorioCard.tsx` |
 | `em-quando` | type=datetime-local | `src/components/relatorios-agendados/EmailMassaCard.tsx` |
 | `im-nome` | max | `src/components/relatorios-agendados/ImportacaoCard.tsx` |
@@ -3364,6 +3524,10 @@ _nenhum item encontrado_
   ```
   
   ```
+- **ValoresDoContatoCard({ contactId }: Props)** — `src/components/contact-detail/relacionamento/ValoresDoContatoCard.tsx`
+  ```
+  const { data: valores = [], isLoading } = useValoresDoContato(contactId); const salvar = useSalvarValor(contactId); const remover = useRemoverValor(contactId); const [aberto, setAberto] = useState(false); const [nome, setNome] = useState(''); const [categoria, setCategoria] = useState<CategoriaValor>('professional'); const [importancia, setImportancia] = useState(7); const [evidencia, setEvidencia] = useState(''); const [confianca, setConfianca] = useState(70); const gravar = () => { if (!nome.t …
+  ```
 - **ScorecardEditor()** — `src/components/conversation-intel/ScorecardEditor.tsx`
   ```
   const { data: cards } = useCoachingScorecards(); const upsert = useUpsertScorecard(); const [name, setName] = useState(""); const [criteria, setCriteria] = useState(""); const save = () => { if (!name.trim()) return; const list = criteria.split("\n").map((line) => { const [label, weightStr] = line.split("|").map((s) => s.trim()); return { key: label?.toLowerCase().replace(/\s+/g, "_") ?? "", label: label ?? "", weight: Number(weightStr ?? 1) }; }).filter((c) => c.label); upsert.mutate({ name: na …
@@ -3379,6 +3543,10 @@ _nenhum item encontrado_
 - **formatCurrency(v: number)** — `src/components/dashboard/DealsAtRiskCard.tsx`
   ```
   
+  ```
+- **aoGerar()** — `src/components/dashboard/ResumoOperacionalCard.tsx`
+  ```
+  try { await gerar.mutateAsync(); toast({ title: 'Resumo gerado', description: 'As últimas 24 horas foram consolidadas.' }); } catch (erro) { toast({ title: 'Não foi possível gerar o resumo', description: mensagemDeErroRelacionamento(erro), variant: 'destructive', }); }
   ```
 - **calcChange(current: number, previous: number)** — `src/components/dashboard/charts/ChartDataUtils.ts`
   ```
@@ -4316,6 +4484,10 @@ _nenhum item encontrado_
   ```
   void qc.invalidateQueries({ queryKey: ['parceiros-rotinas'] }); void qc.invalidateQueries({ queryKey: ['parceiro-ranking'] }); void qc.invalidateQueries({ queryKey: ['parceiro-resumo'] });
   ```
+- **useValoresDoContato(contatoId: string | undefined)** — `src/hooks/usePerfilRelacionamento.ts`
+  ```
+  return useQuery({ queryKey: porContato('valores', contatoId), enabled: Boolean(contatoId), queryFn: async (): Promise<ValorDoContato[]> => listaDe(valorDoContatoSchema)( await lerRelacionamento('contact_values', { filtros: [{ coluna: 'contact_id', valor: contatoId }], ordenarPor: 'importance', }), ), });
+  ```
 - **generateOpeningTips(vakProfile: VAKProfile, discProfile: { type: string })** — `src/hooks/usePreContactBriefing.ts`
   ```
   const tips: string[] = []; if (vakProfile.dominant === 'Visual') { tips.push('📊 Use gráficos ou apresentações visuais'); tips.push('🎨 Descreva cenários e "pinte o quadro"'); } else if (vakProfile.dominant === 'Auditory') { tips.push('🎵 Mantenha tom de voz agradável e ritmado'); tips.push('💬 Use histórias e exemplos verbais'); } else if (vakProfile.dominant === 'Kinesthetic') { tips.push('🤝 Crie conexão pessoal primeiro'); tips.push('💪 Fale de resultados práticos e tangíveis'); } else { tips.push …
@@ -4668,6 +4840,26 @@ _nenhum item encontrado_
   ```
   ok: boolean; data?: z.infer<typeof taskSchema>
   ```
+- **scoresParaRegistro(scores: ScoresDisc)** — `src/types/discVendedor.ts`
+  ```
+  return { D: scores.d, I: scores.i, S: scores.s, C: scores.c };
+  ```
+- **scoresEstaoPreenchidos(scores: ScoresDisc)** — `src/types/discVendedor.ts`
+  ```
+  return scores.d + scores.i + scores.s + scores.c > 0;
+  ```
+- **valorResumido(valor: unknown, limite = 120)** — `src/types/historicoEntidade.ts`
+  ```
+  if (valor === null || valor === undefined) return '—'; if (typeof valor === 'string') return valor.length === 0 ? '(vazio)' : valor.slice(0, limite); const texto = JSON.stringify(valor); return texto.length > limite ? `${texto.slice(0, limite)}…` : texto;
+  ```
+- **scoreDeRapport(sub: SubNiveisRapport)** — `src/types/rapport.ts`
+  ```
+  return Math.round((sub.trust + sub.comfort + sub.engagement + sub.understanding) / 4);
+  ```
+- **perfisDosScores(scores: Record<PerfilDisc, number>)** — `src/types/relacionamento.ts`
+  ```
+  primario: PerfilDisc; secundario: PerfilDisc; combinado: string;
+  ```
 - **calculateRFMScore(value: number, percentiles: number[], isRecency: boolean = false)** — `src/types/rfm.ts`
   ```
   // For recency, lower is better (more recent) if (isRecency) { if (value <= percentiles[0]) return 5; if (value <= percentiles[1]) return 4; if (value <= percentiles[2]) return 3; if (value <= percentiles[3]) return 2; return 1; } // For frequency and monetary, higher is better if (value >= percentiles[3]) return 5; if (value >= percentiles[2]) return 4; if (value >= percentiles[1]) return 3; if (value >= percentiles[0]) return 2; return 1;
@@ -4715,6 +4907,10 @@ _nenhum item encontrado_
 - **resolveValidationOwner(req: Request, requestedUserId: string | undefined, contactId: string | null | undefined,)** — `supabase/functions/_shared/validation-owner.ts`
   ```
   userId: string; admin: SupabaseClient; internal: boolean
+  ```
+- **iguaisEmTempoConstante(a: string, b: string)** — `supabase/functions/_shared/promo-tarefas/assinatura.ts`
+  ```
+  if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;
   ```
 - **calcFitScore(tier: string, hasRevenue: boolean)** — `supabase/functions/abm-account-scorer/index.ts`
   ```
@@ -4828,6 +5024,10 @@ _nenhum item encontrado_
 | `weight: 0.0625, // 4 fatores qualitativos compõem ~25%` | `src/components/contact-detail/ChurnRiskWidget.tsx` |
 | `transition={{ delay: i * 0.03 }}` | `src/components/contact-detail/ContactInteractionsTab.tsx` |
 | `transition={{ delay: idx * 0.1 }}` | `src/components/contact-detail/behavioral-tab/NeuroDominanceTab.tsx` |
+| `* Satisfação é 30% e usa a última nota de `satisfaction_scores`; sem nota registrada a função` | `src/components/contact-detail/relacionamento/HealthScoreCard.tsx` |
+| `* consulta automática: o vendedor decide quando recalcular. Os pesos (engajamento 30%,` | `src/components/contact-detail/relacionamento/HealthScoreCard.tsx` |
+| `contato — e ela pesa 30% do score. Registre uma no cartão de satisfação.` | `src/components/contact-detail/relacionamento/HealthScoreCard.tsx` |
+| `* do `calculate_client_health_score` — que, sem nota registrada, usa 50 fixo e representa 30%` | `src/components/contact-detail/relacionamento/SatisfacaoDoContatoCard.tsx` |
 | `transition={{ delay: index * 0.2 }}` | `src/components/crm/behavior/PredictiveRoadmap.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/crm/commercial/ClientValuesElite.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/crm/commercial/DecisionCriteriaElite.tsx` |
@@ -5020,6 +5220,10 @@ _nenhum item encontrado_
 | `LIMITE_LISTA` | `100` | `src/components/carteira-lote/LoteEmpresasCard.tsx` |
 | `RECENT_LIMIT` | `5` | `src/components/command/commandRegistry.ts` |
 | `MAX_COLUNAS` | `8` | `src/components/console-dados/ResultadoTabela.tsx` |
+| `INTENSIDADE_PADRAO` | `3` | `src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx` |
+| `INTENSIDADE_PADRAO` | `3` | `src/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard.tsx` |
+| `NEUTRO` | `50` | `src/components/contact-detail/relacionamento/SugestoesDeGatilhoCard.tsx` |
+| `QUANTAS_MOSTRAR` | `6` | `src/components/contact-detail/relacionamento/SugestoesDeGatilhoCard.tsx` |
 | `DIAS_UPSELL` | `90` | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
 | `DIAS_SEM_CONTATO` | `14` | `src/components/customer-success/OportunidadesCarteiraPanel.tsx` |
 | `DIAS_INATIVIDADE` | `90` | `src/components/customer-success/RiscoChurnPanel.tsx` |
@@ -5129,6 +5333,7 @@ _nenhum item encontrado_
 | `LIMITE_LOTE` | `200` | `src/hooks/useAlertasPendentes.ts` |
 | `REFRESH_THRESHOLD_MS` | `5` | `src/hooks/useAuth.tsx` |
 | `AVALIACAO_PARCEIROS_PAGE_SIZE` | `20` | `src/hooks/useAvaliacaoParceiros.ts` |
+| `TETO_LINHAS` | `500` | `src/hooks/useBarramento.ts` |
 | `MIN_ATTEMPTS_TOTAL` | `20` | `src/hooks/useBestTimeHeatmap.ts` |
 | `MIN_ATTEMPTS_PER_SLOT` | `5` | `src/hooks/useBestTimeHeatmap.ts` |
 | `RESPONSE_WINDOW_MS` | `48` | `src/hooks/useBestTimeHeatmap.ts` |
@@ -5147,6 +5352,8 @@ _nenhum item encontrado_
 | `INITIAL_FAST_LOAD` | `100` | `src/hooks/useCompanies.ts` |
 | `MAX_QUANTIDADE` | `1` | `src/hooks/useCompanyAgenda.ts` |
 | `MAX_LOOKUP_OPTIONS` | `60` | `src/hooks/useCompanyFilterOptions.ts` |
+| `CHAVE` | `'compartilhar-contato'` | `src/hooks/useCompartilharContato.ts` |
+| `CHAVE` | `'configuracoes-notificacao'` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
 | `MS_POR_DIA` | `24` | `src/hooks/useContactDaysWithout.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useConversationalSearch.ts` |
@@ -5171,12 +5378,15 @@ _nenhum item encontrado_
 | `SCOPE` | `'ficha360'` | `src/hooks/useFicha360PreferencesSync.ts` |
 | `DEFAULT` | `'recente'` | `src/hooks/useFicha360Sort.ts` |
 | `PARAM` | `'ordem'` | `src/hooks/useFicha360Sort.ts` |
+| `CHAVE` | `'gatilhos-medidos'` | `src/hooks/useGatilhosMedidos.ts` |
 | `LIMITE` | `100` | `src/hooks/useGovernancaIA.ts` |
 | `TABLE` | `'vw_grupos_economicos_resumo'` | `src/hooks/useGruposEconomicos.ts` |
 | `CHUNK` | `1000` | `src/hooks/useGruposEconomicos.ts` |
 | `PROBABILIDADE_BASE` | `60` | `src/hooks/useHiddenObjections.ts` |
 | `PROBABILIDADE_POR_REPETICAO` | `10` | `src/hooks/useHiddenObjections.ts` |
 | `PROBABILIDADE_TETO` | `95` | `src/hooks/useHiddenObjections.ts` |
+| `CHAVE` | `'historico-entidade'` | `src/hooks/useHistoricoDaEntidade.ts` |
+| `CHAVE` | `'historico-rapport'` | `src/hooks/useHistoricoRapport.ts` |
 | `HOUR_START` | `6` | `src/hooks/useInboundActivityHeatmap.ts` |
 | `HOUR_END` | `22` | `src/hooks/useInboundActivityHeatmap.ts` |
 | `MIN_TOTAL` | `10` | `src/hooks/useInboundActivityHeatmap.ts` |
@@ -5188,7 +5398,9 @@ _nenhum item encontrado_
 | `DEFAULT_PER_PAGE` | `25` | `src/hooks/useInteractionsAdvancedFilter.ts` |
 | `STALE` | `5` | `src/hooks/useLeadScoring.ts` |
 | `STALE` | `5` | `src/hooks/useManagementPanel.ts` |
+| `CHAVE` | `'meu-perfil-disc'` | `src/hooks/useMeuPerfilDisc.ts` |
 | `TAMANHO_PAGINA_CARTEIRA` | `50` | `src/hooks/useMinhaCarteira.ts` |
+| `CHAVE` | `'modelos-de-gatilho'` | `src/hooks/useModelosDeGatilho.ts` |
 | `SLA_MINUTES` | `30` | `src/hooks/useMttaSlaBreachSnapshot.ts` |
 | `DEFAULT_SLA_MIN` | `30` | `src/hooks/useMttaSlaThreshold.ts` |
 | `MIN_TEXT_LENGTH` | `100` | `src/hooks/useNLPAutoAnalysis.ts` |
@@ -5207,9 +5419,11 @@ _nenhum item encontrado_
 | `DISTANCE_THRESHOLD` | `50` | `src/hooks/useRageClickDetector.ts` |
 | `MAX_ITEMS` | `10` | `src/hooks/useRecentlyViewed.ts` |
 | `CHAVE_RELATORIOS_AGENDADOS` | `'relatorios-agendados'` | `src/hooks/useRelatoriosAgendados.ts` |
+| `CHAVE` | `'relatorios-salvos'` | `src/hooks/useRelatoriosSalvos.ts` |
 | `INFINITE_SCROLL_PROGRESS_EVENT` | `'infinite-scroll-progress'` | `src/hooks/useReportInfiniteScrollProgress.ts` |
 | `INFINITE_SCROLL_CLEAR_EVENT` | `'infinite-scroll-clear'` | `src/hooks/useReportInfiniteScrollProgress.ts` |
 | `CINCO_MIN` | `5` | `src/hooks/useReportWidgets.ts` |
+| `CHAVE` | `'resumo-operacional'` | `src/hooks/useResumoOperacional.ts` |
 | `MOTIVO_PADRAO` | `'RODIZIO_MANUAL'` | `src/hooks/useRodizioAcoes.ts` |
 | `MAX_INT4` | `2` | `src/hooks/useRodizioAcoes.ts` |
 | `MAX` | `20` | `src/hooks/useSavedAskViews.ts` |
@@ -5276,6 +5490,12 @@ _nenhum item encontrado_
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
+| `SCORE_MINIMO` | `0` | `src/types/discVendedor.ts` |
+| `SCORE_MAXIMO` | `100` | `src/types/discVendedor.ts` |
+| `INTENSIDADE_MINIMA` | `1` | `src/types/gatilhos.ts` |
+| `INTENSIDADE_MAXIMA` | `5` | `src/types/gatilhos.ts` |
+| `SUCESSO_MINIMO` | `0` | `src/types/gatilhos.ts` |
+| `SUCESSO_MAXIMO` | `100` | `src/types/gatilhos.ts` |
 | `USUARIO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/_shared/admin-guard_test.ts` |
 | `SERVICE_ROLE_SENTINEL` | `"__SERVICE_ROLE__"` | `supabase/functions/_shared/auth.ts` |
 | `MS_PER_DAY` | `86` | `supabase/functions/_shared/automation.ts` |
@@ -5287,27 +5507,7 @@ _nenhum item encontrado_
 | `PRIVADA` | `"C"` | `supabase/functions/_shared/push_test.ts` |
 | `CLEANUP_INTERVAL` | `5` | `supabase/functions/_shared/rate-limit.ts` |
 | `DB_TIMEOUT_MS` | `300` | `supabase/functions/_shared/rate-limit.ts` |
-| `MAX_SEARCH_TERMS` | `10` | `supabase/functions/_shared/search-filter.ts` |
-| `TRACE_HEADER` | `"x-trace-id"` | `supabase/functions/_shared/tracing.ts` |
-| `NEXUS_BLUE` | `"#4D96FF"` | `supabase/functions/_shared/email-templates/password-migration-reset.tsx` |
-| `OUTRO` | `"22222222-2222-2222-2222-222222222222"` | `supabase/functions/ask-crm/sql-guard_test.ts` |
-| `DOWN_THRESHOLD` | `3` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
-| `BATCH_SIZE` | `20` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
-| `MIN_INTERVAL_MIN` | `30` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
-| `DELAY_MS` | `800` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
-| `FB_PAGE_SIZE` | `1000` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
-| `FB_MAX_PAGES` | `50` | `supabase/functions/auto-rebatch-behavioral/index.ts` |
-| `MAX_BATCH` | `5` | `supabase/functions/auto-regen-behavioral-profiles/index.ts` |
-| `ERROR_RATE_THRESHOLD` | `10` | `supabase/functions/auto-regen-behavioral-profiles/index.ts` |
-| `MIN_SAMPLE` | `5` | `supabase/functions/auto-regen-behavioral-profiles/index.ts` |
-| `SWEEP_PAGE` | `500` | `supabase/functions/automation-runner/index.ts` |
-| `SWEEP_MAX_CONTACTS` | `5` | `supabase/functions/automation-runner/index.ts` |
-| `MAX_BYTES` | `512` | `supabase/functions/bitrix24-webhook/index.ts` |
-| `PAGE` | `1000` | `supabase/functions/bulk-revalidate/index.ts` |
-| `DAY_MS` | `24` | `supabase/functions/check-health-alerts/health.ts` |
-| `DIA` | `24` | `supabase/functions/check-health-alerts/health_test.ts` |
-| `COOLDOWN_DIAS` | `7` | `supabase/functions/check-health-alerts/index.ts` |
-| … +47 linhas — lista completa em `context.json` | | |
+| … +72 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5490,6 +5690,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCompanyProfileAnalytics.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCompanyRelatedData.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useCompanyViews.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useCompartilharContato.ts` |
 | `idleId = window.requestIdleCallback(scheduleCheck, { timeout: 5000 });` | `src/hooks/useCompatibilityAlerts.ts` |
 | `gcTime: 15 * 60 * 1000,` | `src/hooks/useCompleteDashboard.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useCompleteDashboard.ts` |
@@ -5583,6 +5784,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useFeatureFlag.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useForecasting.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useGamification.ts` |
+| `staleTime: 10 * 60 * 1000,` | `src/hooks/useGatilhosMedidos.ts` |
 | `gcTime: 20 * 60 * 1000,` | `src/hooks/useGruposEconomicos.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useGruposEconomicos.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useGruposEconomicos.ts` |
@@ -5597,6 +5799,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useInboundActivityHeatmap.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useInstantKpis.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/hooks/useInstantKpis.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useInteligenciaRelacionamento.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useIntent.ts` |
 | `gcTime: 20 * 60 * 1000,` | `src/hooks/useInteracoesSemApelidoView.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useInteracoesSemApelidoView.ts` |
@@ -5610,10 +5813,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
-| `gcTime: 10 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
-| `staleTime: 5 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
-| … +320 linhas — lista completa em `context.json` | |
+| … +325 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6207,25 +6407,25 @@ _nenhum item encontrado_
 | Erro ao restaurar contato | `src/components/contact-detail/SoftDeletePanel.tsx` |
 | Restauração não confirmada | `src/components/contact-detail/SoftDeletePanel.tsx` |
 | Não foi possível atualizar a análise | `src/components/contact-detail/behavioral-tab/EqDashboardCard.tsx` |
+| ; import { Badge } from  | `src/components/contact-detail/data-tab/CompartilharContatoCard.tsx` |
 | Por favor, insira um e-mail válido | `src/components/contact-detail/data-tab/RelativeDialog.tsx` |
 |  className= | `src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx` |
 | ;  interface LifeEventsGapChecklistProps {   lifeEvents: Tables< | `src/components/contact-detail/life-events/LifeEventsGapChecklist.tsx` |
+| Não foi possível salvar | `src/components/contact-detail/relacionamento/AvaliacaoDeRapportCard.tsx` |
+| A função não devolveu briefing para este contato. | `src/components/contact-detail/relacionamento/BriefingPreContatoCard.tsx` |
+| A função não devolveu resultado para este contato. | `src/components/contact-detail/relacionamento/HealthScoreCard.tsx` |
+| Não foi possível registrar | `src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx` |
+| Não foi possível salvar o desfecho | `src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx` |
+| Diga qual é o interesse. | `src/components/contact-detail/relacionamento/InteressesEmComumCard.tsx` |
+| Não foi possível salvar | `src/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard.tsx` |
+| Diga qual é o valor. | `src/components/contact-detail/relacionamento/ValoresDoContatoCard.tsx` |
 | Erro ao importar contato | `src/components/contacts/ExternalContactLookupDialog.tsx` |
 | Falha ao buscar na base externa | `src/components/contacts/ExternalContactLookupDialog.tsx` |
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| Erro ao reprocessar: ${parseApiError(error)} | `src/components/crm/CRMAutomationAuditLog.tsx` |
-| Não autenticado | `src/components/crm/CRMAutomationAuditLog.tsx` |
-| Erro ao remover regra: ${parseApiError(e)} | `src/components/crm/CadenceRulesConfig.tsx` |
-| Erro ao salvar regra: ${parseApiError(error)} | `src/components/crm/CadenceRulesConfig.tsx` |
-| Não autenticado | `src/components/crm/CadenceRulesConfig.tsx` |
-| Erro ao salvar configurações:  | `src/components/crm/EscalationAutomation.tsx` |
-| User not authenticated | `src/components/crm/EscalationAutomation.tsx` |
-| Erro ao processar objeção | `src/components/crm/NextBestAction.tsx` |
-| Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
-| … +1039 linhas — lista completa em `context.json` | |
+| … +1064 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6269,7 +6469,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4570 testes em 407 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4722 testes em 418 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6322,6 +6522,7 @@ _nenhum item encontrado_
 | `src/__tests__/architecture-compliance.test.ts` | 21 | File Size Limits · no component file exceeds ${MAX_COMPONENT_LINES} lines · refactored CommunicationTrainingMode is under 250 lines · training subcomponents exist … |
 | `src/data/__tests__/nlpAdvancedCopywritingAdvanced.test.ts` | 21 | NLP Advanced - Emotional States · has at least 10 emotional states · keywords and info keys match · all states have at least 5 keywords … |
 | `src/hooks/__tests__/orphanTablesRules.test.ts` | 21 | contact_notes · valida tamanho · fixadas primeiro, depois mais recentes · interaction_summaries / neuro_pnl … |
+| `src/types/__tests__/notificacoesDetalhadas.test.ts` | 21 | horários · converte HH:MM e HH:MM:SS para minutos · corta os segundos que o Postgres devolve em colunas time · instanteNoFuso … |
 | `src/types/__tests__/rfm.test.ts` | 21 | determineRFMSegment · classifica R=5 F=5 M=5 como champions · classifica R=4 F=4 M=4 como champions (limiar) · classifica alta frequência+monetário mas recência média como loyal_customers … |
 | `src/data/__tests__/carnegieExtended.test.ts` | 20 | Carnegie Yes-Ladder Templates · has at least 3 templates · all templates have unique IDs · all templates have at least 2 steps … |
 | `scripts/hardening/hardening.test.mjs` | 19 | hardening: checks de catálogo · banco limpo: todos passam, com cabeçalho e linha final padronizados · objetos legítimos que a versão antiga acusava não geram achado · somente leitura: todos rodam com default_transaction_read_only=on … |
@@ -6331,6 +6532,7 @@ _nenhum item encontrado_
 | `scripts/inventario/mudou-conteudo.test.mjs` | 18 | PADRAO cobre os cinco arquivos do inventário · carimbos de data e telemetria rolante não contam como mudança · texto dos alertas: porcentagem e horas rolam sem contar; entrar/sair da lista conta · mudança de verdade conta … |
 | `src/components/interactions/__tests__/SortChips.test.tsx` | 18 | SortChips · renderiza os 4 chips · chip ativo recebe aria-pressed=true · click em chip inativo chama onChange … |
 | `src/hooks/__tests__/canonical-communication-contracts.test.tsx` | 18 | Contratos canônicos da comunicação WhatsApp · consulta mensagens e transcrições reais e normaliza os aliases virtuais · rejeita metadados de duração incompatíveis · não converte erro da consulta de transcrições em lista vazia … |
+| `src/types/__tests__/gatilhos.test.ts` | 18 | efetividadeMedida · devolve null sem nenhum uso — ausência de dado não é zero · conversão vale 100 · resposta sem conversão vale 60 … |
 | `src/hooks/__tests__/contact-cache-concurrency.test.tsx` | 17 | Confirmações de contato não regridem com respostas concorrentes · descarta refetch anterior à gravação da ficha · descarta SELECT paginado anterior à gravação da lista · falha de A preserva confirmação posterior de B e o contrato paginado … |
 | `src/hooks/__tests__/contact-cache-revalidation.test.tsx` | 17 | Carga inicial e paginação reais do hook durante gravações · recarrega a primeira página completa quando a criação cancela a leitura inicial · mantém a leitura inicial enquanto o INSERT está pendente e quando ele falha · não duplica um contato já incluído na primeira leitura que terminou durante o INSERT … |
 | `src/hooks/__tests__/useWinLoss.contract.test.tsx` | 17 | useWinLossRecords · aplica os filtros de outcome, concorrente e data sobre a consulta do usuário · propaga o erro do banco em vez de devolver lista vazia · useWinLossRecordByDeal … |
@@ -6342,6 +6544,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-conversation-contracts.test.tsx` | 16 | Análises de conversa usam JSON validado, sem cast de compatibilidade · normaliza os campos JSON e preserva nulabilidade e sugestões reais · preserva a ausência legítima de análise · propaga JSON incompatível: %j … |
 | `src/hooks/__tests__/canonical-side-effect-contracts.test.tsx` | 16 | Operações secundárias não geram sucesso quando falham · a leitura de destinatários existentes não é tratada como lista vazia · expõe erro da consulta de campanhas · a inscrição não anuncia sucesso se a contagem falhar … |
 | `src/hooks/__tests__/emailEngajamento.test.ts` | 16 | lerEngajamento · lê abertura, clique e link do metadata · metadata %j vira tudo nulo · ignora datas inválidas e textos em branco … |
+| `src/hooks/__tests__/perfilRelacionamento.test.tsx` | 16 | Avaliação DISC gravada em disc_assessments · deriva primário, secundário e combinado do placar e manda confiança em 0–1 · vira a avaliação anterior para is_current false ANTES de inserir a nova · Estilo de comunicação gravado em contact_communication_style … |
+| `src/types/__tests__/rapportEDisc.test.ts` | 16 | score de rapport · é a média das quatro partes, para o total não contradizer o detalhe · arredonda · quatro em zero é formulário em branco, não medição … |
+| `src/types/__tests__/relatoriosEHistorico.test.ts` | 16 | query_config dos relatórios · não manda chave vazia: o corpo da função testa IS NULL, e  · manda só as duas chaves que o corpo lê · descreve o filtro salvo em português … |
 | `tests/integration/offer-catalog.test.ts` | 16 | normalizeText e keywordsFrom · remove acento e caixa para o casamento entre nome de produto e conversa · descarta palavras curtas que nao discriminam produto · buildCatalog … |
 | `tests/integration/social-interests.test.ts` | 16 | tokenize · tira acento e caixa para a mesma palavra nao virar duas evidencias · descarta palavra curta, numero solto e ruido de conversa · rankTokens … |
 | `scripts/gen-supabase-types.test.mjs` | 15 | jsonSchemaToTs: mapeia os tipos do PostgREST para TypeScript válido · chaveTs: identificador fica cru, o resto vai entre aspas · gerarTypes: tabelas x views, nulabilidade, ordem estável e sem carimbo de data · gerarTypes: OpenAPI vazio ou torto é recusado (não grava types vazio) … |
@@ -6349,6 +6554,7 @@ _nenhum item encontrado_
 | `src/__tests__/integration/resilience-patterns.test.ts` | 15 | Circuit Breaker Pattern · should open after threshold failures · Rate Limiter Pattern · should allow requests within limit … |
 | `src/data/__tests__/triggerBundles.test.ts` | 15 | Trigger Bundles Integrity · has at least 5 bundles · all bundles have unique IDs · has name in PT and EN … |
 | `src/hooks/useSocialInsights.test.tsx` | 15 | Histórico social sem dados fabricados · retorna vazio somente quando a consulta confirma ausência: %j · propaga uma rejeição de transporte sem gerar registros · não repete automaticamente consultas rejeitadas, mesmo com retry global … |
+| `src/hooks/__tests__/useBarramento.contract.test.tsx` | 15 | useBarramento — leituras · o resumo vem de eventos_painel_resumo, sem tocar nenhuma tabela · as rotas vêm de eventos_painel_destinos · cada status válido é repassado como p_status … |
 | `src/lib/__tests__/routePermissions.test.ts` | 15 | canAccessRoute · libera rota fora do mapa de permissoes · bloqueia quem nao tem papel nenhum (SEG-010: era fail-open) · libera enquanto o RBAC carrega … |
 | `scripts/apply-cli.test.mjs` | 14 | ${script}: importar não executa nada e expõe main/definicao · ${script}: cabeçalho documenta que o padrão é simulação e que aplicar exige --apply · ${script}: --help sai 0, explica as flags e não chama a API (mesmo sem token) · ${script}: sem flags (e com --dry-run) só simula — nenhuma requisição, mesmo com token no ambiente … |
 | `scripts/audit-ausentes.test.mjs` | 14 | chamadasFrom: aspas, crase,  · chamadasFrom: o exemplo é a linha de CADA ocorrência, inclusive a última linha sem \\n · tabelasDoTypes e funcoesDoTypes leem o formato do supabase gen types · chamadasRpc pega rpc com e sem argumentos … |
@@ -6374,6 +6580,8 @@ _nenhum item encontrado_
 | `src/data/__tests__/triggerTemplatesVAK.test.ts` | 12 | VAK Trigger Templates · has at least 20 templates · all templates have unique IDs · all templates have required fields … |
 | `src/domain/__tests__/relationshipStages.test.ts` | 12 | relationshipStages · tem peso para todos os estagios aceitos pelo banco e nenhum extra · nao atribui o mesmo peso a prospect e a cliente · cresce ao longo do funil … |
 | `src/hooks/__tests__/contact-contracts.test.ts` | 12 | contrato canônico de contatos · normaliza arrays legados e preserva a versão real · rejeita JSON de array inválido: %s · respeita arrays canônicos vazios em vez de ressuscitar aliases legados … |
+| `src/hooks/__tests__/gatilhosMedidos.test.tsx` | 12 | useRegistrarUsoDeGatilho · nasce pendente com os dois booleanos em false, não null · quando o desfecho já é conhecido, grava o resultado derivado · texto em branco não vira string vazia no banco … |
+| `src/hooks/__tests__/historicoModelosRelatorios.test.tsx` | 12 | useHistoricoDaEntidade · usa o retorno da função quando ela traz linhas e não toca no log · cai para o log vivo quando a função volta vazia, e marca que caiu · sem linha em nenhum dos dois caminhos, não marca desvio … |
 | `src/hooks/__tests__/proposal-actions-contract.test.ts` | 12 | montarArgsCriarProposta · usa apenas nomes de argumento que a RPC aceita · nunca manda p_user_id — o default auth.uid() é o que a policy de insert exige · aplica os padrões da RPC quando o formulário vem vazio … |
 | `src/hooks/__tests__/rodizioAcoes.test.ts` | 12 | rodízio avulso · valida cliente e motivo · busca: limpa caracteres de filtro e exige 3 letras · avisos espelham o motor … |
 | `src/hooks/__tests__/sistemaAdmin.test.ts` | 12 | rotinas do sistema (admin) · inteiro dentro da faixa · limpeza só com a palavra de confirmação · estoque: produto, variação diferente de zero e motivo … |
@@ -6388,6 +6596,7 @@ _nenhum item encontrado_
 | `src/hooks/useMFAGuard.test.tsx` | 11 | MFA administrativo · permite configurar MFA em AAL1 e preserva a URL sem mostrar a administração · não monta a tela protegida durante o carregamento do guard ou da confirmação MFA · aguarda a consulta de papel antes de mostrar qualquer conteúdo protegido … |
 | `src/hooks/__tests__/canonical-hook-contracts.test.tsx` | 11 | Contratos canônicos dos históricos de interação · preserva registros legados com tipo, canal e data nulos sem fabricar uma data · produz os aliases de domínio a partir dos campos reais da RPC · normaliza o retorno distinto da RPC de histórico unificado … |
 | `src/hooks/__tests__/canonical-mutation-contracts.test.tsx` | 11 | Mesclagem valida overrides antes de qualquer operação · rejeita valores incompatíveis com o campo canônico · não permite sobrescrever a coluna gerada full_name · envia overrides validados à transação de mesclagem e auditoria … |
+| `src/hooks/__tests__/configuracoesECompartilhamento.test.tsx` | 11 | useConfiguracoesDeNotificacao · sem linha no banco, devolve os padrões da própria tabela e não grava nada · corta os segundos do tipo time e preserva o que estiver desligado · useSalvarConfiguracoesDeNotificacao … |
 | `src/lib/__tests__/searchPrefixes.test.ts` | 11 | parseSearchQuery (PD-2.3) · sem prefixo mantém escopo aberto · @empresa restringe a empresas e devolve o termo limpo · aceita acento e caixa alta … |
 | `tests/integration/web-push-sender.test.ts` | 11 | allowlist de endpoint (anti-SSRF) · aceita %s · bloqueia %s · readVapidConfig … |
 | `scripts/maintenance/tests/transaction.mjs` | 10 | gate baseline falha sem criar branch ou tocar clone sujo · patch isolado é validado, commitado localmente e não duplicado · gate após patch falha sem commit nem branch restante · formatter fora do escopo é descartado antes de commit … |
@@ -6441,6 +6650,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-related-recovery-contracts.test.tsx` | 8 | Uploads privados compensam falhas posteriores · remove o mesmo objeto após falhar no %s · preserva a falha original e alerta quando a remoção também falha · Relações não enviam a carteira inteira na URL … |
 | `src/hooks/__tests__/companyAgendaHooks.test.tsx` | 8 | agenda da empresa (comportamento) · carrega visitas, follow-ups e negócios da empresa · propaga erro da primeira consulta da agenda · produtos ativos só consulta quando habilitado … |
 | `src/hooks/__tests__/companyQuickActionsHooks.test.tsx` | 8 | ações rápidas da empresa (comportamento) · lê tags e status da empresa · empresa sem tags e sem status cai no padrão · registra ligação, e-mail, visita e agendamento nas RPCs certas … |
+| `src/hooks/__tests__/perfilVendedorERapport.test.tsx` | 8 | useSalvarMeuPerfilDisc · desliga a vigente ANTES de inserir a nova · deriva primário e secundário dos scores e grava o método da tabela do vendedor · espelha a letra no nlp_profile preservando vakProfile e metaprograms … |
 | `src/hooks/__tests__/rodizioERfm.test.ts` | 8 | chave geral do rodízio · só o texto  · interpreta sucesso com e sem trava · traduz os erros de regra do banco … |
 | `src/hooks/__tests__/teamDashboardDeals.test.ts` | 8 | negócios do painel do time · pipeline soma todo negócio em jogo: aberto, negociando e proposta · ganho soma só status ganho · perdido e arquivado ficam fora das duas somas … |
 | `src/hooks/__tests__/useChavesPix.test.ts` | 8 | motivoParaNaoValidar · libera o Financeiro depois das 24 h com a gravação registrada · segura sem gravação · segura antes das 24 h … |
@@ -6477,6 +6687,7 @@ _nenhum item encontrado_
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
 | `src/lib/__tests__/uxSignals.test.ts` | 7 | uxSignals · resume a busca sem expor o termo digitado · reconhece prefixo de escopo conhecido · prefere data-testid e id para identificar o elemento clicado … |
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
+| `src/types/__tests__/relacionamento.test.ts` | 7 | Perfil DISC derivado do placar · para %o devolve primário %s, secundário %s e combinado %s · resolve empate total na ordem D, I, S, C, sem depender da ordem do objeto · só devolve letras que o CHECK de produção aceita … |
 | `scripts/maintenance/tests/hooks.mjs` | 6 | hook ${name} bloqueante impede commit validado · hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório · hook que altera e adiciona o patch é rejeitado depois do commit isolado · hook que remove o escopo da mensagem não produz commit validado … |
 | `src/components/auth/__tests__/RequirePermission.test.tsx` | 6 | RequirePermission · bloqueia quem não tem papel atribuído (SEG-010: era fail-open) · não bloqueia quando a consulta de RBAC falhou · libera quando o papel tem a permissão … |
 | `src/components/comissoes/__tests__/ComissoesGestaoTable.test.tsx` | 6 | Comissões da equipe · mostra vendedor, negócio e valores · pendente oferece aprovar, e só aprovar · aprovada oferece pagar, e só pagar … |
@@ -6562,18 +6773,7 @@ _nenhum item encontrado_
 | `src/components/crm/NextBestAction.contract.test.tsx` | 4 | Contrato canônico de conclusão de próxima ação · preserva o tipo permitido %s e informa canal e direção · registra %s como nota sem violar a constraint de tipo · não anuncia conclusão quando a gravação da interação falha |
 | `src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx` | 4 | UltimasInteracoesCard — falha da timeline · avisa do erro em vez de dizer que não há interações · oferece nova tentativa · sem erro, segue mostrando o estado de vazio de sempre |
 | `src/components/sequences/SequenceEnrollDialog.contract.test.tsx` | 4 | Inscrição com busca e cache da carteira · impede fechar pelo X ou Escape durante uma inscrição pendente · repete o mesmo termo depois de falha transitória e oferece o contato recuperado · não inscreve um contato selecionado que desapareceu do cache após arquivamento |
-| `src/data/__tests__/analyticsExport.test.ts` | 4 | toAnalyticsExportRows (REV-034) · monta uma linha por metrica de cada secao · mantem as mesmas chaves em todas as linhas — exportToCSV tira o cabecalho de Object.keys(data[0]) · sem dados, devolve apenas os 4 indicadores |
-| `src/hooks/useContactDetail.presence.test.tsx` | 4 | presença confirmada na recarga da ficha · retira a ficha anterior do cache quando ambas as fontes confirmam ausência · preserva a ficha se a consulta %s falhar e recupera no retry · mantém o contato da lixeira da fonte %s disponível para restauração |
-| `src/hooks/useDailySummary.contract.test.tsx` | 4 | Contrato do dia e fuso do resumo diário · usa o dia brasileiro no instante %s · preserva a data selecionada ao consultar um dia anterior · expõe a falha da RPC sem apresentar dados de sucesso |
-| `src/hooks/useTrendAnalysis.contract.test.tsx` | 4 | Contrato da tendência mensal · converte a série  · devolve lista vazia quando a RPC não traz a série · expõe a falha da RPC sem apresentar dados de sucesso |
-| `src/hooks/__tests__/alertasPendentes.test.ts` | 4 | alertas pendentes · lote exige ao menos um e respeita o teto · alternarSelecao adiciona e remove sem mutar a lista · ordenarAlertas: criticos/urgentes primeiro e empate pelo mais recente |
-| `src/hooks/__tests__/apply-found-email-validation.test.tsx` | 4 | useApplyFoundEmail · grava o email como nao verificado, mesmo com score alto · enfileira a validacao do endereco encontrado · mantem o email aplicado quando a fila falha |
-| `src/hooks/__tests__/contactNotes.test.ts` | 4 | notas do contato · texto entre 2 e 5000 caracteres · quatro tipos de nota · sortNotes: fixadas primeiro, depois as mais recentes, sem mutar |
-| `src/hooks/__tests__/dashboard-session.test.tsx` | 4 | cache de %s · não consulta sem login e separa as consultas após troca de conta · cache de alertas · não consulta sem login e separa as consultas após troca de conta |
-| `src/hooks/__tests__/interactionSummaries.test.ts` | 4 | resumos de interação · resumo entre 10 e 4000 caracteres · no máximo 10 aprendizados preenchidos · takeawaysOf ignora o que não é texto |
-| `src/hooks/__tests__/productNovelties.test.ts` | 4 | novidades de produto · ativa e dentro do prazo está no ar · dias restantes com teto em zero e null sem prazo · ordena destaques primeiro e depois as mais recentes |
-| `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
-| … +107 linhas — lista completa em `context.json` | | |
+| … +118 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6635,6 +6835,16 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useCarteiraAdmin.ts` |
 | `invoke(` | `src/hooks/useChurnRisk.ts` |
 | `invoke(` | `src/hooks/useComissoesGestao.ts` |
+| `notify_churn_risk` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_closing_opportunity` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_contact_birthday` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_deal_stage_change` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_follow_up_due` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_inactivity_alert` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_meeting_reminder` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_mention` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_new_lead` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
+| `notify_task_assigned` | `src/hooks/useConfiguracoesDeNotificacao.ts` |
 | `invoke(` | `src/hooks/useConnectionAnomalies.ts` |
 | `invoke(` | `src/hooks/useConnections.ts` |
 | `invoke(` | `src/hooks/useConversationIntel.ts` |
@@ -6661,6 +6871,9 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useLuxIntelligence.ts` |
 | `invoke(` | `src/hooks/useMeetingSummary.ts` |
 | `invoke(` | `src/hooks/useNextBestAction.ts` |
+| `notify_churn_risk` | `src/hooks/useNotifications.ts` |
+| `notify_contact_birthday` | `src/hooks/useNotifications.ts` |
+| `notify_follow_up_due` | `src/hooks/useNotifications.ts` |
 | `invoke(` | `src/hooks/useNurturingExecutions.ts` |
 | `invoke(` | `src/hooks/usePlaybooks.ts` |
 | `invoke(` | `src/hooks/useRevOps.ts` |
@@ -6694,6 +6907,17 @@ _nenhum item encontrado_
 | `invoke(` | `src/pages/ResetPassword.tsx` |
 | `invoke(` | `src/pages/StatusPage.tsx` |
 | `invoke(` | `src/pages/admin/BehavioralRegenAudit.tsx` |
+| `notify_` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_churn_risk` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_closing_opportunity` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_contact_birthday` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_deal_stage_change` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_follow_up_due` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_inactivity_alert` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_meeting_reminder` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_mention` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_new_lead` | `src/types/notificacoesDetalhadas.ts` |
+| `notify_task_assigned` | `src/types/notificacoesDetalhadas.ts` |
 | `fcm.` | `supabase/functions/_shared/push.ts` |
 | `notify` | `supabase/functions/_shared/push.ts` |
 | `sendNotification` | `supabase/functions/_shared/push.ts` |
@@ -6797,6 +7021,7 @@ _nenhum item encontrado_
 | * Registra a execução de uma regra de automação para um registro (histórico e contador; não dispara as ações). */ | `src/components/admin/ExecutarAutomacaoCard.tsx` |
 | Visível apenas para admins. Atualização propaga em ≤5 min (staleTime do hook). | `src/components/admin/MttaSlaThresholdEditor.tsx` |
 | * Limite de latência aceitável (ms) — alinhado ao alerta RpcPerfDegradation. */ | `src/components/admin/RpcPlanChurnTimelineChart.tsx` |
+| * As RPCs sobem 42501 ('barramento: somente admin') e 22023 (regra de negócio). | `src/components/admin/barramento/barramentoUi.ts` |
 | O webhook nativo não calcula HMAC SHA-256 e não deve chamar esta URL diretamente. | `src/components/admin/conexoes/WebhookSnippetsSheet.tsx` |
 | * O prazo acompanha a urgencia que a propria frase de | `src/components/analytics/churn/planoPorRisco.ts` |
 | * Guarda de rota por papel (`user_roles`): entra quem tem pelo menos um dos papéis. A permissão de | `src/components/auth/RequireAnyRole.tsx` |
@@ -6817,6 +7042,8 @@ _nenhum item encontrado_
 | ').eq('contact_id', contactId).eq('user_id', user!.id).order('analyzed_at', { ascending: false }).limit(1), | `src/components/contact-detail/ContactCommercialTab.tsx` |
 | ').eq('contact_id', contactId).eq('user_id', user!.id).order('purchase_date', { ascending: false }).limit(20), | `src/components/contact-detail/ContactCommercialTab.tsx` |
 | Basic validation | `src/components/contact-detail/data-tab/RelativeDialog.tsx` |
+| é a regra que as quatro funções consomem. | `src/components/contact-detail/relacionamento/AvaliacaoDiscCard.tsx` |
+| reações", "Pergunte sobre o dia", objeções Preço/Prazo/Aprovação) — o aviso abaixo explica | `src/components/contact-detail/relacionamento/BriefingPreContatoCard.tsx` |
 | Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas | `src/components/crm/consent/ConsentRegisterDialog.tsx` |
 | 3c. Business Alerts + Strategic Accounts */} | `src/components/dashboard/tabs/OverviewTab.tsx` |
 | * Escolhe uma ou várias empresas por nome (maximo = 1 troca a escolha; acima disso acumula sem repetir). */ | `src/components/exportacoes/SeletorEmpresasExport.tsx` |
@@ -6905,6 +7132,9 @@ _nenhum item encontrado_
 | * Calcula a atribuicao server-side, pela edge `attribution-calculator` (com tracing e limite proprio). */ | `src/hooks/useAttribution.ts` |
 | o acesso (a EF é passiva e devolve apenas is_new/is_trusted). | `src/hooks/useAuth.tsx` |
 | A regra é avaliada no backend (`automation-runner`), que aplica as ações, | `src/hooks/useAutomationRules.ts` |
+| funções já escrevem a mensagem em português para o operador: 'barramento: somente | `src/hooks/useBarramento.ts` |
+| admin' (42501) e as recusas de regra (22023). Não há nada a traduzir na UI. | `src/hooks/useBarramento.ts` |
+| * Teto que a própria função aplica (`LIMIT LEAST(GREATEST(...),500)`); espelhado aqui. */ | `src/hooks/useBarramento.ts` |
 | Business hours | `src/hooks/useBestTimeToContact.ts` |
 | `data_nascimento`, nome mantido por contrato. A tela usa apenas `birthday`. | `src/hooks/useBirthdayContacts.ts` |
 | * Conferencia humana da praca automatica (regra do dono: o automatico passa por conferencia). */ | `src/hooks/useCarrierPracas.ts` |
@@ -6926,6 +7156,8 @@ _nenhum item encontrado_
 | * Regra de negócio: vendedor obrigatório; resumo de 3 a 2000 caracteres; agendamento exige data de hoje em diante. */ | `src/hooks/useCompanyQuickActions.ts` |
 | (rede, permissão, timeout) precisa subir para a tela mostrar erro (E-H08). | `src/hooks/useCompanyRelatedData.ts` |
 | * Regra de negócio: uma empresa não pode ser matriz de si mesma e a matriz precisa ser escolhida. */ | `src/hooks/useCompanyStructure.ts` |
+| * Compartilhamento de contato: `user_contacts_link`, que existia com RLS, CHECK de permissão e | `src/hooks/useCompartilharContato.ts` |
+| apenas o próprio registro, e abrir uma policy de SELECT ali exporia `email`, porque RLS é por | `src/hooks/useCompartilharContato.ts` |
 | ').eq('contact_id', contactId!).eq('user_id', user!.id).order('created_at', { ascending: false }).limit(50), | `src/hooks/useContactDetail.ts` |
 | ').eq('contact_id', contactId!).eq('user_id', user!.id).eq('dismissed', false).order('created_at', { ascending: false }).limit(20), | `src/hooks/useContactDetail.ts` |
 | ').eq('contact_id', contactId!).eq('user_id', user!.id).eq('dismissed', false).order('created_at', { ascending: false }).limit(10), | `src/hooks/useContactDetail.ts` |
@@ -6942,7 +7174,13 @@ _nenhum item encontrado_
 | * Empresas com score minimo, opcionalmente filtradas por grade. */ | `src/hooks/useEmpresasPorScore.ts` |
 | Carrega ao trocar entidade ou usuário (apenas read local). | `src/hooks/useEntityNotes.ts` |
 | Nota: deletar logs geralmente exige permissão admin | `src/hooks/useErrorLogs.ts` |
+| função do banco leria uma delas ao acaso (`LIMIT 1`). Por isso é ler primeiro e então | `src/hooks/useGatilhosMedidos.ts` |
 | Troca de usuário não pode exibir os alertas da sessão anterior (FE-2). | `src/hooks/useHealthAlerts.ts` |
+| do log vivo e a comparação é feita aqui, com a regra idêntica à da função corrigida. | `src/hooks/useHistoricoDaEntidade.ts` |
+| * A regra de negócio é toda do banco (pesos do health score, dicas por perfil DISC, escolha da | `src/hooks/useInteligenciaRelacionamento.ts` |
+| da regra; qualquer outro erro passa pelo sanitizador. | `src/hooks/useInteligenciaRelacionamento.ts` |
+| Falta o GRANT EXECUTE: a função existe mas `authenticated` não pode chamar. | `src/hooks/useInteligenciaRelacionamento.ts` |
+| for aplicada em produção. Dizer isso é mais útil que "permissão negada". | `src/hooks/useInteligenciaRelacionamento.ts` |
 | * Regra de negócio: resumo obrigatório (10–4000 caracteres); no máximo 10 aprendizados. */ | `src/hooks/useInteractionSummaries.ts` |
 | Escopo: "interactions". Apenas density/perPage/view/sort — campos de | `src/hooks/useInteractionsAdvancedFilter.ts` |
 | são mudanças de navegação intencionais e o botão "Voltar" deve revertê-las, | `src/hooks/useInteractionsAdvancedFilter.ts` |
@@ -6954,6 +7192,7 @@ _nenhum item encontrado_
 | ')) throw new Error('URL do webhook deve usar HTTPS'); | `src/hooks/useLuxWebhookConfig.ts` |
 | Busca apenas analyses cujo array `objections` contém algum item — filtro | `src/hooks/useMarkObjectionHandled.ts` |
 | Calcula apenas as linhas que precisam realmente mudar (idempotente). | `src/hooks/useMarkObjectionHandled.ts` |
+| * E uma regra de integração: a letra derivada é espelhada em `profiles.nlp_profile.discProfile`, | `src/hooks/useMeuPerfilDisc.ts` |
 | * Pesquisa de existência (só veredito). Cada chamada é registrada e conta no limite de 30/10 min. */ | `src/hooks/useMinhaCarteira.ts` |
 | * O banco só exige nome e tipo preenchidos; o resto da regra vive aqui. */ | `src/hooks/useModelosInteracao.ts` |
 | * Espelha a regra de `use_interaction_template` + CHECKs de `interactions`. O banco aceitaria só o | `src/hooks/useModelosInteracao.ts` |
@@ -6978,6 +7217,7 @@ _nenhum item encontrado_
 | Não tenta novamente em 402 (créditos) ou 429 (rate limit) | `src/hooks/useObjectionContextSummary.ts` |
 | * Situações calculadas pela própria view, na ordem em que o negócio as acompanha. */ | `src/hooks/useParceiros.ts` |
 | Aprovar precisa emitir o reset de verdade, nao apenas mudar o status: | `src/hooks/usePasswordResetRequests.ts` |
+| * Mesma regra de `is_current` da avaliação DISC: vira a anterior antes de inserir. */ | `src/hooks/usePerfilRelacionamento.ts` |
 | * - SSR-safe: lê do storage apenas após o mount (evita mismatch de hidratação). | `src/hooks/usePersistentBoolean.ts` |
 | - SECURITY: callers that store user-specific state MUST include the user ID in `key` | `src/hooks/usePersistentBoolean.ts` |
 | * Fecha o negócio como ganho ou perdido. Não usa move_deal_atomic de propósito: aquele RPC | `src/hooks/usePipeline.ts` |
@@ -6995,6 +7235,7 @@ _nenhum item encontrado_
 | * determine_relationship_stage: grava a etapa do relacionamento calculada pela regra. */ | `src/hooks/useRecalculosContatos.ts` |
 | * Regra de negócio: o score vira 0–1 (aceita 0–100 do modelo) e nunca fica negativo ou acima de 1. */ | `src/hooks/useRecommendationLog.ts` |
 | tela. Idempotente: dispara apenas quando algum dos valores muda. | `src/hooks/useReportInfiniteScrollProgress.ts` |
+| Nada é calculado aqui — a regra é do banco. | `src/hooks/useResumoOperacional.ts` |
 | * Texto digitado vira filtro seguro para `or(...ilike...)`: tira vírgula, parênteses, curingas; mínimo 3 caracteres. */ | `src/hooks/useRodizioAcoes.ts` |
 | por permissão (UPDATE sem linha afetada), então relemos a empresa para confirmar. | `src/hooks/useRodizioAcoes.ts` |
 | ─── Diagnóstico das funções do banco (somente leitura) ─── */ | `src/hooks/useRodizioAcoes.ts` |
@@ -7052,6 +7293,8 @@ _nenhum item encontrado_
 | Em prod, persistimos apenas se for aviso importante ou erro | `src/lib/logger.ts` |
 | dá InvalidStateError. Cancela e refaz com a chave atual; a permissão já concedida é mantida (sem novo prompt). | `src/lib/pushNotifications.ts` |
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
+| com a validação Zod de sempre; quando os tipos forem regerados, a leitura delas pode voltar | `src/lib/relacionamentoDb.ts` |
+| * Construtor mínimo do postgrest-js que este módulo usa, sem os tipos gerados. */ | `src/lib/relacionamentoDb.ts` |
 | * Papéis sem nenhuma linha em `role_permissions`: não concedem nenhuma permissão. */ | `src/lib/roleAssignment.ts` |
 | * `admin`, `manager` e `salesperson` têm permissão mapeada; `moderator` e `user` não. */ | `src/lib/roleAssignment.ts` |
 | * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
@@ -7064,23 +7307,4 @@ _nenhum item encontrado_
 | * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Limite máximo absoluto de passagens retornadas (requisito: até 5). */ | `src/lib/insights/pickTopPassages.ts` |
 | 1024 * 1024) { accessibleToast.error('A imagem deve ter no maximo 2 MB'); return; } | `src/pages/Configuracoes.tsx` |
-| PD-10.1: com termo ativo o servidor ja devolve apenas os contatos que casam. | `src/pages/Contatos.tsx` |
-| ". Rate limiting via _shared/rate-limit.ts.', | `src/pages/DocsPage.tsx` |
-| ').eq('user_id', user.id).limit(50); | `src/pages/Insights.tsx` |
-| ').eq('user_id', user.id).limit(50), | `src/pages/Insights.tsx` |
-| ').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100), | `src/pages/Insights.tsx` |
-| Notification Permission Card */} | `src/pages/Notificacoes.tsx` |
-| Colunas terminais: arrastar para cá fecha o negócio e pede o motivo. Os ids são os | `src/pages/Pipeline.tsx` |
-| RPC só exclui os status legados em inglês (`status NOT IN ('won','lost')`), então negócio | `src/pages/Pipeline.tsx` |
-| com status 'ganho' entra como aberto e ganhar um negócio aumentaria o forecast. A conta é | `src/pages/Pipeline.tsx` |
-| Nada é gravado aqui: o diálogo do motivo é a própria confirmação. Fechar negócio | `src/pages/Pipeline.tsx` |
-| Registra a visualização pela RPC; acesso anônimo não pode atualizar a tabela diretamente. | `src/pages/PublicLandingPage.tsx` |
-| ").eq("contact_id", id).eq("user_id", user.id).order("analyzed_at", { ascending: false }).limit(50), | `src/pages/RelatorioContato.tsx` |
-| Executa sequencialmente com 600ms entre chamadas para não estourar rate limit. | `src/pages/admin/BehavioralRegenAudit.tsx` |
-| Pausa entre chamadas para respirar (rate limit + LLM cost). | `src/pages/admin/BehavioralRegenAudit.tsx` |
-| Sequencial + delay pequeno para evitar rate-limit da IA | `src/pages/admin/InsightFeedbackAnalytics.tsx` |
-| * FLX-07: abre o diálogo "Executar agora" para a regra. */ | `src/pages/automacoes/AutomacoesRulesList.tsx` |
-| caminho para "rodar a regra neste contato" depois de um ajuste manual. | `src/pages/automacoes/RuleRunDialog.tsx` |
-| (scrollIntoView usa block:'start' apenas no container, não move o caret). | `src/pages/interacoes/InteracoesContent.tsx` |
-| Política de uso do Nominatim: no máximo 1 requisição por segundo por aplicação. | `src/pages/mapa/geocoding.ts` |
-| … +265 linhas — lista completa em `context.json` | |
+| … +294 linhas — lista completa em `context.json` | |

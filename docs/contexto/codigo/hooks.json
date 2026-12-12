@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 508,
+ "total": 520,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -602,12 +602,16 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 32,
    "usado_por_arquivos": [
     "src/components/ai/AIMessageGenerator.tsx",
     "src/components/analytics/ApproachRecommendationPanel.tsx",
     "src/components/bi/BiLayoutEditor.tsx",
     "src/components/contact-detail/LifeEventsTab.tsx",
+    "src/components/contact-detail/relacionamento/AvaliacaoDeRapportCard.tsx",
+    "src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx",
+    "src/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard.tsx",
+    "src/components/dashboard/ResumoOperacionalCard.tsx",
     "src/components/dashboard/StrategicNextStepsCard.tsx",
     "src/components/disc/DISCCompatibilityAlerts.tsx",
     "src/components/disc/DISCSalesScriptGenerator.tsx",
@@ -618,6 +622,7 @@
     "src/components/nlp/MiltonianCalibration.tsx",
     "src/components/nlp/StateElicitationToolkit.tsx",
     "src/components/nlp/SwishPatternGenerator.tsx",
+    "src/components/perfil-vendedor/MeuPerfilDiscCard.tsx",
     "src/components/ui/toaster.tsx",
     "src/components/voice/VoiceInput.tsx",
     "src/hooks/useBehaviorAlerts.ts",
@@ -628,9 +633,7 @@
     "src/hooks/useMetaprogramAnalysis.ts",
     "src/hooks/useNotifications.ts",
     "src/hooks/useSmartReminders.ts",
-    "src/pages/BIAvancado.tsx",
-    "src/pages/EmpresaDetalhe.tsx",
-    "src/pages/Notificacoes.tsx"
+    "src/pages/BIAvancado.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -783,9 +786,11 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
+    "src/components/admin/barramento/FilaBarramento.tsx",
+    "src/components/admin/barramento/RotasBarramento.tsx",
     "src/components/company-detail/pix/SupplierPixKeysCard.tsx",
     "src/hooks/useFilaIc.ts",
     "src/hooks/useMinhaCarteira.ts",
@@ -1342,7 +1347,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 414,
+   "usado_por": 425,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -1474,6 +1479,48 @@
     "src/pages/AvaliacaoParceiros.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useBarramento.ts",
+   "hooks_exportados": [
+    "useAtivarDestino",
+    "useDestinosBarramento",
+    "useEntradaBarramento",
+    "useFilaBarramento",
+    "useInvalidarBarramento",
+    "useReenfileirarEntrega",
+    "useResumoBarramento",
+    "useSalvarDestino"
+   ],
+   "linhas": 230,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "eventos_destino_ativar",
+    "eventos_destino_salvar",
+    "eventos_painel_destinos",
+    "eventos_painel_entrada",
+    "eventos_painel_fila",
+    "eventos_painel_resumo",
+    "eventos_reenfileirar"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useIsAdmin",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/admin/barramento/EntradaBarramento.tsx",
+    "src/components/admin/barramento/FilaBarramento.tsx",
+    "src/components/admin/barramento/RotasBarramento.tsx",
+    "src/pages/AdminBarramento.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBattleCards.ts",
@@ -3454,6 +3501,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useCompartilharContato.ts",
+   "hooks_exportados": [
+    "useColegas",
+    "useCompartilharContato",
+    "useRevogarCompartilhamento",
+    "useVinculosDoContato"
+   ],
+   "linhas": 132,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/data-tab/CompartilharContatoCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useCompatibilityAlerts.ts",
    "hooks_exportados": [
     "useCompatibilityAlerts"
@@ -3525,6 +3597,31 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/customer-success/ConcentracaoCarteiraPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useConfiguracoesDeNotificacao.ts",
+   "hooks_exportados": [
+    "useConfiguracoesDeNotificacao",
+    "useSalvarConfiguracoesDeNotificacao"
+   ],
+   "linhas": 136,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/notificacoes-eventos/ConfiguracoesDetalhadasCards.tsx",
+    "src/hooks/useNotifications.ts",
+    "src/pages/NotificacoesConfig.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -7129,6 +7226,38 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useGatilhosMedidos.ts",
+   "hooks_exportados": [
+    "useCatalogoDeGatilhos",
+    "useHistoricoDeGatilhos",
+    "usePreferenciaDeGatilho",
+    "useRegistrarResultadoDeGatilho",
+    "useRegistrarUsoDeGatilho",
+    "useSalvarPreferenciaDeGatilho",
+    "useSugestoesDeGatilho"
+   ],
+   "linhas": 240,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useInvalidar",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx",
+    "src/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard.tsx",
+    "src/components/contact-detail/relacionamento/SugestoesDeGatilhoCard.tsx",
+    "src/components/gatilhos/ModelosDeGatilhoCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useGeoBlocking.ts",
    "hooks_exportados": [
     "useGeoBlocking"
@@ -7339,6 +7468,51 @@
     "src/components/analytics/ApproachRecommendationPanel.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useHistoricoDaEntidade.ts",
+   "hooks_exportados": [
+    "useCompararVersoes",
+    "useHistoricoDaEntidade"
+   ],
+   "linhas": 133,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/data-tab/HistoricoDeAlteracoesCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useHistoricoRapport.ts",
+   "hooks_exportados": [
+    "useHistoricoRapport",
+    "useRapportVigente",
+    "useSalvarAvaliacaoDeRapport"
+   ],
+   "linhas": 117,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/relacionamento/AvaliacaoDeRapportCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useImportantDates.ts",
@@ -7573,6 +7747,50 @@
     "src/pages/InteligenciaRamos.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useInteligenciaRelacionamento.ts",
+   "hooks_exportados": [
+    "useCalcularHealthScore",
+    "useGerarBriefing",
+    "useScriptAdaptado",
+    "useSugestoesRapport"
+   ],
+   "linhas": 160,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 19,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/data-tab/CompartilharContatoCard.tsx",
+    "src/components/contact-detail/data-tab/HistoricoDeAlteracoesCard.tsx",
+    "src/components/contact-detail/relacionamento/AvaliacaoDeRapportCard.tsx",
+    "src/components/contact-detail/relacionamento/AvaliacaoDiscCard.tsx",
+    "src/components/contact-detail/relacionamento/BriefingPreContatoCard.tsx",
+    "src/components/contact-detail/relacionamento/EstiloComunicacaoCard.tsx",
+    "src/components/contact-detail/relacionamento/HealthScoreCard.tsx",
+    "src/components/contact-detail/relacionamento/HistoricoDeGatilhosCard.tsx",
+    "src/components/contact-detail/relacionamento/InteressesEmComumCard.tsx",
+    "src/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard.tsx",
+    "src/components/contact-detail/relacionamento/SatisfacaoDoContatoCard.tsx",
+    "src/components/contact-detail/relacionamento/SugestoesDeGatilhoCard.tsx",
+    "src/components/contact-detail/relacionamento/SugestoesRapportCard.tsx",
+    "src/components/contact-detail/relacionamento/ValoresDoContatoCard.tsx",
+    "src/components/dashboard/ResumoOperacionalCard.tsx",
+    "src/components/gatilhos/ModelosDeGatilhoCard.tsx",
+    "src/components/perfil-vendedor/MeuPerfilDiscCard.tsx",
+    "src/components/relatorios/RelatoriosSalvosCard.tsx",
+    "src/pages/NotificacoesConfig.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useIntelPresentation.ts",
@@ -7990,7 +8208,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_arquivos": [
     "src/components/admin/MttaSlaThresholdEditor.tsx",
     "src/components/admin/SchemaDriftBanner.tsx",
@@ -8001,6 +8219,7 @@
     "src/components/interactions/insights/AnnotationList.tsx",
     "src/components/layout/AppSidebar.tsx",
     "src/hooks/useAiGatewayCriticalToast.ts",
+    "src/hooks/useBarramento.ts",
     "src/hooks/useDailyKpis.ts",
     "src/hooks/useMFAGuard.ts",
     "src/hooks/useManagementPanel.ts",
@@ -8616,6 +8835,32 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useMeuPerfilDisc.ts",
+   "hooks_exportados": [
+    "useHistoricoMeuPerfilDisc",
+    "useMeuPerfilDisc",
+    "useSalvarMeuPerfilDisc"
+   ],
+   "linhas": 158,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/perfil-vendedor/MeuPerfilDiscCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useMFAGuard.ts",
    "hooks_exportados": [
     "useMFAGuard"
@@ -8698,6 +8943,34 @@
     "src/components/search/GlobalSearch.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useModelosDeGatilho.ts",
+   "hooks_exportados": [
+    "useAlternarModeloDeGatilho",
+    "useAtualizarModeloDeGatilho",
+    "useCriarModeloDeGatilho",
+    "useModeloDeGatilho",
+    "useModelosDeGatilho",
+    "useRemoverModeloDeGatilho"
+   ],
+   "linhas": 160,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/relacionamento/SugestoesDeGatilhoCard.tsx",
+    "src/components/gatilhos/ModelosDeGatilhoCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useModelosInteracao.ts",
@@ -9194,7 +9467,7 @@
    "hooks_exportados": [
     "useNotifications"
    ],
-   "linhas": 380,
+   "linhas": 402,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -9206,6 +9479,7 @@
    "hooks_internos": [
     "useAuth",
     "useCallback",
+    "useConfiguracoesDeNotificacao",
     "useEffect",
     "useState",
     "useToast"
@@ -9700,6 +9974,46 @@
     "src/components/dashboard/widgets/PendingNotificationsWidget.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePerfilRelacionamento.ts",
+   "hooks_exportados": [
+    "useArquivarInteresse",
+    "useAvaliacoesDisc",
+    "useEstiloComunicacao",
+    "useInteressesEmComum",
+    "useNotasSatisfacao",
+    "useRegistrarMencaoDeInteresse",
+    "useRemoverValor",
+    "useSalvarAvaliacaoDisc",
+    "useSalvarEstiloComunicacao",
+    "useSalvarInteresse",
+    "useSalvarNotaSatisfacao",
+    "useSalvarValor",
+    "useValoresDoContato"
+   ],
+   "linhas": 390,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useInvalidar",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/contact-detail/relacionamento/AvaliacaoDiscCard.tsx",
+    "src/components/contact-detail/relacionamento/EstiloComunicacaoCard.tsx",
+    "src/components/contact-detail/relacionamento/InteressesEmComumCard.tsx",
+    "src/components/contact-detail/relacionamento/SatisfacaoDoContatoCard.tsx",
+    "src/components/contact-detail/relacionamento/ValoresDoContatoCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePerformanceMetrics.ts",
@@ -10726,6 +11040,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useRelatoriosSalvos.ts",
+   "hooks_exportados": [
+    "useAtualizarRelatorio",
+    "useFiltrosDosRelatorios",
+    "useRelatoriosDisponiveis",
+    "useRemoverRelatorio",
+    "useSalvarRelatorio"
+   ],
+   "linhas": 131,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/relatorios/RelatoriosSalvosCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useReportInfiniteScrollProgress.ts",
    "hooks_exportados": [
     "useReportInfiniteScrollProgress"
@@ -10842,6 +11182,30 @@
     "src/pages/Empresas.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useResumoOperacional.ts",
+   "hooks_exportados": [
+    "useGerarResumoDiario",
+    "useResumoDeNotificacoes",
+    "useResumosDiarios"
+   ],
+   "linhas": 83,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/dashboard/ResumoOperacionalCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRevOps.ts",

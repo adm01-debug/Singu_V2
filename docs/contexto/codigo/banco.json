@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1267,
+ "migrations": 1274,
  "seeds": [],
  "avisos": [
   "396 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -769,9 +769,16 @@
   "evaluate_alert_rules",
   "evaluate_automation_rules",
   "evaluate_mql",
+  "eventos_destino_ativar",
+  "eventos_destino_salvar",
   "eventos_finalizar",
+  "eventos_painel_destinos",
+  "eventos_painel_entrada",
+  "eventos_painel_fila",
+  "eventos_painel_resumo",
   "eventos_publicar",
   "eventos_receber",
+  "eventos_reenfileirar",
   "eventos_reservar_lote",
   "exec_sql",
   "execute_automation_v2",
@@ -844,10 +851,14 @@
   "fn_eh_gestor_ou_admin",
   "fn_eh_inteligencia_comercial",
   "fn_empresa_reprovada_ic",
+  "fn_evento_cadastro_em_carga",
+  "fn_evento_contato_dados",
+  "fn_evento_empresa_dados",
   "fn_get_product_ai_context",
   "fn_homologar_carrier",
   "fn_homologar_fornecedor",
   "fn_ingest_asia_hg_batch",
+  "fn_listar_colegas",
   "fn_pode_ver_reprovadas_ic",
   "fn_promote_kit_components_batch",
   "fn_proximo_closer",
@@ -1807,6 +1818,8 @@
   "transferir_cliente",
   "transition_company_state",
   "trg_after_purchase",
+  "trg_companies_eventos_cadastro",
+  "trg_contacts_eventos_cadastro",
   "trg_fn_carrier_recalc_score_after_evaluation",
   "trg_fn_carrier_update_homologado_flag",
   "trg_fn_carteira_protecao_compra",
@@ -2313,6 +2326,13 @@
    "funcao": "trg_fn_sync_company_supplier"
   },
   {
+   "nome": "z_eventos_cadastro_companies",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "companies",
+   "funcao": "trg_companies_eventos_cadastro"
+  },
+  {
    "nome": "trg_singu_sync_company_address",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -2773,6 +2793,13 @@
    "evento": "update",
    "tabela": "contacts",
    "funcao": "log_contact_relationship_changes"
+  },
+  {
+   "nome": "z_eventos_cadastro_contacts",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "contacts",
+   "funcao": "trg_contacts_eventos_cadastro"
   },
   {
    "nome": "trg_conv_analyses_audit",
@@ -18991,7 +19018,8 @@
     "trg_company_insert_sync_carrier",
     "trg_company_insert_sync_supplier",
     "trg_company_sync_carrier",
-    "trg_company_sync_supplier"
+    "trg_company_sync_supplier",
+    "z_eventos_cadastro_companies"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -28372,6 +28400,18 @@
    "rls": true,
    "policies": [
     {
+     "nome": "contacts_compartilhado_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "contacts_compartilhado_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "contacts_delete",
      "comando": "delete",
      "para": "public",
@@ -28683,7 +28723,8 @@
     "trg_detect_contact_intel",
     "trg_record_family_history",
     "trg_sync_contact_fields_dynamic",
-    "trigger_log_contact_relationship_changes"
+    "trigger_log_contact_relationship_changes",
+    "z_eventos_cadastro_contacts"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -32038,12 +32079,14 @@
    ],
    "criada_em": "20261207030000_tabelas_custom_reports_entity_change_logs.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "relatorios-agendados"
+   ],
    "triggers": [
     "trg_custom_reports_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "customer_events": {
    "colunas": {
@@ -62001,7 +62044,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 16,
+   "usada_no_front": 17,
    "usada_em_edges": [
     "comissoes-gestao",
     "health",
@@ -84800,6 +84843,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "user_contacts_link_dono_gerencia",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "user_contacts_link_owner_access",
      "comando": "all",
      "para": "authenticated",
@@ -94106,6 +94155,56 @@
    "usada_em": 2
   },
   {
+   "nome": "eventos_destino_ativar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_destino_salvar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_finalizar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_destinos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_entrada",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_fila",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_painel_resumo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_receber",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reenfileirar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reservar_lote",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "execute_readonly_query",
    "definida": true,
    "usada_em": 1
@@ -94746,6 +94845,11 @@
    "usada_em": 1
   },
   {
+   "nome": "run_custom_report",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "save_behavioral_profile_if_fresh",
    "definida": true,
    "usada_em": 1
@@ -94863,6 +94967,21 @@
   {
    "nome": "sync_conversation_status",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_atualizar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_listar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_processar_evento",
+   "definida": false,
    "usada_em": 1
   },
   {

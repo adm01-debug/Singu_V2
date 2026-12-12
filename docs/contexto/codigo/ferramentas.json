@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2683)",
-   "SQL (1476)",
+   "TypeScript (2750)",
+   "SQL (1484)",
    "Markdown (182)",
    "Shell (151)",
    "JavaScript (150)",
@@ -1010,6 +1010,8 @@
    "LOVABLE_API_KEY",
    "LUX_WEBHOOK_SECRET",
    "N8N_LUX_WEBHOOK_URL",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "RESEND_FROM",
    "SUPABASE_ANON_KEY",
@@ -1134,6 +1136,10 @@
     "arquivos": 7
    },
    {
+    "host": "x.supabase.co",
+    "arquivos": 7
+   },
+   {
     "host": "api.elevenlabs.io",
     "arquivos": 6
    },
@@ -1143,10 +1149,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 6
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 6
    },
    {
@@ -1287,6 +1289,10 @@
    },
    {
     "host": "www.linkedin.com",
+    "arquivos": 2
+   },
+   {
+    "host": "xxx.supabase.co",
     "arquivos": 2
    },
    {
@@ -1582,10 +1588,6 @@
     "arquivos": 1
    },
    {
-    "host": "xxx.supabase.co",
-    "arquivos": 1
-   },
-   {
     "host": "xyz.supabase.co",
     "arquivos": 1
    }
@@ -1608,6 +1610,8 @@
    "LOVABLE_API_KEY",
    "LUX_WEBHOOK_SECRET",
    "N8N_LUX_WEBHOOK_URL",
+   "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "RESEND_FROM",
    "TWILIO_API_KEY"
@@ -1626,6 +1630,8 @@
    "cs-health-recalc",
    "deal-room-buyer-view",
    "dual-write-proxy",
+   "eventos-despachante",
+   "eventos-inbox",
    "evolution-bitrix-connector",
    "evolution-webhook",
    "forecast-snapshot-cron",
@@ -1642,6 +1648,7 @@
    "nurturing-runner",
    "process-behavioral-regen-queue",
    "process-webhook-dlq",
+   "relatorios-agendados",
    "retry-behavioral-profile",
    "revops-snapshot-builder",
    "send-sms-campaign",
@@ -1920,7 +1927,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 143,
+  "rotas_protegidas": 144,
   "rotas_publicas": [
    "/*",
    "/auth",

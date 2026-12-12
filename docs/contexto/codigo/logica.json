@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 215,
+ "total": 216,
  "por_camada": {
   "config": 1,
   "data": 46,
   "domain": 11,
   "integrations": 3,
-  "lib": 92,
+  "lib": 93,
   "python": 56,
   "store": 1,
   "stores": 5
@@ -3922,7 +3922,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 425,
+   "usado_por": 428,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3979,7 +3979,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 69947,
+   "linhas": 70014,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3988,7 +3988,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 137,
+   "usado_por": 138,
    "usado_por_modulos": [
     "components/company-detail",
     "components/contact-detail",
@@ -4706,13 +4706,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/avaliacao-parceiros",
     "components/modelos-webhooks",
     "hooks"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -4731,7 +4731,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 148,
+   "usado_por": 149,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -5854,6 +5854,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/relacionamentoDb.ts",
+   "camada": "lib",
+   "exports": [
+    "FiltroIgual",
+    "OpcoesLeitura",
+    "RpcRelacionamento",
+    "TabelaRelacionamento",
+    "atualizarRelacionamento",
+    "chamarRpcRelacionamento",
+    "inserirRelacionamento",
+    "lerRelacionamento",
+    "removerRelacionamento"
+   ],
+   "export_default": null,
+   "linhas": 166,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 11,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/relationshipKpis.ts",
    "camada": "lib",
    "exports": [
@@ -6572,7 +6603,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 436,
+   "usado_por": 437,
    "usado_por_modulos": [
     "components/abm",
     "components/admin",
