@@ -171,8 +171,8 @@ BEGIN
   DELETE FROM public.outbox WHERE ids ->> 'singu_contato_id' = v_contato::text;
 
   -- 12. Contato do sincronismo do Bitrix nao publica.
-  INSERT INTO public.contacts (company_id, first_name, bitrix_contact_id)
-  VALUES (v_empresa, 'Prova Bitrix SI-02', 424242);
+  INSERT INTO public.contacts (company_id, first_name, bitrix_contact_id, user_id)
+  VALUES (v_empresa, 'Prova Bitrix SI-02', 424242, v_a);
   SELECT count(*) INTO v_n FROM public.outbox WHERE dados ->> 'primeiro_nome' = 'Prova Bitrix SI-02';
   IF v_n <> 0 THEN RAISE EXCEPTION 'contato do Bitrix publicou % evento(s)', v_n; END IF;
 
