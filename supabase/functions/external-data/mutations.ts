@@ -7,6 +7,9 @@ import { getExternalClient, getRelationIdForRecord, hasRelationAccess } from "./
 import type { AllowedTable } from "./tables.ts";
 import { logAudit } from "./audit.ts";
 
+/** Tabelas com lixeira: exclusao logica em deleted_at em vez de DELETE fisico. */
+const SOFT_DELETE_TABLES = new Set<string>(['contacts', 'companies']);
+
 type MutationContext = {
   operation: string; body: Record<string, unknown>; table: AllowedTable;
   client: ReturnType<typeof getExternalClient>; req: Request;
@@ -158,7 +161,15 @@ async function deleteRecord(context: MutationContext): Promise<Response> {
     }
     authorizedRelationId = relationId;
   }
-  let q = client.from(table).delete().eq('id', id);
+  // Ficha de contato/empresa tem filhos em CASCADE (contatos, telefones,
+  // enderecos, historicos): DELETE fisico apagava tudo e o Desfazer do toast
+  // so reinseria a linha principal. deleted_at ja existe nas duas tabelas e
+  // as listagens filtram deleted_at IS NULL, entao a exclusao vira logica.
+  const softDelete = SOFT_DELETE_TABLES.has(table);
+  const mutation = softDelete
+    ? client.from(table).update({ deleted_at: new Date().toISOString(), deleted_by: userId })
+    : client.from(table).delete();
+  let q = mutation.eq('id', id);
   if (!isSvc && !relationScope) q = q.eq('user_id', userId);
   if (relationScope && authorizedRelationId) {
     q = q.eq(relationScope.foreignKey, authorizedRelationId);
@@ -169,8 +180,8 @@ async function deleteRecord(context: MutationContext): Promise<Response> {
     await logAudit(userId, table, 'delete', 'denied', { id, reason: 'record_not_found' });
     return jsonError('Forbidden', 403, req);
   }
-  await logAudit(userId, table, 'delete', 'success', { id });
-  return jsonOk({ success: true }, req);
+  await logAudit(userId, table, 'delete', 'success', { id, soft_delete: softDelete });
+  return jsonOk({ success: true, soft_deleted: softDelete }, req);
 }
 
 export async function handleMutation(context: MutationContext): Promise<Response> {

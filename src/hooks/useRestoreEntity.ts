@@ -1,11 +1,12 @@
 /**
  * Hook utilitário para restaurar entidades excluídas via Undo do toast destrutivo.
- * Reusa `insertExternalData` para re-inserir o snapshot completo capturado
- * antes do delete. Compatível com contacts, companies e tasks.
+ * contacts é excluído de forma lógica (`deleted_at`): o Desfazer limpa a marca,
+ * preservando filhos (telefones, endereços, históricos). companies e tasks
+ * continuam com exclusão física e são reinseridos pelo snapshot.
  */
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { insertExternalData } from '@/lib/externalData';
+import { insertExternalData, updateExternalData } from '@/lib/externalData';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
 
@@ -17,6 +18,19 @@ const LOCAL_ONLY_BY_TABLE: Record<ExternalTable, Set<string>> = {
   tasks: new Set([]),
 };
 
+const SOFT_DELETE_TABLES = new Set<ExternalTable>(['contacts']);
+
+function limparSnapshot(table: ExternalTable, snapshot: Record<string, unknown>): Record<string, unknown> {
+  const localOnly = LOCAL_ONLY_BY_TABLE[table];
+  const clean: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(snapshot)) {
+    if (localOnly.has(k)) continue;
+    if (v === undefined) continue;
+    clean[k] = v;
+  }
+  return clean;
+}
+
 export function useRestoreEntity() {
   const qc = useQueryClient();
 
@@ -26,14 +40,13 @@ export function useRestoreEntity() {
     invalidateKeys: readonly unknown[][] = [[table]],
   ) => {
     try {
-      const localOnly = LOCAL_ONLY_BY_TABLE[table];
-      const clean: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(snapshot)) {
-        if (localOnly.has(k)) continue;
-        if (v === undefined) continue;
-        clean[k] = v;
+      if (typeof snapshot.id !== 'string' || !snapshot.id) {
+        throw new Error('Snapshot sem id: não é possível restaurar.');
       }
-      const { data, error } = await insertExternalData<Record<string, unknown>>(table, clean);
+      const softDelete = SOFT_DELETE_TABLES.has(table);
+      const { data, error } = softDelete
+        ? await updateExternalData<Record<string, unknown>>(table, snapshot.id, { deleted_at: null, deleted_by: null })
+        : await insertExternalData<Record<string, unknown>>(table, limparSnapshot(table, snapshot));
       if (error) throw error;
       if (typeof snapshot.id !== 'string' || !snapshot.id || !data || data.id !== snapshot.id
         || (snapshot.user_id !== undefined && data.user_id !== snapshot.user_id) || data.deleted_at != null) {

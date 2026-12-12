@@ -105,8 +105,11 @@ const EmpresaDetalhe = () => {
   const handleRestore = async () => {
     if (!id) return;
     try {
-      const { error } = await updateExternalData('companies', id, { deleted_at: null, deleted_by: null });
+      const { data: restored, error } = await updateExternalData<{ id?: string; deleted_at?: string | null }>('companies', id, { deleted_at: null, deleted_by: null });
       if (error) throw error;
+      if (!restored || restored.id !== id || restored.deleted_at != null) {
+        throw new Error('A empresa não foi reativada. Verifique a lista de empresas.');
+      }
       toast({ title: 'Empresa restaurada', description: 'A empresa foi reativada com sucesso.' });
       fetchCompanyData();
     } catch (e) {
