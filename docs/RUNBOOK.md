@@ -186,7 +186,9 @@ Funções chamadas pelo frontend autenticado.
 ### B — Crons (`requireCronSecret`)
 Disparados via cron interno; exigem header `x-cron-secret`.
 
-`client-notifications`, `check-notifications`, `weekly-digest`, `check-health-alerts`, `template-success-notifications`, `forecast-snapshot-cron`, `lead-score-cron`, `lead-score-threshold-runner`, `nurturing-runner`, `sequence-processor`, `cs-health-recalc`, `conversation-coaching-digest`, `validation-queue-worker`, `process-webhook-dlq`.
+`client-notifications`, `check-notifications`, `weekly-digest`, `check-health-alerts`, `template-success-notifications`, `forecast-snapshot-cron`, `lead-score-cron`, `lead-score-threshold-runner`, `nurturing-runner`, `sequence-processor`, `cs-health-recalc`, `validation-queue-worker`, `process-webhook-dlq`, `automation-runner`, `intent-aggregator`, `abm-account-scorer`.
+
+> IA_I-065: `conversation-coaching-digest` **não** está agendado — não existe job em `cron.job` nem migration que o agende. A lista acima reflete apenas o que roda de fato.
 
 ### C — Públicas (sem JWT)
 `system-health`, `health`, `health-aggregate`, `intent-pixel-snippet`, `form-submit-handler`, `sequence-track`, `submit-signature`, `get-signature`, `validate-access`, `detect-new-device`.
