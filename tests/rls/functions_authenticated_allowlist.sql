@@ -87,6 +87,12 @@ INSERT INTO _definer_auth(sig) VALUES
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_empresa_reprovada_ic(p_company_id uuid)'),
   ('fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)');
+-- Compartilhamento de contato (20261212200000): a policy de `user_contacts_link` parou de ler
+-- `contacts` por EXISTs e passou a perguntar por esta funcao, que so responde sim/nao se o contato e
+-- do auth.uid() do chamador. Ler `contacts` de dentro da policy fechava o ciclo de policies que
+-- estourava a profundidade ("infinite recursion") em toda gravacao de dado pessoal.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_sou_dono_do_contato(p_contact_id uuid)');
 -- Chave PIX do fornecedor (RB-015, migration 20261207015300): RPCs da ficha que checam auth.uid() e
 -- o papel (compras/financeiro) por dentro, e o helper de RLS que só responde sobre o próprio chamador.
 INSERT INTO _definer_auth(sig) VALUES

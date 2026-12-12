@@ -2,7 +2,7 @@
 --   1) search_path travado em TODO DEFINER
 --   2) DEFINER exposto a `anon` NUNCA pode usar auth.uid() (padrão inseguro:
 --      anon sem JWT resulta em auth.uid() = NULL e escreve linhas órfãs)
---   3) Baseline: 177 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
+--   3) Baseline: 178 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
 
 BEGIN;
 
@@ -60,13 +60,16 @@ BEGIN
   -- search_*_semantic saíram de INVOKER para DEFINER porque a avaliação da policy de `contacts`
   -- estourava o limite de profundidade dentro da consulta). Todas com search_path travado, sem
   -- EXECUTE para anon, e com p_user_id amarrado a auth.uid() na primeira condição do WHERE.
-  RAISE NOTICE 'DEFINER total = % (baseline 177).', total;
+  -- +1 com o compartilhamento de contato (20261212200000_compartilhamento_de_contato_sem_recursao:
+  -- fn_sou_dono_do_contato tira o EXISTs em `contacts` de dentro da policy de user_contacts_link,
+  -- que fechava o ciclo de policies e derrubava toda gravacao de dado pessoal).
+  RAISE NOTICE 'DEFINER total = % (baseline 178).', total;
 
-  IF total <> 177 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 177; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 178 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 178; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 177/177 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 178/178 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
