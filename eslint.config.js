@@ -15,6 +15,10 @@ export default tseslint.config(
       "dist",
       "src/integrations/supabase/types.ts",
       "docs/arquivo/**",
+      // Copia vendor do modulo promo-tarefas: o `.promo-tarefas.lock` proibe edicao
+      // local (scripts/check-promo-tarefas.mjs roda no ci.yml). Lintar aqui acusaria
+      // a qualidade do repositorio-fonte, e o conserto tem de chegar por vendor-sync.
+      "supabase/functions/_shared/promo-tarefas/**",
     ],
   },
   // PLT-011: antes daqui `files` cobria so ts/tsx, entao os 126 .mjs/.cjs de scripts/,

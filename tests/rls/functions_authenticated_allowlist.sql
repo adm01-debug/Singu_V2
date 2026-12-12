@@ -95,6 +95,17 @@ INSERT INTO _definer_auth(sig) VALUES
   ('chave_pix_registrar_gravacao(p_pix_id uuid, p_plataforma text, p_realizada_em timestamp with time zone, p_gravacao_url text, p_gravacao_arquivo text)'),
   ('chave_pix_validar(p_pix_id uuid)'),
   ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)');
+-- Painel do barramento (20261209123000_barramento_painel_rpc): RPCs admin com
+-- has_role_interno(auth.uid(),'admin') na primeira linha (SECURITY DEFINER, mas só
+-- servem o painel de operação; revogadas de anon).
+INSERT INTO _definer_auth(sig) VALUES
+  ('eventos_painel_resumo()'),
+  ('eventos_painel_destinos()'),
+  ('eventos_painel_fila(p_status text, p_limite integer)'),
+  ('eventos_painel_entrada(p_pendentes boolean, p_limite integer)'),
+  ('eventos_reenfileirar(p_evento_id uuid, p_destino text)'),
+  ('eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
+  ('eventos_destino_ativar(p_nome text, p_ativo boolean)');
 -- Retenção LGPD fica FORA da allowlist de propósito: apply_retention_policies(p_dry_run boolean)
 -- é destrutiva e roda por cron; 20261203120500 a revogou de anon/authenticated e só o
 -- service_role executa. Se alguém conceder EXECUTE a authenticated, este teste falha.
