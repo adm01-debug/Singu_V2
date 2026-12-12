@@ -139,6 +139,8 @@ describe('useSeedReasons', () => {
       await expect(result.current.mutateAsync()).rejects.toThrow('rpc falhou');
     });
     expect(mocks.rpc).toHaveBeenCalledWith('seed_win_loss_defaults', { _user_id: 'usuario-1' });
+    // A função checa auth.uid() == _user_id no banco (migration 20261212093000): o hook tem que mandar o id da sessão.
+    expect(mocks.rpc.mock.calls.at(-1)?.[1]).toEqual({ _user_id: 'usuario-1' });
   });
 });
 
