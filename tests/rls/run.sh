@@ -26,12 +26,35 @@ PSQL=(psql -X -q -v ON_ERROR_STOP=1
 COMPATIBILITY_MIGRATION="$ROOT/supabase/migrations/20261011125900_align_report_schema.sql"
 PSQL+=(-v "compatibility_migration=$(node "$TESTS/prepare-sql.mjs" migration "$COMPATIBILITY_MIGRATION")")
 
-MAXV="$("${PSQL[@]}" -At -c "SELECT coalesce(max(version), '0') FROM supabase_migrations.schema_migrations")"
+# As leituras de ledger abaixo nao tinham retentativa: com varios runs de PR em paralelo
+# o pooler do banco de producao recusa conexao por 15s (`ECHECKOUTTIMEOUT: unable to check
+# out connection from the pool`) e o gate morria ali, antes de aplicar qualquer fixture.
+# O sintoma virava "gate quebrado" em PRs que nao tocavam no banco.
+psql_retry() {
+  local out attempt
+  for attempt in 1 2 3 4 5; do
+    if out="$("${PSQL[@]}" "$@" 2>"$WORK/psql_err.log")"; then
+      printf '%s\n' "$out"
+      return 0
+    fi
+    if grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection' "$WORK/psql_err.log"; then
+      echo "↻  leitura do ledger: pool de conexao recusou — tentativa $((attempt + 1))" >&2
+      sleep 5
+      continue
+    fi
+    cat "$WORK/psql_err.log" >&2
+    return 1
+  done
+  cat "$WORK/psql_err.log" >&2
+  return 1
+}
+
+MAXV="$(psql_retry -At -c "SELECT coalesce(max(version), '0') FROM supabase_migrations.schema_migrations")"
 # Pendente = versao do arquivo AUSENTE do ledger, nao "versao > max". Comparar com max()
 # escondia buraco no meio do historico: em 2026-12-07 o ledger de producao tinha 1153
 # linhas com max=20261207090305 enquanto o repo tinha 1194 migrations, e este gate
 # reportava 0 pendentes — as 45 migrations das branches absorvidas nunca eram aplicadas.
-APPLIED="$("${PSQL[@]}" -At -c "SELECT version FROM supabase_migrations.schema_migrations")"
+APPLIED="$(psql_retry -At -c "SELECT version FROM supabase_migrations.schema_migrations")"
 PENDING=()
 for m in "$ROOT"/supabase/migrations/*.sql; do
   v="$(basename "$m")"; v="${v%%_*}"
@@ -116,7 +139,7 @@ done
 PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
 for attempt in 1 2 3; do
   (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
-  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection|canceling statement due to statement timeout' "$WORK/gate.out" || break
+  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection|canceling statement due to statement timeout|ECHECKOUTTIMEOUT|unable to check out connection' "$WORK/gate.out" || break
   echo "↻  matriz: conflito de conexão/lock/timeout com o banco — tentativa $((attempt + 1))"; sleep 5
 done
 

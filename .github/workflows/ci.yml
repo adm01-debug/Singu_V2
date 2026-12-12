@@ -148,7 +148,24 @@ jobs:
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
-        run: psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/invalid-indexes-guard.sql
+        # Com varios runs de PR em paralelo o pooler de producao recusa conexao por 15s
+        # (`ECHECKOUTTIMEOUT: unable to check out connection from the pool`) e o guard
+        # derrubava o job inteiro, antes do typecheck e dos testes, em PRs que nem tocavam
+        # no banco. Retentativa curta: o guard e leitura, repetir e inocuo.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/invalid-indexes-guard.sql 2>&1 | tee /tmp/guard.out; then
+              exit 0
+            fi
+            # So repete quando o motivo foi o pooler; indice invalido de verdade falha na hora.
+            if [ "$attempt" -lt 5 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection' /tmp/guard.out; then
+              echo "::warning::guard sem conexao (pool do banco) — retentativa $((attempt + 1))"
+              sleep 10
+            else
+              exit 1
+            fi
+          done
+          exit 1
 
       - name: Typecheck
         # tsc --noEmit de src/ (1819 arquivos) sob "strict": true (ligado na #230)
