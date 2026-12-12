@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { startOfWeek, endOfWeek, subWeeks } from 'date-fns';
 import type { Tables } from '@/integrations/supabase/types';
 import { calcularTopCompanies, type TopCompany } from './dashboard/topCompanies';
+import type { InteractionTotals } from './useDashboardInteractions';
 import { closingScoreWeight } from '@/domain/relationshipStages';
 
 type Contact = Tables<'contacts'>;
@@ -56,9 +57,21 @@ interface UseDashboardStatsParams {
   loading: boolean;
   /** Total real de empresas do servidor (independente de quantas foram carregadas em memória). */
   totalCompanies?: number;
+  /** FRON-003: contagens reais por semana, quando o servidor já respondeu. */
+  interactionTotals?: InteractionTotals | null;
+  /** FRON-003: ranking de empresas agregado no servidor. */
+  topCompaniesServidor?: TopCompany[] | null;
 }
 
-export function useDashboardStats({ contacts = [], companies = [], interactions = [], loading = true, totalCompanies }: UseDashboardStatsParams = {} as UseDashboardStatsParams): DashboardStats {
+export function useDashboardStats({
+  contacts = [],
+  companies = [],
+  interactions = [],
+  loading = true,
+  totalCompanies,
+  interactionTotals = null,
+  topCompaniesServidor = null,
+}: UseDashboardStatsParams = {} as UseDashboardStatsParams): DashboardStats {
   const stats = useMemo(() => {
     if (loading) {
       return {
@@ -95,21 +108,27 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
       new Date(c.created_at ?? 0) >= thisMonthStart
     ).length;
 
-    const thisWeekInteractions = interactions.filter(i => {
-      const date = new Date(i.created_at ?? 0);
-      return date >= thisWeekStart && date <= thisWeekEnd;
-    }).length;
+    // FRON-003: `interactions` traz só a primeira página (50 linhas). Quando o
+    // servidor já contou, o número exato dele manda; senão cai no que foi carregado.
+    const thisWeekInteractions = interactionTotals
+      ? interactionTotals.thisWeek
+      : interactions.filter(i => {
+          const date = new Date(i.created_at ?? 0);
+          return date >= thisWeekStart && date <= thisWeekEnd;
+        }).length;
 
-    const lastWeekInteractions = interactions.filter(i => {
-      const date = new Date(i.created_at ?? 0);
-      return date >= lastWeekStart && date <= lastWeekEnd;
-    }).length;
+    const lastWeekInteractions = interactionTotals
+      ? interactionTotals.lastWeek
+      : interactions.filter(i => {
+          const date = new Date(i.created_at ?? 0);
+          return date >= lastWeekStart && date <= lastWeekEnd;
+        }).length;
 
     const interactionDiff = thisWeekInteractions - lastWeekInteractions;
 
     // Real sparkline: count interactions per week for last 7 weeks
-    const interactionSparkline: number[] = [];
-    for (let w = 6; w >= 0; w--) {
+    const interactionSparkline: number[] = interactionTotals ? [...interactionTotals.sparkline] : [];
+    for (let w = 6; w >= 0 && !interactionTotals; w--) {
       const wStart = subWeeks(thisWeekStart, w);
       const wEnd = subWeeks(thisWeekEnd, w);
       const count = interactions.filter(i => {
@@ -291,13 +310,15 @@ export function useDashboardStats({ contacts = [], companies = [], interactions 
       scoreChange,
       topContacts,
       // CORE-052: ranking de empresas, sobre as mesmas listas ja carregadas.
-      topCompanies: calcularTopCompanies(contacts, companies, interactions),
+      topCompanies: topCompaniesServidor && topCompaniesServidor.length > 0
+        ? topCompaniesServidor
+        : calcularTopCompanies(contacts, companies, interactions),
       recentActivities,
       interactionSparkline,
       loading: false,
     };
 
-  }, [contacts, companies, interactions, loading, totalCompanies]);
+  }, [contacts, companies, interactions, loading, totalCompanies, interactionTotals, topCompaniesServidor]);
 
   return stats;
 }

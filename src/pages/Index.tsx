@@ -20,6 +20,7 @@ import { useContacts } from '@/hooks/useContacts';
 import { useCompanies } from '@/hooks/useCompanies';
 import { useInteractions } from '@/hooks/useInteractions';
 import { useDashboardStats } from '@/hooks/useDashboardStats';
+import { useDashboardInteractionTotals } from '@/hooks/useDashboardInteractions';
 import { useDashboardMappedData } from '@/hooks/useDashboardMappedData';
 import { useDealsPipeline } from '@/hooks/usePipeline';
 import { useLeadScoreDistribution } from '@/hooks/useLeadScoring';
@@ -57,12 +58,16 @@ const Dashboard = () => {
   const { data: pipelineDeals } = useDealsPipeline();
   const { data: leadScoreDistribution } = useLeadScoreDistribution();
   const { sequences } = useSequences();
+  // FRON-003: contagens e ranking agregados no servidor, não sobre a página de 50.
+  const { totals: interactionTotals, topCompanies: topCompaniesServidor } = useDashboardInteractionTotals();
   const dashboardStats = useDashboardStats({
     contacts,
     companies,
     interactions,
     loading: contactsLoading || companiesLoading || interactionsLoading,
     totalCompanies: companiesTotal,
+    interactionTotals,
+    topCompaniesServidor,
   });
 
   useCompatibilityAlerts();
