@@ -29,23 +29,41 @@ Deno.test('delete de contacts é exclusão lógica (PATCH em deleted_at)', async
 
 // A empresa é a entidade principal do CRM: bloquear a escrita no app devolvia 405 no
 // botão Excluir/Restaurar da ficha. A policy companies_owner_or_admin é FOR ALL, então
-// a escrita escopada por RLS é legítima e a exclusão também vira lógica.
-Deno.test('delete de companies por usuário exclui logicamente (PATCH em deleted_at)', async () => {
-  const metodos: string[] = [];
-  const chamadas: Record<string, unknown>[] = [];
+// a escrita escopada por RLS é legítima; a exclusão usa soft_delete_company porque só
+// a RPC do banco leva contatos e clientes junto (PATCH direto deixaria órfãos ativos).
+Deno.test('delete de companies por usuário usa soft_delete_company (cascata)', async () => {
+  const caminhos: string[] = [];
+  let corpo: Record<string, unknown> = {};
   await withHandler('external-data', async req => {
-    if (!daTabela(req, 'companies')) return Response.json([]);
-    metodos.push(req.method);
-    chamadas.push(await req.json());
-    return Response.json([{ id: row }]);
+    const url = new URL(req.url);
+    caminhos.push(`${req.method} ${url.pathname}`);
+    if (url.pathname === '/rest/v1/rpc/soft_delete_company') {
+      corpo = await req.json();
+      return Response.json({ success: true, company_id: row });
+    }
+    return Response.json([]);
   }, async submit => {
     const res = await submit({ action: 'delete', table: 'companies', id: row }, jwt);
-    const corpo = await res.text();
-    assertEquals(res.status, 200, corpo);
-    assertEquals(JSON.parse(corpo).soft_deleted, true);
+    const texto = await res.text();
+    assertEquals(res.status, 200, texto);
+    assertEquals(JSON.parse(texto).soft_deleted, true);
   }, false, setup);
-  assertEquals(metodos, ['PATCH']);
-  assert(typeof chamadas[0].deleted_at === 'string', 'deleted_at deve ser timestamp ISO');
+  assertEquals(caminhos.filter(c => c.includes('/rpc/soft_delete_company')), ['POST /rest/v1/rpc/soft_delete_company']);
+  assertEquals(caminhos.filter(c => c.startsWith('PATCH')), []);
+  assertEquals(corpo.p_company_id, row);
+});
+
+Deno.test('delete de companies recusado pela RPC responde 403', async () => {
+  await withHandler('external-data', async req => {
+    const url = new URL(req.url);
+    if (url.pathname === '/rest/v1/rpc/soft_delete_company') {
+      return Response.json({ success: false, message: 'Empresa não encontrada ou acesso negado' });
+    }
+    return Response.json([]);
+  }, async submit => {
+    const res = await submit({ action: 'delete', table: 'companies', id: row }, jwt);
+    assertEquals(res.status, 403, await res.text());
+  }, false, setup);
 });
 
 // Restaurar a empresa é o mesmo caminho de update: tem de passar pelo guard.

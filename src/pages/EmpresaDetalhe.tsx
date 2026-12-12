@@ -6,7 +6,8 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { SEOHead } from '@/components/seo/SEOHead';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { BitrixSyncButton } from '@/components/bitrix/BitrixSyncButton';
-import { queryExternalData, insertExternalData, updateExternalData } from '@/lib/externalData';
+import { queryExternalData, insertExternalData } from '@/lib/externalData';
+import { supabase } from '@/integrations/supabase/client';
 import { toTitleCase } from '@/lib/formatters';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { useLuxIntelligence } from '@/hooks/useLuxIntelligence';
@@ -105,9 +106,11 @@ const EmpresaDetalhe = () => {
   const handleRestore = async () => {
     if (!id) return;
     try {
-      const { data: restored, error } = await updateExternalData<{ id?: string; deleted_at?: string | null }>('companies', id, { deleted_at: null, deleted_by: null });
+      // restore_company é a RPC que também devolve contatos e clientes levados
+      // pela exclusão; atualizar só a linha deixaria filhos órfãos excluídos.
+      const { data: rpc, error } = await supabase.rpc('restore_company', { p_company_id: id });
       if (error) throw error;
-      if (!restored || restored.id !== id || restored.deleted_at != null) {
+      if ((rpc as { success?: boolean } | null)?.success !== true) {
         throw new Error('A empresa não foi reativada. Verifique a lista de empresas.');
       }
       toast({ title: 'Empresa restaurada', description: 'A empresa foi reativada com sucesso.' });

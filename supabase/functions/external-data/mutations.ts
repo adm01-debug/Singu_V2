@@ -9,7 +9,7 @@ import { USER_RLS_READ_ONLY_TABLES } from "./tables.ts";
 import { logAudit } from "./audit.ts";
 
 /** Tabelas com lixeira: exclusao logica em deleted_at em vez de DELETE fisico. */
-const SOFT_DELETE_TABLES = new Set<string>(['contacts', 'companies']);
+const SOFT_DELETE_TABLES = new Set<string>(['contacts']);
 
 type MutationContext = {
   operation: string; body: Record<string, unknown>; table: AllowedTable;
@@ -166,6 +166,19 @@ async function deleteRecord(context: MutationContext): Promise<Response> {
       return jsonError('Forbidden', 403, req);
     }
     authorizedRelationId = relationId;
+  }
+  // Empresa excluída precisa levar contatos e clientes junto (o
+  // soft_delete_company do banco faz a cascata). Um PATCH direto na linha
+  // deixaria contatos ativos apontando para empresa inexistente.
+  if (table === 'companies') {
+    const { data, error } = await client.rpc('soft_delete_company', { p_company_id: id });
+    if (error) return databaseWriteError(error, req);
+    if ((data as { success?: boolean } | null)?.success !== true) {
+      await logAudit(userId, table, 'delete', 'denied', { id, reason: 'soft_delete_company_recusou' });
+      return jsonError('Forbidden', 403, req);
+    }
+    await logAudit(userId, table, 'delete', 'success', { id, soft_delete: true, via: 'soft_delete_company' });
+    return jsonOk({ success: true, soft_deleted: true }, req);
   }
   // Ficha de contato/empresa tem filhos em CASCADE (contatos, telefones,
   // enderecos, historicos): DELETE fisico apagava tudo e o Desfazer do toast
