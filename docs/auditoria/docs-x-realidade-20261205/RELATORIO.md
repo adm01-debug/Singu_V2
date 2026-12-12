@@ -211,7 +211,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:222, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:43, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:63
 - Status declarado nos docs: implementado_parcial (VITRINE / handler vazio).
 - Evidência: grep por onClick em src/pages/configuracoes/ConfigSecurityTab.tsx não retorna nada: os botões Alterar, Ver Sessões e Excluir ficam sem handler. A aba está montada em src/pages/Configuracoes.tsx:159.
-- O que falta: Ligar 'Alterar' a auth.updateUser com passwordSchema. Ligar 'Ver Sessões' a signOut({scope:'others'}) ou a uma listagem de sessões. Ligar 'Excluir' a uma edge com service_role e confirmação, conforme LGPD. Sem isso, remover os botões.
+- O que falta: **resolvido** — a evidência ficou desatualizada. `ConfigSecurityTab` já renderiza `ChangePasswordDialog` (`supabase.auth.updateUser` + `passwordSchema`), `ActiveSessionsDialog` (lista dispositivos com revogar/encerrar outras sessões) e `DeleteAccountDialog` (registra o pedido em `log_audit` com motivo, para o administrador concluir). Nenhum botão sem handler.
 
 ### SEGU-077 · [alto] Log de consentimento LGPD com produtor (formulários, WhatsApp, opt-out)
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:382, docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md:58, AUDITORIA_COMPLETA_SISTEMA.md:219
@@ -427,7 +427,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:231, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:47, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:73
 - Status declarado nos docs: implementado_parcial (DESCONECTADO); MATRIZ HF-30 diz abandonado
 - Evidência: CadencePreferencesCard.tsx:120-141: o JSX dos inputs 'Horários preferidos' e 'Horários a evitar' está solto dentro de startEditingPrefs, entre setPrefsForm e setEditingPrefs(true), e nunca é renderizado. Os únicos usos de preferred_times/avoid_times no formulário são :126/:136 (o bloco morto), o save em :103-104 e a exibição em :358-372. O usuário não consegue editar esses campos.
-- O que falta: Mover os 2 inputs para o bloco editingPrefs do formulário e remover o JSX solto.
+- O que falta: **resolvido** em 2026-12-12 — os inputs de 'Horários preferidos' e 'Horários a evitar' foram movidos para o bloco `editingPrefs`, ao lado de Restrições; o JSX solto em `startEditingPrefs` foi removido. Os valores já eram salvos (`preferred_times`/`avoid_times` no `onSavePreferences`) e exibidos na leitura.
 
 ### FRON-037 · [medio] Monitoramento de Web Vitals em produção (RUM)
 - Fontes: AUDITORIA_COMPLETA_SISTEMA.md:282, CHANGELOG.md:339, docs/RUNBOOK.md:226
@@ -469,7 +469,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md:47, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:65
 - Status declarado nos docs: implementado_parcial/link quebrado (IA-014) / não iniciado (HF-15)
 - Evidência: src/components/conversation-intel/ConversationAnalysesTable.tsx:46 tem onClick que chama nav(`/interacoes/${r.interaction_id}`), mas src/app/AppRoutes.tsx:95 só declara /interacoes (o grep por '/interacoes/' achou só essa linha da tabela). Em :72 o Button aria-label="Visualizar" não tem onClick
-- O que falta: Criar um drawer ou uma página de detalhe com transcrição, momentos e coaching, e ligar a linha da tabela e o botão Visualizar a ela (ou criar a rota /interacoes/:id).
+- O que falta: **resolvido** — o botão Visualizar e a linha da tabela navegam para `/interacoes?focus=<id>`, e `Interacoes.tsx` consome esse parâmetro para abrir a interação (mesmo padrão de `UltimasInteracoesCard`). Não é rota quebrada.
 
 ### FRON-187 · [medio] Dashboards embeddable (iframe em portais)
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:77, docs/auditoria/planejado-x-implementado-20261128/04_vendas_revops.md:61, docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:43, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:35, docs/estado/03_MARKETING_AUTOMACAO.md:71, docs/estado/11_VERIFICACAO_ADVERSARIAL_MARKETING.md:110
@@ -691,7 +691,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: ESTADO_ATUAL.md:92, PLANEJADO_NAO_EXECUTADO.md:314, docs/estado/04_REVOPS_VENDAS.md:54
 - Status declarado nos docs: implementado_parcial/QUEBRADO (ESTADO_ATUAL, PLANEJADO CR1); iniciado (estado/04). Nenhum doc diz que foi corrigido.
 - Evidência: Em revops-snapshot-builder/index.ts:20, requireCronSecretOrAuth resolve o 401. Mas nas linhas 32-34 o targetUserId vem do corpo da requisição e guard.userId é ignorado, com o cliente rodando como service_role. Consulta no banco de produção: revops_snapshots tem 0 linhas.
-- O que falta: Quando a chamada vem pelo login do usuário, forçar targetUserId = guard.userId. Investigar por que o cron e o botão não gravam nenhum snapshot.
+- O que falta: **parcialmente resolvido** — o escopo por usuário já está implementado em `revops-snapshot-builder` (guard JWT não-admin é forçado a `targetUserId = guard.userId`; admin/cron segue global). Falta confirmar em produção se o cron grava snapshots (NÃO VERIFICADO: banco inacessível deste ambiente).
 
 ### VEND-025 · [medio] Heatmap inbound, cross-reference, duplicatas de empresa e cadências do contato com colunas erradas (E-C02 a E-C09)
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:218, docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:68
