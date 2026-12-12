@@ -18,7 +18,7 @@ const LOCAL_ONLY_BY_TABLE: Record<ExternalTable, Set<string>> = {
   tasks: new Set([]),
 };
 
-const SOFT_DELETE_TABLES = new Set<ExternalTable>(['contacts']);
+const SOFT_DELETE_TABLES = new Set<ExternalTable>(['contacts', 'companies']);
 
 function limparSnapshot(table: ExternalTable, snapshot: Record<string, unknown>): Record<string, unknown> {
   const localOnly = LOCAL_ONLY_BY_TABLE[table];
