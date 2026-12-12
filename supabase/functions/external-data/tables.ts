@@ -286,6 +286,15 @@ export const USER_RLS_READ_ONLY_TABLES = new Set<AllowedTable>([
   'vw_search_contacts',
 ]);
 
+/**
+ * `companies` aparece em USER_RLS_READ_ONLY_TABLES apenas por causa da LEITURA: 53.868
+ * das 57.475 linhas têm `user_id` nulo (carga herdada do Bitrix), então filtrar por
+ * `user_id` devolvia zero. A policy `companies_owner_or_admin` é FOR ALL, ou seja o
+ * banco já decide quem pode gravar (dono da linha ou admin). Bloquear a escrita no app
+ * transformava em 405 o botão Excluir/Restaurar empresa da ficha — que nunca funcionou.
+ */
+export const USER_WRITABLE_TABLES = new Set<AllowedTable>(['companies']);
+
 export const GLOBAL_READ_ONLY_TABLES = new Set<AllowedTable>([
   'mv_daily_kpis',
   'mv_daily_stats',

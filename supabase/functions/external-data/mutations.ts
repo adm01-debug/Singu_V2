@@ -5,6 +5,7 @@ import { databaseWriteError } from "../_shared/write-error.ts";
 import type { tracedLogger } from "../_shared/tracing.ts";
 import { getExternalClient, getRelationIdForRecord, hasRelationAccess } from "./database.ts";
 import type { AllowedTable } from "./tables.ts";
+import { USER_RLS_READ_ONLY_TABLES } from "./tables.ts";
 import { logAudit } from "./audit.ts";
 
 /** Tabelas com lixeira: exclusao logica em deleted_at em vez de DELETE fisico. */
@@ -73,11 +74,15 @@ async function updateRecord(context: MutationContext): Promise<Response> {
     }
     authorizedRelationId = relationId;
   }
+  // Ficha de empresa: linhas herdadas têm `user_id` nulo e o admin precisa editar
+  // qualquer uma; a policy FOR ALL decide. Injetar/filtrar user_id aqui reescreveria
+  // o dono da linha e esconderia as 53 mil linhas herdadas.
+  const rlsDecide = USER_RLS_READ_ONLY_TABLES.has(table);
   const safeUpdates = (
-    isSvc || relationScope ? updates : enforceTenantIdentity(updates, userId)
+    isSvc || relationScope || rlsDecide ? updates : enforceTenantIdentity(updates, userId)
   ) as Record<string, unknown>;
   let q = client.from(table).update(safeUpdates).eq('id', id);
-  if (!isSvc && !relationScope) q = q.eq('user_id', userId);
+  if (!isSvc && !relationScope && !rlsDecide) q = q.eq('user_id', userId);
   if (relationScope && authorizedRelationId) {
     q = q.eq(relationScope.foreignKey, authorizedRelationId);
   }
@@ -117,11 +122,12 @@ async function updateRecordWithVersion(context: MutationContext): Promise<Respon
     }
     authorizedRelationId = relationId;
   }
+  const rlsDecide = USER_RLS_READ_ONLY_TABLES.has(table);
   const safeUpdates = (
-    isSvc || relationScope ? updates : enforceTenantIdentity(updates, userId)
+    isSvc || relationScope || rlsDecide ? updates : enforceTenantIdentity(updates, userId)
   ) as Record<string, unknown>;
   let q = client.from(table).update(safeUpdates).eq('id', id).eq('version', version);
-  if (!isSvc && !relationScope) q = q.eq('user_id', userId);
+  if (!isSvc && !relationScope && !rlsDecide) q = q.eq('user_id', userId);
   if (relationScope && authorizedRelationId) {
     q = q.eq(relationScope.foreignKey, authorizedRelationId);
   }
@@ -170,7 +176,7 @@ async function deleteRecord(context: MutationContext): Promise<Response> {
     ? client.from(table).update({ deleted_at: new Date().toISOString(), deleted_by: userId })
     : client.from(table).delete();
   let q = mutation.eq('id', id);
-  if (!isSvc && !relationScope) q = q.eq('user_id', userId);
+  if (!isSvc && !relationScope && !USER_RLS_READ_ONLY_TABLES.has(table)) q = q.eq('user_id', userId);
   if (relationScope && authorizedRelationId) {
     q = q.eq(relationScope.foreignKey, authorizedRelationId);
   }
