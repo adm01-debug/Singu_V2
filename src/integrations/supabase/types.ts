@@ -15105,38 +15105,83 @@ export type Database = {
       }
       contact_sensitive_personal_data: {
         Row: {
+          cnh_categoria: string | null
+          cnh_numero: string | null
+          cnh_validade: string | null
           contact_id: string
           created_at: string
+          documentos_consentimento_em: string | null
+          documentos_consentimento_evidencia: string | null
+          documentos_consentimento_forma: string | null
           observacoes: string | null
           religiao: string | null
           religiao_consentimento_em: string | null
           religiao_consentimento_evidencia: string | null
           religiao_consentimento_forma: string | null
           religiao_origem: string | null
+          rg_numero: string | null
+          rg_orgao_emissor: string | null
+          rg_uf: string | null
+          saude_alergias: string[]
+          saude_consentimento_em: string | null
+          saude_consentimento_evidencia: string | null
+          saude_consentimento_forma: string | null
+          saude_observacoes: string | null
+          saude_restricoes_alimentares: string[]
           updated_at: string
           user_id: string
         }
         Insert: {
+          cnh_categoria?: string | null
+          cnh_numero?: string | null
+          cnh_validade?: string | null
           contact_id: string
           created_at?: string
+          documentos_consentimento_em?: string | null
+          documentos_consentimento_evidencia?: string | null
+          documentos_consentimento_forma?: string | null
           observacoes?: string | null
           religiao?: string | null
           religiao_consentimento_em?: string | null
           religiao_consentimento_evidencia?: string | null
           religiao_consentimento_forma?: string | null
           religiao_origem?: string | null
+          rg_numero?: string | null
+          rg_orgao_emissor?: string | null
+          rg_uf?: string | null
+          saude_alergias?: string[]
+          saude_consentimento_em?: string | null
+          saude_consentimento_evidencia?: string | null
+          saude_consentimento_forma?: string | null
+          saude_observacoes?: string | null
+          saude_restricoes_alimentares?: string[]
           updated_at?: string
           user_id: string
         }
         Update: {
+          cnh_categoria?: string | null
+          cnh_numero?: string | null
+          cnh_validade?: string | null
           contact_id?: string
           created_at?: string
+          documentos_consentimento_em?: string | null
+          documentos_consentimento_evidencia?: string | null
+          documentos_consentimento_forma?: string | null
           observacoes?: string | null
           religiao?: string | null
           religiao_consentimento_em?: string | null
           religiao_consentimento_evidencia?: string | null
           religiao_consentimento_forma?: string | null
           religiao_origem?: string | null
+          rg_numero?: string | null
+          rg_orgao_emissor?: string | null
+          rg_uf?: string | null
+          saude_alergias?: string[]
+          saude_consentimento_em?: string | null
+          saude_consentimento_evidencia?: string | null
+          saude_consentimento_forma?: string | null
+          saude_observacoes?: string | null
+          saude_restricoes_alimentares?: string[]
           updated_at?: string
           user_id?: string
         }
@@ -15599,6 +15644,7 @@ export type Database = {
           assigned_by_id: number | null
           assinatura_contato: string | null
           avatar_url: string | null
+          bebidas_preferidas: string[]
           behavior: Json | null
           birthday: string | null
           bitrix_contact_id: number | null
@@ -15635,11 +15681,16 @@ export type Database = {
           metaprogram_profile: Json | null
           most_frequent_objection: string | null
           motivation_direction: string | null
+          naturalidade_cidade: string | null
+          naturalidade_uf: string | null
           nome_tratamento: string | null
           notes: string | null
           objection_patterns: Json | null
           personal_notes: string | null
+          pets: Json
           phone: string | null
+          presente_preferencia: string | null
+          presentes_recebidos: string[]
           reference_frame: string | null
           relationship_score: number | null
           relationship_stage: string | null
@@ -15648,9 +15699,12 @@ export type Database = {
           search_vector: unknown
           sentiment: string | null
           sexo: string | null
+          signo: string | null
           source: Database["public"]["Enums"]["data_source"] | null
           tags: string[] | null
           tags_array: string[] | null
+          tem_filhos: boolean | null
+          time_futebol: string | null
           twitter: string | null
           updated_at: string | null
           user_id: string
@@ -15666,6 +15720,7 @@ export type Database = {
           assigned_by_id?: number | null
           assinatura_contato?: string | null
           avatar_url?: string | null
+          bebidas_preferidas?: string[]
           behavior?: Json | null
           birthday?: string | null
           bitrix_contact_id?: number | null
@@ -15702,11 +15757,16 @@ export type Database = {
           metaprogram_profile?: Json | null
           most_frequent_objection?: string | null
           motivation_direction?: string | null
+          naturalidade_cidade?: string | null
+          naturalidade_uf?: string | null
           nome_tratamento?: string | null
           notes?: string | null
           objection_patterns?: Json | null
           personal_notes?: string | null
+          pets?: Json
           phone?: string | null
+          presente_preferencia?: string | null
+          presentes_recebidos?: string[]
           reference_frame?: string | null
           relationship_score?: number | null
           relationship_stage?: string | null
@@ -15715,9 +15775,12 @@ export type Database = {
           search_vector?: unknown
           sentiment?: string | null
           sexo?: string | null
+          signo?: string | null
           source?: Database["public"]["Enums"]["data_source"] | null
           tags?: string[] | null
           tags_array?: string[] | null
+          tem_filhos?: boolean | null
+          time_futebol?: string | null
           twitter?: string | null
           updated_at?: string | null
           user_id: string
@@ -15733,6 +15796,7 @@ export type Database = {
           assigned_by_id?: number | null
           assinatura_contato?: string | null
           avatar_url?: string | null
+          bebidas_preferidas?: string[]
           behavior?: Json | null
           birthday?: string | null
           bitrix_contact_id?: number | null
@@ -15769,11 +15833,16 @@ export type Database = {
           metaprogram_profile?: Json | null
           most_frequent_objection?: string | null
           motivation_direction?: string | null
+          naturalidade_cidade?: string | null
+          naturalidade_uf?: string | null
           nome_tratamento?: string | null
           notes?: string | null
           objection_patterns?: Json | null
           personal_notes?: string | null
+          pets?: Json
           phone?: string | null
+          presente_preferencia?: string | null
+          presentes_recebidos?: string[]
           reference_frame?: string | null
           relationship_score?: number | null
           relationship_stage?: string | null
@@ -15782,9 +15851,12 @@ export type Database = {
           search_vector?: unknown
           sentiment?: string | null
           sexo?: string | null
+          signo?: string | null
           source?: Database["public"]["Enums"]["data_source"] | null
           tags?: string[] | null
           tags_array?: string[] | null
+          tem_filhos?: boolean | null
+          time_futebol?: string | null
           twitter?: string | null
           updated_at?: string | null
           user_id?: string
