@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db0c586068116e79668fcbed34be574ac8c6df1b",
+  "sha": "2b18bf5766cbf345fcd623203f369672cf3ab1fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 02:41 UTC",
-  "files_total": 4888,
-  "code_files": 4381,
-  "code_lines": 604613
+  "generated_at": "2026-12-12 03:08 UTC",
+  "files_total": 4889,
+  "code_files": 4382,
+  "code_lines": 604664
  },
  "version": "1.3.2",
- "facts_hash": "1e69987302fb6f11",
+ "facts_hash": "71e09a78441d9b16",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1476,
-   ".tsx": 1452,
+   ".tsx": 1453,
    ".ts": 1224,
    ".mjs": 130,
    ".py": 81,
@@ -195754,7 +195754,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1210,
+  "components_count": 1211,
   "hooks": [
    {
     "name": "useContacts",
@@ -200644,8 +200644,8 @@
   },
   {
    "module": "src/components",
-   "files": 1210,
-   "lines": 172682,
+   "files": 1211,
+   "lines": 172733,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -278601,6 +278601,18 @@
    {
     "file": "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
     "name": "nao permite salvar religiao sem consentimento do titular"
+   },
+   {
+    "file": "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx",
+    "name": "ConversationAnalysesTable — navegação"
+   },
+   {
+    "file": "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx",
+    "name": "abre a interação pelo parâmetro focus em vez de rota inexistente"
+   },
+   {
+    "file": "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx",
+    "name": "o botão Visualizar usa o mesmo destino"
    },
    {
     "file": "src/components/crm/NextBestAction.contract.test.tsx",
@@ -407919,6 +407931,19 @@
     "function TopicsEditor"
    ]
   },
+  "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx": {
+   "path": "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "(só /interacoes). O clique caía em 404; deve abrir a interação via ?focus=."
+   ],
+   "tests": [
+    "ConversationAnalysesTable — navegação",
+    "abre a interação pelo parâmetro focus em vez de rota inexistente",
+    "o botão Visualizar usa o mesmo destino"
+   ]
+  },
   "src/components/crm/CRMAutomationAuditLog.tsx": {
    "path": "src/components/crm/CRMAutomationAuditLog.tsx",
    "lines": 240,
@@ -479612,10 +479637,20 @@
   }
  },
  "git": {
-  "sha": "db0c586068116e79668fcbed34be574ac8c6df1b",
+  "sha": "2b18bf5766cbf345fcd623203f369672cf3ab1fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "2b18bf5",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)",
+    "files": [
+     "src/components/conversation-intel/ConversationAnalysesTable.tsx",
+     "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx"
+    ]
+   },
    {
     "sha": "db0c586",
     "date": "2026-12-11",
@@ -479984,27 +480019,12 @@
      "supabase/functions/ai-assistant/index.ts",
      "supabase/functions/mcp-server/index.ts"
     ]
-   },
-   {
-    "sha": "0317bf2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(bitrix): importador de leads e das SPAs de cadastro (simulação) (#598)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/bitrix/bitrix_leitura.py",
-     "scripts/bitrix/bitrix_spas_ficha.py",
-     "scripts/bitrix/importar_leads_bitrix.py",
-     "scripts/bitrix/importar_spas_cadastro_bitrix.py",
-     "scripts/bitrix/test_importar_leads_spas_bitrix.py",
-     "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    4
+    3
    ],
    [
     "e2e/interacoes-prefs-back-button.spec.ts",
@@ -480037,6 +480057,14 @@
    [
     "tests/rls/security_definer_hardening.sql",
     2
+   ],
+   [
+    "src/components/conversation-intel/ConversationAnalysesTable.tsx",
+    1
+   ],
+   [
+    "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx",
+    1
    ],
    [
     "docs/RUNBOOK.md",
@@ -480072,14 +480100,6 @@
    ],
    [
     "src/components/crm/consent/ConsentAuditLog.tsx",
-    1
-   ],
-   [
-    "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/crm/consent/ConsentRegisterDialog.tsx",
     1
    ]
   ]

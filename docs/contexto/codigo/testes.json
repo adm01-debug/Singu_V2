@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 446,
+ "total": 447,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 25,
-  "unit": 345
+  "unit": 346
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 216
+   "arquivos": 217
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1064,6 +1064,15 @@
     "src/lib/externalData.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/components/conversation-intel/ConversationAnalysesTable.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/crm/commercial/components/SocialMatchDetails.test.tsx",
@@ -4134,6 +4143,7 @@
   "src/components/contact-detail/data-tab/ExtraDataCards.tsx": 1,
   "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx": 1,
   "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx": 1,
+  "src/components/conversation-intel/ConversationAnalysesTable.tsx": 1,
   "src/components/crm/NextBestAction.tsx": 1,
   "src/components/crm/commercial/OfferSuggestionsElite.tsx": 1,
   "src/components/crm/commercial/components/SocialMatchDetails.tsx": 2,

@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (216)",
+   "co-localizado (__tests__) (217)",
    "co-localizado (*.test) (157)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)",
    "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
    "feat(contatos): playbooks sugeridos na ficha do contato (#669)",
    "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)",
-   "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)",
-   "fix(scripts): testes removem o banco junto com o container (#655)"
+   "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)"
   ]
  },
  "pr_template": null,

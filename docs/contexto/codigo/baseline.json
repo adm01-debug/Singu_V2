@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db0c586068116e79668fcbed34be574ac8c6df1b",
+  "commit": "2b18bf5766cbf345fcd623203f369672cf3ab1fe",
   "branch": "main",
-  "data_commit": "2026-12-11T23:05:54-03:00",
+  "data_commit": "2026-12-11T23:50:06-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "2b18bf5",
+    "data": "2026-12-11",
+    "assunto": "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)"
+   },
    {
     "sha": "db0c586",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "ada9c7b",
     "data": "2026-12-09",
     "assunto": "fix(db): reordena controle transacional do seed de catalogos (#624)"
-   },
-   {
-    "sha": "633a120",
-    "data": "2026-12-09",
-    "assunto": "fix(rls): remove leitura aberta de tabelas de negocio (#626)"
    }
   ],
-  "arquivos_mudados_7d": 1175,
+  "arquivos_mudados_7d": 1176,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4782,
-  "arquivos_codigo": 2906,
-  "linhas_codigo": 508621,
+  "arquivos_total": 4783,
+  "arquivos_codigo": 2907,
+  "linhas_codigo": 508672,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 446,
+  "testes": 447,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 180
@@ -687,8 +687,8 @@
    "linhas": 972
   },
   "src/components": {
-   "arquivos": 1210,
-   "linhas": 172682
+   "arquivos": 1211,
+   "linhas": 172733
   },
   "src/config": {
    "arquivos": 1,

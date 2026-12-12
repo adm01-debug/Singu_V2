@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db0c586068` · branch `main` · 2026-12-12 02:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b18bf5766` · branch `main` · 2026-12-12 03:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6265,7 +6265,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4547 testes em 402 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4550 testes em 403 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6569,7 +6569,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
-| … +102 linhas — lista completa em `context.json` | | |
+| … +103 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -4698,7 +4698,7 @@
   {
    "modulo": "components/conversation-intel",
    "arquivos": 11,
-   "testes": 0,
+   "testes": 1,
    "linhas": 566,
    "itens_menu": [],
    "telas": [],
