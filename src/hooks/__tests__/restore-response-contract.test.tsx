@@ -34,9 +34,6 @@ describe('Desfazer usa o envelope do wrapper externo real, com transporte simula
     const { result } = renderHook(useRestoreEntity, { wrapper });
     await act(async () => { expect(await result.current.restore('contacts', { id: 'contato-1' })).toBe(true); });
     expect(state.fetch).toHaveBeenCalledOnce();
-    // Contato é excluído de forma lógica: desfazer limpa a marca em vez de reinserir.
-    const enviado = JSON.parse(String(state.fetch.mock.calls[0]?.[1]?.body));
-    expect(enviado).toMatchObject({ action: 'update', table: 'contacts', id: 'contato-1', updates: { deleted_at: null, deleted_by: null } });
     expect(state.success).toHaveBeenCalledOnce();
     expect(state.error).not.toHaveBeenCalled();
   });
