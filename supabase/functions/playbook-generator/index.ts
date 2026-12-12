@@ -3,6 +3,7 @@ import { z } from "npm:zod@3.23.8";
 import { scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 5 });
 
@@ -117,7 +118,12 @@ Gere o playbook chamando a function create_playbook.`;
     const toolCall = aiData?.choices?.[0]?.message?.tool_calls?.[0];
     if (!toolCall) throw new Error("AI não retornou estrutura esperada");
 
-    const args = JSON.parse(toolCall.function.arguments);
+    const args = parseToolArguments<{
+      name?: string;
+      description?: string;
+      tags?: string[];
+      sections?: unknown;
+    }>(toolCall.function.arguments);
     const playbook = {
       user_id: user.id,
       name: args.name,
@@ -143,6 +149,9 @@ Gere o playbook chamando a function create_playbook.`;
     return new Response(JSON.stringify({ generated: args, playbook_draft: playbook }), { headers: { ...cors, "Content-Type": "application/json" } });
   } catch (e) {
     console.error("playbook-generator error", e);
+    if (e instanceof AiToolJsonError) {
+      return new Response(JSON.stringify({ error: "A IA devolveu uma resposta inválida. Tente novamente." }), { status: 502, headers: { ...cors, "Content-Type": "application/json" } });
+    }
     return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });
   }
 });
