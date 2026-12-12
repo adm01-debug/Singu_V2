@@ -1,6 +1,7 @@
 import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, isAllowedRpc, isAllowedTable } from "./tables.ts";
 import { getExternalClient, getUserScopedClient, hasAdminRole, hasRelationAccess, userScopedUnavailableReason } from "./database.ts";
 import { handleMutation } from "./mutations.ts";
+import { recordTelemetry } from "./telemetry.ts";
 import { withAuthOrServiceRole, jsonError, jsonOk, handleCorsAndMethod, guardBody, isServiceRoleCaller, resolveCors } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
@@ -256,7 +257,15 @@ Deno.serve(async (req) => {
         return jsonError('RPC unavailable for user sessions', 503, req);
       }
 
+      const antesDoRpc = performance.now();
       const { data, error } = await rpcClient.rpc(functionName, params as Record<string, unknown>);
+      if (!isSvc) {
+        await recordTelemetry(client, {
+          operation, table: functionName, rpcName: functionName, userId: null,
+          durationMs: performance.now() - antesDoRpc, status: error ? 502 : 200,
+          errorMessage: error ? error.message : null,
+        });
+      }
       if (error) {
         log.warn("RPC failed", { rpc: functionName, error: error.message, code: error.code });
         return jsonError(`RPC ${functionName} failed: ${error.message}`, 502, req);
@@ -386,6 +395,13 @@ Deno.serve(async (req) => {
         log.warn("slow query", { table, elapsed_ms: elapsed });
       }
 
+      if (!isSvc) {
+        await recordTelemetry(client, {
+          operation, table, durationMs: elapsed, userId: null, status: 200,
+          recordCount: Array.isArray(result.data) ? result.data.length : null,
+        });
+      }
+
       return jsonOk(result, req);
     }
 
@@ -396,7 +412,17 @@ Deno.serve(async (req) => {
       log.error("user-scoped write client unavailable", { table, operation, reason: userScopedUnavailableReason() });
       return jsonError('User-scoped database unavailable: EXTERNAL_SUPABASE_URL must point to this project', 503, req);
     }
-    return await handleMutation({ operation, body, table, client: writeClient, req, userId, isSvc, log });
+    const antesDaEscrita = performance.now();
+    const escrita = await handleMutation({ operation, body, table, client: writeClient, req, userId, isSvc, log });
+    // Escrita em tabela permitida nunca responde 5xx por dado do usuário; 409 é conflito de versão, que o SLO conta.
+    const escritaConfere = escrita.status < 500;
+    if (!isSvc && escritaConfere) {
+      await recordTelemetry(client, {
+        operation, table, durationMs: performance.now() - antesDaEscrita, userId: null, status: escrita.status,
+        errorMessage: escrita.status === 409 ? '409 concurrent_edit' : null,
+      });
+    }
+    return escrita;
 
   } catch (error) {
     if (error instanceof SearchFilterInputError) return jsonError(error.message, 400, req);

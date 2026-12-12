@@ -249,25 +249,38 @@ Mensagens-chave: `request_received`, `concurrent_edit_detected`, `upstream_gatew
 | Métrica | Alvo | Fonte |
 |---|---|---|
 | Disponibilidade `external-data` | ≥ 99.5% (200, inclui `fallback:true`) | Supabase logs |
-| Latência `select` P95 | < 2.0s | `query_telemetry` |
+| Latência `select` P95 | < 2.0s | `query_telemetry` (`severity` `slow` ≥ 2s, `very_slow` ≥ 5s) |
 | Latência `update_with_version` P95 | < 3.0s | `query_telemetry` |
-| Taxa de conflito 409 | < 5%/min | logs `concurrent_edit_detected` |
+| Taxa de conflito 409 | < 5%/min | `query_telemetry` (`error_message = '409 concurrent_edit'`) |
 | Taxa de erro 5xx | < 1%/min | logs `level=error` |
+
+A edge `external-data` grava uma linha em `query_telemetry` por requisição de sessão de usuário
+(`select`, `rpc`, `insert`, `update`, `update_with_version`, `delete`) desde o INFR-286. A linha **não**
+tem `user_id` (telemetria agregada não identifica quem usou o quê) e é gravada com service role; se a
+gravação falhar, a resposta da API segue normalmente. Chamadas com service role não são gravadas.
 | `system-health` overall | `healthy` ≥ 99% do tempo | endpoint público |
 
 ### Comandos SQL de diagnóstico
 
 ```sql
--- Top 10 queries mais lentas (24h)
-SELECT operation, table_name, duration_ms, occurred_at
+-- Top 10 operações mais lentas (24h)
+SELECT operation, coalesce(rpc_name, table_name) AS alvo, duration_ms, severity, created_at
 FROM query_telemetry
-WHERE occurred_at > now() - interval '24 hours'
+WHERE created_at > now() - interval '24 hours'
 ORDER BY duration_ms DESC LIMIT 10;
 
--- Conflitos 409 por hora
-SELECT date_trunc('hour', occurred_at) AS hour, COUNT(*) AS conflicts
+-- P95 por operação/tabela (24h) — comparar com a tabela de SLOs acima
+SELECT operation, coalesce(rpc_name, table_name) AS alvo, count(*) AS amostras,
+       round(percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms)) AS p95_ms
 FROM query_telemetry
-WHERE error_code = '409' AND occurred_at > now() - interval '24 hours'
+WHERE created_at > now() - interval '24 hours'
+GROUP BY 1, 2 HAVING count(*) >= 20
+ORDER BY p95_ms DESC LIMIT 20;
+
+-- Conflitos 409 por hora (a edge marca a linha de conflito com error_message)
+SELECT date_trunc('hour', created_at) AS hora, count(*) AS conflitos
+FROM query_telemetry
+WHERE error_message = '409 concurrent_edit' AND created_at > now() - interval '24 hours'
 GROUP BY 1 ORDER BY 1 DESC;
 
 -- Alertas ativos
