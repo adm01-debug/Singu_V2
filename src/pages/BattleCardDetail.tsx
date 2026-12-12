@@ -1,17 +1,27 @@
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Swords, Loader2 } from "lucide-react";
+import { Swords, Loader2, Trash2 } from "lucide-react";
 import { SmartBackButton } from "@/components/navigation/SmartBackButton";
-import { useBattleCard } from "@/hooks/useBattleCards";
+import { useBattleCard, useDeleteBattleCard } from "@/hooks/useBattleCards";
 import { BattleCardView } from "@/components/playbooks/BattleCardView";
 import { useLogPlaybookUsage } from "@/hooks/usePlaybooks";
 import { useEffect } from "react";
 
 export default function BattleCardDetail() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { data: card, isLoading } = useBattleCard(id);
+  const remover = useDeleteBattleCard();
   const log = useLogPlaybookUsage();
+
+  async function handleDelete() {
+    if (!card) return;
+    if (!confirm(`Remover o battle card de "${card.competitor_name}"?`)) return;
+    await remover.mutateAsync(card.id);
+    navigate("/playbooks");
+  }
 
   useEffect(() => {
     if (card?.id) log.mutate({ battle_card_id: card.id, action: "opened" });
@@ -31,6 +41,12 @@ export default function BattleCardDetail() {
       <div className="container mx-auto px-4 py-6 space-y-6 max-w-5xl">
         <div className="flex items-center justify-between gap-4">
           <SmartBackButton fallback="/playbooks" />
+          <div className="flex gap-2">
+            <Button asChild variant="outline" size="sm"><Link to={`/playbooks/battle-cards/${card.id}/edit`}>Editar</Link></Button>
+            <Button variant="ghost" size="sm" aria-label="Excluir battle card" onClick={handleDelete} disabled={remover.isPending}>
+              <Trash2 className="size-4 text-destructive" />
+            </Button>
+          </div>
         </div>
 
         <Card>
