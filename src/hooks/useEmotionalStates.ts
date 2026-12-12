@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { EmotionalAnalysis, EmotionalState, EmotionalAnchor } from '@/types/nlp-advanced';
-import { EMOTIONAL_STATE_KEYWORDS, EMOTIONAL_STATE_INFO } from '@/data/nlpAdvancedData';
+import { EMOTIONAL_STATE_INFO } from '@/data/nlpAdvancedData';
+import { detectarEstadoEmocional } from '../../supabase/functions/_shared/nlp/perfil-nlp';
 
 interface Interaction {
   id: string;
@@ -12,47 +13,10 @@ interface Interaction {
 export function useEmotionalStates() {
   const [analyzing] = useState(false);
 
-  const detectEmotionalState = useCallback((text: string): { 
-    state: EmotionalState; 
-    confidence: number;
-    matchedWords: string[];
-  } => {
-    const lowerText = text.toLowerCase();
-    const stateScores = (Object.keys(EMOTIONAL_STATE_KEYWORDS) as EmotionalState[]).reduce(
-      (acc, state) => {
-        acc[state] = { score: 0, words: [] };
-        return acc;
-      },
-      {} as Record<EmotionalState, { score: number; words: string[] }>
-    );
-
-    // Count keyword matches for each state
-    (Object.entries(EMOTIONAL_STATE_KEYWORDS) as [EmotionalState, string[]][]).forEach(([state, keywords]) => {
-      keywords.forEach(keyword => {
-        if (lowerText.includes(keyword.toLowerCase())) {
-          stateScores[state].score += 1;
-          stateScores[state].words.push(keyword);
-        }
-      });
-    });
-
-    // Find the dominant state
-    let maxScore = 0;
-    let dominantState: EmotionalState = 'neutral';
-    let matchedWords: string[] = [];
-
-    (Object.entries(stateScores) as [EmotionalState, { score: number; words: string[] }][]).forEach(([state, data]) => {
-      if (data.score > maxScore) {
-        maxScore = data.score;
-        dominantState = state;
-        matchedWords = data.words;
-      }
-    });
-
-    const confidence = Math.min(100, maxScore * 25);
-
-    return { state: dominantState, confidence, matchedWords };
-  }, []);
+  const detectEmotionalState = useCallback(
+    (text: string) => detectarEstadoEmocional(text),
+    [],
+  );
 
   const extractAnchors = useCallback((interactions: Interaction[]): {
     positive: EmotionalAnchor[];

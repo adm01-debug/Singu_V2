@@ -4,60 +4,18 @@ import { useAuth } from './useAuth';
 import {
   VAKType,
   VAKProfile,
-  VAKAnalysisResult,
-  VAK_PREDICATES
+  VAKAnalysisResult
 } from '@/types/vak';
+import { analisarVAK } from '../../supabase/functions/_shared/nlp/perfil-nlp';
 import { logger } from "@/lib/logger";
 
 export function useVAKAnalysis() {
   const { user } = useAuth();
   const [analyzing, setAnalyzing] = useState(false);
 
-  const normalizeText = (text: string): string => {
-    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  };
-
-  const analyzeText = useCallback((text: string): VAKAnalysisResult => {
-    const normalizedText = normalizeText(text);
-    const words = normalizedText.split(' ');
-    const results: Record<VAKType, { count: number; words: string[] }> = { V: { count: 0, words: [] }, A: { count: 0, words: [] }, K: { count: 0, words: [] }, D: { count: 0, words: [] } };
-
-    words.forEach(word => {
-      if (word.length < 3) return;
-      (Object.keys(VAK_PREDICATES) as VAKType[]).forEach(type => {
-
-        const predicates = VAK_PREDICATES[type].map(p => normalizeText(p));
-
-        const match = predicates.find(pred => pred === word || (pred.length > 4 && word.length > 4 && word.startsWith(pred.slice(0, -2))));
-        if (match) {
-          results[type].count++;
-          if (!results[type].words.includes(word)) results[type].words.push(word);
-        }
-      });
-    });
-
-    const totalCount = results.V.count + results.A.count + results.K.count + results.D.count;
-    const scores = {
-      visual: totalCount > 0 ? (results.V.count / totalCount) * 100 : 0,
-      auditory: totalCount > 0 ? (results.A.count / totalCount) * 100 : 0,
-      kinesthetic: totalCount > 0 ? (results.K.count / totalCount) * 100 : 0,
-      digital: totalCount > 0 ? (results.D.count / totalCount) * 100 : 0,
-    };
-
-    const sortedTypes = (Object.keys(scores) as Array<keyof typeof scores>).sort((a, b) => scores[b] - scores[a]);
-    const typeMap: Record<string, VAKType> = { visual: 'V', auditory: 'A', kinesthetic: 'K', digital: 'D' };
-    const dominantSystem = typeMap[sortedTypes[0]];
-    const secondarySystem = scores[sortedTypes[1]] > 20 ? typeMap[sortedTypes[1]] : null;
-
-    return {
-      visual: { score: scores.visual, words: results.V.words },
-      auditory: { score: scores.auditory, words: results.A.words },
-      kinesthetic: { score: scores.kinesthetic, words: results.K.words },
-      digital: { score: scores.digital, words: results.D.words },
-      dominantSystem, secondarySystem,
-      confidence: Math.round(Math.min(100, Math.max(0, (totalCount * 5) + ((scores[sortedTypes[0]] - scores[sortedTypes[1]]) * 2)))),
-    };
-  }, []);
+  // Calculo vive em _shared/nlp/perfil-nlp.ts (mesma fonte usada pela edge
+  // nlp-analyzer), para nao existirem duas verdades sobre o mesmo texto.
+  const analyzeText = useCallback((text: string): VAKAnalysisResult => analisarVAK(text), []);
 
   const saveAnalysis = useCallback(async (contactId: string, analysis: VAKAnalysisResult, text: string, interactionId?: string): Promise<boolean> => {
     if (!user) return false;

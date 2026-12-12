@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-12",
   "orfos": [
     "src/components/intel/GraphLegend.tsx",
     "src/components/navigation/SkipNav.tsx",
@@ -23,7 +23,6 @@
     "src/data/neuroScriptSections.ts",
     "src/data/neuroTrainingQuestions.ts",
     "src/data/neuromarketingData.ts",
-    "src/data/nlpAdvancedData.ts",
     "src/data/nlpAnalyticsConstants.ts",
     "src/data/nlpTrainingScenarios.ts",
     "src/data/persuasionTemplates.ts",
@@ -112,14 +111,12 @@
     "src/types/enneagram.ts",
     "src/types/index.ts",
     "src/types/mbti.ts",
-    "src/types/metaprograms.ts",
     "src/types/neuromarketing.ts",
     "src/types/nlp-advanced.ts",
     "src/types/rodizio.ts",
     "src/types/temperament.ts",
     "src/types/triggers-advanced.ts",
     "src/types/triggers.ts",
-    "src/types/vak.ts",
     "src/vite-env.d.ts"
   ]
 }
