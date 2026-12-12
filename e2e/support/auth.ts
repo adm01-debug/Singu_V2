@@ -36,6 +36,8 @@ type StorageState = {
 };
 
 const LOGIN_ATTEMPTS = 3;
+const LOGIN_TOKEN_TIMEOUT = 15_000;
+const LOGIN_BACKOFF_MS = 5_000;
 const SESSION_DIR = join(tmpdir(), 'singu-e2e-auth');
 
 const sessionFile = () => join(SESSION_DIR, `storage-${EMAIL ?? 'anon'}.json`);
@@ -144,8 +146,11 @@ export async function loginWithTestUser(page: Page): Promise<void> {
     }
     // O submit só termina quando o /auth/v1/token responde: sincronizar no
     // payload (e não em sleep) também deixa o código HTTP do erro visível.
+    // O prazo é curto porque a causa real é o gateway recusando a rajada
+    // (502/504) e não o tempo do login: esperar 30s aqui só atrasa os 98
+    // testes.
     const tokenResponse = page
-      .waitForResponse((response) => response.url().includes('/auth/v1/token'), { timeout: 30_000 })
+      .waitForResponse((response) => response.url().includes('/auth/v1/token'), { timeout: LOGIN_TOKEN_TIMEOUT })
       .catch(() => null);
     await page.getByLabel(/^senha$/i).fill(PASS!);
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
@@ -160,6 +165,14 @@ export async function loginWithTestUser(page: Page): Promise<void> {
       feedback = aviso ? `${status} — "${aviso}"` : status;
     }
     await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled({ timeout: 15_000 });
+    // Recuar antes de repetir: o login que falhou por 429/502/504 precisa que a
+    // rajada diminua, e repetir na hora é justamente o que o gateway está
+    // recusando.
+    if (attempt < LOGIN_ATTEMPTS) {
+      // Sem condicao observavel: a espera existe para a rajada contra o gateway diminuir.
+      // eslint-disable-next-line sonarjs/no-fixed-wait-in-tests
+      await page.waitForTimeout(LOGIN_BACKOFF_MS * attempt);
+    }
   }
 
   throw new Error(
