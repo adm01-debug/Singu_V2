@@ -7,13 +7,8 @@
 // atualiza preco/estoque sem duplicar.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import {
-  scopedCorsHeaders,
-  requireCronSecretOrAuth,
-  guardBody,
-  jsonError,
-  jsonOk,
-} from "../_shared/auth.ts";
+import { scopedCorsHeaders, guardBody, jsonError, jsonOk } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
 
 const ERP_PAGE_SIZE = 500;
@@ -115,7 +110,7 @@ Deno.serve(async (req) => {
   const cors = scopedCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
-  const guard = await requireCronSecretOrAuth(req);
+  const guard = await requireCronSecretOrAdmin(req);
   if (guard instanceof Response) return guard;
 
   const { body: rawBody, error: bodyError } = await guardBody(req, 8 * 1024);

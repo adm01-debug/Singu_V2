@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { scopedCorsHeaders, requireCronSecretOrAuth, timingSafeStringEqual } from "../_shared/auth.ts";
+import { scopedCorsHeaders, timingSafeStringEqual } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 
 
@@ -44,7 +45,7 @@ Deno.serve(async (req) => {
     const internalKey = req.headers.get('x-internal-key') ?? '';
     const internalKeyValid = Boolean(internalKey) && await timingSafeStringEqual(internalKey, SERVICE_KEY);
     if (!internalKeyValid) {
-      const guard = await requireCronSecretOrAuth(req);
+      const guard = await requireCronSecretOrAdmin(req);
       if (guard instanceof Response) return guard;
     }
 
