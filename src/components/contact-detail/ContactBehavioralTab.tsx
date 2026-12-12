@@ -41,6 +41,17 @@ import type {
   SentimentType,
 } from '@/types';
 import { ContactFamilyInterestsCard } from './behavioral-tab/ContactFamilyInterestsCard';
+import { EstiloComunicacaoCard } from './relacionamento/EstiloComunicacaoCard';
+import { InteressesEmComumCard } from './relacionamento/InteressesEmComumCard';
+import { SugestoesRapportCard } from './relacionamento/SugestoesRapportCard';
+import { AvaliacaoDeRapportCard } from '@/components/contact-detail/relacionamento/AvaliacaoDeRapportCard';
+import { SugestoesDeGatilhoCard } from '@/components/contact-detail/relacionamento/SugestoesDeGatilhoCard';
+import { HistoricoDeGatilhosCard } from '@/components/contact-detail/relacionamento/HistoricoDeGatilhosCard';
+import { PreferenciasDeGatilhoCard } from '@/components/contact-detail/relacionamento/PreferenciasDeGatilhoCard';
+import { SatisfacaoDoContatoCard } from './relacionamento/SatisfacaoDoContatoCard';
+import { HealthScoreCard } from './relacionamento/HealthScoreCard';
+import { ValoresDoContatoCard } from './relacionamento/ValoresDoContatoCard';
+import { BriefingPreContatoCard } from './relacionamento/BriefingPreContatoCard';
 import { SEM_FONTES, useRapportSources } from '@/hooks/useRapportSources';
 import { RapportStrategySubTab } from './behavioral-tab/RapportStrategySubTab';
 import { NeuroDominanceTab } from './behavioral-tab/NeuroDominanceTab';
@@ -295,14 +306,23 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
         <CommunicationSubTab contactId={contact.id} />
       </TabsContent>
       
-      <TabsContent value="motivations">
+      <TabsContent value="motivations" className="space-y-6">
         <MotivationsSubTab contactId={contact.id} />
+        <ValoresDoContatoCard contactId={contact.id} />
       </TabsContent>
 
       <TabsContent value="rapport">
         <div className="space-y-6">
           <RapportStrategySubTab contactId={contact.id} />
           <RapportCard contactId={contact.id} />
+          <SugestoesRapportCard contactId={contact.id} />
+          {/* Escritor de rapport_score_history: sem ele o cartão acima mostra o padrão 50. */}
+          <AvaliacaoDeRapportCard contactId={contact.id} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <EstiloComunicacaoCard contactId={contact.id} />
+            <InteressesEmComumCard contactId={contact.id} />
+          </div>
+          <BriefingPreContatoCard contactId={contact.id} />
         </div>
       </TabsContent>
 
@@ -349,7 +369,14 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
         <SleightOfMouthPanel contactId={contact.id} />
       </TabsContent>
 
-      <TabsContent value="approach">
+      <TabsContent value="approach" className="space-y-6">
+        {/* Catálogo medido no banco (trigger_types + histórico de uso), ao lado do catálogo
+            do navegador que o ApproachRecommendationPanel usa: perguntas diferentes. */}
+        <SugestoesDeGatilhoCard contactId={contact.id} />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <HistoricoDeGatilhosCard contactId={contact.id} />
+          <PreferenciasDeGatilhoCard contactId={contact.id} />
+        </div>
         {panelContact && (
           <div className="space-y-6">
             <ApproachRecommendationPanel contact={panelContact} interactions={panelInteractions} />
@@ -360,10 +387,14 @@ import { canonicalInterestsPatch } from '@/lib/contactCanonicalFields';
         )}
       </TabsContent>
 
-      <TabsContent value="health">
+      <TabsContent value="health" className="space-y-6">
         {panelContact && (
           <ClientHealthPanel contact={panelContact} interactions={mappedInteractions} />
         )}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <HealthScoreCard contactId={contact.id} />
+          <SatisfacaoDoContatoCard contactId={contact.id} companyId={contact.company_id ?? null} />
+        </div>
       </TabsContent>
 
       <TabsContent value="neuro" className="space-y-6">
