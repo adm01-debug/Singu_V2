@@ -4,7 +4,7 @@ import { DocumentsPanel } from '@/components/documents/DocumentsPanel';
 import { CSATPanel } from '@/components/csat/CSATPanel';
 import { VisitCheckinPanel } from '@/components/visits/VisitCheckinPanel';
 import { Link, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Video, LayoutGrid, FileText } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Video, LayoutGrid, FileText, BookOpen } from 'lucide-react';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
 import { BitrixSyncButton } from '@/components/bitrix/BitrixSyncButton';
@@ -23,6 +23,7 @@ import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { useLuxIntelligence } from '@/hooks/useLuxIntelligence';
 import { useProactiveIntelligence } from '@/hooks/useProactiveIntelligence';
 import { LuxButton } from '@/components/lux/LuxButton';
+import { PlaybookSuggestionDrawer } from '@/components/playbooks/PlaybookSuggestionDrawer';
 import { LuxIntelligencePanel } from '@/components/lux/LuxIntelligencePanel';
 import { ProactiveIntelligencePanel } from '@/components/proactive-intelligence/ProactiveIntelligencePanel';
 import { ContactTouchpointsTab } from '@/components/marketing/ContactTouchpointsTab';
@@ -100,6 +101,7 @@ const ContatoDetalhe = () => {
    } = useLuxIntelligence('contact', id);
   const proactiveIntelligence = useProactiveIntelligence(contact, interactions);
   const [meetingMode, setMeetingMode] = useState(false);
+  const [playbooksOpen, setPlaybooksOpen] = useState(false);
 
   useEffect(() => {
     if (contact && id) {
@@ -190,6 +192,15 @@ const ContatoDetalhe = () => {
                   Relatório Completo
                 </Link>
               </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5"
+                onClick={() => setPlaybooksOpen(true)}
+              >
+                <BookOpen className="h-4 w-4" />
+                Playbooks
+              </Button>
               <LuxButton
                 onClick={handleTriggerLux}
                 loading={triggering}
@@ -208,6 +219,18 @@ const ContatoDetalhe = () => {
           company={company}
           interactionCount={interactions.length}
         />
+
+        {playbooksOpen && (
+          <PlaybookSuggestionDrawer
+            open
+            onOpenChange={setPlaybooksOpen}
+            context={{
+              contact_id: contact.id,
+              industry: company?.industry ?? undefined,
+              persona: contact.role ?? undefined,
+            }}
+          />
+        )}
 
         {/* Meeting Mode Button */}
         <div className="flex justify-end">
