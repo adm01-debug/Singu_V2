@@ -173,9 +173,10 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 
 ### INFR-286 · [alto] SLOs operacionais (external-data 99.5%, p95, 409, 5xx, system-health)
 - Fontes: docs/RUNBOOK.md:249
+- **resolvido** (2026-12-12): o `external-data` passou a gravar em query_telemetry — select (duração, tabela, limite/offset, count_mode, usuário) e erro (severity error, mensagem), best-effort e amostrado a 10% (erro e lentidão acima de 5s entram sempre). O SQL dos SLOs foi corrigido para as colunas reais (`created_at`, `severity`, `error_message`) em docs/RUNBOOK.md.
 - Status declarado nos docs: implementado segundo o doc.
 - Evidência: Rechecado. As consultas de docs/RUNBOOK.md:262-270 usam occurred_at e error_code. Em produção, public.query_telemetry tem as colunas id, operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id e created_at, sem occurred_at nem error_code. A tabela tem 0 linhas, então as SLOs de P95 e de 409 não são medidas. system_health_snapshots está ativo (último em 2026-12-05 05:07Z).
-- O que falta: Corrigir o SQL do runbook. Fazer o front ou as edges gravarem de fato em query_telemetry. Implementar o cálculo ou alerta dos SLOs.
+- O que falta: **resolvido** — SQL do runbook corrigido e gravação ligada. Continua faltando, fora deste item: cálculo/alerta automático dos SLOs (hoje é consulta manual do RUNBOOK).
 
 ### MARK-029 · [alto] MKT-005: gatilhos automáticos de nurturing (vocabulário da UI diverge do CHECK; sem consumidor)
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:33
