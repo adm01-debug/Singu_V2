@@ -466,13 +466,14 @@ SLO de disponibilidade = **99.5%** → **3.6h de downtime permitido por mês** (
 - Query semanal:
 
 ```sql
--- Minutos não-healthy nos últimos 30 dias (agregação manual via logs)
+-- Minutos não-healthy nos últimos 30 dias (agregação por snapshot)
+-- Cada snapshot representa 5 minutos (cadencia do cron system-health-snapshot-5min).
 SELECT
-  date_trunc('day', occurred_at) AS dia,
-  SUM(CASE WHEN status = 'unhealthy' THEN duration_minutes ELSE 0 END) AS unhealthy_min,
-  SUM(CASE WHEN status = 'degraded' THEN duration_minutes ELSE 0 END) AS degraded_min
-FROM health_check_history
-WHERE occurred_at > now() - interval '30 days'
+  date_trunc('day', timestamp) AS dia,
+  COUNT(*) FILTER (WHERE status = 'unhealthy') * 5 AS unhealthy_min,
+  COUNT(*) FILTER (WHERE status = 'degraded') * 5 AS degraded_min
+FROM public.system_health_snapshots
+WHERE timestamp > now() - interval '30 days'
 GROUP BY 1 ORDER BY 1 DESC;
 ```
 
