@@ -2,7 +2,19 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 174 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11)
+## Baseline atual — 178 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12)
+
+O +3 e o +1 de 2026-12-12 saíram da mesma causa: a policy de `contacts` lendo `user_contacts_link`, que lê
+`contacts`, e o dado pessoal lendo `contacts` — ciclo de policies que estourava o limite do Postgres
+(`infinite recursion detected in policy for relation "contacts"`).
+`search_contacts_semantic`, `search_companies_semantic` e `search_exact_semantic`
+(`20261212190000_busca_semantica_nao_derruba_o_gate.sql`) viraram DEFINER com `p_user_id` amarrado a
+`auth.uid()`; `fn_sou_dono_do_contato(uuid)` (`20261212200000_compartilhamento_de_contato_sem_recursao.sql`)
+tirou o `EXISTS` em `contacts` de dentro da policy de `user_contacts_link`. As quatro respondem só sim/não
+ou já filtram por dono, têm `search_path` travado e `anon` revogado.
+Medido em produção: 174 em 2026-12-11; a produção ainda não tem as duas migrations de 2026-12-12.
+O número do gate conta o que está no banco onde ele roda (produção + migrations do branch), então
+a produção passa a 178 quando as duas migrations forem aplicadas.
 
 O +1 de 2026-12-10 é `tg_mprl_touch_updated_at()`
 (`20261207270000_cria_log_de_reset_de_senha.sql`): função de trigger que só mantém `updated_at` do
