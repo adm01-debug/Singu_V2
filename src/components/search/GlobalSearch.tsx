@@ -26,6 +26,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { parseSearchQuery, suggestPrefixes, suggestTerms, type SearchScope } from '@/lib/searchPrefixes';
 import { addRecentItem, getRecentItems, type RecentEntityItem } from '@/lib/recentItems';
+import { withSearchTerm } from '@/lib/searchUrlSync';
 
 const LazyVoiceOverlay = lazy(() => import('./VoiceSearchOverlayConnected'));
 
@@ -172,6 +173,15 @@ export const GlobalSearch = React.forwardRef<HTMLDivElement, GlobalSearchProps>(
     setRecentItems(getRecentItems(user?.id));
   // eslint-disable-next-line react-hooks/exhaustive-deps -- deps estáveis (storage keys/user id/refs) — adicionar causaria re-execução desnecessária ou loop
   }, [open]);
+
+  // FRON-109: termo digitado volta para a URL com replace, para o link da busca ser compartilhável.
+  useEffect(() => {
+    if (!open) return;
+    const current = window.location.pathname + window.location.search + window.location.hash;
+    const next = withSearchTerm(current, query);
+    if (next === current) return;
+    window.history.replaceState(window.history.state, '', next);
+  }, [open, query]);
 
   const handleNavigate = useCallback((path: string, label: string) => {
     onOpenChange(false);
