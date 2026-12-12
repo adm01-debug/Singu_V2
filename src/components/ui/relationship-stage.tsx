@@ -68,7 +68,15 @@ export function RelationshipFunnel({ currentStage, onStageChange, className, isE
           const isFuture = index > currentIndex;
 
           return (
-            <div key={stage} className={cn("flex items-center flex-1", isEditable && "cursor-pointer")} onClick={() => isEditable && onStageChange?.(stage)}>
+            <button
+              key={stage}
+              type="button"
+              disabled={!isEditable}
+              aria-label={`Mudar etapa para ${RELATIONSHIP_STAGE_LABELS[stage]}`}
+              aria-current={isCurrent ? 'step' : undefined}
+              className={cn("flex items-center flex-1 bg-transparent p-0 border-0", isEditable && "cursor-pointer")}
+              onClick={() => isEditable && onStageChange?.(stage)}
+            >
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -87,7 +95,7 @@ export function RelationshipFunnel({ currentStage, onStageChange, className, isE
                   index < currentIndex ? 'bg-success' : 'bg-muted'
                 )} />
               )}
-            </div>
+            </button>
           );
         })}
       </div>
