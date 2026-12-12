@@ -64,7 +64,7 @@ export function useListDensity(): ListDensity {
 }
 
 /**
- * Helper para escritores (ex.: `useTableDensity`) notificarem listeners
+ * Helper para escritores (ex.: `useGlobalDensity`) notificarem listeners
  * dentro da mesma aba. O `storage` event nativo só dispara entre abas.
  */
 export function notifyDensityChange(): void {
