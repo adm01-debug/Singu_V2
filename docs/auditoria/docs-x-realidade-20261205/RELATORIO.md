@@ -179,9 +179,10 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 
 ### MARK-029 · [alto] MKT-005: gatilhos automáticos de nurturing (vocabulário da UI diverge do CHECK; sem consumidor)
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:33
+- **resolvido** (2026-12-12): o CHECK de trigger_type passa a aceitar a união dos dois vocabulários (os quatro tipos que o motor de gatilhos avalia + os seis legados), na migration 20261212130000. O consumidor já existia: o trigger em contacts da migration 20261205210000 inscreve o contato nos workflows ativos do dono quando tag, estágio ou score mudam.
 - Status declarado nos docs: implementado_parcial
 - Evidência: Nurturing.tsx:20 oferece tag_added, stage_changed, score_below e score_above. O CHECK de trigger_type em produção é ARRAY['score_change','segment_change','inactivity','event','manual','custom'], então criar workflow com gatilho não manual falha. Nenhuma edge nem função SQL de nurturing consome trigger_type.
-- O que falta: Alinhar o vocabulário da UI e do CHECK, e criar um consumidor (trigger ou cron) que inscreva contatos conforme trigger_type e trigger_config.
+- O que falta: **resolvido** — CHECK alinhado e consumidor no trigger de contacts. Continua faltando, fora deste item: `inactivity` (varredura por tempo, não é evento de linha) e `event`/`custom` seguem sem fonte automática.
 
 ### MARK-067 · [alto] MKT-009: pixel de intenção bloqueado por CORS
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:37
