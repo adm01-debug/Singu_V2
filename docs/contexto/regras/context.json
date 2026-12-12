@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "77bef617564127e577c9ba4b5824b82bb7ad3304",
+  "sha": "db0c586068116e79668fcbed34be574ac8c6df1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 02:08 UTC",
-  "files_total": 4887,
-  "code_files": 4380,
-  "code_lines": 604494
+  "generated_at": "2026-12-12 02:41 UTC",
+  "files_total": 4888,
+  "code_files": 4381,
+  "code_lines": 604613
  },
  "version": "1.3.2",
- "facts_hash": "6d4c312711ec28d5",
+ "facts_hash": "1e69987302fb6f11",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1476,
-   ".tsx": 1451,
+   ".tsx": 1452,
    ".ts": 1224,
    ".mjs": 130,
    ".py": 81,
@@ -188326,6 +188326,7 @@
      "ai_recommendation_logs",
      "alerts",
      "attribution_touchpoints",
+     "battle_cards",
      "brain_dominance_analysis",
      "call_logs",
      "client_values",
@@ -188380,6 +188381,7 @@
      "offer_suggestions",
      "people_intelligence_events",
      "phone_validations",
+     "playbook_usage_log",
      "profiles",
      "proximo_passo_feedback",
      "psychographic_audit_log",
@@ -188387,6 +188389,7 @@
      "reframing_analysis",
      "rfm_analysis",
      "role_permissions",
+     "sales_playbooks",
      "score_history",
      "social_behavior_analysis",
      "social_consent_audit",
@@ -188414,6 +188417,8 @@
      "generate-offer-suggestions",
      "intent-aggregator",
      "lux-trigger",
+     "playbook-generator",
+     "playbook-recommender",
      "sync-social-interests",
      "validate-access"
     ],
@@ -188424,7 +188429,121 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 320
+    "deps_count": 323
+   },
+   {
+    "path": "",
+    "file": "src/pages/ContatoDetalhe.playbooks.test.tsx",
+    "component": "ContatoDetalhe.playbooks.test",
+    "tables_transitive": [
+     "activities",
+     "ai_recommendation_logs",
+     "alerts",
+     "attribution_touchpoints",
+     "battle_cards",
+     "brain_dominance_analysis",
+     "call_logs",
+     "client_values",
+     "cognitive_bias_history",
+     "communication_preferences",
+     "companies",
+     "contact_analytical_profile_versions",
+     "contact_analytical_profiles",
+     "contact_automation_settings",
+     "contact_cadence",
+     "contact_education",
+     "contact_notes",
+     "contact_predictive_roadmap",
+     "contact_preferences",
+     "contact_professional_history",
+     "contact_relatives",
+     "contact_sensitive_personal_data",
+     "contact_time_analysis",
+     "contacts",
+     "crm_consent_audit_logs",
+     "crm_metric_overrides",
+     "crm_relationship_audit_logs",
+     "csat_surveys",
+     "custom_field_values",
+     "custom_fields",
+     "decision_criteria",
+     "disc_analysis_history",
+     "documents",
+     "email_finder_results",
+     "email_thread_summaries",
+     "email_verifications",
+     "eq_analysis_history",
+     "error_logs",
+     "favorites",
+     "health_alerts",
+     "hidden_objections",
+     "insights",
+     "intent_scores",
+     "intent_signals",
+     "intent_tracking_pixels",
+     "interaction_summaries",
+     "interactions",
+     "life_events",
+     "lux_intelligence",
+     "metaprogram_analysis",
+     "mql_classifications",
+     "mql_criteria",
+     "neuro_behavioral_history",
+     "neuro_pnl_sessions",
+     "notification_preferences",
+     "objection_example_feedback",
+     "offer_suggestions",
+     "people_intelligence_events",
+     "phone_validations",
+     "playbook_usage_log",
+     "profiles",
+     "proximo_passo_feedback",
+     "psychographic_audit_log",
+     "purchase_history",
+     "reframing_analysis",
+     "rfm_analysis",
+     "role_permissions",
+     "sales_playbooks",
+     "score_history",
+     "social_behavior_analysis",
+     "social_consent_audit",
+     "social_insights",
+     "social_life_events",
+     "social_profiles",
+     "social_sync_queue",
+     "suggested_life_events",
+     "suggested_rapport_intel",
+     "system_alerts",
+     "user_roles",
+     "v_life_events_audit",
+     "vak_analysis_history",
+     "visit_checkins",
+     "whatsapp_messages",
+     "whatsapp_messages_index"
+    ],
+    "invokes_transitive": [
+     "conversation-analyzer",
+     "detect-new-device",
+     "disc-analyzer",
+     "email-finder",
+     "email-thread-summary",
+     "generate-behavioral-profile",
+     "generate-offer-suggestions",
+     "intent-aggregator",
+     "lux-trigger",
+     "playbook-generator",
+     "playbook-recommender",
+     "sync-social-interests",
+     "validate-access"
+    ],
+    "rpc_transitive": [
+     "compute_attribution",
+     "evaluate_mql",
+     "get_score_explicability",
+     "has_role",
+     "toggle_favorite"
+    ],
+    "deps_count": 323
    },
    {
     "path": "",
@@ -190997,6 +191116,7 @@
      "ai_recommendation_logs",
      "alerts",
      "attribution_touchpoints",
+     "battle_cards",
      "behavioral_insight_feedback",
      "brain_dominance_analysis",
      "call_logs",
@@ -191075,6 +191195,7 @@
      "offer_suggestions",
      "people_intelligence_events",
      "phone_validations",
+     "playbook_usage_log",
      "profiles",
      "proximo_passo_feedback",
      "psychographic_audit_log",
@@ -191082,6 +191203,7 @@
      "reframing_analysis",
      "rfm_analysis",
      "role_permissions",
+     "sales_playbooks",
      "score_history",
      "smart_notifications",
      "social_behavior_analysis",
@@ -191121,6 +191243,8 @@
      "lux-trigger",
      "meeting-summary",
      "next-best-action",
+     "playbook-generator",
+     "playbook-recommender",
      "smart-notify",
      "social-events-detector",
      "social-profile-scraper",
@@ -191141,7 +191265,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 486
+    "deps_count": 489
    },
    {
     "path": "/survey/:token",
@@ -194871,6 +194995,13 @@
     "guard": "",
     "roles": [],
     "file": "src/pages/ContatoDetalhe.errors.test.tsx"
+   },
+   {
+    "path": "/contatos/:id",
+    "component": "ContatoDetalhe",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/ContatoDetalhe.playbooks.test.tsx"
    },
    {
     "path": "/contatos/:id",
@@ -200981,7 +201112,7 @@
   {
    "module": "src/hooks",
    "files": 641,
-   "lines": 81365,
+   "lines": 81369,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -201610,8 +201741,8 @@
   },
   {
    "module": "src/pages",
-   "files": 203,
-   "lines": 37644,
+   "files": 204,
+   "lines": 37759,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -201770,6 +201901,7 @@
     "src/pages/CompanyProfileAnalytics.tsx",
     "src/pages/Configuracoes.tsx",
     "src/pages/ContatoDetalhe.errors.test.tsx",
+    "src/pages/ContatoDetalhe.playbooks.test.tsx",
     "src/pages/ContatoDetalhe.tsx",
     "src/pages/Contatos.search.test.tsx",
     "src/pages/Contatos.tsx",
@@ -201803,8 +201935,7 @@
     "src/pages/GruposEconomicos.tsx",
     "src/pages/Historico.tsx",
     "src/pages/Inbox.tsx",
-    "src/pages/Index.tsx",
-    "src/pages/Insights.contract.test.tsx"
+    "src/pages/Index.tsx"
    ]
   },
   {
@@ -290150,6 +290281,14 @@
    {
     "file": "src/pages/ContatoDetalhe.errors.test.tsx",
     "name": "permite repetir uma carga inicial que falhou sem mostrar uma ficha inexistente"
+   },
+   {
+    "file": "src/pages/ContatoDetalhe.playbooks.test.tsx",
+    "name": "ContatoDetalhe — playbooks na ficha"
+   },
+   {
+    "file": "src/pages/ContatoDetalhe.playbooks.test.tsx",
+    "name": "abre as sugestoes de playbook com o contato da ficha"
    },
    {
     "file": "src/pages/Contatos.search.test.tsx",
@@ -429498,7 +429637,7 @@
   },
   "src/hooks/useCompanies.ts": {
    "path": "src/hooks/useCompanies.ts",
-   "lines": 600,
+   "lines": 604,
    "exports": [
     "type Company",
     "type CompanyInsert",
@@ -454771,9 +454910,26 @@
     "permite repetir uma carga inicial que falhou sem mostrar uma ficha inexistente"
    ]
   },
+  "src/pages/ContatoDetalhe.playbooks.test.tsx": {
+   "path": "src/pages/ContatoDetalhe.playbooks.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/contatos/:id",
+     "component": "ContatoDetalhe",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "ContatoDetalhe — playbooks na ficha",
+    "abre as sugestoes de playbook com o contato da ficha"
+   ]
+  },
   "src/pages/ContatoDetalhe.tsx": {
    "path": "src/pages/ContatoDetalhe.tsx",
-   "lines": 425,
+   "lines": 448,
    "exports": [
     "default ContatoDetalhe"
    ],
@@ -479456,10 +479612,30 @@
   }
  },
  "git": {
-  "sha": "77bef617564127e577c9ba4b5824b82bb7ad3304",
+  "sha": "db0c586068116e79668fcbed34be574ac8c6df1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "db0c586",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
+    "files": [
+     "docs/RUNBOOK.md",
+     "src/hooks/useCompanies.ts"
+    ]
+   },
+   {
+    "sha": "bdc616f",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): playbooks sugeridos na ficha do contato (#669)",
+    "files": [
+     "src/pages/ContatoDetalhe.playbooks.test.tsx",
+     "src/pages/ContatoDetalhe.tsx"
+    ]
+   },
    {
     "sha": "77bef61",
     "date": "2026-12-11",
@@ -479823,272 +479999,12 @@
      "scripts/bitrix/test_importar_leads_spas_bitrix.py",
      "supabase/migrations/20261208150000_leads_bitrix_lead_id.sql"
     ]
-   },
-   {
-    "sha": "a155ca7",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: dá UI e regras às funções e tabelas órfãs (exportações, admin, Meu dia, rodízio, LGPD) (#618)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/functions-authenticated-allowlist.md",
-     "docs/qa/security-definer-audit.md",
-     "scripts/orphan-modules-baseline.json",
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/admin/AjusteEstoqueCard.tsx",
-     "src/components/admin/ExecutarAutomacaoCard.tsx",
-     "src/components/admin/PrivacidadeCard.tsx",
-     "src/components/admin/ResultadoRotina.tsx",
-     "src/components/admin/RotinaCard.tsx",
-     "src/components/admin/StatusWhatsappCard.tsx",
-     "src/components/admin/VerificacaoParceirosCard.tsx",
-     "src/components/agenda-documentos/AgendaPanel.tsx",
-     "src/components/agenda-documentos/AlertasAvisosPanel.tsx",
-     "src/components/agenda-documentos/AtividadePanel.tsx",
-     "src/components/agenda-documentos/CustoIaPanel.tsx",
-     "src/components/agenda-documentos/DocumentosPanel.tsx",
-     "src/components/agenda-documentos/ModelosPropostasPanel.tsx",
-     "src/components/agenda-documentos/NpsPanel.tsx",
-     "src/components/avaliacao-parceiros/AvaliarDialog.tsx",
-     "src/components/avaliacao-parceiros/HomologarDialog.tsx",
-     "src/components/avaliacao-parceiros/ParceirosTabela.tsx",
-     "src/components/avaliacao-parceiros/SuspenderDialog.tsx",
-     "src/components/cadencias-automacoes/CadenciaFormDialog.tsx",
-     "src/components/cadencias-automacoes/CadenciasTab.tsx",
-     "src/components/cadencias-automacoes/EventoWorkflowCard.tsx",
-     "src/components/cadencias-automacoes/InscreverCadenciaDialog.tsx",
-     "src/components/cadencias-automacoes/RegrasTab.tsx",
-     "src/components/cadencias-automacoes/SeletorEmpresa.tsx",
-     "src/components/cadencias-automacoes/TarefaAgendadaCard.tsx",
-     "src/components/carteira-lote/AcoesLotePainel.tsx",
-     "src/components/carteira-lote/ClienteSdrCard.tsx",
-     "src/components/carteira-lote/ConfirmacaoDialog.tsx",
-     "src/components/carteira-lote/EmpresaPicker.tsx",
-     "src/components/carteira-lote/GrupoEconomicoCard.tsx",
-     "src/components/carteira-lote/HierarquiaCooperativaCard.tsx",
-     "src/components/carteira-lote/LoteEmpresasCard.tsx",
-     "src/components/carteira-lote/MesclarEmpresasCard.tsx",
-     "src/components/carteira-lote/RedistribuicaoCard.tsx",
-     "src/components/carteira-lote/TerritorioCard.tsx",
-     "src/components/company-detail/CompanyNotesNpsCard.tsx",
-     "src/components/company-detail/CompanyProfileCard.tsx",
-     "src/components/company-detail/CompanyQuickActionsPanel.tsx",
-     "src/components/company-detail/CompanyStructureCard.tsx",
-     "src/components/company-detail/TornarEnderecoPrincipalButton.tsx",
-     "src/components/console-dados/ConsultaForm.tsx",
-     "src/components/console-dados/EditorLinha.tsx",
-     "src/components/console-dados/ResultadoTabela.tsx",
-     "src/components/contact-detail/ChurnPredictionsWidget.tsx",
-     "src/components/exportacoes/CartaoExportacao.tsx",
-     "src/components/exportacoes/PainelAuditoria.tsx",
-     "src/components/exportacoes/PainelExportar.tsx",
-     "src/components/exportacoes/SeletorEmpresasExport.tsx",
-     "src/components/interactions/EmailEngajamentoPopover.tsx",
-     "src/components/interactions/InteractionCardMemo.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx",
-     "src/components/layout/pageTitles.ts",
-     "src/components/meu-dia/LembretesPanel.tsx",
-     "src/components/meu-dia/MetasPanel.tsx",
-     "src/components/meu-dia/ReunioesPanel.tsx",
-     "src/components/modelos-webhooks/ModelosInteracaoPanel.tsx",
-     "src/components/modelos-webhooks/NovoModeloDialog.tsx",
-     "src/components/modelos-webhooks/NovoWebhookDialog.tsx",
-     "src/components/modelos-webhooks/UsarModeloDialog.tsx",
-     "src/components/modelos-webhooks/WebhooksPanel.tsx",
-     "src/components/notificacoes-eventos/ConversaStatusCard.tsx",
-     "src/components/notificacoes-eventos/EventoStatusSelect.tsx",
-     "src/components/notificacoes-eventos/EventosAgendaCard.tsx",
-     "src/components/notificacoes-eventos/NotificacoesListaCard.tsx",
-     "src/components/notificacoes-eventos/RegistrarMensagemWhatsappCard.tsx",
-     "src/components/notificacoes-eventos/RegistrarWhatsappCard.tsx",
-     "src/components/notificacoes-eventos/SeletorEmpresa.tsx",
-     "src/components/oportunidades/AcoesCicloCliente.tsx",
-     "src/components/oportunidades/CicloClienteCard.tsx",
-     "src/components/oportunidades/ConfirmarAcaoDialog.tsx",
-     "src/components/oportunidades/EmpresaSeletor.tsx",
-     "src/components/oportunidades/ListaOportunidades.tsx",
-     "src/components/oportunidades/MudarStatusDialog.tsx",
-     "src/components/oportunidades/NovaOportunidadeDialog.tsx",
-     "src/components/oportunidades/PerdaCompetitivaCard.tsx",
-     "src/components/parceiros-rotinas/BuscaParceiros.tsx",
-     "src/components/parceiros-rotinas/FichaParceiroDialog.tsx",
-     "src/components/parceiros-rotinas/RecalculoEmLoteCard.tsx",
-     "src/components/qualidade-cadastro/AgendarVisitaForm.tsx",
-     "src/components/qualidade-cadastro/ApelidosCard.tsx",
-     "src/components/qualidade-cadastro/ContatoInteligenciaCard.tsx",
-     "src/components/qualidade-cadastro/EmpresaCard.tsx",
-     "src/components/qualidade-cadastro/GoogleMapsForm.tsx",
-     "src/components/qualidade-cadastro/ImportarApelidosBitrixCard.tsx",
-     "src/components/qualidade-cadastro/PrevisaoMetasCard.tsx",
-     "src/components/qualidade-cadastro/RedesSociaisCard.tsx",
-     "src/components/qualidade-cadastro/SeletorEntidade.tsx",
-     "src/components/qualidade-cadastro/SlaViolacoesCard.tsx",
-     "src/components/recalculos/ConfirmarRotina.tsx",
-     "src/components/recalculos/PainelContatos.tsx",
-     "src/components/recalculos/PainelMetas.tsx",
-     "src/components/recalculos/PainelScores.tsx",
-     "src/components/recalculos/SeletorBusca.tsx",
-     "src/components/relatorios-agendados/AgendarRelatorioCard.tsx",
-     "src/components/relatorios-agendados/EmailMassaCard.tsx",
-     "src/components/relatorios-agendados/ImportacaoCard.tsx",
-     "src/components/relatorios-agendados/ListaRelatoriosAgendados.tsx",
-     "src/components/relatorios-agendados/ReativacaoCard.tsx",
-     "src/components/relatorios-agendados/SalvarRelatorioCard.tsx",
-     "src/components/relatorios/FiltroRelatorio.tsx",
-     "src/components/rodizio-acoes/ChaveGeralRodizioCard.tsx",
-     "src/components/rodizio-acoes/DiagnosticoFuncoesCard.tsx",
-     "src/components/rodizio-acoes/RotacionarClienteCard.tsx",
-     "src/components/rodizio-acoes/VincularBitrixCard.tsx",
-     "src/components/territories/TerritoryAssigneesDialog.tsx",
-     "src/domain/__tests__/carteiraAdminSchema.test.ts",
-     "src/domain/relatoriosCatalogo.ts",
-     "src/hooks/__tests__/agendaDocumentos.test.ts",
-     "src/hooks/__tests__/avaliacaoParceiros.test.ts",
-     "src/hooks/__tests__/cadenciasAutomacoes.test.ts",
-     "src/hooks/__tests__/carteiraAdmin.test.ts",
-     "src/hooks/__tests__/carteiraLote.test.ts",
-     "src/hooks/__tests__/companyNotesNps.test.ts",
-     "src/hooks/__tests__/companyQuickActionsHooks.test.tsx",
-     "src/hooks/__tests__/consoleDados.test.ts",
-     "src/hooks/__tests__/emailEngajamento.test.ts",
-     "src/hooks/__tests__/exportacoes.test.ts",
-     "src/hooks/__tests__/meuDia.test.ts",
-     "src/hooks/__tests__/modelosWebhooks.test.ts",
-     "src/hooks/__tests__/notificacoesEventos.test.ts",
-     "src/hooks/__tests__/oportunidades.test.ts",
-     "src/hooks/__tests__/parceirosRotinas.test.ts",
-     "src/hooks/__tests__/qualidadeCadastro.test.ts",
-     "src/hooks/__tests__/recalculos.test.ts",
-     "src/hooks/__tests__/relatorios-agendados.test.ts",
-     "src/hooks/__tests__/rodizioAcoes.test.ts",
-     "src/hooks/__tests__/rodizioERfm.test.ts",
-     "src/hooks/__tests__/sistemaAdmin.test.ts",
-     "src/hooks/__tests__/whatsappEEndereco.test.ts",
-     "src/hooks/agendaDocumentosRegras.ts",
-     "src/hooks/avaliacaoParceirosRegras.ts",
-     "src/hooks/cadenciasAutomacoesRegras.ts",
-     "src/hooks/carteiraLoteRegras.ts",
-     "src/hooks/churnPredicao.regras.ts",
-     "src/hooks/consoleDados.regras.ts",
-     "src/hooks/emailEngajamento.regras.ts",
-     "src/hooks/enderecoPrincipal.regras.ts",
-     "src/hooks/exportacoes.regras.ts",
-     "src/hooks/exportacoesCatalogo.ts",
-     "src/hooks/notificacoesEventosRegras.ts",
-     "src/hooks/oportunidadesRegras.ts",
-     "src/hooks/parceirosRotinasRegras.ts",
-     "src/hooks/qualidadeCadastro.regras.ts",
-     "src/hooks/recalculos.regras.ts",
-     "src/hooks/relatoriosAgendadosErro.ts",
-     "src/hooks/relatoriosAgendadosRegras.ts",
-     "src/hooks/rodizioLiberado.regras.ts",
-     "src/hooks/sistemaAdmin.regras.ts",
-     "src/hooks/useAgendaDocumentos.ts",
-     "src/hooks/useAvaliacaoParceiros.ts",
-     "src/hooks/useBibliotecaRelatorios.ts",
-     "src/hooks/useCadenciasAutomacoes.ts",
-     "src/hooks/useCalcularChurn.ts",
-     "src/hooks/useCampanhasERelatorios.ts",
-     "src/hooks/useCarteiraAdmin.ts",
-     "src/hooks/useCarteiraEstrutura.ts",
-     "src/hooks/useCarteiraLote.ts",
-     "src/hooks/useCicloCliente.ts",
-     "src/hooks/useClientesAvulsos.ts",
-     "src/hooks/useCompanyAgenda.ts",
-     "src/hooks/useCompanyNotesNps.ts",
-     "src/hooks/useCompanyQuickActions.ts",
-     "src/hooks/useConsoleDados.ts",
-     "src/hooks/useConversaStatus.ts",
-     "src/hooks/useEmailEngajamento.ts",
-     "src/hooks/useEnderecoPrincipal.ts",
-     "src/hooks/useEstruturaComercial.ts",
-     "src/hooks/useEventoStatus.ts",
-     "src/hooks/useExportacoes.ts",
-     "src/hooks/useFavoriteEntities.ts",
-     "src/hooks/useMetasPessoais.ts",
-     "src/hooks/useMeuDia.ts",
-     "src/hooks/useModelosInteracao.ts",
-     "src/hooks/useModelosNpsCusto.ts",
-     "src/hooks/useNotificacoesLista.ts",
-     "src/hooks/useOportunidades.ts",
-     "src/hooks/useParceirosRotinas.ts",
-     "src/hooks/useQualidadeCadastro.ts",
-     "src/hooks/useQualidadeOperacao.ts",
-     "src/hooks/useRecalculos.ts",
-     "src/hooks/useRecalculosContatos.ts",
-     "src/hooks/useRegistrarMensagemWhatsapp.ts",
-     "src/hooks/useRegistrarWhatsapp.ts",
-     "src/hooks/useRelatoriosAgendados.ts",
-     "src/hooks/useRodizioAcoes.ts",
-     "src/hooks/useRodizioLiberado.ts",
-     "src/hooks/useSalesTasks.ts",
-     "src/hooks/useSistemaAdmin.ts",
-     "src/hooks/useWebhooksSaida.ts",
-     "src/hooks/whatsappMensagem.regras.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/baixarArquivo.ts",
-     "src/pages/AdminCarteira.tsx",
-     "src/pages/AdminConsoleDados.tsx",
-     "src/pages/AdminSistema.tsx",
-     "src/pages/AgendaDocumentos.tsx",
-     "src/pages/AvaliacaoParceiros.tsx",
-     "src/pages/CadenciasAutomacoes.tsx",
-     "src/pages/CarteiraLote.tsx",
-     "src/pages/CentralNotificacoes.tsx",
-     "src/pages/Exportacoes.tsx",
-     "src/pages/MeuDia.tsx",
-     "src/pages/ModelosWebhooks.tsx",
-     "src/pages/Notificacoes.tsx",
-     "src/pages/Oportunidades.tsx",
-     "src/pages/ParceirosRotinas.tsx",
-     "src/pages/QualidadeCadastro.tsx",
-     "src/pages/Recalculos.tsx",
-     "src/pages/RelatoriosAgendados.tsx",
-     "src/pages/RodizioAcoes.tsx",
-     "supabase/functions/_shared/carteira-admin-schema.ts",
-     "supabase/functions/_shared/carteira-admin-schema_test.ts",
-     "supabase/functions/_shared/sistema-admin-schema.ts",
-     "supabase/functions/_shared/sistema-admin-schema_test.ts",
-     "supabase/functions/carteira-admin/index.ts",
-     "supabase/functions/sistema-admin/index.ts",
-     "supabase/migrations/20261209120000_revoga_execute_diagnostico_e_teste.sql",
-     "supabase/migrations/20261209130000_corrige_predict_churn_e_update_goal_progress.sql",
-     "supabase/migrations/20261209140000_corrige_lgpd.sql",
-     "supabase/migrations/20261209150000_remove_funcoes_duplicadas_orfas.sql",
-     "tests/rls/external_rpc_user_scope.sql",
-     "tests/rls/functions_authenticated_allowlist.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
-   },
-   {
-    "sha": "4c8cefa",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(whaticket): arquivo completo das conversas com timeline por contato (#605)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/whaticket/baixar_conversas_whaticket.py",
-     "scripts/whaticket/midia_whaticket.py",
-     "scripts/whaticket/test_baixar_conversas_whaticket.py",
-     "scripts/whaticket/whaticket_api.py",
-     "scripts/whaticket/whaticket_timeline.py"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    5
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
-    3
-   ],
-   [
-    "tests/rls/security_definer_hardening.sql",
-    3
+    4
    ],
    [
     "e2e/interacoes-prefs-back-button.spec.ts",
@@ -480100,6 +480016,10 @@
    ],
    [
     "tests/rls/report_payload_contracts.sql",
+    2
+   ],
+   [
+    "docs/qa/security-definer-audit.md",
     2
    ],
    [
@@ -480115,8 +480035,24 @@
     2
    ],
    [
-    "src/pages/MeuDia.tsx",
+    "tests/rls/security_definer_hardening.sql",
     2
+   ],
+   [
+    "docs/RUNBOOK.md",
+    1
+   ],
+   [
+    "src/hooks/useCompanies.ts",
+    1
+   ],
+   [
+    "src/pages/ContatoDetalhe.playbooks.test.tsx",
+    1
+   ],
+   [
+    "src/pages/ContatoDetalhe.tsx",
+    1
    ],
    [
     "src/components/company-detail/CompanyInteractionsTab.test.tsx",
@@ -480144,18 +480080,6 @@
    ],
    [
     "src/components/crm/consent/ConsentRegisterDialog.tsx",
-    1
-   ],
-   [
-    "scripts/migration/dr/replay-from-empty.sh",
-    1
-   ],
-   [
-    "tests/rbac/run.sh",
-    1
-   ],
-   [
-    "package-lock.json",
     1
    ]
   ]

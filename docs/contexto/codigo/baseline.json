@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77bef617564127e577c9ba4b5824b82bb7ad3304",
+  "commit": "db0c586068116e79668fcbed34be574ac8c6df1b",
   "branch": "main",
-  "data_commit": "2026-12-11T22:49:39-03:00",
+  "data_commit": "2026-12-11T23:05:54-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "db0c586",
+    "data": "2026-12-11",
+    "assunto": "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)"
+   },
+   {
+    "sha": "bdc616f",
+    "data": "2026-12-11",
+    "assunto": "feat(contatos): playbooks sugeridos na ficha do contato (#669)"
+   },
    {
     "sha": "77bef61",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "633a120",
     "data": "2026-12-09",
     "assunto": "fix(rls): remove leitura aberta de tabelas de negocio (#626)"
-   },
-   {
-    "sha": "979d661",
-    "data": "2026-12-09",
-    "assunto": "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)"
-   },
-   {
-    "sha": "9001e3e",
-    "data": "2026-12-09",
-    "assunto": "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)"
    }
   ],
-  "arquivos_mudados_7d": 1173,
+  "arquivos_mudados_7d": 1175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 159
+    "mudancas": 158
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": "src/components/crm",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4781,
-  "arquivos_codigo": 2905,
-  "linhas_codigo": 508502,
+  "arquivos_total": 4782,
+  "arquivos_codigo": 2906,
+  "linhas_codigo": 508621,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 445,
+  "testes": 446,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 180
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 641,
-   "linhas": 81365
+   "linhas": 81369
   },
   "src/integrations": {
    "arquivos": 3,
@@ -723,8 +723,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 203,
-   "linhas": 37644
+   "arquivos": 204,
+   "linhas": 37759
   },
   "src/store": {
    "arquivos": 1,

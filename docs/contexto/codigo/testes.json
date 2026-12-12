@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 445,
+ "total": 446,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 25,
-  "unit": 344
+  "unit": 345
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 156
+   "arquivos": 157
   },
   {
    "padrao": "outro",
@@ -3611,6 +3611,17 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/ContatoDetalhe.playbooks.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/hooks/useContactDetail.ts",
+    "src/hooks/useContacts.ts",
+    "src/pages/ContatoDetalhe.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/Contatos.search.test.tsx",
    "tipo": "unit",
    "linhas": 119,
@@ -4281,12 +4292,12 @@
   "src/hooks/useCompanyStructure.ts": 2,
   "src/hooks/useConcentracaoCarteira.ts": 1,
   "src/hooks/useConsoleDados.ts": 1,
-  "src/hooks/useContactDetail.ts": 7,
+  "src/hooks/useContactDetail.ts": 8,
   "src/hooks/useContactNotes.ts": 2,
   "src/hooks/useContactPersonalData.ts": 1,
   "src/hooks/useContactProposals.ts": 1,
   "src/hooks/useContactSegmentation.ts": 1,
-  "src/hooks/useContacts.ts": 13,
+  "src/hooks/useContacts.ts": 14,
   "src/hooks/useConversationIntel.ts": 2,
   "src/hooks/useDISCConversionData.ts": 1,
   "src/hooks/useDailyKpis.ts": 1,
@@ -4399,7 +4410,7 @@
   "src/lib/uxSignals.ts": 1,
   "src/pages/AdminCatalogoRpc.tsx": 1,
   "src/pages/Comissoes.tsx": 1,
-  "src/pages/ContatoDetalhe.tsx": 1,
+  "src/pages/ContatoDetalhe.tsx": 2,
   "src/pages/Contatos.tsx": 2,
   "src/pages/Empresas.tsx": 2,
   "src/pages/Index.tsx": 1,

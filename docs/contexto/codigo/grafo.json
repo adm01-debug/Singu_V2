@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2463,
- "arestas": 10724,
+ "arestas": 10725,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -113,11 +113,11 @@
    "importado_por": 43
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 40
+   "arquivo": "src/hooks/useContacts.ts",
+   "importado_por": 41
   },
   {
-   "arquivo": "src/hooks/useContacts.ts",
+   "arquivo": "src/components/ui/alert.tsx",
    "importado_por": 40
   },
   {

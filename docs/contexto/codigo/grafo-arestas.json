@@ -12440,6 +12440,7 @@
    "src/components/lux/LuxIntelligencePanel.tsx",
    "src/components/marketing/ContactTouchpointsTab.tsx",
    "src/components/navigation/PageHeader.tsx",
+   "src/components/playbooks/PlaybookSuggestionDrawer.tsx",
    "src/components/proactive-intelligence/ProactiveIntelligencePanel.tsx",
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/button.tsx",

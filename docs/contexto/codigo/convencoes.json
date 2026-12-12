@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (216)",
-   "co-localizado (*.test) (156)",
+   "co-localizado (*.test) (157)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
+   "feat(contatos): playbooks sugeridos na ficha do contato (#669)",
    "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)",
    "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)",
-   "fix(scripts): testes removem o banco junto com o container (#655)",
-   "chore: atualiza dependencias minor/patch (absorve #629) (#657)",
-   "fix: automacao Bitrix manual (rebase de #600) (#656)"
+   "fix(scripts): testes removem o banco junto com o container (#655)"
   ]
  },
  "pr_template": null,

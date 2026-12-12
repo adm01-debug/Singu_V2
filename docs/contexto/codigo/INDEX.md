@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77bef617564127e577c9ba4b5824b82bb7ad3304` (2026-12-11T22:49:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db0c586068116e79668fcbed34be574ac8c6df1b` (2026-12-11T23:05:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2675), SQL (1476), Markdown (180), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2676), SQL (1476), Markdown (180), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4781 |
-| arquivos_codigo | 2905 |
-| linhas_codigo | 508502 |
+| arquivos_total | 4782 |
+| arquivos_codigo | 2906 |
+| linhas_codigo | 508621 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 588 |
 | migrations | 1267 |
 | cron_jobs | 54 |
-| testes | 445 |
+| testes | 446 |
 | workflows | 14 |
 | scripts | 351 |
 | docs_md | 180 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1091), src/pages (181), src/app (4)
 - hooks: src/hooks (476), src/components (19), src/stores (5)
 - servicos_logica: src/lib (90), src/data (46), scripts/bitrix (17)
-- testes: co-localizado (__tests__) (216), co-localizado (*.test) (156), outro (38)
+- testes: co-localizado (__tests__) (216), co-localizado (*.test) (157), outro (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/bitrix (17), scripts/conversas (16)
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34897 nós · 56470 arestas · 3590 comunidades · grafo do commit `77bef617`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (527), ref_hooks (486), ref_components (461), ref_types (436), vitest (431), Iniciado e parado no meio (360) (361), ref_lib (356), functions/_shared/auth.ts (355), useAuth (349), framer-motion (344), react (322)
+- 34900 nós · 56481 arestas · 3612 comunidades · grafo do commit `db0c5860`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), vitest (489), ref_hooks (483), ref_integrations (388), ref_lib (363), ref_components (361), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (354), react (338), ref_types (320), framer-motion (305)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -536,7 +536,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/MobileSidebarDrawer.tsx (10)
 - tests/rls/security_definer_hardening.sql (10)
 - package.json (9)
-- src/pages/ContatoDetalhe.tsx (8)
+- src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (8)
 - docs/estado/06_INTEGRACOES.md (7)
 - e2e/gap-modules-smoke.spec.ts (7)
@@ -648,7 +648,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PR3_CLOSED_REFERENCE.md` — PR #3 — Fechado como referência histórica (28 linhas)
 - `docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md` — 🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM (883 linhas)
 - `docs/QA_ANALYSIS_REPORT.md` — 📋 Relatório de Análise QA - RelateIQ (377 linhas)
-- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (693 linhas)
+- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (694 linhas)
 - `docs/SECURITY.md` — SINGU CRM — Política de Segurança (83 linhas)
 - `docs/SIGNING_KEY_ROTATION.md` — Signing Key Rotation Runbook (79 linhas)
 - `docs/SYSTEM_EXCELLENCE_10_10.md` — 🏆 SINGU CRM — Estado de Excelência Técnica 10/10 (41 linhas)
@@ -664,6 +664,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `db0c586` chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)
+- 2026-12-11 `bdc616f` feat(contatos): playbooks sugeridos na ficha do contato (#669)
 - 2026-12-11 `77bef61` feat(empresa): registra interação e cria tarefa pela aba de interações (#667)
 - 2026-12-11 `5d189ca` feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)
 - 2026-12-11 `e4edc14` fix(scripts): testes removem o banco junto com o container (#655)
@@ -677,8 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `cf09242` chore(cron): consolida 4 crons internos de 5 para 15 minutos (#651)
 - 2026-12-11 `a75d96b` fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)
 - 2026-12-11 `807d3f8` fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)
-- 2026-12-11 `deb689e` feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)
-- 2026-12-11 `3c420d8` fix(e2e): reautentica quando a rota protegida cai em /auth (#644)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
