@@ -79,7 +79,7 @@ nomes aparecem em duas PRs cada.
   e a #695 é **redução estrita** da #663:
   - a #695 não tem o `REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER` nas três views
     (`vw_deals_full`, `vw_forecast_mensal`, `vw_pipeline_stats`) — sem ele as views continuam com
-    escrita herdada, que é exatamente o que o gate `tests/rls/views_negocio_tabela_viva.sql` e a edge
+    escrita herdada, que é exatamente o que o gate `views_negocio_tabela_viva.sql` (em `tests/rls/`) e a edge
     `external-data` (`USER_RLS_READ_ONLY_TABLES`) reprovam;
   - a #695 limita o laço de `_dormant` a tabelas com RLS desligada e deixa de fora RLS ligada sem
     policy nenhuma (`_dormant.company_tags` em produção, 11/12/2026).
