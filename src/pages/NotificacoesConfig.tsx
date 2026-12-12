@@ -5,6 +5,18 @@ import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { useNotificationPreferences, type Channel, type Urgency, type DigestMode } from '@/hooks/useNotificationPreferences';
+import {
+  useConfiguracoesDeNotificacao,
+  useSalvarConfiguracoesDeNotificacao,
+  type RemendoConfiguracoes,
+} from '@/hooks/useConfiguracoesDeNotificacao';
+import {
+  EventosQueAvisamCard,
+  JanelaDeEnvioCard,
+  ResumosSalvosCard,
+} from '@/components/notificacoes-eventos/ConfiguracoesDetalhadasCards';
+import { mensagemDeErroRelacionamento } from '@/hooks/useInteligenciaRelacionamento';
+import { toast } from 'sonner';
 
 const CHANNELS: { value: Channel; label: string }[] = [
   { value: 'in_app', label: 'No app' },
@@ -28,6 +40,17 @@ const DIGESTS: { value: DigestMode; label: string; desc: string }[] = [
 
 export default function NotificacoesConfig() {
   const { data, isLoading, save } = useNotificationPreferences();
+  // Segunda tabela, outro papel: `notification_settings` guarda os eventos, os dias, o fuso
+  // e os resumos do aviso do navegador. Estava no banco sem nenhum leitor.
+  const detalhadas = useConfiguracoesDeNotificacao();
+  const salvarDetalhadas = useSalvarConfiguracoesDeNotificacao();
+
+  const aoSalvarDetalhadas = (remendo: RemendoConfiguracoes): void => {
+    salvarDetalhadas.mutate(remendo, {
+      onSuccess: () => toast.success('Configuração salva'),
+      onError: (erro) => toast.error(mensagemDeErroRelacionamento(erro)),
+    });
+  };
 
   if (isLoading || !data) {
     return (
@@ -180,6 +203,30 @@ export default function NotificacoesConfig() {
           ))}
         </CardContent>
       </Card>
+
+      {detalhadas.data ? (
+        <>
+          <EventosQueAvisamCard
+            configuracoes={detalhadas.data}
+            salvando={salvarDetalhadas.isPending}
+            onSalvar={aoSalvarDetalhadas}
+          />
+          <ResumosSalvosCard
+            configuracoes={detalhadas.data}
+            salvando={salvarDetalhadas.isPending}
+            onSalvar={aoSalvarDetalhadas}
+          />
+          <JanelaDeEnvioCard
+            configuracoes={detalhadas.data}
+            salvando={salvarDetalhadas.isPending}
+            onSalvar={aoSalvarDetalhadas}
+          />
+        </>
+      ) : detalhadas.isError ? (
+        <p className="text-xs text-muted-foreground">
+          {mensagemDeErroRelacionamento(detalhadas.error)}
+        </p>
+      ) : null}
     </div>
   );
 }

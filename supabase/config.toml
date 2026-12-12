@@ -99,6 +99,9 @@ verify_jwt = false
 [functions.process-webhook-dlq]
 verify_jwt = false
 
+[functions.relatorios-agendados]
+verify_jwt = false
+
 [functions.retry-behavioral-profile]
 verify_jwt = false
 
