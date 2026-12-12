@@ -1,7 +1,8 @@
-import { Lightbulb, Target, Trophy, Info } from 'lucide-react';
+import { AlertCircle, Lightbulb, RefreshCw, Target, Trophy, Info } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 import { useCoachingSuggestions, usePerformanceBenchmark, type BenchmarkSide } from '@/hooks/useSellerCoaching';
 
 const PRIORITY_STYLES: Record<string, string> = {
@@ -28,6 +29,19 @@ const ROWS: Array<{ key: keyof BenchmarkSide; label: string; render: (v: number 
   { key: 'avg_cycle', label: 'Ciclo médio', render: v => fmtNumber(v, ' d') },
 ];
 
+function ErroCarregamento({ mensagem, onRetry }: { mensagem: string; onRetry: () => void }) {
+  return (
+    <div role="alert" className="text-center py-6">
+      <AlertCircle className="h-8 w-8 mx-auto mb-2 text-destructive" />
+      <p className="text-sm font-medium">{mensagem}</p>
+      <Button variant="outline" size="sm" className="mt-3 gap-1.5" onClick={onRetry}>
+        <RefreshCw className="h-3.5 w-3.5" />
+        Tentar novamente
+      </Button>
+    </div>
+  );
+}
+
 export function SellerCoachingPanel() {
   const coaching = useCoachingSuggestions();
   const benchmark = usePerformanceBenchmark();
@@ -44,6 +58,10 @@ export function SellerCoachingPanel() {
   const suggestions = coaching.data ?? [];
   const bench = benchmark.data;
   const hasTeamBase = !!bench && Object.values(bench.team_avg ?? {}).some(v => v !== null && v !== undefined);
+  const tentarNovamente = () => {
+    if (coaching.isError) void coaching.refetch();
+    if (benchmark.isError) void benchmark.refetch();
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -58,7 +76,12 @@ export function SellerCoachingPanel() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          {suggestions.length === 0 ? (
+          {coaching.isError ? (
+            <ErroCarregamento
+              mensagem="Não foi possível carregar as recomendações de coaching."
+              onRetry={tentarNovamente}
+            />
+          ) : suggestions.length === 0 ? (
             <div className="text-center py-6 text-muted-foreground">
               <Target className="h-8 w-8 mx-auto mb-2 opacity-50" />
               <p className="text-sm font-medium">Sem recomendações no momento</p>
@@ -92,7 +115,12 @@ export function SellerCoachingPanel() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          {bench ? (
+          {benchmark.isError ? (
+            <ErroCarregamento
+              mensagem="Não foi possível carregar o comparativo com o time."
+              onRetry={tentarNovamente}
+            />
+          ) : bench ? (
             <>
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-lg border p-2.5 text-center">
