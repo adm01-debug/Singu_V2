@@ -2,7 +2,7 @@
 --   1) search_path travado em TODO DEFINER
 --   2) DEFINER exposto a `anon` NUNCA pode usar auth.uid() (padrão inseguro:
 --      anon sem JWT resulta em auth.uid() = NULL e escreve linhas órfãs)
---   3) Baseline: 174 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
+--   3) Baseline: 177 DEFINERs (ajuste consciente aqui + docs/qa/security-definer-audit.md)
 
 BEGIN;
 
@@ -56,13 +56,17 @@ BEGIN
   -- em 2026-12-10: 167, +7 com o painel do barramento (20261209123000_barramento_painel_rpc:
   -- eventos_painel_resumo/destinos/fila/entrada, eventos_reenfileirar, eventos_destino_salvar/
   -- ativar -- todos admin-only) = 174 (ver docs/qa/security-definer-audit.md).
-  RAISE NOTICE 'DEFINER total = % (baseline 174).', total;
+  -- +3 com a busca semântica (20261212190000_busca_semantica_nao_derruba_o_gate: as três
+  -- search_*_semantic saíram de INVOKER para DEFINER porque a avaliação da policy de `contacts`
+  -- estourava o limite de profundidade dentro da consulta). Todas com search_path travado, sem
+  -- EXECUTE para anon, e com p_user_id amarrado a auth.uid() na primeira condição do WHERE.
+  RAISE NOTICE 'DEFINER total = % (baseline 177).', total;
 
-  IF total <> 174 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 174; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 177 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 177; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 174/174 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 177/177 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;

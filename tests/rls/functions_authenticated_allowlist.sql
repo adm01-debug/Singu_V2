@@ -123,6 +123,17 @@ INSERT INTO _definer_auth(sig) VALUES
   ('fn_vendas_registrar_pergunta(p_sale uuid, p_question text)'),
   ('fn_vendas_responder_pergunta(p_id uuid, p_response text)'),
   ('fn_vendas_metricas_categoria_recalcular(p_data date)');
+-- Busca semântica (20261212190000_busca_semantica_nao_derruba_o_gate): as três saíram de INVOKER
+-- para DEFINER porque a avaliação das policies de `contacts` estourava o limite de profundidade
+-- dentro da consulta ("infinite recursion detected in policy"). A fronteira continua no usuário:
+-- p_user_id só vale se for auth.uid() (service_role segue passando) e o filtro user_id = p_user_id
+-- fica na consulta, então nem authenticated nem service_role leem carteira de outro. O que importa
+-- aqui é: anon não executa (testado acima) e o teste de isolamento de busca_semantica.sql prova que
+-- passar o p_user_id do dono não devolve linha dele.
+INSERT INTO _definer_auth(sig) VALUES
+  ('search_contacts_semantic(p_user_id uuid, p_query text, p_limit integer, p_min_similarity real)'),
+  ('search_companies_semantic(p_user_id uuid, p_query text, p_limit integer, p_min_similarity real)'),
+  ('search_interactions_semantic(p_user_id uuid, p_query text, p_limit integer, p_min_similarity real)');
 -- Retenção LGPD fica FORA da allowlist de propósito: apply_retention_policies(p_dry_run boolean)
 -- é destrutiva e roda por cron; 20261203120500 a revogou de anon/authenticated e só o
 -- service_role executa. Se alguém conceder EXECUTE a authenticated, este teste falha.
