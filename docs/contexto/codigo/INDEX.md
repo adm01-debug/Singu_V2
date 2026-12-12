@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `02ade48313affc4aebfbcdd34b18c5fb15f5cba4` (2026-12-11T14:24:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e4edc14583899be71a001d31a226cc9180aef55c` (2026-12-11T14:26:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -519,7 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34885 nós · 56432 arestas · 3636 comunidades · grafo do commit `02ade483`
+- 34885 nós · 56432 arestas · 3636 comunidades · grafo do commit `e4edc145`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (530), ref_types (435), lucide-react (416), functions/_shared/auth.ts (362), Iniciado e parado no meio (360) (361), ref_lib (327), react-router-dom (274), framer-motion (272), Planejado, nunca iniciado (263) (264), date-fns (261)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `e4edc14` fix(scripts): testes removem o banco junto com o container (#655)
 - 2026-12-11 `02ade48` chore: atualiza dependencias minor/patch (absorve #629) (#657)
 - 2026-12-11 `7bc106e` fix: automacao Bitrix manual (rebase de #600) (#656)
 - 2026-12-11 `ff1a2cc` feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `3c420d8` fix(e2e): reautentica quando a rota protegida cai em /auth (#644)
 - 2026-12-11 `bbee934` fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)
 - 2026-12-10 `8d37c30` fix(interacoes): tira a opção de excluir interação da tela (#643)
-- 2026-12-10 `11f8c3d` fix(e2e): espera a rota montar em vez do evento load (#640)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "02ade48313affc4aebfbcdd34b18c5fb15f5cba4",
+  "sha": "e4edc14583899be71a001d31a226cc9180aef55c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-11 17:38 UTC",
+  "generated_at": "2026-12-12 01:16 UTC",
   "files_total": 4884,
   "code_files": 4377,
   "code_lines": 604091
@@ -479359,10 +479359,20 @@
   }
  },
  "git": {
-  "sha": "02ade48313affc4aebfbcdd34b18c5fb15f5cba4",
+  "sha": "e4edc14583899be71a001d31a226cc9180aef55c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "e4edc14",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(scripts): testes removem o banco junto com o container (#655)",
+    "files": [
+     "scripts/migration/dr/replay-from-empty.sh",
+     "tests/rbac/run.sh"
+    ]
+   },
    {
     "sha": "02ade48",
     "date": "2026-12-11",
@@ -479981,116 +479991,6 @@
      "scripts/conversas/test_gravar_conversas.py",
      "scripts/conversas/test_ia_conversas.py"
     ]
-   },
-   {
-    "sha": "20e059e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat: absorve branch orfa festive-cannon (carteira, relatorios, cards, tabelas) (#616)",
-    "files": [
-     "scripts/orphan-modules-baseline.json",
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/components/admin/AdminCamposModelos.tsx",
-     "src/components/alerts/AlertasPendentesPanel.tsx",
-     "src/components/company-detail/CompanyAgendaCard.tsx",
-     "src/components/company-detail/CompanyCommercialActionsCard.tsx",
-     "src/components/company-detail/CompanyDealItemForm.tsx",
-     "src/components/company-detail/CompanyQuickActionsPanel.tsx",
-     "src/components/company-detail/CompanyStructureCard.tsx",
-     "src/components/contact-detail/ContactNotesPanel.tsx",
-     "src/components/contact-detail/InteractionSummariesPanel.tsx",
-     "src/components/contact-detail/NeuroPnlSessionsPanel.tsx",
-     "src/components/contact-detail/index.ts",
-     "src/components/crm/NextBestAction.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx",
-     "src/components/layout/pageTitles.ts",
-     "src/components/marketing/MarketingRoiPanel.tsx",
-     "src/components/nlp/NLPFeedbackPanel.tsx",
-     "src/components/nurturing/NurturingEnrollmentsPanel.tsx",
-     "src/components/relatorios/FiltroRelatorio.tsx",
-     "src/components/relatorios/ResultadoObjeto.tsx",
-     "src/components/security/CityWhitelistManager.tsx",
-     "src/components/territories/TerritoryAssigneesDialog.tsx",
-     "src/components/vendas/ClientesAvulsosPanel.tsx",
-     "src/components/vendas/SalesTasksPanel.tsx",
-     "src/domain/__tests__/carteiraAdminSchema.test.ts",
-     "src/domain/relatoriosAuto.json",
-     "src/domain/relatoriosCatalogo.test.ts",
-     "src/domain/relatoriosCatalogo.ts",
-     "src/hooks/__tests__/alertasPendentes.test.ts",
-     "src/hooks/__tests__/carteiraAdmin.test.ts",
-     "src/hooks/__tests__/cityWhitelist.test.ts",
-     "src/hooks/__tests__/clientesAvulsos.test.ts",
-     "src/hooks/__tests__/companyAgenda.test.ts",
-     "src/hooks/__tests__/companyAgendaHooks.test.tsx",
-     "src/hooks/__tests__/companyCommercial.test.ts",
-     "src/hooks/__tests__/companyCommercialHooks.test.tsx",
-     "src/hooks/__tests__/companyQuickActions.test.ts",
-     "src/hooks/__tests__/companyQuickActionsHooks.test.tsx",
-     "src/hooks/__tests__/companyStructure.test.ts",
-     "src/hooks/__tests__/companyStructureHooks.test.tsx",
-     "src/hooks/__tests__/contactNotes.test.ts",
-     "src/hooks/__tests__/empresasExcluidas.test.ts",
-     "src/hooks/__tests__/interactionSummaries.test.ts",
-     "src/hooks/__tests__/lixeiraAlertas.test.ts",
-     "src/hooks/__tests__/marketingRoi.test.ts",
-     "src/hooks/__tests__/neuroPnlSessions.test.ts",
-     "src/hooks/__tests__/nlpFeedback.test.ts",
-     "src/hooks/__tests__/nurturingEnrollments.test.ts",
-     "src/hooks/__tests__/orphanTablesRules.test.ts",
-     "src/hooks/__tests__/productNovelties.test.ts",
-     "src/hooks/__tests__/recommendationLog.test.ts",
-     "src/hooks/__tests__/revisaoCorrecoes.test.ts",
-     "src/hooks/__tests__/salesTasks.test.ts",
-     "src/hooks/__tests__/stubSupabase.ts",
-     "src/hooks/__tests__/territoryAssignments.test.ts",
-     "src/hooks/__tests__/territoryAssignmentsHooks.test.tsx",
-     "src/hooks/__tests__/vendasLegado.test.ts",
-     "src/hooks/useAlertasPendentes.ts",
-     "src/hooks/useBibliotecaRelatorios.ts",
-     "src/hooks/useCarteiraAdmin.ts",
-     "src/hooks/useCityWhitelist.ts",
-     "src/hooks/useClientesAvulsos.ts",
-     "src/hooks/useCompanyAgenda.ts",
-     "src/hooks/useCompanyCommercialActions.ts",
-     "src/hooks/useCompanyQuickActions.ts",
-     "src/hooks/useCompanyStructure.ts",
-     "src/hooks/useContactNotes.ts",
-     "src/hooks/useEmpresasExcluidas.ts",
-     "src/hooks/useInteractionSummaries.ts",
-     "src/hooks/useMFAGuard.test.tsx",
-     "src/hooks/useMarketingRoi.ts",
-     "src/hooks/useNeuroPnlSessions.ts",
-     "src/hooks/useNlpFeedback.ts",
-     "src/hooks/useNurturingEnrollments.ts",
-     "src/hooks/useNurturingExecutions.ts",
-     "src/hooks/useProductNovelties.ts",
-     "src/hooks/useRecommendationLog.ts",
-     "src/hooks/useSalesTasks.ts",
-     "src/hooks/useTerritoryAssignments.ts",
-     "src/lib/__tests__/erroDeRegra.test.ts",
-     "src/lib/erroDeRegra.ts",
-     "src/pages/AdminCarteira.tsx",
-     "src/pages/BibliotecaRelatorios.tsx",
-     "src/pages/ContatoDetalhe.errors.test.tsx",
-     "src/pages/ContatoDetalhe.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "src/pages/Empresas.tsx",
-     "src/pages/EmpresasLixeira.tsx",
-     "src/pages/MarketingHub.tsx",
-     "src/pages/NLPAnalytics.tsx",
-     "src/pages/Notificacoes.tsx",
-     "src/pages/NovidadesProdutos.tsx",
-     "src/pages/Nurturing.tsx",
-     "src/pages/Security.tsx",
-     "src/pages/TarefasVendas.tsx",
-     "src/pages/Territorios.tsx",
-     "supabase/functions/_shared/carteira-admin-schema.ts",
-     "supabase/functions/carteira-admin/index.ts",
-     "tsconfig.app.json"
-    ]
    }
   ],
   "hot_files": [
@@ -480155,24 +480055,24 @@
     2
    ],
    [
-    "scripts/orphan-modules-baseline.json",
-    2
+    "scripts/migration/dr/replay-from-empty.sh",
+    1
    ],
    [
-    "src/app/AppRoutes.tsx",
-    2
+    "tests/rbac/run.sh",
+    1
    ],
    [
-    "src/app/lazyPages.tsx",
-    2
+    "package-lock.json",
+    1
    ],
    [
-    "src/components/company-detail/CompanyQuickActionsPanel.tsx",
-    2
+    "package.json",
+    1
    ],
    [
-    "src/components/company-detail/CompanyStructureCard.tsx",
-    2
+    "scripts/bitrix/cadastro_bitrix_gravacao.py",
+    1
    ]
   ]
  }
