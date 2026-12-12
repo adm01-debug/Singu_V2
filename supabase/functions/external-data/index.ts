@@ -1,4 +1,4 @@
-import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, isAllowedRpc, isAllowedTable } from "./tables.ts";
+import { GLOBAL_READ_ONLY_TABLES, USER_RLS_READ_ONLY_TABLES, USER_WRITABLE_TABLES, isAllowedRpc, isAllowedTable } from "./tables.ts";
 import { getExternalClient, getUserScopedClient, hasAdminRole, hasRelationAccess, userScopedUnavailableReason } from "./database.ts";
 import { handleMutation } from "./mutations.ts";
 import { withAuthOrServiceRole, jsonError, jsonOk, handleCorsAndMethod, guardBody, isServiceRoleCaller, resolveCors } from "../_shared/auth.ts";
@@ -271,7 +271,7 @@ Deno.serve(async (req) => {
     if (GLOBAL_READ_ONLY_TABLES.has(table) && operation !== 'select') {
       return jsonError('Global metrics are read-only', 405, req);
     }
-    if (!isSvc && USER_RLS_READ_ONLY_TABLES.has(table) && operation !== 'select') {
+    if (!isSvc && USER_RLS_READ_ONLY_TABLES.has(table) && !USER_WRITABLE_TABLES.has(table) && operation !== 'select') {
       return jsonError('O legado comercial aceita somente leitura nesta sessão', 405, req);
     }
 
