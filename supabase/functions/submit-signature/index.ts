@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
       const { error } = await supabase
         .from("document_signatures")
         .update({
-          status: "declined",
+          status: "rejected",
           declined_at: new Date().toISOString(),
           declined_reason: declined_reason ?? "Recusado pelo signatário",
         })
