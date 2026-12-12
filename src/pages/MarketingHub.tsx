@@ -26,6 +26,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { MarketingRoiPanel } from '@/components/marketing/MarketingRoiPanel';
+import { useMarketingRoi } from '@/hooks/useMarketingRoi';
+import { agregarInvestimento } from '@/lib/marketingInvestimento';
 
 const slugify = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
@@ -43,6 +45,7 @@ export default function MarketingHub() {
   const [newFormName, setNewFormName] = useState('');
   const [newMagnetTitle, setNewMagnetTitle] = useState('');
   const [novoMagnetAberto, setNovoMagnetAberto] = useState(false);
+  const [abaAtiva, setAbaAtiva] = useState('overview');
 
   const [attDealId, setAttDealId] = useState('');
   const [attModel, setAttModel] = useState<AttributionModel>('linear');
@@ -53,15 +56,13 @@ export default function MarketingHub() {
     const { data: funnel = [] } = useMarketingFunnel();
     const { data: behaviorInsights } = useMarketingBehavioralInsights();
     const { data: campaignStats = [] } = useMarketingCampaignStats();
-    const campaign = campaignStats.reduce((acc, s) => ({
-      spend: acc.spend + (Number(s.spend) || 0),
-      revenue: acc.revenue + (Number(s.revenue) || 0),
-      submissions: acc.submissions + (Number(s.submissions) || 0),
-      conversions: acc.conversions + (Number(s.conversions) || 0),
-    }), { spend: 0, revenue: 0, submissions: 0, conversions: 0 });
-    const cpl = campaign.submissions > 0 ? campaign.spend / campaign.submissions : null;
-    const cac = campaign.conversions > 0 ? campaign.spend / campaign.conversions : null;
-    const ltv = campaign.conversions > 0 ? campaign.revenue / campaign.conversions : null;
+    const { data: roiPorCanal = [], isLoading: carregandoRoi } = useMarketingRoi();
+    const roiLancado = roiPorCanal.some(r => Number(r.investment) > 0);
+    const campaign = agregarInvestimento(campaignStats, roiLancado ? roiPorCanal : []);
+    const cpl = campaign.leads > 0 ? campaign.spend / campaign.leads : null;
+    const cac = campaign.conversoes > 0 ? campaign.spend / campaign.conversoes : null;
+    const ltv = campaign.conversoes > 0 ? campaign.revenue / campaign.conversoes : null;
+    const roi = campaign.spend > 0 ? campaign.revenue / campaign.spend : null;
     const fmtBRL = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
    const copyUrl = (slug: string, prefix: 'f' | 'lm' | 'lp') => {
@@ -110,7 +111,7 @@ export default function MarketingHub() {
          </div>
        </div>
 
-       <Tabs defaultValue="overview" className="space-y-6">
+       <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="space-y-6">
          <div className="flex overflow-x-auto pb-1 -mx-2 px-2 scrollbar-none">
            <TabsList className="flex-nowrap bg-muted/50 p-1">
              <TabsTrigger value="overview" className="gap-2 px-4"><Layout className="w-4 h-4" /> Overview</TabsTrigger>
@@ -278,10 +279,22 @@ export default function MarketingHub() {
                           <p className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">LTV Sugerido</p>
                           <p className="text-2xl font-bold">{ltv !== null ? fmtBRL(ltv) : '—'}</p>
                         </div>
+                        <div className="p-4 rounded-xl bg-sky-500/5 border border-sky-500/10">
+                          <p className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">Retorno sobre investimento</p>
+                          <p className="text-2xl font-bold">{roi !== null ? `${roi.toFixed(2).replace('.', ',')}x` : '—'}</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          Baseado em {campaign.origem} · {fmtBRL(campaign.spend)} investidos, {campaign.leads} leads e {campaign.conversoes} conversões
+                        </p>
                       </>
+                    ) : carregandoRoi ? (
+                      <div className="h-[120px] flex items-center justify-center text-muted-foreground text-sm gap-2">
+                        <Loader2 className="w-4 h-4 animate-spin" /> Carregando investimento...
+                      </div>
                     ) : (
-                      <div className="h-[120px] flex items-center justify-center text-muted-foreground text-sm border-2 border-dashed rounded-lg text-center px-4">
-                        Sem campanhas registradas. Vincule investimento em Formulários e Magnets para ver CPL, CAC e LTV reais.
+                      <div className="h-[120px] flex flex-col items-center justify-center text-muted-foreground text-sm border-2 border-dashed rounded-lg text-center px-4 gap-2">
+                        <span>Nenhum investimento lançado. Registre na aba “ROI por canal” para ver CPL, CAC, LTV e retorno reais.</span>
+                        <Button size="sm" variant="outline" onClick={() => setAbaAtiva('roi')}>Lançar investimento</Button>
                       </div>
                     )}
                   </div>
