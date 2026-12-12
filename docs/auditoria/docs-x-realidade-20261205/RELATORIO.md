@@ -217,7 +217,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:382, docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md:58, AUDITORIA_COMPLETA_SISTEMA.md:219
 - Status declarado nos docs: CONFLITO: PLANEJADO diz abandonado (componente não montado); SEG-033 diz montado mas sem produtor (parcial); AUDITORIA_COMPLETA planejado.
 - Evidência: Produção: crm_consent_audit_logs tem RLS ligado e uma única policy, 'Users can insert their own consent logs' (INSERT). Não há policy SELECT, então o ConsentAuditLog.tsx (from('crm_consent_audit_logs'), linha 22), montado em ContactBehavioralTab e ContactBehaviorExtended, nunca consegue ler linha alguma, mesmo com dados. count(*) = 0 e nenhuma origem (formulário, WhatsApp, opt-out) grava consentimento.
-- O que falta: Policy SELECT (dono/admin). Gravação de consentimento em submit_public_form, evolution-webhook e opt-out. Fluxo de revogação e exclusão.
+- O que falta: Policy SELECT (dono/admin) e gravação nos formulários públicos. **parcialmente resolvido** (2026-12-12): o evolution-webhook passou a gravar a revogação quando o contato responde com um termo de descadastro (PARAR, SAIR, DESCADASTRAR, REMOVER, CANCELAR, STOP, UNSUBSCRIBE) — linha `marketing_whatsapp` / `revoked` / origem `whatsapp_optout`, sem apagar o histórico; e a UI já tem o produtor manual (ConsentRegisterDialog). Falta ainda a policy SELECT em produção (`crm_consent_audit_logs`) e a captura em `submit_public_form`, que hoje não cria contato.
 
 ### SEGU-149 · [alto] Backend linter sem CRITICAL/HIGH
 - Fontes: docs/qa/CERTIFICATION_10_10.md:17

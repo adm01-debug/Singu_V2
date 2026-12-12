@@ -1,4 +1,5 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
+import { buildOptOutConsentRow, detectOptOutKeyword } from "../_shared/consent-log.ts";
 import { jsonResponse, findContactByPhone, type SupabaseAdminClient } from "./helpers.ts";
 import { readEventData, requireMessageData, requireMessageKey, messageUpdateData, sendMessageData } from "./payload.ts";
 
@@ -70,6 +71,26 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
 
   // Busca contato local, depois externo; cria se necessário
   const { contactId, userId, companyId, source } = await findContactByPhone(supabase, phoneNumber || '', ownerId);
+
+  // SEGU-077: pedido de descadastro pelo próprio contato vira fato no log LGPD.
+  // Só mensagem recebida e só quando o termo é exatamente a palavra-chave.
+  if (!isFromMe && contactId && userId && messageType === 'text') {
+    const optOutKeyword = detectOptOutKeyword(messageContent);
+    if (optOutKeyword) {
+      await bestEffortWrite(
+        supabase.from('crm_consent_audit_logs').insert(
+          buildOptOutConsentRow({
+            userId,
+            contactId,
+            keyword: optOutKeyword,
+            instance,
+            phone: phoneNumber ?? null,
+          }) as never,
+        ),
+        'consent opt-out insert error:',
+      );
+    }
+  }
 
   // Ingestião de mensagens, vínculo com empresa e tratamento de áudio
   let dbMessageId: string | null = null;
