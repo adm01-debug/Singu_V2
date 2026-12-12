@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(rls): busca semântica para de derrubar o gate de RLS (#740)",
+   "fix(e2e): login recua entre tentativas quando o gateway responde 502/504 (#729)",
+   "docs(auditoria): reconciliação byte a byte das 102 PRs fechadas e das 29 branches sem PR (#742)",
    "feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)",
-   "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)",
-   "feat: liga o motor de relacionamento, o catalogo de gatilhos e as orfas fatia 2 na UI (#694)",
-   "feat(db): compartilhamento de contato passa a valer e historico le o log vivo (#701)",
-   "fix(time): painel do time soma pelos campos e status reais do negocio (#693)"
+   "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)"
   ]
  },
  "pr_template": null,

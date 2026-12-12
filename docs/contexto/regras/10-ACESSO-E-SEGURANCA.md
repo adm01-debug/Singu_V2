@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86f51ab120` · branch `main` · 2026-12-12 21:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b32b32814` · branch `main` · 2026-12-12 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -10,7 +10,7 @@
 - Tabelas de perfil/permissão: `sales_team_members`, `campaign_members`, `economic_group_members`, `user_roles`, `permissions`, `role_permissions`
 - Colunas de perfil: `ai_chat_messages.role` (text NOT NULL CHECK (role IN ('user','assistant','system','function','tool'))), `contacts.role` (TEXT CHECK (role IN ('owner', 'manager', 'buyer', 'contact', 'decision_maker', 'influencer')) DEFAULT 'contact'), `entity_relationships.role` (public.entity_relationship_role NOT NULL), `sales_team_members.role` (text NOT NULL CHECK (role IN ('sdr','closer','manager','admin'))), `workspace_accounts.is_admin` (bool NOT NULL DEFAULT false), `economic_group_members.role` (text DEFAULT 'member'::text), `salespeople.role` (public.salesperson_role NOT NULL DEFAULT 'hybrid'), `user_roles.role` (app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `chat_messages.role` (TEXT NOT NULL CHECK (role IN ('user','assistant')))
 - Claims do JWT usados em políticas/funções: `aal`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `fn_chave_pix_tem_papel`, `fn_contato_de_empresa_reprovada_ic`, `fn_eh_gestor_ou_admin`, `fn_eh_inteligencia_comercial`, `fn_empresa_reprovada_ic`, `fn_pode_ver_reprovadas_ic`, `fn_usuario_app_id`, `fn_vendas_meu_vendedor`, `has_role`, `has_role_interno`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `user_can_access_contact`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `fn_chave_pix_tem_papel`, `fn_contato_de_empresa_reprovada_ic`, `fn_eh_gestor_ou_admin`, `fn_eh_inteligencia_comercial`, `fn_empresa_reprovada_ic`, `fn_pode_ver_reprovadas_ic`, `fn_sou_dono_do_contato`, `fn_usuario_app_id`, `fn_vendas_meu_vendedor`, `has_role`, `has_role_interno`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `user_can_access_contact`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 556 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 558 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -472,7 +472,7 @@
 - `supabase/functions/external-data/actor-writes_test.ts`
 - `supabase/functions/external-data/audit.ts`
 - `supabase/functions/external-data/database.ts`
-- … +406 (lista completa em `context.json`)
+- … +408 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -604,6 +604,7 @@
 - `fn_sales_historico_estagio`
 - `fn_set_novelty_updated_at`
 - `fn_sm_promote_images_to_gold`
+- `fn_sou_dono_do_contato`
 - `fn_sync_novelty_to_product`
 - `fn_usuario_app_id`
 - `fn_valida_dominio_signup`
@@ -720,9 +721,12 @@
 - `rodizio_definir_liberado`
 - `rollback_v6_enforcement`
 - `sdr_qualificar_cliente`
+- `search_companies_semantic`
 - `search_contact_messages_semantic`
 - `search_contacts_advanced`
 - `search_contacts_by_nlp`
+- `search_contacts_semantic`
+- `search_interactions_semantic`
 - `search_messages_hybrid`
 - `search_messages_hybrid_v2`
 - `seed_conversation_topics`
@@ -978,7 +982,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select,insert,delete,update | `closing_moment_analysis`, `contact_trigger_preferences`, `contact_values`, `digest_history`, `emotional_trend_snapshots`, `leads`, `notification_settings`, `objections`, `pre_contact_briefings`, `satisfaction_scores`, `smart_reminders`, `trigger_usage_log`, `user_disc_profile` |
 | grant | authenticated | select,maintain | `vw_cliente_completo`, `vw_cooperativas_estrutura`, `vw_empresa_historico_completo`, `vw_empresas_hierarquia`, `vw_recommended_scripts`, `vw_reframe_suggestions`, `vw_status_clientes`, `vw_timeline_cliente`, `vw_workspace_overview` |
 | grant | authenticated | update, delete | `rfm_history` |
-| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +809 |
+| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +813 |
 | grant | authenticated, service_role | select | `vw_rodizio_carga_closers`, `vw_rodizio_carga_sdrs`, `vw_rodizio_execucoes`, `vw_rodizio_bloqueios`, `vw_rodizio_kpis`, `vw_rodizio_execucoes`, `vw_singu_data_health`, `_dormant.inactivity_alerts`, `vw_cooperativa_indicadores_atual`, `vw_company_regime_atual` |
 | grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +412 |
 | grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +316 |
@@ -992,7 +996,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | all | `_migration_schema_snapshot`, `zapp_history.get_runtime_secret`, `get_connection_metrics`, `cleanup_behavioral_regen_queue`, `cleanup_simulated_alerts`, `assert_self_user_id`, `assert_self_user_id`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_self_user_id`, `assert_self_user_id` … +26 |
 | revoke | PUBLIC | execute | `execute_readonly_query`, `handle_new_user`, `publish_mtta_sla_breach_alert`, `execute_readonly_query`, `claim_validation_batch`, `claim_regen_batch`, `net`, `net`, `update_company_fields`, `update_company_fields`, `execute_readonly_query`, `execute_readonly_query` |
 | revoke | PUBLIC | select | `mv_daily_kpis`, `mv_daily_stats`, `mv_daily_kpis`, `mv_daily_stats` |
-| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +86 |
+| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +90 |
 | revoke | PUBLIC, anon | execute | `ensure_audit_log_partition`, `ensure_audit_log_partition`, `get_ai_gateway_health`, `has_role`, `ativar_cliente`, `inativar_cliente`, `transferir_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `search_companies`, `search_contacts`, `rodizio_sugerir_distribuicao`, `rodizio_sugerir_distribuicao` |
 | revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +147 |
 | revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd` |

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1275,
+ "migrations": 1277,
  "seeds": [],
  "avisos": [
   "398 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -876,6 +876,7 @@
   "fn_segmento_cliente",
   "fn_set_novelty_updated_at",
   "fn_sm_promote_images_to_gold",
+  "fn_sou_dono_do_contato",
   "fn_supplier_bulk_recalc",
   "fn_supplier_cron_endpoint",
   "fn_supplier_daily_check",
