@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db8539f752` · branch `main` · 2026-12-12 04:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6164c534a` · branch `main` · 2026-12-12 05:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6265,7 +6265,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4557 testes em 405 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4562 testes em 406 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6539,6 +6539,7 @@ _nenhum item encontrado_
 | `src/lib/externalData.canonical-rpc.test.ts` | 5 | RPC RFM no banco canônico · envia um lote maior que 128 KiB em uma única chamada autenticada ao banco · propaga a recusa do banco sem confirmar persistência · não envia a chave pública como autenticação de usuário … |
 | `src/lib/externalSearchFilter.contract.test.ts` | 5 | Busca composta pelo proxy externo · preserva a busca legada por frase inteira · exige todas as palavras, aceitando partes distribuídas entre nome e sobrenome · preserva nomes compostos e normaliza espaços, tabulação e quebra de linha … |
 | `src/lib/pushNotifications.vapid.test.ts` | 5 | VAPID próprio · o código não carrega mais a chave de exemplo da web-push · assinatura feita com a chave de exemplo: cancela, reassina com a chave atual, grava a nova e SÓ então apaga a velha · assinatura já com a chave atual não é tocada; navegador que não informa a chave também não … |
+| `src/lib/searchUrlSync.test.ts` | 5 | withSearchTerm · grava o termo em ?q= · preserva os outros parâmetros da rota · remove o ?q= quando o termo é apagado, mantendo o resto … |
 | `src/lib/__tests__/leadScoreContract.test.ts` | 5 | persistência canônica da pontuação de leads · traduz %s e preserva leitura de %s · persiste inteiros, timestamps e factors sem aliases inexistentes · rejeita categoria e pontuação inválidas antes de gravar … |
 | `src/lib/__tests__/rpcPlanDiff.test.ts` | 5 | rpcPlanDiff · lineariza a árvore com caminhos estáveis · tolera payloads inválidos · detecta regressão de Index Scan para Seq Scan … |
 | `src/pages/Empresas.errors.test.tsx` | 5 | erros de consulta na carteira de empresas · permite limpar uma pesquisa que falhou sem registros em cache · distingue erro sem dados de carteira vazia e permite recuperar a consulta · preserva empresas confirmadas e avisa sobre falha na atualização … |
@@ -6568,8 +6569,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/productNovelties.test.ts` | 4 | novidades de produto · ativa e dentro do prazo está no ar · dias restantes com teto em zero e null sem prazo · ordena destaques primeiro e depois as mais recentes |
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
-| `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
-| … +105 linhas — lista completa em `context.json` | | |
+| … +106 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

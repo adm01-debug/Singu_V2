@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 449,
+ "total": 450,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 25,
-  "unit": 348
+  "unit": 349
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 159
+   "arquivos": 160
   },
   {
    "padrao": "outro",
@@ -3591,6 +3591,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/searchUrlSync.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "src/lib/searchUrlSync.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/systemHealth.test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -4434,6 +4443,7 @@
   "src/lib/rpcPlanDiff.ts": 1,
   "src/lib/sanitize.ts": 1,
   "src/lib/searchPrefixes.ts": 1,
+  "src/lib/searchUrlSync.ts": 1,
   "src/lib/socialPlatform.ts": 1,
   "src/lib/systemHealth.ts": 1,
   "src/lib/triggerPlaybook.ts": 1,

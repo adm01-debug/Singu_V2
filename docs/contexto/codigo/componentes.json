@@ -15587,7 +15587,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 624,
+   "linhas": 634,
    "dominio": "components/search",
    "hooks_locais": [
     "useAuth",

@@ -8143,6 +8143,7 @@
    "src/lib/logger.ts",
    "src/lib/recentItems.ts",
    "src/lib/searchPrefixes.ts",
+   "src/lib/searchUrlSync.ts",
    "src/lib/utils.ts",
    "src/lib/uxSignals.ts"
   ],

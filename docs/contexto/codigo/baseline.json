@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db8539f7527e01577c3ff70f7092646904f9ff0f",
+  "commit": "f6164c534a9909dad4b0bf076dfdf5b62cadf501",
   "branch": "main",
-  "data_commit": "2026-12-12T00:57:24-03:00",
+  "data_commit": "2026-12-12T02:20:06-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6164c5",
+    "data": "2026-12-12",
+    "assunto": "feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)"
+   },
    {
     "sha": "db8539f",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a4141be",
     "data": "2026-12-10",
     "assunto": "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)"
-   },
-   {
-    "sha": "2fe56fc",
-    "data": "2026-12-10",
-    "assunto": "ci(rls): destrava o gate com lock unico e matriz transacional (#638)"
    }
   ],
-  "arquivos_mudados_7d": 1180,
+  "arquivos_mudados_7d": 1182,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4786,
-  "arquivos_codigo": 2910,
-  "linhas_codigo": 508814,
+  "arquivos_total": 4788,
+  "arquivos_codigo": 2912,
+  "linhas_codigo": 508865,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 449,
+  "testes": 450,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 180
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1212,
-   "linhas": 172804
+   "linhas": 172814
   },
   "src/config": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 70009
   },
   "src/lib": {
-   "arquivos": 136,
-   "linhas": 11091
+   "arquivos": 138,
+   "linhas": 11132
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -885,12 +885,12 @@
    "linhas": 635
   },
   {
-   "arquivo": "src/data/copywritingData.ts",
-   "linhas": 628
+   "arquivo": "src/components/search/GlobalSearch.tsx",
+   "linhas": 634
   },
   {
-   "arquivo": "src/components/search/GlobalSearch.tsx",
-   "linhas": 624
+   "arquivo": "src/data/copywritingData.ts",
+   "linhas": 628
   },
   {
    "arquivo": "src/data/sleightOfMouth.ts",

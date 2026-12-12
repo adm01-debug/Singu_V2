@@ -16,13 +16,13 @@
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (91)",
+   "src/lib (92)",
    "src/data (46)",
    "scripts/bitrix (17)"
   ],
   "testes": [
    "co-localizado (__tests__) (217)",
-   "co-localizado (*.test) (159)",
+   "co-localizado (*.test) (160)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)",
    "fix(ux): upload de presets de busca acessivel por teclado (#681)",
    "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)",
    "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)",
-   "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
-   "feat(contatos): playbooks sugeridos na ficha do contato (#669)"
+   "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)"
   ]
  },
  "pr_template": null,
