@@ -2,7 +2,7 @@
  * Painel do barramento de eventos (outbox/inbox do kit promo-tarefas).
  *
  * Toda leitura e toda escrita passa por uma das 7 funções `eventos_*` criadas em
- * supabase/migrations/20261209120000_barramento_painel_rpc.sql. Nenhuma delas é
+ * supabase/migrations/20261212120000_barramento_painel_rpc.sql. Nenhuma delas é
  * `.from('outbox')`: as tabelas do barramento não têm privilégio para `authenticated`
  * (medido: 16 asserções em B1/B2 da bateria local), então a única porta é a RPC —
  * e cada RPC exige papel admin na primeira linha do corpo.
