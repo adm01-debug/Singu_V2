@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "618ab6e6fc983fc5b78ae1dc551726d56a949863",
+  "commit": "9398c91169d43849a180fccccf02f3751e301bf9",
   "branch": "main",
-  "data_commit": "2026-12-12T15:46:02-03:00",
+  "data_commit": "2026-12-12T17:07:28-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9398c91",
+    "data": "2026-12-12",
+    "assunto": "fix(time): painel do time soma pelos campos e status reais do negocio (#693)"
+   },
    {
     "sha": "618ab6e",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a75d96b",
     "data": "2026-12-11",
     "assunto": "fix: gatilho de qualificação não quebra mais mudança de status de empresa (#650)"
-   },
-   {
-    "sha": "807d3f8",
-    "data": "2026-12-11",
-    "assunto": "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)"
    }
   ],
-  "arquivos_mudados_7d": 1184,
+  "arquivos_mudados_7d": 1186,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/company-detail",
-    "mudancas": 60
+    "mudancas": 57
    },
    {
     "pasta": "src/components/crm",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4790,
-  "arquivos_codigo": 2912,
-  "linhas_codigo": 508871,
+  "arquivos_total": 4791,
+  "arquivos_codigo": 2913,
+  "linhas_codigo": 508991,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 450,
+  "testes": 451,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -707,8 +707,8 @@
    "linhas": 2044
   },
   "src/hooks": {
-   "arquivos": 641,
-   "linhas": 81369
+   "arquivos": 642,
+   "linhas": 81489
   },
   "src/integrations": {
    "arquivos": 3,

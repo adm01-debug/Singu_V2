@@ -13026,7 +13026,7 @@
    "modulo": "hooks",
    "arquivos": 494,
    "testes": 30,
-   "linhas": 67209,
+   "linhas": 67248,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16199,7 +16199,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 102,
+   "testes": 103,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

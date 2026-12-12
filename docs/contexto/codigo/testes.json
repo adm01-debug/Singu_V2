@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 450,
+ "total": 451,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 25,
-  "unit": 349
+  "unit": 350
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 217
+   "arquivos": 218
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2670,6 +2670,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useTeamDashboard.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/territoryAssignments.test.ts",
    "tipo": "unit",
    "linhas": 11,
@@ -4400,6 +4409,7 @@
   "src/hooks/useSocialInsights.ts": 1,
   "src/hooks/useSupportTickets.ts": 1,
   "src/hooks/useTasks.ts": 1,
+  "src/hooks/useTeamDashboard.ts": 1,
   "src/hooks/useTerritories.ts": 1,
   "src/hooks/useTerritoryAssignments.ts": 3,
   "src/hooks/useUnifiedHistory.ts": 1,
@@ -4972,7 +4982,6 @@
    "src/hooks/useStakeholderSimulator.ts",
    "src/hooks/useSuccessCelebration.ts",
    "src/hooks/useTableDensity.ts",
-   "src/hooks/useTeamDashboard.ts",
    "src/hooks/useTelemetriaIA.ts",
    "src/hooks/useTelemetryExport.ts",
    "src/hooks/useTemplateNotifications.ts",

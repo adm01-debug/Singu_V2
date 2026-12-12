@@ -12232,7 +12232,7 @@
    "hooks_exportados": [
     "useTeamDashboard"
    ],
-   "linhas": 95,
+   "linhas": 134,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -12253,7 +12253,7 @@
    "usado_por_arquivos": [
     "src/components/team/TeamDashboardPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTelemetriaIA.ts",

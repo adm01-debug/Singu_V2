@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `618ab6e6fc` · branch `main` · 2026-12-12 18:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9398c91169` · branch `main` · 2026-12-12 20:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1904,7 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +246 linhas — lista completa em `context.json` | | | |
+| … +245 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2149,6 +2149,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | NotifUrgency | critical \| high \| normal \| low | `src/hooks/useSmartNotifications.ts` |
 | NotifStatus | pending \| delivered \| dismissed \| clicked \| suppressed \| snoozed | `src/hooks/useSmartNotifications.ts` |
 | TableDensity | comfortable \| compact | `src/hooks/useTableDensity.ts` |
+| STATUS_EM_JOGO | 'aberto', 'negociando', 'proposta' | `src/hooks/useTeamDashboard.ts` |
+| STATUS_ENCERRADO | 'perdido', 'arquivado' | `src/hooks/useTeamDashboard.ts` |
 | JANELAS_TELEMETRIA | { valor: '1', label: 'Última hora', horas: 1 }, { valor: '24', label: 'Últimas 24 h', horas: 24 }, { valor: '168', label: 'Últimos 7 dias', horas: 168 }, { valor: '720', label: 'Últimos 30 dias', horas: 720 }, | `src/hooks/useTelemetriaIA.ts` |
 | GroupBy | company \| contact | `src/hooks/useTimelineByEntity.ts` |
 | ToneType | friendly \| formal \| casual | `src/hooks/useTonePersistence.ts` |
@@ -2208,9 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EntityKey | contacts \| companies \| interactions \| deals \| tickets | `src/lib/reports/reportEngine.ts` |
 | FieldType | text \| number \| date \| enum \| boolean | `src/lib/reports/reportEngine.ts` |
 | FilterOperator | eq \| neq \| gt \| gte \| lt \| lte \| contains \| starts_with \| is_null \| is_not_null | `src/lib/reports/reportEngine.ts` |
-| AggregationFn | count \| sum \| avg \| min \| max | `src/lib/reports/reportEngine.ts` |
-| SimulationSentiment | positivo \| neutro \| misto \| negativo | `src/stores/useSimulationStore.ts` |
-| … +69 linhas — lista completa em `context.json` | | |
+| … +71 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4436,6 +4436,10 @@ _nenhum item encontrado_
   ```
   if (result.successProbability >= 70 && result.effortRequired !== 'high') { return 'Cenário viável com boa probabilidade de sucesso. Recomendado prosseguir com a estratégia.'; } if (result.successProbability >= 50 && result.improvements.length > 0) { return 'Cenário moderadamente viável. Considere dividir em etapas menores para aumentar chances de sucesso.'; } if (result.successProbability < 50) { return 'Cenário de alto risco. Recomenda-se revisar a estratégia ou focar em alvos mais acessíveis p …
   ```
+- **somarValor(lista: ReadonlyArray<Pick<DealRow, 'valor'>>)** — `src/hooks/useTeamDashboard.ts`
+  ```
+  return lista.reduce((soma, d) => soma + (Number(d.valor) || 0), 0);
+  ```
 - **validarUrlWebhook(url: string)** — `src/hooks/useWebhooksSaida.ts`
   ```
   const u = url.trim(); if (!u) return 'Informe a URL de destino.'; if (u.length > LIMITES_WEBHOOK.url) return `A URL pode ter até ${LIMITES_WEBHOOK.url} caracteres.`; let parsed: URL; try { parsed = new URL(u); } catch { return 'URL inválida. Exemplo: https://exemplo.com.br/webhook.'; } if (parsed.protocol !== 'https:') return 'Use uma URL https:// (conexão segura).'; if (parsed.username || parsed.password) return 'Não coloque usuário e senha na URL; use cabeçalhos ou o segredo.'; if (hostInterno …
@@ -5215,6 +5219,7 @@ _nenhum item encontrado_
 | `SLOW_THRESHOLD_MS` | `3000` | `src/hooks/useSlowQueryDetector.ts` |
 | `CRITICAL_THRESHOLD_MS` | `8000` | `src/hooks/useSlowQueryDetector.ts` |
 | `CLEAR_DELAY_MS` | `5000` | `src/hooks/useSlowQueryDetector.ts` |
+| `STATUS_GANHO` | `'ganho'` | `src/hooks/useTeamDashboard.ts` |
 | `SESSION_START_TIMEOUT_MS` | `8000` | `src/hooks/useVoiceAgent.ts` |
 | `COMPANY_LIGHT_SELECT` | `'id, nome_crm'` | `src/hooks/useYourDay.ts` |
 | `LIMITE_ID_WHATSAPP` | `120` | `src/hooks/whatsappMensagem.regras.ts` |
@@ -5302,8 +5307,7 @@ _nenhum item encontrado_
 | `DAY_MS` | `24` | `supabase/functions/check-health-alerts/health.ts` |
 | `DIA` | `24` | `supabase/functions/check-health-alerts/health_test.ts` |
 | `COOLDOWN_DIAS` | `7` | `supabase/functions/check-health-alerts/index.ts` |
-| `MAX_AVISOS_INDIVIDUAIS` | `5` | `supabase/functions/check-health-alerts/index.ts` |
-| … +46 linhas — lista completa em `context.json` | | |
+| … +47 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6265,7 +6269,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4562 testes em 406 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4570 testes em 407 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6438,6 +6442,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/companyAgendaHooks.test.tsx` | 8 | agenda da empresa (comportamento) · carrega visitas, follow-ups e negócios da empresa · propaga erro da primeira consulta da agenda · produtos ativos só consulta quando habilitado … |
 | `src/hooks/__tests__/companyQuickActionsHooks.test.tsx` | 8 | ações rápidas da empresa (comportamento) · lê tags e status da empresa · empresa sem tags e sem status cai no padrão · registra ligação, e-mail, visita e agendamento nas RPCs certas … |
 | `src/hooks/__tests__/rodizioERfm.test.ts` | 8 | chave geral do rodízio · só o texto  · interpreta sucesso com e sem trava · traduz os erros de regra do banco … |
+| `src/hooks/__tests__/teamDashboardDeals.test.ts` | 8 | negócios do painel do time · pipeline soma todo negócio em jogo: aberto, negociando e proposta · ganho soma só status ganho · perdido e arquivado ficam fora das duas somas … |
 | `src/hooks/__tests__/useChavesPix.test.ts` | 8 | motivoParaNaoValidar · libera o Financeiro depois das 24 h com a gravação registrada · segura sem gravação · segura antes das 24 h … |
 | `src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx` | 8 | useDistribuicaoGradeEmpresas · chama get_lead_grade_distribution e valida o payload · falha quando o payload perde uma grade · useEmpresasPorScore … |
 | `src/lib/externalData.delete-audit.test.ts` | 8 | Auditoria única após exclusão confirmada · grava somente um evento para %s com contexto do dono · preserva o sucesso se a auditoria lançar uma exceção · não registra exclusão se a mutação falhar … |
@@ -6568,8 +6573,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/interactionSummaries.test.ts` | 4 | resumos de interação · resumo entre 10 e 4000 caracteres · no máximo 10 aprendizados preenchidos · takeawaysOf ignora o que não é texto |
 | `src/hooks/__tests__/productNovelties.test.ts` | 4 | novidades de produto · ativa e dentro do prazo está no ar · dias restantes com teto em zero e null sem prazo · ordena destaques primeiro e depois as mais recentes |
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
-| `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
-| … +106 linhas — lista completa em `context.json` | | |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7016,6 +7020,10 @@ _nenhum item encontrado_
 | Check if permission is granted | `src/hooks/useStakeholderAlerts.ts` |
 | Limit to 3 risks | `src/hooks/useStakeholderSimulator.ts` |
 | (`assert_contact_access`) e devolve `SETOF tasks` ordenado por vencimento. | `src/hooks/useTasks.ts` |
+| esse pertence a `_dormant.deals`, outra geração do modelo de negócio — vazia, | `src/hooks/useTeamDashboard.ts` |
+| * Negócio ainda em jogo: conta no pipeline. */ | `src/hooks/useTeamDashboard.ts` |
+| * Negócio fechado com sucesso. */ | `src/hooks/useTeamDashboard.ts` |
+| * Negócio fora do jogo: não entra nem no pipeline nem no ganho. */ | `src/hooks/useTeamDashboard.ts` |
 | * Regra: um usuário não pode ser atribuído duas vezes ao mesmo território. */ | `src/hooks/useTerritoryAssignments.ts` |
 | ').eq('user_id', user!.id).eq('contact_id', contactId).order('created_at', { ascending: false }).limit(50) | `src/hooks/useTriggerAnalytics.ts` |
 | ').eq('user_id', user!.id).order('created_at', { ascending: false }).limit(50); | `src/hooks/useTriggerAnalytics.ts` |
@@ -7075,8 +7083,4 @@ _nenhum item encontrado_
 | caminho para "rodar a regra neste contato" depois de um ajuste manual. | `src/pages/automacoes/RuleRunDialog.tsx` |
 | (scrollIntoView usa block:'start' apenas no container, não move o caret). | `src/pages/interacoes/InteracoesContent.tsx` |
 | Política de uso do Nominatim: no máximo 1 requisição por segundo por aplicação. | `src/pages/mapa/geocoding.ts` |
-| O intervalo é compartilhado entre abas/telas, não apenas entre chamadas do mesmo batch. | `src/pages/mapa/geocoding.ts` |
-| nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(location)}`, | `src/pages/mapa/geocoding.ts` |
-| - data limite opcional, mas se informada deve ser hoje ou no futuro. | `src/pages/tarefas/CreateTaskDialog.tsx` |
-| * Tipos e validação (Zod) das RPCs da carteira do vendedor. Nomes de situação novos | `src/types/carteira.ts` |
-| … +261 linhas — lista completa em `context.json` | |
+| … +265 linhas — lista completa em `context.json` | |

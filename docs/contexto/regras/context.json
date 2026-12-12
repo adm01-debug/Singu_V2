@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "618ab6e6fc983fc5b78ae1dc551726d56a949863",
+  "sha": "9398c91169d43849a180fccccf02f3751e301bf9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 18:57 UTC",
-  "files_total": 4896,
-  "code_files": 4387,
-  "code_lines": 604890
+  "generated_at": "2026-12-12 20:34 UTC",
+  "files_total": 4897,
+  "code_files": 4388,
+  "code_lines": 605010
  },
  "version": "1.3.2",
- "facts_hash": "e107083654510599",
+ "facts_hash": "44169ba3297b1338",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1476,
    ".tsx": 1454,
-   ".ts": 1228,
+   ".ts": 1229,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -191026,6 +191026,7 @@
      "contacts",
      "crm_automation_logs",
      "crm_automation_reprocess_queue",
+     "deals",
      "disc_conversion_metrics",
      "emotional_states_history",
      "error_logs",
@@ -201111,8 +201112,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 641,
-   "lines": 81369,
+   "files": 642,
+   "lines": 81489,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204036,6 +204037,7 @@
      "src/hooks/useCompanyAgenda.ts",
      "src/hooks/useOportunidades.ts",
      "src/hooks/useReportWidgets.ts",
+     "src/hooks/useTeamDashboard.ts",
      "supabase/functions/abm-account-scorer/index.ts",
      "supabase/functions/comissoes-gestao/index.ts",
      "supabase/functions/mcp-server/index.ts"
@@ -216392,6 +216394,16 @@
     "values": "comfortable | compact"
    },
    {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "name": "STATUS_EM_JOGO",
+    "values": "'aberto', 'negociando', 'proposta'"
+   },
+   {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "name": "STATUS_ENCERRADO",
+    "values": "'perdido', 'arquivado'"
+   },
+   {
     "file": "src/hooks/useTelemetriaIA.ts",
     "name": "JANELAS_TELEMETRIA",
     "values": "{ valor: '1', label: 'Última hora', horas: 1 }, { valor: '24', label: 'Últimas 24 h', horas: 24 }, { valor: '168', label: 'Últimos 7 dias', horas: 168 }, { valor: '720', label: 'Últimos 30 dias', horas: 720 },"
@@ -223498,6 +223510,22 @@
    {
     "file": "src/hooks/useTasks.ts",
     "text": "(`assert_contact_access`) e devolve `SETOF tasks` ordenado por vencimento."
+   },
+   {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "text": "esse pertence a `_dormant.deals`, outra geração do modelo de negócio — vazia,"
+   },
+   {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "text": "* Negócio ainda em jogo: conta no pipeline. */"
+   },
+   {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "text": "* Negócio fechado com sucesso. */"
+   },
+   {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "text": "* Negócio fora do jogo: não entra nem no pipeline nem no ganho. */"
    },
    {
     "file": "src/hooks/useTerritoryAssignments.ts",
@@ -252890,6 +252918,11 @@
     "value": "5000"
    },
    {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "name": "STATUS_GANHO",
+    "value": "'ganho'"
+   },
+   {
     "file": "src/hooks/useVoiceAgent.ts",
     "name": "SESSION_START_TIMEOUT_MS",
     "value": "8000"
@@ -261463,12 +261496,6 @@
     "field": "status",
     "value": "pending",
     "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useTeamDashboard.ts",
-    "field": "stage",
-    "value": "won",
-    "kind": "compara"
    },
    {
     "file": "src/hooks/useTerritoryOptimization.ts",
@@ -270717,6 +270744,12 @@
     "name": "generateRecommendation",
     "params": "result: Omit<SimulationResult, 'recommendation'>",
     "body": "if (result.successProbability >= 70 && result.effortRequired !== 'high') { return 'Cenário viável com boa probabilidade de sucesso. Recomendado prosseguir com a estratégia.'; } if (result.successProbability >= 50 && result.improvements.length > 0) { return 'Cenário moderadamente viável. Considere dividir em etapas menores para aumentar chances de sucesso.'; } if (result.successProbability < 50) { return 'Cenário de alto risco. Recomenda-se revisar a estratégia ou focar em alvos mais acessíveis p …"
+   },
+   {
+    "file": "src/hooks/useTeamDashboard.ts",
+    "name": "somarValor",
+    "params": "lista: ReadonlyArray<Pick<DealRow, 'valor'>>",
+    "body": "return lista.reduce((soma, d) => soma + (Number(d.valor) || 0), 0);"
    },
    {
     "file": "src/hooks/useWebhooksSaida.ts",
@@ -288023,6 +288056,38 @@
    {
     "file": "src/hooks/__tests__/talk-ratio-medicao.test.ts",
     "name": "conta afirmações separadas de perguntas"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "negócios do painel do time"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "pipeline soma todo negócio em jogo: aberto, negociando e proposta"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "ganho soma só status ganho"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "perdido e arquivado ficam fora das duas somas"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "as três classes cobrem o CHECK inteiro, sem sobreposição"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "status de _dormant.deals não conta como em jogo na tabela viva"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "status desconhecido ou nulo fica fora das três classes"
+   },
+   {
+    "file": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    "name": "valor nulo soma zero e lista vazia soma zero"
    },
    {
     "file": "src/hooks/__tests__/territoryAssignments.test.ts",
@@ -345710,9 +345775,6 @@
      ],
      "new": [
       "compara:src/hooks/useProactiveIntelligence.ts"
-     ],
-     "won": [
-      "compara:src/hooks/useTeamDashboard.ts"
      ],
      "company": [
       "escreve:src/pages/EmpresaDetalhe.tsx"
@@ -446583,8 +446645,16 @@
   },
   "src/hooks/useTeamDashboard.ts": {
    "path": "src/hooks/useTeamDashboard.ts",
-   "lines": 95,
+   "lines": 134,
    "exports": [
+    "interface DealRow",
+    "const STATUS_EM_JOGO",
+    "const STATUS_GANHO",
+    "const STATUS_ENCERRADO",
+    "function emAberto",
+    "function ganho",
+    "function encerrado",
+    "function somarValor",
     "interface TeamMemberStats",
     "function useTeamDashboard"
    ],
@@ -446599,6 +446669,10 @@
     },
     {
      "table": "interactions",
+     "op": "select"
+    },
+    {
+     "table": "deals",
      "op": "select"
     }
    ],
@@ -446617,20 +446691,47 @@
     "interactions": [
      "created_at",
      "user_id"
+    ],
+    "deals": [
+     "status",
+     "user_id",
+     "valor"
     ]
    },
    "rpc": [
     "has_role"
    ],
-   "status_values": [
+   "enums": [
     {
-     "field": "stage",
-     "value": "won",
-     "kind": "compara"
+     "name": "STATUS_EM_JOGO",
+     "values": "'aberto', 'negociando', 'proposta'"
+    },
+    {
+     "name": "STATUS_ENCERRADO",
+     "values": "'perdido', 'arquivado'"
     }
+   ],
+   "params": [
+    {
+     "name": "STATUS_GANHO",
+     "value": "'ganho'"
+    }
+   ],
+   "rule_comments": [
+    "esse pertence a `_dormant.deals`, outra geração do modelo de negócio — vazia,",
+    "* Negócio ainda em jogo: conta no pipeline. */",
+    "* Negócio fechado com sucesso. */",
+    "* Negócio fora do jogo: não entra nem no pipeline nem no ganho. */"
    ],
    "hooks": [
     "useTeamDashboard"
+   ],
+   "calc_fns": [
+    {
+     "name": "somarValor",
+     "params": "lista: ReadonlyArray<Pick<DealRow, 'valor'>>",
+     "body": "return lista.reduce((soma, d) => soma + (Number(d.valor) || 0), 0);"
+    }
    ],
    "pagination": [
     "200",
@@ -450341,6 +450442,21 @@
     "marca interrupção quando o texto tem os marcadores",
     "as contagens mudam com o texto — não são fração fixa do total",
     "conta afirmações separadas de perguntas"
+   ]
+  },
+  "src/hooks/__tests__/teamDashboardDeals.test.ts": {
+   "path": "src/hooks/__tests__/teamDashboardDeals.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "negócios do painel do time",
+    "pipeline soma todo negócio em jogo: aberto, negociando e proposta",
+    "ganho soma só status ganho",
+    "perdido e arquivado ficam fora das duas somas",
+    "as três classes cobrem o CHECK inteiro, sem sobreposição",
+    "status de _dormant.deals não conta como em jogo na tabela viva",
+    "status desconhecido ou nulo fica fora das três classes",
+    "valor nulo soma zero e lista vazia soma zero"
    ]
   },
   "src/hooks/__tests__/territoryAssignments.test.ts": {
@@ -479761,10 +479877,20 @@
   }
  },
  "git": {
-  "sha": "618ab6e6fc983fc5b78ae1dc551726d56a949863",
+  "sha": "9398c91169d43849a180fccccf02f3751e301bf9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "9398c91",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(time): painel do time soma pelos campos e status reais do negocio (#693)",
+    "files": [
+     "src/hooks/__tests__/teamDashboardDeals.test.ts",
+     "src/hooks/useTeamDashboard.ts"
+    ]
+   },
    {
     "sha": "618ab6e",
     "date": "2026-12-12",
@@ -480088,28 +480214,9 @@
      "src/pages/Interacoes.tsx",
      "src/pages/interacoes/InteracoesContent.tsx"
     ]
-   },
-   {
-    "sha": "11f8c3d",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): espera a rota montar em vez do evento load (#640)",
-    "files": [
-     "e2e/contacts-rapport.spec.ts",
-     "e2e/gap-modules-smoke.spec.ts",
-     "e2e/interacoes-prefs-back-button.spec.ts",
-     "e2e/smoke.spec.ts",
-     "e2e/support/auth.ts",
-     "e2e/support/contacts.ts",
-     "playwright.config.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "e2e/interacoes-prefs-back-button.spec.ts",
-    3
-   ],
    [
     "scripts/automation.config.json",
     3
@@ -480127,12 +480234,16 @@
     2
    ],
    [
-    "e2e/support/contacts.ts",
+    "e2e/interacoes-prefs-back-button.spec.ts",
     2
    ],
    [
-    "e2e/support/auth.ts",
-    2
+    "src/hooks/__tests__/teamDashboardDeals.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useTeamDashboard.ts",
+    1
    ],
    [
     "docs/auditoria/infra-20261212/CI-E2E.md",
@@ -480148,6 +480259,10 @@
    ],
    [
     "docs/auditoria/infra-20261212/RECONCILIACAO-PRS-E-BRANCHES.md",
+    1
+   ],
+   [
+    "e2e/support/contacts.ts",
     1
    ],
    [
@@ -480180,10 +480295,6 @@
    ],
    [
     "src/lib/relationshipKpis.ts",
-    1
-   ],
-   [
-    "src/components/conversation-intel/ConversationAnalysesTable.tsx",
     1
    ]
   ]
