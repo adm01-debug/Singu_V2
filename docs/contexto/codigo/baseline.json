@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b32b328142220c99dc6fd12db7795411cc264e1",
+  "commit": "04541b3a584f1d337a5ebcaf470c5b0eb75d745e",
   "branch": "main",
-  "data_commit": "2026-12-12T20:04:19-03:00",
+  "data_commit": "2026-12-12T20:05:15-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "04541b3",
+    "data": "2026-12-12",
+    "assunto": "fix(barramento): sincronismo de contato não publica evento espúrio (#743)"
+   },
    {
     "sha": "1b32b32",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "02ade48",
     "data": "2026-12-11",
     "assunto": "chore: atualiza dependencias minor/patch (absorve #629) (#657)"
-   },
-   {
-    "sha": "7bc106e",
-    "data": "2026-12-11",
-    "assunto": "fix: automacao Bitrix manual (rebase de #600) (#656)"
    }
   ],
-  "arquivos_mudados_7d": 1276,
+  "arquivos_mudados_7d": 1277,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/triggers",
-    "mudancas": 73
+    "mudancas": 72
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 300
+    "commits": 299
    },
    {
     "autor": "Joaquim Ataides",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4876,
+  "arquivos_total": 4877,
   "arquivos_codigo": 2986,
   "linhas_codigo": 521071,
   "rotas": 156,
@@ -326,7 +326,7 @@
   "hooks": 521,
   "edge_functions": 122,
   "tabelas": 588,
-  "migrations": 1277,
+  "migrations": 1278,
   "cron_jobs": 55,
   "testes": 464,
   "workflows": 14,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1b32b328142220c99dc6fd12db7795411cc264e1",
+  "sha": "04541b3a584f1d337a5ebcaf470c5b0eb75d745e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 23:11 UTC",
-  "files_total": 4982,
-  "code_files": 4473,
-  "code_lines": 620450
+  "generated_at": "2026-12-12 23:22 UTC",
+  "files_total": 4983,
+  "code_files": 4474,
+  "code_lines": 620555
  },
  "version": "1.3.2",
- "facts_hash": "06b1f372817ed28c",
+ "facts_hash": "954e5b5ed45f9839",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1488,
+   ".sql": 1489,
    ".tsx": 1488,
    ".ts": 1268,
    ".mjs": 130,
@@ -81919,10 +81919,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417004914_singu_fix_5_sync_contact_emails_phones.sql",
+    "src": "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_contact_id uuid; v_primary_email text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); SELECT email INTO v_primary_email FROM public.contact_emails WHERE contact_id = v_contact_id AND email IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; UPDATE public.contacts SET email = v_primary_email WHERE id = v_contact_id AND COALESCE(email,'') IS DISTINCT FROM COALESCE(v_primary_email,''); RETURN COALESCE(NEW, OLD); END;",
+    "body": "DECLARE v_contact_id uuid; v_primary_email text; v_carga_antes text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); v_carga_antes := current_setting('app.bulk_import_mode', true); SELECT email INTO v_primary_email FROM public.contact_emails WHERE contact_id = v_contact_id AND email IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; PERFORM set_config('app.bulk_import_mode', 'true', true); UPDATE public.contacts SET email = v_primary_email WHERE id = v_contact_id AND COALESCE(email,'') IS DISTINCT FROM COALESCE(v_primary_email,''); PERFORM set_config('app.bulk_import_mode', COALESCE(v_carga_antes, 'false'), true); RETURN COALESCE(NEW, OLD); END;",
     "raises": [],
     "tables": [
      "COALESCE",
@@ -81935,10 +81935,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417004914_singu_fix_5_sync_contact_emails_phones.sql",
+    "src": "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_contact_id uuid; v_primary_phone text; v_primary_whatsapp text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); SELECT numero INTO v_primary_phone FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; SELECT numero INTO v_primary_whatsapp FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL AND is_whatsapp = true ORDER BY is_primary DESC, created_at DESC LIMIT 1; UPDATE public.contacts SET phone = v_primary_phone, whatsapp = v_primary_whatsapp WHERE id = v_contact_id AND (COALESCE(phone,'') IS DISTINCT FROM COALESCE(v_primary_phone,'') OR COA …",
+    "body": "DECLARE v_contact_id uuid; v_primary_phone text; v_primary_whatsapp text; v_carga_antes text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); v_carga_antes := current_setting('app.bulk_import_mode', true); SELECT numero INTO v_primary_phone FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; SELECT numero INTO v_primary_whatsapp FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL AND is_whatsapp = true ORDER BY is_primary DESC, created_at DESC LIMIT 1; PERFORM set_config('app.bulk_import_mode', 'true', true); UPDATE public.contacts SET phone = v_pri …",
     "raises": [],
     "tables": [
      "COALESCE",
@@ -119892,6 +119892,7 @@
    "supabase/migrations/20261210213000_retencao_mantem_historico_de_interacoes.sql",
    "supabase/migrations/20261212190000_busca_semantica_nao_derruba_o_gate.sql",
    "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
+   "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
   ],
@@ -204376,8 +204377,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1275,
-   "lines": 143191,
+   "files": 1276,
+   "lines": 143292,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -204502,7 +204503,7 @@
   {
    "module": "tests",
    "files": 105,
-   "lines": 9359,
+   "lines": 9363,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -321639,10 +321640,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417004914_singu_fix_5_sync_contact_emails_phones.sql",
+    "src": "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_contact_id uuid; v_primary_email text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); SELECT email INTO v_primary_email FROM public.contact_emails WHERE contact_id = v_contact_id AND email IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; UPDATE public.contacts SET email = v_primary_email WHERE id = v_contact_id AND COALESCE(email,'') IS DISTINCT FROM COALESCE(v_primary_email,''); RETURN COALESCE(NEW, OLD); END;",
+    "body": "DECLARE v_contact_id uuid; v_primary_email text; v_carga_antes text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); v_carga_antes := current_setting('app.bulk_import_mode', true); SELECT email INTO v_primary_email FROM public.contact_emails WHERE contact_id = v_contact_id AND email IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; PERFORM set_config('app.bulk_import_mode', 'true', true); UPDATE public.contacts SET email = v_primary_email WHERE id = v_contact_id AND COALESCE(email,'') IS DISTINCT FROM COALESCE(v_primary_email,''); PERFORM set_config('app.bulk_import_mode', COALESCE(v_carga_antes, 'false'), true); RETURN COALESCE(NEW, OLD); END;",
     "raises": [],
     "tables": [
      "COALESCE",
@@ -321655,10 +321656,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260417004914_singu_fix_5_sync_contact_emails_phones.sql",
+    "src": "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_contact_id uuid; v_primary_phone text; v_primary_whatsapp text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); SELECT numero INTO v_primary_phone FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; SELECT numero INTO v_primary_whatsapp FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL AND is_whatsapp = true ORDER BY is_primary DESC, created_at DESC LIMIT 1; UPDATE public.contacts SET phone = v_primary_phone, whatsapp = v_primary_whatsapp WHERE id = v_contact_id AND (COALESCE(phone,'') IS DISTINCT FROM COALESCE(v_primary_phone,'') OR COA …",
+    "body": "DECLARE v_contact_id uuid; v_primary_phone text; v_primary_whatsapp text; v_carga_antes text; BEGIN v_contact_id := COALESCE(NEW.contact_id, OLD.contact_id); v_carga_antes := current_setting('app.bulk_import_mode', true); SELECT numero INTO v_primary_phone FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL ORDER BY is_primary DESC, is_verified DESC, created_at DESC LIMIT 1; SELECT numero INTO v_primary_whatsapp FROM public.contact_phones WHERE contact_id = v_contact_id AND numero IS NOT NULL AND is_whatsapp = true ORDER BY is_primary DESC, created_at DESC LIMIT 1; PERFORM set_config('app.bulk_import_mode', 'true', true); UPDATE public.contacts SET phone = v_pri …",
     "raises": [],
     "tables": [
      "COALESCE",
@@ -486911,6 +486912,10 @@
    "lines": 73,
    "uses_service_role": true
   },
+  "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql": {
+   "path": "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
+   "lines": 101
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -487492,7 +487497,7 @@
   },
   "tests/rls/eventos_cadastro_produtor.sql": {
    "path": "tests/rls/eventos_cadastro_produtor.sql",
-   "lines": 227,
+   "lines": 231,
    "is_test": true
   },
   "tests/rls/external_rpc_user_scope.sql": {
@@ -487849,10 +487854,20 @@
   }
  },
  "git": {
-  "sha": "1b32b328142220c99dc6fd12db7795411cc264e1",
+  "sha": "04541b3a584f1d337a5ebcaf470c5b0eb75d745e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "04541b3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(barramento): sincronismo de contato não publica evento espúrio (#743)",
+    "files": [
+     "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
+     "tests/rls/eventos_cadastro_produtor.sql"
+    ]
+   },
    {
     "sha": "1b32b32",
     "date": "2026-12-12",
@@ -488272,16 +488287,6 @@
      "src/pages/Auth.tsx",
      "tests/e2e/navigation.spec.ts"
     ]
-   },
-   {
-    "sha": "cc081bc",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): snapshot.json deixa de ser corrompido pelo scrub de segredos (#647)",
-    "files": [
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot_seguranca.py"
-    ]
    }
   ],
   "hot_files": [
@@ -488292,6 +488297,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "tests/rls/eventos_cadastro_produtor.sql",
+    2
    ],
    [
     "docs/qa/security-definer-audit.md",
@@ -488320,6 +488329,10 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
+    1
    ],
    [
     "supabase/migrations/20261212190000_busca_semantica_nao_derruba_o_gate.sql",
@@ -488355,14 +488368,6 @@
    ],
    [
     "src/hooks/useDesempenhoVendas.ts",
-    1
-   ],
-   [
-    "src/lib/vendas/__tests__/xp.test.ts",
-    1
-   ],
-   [
-    "src/lib/vendas/xp.ts",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b32b328142220c99dc6fd12db7795411cc264e1` (2026-12-12T20:04:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04541b3a584f1d337a5ebcaf470c5b0eb75d745e` (2026-12-12T20:05:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2756), SQL (1488), Markdown (182), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2756), SQL (1489), Markdown (182), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4876 |
+| arquivos_total | 4877 |
 | arquivos_codigo | 2986 |
 | linhas_codigo | 521071 |
 | rotas | 156 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 521 |
 | edge_functions | 122 |
 | tabelas | 588 |
-| migrations | 1277 |
+| migrations | 1278 |
 | cron_jobs | 55 |
 | testes | 464 |
 | workflows | 14 |
@@ -524,8 +524,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35589 nós · 57588 arestas · 3648 comunidades · grafo do commit `1b32b328`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (585), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_types (467), ref_components (465), vitest (445), Iniciado e parado no meio (360) (361), ref_lib (357), functions/_shared/auth.ts (352), lucide-react (346), date-fns (314), framer-motion (298)
+- 35594 nós · 57592 arestas · 3698 comunidades · grafo do commit `04541b3a`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (476), ref_integrations (474), ref_components (453), functions/_shared/auth.ts (401), ref_lib (375), Iniciado e parado no meio (360) (361), framer-motion (313), react-router-dom (305), date-fns (296), react (275)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `04541b3` fix(barramento): sincronismo de contato não publica evento espúrio (#743)
 - 2026-12-12 `1b32b32` fix(rls): busca semântica para de derrubar o gate de RLS (#740)
 - 2026-12-12 `c1c5d87` fix(e2e): login recua entre tentativas quando o gateway responde 502/504 (#729)
 - 2026-12-12 `445e174` docs(auditoria): reconciliação byte a byte das 102 PRs fechadas e das 29 branches sem PR (#742)
@@ -683,7 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `9eaec0e` fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)
 - 2026-12-12 `f8e575f` docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)
 - 2026-12-12 `720db58` test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)
-- 2026-12-12 `f6164c5` feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

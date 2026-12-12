@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(barramento): sincronismo de contato não publica evento espúrio (#743)",
    "fix(rls): busca semântica para de derrubar o gate de RLS (#740)",
    "fix(e2e): login recua entre tentativas quando o gateway responde 502/504 (#729)",
    "docs(auditoria): reconciliação byte a byte das 102 PRs fechadas e das 29 branches sem PR (#742)",
-   "feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)",
-   "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)"
+   "feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)"
   ]
  },
  "pr_template": null,
