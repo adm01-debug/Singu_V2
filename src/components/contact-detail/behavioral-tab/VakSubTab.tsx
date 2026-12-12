@@ -3,6 +3,7 @@
  import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
  import { Label } from '@/components/ui/label';
  import { Button } from '@/components/ui/button';
+ import { Slider } from '@/components/ui/slider';
  import { useContactBehavior } from '@/hooks/useContactBehavior';
 import type { ContactBehavior } from '@/hooks/useContactBehavior';
  import { useState, useEffect, useMemo } from 'react';
@@ -114,6 +115,35 @@ export function VakSubTab({ contactId }: Props) {
              </Select>
            </div>
  
+           <div className="space-y-4">
+             {[
+               { field: 'vak_visual' as const, label: 'Intensidade Visual' },
+               { field: 'vak_auditory' as const, label: 'Intensidade Auditiva' },
+               { field: 'vak_kinesthetic' as const, label: 'Intensidade Cinestésica' },
+             ].map(({ field, label }) => (
+               <div key={field} className="space-y-2">
+                 <Label className="text-xs">
+                   {label} ({formData[field] ?? 0}%)
+                 </Label>
+                 <Slider
+                   value={[formData[field] ?? 0]}
+                   min={0}
+                   max={100}
+                   step={1}
+                   onValueChange={(val) => setFormData({ ...formData, [field]: val[0] })}
+                 />
+               </div>
+             ))}
+           </div>
+
+           {formData.vak_primary && (
+             <p className="rounded-md bg-muted/50 p-3 text-[11px] text-muted-foreground">
+               {formData.vak_primary === 'visual' && 'Dominância Visual: prefere gráficos, apresentações e e-mails estruturados.'}
+               {formData.vak_primary === 'auditivo' && 'Dominância Auditiva: prefere chamadas, discussões verbais e clareza no tom.'}
+               {formData.vak_primary === 'cinestesico' && 'Dominância Cinestésica: valoriza o toque, demonstrações e confiança.'}
+             </p>
+           )}
+
            <Button className="w-full gap-2 h-9 text-xs" onClick={() => updateBehavior(formData)}>
              <Save className="h-4 w-4" />
              Salvar Calibração
