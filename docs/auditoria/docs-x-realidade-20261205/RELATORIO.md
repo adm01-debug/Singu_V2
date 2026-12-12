@@ -3504,8 +3504,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-344 · [baixo] Componente órfão density-toggle.tsx
 - Fontes: docs·contexto/codigo/baseline.json:1176
 - Status declarado nos docs: abandonado
-- Evidência: src/components/ui/density-toggle.tsx:13 exporta DensityToggle. O grep não encontra nenhum import dele. Os seletores em uso são outros: GlobalDensityToggle (Header.tsx:9,101) e IntelDensityToggle (Intelligence.tsx:16,242).
-- O que falta: Apagar src/components/ui/density-toggle.tsx, que foi substituído por global-density-toggle.tsx.
+- Evidência: `density-toggle.tsx:13` exportava DensityToggle. O grep não encontrava nenhum import dele. Os seletores em uso são outros: GlobalDensityToggle (Header.tsx:9,101) e IntelDensityToggle (Intelligence.tsx:16,242).
+- O que falta: **resolvido** — `density-toggle.tsx` e o hook `useTableDensity.ts` foram removidos (PR #715); o substituto global continua no Header.
 
 ### IA_I-087 · [baixo] disc_profile_config não lida (estratégias DISC hardcoded em discAdvancedData.ts)
 - Fontes: FUNCIONALIDADES_SISTEMA.md:115, docs/auditoria/planejado-x-implementado-20261128/02_ia_comportamental.md:55, docs/lacunas/MATRIZ_RECONCILIADA_20261012_SEGURANCA.md:112
