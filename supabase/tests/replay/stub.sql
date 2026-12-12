@@ -170,6 +170,33 @@ CREATE TABLE IF NOT EXISTS public.zz_rt_pol (
 );
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.zz_rt_pol TO anon, authenticated, service_role;
 
+-- public.trigger_templates existe em producao antes das migrations e a
+-- 20261206031500 troca a policy aberta pelo controle por dono. Num banco vazio a
+-- tabela nao nascia ate a 20261207245000 (07/12), depois do bloco de policy, entao
+-- o replay nunca exercitava aquele trecho. O stub antecipa a forma de producao
+-- (colunas da 20261207245000) para o passo rodar de verdade; `CREATE TABLE IF NOT
+-- EXISTS` na 20261207245000 vira no-op e as constraints entram depois.
+CREATE TABLE IF NOT EXISTS public.trigger_templates (
+  id uuid DEFAULT extensions.uuid_generate_v4() NOT NULL,
+  trigger_type_id uuid,
+  template_type character varying(50) NOT NULL,
+  title character varying(200) NOT NULL,
+  content text NOT NULL,
+  trigger_application text,
+  best_for text[],
+  combine_with uuid[],
+  is_active boolean DEFAULT true,
+  success_rate numeric(5,2) DEFAULT 0,
+  usage_count integer DEFAULT 0,
+  created_at timestamp with time zone DEFAULT now(),
+  updated_at timestamp with time zone DEFAULT now(),
+  created_by uuid
+);
+ALTER TABLE public.trigger_templates ENABLE ROW LEVEL SECURITY;
+CREATE POLICY trigger_templates_owner_access ON public.trigger_templates
+  FOR ALL TO authenticated USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.trigger_templates TO authenticated, service_role;
+
 -- public._stg_pac_nums: staging de carga criada fora de migration, com RLS ligada,
 -- sem policy e com grant aberto ao authenticated.
 CREATE TABLE IF NOT EXISTS public._stg_pac_nums (
