@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import type { Tables } from '@/integrations/supabase/types';
 import { z } from 'zod';
+import { assinarUrls, urlCurta } from '@/lib/storageUrls';
 
 export type HistoryChannel = 'whatsapp' | 'call' | 'email' | 'meeting' | 'note' | 'social';
 
@@ -169,7 +170,9 @@ export function useUnifiedHistory(filters: UnifiedHistoryFilters) {
       const results = await Promise.all(tasks);
       const merged = results.flat();
       merged.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
-      return merged.slice(0, limit);
+      const pagina = merged.slice(0, limit);
+      const links = await assinarUrls('whatsapp-audio', pagina.map(item => item.audio_url));
+      return pagina.map(item => ({ ...item, audio_url: item.audio_url ? urlCurta(links, item.audio_url) : item.audio_url }));
     },
   });
 }

@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { parseApiError } from '@/lib/errorMessages';
+import { assinarUrls, urlCurta } from '@/lib/storageUrls';
 
 export type DocumentType = 'contract' | 'proposal' | 'nda' | 'invoice' | 'report' | 'presentation' | 'spreadsheet' | 'image' | 'other';
 
@@ -43,7 +44,9 @@ export function useDocuments(entityType: string, entityId?: string) {
         .order('created_at', { ascending: false })
         .limit(100);
       if (error) throw error;
-      return (data || []).map(row => ({ ...row, name: row.file_name, mime_type: row.file_type })) as Document[];
+      const linhas = (data || []).map(row => ({ ...row, name: row.file_name, mime_type: row.file_type })) as Document[];
+      const links = await assinarUrls('documents', linhas.map(linha => linha.file_url));
+      return linhas.map(linha => ({ ...linha, file_url: urlCurta(links, linha.file_url) }));
     },
     enabled: !!entityId,
     staleTime: 5 * 60_000,
