@@ -2,9 +2,11 @@
  * Classificacao do destino de reprocessamento da DLQ.
  * Extraido sem Deno.serve para permitir teste unitario.
  */
+// `notes` nao existe em public (so _dormant.notes), entao um webhook de nota
+// falhava sempre com "relation does not exist". O destino real e contact_notes.
 const TABLE_MAP: Record<string, string> = {
   contact: "contacts", company: "companies", deal: "deals",
-  interaction: "interactions", note: "notes",
+  interaction: "interactions", note: "contact_notes",
 };
 
 /**
