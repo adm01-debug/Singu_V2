@@ -264,9 +264,10 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### VEND-079 · [alto] Alertas de saúde (health_alerts) com canais de notificação
 - Fontes: FUNCIONALIDADES_SISTEMA.md:315
 - Status declarado nos docs: implementado.
-- Evidência: Prod: health_alerts tem 150.302 linhas para só 1.001 combinações distintas de (user_id, contact_id, alert_type), e 12.684 linhas nas últimas 24h (reconfirmado, ainda crescendo). O cron singu-edge-check-health-alerts roda a cada hora (17 * * * *). O grep em supabase/functions/check-health-alerts/index.ts não encontra onConflict, unique nem checagem de existente.
-- O que falta: Dedupe no gerador e índice único por (user, contact, tipo, janela). Limpar as ~149 mil duplicatas exige decisão do dono, por ser deleção em produção.
-
+- Evidência: Prod: health_alerts tinha 150.302 linhas para só 1.001 combinações distintas de (user_id, contact_id, alert_type), e 12.684 linhas nas últimas 24h. Causa: as consultas da edge vinham truncadas em 1.000 linhas pelo PostgREST, então a deduplicação quase nunca enxergava o alerta existente.
+- RESOLVIDO (dedupe): migration 20261206235000_health_alerts_arquiva_duplicados.sql arquiva (nunca apaga) os alertas repetidos e cria índice único parcial de 1 alerta aberto por usuário+contato+tipo; a edge passou a usar fetchAllPages e a consultar alertas abertos/dispensados com cooldown. Código: supabase/functions/check-health-alerts/index.ts.
+- RESOLVIDO (canais): a coluna notified_via era gravada vazia e nunca atualizada — não existia prova de entrega. Agora marcarCanal registra o canal que de fato entregou (email/push/in_app) e existe canal dentro do sistema: a edge grava em notifications (type health_alert, action_url "/"), então o alerta chega ao sino mesmo sem push/e-mail configurados. Teste: supabase/functions/check-health-alerts/notificacao_test.ts.
+- O que falta: nada neste escopo.
 ### VEND-098 · [alto] Lixeira, restauração e arquivamento da ficha com confirmação
 - Fontes: CHANGELOG.md:13
 - Status declarado nos docs: implementado.

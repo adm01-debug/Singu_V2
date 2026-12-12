@@ -9,6 +9,7 @@ import { sendResendEmail } from "../_shared/resend.ts";
 
 import { fetchAllPages } from "../_shared/pagination.ts";
 import {
+  type AlertType,
   agruparAvisos,
   alertKey,
   calculateHealthScore,
@@ -57,6 +58,35 @@ async function gravarAlertas(
       const { error: rowError } = await supabase.from("health_alerts").insert(row);
       if (rowError && rowError.code !== "23505") log.error("create_alert_failed", { error: rowError.message });
     }
+  }
+}
+
+/**
+ * Registra em `health_alerts.notified_via` o canal que realmente entregou (a tela e o suporte
+ * dependem disso: antes a coluna era gravada vazia e nao dava para saber se o cliente foi avisado).
+ */
+async function marcarCanal(
+  supabase: SupabaseClient,
+  userId: string,
+  contactIds: string[],
+  alertType: AlertType | undefined,
+  canais: Array<'email' | 'push' | 'in_app'>,
+  log: { warn: (msg: string, data?: Record<string, unknown>) => void },
+) {
+  if (contactIds.length === 0 || canais.length === 0) return;
+  const { data, error } = await supabase.from("health_alerts")
+    .select("id, notified_via")
+    .eq("user_id", userId).eq("alert_type", alertType).eq("dismissed", false)
+    .in("contact_id", contactIds);
+  if (error) { log.warn("mark_channel_read_failed", { userId, error: error.message }); return; }
+  for (const row of (data ?? []) as Array<{ id: string; notified_via: string[] | null }>) {
+    const atuais = new Set(row.notified_via ?? []);
+    const antes = atuais.size;
+    for (const canal of canais) atuais.add(canal);
+    if (atuais.size === antes) continue;
+    const { error: updError } = await supabase.from("health_alerts")
+      .update({ notified_via: [...atuais] }).eq("id", row.id);
+    if (updError) log.warn("mark_channel_write_failed", { alertId: row.id, error: updError.message });
   }
 }
 
@@ -155,12 +185,17 @@ Deno.serve(async (req) => {
     const blockedKeys = new Set<string>(existingAlerts.map(a => alertKey(a.contact_id, a.user_id, a.alert_type)));
 
     type NewAlert = Record<string, unknown>;
-    type PushTarget = { userId: string; title: string; body: string; contactId?: string };
+    type PushTarget = { userId: string; title: string; body: string; contactId?: string; alertType: Aviso['alertType'] };
     const newAlertRows: NewAlert[] = [];
     const pushTargets: PushTarget[] = [];
     // E-mail de alerta: só conta em `notificationsSent` quando o provedor confirma.
-    type EmailTarget = { to: string; subject: string; html: string; idempotencyKey: string; contactName: string };
+    type EmailTarget = { to: string; subject: string; html: string; idempotencyKey: string; contactName: string; userId: string; alertType: Aviso['alertType'] };
     const emailTargets: EmailTarget[] = [];
+    // Notificacao dentro do sistema (sino): nao depende de provedor externo, entao e o canal que
+    // garante que o alerta chegue mesmo sem push/e-mail configurados.
+    type InAppTarget = { userId: string; title: string; message: string; alertType: Aviso['alertType'] };
+    const inAppTargets: InAppTarget[] = [];
+    const contatosPorTipo = new Map<string, { userId: string; alertType: AlertType; contactIds: string[] }>();
     const alertsCreated: string[] = [];
     const notificationsSent: string[] = [];
     let semInteracao = 0;
@@ -200,7 +235,11 @@ Deno.serve(async (req) => {
           notified_via: []
         });
         alertsCreated.push(healthScore.contactName);
-        avisos.push({ alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName });
+        avisos.push({ alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName, alertType });
+        const chaveTipo = `${userSettings.user_id}:${alertType}`;
+        const grupo = contatosPorTipo.get(chaveTipo) ?? { userId: userSettings.user_id, alertType, contactIds: [] };
+        grupo.contactIds.push(contact.id);
+        contatosPorTipo.set(chaveTipo, grupo);
       }
 
       if (avisos.length === 0) continue;
@@ -208,8 +247,9 @@ Deno.serve(async (req) => {
       const individuais = agruparAvisos(avisos, userSettings.user_id, MAX_AVISOS_INDIVIDUAIS);
       for (const a of individuais) {
         if (userSettings.push_notifications) {
-          pushTargets.push({ userId: userSettings.user_id, title: a.title, body: a.body, contactId: a.contactId });
+          pushTargets.push({ userId: userSettings.user_id, title: a.title, body: a.body, contactId: a.contactId, alertType: a.alertType });
         }
+        inAppTargets.push({ userId: userSettings.user_id, title: a.title, message: a.body, alertType: a.alertType });
         if (userSettings.email_notifications && userSettings.email_address) {
           emailTargets.push({
             to: userSettings.email_address,
@@ -217,12 +257,36 @@ Deno.serve(async (req) => {
             html: `<p>${a.body}</p>`,
             idempotencyKey: `health-alert-${a.alertKey}-${dia}`,
             contactName: a.contactName,
+            userId: userSettings.user_id,
+            alertType: a.alertType,
           });
         }
       }
     }
 
     await gravarAlertas(supabase, newAlertRows, log);
+
+    // Canal in-app (sino): sempre tentado, porque nao depende de provedor nem de configuracao.
+    if (inAppTargets.length > 0) {
+      const { error: inAppError } = await supabase.from("notifications").insert(inAppTargets.map(t => ({
+        user_id: t.userId,
+        title: t.title,
+        message: t.message,
+        type: "health_alert",
+        // O painel de alertas sao os avisos na propria home (Index -> aba Relacionamentos); nao existe rota /alertas-saude.
+        action_url: "/",
+        // A tabela notifications nao tem coluna metadata (20260720000023 + recupera_colunas_somente_producao).
+        entity_type: "health_alert",
+        entity_id: null,
+      })));
+      if (inAppError) log.error("in_app_notif_failed", { error: inAppError.message });
+      else {
+        for (const t of inAppTargets) notificationsSent.push(`in_app:${t.userId}`);
+        for (const grupo of contatosPorTipo.values()) {
+          await marcarCanal(supabase, grupo.userId, grupo.contactIds, grupo.alertType, ["in_app"], log);
+        }
+      }
+    }
 
     // Send push notifications in parallel (can't be batched into a single payload)
     const pushResults = await Promise.allSettled(
@@ -241,6 +305,7 @@ Deno.serve(async (req) => {
           return;
         }
         notificationsSent.push(`push:${t.contactId ?? 'resumo'}`);
+        if (t.alertType) await marcarCanal(supabase, t.userId, t.contactId ? [t.contactId] : [], t.alertType, ["push"], log);
       })
     );
     pushResults.forEach((r, i) => {
@@ -255,7 +320,12 @@ Deno.serve(async (req) => {
     await Promise.all(emailTargets.map(async (t) => {
       try {
         const sent = await sendResendEmail({ to: t.to, subject: t.subject, html: t.html, idempotencyKey: t.idempotencyKey });
-        if (sent.ok) notificationsSent.push(`email:${t.contactName}`);
+        if (sent.ok) {
+          notificationsSent.push(`email:${t.contactName}`);
+          const tipo = t.alertType;
+          const grupo = tipo ? contatosPorTipo.get(`${t.userId}:${tipo}`) : undefined;
+          if (grupo) await marcarCanal(supabase, grupo.userId, grupo.contactIds, grupo.alertType, ["email"], log);
+        }
         else {
           emailFailures.push(`${t.contactName}: ${sent.error}`);
           log.warn("email_notif_failed", { contact: t.contactName, error: sent.error });
