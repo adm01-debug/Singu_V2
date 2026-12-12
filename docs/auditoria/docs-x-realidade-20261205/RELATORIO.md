@@ -175,7 +175,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/RUNBOOK.md:249
 - Status declarado nos docs: implementado segundo o doc.
 - Evidência: Rechecado. As consultas de docs/RUNBOOK.md:262-270 usam occurred_at e error_code. Em produção, public.query_telemetry tem as colunas id, operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id e created_at, sem occurred_at nem error_code. A tabela tem 0 linhas, então as SLOs de P95 e de 409 não são medidas. system_health_snapshots está ativo (último em 2026-12-05 05:07Z).
-- O que falta: Corrigir o SQL do runbook. Fazer o front ou as edges gravarem de fato em query_telemetry. Implementar o cálculo ou alerta dos SLOs.
+- Resolvido em 2026-12-12 (PR INFR-286): a edge `external-data` passou a gravar em `query_telemetry` (`supabase/functions/external-data/telemetry.ts`, chamado em `index.ts` nos caminhos select, rpc e escrita), com `severity` `normal`/`slow` (≥ 2s)/`very_slow` (≥ 5s)/`error` (5xx) e `error_message = '409 concurrent_edit'` no conflito de versão; o SQL de `docs/RUNBOOK.md` passou a usar `created_at`, `error_message` e P95 por operação/tabela. A policy `Admins can view any telemetry` (migration `20261212100000_admin_le_telemetria_de_todos.sql`) faz o `AdminTelemetria` ler a telemetria de todos e não só do próprio admin.
+- O que continua faltando: o cálculo automático/alerta dos SLOs (a medição agora existe; a comparação com o alvo ainda é manual pelo SQL do runbook).
 
 ### MARK-029 · [alto] MKT-005: gatilhos automáticos de nurturing (vocabulário da UI diverge do CHECK; sem consumidor)
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/03_marketing_integracoes.md:33
