@@ -225,6 +225,14 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
         }).catch((err: unknown) => console.error('DISC analyzer error:', err));
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).EdgeRuntime?.waitUntil(discWork);
+
+        // Perfil NLP (VAK, metaprogramas, estado emocional). Antes so rodava no
+        // navegador, entao mensagem importada nunca entrava na analise.
+        const nlpWork = supabase.functions.invoke('nlp-analyzer', {
+          body: { interaction_id: interaction.id, user_id: userId },
+        }).catch((err: unknown) => console.error('NLP analyzer error:', err));
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (globalThis as any).EdgeRuntime?.waitUntil(nlpWork);
       }
     }
   }

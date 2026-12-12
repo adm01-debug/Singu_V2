@@ -89,7 +89,9 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
     const { contactId, companyId } = await findContactByPhone(supabase, phoneNumber, userId);
 
     if (contactId && userId) {
-      await supabase.from('interactions').insert({
+      // direction e NOT NULL sem default: sem este campo o trigger de
+      // normalizacao gravava a chamada recebida como 'outbound'.
+      const { data: interaction, error: interactionError } = await supabase.from('interactions').insert({
         contact_id: contactId,
         company_id: companyId,
         user_id: userId,
@@ -98,8 +100,22 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
         content: `Chamada ${data?.isVideo ? 'de vídeo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`,
         sentiment: 'neutral',
         initiated_by: 'them',
+        direction: 'inbound',
         tags: ['evolution-api', 'auto-imported', data?.isVideo ? 'video-call' : 'voice-call'],
-      });
+      }).select('id').maybeSingle();
+
+      if (interactionError) {
+        console.error('Error creating call interaction:', interactionError.message);
+      }
+
+      const content = `Chamada ${data?.isVideo ? 'de vídeo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`;
+      if (interaction?.id && content.length >= 100) {
+        const nlpWork = supabase.functions.invoke('nlp-analyzer', {
+          body: { interaction_id: interaction.id, user_id: userId },
+        }).catch((err: unknown) => console.error('NLP analyzer error:', err));
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (globalThis as any).EdgeRuntime?.waitUntil(nlpWork);
+      }
     }
   }
 
