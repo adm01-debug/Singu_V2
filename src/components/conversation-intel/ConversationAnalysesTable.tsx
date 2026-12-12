@@ -43,7 +43,7 @@ export function ConversationAnalysesTable({ rows }: { rows: Row[] }) {
         </TableHeader>
         <TableBody>
           {rows.map((r) => (
-            <TableRow key={r.id} className="cursor-pointer hover:bg-muted/40" onClick={() => nav(`/interacoes/${r.interaction_id}`)}>
+            <TableRow key={r.id} className="cursor-pointer hover:bg-muted/40" onClick={() => nav(`/interacoes?focus=${r.interaction_id}`)}>
               <TableCell className="font-medium text-sm max-w-[240px] truncate">
                 {r.interactions?.title ?? "Conversa"}
                 {r.interactions?.type && <span className="ml-2 text-[10px] text-muted-foreground uppercase">{r.interactions.type}</span>}
@@ -69,7 +69,7 @@ export function ConversationAnalysesTable({ rows }: { rows: Row[] }) {
                 {format(new Date(r.analyzed_at), "dd/MM HH:mm", { locale: ptBR })}
               </TableCell>
               <TableCell>
-                <Button variant="ghost" size="icon" aria-label="Visualizar" className="h-9 w-9" onClick={(e) => { e.stopPropagation(); nav(`/interacoes/${r.interaction_id}`); }}><Eye className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label="Visualizar" className="h-9 w-9" onClick={(e) => { e.stopPropagation(); nav(`/interacoes?focus=${r.interaction_id}`); }}><Eye className="h-4 w-4" /></Button>
               </TableCell>
             </TableRow>
           ))}
