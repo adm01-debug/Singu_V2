@@ -85,6 +85,23 @@ async function readAuthFeedback(page: Page): Promise<string> {
  * causa. O token entra por localStorage + reload (e não por addInitScript) para
  * não ressuscitar a sessão em testes que fazem logout.
  */
+/**
+ * O webkit aborta o reload com "Frame load interrupted" quando o app dispara um
+ * redirecionamento client-side (RequireAuth) durante o load — não é falha de
+ * sessão, mas derrubava specs inteiros. Espera só o DOM e repete uma vez.
+ */
+async function reloadSemInterrupcao(page: Page): Promise<void> {
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 });
+      return;
+    } catch (error) {
+      const mensagem = error instanceof Error ? error.message : String(error);
+      if (attempt === 2 || !/Frame load interrupted|Navigation interrupted/i.test(mensagem)) throw error;
+    }
+  }
+}
+
 async function loginWithStoredSession(page: Page): Promise<boolean> {
   const items = readSession()?.origins?.find((origin) => origin.localStorage.length > 0)?.localStorage ?? [];
   if (items.length === 0) {
@@ -96,7 +113,7 @@ async function loginWithStoredSession(page: Page): Promise<boolean> {
   await page.evaluate((entries) => {
     for (const { name, value } of entries) window.localStorage.setItem(name, value);
   }, items);
-  await page.reload();
+  await reloadSemInterrupcao(page);
 
   try {
     await waitForAuthenticatedUrl(page, 15_000);
