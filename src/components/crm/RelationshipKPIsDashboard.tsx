@@ -35,6 +35,7 @@ import {
 } from 'recharts';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RELATIONSHIP_STAGE_LABELS } from '@/types';
+import { resumoTaxaDeRetorno } from '@/lib/relationshipKpis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
@@ -138,9 +139,16 @@ export function RelationshipKPIsDashboard() {
         ? Math.round(((scoreAtual - scoreAnterior) / scoreAnterior) * 100)
         : null;
 
+      const atRiskCount = contacts.filter(c => c.relationship_stage === 'at_risk').length;
+      const retorno = resumoTaxaDeRetorno(contacts);
+
       return {
         total: contacts.length,
-        atRiskCount: contacts.filter(c => c.relationship_stage === 'at_risk').length,
+        atRiskCount,
+        atRiskShare: contacts.length > 0 ? Math.round((atRiskCount / contacts.length) * 100) : null,
+        retornoRate: retorno.retornoRate,
+        interagiram30d: retorno.interagiram30d,
+        comInteracao: retorno.comInteracao,
         avgGlobalScore: contacts.length > 0 ? Math.round(contacts.reduce((a, b) => a + (b.relationship_score || 0), 0) / contacts.length) : 0,
         pieData,
         avgScoreByStage,
@@ -275,7 +283,14 @@ export function RelationshipKPIsDashboard() {
               <AlertTriangle className="h-6 w-6 text-red-500/40" />
             </div>
             <p className="text-[10px] text-red-600/60 mt-1 flex items-center gap-1">
-              <ArrowDownRight className="h-3 w-3" /> -2 contatos vs ontem
+              {stats?.atRiskShare === null || stats?.atRiskShare === undefined ? (
+                <>Sem base para calcular a proporção</>
+              ) : (
+                <>
+                  <ArrowDownRight className="h-3 w-3" />
+                  {stats.atRiskShare}% da base de contatos
+                </>
+              )}
             </p>
           </CardContent>
         </Card>
@@ -285,12 +300,21 @@ export function RelationshipKPIsDashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-bold text-muted-foreground uppercase">Taxa de Retorno</p>
-                  <h3 className="text-2xl font-bold text-emerald-600">68%</h3>
+                  <h3 className="text-2xl font-bold text-emerald-600">
+                    {stats?.retornoRate === null || stats?.retornoRate === undefined ? '—' : `${stats.retornoRate}%`}
+                  </h3>
                 </div>
                 <TrendingUp className="h-6 w-6 text-emerald-500/40" />
               </div>
               <p className="text-[10px] text-emerald-600/60 mt-1 flex items-center gap-1">
-                <ArrowUpRight className="h-3 w-3" /> +12% eficácia cadência
+                {stats?.comInteracao ? (
+                  <>
+                    <ArrowUpRight className="h-3 w-3" />
+                    {stats.interagiram30d} de {stats.comInteracao} contatos ativos em 30 dias
+                  </>
+                ) : (
+                  <>Nenhum contato com interação registrada</>
+                )}
               </p>
             </CardContent>
           </Card>
