@@ -73,6 +73,8 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
 
   // Ingestião de mensagens, vínculo com empresa e tratamento de áudio
   let dbMessageId: string | null = null;
+  // Retry da Evolution com o mesmo message_id não pode duplicar efeitos
+  let mensagemJaExistia = false;
   if (userId) {
     const messageData = {
       user_id: userId,
@@ -98,16 +100,26 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
       },
     };
 
-    let { data: upsertedMsg, error: msgError } = await supabase
+    // EDGE-053: sem UNIQUE em (user_id, instance_name, message_id) o insert não
+    // acusa 23505, então o retry da Evolution criaria mensagem, interação e
+    // transcrição duplicadas. A sondagem antes do insert decide criar x atualizar.
+    const { data: mensagensExistentes, error: probeError } = await supabase
       .from('whatsapp_messages')
-      .insert(messageData)
       .select('id')
-      .single();
+      .eq('user_id', userId).eq('instance_name', instance).eq('message_id', messageId)
+      .limit(1);
+    mensagemJaExistia = !probeError && Array.isArray(mensagensExistentes) && mensagensExistentes.length > 0;
 
-    if (msgError?.code === '23505') {
-      const retry = await supabase.from('whatsapp_messages').update(messageData)
-        .eq('message_id', messageId).eq('user_id', userId).eq('instance_name', instance)
-        .select('id').maybeSingle();
+    const atualizarMensagemExistente = () => supabase.from('whatsapp_messages').update(messageData)
+      .eq('message_id', messageId).eq('user_id', userId).eq('instance_name', instance)
+      .select('id').maybeSingle();
+
+    let { data: upsertedMsg, error: msgError } = mensagemJaExistia
+      ? await atualizarMensagemExistente()
+      : await supabase.from('whatsapp_messages').insert(messageData).select('id').single();
+
+    if (!mensagemJaExistia && msgError?.code === '23505') {
+      const retry = await atualizarMensagemExistente();
       upsertedMsg = retry.data;
       msgError = retry.error;
     }
@@ -128,7 +140,7 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
     }
 
     // Transcrição automática de áudio e anexos de voz
-    if (messageType === 'audio' && dbMessageId) {
+    if (messageType === 'audio' && dbMessageId && !mensagemJaExistia) {
       await bestEffortWrite(supabase.from('whatsapp_ingestion_logs').insert({
         user_id: userId,
         contact_id: contactId,
@@ -171,7 +183,7 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
   }
 
   // Cria interação para mensagens de texto
-  if (messageContent && contactId && userId && messageType === 'text') {
+  if (messageContent && contactId && userId && messageType === 'text' && !mensagemJaExistia) {
     // Atualiza o nome do contato recém-criado quando há pushName
     if (source === 'created' && senderName && senderName !== 'Desconhecido') {
       await bestEffortWrite(supabase
