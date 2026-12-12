@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (217)",
-   "co-localizado (*.test) (158)",
+   "co-localizado (*.test) (159)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ux): upload de presets de busca acessivel por teclado (#681)",
    "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)",
    "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)",
    "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
-   "feat(contatos): playbooks sugeridos na ficha do contato (#669)",
-   "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)"
+   "feat(contatos): playbooks sugeridos na ficha do contato (#669)"
   ]
  },
  "pr_template": null,

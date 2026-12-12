@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d204b87f1a7b94fb6000bb50e4a0e29829d1539e",
+  "sha": "db8539f7527e01577c3ff70f7092646904f9ff0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 03:20 UTC",
-  "files_total": 4891,
-  "code_files": 4384,
-  "code_lines": 604759
+  "generated_at": "2026-12-12 04:02 UTC",
+  "files_total": 4892,
+  "code_files": 4385,
+  "code_lines": 604806
  },
  "version": "1.3.2",
- "facts_hash": "7a5b5d7524d79ef6",
+ "facts_hash": "cb7a8a671d5d03f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1476,
-   ".tsx": 1453,
+   ".tsx": 1454,
    ".ts": 1226,
    ".mjs": 130,
    ".py": 81,
@@ -195754,7 +195754,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1211,
+  "components_count": 1212,
   "hooks": [
    {
     "name": "useContacts",
@@ -200644,8 +200644,8 @@
   },
   {
    "module": "src/components",
-   "files": 1211,
-   "lines": 172757,
+   "files": 1212,
+   "lines": 172804,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -278883,6 +278883,18 @@
    {
     "file": "src/components/import/__tests__/BulkImportDialog.progresso.test.tsx",
     "name": "Espaço no quadro também abre o seletor"
+   },
+   {
+    "file": "src/components/interactions/ImportPresetsDialog.test.tsx",
+    "name": "ImportPresetsDialog — entrada de arquivo por teclado"
+   },
+   {
+    "file": "src/components/interactions/ImportPresetsDialog.test.tsx",
+    "name": "expõe a area de upload como botao e abre o seletor com Enter"
+   },
+   {
+    "file": "src/components/interactions/ImportPresetsDialog.test.tsx",
+    "name": "o input de arquivo continua acessivel pelo nome"
    },
    {
     "file": "src/components/interactions/__tests__/ActiveFiltersBar.onAfterRemove.test.tsx",
@@ -412602,9 +412614,19 @@
     "function EmailEngajamentoPopover"
    ]
   },
+  "src/components/interactions/ImportPresetsDialog.test.tsx": {
+   "path": "src/components/interactions/ImportPresetsDialog.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "ImportPresetsDialog — entrada de arquivo por teclado",
+    "expõe a area de upload como botao e abre o seletor com Enter",
+    "o input de arquivo continua acessivel pelo nome"
+   ]
+  },
   "src/components/interactions/ImportPresetsDialog.tsx": {
    "path": "src/components/interactions/ImportPresetsDialog.tsx",
-   "lines": 261,
+   "lines": 272,
    "exports": [
     "const ImportPresetsDialog"
    ],
@@ -479699,10 +479721,20 @@
   }
  },
  "git": {
-  "sha": "d204b87f1a7b94fb6000bb50e4a0e29829d1539e",
+  "sha": "db8539f7527e01577c3ff70f7092646904f9ff0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "db8539f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ux): upload de presets de busca acessivel por teclado (#681)",
+    "files": [
+     "src/components/interactions/ImportPresetsDialog.test.tsx",
+     "src/components/interactions/ImportPresetsDialog.tsx"
+    ]
+   },
    {
     "sha": "d204b87",
     "date": "2026-12-11",
@@ -480070,15 +480102,6 @@
      "src/components/triggers/SmartTemplateSuggestions.tsx",
      "src/pages/MeuDia.tsx"
     ]
-   },
-   {
-    "sha": "b5ad689",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)",
-    "files": [
-     "src/pages/AdminDashboard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -480119,6 +480142,14 @@
     2
    ],
    [
+    "src/components/interactions/ImportPresetsDialog.test.tsx",
+    1
+   ],
+   [
+    "src/components/interactions/ImportPresetsDialog.tsx",
+    1
+   ],
+   [
     "src/components/crm/RelationshipKPIsDashboard.tsx",
     1
    ],
@@ -480152,14 +480183,6 @@
    ],
    [
     "src/pages/ContatoDetalhe.tsx",
-    1
-   ],
-   [
-    "src/components/company-detail/CompanyInteractionsTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/company-detail/CompanyInteractionsTab.tsx",
     1
    ]
   ]

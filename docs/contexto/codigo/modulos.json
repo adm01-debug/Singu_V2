@@ -7192,8 +7192,8 @@
   {
    "modulo": "components/interactions",
    "arquivos": 46,
-   "testes": 15,
-   "linhas": 11758,
+   "testes": 16,
+   "linhas": 11769,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

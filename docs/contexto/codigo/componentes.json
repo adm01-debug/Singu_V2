@@ -11524,7 +11524,7 @@
     "ImportPresetsDialog"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 272,
    "dominio": "components/interactions",
    "hooks_locais": [
     "useSearchPresets"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d204b87f1a7b94fb6000bb50e4a0e29829d1539e",
+  "commit": "db8539f7527e01577c3ff70f7092646904f9ff0f",
   "branch": "main",
-  "data_commit": "2026-12-11T23:59:02-03:00",
+  "data_commit": "2026-12-12T00:57:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "db8539f",
+    "data": "2026-12-12",
+    "assunto": "fix(ux): upload de presets de busca acessivel por teclado (#681)"
+   },
    {
     "sha": "d204b87",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "2fe56fc",
     "data": "2026-12-10",
     "assunto": "ci(rls): destrava o gate com lock unico e matriz transacional (#638)"
-   },
-   {
-    "sha": "ab3f3f4",
-    "data": "2026-12-09",
-    "assunto": "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)"
    }
   ],
-  "arquivos_mudados_7d": 1178,
+  "arquivos_mudados_7d": 1180,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/interactions",
-    "mudancas": 66
+    "mudancas": 68
    },
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4785,
-  "arquivos_codigo": 2909,
-  "linhas_codigo": 508767,
+  "arquivos_total": 4786,
+  "arquivos_codigo": 2910,
+  "linhas_codigo": 508814,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 448,
+  "testes": 449,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 180
@@ -687,8 +687,8 @@
    "linhas": 972
   },
   "src/components": {
-   "arquivos": 1211,
-   "linhas": 172757
+   "arquivos": 1212,
+   "linhas": 172804
   },
   "src/config": {
    "arquivos": 1,

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 448,
+ "total": 449,
  "por_tipo": {
   "contrato": 61,
   "e2e": 12,
   "pytest": 25,
-  "unit": 347
+  "unit": 348
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 158
+   "arquivos": 159
   },
   {
    "padrao": "outro",
@@ -1337,6 +1337,15 @@
     "src/components/interactions/ViewModeChips.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/interactions/ImportPresetsDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/components/interactions/ImportPresetsDialog.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/interactions/insights/__tests__/objection-examples-text.test.tsx",
@@ -4176,6 +4185,7 @@
   "src/components/interactions/CanaisQuickFilter.tsx": 1,
   "src/components/interactions/DateRangePopover.tsx": 2,
   "src/components/interactions/DensityChips.tsx": 1,
+  "src/components/interactions/ImportPresetsDialog.tsx": 1,
   "src/components/interactions/IncrementalLoadStickyBar.tsx": 1,
   "src/components/interactions/InfiniteScrollSentinel.tsx": 2,
   "src/components/interactions/PaginationBar.tsx": 1,
