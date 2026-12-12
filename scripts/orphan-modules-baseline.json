@@ -101,6 +101,7 @@
     "src/lib/sorting-utils.ts",
     "src/lib/suggestPresetName.ts",
     "src/lib/ux-messages.ts",
+    "src/lib/vendas/xp.ts",
     "src/types/behavior.ts",
     "src/types/big-five.ts",
     "src/types/carnegie-extended.ts",
