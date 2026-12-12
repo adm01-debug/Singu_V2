@@ -151,6 +151,22 @@ export function useUpsertBenchmark() {
   });
 }
 
+export function useDeleteBenchmark() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("revops_benchmarks").delete().eq("id", id);
+      if (error) throw error;
+      return id;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["revops-benchmarks"] });
+      toast.success("Benchmark removido");
+    },
+    onError: (e: Error) => toast.error(parseApiError(e, "Erro ao remover benchmark")),
+  });
+}
+
 export function useRevOpsAlerts() {
   const { user } = useAuth();
   return useQuery({

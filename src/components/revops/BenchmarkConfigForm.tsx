@@ -3,8 +3,20 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useRevOpsBenchmarks, useUpsertBenchmark } from "@/hooks/useRevOps";
+import { useDeleteBenchmark, useRevOpsBenchmarks, useUpsertBenchmark } from "@/hooks/useRevOps";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Trash2 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 const METRICS = [
   { key: "win_rate", label: "Win Rate (%)", default: 30 },
@@ -18,6 +30,7 @@ const METRICS = [
 export function BenchmarkConfigForm() {
   const { data: benchmarks, isLoading } = useRevOpsBenchmarks();
   const upsert = useUpsertBenchmark();
+  const remover = useDeleteBenchmark();
   const [edits, setEdits] = useState<Record<string, { target: string; warn: string; crit: string }>>({});
 
   const getValue = (key: string, field: "target" | "warn" | "crit") => {
@@ -53,6 +66,21 @@ export function BenchmarkConfigForm() {
     });
   };
 
+  const benchmarkDe = (key: string) => benchmarks?.find(x => x.metric_key === key);
+
+  const excluir = (key: string) => {
+    const b = benchmarkDe(key);
+    if (!b) return;
+    remover.mutate(b.id, {
+      onSuccess: () =>
+        setEdits(prev => {
+          const next = { ...prev };
+          delete next[key];
+          return next;
+        }),
+    });
+  };
+
   if (isLoading) return <Skeleton className="h-64 w-full" />;
 
   return (
@@ -82,6 +110,33 @@ export function BenchmarkConfigForm() {
                 <Input type="number" step="0.01" value={getValue(m.key, "crit")} onChange={e => setVal(m.key, "crit", e.target.value)} />
               </div>
               <Button size="sm" onClick={() => save(m.key)} disabled={upsert.isPending}>Salvar</Button>
+              {benchmarkDe(m.key) && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="text-destructive hover:text-destructive"
+                      aria-label={`Excluir benchmark ${m.label}`}
+                      disabled={remover.isPending}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Excluir benchmark de {m.label}?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        A meta personalizada será removida e a métrica volta a usar o valor padrão até você salvar outro benchmark.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => excluir(m.key)}>Excluir</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
             </div>
           </div>
         ))}
