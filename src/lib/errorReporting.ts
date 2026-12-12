@@ -2,7 +2,8 @@
  * Sistema de Monitoramento de Erros em Produção
  * Captura, agrega e reporta erros para análise
  */
-import { isPreviewLocal, logger } from '@/lib/logger';
+import { isPreviewLocal, logger, setErrorSink } from '@/lib/logger';
+import { persistErrorToDatabase } from '@/lib/errorLogSink';
 import { supabase } from '@/integrations/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 
@@ -191,6 +192,9 @@ export function resetGlobalErrorHandlersForTests(): void {
 export function initGlobalErrorHandlers(): void {
   if (globalHandlersInitialized) return;
   globalHandlersInitialized = true;
+
+  // Liga a persistência de logger.error/critical em error_logs.
+  setErrorSink(persistErrorToDatabase);
 
   supabase.auth.onAuthStateChange((_event, session) => {
     if (reportingSession?.user.id !== session?.user.id) errorBuffer.length = 0;
