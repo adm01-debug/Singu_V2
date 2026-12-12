@@ -92,7 +92,11 @@ done
 {
   echo 'BEGIN;'
   echo "SET LOCAL lock_timeout = '5s';"
-  echo "SET LOCAL statement_timeout = '60s';"
+  # A matriz roda contra o banco de producao: com o volume atual, uma fixture que
+  # le as views do dashboard (contagens globais em interactions/companies) passa dos
+  # 60s e derrubava o gate em PRs que nem tocavam no banco. 180s cobre a medicao
+  # real sem esconder loop infinito.
+  echo "SET LOCAL statement_timeout = '180s';"
   for m in "${NORMALIZED[@]}"; do echo "\\i '$m'"; done
   # O gate valida o isolamento e a cobertura de RLS, nao a limpeza de objetos
   # improvisados: cada fixture roda em savepoint revertido, sem deixar tabela
@@ -112,8 +116,8 @@ done
 PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
 for attempt in 1 2 3; do
   (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
-  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection' "$WORK/gate.out" || break
-  echo "↻  matriz: conflito de conexão/lock com o banco — tentativa $((attempt + 1))"; sleep 5
+  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection|canceling statement due to statement timeout' "$WORK/gate.out" || break
+  echo "↻  matriz: conflito de conexão/lock/timeout com o banco — tentativa $((attempt + 1))"; sleep 5
 done
 
 if grep -qE 'migration_[0-9]+_[a-z0-9_]+\.sql:[0-9]+: (ERROR|FATAL)' "$WORK/gate.out"; then
