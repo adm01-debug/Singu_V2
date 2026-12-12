@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c0ffc4fd1ddcfab5705bffeca93a237866ce5ed",
+  "commit": "f0f252f0f856d0c5dddeaffae20f4fc1270217d8",
   "branch": "main",
-  "data_commit": "2026-12-12T15:13:17-03:00",
+  "data_commit": "2026-12-12T15:13:33-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f0f252f",
+    "data": "2026-12-12",
+    "assunto": "ci(e2e): rodar o e2e de pr so no chromium para nao saturar o pooler (#726)"
+   },
    {
     "sha": "3c0ffc4",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "deb689e",
     "data": "2026-12-11",
     "assunto": "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)"
-   },
-   {
-    "sha": "3c420d8",
-    "data": "2026-12-11",
-    "assunto": "fix(e2e): reautentica quando a rota protegida cai em /auth (#644)"
    }
   ],
-  "arquivos_mudados_7d": 1183,
+  "arquivos_mudados_7d": 1184,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -210,12 +210,12 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 19
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 18
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4789,
+  "arquivos_total": 4790,
   "arquivos_codigo": 2912,
   "linhas_codigo": 508871,
   "rotas": 155,
@@ -331,7 +331,7 @@
   "testes": 450,
   "workflows": 14,
   "scripts": 351,
-  "docs_md": 181
+  "docs_md": 182
  },
  "por_pasta": {
   "commitlint.config.cjs": {
