@@ -8,7 +8,15 @@ function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
 }
 
-async function withRunner(test: (call: (userId?: string) => Promise<Response>, operations: Operation[]) => Promise<void>) {
+interface Cenario {
+  automacoes?: Array<Record<string, unknown>>;
+  falharEm?: string;
+}
+
+async function withRunner(
+  test: (call: (userId?: string) => Promise<Response>, operations: Operation[]) => Promise<void>,
+  cenario: Cenario = {},
+) {
   const operations: Operation[] = [];
   const backend = Deno.serve({ hostname: '127.0.0.1', port: 0, onListen: () => {} }, async req => {
     const url = new URL(req.url);
@@ -19,6 +27,7 @@ async function withRunner(test: (call: (userId?: string) => Promise<Response>, o
     if (url.pathname === '/rest/v1/rpc/rate_limit_hit') return json([{ hits: 1, allowed: true, retry_after_seconds: 0 }]);
     if (req.method === 'GET') {
       if (table === 'contacts') return json({ id: contact });
+      if (cenario.automacoes) return json(cenario.automacoes);
       return json(['sucesso', 'falha'].map(id => ({
         id, user_id: owner, name: id, active: true, trigger_type: 'score_above',
         score_target: 60, cooldown_hours: 0, last_fired_at: null,
@@ -27,6 +36,9 @@ async function withRunner(test: (call: (userId?: string) => Promise<Response>, o
     }
     const body: Record<string, unknown> | Array<Record<string, unknown>> = await req.json();
     operations.push({ table, body });
+    if (table === cenario.falharEm) {
+      return json({ code: '23514', message: 'violates check constraint' }, 400);
+    }
     if (table === 'enroll_lead_score_contact') {
       assert(!Array.isArray(body));
       assertEquals(body.p_user_id, owner);
@@ -92,4 +104,23 @@ Deno.test('Lead score: conta autenticada não executa ações em nome de outra c
   assertEquals(response.status, 403);
   await response.body?.cancel();
   assertEquals(operations.length, 0);
+}));
+
+Deno.test('Lead score: falha ao gravar o alerta aparece em flush_errors em vez de sumir', () => withRunner(async (call, operations) => {
+  const response = await call();
+  assertEquals(response.status, 200);
+  const result = await response.json();
+  assertEquals(result.flush_errors, [{ etapa: 'alerts', erro: 'violates check constraint' }]);
+  const alerta = operations.find(op => op.table === 'alerts');
+  assert(alerta && Array.isArray(alerta.body) && alerta.body.length === 1, 'o alerta deve ter sido tentado uma vez');
+  const corpo = (alerta.body as Array<Record<string, unknown>>)[0];
+  // A origem do alerta precisa sobreviver junto do tipo aceito pelo CHECK.
+  assertEquals((corpo.metadata as Record<string, unknown>).source, 'lead_score_threshold');
+}, {
+  automacoes: [{
+    id: 'notify', user_id: owner, name: 'notify', active: true, trigger_type: 'score_above',
+    score_target: 60, cooldown_hours: 0, last_fired_at: null,
+    action_type: 'notify', action_config: {},
+  }],
+  falharEm: 'alerts',
 }));
