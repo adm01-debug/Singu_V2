@@ -3,6 +3,7 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
 import { z } from "npm:zod@3.23.8";
 
 const bodySchema = z.object({
@@ -120,7 +121,14 @@ Gere um script que:
     const aiJson = await response.json();
     const toolArgs = aiJson.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments;
     if (!toolArgs) throw new Error("AI did not return expected tool call");
-    const result = JSON.parse(toolArgs);
+    const result = parseToolArguments<{
+      title: string;
+      description: string;
+      suggested_message: string;
+      urgency: string;
+      reasoning: string;
+      confidence: number;
+    }>(toolArgs);
 
      // 3. Persist for Audit and Intelligence Dashboard
      await bestEffortWrite(supabase.from('crm_objection_intelligence').insert({
@@ -146,6 +154,9 @@ Gere um script que:
 
   } catch (error) {
     console.error("Objection Handler Error:", error);
+    if (error instanceof AiToolJsonError) {
+      return jsonError("A IA devolveu uma resposta inválida. Tente novamente.", 502, req);
+    }
     return jsonError("Internal server error", 500, req);
   }
 });

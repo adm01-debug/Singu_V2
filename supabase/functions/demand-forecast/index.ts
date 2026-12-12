@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { withAuth, jsonError, jsonOk, scopedCorsHeaders } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 10 });
 
@@ -118,7 +119,7 @@ Retorne EXATAMENTE um JSON com a estrutura usando a tool fornecida.`;
     const toolCall = result.choices?.[0]?.message?.tool_calls?.[0];
     if (!toolCall) throw new Error('No tool call in response');
 
-    const forecastData = JSON.parse(toolCall.function.arguments);
+    const forecastData = parseToolArguments<Record<string, unknown>>(toolCall.function.arguments);
 
     return jsonOk({
       historical: monthlyData,
@@ -126,6 +127,9 @@ Retorne EXATAMENTE um JSON com a estrutura usando a tool fornecida.`;
     }, req);
   } catch (error: unknown) {
     console.error("demand-forecast error:", error);
+    if (error instanceof AiToolJsonError) {
+      return jsonError("A IA devolveu uma resposta inválida. Tente novamente.", 502, req);
+    }
     return jsonError("Internal server error", 500, req);
   }
 });
