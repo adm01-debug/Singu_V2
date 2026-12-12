@@ -179,6 +179,25 @@ Deno.serve(async (req) => {
     logRows.length > 0 ? admin.from('whatsapp_ingestion_logs').insert(logRows) : Promise.resolve(),
   ]);
 
+  // IA_I-090: o import alimenta o CRM, então a análise de PNL (VAK, metaprograma e estado
+  // emocional) roda no servidor logo depois. Best-effort: falha aqui nunca derruba a importação.
+  const contatosParaAnalise = [...new Set(
+    pendingMessages
+      .filter(p => insertedIdSet.has(p.msgId) && p.safeContactId)
+      .filter(p => (p.m.transcription ?? p.m.content ?? '').trim().length >= 100)
+      .map(p => p.safeContactId as string),
+  )];
+  if (contatosParaAnalise.length > 0) {
+    const analise = admin
+      .functions
+      .invoke('nlp-analyze', { body: { contactIds: contatosParaAnalise, userId, limit: 500 } })
+      .catch((e: unknown) => console.error('nlp-analyze trigger error:', e instanceof Error ? e.message : e));
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const waitUntil = (globalThis as any).EdgeRuntime?.waitUntil;
+    if (typeof waitUntil === 'function') waitUntil(analise);
+    else await analise;
+  }
+
   return json(req, { inserted_count: inserted.length, failed_count: failed.length, inserted, failed }, 200);
 });
 

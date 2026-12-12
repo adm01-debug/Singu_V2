@@ -151,13 +151,15 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: FUNCIONALIDADES_SISTEMA.md:137
 - Status declarado nos docs: implementado
 - Evidência: useNLPAutoAnalysis só é usado em src/hooks/useInteractions.ts:46 e src/pages/Interacoes.tsx:56, ou seja, apenas no front, ao criar uma interação manualmente. analyzeAllContactInteractions (useNLPAutoAnalysis.ts:236-269) existe, mas o grep não acha nenhum consumidor. Produção: vak_analysis_history, metaprogram_analysis e disc_analysis_history têm 0 linhas, contra 10461 interactions; nenhum cron.job contém nlp, disc ou churn no comando.
-- O que falta: Levar a análise para o servidor (edge ou cron), reprocessar o histórico e cobrir as interações importadas. O batch analyzeAllContactInteractions já existe, mas não está ligado a nada.
+- RESOLVIDO: a análise passou a rodar no servidor. A edge supabase/functions/nlp-analyze/index.ts lê as interações do usuário (paginado, sem o truncamento de 1.000 linhas do PostgREST), filtra o mesmo universo do front (type call/meeting/whatsapp/email e texto com 100+ caracteres), pula o que já tem VAK gravado quando reanalyze=false e grava as três trilhas: vak_analysis_history, metaprogram_analysis e emotional_states_history (blocos de 200), além de atualizar contacts e espelhar companies com o último perfil. Os léxicos são cópia fiel de src/types/vak.ts, src/types/metaprograms.ts e src/data/nlpAdvancedData.ts em supabase/functions/_shared/nlp/lexicons.ts, com contrato automático (contrato_test.ts) que compara objeto por objeto contra os arquivos do front, então divergência futura quebra o teste. Aceita JWT do usuário, service role e x-cron-secret, e aceita contactIds para reprocessar por contato. Testes: analyzers_test.ts (6) e nlp-analyze/index_test.ts (2).
+- O que falta: nada no escopo de análise sob demanda. Reprocessar o histórico já existente de 10.461 interações em produção depende de rodar a edge uma vez com o service role (passo operacional, sem DDL).
 
 ### IA_I-090 · [alto] Quebra do ciclo useNLPAutoAnalysis <-> VAK/Metaprogram e disparo explícito de analyzeInteraction
 - Fontes: docs/qa/findings.md:9, docs/qa/static-audit.md:27
 - Status declarado nos docs: implementado (a verificação dos consumidores segue pendente)
 - Evidência: A quebra do ciclo foi feita: os únicos usos de useNLPAutoAnalysis estão em useInteractions.ts:46 e Interacoes.tsx:56. Não há nenhum disparo server-side: nenhum cron.job ligado a nlp ou disc, e as tabelas VAK, Metaprograma e DISC estão com 0 linhas em produção.
-- O que falta: Fazer o import de WhatsApp e o cron de regeneração chamarem a análise NLP explicitamente, no servidor.
+- RESOLVIDO (import): supabase/functions/whatsapp-import/index.ts passou a disparar nlp-analyze com os contatos das mensagens importadas que têm texto analisável (transcrição ou conteúdo com 100+ caracteres), best-effort — se a análise falhar, a importação continua e devolve inserted/failed normalmente. Teste: supabase/functions/whatsapp-import/nlp_trigger_test.ts (3 casos: dispara, não dispara em texto curto, falha da análise não derruba o import).
+- O que falta (cron): agendar nlp-analyze com x-cron-secret no pg_cron é DDL em produção, fora deste escopo até autorização.
 
 ### INFR-074 · [alto] Kill switch de integrações: SQL do RUNBOOK errado e is_active não checado
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:496, docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md:55
