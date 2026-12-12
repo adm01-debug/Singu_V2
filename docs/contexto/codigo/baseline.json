@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9eaec0eed99412978fabc1bad1b34e0000f87f15",
+  "commit": "3c0ffc4fd1ddcfab5705bffeca93a237866ce5ed",
   "branch": "main",
-  "data_commit": "2026-12-12T10:27:22-03:00",
+  "data_commit": "2026-12-12T15:13:17-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c0ffc4",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)"
+   },
    {
     "sha": "9eaec0e",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "3c420d8",
     "data": "2026-12-11",
     "assunto": "fix(e2e): reautentica quando a rota protegida cai em /auth (#644)"
-   },
-   {
-    "sha": "bbee934",
-    "data": "2026-12-11",
-    "assunto": "fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)"
    }
   ],
   "arquivos_mudados_7d": 1183,
@@ -214,12 +214,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 18
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 17
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 18
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",

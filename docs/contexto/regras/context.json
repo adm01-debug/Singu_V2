@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9eaec0eed99412978fabc1bad1b34e0000f87f15",
+  "sha": "3c0ffc4fd1ddcfab5705bffeca93a237866ce5ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 13:37 UTC",
+  "generated_at": "2026-12-12 18:26 UTC",
   "files_total": 4895,
   "code_files": 4387,
   "code_lines": 604890
@@ -479761,10 +479761,20 @@
   }
  },
  "git": {
-  "sha": "9eaec0eed99412978fabc1bad1b34e0000f87f15",
+  "sha": "3c0ffc4fd1ddcfab5705bffeca93a237866ce5ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "3c0ffc4",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "tests/rls/run.sh"
+    ]
+   },
    {
     "sha": "9eaec0e",
     "date": "2026-12-12",
@@ -480101,20 +480111,6 @@
      "tests/rls/run.sh",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "ab3f3f4",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)",
-    "files": [
-     "docs/qa/security-definer-audit.md",
-     "supabase/migrations/20261209165000_cria_busca_semantica_invoker.sql",
-     "supabase/migrations/20261209170000_unifica_execute_readonly_query.sql",
-     "supabase/migrations/20261209170100_remove_duplicate_index_health_snapshots.sql",
-     "tests/rls/busca_semantica.sql",
-     "tests/rls/security_definer_hardening.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -480125,6 +480121,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "tests/rls/run.sh",
+    2
    ],
    [
     "e2e/support/contacts.ts",
@@ -480139,12 +480139,8 @@
     2
    ],
    [
-    "docs/qa/security-definer-audit.md",
-    2
-   ],
-   [
-    "tests/rls/security_definer_hardening.sql",
-    2
+    ".github/workflows/ci.yml",
+    1
    ],
    [
     "supabase/tests/replay/stub.sql",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9eaec0eed99412978fabc1bad1b34e0000f87f15` (2026-12-12T10:27:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3c0ffc4fd1ddcfab5705bffeca93a237866ce5ed` (2026-12-12T15:13:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -519,8 +519,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34921 nós · 56518 arestas · 3623 comunidades · grafo do commit `9eaec0ee`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (541), ref_components (446), sonner (401), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (355), ref_lib (344), date-fns (310), react (293), useAuth (291), framer-motion (280), lucide-react (275)
+- 34922 nós · 56520 arestas · 3640 comunidades · grafo do commit `3c0ffc4f`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (422), ref_components (401), sonner (375), Iniciado e parado no meio (360) (361), ref_lib (343), functions/_shared/auth.ts (326), framer-motion (306), useAuth (295), ref_hooks (288), react (277), date-fns (274)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -529,8 +529,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (22)
 - supabase/functions/external-data/tables.ts (22)
 - src/app/lazyPages.tsx (19)
+- .github/workflows/ci.yml (18)
 - scripts/automation.config.json (18)
-- .github/workflows/ci.yml (17)
 - docs/qa/security-definer-audit.md (11)
 - package-lock.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `3c0ffc4` fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)
 - 2026-12-12 `9eaec0e` fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)
 - 2026-12-12 `f8e575f` docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)
 - 2026-12-12 `720db58` test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `e4edc14` fix(scripts): testes removem o banco junto com o container (#655)
 - 2026-12-11 `02ade48` chore: atualiza dependencias minor/patch (absorve #629) (#657)
 - 2026-12-11 `7bc106e` fix: automacao Bitrix manual (rebase de #600) (#656)
-- 2026-12-11 `ff1a2cc` feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

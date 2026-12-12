@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)",
    "fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)",
    "docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)",
    "test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)",
-   "feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)",
-   "fix(ux): upload de presets de busca acessivel por teclado (#681)"
+   "feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)"
   ]
  },
  "pr_template": null,
