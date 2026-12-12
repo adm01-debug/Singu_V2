@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b18bf5766cbf345fcd623203f369672cf3ab1fe",
+  "commit": "d204b87f1a7b94fb6000bb50e4a0e29829d1539e",
   "branch": "main",
-  "data_commit": "2026-12-11T23:50:06-03:00",
+  "data_commit": "2026-12-11T23:59:02-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "d204b87",
+    "data": "2026-12-11",
+    "assunto": "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)"
+   },
    {
     "sha": "2b18bf5",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "ab3f3f4",
     "data": "2026-12-09",
     "assunto": "feat(busca): busca semantica INVOKER e resgate das migrations das #612 e #617 (#621)"
-   },
-   {
-    "sha": "ada9c7b",
-    "data": "2026-12-09",
-    "assunto": "fix(db): reordena controle transacional do seed de catalogos (#624)"
    }
   ],
-  "arquivos_mudados_7d": 1176,
+  "arquivos_mudados_7d": 1178,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -172,11 +172,11 @@
     "mudancas": 60
    },
    {
-    "pasta": "src/components/analytics",
-    "mudancas": 56
+    "pasta": "src/components/crm",
+    "mudancas": 57
    },
    {
-    "pasta": "src/components/crm",
+    "pasta": "src/components/analytics",
     "mudancas": 56
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4783,
-  "arquivos_codigo": 2907,
-  "linhas_codigo": 508672,
+  "arquivos_total": 4785,
+  "arquivos_codigo": 2909,
+  "linhas_codigo": 508767,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 447,
+  "testes": 448,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 180
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1211,
-   "linhas": 172733
+   "linhas": 172757
   },
   "src/config": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 70009
   },
   "src/lib": {
-   "arquivos": 134,
-   "linhas": 11020
+   "arquivos": 136,
+   "linhas": 11091
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -911,7 +911,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 53
+  "arquivos_acima_500_linhas": 54
  },
  "todos": [
   {

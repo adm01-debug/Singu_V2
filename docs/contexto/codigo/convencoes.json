@@ -16,13 +16,13 @@
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (90)",
+   "src/lib (91)",
    "src/data (46)",
    "scripts/bitrix (17)"
   ],
   "testes": [
    "co-localizado (__tests__) (217)",
-   "co-localizado (*.test) (157)",
+   "co-localizado (*.test) (158)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)",
    "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)",
    "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
    "feat(contatos): playbooks sugeridos na ficha do contato (#669)",
-   "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)",
-   "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)"
+   "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)"
   ]
  },
  "pr_template": null,

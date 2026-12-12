@@ -3886,6 +3886,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/relationshipKpis.ts",
    "src/types/index.ts"
   ],
   "src/components/crm/behavior/BehavioralAuditSubTab.tsx": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b18bf5766` · branch `main` · 2026-12-12 03:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d204b87f1a` · branch `main` · 2026-12-12 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5239,6 +5239,8 @@ _nenhum item encontrado_
 | `WINDOW_MS` | `15` | `src/lib/rateLimiter.ts` |
 | `MAX_ATTEMPTS` | `5` | `src/lib/rateLimiter.ts` |
 | `MAX_RECENT_ITEMS` | `5` | `src/lib/recentItems.ts` |
+| `JANELA_DIAS` | `30` | `src/lib/relationshipKpis.ts` |
+| `MS_POR_DIA` | `24` | `src/lib/relationshipKpis.ts` |
 | `TRACE_HEADER` | `"x-trace-id"` | `src/lib/requestId.ts` |
 | `DEFAULT_CHURN_WINDOW` | `'24'` | `src/lib/rpcChurn.ts` |
 | `PRESET_KIND` | `'interacoes-search-preset'` | `src/lib/searchPresetTransport.ts` |
@@ -5301,9 +5303,7 @@ _nenhum item encontrado_
 | `DIA` | `24` | `supabase/functions/check-health-alerts/health_test.ts` |
 | `COOLDOWN_DIAS` | `7` | `supabase/functions/check-health-alerts/index.ts` |
 | `MAX_AVISOS_INDIVIDUAIS` | `5` | `supabase/functions/check-health-alerts/index.ts` |
-| `INSERT_CHUNK` | `500` | `supabase/functions/check-health-alerts/index.ts` |
-| `GRUPO_ECONOMICO_COOP` | `'45c6c11e-d898-4d98-a997-d427619d867d'` | `supabase/functions/coop004-pacs-report/index.ts` |
-| … +44 linhas — lista completa em `context.json` | | |
+| … +46 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5609,7 +5609,7 @@ _nenhum item encontrado_
 | `const start = startDate \|\| new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useMarketingInsights.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useNLPAnalyticsData.ts` |
-| … +319 linhas — lista completa em `context.json` | |
+| … +320 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6265,7 +6265,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4550 testes em 403 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4554 testes em 404 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6569,7 +6569,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
-| … +103 linhas — lista completa em `context.json` | | |
+| … +104 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

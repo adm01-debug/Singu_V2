@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2b18bf5766cbf345fcd623203f369672cf3ab1fe",
+  "sha": "d204b87f1a7b94fb6000bb50e4a0e29829d1539e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 03:08 UTC",
-  "files_total": 4889,
-  "code_files": 4382,
-  "code_lines": 604664
+  "generated_at": "2026-12-12 03:20 UTC",
+  "files_total": 4891,
+  "code_files": 4384,
+  "code_lines": 604759
  },
  "version": "1.3.2",
- "facts_hash": "71e09a78441d9b16",
+ "facts_hash": "7a5b5d7524d79ef6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1476,
    ".tsx": 1453,
-   ".ts": 1224,
+   ".ts": 1226,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -187899,7 +187899,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 57
+    "deps_count": 58
    },
    {
     "path": "",
@@ -200645,7 +200645,7 @@
   {
    "module": "src/components",
    "files": 1211,
-   "lines": 172733,
+   "lines": 172757,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -201570,8 +201570,8 @@
   },
   {
    "module": "src/lib",
-   "files": 134,
-   "lines": 11020,
+   "files": 136,
+   "lines": 11091,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -253010,6 +253010,16 @@
     "value": "5"
    },
    {
+    "file": "src/lib/relationshipKpis.ts",
+    "name": "JANELA_DIAS",
+    "value": "30"
+   },
+   {
+    "file": "src/lib/relationshipKpis.ts",
+    "name": "MS_POR_DIA",
+    "value": "24"
+   },
+   {
     "file": "src/lib/requestId.ts",
     "name": "TRACE_HEADER",
     "value": "\"x-trace-id\""
@@ -272835,6 +272845,10 @@
     "line": "const WINDOW_MS = 15 * 60 * 1000; // 15 minutes"
    },
    {
+    "file": "src/lib/relationshipKpis.ts",
+    "line": "const MS_POR_DIA = 24 * 60 * 60 * 1000;"
+   },
+   {
     "file": "src/lib/secretRotation.ts",
     "line": "return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));"
    },
@@ -289417,6 +289431,22 @@
    {
     "file": "src/lib/pushNotifications.vapid.test.ts",
     "name": "ensureCurrentPushSubscription migra quem tem permissão e chave antiga; sem permissão não faz nada (sem prompt)"
+   },
+   {
+    "file": "src/lib/relationshipKpis.test.ts",
+    "name": "resumoTaxaDeRetorno"
+   },
+   {
+    "file": "src/lib/relationshipKpis.test.ts",
+    "name": "calcula a taxa sobre os contatos que já interagiram alguma vez"
+   },
+   {
+    "file": "src/lib/relationshipKpis.test.ts",
+    "name": "devolve null quando nenhum contato tem interação registrada"
+   },
+   {
+    "file": "src/lib/relationshipKpis.test.ts",
+    "name": "ignora datas inválidas em vez de contar como retorno"
    },
    {
     "file": "src/lib/resilientFetch.test.ts",
@@ -408171,7 +408201,7 @@
   },
   "src/components/crm/RelationshipKPIsDashboard.tsx": {
    "path": "src/components/crm/RelationshipKPIsDashboard.tsx",
-   "lines": 486,
+   "lines": 510,
    "exports": [
     "function RelationshipKPIsDashboard"
    ],
@@ -452637,6 +452667,38 @@
    ],
    "doc": "PD-2.2: recentes de Empresas/Contatos compartilhados entre o command palette (GlobalSearch) e o mega menu da sidebar. A chave é a mesma que o palette já usava, então o histórico anterior do usuário continua valendo."
   },
+  "src/lib/relationshipKpis.test.ts": {
+   "path": "src/lib/relationshipKpis.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "resumoTaxaDeRetorno",
+    "calcula a taxa sobre os contatos que já interagiram alguma vez",
+    "devolve null quando nenhum contato tem interação registrada",
+    "ignora datas inválidas em vez de contar como retorno"
+   ]
+  },
+  "src/lib/relationshipKpis.ts": {
+   "path": "src/lib/relationshipKpis.ts",
+   "lines": 34,
+   "exports": [
+    "interface ResumoTaxaDeRetorno",
+    "function resumoTaxaDeRetorno"
+   ],
+   "params": [
+    {
+     "name": "JANELA_DIAS",
+     "value": "30"
+    },
+    {
+     "name": "MS_POR_DIA",
+     "value": "24"
+    }
+   ],
+   "temporal": [
+    "const MS_POR_DIA = 24 * 60 * 60 * 1000;"
+   ]
+  },
   "src/lib/requestId.ts": {
    "path": "src/lib/requestId.ts",
    "lines": 37,
@@ -479637,10 +479699,21 @@
   }
  },
  "git": {
-  "sha": "2b18bf5766cbf345fcd623203f369672cf3ab1fe",
+  "sha": "d204b87f1a7b94fb6000bb50e4a0e29829d1539e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "d204b87",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)",
+    "files": [
+     "src/components/crm/RelationshipKPIsDashboard.tsx",
+     "src/lib/relationshipKpis.test.ts",
+     "src/lib/relationshipKpis.ts"
+    ]
+   },
    {
     "sha": "2b18bf5",
     "date": "2026-12-11",
@@ -480006,19 +480079,6 @@
     "files": [
      "src/pages/AdminDashboard.tsx"
     ]
-   },
-   {
-    "sha": "01f4b2c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix: corrige leituras de colunas inexistentes em produção (relatórios, heatmap, edges) (#620)",
-    "files": [
-     "src/hooks/useInboundActivityHeatmap.ts",
-     "src/lib/reports/reportEngine.test.ts",
-     "src/lib/reports/reportEngine.ts",
-     "supabase/functions/ai-assistant/index.ts",
-     "supabase/functions/mcp-server/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -480059,6 +480119,18 @@
     2
    ],
    [
+    "src/components/crm/RelationshipKPIsDashboard.tsx",
+    1
+   ],
+   [
+    "src/lib/relationshipKpis.test.ts",
+    1
+   ],
+   [
+    "src/lib/relationshipKpis.ts",
+    1
+   ],
+   [
     "src/components/conversation-intel/ConversationAnalysesTable.tsx",
     1
    ],
@@ -480088,18 +480160,6 @@
    ],
    [
     "src/components/company-detail/CompanyInteractionsTab.tsx",
-    1
-   ],
-   [
-    "src/pages/EmpresaDetalhe.tsx",
-    1
-   ],
-   [
-    "src/pages/tarefas/CreateTaskDialog.tsx",
-    1
-   ],
-   [
-    "src/components/crm/consent/ConsentAuditLog.tsx",
     1
    ]
   ]
