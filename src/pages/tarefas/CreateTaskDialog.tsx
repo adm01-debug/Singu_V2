@@ -148,7 +148,21 @@ function composeDescription(description: string, note: string): string | undefin
   return `${desc}\n\n📝 Nota do canal: ${n}`;
 }
 
-export function CreateTaskDialog() {
+interface CreateTaskDialogProps {
+  /** Empresa pré-selecionada (ex.: diálogo aberto pela aba de interações da empresa). */
+  defaultCompany?: { value: string; label: string };
+  /** Contato pré-selecionado quando o diálogo nasce de uma ficha de pessoa. */
+  defaultContact?: { value: string; label: string };
+  triggerLabel?: string;
+  triggerVariant?: 'default' | 'outline';
+}
+
+export function CreateTaskDialog({
+  defaultCompany,
+  defaultContact,
+  triggerLabel = 'Nova Tarefa',
+  triggerVariant = 'default',
+}: CreateTaskDialogProps = {}) {
   const { user } = useAuth();
   const createTask = useCreateTask();
   const [open, setOpen] = useState(false);
@@ -158,8 +172,8 @@ export function CreateTaskDialog() {
   const [dueDate, setDueDate] = useState('');
   const [dueTime, setDueTime] = useState('');
   const [taskType, setTaskType] = useState('');
-  const [companyId, setCompanyId] = useState('');
-  const [contactId, setContactId] = useState('');
+  const [companyId, setCompanyId] = useState(defaultCompany?.value ?? '');
+  const [contactId, setContactId] = useState(defaultContact?.value ?? '');
   const [companies, setCompanies] = useState<{ value: string; label: string }[]>([]);
   const [contacts, setContacts] = useState<{ value: string; label: string }[]>([]);
   const [channelNote, setChannelNote] = useState('');
@@ -180,15 +194,24 @@ export function CreateTaskDialog() {
         if (cancelled) return;
         if (compRes.error) throw compRes.error;
         if (contRes.error) throw contRes.error;
-        if (compRes.data) setCompanies(compRes.data.map(c => ({ value: c.id, label: c.nome_crm })));
-        if (contRes.data) setContacts(contRes.data.map(c => ({ value: c.id, label: `${c.first_name} ${c.last_name || ''}`.trim() })));
+        if (compRes.data) {
+          const options = compRes.data.map(c => ({ value: c.id, label: c.nome_crm }));
+          // A empresa de origem pode não estar entre as 100 primeiras da lista.
+          if (defaultCompany && !options.some(o => o.value === defaultCompany.value)) options.unshift(defaultCompany);
+          setCompanies(options);
+        }
+        if (contRes.data) {
+          const options = contRes.data.map(c => ({ value: c.id, label: `${c.first_name} ${c.last_name || ''}`.trim() }));
+          if (defaultContact && !options.some(o => o.value === defaultContact.value)) options.unshift(defaultContact);
+          setContacts(options);
+        }
       } catch {
         if (!cancelled) toast.error('Não foi possível carregar empresas e contatos. Reabra o formulário para tentar novamente.');
       }
     };
     fetchEntities();
     return () => { cancelled = true; };
-  }, [open, user?.id]);
+  }, [open, user?.id, defaultCompany, defaultContact]);
 
   const reset = () => {
     setTitle('');
@@ -197,8 +220,8 @@ export function CreateTaskDialog() {
     setDueDate('');
     setDueTime('');
     setTaskType('');
-    setCompanyId('');
-    setContactId('');
+    setCompanyId(defaultCompany?.value ?? '');
+    setContactId(defaultContact?.value ?? '');
     setChannelNote('');
     setErrors({});
     setSubmitAttempted(false);
@@ -267,9 +290,9 @@ export function CreateTaskDialog() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button size="sm" className="gap-1.5">
+        <Button size="sm" variant={triggerVariant} className="gap-1.5">
           <Plus className="h-4 w-4" />
-          Nova Tarefa
+          {triggerLabel}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[480px]">
