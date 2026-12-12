@@ -2613,8 +2613,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-087 · [baixo] Remover código morto (utilitários, componentes e hooks sem referência, órfãos do depcruise)
 - Fontes: AUDITORIA_COMPLETA_SISTEMA.md:244, docs/auditoria/00_PLANO_MESTRE_AUDITORIA.md:138, docs/qa/findings.md:17
 - Status declarado nos docs: planejado
-- Evidência: src/lib/validationSchemas.ts é só um re-export de compatibilidade ('export * from @/domain/validationSchemas'). Todos os consumidores (Auth.tsx:14, ResetPassword.tsx:12 e os testes) importam de @/domain, então o shim é código morto. src/components/help/ContextualHelpTooltip.tsx continua órfão. Os 101 avisos no-orphans do depcruise não foram recontados (ferramenta não instalada)
-- O que falta: Remover src/lib/validationSchemas.ts e os componentes órfãos, e rodar o depcruise até zerar no-orphans
+- Evidência: `lib/validationSchemas.ts` era só um re-export de compatibilidade ('export * from @/domain/validationSchemas'). Todos os consumidores (Auth.tsx:14, ResetPassword.tsx:12 e os testes) importam de @/domain, então o shim é código morto. src/components/help/ContextualHelpTooltip.tsx continua órfão. Os 101 avisos no-orphans do depcruise não foram recontados (ferramenta não instalada)
+- O que falta: **resolvido** — `lib/validationSchemas.ts` removido (PR #717) e consumidores passaram a importar `domain/validationSchemas`; resta zerar no-orphans no depcruise.
 
 ### FRON-091 · [baixo] WCAG/ARIA exaustivas em Sidebar e Header
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:133, docs/ux_improvement_strategy.md:49

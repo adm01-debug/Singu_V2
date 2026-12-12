@@ -24,7 +24,6 @@ export const KNOWN_SECRETS = [
   { name: 'EVOLUTION_API_KEY', description: 'WhatsApp Evolution API', critical: false },
   { name: 'EVOLUTION_API_URL', description: 'URL da Evolution API', critical: false },
   { name: 'ENRICHLAYER_API_KEY', description: 'Enriquecimento LinkedIn', critical: false },
-  { name: 'PROXYCURL_API_KEY', description: 'Scraping de perfis', critical: false },
   { name: 'FIRECRAWL_API_KEY', description: 'Raspagem web (conector)', critical: false },
 ] as const;
 
