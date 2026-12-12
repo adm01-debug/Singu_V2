@@ -3654,8 +3654,8 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### VEND-204 · [baixo] Domínio de estados de deal: enum e módulos órfãos (E-H12, E-M13)
 - Fontes: docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:80
 - Status declarado nos docs: abandonado (MORTO).
-- Evidência: src/domain/dealState.ts:7-15 continua com o enum contendo 'ed'. grep -rln dealState em src, e2e e tests não encontra nenhum import.
-- O que falta: Apagar src/domain/dealState.ts e os módulos órfãos, ou integrá-los com contrato e teste.
+- Evidência: `dealState.ts:7-15` tinha o enum com o estágio `'ed'` (truncado). grep -rln dealState em src, e2e e tests nunca encontrou import.
+- O que falta: **resolvido** — `dealState.ts` foi removido (PR #716); o que ele oferecia existe em `useDealForecastConfidence`, com os estágios reais de `deals`.
 
 ### VEND-254 · [baixo] Tabela órfã handoff_requests (integrar ou dropar)
 - Fontes: inventario/estado/banco.json:8728
