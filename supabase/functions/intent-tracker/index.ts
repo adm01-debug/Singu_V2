@@ -1,10 +1,21 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
-import { guardBody, scopedCorsHeaders } from "../_shared/auth.ts";
+import { guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 60 });
+
+// Endpoint público: é chamado pelo snippet do pixel a partir do site do cliente, então a
+// origem varia e scopedCorsHeaders (que espelha só os domínios do app) fazia o preflight
+// falhar e nenhum sinal chegava. Aqui não há cookie nem Authorization — a autenticação é o
+// pixel_key e a origem é conferida contra o domínio registrado no pixel mais abaixo.
+const PIXEL_CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Max-Age": "86400",
+};
 
 const SIGNAL_TYPES = [
   "page_view", "email_open", "email_click", "form_submit", "content_download",
@@ -36,7 +47,7 @@ const PayloadSchema = z.object({
 });
 
 Deno.serve(async (req) => {
-  const cors = scopedCorsHeaders(req);
+  const cors = PIXEL_CORS;
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
