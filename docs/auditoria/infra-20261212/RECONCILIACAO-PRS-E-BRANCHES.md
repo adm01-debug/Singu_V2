@@ -64,6 +64,30 @@ encerradas.
 
 Nada foi apagado: as worktrees continuam no disco e cada uma tem espelho no GitHub.
 
+## PRs abertas — migrations com o mesmo corpo
+
+Mesmo risco de dupla verdade, agora entre PRs **abertas**: se duas PRs trazem o mesmo nome de
+migration com corpos diferentes, a que fizer merge primeiro grava o ledger e a segunda é ignorada
+(ou acusa checksum divergente) — a correção da segunda se perde sem erro visível.
+
+Varredura: lista de arquivos de todas as PRs abertas via API → 21 nomes de migration distintos → dois
+nomes aparecem em duas PRs cada.
+
+- **#694 × #701** — mesmo corpo byte a byte. Merge na #694; a #701 fecha.
+- **#663 × #695** — mesmo arquivo `20261209183100_views_do_negocio_leem_a_tabela_viva.sql`, corpos
+  diferentes: `sha256 7e309e00…` (#663) × `sha256 0433e631…` (#695); diff 4 inserções / 20 remoções,
+  e a #695 é **redução estrita** da #663:
+  - a #695 não tem o `REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER` nas três views
+    (`vw_deals_full`, `vw_forecast_mensal`, `vw_pipeline_stats`) — sem ele as views continuam com
+    escrita herdada, que é exatamente o que o gate `tests/rls/views_negocio_tabela_viva.sql` e a edge
+    `external-data` (`USER_RLS_READ_ONLY_TABLES`) reprovam;
+  - a #695 limita o laço de `_dormant` a tabelas com RLS desligada e deixa de fora RLS ligada sem
+    policy nenhuma (`_dormant.company_tags` em produção, 11/12/2026).
+
+  Ou seja: **a #663 é superconjunto** (carrega também ask-crm + índice duplicado + painel do time).
+  Ordem correta: merge na **#663** primeiro; a #695 fecha depois, com esta prova — nunca mergear as
+  duas, nem nessa ordem inversa.
+
 ## Anexo — classificação por PR
 
 | PR | Classe | arquivos divergentes | arquivos novos | superados | a revisar |
