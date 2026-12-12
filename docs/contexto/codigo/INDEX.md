@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f0f252f0f856d0c5dddeaffae20f4fc1270217d8` (2026-12-12T15:13:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `618ab6e6fc983fc5b78ae1dc551726d56a949863` (2026-12-12T15:46:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -519,7 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34930 nós · 56528 arestas · 3599 comunidades · grafo do commit `f0f252f0`
+- 34930 nós · 56528 arestas · 3599 comunidades · grafo do commit `618ab6e6`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_components (378), ref_lib (375), Iniciado e parado no meio (360) (361), ref_types (328), framer-motion (313), react (307), ref_hooks (294), functions/_shared/auth.ts (285), react-router-dom (284), useAuth (277)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -532,10 +532,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/lazyPages.tsx (19)
 - scripts/automation.config.json (18)
 - docs/qa/security-definer-audit.md (11)
-- package-lock.json (10)
+- package-lock.json (11)
+- package.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
 - tests/rls/security_definer_hardening.sql (10)
-- package.json (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (8)
 - docs/estado/06_INTEGRACOES.md (7)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `618ab6e` chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)
 - 2026-12-12 `f0f252f` ci(e2e): rodar o e2e de pr so no chromium para nao saturar o pooler (#726)
 - 2026-12-12 `3c0ffc4` fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)
 - 2026-12-12 `9eaec0e` fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `77bef61` feat(empresa): registra interação e cria tarefa pela aba de interações (#667)
 - 2026-12-11 `5d189ca` feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)
 - 2026-12-11 `e4edc14` fix(scripts): testes removem o banco junto com o container (#655)
-- 2026-12-11 `02ade48` chore: atualiza dependencias minor/patch (absorve #629) (#657)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f0f252f0f856d0c5dddeaffae20f4fc1270217d8",
+  "commit": "618ab6e6fc983fc5b78ae1dc551726d56a949863",
   "branch": "main",
-  "data_commit": "2026-12-12T15:13:33-03:00",
+  "data_commit": "2026-12-12T15:46:02-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "618ab6e",
+    "data": "2026-12-12",
+    "assunto": "chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)"
+   },
    {
     "sha": "f0f252f",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "807d3f8",
     "data": "2026-12-11",
     "assunto": "fix(edge): aceita prévias da equipe Vercel promo-brindes-2027 (#648)"
-   },
-   {
-    "sha": "deb689e",
-    "data": "2026-12-11",
-    "assunto": "feat(fornecedor): [DDL] nota unica do fornecedor DD-137 (rebase de #608) (#658)"
    }
   ],
   "arquivos_mudados_7d": 1184,
@@ -227,6 +227,10 @@
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
@@ -236,10 +240,6 @@
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 302
+    "commits": 301
    },
    {
     "autor": "Joaquim Ataides",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },
