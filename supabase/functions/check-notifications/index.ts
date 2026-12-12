@@ -166,8 +166,11 @@ Deno.serve(async (req) => {
     }
 
     // Send all push notifications in parallel
+    // send-push-notification usa withAuthOrServiceRole, que recusa a anon key:
+    // com `Bearer <anon>` cada envio voltava 401 e nenhum push saia. Edge que
+    // chama edge precisa da service role, como em check-health-alerts.
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+    const supabaseServiceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
     const sendResults = await Promise.all(
       notifications.map(async (notification) => {
@@ -176,7 +179,7 @@ Deno.serve(async (req) => {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ${supabaseAnonKey}`,
+              'Authorization': `Bearer ${supabaseServiceRoleKey}`,
               'x-trace-id': traceId
             },
             body: JSON.stringify({
