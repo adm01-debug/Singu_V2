@@ -20,6 +20,7 @@ import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useNLPAutoAnalysis } from '@/hooks/useNLPAutoAnalysis';
 import { toast } from 'sonner';
 import type { Interaction, Contact as ContactType } from '@/hooks/useContactDetail';
 import { logger } from "@/lib/logger";
@@ -46,12 +47,34 @@ interface Props {
 
 export function ContactInteractionsTab({ interactions, contact, companyId, onInteractionAdded }: Props) {
   const { user } = useAuth();
+  const { analyzeAllContactInteractions } = useNLPAutoAnalysis();
+  const [isAnalyzingHistory, setIsAnalyzingHistory] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
   const [activeTab, setActiveTab] = useState('unified');
+
+  // Analisa em lote o historico ja importado (WhatsApp, chamadas) na edge
+  // nlp-analyzer; antes essas interacoes nunca entravam na analise de perfil.
+  const handleAnalyzeHistory = useCallback(async () => {
+    setIsAnalyzingHistory(true);
+    try {
+      const { analyzed, total } = await analyzeAllContactInteractions(contact.id);
+      if (analyzed > 0) {
+        toast.success(`Perfil atualizado: ${analyzed} de ${total} interações analisadas`);
+        onInteractionAdded?.();
+      } else {
+        toast.info('Nenhuma interação pendente de análise');
+      }
+    } catch (err) {
+      logger.error(err instanceof Error ? err.message : String(err));
+      toast.error('Não foi possível analisar o histórico');
+    } finally {
+      setIsAnalyzingHistory(false);
+    }
+  }, [analyzeAllContactInteractions, contact.id, onInteractionAdded]);
 
   const filteredInteractions = useMemo(() => {
     let result = interactions;
@@ -126,6 +149,9 @@ export function ContactInteractionsTab({ interactions, contact, companyId, onInt
                contactId: contact.id,
                interactionId: interaction.id
              }
+           }),
+           supabase.functions.invoke('nlp-analyzer', {
+             body: { interaction_id: interaction.id }
            })
          ]).then(([convRes, discRes]) => {
            if (!convRes.error && !discRes.error) {
@@ -174,6 +200,17 @@ export function ContactInteractionsTab({ interactions, contact, companyId, onInt
                   className="pl-8 h-9 text-xs"
                 />
               </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-9 px-3"
+                onClick={handleAnalyzeHistory}
+                disabled={isAnalyzingHistory}
+                title="Analisa o histórico importado (WhatsApp, chamadas) e atualiza o perfil comportamental"
+              >
+                <Play className={`mr-1.5 h-3.5 w-3.5 ${isAnalyzingHistory ? 'animate-pulse' : ''}`} />
+                {isAnalyzingHistory ? 'Analisando...' : 'Analisar'}
+              </Button>
               <Button size="sm" className="h-9 px-3" onClick={() => setShowForm(true)}>
                 <Plus className="mr-1.5 h-3.5 w-3.5" />
                 Nova
