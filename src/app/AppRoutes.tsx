@@ -199,6 +199,7 @@ export const AppRoutes = () => {
         <Route path="/parceiros-rotinas" element={<Admin><P.ParceirosRotinas /></Admin>} />
         <Route path="/rodizio-acoes" element={<Admin><P.RodizioAcoes /></Admin>} />
         <Route path="/admin/catalogo-rpc" element={<Admin><P.AdminCatalogoRpc /></Admin>} />
+        <Route path="/admin/barramento" element={<Admin><P.AdminBarramento /></Admin>} />
         <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />
         <Route path="/admin/voice-diagnostics" element={<Admin><P.AdminVoiceDiagnostics /></Admin>} />
         <Route path="/admin/lux-config" element={<Admin><P.AdminLuxConfig /></Admin>} />
