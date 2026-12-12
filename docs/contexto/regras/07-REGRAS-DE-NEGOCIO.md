@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e4edc14583` · branch `main` · 2026-12-12 01:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d189cac23` · branch `main` · 2026-12-12 01:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6221,7 +6221,7 @@ _nenhum item encontrado_
 | Erro ao processar objeção | `src/components/crm/NextBestAction.tsx` |
 | Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
 |  className= | `src/components/crm/behavior/BehavioralAuditSubTab.tsx` |
-| … +1036 linhas — lista completa em `context.json` | |
+| … +1038 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6265,7 +6265,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4539 testes em 399 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4542 testes em 400 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6569,7 +6569,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
-| … +99 linhas — lista completa em `context.json` | | |
+| … +100 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6813,6 +6813,7 @@ _nenhum item encontrado_
 | ').eq('contact_id', contactId).eq('user_id', user!.id).order('analyzed_at', { ascending: false }).limit(1), | `src/components/contact-detail/ContactCommercialTab.tsx` |
 | ').eq('contact_id', contactId).eq('user_id', user!.id).order('purchase_date', { ascending: false }).limit(20), | `src/components/contact-detail/ContactCommercialTab.tsx` |
 | Basic validation | `src/components/contact-detail/data-tab/RelativeDialog.tsx` |
+| Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas | `src/components/crm/consent/ConsentRegisterDialog.tsx` |
 | 3c. Business Alerts + Strategic Accounts */} | `src/components/dashboard/tabs/OverviewTab.tsx` |
 | * Escolhe uma ou várias empresas por nome (maximo = 1 troca a escolha; acima disso acumula sem repetir). */ | `src/components/exportacoes/SeletorEmpresasExport.tsx` |
 | nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario. | `src/components/feedback/ErrorBoundary.tsx` |
@@ -7078,5 +7079,4 @@ _nenhum item encontrado_
 | nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(location)}`, | `src/pages/mapa/geocoding.ts` |
 | - data limite opcional, mas se informada deve ser hoje ou no futuro. | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | * Tipos e validação (Zod) das RPCs da carteira do vendedor. Nomes de situação novos | `src/types/carteira.ts` |
-| Regra do pico-fim | `src/types/cognitive-biases.ts` |
-| … +260 linhas — lista completa em `context.json` | |
+| … +261 linhas — lista completa em `context.json` | |

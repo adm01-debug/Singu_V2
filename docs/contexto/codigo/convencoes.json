@@ -6,7 +6,7 @@
    "src/pages (153)"
   ],
   "componentes": [
-   "src/components (1090)",
+   "src/components (1091)",
    "src/pages (181)",
    "src/app (4)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (216)",
-   "co-localizado (*.test) (154)",
+   "co-localizado (*.test) (155)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1280)"
+  ".tsx (1281)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)",
    "fix(scripts): testes removem o banco junto com o container (#655)",
    "chore: atualiza dependencias minor/patch (absorve #629) (#657)",
    "fix: automacao Bitrix manual (rebase de #600) (#656)",
-   "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)",
-   "feat(conversas): cria no Singu as empresas citadas nas conversas que ainda nao existem (#653)"
+   "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e4edc14583899be71a001d31a226cc9180aef55c",
+  "sha": "5d189cac23fba758d2d15eb4998bde96e3d383e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 01:16 UTC",
-  "files_total": 4884,
-  "code_files": 4377,
-  "code_lines": 604091
+  "generated_at": "2026-12-12 01:26 UTC",
+  "files_total": 4886,
+  "code_files": 4379,
+  "code_lines": 604283
  },
  "version": "1.3.2",
- "facts_hash": "e7d53652fbf479ed",
+ "facts_hash": "416e657a5791a501",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1476,
-   ".tsx": 1448,
+   ".tsx": 1450,
    ".ts": 1224,
    ".mjs": 130,
    ".py": 81,
@@ -191141,7 +191141,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 485
+    "deps_count": 486
    },
    {
     "path": "/survey/:token",
@@ -195623,7 +195623,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1207,
+  "components_count": 1209,
   "hooks": [
    {
     "name": "useContacts",
@@ -200513,8 +200513,8 @@
   },
   {
    "module": "src/components",
-   "files": 1207,
-   "lines": 172302,
+   "files": 1209,
+   "lines": 172494,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203672,6 +203672,9 @@
    "crm_consent_audit_logs": {
     "select": [
      "src/components/crm/consent/ConsentAuditLog.tsx"
+    ],
+    "insert": [
+     "src/components/crm/consent/ConsentRegisterDialog.tsx"
     ]
    },
    "crm_metric_overrides": {
@@ -218140,6 +218143,14 @@
     "msg": "Falha ao remover a compra."
    },
    {
+    "file": "src/components/crm/consent/ConsentRegisterDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/crm/consent/ConsentRegisterDialog.tsx",
+    "msg": "Sessão expirada — entre novamente."
+   },
+   {
     "file": "src/components/crm/copywriting/PersuasionFrameworks.tsx",
     "msg": "Não foi possível copiar"
    },
@@ -222538,6 +222549,10 @@
    {
     "file": "src/components/contact-detail/data-tab/RelativeDialog.tsx",
     "text": "Basic validation"
+   },
+   {
+    "file": "src/components/crm/consent/ConsentRegisterDialog.tsx",
+    "text": "Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas"
    },
    {
     "file": "src/components/dashboard/tabs/OverviewTab.tsx",
@@ -278473,6 +278488,18 @@
    {
     "file": "src/components/crm/commercial/components/SocialMatchDetails.test.tsx",
     "name": "mostra o insight vindo de social_behavior_analysis com rotulo legivel"
+   },
+   {
+    "file": "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
+    "name": "ConsentRegisterDialog — produtor do log de consentimento (LGPD)"
+   },
+   {
+    "file": "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
+    "name": "grava o consentimento do contato com dono e origem da ficha"
+   },
+   {
+    "file": "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
+    "name": "mostra o erro do banco e não fecha o diálogo quando a gravação falha"
    },
    {
     "file": "src/components/crm/marketing/components/__tests__/MQLManager.criterios.test.tsx",
@@ -408445,7 +408472,7 @@
   },
   "src/components/crm/consent/ConsentAuditLog.tsx": {
    "path": "src/components/crm/consent/ConsentAuditLog.tsx",
-   "lines": 95,
+   "lines": 99,
    "exports": [
     "function ConsentAuditLog"
    ],
@@ -408492,6 +408519,39 @@
    ],
    "pagination": [
     "500"
+   ]
+  },
+  "src/components/crm/consent/ConsentRegisterDialog.test.tsx": {
+   "path": "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument();\n    expect(screen.getByRole("
+   ],
+   "tests": [
+    "ConsentRegisterDialog — produtor do log de consentimento (LGPD)",
+    "grava o consentimento do contato com dono e origem da ficha",
+    "mostra o erro do banco e não fecha o diálogo quando a gravação falha"
+   ]
+  },
+  "src/components/crm/consent/ConsentRegisterDialog.tsx": {
+   "path": "src/components/crm/consent/ConsentRegisterDialog.tsx",
+   "lines": 133,
+   "exports": [
+    "function ConsentRegisterDialog"
+   ],
+   "tables": [
+    {
+     "table": "crm_consent_audit_logs",
+     "op": "insert"
+    }
+   ],
+   "errors": [
+    " className=",
+    "Sessão expirada — entre novamente."
+   ],
+   "rule_comments": [
+    "Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas"
    ]
   },
   "src/components/crm/copywriting/CopyAnalyzer.tsx": {
@@ -479359,10 +479419,21 @@
   }
  },
  "git": {
-  "sha": "e4edc14583899be71a001d31a226cc9180aef55c",
+  "sha": "5d189cac23fba758d2d15eb4998bde96e3d383e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5d189ca",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)",
+    "files": [
+     "src/components/crm/consent/ConsentAuditLog.tsx",
+     "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
+     "src/components/crm/consent/ConsentRegisterDialog.tsx"
+    ]
+   },
    {
     "sha": "e4edc14",
     "date": "2026-12-11",
@@ -479970,33 +480041,12 @@
      "scripts/whaticket/test_whaticket.py",
      "scripts/whaticket/whaticket_lib.py"
     ]
-   },
-   {
-    "sha": "85930c1",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(conversas): extrator de nome, empresa e cargo a partir das conversas (#604)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/conversas/conversas_consolida.py",
-     "scripts/conversas/conversas_empresas.py",
-     "scripts/conversas/conversas_texto.py",
-     "scripts/conversas/extrair_conversas.py",
-     "scripts/conversas/fonte_whaticket.py",
-     "scripts/conversas/fontes_conversas.py",
-     "scripts/conversas/gravar_conversas.py",
-     "scripts/conversas/ia_conversas.py",
-     "scripts/conversas/relatorio_conversas.py",
-     "scripts/conversas/test_conversas.py",
-     "scripts/conversas/test_gravar_conversas.py",
-     "scripts/conversas/test_ia_conversas.py"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    7
+    6
    ],
    [
     "docs/qa/security-definer-audit.md",
@@ -480005,26 +480055,6 @@
    [
     "tests/rls/security_definer_hardening.sql",
     3
-   ],
-   [
-    "scripts/conversas/extrair_conversas.py",
-    2
-   ],
-   [
-    "scripts/conversas/gravar_conversas.py",
-    2
-   ],
-   [
-    "scripts/conversas/ia_conversas.py",
-    2
-   ],
-   [
-    "scripts/conversas/test_gravar_conversas.py",
-    2
-   ],
-   [
-    "scripts/conversas/test_ia_conversas.py",
-    2
    ],
    [
     "e2e/interacoes-prefs-back-button.spec.ts",
@@ -480055,6 +480085,18 @@
     2
    ],
    [
+    "src/components/crm/consent/ConsentAuditLog.tsx",
+    1
+   ],
+   [
+    "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
+    1
+   ],
+   [
+    "src/components/crm/consent/ConsentRegisterDialog.tsx",
+    1
+   ],
+   [
     "scripts/migration/dr/replay-from-empty.sh",
     1
    ],
@@ -480072,6 +480114,14 @@
    ],
    [
     "scripts/bitrix/cadastro_bitrix_gravacao.py",
+    1
+   ],
+   [
+    "scripts/bitrix/cadastro_bitrix_plano.py",
+    1
+   ],
+   [
+    "scripts/bitrix/cadastro_bitrix_regras.py",
     1
    ]
   ]

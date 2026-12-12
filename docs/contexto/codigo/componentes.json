@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1280,
+ "total": 1281,
  "orfaos": 14,
  "nomes_duplicados": {
   "ABM": [
@@ -7368,7 +7368,25 @@
     "ConsentAuditLog"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 99,
+   "dominio": "components/crm",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "crm_consent_audit_logs"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/crm/consent/ConsentRegisterDialog.tsx",
+   "exports": [
+    "ConsentRegisterDialog"
+   ],
+   "export_default": null,
+   "linhas": 133,
    "dominio": "components/crm",
    "hooks_locais": [
     "useAuth"
@@ -17117,7 +17135,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 699,
+   "usado_por": 700,
    "orfao": false
   },
   {
@@ -17282,7 +17300,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {
@@ -17473,7 +17491,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 236,
+   "usado_por": 237,
    "orfao": false
   },
   {
@@ -17778,7 +17796,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 204,
+   "usado_por": 205,
    "orfao": false
   },
   {
@@ -18489,7 +18507,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 412,
+   "usado_por": 413,
    "orfao": false
   },
   {

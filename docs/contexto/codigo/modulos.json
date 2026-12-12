@@ -4760,13 +4760,13 @@
   },
   {
    "modulo": "components/crm",
-   "arquivos": 35,
-   "testes": 4,
-   "linhas": 6258,
+   "arquivos": 36,
+   "testes": 5,
+   "linhas": 6395,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 35,
+   "componentes": 36,
    "hooks_locais": [
     "useAuth",
     "useContactBehavior",
