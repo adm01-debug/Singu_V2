@@ -259,16 +259,19 @@ Mensagens-chave: `request_received`, `concurrent_edit_detected`, `upstream_gatew
 
 ```sql
 -- Top 10 queries mais lentas (24h)
-SELECT operation, table_name, duration_ms, occurred_at
+SELECT operation, table_name, duration_ms, created_at
 FROM query_telemetry
-WHERE occurred_at > now() - interval '24 hours'
+WHERE created_at > now() - interval '24 hours'
 ORDER BY duration_ms DESC LIMIT 10;
 
 -- Conflitos 409 por hora
-SELECT date_trunc('hour', occurred_at) AS hour, COUNT(*) AS conflicts
+SELECT date_trunc('hour', created_at) AS hour, COUNT(*) AS conflicts
 FROM query_telemetry
-WHERE error_code = '409' AND occurred_at > now() - interval '24 hours'
+WHERE severity = 'error' AND error_message LIKE '%409%' AND created_at > now() - interval '24 hours'
 GROUP BY 1 ORDER BY 1 DESC;
+
+-- Amostragem: só 10% dos selects bem-sucedidos entram (QUERY_TELEMETRY_SAMPLE_RATE);
+-- erro e lentidão (> 5s) são gravados sempre. Para contar volume real, multiplique por 10.
 
 -- Alertas ativos
 SELECT type, priority, COUNT(*) FROM alerts
