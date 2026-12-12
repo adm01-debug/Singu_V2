@@ -39,7 +39,8 @@
 --   2. Recria as 3 views de negócio sobre `public.deals`, mantendo o contrato de colunas.
 --      Onde a tabela viva não tem equivalente, a coluna vem NULL — e cada NULL está
 --      comentado. Onde o valor é derivável, é derivado (valor_ponderado, dias_no_pipeline).
---   3. Reduz o GRANT das três views a SELECT. Elas vinham com INSERT/UPDATE/DELETE
+--   3. Deixa as três views somente leitura para o aplicativo: GRANT SELECT e
+--      REVOKE das escritas. Elas vinham com INSERT/UPDATE/DELETE
 --      para `authenticated` desde a recuperação de 07/12, privilégio morto: view com
 --      LATERAL e com agregado não é atualizável, e `vw_deals_full` está em
 --      USER_RLS_READ_ONLY_TABLES na edge `external-data`.
@@ -287,6 +288,15 @@ COMMENT ON VIEW public.vw_pipeline_stats IS
 
 GRANT SELECT ON public.vw_pipeline_stats TO authenticated;
 GRANT ALL ON public.vw_pipeline_stats TO service_role;
+
+-- As views recém-criadas herdam o privilégio padrão do esquema (ALL para
+-- authenticated), então `GRANT SELECT` sozinho não as torna somente leitura: era
+-- isso que deixava `vw_deals_full` com INSERT/UPDATE/DELETE. Revogar é o contrato
+-- que a edge `external-data` (USER_RLS_READ_ONLY_TABLES) e o teste
+-- `tests/rls/views_negocio_tabela_viva.sql` exigem.
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER
+  ON public.vw_deals_full, public.vw_forecast_mensal, public.vw_pipeline_stats
+  FROM authenticated, anon;
 
 -- -------------------------------------------------------------------------------------
 -- 3. Fecha o arquivo: negação explícita nas tabelas de _dormant que estão sem RLS
