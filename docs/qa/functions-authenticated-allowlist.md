@@ -67,6 +67,23 @@ As categorias abaixo conservam o inventário histórico; a lista verificável at
 - **anon** só recebe `EXECUTE` para as 12 RPCs públicas auditadas.
 - **service_role** tem grants explícitos conforme o contrato de cada função; não recebe EXECUTE nas cinco funções de mesclagem.
 
+### Painel do barramento — atualização de 2026-12-09 (migration 20261209123000)
+
+Sete RPCs do painel de operação do barramento são `SECURITY DEFINER` e recebem `EXECUTE` de
+`authenticated`, mas **todas** abrem com `has_role_interno(auth.uid(), 'admin')` e recusam com
+`42501` quem não é admin; `anon` foi revogado. A tabela lê a fila viva de `eventos_saida`
+(credencial de destino nunca sai do banco: `segredo_env` é só o nome da variável).
+
+| Assinatura | Validação |
+|---|---|
+| `eventos_painel_resumo()` | Admin; contagem por estado da fila |
+| `eventos_painel_destinos()` | Admin; destinos cadastrados sem expor segredo |
+| `eventos_painel_fila(p_status text, p_limite integer)` | Admin; fila paginada por estado |
+| `eventos_painel_entrada(p_pendentes boolean, p_limite integer)` | Admin; entrada recente de eventos |
+| `eventos_reenfileirar(p_evento_id uuid, p_destino text)` | Admin; devolve evento morto para a fila |
+| `eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
+| `eventos_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
+
 ## Categorias
 
 ### 🌐 Endpoints públicos (anon + authenticated) — 9

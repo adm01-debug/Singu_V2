@@ -11,6 +11,7 @@ import { DashboardStatsGrid } from '@/components/dashboard/DashboardStatsGrid';
 import { RecentActivityCard } from '@/components/dashboard/RecentActivityCard';
 import { TopContactsCard } from '@/components/dashboard/TopContactsCard';
 import { TopCompaniesCard } from '@/components/dashboard/TopCompaniesCard';
+import { ResumoOperacionalCard } from '@/components/dashboard/ResumoOperacionalCard';
 import type { DashboardStats } from '@/hooks/useDashboardStats';
 import { useDashboardMappedData } from '@/hooks/useDashboardMappedData';
 
@@ -194,6 +195,12 @@ export function OverviewTab({
           </Suspense>
         </DashboardErrorBoundary>
       </div>
+
+      {/* 3c. Pendências contadas pelo banco (get_notification_summary) e os resumos de 24 h
+          gravados em digest_history (generate_daily_digest) — nenhuma das duas tinha chamador. */}
+      <DashboardErrorBoundary sectionName="Pendências e resumos salvos">
+        <ResumoOperacionalCard />
+      </DashboardErrorBoundary>
 
       {/* 3bb. Portfolio Health + Important Dates + Follow-ups pendentes */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
