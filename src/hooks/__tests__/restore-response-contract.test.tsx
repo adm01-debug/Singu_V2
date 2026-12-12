@@ -19,20 +19,20 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); cache.clear(); vi.unstubAllGlobals(); });
 
-describe('Desfazer usa o envelope do wrapper externo real, com transporte simulado', () => {
+describe('Desfazer (tasks) usa o envelope do wrapper externo real, com transporte simulado', () => {
   it.each([null, { id: 'outro' }])('HTTP 200 com data=%j não confirma restauração', async data => {
     state.fetch.mockResolvedValue({ ok: true, json: async () => ({ data }) });
     const { result } = renderHook(useRestoreEntity, { wrapper });
-    await act(async () => { expect(await result.current.restore('contacts', { id: 'contato-1' })).toBe(false); });
+    await act(async () => { expect(await result.current.restore('tasks', { id: 'tarefa-1' })).toBe(false); });
     expect(state.fetch).toHaveBeenCalledOnce();
     expect(state.success).not.toHaveBeenCalled();
     expect(state.error).toHaveBeenCalledOnce();
   });
 
   it('HTTP 200 com registro correspondente mantém o sucesso', async () => {
-    state.fetch.mockResolvedValue({ ok: true, json: async () => ({ data: { id: 'contato-1' } }) });
+    state.fetch.mockResolvedValue({ ok: true, json: async () => ({ data: { id: 'tarefa-1' } }) });
     const { result } = renderHook(useRestoreEntity, { wrapper });
-    await act(async () => { expect(await result.current.restore('contacts', { id: 'contato-1' })).toBe(true); });
+    await act(async () => { expect(await result.current.restore('tasks', { id: 'tarefa-1' })).toBe(true); });
     expect(state.fetch).toHaveBeenCalledOnce();
     expect(state.success).toHaveBeenCalledOnce();
     expect(state.error).not.toHaveBeenCalled();

@@ -1,21 +1,32 @@
-/**
- * Hook utilitário para restaurar entidades excluídas via Undo do toast destrutivo.
- * Reusa `insertExternalData` para re-inserir o snapshot completo capturado
- * antes do delete. Compatível com contacts, companies e tasks.
+﻿/**
+ * Hook utilitário para o "Desfazer" do toast destrutivo.
+ *
+ * Empresas e contatos são excluídos por soft delete (deleted_at), então o
+ * snapshot continua no banco: reinseri-lo bateria na chave primária e ainda
+ * perderia os vínculos. O undo dessas duas tabelas restaura o próprio registro
+ * pelas RPCs de restore (restore_company devolve contatos/clientes em cascata).
+ *
+ * Tasks seguem o caminho antigo: re-inserir o snapshot completo via
+ * insertExternalData.
  */
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { insertExternalData } from '@/lib/externalData';
+import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
 
 type ExternalTable = 'contacts' | 'companies' | 'tasks';
 
-const LOCAL_ONLY_BY_TABLE: Record<ExternalTable, Set<string>> = {
-  contacts: new Set(['full_name', 'tags', 'interests', 'twitter', 'avatar_url', 'email', 'phone', 'whatsapp', 'linkedin', 'instagram', 'role_title']),
-  companies: new Set(['name', 'industry', 'tags', 'notes', 'phone', 'email', 'address', 'city', 'state', 'instagram', 'linkedin', 'facebook', 'youtube', 'twitter', 'tiktok', 'merge_notes']),
-  tasks: new Set([]),
-};
+async function restoreSoftDeleted(table: 'contacts' | 'companies', id: string): Promise<void> {
+  const { data, error } = table === 'companies'
+    ? await supabase.rpc('restore_company', { p_company_id: id })
+    : await supabase.rpc('restore_contact', { p_contact_id: id });
+  if (error) throw error;
+  if ((data as { success?: boolean } | null)?.success !== true) {
+    throw new Error('Restauração sem confirmação do banco.');
+  }
+}
 
 export function useRestoreEntity() {
   const qc = useQueryClient();
@@ -26,21 +37,26 @@ export function useRestoreEntity() {
     invalidateKeys: readonly unknown[][] = [[table]],
   ) => {
     try {
-      const localOnly = LOCAL_ONLY_BY_TABLE[table];
-      const clean: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(snapshot)) {
-        if (localOnly.has(k)) continue;
-        if (v === undefined) continue;
-        clean[k] = v;
+      const id = snapshot.id;
+      if (typeof id !== 'string' || !id) throw new Error('Snapshot sem id para restauração.');
+
+      if (table === 'companies' || table === 'contacts') {
+        await restoreSoftDeleted(table, id);
+      } else {
+        const clean: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(snapshot)) {
+          if (v === undefined) continue;
+          clean[k] = v;
+        }
+        const { data, error } = await insertExternalData<Record<string, unknown>>(table, clean);
+        if (error) throw error;
+        if (!data || data.id !== id || (snapshot.user_id !== undefined && data.user_id !== snapshot.user_id) || data.deleted_at != null) {
+          throw new Error('Restauração sem confirmação de um registro ativo correspondente.');
+        }
       }
-      const { data, error } = await insertExternalData<Record<string, unknown>>(table, clean);
-      if (error) throw error;
-      if (typeof snapshot.id !== 'string' || !snapshot.id || !data || data.id !== snapshot.id
-        || (snapshot.user_id !== undefined && data.user_id !== snapshot.user_id) || data.deleted_at != null) {
-        throw new Error('Restauração sem confirmação de um registro ativo correspondente.');
-      }
-      if (table === 'contacts' && typeof data.user_id === 'string') {
-        const queryKey = ['contact', data.user_id, data.id];
+
+      if (table === 'contacts' && typeof snapshot.user_id === 'string') {
+        const queryKey = ['contact', snapshot.user_id, id];
         await qc.cancelQueries({ queryKey, exact: true });
         await qc.invalidateQueries({ queryKey, exact: true });
       }

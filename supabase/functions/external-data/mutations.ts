@@ -137,12 +137,45 @@ async function updateRecordWithVersion(context: MutationContext): Promise<Respon
   return jsonOk({ data: rows[0] }, req);
 }
 
+/**
+ * VEND-211: tabelas com lixeira (deleted_at). Excluir de verdade aqui apagava em
+ * cascata os deals/tasks da empresa (FK ON DELETE CASCADE) e deixava contatos,
+ * interações e demais vínculos com o pai nulo (ON DELETE SET NULL). O "Desfazer"
+ * dos toasts reinseria só a entidade, então a exclusão pela UI era irreversível
+ * na prática. Para essas duas tabelas o delete passa a ser soft delete: o registro
+ * continua recuperável em /empresas-excluidas (restore_company) e pelo undo.
+ */
+const SOFT_DELETE_TABLES = new Set(['companies', 'contacts']);
+
+async function softDeleteRecord(context: MutationContext, id: string): Promise<Response | null> {
+  const { table, client, req, userId, isSvc } = context;
+  let q = client.from(table).update({ deleted_at: new Date().toISOString() }).eq('id', id).is('deleted_at', null);
+  if (!isSvc) q = q.eq('user_id', userId);
+  const { data, error } = await (isSvc ? q : q.select('id'));
+  if (error) return databaseWriteError(error, req);
+  if (!isSvc && (!Array.isArray(data) || data.length === 0)) {
+    await logAudit(userId, table, 'delete', 'denied', { id, reason: 'record_not_found' });
+    return jsonError('Forbidden', 403, req);
+  }
+  // Mesmo efeito do soft_delete_company do banco: contatos e clientes acompanham a empresa.
+  if (table === 'companies') {
+    await client.from('contacts').update({ deleted_at: new Date().toISOString() }).eq('company_id', id).is('deleted_at', null);
+    await client.from('customers').update({ deleted_at: new Date().toISOString() }).eq('company_id', id).is('deleted_at', null);
+  }
+  await logAudit(userId, table, 'delete', 'success', { id, mode: 'soft_delete' });
+  return jsonOk({ success: true, soft_deleted: true }, req);
+}
+
 async function deleteRecord(context: MutationContext): Promise<Response> {
   const { body, table, client, req, userId, isSvc } = context;
   const id = body.id;
   if (!id || typeof id !== 'string') return jsonError('Missing or invalid "id" for delete', 400, req);
   const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!uuidRegex.test(id as string)) return jsonError('Invalid UUID format for "id"', 400, req);
+  if (SOFT_DELETE_TABLES.has(table)) {
+    const soft = await softDeleteRecord(context, id);
+    if (soft) return soft;
+  }
 
   // user_id filter prevents deleting another tenant's record (service role bypasses RLS)
   const relationScope = getRelationScope(table);
