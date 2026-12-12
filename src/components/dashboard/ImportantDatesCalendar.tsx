@@ -62,7 +62,13 @@ export const ImportantDatesCalendar = forwardRef<HTMLDivElement, ImportantDatesC
         <CardContent>
           <div className="space-y-3">
             {allDates.filter((date) => date.contactId).slice(0, 5).map((date) => (
-              <div key={date.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-secondary/50 cursor-pointer transition-colors" onClick={() => navigate(`/contatos/${date.contactId}`)}>
+              <button
+                key={date.id}
+                type="button"
+                className="flex w-full items-center gap-3 p-2 rounded-lg hover:bg-secondary/50 cursor-pointer transition-colors text-left"
+                onClick={() => navigate(`/contatos/${date.contactId}`)}
+                aria-label={`Abrir contato de ${date.title}`}
+              >
                 <div className={`p-2 rounded-full ${getEventColor(date.type)} bg-opacity-20`}>{getEventIcon(date.type)}</div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate">{date.title}</p>
@@ -70,7 +76,7 @@ export const ImportantDatesCalendar = forwardRef<HTMLDivElement, ImportantDatesC
                     {date.daysUntil === 0 ? 'Hoje!' : date.daysUntil < 0 ? `${Math.abs(date.daysUntil)} dias atrás` : `Em ${date.daysUntil} dias`}
                   </p>
                 </div>
-              </div>
+                </button>
             ))}
             {allDates.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">Nenhuma data importante próxima</p>}
           </div>
