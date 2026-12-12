@@ -156,8 +156,17 @@ export const ImportPresetsDialog = React.memo(function ImportPresetsDialog({ ope
 
           <TabsContent value="file" className="space-y-2">
             <div
-              className="border border-dashed border-border rounded-md p-6 text-center cursor-pointer hover:bg-muted/30 transition-colors"
+              role="button"
+              tabIndex={0}
+              aria-label="Selecionar arquivo JSON para importar"
+              className="border border-dashed border-border rounded-md p-6 text-center cursor-pointer hover:bg-muted/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               onClick={() => fileRef.current?.click()}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  fileRef.current?.click();
+                }
+              }}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
@@ -173,7 +182,9 @@ export const ImportPresetsDialog = React.memo(function ImportPresetsDialog({ ope
               ref={fileRef}
               type="file"
               accept="application/json,.json"
-              className="hidden"
+              aria-label="Arquivo JSON de presets"
+              className="sr-only"
+              tabIndex={-1}
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) handleFile(f);
