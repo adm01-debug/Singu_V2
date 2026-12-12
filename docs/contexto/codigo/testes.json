@@ -73,7 +73,7 @@
   {
    "arquivo": "e2e/support/contacts.ts",
    "tipo": "e2e",
-   "linhas": 24,
+   "linhas": 30,
    "testa": [],
    "casos": 1
   },

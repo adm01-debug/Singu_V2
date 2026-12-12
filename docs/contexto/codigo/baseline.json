@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6164c534a9909dad4b0bf076dfdf5b62cadf501",
+  "commit": "9eaec0eed99412978fabc1bad1b34e0000f87f15",
   "branch": "main",
-  "data_commit": "2026-12-12T02:20:06-03:00",
+  "data_commit": "2026-12-12T10:27:22-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9eaec0e",
+    "data": "2026-12-12",
+    "assunto": "fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)"
+   },
+   {
+    "sha": "f8e575f",
+    "data": "2026-12-12",
+    "assunto": "docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)"
+   },
+   {
+    "sha": "720db58",
+    "data": "2026-12-12",
+    "assunto": "test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)"
+   },
    {
     "sha": "f6164c5",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "bbee934",
     "data": "2026-12-11",
     "assunto": "fix(rls): fecha a fixture de relatorios apos o bloqueio de exclusao de interacao (#646)"
-   },
-   {
-    "sha": "8d37c30",
-    "data": "2026-12-10",
-    "assunto": "fix(interacoes): tira a opção de excluir interação da tela (#643)"
-   },
-   {
-    "sha": "11f8c3d",
-    "data": "2026-12-10",
-    "assunto": "fix(e2e): espera a rota montar em vez do evento load (#640)"
-   },
-   {
-    "sha": "a4141be",
-    "data": "2026-12-10",
-    "assunto": "fix(lgpd): interações nunca são apagadas (regra do dono) (#642)"
    }
   ],
-  "arquivos_mudados_7d": 1182,
+  "arquivos_mudados_7d": 1183,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": ".lovable/memory/features",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
    },
@@ -286,10 +290,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "e2e/support/auth.ts",
     "mudancas": 6
    },
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4788,
+  "arquivos_total": 4789,
   "arquivos_codigo": 2912,
-  "linhas_codigo": 508865,
+  "linhas_codigo": 508871,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 450,
   "workflows": 14,
   "scripts": 351,
-  "docs_md": 180
+  "docs_md": 181
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -360,7 +360,7 @@
   },
   "e2e/support": {
    "arquivos": 2,
-   "linhas": 195
+   "linhas": 201
   },
   "eslint.config.js": {
    "arquivos": 1,

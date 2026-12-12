@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6164c534a9909dad4b0bf076dfdf5b62cadf501",
+  "sha": "9eaec0eed99412978fabc1bad1b34e0000f87f15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 05:36 UTC",
-  "files_total": 4894,
+  "generated_at": "2026-12-12 13:37 UTC",
+  "files_total": 4895,
   "code_files": 4387,
-  "code_lines": 604857
+  "code_lines": 604890
  },
  "version": "1.3.2",
- "facts_hash": "b026e65eb7dc858b",
+ "facts_hash": "72613a95f9ede3bb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -200284,7 +200284,7 @@
   {
    "module": "e2e",
    "files": 6,
-   "lines": 595,
+   "lines": 601,
    "tables": [],
    "exports": [
     "auth.ts: requireTestCredentials, requireWritableEnvironment, AUTHENTICATED_URL, waitForAuthenticatedUrl, AUTH_ROUTE, gotoAuthenticated",
@@ -202515,7 +202515,7 @@
   {
    "module": "supabase/tests",
    "files": 3,
-   "lines": 715,
+   "lines": 742,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -394040,7 +394040,7 @@
   },
   "e2e/support/contacts.ts": {
    "path": "e2e/support/contacts.ts",
-   "lines": 24,
+   "lines": 30,
    "is_test": true,
    "exports": [
     "function openContactsTable",
@@ -478867,7 +478867,7 @@
   },
   "supabase/tests/replay/stub.sql": {
    "path": "supabase/tests/replay/stub.sql",
-   "lines": 183,
+   "lines": 210,
    "is_test": true,
    "uses_service_role": true
   },
@@ -479761,10 +479761,38 @@
   }
  },
  "git": {
-  "sha": "f6164c534a9909dad4b0bf076dfdf5b62cadf501",
+  "sha": "9eaec0eed99412978fabc1bad1b34e0000f87f15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "9eaec0e",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)",
+    "files": [
+     "supabase/tests/replay/stub.sql"
+    ]
+   },
+   {
+    "sha": "f8e575f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)",
+    "files": [
+     "docs/auditoria/infra-20261212/RECONCILIACAO-PRS-E-BRANCHES.md"
+    ]
+   },
+   {
+    "sha": "720db58",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)",
+    "files": [
+     "e2e/interacoes-prefs-back-button.spec.ts",
+     "e2e/support/contacts.ts"
+    ]
+   },
    {
     "sha": "f6164c5",
     "date": "2026-12-12",
@@ -480087,66 +480115,19 @@
      "tests/rls/busca_semantica.sql",
      "tests/rls/security_definer_hardening.sql"
     ]
-   },
-   {
-    "sha": "ada9c7b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(db): reordena controle transacional do seed de catalogos (#624)",
-    "files": [
-     "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
-     "supabase/migrations/20261207245000_cria_tabelas_somente_producao.sql",
-     "supabase/migrations/20261207250000_recupera_colunas_somente_producao.sql",
-     "supabase/migrations/20261207255000_recupera_tipos_de_coluna.sql",
-     "supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql",
-     "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
-     "supabase/migrations/20261207262000_recupera_views_somente_producao.sql",
-     "supabase/migrations/20261207270000_cria_log_de_reset_de_senha.sql",
-     "supabase/migrations/20261207280000_cria_busca_semantica.sql",
-     "supabase/migrations/20261207290000_reconcilia_colunas_consumidas_pela_ui.sql",
-     "supabase/migrations/20261207300000_recupera_views_producao_restantes.sql",
-     "supabase/migrations/20261207310000_recupera_triggers_producao.sql",
-     "supabase/migrations/20261207320000_rls_geo_paridade_producao.sql",
-     "supabase/migrations/20261207330000_recupera_constraints_producao.sql",
-     "supabase/migrations/20261207340000_alinhamento_constraints_divergentes.sql",
-     "supabase/migrations/20261207350000_recupera_indices_producao.sql",
-     "supabase/migrations/20261207370000_grants_paridade_producao.sql",
-     "supabase/migrations/20261207380000_grants_tabelas_paridade_producao.sql",
-     "supabase/migrations/20261207390000_cria_bucket_logos.sql",
-     "supabase/migrations/20261207410000_alinhamento_nullability_producao.sql",
-     "supabase/migrations/20261207420000_alinhamento_tipos_pendentes.sql",
-     "supabase/migrations/20261207430000_seed_catalogos_referencia.sql",
-     "supabase/migrations/20261207440000_alinhamento_tipos_tamanho.sql",
-     "supabase/tests/replay/stub.sql"
-    ]
-   },
-   {
-    "sha": "633a120",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(rls): remove leitura aberta de tabelas de negocio (#626)",
-    "files": [
-     "supabase/migrations/20261207160000_rls_remove_leitura_aberta_tabelas_de_negocio.sql",
-     "tests/rls/leitura_aberta_tabelas_de_negocio.sql"
-    ]
-   },
-   {
-    "sha": "979d661",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(db): agenda a revalidacao de telefones que ficou fora de producao (#606)",
-    "files": [
-     "supabase/migrations/20261207360000_agenda_revalidacao_telefones.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "e2e/interacoes-prefs-back-button.spec.ts",
+    3
+   ],
    [
     "scripts/automation.config.json",
     3
    ],
    [
-    "e2e/interacoes-prefs-back-button.spec.ts",
+    "e2e/support/contacts.ts",
     2
    ],
    [
@@ -480162,20 +480143,16 @@
     2
    ],
    [
-    "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261207260000_recupera_relacoes_somente_producao.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261207270000_cria_log_de_reset_de_senha.sql",
-    2
-   ],
-   [
     "tests/rls/security_definer_hardening.sql",
     2
+   ],
+   [
+    "supabase/tests/replay/stub.sql",
+    1
+   ],
+   [
+    "docs/auditoria/infra-20261212/RECONCILIACAO-PRS-E-BRANCHES.md",
+    1
    ],
    [
     "src/components/search/GlobalSearch.tsx",

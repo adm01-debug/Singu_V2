@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6164c534a9909dad4b0bf076dfdf5b62cadf501` (2026-12-12T02:20:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9eaec0eed99412978fabc1bad1b34e0000f87f15` (2026-12-12T10:27:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2682), SQL (1476), Markdown (180), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2682), SQL (1476), Markdown (181), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4788 |
+| arquivos_total | 4789 |
 | arquivos_codigo | 2912 |
-| linhas_codigo | 508865 |
+| linhas_codigo | 508871 |
 | rotas | 155 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 450 |
 | workflows | 14 |
 | scripts | 351 |
-| docs_md | 180 |
+| docs_md | 181 |
 
 ## Onde ficam as coisas
 - telas: src/pages (153)
@@ -519,14 +519,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 34911 nós · 56503 arestas · 3634 comunidades · grafo do commit `f6164c53`
-- comunidades maiores: Implementado OK (729) (730), ref_integrations (536), 20261207261000_recupera_funcoes_somente_producao.sql (534), ref_hooks (489), ref_components (465), ref_lib (363), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (355), react (312), framer-motion (303), ref_domain (299), react-router-dom (294)
+- 34921 nós · 56518 arestas · 3623 comunidades · grafo do commit `9eaec0ee`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (541), ref_components (446), sonner (401), Iniciado e parado no meio (360) (361), functions/_shared/auth.ts (355), ref_lib (344), date-fns (310), react (293), useAuth (291), framer-motion (280), lucide-react (275)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/app/AppRoutes.tsx (24)
-- src/components/layout/AppSidebar.tsx (23)
+- src/components/layout/AppSidebar.tsx (22)
 - supabase/functions/external-data/tables.ts (22)
 - src/app/lazyPages.tsx (19)
 - scripts/automation.config.json (18)
@@ -660,10 +660,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
 - `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (327 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
-- subpastas de docs/: docs/adr (25), docs/auditoria (19), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1)
+- subpastas de docs/: docs/adr (25), docs/auditoria (20), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `9eaec0e` fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)
+- 2026-12-12 `f8e575f` docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)
+- 2026-12-12 `720db58` test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)
 - 2026-12-12 `f6164c5` feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)
 - 2026-12-12 `db8539f` fix(ux): upload de presets de busca acessivel por teclado (#681)
 - 2026-12-11 `d204b87` fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)
@@ -676,9 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `02ade48` chore: atualiza dependencias minor/patch (absorve #629) (#657)
 - 2026-12-11 `7bc106e` fix: automacao Bitrix manual (rebase de #600) (#656)
 - 2026-12-11 `ff1a2cc` feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)
-- 2026-12-11 `8beaef8` feat(conversas): cria no Singu as empresas citadas nas conversas que ainda nao existem (#653)
-- 2026-12-11 `90e0999` fix(sync): encodar o + do cursor para o sync do Zapp não travar (#652)
-- 2026-12-11 `cc1bd54` fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
