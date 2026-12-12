@@ -32,9 +32,10 @@
 └──────────────────────────────────────────────────────────────┘
 
 ┌─ KILL SWITCHES (sem deploy) ─────────────────────────────────┐
-│ UPDATE connection_configs SET is_active=false                │
-│   WHERE provider IN ('lux','evolution','firecrawl',          │
-│                      'enrichlayer');                         │
+│ Integrações: UPDATE feature_flags SET enabled = false        │
+│   WHERE name IN ('integration.firecrawl',                    │
+│                  'integration.enrichlayer');                 │
+│ Lux:    UPDATE lux_webhook_config SET is_active = false;     │
 │ Voice AI: invalidar ELEVENLABS_API_KEY em Cloud→Secrets      │
 └──────────────────────────────────────────────────────────────┘
 
@@ -259,15 +260,18 @@ Mensagens-chave: `request_received`, `concurrent_edit_detected`, `upstream_gatew
 
 ```sql
 -- Top 10 queries mais lentas (24h)
-SELECT operation, table_name, duration_ms, occurred_at
+-- query_telemetry nao tem occurred_at nem error_code: as colunas reais sao created_at,
+-- error_message, severity, operation, table_name, duration_ms (ver migration
+-- 20260323120657). As consultas abaixo usavam as colunas inexistentes e falhavam.
+SELECT operation, table_name, duration_ms, created_at
 FROM query_telemetry
-WHERE occurred_at > now() - interval '24 hours'
+WHERE created_at > now() - interval '24 hours'
 ORDER BY duration_ms DESC LIMIT 10;
 
 -- Conflitos 409 por hora
-SELECT date_trunc('hour', occurred_at) AS hour, COUNT(*) AS conflicts
+SELECT date_trunc('hour', created_at) AS hour, COUNT(*) AS conflicts
 FROM query_telemetry
-WHERE error_code = '409' AND occurred_at > now() - interval '24 hours'
+WHERE error_message LIKE '%409%' AND created_at > now() - interval '24 hours'
 GROUP BY 1 ORDER BY 1 DESC;
 
 -- Alertas ativos
@@ -376,23 +380,42 @@ Health: `whatsapp: degraded/down`. Reconectar instância em `/admin/conexoes/wha
 
 ## 🎚️ Feature Flags & Kill Switches
 
-Para desabilitar módulos sem deploy, alterar `connection_configs.is_active = false`:
+O interruptor real é a tabela `feature_flags` (`name` TEXT PK, `enabled` BOOLEAN), operável
+pela UI [`/admin/feature-flags`](/admin/feature-flags) ou por SQL. As edges de integração leem
+`integration.<nome>` via `supabase/functions/_shared/integration-flags.ts` e recusam a chamada
+com **503** quando a flag existe e está `false`. **Flag ausente = integração ligada**
+(fail-open): desligar é ato deliberado, não efeito colateral de uma tabela vazia.
 
 ```sql
--- Desabilitar Lux Intelligence
-UPDATE connection_configs SET is_active = false WHERE provider = 'lux';
+-- Desabilitar enriquecimento Firecrawl
+INSERT INTO feature_flags (name, enabled, description)
+VALUES ('integration.firecrawl', false, 'Kill switch do scraping')
+ON CONFLICT (name) DO UPDATE SET enabled = false, updated_at = now();
 
--- Desabilitar WhatsApp sync
-UPDATE connection_configs SET is_active = false WHERE provider = 'evolution';
+-- Desabilitar enriquecimento EnrichLayer (LinkedIn)
+INSERT INTO feature_flags (name, enabled, description)
+VALUES ('integration.enrichlayer', false, 'Kill switch do enriquecimento LinkedIn')
+ON CONFLICT (name) DO UPDATE SET enabled = false, updated_at = now();
+
+-- Religar
+UPDATE feature_flags SET enabled = true, updated_at = now()
+WHERE name IN ('integration.firecrawl','integration.enrichlayer');
+
+-- Desabilitar Lux Intelligence (interruptor próprio, lido por lux-trigger)
+UPDATE lux_webhook_config SET is_active = false;
 
 -- Desabilitar Voice AI (UI esconde módulo se ELEVENLABS_API_KEY ausente)
 -- Remover/invalidar secret em Lovable Cloud → Secrets
-
--- Desabilitar enriquecimento Firecrawl/EnrichLayer
-UPDATE connection_configs SET is_active = false WHERE provider IN ('firecrawl','enrichlayer');
 ```
 
-Frontend lê `useConnectionConfigs()` e oculta CTAs de módulos inativos. Hooks chamam `external-data` com fallback gracioso.
+> `connection_configs` **não** serve para isso: a tabela descreve conexões do produto
+> (`connection_type` limitado a `supabase_external`, `bitrix24`, `n8n`, `mcp_claude`, `custom`)
+> e nunca teve a coluna `provider` que o runbook antigo mandava filtrar — aquele `UPDATE`
+> falhava com `column "provider" does not exist`, ou seja, o kill switch nunca funcionou.
+> O mesmo vale para o hook `useConnectionConfigs()`, que não existe em `src/`.
+>
+> WhatsApp/Evolution ainda não tem flag: desligar a ingestão em silêncio descartaria mensagens.
+> Para parar o sync, desconecte a instância em `/admin/conexoes/whatsapp`.
 
 ---
 
@@ -466,13 +489,23 @@ SLO de disponibilidade = **99.5%** → **3.6h de downtime permitido por mês** (
 - Query semanal:
 
 ```sql
--- Minutos não-healthy nos últimos 30 dias (agregação manual via logs)
-SELECT
-  date_trunc('day', occurred_at) AS dia,
-  SUM(CASE WHEN status = 'unhealthy' THEN duration_minutes ELSE 0 END) AS unhealthy_min,
-  SUM(CASE WHEN status = 'degraded' THEN duration_minutes ELSE 0 END) AS degraded_min
-FROM health_check_history
-WHERE occurred_at > now() - interval '30 days'
+-- Minutos não-healthy nos últimos 30 dias.
+-- `health_check_history` não existe: os snapshots ficam em `system_health_snapshots`
+-- (colunas timestamp, status, components). Cada snapshots vale até o próximo, então a
+-- duração sai de lead() sobre o timestamp — sem isso a soma contaria snapshots, não minutos.
+WITH s AS (
+  SELECT status,
+         "timestamp",
+         EXTRACT(EPOCH FROM (
+           lead("timestamp") OVER (ORDER BY "timestamp") - "timestamp"
+         )) / 60 AS minutos
+  FROM system_health_snapshots
+  WHERE "timestamp" > now() - interval '30 days'
+)
+SELECT date_trunc('day', "timestamp") AS dia,
+       COALESCE(SUM(CASE WHEN status = 'unhealthy' THEN minutos ELSE 0 END), 0) AS unhealthy_min,
+       COALESCE(SUM(CASE WHEN status = 'degraded'  THEN minutos ELSE 0 END), 0) AS degraded_min
+FROM s
 GROUP BY 1 ORDER BY 1 DESC;
 ```
 
