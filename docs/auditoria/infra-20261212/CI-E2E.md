@@ -45,8 +45,9 @@ Supabase, e a `main` dispara a matriz completa pelo mesmo gateway.
 
 ### Segunda rodada (run 48988852580): guardas de banco passaram, `tests/` não
 
-Após o retry de conexão entrar, o step `Invalid indexes guard (public.*)` ficou **verde** e o
-E2E caiu só no projeto `regression-chromium` (`tests/`), com os mesmos "element(s) not found":
+Com o retry de conexão no guard (tratado na #686 — `ci.yml` + `tests/rls/run.sh`), o step
+`Invalid indexes guard (public.*)` ficou **verde** e o E2E caiu só no projeto
+`regression-chromium` (`tests/`), com os mesmos "element(s) not found":
 
 | Spec | Espera | Estado observado (error-context do trace) |
 | --- | --- | --- |
