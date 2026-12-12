@@ -345,7 +345,8 @@ Optimistic locking detectou versão obsoleta. Frontend mostra toast destrutivo c
 Limites em `_shared/rate-limit.ts` por IP. Ajustar `max`/`windowMs` na função e redeployar se usuário legítimo for afetado.
 
 ### 4. Empresa demora para carregar
-Verificar `LISTING_SELECT` (não `SELECT *`), `INITIAL_FAST_LOAD = 100`, `countMethod: 'planned'`, latência via `system-health`.
+Verificar `LISTING_SELECT` (não `SELECT *`), `INITIAL_FAST_LOAD = 100`, latência via `system-health`.
+A 1ª página usa `countMethod: 'exact'` de propósito (`src/hooks/useCompanies.ts`): o `count` alimenta o total da lista e as páginas seguintes, e `'planned'` é estimativa do planner. Só use `'planned'` em telas onde o total pode ser aproximado.
 
 ### 5. Edge Function 401
 Token JWT expirado → `refreshAuthToken()`. Função usa `withAuth` (não auth manual).

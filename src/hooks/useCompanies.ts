@@ -364,6 +364,10 @@ async function fetchCompaniesPage(search?: string, page = 0): Promise<CompaniesP
   const from = isFirstPage ? 0 : INITIAL_FAST_LOAD + (page - 1) * COMPANIES_PAGE_SIZE;
   const to = isFirstPage ? INITIAL_FAST_LOAD - 1 : from + COMPANIES_PAGE_SIZE - 1;
 
+  // countMethod 'exact' na 1ª página é intencional (VEND-121): esse `count` alimenta
+  // o total exibido na lista e as páginas seguintes, e o PostgREST só devolve o total
+  // real com 'exact'. 'planned' é estimativa do planner e pode divergir com filtro de
+  // deleted_at + busca. Ver docs/RUNBOOK.md §"Empresa demora para carregar".
   const batch = await fetchBatch({ from, to }, { countMethod: isFirstPage ? 'exact' : undefined });
 
   const seen = new Set<string>();
