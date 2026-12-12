@@ -4,6 +4,7 @@
  import { CopyAnalyzer } from '@/components/crm/copywriting/CopyAnalyzer';
  import { SalesScriptGenerator } from '@/components/crm/copywriting/SalesScriptGenerator';
  import { PersuasionFrameworks } from '@/components/crm/copywriting/PersuasionFrameworks';
+ import { PerformanceHistory } from '@/components/crm/copywriting/PerformanceHistory';
  
  export default function CopywritingEnterprise() {
    return (
@@ -57,13 +58,9 @@
             <PersuasionFrameworks />
           </TabsContent>
  
-         <TabsContent value="history" className="text-center py-20 border-2 border-dashed rounded-lg">
-           <History className="w-12 h-12 mx-auto mb-4 text-muted-foreground/20" />
-           <h3 className="text-lg font-medium">Histórico de Versões</h3>
-           <p className="text-muted-foreground max-w-sm mx-auto">
-             Compare o score de conversão de diferentes versões de sua copy ao longo do tempo.
-           </p>
-         </TabsContent>
+         <TabsContent value="history" className="space-y-4 animate-in fade-in-50 duration-500">
+          <PerformanceHistory />
+        </TabsContent>
        </Tabs>
      </div>
    );
