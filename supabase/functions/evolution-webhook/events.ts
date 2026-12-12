@@ -89,7 +89,9 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
     const { contactId, companyId } = await findContactByPhone(supabase, phoneNumber, userId);
 
     if (contactId && userId) {
-      await supabase.from('interactions').insert({
+      // direction é NOT NULL e o trigger de normalização roda antes do mapeamento de
+      // initiated_by, então sem este campo a chamada recebida ficaria gravada como 'outbound'.
+      const { error: insertError } = await supabase.from('interactions').insert({
         contact_id: contactId,
         company_id: companyId,
         user_id: userId,
@@ -98,8 +100,13 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
         content: `Chamada ${data?.isVideo ? 'de vídeo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`,
         sentiment: 'neutral',
         initiated_by: 'them',
+        direction: 'inbound',
         tags: ['evolution-api', 'auto-imported', data?.isVideo ? 'video-call' : 'voice-call'],
       });
+      if (insertError) {
+        console.error('evolution-webhook: falha ao registrar a chamada', insertError.message);
+        return jsonResponse({ status: 'error', from: phoneNumber, error: insertError.message }, 500);
+      }
     }
   }
 
