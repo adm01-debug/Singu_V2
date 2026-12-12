@@ -49,7 +49,8 @@ INSERT INTO _definer_auth(sig) VALUES
   ('move_deal_atomic(p_deal_id uuid, p_new_stage text, p_new_probability integer)'),
   ('publish_mtta_sla_breach_alert(_mtta_minutes integer, _sla_minutes integer)'),
   ('seed_conversation_topics(_user_id uuid)'),
-  ('seed_forecast_period(_user_id uuid, _type text)');
+  ('seed_forecast_period(_user_id uuid, _type text)'),
+  ('seed_win_loss_defaults(_user_id uuid)');
 INSERT INTO _definer_auth(sig) VALUES
   ('confirm_sequence_manual_step(p_enrollment_id uuid, p_step_id uuid, p_note text)'),
   ('get_ai_gateway_health(_hours integer)'),
