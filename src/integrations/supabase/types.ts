@@ -68358,6 +68358,7 @@ export type Database = {
         Returns: boolean
       }
       restore_company: { Args: { p_company_id: string }; Returns: Json }
+      restore_contact: { Args: { p_contact_id: string }; Returns: Json }
       rodizio_aplicar_onda: {
         Args: { p_executado_por_id?: number; p_modo: string; p_onda: number }
         Returns: Json
