@@ -36,6 +36,7 @@ import { formatContactName, toTitleCase } from '@/lib/formatters';
 import { Badge } from '@/components/ui/badge';
 import { CarteiraSeloBadges } from '@/components/carteira/CarteiraSeloBadges';
 import { Star, Zap } from 'lucide-react';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface ContactCardWithContextProps {
   contact: Contact;
@@ -120,6 +121,9 @@ function ContactCardWithContextImpl({
   };
 
    const displayName = formatContactName(contact.first_name, contact.last_name);
+  // Ligar abre a central (Hello V3), nao o discador do aparelho de quem clicou:
+  // `null` quando o telefone cadastrado esta incompleto, e ai o botao nem aparece.
+  const helloUrl = buildHelloChamadaUrl(contact.phone, { ref: contact.id, nome: displayName });
    const vakProfile = (contact.behavior as { vakProfile?: { primary?: VAKType } } | null)?.vakProfile;
    const dominantVAK = vakProfile?.primary as VAKType | undefined;
    const vakConfig = dominantVAK ? VAK_LABELS[dominantVAK] : null;
@@ -285,8 +289,8 @@ function ContactCardWithContextImpl({
                         <Mail className="w-4 h-4 md:w-3.5 md:h-3.5" />
                       </a>
                     )}
-                    {contact.phone && (
-                      <a href={`tel:${contact.phone}`} onClick={(e) => e.stopPropagation()} className="p-3 md:p-1.5 rounded-md hover:bg-primary/10 text-muted-foreground hover:text-primary transition-colors flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0" title={contact.phone} aria-label={`Ligar para ${displayName}`}>
+                    {helloUrl && (
+                      <a href={helloUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="p-3 md:p-1.5 rounded-md hover:bg-primary/10 text-muted-foreground hover:text-primary transition-colors flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0" title={`Ligar para ${contact.phone} pela central (Hello)`} aria-label={`Ligar para ${displayName}`}>
                         <Phone className="w-4 h-4 md:w-3.5 md:h-3.5" />
                       </a>
                     )}

@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-12",
   "orfos": [
     "src/components/intel/GraphLegend.tsx",
     "src/components/navigation/SkipNav.tsx",
@@ -71,6 +71,7 @@
     "src/lib/graphSnapshot.ts",
     "src/lib/groupInteractions.ts",
     "src/lib/haptics.ts",
+    "src/lib/helloWeb.ts",
     "src/lib/insights/excerptWindow.ts",
     "src/lib/intelExport.ts",
     "src/lib/intelExportUniversal.ts",

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
  import { RelativeDialog } from './RelativeDialog';
 import type { RelativeInput } from './RelativeDialog';
 import type { Tables } from '@/integrations/supabase/types';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface Props {
   relatives: Tables<'contact_relatives'>[];
@@ -78,11 +79,26 @@ interface Props {
                   <Building2 className="h-2.5 w-2.5" />{rel.company}
                 </span>
               )}
-              {rel.phone && (
-                <a href={`tel:${rel.phone}`} className="flex items-center gap-0.5 hover:text-primary">
-                  <Phone className="h-2.5 w-2.5" />{rel.phone}
-                </a>
-              )}
+              {rel.phone && (() => {
+                // Ligar abre a central (Hello V3), nao o discador do aparelho;
+                // telefone incompleto fica como texto, sem link quebrado.
+                const helloUrl = buildHelloChamadaUrl(rel.phone, { nome: rel.name });
+                return helloUrl ? (
+                  <a
+                    href={helloUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Ligar pela central (Hello)"
+                    className="flex items-center gap-0.5 hover:text-primary"
+                  >
+                    <Phone className="h-2.5 w-2.5" />{rel.phone}
+                  </a>
+                ) : (
+                  <span className="flex items-center gap-0.5" title="Telefone incompleto: nao da para ligar pela central">
+                    <Phone className="h-2.5 w-2.5" />{rel.phone}
+                  </span>
+                );
+              })()}
               {rel.email && (
                 <a href={`mailto:${rel.email}`} className="flex items-center gap-0.5 hover:text-primary truncate">
                   <Mail className="h-2.5 w-2.5" />{rel.email}
