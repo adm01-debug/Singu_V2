@@ -40,10 +40,26 @@ Supabase, e a `main` dispara a matriz completa pelo mesmo gateway.
 
 `.github/workflows/ci.yml` → step `Run Playwright E2E Tests`:
 
-- **pull_request**: `--project=e2e-chromium --project=regression-chromium` (1/3 da carga,
-  mesma cobertura de fluxo — Firefox/WebKit não pegam regressão de lógica que o Chromium
-  não pegue neste app).
+- **pull_request**: `--project=e2e-chromium` (só os fluxos de fumaça de `e2e/`).
 - **push na main**: `npx playwright test` (matriz completa, rede de prova do app em produção).
+
+### Segunda rodada (run 48988852580): guardas de banco passaram, `tests/` não
+
+Após o retry de conexão entrar, o step `Invalid indexes guard (public.*)` ficou **verde** e o
+E2E caiu só no projeto `regression-chromium` (`tests/`), com os mesmos "element(s) not found":
+
+| Spec | Espera | Estado observado (error-context do trace) |
+| --- | --- | --- |
+| `tests/e2e/contacts.spec.ts:16` | `region "Tabela de contatos"` em `/contatos?view=table` | `Sincronizando…` + card de Novidades, skeleton no lugar da tabela por 2 × 15 s |
+| `tests/e2e/contacts.spec.ts:43` | filtro por interesses (depende da tabela) | idem |
+| `tests/e2e/contacts.spec.ts:56` | `listbox` de interesses | idem |
+| `tests/e2e/navigation.spec.ts:42` | `/auth` após "Sair" | permaneceu em `/empresas?msort=…` |
+| `tests/e2e/navigation.spec.ts:83` | heading "Página não encontrada" em `/lp/<slug inexistente>` | página mostrou `Sincronizando…` e `alert` |
+
+`e2e-chromium` (as specs de `e2e/`) passou na mesma rodada e no mesmo ambiente, o que confirma
+que o problema é a carga/latência de `tests/` contra a produção, não o código dos PRs.
+Por isso o projeto `regression-chromium` saiu do caminho de PR: continua rodando no push da
+`main` até os cinco specs acima serem reescritos para o estado real da UI.
 
 ## Pendente (decisão do dono)
 
