@@ -3795,8 +3795,8 @@
   {
    "modulo": "components/company-detail",
    "arquivos": 41,
-   "testes": 2,
-   "linhas": 5200,
+   "testes": 3,
+   "linhas": 5327,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3874,6 +3874,8 @@
     "useEstadoEmpresa",
     "useEstruturaEmpresa",
     "useExportCompaniesCsv",
+    "useFormDraft",
+    "useFormField",
     "useGruposEconomicos",
     "useInteractionHistory",
     "useInteractions",
@@ -3913,6 +3915,7 @@
     "useTornarEnderecoPrincipal",
     "useTouchpointSummary",
     "useUnifiedCommunicationHistory",
+    "useUnsavedChangesGuard",
     "useUpdateTask",
     "useVAKAnalysis",
     "useValidarChavePix",
@@ -3926,10 +3929,12 @@
     "ai-writing-assistant",
     "disc-analyzer",
     "external-data",
-    "validate-access"
+    "validate-access",
+    "voice-to-text"
    ],
    "tabelas": [
     "activities",
+    "audit_log",
     "carrier_pracas",
     "carriers",
     "companies",
@@ -3944,6 +3949,7 @@
     "grupos_economicos",
     "interactions",
     "metaprogram_analysis",
+    "objection_example_feedback",
     "products",
     "profiles",
     "push_subscriptions",
@@ -4000,6 +4006,7 @@
    "papeis": [
     "alert",
     "button",
+    "combobox",
     "contact",
     "group",
     "img",
@@ -4009,7 +4016,9 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "interactions"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -4020,15 +4029,18 @@
     "components/analytics",
     "components/contact-detail",
     "components/dashboard",
+    "components/forms",
     "components/pipeline",
     "components/relatorios",
     "components/ui",
     "hooks",
     "integrations/supabase",
     "lib",
+    "pages/tarefas",
     "types"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "framer-motion",
     "lucide-react",
@@ -6567,6 +6579,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/company-detail",
     "components/contact-detail",
     "components/quick-add",
     "pages"
@@ -19935,7 +19948,7 @@
    "modulo": "pages/tarefas",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 963,
+   "linhas": 986,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -19992,6 +20005,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/company-detail",
     "pages"
    ],
    "depende_de_modulos": [

@@ -2283,11 +2283,18 @@
   ],
   "src/components/company-detail/CompanyInteractionsTab.tsx": [
    "src/components/company-detail/InteracoesPessoaCargoBar.tsx",
+   "src/components/forms/InteractionForm.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/sentiment-indicator.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useContacts.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/logger.ts",
+   "src/pages/tarefas/CreateTaskDialog.tsx",
    "src/types/index.ts"
   ],
   "src/components/company-detail/CompanyNotesNpsCard.tsx": [

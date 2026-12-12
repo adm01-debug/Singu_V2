@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2463,
- "arestas": 10717,
+ "arestas": 10724,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 426
+   "importado_por": 427
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 416
+   "importado_por": 417
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 216
+   "importado_por": 217
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 137
+   "importado_por": 138
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 117
+   "importado_por": 118
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -117,12 +117,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "supabase/functions/_shared/validate.ts",
+   "arquivo": "src/hooks/useContacts.ts",
    "importado_por": 40
   },
   {
-   "arquivo": "src/hooks/useContacts.ts",
-   "importado_por": 39
+   "arquivo": "supabase/functions/_shared/validate.ts",
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
@@ -370,6 +370,11 @@
    "importado_por": 12
   },
   {
+   "modulo": "components/company-detail",
+   "depende_de": 12,
+   "importado_por": 2
+  },
+  {
    "modulo": "pages/contatos",
    "depende_de": 13,
    "importado_por": 1
@@ -388,11 +393,6 @@
    "modulo": "pages/empresas",
    "depende_de": 12,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/company-detail",
-   "depende_de": 10,
-   "importado_por": 2
   },
   {
    "modulo": "components/interactions",

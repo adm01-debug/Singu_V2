@@ -4270,10 +4270,14 @@
     "CompanyInteractionsTab"
    ],
    "export_default": null,
-   "linhas": 253,
+   "linhas": 380,
    "dominio": "components/company-detail",
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "interactions"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -10511,7 +10515,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -17300,7 +17304,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 118,
    "orfao": false
   },
   {
@@ -18507,7 +18511,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 413,
+   "usado_por": 414,
    "orfao": false
   },
   {
@@ -21462,7 +21466,7 @@
     "CreateTaskDialog"
    ],
    "export_default": null,
-   "linhas": 500,
+   "linhas": 523,
    "dominio": "pages/tarefas",
    "hooks_locais": [
     "useAuth",
@@ -21473,7 +21477,7 @@
     "contacts"
    ],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

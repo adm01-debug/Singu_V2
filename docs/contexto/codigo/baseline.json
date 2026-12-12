@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d189cac23fba758d2d15eb4998bde96e3d383e6",
+  "commit": "77bef617564127e577c9ba4b5824b82bb7ad3304",
   "branch": "main",
-  "data_commit": "2026-12-11T22:16:16-03:00",
+  "data_commit": "2026-12-11T22:49:39-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "77bef61",
+    "data": "2026-12-11",
+    "assunto": "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)"
+   },
    {
     "sha": "5d189ca",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "9001e3e",
     "data": "2026-12-09",
     "assunto": "feat: liga componentes orfaos e conclui refatoracoes parciais de outro agente (#622)"
-   },
-   {
-    "sha": "b5ad689",
-    "data": "2026-12-09",
-    "assunto": "feat(admin): liga a aprovacao de reset de senha no painel de administracao (#613)"
    }
   ],
-  "arquivos_mudados_7d": 1171,
+  "arquivos_mudados_7d": 1173,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/company-detail",
-    "mudancas": 58
+    "mudancas": 60
    },
    {
     "pasta": "src/components/analytics",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "scripts/docs/citacoes-baseline.json",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/contact-detail/ContactBehavioralTab.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4780,
-  "arquivos_codigo": 2904,
-  "linhas_codigo": 508291,
+  "arquivos_total": 4781,
+  "arquivos_codigo": 2905,
+  "linhas_codigo": 508502,
   "rotas": 155,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 588,
   "migrations": 1267,
   "cron_jobs": 54,
-  "testes": 444,
+  "testes": 445,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 180
@@ -687,8 +687,8 @@
    "linhas": 972
   },
   "src/components": {
-   "arquivos": 1209,
-   "linhas": 172494
+   "arquivos": 1210,
+   "linhas": 172682
   },
   "src/config": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 203,
-   "linhas": 37621
+   "linhas": 37644
   },
   "src/store": {
    "arquivos": 1,
@@ -911,7 +911,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 52
+  "arquivos_acima_500_linhas": 53
  },
  "todos": [
   {

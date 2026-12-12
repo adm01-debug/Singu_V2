@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d189cac23fba758d2d15eb4998bde96e3d383e6",
+  "sha": "77bef617564127e577c9ba4b5824b82bb7ad3304",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 01:26 UTC",
-  "files_total": 4886,
-  "code_files": 4379,
-  "code_lines": 604283
+  "generated_at": "2026-12-12 02:08 UTC",
+  "files_total": 4887,
+  "code_files": 4380,
+  "code_lines": 604494
  },
  "version": "1.3.2",
- "facts_hash": "416e657a5791a501",
+ "facts_hash": "6d4c312711ec28d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1476,
-   ".tsx": 1450,
+   ".tsx": 1451,
    ".ts": 1224,
    ".mjs": 130,
    ".py": 81,
@@ -188827,7 +188827,7 @@
      "upsert_company_address_por_id",
      "vincular_empresa_grupo"
     ],
-    "deps_count": 278
+    "deps_count": 280
    },
    {
     "path": "",
@@ -195623,7 +195623,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1209,
+  "components_count": 1210,
   "hooks": [
    {
     "name": "useContacts",
@@ -200513,8 +200513,8 @@
   },
   {
    "module": "src/components",
-   "files": 1209,
-   "lines": 172494,
+   "files": 1210,
+   "lines": 172682,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -201611,7 +201611,7 @@
   {
    "module": "src/pages",
    "files": 203,
-   "lines": 37621,
+   "lines": 37644,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -204420,7 +204420,22 @@
     ]
    },
    "interactions": {
+    "insert": [
+     "src/components/company-detail/CompanyInteractionsTab.tsx",
+     "src/components/contact-detail/ContactInteractionsTab.tsx",
+     "src/components/crm/NextBestAction.tsx",
+     "src/hooks/useContactDetail.ts",
+     "src/hooks/useInteractionsRpc.ts",
+     "src/hooks/useNextBestAction.ts",
+     "supabase/functions/bitrix24-webhook/index.ts",
+     "supabase/functions/evolution-webhook/events.ts",
+     "supabase/functions/evolution-webhook/messages.ts",
+     "supabase/functions/mcp-server/index.ts",
+     "supabase/functions/nurturing-runner/index.ts",
+     "supabase/functions/voice-to-text/index.ts"
+    ],
     "select": [
+     "src/components/company-detail/CompanyInteractionsTab.tsx",
      "src/components/contact-detail/ContactEmailThreadsSection.tsx",
      "src/components/contact-detail/ContactInteractionsTab.tsx",
      "src/components/crm/behavior/NeuromarketingTimeline.tsx",
@@ -204498,19 +204513,6 @@
      "supabase/functions/sync-social-interests/index.ts",
      "supabase/functions/voice-to-text/index.ts",
      "supabase/functions/weekly-digest/index.ts"
-    ],
-    "insert": [
-     "src/components/contact-detail/ContactInteractionsTab.tsx",
-     "src/components/crm/NextBestAction.tsx",
-     "src/hooks/useContactDetail.ts",
-     "src/hooks/useInteractionsRpc.ts",
-     "src/hooks/useNextBestAction.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/evolution-webhook/events.ts",
-     "supabase/functions/evolution-webhook/messages.ts",
-     "supabase/functions/mcp-server/index.ts",
-     "supabase/functions/nurturing-runner/index.ts",
-     "supabase/functions/voice-to-text/index.ts"
     ],
     "ref": [
      "src/components/dashboard/StrategicNextStepsCard.tsx",
@@ -217913,6 +217915,10 @@
    {
     "file": "src/components/celebrations/CelebrationProvider.tsx",
     "msg": "useCelebration must be used within CelebrationProvider"
+   },
+   {
+    "file": "src/components/company-detail/CompanyInteractionsTab.tsx",
+    "msg": "Erro ao registrar interação"
    },
    {
     "file": "src/components/company-detail/QuickActionsWidget.tsx",
@@ -278316,6 +278322,18 @@
    {
     "file": "src/components/company-detail/CompanyInsightsTab.test.tsx",
     "name": "mostra o resumo de touchpoints e os contatos estrategicos vindos do RPC"
+   },
+   {
+    "file": "src/components/company-detail/CompanyInteractionsTab.test.tsx",
+    "name": "CompanyInteractionsTab — CTAs da aba de interações"
+   },
+   {
+    "file": "src/components/company-detail/CompanyInteractionsTab.test.tsx",
+    "name": "abre o formulário de interação já vinculado à empresa"
+   },
+   {
+    "file": "src/components/company-detail/CompanyInteractionsTab.test.tsx",
+    "name": "oferece o CTA Criar tarefa e desabilita registrar quando a empresa não tem contato"
    },
    {
     "file": "src/components/contact-detail/ContactDetailHeader.test.tsx",
@@ -405305,11 +405323,30 @@
     "<span>0%</span><span>100%</span>"
    ]
   },
+  "src/components/company-detail/CompanyInteractionsTab.test.tsx": {
+   "path": "src/components/company-detail/CompanyInteractionsTab.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "CompanyInteractionsTab — CTAs da aba de interações",
+    "abre o formulário de interação já vinculado à empresa",
+    "oferece o CTA Criar tarefa e desabilita registrar quando a empresa não tem contato"
+   ]
+  },
   "src/components/company-detail/CompanyInteractionsTab.tsx": {
    "path": "src/components/company-detail/CompanyInteractionsTab.tsx",
-   "lines": 253,
+   "lines": 380,
    "exports": [
     "function CompanyInteractionsTab"
+   ],
+   "tables": [
+    {
+     "table": "interactions",
+     "op": "insert,select"
+    }
+   ],
+   "errors": [
+    "Erro ao registrar interação"
    ],
    "percents": [
     "transition={{ duration: 0.3, delay: index * 0.05 }}"
@@ -457599,7 +457636,7 @@
   },
   "src/pages/tarefas/CreateTaskDialog.tsx": {
    "path": "src/pages/tarefas/CreateTaskDialog.tsx",
-   "lines": 500,
+   "lines": 523,
    "exports": [
     "function CreateTaskDialog"
    ],
@@ -479419,10 +479456,22 @@
   }
  },
  "git": {
-  "sha": "5d189cac23fba758d2d15eb4998bde96e3d383e6",
+  "sha": "77bef617564127e577c9ba4b5824b82bb7ad3304",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "77bef61",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)",
+    "files": [
+     "src/components/company-detail/CompanyInteractionsTab.test.tsx",
+     "src/components/company-detail/CompanyInteractionsTab.tsx",
+     "src/pages/EmpresaDetalhe.tsx",
+     "src/pages/tarefas/CreateTaskDialog.tsx"
+    ]
+   },
    {
     "sha": "5d189ca",
     "date": "2026-12-11",
@@ -480026,27 +480075,12 @@
      "scripts/whaticket/whaticket_api.py",
      "scripts/whaticket/whaticket_timeline.py"
     ]
-   },
-   {
-    "sha": "060b082",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(whaticket): importador dos contatos do WhaTicket com descoberta de empresa, nome e cargo (simulação) (#601)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/whaticket/fontes_whaticket.py",
-     "scripts/whaticket/gravar_whaticket.py",
-     "scripts/whaticket/importar_contatos_whaticket.py",
-     "scripts/whaticket/test_gravar_whaticket.py",
-     "scripts/whaticket/test_whaticket.py",
-     "scripts/whaticket/whaticket_lib.py"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
-    6
+    5
    ],
    [
     "docs/qa/security-definer-audit.md",
@@ -480085,6 +480119,22 @@
     2
    ],
    [
+    "src/components/company-detail/CompanyInteractionsTab.test.tsx",
+    1
+   ],
+   [
+    "src/components/company-detail/CompanyInteractionsTab.tsx",
+    1
+   ],
+   [
+    "src/pages/EmpresaDetalhe.tsx",
+    1
+   ],
+   [
+    "src/pages/tarefas/CreateTaskDialog.tsx",
+    1
+   ],
+   [
     "src/components/crm/consent/ConsentAuditLog.tsx",
     1
    ],
@@ -480106,22 +480156,6 @@
    ],
    [
     "package-lock.json",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "scripts/bitrix/cadastro_bitrix_gravacao.py",
-    1
-   ],
-   [
-    "scripts/bitrix/cadastro_bitrix_plano.py",
-    1
-   ],
-   [
-    "scripts/bitrix/cadastro_bitrix_regras.py",
     1
    ]
   ]

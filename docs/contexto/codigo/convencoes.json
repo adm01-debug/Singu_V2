@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (216)",
-   "co-localizado (*.test) (155)",
+   "co-localizado (*.test) (156)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)",
    "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)",
    "fix(scripts): testes removem o banco junto com o container (#655)",
    "chore: atualiza dependencias minor/patch (absorve #629) (#657)",
-   "fix: automacao Bitrix manual (rebase de #600) (#656)",
-   "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)"
+   "fix: automacao Bitrix manual (rebase de #600) (#656)"
   ]
  },
  "pr_template": null,

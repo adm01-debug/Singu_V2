@@ -3922,12 +3922,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 424,
+   "usado_por": 425,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
     "components/auth",
     "components/bitrix",
+    "components/company-detail",
     "components/contact-detail",
     "components/contacts",
     "components/crm",
@@ -4009,7 +4010,7 @@
     "pages/insights",
     "pages/relatorio"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5487,10 +5488,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 214,
+   "usado_por": 215,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
+    "components/company-detail",
     "components/contact-detail",
     "components/crm",
     "components/dashboard",

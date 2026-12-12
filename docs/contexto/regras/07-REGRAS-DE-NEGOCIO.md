@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d189cac23` · branch `main` · 2026-12-12 01:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77bef61756` · branch `main` · 2026-12-12 02:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6172,6 +6172,7 @@ _nenhum item encontrado_
 | ; import { Badge } from  | `src/components/carteira-lote/RedistribuicaoCard.tsx` |
 | ; import { Badge } from  | `src/components/carteira-lote/TerritorioCard.tsx` |
 | useCelebration must be used within CelebrationProvider | `src/components/celebrations/CelebrationProvider.tsx` |
+| Erro ao registrar interação | `src/components/company-detail/CompanyInteractionsTab.tsx` |
 | Erro ao registrar interação | `src/components/company-detail/QuickActionsWidget.tsx` |
 | Informe um resumo | `src/components/company-detail/QuickActionsWidget.tsx` |
 | Cadastre ao menos um contato nesta empresa para gerar o roteiro | `src/components/company-detail/QuickFollowUpGenerator.tsx` |
@@ -6220,8 +6221,7 @@ _nenhum item encontrado_
 | User not authenticated | `src/components/crm/EscalationAutomation.tsx` |
 | Erro ao processar objeção | `src/components/crm/NextBestAction.tsx` |
 | Não foi possível copiar | `src/components/crm/NextBestAction.tsx` |
-|  className= | `src/components/crm/behavior/BehavioralAuditSubTab.tsx` |
-| … +1038 linhas — lista completa em `context.json` | |
+| … +1039 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6265,7 +6265,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4542 testes em 400 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4545 testes em 401 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6569,7 +6569,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/support-ticket-insert.contract.test.tsx` | 4 | criacao de ticket de suporte · envia subject espelhando o title · usa o title sem espaços nas duas colunas · recusa ticket sem título em vez de gravar subject vazio |
 | `src/hooks/__tests__/useRageClickDetector.test.tsx` | 4 | useRageClickDetector · registra rage click e marca conclusao quando o usuario para de clicar · marca frustracao nao resolvida quando o usuario insiste em outro ponto · nao dispara abaixo do limiar |
 | `src/lib/externalQueryOrder.contract.test.ts` | 4 | Ordenação de páginas pelo proxy externo · preserva a ordenação legada e sua direção padrão · preserva o desempate por ID na ordem recebida · aceita consultas sem ordenação |
-| … +100 linhas — lista completa em `context.json` | | |
+| … +101 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

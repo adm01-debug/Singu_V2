@@ -1342,7 +1342,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 413,
+   "usado_por": 414,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -1355,6 +1355,7 @@
     "src/components/cadencias-automacoes/TarefaAgendadaCard.tsx",
     "src/components/carteira-lote/TerritorioCard.tsx",
     "src/components/command/GlobalCommandBar.tsx",
+    "src/components/company-detail/CompanyInteractionsTab.tsx",
     "src/components/contact-detail/ContactBehavioralTab.tsx",
     "src/components/contact-detail/ContactCommercialTab.tsx",
     "src/components/contact-detail/ContactIntelligenceTab.tsx",
@@ -1372,8 +1373,7 @@
     "src/components/crm/CRMAutomationAuditLog.tsx",
     "src/components/crm/CadenceRulesConfig.tsx",
     "src/components/crm/EscalationAutomation.tsx",
-    "src/components/crm/NextBestAction.tsx",
-    "src/components/crm/RelationshipKPIsDashboard.tsx"
+    "src/components/crm/NextBestAction.tsx"
    ],
    "coberto_por_testes": 3
   },
@@ -4109,11 +4109,12 @@
     "useToast"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/ai/AIEmailComposer.tsx",
     "src/components/analytics/AdvancedAnalyticsTab.tsx",
     "src/components/analytics/NeuroPortfolioDashboard.tsx",
+    "src/components/company-detail/CompanyInteractionsTab.tsx",
     "src/components/contact-card/ContactCardWithContext.tsx",
     "src/components/contact-detail/ContactDetailHeader.tsx",
     "src/components/contact-detail/ContactInteractionsTab.tsx",
