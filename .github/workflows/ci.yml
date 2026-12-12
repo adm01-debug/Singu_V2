@@ -152,15 +152,22 @@ jobs:
         # (`ECHECKOUTTIMEOUT: unable to check out connection from the pool`) e o guard
         # derrubava o job inteiro, antes do typecheck e dos testes, em PRs que nem tocavam
         # no banco. Retentativa curta: o guard e leitura, repetir e inocuo.
+        #
+        # 5 tentativas com 10s de espera = ~1 min de janela. A fila de PRs satura o pooler
+        # por mais tempo que isso (PR #687 rodou com 20+ PRs abertas e esgotou as 5), entao
+        # a janela passou a 12 tentativas com backoff ate 60s (~9 min). O motivo da falha e
+        # sempre o pooler; indice invalido de verdade continua falhando na primeira.
         run: |
-          for attempt in 1 2 3 4 5; do
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
             if psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/invalid-indexes-guard.sql 2>&1 | tee /tmp/guard.out; then
               exit 0
             fi
             # So repete quando o motivo foi o pooler; indice invalido de verdade falha na hora.
-            if [ "$attempt" -lt 5 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection' /tmp/guard.out; then
-              echo "::warning::guard sem conexao (pool do banco) — retentativa $((attempt + 1))"
-              sleep 10
+            if [ "$attempt" -lt 12 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection|connection refused|timeout expired' /tmp/guard.out; then
+              wait=$((attempt * 10))
+              [ "$wait" -gt 60 ] && wait=60
+              echo "::warning::guard sem conexao (pool do banco) — retentativa $((attempt + 1)) em ${wait}s"
+              sleep "$wait"
             else
               exit 1
             fi
@@ -246,7 +253,28 @@ jobs:
           RLS_USER_A: ${{ secrets.RLS_USER_A }}
           RLS_USER_B: ${{ secrets.RLS_USER_B }}
           RLS_USER_ADMIN: ${{ secrets.RLS_USER_ADMIN }}
-        run: bash tests/rls/run.sh
+        # tests/rls/run.sh ja repete cada arquivo quando o pooler recusa. O passo inteiro e que
+        # nao tinha retentativa: um arquivo que esgotava as tentativas derrubava os outros 65
+        # (foi o caso da #694 em 12/12). Aqui so repete a MATRIZ INTEIRA; o run.sh e
+        # transacional (BEGIN/ROLLBACK) e idempotente, entao repetir e inocuo. Falha real de
+        # teste nao bate no grep e sai na hora.
+        run: |
+          for attempt in 1 2 3; do
+            set +e
+            bash tests/rls/run.sh 2>&1 | tee /tmp/rls.out
+            rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -eq 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection|connection refused|timeout expired' /tmp/rls.out && ! grep -qE '^\xe2\x9d\x8c|FALHOU' /tmp/rls.out; then
+              echo "::warning::matriz de RLS sem conexao (pool do banco) — repetindo a matriz inteira (tentativa $((attempt + 1)) de 3)"
+              sleep $((attempt * 20))
+            else
+              exit "$rc"
+            fi
+          done
+          exit 1
 
       - name: RLS coverage (public.* tables must have RLS + policy)
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
@@ -256,7 +284,21 @@ jobs:
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
-        run: psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/rls-coverage.sql
+        # Mesma retentativa do guard de indices: e leitura, e o unico motivo de falha com o
+        # pooler saturado e a conexao.
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/rls-coverage.sql 2>&1 | tee /tmp/coverage.out; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 6 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection|connection refused|timeout expired' /tmp/coverage.out; then
+              echo "::warning::cobertura de RLS sem conexao (pool do banco) — retentativa $((attempt + 1))"
+              sleep $((attempt * 10))
+            else
+              exit 1
+            fi
+          done
+          exit 1
 
       - name: Check bundle size budget
         run: node scripts/check-bundle-size.mjs
