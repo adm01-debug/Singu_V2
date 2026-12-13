@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `210a743ac7` · branch `main` · 2026-12-13 10:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `153d53d054` · branch `main` · 2026-12-13 10:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6455,7 +6455,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1069 linhas — lista completa em `context.json` | |
+| … +1070 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6499,7 +6499,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4885 testes em 433 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4901 testes em 435 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6607,6 +6607,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/companyQuickActions.test.ts` | 13 | validarAtividade · exige vendedor · exige resumo mínimo em ligação · aceita ligação válida sem follow-up … |
 | `src/hooks/__tests__/useManagementPanel.test.ts` | 13 | parseExecutiveKpis · normaliza o payload real, mantendo nulos onde o banco devolve null · não quebra com entrada inválida · converte número vindo como texto (numeric do Postgres) … |
 | `src/lib/__tests__/carnegieMessageReview.test.ts` | 13 | revisarMensagemCarnegie · devolve null para texto vazio ou só com espaços · não inventa nota quando o texto não traz nenhum sinal · aponta ordens diretas e conta como ponto de atenção … |
+| `src/lib/__tests__/helloWeb.test.ts` | 13 | normalizarTelefoneHello · aceita celular com 11 digitos e devolve com o 55 na frente · nao duplica o 55 de quem ja veio em E.164 · aceita fixo com 10 digitos … |
 | `src/lib/__tests__/nlpPerfilContract.test.ts` | 13 | perfil NLP - VAK · detecta sistema visual predominante em texto com predicados visuais · distribui os scores em percentual e calcula confianca limitada a 100 · texto sem predicados nao elege sistema secundario … |
 | `src/test/providers.test.ts` | 13 | Provider Hierarchy Guard · validateProviderOrder · deve aceitar a ordem correta sem violações · deve detectar AuthProvider sem BrowserRouter acima … |
 | `scripts/check-backend-linter-baseline.test.mjs` | 12 | o teto do script é o documentado em linter-baseline.md · no teto: aprova e mostra a comparação · acima do teto: exit 1 com a contagem no stderr · abaixo do teto: aprova e avisa para apertar o ratchet … |
@@ -6802,8 +6803,7 @@ _nenhum item encontrado_
 | `e2e/smoke.spec.ts` | 4 | SINGU Smoke Tests · jornada A: dashboard → criar contato · jornada B: pipeline → mover deal · jornada C: inbox → completar tarefa → desfazer |
 | `src/app/__tests__/rotas-protegidas.test.ts` | 4 | AppRoutes: guarda de rota · encontra as rotas do arquivo · nenhuma rota autenticada fica sem guarda · /eventos esta protegida |
 | `src/components/analytics/DataHealthWidget.contract.test.tsx` | 4 | Contrato agregado da saúde dos dados · converte a escala de 0 a 10 e mostra os totais reais sem inventar tabelas · distingue pontuação ausente de zero real · distingue ausência de métricas de falha na consulta |
-| `src/components/analytics/__tests__/churnAcaoRecomendada.test.ts` | 4 | PLANO_POR_RISCO (REV-035) · cobre os quatro niveis de risco que useChurnPrediction produz · usa somente prioridades e tipos que as CHECK constraints de tasks aceitam · da prazo mais curto para risco maior |
-| … +133 linhas — lista completa em `context.json` | | |
+| … +135 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

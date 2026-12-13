@@ -16,13 +16,13 @@
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (95)",
+   "src/lib (96)",
    "src/data (46)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (240)",
-   "co-localizado (*.test) (164)",
+   "co-localizado (__tests__) (241)",
+   "co-localizado (*.test) (165)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)",
+   "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)",
    "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)",
    "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)",
-   "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)",
-   "fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)",
-   "fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)"
+   "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)"
   ]
  },
  "pr_template": null,

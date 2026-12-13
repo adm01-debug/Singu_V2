@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "210a743ac732a11e0c440bd2b4aa2aef02092e5b",
+  "commit": "153d53d054a5d49f85da5666ccedfcb9362d8b33",
   "branch": "main",
-  "data_commit": "2026-12-13T06:39:18-03:00",
+  "data_commit": "2026-12-13T06:55:49-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "153d53d",
+    "data": "2026-12-13",
+    "assunto": "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)"
+   },
+   {
+    "sha": "9a97e2b",
+    "data": "2026-12-13",
+    "assunto": "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)"
+   },
    {
     "sha": "210a743",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "7dea3ce",
     "data": "2026-12-13",
     "assunto": "fix(analytics): ranking de closing score usa interacoes reais em vez de valores fixos (#706)"
-   },
-   {
-    "sha": "f554890",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): check-notifications envia push com a service role, nao com a anon key (#707)"
-   },
-   {
-    "sha": "f5729a8",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): send-sms-campaign nao mais descarta falha ao gravar status dos destinatarios (#708)"
    }
   ],
-  "arquivos_mudados_7d": 1319,
+  "arquivos_mudados_7d": 1327,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 174
+    "mudancas": 179
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,12 +238,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 10
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
    },
    {
     "arquivo": "e2e/support/auth.ts",
@@ -255,6 +255,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/orphan-modules-baseline.json",
     "mudancas": 8
    },
    {
@@ -286,10 +290,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/orphan-modules-baseline.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4896,
-  "arquivos_codigo": 3004,
-  "linhas_codigo": 523789,
+  "arquivos_total": 4899,
+  "arquivos_codigo": 3007,
+  "linhas_codigo": 524037,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 588,
   "migrations": 1279,
   "cron_jobs": 55,
-  "testes": 477,
+  "testes": 479,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -683,8 +683,8 @@
    "linhas": 1033
   },
   "src/components": {
-   "arquivos": 1246,
-   "linhas": 178414
+   "arquivos": 1247,
+   "linhas": 178541
   },
   "src/config": {
    "arquivos": 1,
@@ -711,8 +711,8 @@
    "linhas": 70148
   },
   "src/lib": {
-   "arquivos": 145,
-   "linhas": 12146
+   "arquivos": 147,
+   "linhas": 12267
   },
   "src/main.tsx": {
    "arquivos": 1,

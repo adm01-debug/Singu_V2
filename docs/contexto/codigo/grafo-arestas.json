@@ -2593,6 +2593,7 @@
    "src/hooks/useContacts.ts",
    "src/hooks/usePrefetch.ts",
    "src/lib/formatters.ts",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
    "src/types/index.ts",
    "src/types/vak.ts"
@@ -2817,6 +2818,7 @@
    "src/hooks/useContactView360.ts",
    "src/hooks/useContacts.ts",
    "src/lib/formatters.ts",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -3063,6 +3065,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useContactDetail.ts",
    "src/lib/formatters.ts",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contact-detail/MetricOverrideFlow.tsx": [
@@ -3655,7 +3658,8 @@
    "src/hooks/useContactRelationalData.ts",
    "src/hooks/useContactValidationStatus.ts",
    "src/hooks/useEnrichmentSuite.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/helloWeb.ts"
   ],
   "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx": [
    "src/components/contact-detail/data-tab/PersonalDataSourceBadge.tsx",
@@ -3682,7 +3686,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/helloWeb.ts"
   ],
   "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx": [
    "src/components/ui/button.tsx",
@@ -3988,7 +3993,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/context-menu/QuickActionsMenu.tsx": [
-   "src/components/ui/context-menu.tsx"
+   "src/components/ui/context-menu.tsx",
+   "src/lib/helloWeb.ts"
   ],
   "src/components/conversation-intel/AnalyzeButton.tsx": [
    "src/components/ui/button.tsx",

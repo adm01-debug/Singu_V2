@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2774)",
+   "TypeScript (2777)",
    "SQL (1490)",
    "Markdown (182)",
    "Shell (151)",
@@ -1198,6 +1198,10 @@
    },
    {
     "host": "fcm.googleapis.com",
+    "arquivos": 3
+   },
+   {
+    "host": "hello-v3.vercel.app",
     "arquivos": 3
    },
    {

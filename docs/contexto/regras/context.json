@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "210a743ac732a11e0c440bd2b4aa2aef02092e5b",
+  "sha": "153d53d054a5d49f85da5666ccedfcb9362d8b33",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 10:10 UTC",
-  "files_total": 5002,
-  "code_files": 4493,
-  "code_lines": 623296
+  "generated_at": "2026-12-13 10:15 UTC",
+  "files_total": 5005,
+  "code_files": 4496,
+  "code_lines": 623544
  },
  "version": "1.3.2",
- "facts_hash": "c141dffa59e17eff",
+ "facts_hash": "399df2a960751b88",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".tsx": 1497,
+   ".tsx": 1498,
    ".sql": 1490,
-   ".ts": 1277,
+   ".ts": 1279,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -190047,7 +190047,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 336
+    "deps_count": 337
    },
    {
     "path": "",
@@ -190163,7 +190163,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 336
+    "deps_count": 337
    },
    {
     "path": "",
@@ -190201,7 +190201,7 @@
      "has_role",
      "restore_company"
     ],
-    "deps_count": 203
+    "deps_count": 204
    },
    {
     "path": "",
@@ -190691,7 +190691,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -192730,7 +192730,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 230
+    "deps_count": 231
    },
    {
     "path": "/contatos/:id",
@@ -192891,7 +192891,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 516
+    "deps_count": 517
    },
    {
     "path": "/survey/:token",
@@ -197504,7 +197504,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1246,
+  "components_count": 1247,
   "hooks": [
    {
     "name": "useContacts",
@@ -202684,8 +202684,8 @@
   },
   {
    "module": "src/components",
-   "files": 1246,
-   "lines": 178414,
+   "files": 1247,
+   "lines": 178541,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203610,8 +203610,8 @@
   },
   {
    "module": "src/lib",
-   "files": 145,
-   "lines": 12146,
+   "files": 147,
+   "lines": 12267,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -203755,6 +203755,7 @@
     "src/lib/graphSnapshot.ts",
     "src/lib/groupInteractions.ts",
     "src/lib/haptics.ts",
+    "src/lib/helloWeb.ts",
     "src/lib/intelExport.ts",
     "src/lib/intelExportUniversal.ts",
     "src/lib/intelHealth.ts",
@@ -203775,8 +203776,7 @@
     "src/lib/providerGuard.ts",
     "src/lib/proximoPassoDefaults.ts",
     "src/lib/pushNotifications.sw.test.ts",
-    "src/lib/pushNotifications.ts",
-    "src/lib/pushNotifications.vapid.test.ts"
+    "src/lib/pushNotifications.ts"
    ]
   },
   {
@@ -220991,6 +220991,10 @@
    {
     "file": "src/components/context-menu/QuickActionsMenu.tsx",
     "msg": "Não foi possível copiar"
+   },
+   {
+    "file": "src/components/context-menu/QuickActionsMenu.tsx",
+    "msg": "Telefone incompleto — corrija o cadastro para ligar pela central"
    },
    {
     "file": "src/components/crm/CRMAutomationAuditLog.tsx",
@@ -282002,6 +282006,18 @@
     "name": "oferece o CTA Criar tarefa e desabilita registrar quando a empresa não tem contato"
    },
    {
+    "file": "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+    "name": "telefone da ficha abre a central (Hello), nao o discador do aparelho"
+   },
+   {
+    "file": "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+    "name": "aponta para o softphone do Hello com a origem, o contato e o nome"
+   },
+   {
+    "file": "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+    "name": "nao oferece link quando o telefone cadastrado esta incompleto"
+   },
+   {
     "file": "src/components/contact-detail/ContactDetailHeader.test.tsx",
     "name": "confirmação de estágio na ficha"
    },
@@ -294040,6 +294056,58 @@
    {
     "file": "src/lib/__tests__/familyInfo.test.ts",
     "name": "conjugeEFilhos ignora nome vazio e outros parentescos"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "normalizarTelefoneHello"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita celular com 11 digitos e devolve com o 55 na frente"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "nao duplica o 55 de quem ja veio em E.164"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita fixo com 10 digitos"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "recusa numero incompleto, vazio ou ausente"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "recusa numero com digitos demais"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "buildHelloChamadaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "monta a rota do softphone com origem singu"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "leva o contato de origem em ref e o nome no rotulo"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "omite ref e nome quando nao vieram"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "devolve null quando o telefone cadastrado esta incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "helloBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "usa o endereco de producao quando VITE_HELLO_URL nao esta definida"
    },
    {
     "file": "src/lib/__tests__/leadScoreContract.test.ts",
@@ -412631,7 +412699,7 @@
   },
   "src/components/contact-card/ContactCardWithContext.tsx": {
    "path": "src/components/contact-card/ContactCardWithContext.tsx",
-   "lines": 401,
+   "lines": 405,
    "exports": [
     "const ContactCardWithContext"
    ],
@@ -412897,6 +412965,16 @@
     "const ContactDaysWithoutWidget"
    ]
   },
+  "src/components/contact-detail/ContactDetailHeader.hello.test.tsx": {
+   "path": "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "telefone da ficha abre a central (Hello), nao o discador do aparelho",
+    "aponta para o softphone do Hello com a origem, o contato e o nome",
+    "nao oferece link quando o telefone cadastrado esta incompleto"
+   ]
+  },
   "src/components/contact-detail/ContactDetailHeader.test.tsx": {
    "path": "src/components/contact-detail/ContactDetailHeader.test.tsx",
    "lines": 65,
@@ -412909,7 +412987,7 @@
   },
   "src/components/contact-detail/ContactDetailHeader.tsx": {
    "path": "src/components/contact-detail/ContactDetailHeader.tsx",
-   "lines": 367,
+   "lines": 370,
    "exports": [
     "function ContactDetailHeader"
    ],
@@ -413322,7 +413400,7 @@
   },
   "src/components/contact-detail/MeetingMode.tsx": {
    "path": "src/components/contact-detail/MeetingMode.tsx",
-   "lines": 388,
+   "lines": 407,
    "exports": [
     "function MeetingMode"
    ]
@@ -414282,7 +414360,7 @@
   },
   "src/components/contact-detail/data-tab/PhonesCard.tsx": {
    "path": "src/components/contact-detail/data-tab/PhonesCard.tsx",
-   "lines": 170,
+   "lines": 188,
    "exports": [
     "const PhonesCard"
    ],
@@ -414318,7 +414396,7 @@
   },
   "src/components/contact-detail/data-tab/RelativesCard.tsx": {
    "path": "src/components/contact-detail/data-tab/RelativesCard.tsx",
-   "lines": 101
+   "lines": 117
   },
   "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx": {
    "path": "src/components/contact-detail/data-tab/SensitivePersonalDataCard.tsx",
@@ -414769,12 +414847,13 @@
   },
   "src/components/context-menu/QuickActionsMenu.tsx": {
    "path": "src/components/context-menu/QuickActionsMenu.tsx",
-   "lines": 292,
+   "lines": 298,
    "exports": [
     "function QuickActionsMenu"
    ],
    "errors": [
-    "Não foi possível copiar"
+    "Não foi possível copiar",
+    "Telefone incompleto — corrija o cadastro para ligar pela central"
    ]
   },
   "src/components/conversation-intel/AnalyzeButton.tsx": {
@@ -460225,6 +460304,15 @@
    ],
    "doc": "Haptic feedback utility for mobile devices. Uses the Vibration API (navigator.vibrate) with graceful fallback."
   },
+  "src/lib/helloWeb.ts": {
+   "path": "src/lib/helloWeb.ts",
+   "lines": 61,
+   "exports": [
+    "const helloBaseUrl",
+    "const normalizarTelefoneHello",
+    "const buildHelloChamadaUrl"
+   ]
+  },
   "src/lib/intelExport.ts": {
    "path": "src/lib/intelExport.ts",
    "lines": 37,
@@ -461566,6 +461654,26 @@
     "sem parentes usa o JSON antigo e, sem nada, devolve o original",
     "lerEdicaoFicha360 só reconhece o formato do card",
     "conjugeEFilhos ignora nome vazio e outros parentescos"
+   ]
+  },
+  "src/lib/__tests__/helloWeb.test.ts": {
+   "path": "src/lib/__tests__/helloWeb.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "normalizarTelefoneHello",
+    "aceita celular com 11 digitos e devolve com o 55 na frente",
+    "nao duplica o 55 de quem ja veio em E.164",
+    "aceita fixo com 10 digitos",
+    "recusa numero incompleto, vazio ou ausente",
+    "recusa numero com digitos demais",
+    "buildHelloChamadaUrl",
+    "monta a rota do softphone com origem singu",
+    "leva o contato de origem em ref e o nome no rotulo",
+    "omite ref e nome quando nao vieram",
+    "devolve null quando o telefone cadastrado esta incompleto",
+    "helloBaseUrl",
+    "usa o endereco de producao quando VITE_HELLO_URL nao esta definida"
    ]
   },
   "src/lib/__tests__/leadScoreContract.test.ts": {
@@ -489394,10 +489502,38 @@
   }
  },
  "git": {
-  "sha": "210a743ac732a11e0c440bd2b4aa2aef02092e5b",
+  "sha": "153d53d054a5d49f85da5666ccedfcb9362d8b33",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "153d53d",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)",
+    "files": [
+     ".env.example",
+     "scripts/orphan-modules-baseline.json",
+     "src/components/contact-card/ContactCardWithContext.tsx",
+     "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+     "src/components/contact-detail/ContactDetailHeader.tsx",
+     "src/components/contact-detail/MeetingMode.tsx",
+     "src/components/contact-detail/data-tab/PhonesCard.tsx",
+     "src/components/contact-detail/data-tab/RelativesCard.tsx",
+     "src/components/context-menu/QuickActionsMenu.tsx",
+     "src/lib/__tests__/helloWeb.test.ts",
+     "src/lib/helloWeb.ts"
+    ]
+   },
+   {
+    "sha": "9a97e2b",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)",
+    "files": [
+     "supabase/functions/evolution-webhook/events.ts"
+    ]
+   },
    {
     "sha": "210a743",
     "date": "2026-12-13",
@@ -489724,30 +489860,6 @@
      "src/hooks/useDashboardStats.ts",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "cf9a3a8",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(playbooks): formularios de criar e editar playbook e battle card (#712)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/lazyPages.tsx",
-     "src/pages/BattleCardDetail.tsx",
-     "src/pages/BattleCardForm.tsx",
-     "src/pages/PlaybookDetail.tsx",
-     "src/pages/PlaybookForm.tsx"
-    ]
-   },
-   {
-    "sha": "c72726c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(nav): Inbox visivel no menu principal e no drawer mobile (#713)",
-    "files": [
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileSidebarDrawer.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -489757,11 +489869,11 @@
    ],
    [
     "scripts/orphan-modules-baseline.json",
-    2
+    3
    ],
    [
     "supabase/functions/evolution-webhook/events.ts",
-    2
+    3
    ],
    [
     "docs/lacunas/E_contratos_front_backend.md",
@@ -489776,8 +489888,44 @@
     2
    ],
    [
-    "src/app/AppRoutes.tsx",
-    2
+    ".env.example",
+    1
+   ],
+   [
+    "src/components/contact-card/ContactCardWithContext.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/ContactDetailHeader.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/MeetingMode.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/data-tab/PhonesCard.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/data-tab/RelativesCard.tsx",
+    1
+   ],
+   [
+    "src/components/context-menu/QuickActionsMenu.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/helloWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/helloWeb.ts",
+    1
    ],
    [
     "src/components/contact-detail/ContactInteractionsTab.tsx",
@@ -489793,42 +489941,6 @@
    ],
    [
     "src/hooks/useMetaprogramAnalysis.ts",
-    1
-   ],
-   [
-    "src/hooks/useNLPAutoAnalysis.ts",
-    1
-   ],
-   [
-    "src/hooks/useVAKAnalysis.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/nlpPerfilContract.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/nlp/perfil-nlp.ts",
-    1
-   ],
-   [
-    "supabase/functions/evolution-webhook/messages.ts",
-    1
-   ],
-   [
-    "supabase/functions/nlp-analyzer/index.ts",
-    1
-   ],
-   [
-    "docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md",
-    1
-   ],
-   [
-    "src/domain/dealState.ts",
-    1
-   ],
-   [
-    "deno.lock",
     1
    ]
   ]
