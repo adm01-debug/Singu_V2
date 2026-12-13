@@ -367,7 +367,16 @@ export async function main(argv) {
       body: JSON.stringify({ query: fs.readFileSync(SQL_PATH, 'utf8') }),
     });
   }
-  if (!publicadasApi && token) publicadasApi = await chamarApi('/functions');
+  if (!publicadasApi && token) {
+    // A conferencia deployada x versionada e opcional (ver o cabecalho do .yml): token expirado
+    // ou Management API fora do ar nao pode derrubar o inventario, que ja leu o banco inteiro.
+    try {
+      publicadasApi = await chamarApi('/functions');
+    } catch (e) {
+      publicadasApi = null;
+      console.error(`::warning::conferencia deployada x versionada desligada: ${e.message}`);
+    }
+  }
   const listaOk = publicadasApi === null || (Array.isArray(publicadasApi) && publicadasApi.every((f) => f && typeof f.slug === 'string'));
   if (!listaOk) throw new Error('a lista de edge functions publicadas nao e uma lista de { slug, ... }');
 
