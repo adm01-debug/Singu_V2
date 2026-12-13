@@ -9140,14 +9140,12 @@
   "src/components/triggers/template-history/ProfileCard.tsx": [
    "src/components/triggers/template-history/types.ts",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/lib/utils.ts",
    "src/types/triggers.ts"
   ],
   "src/components/triggers/template-history/TemplateByProfileView.tsx": [
    "src/components/triggers/template-history/types.ts",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx",
    "src/lib/utils.ts",
    "src/types/triggers.ts"
@@ -9264,12 +9262,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/context-menu.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/density-toggle.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/useTableDensity.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dialog.tsx": [
@@ -11671,6 +11663,7 @@
    "src/lib/externalData.ts"
   ],
   "src/hooks/useRestoreEntity.ts": [
+   "src/integrations/supabase/client.ts",
    "src/lib/externalData.ts",
    "src/lib/logger.ts"
   ],
@@ -11898,10 +11891,6 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/errorMessages.ts"
-  ],
-  "src/hooks/useTableDensity.ts": [
-   "src/contexts/DensityContext.tsx",
-   "src/hooks/useAuth.tsx"
   ],
   "src/hooks/useTasks.ts": [
    "src/hooks/useAuth.tsx",
@@ -12253,9 +12242,6 @@
   "src/lib/uxSignals.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
-  ],
-  "src/lib/validationSchemas.ts": [
-   "src/domain/validationSchemas.ts"
   ],
   "src/main.tsx": [
    "src/App.tsx",
@@ -13091,6 +13077,7 @@
    "src/hooks/useInteractions.ts",
    "src/hooks/useLuxIntelligence.ts",
    "src/hooks/useRecentlyViewed.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/errorMessages.ts",
    "src/lib/externalData.ts",

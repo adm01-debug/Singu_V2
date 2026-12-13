@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1310,
- "orfaos": 13,
+ "total": 1309,
+ "orfaos": 12,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -8433,7 +8433,7 @@
     "ImportantDatesCalendar"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 178,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useImportantDates"
@@ -17300,7 +17300,7 @@
     "ProfileCard"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 146,
    "dominio": "components/triggers",
    "hooks_locais": [],
    "tabelas": [],
@@ -17314,7 +17314,7 @@
     "TemplateByProfileView"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 123,
    "dominio": "components/triggers",
    "hooks_locais": [],
    "tabelas": [],
@@ -17573,7 +17573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 727,
+   "usado_por": 724,
    "orfao": false
   },
   {
@@ -17703,20 +17703,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/density-toggle.tsx",
-   "exports": [
-    "DensityToggle"
-   ],
-   "export_default": null,
-   "linhas": 39,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -18132,7 +18118,7 @@
     "RelationshipStageBadge"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 112,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -18621,7 +18607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -18946,7 +18932,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -18983,7 +18969,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 427,
+   "usado_por": 426,
    "orfao": false
   },
   {
@@ -20433,7 +20419,7 @@
     "EmpresaDetalhe"
    ],
    "export_default": "EmpresaDetalhe",
-   "linhas": 401,
+   "linhas": 407,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

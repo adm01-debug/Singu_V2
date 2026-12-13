@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb45ef3df0` · branch `main` · 2026-12-13 09:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b0bb05eb9` · branch `main` · 2026-12-13 09:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1904,7 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
-| … +250 linhas — lista completa em `context.json` | | | |
+| … +249 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2146,11 +2146,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AutomationTrigger | grade_reached \| grade_dropped \| score_above \| score_below | `src/hooks/useScoreAutomations.ts` |
 | AutomationAction | notify \| create_task \| enroll_sequence \| webhook \| tag | `src/hooks/useScoreAutomations.ts` |
 | PresetSortMode | favoritos \| mais-usados \| recentes \| alfabetica | `src/hooks/useSearchPresets.ts` |
+| KNOWN_SECRETS | { name: 'CRON_SECRET', description: 'Autenticação de cron jobs', critical: true }, { name: 'ELEVENLABS_API_KEY', description: 'API de voz (STT/TTS)', critical: false }, { name: 'EVOLUTION_API_KEY', description: 'WhatsApp Evolution API', critical: false }, { name: 'EVOLUTION_API_URL', description: 'U … | `src/hooks/useSecretRotation.ts` |
 | SemanticEntity | contacts \| companies \| interactions \| products | `src/hooks/useSemanticSearch.ts` |
 | AnnotationCategory | campanha \| abordagem \| release \| reuniao \| outro | `src/hooks/useSentimentAnnotations.ts` |
 | NotifUrgency | critical \| high \| normal \| low | `src/hooks/useSmartNotifications.ts` |
 | NotifStatus | pending \| delivered \| dismissed \| clicked \| suppressed \| snoozed | `src/hooks/useSmartNotifications.ts` |
-| TableDensity | comfortable \| compact | `src/hooks/useTableDensity.ts` |
 | STATUS_EM_JOGO | 'aberto', 'negociando', 'proposta' | `src/hooks/useTeamDashboard.ts` |
 | STATUS_ENCERRADO | 'perdido', 'arquivado' | `src/hooks/useTeamDashboard.ts` |
 | JANELAS_TELEMETRIA | { valor: '1', label: 'Última hora', horas: 1 }, { valor: '24', label: 'Últimas 24 h', horas: 24 }, { valor: '168', label: 'Últimos 7 dias', horas: 168 }, { valor: '720', label: 'Últimos 30 dias', horas: 720 }, | `src/hooks/useTelemetriaIA.ts` |
@@ -2256,14 +2256,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **dealSchema** (`src/components/pipeline/DealDialog.tsx`, z.object):
   ```ts
   { titulo: z.string().min(3, 'Título deve ter pelo menos 3 caracteres'), valor: z.string().or(z.number()).transform(v => Number(v) || 0), pipeline_stage: z.string(), probabilidade: z.string().or(z.number()).transform(v => Number(v) || 0), company_id: z.string().uuid('Selecione uma empresa'), contact_id: z.string().uuid('Selecione um contato').optional().nullable(), previsao_fechamento: z.date().optional().nullable(), }
-  ```
-- **dealStageSchema** (`src/domain/dealState.ts`, z.enum):
-  ```ts
-  [ "lead", "prospect", "qualified", "proposal", "negotiation", "customer", "ed", ]
-  ```
-- **forecastConfidenceSchema** (`src/domain/dealState.ts`, z.object):
-  ```ts
-  { stage: dealStageSchema, daysInStage: z.number().min(0), interactionCount: z.number().min(0), sentimentScore: z.number().min(0).max(100), amount: z.number().min(0), }
   ```
 - **uuidSchema** (`src/domain/validationSchemas.ts`, z.string):
   ```ts
@@ -3800,10 +3792,6 @@ _nenhum item encontrado_
 - **calculateWeightedScore(factors: { score: number; weight: number }[])** — `src/domain/closingScore.ts`
   ```
   return Math.round(factors.reduce((sum, f) => sum + (f.score * f.weight), 0));
-  ```
-- **computeForecastConfidence(input: ForecastConfidenceInput)** — `src/domain/dealState.ts`
-  ```
-  let baseConfidence = 0; // 1. Stage baseline const stageWeights: Record<DealStage, number> = { lead: 10, prospect: 20, qualified: 40, proposal: 60, negotiation: 80, customer: 100, ed: 0, }; baseConfidence = stageWeights[input.stage]; // 2. Activity bonus (up to +15) const activityBonus = Math.min(input.interactionCount * 2, 15); // 3. Sentiment factor (modifies total by ±10%) const sentimentFactor = (input.sentimentScore - 50) / 500; // -0.1 to +0.1 // 4. Stagnation penalty (over 30 days in stag …
   ```
 - **scoreCadence(cadence: number | null | undefined, lastDays: number | null, weight: number)** — `src/domain/leadScoring.ts`
   ```
@@ -6458,7 +6446,7 @@ _nenhum item encontrado_
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1065 linhas — lista completa em `context.json` | |
+| … +1068 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6502,7 +6490,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4865 testes em 430 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4872 testes em 432 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6806,7 +6794,7 @@ _nenhum item encontrado_
 | `src/components/analytics/DataHealthWidget.contract.test.tsx` | 4 | Contrato agregado da saúde dos dados · converte a escala de 0 a 10 e mostra os totais reais sem inventar tabelas · distingue pontuação ausente de zero real · distingue ausência de métricas de falha na consulta |
 | `src/components/analytics/__tests__/churnAcaoRecomendada.test.ts` | 4 | PLANO_POR_RISCO (REV-035) · cobre os quatro niveis de risco que useChurnPrediction produz · usa somente prioridades e tipos que as CHECK constraints de tasks aceitam · da prazo mais curto para risco maior |
 | `src/components/carnegie/__tests__/MessageReviewPanel.test.tsx` | 4 | MessageReviewPanel · começa vazio, com o botão desabilitado · mensagem sem problema não mostra ponto de atenção nem nota inventada · aponta os problemas e aplica a versão sugerida ao rascunho |
-| … +130 linhas — lista completa em `context.json` | | |
+| … +132 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6919,7 +6907,6 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useSmsCampaigns.ts` |
 | `invoke(` | `src/hooks/useSocialIntelligence.ts` |
 | `sendPush` | `src/hooks/useStakeholderAlerts.ts` |
-| `notifyDensityChange` | `src/hooks/useTableDensity.ts` |
 | `invoke(` | `src/hooks/useTemplateNotifications.ts` |
 | `invoke(` | `src/hooks/useTerritoryOptimization.ts` |
 | `invoke(` | `src/hooks/useValidationQueue.ts` |
@@ -7120,7 +7107,6 @@ _nenhum item encontrado_
 | PD-3.2: o gesto confirma com vibracao curta ao cruzar o limite. | `src/components/ui/swipeable-list-item.tsx` |
 | fecha negócio nenhum. Se lançar, nada é gravado e o diálogo continua aberto. | `src/components/win-loss/WinLossCaptureDialog.tsx` |
 | MISSED DEADLINE | `src/data/carnegieFaceSaving.ts` |
-| * Validates if a transition between stages is business-compliant. | `src/domain/dealState.ts` |
 | * Catálogo curado de relatórios do banco (RPCs somente leitura) para a tela | `src/domain/relatoriosCatalogo.ts` |
 | "Biblioteca de relatórios". Cada item descreve o que o usuário de negócio vê: | `src/domain/relatoriosCatalogo.ts` |
 | * Regra: só entram aqui funções de LEITURA com EXECUTE para `authenticated` | `src/domain/relatoriosCatalogo.ts` |
@@ -7341,4 +7327,5 @@ _nenhum item encontrado_
 | * Limite total de passagens retornadas. Sempre clampado em [1, MAX_TOTAL_CAP]. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Limite máximo absoluto de passagens retornadas (requisito: até 5). */ | `src/lib/insights/pickTopPassages.ts` |
-| … +299 linhas — lista completa em `context.json` | |
+| 1024 * 1024) { accessibleToast.error('A imagem deve ter no maximo 2 MB'); return; } | `src/pages/Configuracoes.tsx` |
+| … +300 linhas — lista completa em `context.json` | |

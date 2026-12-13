@@ -94968,7 +94968,7 @@
   {
    "nome": "restore_company",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 3
   },
   {
    "nome": "rodizio_closer_rotacionar_cliente",
@@ -95087,6 +95087,11 @@
   },
   {
    "nome": "singu_update",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "soft_delete_company",
    "definida": true,
    "usada_em": 1
   },

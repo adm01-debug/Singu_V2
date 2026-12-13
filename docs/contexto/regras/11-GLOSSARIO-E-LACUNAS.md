@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb45ef3df0` · branch `main` · 2026-12-13 09:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b0bb05eb9` · branch `main` · 2026-12-13 09:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -681,8 +681,7 @@
 | status | valor `converted` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `engaged` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
 | status | valor `new` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProactiveIntelligence.ts` |
-| status | valor `upsert` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
-| status | valor `alerts` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
+| status | valor `flush` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/revops-snapshot-builder/index.ts` |
 | status | valor `EX_CLIENTE` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
 | status | valor `PROSPECT` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
 | status | valor `SEM_DADOS_COMPRA` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/carteiraTextos.ts` |
@@ -921,7 +920,8 @@
 | edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| … +96 linhas — lista completa em `context.json` | | |
+| edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| … +95 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

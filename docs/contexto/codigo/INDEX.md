@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb45ef3df07f71a3a089646d019f6827185c9926` (2026-12-13T05:40:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b0bb05eb9367a3ffbd224f8039b8ebfffc6af3f` (2026-12-13T06:03:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2773), SQL (1490), Markdown (182), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2771), SQL (1490), Markdown (182), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4895 |
-| arquivos_codigo | 3003 |
-| linhas_codigo | 523261 |
+| arquivos_total | 4893 |
+| arquivos_codigo | 3001 |
+| linhas_codigo | 523259 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 110 |
 | modulos | 177 |
-| componentes | 1310 |
-| hooks | 522 |
+| componentes | 1309 |
+| hooks | 521 |
 | edge_functions | 122 |
 | tabelas | 588 |
 | migrations | 1279 |
 | cron_jobs | 55 |
-| testes | 474 |
+| testes | 476 |
 | workflows | 14 |
 | scripts | 351 |
 | docs_md | 182 |
 
 ## Onde ficam as coisas
 - telas: src/pages (156)
-- componentes: src/components (1117), src/pages (184), src/app (4)
-- hooks: src/hooks (490), src/components (19), src/stores (5)
-- servicos_logica: src/lib (96), src/data (46), scripts/bitrix (17)
-- testes: co-localizado (__tests__) (239), co-localizado (*.test) (162), outro (38)
+- componentes: src/components (1116), src/pages (184), src/app (4)
+- hooks: src/hooks (489), src/components (19), src/stores (5)
+- servicos_logica: src/lib (95), src/data (46), scripts/bitrix (17)
+- testes: co-localizado (__tests__) (239), co-localizado (*.test) (164), outro (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/bitrix (17), scripts/conversas (16)
 - docs: docs (44), (raiz) (17)
-- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (72%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -125,13 +125,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/skeletons | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/stakeholders | 0 | 0 | 10 | 7 | 1 | 3 |
 | components/triggers | 0 | 0 | 34 | 13 | 2 | 10 |
-| components/ui | 0 | 0 | 72 | 15 | 1 | 2 |
+| components/ui | 0 | 0 | 71 | 13 | 1 | 2 |
 | components/win-loss | 0 | 0 | 8 | 18 | 3 | 5 |
 | data | 0 | 0 | 46 | 6 | 1 | 6 |
-| domain | 0 | 0 | 11 | 1 | 1 | 1 |
-| hooks | 0 | 0 | 508 | 997 | 60 | 271 |
+| domain | 0 | 0 | 10 | 1 | 1 | 1 |
+| hooks | 0 | 0 | 507 | 995 | 60 | 271 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
-| lib | 0 | 0 | 91 | 26 | 3 | 13 |
+| lib | 0 | 0 | 90 | 26 | 3 | 13 |
 | pages | 96 | 149 | 147 | 1006 | 75 | 292 |
 | pages/admin | 7 | 8 | 8 | 21 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 6 | 8 | 2 | 3 |
@@ -520,7 +520,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 4 — ex.: information_schema.columns, information_schema.tables, logs
 - tabelas_com_drift_migration_vs_types: 51 — ex.: abm_whitespace_opportunities, alert_rules, behavioral_profile_regen_queue
 - rpcs_sem_definicao: 7 — ex.: complete_reminder_simples, create_reminder_vinculos, export_companies_csv_filtros
-- componentes_orfaos: 13 — ex.: src/components/crm/behavior/BusinessContextSubTab.tsx, src/components/crm/behavior/CommunicationSubTab.tsx, src/components/crm/behavior/DecisionMakingSubTab.tsx
+- componentes_orfaos: 12 — ex.: src/components/crm/behavior/BusinessContextSubTab.tsx, src/components/crm/behavior/CommunicationSubTab.tsx, src/components/crm/behavior/DecisionMakingSubTab.tsx
 - componentes_com_nome_duplicado: 151 — ex.: ABM, ABMAccountDetail, ABMCampaigns
 - scripts_orfaos: 8 — ex.: scripts/hardening/check-client-tls.sql, scripts/hardening/check-extensions-hardening.sql, scripts/hardening/check-indexes-duplicated.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, PROD, VITE_APP_VERSION
@@ -528,27 +528,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35676 nós · 57768 arestas · 3662 comunidades · grafo do commit `cb45ef3d`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (579), 20261207261000_recupera_funcoes_somente_producao.sql (547), sonner (383), ref_lib (371), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (359), framer-motion (346), lucide-react (337), ref_integrations (336), react-router-dom (300), date-fns (291)
+- 35671 nós · 57775 arestas · 3658 comunidades · grafo do commit `4b0bb05e`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_components (389), ref_lib (361), Iniciado e parado no meio (360) (360), ref_types (340), functions/_shared/auth.ts (340), react-router-dom (316), react (308), lucide-react (302), useAuth (299), framer-motion (286)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/app/AppRoutes.tsx (27)
-- src/components/layout/AppSidebar.tsx (23)
-- supabase/functions/external-data/tables.ts (22)
-- src/app/lazyPages.tsx (21)
+- src/app/AppRoutes.tsx (26)
+- supabase/functions/external-data/tables.ts (23)
+- src/components/layout/AppSidebar.tsx (22)
+- src/app/lazyPages.tsx (20)
 - .github/workflows/ci.yml (19)
 - scripts/automation.config.json (18)
 - docs/qa/security-definer-audit.md (14)
 - tests/rls/security_definer_hardening.sql (13)
+- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (11)
 - src/components/layout/MobileSidebarDrawer.tsx (11)
 - supabase/config.toml (10)
 - tests/rls/functions_authenticated_allowlist.sql (10)
-- package-lock.json (9)
-- package.json (9)
-- src/pages/ContatoDetalhe.tsx (9)
-- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (8)
+- e2e/support/auth.ts (8)
+- package-lock.json (8)
+- package.json (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -673,6 +673,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `4b0bb05` chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)
+- 2026-12-13 `bdf1037` fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)
+- 2026-12-13 `4d89c32` fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)
+- 2026-12-13 `c7c0fe7` fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)
+- 2026-12-13 `4481155` chore: remove o toggle de densidade legado (substituído pelo global) (#715)
+- 2026-12-13 `de253d2` chore: remove shim de validationSchemas e o secret PROXYCURL sem uso (#717)
 - 2026-12-13 `cb45ef3` fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)
 - 2026-12-13 `b2d8381` fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)
 - 2026-12-13 `33771af` chore(types): elimina os ultimos any do frontend (FRON-125) (#684)
@@ -682,12 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `b39f138` fix(arquitetura): logger folha e grafo apontando para o tsconfig certo (#745)
 - 2026-12-13 `d81e326` fix(performance): mostra erro e nova tentativa no painel de coaching (#668)
 - 2026-12-13 `747028f` feat(revops): permite excluir benchmark salvo na configuracao (#672)
-- 2026-12-13 `cc912ab` fix(ux): detector de rage click passa a cobrir todas as rotas (#674)
-- 2026-12-13 `810ef2e` fix(types): tipos do Supabase refletem a ficha pessoal criada em 20261208130000 (#699)
-- 2026-12-13 `5ac8a91` fix(edge): rotinas globais de cron exigem admin no ramo JWT (#702)
-- 2026-12-13 `0f858c2` fix(assinatura): grava 'rejected'/'cancelled' em vez de 'declined' (#703)
-- 2026-12-13 `fabc540` fix(edge): alerta de limiar de lead score usa tipo aceito e reporta falha de escrita (#704)
-- 2026-12-13 `87e9d6a` fix(edge): webhook de nota grava em contact_notes e runbook usa a tabela real (#705)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

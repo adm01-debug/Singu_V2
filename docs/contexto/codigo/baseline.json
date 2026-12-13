@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb45ef3df07f71a3a089646d019f6827185c9926",
+  "commit": "4b0bb05eb9367a3ffbd224f8039b8ebfffc6af3f",
   "branch": "main",
-  "data_commit": "2026-12-13T05:40:30-03:00",
+  "data_commit": "2026-12-13T06:03:19-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b0bb05",
+    "data": "2026-12-13",
+    "assunto": "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)"
+   },
+   {
+    "sha": "bdf1037",
+    "data": "2026-12-13",
+    "assunto": "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)"
+   },
+   {
+    "sha": "4d89c32",
+    "data": "2026-12-13",
+    "assunto": "fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)"
+   },
+   {
+    "sha": "c7c0fe7",
+    "data": "2026-12-13",
+    "assunto": "fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)"
+   },
+   {
+    "sha": "4481155",
+    "data": "2026-12-13",
+    "assunto": "chore: remove o toggle de densidade legado (substituído pelo global) (#715)"
+   },
+   {
+    "sha": "de253d2",
+    "data": "2026-12-13",
+    "assunto": "chore: remove shim de validationSchemas e o secret PROXYCURL sem uso (#717)"
+   },
    {
     "sha": "cb45ef3",
     "data": "2026-12-13",
@@ -101,39 +131,9 @@
     "sha": "289fd2f",
     "data": "2026-12-13",
     "assunto": "fix(edge): pixel de intencao passa a responder CORS para o site do cliente (#709)"
-   },
-   {
-    "sha": "b31987a",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): chamada recebida no WhatsApp grava direction inbound e reporta erro (#710)"
-   },
-   {
-    "sha": "4de5606",
-    "data": "2026-12-13",
-    "assunto": "fix(dashboard): KPIs e ranking de interacoes usam contagem do servidor (#711)"
-   },
-   {
-    "sha": "cf9a3a8",
-    "data": "2026-12-13",
-    "assunto": "feat(playbooks): formularios de criar e editar playbook e battle card (#712)"
-   },
-   {
-    "sha": "c72726c",
-    "data": "2026-12-13",
-    "assunto": "feat(nav): Inbox visivel no menu principal e no drawer mobile (#713)"
-   },
-   {
-    "sha": "9c1170f",
-    "data": "2026-12-13",
-    "assunto": "fix: retry da Evolution nao duplica mensagem, interacao nem transcricao (#718)"
-   },
-   {
-    "sha": "df754d8",
-    "data": "2026-12-13",
-    "assunto": "fix(mcp): add_interaction usa colunas reais, resumo separa fechados e create_contact nao duplica (#720)"
    }
   ],
-  "arquivos_mudados_7d": 1291,
+  "arquivos_mudados_7d": 1312,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,23 +141,23 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 178
+    "mudancas": 173
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 124
+    "mudancas": 123
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 118
+    "mudancas": 119
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 79
+    "mudancas": 82
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/interactions",
@@ -165,11 +165,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 64
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 58
+    "mudancas": 61
    },
    {
     "pasta": "src/components/crm",
@@ -182,6 +178,10 @@
    {
     "pasta": "src/components/company-detail",
     "mudancas": 56
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 55
    },
    {
     "pasta": ".lovable/memory/features",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 23
+    "mudancas": 26
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 22
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -230,6 +230,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 11
    },
@@ -242,27 +246,23 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "e2e/support/auth.ts",
     "mudancas": 8
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
@@ -290,41 +290,41 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Empresas.tsx",
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 7
+    "arquivo": "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 296
+    "commits": 298
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4895,
-  "arquivos_codigo": 3003,
-  "linhas_codigo": 523261,
+  "arquivos_total": 4893,
+  "arquivos_codigo": 3001,
+  "linhas_codigo": 523259,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 110,
   "modulos": 177,
-  "componentes": 1310,
-  "hooks": 522,
+  "componentes": 1309,
+  "hooks": 521,
   "edge_functions": 122,
   "tabelas": 588,
   "migrations": 1279,
   "cron_jobs": 55,
-  "testes": 474,
+  "testes": 476,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -676,15 +676,15 @@
   },
   "src/__tests__": {
    "arquivos": 9,
-   "linhas": 3071
+   "linhas": 3072
   },
   "src/app": {
    "arquivos": 10,
    "linhas": 1033
   },
   "src/components": {
-   "arquivos": 1245,
-   "linhas": 178334
+   "arquivos": 1246,
+   "linhas": 178377
   },
   "src/config": {
    "arquivos": 1,
@@ -699,20 +699,20 @@
    "linhas": 22227
   },
   "src/domain": {
-   "arquivos": 16,
-   "linhas": 2044
+   "arquivos": 15,
+   "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 664,
-   "linhas": 85463
+   "arquivos": 663,
+   "linhas": 85461
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70148
   },
   "src/lib": {
-   "arquivos": 145,
-   "linhas": 12058
+   "arquivos": 144,
+   "linhas": 12056
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38507
+   "linhas": 38513
   },
   "src/store": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "supabase/functions": {
    "arquivos": 234,
-   "linhas": 35259
+   "linhas": 35319
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1078,7 +1078,6 @@
    "src/components/interactions/DensityChips.tsx",
    "src/components/interactions/InteractionCardMemo.tsx",
    "src/components/lead-score/LeadScoreWidget.tsx",
-   "src/components/ui/density-toggle.tsx",
    "supabase/functions/_shared/email-templates/password-migration-reset.tsx"
   ],
   "componentes_com_nome_duplicado": [

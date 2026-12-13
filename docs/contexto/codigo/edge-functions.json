@@ -1951,17 +1951,17 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 8,
-   "linhas": 1288,
+   "linhas": 1338,
    "verify_jwt": true,
    "metodos": [
-    "DELETE",
     "GET"
    ],
    "tabelas": [
     "external_data_audit_log"
    ],
    "rpcs": [
-    "has_role"
+    "has_role",
+    "soft_delete_company"
    ],
    "env": [
     "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
@@ -3290,7 +3290,7 @@
    "nome": "revops-snapshot-builder",
    "entrada": "supabase/functions/revops-snapshot-builder/index.ts",
    "arquivos": 1,
-   "linhas": 186,
+   "linhas": 196,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
