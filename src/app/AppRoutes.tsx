@@ -167,7 +167,11 @@ export const AppRoutes = () => {
         <Route path="/deal-rooms" element={<Protected><P.DealRoomsPage /></Protected>} />
         <Route path="/deal-rooms/:id" element={<Protected><P.DealRoomDetailPage /></Protected>} />
         <Route path="/playbooks" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybooksPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/new" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookFormPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/battle-cards/new" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardFormPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/battle-cards/:id/edit" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardFormPage /></RequirePermission></Protected>} />
         <Route path="/playbooks/battle-cards/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardDetailPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/:id/edit" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookFormPage /></RequirePermission></Protected>} />
         <Route path="/playbooks/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookDetailPage /></RequirePermission></Protected>} />
         <Route path="/tarefas" element={<Protected><P.Tarefas /></Protected>} />
         <Route path="/minha-carteira" element={<Protected><P.MinhaCarteira /></Protected>} />
