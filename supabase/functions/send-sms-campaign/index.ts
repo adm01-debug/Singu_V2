@@ -184,6 +184,7 @@ Deno.serve(async (req) => {
 
     const canSend = !!(LOVABLE_API_KEY && TWILIO_API_KEY && fromNumber);
     let sent = 0, failed = 0;
+    let persistError: string | null = null;
 
     const { data: storedRecipients } = await admin
       .from("sms_campaign_recipients").select("id, contact_id, phone_number").eq("campaign_id", campaignId);
@@ -232,11 +233,19 @@ Deno.serve(async (req) => {
         }
       }
 
-      // Batch-write all outcomes after the loop
-      await Promise.all([
-        sentRows.length > 0 ? admin.from("sms_campaign_recipients").upsert(sentRows, { onConflict: "id" }) : Promise.resolve(),
-        failedRows.length > 0 ? admin.from("sms_campaign_recipients").upsert(failedRows, { onConflict: "id" }) : Promise.resolve(),
+      // Batch-write all outcomes after the loop. Antes o resultado do Promise.all
+      // era descartado: se a gravacao falhasse, a campanha respondia sucesso com
+      // destinatarios sem status no banco.
+      const gravacoes = await Promise.all([
+        sentRows.length > 0 ? admin.from("sms_campaign_recipients").upsert(sentRows, { onConflict: "id" }) : Promise.resolve({ error: null }),
+        failedRows.length > 0 ? admin.from("sms_campaign_recipients").upsert(failedRows, { onConflict: "id" }) : Promise.resolve({ error: null }),
       ]);
+      for (const g of gravacoes) {
+        if (g.error) {
+          console.error("send-sms-campaign: falha ao gravar o status dos destinatarios:", g.error.message);
+          persistError = persistError ?? g.error.message;
+        }
+      }
     }
 
     const finalStatus = sent > 0 ? "sent" : "failed";
@@ -247,7 +256,7 @@ Deno.serve(async (req) => {
       sent_at: new Date().toISOString(),
     }).eq("id", campaignId);
 
-    return new Response(JSON.stringify({ success: true, sent, failed, total: totalReal, providerConfigured: canSend }), {
+    return new Response(JSON.stringify({ success: true, sent, failed, total: totalReal, providerConfigured: canSend, ...(persistError ? { persist_error: persistError } : {}) }), {
       headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (e) {
