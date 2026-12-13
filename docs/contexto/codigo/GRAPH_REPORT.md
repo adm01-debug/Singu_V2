@@ -1,17 +1,17 @@
 # Graph Report - Singu_V2  (2026-12-13)
 
 ## Corpus Check
-- 4938 files · ~3,851,919 words
+- 4938 files · ~3,852,522 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
 ## Summary
-- 35595 nodes · 57592 edges · 3699 communities (1627 shown, 2072 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2065 edges (avg confidence: 0.93)
+- 35595 nodes · 57593 edges · 3699 communities (1627 shown, 2072 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2066 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a9aa7c2a`
+- Built from commit: `ff42f87f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -593,7 +593,7 @@
 - 🛡️ Hardening Phase 2 — BD Físico pgxfvjmuubtbowutlide
 - RUNBOOK.md
 - QA Findings — Rodada 27/10
-- Auditoria SECURITY DEFINER — Rodada 01/11
+- Baseline atual — 195 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12, +17 em 2026-12-13)
 - Testes E2E (Playwright)
 - 5. 🧬 Módulo PNL/NLP Enterprise
 - Singu_V2 — Regras da Casa (Hermes) — suplemento
@@ -5250,9 +5250,9 @@ Nodes (11): 🔐 Autenticação, 🔄 Códigos de Resposta, ⚠️ Rate Limiting
 Cohesion: 0.29
 Nodes (6): 🔴 Críticos, 🟡 Funcionais / técnicos (planejados para próxima rodada), Ondas de execução, 🔵 Polimento (backlog), QA Findings — Rodada 27/10, NLPAnalysisCard()
 
-### Community 579 - "Auditoria SECURITY DEFINER — Rodada 01/11"
+### Community 579 - "Baseline atual — 195 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12, +17 em 2026-12-13)"
 Cohesion: 0.11
-Nodes (17): Auditoria SECURITY DEFINER — Rodada 01/11, Baseline anterior (06/11) — 110 DEFINERs, Baseline anterior — 104 DEFINERs, Baseline anterior (10/11) — 109 DEFINERs, Baseline anterior (11/11) — 110 DEFINERs (banco canônico `pgxfvjmuubtbowutlide` com migrations pendentes, 2026-11-11), Baseline anterior (24/11) — 111 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-11-18), Baseline atual — 178 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12), Cenários de gap prevenidos (+9 more)
+Nodes (17): Auditoria SECURITY DEFINER — Rodada 01/11, Baseline anterior (06/11) — 110 DEFINERs, Baseline anterior — 104 DEFINERs, Baseline anterior (10/11) — 109 DEFINERs, Baseline anterior (11/11) — 110 DEFINERs (banco canônico `pgxfvjmuubtbowutlide` com migrations pendentes, 2026-11-11), Baseline anterior (24/11) — 111 DEFINERs (banco canônico `pgxfvjmuubtbowutlide`, 2026-11-18), Baseline atual — 195 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12, +17 em 2026-12-13), Cenários de gap prevenidos (+9 more)
 
 ### Community 580 - "Testes E2E (Playwright)"
 Cohesion: 0.29

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9aa7c2a1690b9b905c0fcfd4e1663f72fbbc99b",
+  "commit": "ff42f87f7af93512c37ff2a5e8d3ff8f4b3033cf",
   "branch": "main",
-  "data_commit": "2026-12-12T22:17:51-03:00",
+  "data_commit": "2026-12-12T23:42:33-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ff42f87",
+    "data": "2026-12-12",
+    "assunto": "fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)"
+   },
+   {
+    "sha": "5ac6f69",
+    "data": "2026-12-12",
+    "assunto": "fix(rls): allowlist aceita fn_listar_colegas e baseline DEFINER vai a 195 (#747)"
+   },
    {
     "sha": "a9aa7c2",
     "data": "2026-12-12",
@@ -121,16 +131,6 @@
     "sha": "77bef61",
     "data": "2026-12-11",
     "assunto": "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)"
-   },
-   {
-    "sha": "5d189ca",
-    "data": "2026-12-11",
-    "assunto": "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)"
-   },
-   {
-    "sha": "e4edc14",
-    "data": "2026-12-11",
-    "assunto": "fix(scripts): testes removem o banco junto com o container (#655)"
    }
   ],
   "arquivos_mudados_7d": 1278,
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "package-lock.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
@@ -246,11 +246,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 10
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 10
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 296
    },
    {
     "autor": "Joaquim Ataides",

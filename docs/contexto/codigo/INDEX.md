@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9aa7c2a1690b9b905c0fcfd4e1663f72fbbc99b` (2026-12-12T22:17:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff42f87f7af93512c37ff2a5e8d3ff8f4b3033cf` (2026-12-12T23:42:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -524,7 +524,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35595 nós · 57592 arestas · 3699 comunidades · grafo do commit `a9aa7c2a`
+- 35595 nós · 57593 arestas · 3699 comunidades · grafo do commit `ff42f87f`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (476), ref_integrations (474), ref_components (453), functions/_shared/auth.ts (401), ref_lib (375), Iniciado e parado no meio (360) (361), framer-motion (313), react-router-dom (305), date-fns (296), react (275)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -536,14 +536,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/lazyPages.tsx (21)
 - .github/workflows/ci.yml (20)
 - scripts/automation.config.json (19)
-- docs/qa/security-definer-audit.md (14)
-- tests/rls/security_definer_hardening.sql (13)
+- docs/qa/security-definer-audit.md (15)
+- tests/rls/security_definer_hardening.sql (14)
 - package-lock.json (12)
-- package.json (11)
+- package.json (12)
 - src/components/layout/MobileSidebarDrawer.tsx (11)
 - supabase/config.toml (11)
+- tests/rls/functions_authenticated_allowlist.sql (11)
 - src/pages/ContatoDetalhe.tsx (10)
-- tests/rls/functions_authenticated_allowlist.sql (10)
 - docs/estado/06_INTEGRACOES.md (8)
 
 ## Workflows
@@ -669,6 +669,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `ff42f87` fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)
+- 2026-12-12 `5ac6f69` fix(rls): allowlist aceita fn_listar_colegas e baseline DEFINER vai a 195 (#747)
 - 2026-12-12 `a9aa7c2` fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)
 - 2026-12-12 `04541b3` fix(barramento): sincronismo de contato não publica evento espúrio (#743)
 - 2026-12-12 `1b32b32` fix(rls): busca semântica para de derrubar o gate de RLS (#740)
@@ -682,8 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `618ab6e` chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)
 - 2026-12-12 `f0f252f` ci(e2e): rodar o e2e de pr so no chromium para nao saturar o pooler (#726)
 - 2026-12-12 `3c0ffc4` fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)
-- 2026-12-12 `9eaec0e` fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)
-- 2026-12-12 `f8e575f` docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
