@@ -39,6 +39,8 @@ function normalizeArray(value: unknown): string[] | null {
   return z.array(z.string()).parse(value);
 }
 const strings = z.preprocess(normalizeArray, z.array(z.string()).nullable().default(null));
+/** Colunas `string[]` NOT NULL da mesma familia (bebidas, presentes): null/ausente vira []. */
+const stringList = z.preprocess(normalizeArray, z.array(z.string()).nullish().transform(value => value ?? []));
 const contactShape = {
   id: z.string().min(1), user_id: z.string().min(1), version: z.number().int().nonnegative(),
   action_filter: text, apelido: text, assigned_by_id: numeric, assinatura_contato: text,
@@ -58,6 +60,9 @@ const contactShape = {
   source: z.enum(Constants.public.Enums.data_source).nullable().default(null),
   tags: strings, tags_array: strings, twitter: text, updated_at: text,
   vak_dominant: text, vak_profile: nullableJson, whatsapp: text, working_style: text,
+  bebidas_preferidas: stringList, naturalidade_cidade: text, naturalidade_uf: text, pets: json.default(null),
+  presente_preferencia: text, presentes_recebidos: stringList, signo: text,
+  tem_filhos: z.boolean().nullable().default(null), time_futebol: text,
 } satisfies { [K in keyof Tables<'contacts'>]: z.ZodType<Tables<'contacts'>[K], unknown> };
 const contactRowSchema = z.object(contactShape);
 
