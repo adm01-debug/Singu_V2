@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { AlertTriangle, BadgeCheck, CalendarClock, ChevronLeft, ChevronRight, RefreshCw, Search, Truck } from 'lucide-react';
+import { AlertTriangle, BadgeCheck, CalendarClock, ChevronLeft, ChevronRight, MessageSquareText, RefreshCw, Search, Truck } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,6 +19,7 @@ import {
   totalDoParceiro,
   useParceiroControleHomologacao,
   useParceiroFilaHomologacao,
+  useParceiroHistoricoAvaliacoes,
   useParceiroRanking,
   useParceiroResumo,
   type TipoParceiro,
@@ -97,6 +98,9 @@ export default function Parceiros() {
   const [controleBusca, setControleBusca] = useState('');
   const [controleSituacao, setControleSituacao] = useState('todas');
   const [controlePage, setControlePage] = useState(0);
+  const [historicoBuscaInput, setHistoricoBuscaInput] = useState('');
+  const [historicoBusca, setHistoricoBusca] = useState('');
+  const [historicoPage, setHistoricoPage] = useState(0);
 
   const config = PARCEIRO_CONFIG[tipo];
 
@@ -117,6 +121,14 @@ export default function Parceiros() {
   }, [controleBuscaInput]);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setHistoricoBusca(historicoBuscaInput);
+      setHistoricoPage(0);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [historicoBuscaInput]);
+
+  useEffect(() => {
     setPage(0);
     setSearchInput('');
     setSearch('');
@@ -124,6 +136,9 @@ export default function Parceiros() {
     setControleBusca('');
     setControleSituacao('todas');
     setControlePage(0);
+    setHistoricoBuscaInput('');
+    setHistoricoBusca('');
+    setHistoricoPage(0);
   }, [tipo]);
 
   const resumo = useParceiroResumo(tipo);
@@ -134,6 +149,7 @@ export default function Parceiros() {
     search: controleBusca,
     situacao: controleSituacao,
   });
+  const historico = useParceiroHistoricoAvaliacoes(tipo, { page: historicoPage, search: historicoBusca });
 
   const dashboard = resumo.data?.dashboard ?? null;
   const qualidade = resumo.data?.qualidade ?? null;
@@ -161,16 +177,21 @@ export default function Parceiros() {
   const controleRows = controle.data?.rows ?? [];
   const controleTotal = controle.data?.total ?? 0;
   const controlePaginas = Math.max(1, Math.ceil(controleTotal / PARCEIROS_PAGE_SIZE));
-  const atualizando = resumo.isFetching || ranking.isFetching || fila.isFetching || controle.isFetching;
+  const historicoRows = historico.data?.rows ?? [];
+  const historicoTotal = historico.data?.total ?? 0;
+  const historicoPaginas = Math.max(1, Math.ceil(historicoTotal / PARCEIROS_PAGE_SIZE));
+  const atualizando =
+    resumo.isFetching || ranking.isFetching || fila.isFetching || controle.isFetching || historico.isFetching;
 
   const recarregar = () => {
     void resumo.refetch();
     void ranking.refetch();
     void fila.refetch();
     void controle.refetch();
+    void historico.refetch();
   };
 
-  const erro = resumo.error ?? ranking.error ?? fila.error ?? controle.error;
+  const erro = resumo.error ?? ranking.error ?? fila.error ?? controle.error ?? historico.error;
 
   return (
     <>
@@ -573,6 +594,100 @@ export default function Parceiros() {
                   size="sm"
                   disabled={controlePage + 1 >= controlePaginas}
                   onClick={() => setControlePage((atual) => atual + 1)}
+                >
+                  Próxima
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="gap-4">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <MessageSquareText className="h-4 w-4 text-muted-foreground" />
+                  Histórico de avaliações ({formatNumber(historicoTotal)})
+                </CardTitle>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Cada avaliação registrada para {config.nome.toLowerCase()}: nota geral, referência e comentário do avaliador.
+                </p>
+              </div>
+              <div className="relative">
+                <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input
+                  value={historicoBuscaInput}
+                  onChange={(evento) => setHistoricoBuscaInput(evento.target.value)}
+                  placeholder={`Buscar ${config.singular} ou referência…`}
+                  className="w-full pl-8 sm:w-64"
+                />
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {historico.isLoading ? (
+              <div className="space-y-2">
+                {Array.from({ length: 5 }).map((_, indice) => <Skeleton key={indice} className="h-10 w-full" />)}
+              </div>
+            ) : historicoRows.length === 0 ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                Nenhuma avaliação registrada para este filtro.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Data</TableHead>
+                      <TableHead>{config.singular === 'fornecedor' ? 'Fornecedor' : 'Transportadora'}</TableHead>
+                      <TableHead>Referência</TableHead>
+                      <TableHead className="text-right">Nota geral</TableHead>
+                      <TableHead>Avaliador</TableHead>
+                      <TableHead>Comentário</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {historicoRows.map((linha, indice) => (
+                      <TableRow key={String(linha.evaluation_id ?? indice)}>
+                        <TableCell className="whitespace-nowrap tabular-nums">{formatData(linha.data_avaliacao)}</TableCell>
+                        <TableCell className="font-medium">{nomeDoParceiro(tipo, linha)}</TableCell>
+                        <TableCell className="text-muted-foreground">{linha.referencia ?? '—'}</TableCell>
+                        <TableCell className="text-right tabular-nums">{formatScore(linha.nota_geral)}</TableCell>
+                        <TableCell>
+                          {linha.avaliador ?? '—'}
+                          {linha.departamento_avaliador ? (
+                            <span className="ml-1 text-xs text-muted-foreground">({linha.departamento_avaliador})</span>
+                          ) : null}
+                        </TableCell>
+                        <TableCell className="max-w-xs text-muted-foreground">{linha.comentario ?? '—'}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
+
+            <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+              <p className="text-xs text-muted-foreground">
+                Página {Math.min(historicoPage + 1, historicoPaginas)} de {historicoPaginas}
+              </p>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={historicoPage === 0}
+                  onClick={() => setHistoricoPage((atual) => Math.max(atual - 1, 0))}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  Anterior
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={historicoPage + 1 >= historicoPaginas}
+                  onClick={() => setHistoricoPage((atual) => atual + 1)}
                 >
                   Próxima
                   <ChevronRight className="h-4 w-4" />
