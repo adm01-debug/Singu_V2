@@ -8,7 +8,8 @@
 --   * app.bulk_import_mode = true cala o produtor (carga em massa);
 --   * contato novo publica contato.criado com os dois ids; contato do Bitrix nao publica;
 --   * payload nao leva lead_score, notes, CPF, nascimento nem nota pessoal;
---   * sem rota em evento_destinos o evento nasce sem entrega; com rota, nasce uma pendente;
+--   * sem rota em evento_destinos o evento nasce sem entrega (kit 0.15.5: nem entra na outbox,
+--     fica em evento_publicacao_falha); com rota, nasce uma pendente;
 --   * a sessao do app (authenticated) nao chama eventos_publicar, mas o gatilho publica por ela.
 BEGIN;
 
@@ -44,6 +45,13 @@ BEGIN
     RAISE NOTICE 'SKIP: este banco nao tem dois perfis para trocar o responsavel';
     RETURN;
   END IF;
+
+  -- Kit 0.15.5 (20261213231500): sem destino ativo que assine o tipo, eventos_publicar nao grava
+  -- na outbox. A prova precisa de uma rota que assine tudo; a transacao e revertida no fim.
+  INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env)
+  VALUES ('prova.si02.todos', 'https://prova-si02.example.invalid/todos', ARRAY['*'],
+          'PROMO_EVENTOS_WEBHOOK_SECRET_PROVA')
+  ON CONFLICT (nome) DO UPDATE SET ativo = true, tipos = EXCLUDED.tipos;
 
   -- 1. Empresa nova publica empresa.criada, so com identidade no payload.
   INSERT INTO public.companies (nome_crm, razao_social, cnpj, user_id, lead_score, notes)
@@ -114,12 +122,14 @@ BEGIN
   PERFORM set_config('app.bulk_import_mode', 'false', true);
 
   -- 7. Sem rota ativa o evento nasce sem entrega.
+  UPDATE public.evento_destinos SET ativo = false WHERE nome = 'prova.si02.todos';
   UPDATE public.companies SET nome_fantasia = 'Prova SI-02' WHERE id = v_empresa;
   SELECT count(*) INTO v_n FROM public.outbox_entregas e
     JOIN public.outbox o ON o.evento_id = e.evento_id
    WHERE o.ids ->> 'singu_empresa_id' = v_empresa::text;
   IF v_n <> 0 THEN RAISE EXCEPTION 'sem rota, criou % entrega(s)', v_n; END IF;
   DELETE FROM public.outbox WHERE ids ->> 'singu_empresa_id' = v_empresa::text;
+  UPDATE public.evento_destinos SET ativo = true WHERE nome = 'prova.si02.todos';
 
   -- 8. Com rota que assina o tipo, nasce uma entrega pendente.
   INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env)
