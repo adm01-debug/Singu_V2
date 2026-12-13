@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { WhyScoreDrawer, type WhyScoreFactor } from '@/components/intelligence/WhyScoreDrawer';
 import { ProntidaoWeightsEditor } from '@/components/ficha-360/ProntidaoWeightsEditor';
+import { useWhyScoreDrawerPreference } from '@/hooks/useWhyScoreDrawerPreference';
 import type { ProntidaoResult, ProntidaoLevel, ProntidaoStatus } from '@/domain/leadScoring';
 
 interface Props {
@@ -66,7 +67,13 @@ const factorIcons = {
 
 export const ScoreProntidaoCard = memo(({ data, contactId, simulated, realData }: Props) => {
   const cls = levelClasses[data.level];
-  const [whyOpen, setWhyOpen] = useState(false);
+  const { shouldAutoOpen, rememberOpen, forgetOpen } = useWhyScoreDrawerPreference();
+  const [whyOpen, setWhyOpen] = useState(shouldAutoOpen);
+  const handleWhyOpenChange = (open: boolean) => {
+    setWhyOpen(open);
+    if (open) rememberOpen();
+    else forgetOpen();
+  };
   const showCompare = !!simulated && !!realData;
   const factors: Array<{
     key: keyof typeof factorIcons;
@@ -231,7 +238,7 @@ export const ScoreProntidaoCard = memo(({ data, contactId, simulated, realData }
               variant="ghost"
               size="sm"
               className="w-full h-8 text-xs gap-1.5"
-              onClick={() => setWhyOpen(true)}
+              onClick={() => handleWhyOpenChange(true)}
             >
               <Sparkles className="h-3.5 w-3.5" />
               Por que esse score?
@@ -242,7 +249,7 @@ export const ScoreProntidaoCard = memo(({ data, contactId, simulated, realData }
 
       <WhyScoreDrawer
         open={whyOpen}
-        onOpenChange={setWhyOpen}
+        onOpenChange={handleWhyOpenChange}
         scoreKey={`prontidao:contact:${contactId ?? 'anon'}`}
         title="Por que esse score?"
         subtitle={`${data.score}/100 — ${data.levelLabel}`}
