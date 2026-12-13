@@ -8867,7 +8867,7 @@
     "useMeuDiaAcoes",
     "useReunioesProximas"
    ],
-   "linhas": 158,
+   "linhas": 164,
    "dominio": "hooks",
    "tabelas": [
     "meetings",
@@ -8877,8 +8877,7 @@
     "complete_reminder",
     "complete_reminder_simples",
     "create_meeting",
-    "create_reminder_vinculos",
-    "create_smart_reminder"
+    "create_reminder_vinculos"
    ],
    "edges": [],
    "hooks_internos": [

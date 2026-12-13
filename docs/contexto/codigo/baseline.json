@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ea4fda620e8b474b87e576a88c1d5b2b3f713dde",
+  "commit": "3226cc3123f1b067aaf0457e83fb954d1c686c6e",
   "branch": "main",
-  "data_commit": "2026-12-13T19:08:12-03:00",
+  "data_commit": "2026-12-13T19:55:10-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "3226cc3",
+    "data": "2026-12-13",
+    "assunto": "fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)"
+   },
+   {
+    "sha": "c4a3515",
+    "data": "2026-12-13",
+    "assunto": "feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)"
+   },
    {
     "sha": "ea4fda6",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "505eaab",
     "data": "2026-12-13",
     "assunto": "feat(infra): external-data passa a gravar telemetria de queries (SLOs de P95 e 409) (#721)"
-   },
-   {
-    "sha": "b39f138",
-    "data": "2026-12-13",
-    "assunto": "fix(arquitetura): logger folha e grafo apontando para o tsconfig certo (#745)"
-   },
-   {
-    "sha": "d81e326",
-    "data": "2026-12-13",
-    "assunto": "fix(performance): mostra erro e nova tentativa no painel de coaching (#668)"
    }
   ],
-  "arquivos_mudados_7d": 1319,
+  "arquivos_mudados_7d": 1320,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -180,12 +180,12 @@
     "mudancas": 56
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 55
-   },
-   {
     "pasta": ".lovable/memory/features",
     "mudancas": 54
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 53
    },
    {
     "pasta": "docs/arquivo/functions-prod-only",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/config.toml",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4927,
+  "arquivos_total": 4928,
   "arquivos_codigo": 3028,
-  "linhas_codigo": 529193,
+  "linhas_codigo": 529199,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,8 +322,8 @@
   "hooks": 522,
   "edge_functions": 123,
   "tabelas": 589,
-  "migrations": 1283,
-  "cron_jobs": 58,
+  "migrations": 1284,
+  "cron_jobs": 59,
   "testes": 493,
   "workflows": 14,
   "scripts": 351,
@@ -704,7 +704,7 @@
   },
   "src/hooks": {
    "arquivos": 671,
-   "linhas": 87209
+   "linhas": 87215
   },
   "src/integrations": {
    "arquivos": 3,

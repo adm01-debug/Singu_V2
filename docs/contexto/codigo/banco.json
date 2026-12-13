@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1283,
+ "migrations": 1284,
  "seeds": [],
  "avisos": [
   "400 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -4698,6 +4698,12 @@
    "agenda": "* * * * *",
    "migration": "20261213231500_barramento_kit_0155_despachante.sql",
    "chama_edge": "eventos-despachante"
+  },
+  {
+   "nome": "singu-relatorios-agendados-diario",
+   "agenda": "17 6 * * *",
+   "migration": "20261213185500_cron_relatorios_agendados.sql",
+   "chama_edge": "relatorios-agendados"
   },
   {
    "nome": "singu-rodizio-bloqueios",
@@ -94323,11 +94329,6 @@
   },
   {
    "nome": "create_sales_opportunity",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "create_smart_reminder",
    "definida": true,
    "usada_em": 1
   },

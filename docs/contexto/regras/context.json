@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ea4fda620e8b474b87e576a88c1d5b2b3f713dde",
+  "sha": "3226cc3123f1b067aaf0457e83fb954d1c686c6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 22:57 UTC",
-  "files_total": 5033,
-  "code_files": 4523,
-  "code_lines": 630599
+  "generated_at": "2026-12-13 23:08 UTC",
+  "files_total": 5034,
+  "code_files": 4524,
+  "code_lines": 630672
  },
  "version": "1.3.2",
- "facts_hash": "281b4a761733c12d",
+ "facts_hash": "51b672f24504e5ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".tsx": 1506,
-   ".sql": 1496,
+   ".sql": 1497,
    ".ts": 1292,
    ".mjs": 130,
    ".py": 81,
@@ -120351,6 +120351,7 @@
    "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
    "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
    "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
+   "supabase/migrations/20261213185500_cron_relatorios_agendados.sql",
    "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
    "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
    "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
@@ -190319,7 +190320,6 @@
      "create_meeting",
      "create_notification",
      "create_reminder_vinculos",
-     "create_smart_reminder",
      "estimate_cost",
      "generate_proposal_number",
      "log_activity",
@@ -192483,7 +192483,6 @@
      "complete_reminder_simples",
      "create_meeting",
      "create_reminder_vinculos",
-     "create_smart_reminder",
      "create_user_goal",
      "evaluate_alert_rules",
      "generate_pipeline_forecast",
@@ -204135,7 +204134,7 @@
   {
    "module": "src/hooks",
    "files": 671,
-   "lines": 87209,
+   "lines": 87215,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205455,8 +205454,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1281,
-   "lines": 144332,
+   "files": 1282,
+   "lines": 144399,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -208390,6 +208389,9 @@
    },
    "reminders": {
     "select": [
+     "src/hooks/useMeuDia.ts"
+    ],
+    "insert": [
      "src/hooks/useMeuDia.ts"
     ]
    },
@@ -213713,9 +213715,6 @@
    ],
    "create_sales_opportunity": [
     "src/hooks/useOportunidades.ts"
-   ],
-   "create_smart_reminder": [
-    "src/hooks/useMeuDia.ts"
    ],
    "create_user_goal": [
     "src/hooks/useMetasPessoais.ts"
@@ -278447,6 +278446,10 @@
    {
     "file": "supabase/migrations/20261209174600_vendas_desempenho_e_historico_do_negocio.sql",
     "line": "and s.created_at >= now() - interval '180 days'"
+   },
+   {
+    "file": "supabase/migrations/20261213185500_cron_relatorios_agendados.sql",
+    "line": "OR r.last_run_at < now() - interval '20 hours');"
    },
    {
     "file": "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
@@ -450652,7 +450655,7 @@
   },
   "src/hooks/useMeuDia.ts": {
    "path": "src/hooks/useMeuDia.ts",
-   "lines": 158,
+   "lines": 164,
    "exports": [
     "const PRIORIDADES_LEMBRETE",
     "const TIPOS_REUNIAO",
@@ -450675,6 +450678,10 @@
     {
      "table": "meetings",
      "op": "select"
+    },
+    {
+     "table": "reminders",
+     "op": "insert"
     }
    ],
    "table_cols": {
@@ -450704,8 +450711,7 @@
     "complete_reminder",
     "complete_reminder_simples",
     "create_meeting",
-    "create_reminder_vinculos",
-    "create_smart_reminder"
+    "create_reminder_vinculos"
    ],
    "enums": [
     {
@@ -492622,6 +492628,13 @@
    "path": "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
    "lines": 58
   },
+  "supabase/migrations/20261213185500_cron_relatorios_agendados.sql": {
+   "path": "supabase/migrations/20261213185500_cron_relatorios_agendados.sql",
+   "lines": 67,
+   "temporal": [
+    "OR r.last_run_at < now() - interval '20 hours');"
+   ]
+  },
   "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql": {
    "path": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
    "lines": 167
@@ -493599,10 +493612,28 @@
   }
  },
  "git": {
-  "sha": "ea4fda620e8b474b87e576a88c1d5b2b3f713dde",
+  "sha": "3226cc3123f1b067aaf0457e83fb954d1c686c6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "3226cc3",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)",
+    "files": [
+     "src/hooks/useMeuDia.ts"
+    ]
+   },
+   {
+    "sha": "c4a3515",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)",
+    "files": [
+     "supabase/migrations/20261213185500_cron_relatorios_agendados.sql"
+    ]
+   },
    {
     "sha": "ea4fda6",
     "date": "2026-12-13",
@@ -493979,31 +494010,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "5ac8a91",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): rotinas globais de cron exigem admin no ramo JWT (#702)",
-    "files": [
-     "supabase/functions/auto-rebatch-behavioral/index.ts",
-     "supabase/functions/auto-regen-behavioral-profiles/index.ts",
-     "supabase/functions/cs-health-recalc/index.ts",
-     "supabase/functions/forecast-snapshot-cron/index.ts",
-     "supabase/functions/lead-score-cron/index.ts",
-     "supabase/functions/sync-product-catalog/index.ts"
-    ]
-   },
-   {
-    "sha": "0f858c2",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(assinatura): grava 'rejected'/'cancelled' em vez de 'declined' (#703)",
-    "files": [
-     "src/hooks/useDocumentTemplates.ts",
-     "src/pages/PublicSignaturePage.tsx",
-     "supabase/functions/submit-signature/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494034,6 +494040,14 @@
    [
     "supabase/functions/external-data/index.ts",
     2
+   ],
+   [
+    "src/hooks/useMeuDia.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261213185500_cron_relatorios_agendados.sql",
+    1
    ],
    [
     "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
@@ -494077,14 +494091,6 @@
    ],
    [
     "docs/qa/functions-authenticated-allowlist.md",
-    1
-   ],
-   [
-    "docs/qa/security-definer-audit.md",
-    1
-   ],
-   [
-    "scripts/check-promo-tarefas.mjs",
     1
    ]
   ]
