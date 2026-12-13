@@ -80,15 +80,19 @@ BEGIN
   --   1 fn_listar_colegas() (20261209173000_habilita_compartilhamento_de_contato): DEFINER de
   --     proposito para devolver so id e nome dos colegas sem abrir SELECT em profiles (que exporia
   --     email); REVOKE de PUBLIC e GRANT so para authenticated.
-  -- As duas invariantes acima valem para as 195: search_path travado em todas e nenhuma DEFINER
+  -- +3 com o kit de eventos 0.15.5 (20261213231500_barramento_kit_0155_despachante): o kit traz
+  --   eventos_reprocessar_entrada e eventos_reenviar_janela (service_role) e o seu eventos_reenfileirar
+  --   no lugar do homonimo do painel, que volta como eventos_painel_reenfileirar (admin). Medido em
+  --   Postgres 16 descartavel: 11 -> 14 DEFINERs no recorte do barramento. 195 + 3 = 198.
+  -- As duas invariantes acima valem para as 198: search_path travado em todas e nenhuma DEFINER
   -- com EXECUTE para anon usa auth.uid() no corpo.
-  RAISE NOTICE 'DEFINER total = % (baseline 195).', total;
+  RAISE NOTICE 'DEFINER total = % (baseline 198).', total;
 
-  IF total <> 195 THEN
-    RAISE EXCEPTION 'baseline DEFINER esperado = 195; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
+  IF total <> 198 THEN
+    RAISE EXCEPTION 'baseline DEFINER esperado = 198; atual = %. Atualize docs/qa/security-definer-audit.md se intencional.', total;
   END IF;
 
-  RAISE NOTICE 'OK - 195/195 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
+  RAISE NOTICE 'OK - 198/198 DEFINERs conformes (search_path pinned; nenhum exposto a anon usa auth.uid()).';
 END $$;
 
 ROLLBACK;
