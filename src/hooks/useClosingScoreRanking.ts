@@ -5,6 +5,8 @@ import { useAuth } from '@/hooks/useAuth';
 
 export type ProbabilityFilter = 'all' | 'high' | 'medium' | 'low' | 'very_low';
 export type PeriodFilter = '7d' | '30d' | '90d' | 'all';
+export type Probability = 'high' | 'medium' | 'low' | 'very_low';
+export type ScoreTrend = 'up' | 'down' | 'stable';
 
 interface RankingItem {
   contact: {
@@ -14,8 +16,8 @@ interface RankingItem {
     avatar_url: string | null;
   };
   score: number;
-  probability: 'high' | 'medium' | 'low' | 'very_low';
-  trend: 'up' | 'down' | 'stable';
+  probability: Probability;
+  trend: ScoreTrend;
   interactionCount: number;
   lastInteractionDays: number | null;
   topStrength: string;

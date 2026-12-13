@@ -90,17 +90,24 @@ Deno.serve(async (req) => {
       });
     }
 
-    // F/F34: verifica origin contra domínio registrado no pixel (impede forjamento de sinais)
-    if (pixel.domain) {
-      const origin = req.headers.get("origin") ?? req.headers.get("referer") ?? "";
-      let originHost = "";
-      try { originHost = new URL(origin).hostname.replace(/^www\./, ""); } catch { /* sem origin */ }
-      const registeredHost = pixel.domain.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
-      if (originHost && registeredHost && originHost !== registeredHost) {
-        return new Response(JSON.stringify({ error: "Origin not permitted" }), {
-          status: 403, headers: { ...cors, "Content-Type": "application/json" },
-        });
-      }
+    // F/F34: verifica origin contra domínio registrado no pixel (impede forjamento de sinais).
+    // Falha fechada: o pixel_key vai no HTML público do site do cliente, então a origem é a
+    // única prova de que o sinal veio do site certo. Sem domínio registrado (criação pela UI
+    // exige: PixelSetupCard.tsx:53) ou sem origem legível não há prova — recusa em vez de aceitar.
+    const registeredHost = (pixel.domain ?? "").trim()
+      .replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+    if (!registeredHost) {
+      return new Response(JSON.stringify({ error: "Pixel without registered domain" }), {
+        status: 403, headers: { ...cors, "Content-Type": "application/json" },
+      });
+    }
+    const origin = req.headers.get("origin") ?? req.headers.get("referer") ?? "";
+    let originHost = "";
+    try { originHost = new URL(origin).hostname.replace(/^www\./, ""); } catch { /* sem origin */ }
+    if (originHost !== registeredHost) {
+      return new Response(JSON.stringify({ error: "Origin not permitted" }), {
+        status: 403, headers: { ...cors, "Content-Type": "application/json" },
+      });
     }
 
     // Resolve contact_id by email when provided
