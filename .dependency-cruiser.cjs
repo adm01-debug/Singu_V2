@@ -11,7 +11,7 @@ module.exports = {
       severity: 'error',
       comment: 'Circular dependency sem import() dinamico de rota/pagina no caminho.',
       from: {},
-      to: { circular: true, viaOnly: { pathNot: '^(src/pages|\./pages|@/pages)/' } }
+      to: { circular: true, viaOnly: { pathNot: '^(src/pages|\\./pages|@/pages)/' } }
     },
     {
       name: 'no-orphans',
