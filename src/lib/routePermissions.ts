@@ -15,8 +15,12 @@ export const ROUTE_PERMISSIONS: Record<string, string> = {
   '/comissoes': 'view_sales',
   '/sequencias': 'view_cadences',
   '/playbooks': 'view_playbooks',
+  '/playbooks/new': 'view_playbooks',
   '/playbooks/:id': 'view_playbooks',
   '/playbooks/battle-cards/:id': 'view_playbooks',
+  '/playbooks/battle-cards/new': 'view_playbooks',
+  '/playbooks/:id/edit': 'view_playbooks',
+  '/playbooks/battle-cards/:id/edit': 'view_playbooks',
 };
 
 /** Rotas montadas sob `<Admin>` (RequireAdmin) fora da matriz de permissoes. */

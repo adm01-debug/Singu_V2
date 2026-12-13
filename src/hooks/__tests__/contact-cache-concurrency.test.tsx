@@ -8,7 +8,7 @@ import { useRestoreEntity } from '@/hooks/useRestoreEntity';
 
 const state = vi.hoisted(() => ({
   user: { id: 'usuario-A' }, read: vi.fn(), write: vi.fn(), updateExternal: vi.fn(),
-  insertExternal: vi.fn(), deleteExternal: vi.fn(), queryExternal: vi.fn(),
+  insertExternal: vi.fn(), deleteExternal: vi.fn(), queryExternal: vi.fn(), rpc: vi.fn(),
   toast: vi.fn(), success: vi.fn(), error: vi.fn(),
 }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: state.user }) }));
@@ -19,6 +19,7 @@ vi.mock('@/lib/trackScoreChange', () => ({ trackScoreChange: vi.fn() }));
 vi.mock('@/lib/logger', () => ({ logger: { error: vi.fn(), warn: vi.fn() } }));
 vi.mock('@/lib/externalData', () => ({
   queryExternalData: state.queryExternal, updateExternalDataWithVersion: state.updateExternal,
+  updateExternalData: state.updateExternal,
   insertExternalData: state.insertExternal, deleteExternalData: state.deleteExternal,
   ConcurrentEditError: class ConcurrentEditError extends Error {},
 }));
@@ -32,7 +33,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: {
       limit: () => Promise.resolve({ data: [], error: null }),
       maybeSingle: () => updates ? state.write(table, filters, updates) : state.read(table, filters),
     };
-  }, channel: () => { throw new Error('Sem realtime sintético'); }, removeChannel: vi.fn(),
+  }, rpc: state.rpc, channel: () => { throw new Error('Sem realtime sintético'); }, removeChannel: vi.fn(),
 } }));
 
 function deferred<T>() {
@@ -55,6 +56,7 @@ beforeEach(() => {
   state.updateExternal.mockReset().mockResolvedValue({ data: saved, error: null });
   state.queryExternal.mockReset().mockResolvedValue({ data: [], error: null });
   state.insertExternal.mockReset().mockResolvedValue({ data: old, error: null });
+  state.rpc.mockReset().mockResolvedValue({ data: { success: true }, error: null });
   state.deleteExternal.mockReset().mockResolvedValue({ success: true, error: null });
   cache = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } } });
   cache.setQueryData(key, detail()); cache.setQueryData(listKey, page());
@@ -214,28 +216,43 @@ describe('Confirmações de contato não regridem com respostas concorrentes', (
     expect(cache.getQueryData(listKey)).toEqual(page([created, old]));
   });
 
-  it.each(['contacts', 'companies', 'tasks'] as const)('preserva restauração comprovada de %s', async table => {
+  it('preserva restauração comprovada de contato limpando a marca de exclusão', async () => {
+    const { result } = renderHook(useRestoreEntity, { wrapper });
+    await act(async () => { expect(await result.current.restore('contacts', old)).toBe(true); });
+    expect(state.updateExternal).toHaveBeenCalledExactlyOnceWith('contacts', old.id, { deleted_at: null, deleted_by: null });
+    expect(state.insertExternal).not.toHaveBeenCalled();
+    expect(state.success).toHaveBeenCalledOnce();
+  });
+
+  it('preserva restauração comprovada de empresa pela RPC que devolve os filhos', async () => {
+    const { result } = renderHook(useRestoreEntity, { wrapper });
+    await act(async () => { expect(await result.current.restore('companies', { id: 'empresa-1' })).toBe(true); });
+    expect(state.rpc).toHaveBeenCalledExactlyOnceWith('restore_company', { p_company_id: 'empresa-1' });
+    expect(state.success).toHaveBeenCalledOnce();
+  });
+
+  it('preserva restauração comprovada de tarefa reinserida pelo snapshot', async () => {
     const snapshot = Object.freeze({ id: old.id, user_id: old.user_id });
     state.insertExternal.mockResolvedValue({ data: { ...snapshot }, error: null });
     const { result } = renderHook(useRestoreEntity, { wrapper });
-    await act(async () => { expect(await result.current.restore(table, snapshot)).toBe(true); });
-    expect(state.insertExternal).toHaveBeenCalledExactlyOnceWith(table, snapshot);
+    await act(async () => { expect(await result.current.restore('tasks', snapshot)).toBe(true); });
+    expect(state.insertExternal).toHaveBeenCalledExactlyOnceWith('tasks', snapshot);
     expect(state.success).toHaveBeenCalledOnce();
   });
 
   it('preserva snapshot para tentativa explícita e não repete INSERT automaticamente', async () => {
     const snapshot = Object.freeze({ id: old.id, user_id: old.user_id });
-    state.insertExternal.mockResolvedValueOnce({ data: null, error: null });
+    state.updateExternal.mockResolvedValueOnce({ data: null, error: null });
     const { result } = renderHook(useRestoreEntity, { wrapper });
     await act(async () => { expect(await result.current.restore('contacts', snapshot)).toBe(false); });
-    expect(state.insertExternal).toHaveBeenCalledTimes(1);
+    expect(state.updateExternal).toHaveBeenCalledTimes(1);
     await act(async () => { expect(await result.current.restore('contacts', snapshot)).toBe(true); });
-    expect(state.insertExternal).toHaveBeenNthCalledWith(2, 'contacts', snapshot);
+    expect(state.updateExternal).toHaveBeenNthCalledWith(2, 'contacts', snapshot.id, { deleted_at: null, deleted_by: null });
     expect(state.success).toHaveBeenCalledOnce();
   });
 
   it.each([null, { ...old, id: 'outro' }, { ...old, user_id: 'usuario-B' }, { ...old, deleted_at: '2026-10-27' }])('rejeita restauração sem identidade ativa confirmada: %j', async data => {
-    state.insertExternal.mockResolvedValue({ data, error: null });
+    state.updateExternal.mockResolvedValue({ data, error: null });
     const { result } = renderHook(useRestoreEntity, { wrapper });
     await act(async () => { expect(await result.current.restore('contacts', old)).toBe(false); });
     expect(state.success).not.toHaveBeenCalled();
