@@ -25,19 +25,28 @@
 -- Reversao: ver rodape.
 -- ============================================================================
 
-REVOKE EXECUTE ON FUNCTION public.fn_evento_cadastro_em_carga() FROM PUBLIC, anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.fn_evento_empresa_dados(public.companies) FROM PUBLIC, anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.fn_evento_contato_dados(public.contacts) FROM PUBLIC, anon, authenticated;
-
--- Os gatilhos rodam como dono da tabela e nao dependem destes grants; o grant
--- explicito abaixo garante o caminho mesmo se o owner da tabela mudar.
 DO $$
+DECLARE
+  v_sigs text[] := ARRAY[
+    'public.fn_evento_cadastro_em_carga()',
+    'public.fn_evento_empresa_dados(companies)',
+    'public.fn_evento_contato_dados(contacts)'
+  ];
+  s text;
+  v_tem_postgres boolean := EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'postgres');
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'postgres') THEN
-    GRANT EXECUTE ON FUNCTION public.fn_evento_cadastro_em_carga() TO postgres;
-    GRANT EXECUTE ON FUNCTION public.fn_evento_empresa_dados(public.companies) TO postgres;
-    GRANT EXECUTE ON FUNCTION public.fn_evento_contato_dados(public.contacts) TO postgres;
-  END IF;
+  FOREACH s IN ARRAY v_sigs LOOP
+    -- Guarda para banco que ainda nao recebeu 20261209190000.
+    IF to_regprocedure(s) IS NULL THEN
+      CONTINUE;
+    END IF;
+    EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM PUBLIC, anon, authenticated', s);
+    -- Os gatilhos sao SECURITY DEFINER e rodam como dono; o grant explicito
+    -- mantem o caminho mesmo se o owner da tabela mudar.
+    IF v_tem_postgres THEN
+      EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO postgres', s);
+    END IF;
+  END LOOP;
 END $$;
 
 -- ============================================================================
