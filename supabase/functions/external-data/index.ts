@@ -15,6 +15,7 @@ import {
 import { fetchAPI } from "../_shared/fetch-utils.ts";
 import { isAllowedSelectProjection } from "../_shared/select-projection.ts";
 import { buildSearchFilter, SearchFilterInputError } from "../_shared/search-filter.ts";
+import { recordQueryTelemetry } from "../_shared/query-telemetry.ts";
 
 const limiter = rateLimit({ windowMs: 60_000, max: 100, message: "Rate limit exceeded for external data. Please wait." });
 
@@ -317,8 +318,10 @@ Deno.serve(async (req) => {
         return jsonError('User-scoped database unavailable', 503, req);
       }
 
+      const countMode = countMethod === null ? undefined : countMethod === 'planned' ? 'planned' : 'exact';
+      const clampedRange = clampRange(rangeConfig);
+
       const result = await withRetry(async () => {
-        const countMode = countMethod === null ? undefined : countMethod === 'planned' ? 'planned' : 'exact';
         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TS2589 deep type instantiation with dynamic Supabase queries
         let query: any = readClient.from(table).select(selectedColumns, { count: countMode });
         if (!isSvc && !GLOBAL_READ_ONLY_TABLES.has(table) && !USER_RLS_READ_ONLY_TABLES.has(table) && !relationScope) {
@@ -367,8 +370,7 @@ Deno.serve(async (req) => {
         for (const orderConfig of orderConfigs) {
           query = query.order(orderConfig.column, { ascending: orderConfig.ascending });
         }
-        const clamped = clampRange(rangeConfig);
-        query = query.range(clamped.from, clamped.to);
+        query = query.range(clampedRange.from, clampedRange.to);
 
         const { data, error, count } = await query as unknown as { data: unknown[]; error: { message: string } | null; count: number | null };
         if (error) {
@@ -385,6 +387,17 @@ Deno.serve(async (req) => {
       if (elapsed > 5000) {
         log.warn("slow query", { table, elapsed_ms: elapsed });
       }
+      // void: telemetria não pode atrasar nem falhar a resposta.
+      void recordQueryTelemetry({
+        operation,
+        tableName: table,
+        durationMs: elapsed,
+        recordCount: Array.isArray(result.data) ? result.data.length : null,
+        queryLimit: rangeConfig ? clampedRange.to - clampedRange.from + 1 : null,
+        queryOffset: rangeConfig ? clampedRange.from : null,
+        countMode,
+        userId: isSvc ? null : userId,
+      });
 
       return jsonOk(result, req);
     }
@@ -402,6 +415,13 @@ Deno.serve(async (req) => {
     if (error instanceof SearchFilterInputError) return jsonError(error.message, 400, req);
     const elapsed = Math.round(performance.now() - startTime);
     const message = error instanceof Error ? error.message : String(error);
+    void recordQueryTelemetry({
+      operation: 'error',
+      durationMs: elapsed,
+      severity: 'error',
+      errorMessage: message,
+      userId: isSvc ? null : userId,
+    });
     // EF-11: nunca responder 200 num erro real. Falha de leitura do banco externo sai
     // como 502 com o formato de fallback que o cliente j? sabe interpretar (e que
     // aciona o circuit breaker); o resto continua 500.
