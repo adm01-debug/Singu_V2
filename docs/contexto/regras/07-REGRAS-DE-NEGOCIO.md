@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3226cc3123` · branch `main` · 2026-12-13 23:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb6e603531` · branch `main` · 2026-12-13 23:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1674,7 +1674,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `choose_approach` | compara, escreve | `src/components/neuromarketing/NeuroTrainingMode.tsx`<br>`src/data/neuroTrainingQuestions.ts` |
 | `type` | `churn_risk` | compara, escreve | `public/sw-push.js`<br>`src/hooks/usePortfolioHealth.ts` |
 | `type` | `closing` | escreve | `src/components/triggers/ProfileBasedSuggestions.tsx` |
-| `type` | `closing_score` | filtra | `src/hooks/useClosingScoreAlerts.ts` |
 | `type` | `collaboration` | compara, escreve | `src/components/stakeholders/StakeholderInfluenceNetwork.tsx` |
 | `type` | `combined` | escreve | `src/data/nlpTrainingScenarios.ts` |
 | `type` | `command` | escreve | `src/data/copywritingData.ts` |
@@ -1904,7 +1903,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
-| … +249 linhas — lista completa em `context.json` | | | |
+| `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
+| … +248 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5951,7 +5951,7 @@ _nenhum item encontrado_
 | 20 | `src/hooks/useCicloCliente.ts` |
 | 500 | `src/hooks/useCityWhitelist.ts` |
 | 500 | `src/hooks/useClientesAvulsos.ts` |
-| 20 | `src/hooks/useClosingScoreAlerts.ts` |
+| 50 | `src/hooks/useClosingScoreAlerts.ts` |
 | 50 | `src/hooks/useClosingScoreRanking.ts` |
 | 50 | `src/hooks/useCognitiveBiasPersistence.ts` |
 | 200 | `src/hooks/useCommissions.ts` |
@@ -6461,7 +6461,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1072 linhas — lista completa em `context.json` | |
+| … +1073 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6505,7 +6505,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5220 testes em 449 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5224 testes em 450 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6809,7 +6809,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
 | `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
 | `src/lib/externalData.canonical-rpc.test.ts` | 5 | RPC RFM no banco canônico · envia um lote maior que 128 KiB em uma única chamada autenticada ao banco · propaga a recusa do banco sem confirmar persistência · não envia a chave pública como autenticação de usuário … |
-| … +149 linhas — lista completa em `context.json` | | |
+| … +150 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

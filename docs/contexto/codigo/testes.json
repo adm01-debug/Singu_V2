@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 493,
+ "total": 494,
  "por_tipo": {
-  "contrato": 62,
+  "contrato": 63,
   "e2e": 12,
   "pytest": 25,
   "unit": 391
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 249
+   "arquivos": 250
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2914,6 +2914,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 97,
+   "testa": [
+    "src/hooks/useClosingScoreAlerts.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useCommissions.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 84,
@@ -4744,6 +4753,7 @@
   "src/hooks/useChavesPix.ts": 1,
   "src/hooks/useCityWhitelist.ts": 2,
   "src/hooks/useClientesAvulsos.ts": 2,
+  "src/hooks/useClosingScoreAlerts.ts": 1,
   "src/hooks/useClosingScoreRanking.ts": 1,
   "src/hooks/useComissoesGestao.ts": 1,
   "src/hooks/useCommissions.ts": 2,
@@ -5171,7 +5181,6 @@
    "src/hooks/useClientHealth.ts",
    "src/hooks/useClientTriggers.ts",
    "src/hooks/useClientValues.ts",
-   "src/hooks/useClosingScoreAlerts.ts",
    "src/hooks/useClosingScoreAlertsView.ts",
    "src/hooks/useClosingScoreView.ts",
    "src/hooks/useCoalitionDetection.ts",

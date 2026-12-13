@@ -1427,6 +1427,7 @@
     "validation_queue",
     "visit_checkins",
     "vw_churn_risk_ranking",
+    "vw_closing_score_alerts",
     "vw_communication_dashboard",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
@@ -2506,7 +2507,8 @@
     "trigger_bundles",
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
-    "vak_analysis_history"
+    "vak_analysis_history",
+    "vw_closing_score_alerts"
    ],
    "rpcs": [
     "has_role"
@@ -5446,6 +5448,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "vak_analysis_history",
+    "vw_closing_score_alerts",
     "vw_singu_contact_360",
     "weekly_report_settings",
     "weekly_reports"
@@ -13395,7 +13398,7 @@
    "modulo": "hooks",
    "arquivos": 508,
    "testes": 30,
-   "linhas": 69772,
+   "linhas": 69839,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15736,6 +15739,7 @@
     "validation_queue",
     "visit_checkins",
     "vw_churn_risk_ranking",
+    "vw_closing_score_alerts",
     "vw_communication_dashboard",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
@@ -16318,6 +16322,7 @@
      "validation_queue",
      "visit_checkins",
      "vw_churn_risk_ranking",
+     "vw_closing_score_alerts",
      "vw_communication_dashboard",
      "vw_rodizio_bloqueios",
      "vw_rodizio_carga_closers",
@@ -16731,7 +16736,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 118,
+   "testes": 119,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -19024,6 +19029,7 @@
     "validation_queue",
     "visit_checkins",
     "vw_churn_risk_ranking",
+    "vw_closing_score_alerts",
     "vw_communication_dashboard",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",

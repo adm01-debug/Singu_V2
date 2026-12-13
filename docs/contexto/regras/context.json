@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3226cc3123f1b067aaf0457e83fb954d1c686c6e",
+  "sha": "fb6e603531a18697d4999e76ab5364ad5dbf7c55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 23:08 UTC",
-  "files_total": 5034,
-  "code_files": 4524,
-  "code_lines": 630672
+  "generated_at": "2026-12-13 23:40 UTC",
+  "files_total": 5035,
+  "code_files": 4525,
+  "code_lines": 630836
  },
  "version": "1.3.2",
- "facts_hash": "51b672f24504e5ba",
+ "facts_hash": "9afff2fea37d53eb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".tsx": 1506,
+   ".tsx": 1507,
    ".sql": 1497,
    ".ts": 1292,
    ".mjs": 130,
@@ -204133,8 +204133,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 671,
-   "lines": 87215,
+   "files": 672,
+   "lines": 87379,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204385,6 +204385,7 @@
     "validation_queue",
     "visit_checkins",
     "vw_churn_risk_ranking",
+    "vw_closing_score_alerts",
     "vw_communication_dashboard",
     "vw_rodizio_bloqueios",
     "vw_rodizio_carga_closers",
@@ -205873,7 +205874,6 @@
      "src/hooks/useActiveAlerts.ts",
      "src/hooks/useAlertasPendentes.ts",
      "src/hooks/useBehaviorAlerts.ts",
-     "src/hooks/useClosingScoreAlerts.ts",
      "src/hooks/useContactDetail.ts",
      "src/hooks/useRealtimeNotifications.ts",
      "src/hooks/useUnifiedNotifications.ts",
@@ -205892,7 +205892,6 @@
     ],
     "update": [
      "src/hooks/useBehaviorAlerts.ts",
-     "src/hooks/useClosingScoreAlerts.ts",
      "src/hooks/useContactDetail.ts"
     ]
    },
@@ -209200,6 +209199,11 @@
      "src/hooks/useReportWidgets.ts"
     ]
    },
+   "vw_closing_score_alerts": {
+    "select": [
+     "src/hooks/useClosingScoreAlerts.ts"
+    ]
+   },
    "vw_communication_dashboard": {
     "select": [
      "src/hooks/useNLPClosingProbability.ts"
@@ -212286,6 +212290,16 @@
     "contact_name",
     "days_since_contact",
     "risk_level"
+   ],
+   "vw_closing_score_alerts": [
+    "action_alert",
+    "closing_score",
+    "contact_id",
+    "contact_name",
+    "measured_at",
+    "previous_score",
+    "priority",
+    "score_change"
    ],
    "vw_communication_dashboard": [
     "communication_action",
@@ -223356,6 +223370,10 @@
    {
     "file": "src/hooks/useClientesAvulsos.ts",
     "msg": "Faça login."
+   },
+   {
+    "file": "src/hooks/useClosingScoreAlerts.ts",
+    "msg": ")\n        .not("
    },
    {
     "file": "src/hooks/useCognitiveBiasPersistence.ts",
@@ -263836,18 +263854,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/hooks/useClosingScoreAlerts.ts",
-    "field": "type",
-    "value": "closing_score",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useClosingScoreAlerts.ts",
-    "field": "type",
-    "value": "closing_score",
-    "kind": "filtra"
-   },
-   {
     "file": "src/hooks/useClosingScoreAlertsView.ts",
     "field": "type",
     "value": "eq",
@@ -293610,6 +293616,22 @@
    {
     "file": "src/hooks/__tests__/useChavesPix.test.ts",
     "name": "não expõe erro técnico desconhecido"
+   },
+   {
+    "file": "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+    "name": "useClosingScoreAlerts"
+   },
+   {
+    "file": "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+    "name": "lê a view viva do histórico de score, não a tabela alerts"
+   },
+   {
+    "file": "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+    "name": "mostra apenas o contato que pede ação e ignora quem está saudável"
+   },
+   {
+    "file": "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+    "name": "dispensar remove o alerta da lista e sobrevive ao recarregar"
    },
    {
     "file": "src/hooks/__tests__/useCommissions.contract.test.tsx",
@@ -348494,7 +348516,7 @@
    },
    {
     "file": "src/hooks/useClosingScoreAlerts.ts",
-    "limit": "20"
+    "limit": "50"
    },
    {
     "file": "src/hooks/useClosingScoreRanking.ts",
@@ -352754,9 +352776,6 @@
      ],
      "caring": [
       "compara:src/hooks/useCarnegieAnalysis.ts"
-     ],
-     "closing_score": [
-      "filtra:src/hooks/useClosingScoreAlerts.ts"
      ],
      "opposition": [
       "compara:src/hooks/useCoalitionDetection.ts",
@@ -439775,47 +439794,30 @@
   },
   "src/hooks/useClosingScoreAlerts.ts": {
    "path": "src/hooks/useClosingScoreAlerts.ts",
-   "lines": 72,
+   "lines": 139,
    "exports": [
     "function useClosingScoreAlerts"
    ],
    "tables": [
     {
-     "table": "alerts",
+     "table": "vw_closing_score_alerts",
      "op": "select"
-    },
-    {
-     "table": "alerts",
-     "op": "update"
-    },
-    {
-     "table": "alerts",
-     "op": "update"
     }
    ],
    "table_cols": {
-    "alerts": [
+    "vw_closing_score_alerts": [
+     "action_alert",
+     "closing_score",
      "contact_id",
-     "created_at",
-     "dismissed",
-     "id",
+     "contact_name",
+     "measured_at",
+     "previous_score",
      "priority",
-     "title",
-     "type",
-     "user_id"
+     "score_change"
     ]
    },
-   "status_values": [
-    {
-     "field": "type",
-     "value": "closing_score",
-     "kind": "filtra"
-    },
-    {
-     "field": "type",
-     "value": "closing_score",
-     "kind": "filtra"
-    }
+   "errors": [
+    ")\n        .not("
    ],
    "hooks": [
     "useClosingScoreAlerts"
@@ -439824,7 +439826,7 @@
     "staleTime: 5 * 60 * 1000,"
    ],
    "pagination": [
-    "20"
+    "50"
    ]
   },
   "src/hooks/useClosingScoreAlertsView.ts": {
@@ -461881,6 +461883,17 @@
     "mensagemDeErroPix",
     "mostra o motivo da regra devolvido pelo banco",
     "não expõe erro técnico desconhecido"
+   ]
+  },
+  "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx": {
+   "path": "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "useClosingScoreAlerts",
+    "lê a view viva do histórico de score, não a tabela alerts",
+    "mostra apenas o contato que pede ação e ignora quem está saudável",
+    "dispensar remove o alerta da lista e sobrevive ao recarregar"
    ]
   },
   "src/hooks/__tests__/useCommissions.contract.test.tsx": {
@@ -493612,10 +493625,20 @@
   }
  },
  "git": {
-  "sha": "3226cc3123f1b067aaf0457e83fb954d1c686c6e",
+  "sha": "fb6e603531a18697d4999e76ab5364ad5dbf7c55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "fb6e603",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)",
+    "files": [
+     "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+     "src/hooks/useClosingScoreAlerts.ts"
+    ]
+   },
    {
     "sha": "3226cc3",
     "date": "2026-12-13",
@@ -494001,15 +494024,6 @@
      "src/app/__tests__/rage-click-global.test.tsx",
      "src/components/layout/AppLayout.tsx"
     ]
-   },
-   {
-    "sha": "810ef2e",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(types): tipos do Supabase refletem a ficha pessoal criada em 20261208130000 (#699)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494026,10 +494040,6 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "supabase/functions/evolution-webhook/events.ts",
     2
    ],
@@ -494040,6 +494050,14 @@
    [
     "supabase/functions/external-data/index.ts",
     2
+   ],
+   [
+    "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useClosingScoreAlerts.ts",
+    1
    ],
    [
     "src/hooks/useMeuDia.ts",
@@ -494087,10 +494105,6 @@
    ],
    [
     ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "docs/qa/functions-authenticated-allowlist.md",
     1
    ]
   ]

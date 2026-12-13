@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3226cc3123f1b067aaf0457e83fb954d1c686c6e",
+  "commit": "fb6e603531a18697d4999e76ab5364ad5dbf7c55",
   "branch": "main",
-  "data_commit": "2026-12-13T19:55:10-03:00",
+  "data_commit": "2026-12-13T20:24:29-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb6e603",
+    "data": "2026-12-13",
+    "assunto": "fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)"
+   },
    {
     "sha": "3226cc3",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "bb920ce",
     "data": "2026-12-13",
     "assunto": "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)"
-   },
-   {
-    "sha": "505eaab",
-    "data": "2026-12-13",
-    "assunto": "feat(infra): external-data passa a gravar telemetria de queries (SLOs de P95 e 409) (#721)"
    }
   ],
-  "arquivos_mudados_7d": 1320,
+  "arquivos_mudados_7d": 1322,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4928,
-  "arquivos_codigo": 3028,
-  "linhas_codigo": 529199,
+  "arquivos_total": 4929,
+  "arquivos_codigo": 3029,
+  "linhas_codigo": 529363,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 493,
+  "testes": 494,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 183
@@ -703,8 +703,8 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 671,
-   "linhas": 87215
+   "arquivos": 672,
+   "linhas": 87379
   },
   "src/integrations": {
    "arquivos": 3,

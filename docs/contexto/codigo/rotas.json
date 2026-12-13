@@ -389,6 +389,7 @@
     "trigger_channel_effectiveness",
     "trigger_intensity_history",
     "vak_analysis_history",
+    "vw_closing_score_alerts",
     "vw_singu_contact_360"
    ],
    "rpcs": [

@@ -2740,15 +2740,17 @@
    "hooks_exportados": [
     "useClosingScoreAlerts"
    ],
-   "linhas": 72,
+   "linhas": 139,
    "dominio": "hooks",
    "tabelas": [
-    "alerts"
+    "vw_closing_score_alerts"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
+    "useCallback",
+    "useEffect",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -2756,7 +2758,7 @@
    "usado_por_arquivos": [
     "src/components/analytics/ClosingScoreAlertsList.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useClosingScoreAlertsView.ts",
