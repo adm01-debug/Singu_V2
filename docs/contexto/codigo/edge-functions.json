@@ -2974,7 +2974,8 @@
     "src/hooks/useNLPAutoAnalysis.ts"
    ],
    "chamada_por_edges": [
-    "evolution-webhook"
+    "evolution-webhook",
+    "whatsapp-import"
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
@@ -4418,10 +4419,11 @@
   {
    "nome": "whatsapp-import",
    "entrada": "supabase/functions/whatsapp-import/index.ts",
-   "arquivos": 1,
-   "linhas": 190,
+   "arquivos": 2,
+   "linhas": 293,
    "verify_jwt": true,
    "metodos": [
+    "GET",
     "OPTIONS",
     "POST"
    ],
@@ -4439,10 +4441,13 @@
     "SUPABASE_URL"
    ],
    "buckets": [],
-   "chama_edges": [],
+   "chama_edges": [
+    "nlp-analyzer"
+   ],
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "edge-test-harness.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],

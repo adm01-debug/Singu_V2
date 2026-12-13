@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b3a3218064bb126709521538c35ef88fb14f70e7` (2026-12-13T17:43:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa7bc83c375d9bfeac3d76ea997f6e1edf59345a` (2026-12-13T18:30:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2797), SQL (1495), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2798), SQL (1495), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4925 |
-| arquivos_codigo | 3027 |
-| linhas_codigo | 529090 |
+| arquivos_total | 4926 |
+| arquivos_codigo | 3028 |
+| linhas_codigo | 529193 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -530,8 +530,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35897 nós · 58252 arestas · 3710 comunidades · grafo do commit `b3a32180`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_components (402), sonner (388), ref_lib (368), Iniciado e parado no meio (360) (360), framer-motion (320), date-fns (299), lucide-react (297), react-router-dom (295), react (287), useAuth (278)
+- 35901 nós · 58260 arestas · 3659 comunidades · grafo do commit `fa7bc83c`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_components (419), functions/_shared/auth.ts (368), Iniciado e parado no meio (360) (360), ref_types (342), ref_lib (331), ref_hooks (321), framer-motion (314), react (304), useAuth (296), lucide-react (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -539,8 +539,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/app/AppRoutes.tsx (26)
 - supabase/functions/external-data/tables.ts (23)
 - src/components/layout/AppSidebar.tsx (22)
+- .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (20)
-- .github/workflows/ci.yml (19)
 - scripts/automation.config.json (18)
 - docs/qa/security-definer-audit.md (15)
 - tests/rls/security_definer_hardening.sql (14)
@@ -675,6 +675,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `fa7bc83` feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)
 - 2026-12-13 `b3a3218` fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)
 - 2026-12-13 `98721bd` feat(empresas): card de cobertura de redes sociais (#770)
 - 2026-12-13 `55f7a95` feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)
@@ -689,7 +690,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `4d89c32` fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)
 - 2026-12-13 `c7c0fe7` fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)
 - 2026-12-13 `4481155` chore: remove o toggle de densidade legado (substituído pelo global) (#715)
-- 2026-12-13 `de253d2` chore: remove shim de validationSchemas e o secret PROXYCURL sem uso (#717)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

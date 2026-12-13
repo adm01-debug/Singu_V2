@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3a3218064bb126709521538c35ef88fb14f70e7",
+  "commit": "fa7bc83c375d9bfeac3d76ea997f6e1edf59345a",
   "branch": "main",
-  "data_commit": "2026-12-13T17:43:34-03:00",
+  "data_commit": "2026-12-13T18:30:48-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa7bc83",
+    "data": "2026-12-13",
+    "assunto": "feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)"
+   },
    {
     "sha": "b3a3218",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "747028f",
     "data": "2026-12-13",
     "assunto": "feat(revops): permite excluir benchmark salvo na configuracao (#672)"
-   },
-   {
-    "sha": "cc912ab",
-    "data": "2026-12-13",
-    "assunto": "fix(ux): detector de rage click passa a cobrir todas as rotas (#674)"
    }
   ],
-  "arquivos_mudados_7d": 1325,
+  "arquivos_mudados_7d": 1326,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -210,12 +210,12 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 19
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -274,10 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Empresas.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4925,
-  "arquivos_codigo": 3027,
-  "linhas_codigo": 529090,
+  "arquivos_total": 4926,
+  "arquivos_codigo": 3028,
+  "linhas_codigo": 529193,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -739,8 +739,8 @@
    "linhas": 7861
   },
   "supabase/functions": {
-   "arquivos": 246,
-   "linhas": 38669
+   "arquivos": 247,
+   "linhas": 38772
   },
   "tailwind.config.ts": {
    "arquivos": 1,

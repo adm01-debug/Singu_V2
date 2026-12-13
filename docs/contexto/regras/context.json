@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b3a3218064bb126709521538c35ef88fb14f70e7",
+  "sha": "fa7bc83c375d9bfeac3d76ea997f6e1edf59345a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 20:49 UTC",
-  "files_total": 5031,
-  "code_files": 4521,
-  "code_lines": 630477
+  "generated_at": "2026-12-13 21:54 UTC",
+  "files_total": 5032,
+  "code_files": 4522,
+  "code_lines": 630580
  },
  "version": "1.3.2",
- "facts_hash": "ffcc202af4d2ae84",
+ "facts_hash": "a3249056cd421be1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".tsx": 1506,
    ".sql": 1495,
-   ".ts": 1291,
+   ".ts": 1292,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -196963,10 +196963,14 @@
      "SUPABASE_URL"
     ],
     "external": [],
-    "invokes": [],
+    "invokes": [
+     "nlp-analyzer"
+    ],
     "doc": "",
     "errors": [],
-    "side_effects": [],
+    "side_effects": [
+     "invoke("
+    ],
     "webhook_events": [],
     "idempotency": false
    },
@@ -205147,8 +205151,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 246,
-   "lines": 38669,
+   "files": 247,
+   "lines": 38772,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -214569,7 +214573,8 @@
     "src/components/contact-detail/ContactInteractionsTab.tsx",
     "src/hooks/useNLPAutoAnalysis.ts",
     "supabase/functions/evolution-webhook/events.ts",
-    "supabase/functions/evolution-webhook/messages.ts"
+    "supabase/functions/evolution-webhook/messages.ts",
+    "supabase/functions/whatsapp-import/index.ts"
    ],
    "nurturing-runner": [
     "src/hooks/useNurturingExecutions.ts"
@@ -257995,6 +258000,11 @@
     "value": "3"
    },
    {
+    "file": "supabase/functions/whatsapp-import/index.ts",
+    "name": "LIMITE_CONTATOS_ANALISE",
+    "value": "50"
+   },
+   {
     "file": "supabase/functions/zapp-messages-sync/index.ts",
     "name": "FONTE",
     "value": "'zapp-web'"
@@ -300820,6 +300830,10 @@
    {
     "file": "supabase/functions/weekly-digest/index.ts",
     "call": "sendEmail"
+   },
+   {
+    "file": "supabase/functions/whatsapp-import/index.ts",
+    "call": "invoke("
    },
    {
     "file": "supabase/functions/zapp-messages-sync/index.ts",
@@ -486075,7 +486089,7 @@
   },
   "supabase/functions/whatsapp-import/index.ts": {
    "path": "supabase/functions/whatsapp-import/index.ts",
-   "lines": 190,
+   "lines": 213,
    "tables": [
     {
      "table": "contacts",
@@ -486111,6 +486125,9 @@
      "id"
     ]
    },
+   "invokes": [
+    "nlp-analyzer"
+   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -486132,6 +486149,12 @@
      "chain": []
     }
    ],
+   "params": [
+    {
+     "name": "LIMITE_CONTATOS_ANALISE",
+     "value": "50"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -486149,7 +486172,14 @@
      "kind": "escreve"
     }
    ],
+   "side_effects": [
+    "invoke("
+   ],
    "uses_service_role": true
+  },
+  "supabase/functions/whatsapp-import/nlp_trigger_test.ts": {
+   "path": "supabase/functions/whatsapp-import/nlp_trigger_test.ts",
+   "lines": 80
   },
   "supabase/functions/win-loss-analyzer/index.ts": {
    "path": "supabase/functions/win-loss-analyzer/index.ts",
@@ -493564,10 +493594,21 @@
   }
  },
  "git": {
-  "sha": "b3a3218064bb126709521538c35ef88fb14f70e7",
+  "sha": "fa7bc83c375d9bfeac3d76ea997f6e1edf59345a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "fa7bc83",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/whatsapp-import/index.ts",
+     "supabase/functions/whatsapp-import/nlp_trigger_test.ts"
+    ]
+   },
    {
     "sha": "b3a3218",
     "date": "2026-12-13",
@@ -493959,19 +494000,6 @@
      "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
      "supabase/functions/lead-score-threshold-runner/index.ts"
     ]
-   },
-   {
-    "sha": "87e9d6a",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): webhook de nota grava em contact_notes e runbook usa a tabela real (#705)",
-    "files": [
-     "docs/RUNBOOK.md",
-     "supabase/functions/_shared/webhook-dlq-contract_test.ts",
-     "supabase/functions/incoming-webhook/index.ts",
-     "supabase/functions/process-webhook-dlq/destino.ts",
-     "supabase/functions/process-webhook-dlq/dlq-destino_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494004,8 +494032,16 @@
     2
    ],
    [
-    "docs/RUNBOOK.md",
-    2
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-import/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/whatsapp-import/nlp_trigger_test.ts",
+    1
    ],
    [
     "src/components/companies/SocialMediaCoverageCard.tsx",
@@ -494045,14 +494081,6 @@
    ],
    [
     "src/components/admin/barramento/barramentoUi.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useBarramento.contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useBarramento.ts",
     1
    ]
   ]

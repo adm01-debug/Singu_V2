@@ -15423,6 +15423,9 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
+  "supabase/functions/whatsapp-import/nlp_trigger_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/win-loss-analyzer/index.ts": [
    "src/integrations/supabase/types.ts",
    "supabase/functions/_shared/auth.ts",

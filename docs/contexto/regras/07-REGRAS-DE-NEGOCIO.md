@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3a3218064` · branch `main` · 2026-12-13 20:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa7bc83c37` · branch `main` · 2026-12-13 21:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5543,7 +5543,7 @@ _nenhum item encontrado_
 | `SCORE_MINIMO` | `0` | `src/types/discVendedor.ts` |
 | `SCORE_MAXIMO` | `100` | `src/types/discVendedor.ts` |
 | `INTENSIDADE_MINIMA` | `1` | `src/types/gatilhos.ts` |
-| … +94 linhas — lista completa em `context.json` | | |
+| … +95 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6983,6 +6983,7 @@ _nenhum item encontrado_
 | `invoke(` | `supabase/functions/smart-notify/provider_config_test.ts` |
 | `invoke(` | `supabase/functions/sync-social-interests/index.ts` |
 | `sendEmail` | `supabase/functions/weekly-digest/index.ts` |
+| `invoke(` | `supabase/functions/whatsapp-import/index.ts` |
 | `invoke(` | `supabase/functions/zapp-messages-sync/index.ts` |
 | `notify_on_critical` | `supabase/migrations/20260111181309_0d3ec51c-0121-4afe-a635-9223c46d26aa.sql` |
 | `notify_on_warning` | `supabase/migrations/20260111181309_0d3ec51c-0121-4afe-a635-9223c46d26aa.sql` |
