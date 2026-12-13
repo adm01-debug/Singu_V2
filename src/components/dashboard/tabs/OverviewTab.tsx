@@ -14,6 +14,11 @@ import { TopCompaniesCard } from '@/components/dashboard/TopCompaniesCard';
 import { ResumoOperacionalCard } from '@/components/dashboard/ResumoOperacionalCard';
 import type { DashboardStats } from '@/hooks/useDashboardStats';
 import { useDashboardMappedData } from '@/hooks/useDashboardMappedData';
+import type { Tables } from '@/integrations/supabase/types';
+
+type DbContact = Tables<'contacts'>;
+type DbCompany = Tables<'companies'>;
+type DbInteraction = Tables<'interactions'>;
 
 const YourDaySection = lazy(() => import('@/components/dashboard/YourDaySection').then(m => ({ default: m.YourDaySection })));
 const PreContactBriefing = lazy(() => import('@/components/briefing/PreContactBriefing').then(m => ({ default: m.PreContactBriefing })));
@@ -66,8 +71,7 @@ export function OverviewTab({
   recentActivityAnimations,
   topContactAnimations,
   tabDirection,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Raw supabase rows diverge from Contact/Company/Interaction domain types in child components; broader refactor tracked separately
-}: OverviewTabProps & { contacts: any[]; companies: any[]; interactions: any[] }) {
+}: OverviewTabProps & { contacts: DbContact[]; companies: DbCompany[]; interactions: DbInteraction[] }) {
   const { mappedContacts, mappedInteractions } = useDashboardMappedData(contacts, companies, interactions, true);
   const animVariants = {
     initial: { opacity: 0, x: prefersReducedMotion ? 0 : tabDirection * 20 },
@@ -206,7 +210,7 @@ export function OverviewTab({
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <DashboardErrorBoundary sectionName="Saúde do Portfólio">
           <Suspense fallback={<Surface level={1} rounded="lg" className="animate-pulse h-48 w-full" />}>
-            <PortfolioHealthDashboard contacts={contacts} interactions={interactions} compact />
+            <PortfolioHealthDashboard contacts={mappedContacts} interactions={mappedInteractions} compact />
           </Suspense>
         </DashboardErrorBoundary>
         <DashboardErrorBoundary sectionName="Datas Importantes">
