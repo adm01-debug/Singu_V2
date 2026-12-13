@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2528,
- "arestas": 11103,
+ "nos": 2530,
+ "arestas": 11114,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 125
+   "importado_por": 126
   },
   {
    "arquivo": "src/types/index.ts",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
-   "importado_por": 93
+   "importado_por": 94
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -137,11 +137,11 @@
    "importado_por": 37
   },
   {
-   "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 36
+   "arquivo": "src/types/vak.ts",
+   "importado_por": 37
   },
   {
-   "arquivo": "src/types/vak.ts",
+   "arquivo": "src/components/ui/popover.tsx",
    "importado_por": 36
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b0bb05eb9` · branch `main` · 2026-12-13 09:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `210a743ac7` · branch `main` · 2026-12-13 10:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3012,6 +3012,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { name: z.string().min(1).max(64), arguments: z.record(z.unknown()).optional().default({}), }
   ```
+- **bodySchema** (`supabase/functions/nlp-analyzer/index.ts`, z.object, encadeia refine):
+  ```ts
+  { interaction_id: z.string().uuid().optional(), contact_id: z.string().uuid().optional(), user_id: z.string().uuid().optional(), limite: z.number().int().min(1).max(LIMITE_MAXIMO).optional(), }
+  ```
+  - Regras cruzadas (refine): “Informe interaction_id ou contact_id”
 - **Input** (`supabase/functions/objection-context-summary/index.ts`, z.object):
   ```ts
   { objection: z.string().min(3).max(500), category: z.string().max(80).optional(), interactionIds: z.array(z.string().uuid()).min(1).max(8), /** IDs marcados como "Útil" pelo usuário; recebem prioridade no contexto. */ usefulInteractionIds: z.array(z.string().uuid()).max(8).optional(), }
@@ -4929,6 +4934,10 @@ _nenhum item encontrado_
   ```
   userId: string; admin: SupabaseClient; internal: boolean
   ```
+- **textoElegivel(tipo: string, content: string | null, transcription: string | null,)** — `supabase/functions/_shared/nlp/perfil-nlp.ts`
+  ```
+  if (!TIPOS_ANALISAVEIS.includes(tipo)) return false; const texto = transcription || content || ""; return texto.length >= TAMANHO_MINIMO_TEXTO;
+  ```
 - **iguaisEmTempoConstante(a: string, b: string)** — `supabase/functions/_shared/promo-tarefas/assinatura.ts`
   ```
   if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;
@@ -5528,7 +5537,7 @@ _nenhum item encontrado_
 | `SCORE_MINIMO` | `0` | `src/types/discVendedor.ts` |
 | `SCORE_MAXIMO` | `100` | `src/types/discVendedor.ts` |
 | `INTENSIDADE_MINIMA` | `1` | `src/types/gatilhos.ts` |
-| … +88 linhas — lista completa em `context.json` | | |
+| … +91 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6038,7 +6047,6 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useModelosNpsCusto.ts` |
 | 5000 | `src/hooks/useNLPAnalyticsData.ts` |
 | 20 | `src/hooks/useNLPAutoAnalysis.ts` |
-| 200 | `src/hooks/useNLPAutoAnalysis.ts` |
 | 3000 | `src/hooks/useNetworkGraph.ts` |
 | 5000 | `src/hooks/useNetworkGraph.ts` |
 | 1 | `src/hooks/useNextBestAction.ts` |
@@ -6140,7 +6148,8 @@ _nenhum item encontrado_
 | 20 | `src/hooks/useWinLoss.ts` |
 | 200 | `src/hooks/useWinLoss.ts` |
 | 100 | `src/hooks/useYourDay.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| 200 | `src/hooks/useYourDay.ts` |
+| … +81 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6408,6 +6417,7 @@ _nenhum item encontrado_
 | NÃ£o autenticado | `src/components/contact-detail/ContactBehavioralTab.tsx` |
 | Erro ao atualizar estágio | `src/components/contact-detail/ContactDetailHeader.tsx` |
 | Erro ao registrar interação | `src/components/contact-detail/ContactInteractionsTab.tsx` |
+| Não foi possível analisar o histórico | `src/components/contact-detail/ContactInteractionsTab.tsx` |
 | Erro ao marcar como duplicado | `src/components/contact-detail/DuplicateManagementPanel.tsx` |
 | Erro ao remover flag de duplicação | `src/components/contact-detail/DuplicateManagementPanel.tsx` |
 | Erro ao aceitar | `src/components/contact-detail/LifeEventsTab.tsx` |
@@ -6445,8 +6455,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| Não foi possível copiar | `src/components/context-menu/QuickActionsMenu.tsx` |
-| … +1068 linhas — lista completa em `context.json` | |
+| … +1069 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6490,7 +6499,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4872 testes em 432 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4885 testes em 433 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6598,6 +6607,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/companyQuickActions.test.ts` | 13 | validarAtividade · exige vendedor · exige resumo mínimo em ligação · aceita ligação válida sem follow-up … |
 | `src/hooks/__tests__/useManagementPanel.test.ts` | 13 | parseExecutiveKpis · normaliza o payload real, mantendo nulos onde o banco devolve null · não quebra com entrada inválida · converte número vindo como texto (numeric do Postgres) … |
 | `src/lib/__tests__/carnegieMessageReview.test.ts` | 13 | revisarMensagemCarnegie · devolve null para texto vazio ou só com espaços · não inventa nota quando o texto não traz nenhum sinal · aponta ordens diretas e conta como ponto de atenção … |
+| `src/lib/__tests__/nlpPerfilContract.test.ts` | 13 | perfil NLP - VAK · detecta sistema visual predominante em texto com predicados visuais · distribui os scores em percentual e calcula confianca limitada a 100 · texto sem predicados nao elege sistema secundario … |
 | `src/test/providers.test.ts` | 13 | Provider Hierarchy Guard · validateProviderOrder · deve aceitar a ordem correta sem violações · deve detectar AuthProvider sem BrowserRouter acima … |
 | `scripts/check-backend-linter-baseline.test.mjs` | 12 | o teto do script é o documentado em linter-baseline.md · no teto: aprova e mostra a comparação · acima do teto: exit 1 com a contagem no stderr · abaixo do teto: aprova e avisa para apertar o ratchet … |
 | `scripts/ci/check-claude-md-integrity.test.mjs` | 12 | passa sem alteração nenhuma no working tree · reprova quando AGENTS.md é apagado · reprova quando uma seção obrigatória desaparece (título alterado) · reprova quando o conjunto (AGENTS.md + docs/agentes/) encolhe mais de 30% … |
@@ -6793,8 +6803,7 @@ _nenhum item encontrado_
 | `src/app/__tests__/rotas-protegidas.test.ts` | 4 | AppRoutes: guarda de rota · encontra as rotas do arquivo · nenhuma rota autenticada fica sem guarda · /eventos esta protegida |
 | `src/components/analytics/DataHealthWidget.contract.test.tsx` | 4 | Contrato agregado da saúde dos dados · converte a escala de 0 a 10 e mostra os totais reais sem inventar tabelas · distingue pontuação ausente de zero real · distingue ausência de métricas de falha na consulta |
 | `src/components/analytics/__tests__/churnAcaoRecomendada.test.ts` | 4 | PLANO_POR_RISCO (REV-035) · cobre os quatro niveis de risco que useChurnPrediction produz · usa somente prioridades e tipos que as CHECK constraints de tasks aceitam · da prazo mais curto para risco maior |
-| `src/components/carnegie/__tests__/MessageReviewPanel.test.tsx` | 4 | MessageReviewPanel · começa vazio, com o botão desabilitado · mensagem sem problema não mostra ponto de atenção nem nota inventada · aponta os problemas e aplica a versão sugerida ao rascunho |
-| … +132 linhas — lista completa em `context.json` | | |
+| … +133 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6891,6 +6900,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useLeadScoring.ts` |
 | `invoke(` | `src/hooks/useLuxIntelligence.ts` |
 | `invoke(` | `src/hooks/useMeetingSummary.ts` |
+| `invoke(` | `src/hooks/useNLPAutoAnalysis.ts` |
 | `invoke(` | `src/hooks/useNextBestAction.ts` |
 | `notify_churn_risk` | `src/hooks/useNotifications.ts` |
 | `notify_contact_birthday` | `src/hooks/useNotifications.ts` |
@@ -6954,6 +6964,7 @@ _nenhum item encontrado_
 | `notify_on_critical` | `supabase/functions/check-health-alerts/index.ts` |
 | `notify_on_warning` | `supabase/functions/check-health-alerts/index.ts` |
 | `sendWhatsAppAudio` | `supabase/functions/evolution-api/index.ts` |
+| `invoke(` | `supabase/functions/evolution-webhook/events.ts` |
 | `invoke(` | `supabase/functions/evolution-webhook/messages.ts` |
 | `invoke(` | `supabase/functions/lead-score-cron/index.ts` |
 | `notify` | `supabase/functions/lead-score-threshold-runner/index.ts` |
@@ -7328,4 +7339,4 @@ _nenhum item encontrado_
 | * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Limite máximo absoluto de passagens retornadas (requisito: até 5). */ | `src/lib/insights/pickTopPassages.ts` |
 | 1024 * 1024) { accessibleToast.error('A imagem deve ter no maximo 2 MB'); return; } | `src/pages/Configuracoes.tsx` |
-| … +300 linhas — lista completa em `context.json` | |
+| … +302 linhas — lista completa em `context.json` | |

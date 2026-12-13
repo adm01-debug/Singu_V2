@@ -1119,6 +1119,7 @@
     "lux-trigger",
     "meeting-summary",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -2476,6 +2477,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "tabelas": [
@@ -3839,6 +3841,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "tabelas": [
@@ -4029,6 +4032,7 @@
     "ai-writing-assistant",
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access",
     "voice-to-text"
    ],
@@ -4287,7 +4291,7 @@
    "modulo": "components/contact-detail",
    "arquivos": 137,
    "testes": 8,
-   "linhas": 20042,
+   "linhas": 20079,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4513,6 +4517,7 @@
     "lead-scorer",
     "meeting-summary",
     "next-best-action",
+    "nlp-analyzer",
     "social-events-detector",
     "social-profile-scraper",
     "sync-social-interests",
@@ -4640,7 +4645,8 @@
    "diretos": {
     "edges": [
      "conversation-analyzer",
-     "disc-analyzer"
+     "disc-analyzer",
+     "nlp-analyzer"
     ],
     "tabelas": [
      "brain_dominance_analysis",
@@ -5395,6 +5401,7 @@
     "check-health-alerts",
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "smart-notify",
     "smart-reminders",
     "validate-access",
@@ -6689,6 +6696,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access",
     "voice-to-text"
    ],
@@ -7466,6 +7474,7 @@
     "conversation-coaching-digest",
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "tabelas": [
@@ -8027,6 +8036,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -9363,6 +9373,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -10870,6 +10881,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access",
     "voice-to-text"
    ],
@@ -13380,7 +13392,7 @@
    "modulo": "hooks",
    "arquivos": 507,
    "testes": 30,
-   "linhas": 69864,
+   "linhas": 69727,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15444,6 +15456,7 @@
     "lux-trigger",
     "meeting-summary",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "playbook-generator",
     "playbook-recommender",
@@ -16028,6 +16041,7 @@
      "lux-trigger",
      "meeting-summary",
      "next-best-action",
+     "nlp-analyzer",
      "nurturing-runner",
      "playbook-generator",
      "playbook-recommender",
@@ -17076,6 +17090,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "tabelas": [
@@ -17261,7 +17276,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 21,
+   "testes": 22,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -18702,6 +18717,7 @@
     "lux-trigger",
     "meeting-summary",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -20243,6 +20259,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "tabelas": [
@@ -20386,6 +20403,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "tabelas": [

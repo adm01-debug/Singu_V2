@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 476,
+ "total": 477,
  "por_tipo": {
   "contrato": 62,
   "e2e": 12,
   "pytest": 25,
-  "unit": 374
+  "unit": 375
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 239
+   "arquivos": 240
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3454,6 +3454,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/__tests__/nlpPerfilContract.test.ts",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "supabase/functions/_shared/nlp/perfil-nlp.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/__tests__/providerGuard.test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -4765,6 +4774,7 @@
   "src/types/vak.ts": 1,
   "supabase/functions/_shared/carteira-admin-schema.ts": 1,
   "supabase/functions/_shared/lead-score-contract.ts": 1,
+  "supabase/functions/_shared/nlp/perfil-nlp.ts": 1,
   "supabase/functions/_shared/push.ts": 1,
   "supabase/functions/_shared/queue-claim.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 2,
@@ -5387,6 +5397,7 @@
    "meeting-summary",
    "mql-evaluator",
    "next-best-action",
+   "nlp-analyzer",
    "nurturing-runner",
    "objection-context-summary",
    "objection-handler",

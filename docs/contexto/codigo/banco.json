@@ -19076,6 +19076,7 @@
     "health",
     "health-aggregate",
     "mcp-server",
+    "nlp-analyzer",
     "system-health",
     "whatsapp-import"
    ],
@@ -28766,6 +28767,7 @@
     "lux-webhook",
     "mcp-server",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "revops-snapshot-builder",
@@ -41785,7 +41787,9 @@
     "so_no_types": []
    },
    "usada_no_front": 4,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "nlp-analyzer"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -48639,7 +48643,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 58,
+   "usada_no_front": 57,
    "usada_em_edges": [
     "_shared",
     "abm-account-scorer",
@@ -48659,6 +48663,7 @@
     "mcp-server",
     "meeting-summary",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-context-summary",
     "rfm-analyzer",
@@ -55790,7 +55795,9 @@
     "so_no_types": []
    },
    "usada_no_front": 8,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "nlp-analyzer"
+   ],
    "triggers": [
     "tr_sync_meta_to_contact"
    ],
@@ -86314,7 +86321,9 @@
     "so_no_types": []
    },
    "usada_no_front": 12,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "nlp-analyzer"
+   ],
    "triggers": [
     "tr_sync_vak_to_contact"
    ],

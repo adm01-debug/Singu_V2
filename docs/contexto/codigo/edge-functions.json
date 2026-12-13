@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 122,
+ "total": 123,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -86,6 +86,7 @@
   "supabase/functions/_shared/lead-score-contract.ts",
   "supabase/functions/_shared/lead-score-cron-contract_test.ts",
   "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
+  "supabase/functions/_shared/nlp/perfil-nlp.ts",
   "supabase/functions/_shared/notification-delivery.ts",
   "supabase/functions/_shared/notification-delivery_test.ts",
   "supabase/functions/_shared/pagination.ts",
@@ -1909,7 +1910,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 5,
-   "linhas": 722,
+   "linhas": 740,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1932,6 +1933,7 @@
    "chama_edges": [
     "crm-automation-monitor",
     "disc-analyzer",
+    "nlp-analyzer",
     "social-behavior-analyzer",
     "voice-to-text"
    ],
@@ -2921,6 +2923,45 @@
     "src/hooks/useNextBestAction.ts"
    ],
    "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "nlp-analyzer",
+   "entrada": "supabase/functions/nlp-analyzer/index.ts",
+   "arquivos": 1,
+   "linhas": 329,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "companies",
+    "contacts",
+    "emotional_states_history",
+    "interactions",
+    "metaprogram_analysis",
+    "vak_analysis_history"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "perfil-nlp.ts",
+    "rate-limit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "src/hooks/useNLPAutoAnalysis.ts"
+   ],
+   "chamada_por_edges": [
+    "evolution-webhook"
+   ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0

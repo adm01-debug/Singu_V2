@@ -2890,6 +2890,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useContactDetail.ts",
    "src/hooks/useContacts.ts",
+   "src/hooks/useNLPAutoAnalysis.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts",
@@ -10779,7 +10780,8 @@
   ],
   "src/hooks/useEmotionalStates.ts": [
    "src/data/nlpAdvancedData.ts",
-   "src/types/nlp-advanced.ts"
+   "src/types/nlp-advanced.ts",
+   "supabase/functions/_shared/nlp/perfil-nlp.ts"
   ],
   "src/hooks/useEmotionalTrend.ts": [
    "src/lib/externalData.ts"
@@ -11252,7 +11254,8 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
-   "src/types/metaprograms.ts"
+   "src/types/metaprograms.ts",
+   "supabase/functions/_shared/nlp/perfil-nlp.ts"
   ],
   "src/hooks/useMetasPessoais.ts": [
    "src/hooks/useAuth.tsx",
@@ -11992,7 +11995,8 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
-   "src/types/vak.ts"
+   "src/types/vak.ts",
+   "supabase/functions/_shared/nlp/perfil-nlp.ts"
   ],
   "src/hooks/useValidationQueue.ts": [
    "src/hooks/useAuth.tsx",
@@ -14623,6 +14627,12 @@
   "supabase/functions/_shared/lead-score-cron-contract_test.ts": [
    "supabase/functions/_shared/edge-test-harness.ts"
   ],
+  "supabase/functions/_shared/nlp/perfil-nlp.ts": [
+   "src/data/nlpAdvancedData.ts",
+   "src/types/metaprograms.ts",
+   "src/types/nlp-advanced.ts",
+   "src/types/vak.ts"
+  ],
   "supabase/functions/_shared/notification-delivery.ts": [
    "supabase/functions/_shared/best-effort-write.ts"
   ],
@@ -15157,6 +15167,11 @@
    "supabase/functions/_shared/fetch-utils.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validate.ts"
+  ],
+  "supabase/functions/nlp-analyzer/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/nlp/perfil-nlp.ts",
+   "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/nurturing-runner/index.ts": [
    "supabase/functions/_shared/admin-guard.ts",

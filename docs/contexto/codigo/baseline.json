@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b0bb05eb9367a3ffbd224f8039b8ebfffc6af3f",
+  "commit": "210a743ac732a11e0c440bd2b4aa2aef02092e5b",
   "branch": "main",
-  "data_commit": "2026-12-13T06:03:19-03:00",
+  "data_commit": "2026-12-13T06:39:18-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "210a743",
+    "data": "2026-12-13",
+    "assunto": "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)"
+   },
    {
     "sha": "4b0bb05",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "f5729a8",
     "data": "2026-12-13",
     "assunto": "fix(edge): send-sms-campaign nao mais descarta falha ao gravar status dos destinatarios (#708)"
-   },
-   {
-    "sha": "289fd2f",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): pixel de intencao passa a responder CORS para o site do cliente (#709)"
    }
   ],
-  "arquivos_mudados_7d": 1312,
+  "arquivos_mudados_7d": 1319,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 173
+    "mudancas": 174
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 123
+    "mudancas": 124
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -286,16 +286,16 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/orphan-modules-baseline.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4893,
-  "arquivos_codigo": 3001,
-  "linhas_codigo": 523259,
+  "arquivos_total": 4896,
+  "arquivos_codigo": 3004,
+  "linhas_codigo": 523789,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -320,11 +320,11 @@
   "modulos": 177,
   "componentes": 1309,
   "hooks": 521,
-  "edge_functions": 122,
+  "edge_functions": 123,
   "tabelas": 588,
   "migrations": 1279,
   "cron_jobs": 55,
-  "testes": 476,
+  "testes": 477,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -684,7 +684,7 @@
   },
   "src/components": {
    "arquivos": 1246,
-   "linhas": 178377
+   "linhas": 178414
   },
   "src/config": {
    "arquivos": 1,
@@ -704,15 +704,15 @@
   },
   "src/hooks": {
    "arquivos": 663,
-   "linhas": 85461
+   "linhas": 85324
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70148
   },
   "src/lib": {
-   "arquivos": 144,
-   "linhas": 12056
+   "arquivos": 145,
+   "linhas": 12146
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 7861
   },
   "supabase/functions": {
-   "arquivos": 234,
-   "linhas": 35319
+   "arquivos": 236,
+   "linhas": 35859
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -902,7 +902,7 @@
   }
  ],
  "qualidade": {
-  "any": 33,
+  "any": 35,
   "console_log": 202,
   "ts_ignore": 2,
   "eslint_disable": 1,

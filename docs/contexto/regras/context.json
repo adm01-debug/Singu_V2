@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4b0bb05eb9367a3ffbd224f8039b8ebfffc6af3f",
+  "sha": "210a743ac732a11e0c440bd2b4aa2aef02092e5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 09:21 UTC",
-  "files_total": 4999,
-  "code_files": 4490,
-  "code_lines": 622766
+  "generated_at": "2026-12-13 10:10 UTC",
+  "files_total": 5002,
+  "code_files": 4493,
+  "code_lines": 623296
  },
  "version": "1.3.2",
- "facts_hash": "83b952c6daa6c1b7",
+ "facts_hash": "c141dffa59e17eff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".tsx": 1497,
    ".sql": 1490,
-   ".ts": 1274,
+   ".ts": 1277,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -189411,6 +189411,7 @@
      "ai-writing-assistant",
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "objection-handler",
      "smart-notify",
      "system-health",
@@ -189682,6 +189683,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access",
@@ -189867,6 +189869,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "validate-access",
      "voice-to-text"
@@ -189915,6 +189918,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "template-success-notifications",
@@ -189970,6 +189974,7 @@
      "email_finder_results",
      "email_thread_summaries",
      "email_verifications",
+     "emotional_states_history",
      "eq_analysis_history",
      "error_logs",
      "favorites",
@@ -190029,6 +190034,7 @@
      "generate-offer-suggestions",
      "intent-aggregator",
      "lux-trigger",
+     "nlp-analyzer",
      "playbook-generator",
      "playbook-recommender",
      "sync-social-interests",
@@ -190041,7 +190047,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 335
+    "deps_count": 336
    },
    {
     "path": "",
@@ -190084,6 +190090,7 @@
      "email_finder_results",
      "email_thread_summaries",
      "email_verifications",
+     "emotional_states_history",
      "eq_analysis_history",
      "error_logs",
      "favorites",
@@ -190143,6 +190150,7 @@
      "generate-offer-suggestions",
      "intent-aggregator",
      "lux-trigger",
+     "nlp-analyzer",
      "playbook-generator",
      "playbook-recommender",
      "sync-social-interests",
@@ -190155,7 +190163,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 335
+    "deps_count": 336
    },
    {
     "path": "",
@@ -190184,6 +190192,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access"
@@ -190408,6 +190417,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "validate-access",
      "voice-to-text"
@@ -190520,6 +190530,7 @@
      "disc-analyzer",
      "intent-aggregator",
      "lux-trigger",
+     "nlp-analyzer",
      "smart-notify",
      "validate-access",
      "voice-to-text"
@@ -190557,7 +190568,7 @@
      "upsert_company_address_por_id",
      "vincular_empresa_grupo"
     ],
-    "deps_count": 280
+    "deps_count": 281
    },
    {
     "path": "",
@@ -190587,6 +190598,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access"
@@ -190625,6 +190637,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access"
@@ -190667,6 +190680,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access",
@@ -190677,7 +190691,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -190708,6 +190722,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "validate-access",
      "voice-to-text"
@@ -190855,6 +190870,7 @@
      "disc-analyzer",
      "ficha360-conversation-summary",
      "next-best-action",
+     "nlp-analyzer",
      "smart-notify",
      "social-profile-scraper",
      "validate-access",
@@ -190864,7 +190880,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 247
+    "deps_count": 250
    },
    {
     "path": "",
@@ -190955,6 +190971,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "validate-access",
      "voice-to-text"
@@ -191029,6 +191046,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access"
@@ -191036,7 +191054,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -191107,6 +191125,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access",
@@ -191150,6 +191169,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "validate-access",
      "voice-to-text"
@@ -191246,6 +191266,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access",
@@ -191257,7 +191278,7 @@
      "track_email_click",
      "track_email_open"
     ],
-    "deps_count": 230
+    "deps_count": 231
    },
    {
     "path": "",
@@ -191585,6 +191606,7 @@
      "ai-writing-assistant",
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "objection-handler",
      "smart-notify",
      "system-health",
@@ -191662,6 +191684,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access",
@@ -191877,6 +191900,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "validate-access"
     ],
     "rpc_transitive": [
@@ -192655,13 +192679,14 @@
      "detect-new-device",
      "disc-analyzer",
      "lead-scorer",
+     "nlp-analyzer",
      "validate-access"
     ],
     "rpc_transitive": [
      "has_role",
      "persist_lead_score_results"
     ],
-    "deps_count": 131
+    "deps_count": 132
    },
    {
     "path": "/contatos",
@@ -192694,6 +192719,7 @@
     "invokes_transitive": [
      "detect-new-device",
      "disc-analyzer",
+     "nlp-analyzer",
      "smart-notify",
      "system-health",
      "validate-access",
@@ -192704,7 +192730,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 229
+    "deps_count": 230
    },
    {
     "path": "/contatos/:id",
@@ -192842,6 +192868,7 @@
      "lux-trigger",
      "meeting-summary",
      "next-best-action",
+     "nlp-analyzer",
      "playbook-generator",
      "playbook-recommender",
      "smart-notify",
@@ -192864,7 +192891,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 515
+    "deps_count": 516
    },
    {
     "path": "/survey/:token",
@@ -194869,6 +194896,33 @@
      "AI returned malformed JSON in tool call arguments: ${String(toolCall.function.arguments).slice(0, 120)}",
      "Não foi possível persistir a próxima ação"
     ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "nlp-analyzer",
+    "file": "supabase/functions/nlp-analyzer/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "companies",
+     "contacts",
+     "emotional_states_history",
+     "interactions",
+     "metaprogram_analysis",
+     "vak_analysis_history"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================== nlp-analyzer Analisa uma interacao (ou o historico de um contato) e grava VAK, metaprogramas e estado emocional. Antes esta analise so existia no navegador (`useNLPAutoAnalysis`), entao toda interacao importada por WhatsApp/telefonia nunca era analisada …",
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -202631,7 +202685,7 @@
   {
    "module": "src/components",
    "files": 1246,
-   "lines": 178377,
+   "lines": 178414,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203097,7 +203151,7 @@
   {
    "module": "src/hooks",
    "files": 663,
-   "lines": 85461,
+   "lines": 85324,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -203556,8 +203610,8 @@
   },
   {
    "module": "src/lib",
-   "files": 144,
-   "lines": 12056,
+   "files": 145,
+   "lines": 12146,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -204113,8 +204167,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 234,
-   "lines": 35319,
+   "files": 236,
+   "lines": 35859,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -204170,6 +204224,7 @@
     "email_logs",
     "email_thread_summaries",
     "email_verifications",
+    "emotional_states_history",
     "external_data_audit_log",
     "favorite_templates",
     "feature_flags",
@@ -204203,6 +204258,7 @@
     "mcp_tool_calls",
     "meeting_summaries",
     "messages",
+    "metaprogram_analysis",
     "migration_password_reset_log",
     "mql_classifications",
     "mql_criteria",
@@ -204250,6 +204306,7 @@
     "trigger_usage_history",
     "user_known_devices",
     "user_roles",
+    "vak_analysis_history",
     "validation_queue",
     "weekly_report_settings",
     "weekly_reports",
@@ -204294,14 +204351,14 @@
     "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac, verifyStripeSignature, verifyGithubSignature, NativeSignatureProvider, detectSignatureProvider",
     "write-error.ts: databaseWriteError",
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
+    "perfil-nlp.ts: TAMANHO_MINIMO_TEXTO, TIPOS_ANALISAVEIS, textoElegivel, normalizarTexto, analisarVAK, EixoMetaprograma",
     "api.ts: criarHandlerApi",
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, ResultadoAssinatura",
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
     "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
     "eventos.ts: Envelope, EnvelopeSchema, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho",
     "http.ts: json, UUID, lerPostAssinado",
-    "inbox.ts: criarHandlerInbox",
-    "sql-guard.ts: ResultadoGuard, temOrNoNivelPrincipal, predicadoDoUsuario, validarSqlGerado"
+    "inbox.ts: criarHandlerInbox"
    ],
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
@@ -204324,7 +204381,9 @@
     "npm:zod@3.23.8"
    ],
    "imports_modules": [
-    "src/integrations"
+    "src/data",
+    "src/integrations",
+    "src/types"
    ],
    "file_list": [
     "supabase/functions/_shared/abm-scoring.ts",
@@ -204398,6 +204457,7 @@
     "supabase/functions/_shared/write-error.ts",
     "supabase/functions/_shared/write-error_test.ts",
     "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
+    "supabase/functions/_shared/nlp/perfil-nlp.ts",
     "supabase/functions/_shared/promo-tarefas/api.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -204405,8 +204465,7 @@
     "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "supabase/functions/_shared/promo-tarefas/http.ts",
     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-    "supabase/functions/abm-account-scorer/index.ts",
-    "supabase/functions/abm-whitespace-analyzer/index.ts"
+    "supabase/functions/abm-account-scorer/index.ts"
    ]
   },
   {
@@ -205178,7 +205237,8 @@
      "supabase/functions/whatsapp-import/index.ts"
     ],
     "update": [
-     "src/hooks/useNLPAutoAnalysis.ts"
+     "src/hooks/useNLPAutoAnalysis.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ]
    },
    "company_addresses": {
@@ -205673,6 +205733,7 @@
      "supabase/functions/lead-scorer/index.ts",
      "supabase/functions/mcp-server/index.ts",
      "supabase/functions/next-best-action/index.ts",
+     "supabase/functions/nlp-analyzer/index.ts",
      "supabase/functions/nurturing-runner/index.ts",
      "supabase/functions/objection-handler/index.ts",
      "supabase/functions/revops-snapshot-builder/index.ts",
@@ -205710,7 +205771,8 @@
      "supabase/functions/disc-analyzer/index.ts",
      "supabase/functions/evolution-webhook/events.ts",
      "supabase/functions/evolution-webhook/messages.ts",
-     "supabase/functions/lead-score-threshold-runner/index.ts"
+     "supabase/functions/lead-score-threshold-runner/index.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ],
     "insert": [
      "src/hooks/useBulkImport.ts",
@@ -206227,10 +206289,12 @@
      "src/components/nlp/NLPConversionMetrics.tsx",
      "src/components/nlp/NLPEvolutionTimeline.tsx",
      "src/hooks/useNLPAnalyticsData.ts",
-     "src/hooks/useNLPAutoAnalysis.ts"
+     "src/hooks/useNLPAutoAnalysis.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ],
     "insert": [
-     "src/hooks/useNLPAutoAnalysis.ts"
+     "src/hooks/useNLPAutoAnalysis.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ]
    },
    "entity_relationships": {
@@ -206617,7 +206681,6 @@
      "src/hooks/useInboundActivityHeatmap.ts",
      "src/hooks/useInteractions.ts",
      "src/hooks/useInteractionsRpc.ts",
-     "src/hooks/useNLPAutoAnalysis.ts",
      "src/hooks/useNetworkGraph.ts",
      "src/hooks/useNotifications.ts",
      "src/hooks/usePreContactBriefing.ts",
@@ -206643,6 +206706,7 @@
      "supabase/functions/demand-forecast/index.ts",
      "supabase/functions/detect-churn-risk/index.ts",
      "supabase/functions/email-thread-summary/index.ts",
+     "supabase/functions/evolution-webhook/events.ts",
      "supabase/functions/evolution-webhook/messages.ts",
      "supabase/functions/generate-behavioral-profile/index.ts",
      "supabase/functions/generate-offer-suggestions/index.ts",
@@ -206651,6 +206715,7 @@
      "supabase/functions/mcp-server/index.ts",
      "supabase/functions/meeting-summary/index.ts",
      "supabase/functions/next-best-action/index.ts",
+     "supabase/functions/nlp-analyzer/index.ts",
      "supabase/functions/objection-context-summary/index.ts",
      "supabase/functions/rfm-analyzer/index.ts",
      "supabase/functions/smart-reminders/index.ts",
@@ -206930,10 +206995,12 @@
      "src/hooks/useMetaprogramAnalysis.ts",
      "src/hooks/useNLPAutoAnalysis.ts",
      "src/hooks/usePortfolioCompatibility.ts",
-     "src/lib/contactBehaviorAudit.ts"
+     "src/lib/contactBehaviorAudit.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ],
     "insert": [
-     "src/hooks/useMetaprogramAnalysis.ts"
+     "src/hooks/useMetaprogramAnalysis.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ],
     "delete": [
      "src/hooks/useMetaprogramAnalysis.ts"
@@ -208098,13 +208165,15 @@
      "src/hooks/usePortfolioCompatibility.ts",
      "src/hooks/usePreContactBriefing.ts",
      "src/hooks/useVAKAnalysis.ts",
-     "src/lib/contactBehaviorAudit.ts"
+     "src/lib/contactBehaviorAudit.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ],
     "update": [
      "src/hooks/useNLPAnalysisValidation.ts"
     ],
     "insert": [
-     "src/hooks/useVAKAnalysis.ts"
+     "src/hooks/useVAKAnalysis.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
     ],
     "delete": [
      "src/hooks/useVAKAnalysis.ts"
@@ -209575,6 +209644,7 @@
     "contact_id",
     "created_at",
     "emotional_state",
+    "interaction_id",
     "user_id"
    ],
    "entity_relationships": [
@@ -210167,6 +210237,7 @@
     "external_words",
     "general_score",
     "id",
+    "interaction_id",
     "internal_score",
     "internal_words",
     "is_validated",
@@ -211174,6 +211245,7 @@
     "digital_score",
     "digital_words",
     "id",
+    "interaction_id",
     "is_validated",
     "kinesthetic_score",
     "kinesthetic_words",
@@ -212131,6 +212203,7 @@
     "supabase/functions/mcp-server/index.ts",
     "supabase/functions/mql-evaluator/index.ts",
     "supabase/functions/next-best-action/index.ts",
+    "supabase/functions/nlp-analyzer/index.ts",
     "supabase/functions/nurturing-runner/index.ts",
     "supabase/functions/objection-handler/index.ts",
     "supabase/functions/process-behavioral-regen-queue/index.ts",
@@ -212281,6 +212354,7 @@
     "supabase/functions/meeting-summary/index.ts",
     "supabase/functions/mql-evaluator/index.ts",
     "supabase/functions/next-best-action/index.ts",
+    "supabase/functions/nlp-analyzer/index.ts",
     "supabase/functions/nurturing-runner/index.ts",
     "supabase/functions/objection-context-summary/index.ts",
     "supabase/functions/objection-handler/index.ts",
@@ -213486,6 +213560,12 @@
    ],
    "next-best-action": [
     "src/hooks/useNextBestAction.ts"
+   ],
+   "nlp-analyzer": [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "src/hooks/useNLPAutoAnalysis.ts",
+    "supabase/functions/evolution-webhook/events.ts",
+    "supabase/functions/evolution-webhook/messages.ts"
    ],
    "nurturing-runner": [
     "src/hooks/useNurturingExecutions.ts"
@@ -217057,6 +217137,18 @@
     "body": "{ name: z.string().min(1).max(64), arguments: z.record(z.unknown()).optional().default({}), }",
     "refines": [],
     "chain": []
+   },
+   {
+    "file": "supabase/functions/nlp-analyzer/index.ts",
+    "name": "bodySchema",
+    "kind": "object",
+    "body": "{ interaction_id: z.string().uuid().optional(), contact_id: z.string().uuid().optional(), user_id: z.string().uuid().optional(), limite: z.number().int().min(1).max(LIMITE_MAXIMO).optional(), }",
+    "refines": [
+     "Informe interaction_id ou contact_id"
+    ],
+    "chain": [
+     "refine"
+    ]
    },
    {
     "file": "supabase/functions/objection-context-summary/index.ts",
@@ -220743,6 +220835,10 @@
    {
     "file": "src/components/contact-detail/ContactInteractionsTab.tsx",
     "msg": "Erro ao registrar interação"
+   },
+   {
+    "file": "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "msg": "Não foi possível analisar o histórico"
    },
    {
     "file": "src/components/contact-detail/DuplicateManagementPanel.tsx",
@@ -226827,6 +226923,14 @@
    {
     "file": "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
     "text": "F/S5: quando o provedor não confirma, o resumo semanal não pode voltar como"
+   },
+   {
+    "file": "supabase/functions/_shared/nlp/perfil-nlp.ts",
+    "text": "Antes vivia apenas dentro dos hooks, o que impedia analisar"
+   },
+   {
+    "file": "supabase/functions/_shared/nlp/perfil-nlp.ts",
+    "text": "Apenas tipos de interacao com texto conversacional."
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/api.ts",
@@ -256345,6 +256449,11 @@
     "value": "\"#4D96FF\""
    },
    {
+    "file": "supabase/functions/_shared/nlp/perfil-nlp.ts",
+    "name": "TAMANHO_MINIMO_TEXTO",
+    "value": "100"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "name": "JANELA_SEGUNDOS",
     "value": "300"
@@ -256548,6 +256657,16 @@
     "file": "supabase/functions/lead-scorer/index.ts",
     "name": "MAX_SWEEP_PAGES",
     "value": "50"
+   },
+   {
+    "file": "supabase/functions/nlp-analyzer/index.ts",
+    "name": "LIMITE_PADRAO",
+    "value": "50"
+   },
+   {
+    "file": "supabase/functions/nlp-analyzer/index.ts",
+    "name": "LIMITE_MAXIMO",
+    "value": "200"
    },
    {
     "file": "supabase/functions/objection-context-summary/index.ts",
@@ -274465,6 +274584,12 @@
     "name": "resolveValidationOwner",
     "params": "req: Request, requestedUserId: string | undefined, contactId: string | null | undefined,",
     "body": "userId: string; admin: SupabaseClient; internal: boolean"
+   },
+   {
+    "file": "supabase/functions/_shared/nlp/perfil-nlp.ts",
+    "name": "textoElegivel",
+    "params": "tipo: string, content: string | null, transcription: string | null,",
+    "body": "if (!TIPOS_ANALISAVEIS.includes(tipo)) return false; const texto = transcription || content || \"\"; return texto.length >= TAMANHO_MINIMO_TEXTO;"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -293961,6 +294086,58 @@
     "name": "deve agrupar logs quando solicitado"
    },
    {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "perfil NLP - VAK"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "detecta sistema visual predominante em texto com predicados visuais"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "distribui os scores em percentual e calcula confianca limitada a 100"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "texto sem predicados nao elege sistema secundario"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "perfil NLP - metaprogramas"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "conta palavras-chave por eixo e preserva a palavra detectada"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "confianca media dos seis eixos fica entre 0 e 95"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "perfil NLP - estado emocional"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "identifica estado a partir das palavras e devolve a palavra que disparou"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "texto neutro fica em neutral com confianca zero"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "perfil NLP - elegibilidade da interacao"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "aceita apenas tipos conversacionais"
+   },
+   {
+    "file": "src/lib/__tests__/nlpPerfilContract.test.ts",
+    "name": "exige texto com o tamanho minimo, dando preferencia a transcricao"
+   },
+   {
     "file": "src/lib/__tests__/providerGuard.test.ts",
     "name": "Provider Guard & Hierarchy"
    },
@@ -297745,6 +297922,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/hooks/useNLPAutoAnalysis.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/useNextBestAction.ts",
     "call": "invoke("
    },
@@ -297995,6 +298176,10 @@
    {
     "file": "supabase/functions/evolution-api/index.ts",
     "call": "sendWhatsAppAudio"
+   },
+   {
+    "file": "supabase/functions/evolution-webhook/events.ts",
+    "call": "invoke("
    },
    {
     "file": "supabase/functions/evolution-webhook/messages.ts",
@@ -345849,10 +346034,6 @@
     "limit": "20"
    },
    {
-    "file": "src/hooks/useNLPAutoAnalysis.ts",
-    "limit": "200"
-   },
-   {
     "file": "src/hooks/useNetworkGraph.ts",
     "limit": "3000"
    },
@@ -360484,6 +360665,7 @@
    "supabase/functions/mcp-server/index.ts",
    "supabase/functions/mql-evaluator/index.ts",
    "supabase/functions/next-best-action/index.ts",
+   "supabase/functions/nlp-analyzer/index.ts",
    "supabase/functions/nurturing-runner/index.ts",
    "supabase/functions/objection-handler/index.ts",
    "supabase/functions/process-behavioral-regen-queue/index.ts",
@@ -412822,7 +413004,7 @@
   },
   "src/components/contact-detail/ContactInteractionsTab.tsx": {
    "path": "src/components/contact-detail/ContactInteractionsTab.tsx",
-   "lines": 446,
+   "lines": 483,
    "exports": [
     "function ContactInteractionsTab"
    ],
@@ -412834,10 +413016,12 @@
    ],
    "invokes": [
     "conversation-analyzer",
-    "disc-analyzer"
+    "disc-analyzer",
+    "nlp-analyzer"
    ],
    "errors": [
-    "Erro ao registrar interação"
+    "Erro ao registrar interação",
+    "Não foi possível analisar o histórico"
    ],
    "status_values": [
     {
@@ -442266,7 +442450,7 @@
   },
   "src/hooks/useEmotionalStates.ts": {
    "path": "src/hooks/useEmotionalStates.ts",
-   "lines": 169,
+   "lines": 133,
    "exports": [
     "function useEmotionalStates"
    ],
@@ -446915,10 +447099,8 @@
   },
   "src/hooks/useMetaprogramAnalysis.ts": {
    "path": "src/hooks/useMetaprogramAnalysis.ts",
-   "lines": 256,
+   "lines": 205,
    "exports": [
-    "function direcaoEConfianca",
-    "function confiancaDosMetaprogramas",
     "function useMetaprogramAnalysis"
    ],
    "tables": [
@@ -447678,7 +447860,7 @@
   },
   "src/hooks/useNLPAutoAnalysis.ts": {
    "path": "src/hooks/useNLPAutoAnalysis.ts",
-   "lines": 326,
+   "lines": 318,
    "exports": [
     "function useNLPAutoAnalysis"
    ],
@@ -447694,10 +447876,6 @@
     {
      "table": "companies",
      "op": "update"
-    },
-    {
-     "table": "interactions",
-     "op": "select"
     },
     {
      "table": "vak_analysis_history",
@@ -447722,14 +447900,6 @@
      "id",
      "user_id"
     ],
-    "interactions": [
-     "contact_id",
-     "content",
-     "id",
-     "transcription",
-     "type",
-     "user_id"
-    ],
     "vak_analysis_history": [
      "contact_id",
      "user_id"
@@ -447743,6 +447913,9 @@
      "user_id"
     ]
    },
+   "invokes": [
+    "nlp-analyzer"
+   ],
    "env": [
     "DEV"
    ],
@@ -447756,9 +447929,11 @@
    "hooks": [
     "useNLPAutoAnalysis"
    ],
+   "side_effects": [
+    "invoke("
+   ],
    "pagination": [
-    "20",
-    "200"
+    "20"
    ]
   },
   "src/hooks/useNLPClosingProbability.ts": {
@@ -455216,7 +455391,7 @@
   },
   "src/hooks/useVAKAnalysis.ts": {
    "path": "src/hooks/useVAKAnalysis.ts",
-   "lines": 144,
+   "lines": 102,
    "exports": [
     "function useVAKAnalysis"
    ],
@@ -461416,6 +461591,27 @@
     "deve persistir erros no banco de dados",
     "não associa erros anteriores ao login à próxima conta",
     "deve agrupar logs quando solicitado"
+   ]
+  },
+  "src/lib/__tests__/nlpPerfilContract.test.ts": {
+   "path": "src/lib/__tests__/nlpPerfilContract.test.ts",
+   "lines": 90,
+   "is_test": true,
+   "doc": "Contrato do perfil NLP usado pela edge `nlp-analyzer` e pelo front. O calculo vive em `supabase/functions/_shared/nlp/perfil-nlp.ts`; aqui garantimos que a analise de texto (VAK, metaprogramas, estado emocional) e a elegibilidade da interacao seguem as mesmas regras nos dois lados.",
+   "tests": [
+    "perfil NLP - VAK",
+    "detecta sistema visual predominante em texto com predicados visuais",
+    "distribui os scores em percentual e calcula confianca limitada a 100",
+    "texto sem predicados nao elege sistema secundario",
+    "perfil NLP - metaprogramas",
+    "conta palavras-chave por eixo e preserva a palavra detectada",
+    "confianca media dos seis eixos fica entre 0 e 95",
+    "perfil NLP - estado emocional",
+    "identifica estado a partir das palavras e devolve a palavra que disparou",
+    "texto neutro fica em neutral com confianca zero",
+    "perfil NLP - elegibilidade da interacao",
+    "aceita apenas tipos conversacionais",
+    "exige texto com o tamanho minimo, dando preferencia a transcricao"
    ]
   },
   "src/lib/__tests__/providerGuard.test.ts": {
@@ -470902,6 +471098,41 @@
    ],
    "doc": "/ <reference types=\"npm:@types/react@18.3.1\" />"
   },
+  "supabase/functions/_shared/nlp/perfil-nlp.ts": {
+   "path": "supabase/functions/_shared/nlp/perfil-nlp.ts",
+   "lines": 193,
+   "exports": [
+    "const TAMANHO_MINIMO_TEXTO",
+    "const TIPOS_ANALISAVEIS",
+    "function textoElegivel",
+    "function normalizarTexto",
+    "function analisarVAK",
+    "type EixoMetaprograma",
+    "function analisarMetaprogramas",
+    "function direcaoEConfianca",
+    "function confiancaDosMetaprogramas",
+    "interface EstadoEmocionalDetectado",
+    "function detectarEstadoEmocional"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_MINIMO_TEXTO",
+     "value": "100"
+    }
+   ],
+   "rule_comments": [
+    "Antes vivia apenas dentro dos hooks, o que impedia analisar",
+    "Apenas tipos de interacao com texto conversacional."
+   ],
+   "doc": "============================================== Analise de perfil NLP: VAK, metaprogramas e estado emocional. Fonte unica: usada pelo front (hooks) e pela edge `nlp-analyzer`. Antes vivia apenas dentro dos hooks, o que impedia analisar interacoes importadas (WhatsApp, chamadas) sem abrir a tela. ==== …",
+   "calc_fns": [
+    {
+     "name": "textoElegivel",
+     "params": "tipo: string, content: string | null, transcription: string | null,",
+     "body": "if (!TIPOS_ANALISAVEIS.includes(tipo)) return false; const texto = transcription || content || \"\"; return texto.length >= TAMANHO_MINIMO_TEXTO;"
+    }
+   ]
+  },
   "supabase/functions/_shared/promo-tarefas/api.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/api.ts",
    "lines": 62,
@@ -474691,7 +474922,7 @@
   },
   "supabase/functions/evolution-webhook/events.ts": {
    "path": "supabase/functions/evolution-webhook/events.ts",
-   "lines": 115,
+   "lines": 125,
    "exports": [
     "function handleConnectionUpdate",
     "function handleContactsUpsert",
@@ -474709,7 +474940,7 @@
     },
     {
      "table": "interactions",
-     "op": "insert"
+     "op": "insert,select"
     }
    ],
    "table_cols": {
@@ -474720,8 +474951,14 @@
     "contacts": [
      "avatar_url",
      "user_id"
+    ],
+    "interactions": [
+     "id"
     ]
    },
+   "invokes": [
+    "nlp-analyzer"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -474776,6 +475013,9 @@
    ],
    "rule_comments": [
     "Atualiza somente contatos sem avatar personalizado (IS NULL)"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "supabase/functions/evolution-webhook/helpers.ts": {
@@ -474875,7 +475115,7 @@
   },
   "supabase/functions/evolution-webhook/messages.ts": {
    "path": "supabase/functions/evolution-webhook/messages.ts",
-   "lines": 321,
+   "lines": 329,
    "exports": [
     "function handleMessageUpsert",
     "function handleMessageUpdate",
@@ -474938,6 +475178,7 @@
    "invokes": [
     "crm-automation-monitor",
     "disc-analyzer",
+    "nlp-analyzer",
     "social-behavior-analyzer",
     "voice-to-text"
    ],
@@ -477750,6 +477991,105 @@
     "10",
     "5"
    ],
+   "uses_service_role": true
+  },
+  "supabase/functions/nlp-analyzer/index.ts": {
+   "path": "supabase/functions/nlp-analyzer/index.ts",
+   "lines": 329,
+   "tables": [
+    {
+     "table": "interactions",
+     "op": "select"
+    },
+    {
+     "table": "vak_analysis_history",
+     "op": "select"
+    },
+    {
+     "table": "metaprogram_analysis",
+     "op": "select"
+    },
+    {
+     "table": "emotional_states_history",
+     "op": "select"
+    },
+    {
+     "table": "vak_analysis_history",
+     "op": "insert"
+    },
+    {
+     "table": "metaprogram_analysis",
+     "op": "insert"
+    },
+    {
+     "table": "emotional_states_history",
+     "op": "insert"
+    },
+    {
+     "table": "contacts",
+     "op": "select,update"
+    },
+    {
+     "table": "companies",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "interactions": [
+     "contact_id",
+     "content",
+     "id",
+     "transcription",
+     "type",
+     "user_id"
+    ],
+    "vak_analysis_history": [
+     "interaction_id"
+    ],
+    "metaprogram_analysis": [
+     "interaction_id"
+    ],
+    "emotional_states_history": [
+     "interaction_id"
+    ],
+    "contacts": [
+     "company_id",
+     "id",
+     "user_id"
+    ],
+    "companies": [
+     "id",
+     "user_id"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "bodySchema",
+     "kind": "object",
+     "body": "{ interaction_id: z.string().uuid().optional(), contact_id: z.string().uuid().optional(), user_id: z.string().uuid().optional(), limite: z.number().int().min(1).max(LIMITE_MAXIMO).optional(), }",
+     "refines": [
+      "Informe interaction_id ou contact_id"
+     ],
+     "chain": [
+      "refine"
+     ]
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_PADRAO",
+     "value": "50"
+    },
+    {
+     "name": "LIMITE_MAXIMO",
+     "value": "200"
+    }
+   ],
+   "doc": "============================================== nlp-analyzer Analisa uma interacao (ou o historico de um contato) e grava VAK, metaprogramas e estado emocional. Antes esta analise so existia no navegador (`useNLPAutoAnalysis`), entao toda interacao importada por WhatsApp/telefonia nunca era analisada …",
    "uses_service_role": true
   },
   "supabase/functions/nurturing-runner/index.ts": {
@@ -489054,10 +489394,30 @@
   }
  },
  "git": {
-  "sha": "4b0bb05eb9367a3ffbd224f8039b8ebfffc6af3f",
+  "sha": "210a743ac732a11e0c440bd2b4aa2aef02092e5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "210a743",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)",
+    "files": [
+     "scripts/orphan-modules-baseline.json",
+     "src/components/contact-detail/ContactInteractionsTab.tsx",
+     "src/data/nlpAdvancedData.ts",
+     "src/hooks/useEmotionalStates.ts",
+     "src/hooks/useMetaprogramAnalysis.ts",
+     "src/hooks/useNLPAutoAnalysis.ts",
+     "src/hooks/useVAKAnalysis.ts",
+     "src/lib/__tests__/nlpPerfilContract.test.ts",
+     "supabase/functions/_shared/nlp/perfil-nlp.ts",
+     "supabase/functions/evolution-webhook/events.ts",
+     "supabase/functions/evolution-webhook/messages.ts",
+     "supabase/functions/nlp-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "4b0bb05",
     "date": "2026-12-13",
@@ -489388,22 +489748,20 @@
      "src/components/layout/AppSidebar.tsx",
      "src/components/layout/MobileSidebarDrawer.tsx"
     ]
-   },
-   {
-    "sha": "9c1170f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: retry da Evolution nao duplica mensagem, interacao nem transcricao (#718)",
-    "files": [
-     "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
-     "supabase/functions/evolution-webhook/messages.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     6
+   ],
+   [
+    "scripts/orphan-modules-baseline.json",
+    2
+   ],
+   [
+    "supabase/functions/evolution-webhook/events.ts",
+    2
    ],
    [
     "docs/lacunas/E_contratos_front_backend.md",
@@ -489422,6 +489780,46 @@
     2
    ],
    [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    1
+   ],
+   [
+    "src/data/nlpAdvancedData.ts",
+    1
+   ],
+   [
+    "src/hooks/useEmotionalStates.ts",
+    1
+   ],
+   [
+    "src/hooks/useMetaprogramAnalysis.ts",
+    1
+   ],
+   [
+    "src/hooks/useNLPAutoAnalysis.ts",
+    1
+   ],
+   [
+    "src/hooks/useVAKAnalysis.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/nlpPerfilContract.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/nlp/perfil-nlp.ts",
+    1
+   ],
+   [
+    "supabase/functions/evolution-webhook/messages.ts",
+    1
+   ],
+   [
+    "supabase/functions/nlp-analyzer/index.ts",
+    1
+   ],
+   [
     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md",
     1
    ],
@@ -489431,54 +489829,6 @@
    ],
    [
     "deno.lock",
-    1
-   ],
-   [
-    "supabase/functions/revops-snapshot-builder/index.ts",
-    1
-   ],
-   [
-    "src/__tests__/e2e-regression-suite.test.ts",
-    1
-   ],
-   [
-    "src/components/dashboard/ImportantDatesCalendar.tsx",
-    1
-   ],
-   [
-    "src/components/triggers/template-history/ProfileCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/triggers/template-history/ProfileCard.tsx",
-    1
-   ],
-   [
-    "src/components/triggers/template-history/TemplateByProfileView.tsx",
-    1
-   ],
-   [
-    "src/components/ui/relationship-stage.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/relationship-stage.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/restore-response-contract.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useRestoreEntity.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useRestoreEntity.ts",
-    1
-   ],
-   [
-    "src/pages/EmpresaDetalhe.tsx",
     1
    ]
   ]

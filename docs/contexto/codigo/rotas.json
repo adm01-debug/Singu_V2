@@ -400,6 +400,7 @@
     "disc-analyzer",
     "external-data",
     "lead-scorer",
+    "nlp-analyzer",
     "smart-reminders",
     "validate-access"
    ],
@@ -418,7 +419,7 @@
     "owner",
     "status"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 241
   },
   {
    "protegida": false,
@@ -3745,6 +3746,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -3797,7 +3799,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -5477,6 +5479,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -5529,7 +5532,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -6963,6 +6966,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -7015,7 +7019,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -8038,6 +8042,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -8090,7 +8095,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -9473,6 +9478,7 @@
     "lux-trigger",
     "meeting-summary",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -9529,7 +9535,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1203
+   "arquivos_puxados": 1204
   },
   {
    "protegida": true,
@@ -10626,6 +10632,7 @@
     "generate-insights",
     "lead-scorer",
     "next-best-action",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -10681,7 +10688,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 951
+   "arquivos_puxados": 952
   },
   {
    "protegida": true,
@@ -12366,6 +12373,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -12418,7 +12426,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -13656,6 +13664,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -13708,7 +13717,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -14746,6 +14755,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -14798,7 +14808,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 882
+   "arquivos_puxados": 883
   },
   {
    "protegida": true,
@@ -16011,6 +16021,7 @@
     "intent-aggregator",
     "lead-scorer",
     "lux-trigger",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -16064,7 +16075,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 978
+   "arquivos_puxados": 979
   },
   {
    "protegida": true,
@@ -17092,6 +17103,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -17144,7 +17156,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 875
   },
   {
    "protegida": true,
@@ -18782,6 +18794,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -18834,7 +18847,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 877
   },
   {
    "protegida": true,
@@ -19047,6 +19060,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "smart-notify",
     "system-health",
     "validate-access"
@@ -19059,7 +19073,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -20082,6 +20096,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -20134,7 +20149,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -21161,6 +21176,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -21213,7 +21229,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 875
   },
   {
    "protegida": true,
@@ -22618,6 +22634,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -22670,7 +22687,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -24815,6 +24832,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -24867,7 +24885,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -25891,6 +25909,7 @@
     "external-data",
     "generate-insights",
     "lead-scorer",
+    "nlp-analyzer",
     "nurturing-runner",
     "objection-handler",
     "playbook-generator",
@@ -25943,7 +25962,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -26710,6 +26729,7 @@
    "edges": [
     "disc-analyzer",
     "external-data",
+    "nlp-analyzer",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -26718,7 +26738,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,

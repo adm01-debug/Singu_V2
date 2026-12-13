@@ -5901,7 +5901,7 @@
    "hooks_exportados": [
     "useEmotionalStates"
    ],
-   "linhas": 169,
+   "linhas": 133,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8807,7 +8807,7 @@
    "hooks_exportados": [
     "useMetaprogramAnalysis"
    ],
-   "linhas": 256,
+   "linhas": 205,
    "dominio": "hooks",
    "tabelas": [
     "metaprogram_analysis"
@@ -9395,18 +9395,19 @@
    "hooks_exportados": [
     "useNLPAutoAnalysis"
    ],
-   "linhas": 326,
+   "linhas": 318,
    "dominio": "hooks",
    "tabelas": [
     "companies",
     "contacts",
     "emotional_states_history",
-    "interactions",
     "metaprogram_analysis",
     "vak_analysis_history"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "nlp-analyzer"
+   ],
    "hooks_internos": [
     "useAuth",
     "useCallback",
@@ -9415,8 +9416,9 @@
     "useVAKAnalysis"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/contact-detail/ContactInteractionsTab.tsx",
     "src/hooks/useInteractions.ts",
     "src/pages/Interacoes.tsx"
    ],
@@ -13169,7 +13171,7 @@
    "hooks_exportados": [
     "useVAKAnalysis"
    ],
-   "linhas": 144,
+   "linhas": 102,
    "dominio": "hooks",
    "tabelas": [
     "interactions",

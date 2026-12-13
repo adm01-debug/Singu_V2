@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (239)",
+   "co-localizado (__tests__) (240)",
    "co-localizado (*.test) (164)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)",
    "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)",
    "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)",
    "fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)",
-   "fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)",
-   "chore: remove o toggle de densidade legado (substituído pelo global) (#715)"
+   "fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)"
   ]
  },
  "pr_template": null,
