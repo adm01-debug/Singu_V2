@@ -93,6 +93,15 @@ INSERT INTO _definer_auth(sig) VALUES
 -- estourava a profundidade ("infinite recursion") em toda gravacao de dado pessoal.
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_sou_dono_do_contato(p_contact_id uuid)');
+-- Escolher o colega com quem compartilhar (20261209173000_habilita_compartilhamento_de_contato):
+-- `fn_listar_colegas()` e DEFINER de proposito. A policy de `profiles` so deixa o usuario comum ver
+-- a propria linha; abrir SELECT em `profiles` para authenticated exporia todas as colunas do GRANT,
+-- `email` incluso, porque RLS e por linha e nao por coluna. A funcao devolve APENAS id e nome dos
+-- ativos, nunca o proprio chamador, nao recebe argumento e tem search_path fixo. Chamada pelo
+-- frontend em src/hooks/useCompartilharContato.ts, entao authenticated precisa de EXECUTE; anon foi
+-- revogado na propria migration (REVOKE ALL ... FROM PUBLIC) e e testado acima.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_listar_colegas()');
 -- Chave PIX do fornecedor (RB-015, migration 20261207015300): RPCs da ficha que checam auth.uid() e
 -- o papel (compras/financeiro) por dentro, e o helper de RLS que só responde sobre o próprio chamador.
 INSERT INTO _definer_auth(sig) VALUES

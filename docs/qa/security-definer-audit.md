@@ -2,7 +2,27 @@
 
 > Objetivo: confirmar que **toda** função `SECURITY DEFINER` em `public.*` (a) trava `search_path`; e que nenhum DEFINER **exposto a `anon`** lê `auth.uid()` — combinação perigosa: `anon` sem JWT resulta em `auth.uid() = NULL` e o DEFINER escreve linhas órfãs ou cross-tenant.
 
-## Baseline atual — 178 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12)
+## Baseline atual — 195 DEFINERs (166 reconciliados em 2026-12-07, +1 e -1 em 2026-12-09, +1 em 2026-12-10, +7 em 2026-12-11, +3 e +1 em 2026-12-12, +17 em 2026-12-13)
+
+O +17 de 2026-12-13 é dívida de contagem, não DEFINER novo: as três PRs que entraram na main às 17:07
+de 12/12 (#662 `1124ec9`, #694 `c302115`, #701 `b76c255`) trouxeram DEFINERs que não foram somados aqui.
+O gate não acusava porque reprovava antes, na allowlist de `anon`
+(`tests/rls/functions_authenticated_allowlist.sql`), e o bloco `DO` aborta na primeira violação.
+Com a allowlist corrigida, o contador apareceu.
+
+Medido em produção em 2026-12-13: `count(*) from pg_proc where prosecdef and pronamespace='public'::regnamespace`
+= **167**. As 16 migrations pendentes declaram **28** DEFINERs (167 + 28 = **195**); o baseline 178 contava
+apenas 11 deles (7 do painel do barramento, 3 da busca semântica, 1 `fn_sou_dono_do_contato`). Os 17 restantes:
+
+| Quantidade | Origem | Funções | Exposição |
+|---|---|---|---|
+| 14 | `20261209174600_vendas_desempenho_e_historico_do_negocio.sql` (#739/#662 SalesPro) | as 8 RPCs `fn_vendas_*`, `fn_vendas_meu_vendedor()`, `fn_vendas_garantir_conta`, `fn_xp_conceder` e os 4 gatilhos de XP (`fn_sales_historico_estagio`, `fn_sales_desfecho_e_xp`, `fn_sales_activities_xp`, `fn_achievements_xp`) | RPCs na allowlist de `authenticated`, com `auth.uid()` e a ponte `salespeople.auth_user_id` checados por dentro; gatilhos e motor de XP com `EXECUTE` revogado de `public`/`anon`/`authenticated`, rodando só como dono |
+| 2 | `20261209190000_barramento_produtor_cadastro.sql` (#662) | `trg_companies_eventos_cadastro`, `trg_contacts_eventos_cadastro` | `REVOKE ALL ... FROM PUBLIC, anon, authenticated` nas linhas 249 e 315 da própria migration |
+| 1 | `20261209173000_habilita_compartilhamento_de_contato.sql` (#701) | `fn_listar_colegas()` | DEFINER de propósito: devolve só `id` e `nome` dos colegas ativos, nunca o próprio chamador, para não abrir `SELECT` em `profiles` (que exporia `email`, porque RLS é por linha e não por coluna). `REVOKE` de `PUBLIC`, `GRANT EXECUTE` só para `authenticated` |
+
+As duas invariantes seguem valendo para as **195**, verificadas pelo gate no mesmo run: `search_path`
+travado em todas, e nenhuma DEFINER com `EXECUTE` para `anon` lendo `auth.uid()` no corpo.
+
 
 O +3 e o +1 de 2026-12-12 saíram da mesma causa: a policy de `contacts` lendo `user_contacts_link`, que lê
 `contacts`, e o dado pessoal lendo `contacts` — ciclo de policies que estourava o limite do Postgres
