@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)",
    "feat(empresas): card de cobertura de redes sociais (#770)",
    "feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)",
    "feat: admin vê auditoria de parentes de contato (LGPD) (#768)",
-   "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)",
-   "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)"
+   "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)"
   ]
  },
  "pr_template": null,

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "98721bd2a1cbe64ebcbf7784c09fd0220683c7ff",
+  "sha": "b3a3218064bb126709521538c35ef88fb14f70e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 20:24 UTC",
+  "generated_at": "2026-12-13 20:49 UTC",
   "files_total": 5031,
   "code_files": 4521,
   "code_lines": 630477
@@ -493564,10 +493564,19 @@
   }
  },
  "git": {
-  "sha": "98721bd2a1cbe64ebcbf7784c09fd0220683c7ff",
+  "sha": "b3a3218064bb126709521538c35ef88fb14f70e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "b3a3218",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)",
+    "files": [
+     "src/data/nlpAdvancedData.ts"
+    ]
+   },
    {
     "sha": "98721bd",
     "date": "2026-12-13",
@@ -493963,16 +493972,6 @@
      "supabase/functions/process-webhook-dlq/destino.ts",
      "supabase/functions/process-webhook-dlq/dlq-destino_test.ts"
     ]
-   },
-   {
-    "sha": "7dea3ce",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(analytics): ranking de closing score usa interacoes reais em vez de valores fixos (#706)",
-    "files": [
-     "src/hooks/__tests__/closingScoreRanking.test.ts",
-     "src/hooks/useClosingScoreRanking.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -493985,11 +493984,11 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/data/nlpAdvancedData.ts",
     2
    ],
    [
-    "src/hooks/useClosingScoreRanking.ts",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98721bd2a1cbe64ebcbf7784c09fd0220683c7ff",
+  "commit": "b3a3218064bb126709521538c35ef88fb14f70e7",
   "branch": "main",
-  "data_commit": "2026-12-13T17:05:32-03:00",
+  "data_commit": "2026-12-13T17:43:34-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "b3a3218",
+    "data": "2026-12-13",
+    "assunto": "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)"
+   },
    {
     "sha": "98721bd",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "cc912ab",
     "data": "2026-12-13",
     "assunto": "fix(ux): detector de rage click passa a cobrir todas as rotas (#674)"
-   },
-   {
-    "sha": "810ef2e",
-    "data": "2026-12-13",
-    "assunto": "fix(types): tipos do Supabase refletem a ficha pessoal criada em 20261208130000 (#699)"
    }
   ],
   "arquivos_mudados_7d": 1325,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 139
+    "mudancas": 135
    },
    {
     "pasta": "src/hooks/__tests__",
