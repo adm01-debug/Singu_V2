@@ -5,6 +5,7 @@ import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { RequirePermission } from '@/components/auth/RequirePermission';
 import { RequireAnyRole } from '@/components/auth/RequireAnyRole';
 import { PageLoadingFallback } from '@/components/feedback/PageLoadingFallback';
+import { useRageClickDetector } from '@/hooks/useRageClickDetector';
 import { useWebVitals } from '@/hooks/useWebVitals';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useCircuitBreakerHandler } from '@/hooks/useCircuitBreakerHandler';
@@ -69,6 +70,10 @@ const AppShell = () => (
 );
 
 export const AppRoutes = () => {
+  // FRON-223: o detector de rage click estava preso ao AppLayout, que não é shell
+  // global (admin, /whatsapp e páginas públicas não passam por ele). Uma única
+  // chamada aqui cobre todas as rotas; AppLayout não chama mais o hook.
+  useRageClickDetector();
   useWebVitals();
   useViewTransitions();
   useOnlineStatus({
