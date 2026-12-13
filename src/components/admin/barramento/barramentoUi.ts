@@ -21,6 +21,7 @@ export function mensagemDoErro(erro: unknown): string {
 export const CLASSE_BADGE: Record<string, string> = {
   pendente: 'bg-amber-500/10 text-amber-600 border-amber-500/30',
   enviando: 'bg-sky-500/10 text-sky-600 border-sky-500/30',
+  erro: 'bg-orange-500/10 text-orange-600 border-orange-500/30',
   entregue: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
   morto: 'bg-destructive/10 text-destructive border-destructive/30',
 };
