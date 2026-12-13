@@ -115,19 +115,19 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:38
 - Status declarado nos docs: implementado_parcial (contrato quebrado)
 - Evidência: useCompaniesCompletoView.ts:15 filtra eq user_id via queryExternalData (edge external-data, no mesmo projeto). No banco de produção, vw_companies_completo não tem a coluna user_id, então a query falha e o card enriquecido fica vazio.
-- O que falta: Remover o filtro user_id.
+- Verificado em 2026-12-12 na `main` `720db58b9`: corrigido. `src/hooks/useCompaniesCompletoView.ts:6-9` documenta que a view não tem `user_id` e o `queryFn` filtra por `id` (`:16`) com `enabled: !!companyId`; o escopo vem da RLS de `companies`.
 
 ### FRON-158 · [alto] Duplicatas de empresa filtram colunas inexistentes
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:39
 - Status declarado nos docs: implementado_parcial (contrato quebrado)
 - Evidência: useCompanyIntelligence.ts:336 filtra company_id e lê duplicate_id e nome_crm nas linhas 341-342. useCompaniesDuplicatasView.ts:13 filtra user_id. No banco de produção, vw_companies_duplicatas tem só cnpj, created_at, duplicatas_count, grupo_economico_id, id, is_*, razao_social, title e total_*.
-- O que falta: Filtrar por id ou grupo_economico_id e mapear os campos que de fato existem na view.
+- Verificado em 2026-12-12 na `main` `720db58b9`: corrigido. `src/hooks/useCompaniesDuplicatasView.ts:4-8` explica que o filtro `user_id` caiu (escopo pela RLS) e `src/hooks/useCompanyIntelligence.ts:327-352` documenta que `company_id`, `duplicate_id` e `nome_crm` não existem na view e usa as colunas reais.
 
 ### FRON-168 · [alto] KPI Closing Score com '+2% vs ontem' fixo e estágios inexistentes
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:56, docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:42, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:59
 - Status declarado nos docs: implementado_parcial (CORE-032, HF-07) / planejado (UX-006)
 - Evidência: O '+2% vs ontem' saiu (o grep em DashboardStatsGrid.tsx não acha nada). Mas src/hooks/useDashboardStats.ts:130-134 usa os estágios 'closed', 'proposal' e 'active', que não existem no CHECK de produção de contacts.relationship_stage (unknown, prospect, qualified_lead, opportunity, negotiation, customer, loyal_customer, advocate, at_risk, lost). A distribuição real em produção é opportunity 1188, prospect 1962, unknown 1594, negotiation 2, customer 3, advocate 1 e qualified_lead 5. Ou seja, cerca de 99,9% dos contatos caem no peso 0.2 e o KPI sai distorcido.
-- O que falta: Mapear os pesos para os estágios reais (customer/loyal_customer/advocate, negotiation, opportunity, qualified_lead, prospect). Opcional: calcular a variação contra o dia anterior.
+- Verificado em 2026-12-12 na `main` `720db58b9`: corrigido. `src/domain/relationshipStages.ts:6-17` traz `CLOSING_STAGE_WEIGHTS` com as dez chaves idênticas ao `contacts_relationship_stage_check` do banco (unknown 0,05 · prospect 0,15 · qualified_lead 0,3 · opportunity 0,5 · negotiation 0,75 · customer/loyal_customer/advocate 1 · at_risk 0,2 · lost 0), e `src/hooks/useDashboardStats.ts:5,146` multiplica o score por `closingScoreWeight(c.relationship_stage)`. A variação '+2% vs ontem' também saiu.
 
 ### FRON-322 · [alto] Regerar URLs assinadas sob demanda
 - Fontes: docs/MIGRATION_STORAGE.md:94
@@ -139,7 +139,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: ESTADO_ATUAL.md:199, PLANEJADO_NAO_EXECUTADO.md:243, docs/pendencias/_linha-de-base.md:98, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:80, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:106, docs/estado/02_INTELIGENCIA_IA.md:110, docs/estado/02_INTELIGENCIA_IA.md:237, docs/estado/09_VERIFICACAO_ADVERSARIAL_ORFAOS.md:130, docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md:118, FUNCIONALIDADES_SISTEMA.md:341, docs/COMPLETE_SYSTEM_ANALYSIS.md:170, docs/COMPLETE_SYSTEM_ANALYSIS.md:694, docs/EDGE_FUNCTIONS_API.md:112
 - Status declarado nos docs: CONFLITO: ESTADO_ATUAL, PLANEJADO, estado/02 e I01 dizem parcial (sem escritor). _linha-de-base e 01_core:106 dizem implementado (PR #288, generate-insights:189). CORE-056 diz desconhecido (depende da chave; ~0 linhas). FUNCIONALIDADES e COMPLETE dizem implementado.
 - Evidência: O produtor existe: generate-insights/index.ts:150-195 mapeia relationship/sentiment para pattern e action para suggestion, filtra por VALID_CATEGORIES, exige contact_id string e faz insert em insights com service_role. Na tela, src/pages/Insights.tsx:82-115 chama generate-insights com fetch cru dentro de useEffect (linha 115) a cada visita, o que viola a regra do TanStack Query e gasta LLM por pageview. Em prod, public.insights tem 0 linhas, e ai_gateway_metrics registra só 8 chamadas de IA no total. O feed 'Seu dia' e a ficha que leem insights continuam vazios.
-- O que falta: Gerar sob demanda (botão) ou por cron, em vez de a cada load. Migrar para useQuery/useMutation. Investigar por que nenhuma linha foi persistida: o LLM pode não devolver contact_id, ou o insert falha (o persistError vai na resposta).
+- Verificado em 2026-12-12 na `main` `720db58b9`: a parte de tela está corrigida. `src/pages/Insights.tsx:53-55` lê os insights persistidos por `useQuery` (`['insights-persistidos', user?.id]`), `:96` gera por `useMutation` e só chama `generate-insights` (`:113`) quando o usuário pede — não há mais `fetch` cru em `useEffect` a cada pageview. Continua aberto o lado do dado: `insights` com 0 linhas em produção, com as mesmas hipóteses de `contact_id` ausente ou insert falhando (`persistError` na resposta).
 
 ### IA_I-060 · [alto] DISC automático ao criar interação (disc-analyzer)
 - Fontes: AUDITORIA_SISTEMA.md:37, FUNCIONALIDADES_SISTEMA.md:96, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:82, docs/estado/01_CORE_CRM.md:72, docs/estado/02_INTELIGENCIA_IA.md:93, docs/lacunas/MATRIZ_RECONCILIADA_20261012_EDGE.md:80, docs/EDGE_FUNCTIONS_API.md:91
@@ -193,7 +193,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: HANDOFF.md:104
 - Status declarado nos docs: implementado
 - Evidência: Consulta em produção nesta re-checagem: a única tabela de public sem RLS é public.zz_rt_pol (relrowsecurity=false, 0 policies, has_table_privilege authenticated SELECT=true e INSERT=true, anon SELECT=false). As demais tabelas de public têm RLS. O resto dos padrões está presente: has_role, user_roles e RequireAdmin+MFAGuard (AppRoutes.tsx:35 e o wrapper Admin).
-- O que falta: Ligar RLS e revogar o grant de authenticated em public.zz_rt_pol, ou dropar a tabela se for sobra de teste. Investigar por que o gate de CI que exige 100% de RLS não a pegou (provavelmente foi criada fora de migration).
+- Verificado em 2026-12-12 na `main` `720db58b9`: há migration para isso — `supabase/migrations/20261206031500_rls_tabelas_drift_zz_rt_pol_trigger_templates.sql:34-45` habilita RLS em `public.zz_rt_pol`, revoga `ALL` de `authenticated` e `anon`, recria a policy `zz_rt_pol_admin_all` e comenta a origem órfã da tabela; o bloco de ROLLBACK está nas linhas 21-23. Cobre também `trigger_templates` e `_stg_pac_nums`. Falta aplicar em produção (regra 8).
 
 ### SEGU-028 · [alto] Kill-switch do dual-write (feature_flags.dual_write_enabled)
 - Fontes: docs/estado/05_ADMIN_SEGURANCA_OBSERVABILIDADE.md:188
@@ -211,7 +211,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:222, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:43, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:63
 - Status declarado nos docs: implementado_parcial (VITRINE / handler vazio).
 - Evidência: grep por onClick em src/pages/configuracoes/ConfigSecurityTab.tsx não retorna nada: os botões Alterar, Ver Sessões e Excluir ficam sem handler. A aba está montada em src/pages/Configuracoes.tsx:159.
-- O que falta: Ligar 'Alterar' a auth.updateUser com passwordSchema. Ligar 'Ver Sessões' a signOut({scope:'others'}) ou a uma listagem de sessões. Ligar 'Excluir' a uma edge com service_role e confirmação, conforme LGPD. Sem isso, remover os botões.
+- Verificado em 2026-12-12 na `main` `720db58b9`: implementado. `src/pages/configuracoes/ConfigSecurityTab.tsx:4-6` monta `ChangePasswordDialog`, `ActiveSessionsDialog` e `DeleteAccountDialog` no lugar de botões sem handler, e `src/components/security/ConfigSecurityActions.test.tsx` cobre 5 casos (política de 12 caracteres, confirmação, `updateUser`, trava do `EXCLUIR` e `rpc('log_audit')`).
 
 ### SEGU-077 · [alto] Log de consentimento LGPD com produtor (formulários, WhatsApp, opt-out)
 - Fontes: PLANEJADO_NAO_EXECUTADO.md:382, docs/auditoria/planejado-x-implementado-20261128/05_seguranca_admin_dr.md:58, AUDITORIA_COMPLETA_SISTEMA.md:219
@@ -1084,7 +1084,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:53, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:67
 - Status declarado nos docs: implementado_parcial (handler vazio/VITRINE)
 - Evidência: src/components/company-detail/CompanyInteractionsTab.tsx:236-239 tem <Button><Plus/>Registrar Interação</Button> sem onClick; o único onClick do arquivo é clearFilters, em :222. Não existe CTA 'Criar tarefa'. A aba está montada em EmpresaDetalhe.tsx:37.
-- O que falta: Ligar onClick para abrir o diálogo de nova interação já com o companyId e adicionar o CTA 'Criar tarefa'.
+- Verificado em 2026-12-12 na `main` `720db58b9`: implementado. `src/components/company-detail/CompanyInteractionsTab.tsx` tem o CTA com `onClick={() => setShowForm(true)}` alimentado pelo `InteractionForm` com `defaultCompanyId={companyId}`, o `CreateTaskDialog` com `triggerLabel="Criar tarefa"` e `defaultCompany` derivado de `companyId`; o estado vazio também oferece 'Registrar Interação'.
 
 ### FRON-169 · [alto] KPIs/Estatísticas de Relacionamento com série mockada e precisão '94.2%' inventada
 - Fontes: docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:57, docs/auditoria/planejado-x-implementado-20261128/07_ux_docs.md:41, docs/lacunas/MATRIZ_RECONCILIADA_20261012_UX.md:58, docs/auditoria/planejado-x-implementado-20261128/01_core_crm.md:103
