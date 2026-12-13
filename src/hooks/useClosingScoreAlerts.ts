@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
@@ -13,59 +14,125 @@ interface ClosingScoreAlert {
   created_at: string;
 }
 
+interface ScoreAlertRow {
+  contact_id: string;
+  contact_name: string | null;
+  closing_score: number | null;
+  previous_score: number | null;
+  score_change: number | null;
+  measured_at: string | null;
+  priority: number | null;
+  action_alert: string | null;
+}
+
+const DISMISSED_KEY = 'closing-score-alerts:dismissed';
+
+function readDismissed(userId: string | undefined): string[] {
+  if (!userId) return [];
+  try {
+    const raw = localStorage.getItem(`${DISMISSED_KEY}:${userId}`);
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeDismissed(userId: string | undefined, ids: string[]) {
+  if (!userId) return;
+  try {
+    localStorage.setItem(`${DISMISSED_KEY}:${userId}`, JSON.stringify(ids));
+  } catch (error) {
+    logger.error('Error persisting dismissed closing score alerts:', { error });
+  }
+}
+
+/** Só entra na lista o contato que realmente pede ação. */
+function deservesAlert(row: ScoreAlertRow): boolean {
+  const score = row.closing_score ?? 0;
+  const change = row.score_change ?? 0;
+  if (change <= -10) return true;
+  if (score >= 80 && change >= 10) return true;
+  return score < 40 || (row.priority ?? 4) <= 2;
+}
+
+function changeType(row: ScoreAlertRow): string {
+  const score = row.closing_score ?? 0;
+  const change = row.score_change ?? 0;
+  if (change > 0) return score >= 60 ? 'improved_to_high' : 'improved';
+  if (score < 20) return 'dropped_to_very_low';
+  return 'dropped';
+}
+
 /**
- * Local closing score alerts from Supabase alerts table.
- * Falls back gracefully when no data exists.
+ * Alertas de Closing Score lidos de `vw_closing_score_alerts`, a mesma fonte que o
+ * card da ficha do contato usa (`useClosingScoreAlertsView`).
+ *
+ * A tabela `alerts` não serve para isso: nenhuma rotina grava `type='closing_score'`
+ * (o CHECK de `alerts.type` nem aceita esse valor), então a lista ficava vazia para
+ * sempre. O histórico de score é gravado por `calculate_closing_score`, e é disso que
+ * a view lê.
  */
 export function useClosingScoreAlerts() {
   const { user } = useAuth();
+  const [dismissedIds, setDismissedIds] = useState<string[]>(() => readDismissed(user?.id));
 
-  const { data: alerts = [], isLoading: loading, refetch } = useQuery({
+  useEffect(() => {
+    setDismissedIds(readDismissed(user?.id));
+  }, [user?.id]);
+
+  const { data: rows = [], isLoading: loading, refetch } = useQuery({
     queryKey: ['closing-score-alerts', user?.id],
     queryFn: async () => {
       if (!user) return [];
-      const { data } = await supabase
-        .from('alerts')
-        .select('id, contact_id, title, priority, created_at')
-        .eq('user_id', user.id)
-        .eq('type', 'closing_score')
-        .eq('dismissed', false)
-        .order('created_at', { ascending: false })
-        .limit(20);
-
-      return (data || []).map(a => ({
-        id: a.id,
-        contact_id: a.contact_id || '',
-        contact_name: a.title,
-        current_score: 0,
-        previous_score: null,
-        change_type: a.priority === 'high' ? 'improved_to_high' : 'dropped_to_very_low',
-        created_at: a.created_at,
-      }));
+      const { data, error } = await supabase
+        .from('vw_closing_score_alerts')
+        .select('contact_id, contact_name, closing_score, previous_score, score_change, measured_at, priority, action_alert')
+        .not('contact_id', 'is', null)
+        .order('score_change', { ascending: true })
+        .limit(50);
+      if (error) throw error;
+      return (data || []) as ScoreAlertRow[];
     },
     enabled: !!user,
     staleTime: 5 * 60 * 1000,
   });
 
-  const dismissAlert = async (id: string) => {
-    const { error } = await supabase.from('alerts').update({ dismissed: true }).eq('user_id', user?.id ?? '').eq('id', id);
-    if (error) logger.error('Error dismissing alert:', { error: error.message });
-    refetch();
-  };
+  const alerts: ClosingScoreAlert[] = rows
+    .filter(deservesAlert)
+    .filter(row => !dismissedIds.includes(row.contact_id))
+    .slice(0, 20)
+    .map(row => ({
+      id: row.contact_id,
+      contact_id: row.contact_id,
+      contact_name: row.contact_name || row.action_alert || 'Contato sem nome',
+      current_score: row.closing_score ?? 0,
+      previous_score: row.previous_score,
+      change_type: changeType(row),
+      created_at: row.measured_at || new Date().toISOString(),
+    }));
 
-  const dismissAllAlerts = async () => {
-    if (!user) return;
-    const { error } = await supabase.from('alerts').update({ dismissed: true }).eq('user_id', user?.id ?? '').eq('type', 'closing_score');
-    if (error) logger.error('Error dismissing all alerts:', { error: error.message });
-    refetch();
-  };
+  const dismissAlert = useCallback((id: string) => {
+    setDismissedIds(prev => {
+      const next = prev.includes(id) ? prev : [...prev, id];
+      writeDismissed(user?.id, next);
+      return next;
+    });
+  }, [user?.id]);
+
+  const dismissAllAlerts = useCallback(() => {
+    setDismissedIds(prev => {
+      const next = [...new Set([...prev, ...rows.map(row => row.contact_id)])];
+      writeDismissed(user?.id, next);
+      return next;
+    });
+  }, [rows, user?.id]);
 
   return {
     alerts,
     loading,
     dismissAlert,
     dismissAllAlerts,
-    refreshAlerts: () => { refetch(); },
+    refreshAlerts: () => { void refetch(); },
     probabilityLabels: { high: 'Alta', medium: 'Média', low: 'Baixa', very_low: 'Muito Baixa' },
   };
 }
