@@ -1,14 +1,11 @@
 /**
  * Hook utilitário para restaurar entidades excluídas via Undo do toast destrutivo.
- * contacts e companies são excluídos de forma lógica (`deleted_at`): o Desfazer
- * limpa a marca, preservando filhos (telefones, endereços, históricos).
- * Empresa usa a RPC restore_company porque só ela devolve os contatos e clientes
- * que a exclusão levou junto. tasks continuam sendo reinseridas pelo snapshot.
+ * Reusa `insertExternalData` para re-inserir o snapshot completo capturado
+ * antes do delete. Compatível com contacts, companies e tasks.
  */
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { insertExternalData, updateExternalData } from '@/lib/externalData';
-import { supabase } from '@/integrations/supabase/client';
+import { insertExternalData } from '@/lib/externalData';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
 
@@ -20,27 +17,6 @@ const LOCAL_ONLY_BY_TABLE: Record<ExternalTable, Set<string>> = {
   tasks: new Set([]),
 };
 
-const SOFT_DELETE_TABLES = new Set<ExternalTable>(['contacts', 'companies']);
-
-async function restaurarEmpresa(id: string): Promise<void> {
-  const { data, error } = await supabase.rpc('restore_company', { p_company_id: id });
-  if (error) throw error;
-  if ((data as { success?: boolean } | null)?.success !== true) {
-    throw new Error('Restauração da empresa sem confirmação do banco.');
-  }
-}
-
-function limparSnapshot(table: ExternalTable, snapshot: Record<string, unknown>): Record<string, unknown> {
-  const localOnly = LOCAL_ONLY_BY_TABLE[table];
-  const clean: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(snapshot)) {
-    if (localOnly.has(k)) continue;
-    if (v === undefined) continue;
-    clean[k] = v;
-  }
-  return clean;
-}
-
 export function useRestoreEntity() {
   const qc = useQueryClient();
 
@@ -50,28 +26,20 @@ export function useRestoreEntity() {
     invalidateKeys: readonly unknown[][] = [[table]],
   ) => {
     try {
-      if (typeof snapshot.id !== 'string' || !snapshot.id) {
-        throw new Error('Snapshot sem id: não é possível restaurar.');
+      const localOnly = LOCAL_ONLY_BY_TABLE[table];
+      const clean: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(snapshot)) {
+        if (localOnly.has(k)) continue;
+        if (v === undefined) continue;
+        clean[k] = v;
       }
-      let data: Record<string, unknown> | null = null;
-      if (table === 'companies') {
-        await restaurarEmpresa(snapshot.id);
-      } else if (SOFT_DELETE_TABLES.has(table)) {
-        const resposta = await updateExternalData<Record<string, unknown>>(table, snapshot.id, { deleted_at: null, deleted_by: null });
-        if (resposta.error) throw resposta.error;
-        data = resposta.data;
-      } else {
-        const resposta = await insertExternalData<Record<string, unknown>>(table, limparSnapshot(table, snapshot));
-        if (resposta.error) throw resposta.error;
-        data = resposta.data;
-      }
-      // A empresa é confirmada pelo retorno da RPC (success:true); as demais
-      // tabelas voltam como linha gravada e precisam bater com o snapshot.
-      if (table !== 'companies' && (!data || data.id !== snapshot.id
-        || (snapshot.user_id !== undefined && data.user_id !== snapshot.user_id) || data.deleted_at != null)) {
+      const { data, error } = await insertExternalData<Record<string, unknown>>(table, clean);
+      if (error) throw error;
+      if (typeof snapshot.id !== 'string' || !snapshot.id || !data || data.id !== snapshot.id
+        || (snapshot.user_id !== undefined && data.user_id !== snapshot.user_id) || data.deleted_at != null) {
         throw new Error('Restauração sem confirmação de um registro ativo correspondente.');
       }
-      if (table === 'contacts' && data && typeof data.user_id === 'string') {
+      if (table === 'contacts' && typeof data.user_id === 'string') {
         const queryKey = ['contact', data.user_id, data.id];
         await qc.cancelQueries({ queryKey, exact: true });
         await qc.invalidateQueries({ queryKey, exact: true });
