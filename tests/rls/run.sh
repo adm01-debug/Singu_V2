@@ -139,7 +139,7 @@ done
 PSQL_GATE=( "${PSQL[@]/ON_ERROR_STOP=1/ON_ERROR_STOP=0}" )
 for attempt in 1 2 3; do
   (cd "$TESTS" && "${PSQL_GATE[@]}" -f "$WORK/gate.sql") > "$WORK/gate.out" 2>&1 || true
-  grep -qE 'deadlock detected|lock timeout|could not connect|server closed the connection|canceling statement due to statement timeout|ECHECKOUTTIMEOUT|unable to check out connection' "$WORK/gate.out" || break
+  grep -qE 'deadlock detected|lock timeout|PGRST002|connection to server|could not connect|server closed the connection|canceling statement due to statement timeout|ECHECKOUTTIMEOUT|unable to check out connection' "$WORK/gate.out" || break
   echo "↻  matriz: conflito de conexão/lock/timeout com o banco — tentativa $((attempt + 1))"; sleep 5
 done
 
