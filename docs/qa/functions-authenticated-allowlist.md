@@ -80,7 +80,7 @@ Sete RPCs do painel de operação do barramento são `SECURITY DEFINER` e recebe
 | `eventos_painel_destinos()` | Admin; destinos cadastrados sem expor segredo |
 | `eventos_painel_fila(p_status text, p_limite integer)` | Admin; fila paginada por estado |
 | `eventos_painel_entrada(p_pendentes boolean, p_limite integer)` | Admin; entrada recente de eventos |
-| `eventos_reenfileirar(p_evento_id uuid, p_destino text)` | Admin; devolve evento morto para a fila |
+| `eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)` | Admin; devolve evento morto para a fila (era `eventos_reenfileirar` até 20261213231500) |
 | `eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)` | Admin; cria/atualiza destino |
 | `eventos_destino_ativar(p_nome text, p_ativo boolean)` | Admin; liga/desliga destino |
 

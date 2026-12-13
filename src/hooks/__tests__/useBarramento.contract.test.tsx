@@ -116,12 +116,12 @@ describe('useBarramento — leituras', () => {
 describe('useBarramento — escritas', () => {
   beforeEach(() => { rpc.mockReset(); from.mockReset(); });
 
-  it('reenfileirar chama eventos_reenfileirar com o par (evento, rota)', async () => {
+  it('reenfileirar chama eventos_painel_reenfileirar com o par (evento, rota)', async () => {
     rpc.mockResolvedValue({ data: 'pendente', error: null });
     const { result } = renderHook(() => useReenfileirarEntrega(), { wrapper: envolver() });
 
     await result.current.mutateAsync({ evento_id: 'e-1', destino: 'finance' });
-    expect(rpc).toHaveBeenCalledWith('eventos_reenfileirar', {
+    expect(rpc).toHaveBeenCalledWith('eventos_painel_reenfileirar', {
       p_evento_id: 'e-1', p_destino: 'finance',
     });
     expect(from).not.toHaveBeenCalled();

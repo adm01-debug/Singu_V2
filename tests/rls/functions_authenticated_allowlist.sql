@@ -112,13 +112,15 @@ INSERT INTO _definer_auth(sig) VALUES
   ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)');
 -- Painel do barramento (20261209123000_barramento_painel_rpc): RPCs admin com
 -- has_role_interno(auth.uid(),'admin') na primeira linha (SECURITY DEFINER, mas só
--- servem o painel de operação; revogadas de anon).
+-- servem o painel de operação; revogadas de anon). O reenfileirar do painel passou a
+-- eventos_painel_reenfileirar em 20261213231500: o kit 0.15.5 usa eventos_reenfileirar para o RPC
+-- de service_role, que authenticated NÃO executa.
 INSERT INTO _definer_auth(sig) VALUES
   ('eventos_painel_resumo()'),
   ('eventos_painel_destinos()'),
   ('eventos_painel_fila(p_status text, p_limite integer)'),
   ('eventos_painel_entrada(p_pendentes boolean, p_limite integer)'),
-  ('eventos_reenfileirar(p_evento_id uuid, p_destino text)'),
+  ('eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)'),
   ('eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
   ('eventos_destino_ativar(p_nome text, p_ativo boolean)');
 
