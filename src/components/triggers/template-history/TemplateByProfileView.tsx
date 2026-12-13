@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BarChart3, ChevronDown, ChevronUp, Palette, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { MENTAL_TRIGGERS } from '@/types/triggers';
@@ -28,7 +27,12 @@ export function TemplateByProfileView({ templateMetrics }: { templateMetrics: Te
 
         return (
           <motion.div key={tm.templateId} layout className="border rounded-lg overflow-hidden">
-            <div className="p-3 cursor-pointer hover:bg-muted/30 transition-colors" onClick={() => setExpandedTemplate(isExpanded ? null : tm.templateId)}>
+            <button
+              type="button"
+              className="w-full p-3 text-left cursor-pointer hover:bg-muted/30 transition-colors"
+              onClick={() => setExpandedTemplate(isExpanded ? null : tm.templateId)}
+              aria-expanded={isExpanded}
+            >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{trigger?.icon}</span>
@@ -49,12 +53,12 @@ export function TemplateByProfileView({ templateMetrics }: { templateMetrics: Te
                     </p>
                     <p className="text-xs text-muted-foreground">{tm.totalUsages} usos</p>
                   </div>
-                  <Button variant="ghost" size="icon" aria-label="Subir" className="h-7 w-7">
+                  <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground">
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  </Button>
+                  </span>
                 </div>
               </div>
-            </div>
+            </button>
 
             <AnimatePresence>
               {isExpanded && (

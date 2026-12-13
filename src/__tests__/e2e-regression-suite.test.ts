@@ -78,7 +78,8 @@ describe('Component Exports', () => {
   });
 
   it('all UI components export something', () => {
-    const uiFiles = getFiles('components/ui', '.tsx');
+    // arquivos de teste ficam na mesma pasta e não precisam exportar nada
+    const uiFiles = getFiles('components/ui', '.tsx').filter(f => !/\.(test|spec|stories)\.tsx$/.test(f));
     uiFiles.forEach(f => {
       const content = fs.readFileSync(f, 'utf-8');
       expect(content.includes('export')).toBe(true);
