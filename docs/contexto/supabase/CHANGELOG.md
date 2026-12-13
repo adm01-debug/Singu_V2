@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 23:21 UTC
+
+- **functions** alterado (11): `public.calculate_relationship_score(p_contact_id uuid)`, `public.create_smart_reminder(p_user_id uuid, p_title character varying, p_remind_at timestamp with time zone, p_contact_id uuid, p_description text, p_reminder_type character varying, p_priority character varying, p_suggested_actions text[])`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.fn_carrier_cron_endpoint()`, `public.fn_supplier_cron_endpoint()`, `public.has_role(_user_id uuid, _role app_role)`, `public.has_role_interno(_user_id uuid, _role app_role)`, `public.recalculate_rfm_for_company(p_company_id uuid)`, `public.restore_company(p_company_id uuid)`, `public.soft_delete_company(p_company_id uuid)`, `public.whatsapp_phone_key(p_phone text)`
+
 ## 2026-12-13 06:48 UTC
 
 - **functions** alterado (15): `public.assert_contact_access(p_contact_id uuid)`, `public.assert_self_user_id(p_user_id uuid)`, `public.empresa_cidade(p_company_id uuid)`, `public.empresa_uf(p_company_id uuid)`, `public.eventos_finalizar(p_evento_id uuid, p_destino text, p_ok boolean, p_erro text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.eventos_reservar_lote(p_limite integer)`, `public.fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)`, `public.generate_daily_digest(p_user_id uuid)`, `public.get_notification_summary(p_user_id uuid)`, `public.has_role_interno(_user_id uuid, _role app_role)`, `public.immutable_unaccent(text)`, `public.run_custom_report(p_report_id uuid)`, `public.suggest_triggers_for_contact(p_contact_id uuid, p_context character varying)`

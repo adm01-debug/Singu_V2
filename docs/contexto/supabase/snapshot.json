@@ -2,7 +2,16 @@
   "api": {
     "enabled": false
   },
-  "carried": [],
+  "carried": [
+    "columns",
+    "constraints",
+    "indexes",
+    "views",
+    "triggers",
+    "policies",
+    "realtime",
+    "lints"
+  ],
   "db": {
     "columns": [
       {
@@ -198122,9 +198131,13 @@
             {
               "file": "supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.sync_interaction_from_zapp",
@@ -202423,15 +202436,11 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useMeuDia.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261127001000_legado_funcoes_colunas_corrigidas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -204696,9 +204705,13 @@
             {
               "file": "supabase/migrations/20261209190000_barramento_produtor_cadastro.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.fn_chave_pix_publicar_evento"
@@ -206555,9 +206568,13 @@
             {
               "file": "supabase/migrations/20260330122215_create_fn_carrier_cron_endpoint_and_unified.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_cron_daily_endpoint"
@@ -208291,9 +208308,13 @@
             {
               "file": "supabase/migrations/20260330122215_create_fn_carrier_cron_endpoint_and_unified.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.fn_cron_daily_endpoint"
@@ -229399,7 +229420,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 121,
+          "code_total_files": 122,
           "cron": [],
           "db": [
             "public.ativar_cliente",
@@ -229458,9 +229479,13 @@
             {
               "file": "supabase/migrations/20261209123000_barramento_painel_rpc.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -234504,9 +234529,13 @@
             {
               "file": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.calculate_all_rfm",
@@ -235932,9 +235961,17 @@
             {
               "file": "src/hooks/useEmpresasExcluidas.ts",
               "hits": 1
+            },
+            {
+              "file": "src/hooks/useRestoreEntity.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/pages/EmpresaDetalhe.tsx",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -239606,8 +239643,13 @@
       {
         "args": "p_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/external-data/mutations.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -244432,9 +244474,13 @@
             {
               "file": "supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ingest_zapp_whatsapp_messages"
@@ -341705,6 +341751,51 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "columns"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "constraints"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "indexes"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "views"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "triggers"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "policies"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "realtime"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "lints"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "table_stats"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "index_stats"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "db_stats"
+    }
+  ],
   "format_version": 2
 }
