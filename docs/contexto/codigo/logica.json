@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 217,
+ "total": 219,
  "por_camada": {
   "config": 1,
   "data": 46,
   "domain": 11,
   "integrations": 3,
-  "lib": 94,
+  "lib": 96,
   "python": 56,
   "store": 1,
   "stores": 5
@@ -3589,7 +3589,7 @@
    "papeis": [],
    "usado_por": 0,
    "usado_por_modulos": [],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": true
   },
   {
@@ -3922,7 +3922,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 429,
+   "usado_por": 430,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3979,7 +3979,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 70014,
+   "linhas": 70086,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3988,11 +3988,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 138,
+   "usado_por": 139,
    "usado_por_modulos": [
     "components/company-detail",
     "components/contact-detail",
     "components/crm",
+    "components/dashboard",
     "components/forms",
     "components/nlp",
     "components/quick-add",
@@ -4716,6 +4717,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/errorLogSink.ts",
+   "camada": "lib",
+   "exports": [
+    "persistErrorToDatabase"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "tabelas": [
+    "error_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/errorMessages.ts",
    "camada": "lib",
    "exports": [
@@ -4780,7 +4808,7 @@
     "useErrorReporter"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 262,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5467,17 +5495,18 @@
    "arquivo": "src/lib/logger.ts",
    "camada": "lib",
    "exports": [
+    "ErrorSink",
     "generateRequestId",
+    "getLogContext",
     "isPreviewLocal",
     "logger",
+    "setErrorSink",
     "setLogUser",
     "setRequestId"
    ],
    "export_default": null,
-   "linhas": 121,
-   "tabelas": [
-    "error_logs"
-   ],
+   "linhas": 118,
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
@@ -5488,7 +5517,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 216,
+   "usado_por": 217,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -5521,6 +5550,32 @@
     "pages/admin"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/marketingInvestimento.ts",
+   "camada": "lib",
+   "exports": [
+    "InvestimentoAgregado",
+    "LinhaRoi",
+    "StatCampanha",
+    "agregarInvestimento"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

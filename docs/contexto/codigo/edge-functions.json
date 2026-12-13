@@ -99,6 +99,7 @@
   "supabase/functions/_shared/promo-tarefas/inbox.ts",
   "supabase/functions/_shared/push.ts",
   "supabase/functions/_shared/push_test.ts",
+  "supabase/functions/_shared/query-telemetry.ts",
   "supabase/functions/_shared/queue-claim.test.ts",
   "supabase/functions/_shared/queue-claim.ts",
   "supabase/functions/_shared/rate-limit.ts",
@@ -448,7 +449,7 @@
    "nome": "auto-rebatch-behavioral",
    "entrada": "supabase/functions/auto-rebatch-behavioral/index.ts",
    "arquivos": 1,
-   "linhas": 173,
+   "linhas": 174,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -469,6 +470,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "fetch-utils.ts"
    ],
@@ -482,7 +484,7 @@
    "nome": "auto-regen-behavioral-profiles",
    "entrada": "supabase/functions/auto-regen-behavioral-profiles/index.ts",
    "arquivos": 1,
-   "linhas": 181,
+   "linhas": 182,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -505,6 +507,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "fetch-utils.ts"
    ],
@@ -715,7 +718,7 @@
    "nome": "check-notifications",
    "entrada": "supabase/functions/check-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 224,
+   "linhas": 227,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -729,7 +732,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1169,7 +1171,7 @@
    "nome": "cs-health-recalc",
    "entrada": "supabase/functions/cs-health-recalc/index.ts",
    "arquivos": 1,
-   "linhas": 126,
+   "linhas": 127,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1188,6 +1190,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts"
    ],
    "chamada_pelo_front": [],
@@ -1906,7 +1909,7 @@
    "nome": "evolution-webhook",
    "entrada": "supabase/functions/evolution-webhook/index.ts",
    "arquivos": 5,
-   "linhas": 703,
+   "linhas": 722,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1948,7 +1951,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 8,
-   "linhas": 1268,
+   "linhas": 1288,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -1977,6 +1980,7 @@
     "auth.ts",
     "edge-test-harness.ts",
     "fetch-utils.ts",
+    "query-telemetry.ts",
     "rate-limit.ts",
     "search-filter.ts",
     "select-projection.ts",
@@ -2142,7 +2146,7 @@
    "nome": "forecast-snapshot-cron",
    "entrada": "supabase/functions/forecast-snapshot-cron/index.ts",
    "arquivos": 1,
-   "linhas": 71,
+   "linhas": 72,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2161,6 +2165,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts"
    ],
    "chamada_pelo_front": [],
@@ -2549,7 +2554,7 @@
    "nome": "intent-tracker",
    "entrada": "supabase/functions/intent-tracker/index.ts",
    "arquivos": 1,
-   "linhas": 148,
+   "linhas": 159,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2585,7 +2590,7 @@
    "nome": "lead-score-cron",
    "entrada": "supabase/functions/lead-score-cron/index.ts",
    "arquivos": 1,
-   "linhas": 76,
+   "linhas": 77,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2606,6 +2611,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts"
    ],
    "chamada_pelo_front": [],
@@ -2618,7 +2624,7 @@
    "nome": "lead-score-threshold-runner",
    "entrada": "supabase/functions/lead-score-threshold-runner/index.ts",
    "arquivos": 1,
-   "linhas": 290,
+   "linhas": 316,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2774,7 +2780,7 @@
    "nome": "mcp-server",
    "entrada": "supabase/functions/mcp-server/index.ts",
    "arquivos": 1,
-   "linhas": 275,
+   "linhas": 302,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3174,7 +3180,7 @@
    "nome": "process-webhook-dlq",
    "entrada": "supabase/functions/process-webhook-dlq/index.ts",
    "arquivos": 3,
-   "linhas": 264,
+   "linhas": 266,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3428,7 +3434,7 @@
    "nome": "send-sms-campaign",
    "entrada": "supabase/functions/send-sms-campaign/index.ts",
    "arquivos": 3,
-   "linhas": 393,
+   "linhas": 402,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3911,7 +3917,7 @@
    "nome": "sync-product-catalog",
    "entrada": "supabase/functions/sync-product-catalog/index.ts",
    "arquivos": 1,
-   "linhas": 214,
+   "linhas": 209,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3930,6 +3936,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "admin-guard.ts",
     "auth.ts",
     "validate.ts"
    ],

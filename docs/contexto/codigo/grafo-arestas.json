@@ -351,6 +351,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useCircuitBreakerHandler.ts",
    "src/hooks/useOnlineStatus.ts",
+   "src/hooks/useRageClickDetector.ts",
    "src/hooks/useViewTransitions.ts",
    "src/hooks/useWebVitals.ts",
    "src/pages/Index.tsx"
@@ -395,6 +396,7 @@
    "src/pages/AvaliacaoParceiros.tsx",
    "src/pages/BIAvancado.tsx",
    "src/pages/BattleCardDetail.tsx",
+   "src/pages/BattleCardForm.tsx",
    "src/pages/BibliotecaRelatorios.tsx",
    "src/pages/CRMRelationshipAuditPage.tsx",
    "src/pages/Cadastro.tsx",
@@ -474,6 +476,7 @@
    "src/pages/PermissionsPage.tsx",
    "src/pages/Pipeline.tsx",
    "src/pages/PlaybookDetail.tsx",
+   "src/pages/PlaybookForm.tsx",
    "src/pages/Playbooks.tsx",
    "src/pages/PublicDealRoom.tsx",
    "src/pages/PublicForm.tsx",
@@ -4746,6 +4749,7 @@
    "src/components/ui/surface.tsx",
    "src/hooks/useDashboardMappedData.ts",
    "src/hooks/useDashboardStats.ts",
+   "src/integrations/supabase/types.ts",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/tabs/RelationshipsTab.tsx": [
@@ -5696,6 +5700,7 @@
   "src/components/forms/ContactForm.tsx": [
    "src/components/forms/ContactAvatarUpload.tsx",
    "src/components/forms/contact-form/ContactFormTabs.tsx",
+   "src/components/forms/contact-form/contactFormSchema.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/loading-button.tsx",
@@ -5806,6 +5811,7 @@
    "src/hooks/useCompanyRelatedData.ts"
   ],
   "src/components/forms/contact-form/ContactFormTabs.tsx": [
+   "src/components/forms/contact-form/contactFormSchema.ts",
    "src/components/ui/form.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/masked-input.tsx",
@@ -6546,7 +6552,6 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useGlobalSearch.ts",
    "src/hooks/useKeyboardShortcutsEnhanced.ts",
-   "src/hooks/useRageClickDetector.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
@@ -7887,6 +7892,7 @@
   ],
   "src/components/performance/SellerCoachingPanel.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useSellerCoaching.ts"
@@ -8337,6 +8343,7 @@
    "src/components/reports/widgets/ReportWidgets.tsx"
   ],
   "src/components/revops/BenchmarkConfigForm.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -10631,6 +10638,11 @@
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
   ],
+  "src/hooks/useDashboardInteractions.ts": [
+   "src/hooks/dashboard/topCompanies.ts",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useDashboardLayout.ts": [
    "src/hooks/useAuth.tsx",
    "src/lib/externalData.ts"
@@ -10643,6 +10655,7 @@
   "src/hooks/useDashboardStats.ts": [
    "src/domain/relationshipStages.ts",
    "src/hooks/dashboard/topCompanies.ts",
+   "src/hooks/useDashboardInteractions.ts",
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useDataHealthView.ts": [
@@ -12159,8 +12172,13 @@
   "src/lib/emailBuilderRenderer.ts": [
    "src/components/email-builder/types.ts"
   ],
+  "src/lib/errorLogSink.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/lib/errorReporting.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/errorLogSink.ts",
    "src/lib/logger.ts"
   ],
   "src/lib/externalData.ts": [
@@ -12178,9 +12196,6 @@
   ],
   "src/lib/insights/pickTopPassages.ts": [
    "src/lib/insights/extractExcerpts.ts"
-  ],
-  "src/lib/logger.ts": [
-   "src/integrations/supabase/client.ts"
   ],
   "src/lib/prontidaoTrendMilestones.ts": [
    "src/domain/churnRisk.ts",
@@ -12634,9 +12649,20 @@
   "src/pages/BattleCardDetail.tsx": [
    "src/components/navigation/SmartBackButton.tsx",
    "src/components/playbooks/BattleCardView.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useBattleCards.ts",
    "src/hooks/usePlaybooks.ts"
+  ],
+  "src/pages/BattleCardForm.tsx": [
+   "src/components/navigation/SmartBackButton.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useBattleCards.ts"
   ],
   "src/pages/BibliotecaRelatorios.tsx": [
    "src/components/admin/rpc-catalog/RpcResultTable.tsx",
@@ -13313,6 +13339,7 @@
    "src/hooks/useCompanies.ts",
    "src/hooks/useCompatibilityAlerts.ts",
    "src/hooks/useContacts.ts",
+   "src/hooks/useDashboardInteractions.ts",
    "src/hooks/useDashboardMappedData.ts",
    "src/hooks/useDashboardStats.ts",
    "src/hooks/useInteractions.ts",
@@ -13531,8 +13558,10 @@
    "src/hooks/useLeadMagnets.ts",
    "src/hooks/useMQL.ts",
    "src/hooks/useMarketingInsights.ts",
+   "src/hooks/useMarketingRoi.ts",
    "src/hooks/useNurturingExecutions.ts",
-   "src/hooks/useNurturingWorkflows.ts"
+   "src/hooks/useNurturingWorkflows.ts",
+   "src/lib/marketingInvestimento.ts"
   ],
   "src/pages/MarketingMagnetDetail.tsx": [
    "src/components/ui/button.tsx",
@@ -13762,6 +13791,17 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/usePlaybooks.ts"
+  ],
+  "src/pages/PlaybookForm.tsx": [
+   "src/components/navigation/SmartBackButton.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
    "src/hooks/usePlaybooks.ts"
   ],
   "src/pages/Playbooks.tsx": [
@@ -14359,6 +14399,7 @@
   ],
   "src/pages/crm/CopywritingEnterprise.tsx": [
    "src/components/crm/copywriting/CopyAnalyzer.tsx",
+   "src/components/crm/copywriting/PerformanceHistory.tsx",
    "src/components/crm/copywriting/PersuasionFrameworks.tsx",
    "src/components/crm/copywriting/SalesScriptGenerator.tsx",
    "src/components/ui/tabs.tsx"
@@ -14564,7 +14605,8 @@
    "supabase/functions/generate-behavioral-profile/index.ts"
   ],
   "supabase/functions/_shared/best-effort-write_test.ts": [
-   "supabase/functions/_shared/best-effort-write.ts"
+   "supabase/functions/_shared/best-effort-write.ts",
+   "supabase/functions/_shared/query-telemetry.ts"
   ],
   "supabase/functions/_shared/carteira-admin-schema_test.ts": [
    "supabase/functions/_shared/carteira-admin-schema.ts"
@@ -14743,10 +14785,12 @@
    "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/auto-rebatch-behavioral/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
   ],
   "supabase/functions/auto-regen-behavioral-profiles/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts"
   ],
@@ -14848,6 +14892,7 @@
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/cs-health-recalc/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts"
   ],
   "supabase/functions/deal-room-buyer-view/index.ts": [
@@ -14975,6 +15020,7 @@
   "supabase/functions/external-data/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/query-telemetry.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/search-filter.ts",
    "supabase/functions/_shared/select-projection.ts",
@@ -15018,6 +15064,7 @@
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/forecast-snapshot-cron/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts"
   ],
   "supabase/functions/form-submit-handler/index.ts": [
@@ -15077,6 +15124,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/lead-score-cron/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts"
   ],
   "supabase/functions/lead-score-threshold-runner/index.ts": [
@@ -15275,6 +15323,7 @@
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/sync-product-catalog/index.ts": [
+   "supabase/functions/_shared/admin-guard.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/validate.ts"
   ],

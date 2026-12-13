@@ -3,26 +3,26 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (154)"
+   "src/pages (156)"
   ],
   "componentes": [
    "src/components (1117)",
-   "src/pages (182)",
+   "src/pages (184)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (489)",
+   "src/hooks (490)",
    "src/components (19)",
    "src/stores (5)"
   ],
   "servicos_logica": [
-   "src/lib (94)",
+   "src/lib (96)",
    "src/data (46)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (234)",
-   "co-localizado (*.test) (160)",
+   "co-localizado (__tests__) (239)",
+   "co-localizado (*.test) (162)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -40,13 +40,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (72%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1308)"
+  ".tsx (1310)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "feat(contatos): devolve os sliders de intensidade VAK a ficha do contato (#727)",
-   "docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)",
-   "docs(auditoria): sete itens [alto] marcados como ja implementados (#692)",
-   "feat(ficha-360): drawer \"Por que esse score?\" lembra se ficou aberto (#753)",
-   "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)"
+   "fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)",
+   "chore(types): elimina os ultimos any do frontend (FRON-125) (#684)",
+   "fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)",
+   "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)",
+   "feat(infra): external-data passa a gravar telemetria de queries (SLOs de P95 e 409) (#721)"
   ]
  },
  "pr_template": null,

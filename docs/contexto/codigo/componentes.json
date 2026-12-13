@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1308,
- "orfaos": 14,
+ "total": 1310,
+ "orfaos": 13,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -664,11 +664,12 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 278,
    "dominio": "app",
    "hooks_locais": [
     "useCircuitBreakerHandler",
     "useOnlineStatus",
+    "useRageClickDetector",
     "useViewTransitions",
     "useWebVitals"
    ],
@@ -719,6 +720,7 @@
     "AvaliacaoParceiros",
     "BIAvancado",
     "BattleCardDetailPage",
+    "BattleCardFormPage",
     "BibliotecaRelatorios",
     "CRMRelationshipAudit",
     "Cadastro",
@@ -803,6 +805,7 @@
     "PermissionsPage",
     "PipelinePage",
     "PlaybookDetailPage",
+    "PlaybookFormPage",
     "PlaybooksPage",
     "PublicDealRoomPage",
     "PublicForm",
@@ -843,7 +846,7 @@
     "Workspaces"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 215,
    "dominio": "app",
    "hooks_locais": [
     "useEasterEggs"
@@ -7748,8 +7751,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/crm/copywriting/PersuasionFrameworks.tsx",
@@ -8639,7 +8642,7 @@
     "OverviewTab"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 314,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardMappedData"
@@ -10831,7 +10834,7 @@
     "ContactForm"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 119,
    "dominio": "components/forms",
    "hooks_locais": [
     "useFormDraft",
@@ -12439,14 +12442,13 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 363,
+   "linhas": 361,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAiGatewayCriticalToast",
     "useAuth",
     "useGlobalSearch",
     "useKeyboardShortcutsEnhanced",
-    "useRageClickDetector",
     "useSidebar",
     "useTheme"
    ],
@@ -12461,7 +12463,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 388,
+   "linhas": 389,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -12527,7 +12529,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 272,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -13510,7 +13512,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -14925,7 +14927,7 @@
     "SellerCoachingPanel"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 171,
    "dominio": "components/performance",
    "hooks_locais": [
     "useCoachingSuggestions",
@@ -15829,9 +15831,10 @@
     "BenchmarkConfigForm"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 147,
    "dominio": "components/revops",
    "hooks_locais": [
+    "useDeleteBenchmark",
     "useRevOpsBenchmarks",
     "useUpsertBenchmark"
    ],
@@ -17505,7 +17508,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -17570,7 +17573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 723,
+   "usado_por": 727,
    "orfao": false
   },
   {
@@ -17605,7 +17608,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 742,
+   "usado_por": 744,
    "orfao": false
   },
   {
@@ -17884,7 +17887,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 317,
+   "usado_por": 319,
    "orfao": false
   },
   {
@@ -17926,7 +17929,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -18231,7 +18234,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -18484,7 +18487,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -18565,7 +18568,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -18980,7 +18983,7 @@
    "edges": [
     "validate-access"
    ],
-   "usado_por": 426,
+   "usado_por": 427,
    "orfao": false
   },
   {
@@ -19711,11 +19714,29 @@
     "BattleCardDetail"
    ],
    "export_default": "BattleCardDetail",
-   "linhas": 63,
+   "linhas": 79,
    "dominio": "pages",
    "hooks_locais": [
     "useBattleCard",
+    "useDeleteBattleCard",
     "useLogPlaybookUsage"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/BattleCardForm.tsx",
+   "exports": [
+    "BattleCardForm"
+   ],
+   "export_default": "BattleCardForm",
+   "linhas": 236,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useBattleCard",
+    "useUpsertBattleCard"
    ],
    "tabelas": [],
    "edges": [],
@@ -20194,7 +20215,7 @@
     "CopywritingEnterprise"
    ],
    "export_default": "CopywritingEnterprise",
-   "linhas": 70,
+   "linhas": 67,
    "dominio": "pages/crm",
    "hooks_locais": [],
    "tabelas": [],
@@ -20743,12 +20764,13 @@
     "Dashboard"
    ],
    "export_default": "Dashboard",
-   "linhas": 221,
+   "linhas": 226,
    "dominio": "pages",
    "hooks_locais": [
     "useCompanies",
     "useCompatibilityAlerts",
     "useContacts",
+    "useDashboardInteractionTotals",
     "useDashboardMappedData",
     "useDashboardStats",
     "useDealsPipeline",
@@ -21060,7 +21082,7 @@
     "MarketingHub"
    ],
    "export_default": "MarketingHub",
-   "linhas": 612,
+   "linhas": 625,
    "dominio": "pages",
    "hooks_locais": [
     "useAttribution",
@@ -21072,6 +21094,7 @@
     "useMarketingBehavioralInsights",
     "useMarketingCampaignStats",
     "useMarketingFunnel",
+    "useMarketingRoi",
     "useNurturingExecutions",
     "useNurturingWorkflows",
     "useRunNurturing",
@@ -21470,12 +21493,29 @@
     "PlaybookDetail"
    ],
    "export_default": "PlaybookDetail",
-   "linhas": 105,
+   "linhas": 106,
    "dominio": "pages",
    "hooks_locais": [
     "useDeletePlaybook",
     "useLogPlaybookUsage",
     "usePlaybook"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/PlaybookForm.tsx",
+   "exports": [
+    "PlaybookForm"
+   ],
+   "export_default": "PlaybookForm",
+   "linhas": 210,
+   "dominio": "pages",
+   "hooks_locais": [
+    "usePlaybook",
+    "useUpsertPlaybook"
    ],
    "tabelas": [],
    "edges": [],
@@ -21573,7 +21613,7 @@
     "PublicSignaturePage"
    ],
    "export_default": "PublicSignaturePage",
-   "linhas": 252,
+   "linhas": 254,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

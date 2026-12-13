@@ -2,138 +2,138 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d1bad08c4cdd5c9e3c3bf4841d76db976d80e72",
+  "commit": "b2d8381ad731e4d6fdcfce5dffc26e2e0942a14b",
   "branch": "main",
-  "data_commit": "2026-12-13T04:54:32-03:00",
+  "data_commit": "2026-12-13T04:58:03-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
    {
-    "sha": "6d1bad0",
+    "sha": "b2d8381",
     "data": "2026-12-13",
-    "assunto": "feat(contatos): devolve os sliders de intensidade VAK a ficha do contato (#727)"
+    "assunto": "fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)"
    },
    {
-    "sha": "5c0ac30",
+    "sha": "33771af",
     "data": "2026-12-13",
-    "assunto": "docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)"
+    "assunto": "chore(types): elimina os ultimos any do frontend (FRON-125) (#684)"
    },
    {
-    "sha": "dabaaae",
+    "sha": "6197159",
     "data": "2026-12-13",
-    "assunto": "docs(auditoria): sete itens [alto] marcados como ja implementados (#692)"
+    "assunto": "fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)"
    },
    {
-    "sha": "47e940f",
+    "sha": "bb920ce",
     "data": "2026-12-13",
-    "assunto": "feat(ficha-360): drawer \"Por que esse score?\" lembra se ficou aberto (#753)"
+    "assunto": "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)"
    },
    {
-    "sha": "cfc34a7",
+    "sha": "505eaab",
     "data": "2026-12-13",
-    "assunto": "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)"
+    "assunto": "feat(infra): external-data passa a gravar telemetria de queries (SLOs de P95 e 409) (#721)"
    },
    {
-    "sha": "3577180",
+    "sha": "b39f138",
     "data": "2026-12-13",
-    "assunto": "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)"
+    "assunto": "fix(arquitetura): logger folha e grafo apontando para o tsconfig certo (#745)"
    },
    {
-    "sha": "25d3921",
+    "sha": "d81e326",
     "data": "2026-12-13",
-    "assunto": "fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)"
+    "assunto": "fix(performance): mostra erro e nova tentativa no painel de coaching (#668)"
    },
    {
-    "sha": "062c288",
+    "sha": "747028f",
     "data": "2026-12-13",
-    "assunto": "fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)"
+    "assunto": "feat(revops): permite excluir benchmark salvo na configuracao (#672)"
    },
    {
-    "sha": "ff42f87",
-    "data": "2026-12-12",
-    "assunto": "fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)"
+    "sha": "cc912ab",
+    "data": "2026-12-13",
+    "assunto": "fix(ux): detector de rage click passa a cobrir todas as rotas (#674)"
    },
    {
-    "sha": "5ac6f69",
-    "data": "2026-12-12",
-    "assunto": "fix(rls): allowlist aceita fn_listar_colegas e baseline DEFINER vai a 195 (#747)"
+    "sha": "810ef2e",
+    "data": "2026-12-13",
+    "assunto": "fix(types): tipos do Supabase refletem a ficha pessoal criada em 20261208130000 (#699)"
    },
    {
-    "sha": "a9aa7c2",
-    "data": "2026-12-12",
-    "assunto": "fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)"
+    "sha": "5ac8a91",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): rotinas globais de cron exigem admin no ramo JWT (#702)"
    },
    {
-    "sha": "04541b3",
-    "data": "2026-12-12",
-    "assunto": "fix(barramento): sincronismo de contato não publica evento espúrio (#743)"
+    "sha": "0f858c2",
+    "data": "2026-12-13",
+    "assunto": "fix(assinatura): grava 'rejected'/'cancelled' em vez de 'declined' (#703)"
    },
    {
-    "sha": "1b32b32",
-    "data": "2026-12-12",
-    "assunto": "fix(rls): busca semântica para de derrubar o gate de RLS (#740)"
+    "sha": "fabc540",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): alerta de limiar de lead score usa tipo aceito e reporta falha de escrita (#704)"
    },
    {
-    "sha": "c1c5d87",
-    "data": "2026-12-12",
-    "assunto": "fix(e2e): login recua entre tentativas quando o gateway responde 502/504 (#729)"
+    "sha": "87e9d6a",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): webhook de nota grava em contact_notes e runbook usa a tabela real (#705)"
    },
    {
-    "sha": "445e174",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): reconciliação byte a byte das 102 PRs fechadas e das 29 branches sem PR (#742)"
+    "sha": "7dea3ce",
+    "data": "2026-12-13",
+    "assunto": "fix(analytics): ranking de closing score usa interacoes reais em vez de valores fixos (#706)"
    },
    {
-    "sha": "86f51ab",
-    "data": "2026-12-12",
-    "assunto": "feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)"
+    "sha": "f554890",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): check-notifications envia push com a service role, nao com a anon key (#707)"
    },
    {
-    "sha": "1124ec9",
-    "data": "2026-12-12",
-    "assunto": "feat(barramento): liga o barramento do Singu com painel de operacao e despachante de eventos (#662)"
+    "sha": "f5729a8",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): send-sms-campaign nao mais descarta falha ao gravar status dos destinatarios (#708)"
    },
    {
-    "sha": "c302115",
-    "data": "2026-12-12",
-    "assunto": "feat: liga o motor de relacionamento, o catalogo de gatilhos e as orfas fatia 2 na UI (#694)"
+    "sha": "289fd2f",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): pixel de intencao passa a responder CORS para o site do cliente (#709)"
    },
    {
-    "sha": "b76c255",
-    "data": "2026-12-12",
-    "assunto": "feat(db): compartilhamento de contato passa a valer e historico le o log vivo (#701)"
+    "sha": "b31987a",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): chamada recebida no WhatsApp grava direction inbound e reporta erro (#710)"
    },
    {
-    "sha": "9398c91",
-    "data": "2026-12-12",
-    "assunto": "fix(time): painel do time soma pelos campos e status reais do negocio (#693)"
+    "sha": "4de5606",
+    "data": "2026-12-13",
+    "assunto": "fix(dashboard): KPIs e ranking de interacoes usam contagem do servidor (#711)"
    },
    {
-    "sha": "618ab6e",
-    "data": "2026-12-12",
-    "assunto": "chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)"
+    "sha": "cf9a3a8",
+    "data": "2026-12-13",
+    "assunto": "feat(playbooks): formularios de criar e editar playbook e battle card (#712)"
    },
    {
-    "sha": "f0f252f",
-    "data": "2026-12-12",
-    "assunto": "ci(e2e): rodar o e2e de pr so no chromium para nao saturar o pooler (#726)"
+    "sha": "c72726c",
+    "data": "2026-12-13",
+    "assunto": "feat(nav): Inbox visivel no menu principal e no drawer mobile (#713)"
    },
    {
-    "sha": "3c0ffc4",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)"
+    "sha": "9c1170f",
+    "data": "2026-12-13",
+    "assunto": "fix: retry da Evolution nao duplica mensagem, interacao nem transcricao (#718)"
    },
    {
-    "sha": "9eaec0e",
-    "data": "2026-12-12",
-    "assunto": "fix(replay): stub cria trigger_templates para a migration de rls rodar (#732)"
+    "sha": "df754d8",
+    "data": "2026-12-13",
+    "assunto": "fix(mcp): add_interaction usa colunas reais, resumo separa fechados e create_contact nao duplica (#720)"
    },
    {
-    "sha": "f8e575f",
-    "data": "2026-12-12",
-    "assunto": "docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)"
+    "sha": "5ca10d1",
+    "data": "2026-12-13",
+    "assunto": "fix(copywriting): liga o Historico de Performance pronto na aba que estava vazia (#724)"
    }
   ],
-  "arquivos_mudados_7d": 1260,
+  "arquivos_mudados_7d": 1290,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 121
+    "mudancas": 124
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 116
+    "mudancas": 118
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 63
+    "mudancas": 64
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 58
    },
    {
     "pasta": "src/components/crm",
@@ -178,10 +182,6 @@
    {
     "pasta": "src/components/company-detail",
     "mudancas": 56
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 55
    },
    {
     "pasta": ".lovable/memory/features",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 25
+    "mudancas": 27
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -230,16 +230,8 @@
     "mudancas": 13
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/config.toml",
@@ -250,8 +242,28 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "e2e/support/auth.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
@@ -270,15 +282,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "e2e/support/auth.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/auth.ts",
     "mudancas": 7
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4881,
-  "arquivos_codigo": 2989,
-  "linhas_codigo": 521334,
-  "rotas": 156,
+  "arquivos_total": 4895,
+  "arquivos_codigo": 3003,
+  "linhas_codigo": 523263,
+  "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 109,
+  "itens_menu": 110,
   "modulos": 177,
-  "componentes": 1308,
-  "hooks": 521,
+  "componentes": 1310,
+  "hooks": 522,
   "edge_functions": 122,
   "tabelas": 588,
   "migrations": 1279,
   "cron_jobs": 55,
-  "testes": 467,
+  "testes": 474,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -356,7 +356,7 @@
   },
   "e2e/support": {
    "arquivos": 2,
-   "linhas": 214
+   "linhas": 231
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -679,12 +679,12 @@
    "linhas": 3071
   },
   "src/app": {
-   "arquivos": 9,
-   "linhas": 974
+   "arquivos": 10,
+   "linhas": 1033
   },
   "src/components": {
-   "arquivos": 1242,
-   "linhas": 178151
+   "arquivos": 1245,
+   "linhas": 178336
   },
   "src/config": {
    "arquivos": 1,
@@ -703,24 +703,24 @@
    "linhas": 2044
   },
   "src/hooks": {
-   "arquivos": 661,
-   "linhas": 85077
+   "arquivos": 664,
+   "linhas": 85463
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 70076
+   "linhas": 70148
   },
   "src/lib": {
-   "arquivos": 141,
-   "linhas": 11684
+   "arquivos": 145,
+   "linhas": 12058
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 206,
-   "linhas": 38027
+   "arquivos": 208,
+   "linhas": 38507
   },
   "src/store": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 7861
   },
   "supabase/functions": {
-   "arquivos": 233,
-   "linhas": 34903
+   "arquivos": 234,
+   "linhas": 35259
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -802,7 +802,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 70014
+   "linhas": 70086
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -889,11 +889,11 @@
    "linhas": 628
   },
   {
-   "arquivo": "src/data/sleightOfMouth.ts",
-   "linhas": 612
+   "arquivo": "src/pages/MarketingHub.tsx",
+   "linhas": 625
   },
   {
-   "arquivo": "src/pages/MarketingHub.tsx",
+   "arquivo": "src/data/sleightOfMouth.ts",
    "linhas": 612
   },
   {
@@ -902,7 +902,7 @@
   }
  ],
  "qualidade": {
-  "any": 37,
+  "any": 33,
   "console_log": 202,
   "ts_ignore": 2,
   "eslint_disable": 1,
@@ -1014,7 +1014,6 @@
    "competitors",
    "contact_family_history",
    "contact_relatives",
-   "contact_sensitive_personal_data",
    "contacts",
    "customer_health_scores",
    "customers",
@@ -1074,7 +1073,6 @@
    "src/components/crm/behavior/DISCSubTab.tsx",
    "src/components/crm/behavior/InfluencePowerSubTab.tsx",
    "src/components/crm/behavior/MotivationsSubTab.tsx",
-   "src/components/crm/copywriting/PerformanceHistory.tsx",
    "src/components/dashboard/your-day/FollowUpItem.tsx",
    "src/components/docs/TechTooltip.tsx",
    "src/components/interactions/DensityChips.tsx",
@@ -1252,7 +1250,7 @@
    "VITE_APP_VERSION",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 6,
+  "ciclos_de_import": 5,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/gerar.unit.mjs:40",
    "scripts/ai-context/gerar.unit.mjs:41",

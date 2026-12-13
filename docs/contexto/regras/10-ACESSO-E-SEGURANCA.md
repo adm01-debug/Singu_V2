@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d1bad08c4` · branch `main` · 2026-12-13 08:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2d8381ad7` · branch `main` · 2026-12-13 08:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 558 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 559 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -416,6 +416,7 @@
 - `supabase/functions/_shared/lead-score-threshold-runner_test.ts`
 - `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts`
 - `supabase/functions/_shared/promo-tarefas/eventos.ts`
+- `supabase/functions/_shared/query-telemetry.ts`
 - `supabase/functions/_shared/rate-limit.ts`
 - `supabase/functions/_shared/rate-limit_test.ts`
 - `supabase/functions/_shared/sdk-runtime-contract_test.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/evolution-webhook/index.ts`
 - `supabase/functions/external-data/actor-writes_test.ts`
 - `supabase/functions/external-data/audit.ts`
-- `supabase/functions/external-data/database.ts`
-- … +408 (lista completa em `context.json`)
+- … +409 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -926,7 +926,11 @@
 | /pipeline | Protected |  | `src/app/AppRoutes.tsx` |
 | /playbooks | Protected |  | `src/app/AppRoutes.tsx` |
 | /playbooks/:id | Protected |  | `src/app/AppRoutes.tsx` |
+| /playbooks/:id/edit | Protected |  | `src/app/AppRoutes.tsx` |
 | /playbooks/battle-cards/:id | Protected |  | `src/app/AppRoutes.tsx` |
+| /playbooks/battle-cards/:id/edit | Protected |  | `src/app/AppRoutes.tsx` |
+| /playbooks/battle-cards/new | Protected |  | `src/app/AppRoutes.tsx` |
+| /playbooks/new | Protected |  | `src/app/AppRoutes.tsx` |
 | /qualidade-cadastro | Protected |  | `src/app/AppRoutes.tsx` |
 | /recalculos | Protected |  | `src/app/AppRoutes.tsx` |
 | /relatorio/:id | Protected |  | `src/app/AppRoutes.tsx` |

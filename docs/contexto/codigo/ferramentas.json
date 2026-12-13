@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2759)",
+   "TypeScript (2773)",
    "SQL (1490)",
    "Markdown (182)",
    "Shell (151)",
@@ -845,7 +845,7 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "SINGU CRM — Runbook Operacional",
-   "linhas": 718
+   "linhas": 722
   },
   {
    "arquivo": "docs/SECURITY.md",
@@ -1012,6 +1012,7 @@
    "N8N_LUX_WEBHOOK_URL",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "QUERY_TELEMETRY_SAMPLE_RATE",
    "RESEND_API_KEY",
    "RESEND_FROM",
    "SUPABASE_ANON_KEY",
@@ -1677,7 +1678,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 65
+    "ocorrencias": 66
    },
    {
     "papel": "user",
@@ -1927,7 +1928,7 @@
    "src/components/auth/MFAGuard.tsx",
    "src/hooks/useAuth.tsx"
   ],
-  "rotas_protegidas": 144,
+  "rotas_protegidas": 148,
   "rotas_publicas": [
    "/*",
    "/auth",

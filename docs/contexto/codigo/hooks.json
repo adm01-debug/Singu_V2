@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 521,
+ "total": 522,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1347,7 +1347,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 426,
+   "usado_por": 427,
    "usado_por_arquivos": [
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
@@ -1544,13 +1544,14 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/playbooks/BattleCardListItem.tsx",
     "src/components/playbooks/BattleCardView.tsx",
     "src/components/playbooks/PlaybookSuggestionDrawer.tsx",
     "src/hooks/usePlaybooks.ts",
     "src/pages/BattleCardDetail.tsx",
+    "src/pages/BattleCardForm.tsx",
     "src/pages/Playbooks.tsx"
    ],
    "coberto_por_testes": 0
@@ -2783,10 +2784,11 @@
    "hooks_exportados": [
     "useClosingScoreRanking"
    ],
-   "linhas": 101,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
-    "contacts"
+    "contacts",
+    "interactions"
    ],
    "rpcs": [],
    "edges": [],
@@ -2800,7 +2802,7 @@
    "usado_por_arquivos": [
     "src/components/analytics/ClosingScoreRanking.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useClosingScoreView.ts",
@@ -4973,6 +4975,31 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useDashboardInteractions.ts",
+   "hooks_exportados": [
+    "useDashboardInteractionTotals"
+   ],
+   "linhas": 129,
+   "dominio": "hooks",
+   "tabelas": [
+    "interactions",
+    "vw_singu_contact_360"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/hooks/useDashboardStats.ts",
+    "src/pages/Index.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useDashboardLayout.ts",
    "hooks_exportados": [
     "useDashboardLayout"
@@ -5022,7 +5049,7 @@
    "hooks_exportados": [
     "useDashboardStats"
    ],
-   "linhas": 304,
+   "linhas": 325,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5604,7 +5631,7 @@
     "useDocumentSignatures",
     "useDocumentTemplates"
    ],
-   "linhas": 251,
+   "linhas": 253,
    "dominio": "hooks",
    "tabelas": [
     "document_signatures",
@@ -8013,7 +8040,7 @@
    "hooks_exportados": [
     "useInteractions"
    ],
-   "linhas": 246,
+   "linhas": 255,
    "dominio": "hooks",
    "tabelas": [
     "interactions"
@@ -8696,9 +8723,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/marketing/MarketingRoiPanel.tsx"
+    "src/components/marketing/MarketingRoiPanel.tsx",
+    "src/pages/MarketingHub.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -10171,7 +10199,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/playbooks/GeneratePlaybookDialog.tsx",
     "src/components/playbooks/PlaybookCard.tsx",
@@ -10179,6 +10207,7 @@
     "src/components/playbooks/PlaybookSuggestionDrawer.tsx",
     "src/pages/BattleCardDetail.tsx",
     "src/pages/PlaybookDetail.tsx",
+    "src/pages/PlaybookForm.tsx",
     "src/pages/Playbooks.tsx"
    ],
    "coberto_por_testes": 0
@@ -10577,7 +10606,7 @@
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/layout/AppLayout.tsx"
+    "src/app/AppRoutes.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -11246,6 +11275,7 @@
   {
    "arquivo": "src/hooks/useRevOps.ts",
    "hooks_exportados": [
+    "useDeleteBenchmark",
     "useDismissAlert",
     "useRevOpsAlerts",
     "useRevOpsBenchmarks",
@@ -11254,7 +11284,7 @@
     "useTriggerRevOpsSnapshot",
     "useUpsertBenchmark"
    ],
-   "linhas": 208,
+   "linhas": 224,
    "dominio": "hooks",
    "tabelas": [
     "revops_alerts",
@@ -13753,7 +13783,7 @@
    "hooks_exportados": [
     "useErrorReporter"
    ],
-   "linhas": 258,
+   "linhas": 262,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
