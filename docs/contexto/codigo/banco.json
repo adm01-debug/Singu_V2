@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1279,
+ "migrations": 1281,
  "seeds": [],
  "avisos": [
   "399 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -26874,6 +26874,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "contact_relatives_audit_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Users can view their own relatives audit",
      "comando": "select",
      "para": "public",
@@ -26898,11 +26904,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "contact_report_overrides": {
    "colunas": {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `153d53d054` · branch `main` · 2026-12-13 10:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `402a58c897` · branch `main` · 2026-12-13 20:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `lead_magnet_downloads` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `lead_magnets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `lead_routing_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| … +687 linhas — lista completa em `context.json` | | | |
+| … +689 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

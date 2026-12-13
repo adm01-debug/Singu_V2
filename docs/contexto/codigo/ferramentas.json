@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2777)",
-   "SQL (1490)",
-   "Markdown (182)",
+   "TypeScript (2785)",
+   "SQL (1493)",
+   "Markdown (183)",
    "Shell (151)",
    "JavaScript (150)",
    "Python (81)",
@@ -906,7 +906,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/adr",
-   "arquivos_md": 25
+   "arquivos_md": 26
   },
   {
    "pasta": "docs/auditoria",
@@ -1261,6 +1261,10 @@
     "arquivos": 2
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 2
+   },
+   {
     "host": "provider.example.test",
     "arquivos": 2
    },
@@ -1498,10 +1502,6 @@
    },
    {
     "host": "production.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 1
    },
    {

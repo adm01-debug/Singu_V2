@@ -2556,7 +2556,7 @@
    "nome": "intent-tracker",
    "entrada": "supabase/functions/intent-tracker/index.ts",
    "arquivos": 1,
-   "linhas": 159,
+   "linhas": 166,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

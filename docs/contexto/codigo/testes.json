@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 479,
+ "total": 487,
  "por_tipo": {
   "contrato": 62,
   "e2e": 12,
   "pytest": 25,
-  "unit": 377
+  "unit": 385
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 241
+   "arquivos": 249
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1056,7 +1056,7 @@
   {
    "arquivo": "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 140,
    "testa": [
     "src/components/contact-detail/data-tab/EducationCard.tsx",
     "src/components/contact-detail/data-tab/ProfessionalHistoryCard.tsx",
@@ -2345,13 +2345,13 @@
   {
    "arquivo": "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
    "tipo": "unit",
-   "linhas": 246,
+   "linhas": 263,
    "testa": [
     "src/hooks/useContactDetail.ts",
     "src/hooks/useContacts.ts",
     "src/hooks/useRestoreEntity.ts"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "src/hooks/__tests__/contact-cache-revalidation.test.tsx",
@@ -2859,6 +2859,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useAuth.test.tsx",
+   "tipo": "unit",
+   "linhas": 309,
+   "testa": [
+    "src/hooks/useAuth.tsx"
+   ],
+   "casos": 24
+  },
+  {
    "arquivo": "src/hooks/__tests__/useBarramento.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 186,
@@ -2923,6 +2932,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/__tests__/useDashboardStats.test.tsx",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [
+    "src/hooks/useDashboardStats.ts",
+    "src/integrations/supabase/types.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDISCConversionData.contract.test.tsx",
    "tipo": "contrato",
    "linhas": 68,
@@ -2950,6 +2969,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useLeadScoring.test.tsx",
+   "tipo": "unit",
+   "linhas": 317,
+   "testa": [
+    "src/hooks/useLeadScoring.ts"
+   ],
+   "casos": 25
+  },
+  {
    "arquivo": "src/hooks/__tests__/useManagementPanel.test.ts",
    "tipo": "unit",
    "linhas": 86,
@@ -2975,6 +3003,15 @@
     "src/hooks/usePendenciasCadastro.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePlaybooks.test.tsx",
+   "tipo": "unit",
+   "linhas": 343,
+   "testa": [
+    "src/hooks/usePlaybooks.ts"
+   ],
+   "casos": 28
   },
   {
    "arquivo": "src/hooks/__tests__/useRageClickDetector.test.tsx",
@@ -3021,6 +3058,33 @@
     "src/hooks/useRpcCatalog.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSequences.test.tsx",
+   "tipo": "unit",
+   "linhas": 367,
+   "testa": [
+    "src/hooks/useSequences.ts"
+   ],
+   "casos": 28
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useTasks.test.tsx",
+   "tipo": "unit",
+   "linhas": 171,
+   "testa": [
+    "src/hooks/useTasks.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+   "tipo": "unit",
+   "linhas": 169,
+   "testa": [
+    "src/hooks/useTriggerHistory.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
@@ -3544,6 +3608,15 @@
     "src/lib/searchPrefixes.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/__tests__/searchPresetTransport.test.ts",
+   "tipo": "unit",
+   "linhas": 180,
+   "testa": [
+    "src/lib/searchPresetTransport.ts"
+   ],
+   "casos": 21
   },
   {
    "arquivo": "src/lib/__tests__/socialPlatform.test.ts",
@@ -4595,7 +4668,7 @@
   "src/hooks/useAdvancedTriggers.ts": 1,
   "src/hooks/useAlertasPendentes.ts": 2,
   "src/hooks/useApplyFoundEmail.ts": 1,
-  "src/hooks/useAuth.tsx": 3,
+  "src/hooks/useAuth.tsx": 4,
   "src/hooks/useAutomationRules.ts": 1,
   "src/hooks/useBIAdvanced.ts": 1,
   "src/hooks/useBarramento.ts": 1,
@@ -4641,6 +4714,7 @@
   "src/hooks/useDailySummary.ts": 1,
   "src/hooks/useDashboardInteractions.ts": 1,
   "src/hooks/useDashboardMappedData.ts": 1,
+  "src/hooks/useDashboardStats.ts": 1,
   "src/hooks/useDataHealthView.ts": 2,
   "src/hooks/useDedupEngine.ts": 1,
   "src/hooks/useDocuments.ts": 1,
@@ -4662,6 +4736,7 @@
   "src/hooks/useInteractionsRpc.ts": 3,
   "src/hooks/useIsAdmin.ts": 1,
   "src/hooks/useKeyboardShortcutsEnhanced.ts": 1,
+  "src/hooks/useLeadScoring.ts": 1,
   "src/hooks/useLuxWebhookConfig.ts": 2,
   "src/hooks/useMQL.ts": 1,
   "src/hooks/useManagementPanel.ts": 2,
@@ -4684,6 +4759,7 @@
   "src/hooks/usePendingFollowups.ts": 2,
   "src/hooks/usePerfilRelacionamento.ts": 1,
   "src/hooks/usePipeline.ts": 4,
+  "src/hooks/usePlaybooks.ts": 1,
   "src/hooks/usePortfolioCompatibility.ts": 1,
   "src/hooks/useProactiveIntelligence.ts": 1,
   "src/hooks/useProductNovelties.ts": 2,
@@ -4704,14 +4780,15 @@
   "src/hooks/useRpcCatalog.ts": 2,
   "src/hooks/useSalesTasks.ts": 3,
   "src/hooks/useSequenceProcessor.ts": 1,
-  "src/hooks/useSequences.ts": 2,
+  "src/hooks/useSequences.ts": 3,
   "src/hooks/useSistemaAdmin.ts": 1,
   "src/hooks/useSocialInsights.ts": 1,
   "src/hooks/useSupportTickets.ts": 1,
-  "src/hooks/useTasks.ts": 1,
+  "src/hooks/useTasks.ts": 2,
   "src/hooks/useTeamDashboard.ts": 1,
   "src/hooks/useTerritories.ts": 1,
   "src/hooks/useTerritoryAssignments.ts": 3,
+  "src/hooks/useTriggerHistory.ts": 1,
   "src/hooks/useUnifiedHistory.ts": 1,
   "src/hooks/useVazamentosFunil.ts": 1,
   "src/hooks/useWebhooksSaida.ts": 1,
@@ -4722,7 +4799,7 @@
   "src/hooks/voice/retry.ts": 1,
   "src/hooks/whatsappMensagem.regras.ts": 1,
   "src/integrations/supabase/client.ts": 2,
-  "src/integrations/supabase/types.ts": 1,
+  "src/integrations/supabase/types.ts": 2,
   "src/lib/behavioralAlertStats.ts": 1,
   "src/lib/carnegieMessageReview.ts": 1,
   "src/lib/carteiraTextos.ts": 1,
@@ -4757,6 +4834,7 @@
   "src/lib/rpcPlanDiff.ts": 1,
   "src/lib/sanitize.ts": 1,
   "src/lib/searchPrefixes.ts": 1,
+  "src/lib/searchPresetTransport.ts": 1,
   "src/lib/searchUrlSync.ts": 1,
   "src/lib/socialPlatform.ts": 1,
   "src/lib/systemHealth.ts": 1,
@@ -5085,7 +5163,6 @@
    "src/hooks/useCustomerSuccess.ts",
    "src/hooks/useCustomFields.ts",
    "src/hooks/useDashboardLayout.ts",
-   "src/hooks/useDashboardStats.ts",
    "src/hooks/useDealForecastConfidence.ts",
    "src/hooks/useDealRooms.ts",
    "src/hooks/useDealsAtRisk.ts",
@@ -5195,7 +5272,6 @@
    "src/hooks/useLazySection.ts",
    "src/hooks/useLeadMagnets.ts",
    "src/hooks/useLeadScore.ts",
-   "src/hooks/useLeadScoring.ts",
    "src/hooks/useLeadsFullView.ts",
    "src/hooks/useLocalDay.ts",
    "src/hooks/useLuxIntelligence.ts",
@@ -5232,7 +5308,6 @@
    "src/hooks/usePendingNotifications.ts",
    "src/hooks/usePerformanceMetrics.ts",
    "src/hooks/usePersistentBoolean.ts",
-   "src/hooks/usePlaybooks.ts",
    "src/hooks/usePortfolioHealth.ts",
    "src/hooks/usePreContactBriefing.ts",
    "src/hooks/usePrefetch.ts",
@@ -5307,7 +5382,6 @@
    "src/hooks/useTonePersistence.ts",
    "src/hooks/useTouchpointSequences.ts",
    "src/hooks/useTriggerAnalytics.ts",
-   "src/hooks/useTriggerHistory.ts",
    "src/hooks/useUiPreferencesSync.ts",
    "src/hooks/useUnifiedNotifications.ts",
    "src/hooks/useUnifiedTimeline.ts",

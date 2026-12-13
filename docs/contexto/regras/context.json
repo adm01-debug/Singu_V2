@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "153d53d054a5d49f85da5666ccedfcb9362d8b33",
+  "sha": "402a58c897f8692e82a11b2a95c0c5c80b5a0ac5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 10:15 UTC",
-  "files_total": 5005,
-  "code_files": 4496,
-  "code_lines": 623544
+  "generated_at": "2026-12-13 20:17 UTC",
+  "files_total": 5017,
+  "code_files": 4507,
+  "code_lines": 625865
  },
  "version": "1.3.2",
- "facts_hash": "399df2a960751b88",
+ "facts_hash": "4dade1da539f7fa7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".tsx": 1498,
-   ".sql": 1490,
-   ".ts": 1279,
+   ".tsx": 1505,
+   ".sql": 1493,
+   ".ts": 1280,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -74206,6 +74206,16 @@
     "src": "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql"
    },
    {
+    "name": "contact_relatives_audit_select_admin",
+    "table": "contact_relatives_audit",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -80322,10 +80332,10 @@
     "args": "p_phone text, p_channel text DEFAULT 'whatsapp'::text, p_direction text DEFAULT 'inbound'::text, p_assunto text DEFAULT NULL::text, p_resumo text DEFAULT NULL::text, p_conteudo text DEFAULT NULL::text …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+    "src": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_clean TEXT; v_contact_id UUID; v_company_id UUID; v_interaction_id UUID; v_new_score INT; v_rfm_result JSONB; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_clean := regexp_replace(p_phone, '[^0-9]', '', 'g'); IF length(v_clean) >= 12 AND v_clean LIKE '55%' THEN v_clean := substring(v_clean FROM 3); END IF; SELECT cp.contact_id INTO v_contact_id FROM contact_phones cp WHERE cp.numero_normalizado = v_clean OR cp.numero_e164 = '+55' || v_clean OR cp.numero = v_clean LIMIT 1; IF v_contact_id IS NULL THEN SELECT cph.company_id INTO v_company_id FROM company_phones cph WHERE cph.nu …",
+    "body": "DECLARE v_clean TEXT; v_contact_id UUID; v_company_id UUID; v_interaction_id UUID; v_new_score INT; v_rfm_result JSONB; v_phone_key TEXT; v_key_matches INT; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_clean := regexp_replace(p_phone, '[^0-9]', '', 'g'); IF length(v_clean) >= 12 AND v_clean LIKE '55%' THEN v_clean := substring(v_clean FROM 3); END IF; SELECT cp.contact_id INTO v_contact_id FROM contact_phones cp WHERE cp.numero_normalizado = v_clean OR cp.numero_e164 = '+55' || v_clean OR cp.numero = v_clean LIMIT 1; IF v_contact_id IS NULL THEN SELECT cph.company_id INTO v_company_id …",
     "raises": [
      "This function is reserved for the service role"
     ],
@@ -80336,7 +80346,8 @@
      "interactions",
      "v_company_id",
      "v_contact_id",
-     "v_interaction_id"
+     "v_interaction_id",
+     "v_key_matches"
     ]
    },
    "get_contact_intelligence_by_phone": {
@@ -119894,6 +119905,8 @@
    "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
    "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
    "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
+   "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
+   "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
   ],
@@ -152715,11 +152728,6 @@
     "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql"
    },
    {
-    "function": "sync_interaction_from_zapp",
-    "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql"
-   },
-   {
     "function": "track_magnet_download",
     "msg": "Invalid magnet slug",
     "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql"
@@ -153298,6 +153306,11 @@
     "function": "bloqueia_exclusao_de_interacao",
     "msg": "Interações não podem ser apagadas (regra de negócio do dono, 10/12/2026). Tabela: %",
     "src": "supabase/migrations/20261210213000_retencao_mantem_historico_de_interacoes.sql"
+   },
+   {
+    "function": "sync_interaction_from_zapp",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -202196,6 +202209,18 @@
    {
     "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
+   },
+   {
+    "guard": "RequireAuth",
+    "file": "src/hooks/__tests__/useAuth.test.tsx"
+   },
+   {
+    "guard": "RequireAuth",
+    "file": "src/hooks/__tests__/useAuth.test.tsx"
+   },
+   {
+    "guard": "RequireAuth",
+    "file": "src/hooks/__tests__/useAuth.test.tsx"
    }
   ]
  },
@@ -202685,7 +202710,7 @@
   {
    "module": "src/components",
    "files": 1247,
-   "lines": 178541,
+   "lines": 178556,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203150,8 +203175,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 663,
-   "lines": 85324,
+   "files": 670,
+   "lines": 87177,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -203610,8 +203635,8 @@
   },
   {
    "module": "src/lib",
-   "files": 147,
-   "lines": 12267,
+   "files": 148,
+   "lines": 12451,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -203782,7 +203807,7 @@
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38513,
+   "lines": 38543,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -203793,6 +203818,7 @@
     "company_addresses",
     "connection_configs",
     "connection_test_logs",
+    "contact_relatives_audit",
     "contact_report_overrides",
     "contacts",
     "customer_health_scores",
@@ -204168,7 +204194,7 @@
   {
    "module": "supabase/functions",
    "files": 236,
-   "lines": 35859,
+   "lines": 35869,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -204470,8 +204496,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1277,
-   "lines": 143350,
+   "files": 1279,
+   "lines": 143529,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -204595,8 +204621,8 @@
   },
   {
    "module": "tests",
-   "files": 105,
-   "lines": 9391,
+   "files": 106,
+   "lines": 9441,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -204680,6 +204706,7 @@
     "tests/rls/company_regime_tributario.sql",
     "tests/rls/contact-relation-concurrency.mjs",
     "tests/rls/contact_relations_owner_scope.sql",
+    "tests/rls/contact_relatives_audit_admin.sql",
     "tests/rls/contato_dados_pessoais.sql",
     "tests/rls/contatos_empresa_reprovada_ic.sql",
     "tests/rls/cooperativa_indicadores_ifdata.sql",
@@ -204707,8 +204734,7 @@
     "tests/rls/psychographic_matrix.sql",
     "tests/rls/public_endpoints_least_privilege.sql",
     "tests/rls/rate_limit_windows_interna.sql",
-    "tests/rls/report_payload_contracts.sql",
-    "tests/rls/report_schema_compatibility.sql"
+    "tests/rls/report_payload_contracts.sql"
    ]
   }
  ],
@@ -205602,6 +205628,11 @@
     ],
     "ref": [
      "src/hooks/useRapportIntelMutation.ts"
+    ]
+   },
+   "contact_relatives_audit": {
+    "select": [
+     "src/pages/AdminAuditTrail.tsx"
     ]
    },
    "contact_report_overrides": {
@@ -209091,6 +209122,15 @@
     "phone",
     "relationship_type",
     "updated_at",
+    "user_id"
+   ],
+   "contact_relatives_audit": [
+    "change_type",
+    "changed_at",
+    "id",
+    "new_data",
+    "old_data",
+    "relative_id",
     "user_id"
    ],
    "contact_report_overrides": [
@@ -213779,6 +213819,9 @@
     "docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts",
     "docs/arquivo/functions-prod-only/bigquery-proxy/index.ts"
    ],
+   "https://projeto.supabase.co": [
+    "src/hooks/__tests__/useAuth.test.tsx"
+   ],
    "https://www.bling.com.br": [
     "docs/arquivo/functions-prod-only/bling-proxy/index.ts"
    ]
@@ -214585,7 +214628,6 @@
    "contact_emails",
    "contact_eq_scores",
    "contact_preferences_audit",
-   "contact_relatives_audit",
    "contact_time_analysis_audit",
    "contact_trigger_preferences",
    "contact_values",
@@ -218480,6 +218522,16 @@
     "file": "src/hooks/useClosingScoreRanking.ts",
     "name": "PeriodFilter",
     "values": "7d | 30d | 90d | all"
+   },
+   {
+    "file": "src/hooks/useClosingScoreRanking.ts",
+    "name": "Probability",
+    "values": "high | medium | low | very_low"
+   },
+   {
+    "file": "src/hooks/useClosingScoreRanking.ts",
+    "name": "ScoreTrend",
+    "values": "up | down | stable"
    },
    {
     "file": "src/hooks/useCompanyAgenda.ts",
@@ -289667,7 +289719,15 @@
    },
    {
     "file": "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
-    "name": "preserva restauração comprovada de %s"
+    "name": "preserva restauração comprovada de contato limpando a marca de exclusão"
+   },
+   {
+    "file": "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
+    "name": "preserva restauração comprovada de empresa pela RPC que devolve os filhos"
+   },
+   {
+    "file": "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
+    "name": "preserva restauração comprovada de tarefa reinserida pelo snapshot"
    },
    {
     "file": "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
@@ -292082,6 +292142,118 @@
     "name": "não duplica responsável já atribuído"
    },
    {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "useAuth"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "devolve contexto seguro fora do provider em desenvolvimento"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "informa que o provider não está montado ao tentar entrar"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "AuthProvider"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "sem sessão existente termina o carregamento com usuário nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "restaura a sessão existente e valida a política de acesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "avisa sucesso no login e registra dispositivo novo"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "bloqueia acesso quando a política de segurança nega"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "segue o login quando a validação de acesso falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "limpa o contexto do usuário ao sair"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "reage a token renovado, perfil atualizado e recuperação de senha"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "cadastra usuário e sinaliza verificação de email"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "traduz email já cadastrado"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "repassa erro de cadastro desconhecido"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "traduz credenciais inválidas"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "força redefinição de senha quando a conta exige"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "entra normalmente e registra telemetria de dispositivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "devolve erro quando o login lança exceção"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "encerra a sessão, limpa o cache de dados e avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "renova a sessão manualmente"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "avisa quando a renovação manual falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "RequireAuth"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "mostra o carregamento enquanto a sessão é verificada"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "redireciona para o login preservando o destino"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "libera o conteúdo quando há usuário"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "interceptação de 401"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "renova a sessão ao receber 401 e encerra quando a renovação falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuth.test.tsx",
+    "name": "ignora respostas que não são 401"
+   },
+   {
     "file": "src/hooks/__tests__/useBarramento.contract.test.tsx",
     "name": "useBarramento — leituras"
    },
@@ -292294,6 +292466,46 @@
     "name": "ignora os rotulos antigos e conta apenas os estagios reais do CHECK"
    },
    {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "useDashboardStats"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "enquanto carrega devolve o retrato zerado"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "usa os totais do servidor quando existem e conta a carteira em memoria"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "prefere as contagens por semana do servidor ao que veio na primeira pagina"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "calcula sozinho a semana atual, a anterior e o sparkline de sete semanas"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "compara a media de score com a carteira do mes anterior"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "admite ausencia de historico de score"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "descarta nomes tecnicos do ranking de contatos e ordena por score"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "resume as atividades recentes sem repetir nomes genericos"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.tsx",
+    "name": "usa o ranking de empresas do servidor quando ele vem preenchido"
+   },
+   {
     "file": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
     "name": "scrapeProfile → social-profile-scraper"
    },
@@ -292336,6 +292548,146 @@
    {
     "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useLeadScore"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "devolve a pontuação do contato com a categoria em formato de exibição"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "devolve nulo quando o contato não tem pontuação"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "expõe erro de leitura da pontuação"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useTopLeads"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "lista todos os leads com categorias traduzidas"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "filtra pela categoria traduzida para o valor armazenado"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "expõe erro na lista de leads"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useLeadScoreDistribution"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "agrega carteira, média e mudanças recentes"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "devolve carteira vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "expõe erro da distribuição"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useLeadScoreHistory"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "traduz categoria e preserva o detalhamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "expõe erro do histórico"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useRecomputeLead"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "recalcula um lead e invalida os caches afetados"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "avisa falha do recálculo individual"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useRecomputeAllLeads"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "recalcula em lote com o limite padrão"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "respeita limite informado e avisa falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useScoreRules"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "lista as regras de pontuação"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "expõe erro na leitura das regras"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useUpdateRule"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "grava apenas peso, decaimento e ativação"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "avisa erro ao gravar regra"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "recusa gravar sem autenticação"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useScoreThresholds"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "lista os limiares de categoria"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "expõe erro na leitura dos limiares"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "useUpdateThreshold"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "grava o novo mínimo"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "avisa erro ao gravar mínimo"
+   },
+   {
+    "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
+    "name": "recusa gravar sem autenticação"
    },
    {
     "file": "src/hooks/__tests__/useManagementPanel.test.ts",
@@ -292456,6 +292808,154 @@
    {
     "file": "src/hooks/__tests__/usePendenciasCadastro.contract.test.tsx",
     "name": "falha quando o payload perde um campo obrigatorio"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "usePlaybooks"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "lista os playbooks ativos por padrão"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "aplica cenário, indústria e busca"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "expõe erro de leitura"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "usePlaybook"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "lê um playbook específico"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "não consulta sem identificador"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "expõe erro de leitura específica"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "useUpsertPlaybook"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "atualiza preenchendo padrões de conteúdo e tags"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "avisa quando o playbook a atualizar não existe"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "cria novo playbook"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "exige nome e cenário na criação"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "avisa quando a criação não devolve registro"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "recusa salvar sem autenticação"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "registra erro do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "useDeletePlaybook"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "remove o playbook"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "recusa remover sem autenticação"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "avisa erro ao remover"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "useGeneratePlaybook"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "gera playbook por IA"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "propaga erro retornado pela função"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "propaga erro de transporte"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "useRecommendPlaybooks"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "recomenda playbooks para o contato"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "avisa erro de recomendação"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "useLogPlaybookUsage"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "registra uso com contexto"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "não propaga erro de log, apenas registra"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "recusa registrar sem autenticação"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "usePlaybookUsageLog"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "aplica janela padrão de 30 dias"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "filtra por playbook e janela informada"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "expõe erro do histórico de uso"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "rótulos"
+   },
+   {
+    "file": "src/hooks/__tests__/usePlaybooks.test.tsx",
+    "name": "cobre todos os cenários e seções de playbook"
    },
    {
     "file": "src/hooks/__tests__/useRageClickDetector.test.tsx",
@@ -292588,6 +293088,234 @@
    {
     "file": "src/hooks/__tests__/useRpcCatalog.test.ts",
     "name": "normaliza null, escalar, objeto e array"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "useSequences"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "lista as sequências do usuário"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "sem usuário não consulta e devolve lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "expõe o erro de leitura"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "cria sequência numerando passos e preenchendo padrões"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "cria sequência sem passos sem tocar na tabela de passos"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "rejeita criação sem autenticação"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "avisa quando o insert não devolve a sequência"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "alterna status invertendo ativo e pausado"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "usa mensagem própria quando a troca de status falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "remove sequência e avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "avisa erro ao remover sequência"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "busca os passos de uma sequência"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "propaga erro ao buscar passos"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "inscreve contato novo via RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "distingue contato que já estava inscrito"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "informa erro da inscrição"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "useSequenceManualSteps"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "monta tarefas manuais válidas com nome do contato"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "marca como inválida a etapa de email e o contato ausente"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "recusa metadado de etapa manual fora do formato"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "não consulta sem identificador da sequência"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "confirma execução manual e invalida caches"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "avisa quando a execução já havia sido confirmada"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "informa erro da confirmação"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "useSequencePausedEmails"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "lista emails travados com retomada possível"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "devolve lista vazia quando não há inscrição travada"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "registra a retomada do email"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "avisa retomada já registrada"
+   },
+   {
+    "file": "src/hooks/__tests__/useSequences.test.tsx",
+    "name": "recusa retomada confirmada para outra inscrição"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "montarArgsCriarTarefa"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "converte os nomes do Task para os parametros p_ da RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "usa hoje quando a tarefa nao tem vencimento e recusa entrada invalida"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "consultas de tarefas"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "normaliza id/task_id nas tarefas pendentes devolvidas pela RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "cai na tabela quando a RPC de pendentes falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "devolve lista vazia quando a queda para a tabela tambem falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "monta titulo legivel nas tarefas atrasadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "filtra por status no cliente e cai na tabela com filtro quando a RPC falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "carrega as tarefas de um contato pela RPC e pela tabela"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "nao consulta sem usuario logado"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "mutacoes de tarefas"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "cria a tarefa pela RPC e avisa o usuario"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "mostra erro quando a criacao falha no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "atualiza e exclui tarefa com sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useTasks.test.tsx",
+    "name": "propaga falha de atualizacao e de exclusao"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "useTriggerHistory"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "carrega o historico do usuario e resume as estatisticas"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "nao quebra quando o historico vem vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "registra o erro de leitura e termina o carregamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "sem usuario devolve historico vazio sem consultar"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "cria o uso com os valores padrao e recarrega o historico"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "devolve null quando a criacao falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "atualiza de forma otimista e reverte quando o banco recusa"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "exclui de forma otimista e restaura quando o banco recusa"
+   },
+   {
+    "file": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+    "name": "refetch recarrega a lista"
    },
    {
     "file": "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx",
@@ -294528,6 +295256,118 @@
    {
     "file": "src/lib/__tests__/searchPrefixes.test.ts",
     "name": "exige ao menos 2 caracteres"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "buildBundle"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "carimba versão, tipo e data de exportação"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "parseBundle"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "recusa JSON malformado"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "recusa valor que não é objeto"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "recusa versão não suportada"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "recusa tipo de bundle inesperado"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "recusa presets que não são array"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "limpa presets inválidos e normaliza os válidos"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "recusa bundle sem nenhum preset válido"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "gera data de exportação quando ausente"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "base64url"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "faz ida e volta preservando acentos"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "devolve nulo para conteúdo inválido"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "slugify via download"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "nomeia arquivo único pelo preset"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "usa contagem quando há vários presets e respeita nome informado"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "cai para "
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "normalizePresetName"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "remove acento, pontuação e espaços extras"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "dedupeNameAgainst"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "mantém o nome quando não há colisão"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "devolve vazio quando a proposta é vazia"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "sufixa numericamente até ficar único"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "findSimilarPresetName"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "detecta colisão aproximada"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "ignora proposta vazia"
+   },
+   {
+    "file": "src/lib/__tests__/searchPresetTransport.test.ts",
+    "name": "informa ausência de colisão"
    },
    {
     "file": "src/lib/__tests__/socialPlatform.test.ts",
@@ -314828,6 +315668,16 @@
     "src": "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql"
    },
    {
+    "name": "contact_relatives_audit_select_admin",
+    "table": "contact_relatives_audit",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -320944,10 +321794,10 @@
     "args": "p_phone text, p_channel text DEFAULT 'whatsapp'::text, p_direction text DEFAULT 'inbound'::text, p_assunto text DEFAULT NULL::text, p_resumo text DEFAULT NULL::text, p_conteudo text DEFAULT NULL::text …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql",
+    "src": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_clean TEXT; v_contact_id UUID; v_company_id UUID; v_interaction_id UUID; v_new_score INT; v_rfm_result JSONB; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_clean := regexp_replace(p_phone, '[^0-9]', '', 'g'); IF length(v_clean) >= 12 AND v_clean LIKE '55%' THEN v_clean := substring(v_clean FROM 3); END IF; SELECT cp.contact_id INTO v_contact_id FROM contact_phones cp WHERE cp.numero_normalizado = v_clean OR cp.numero_e164 = '+55' || v_clean OR cp.numero = v_clean LIMIT 1; IF v_contact_id IS NULL THEN SELECT cph.company_id INTO v_company_id FROM company_phones cph WHERE cph.nu …",
+    "body": "DECLARE v_clean TEXT; v_contact_id UUID; v_company_id UUID; v_interaction_id UUID; v_new_score INT; v_rfm_result JSONB; v_phone_key TEXT; v_key_matches INT; BEGIN IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'This function is reserved for the service role' USING ERRCODE = 'insufficient_privilege'; END IF; v_clean := regexp_replace(p_phone, '[^0-9]', '', 'g'); IF length(v_clean) >= 12 AND v_clean LIKE '55%' THEN v_clean := substring(v_clean FROM 3); END IF; SELECT cp.contact_id INTO v_contact_id FROM contact_phones cp WHERE cp.numero_normalizado = v_clean OR cp.numero_e164 = '+55' || v_clean OR cp.numero = v_clean LIMIT 1; IF v_contact_id IS NULL THEN SELECT cph.company_id INTO v_company_id …",
     "raises": [
      "This function is reserved for the service role"
     ],
@@ -320958,7 +321808,8 @@
      "interactions",
      "v_company_id",
      "v_contact_id",
-     "v_interaction_id"
+     "v_interaction_id",
+     "v_key_matches"
     ]
    },
    "get_contact_intelligence_by_phone": {
@@ -343845,11 +344696,6 @@
     "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql"
    },
    {
-    "function": "sync_interaction_from_zapp",
-    "msg": "This function is reserved for the service role",
-    "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql"
-   },
-   {
     "function": "track_magnet_download",
     "msg": "Invalid magnet slug",
     "src": "supabase/migrations/20261207240000_recupera_corpos_de_producao.sql"
@@ -344428,6 +345274,11 @@
     "function": "bloqueia_exclusao_de_interacao",
     "msg": "Interações não podem ser apagadas (regra de negócio do dono, 10/12/2026). Tabela: %",
     "src": "supabase/migrations/20261210213000_retencao_mantem_historico_de_interacoes.sql"
+   },
+   {
+    "function": "sync_interaction_from_zapp",
+    "msg": "This function is reserved for the service role",
+    "src": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -354081,7 +354932,8 @@
    "contact_relatives_audit": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)"
+     "public: ((select auth.uid()) = user_id)",
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -392865,6 +393717,18 @@
    {
     "guard": "Protected",
     "file": "src/app/__tests__/rotas-protegidas.test.ts"
+   },
+   {
+    "guard": "RequireAuth",
+    "file": "src/hooks/__tests__/useAuth.test.tsx"
+   },
+   {
+    "guard": "RequireAuth",
+    "file": "src/hooks/__tests__/useAuth.test.tsx"
+   },
+   {
+    "guard": "RequireAuth",
+    "file": "src/hooks/__tests__/useAuth.test.tsx"
    }
   ],
   "protected_routes": [
@@ -414337,7 +415201,7 @@
   },
   "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx": {
    "path": "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
-   "lines": 125,
+   "lines": 140,
    "is_test": true,
    "errors": [
     ").textContent).toMatch(/Veio do Bitrix sem consentimento registrado/);\n    expect(screen.queryByText(/Consentimento Verbal/)).toBeNull();\n  });\n\n  it("
@@ -436525,10 +437389,12 @@
   },
   "src/hooks/useClosingScoreRanking.ts": {
    "path": "src/hooks/useClosingScoreRanking.ts",
-   "lines": 174,
+   "lines": 176,
    "exports": [
     "type ProbabilityFilter",
     "type PeriodFilter",
+    "type Probability",
+    "type ScoreTrend",
     "function calcularPontoFraco",
     "function calcularTendencia",
     "function getScoreProbability",
@@ -436569,6 +437435,14 @@
     {
      "name": "PeriodFilter",
      "values": "7d | 30d | 90d | all"
+    },
+    {
+     "name": "Probability",
+     "values": "high | medium | low | very_low"
+    },
+    {
+     "name": "ScoreTrend",
+     "values": "up | down | stable"
     }
    ],
    "params": [
@@ -439787,7 +440661,7 @@
   },
   "src/hooks/useContacts.ts": {
    "path": "src/hooks/useContacts.ts",
-   "lines": 383,
+   "lines": 388,
    "exports": [
     "type Contact",
     "type ContactInsert",
@@ -457366,7 +458240,7 @@
   },
   "src/hooks/__tests__/contact-cache-concurrency.test.tsx": {
    "path": "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
-   "lines": 246,
+   "lines": 263,
    "is_test": true,
    "errors": [
     "Sem realtime sintético"
@@ -457386,7 +458260,9 @@
     "exclusão recusada não apaga edição confirmada enquanto aguardava",
     "resposta de escrita anterior à exclusão não ressuscita a ficha",
     "leitura antiga da lista não apaga contato recém-criado",
-    "preserva restauração comprovada de %s",
+    "preserva restauração comprovada de contato limpando a marca de exclusão",
+    "preserva restauração comprovada de empresa pela RPC que devolve os filhos",
+    "preserva restauração comprovada de tarefa reinserida pelo snapshot",
     "preserva snapshot para tentativa explícita e não repete INSERT automaticamente",
     "rejeita restauração sem identidade ativa confirmada: %j"
    ]
@@ -458413,6 +459289,49 @@
     "não duplica responsável já atribuído"
    ]
   },
+  "src/hooks/__tests__/useAuth.test.tsx": {
+   "path": "src/hooks/__tests__/useAuth.test.tsx",
+   "lines": 309,
+   "is_test": true,
+   "external_urls": [
+    "https://projeto.supabase.co/rest/v1/…"
+   ],
+   "guards": [
+    "RequireAuth",
+    "RequireAuth",
+    "RequireAuth"
+   ],
+   "tests": [
+    "useAuth",
+    "devolve contexto seguro fora do provider em desenvolvimento",
+    "informa que o provider não está montado ao tentar entrar",
+    "AuthProvider",
+    "sem sessão existente termina o carregamento com usuário nulo",
+    "restaura a sessão existente e valida a política de acesso",
+    "avisa sucesso no login e registra dispositivo novo",
+    "bloqueia acesso quando a política de segurança nega",
+    "segue o login quando a validação de acesso falha",
+    "limpa o contexto do usuário ao sair",
+    "reage a token renovado, perfil atualizado e recuperação de senha",
+    "cadastra usuário e sinaliza verificação de email",
+    "traduz email já cadastrado",
+    "repassa erro de cadastro desconhecido",
+    "traduz credenciais inválidas",
+    "força redefinição de senha quando a conta exige",
+    "entra normalmente e registra telemetria de dispositivo",
+    "devolve erro quando o login lança exceção",
+    "encerra a sessão, limpa o cache de dados e avisa",
+    "renova a sessão manualmente",
+    "avisa quando a renovação manual falha",
+    "RequireAuth",
+    "mostra o carregamento enquanto a sessão é verificada",
+    "redireciona para o login preservando o destino",
+    "libera o conteúdo quando há usuário",
+    "interceptação de 401",
+    "renova a sessão ao receber 401 e encerra quando a renovação falha",
+    "ignora respostas que não são 401"
+   ]
+  },
   "src/hooks/__tests__/useBarramento.contract.test.tsx": {
    "path": "src/hooks/__tests__/useBarramento.contract.test.tsx",
    "lines": 186,
@@ -458522,6 +459441,27 @@
     "ignora os rotulos antigos e conta apenas os estagios reais do CHECK"
    ]
   },
+  "src/hooks/__tests__/useDashboardStats.test.tsx": {
+   "path": "src/hooks/__tests__/useDashboardStats.test.tsx",
+   "lines": 153,
+   "is_test": true,
+   "temporal": [
+    "const estaSemana = new Date(hoje.getTime() - 24 * 60 * 60 * 1000).toISOString();",
+    "const semanaPassada = new Date(hoje.getTime() - 9 * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "tests": [
+    "useDashboardStats",
+    "enquanto carrega devolve o retrato zerado",
+    "usa os totais do servidor quando existem e conta a carteira em memoria",
+    "prefere as contagens por semana do servidor ao que veio na primeira pagina",
+    "calcula sozinho a semana atual, a anterior e o sparkline de sete semanas",
+    "compara a media de score com a carteira do mes anterior",
+    "admite ausencia de historico de score",
+    "descarta nomes tecnicos do ranking de contatos e ordena por score",
+    "resume as atividades recentes sem repetir nomes genericos",
+    "usa o ranking de empresas do servidor quando ele vem preenchido"
+   ]
+  },
   "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts": {
    "path": "src/hooks/__tests__/useEdgeFunctionActions.scrape.test.ts",
    "lines": 42,
@@ -458548,6 +459488,55 @@
     "envia p_grade quando uma grade e escolhida",
     "valida as linhas de empresa",
     "propaga erro do RPC"
+   ]
+  },
+  "src/hooks/__tests__/useLeadScoring.test.tsx": {
+   "path": "src/hooks/__tests__/useLeadScoring.test.tsx",
+   "lines": 317,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "linhaScore",
+     "params": "extra: Record<string, unknown> = {}",
+     "body": "id: scoreUuid, user_id: 'usuario-A', contact_id: contatoUuid, fit_score: 20, engagement_score: 20, intent_score: 30, relationship_score: 20, total_score: 90, grade: 'on_fire', score_change: 5, previous_score: 85, computed_at: '2026-12-10T10:00:00.000Z', last_calculated_at: '2026-12-10T10:00:00.000Z', ...extra,"
+    }
+   ],
+   "tests": [
+    "useLeadScore",
+    "devolve a pontuação do contato com a categoria em formato de exibição",
+    "devolve nulo quando o contato não tem pontuação",
+    "expõe erro de leitura da pontuação",
+    "useTopLeads",
+    "lista todos os leads com categorias traduzidas",
+    "filtra pela categoria traduzida para o valor armazenado",
+    "expõe erro na lista de leads",
+    "useLeadScoreDistribution",
+    "agrega carteira, média e mudanças recentes",
+    "devolve carteira vazia",
+    "expõe erro da distribuição",
+    "useLeadScoreHistory",
+    "traduz categoria e preserva o detalhamento",
+    "expõe erro do histórico",
+    "useRecomputeLead",
+    "recalcula um lead e invalida os caches afetados",
+    "avisa falha do recálculo individual",
+    "useRecomputeAllLeads",
+    "recalcula em lote com o limite padrão",
+    "respeita limite informado e avisa falha",
+    "useScoreRules",
+    "lista as regras de pontuação",
+    "expõe erro na leitura das regras",
+    "useUpdateRule",
+    "grava apenas peso, decaimento e ativação",
+    "avisa erro ao gravar regra",
+    "recusa gravar sem autenticação",
+    "useScoreThresholds",
+    "lista os limiares de categoria",
+    "expõe erro na leitura dos limiares",
+    "useUpdateThreshold",
+    "grava o novo mínimo",
+    "avisa erro ao gravar mínimo",
+    "recusa gravar sem autenticação"
    ]
   },
   "src/hooks/__tests__/useManagementPanel.test.ts": {
@@ -458599,6 +459588,50 @@
     "aceita nome nulo",
     "propaga erro do RPC",
     "falha quando o payload perde um campo obrigatorio"
+   ]
+  },
+  "src/hooks/__tests__/usePlaybooks.test.tsx": {
+   "path": "src/hooks/__tests__/usePlaybooks.test.tsx",
+   "lines": 343,
+   "is_test": true,
+   "tests": [
+    "usePlaybooks",
+    "lista os playbooks ativos por padrão",
+    "aplica cenário, indústria e busca",
+    "expõe erro de leitura",
+    "usePlaybook",
+    "lê um playbook específico",
+    "não consulta sem identificador",
+    "expõe erro de leitura específica",
+    "useUpsertPlaybook",
+    "atualiza preenchendo padrões de conteúdo e tags",
+    "avisa quando o playbook a atualizar não existe",
+    "cria novo playbook",
+    "exige nome e cenário na criação",
+    "avisa quando a criação não devolve registro",
+    "recusa salvar sem autenticação",
+    "registra erro do banco",
+    "useDeletePlaybook",
+    "remove o playbook",
+    "recusa remover sem autenticação",
+    "avisa erro ao remover",
+    "useGeneratePlaybook",
+    "gera playbook por IA",
+    "propaga erro retornado pela função",
+    "propaga erro de transporte",
+    "useRecommendPlaybooks",
+    "recomenda playbooks para o contato",
+    "avisa erro de recomendação",
+    "useLogPlaybookUsage",
+    "registra uso com contexto",
+    "não propaga erro de log, apenas registra",
+    "recusa registrar sem autenticação",
+    "usePlaybookUsageLog",
+    "aplica janela padrão de 30 dias",
+    "filtra por playbook e janela informada",
+    "expõe erro do histórico de uso",
+    "rótulos",
+    "cobre todos os cenários e seções de playbook"
    ]
   },
   "src/hooks/__tests__/useRageClickDetector.test.tsx": {
@@ -458667,6 +459700,84 @@
     "mantém texto e uuid como string",
     "toRows",
     "normaliza null, escalar, objeto e array"
+   ]
+  },
+  "src/hooks/__tests__/useSequences.test.tsx": {
+   "path": "src/hooks/__tests__/useSequences.test.tsx",
+   "lines": 367,
+   "is_test": true,
+   "tests": [
+    "useSequences",
+    "lista as sequências do usuário",
+    "sem usuário não consulta e devolve lista vazia",
+    "expõe o erro de leitura",
+    "cria sequência numerando passos e preenchendo padrões",
+    "cria sequência sem passos sem tocar na tabela de passos",
+    "rejeita criação sem autenticação",
+    "avisa quando o insert não devolve a sequência",
+    "alterna status invertendo ativo e pausado",
+    "usa mensagem própria quando a troca de status falha",
+    "remove sequência e avisa",
+    "avisa erro ao remover sequência",
+    "busca os passos de uma sequência",
+    "propaga erro ao buscar passos",
+    "inscreve contato novo via RPC",
+    "distingue contato que já estava inscrito",
+    "informa erro da inscrição",
+    "useSequenceManualSteps",
+    "monta tarefas manuais válidas com nome do contato",
+    "marca como inválida a etapa de email e o contato ausente",
+    "recusa metadado de etapa manual fora do formato",
+    "não consulta sem identificador da sequência",
+    "confirma execução manual e invalida caches",
+    "avisa quando a execução já havia sido confirmada",
+    "informa erro da confirmação",
+    "useSequencePausedEmails",
+    "lista emails travados com retomada possível",
+    "devolve lista vazia quando não há inscrição travada",
+    "registra a retomada do email",
+    "avisa retomada já registrada",
+    "recusa retomada confirmada para outra inscrição"
+   ]
+  },
+  "src/hooks/__tests__/useTasks.test.tsx": {
+   "path": "src/hooks/__tests__/useTasks.test.tsx",
+   "lines": 171,
+   "is_test": true,
+   "tests": [
+    "montarArgsCriarTarefa",
+    "converte os nomes do Task para os parametros p_ da RPC",
+    "usa hoje quando a tarefa nao tem vencimento e recusa entrada invalida",
+    "consultas de tarefas",
+    "normaliza id/task_id nas tarefas pendentes devolvidas pela RPC",
+    "cai na tabela quando a RPC de pendentes falha",
+    "devolve lista vazia quando a queda para a tabela tambem falha",
+    "monta titulo legivel nas tarefas atrasadas",
+    "filtra por status no cliente e cai na tabela com filtro quando a RPC falha",
+    "carrega as tarefas de um contato pela RPC e pela tabela",
+    "nao consulta sem usuario logado",
+    "mutacoes de tarefas",
+    "cria a tarefa pela RPC e avisa o usuario",
+    "mostra erro quando a criacao falha no banco",
+    "atualiza e exclui tarefa com sucesso",
+    "propaga falha de atualizacao e de exclusao"
+   ]
+  },
+  "src/hooks/__tests__/useTriggerHistory.test.tsx": {
+   "path": "src/hooks/__tests__/useTriggerHistory.test.tsx",
+   "lines": 169,
+   "is_test": true,
+   "tests": [
+    "useTriggerHistory",
+    "carrega o historico do usuario e resume as estatisticas",
+    "nao quebra quando o historico vem vazio",
+    "registra o erro de leitura e termina o carregamento",
+    "sem usuario devolve historico vazio sem consultar",
+    "cria o uso com os valores padrao e recarrega o historico",
+    "devolve null quando a criacao falha",
+    "atualiza de forma otimista e reverte quando o banco recusa",
+    "exclui de forma otimista e restaura quando o banco recusa",
+    "refetch recarrega a lista"
    ]
   },
   "src/hooks/__tests__/useVazamentosFunil.contract.test.tsx": {
@@ -460986,7 +462097,7 @@
   },
   "src/lib/routePermissions.ts": {
    "path": "src/lib/routePermissions.ts",
-   "lines": 52,
+   "lines": 56,
    "exports": [
     "const ROUTE_PERMISSIONS",
     "const ADMIN_ONLY_ROUTES",
@@ -461855,6 +462966,41 @@
     "exige ao menos 2 caracteres"
    ]
   },
+  "src/lib/__tests__/searchPresetTransport.test.ts": {
+   "path": "src/lib/__tests__/searchPresetTransport.test.ts",
+   "lines": 180,
+   "is_test": true,
+   "tests": [
+    "buildBundle",
+    "carimba versão, tipo e data de exportação",
+    "parseBundle",
+    "recusa JSON malformado",
+    "recusa valor que não é objeto",
+    "recusa versão não suportada",
+    "recusa tipo de bundle inesperado",
+    "recusa presets que não são array",
+    "limpa presets inválidos e normaliza os válidos",
+    "recusa bundle sem nenhum preset válido",
+    "gera data de exportação quando ausente",
+    "base64url",
+    "faz ida e volta preservando acentos",
+    "devolve nulo para conteúdo inválido",
+    "slugify via download",
+    "nomeia arquivo único pelo preset",
+    "usa contagem quando há vários presets e respeita nome informado",
+    "cai para ",
+    "normalizePresetName",
+    "remove acento, pontuação e espaços extras",
+    "dedupeNameAgainst",
+    "mantém o nome quando não há colisão",
+    "devolve vazio quando a proposta é vazia",
+    "sufixa numericamente até ficar único",
+    "findSimilarPresetName",
+    "detecta colisão aproximada",
+    "ignora proposta vazia",
+    "informa ausência de colisão"
+   ]
+  },
   "src/lib/__tests__/socialPlatform.test.ts": {
    "path": "src/lib/__tests__/socialPlatform.test.ts",
    "lines": 28,
@@ -462420,7 +463566,7 @@
   },
   "src/pages/AdminAuditTrail.tsx": {
    "path": "src/pages/AdminAuditTrail.tsx",
-   "lines": 373,
+   "lines": 400,
    "exports": [
     "function AdminAuditTrail"
    ],
@@ -462431,6 +463577,10 @@
     },
     {
      "table": "sync_log",
+     "op": "select"
+    },
+    {
+     "table": "contact_relatives_audit",
      "op": "select"
     }
    ],
@@ -462457,6 +463607,15 @@
      "records_updated",
      "status",
      "sync_type"
+    ],
+    "contact_relatives_audit": [
+     "change_type",
+     "changed_at",
+     "id",
+     "new_data",
+     "old_data",
+     "relative_id",
+     "user_id"
     ]
    },
    "pagination": [
@@ -463145,7 +464304,7 @@
   },
   "src/pages/BattleCardForm.tsx": {
    "path": "src/pages/BattleCardForm.tsx",
-   "lines": 236,
+   "lines": 239,
    "exports": [
     "function BattleCardForm"
    ],
@@ -469824,7 +470983,7 @@
   },
   "supabase/functions/_shared/edge-types-contract_test.ts": {
    "path": "supabase/functions/_shared/edge-types-contract_test.ts",
-   "lines": 375,
+   "lines": 378,
    "errors": [
     "Consulta inesperada: ${table}",
     "Simulação de indisponibilidade"
@@ -477039,7 +478198,7 @@
   },
   "supabase/functions/intent-tracker/index.ts": {
    "path": "supabase/functions/intent-tracker/index.ts",
-   "lines": 159,
+   "lines": 166,
    "tables": [
     {
      "table": "intent_tracking_pixels",
@@ -488564,6 +489723,14 @@
    "path": "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
    "lines": 58
   },
+  "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql": {
+   "path": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
+   "lines": 167
+  },
+  "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql": {
+   "path": "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
+   "lines": 12
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -489107,6 +490274,11 @@
     "admin"
    ]
   },
+  "tests/rls/contact_relatives_audit_admin.sql": {
+   "path": "tests/rls/contact_relatives_audit_admin.sql",
+   "lines": 50,
+   "is_test": true
+  },
   "tests/rls/contato_dados_pessoais.sql": {
    "path": "tests/rls/contato_dados_pessoais.sql",
    "lines": 91,
@@ -489502,10 +490674,56 @@
   }
  },
  "git": {
-  "sha": "153d53d054a5d49f85da5666ccedfcb9362d8b33",
+  "sha": "402a58c897f8692e82a11b2a95c0c5c80b5a0ac5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "402a58c",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat: admin vê auditoria de parentes de contato (LGPD) (#768)",
+    "files": [
+     "src/pages/AdminAuditTrail.tsx",
+     "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
+     "tests/rls/contact_relatives_audit_admin.sql"
+    ]
+   },
+   {
+    "sha": "bf1e388",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)",
+    "files": [
+     "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql"
+    ]
+   },
+   {
+    "sha": "38a8898",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)",
+    "files": [
+     "docs/adr/020-cors-publico-do-pixel-de-intencao.md",
+     "scripts/edge-cors-allowlist.txt",
+     "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
+     "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
+     "src/hooks/__tests__/useAuth.test.tsx",
+     "src/hooks/__tests__/useDashboardStats.test.tsx",
+     "src/hooks/__tests__/useLeadScoring.test.tsx",
+     "src/hooks/__tests__/usePlaybooks.test.tsx",
+     "src/hooks/__tests__/useSequences.test.tsx",
+     "src/hooks/__tests__/useTasks.test.tsx",
+     "src/hooks/__tests__/useTriggerHistory.test.tsx",
+     "src/hooks/useClosingScoreRanking.ts",
+     "src/hooks/useContacts.ts",
+     "src/lib/__tests__/searchPresetTransport.test.ts",
+     "src/lib/routePermissions.ts",
+     "src/pages/BattleCardForm.tsx",
+     "supabase/functions/_shared/edge-types-contract_test.ts",
+     "supabase/functions/intent-tracker/index.ts"
+    ]
+   },
    {
     "sha": "153d53d",
     "date": "2026-12-13",
@@ -489830,36 +491048,6 @@
     "files": [
      "supabase/functions/send-sms-campaign/index.ts"
     ]
-   },
-   {
-    "sha": "289fd2f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): pixel de intencao passa a responder CORS para o site do cliente (#709)",
-    "files": [
-     "supabase/functions/intent-tracker/index.ts"
-    ]
-   },
-   {
-    "sha": "b31987a",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): chamada recebida no WhatsApp grava direction inbound e reporta erro (#710)",
-    "files": [
-     "supabase/functions/evolution-webhook/events.ts"
-    ]
-   },
-   {
-    "sha": "4de5606",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): KPIs e ranking de interacoes usam contagem do servidor (#711)",
-    "files": [
-     "src/hooks/__tests__/dashboardInteractionTotals.test.ts",
-     "src/hooks/useDashboardInteractions.ts",
-     "src/hooks/useDashboardStats.ts",
-     "src/pages/Index.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -489872,8 +491060,12 @@
     3
    ],
    [
+    "src/hooks/useClosingScoreRanking.ts",
+    2
+   ],
+   [
     "supabase/functions/evolution-webhook/events.ts",
-    3
+    2
    ],
    [
     "docs/lacunas/E_contratos_front_backend.md",
@@ -489888,59 +491080,55 @@
     2
    ],
    [
-    ".env.example",
+    "src/pages/AdminAuditTrail.tsx",
     1
    ],
    [
-    "src/components/contact-card/ContactCardWithContext.tsx",
+    "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
     1
    ],
    [
-    "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
+    "tests/rls/contact_relatives_audit_admin.sql",
     1
    ],
    [
-    "src/components/contact-detail/ContactDetailHeader.tsx",
+    "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
     1
    ],
    [
-    "src/components/contact-detail/MeetingMode.tsx",
+    "docs/adr/020-cors-publico-do-pixel-de-intencao.md",
     1
    ],
    [
-    "src/components/contact-detail/data-tab/PhonesCard.tsx",
+    "scripts/edge-cors-allowlist.txt",
     1
    ],
    [
-    "src/components/contact-detail/data-tab/RelativesCard.tsx",
+    "src/components/contact-detail/data-tab/PersonalDataCards.test.tsx",
     1
    ],
    [
-    "src/components/context-menu/QuickActionsMenu.tsx",
+    "src/hooks/__tests__/contact-cache-concurrency.test.tsx",
     1
    ],
    [
-    "src/lib/__tests__/helloWeb.test.ts",
+    "src/hooks/__tests__/useAuth.test.tsx",
     1
    ],
    [
-    "src/lib/helloWeb.ts",
+    "src/hooks/__tests__/useDashboardStats.test.tsx",
     1
    ],
    [
-    "src/components/contact-detail/ContactInteractionsTab.tsx",
+    "src/hooks/__tests__/useLeadScoring.test.tsx",
     1
    ],
    [
-    "src/data/nlpAdvancedData.ts",
+    "src/hooks/__tests__/usePlaybooks.test.tsx",
     1
    ],
    [
-    "src/hooks/useEmotionalStates.ts",
-    1
-   ],
-   [
-    "src/hooks/useMetaprogramAnalysis.ts",
+    "src/hooks/__tests__/useSequences.test.tsx",
     1
    ]
   ]

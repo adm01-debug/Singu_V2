@@ -3981,7 +3981,7 @@
     "pages/insights",
     "pages/relatorio"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6121,7 +6121,7 @@
     "canAccessRoute"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 56,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6317,7 +6317,7 @@
     "components/search",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

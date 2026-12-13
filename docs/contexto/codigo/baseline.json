@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "153d53d054a5d49f85da5666ccedfcb9362d8b33",
+  "commit": "402a58c897f8692e82a11b2a95c0c5c80b5a0ac5",
   "branch": "main",
-  "data_commit": "2026-12-13T06:55:49-03:00",
+  "data_commit": "2026-12-13T17:01:26-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "402a58c",
+    "data": "2026-12-13",
+    "assunto": "feat: admin vê auditoria de parentes de contato (LGPD) (#768)"
+   },
+   {
+    "sha": "bf1e388",
+    "data": "2026-12-13",
+    "assunto": "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)"
+   },
+   {
+    "sha": "38a8898",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)"
+   },
    {
     "sha": "153d53d",
     "data": "2026-12-13",
@@ -116,24 +131,9 @@
     "sha": "0f858c2",
     "data": "2026-12-13",
     "assunto": "fix(assinatura): grava 'rejected'/'cancelled' em vez de 'declined' (#703)"
-   },
-   {
-    "sha": "fabc540",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): alerta de limiar de lead score usa tipo aceito e reporta falha de escrita (#704)"
-   },
-   {
-    "sha": "87e9d6a",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): webhook de nota grava em contact_notes e runbook usa a tabela real (#705)"
-   },
-   {
-    "sha": "7dea3ce",
-    "data": "2026-12-13",
-    "assunto": "fix(analytics): ranking de closing score usa interacoes reais em vez de valores fixos (#706)"
    }
   ],
-  "arquivos_mudados_7d": 1327,
+  "arquivos_mudados_7d": 1309,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 179
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 124
+    "mudancas": 180
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 119
+    "mudancas": 127
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 125
    },
    {
     "pasta": "src/components/ui",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/EmpresaDetalhe.tsx",
+    "arquivo": "src/lib/routePermissions.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "arquivo": "src/pages/EmpresaDetalhe.tsx",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4899,
-  "arquivos_codigo": 3007,
-  "linhas_codigo": 524037,
+  "arquivos_total": 4911,
+  "arquivos_codigo": 3015,
+  "linhas_codigo": 526129,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,12 +322,12 @@
   "hooks": 521,
   "edge_functions": 123,
   "tabelas": 588,
-  "migrations": 1279,
+  "migrations": 1281,
   "cron_jobs": 55,
-  "testes": 479,
+  "testes": 487,
   "workflows": 14,
   "scripts": 351,
-  "docs_md": 182
+  "docs_md": 183
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -684,7 +684,7 @@
   },
   "src/components": {
    "arquivos": 1247,
-   "linhas": 178541
+   "linhas": 178556
   },
   "src/config": {
    "arquivos": 1,
@@ -703,16 +703,16 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 663,
-   "linhas": 85324
+   "arquivos": 670,
+   "linhas": 87177
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70148
   },
   "src/lib": {
-   "arquivos": 147,
-   "linhas": 12267
+   "arquivos": 148,
+   "linhas": 12451
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38513
+   "linhas": 38543
   },
   "src/store": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "supabase/functions": {
    "arquivos": 236,
-   "linhas": 35859
+   "linhas": 35869
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -826,6 +826,7 @@
    ],
    "tabelas": [
     "audit_log",
+    "contact_relatives_audit",
     "error_logs",
     "sync_log"
    ],

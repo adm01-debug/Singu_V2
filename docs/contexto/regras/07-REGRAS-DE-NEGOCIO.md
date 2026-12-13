@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `153d53d054` · branch `main` · 2026-12-13 10:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `402a58c897` · branch `main` · 2026-12-13 20:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -470,7 +470,7 @@ Prospects e ex-clientes entram no **rodízio**:
 | `company_social_media` | company_social_media_delete | DELETE | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_select | SELECT | public | permissive | `true` |  |
 | `contact_phones` | contact_phones_insert | INSERT | public | permissive |  | `true` |
-| … +1345 linhas — lista completa em `context.json` | | | | | | |
+| … +1346 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1364,7 +1364,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sdr_qualificar_cliente` | Cliente não encontrado | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `sdr_qualificar_cliente` | SDR não existe, está inativo ou não possui função SDR | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `sdr_qualificar_cliente` | Closer não existe, está inativo ou não possui função de vendedor | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
-| `sync_interaction_from_zapp` | This function is reserved for the service role | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `track_magnet_download` | Invalid magnet slug | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `track_magnet_download` | Invalid UTM payload | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
 | `track_magnet_download` | Magnet not found | `supabase/migrations/20261207240000_recupera_corpos_de_producao.sql` |
@@ -1388,6 +1387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_custom_field` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_message_template` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | `create_product` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
+| `create_product_sku_primeiro` | This function is reserved for the service role | `supabase/migrations/20261207261000_recupera_funcoes_somente_producao.sql` |
 | … +97 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -2054,6 +2054,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | HealthStatus | healthy \| warning \| critical | `src/hooks/useClientHealth.ts` |
 | ProbabilityFilter | all \| high \| medium \| low \| very_low | `src/hooks/useClosingScoreRanking.ts` |
 | PeriodFilter | 7d \| 30d \| 90d \| all | `src/hooks/useClosingScoreRanking.ts` |
+| Probability | high \| medium \| low \| very_low | `src/hooks/useClosingScoreRanking.ts` |
+| ScoreTrend | up \| down \| stable | `src/hooks/useClosingScoreRanking.ts` |
 | StatusNegocio | aberto \| ganho \| perdido | `src/hooks/useCompanyAgenda.ts` |
 | CANAIS_FEEDBACK | { value: 'telefone', label: 'Telefone' }, { value: 'whatsapp', label: 'WhatsApp' }, { value: 'email', label: 'E-mail' }, { value: 'presencial', label: 'Presencial' }, | `src/hooks/useCompanyCommercialActions.ts` |
 | CategoriaNps | promotor \| neutro \| detrator | `src/hooks/useCompanyNotesNps.ts` |
@@ -2208,9 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TriggerCategoryTab | all \| urgency \| social_proof \| scarcity \| authority \| reciprocity \| commitment \| liking | `src/lib/tab-utils.ts` |
 | EITabWithHistory | overview \| pillars \| sales \| history | `src/lib/tab-utils.ts` |
 | MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
-| PerfilDisc | D \| I \| S \| C | `src/lib/triggerPlaybook.ts` |
-| PerfilVak | V \| A \| K | `src/lib/triggerPlaybook.ts` |
-| … +105 linhas — lista completa em `context.json` | | |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -6499,7 +6499,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4901 testes em 435 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5098 testes em 443 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6530,10 +6530,13 @@ _nenhum item encontrado_
 | `src/components/interactions/insights/__tests__/weekUtils.test.ts` | 39 | normalizeWeek · trunca formato com hora local · trunca formato ISO completo com Z · mantém YYYY-MM-DD inalterado … |
 | `src/hooks/__tests__/relatorios-agendados.test.ts` | 39 | validarNome · aceita e apara · rejeita vazio e acima do limite · validarCron … |
 | `src/data/__tests__/carnegieWarmth.test.ts` | 37 | Warmth: Data Integrity · has 6 pattern categories · every category has warm patterns · every category has cold patterns … |
+| `src/hooks/__tests__/usePlaybooks.test.tsx` | 37 | usePlaybooks · lista os playbooks ativos por padrão · aplica cenário, indústria e busca · expõe erro de leitura … |
 | `src/data/__tests__/carnegieIdentityOwnership.test.ts` | 36 | IDENTITY_LABELS — Data Integrity · has 15+ labels · each label has required fields · has unique IDs … |
 | `src/data/__tests__/carnegieInterestTalkRatio.test.ts` | 35 | Genuine Interest: Data Integrity · has at least 5 interest indicators · indicators have positive weights · patterns cover personal, follow_up, exploratory questions … |
+| `src/hooks/__tests__/useLeadScoring.test.tsx` | 35 | useLeadScore · devolve a pontuação do contato com a categoria em formato de exibição · devolve nulo quando o contato não tem pontuação · expõe erro de leitura da pontuação … |
 | `src/data/__tests__/carnegieEncouragementFaceSaving.test.ts` | 34 | ENCOURAGEMENT_TEMPLATES — Data Integrity · has 7+ templates · each template has required fields · has unique IDs … |
 | `src/hooks/__tests__/oportunidades.test.ts` | 31 | datas e valores · hojeCivil usa o fuso local · ehDataCivilValida rejeita datas inexistentes · parseValorBR entende formatos brasileiro e simples … |
+| `src/hooks/__tests__/useSequences.test.tsx` | 31 | useSequences · lista as sequências do usuário · sem usuário não consulta e devolve lista vazia · expõe o erro de leitura … |
 | `src/data/__tests__/metaprogramTemplates.test.ts` | 30 | Metaprogram Templates · has at least 5 templates · all templates have unique IDs · all templates have valid category … |
 | `src/hooks/__tests__/avaliacaoParceiros.test.ts` | 30 | validarNota · aceita inteiros de 1 a 5 · rejeita %s · rejeita nota não preenchida … |
 | `src/hooks/__tests__/exportacoes.test.ts` | 30 | validarQuantidade · aceita inteiros dentro do limite · recusa vazio, zero, negativo, decimal e acima do máximo · respeita máximo e rótulo próprios … |
@@ -6541,6 +6544,8 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/cadenciasAutomacoes.test.ts` | 29 | montarCadencia · monta o payload com as duas chaves de atraso (day e delay_days) · omite o segmento quando vazio · aceita os limites: nome com 3 e 100 caracteres, 1 e 30 passos, espera 0 e 365 … |
 | `scripts/lib/supabase-mgmt.test.mjs` | 28 | config: padrões seguros e ref canônico igual ao do AGENTS.md · config: ref, URL e números vêm do ambiente e são validados · config: token com caractere inválido é recusado sem aparecer na mensagem · args: o padrão é simulação; --apply é explícito … |
 | `src/hooks/__tests__/notificacoesEventos.test.ts` | 28 | notificações · conta e filtra não lidas · valida ids ao marcar uma · só marca todas quando há não lidas … |
+| `src/hooks/__tests__/useAuth.test.tsx` | 28 | useAuth · devolve contexto seguro fora do provider em desenvolvimento · informa que o provider não está montado ao tentar entrar · AuthProvider … |
+| `src/lib/__tests__/searchPresetTransport.test.ts` | 28 | buildBundle · carimba versão, tipo e data de exportação · parseBundle · recusa JSON malformado … |
 | `src/hooks/__tests__/agendaDocumentos.test.ts` | 27 | Agenda — compromissos · aceita compromisso válido, com ou sem término · recusa título curto/longo, tipo inválido e data inválida · término precisa ser depois do início … |
 | `src/lib/vendas/__tests__/xp.test.ts` | 27 | curva de nível · limiar segue 50*L*(L-1) · nível acompanha o XP acumulado · XP negativo ou inválido não derruba o nível abaixo de 1 … |
 | `src/data/__tests__/triggerConflictsSynergiesMatrix.test.ts` | 25 | Trigger Conflicts Matrix: Data · has at least 40 conflicts · all conflicts have valid severity levels · all conflicts have reason and resolution … |
@@ -6559,13 +6564,13 @@ _nenhum item encontrado_
 | `scripts/inventario/gerar-banco.test.mjs` | 20 | extrairInventario: aceita psql, objeto, linhas da API, resposta e envelope do MCP · extrairInventario: entradas degeneradas dão erro claro (nunca TypeError) · contarUsoNoCodigo: conta src e edges, ignora testes, storage.from e rpc; nomes hostis não poluem · versoesDoRepo, edgesNoRepo e edgesExternasCatalogadas leem só o que vale … |
 | `src/data/__tests__/carnegieExtended.test.ts` | 20 | Carnegie Yes-Ladder Templates · has at least 3 templates · all templates have unique IDs · all templates have at least 2 steps … |
 | `scripts/hardening/hardening.test.mjs` | 19 | hardening: checks de catálogo · banco limpo: todos passam, com cabeçalho e linha final padronizados · objetos legítimos que a versão antiga acusava não geram achado · somente leitura: todos rodam com default_transaction_read_only=on … |
+| `src/hooks/__tests__/contact-cache-concurrency.test.tsx` | 19 | Confirmações de contato não regridem com respostas concorrentes · descarta refetch anterior à gravação da ficha · descarta SELECT paginado anterior à gravação da lista · falha de A preserva confirmação posterior de B e o contrato paginado … |
 | `src/lib/__tests__/roleAssignment.test.ts` | 19 | isAppRole · aceita os cinco papeis do enum app_role · rejeita papel fora do enum · hasPermissionsMapped … |
 | `src/lib/__tests__/sanitize.test.ts` | 19 | Sanitize Lib · sanitizeHtml · should keep allowed tags · should remove dangerous tags and attributes … |
 | `scripts/inventario/mudou-conteudo.test.mjs` | 18 | PADRAO cobre os cinco arquivos do inventário · carimbos de data e telemetria rolante não contam como mudança · texto dos alertas: porcentagem e horas rolam sem contar; entrar/sair da lista conta · mudança de verdade conta … |
 | `src/components/interactions/__tests__/SortChips.test.tsx` | 18 | SortChips · renderiza os 4 chips · chip ativo recebe aria-pressed=true · click em chip inativo chama onChange … |
 | `src/hooks/__tests__/canonical-communication-contracts.test.tsx` | 18 | Contratos canônicos da comunicação WhatsApp · consulta mensagens e transcrições reais e normaliza os aliases virtuais · rejeita metadados de duração incompatíveis · não converte erro da consulta de transcrições em lista vazia … |
 | `src/types/__tests__/gatilhos.test.ts` | 18 | efetividadeMedida · devolve null sem nenhum uso — ausência de dado não é zero · conversão vale 100 · resposta sem conversão vale 60 … |
-| `src/hooks/__tests__/contact-cache-concurrency.test.tsx` | 17 | Confirmações de contato não regridem com respostas concorrentes · descarta refetch anterior à gravação da ficha · descarta SELECT paginado anterior à gravação da lista · falha de A preserva confirmação posterior de B e o contrato paginado … |
 | `src/hooks/__tests__/contact-cache-revalidation.test.tsx` | 17 | Carga inicial e paginação reais do hook durante gravações · recarrega a primeira página completa quando a criação cancela a leitura inicial · mantém a leitura inicial enquanto o INSERT está pendente e quando ele falha · não duplica um contato já incluído na primeira leitura que terminou durante o INSERT … |
 | `src/hooks/__tests__/useWinLoss.contract.test.tsx` | 17 | useWinLossRecords · aplica os filtros de outcome, concorrente e data sobre a consulta do usuário · propaga o erro do banco em vez de devolver lista vazia · useWinLossRecordByDeal … |
 | `scripts/check-bundle-size.test.mjs` | 16 | aprova build dentro do budget e marca o entry do index.html · falha quando o entry passa de 350 KB gzip · falha quando um chunk comum passa de 500 KB gzip · entry com nome fora do padrão (app-*.js) recebe o limite de entry … |
@@ -6577,6 +6582,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-side-effect-contracts.test.tsx` | 16 | Operações secundárias não geram sucesso quando falham · a leitura de destinatários existentes não é tratada como lista vazia · expõe erro da consulta de campanhas · a inscrição não anuncia sucesso se a contagem falhar … |
 | `src/hooks/__tests__/emailEngajamento.test.ts` | 16 | lerEngajamento · lê abertura, clique e link do metadata · metadata %j vira tudo nulo · ignora datas inválidas e textos em branco … |
 | `src/hooks/__tests__/perfilRelacionamento.test.tsx` | 16 | Avaliação DISC gravada em disc_assessments · deriva primário, secundário e combinado do placar e manda confiança em 0–1 · vira a avaliação anterior para is_current false ANTES de inserir a nova · Estilo de comunicação gravado em contact_communication_style … |
+| `src/hooks/__tests__/useTasks.test.tsx` | 16 | montarArgsCriarTarefa · converte os nomes do Task para os parametros p_ da RPC · usa hoje quando a tarefa nao tem vencimento e recusa entrada invalida · consultas de tarefas … |
 | `src/types/__tests__/rapportEDisc.test.ts` | 16 | score de rapport · é a média das quatro partes, para o total não contradizer o detalhe · arredonda · quatro em zero é formulário em branco, não medição … |
 | `src/types/__tests__/relatoriosEHistorico.test.ts` | 16 | query_config dos relatórios · não manda chave vazia: o corpo da função testa IS NULL, e  · manda só as duas chaves que o corpo lê · descreve o filtro salvo em português … |
 | `tests/integration/offer-catalog.test.ts` | 16 | normalizeText e keywordsFrom · remove acento e caixa para o casamento entre nome de produto e conversa · descarta palavras curtas que nao discriminam produto · buildCatalog … |
@@ -6646,8 +6652,10 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/confianca-metaprogramas.test.ts` | 10 | direcaoEConfianca · sem sinal nenhum, confiança é zero · empate técnico fica equilibrado em 50 · margem decidida aponta a direção e eleva a confiança … |
 | `src/hooks/__tests__/contact-detail-partial-failures.test.tsx` | 10 | Política real de repetição da ficha · não repete erro permanente na carga inicial sem cache · limita a três retries mesmo quando a falha transitória persiste · Mensagens seguras da ficha … |
 | `src/hooks/__tests__/meuDia.test.ts` | 10 | Meu dia — lembretes e reuniões · data local vira ISO e inválida vira null · lembrete: título, data futura e limites · reunião: empresa, duração de 5 a 480 e data futura … |
+| `src/hooks/__tests__/useDashboardStats.test.tsx` | 10 | useDashboardStats · enquanto carrega devolve o retrato zerado · usa os totais do servidor quando existem e conta a carteira em memoria · prefere as contagens por semana do servidor ao que veio na primeira pagina … |
 | `src/hooks/__tests__/useOportunidadesCarteira.contract.test.tsx` | 10 | useCandidatosUpsell · chama get_upsell_candidates com o periodo em dias · aceita cliente sem negocio fechado com valores nulos · devolve lista vazia quando a RPC retorna null … |
 | `src/hooks/__tests__/useRapportIntelMutation.test.tsx` | 10 | splitRapportUpdates · tira positive_anchors do UPDATE de contacts e grava interesses em interests_array · não mexe em âncoras quando o campo não veio · normalizeRapportIntel … |
+| `src/hooks/__tests__/useTriggerHistory.test.tsx` | 10 | useTriggerHistory · carrega o historico do usuario e resume as estatisticas · nao quebra quando o historico vem vazio · registra o erro de leitura e termina o carregamento … |
 | `src/lib/externalData.read-audit.test.ts` | 10 | Auditoria de leitura · classifica leitura de %s como visualização de contato · não inventa criação de interação ao ler %s · registra o ID filtrado mesmo quando a seleção não retorna esse campo … |
 | `src/lib/__tests__/familyInfo.test.ts` | 10 | parseFamilyInfo / formatFamilyInfo — leitura tolerante · texto livre continua texto · JSON antigo da Ficha 360 {spouse, children} fica legível · JSON da importação {nome_mae, nome_pai} fica legível … |
 | `src/pages/Pipeline.contract.test.tsx` | 10 | Fechamento de negócio pelo Kanban do Pipeline · soltar em Ganho pede o motivo e não grava nada antes de confirmar · cancelar a captura não fecha o negócio · confirmar em Ganho grava o fechamento e depois o registro … |
@@ -6795,15 +6803,7 @@ _nenhum item encontrado_
 | `src/lib/searchUrlSync.test.ts` | 5 | withSearchTerm · grava o termo em ?q= · preserva os outros parâmetros da rota · remove o ?q= quando o termo é apagado, mantendo o resto … |
 | `src/lib/__tests__/leadScoreContract.test.ts` | 5 | persistência canônica da pontuação de leads · traduz %s e preserva leitura de %s · persiste inteiros, timestamps e factors sem aliases inexistentes · rejeita categoria e pontuação inválidas antes de gravar … |
 | `src/lib/__tests__/rpcPlanDiff.test.ts` | 5 | rpcPlanDiff · lineariza a árvore com caminhos estáveis · tolera payloads inválidos · detecta regressão de Index Scan para Seq Scan … |
-| `src/pages/Empresas.errors.test.tsx` | 5 | erros de consulta na carteira de empresas · permite limpar uma pesquisa que falhou sem registros em cache · distingue erro sem dados de carteira vazia e permite recuperar a consulta · preserva empresas confirmadas e avisa sobre falha na atualização … |
-| `src/pages/PublicSurvey.test.tsx` | 5 | Resposta pública de pesquisa · usa os limites da pesquisa %s · envia NPS zero e só confirma após persistência · não confirma sucesso quando a RPC recusa a resposta … |
-| `src/test/a11y/critical-components.test.tsx` | 5 | a11y — primitivas críticas · Button sem violações · Badge sem violações · EmptyState com ação acessível … |
-| `tests/e2e/contacts.spec.ts` | 5 | Contatos CRUD & Filtros E2E · deve criar um novo contato e aparecer na lista · deve navegar para ficha 360 e validar rapport e histórico familiar · deve validar fluxo de aprovação de sugestões IA … |
-| `e2e/contacts-rapport.spec.ts` | 4 | Contacts Rapport & Intelligence · CRUD de contatos com Hobbies e Interesses · Filtro por Hobbies e Interesses · Ficha 360: Edição Inline de Família e Histórico |
-| `e2e/smoke.spec.ts` | 4 | SINGU Smoke Tests · jornada A: dashboard → criar contato · jornada B: pipeline → mover deal · jornada C: inbox → completar tarefa → desfazer |
-| `src/app/__tests__/rotas-protegidas.test.ts` | 4 | AppRoutes: guarda de rota · encontra as rotas do arquivo · nenhuma rota autenticada fica sem guarda · /eventos esta protegida |
-| `src/components/analytics/DataHealthWidget.contract.test.tsx` | 4 | Contrato agregado da saúde dos dados · converte a escala de 0 a 10 e mostra os totais reais sem inventar tabelas · distingue pontuação ausente de zero real · distingue ausência de métricas de falha na consulta |
-| … +135 linhas — lista completa em `context.json` | | |
+| … +143 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

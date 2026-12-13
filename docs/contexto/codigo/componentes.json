@@ -19170,13 +19170,14 @@
     "AdminAuditTrail"
    ],
    "export_default": "AdminAuditTrail",
-   "linhas": 373,
+   "linhas": 400,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin"
    ],
    "tabelas": [
     "audit_log",
+    "contact_relatives_audit",
     "sync_log"
    ],
    "edges": [],
@@ -19720,7 +19721,7 @@
     "BattleCardForm"
    ],
    "export_default": "BattleCardForm",
-   "linhas": 236,
+   "linhas": 239,
    "dominio": "pages",
    "hooks_locais": [
     "useBattleCard",

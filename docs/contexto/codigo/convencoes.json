@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (241)",
+   "co-localizado (__tests__) (249)",
    "co-localizado (*.test) (165)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: admin vê auditoria de parentes de contato (LGPD) (#768)",
+   "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)",
+   "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)",
    "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)",
-   "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)",
-   "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)",
-   "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)",
-   "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)"
+   "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)"
   ]
  },
  "pr_template": null,

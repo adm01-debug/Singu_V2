@@ -1379,7 +1379,7 @@
     "src/components/crm/EscalationAutomation.tsx",
     "src/components/crm/NextBestAction.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useAutomacoes.ts",
@@ -2783,7 +2783,7 @@
    "hooks_exportados": [
     "useClosingScoreRanking"
    ],
-   "linhas": 174,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -4191,7 +4191,7 @@
    "hooks_exportados": [
     "useContacts"
    ],
-   "linhas": 383,
+   "linhas": 388,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5066,7 +5066,7 @@
     "src/components/dashboard/tabs/OverviewTab.tsx",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDataHealthView.ts",
@@ -8541,7 +8541,7 @@
     "src/pages/LeadScoring.tsx",
     "src/pages/LeadScoringConfig.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLeadsFullView.ts",
@@ -10211,7 +10211,7 @@
     "src/pages/PlaybookForm.tsx",
     "src/pages/Playbooks.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePortfolioCompatibility.ts",
@@ -12172,7 +12172,7 @@
     "src/pages/Index.tsx",
     "src/pages/Sequencias.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSinguReadiness.ts",
@@ -12636,7 +12636,7 @@
     "src/pages/tarefas/TaskCard.tsx",
     "src/pages/tarefas/TaskDetailDrawer.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useTeamDashboard.ts",
@@ -12989,7 +12989,7 @@
     "src/hooks/useSmartTemplateSuggestions.ts",
     "src/hooks/useTemplatePerformanceData.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useUiPreferencesSync.ts",
