@@ -6,3 +6,11 @@
 # Vazio de propósito (2026-11-09): `_shared` e `connection-tester` saíram porque nenhuma das
 # duas usa wildcard hoje — ambas respondem com scopedCorsHeaders() — e `_shared` liberado
 # deixaria passar um `*` em _shared/auth.ts, que vale para todas as funções.
+#
+# `intent-tracker` entrou em 13/12/2026: é o endpoint público do pixel, chamado pelo
+# snippet a partir do site do cliente, cujo domínio não é conhecido em tempo de build —
+# scopedCorsHeaders() espelharia só os domínios do app e o preflight falharia em todo
+# site de cliente. Não há cookie nem Authorization: a prova de origem é o `domain`
+# registrado no próprio pixel, conferido no servidor e agora obrigatório (falha fechada).
+# Justificativa em docs/adr/020-cors-publico-do-pixel-de-intencao.md.
+intent-tracker
