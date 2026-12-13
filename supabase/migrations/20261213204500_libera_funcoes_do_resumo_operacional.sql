@@ -39,9 +39,10 @@
 --    notifications tem (id, user_id, type, title, message, entity_type, entity_id, action_url,
 --    is_read, read_at, created_at): nao tem is_dismissed nem category.
 --    total_unread passa a contar is_read = false. urgent_count nao tem equivalente em
---    notifications; passa a contar lembretes pendentes de prioridade alta
---    (smart_reminders.priority in ('high','urgent')), que e a unica nocao de urgencia que existe
---    no schema. Os outros quatro numeros nao mudam de significado.
+--    notifications; conta lembretes pendentes de prioridade alta (reminders.priority in
+--    ('alta','urgente')). Os outros quatro numeros tambem saem de `reminders` e de `alerts`
+--    do proprio usuario: a versao em producao contava `smart_reminders`, que o app nunca
+--    escreve, e `inactivity_alerts` sem filtro de usuario.
 --
 -- 3) generate_daily_digest(uuid)
 --    Comprovado: `select generate_daily_digest(...)` -> 42703 "column \"created_by\" does not
@@ -195,27 +196,34 @@ AS $$
 BEGIN
   PERFORM public.assert_self_user_id(p_user_id);
 
+  -- smart_reminders e a tabela de desenho antigo: o app nunca escreve nela (o lembrete do
+  -- Meu Dia e da reuniao nascem em `reminders`, por create_reminder_vinculos e create_meeting).
+  -- Contando a tabela morta o cartao devolvia 0 para sempre. inactivity_alerts idem: a
+  -- contagem nao tinha filtro de usuario e somava alerta de todo mundo.
   RETURN QUERY
   SELECT
     (SELECT COUNT(*)::integer FROM notifications n
       WHERE n.user_id = p_user_id AND n.is_read = false),
-    (SELECT COUNT(*)::integer FROM smart_reminders sr
-      WHERE sr.user_id = p_user_id AND sr.status = 'pending'
-        AND sr.priority IN ('high', 'urgent')),
-    (SELECT COUNT(*)::integer FROM smart_reminders sr
-      WHERE sr.user_id = p_user_id AND sr.reminder_type = 'follow_up'
-        AND DATE(sr.remind_at) = CURRENT_DATE AND sr.status = 'pending'),
-    (SELECT COUNT(*)::integer FROM smart_reminders sr
-      WHERE sr.user_id = p_user_id AND sr.reminder_type = 'meeting'
-        AND DATE(sr.remind_at) = CURRENT_DATE AND sr.status = 'pending'),
-    (SELECT COUNT(*)::integer FROM inactivity_alerts ia WHERE ia.status = 'active'),
-    (SELECT COUNT(*)::integer FROM smart_reminders sr
-      WHERE sr.user_id = p_user_id AND sr.status = 'pending' AND sr.remind_at < NOW());
+    (SELECT COUNT(*)::integer FROM reminders r
+      WHERE r.user_id = p_user_id AND r.is_completed = false
+        AND r.priority IN ('alta', 'urgente')),
+    (SELECT COUNT(*)::integer FROM reminders r
+      WHERE r.user_id = p_user_id AND r.reminder_type = 'follow_up'
+        AND DATE(r.reminder_date) = CURRENT_DATE AND r.is_completed = false),
+    (SELECT COUNT(*)::integer FROM reminders r
+      WHERE r.user_id = p_user_id AND r.reminder_type = 'meeting'
+        AND DATE(r.reminder_date) = CURRENT_DATE AND r.is_completed = false),
+    (SELECT COUNT(*)::integer FROM alerts a
+      WHERE a.user_id = p_user_id AND a.dismissed = false
+        AND COALESCE(a.status, 'pending') <> 'dismissed'),
+    (SELECT COUNT(*)::integer FROM reminders r
+      WHERE r.user_id = p_user_id AND r.is_completed = false
+        AND r.reminder_date < NOW());
 END;
 $$;
 
 COMMENT ON FUNCTION public.get_notification_summary(uuid) IS
-  'Resumo de notificações e lembretes do usuário. Corrigida em 20261209160000: notifications não tem is_dismissed nem category; urgent_count passou a contar lembretes pendentes de prioridade alta.';
+  'Resumo de notificações e lembretes do usuário. Corrigida em 20261209160000 (colunas inexistentes de notifications) e em 20261213204500 (contava smart_reminders, tabela sem produtor, e inactivity_alerts sem filtro de usuário).';
 
 -- ─────────────── 3) generate_daily_digest ───────────────
 
