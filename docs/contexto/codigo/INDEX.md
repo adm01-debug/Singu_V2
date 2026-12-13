@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c0ac303b90166f753cceb6cfc4dc459a166dcd4` (2026-12-13T03:19:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d1bad08c4cdd5c9e3c3bf4841d76db976d80e72` (2026-12-13T04:54:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4881 |
 | arquivos_codigo | 2989 |
-| linhas_codigo | 521304 |
+| linhas_codigo | 521334 |
 | rotas | 156 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -524,7 +524,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35607 nós · 57628 arestas · 3690 comunidades · grafo do commit `5c0ac303`
+- 35607 nós · 57628 arestas · 3690 comunidades · grafo do commit `6d1bad08`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_components (404), Iniciado e parado no meio (360) (360), ref_lib (340), functions/_shared/auth.ts (327), react (308), framer-motion (297), lucide-react (292), useAuth (290), react-router-dom (279), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -538,8 +538,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (18)
 - docs/qa/security-definer-audit.md (14)
 - tests/rls/security_definer_hardening.sql (13)
-- package-lock.json (11)
-- package.json (11)
+- package-lock.json (10)
+- package.json (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
 - supabase/config.toml (10)
 - tests/rls/functions_authenticated_allowlist.sql (10)
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `6d1bad0` feat(contatos): devolve os sliders de intensidade VAK a ficha do contato (#727)
 - 2026-12-13 `5c0ac30` docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)
 - 2026-12-13 `dabaaae` docs(auditoria): sete itens [alto] marcados como ja implementados (#692)
 - 2026-12-13 `47e940f` feat(ficha-360): drawer "Por que esse score?" lembra se ficou aberto (#753)
@@ -683,7 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `1b32b32` fix(rls): busca semântica para de derrubar o gate de RLS (#740)
 - 2026-12-12 `c1c5d87` fix(e2e): login recua entre tentativas quando o gateway responde 502/504 (#729)
 - 2026-12-12 `445e174` docs(auditoria): reconciliação byte a byte das 102 PRs fechadas e das 29 branches sem PR (#742)
-- 2026-12-12 `86f51ab` feat(vendas): tira do _dormant as 8 tabelas de desempenho e liga os produtores (#739)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

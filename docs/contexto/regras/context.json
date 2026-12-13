@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5c0ac303b90166f753cceb6cfc4dc459a166dcd4",
+  "sha": "6d1bad08c4cdd5c9e3c3bf4841d76db976d80e72",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 06:47 UTC",
+  "generated_at": "2026-12-13 08:07 UTC",
   "files_total": 4987,
   "code_files": 4478,
-  "code_lines": 620874
+  "code_lines": 620904
  },
  "version": "1.3.2",
- "facts_hash": "1596f922c08210ef",
+ "facts_hash": "eccc8017fe53c0bb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202600,7 +202600,7 @@
   {
    "module": "src/components",
    "files": 1242,
-   "lines": 178121,
+   "lines": 178151,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -412990,7 +412990,7 @@
   },
   "src/components/contact-detail/behavioral-tab/VakSubTab.tsx": {
    "path": "src/components/contact-detail/behavioral-tab/VakSubTab.tsx",
-   "lines": 126,
+   "lines": 156,
    "exports": [
     "function VakSubTab"
    ],
@@ -487968,10 +487968,19 @@
   }
  },
  "git": {
-  "sha": "5c0ac303b90166f753cceb6cfc4dc459a166dcd4",
+  "sha": "6d1bad08c4cdd5c9e3c3bf4841d76db976d80e72",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "6d1bad0",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(contatos): devolve os sliders de intensidade VAK a ficha do contato (#727)",
+    "files": [
+     "src/components/contact-detail/behavioral-tab/VakSubTab.tsx"
+    ]
+   },
    {
     "sha": "5c0ac30",
     "date": "2026-12-13",
@@ -488360,16 +488369,6 @@
      "src/components/conversation-intel/ConversationAnalysesTable.tsx",
      "src/components/conversation-intel/__tests__/ConversationAnalysesTable.navegacao.test.tsx"
     ]
-   },
-   {
-    "sha": "db0c586",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)",
-    "files": [
-     "docs/RUNBOOK.md",
-     "src/hooks/useCompanies.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -488384,10 +488383,6 @@
    [
     "tests/rls/security_definer_hardening.sql",
     3
-   ],
-   [
-    "docs/RUNBOOK.md",
-    2
    ],
    [
     "src/components/admin/AdminSidebar.tsx",
@@ -488412,6 +488407,14 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/components/contact-detail/behavioral-tab/VakSubTab.tsx",
+    1
+   ],
+   [
+    "docs/RUNBOOK.md",
+    1
    ],
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -488447,10 +488450,6 @@
    ],
    [
     "src/components/command/commandRegistry.ts",
-    1
-   ],
-   [
-    "src/pages/Cadastro.tsx",
     1
    ]
   ]

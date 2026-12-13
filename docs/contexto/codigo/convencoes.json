@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(contatos): devolve os sliders de intensidade VAK a ficha do contato (#727)",
    "docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)",
    "docs(auditoria): sete itens [alto] marcados como ja implementados (#692)",
    "feat(ficha-360): drawer \"Por que esse score?\" lembra se ficou aberto (#753)",
-   "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)",
-   "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)"
+   "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)"
   ]
  },
  "pr_template": null,

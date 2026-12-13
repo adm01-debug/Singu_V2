@@ -5238,7 +5238,7 @@
     "VakSubTab"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 156,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useAuth",
@@ -18405,7 +18405,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {

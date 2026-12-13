@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c0ac303b90166f753cceb6cfc4dc459a166dcd4",
+  "commit": "6d1bad08c4cdd5c9e3c3bf4841d76db976d80e72",
   "branch": "main",
-  "data_commit": "2026-12-13T03:19:03-03:00",
+  "data_commit": "2026-12-13T04:54:32-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d1bad0",
+    "data": "2026-12-13",
+    "assunto": "feat(contatos): devolve os sliders de intensidade VAK a ficha do contato (#727)"
+   },
    {
     "sha": "5c0ac30",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "f8e575f",
     "data": "2026-12-12",
     "assunto": "docs(auditoria): prova de que nenhuma PR fechada sem merge perdeu trabalho (#728)"
-   },
-   {
-    "sha": "720db58",
-    "data": "2026-12-12",
-    "assunto": "test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)"
    }
   ],
-  "arquivos_mudados_7d": 1263,
+  "arquivos_mudados_7d": 1260,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -231,11 +231,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4881,
   "arquivos_codigo": 2989,
-  "linhas_codigo": 521304,
+  "linhas_codigo": 521334,
   "rotas": 156,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -684,7 +684,7 @@
   },
   "src/components": {
    "arquivos": 1242,
-   "linhas": 178121
+   "linhas": 178151
   },
   "src/config": {
    "arquivos": 1,
