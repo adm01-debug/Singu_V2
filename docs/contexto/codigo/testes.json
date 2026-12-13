@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 487,
+ "total": 493,
  "por_tipo": {
   "contrato": 62,
   "e2e": 12,
   "pytest": 25,
-  "unit": 385
+  "unit": 391
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 165
+   "arquivos": 171
   },
   {
    "padrao": "outro",
@@ -3980,7 +3980,7 @@
   {
    "arquivo": "src/pages/Empresas.errors.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 109,
    "testa": [
     "src/pages/Empresas.tsx"
    ],
@@ -3989,7 +3989,7 @@
   {
    "arquivo": "src/pages/Empresas.novo.test.tsx",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 65,
    "testa": [
     "src/pages/Empresas.tsx"
    ],
@@ -4209,6 +4209,65 @@
     "src/types/rfm.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tipo": "unit",
+   "linhas": 233,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 728,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
+   ],
+   "casos": 55
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "tipo": "unit",
+   "linhas": 368,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/queue-claim.test.ts",
@@ -4874,6 +4933,12 @@
   "supabase/functions/_shared/carteira-admin-schema.ts": 1,
   "supabase/functions/_shared/lead-score-contract.ts": 1,
   "supabase/functions/_shared/nlp/perfil-nlp.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 3,
   "supabase/functions/_shared/push.ts": 1,
   "supabase/functions/_shared/queue-claim.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 2,
@@ -5367,6 +5432,7 @@
    "src/hooks/useSmartTemplateSuggestions.ts",
    "src/hooks/useSmsCampaigns.ts",
    "src/hooks/useSocialIntelligence.ts",
+   "src/hooks/useSocialMediaStats.ts",
    "src/hooks/useStaggerAnimation.ts",
    "src/hooks/useStakeholderAlerts.ts",
    "src/hooks/useStakeholderAnalysis.ts",

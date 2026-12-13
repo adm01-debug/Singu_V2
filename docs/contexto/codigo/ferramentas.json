@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2785)",
-   "SQL (1493)",
+   "TypeScript (2797)",
+   "SQL (1495)",
    "Markdown (183)",
    "Shell (151)",
    "JavaScript (150)",
@@ -1010,7 +1010,10 @@
    "LOVABLE_API_KEY",
    "LUX_WEBHOOK_SECRET",
    "N8N_LUX_WEBHOOK_URL",
+   "PROMO_EVENTOS_ASSINATURA",
+   "PROMO_EVENTOS_CONTRATO",
    "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_ENVELOPE",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "QUERY_TELEMETRY_SAMPLE_RATE",
    "RESEND_API_KEY",
@@ -1197,6 +1200,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 3
+   },
+   {
     "host": "fcm.googleapis.com",
     "arquivos": 3
    },
@@ -1234,10 +1241,6 @@
    },
    {
     "host": "evil.com",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 2
    },
    {

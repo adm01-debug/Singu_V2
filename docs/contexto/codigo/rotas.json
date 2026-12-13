@@ -945,8 +945,8 @@
     "eventos_painel_destinos",
     "eventos_painel_entrada",
     "eventos_painel_fila",
+    "eventos_painel_reenfileirar",
     "eventos_painel_resumo",
-    "eventos_reenfileirar",
     "has_role"
    ],
    "edges": [
@@ -3106,6 +3106,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -3519,6 +3520,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -3800,7 +3802,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -4839,6 +4841,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -5252,6 +5255,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -5533,7 +5537,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -6326,6 +6330,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -6739,6 +6744,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -7020,7 +7026,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -7402,6 +7408,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -7815,6 +7822,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -8096,7 +8104,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -8607,6 +8615,7 @@
     "useSnoozeReminder",
     "useSocialInsights",
     "useSocialIntelligence",
+    "useSocialMediaStats",
     "useSocialSync",
     "useSpring",
     "useStageVelocity",
@@ -9160,6 +9169,7 @@
     "useSnoozeReminder",
     "useSocialInsights",
     "useSocialIntelligence",
+    "useSocialMediaStats",
     "useSocialSync",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -9536,7 +9546,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1205
+   "arquivos_puxados": 1207
   },
   {
    "protegida": true,
@@ -9950,6 +9960,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -10396,6 +10407,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -10689,7 +10701,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 953
+   "arquivos_puxados": 955
   },
   {
    "protegida": true,
@@ -11733,6 +11745,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -12146,6 +12159,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -12427,7 +12441,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 877
+   "arquivos_puxados": 879
   },
   {
    "protegida": true,
@@ -13024,6 +13038,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -13437,6 +13452,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -13718,7 +13734,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -14104,6 +14120,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -14522,6 +14539,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -14809,7 +14827,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 884
+   "arquivos_puxados": 886
   },
   {
    "protegida": true,
@@ -15256,6 +15274,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -15739,6 +15758,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStakeholderAnalysis",
@@ -16076,7 +16096,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 980
+   "arquivos_puxados": 982
   },
   {
    "protegida": true,
@@ -16460,6 +16480,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -16875,6 +16896,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -17157,7 +17179,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 878
   },
   {
    "protegida": true,
@@ -18148,6 +18170,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -18564,6 +18587,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -18848,7 +18872,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -19456,6 +19480,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -19869,6 +19894,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -20150,7 +20176,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -20534,6 +20560,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -20949,6 +20976,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -21230,7 +21258,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 878
   },
   {
    "protegida": true,
@@ -21994,6 +22022,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -22407,6 +22436,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -22688,7 +22718,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -24192,6 +24222,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -24605,6 +24636,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -24886,7 +24918,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -25269,6 +25301,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useSpring",
     "useStageVelocity",
     "useStakeholderAlerts",
@@ -25682,6 +25715,7 @@
     "useSlowQueryDetector",
     "useSmartNotifications",
     "useSnoozeReminder",
+    "useSocialMediaStats",
     "useStageVelocity",
     "useStakeholderAlerts",
     "useStalledDeals",
@@ -25963,7 +25997,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,

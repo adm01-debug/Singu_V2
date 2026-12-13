@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `402a58c897` · branch `main` · 2026-12-13 20:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98721bd2a1` · branch `main` · 2026-12-13 20:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -92,6 +92,8 @@
 | `challenge_progress` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `chat_conversations` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `chat_messages` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
+| `chave_mestra_alvo` | enabled | — | — | — | — |
+| `chave_mestra_registro` | enabled | — | — | — | — |
 | `churn_predictions` | enabled | authenticated: user_id = (SELECT auth.uid())<br>authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `churn_risk_factors` | enabled | authenticated: (( SELECT auth.uid() AS uid) IS NOT NULL)<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `churn_risk_scores` | enabled | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | public: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | public: ((select auth.uid()) = user_id)<br>service_role: true | public: ((select auth.uid()) = user_id)<br>service_role: true |
@@ -262,6 +264,7 @@
 | `estados` | enabled | authenticated: auth.uid() IS NOT NULL<br>service_role: true | service_role: true | service_role: true | service_role: true |
 | `evento_destinos` | enabled | — | — | — | — |
 | `evento_inbox` | enabled | — | — | — | — |
+| `evento_publicacao_falha` | enabled | — | — | — | — |
 | `external_data_audit_log` | enabled | public: public.has_role(auth.uid(), 'admin'::app_role) | — | — | — |
 | `favorite_templates` | enabled | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id) | — | public: ((select auth.uid()) = user_id) |
 | `favorites` | enabled | authenticated: user_id = (SELECT auth.uid())<br>authenticated: user_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: user_id = (SELECT auth.uid())<br>authenticated: user_id = auth.uid() | authenticated: user_id = (SELECT auth.uid())<br>authenticated: user_id = auth.uid() | authenticated: user_id = (SELECT auth.uid())<br>authenticated: user_id = auth.uid() |
@@ -313,14 +316,11 @@
 | `landing_page_submissions` | enabled | authenticated: ((select auth.uid()) = user_id) | anon, authenticated: EXISTS (SELECT 1 FROM public.landing_pages lp WHERE lp.id = landing_page_id AND lp.is_published = true AND lp.user_id = | — | — |
 | `landing_pages` | enabled | authenticated: ((select auth.uid()) = user_id)<br>anon, authenticated: is_published = true<br>anon, authenticated: is_published = true | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) | authenticated: ((select auth.uid()) = user_id) |
 | `lead_assignments` | enabled | authenticated: ((select auth.uid()) = user_id)<br>authenticated: has_role((select auth.uid()), 'admin'::app_role)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | authenticated: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | authenticated: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true | authenticated: ((select auth.uid()) = user_id)<br>authenticated: (SELECT auth.uid()) = user_id<br>service_role: true |
-| `lead_magnet_downloads` | enabled | public: ((select auth.uid()) = user_id) | public: EXISTS (SELECT 1 FROM public.lead_magnets m WHERE m.id = magnet_id AND m.is_published = true AND m.user_id = lead_magnet_downloads.u | — | — |
-| `lead_magnets` | enabled | public: ((select auth.uid()) = user_id)<br>public: is_published = true | public: ((select auth.uid()) = user_id) | public: ((select auth.uid()) = user_id)<br>anon, authenticated: is_published = true | public: ((select auth.uid()) = user_id) |
-| `lead_routing_log` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| … +282 linhas — lista completa em `context.json` | | | | | |
+| … +286 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 560 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 563 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -472,7 +472,7 @@
 - `supabase/functions/evolution-webhook/index.ts`
 - `supabase/functions/external-data/actor-writes_test.ts`
 - `supabase/functions/external-data/audit.ts`
-- … +410 (lista completa em `context.json`)
+- … +413 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -576,10 +576,13 @@
 - `eventos_painel_destinos`
 - `eventos_painel_entrada`
 - `eventos_painel_fila`
+- `eventos_painel_reenfileirar`
 - `eventos_painel_resumo`
 - `eventos_publicar`
 - `eventos_receber`
 - `eventos_reenfileirar`
+- `eventos_reenviar_janela`
+- `eventos_reprocessar_entrada`
 - `eventos_reservar_lote`
 - `exec_sql`
 - `execute_readonly_query`
@@ -754,11 +757,17 @@
 - `tarefas_api_atualizar`
 - `tarefas_api_listar`
 - `tarefas_conferir_checklist`
+- `tarefas_eh_dia_util`
+- `tarefas_horas_uteis_entre`
 - `tarefas_meu_colaborador_id`
 - `tarefas_pode`
+- `tarefas_pode_mudar_prazo`
 - `tarefas_pode_na_tarefa`
+- `tarefas_prazo_horas_uteis`
 - `tarefas_processar_evento`
+- `tarefas_publicar_ponte`
 - `tarefas_registrar_evento`
+- `tarefas_varrer_atrasos`
 - `tg_mprl_touch_updated_at`
 - `track_magnet_download`
 - `transferir_cliente`
@@ -974,11 +983,11 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | select | `csat_surveys_public`, `forms_public`, `landing_pages_public`, `document_signatures_public`, `product_novelties` |
 | grant | anon, authenticated, service_role | execute | `get_public_csat_survey`, `submit_public_csat_survey`, `increment_landing_page_view`, `get_public_csat_survey`, `submit_public_csat_survey` |
 | grant | authenticated | all | `reporting.mv_daily_stats` |
-| grant | authenticated | execute | `get_contact_360_by_phone`, `search_contacts_advanced`, `get_companies_by_phones_batch`, `sync_interaction_from_zapp`, `get_contact_intelligence_by_phone`, `recalculate_rfm_for_company`, `zapp_history.get_contact_intelligence_v2`, `zapp_history.trigger_backfill_summaries`, `zapp_history.user_can_access_contact`, `zapp_history.get_contact_messages_for_summary`, `zapp_history.get_contact_intelligence_v2`, `zapp_history.trigger_backfill_summaries`, `zapp_history.get_embedding_config`, `zapp_history.detect_pii`, `zapp_history.connector_log_search` … +110 |
+| grant | authenticated | execute | `get_contact_360_by_phone`, `search_contacts_advanced`, `get_companies_by_phones_batch`, `sync_interaction_from_zapp`, `get_contact_intelligence_by_phone`, `recalculate_rfm_for_company`, `zapp_history.get_contact_intelligence_v2`, `zapp_history.trigger_backfill_summaries`, `zapp_history.user_can_access_contact`, `zapp_history.get_contact_messages_for_summary`, `zapp_history.get_contact_intelligence_v2`, `zapp_history.trigger_backfill_summaries`, `zapp_history.get_embedding_config`, `zapp_history.detect_pii`, `zapp_history.connector_log_search` … +114 |
 | grant | authenticated | insert, select, delete | `behavioral_profile_regen_queue`, `validation_queue` |
 | grant | authenticated | insert, select, update, delete | `crm_consent_audit_logs`, `life_events_history`, `incoming_webhooks`, `connection_test_logs`, `user_known_devices`, `system_health_snapshots`, `crm_automation_logs`, `system_alerts`, `notification_logs`, `nurturing_executions`, `sequence_send_log`, `contact_cadence_audit`, `incoming_webhook_dlq`, `contact_time_analysis_audit`, `lead_score_recompute_queue` … +35 |
 | grant | authenticated | insert, update, delete | `badges`, `cnaes`, `sdr_alert_history`, `estados`, `sla_rules`, `grupos_economicos`, `company_cnaes`, `cidades`, `daily_challenges`, `sync_log`, `email_logs`, `vw_singu_data_health`, `loss_reasons`, `commission_rules` |
-| grant | authenticated | select | `_dormant`, `zapp_history`, `connector_log`, `zapp_history.v_runtime_config_safe`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_funil_origem`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_funil_vendas`, `zapp_history.v_objecoes_recorrentes`, `zapp_history.v_sla_atendimento`, `zapp_history.v_conversas_aguardando` … +93 |
+| grant | authenticated | select | `_dormant`, `zapp_history`, `connector_log`, `zapp_history.v_runtime_config_safe`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_pedidos_detectados`, `zapp_history.v_dashboard_atendimento`, `zapp_history.v_funil_origem`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_top_produtos_demanda`, `zapp_history.v_funil_vendas`, `zapp_history.v_objecoes_recorrentes`, `zapp_history.v_sla_atendimento`, `zapp_history.v_conversas_aguardando` … +94 |
 | grant | authenticated | select, insert | `audit_log`, `rfm_history`, `cooperativa_indicadores_ifdata`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `migration_password_reset_log`, `migration_password_reset_log` |
 | grant | authenticated | select, insert, update, delete | `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences`, `alerts` … +253 |
@@ -986,21 +995,22 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select,insert,delete,update | `closing_moment_analysis`, `contact_trigger_preferences`, `contact_values`, `digest_history`, `emotional_trend_snapshots`, `leads`, `notification_settings`, `objections`, `pre_contact_briefings`, `satisfaction_scores`, `smart_reminders`, `trigger_usage_log`, `user_disc_profile` |
 | grant | authenticated | select,maintain | `vw_cliente_completo`, `vw_cooperativas_estrutura`, `vw_empresa_historico_completo`, `vw_empresas_hierarquia`, `vw_recommended_scripts`, `vw_reframe_suggestions`, `vw_status_clientes`, `vw_timeline_cliente`, `vw_workspace_overview` |
 | grant | authenticated | update, delete | `rfm_history` |
-| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +813 |
+| grant | authenticated, service_role | execute | `zapp_history.webhook_log_message`, `zapp_history.health_check`, `zapp_history.get_config`, `zapp_history.ingest_evolution_event`, `zapp_history.request_nlp`, `zapp_history.reconcile_nlp_responses`, `zapp_history.dashboard_summary`, `zapp_history.extract_quantity_from_text`, `zapp_history.extract_deadline_from_text`, `zapp_history.dashboard_summary`, `zapp_history.extract_budget_from_text`, `zapp_history.extract_discovery_channel`, `zapp_history.normalize_product_name`, `zapp_history.extract_objections`, `zapp_history.detect_funnel_stage` … +817 |
 | grant | authenticated, service_role | select | `vw_rodizio_carga_closers`, `vw_rodizio_carga_sdrs`, `vw_rodizio_execucoes`, `vw_rodizio_bloqueios`, `vw_rodizio_kpis`, `vw_rodizio_execucoes`, `vw_singu_data_health`, `_dormant.inactivity_alerts`, `vw_cooperativa_indicadores_atual`, `vw_company_regime_atual` |
-| grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +412 |
-| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +316 |
+| grant | service_role | all | `_migration_cdc_checkpoint`, `abm_account_plans`, `abm_accounts`, `abm_buying_committee`, `abm_campaigns`, `abm_whitespace_opportunities`, `access_blocked_log`, `access_security_settings`, `activities`, `ai_chat_messages`, `ai_chat_threads`, `ai_recommendation_audit_logs`, `ai_recommendation_audit_logs_v2`, `ai_recommendation_logs`, `ai_tone_preferences` … +413 |
+| grant | service_role | execute | `zapp_history`, `zapp_history.request_embedding`, `zapp_history.request_transcription`, `zapp_history.request_classify`, `zapp_history.get_runtime_secret`, `increment_webhook_quota`, `execute_readonly_query`, `redistribute_admin_portfolio`, `fn_cf_collect_sm_legacy`, `fn_cf_collect_sm_legacy_dispatch`, `fn_cf_collect_sm_legacy_harvest`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `cleanup_behavioral_regen_queue`, `check_behavioral_regen_cron_staleness` … +329 |
 | grant | service_role | insert | `connector_log` |
-| grant | service_role | select | `vw_timeline_cliente` |
+| grant | service_role | select | `vw_timeline_cliente`, `evento_fila_saude`, `vw_chaves_sem_dono`, `evento_fila_saude` |
 | grant | service_role | select, insert | `pix_accounts_historico` |
 | grant | service_role | select, insert, delete | `incoming_webhook_nonces`, `incoming_webhook_nonces` |
 | grant | service_role | select, insert, update, delete | `contact_education`, `contact_professional_history`, `contact_sensitive_personal_data`, `carrier_pracas`, `cooperativa_indicadores_ifdata`, `company_regime_tributario` |
+| grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role, authenticated | execute | `fn_apply_auto_tag_rules`, `ensure_audit_log_partition`, `ensure_audit_log_partition` |
 | grant | service_role, authenticated | select | `zapp_history.v_audit_intelligence` |
 | revoke | PUBLIC | all | `_migration_schema_snapshot`, `zapp_history.get_runtime_secret`, `get_connection_metrics`, `cleanup_behavioral_regen_queue`, `cleanup_simulated_alerts`, `assert_self_user_id`, `assert_self_user_id`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_self_user_id`, `assert_self_user_id` … +26 |
 | revoke | PUBLIC | execute | `execute_readonly_query`, `handle_new_user`, `publish_mtta_sla_breach_alert`, `execute_readonly_query`, `claim_validation_batch`, `claim_regen_batch`, `net`, `net`, `update_company_fields`, `update_company_fields`, `execute_readonly_query`, `execute_readonly_query` |
 | revoke | PUBLIC | select | `mv_daily_kpis`, `mv_daily_stats`, `mv_daily_kpis`, `mv_daily_stats` |
-| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +90 |
+| revoke | PUBLIC, anon | all | `fn_apply_auto_tag_rules`, `auto_ack_stale_mtta_sla_breaches`, `get_system_config_num`, `assert_company_access`, `assert_contact_access`, `assert_deal_access`, `assert_event_access`, `assert_interaction_access`, `assert_note_access`, `assert_reminder_access`, `assert_task_access`, `assert_visit_access`, `assert_notification_access`, `assert_proposal_access`, `assert_goal_access` … +94 |
 | revoke | PUBLIC, anon | execute | `ensure_audit_log_partition`, `ensure_audit_log_partition`, `get_ai_gateway_health`, `has_role`, `ativar_cliente`, `inativar_cliente`, `transferir_cliente`, `registrar_compra`, `sdr_qualificar_cliente`, `search_companies`, `search_contacts`, `rodizio_sugerir_distribuicao`, `rodizio_sugerir_distribuicao` |
 | revoke | PUBLIC, anon, authenticated | all | `_connection_encryption_key`, `fn_get_product_ai_context`, `fn_promote_kit_components_batch`, `check_mtta_auto_ack_heartbeat`, `assert_alert_access`, `assert_cadence_access`, `assert_company_access`, `assert_contact_access`, `assert_customer_access`, `assert_deal_access`, `assert_event_access`, `assert_goal_access`, `assert_interaction_access`, `assert_note_access`, `assert_notification_access` … +147 |
 | revoke | PUBLIC, anon, authenticated | execute | `evaluate_ai_gateway_alerts`, `set_updated_at`, `trg_normalizar_telefone`, `trg_normalizar_email`, `singu_sync_company_address`, `singu_sync_legacy_company_name`, `export_customer_data_lgpd`, `anonymize_customer_data_lgpd` |
@@ -1021,7 +1031,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | update, delete | `deal_room_activities` |
 | revoke | anon, PUBLIC | all | `contact_education`, `contact_professional_history`, `contact_sensitive_personal_data`, `carrier_pracas`, `cooperativa_indicadores_ifdata`, `company_regime_tributario`, `fn_regime_tributario_label` |
 | revoke | anon, PUBLIC, authenticated | all | `fn_carrier_pracas_manual_vence`, `fn_carrier_pracas_sync_arrays`, `fn_cooperativa_indicadores_append_only`, `fn_company_regime_tributario_sync` |
-| revoke | anon, authenticated | all | `incoming_webhook_nonces`, `incoming_webhook_nonces`, `execute_readonly_query`, `rate_limit_windows`, `upsert_contact_from_capture`, `pix_accounts`, `pix_accounts_historico`, `whatsapp_sync_cursor`, `acesso_usuario` |
+| revoke | anon, authenticated | all | `incoming_webhook_nonces`, `incoming_webhook_nonces`, `execute_readonly_query`, `rate_limit_windows`, `upsert_contact_from_capture`, `pix_accounts`, `pix_accounts_historico`, `whatsapp_sync_cursor`, `evento_publicacao_falha_id_seq`, `vw_chaves_sem_dono`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados` |
 | revoke | anon, authenticated, PUBLIC | execute | `tg_set_updated_at`, `touch_system_config`, `update_bpr_queue_updated_at`, `validate_entity_relationship`, `cleanup_behavioral_regen_queue`, `execute_readonly_query`, `increment_webhook_quota`, `publish_mtta_sla_breach_alert`, `reset_daily_lead_counts`, `compute_attribution` |
 | revoke | anon, authenticated, public | all | `zapp_history`, `zapp_history`, `zapp_history` |
 | revoke | authenticated | all | `_dormant`, `get_contact_sidebar_by_phone`, `get_contact_sidebar_by_phone`, `get_contact_sidebar_by_phone`, `sync_social_insight_from_analysis`, `zz_rt_pol`, `_stg_pac_nums`, `_stg_pac_nums`, `fn_xp_limiar`, `fn_xp_nivel`, `fn_xp_conceder`, `fn_vendas_garantir_conta`, `fn_sales_historico_estagio`, `fn_sales_desfecho_e_xp`, `fn_sales_activities_xp` … +1 |
@@ -1038,8 +1048,8 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | insert, update, delete | `workspace_accounts`, `vw_workspace_overview` |
 | revoke | authenticated, anon, PUBLIC | execute | `audit_life_events`, `audit_trigger_fn`, `audit_connection_changes`, `calculate_interaction_response_time`, `calculate_next_contact_due`, `connection_configs_encrypt_trigger`, `detect_contact_intel_changes`, `enqueue_contact_validation`, `handle_new_user`, `increment_playbook_usage`, `increment_version_column`, `log_behavioral_change`, `log_contact_tag_changes`, `log_deal_forecast_category_change`, `notify_connection_failures` … +43 |
 | revoke | public | all | `sync_social_insight_from_analysis`, `set_owner_from_contact`, `get_rpc_catalog`, `fn_vendas_meu_vendedor`, `fn_xp_limiar`, `fn_xp_nivel`, `fn_xp_conceder`, `fn_vendas_garantir_conta`, `fn_sales_historico_estagio`, `fn_sales_desfecho_e_xp`, `fn_sales_activities_xp`, `fn_achievements_xp`, `fn_vendas_metricas_categoria_recalcular`, `fn_vendas_desempenho_painel`, `fn_vendas_definir_metas_atividade` … +4 |
-| revoke | public, anon | all | `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa` |
-| revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_processar_evento`, `tarefas_api_atualizar`, `tarefas_api_listar` |
+| revoke | public, anon | all | `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_pode_na_tarefa` |
+| revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `chaves_mestras_aplicar`, `chaves_sem_dono`, `eventos_publicar` … +14 |
 | revoke | service_role | execute | `confirm_sequence_manual_step` |
 
 ## Riscos de acesso detectados
@@ -1470,7 +1480,7 @@ Middleware matcher (Next.js): nenhum
 | `sales` | `created_at`, `deleted_by`, `updated_at` |
 | `daily_metrics` | `created_at` |
 | `category_metrics` | `created_at` |
-| … +223 linhas — lista completa em `context.json` | |
+| … +227 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

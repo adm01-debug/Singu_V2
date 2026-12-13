@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 521,
+ "total": 522,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1491,7 +1491,7 @@
     "useResumoBarramento",
     "useSalvarDestino"
    ],
-   "linhas": 230,
+   "linhas": 233,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -1500,8 +1500,8 @@
     "eventos_painel_destinos",
     "eventos_painel_entrada",
     "eventos_painel_fila",
-    "eventos_painel_resumo",
-    "eventos_reenfileirar"
+    "eventos_painel_reenfileirar",
+    "eventos_painel_resumo"
    ],
    "edges": [],
    "hooks_internos": [
@@ -12445,6 +12445,26 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/contact-detail/SocialIntelligencePanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSocialMediaStats.ts",
+   "hooks_exportados": [
+    "useSocialMediaStats"
+   ],
+   "linhas": 29,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/companies/SocialMediaCoverageCard.tsx"
    ],
    "coberto_por_testes": 0
   },

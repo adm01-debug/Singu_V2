@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1281,
+ "migrations": 1282,
  "seeds": [],
  "avisos": [
-  "399 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "400 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "http",
@@ -334,6 +334,7 @@
   "IF",
   "csat_surveys_public",
   "document_signatures_public",
+  "evento_fila_saude",
   "forms_public",
   "landing_pages_public",
   "mv_daily_kpis",
@@ -775,10 +776,13 @@
   "eventos_painel_destinos",
   "eventos_painel_entrada",
   "eventos_painel_fila",
+  "eventos_painel_reenfileirar",
   "eventos_painel_resumo",
   "eventos_publicar",
   "eventos_receber",
   "eventos_reenfileirar",
+  "eventos_reenviar_janela",
+  "eventos_reprocessar_entrada",
   "eventos_reservar_lote",
   "exec_sql",
   "execute_automation_v2",
@@ -4683,6 +4687,12 @@
    "agenda": "*/3 * * * *",
    "migration": "20261207090000_historico_whatsapp_zapp_web.sql",
    "chama_edge": "zapp-messages-sync"
+  },
+  {
+   "nome": "singu-eventos-despachante-1min",
+   "agenda": "* * * * *",
+   "migration": "20261213231500_barramento_kit_0155_despachante.sql",
+   "chama_edge": "eventos-despachante"
   },
   {
    "nome": "singu-rodizio-bloqueios",
@@ -42893,7 +42903,7 @@
      "tipo": "int",
      "nn": true,
      "pk": false,
-     "default": "8",
+     "default": "7",
      "ref": null
     },
     "nome": {
@@ -42901,6 +42911,13 @@
      "nn": true,
      "pk": true,
      "default": null,
+     "ref": null
+    },
+    "nome_chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ativa'",
      "ref": null
     },
     "segredo_env": {
@@ -43006,6 +43023,75 @@
    ],
    "fks": [],
    "criada_em": "20261207015200_promo_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_publicacao_falha": {
+   "colunas": {
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": true,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_publicacao_falha_vez_idx",
+     "colunas": "criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261213231500_barramento_kit_0155_despachante.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -58991,7 +59077,7 @@
    "colunas": {
     "chave_unica": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -59049,6 +59135,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "outbox_tipo_chave_idx",
+     "colunas": "tipo, chave_unica",
+     "unico": true
+    },
     {
      "nome": "outbox_tipo_idx",
      "colunas": "tipo, ocorrido_em",
@@ -94341,17 +94432,17 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_painel_reenfileirar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_painel_resumo",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "eventos_receber",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "eventos_reenfileirar",
    "definida": true,
    "usada_em": 1
   },

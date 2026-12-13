@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "402a58c897f8692e82a11b2a95c0c5c80b5a0ac5",
+  "commit": "98721bd2a1cbe64ebcbf7784c09fd0220683c7ff",
   "branch": "main",
-  "data_commit": "2026-12-13T17:01:26-03:00",
+  "data_commit": "2026-12-13T17:05:32-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "98721bd",
+    "data": "2026-12-13",
+    "assunto": "feat(empresas): card de cobertura de redes sociais (#770)"
+   },
+   {
+    "sha": "55f7a95",
+    "data": "2026-12-13",
+    "assunto": "feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)"
+   },
    {
     "sha": "402a58c",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "810ef2e",
     "data": "2026-12-13",
     "assunto": "fix(types): tipos do Supabase refletem a ficha pessoal criada em 20261208130000 (#699)"
-   },
-   {
-    "sha": "5ac8a91",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): rotinas globais de cron exigem admin no ramo JWT (#702)"
-   },
-   {
-    "sha": "0f858c2",
-    "data": "2026-12-13",
-    "assunto": "fix(assinatura): grava 'rejected'/'cancelled' em vez de 'declined' (#703)"
    }
   ],
-  "arquivos_mudados_7d": 1309,
+  "arquivos_mudados_7d": 1325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -144,12 +144,12 @@
     "mudancas": 180
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 127
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 139
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 125
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 128
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/interactions",
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -239,11 +239,19 @@
    },
    {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 8
    },
    {
     "arquivo": "e2e/support/auth.ts",
@@ -262,19 +270,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 7
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4911,
-  "arquivos_codigo": 3015,
-  "linhas_codigo": 526129,
+  "arquivos_total": 4925,
+  "arquivos_codigo": 3027,
+  "linhas_codigo": 529090,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 110,
   "modulos": 177,
-  "componentes": 1309,
-  "hooks": 521,
+  "componentes": 1310,
+  "hooks": 522,
   "edge_functions": 123,
-  "tabelas": 588,
-  "migrations": 1281,
-  "cron_jobs": 55,
-  "testes": 487,
+  "tabelas": 589,
+  "migrations": 1282,
+  "cron_jobs": 56,
+  "testes": 493,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 183
@@ -516,7 +516,7 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 149
   },
   "scripts/check-promo-tarefas.unit.mjs": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 1033
   },
   "src/components": {
-   "arquivos": 1247,
-   "linhas": 178556
+   "arquivos": 1248,
+   "linhas": 178615
   },
   "src/config": {
    "arquivos": 1,
@@ -703,12 +703,12 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 670,
-   "linhas": 87177
+   "arquivos": 671,
+   "linhas": 87209
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 70148
+   "linhas": 70152
   },
   "src/lib": {
    "arquivos": 148,
@@ -720,7 +720,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38543
+   "linhas": 38549
   },
   "src/store": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 7861
   },
   "supabase/functions": {
-   "arquivos": 236,
-   "linhas": 35869
+   "arquivos": 246,
+   "linhas": 38669
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -802,7 +802,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 70086
+   "linhas": 70090
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -907,7 +907,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 55
+  "arquivos_acima_500_linhas": 56
  },
  "todos": [
   {

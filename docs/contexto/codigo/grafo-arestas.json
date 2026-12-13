@@ -2156,6 +2156,11 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/usePipeline.ts"
   ],
+  "src/components/companies/SocialMediaCoverageCard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useSocialMediaStats.ts"
+  ],
   "src/components/company-analytics/ActivityTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -11878,6 +11883,9 @@
    "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useSocialMediaStats.ts": [
+   "src/lib/externalData.ts"
+  ],
   "src/hooks/useStaggerAnimation.ts": [
    "src/hooks/useReducedMotion.ts"
   ],
@@ -13098,6 +13106,7 @@
   "src/pages/Empresas.tsx": [
    "src/components/companies/CompaniesExportButton.tsx",
    "src/components/companies/PipelineSummaryCard.tsx",
+   "src/components/companies/SocialMediaCoverageCard.tsx",
    "src/components/dashboard/DashboardErrorBoundary.tsx",
    "src/components/feedback/ErrorState.tsx",
    "src/components/forms/CompanyForm.tsx",
@@ -14655,14 +14664,26 @@
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts"
   ],
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": [
+   "supabase/functions/_shared/promo-tarefas/contrato.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": [
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
   "supabase/functions/_shared/promo-tarefas/eventos.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/http.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/inbox.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/banco.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts"
@@ -14990,6 +15011,7 @@
   ],
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ],
   "supabase/functions/evolution-api/index.ts": [

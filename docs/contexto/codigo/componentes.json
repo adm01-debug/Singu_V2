@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1309,
+ "total": 1310,
  "orfaos": 12,
  "nomes_duplicados": {
   "ABM": [
@@ -3997,6 +3997,22 @@
    "dominio": "components/companies",
    "hooks_locais": [
     "usePipelineSummary"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/companies/SocialMediaCoverageCard.tsx",
+   "exports": [
+    "SocialMediaCoverageCard"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "dominio": "components/companies",
+   "hooks_locais": [
+    "useSocialMediaStats"
    ],
    "tabelas": [],
    "edges": [],
@@ -17610,7 +17626,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 744,
+   "usado_por": 745,
    "orfao": false
   },
   {
@@ -18382,7 +18398,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 300,
+   "usado_por": 301,
    "orfao": false
   },
   {
@@ -20451,7 +20467,7 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 323,
+   "linhas": 327,
    "dominio": "pages",
    "hooks_locais": [
     "useActionToast",

@@ -6,12 +6,12 @@
    "src/pages (156)"
   ],
   "componentes": [
-   "src/components (1116)",
+   "src/components (1117)",
    "src/pages (184)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (489)",
+   "src/hooks (490)",
    "src/components (19)",
    "src/stores (5)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (249)",
-   "co-localizado (*.test) (165)",
+   "co-localizado (*.test) (171)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -38,7 +38,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (94%)",
+  "componentes": "PascalCase (95%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (99%)",
@@ -46,7 +46,7 @@
  },
  "barrels_index": 9,
  "extensao_componentes": [
-  ".tsx (1309)"
+  ".tsx (1310)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(empresas): card de cobertura de redes sociais (#770)",
+   "feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)",
    "feat: admin vê auditoria de parentes de contato (LGPD) (#768)",
    "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)",
-   "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)",
-   "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)",
-   "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)"
+   "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)"
   ]
  },
  "pr_template": null,
