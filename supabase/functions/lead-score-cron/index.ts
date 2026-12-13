@@ -39,7 +39,11 @@ Deno.serve(async (req: Request) => {
     const rows: Array<{ user_id: string; contact_id: string; reason: string }> = [];
     for (const a of actives ?? []) {
       const k = `${a.user_id}:${a.contact_id}`;
-      if (seen.has(k) || !a.contact_id) continue;
+      // F/MEM-F16: `lead_score_recompute_queue.user_id` e NOT NULL. Uma unica interacao
+      // sem dono (import/webhook gravou user_id nulo) abortava o INSERT inteiro e o cron
+      // respondia 500 — o score nunca era recalculado. Interacao sem dono nao tem a quem
+      // pontuar: e descartada aqui.
+      if (seen.has(k) || !a.contact_id || !a.user_id) continue;
       seen.add(k);
       rows.push({ user_id: a.user_id as string, contact_id: a.contact_id as string, reason: 'cron_daily' });
     }
