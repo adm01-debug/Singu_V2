@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Building2, User, Link2, ListChecks } from 'lucide-react';
+import { Building2, User, Link2, ListChecks, MessageSquare } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import { EmpresaForm } from './cadastro/EmpresaForm';
 import { PessoaForm } from './cadastro/PessoaForm';
 import { VinculoForm } from './cadastro/VinculoForm';
@@ -13,11 +15,16 @@ export default function Cadastro() {
 
   return (
     <main className="container max-w-4xl py-8 space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold">Cadastro</h1>
-        <p className="text-sm text-muted-foreground">
-          Cadastre empresas, pessoas e crie vínculos entre elas com papéis (comprador, gerente, proprietário e outros).
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold">Cadastro</h1>
+          <p className="text-sm text-muted-foreground">
+            Cadastre empresas, pessoas e crie vínculos entre elas com papéis (comprador, gerente, proprietário e outros).
+          </p>
+        </div>
+        <Button asChild variant="outline">
+          <Link to="/whatsapp/importar"><MessageSquare className="h-4 w-4 mr-1" />Importar do WhatsApp</Link>
+        </Button>
       </header>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
