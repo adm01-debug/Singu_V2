@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Checkbox } from '@/components/ui/checkbox';
 import type { ExternalPhone } from '@/hooks/useContactRelationalData';
 import { PHONE_TYPE_LABELS, formatPhoneDisplay } from './helpers';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { ConfidenceBadge, PrimaryBadge, VerifiedBadge, SourceBadge } from './shared-badges';
 import { EnrichmentBadge } from '@/components/enrichment/EnrichmentBadge';
 import { useContactValidationStatus } from '@/hooks/useContactValidationStatus';
@@ -103,9 +104,26 @@ export const PhonesCard = memo(function PhonesCard({ phones, copiedField, onCopy
           <div key={p.id} className="flex items-start justify-between rounded-lg border p-2.5 text-sm">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <a href={`tel:${formatPhoneDisplay(p)}`} className="font-medium text-foreground hover:text-primary transition-colors">
-                  {p.numero}
-                </a>
+                {(() => {
+                  // Ligar abre a central (Hello V3), nao o discador do aparelho:
+                  // a chamada sai do numero da empresa, gravada e registrada.
+                  const helloUrl = buildHelloChamadaUrl(formatPhoneDisplay(p));
+                  return helloUrl ? (
+                    <a
+                      href={helloUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Ligar pela central (Hello)"
+                      className="font-medium text-foreground hover:text-primary transition-colors"
+                    >
+                      {p.numero}
+                    </a>
+                  ) : (
+                    <span className="font-medium text-foreground" title="Telefone incompleto: nao da para ligar pela central">
+                      {p.numero}
+                    </span>
+                  );
+                })()}
                 <PrimaryBadge isPrimary={p.is_primary} />
                 <VerifiedBadge isVerified={p.is_verified} />
                 {p.is_whatsapp && (
