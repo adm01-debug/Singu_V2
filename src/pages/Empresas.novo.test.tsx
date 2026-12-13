@@ -36,6 +36,7 @@ vi.mock('@/components/forms/CompanyForm', () => ({ CompanyForm: () => <div data-
 vi.mock('@/components/views/SavedViewsBar', () => ({ SavedViewsBar: () => null }));
 vi.mock('@/components/companies/CompaniesExportButton', () => ({ CompaniesExportButton: () => null }));
 vi.mock('@/components/companies/PipelineSummaryCard', () => ({ PipelineSummaryCard: () => null }));
+vi.mock('@/components/companies/SocialMediaCoverageCard', () => ({ SocialMediaCoverageCard: () => null }));
 vi.mock('./empresas/EmpresasContent', () => ({ EmpresasContent: () => <section /> }));
 
 function AtalhoNovaEmpresa() {

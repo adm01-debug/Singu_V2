@@ -19,8 +19,11 @@ import { useIsAdmin } from '@/hooks/useIsAdmin';
  * admin' (42501) e as recusas de regra (22023). Não há nada a traduzir na UI.
  */
 
-/** Os quatro estados que `outbox_entregas.status` aceita (o resto a RPC recusa com 22023). */
-export const STATUS_ENTREGA = ['pendente', 'enviando', 'entregue', 'morto'] as const;
+/**
+ * Os cinco estados que `outbox_entregas.status` aceita (o resto a RPC recusa com 22023).
+ * 'erro' (kit 0.15.5) = falhou e espera a próxima tentativa.
+ */
+export const STATUS_ENTREGA = ['pendente', 'enviando', 'erro', 'entregue', 'morto'] as const;
 export type StatusEntrega = (typeof STATUS_ENTREGA)[number];
 
 /** Teto que a própria função aplica (`LIMIT LEAST(GREATEST(...),500)`); espelhado aqui. */
@@ -181,7 +184,7 @@ export function useReenfileirarEntrega() {
 
   return useMutation({
     mutationFn: async ({ evento_id, destino }: { evento_id: string; destino: string }) => {
-      const { data, error } = await supabase.rpc('eventos_reenfileirar', {
+      const { data, error } = await supabase.rpc('eventos_painel_reenfileirar', {
         p_evento_id: evento_id,
         p_destino: destino,
       });

@@ -42,7 +42,8 @@ log de reset de senha. Roda pelo trigger; `EXECUTE` revogado de `PUBLIC`/`anon`/
 
 O +7 de 2026-12-11 é o painel do barramento
 (`20261209123000_barramento_painel_rpc.sql`): `eventos_painel_resumo`, `eventos_painel_destinos`,
-`eventos_painel_fila`, `eventos_painel_entrada`, `eventos_reenfileirar`, `eventos_destino_salvar` e
+`eventos_painel_fila`, `eventos_painel_entrada`, `eventos_reenfileirar` (desde 20261213231500,
+`eventos_painel_reenfileirar`; o kit 0.15.5 usa o nome antigo para o RPC de service_role), `eventos_destino_salvar` e
 `eventos_destino_ativar`. Todas `SECURITY DEFINER` com `search_path` travado, `anon` revogado e
 `has_role_interno(auth.uid(),'admin')` na primeira linha; entram na allowlist de `authenticated`
 (`tests/rls/functions_authenticated_allowlist.sql`). Medido no banco do preview da PR #662 em

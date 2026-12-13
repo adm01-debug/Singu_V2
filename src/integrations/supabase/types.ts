@@ -62956,13 +62956,17 @@ export type Database = {
           ultimo_erro: string | null
         }[]
       }
+      eventos_painel_reenfileirar: {
+        Args: { p_destino: string; p_evento_id: string }
+        Returns: string
+      }
       eventos_painel_resumo: {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
       eventos_reenfileirar: {
-        Args: { p_destino: string; p_evento_id: string }
-        Returns: string
+        Args: { p_destino?: string; p_evento_id: string }
+        Returns: number
       }
       exec_sql: { Args: { query: string }; Returns: Json[] }
       execute_automation_v2: {

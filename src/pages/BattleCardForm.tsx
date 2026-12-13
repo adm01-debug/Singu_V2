@@ -180,6 +180,9 @@ export default function BattleCardForm() {
                     variant="ghost"
                     aria-label="Remover item"
                     disabled={itens[bloco.campo].length === 1}
+                    // A remocao de um item e um callback de click que atualiza estado funcional:
+                    // o aninhamento esta na JSX do formulario, nao ha efeito colateral a isolar.
+                    // eslint-disable-next-line sonarjs/no-nested-functions
                     onClick={() => setItens(atuais => ({ ...atuais, [bloco.campo]: atuais[bloco.campo].filter((_, i) => i !== indice) }))}
                   >
                     <Trash2 className="size-4 text-destructive" />
