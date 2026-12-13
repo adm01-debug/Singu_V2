@@ -4,82 +4,31 @@ import { useAuth } from './useAuth';
 import { toast } from '@/hooks/use-toast';
 import {
   MetaprogramProfile,
-  MetaprogramAnalysisResult,
-  METAPROGRAM_KEYWORDS
+  MetaprogramAnalysisResult
 } from '@/types/metaprograms';
+import {
+  analisarMetaprogramas,
+  confiancaDosMetaprogramas,
+  direcaoEConfianca,
+} from '../../supabase/functions/_shared/nlp/perfil-nlp';
 import { logger } from "@/lib/logger";
 
 /**
- * Direcao e confianca de um eixo de metaprograma, a partir dos dois scores
- * que competem nele. A confianca vem da margem entre os dois: quanto mais
- * decidido o eixo, maior. Empate tecnico (margem < 20%) fica em 50.
- *
- * Estava embutida dentro de `getContactMetaprogramProfile`, que so le o
- * historico do banco. Exportada aqui para que a analise de um texto unico
- * use a mesma conta, em vez do 75 fixo que `useNLPAutoAnalysis` gravava.
+ * Direcao, confianca e confianca geral vivem em
+ * `_shared/nlp/perfil-nlp.ts`, a mesma fonte usada pela edge `nlp-analyzer`.
+ * Reexportados aqui porque o front inteiro ja importa deste hook.
  */
-export function direcaoEConfianca(
-  score1: number,
-  score2: number,
-): { direction: 'first' | 'second' | 'balanced'; confidence: number } {
-  const total = score1 + score2;
-  if (total === 0) return { direction: 'balanced', confidence: 0 };
-  const ratio = Math.abs(score1 - score2) / total;
-  const confidence = Math.round(ratio * 100);
-  if (ratio < 0.2) return { direction: 'balanced', confidence: 50 };
-  return { direction: score1 > score2 ? 'first' : 'second', confidence: Math.min(95, 50 + confidence) };
-}
-
-/** Confianca geral do perfil: media dos seis eixos. */
-export function confiancaDosMetaprogramas(scores: {
-  toward: number; awayFrom: number; internal: number; external: number;
-  options: number; procedures: number; general: number; specific: number;
-  proactive: number; reactive: number; sameness: number; difference: number;
-}): number {
-  const eixos = [
-    direcaoEConfianca(scores.toward, scores.awayFrom),
-    direcaoEConfianca(scores.internal, scores.external),
-    direcaoEConfianca(scores.options, scores.procedures),
-    direcaoEConfianca(scores.general, scores.specific),
-    direcaoEConfianca(scores.proactive, scores.reactive),
-    direcaoEConfianca(scores.sameness, scores.difference),
-  ];
-  return Math.round(eixos.reduce((soma, eixo) => soma + eixo.confidence, 0) / eixos.length);
-}
+export { direcaoEConfianca, confiancaDosMetaprogramas };
 
 export function useMetaprogramAnalysis() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
 
   // Analyze text for metaprogram patterns
-  const analyzeText = useCallback((text: string): MetaprogramAnalysisResult => {
-    const lowerText = text.toLowerCase();
-    const result: MetaprogramAnalysisResult = {
-      scores: {
-        toward: 0, awayFrom: 0, internal: 0, external: 0,
-        options: 0, procedures: 0, general: 0, specific: 0,
-        proactive: 0, reactive: 0, sameness: 0, difference: 0
-      },
-      detectedWords: {
-        toward: [], awayFrom: [], internal: [], external: [],
-        options: [], procedures: [], general: [], specific: [],
-        proactive: [], reactive: [], sameness: [], difference: []
-      }
-    };
-
-    (Object.keys(METAPROGRAM_KEYWORDS) as Array<keyof typeof METAPROGRAM_KEYWORDS>).forEach(key => {
-      METAPROGRAM_KEYWORDS[key].forEach(keyword => {
-        if (lowerText.includes(keyword.toLowerCase())) {
-          result.scores[key]++;
-          if (!result.detectedWords[key].includes(keyword)) {
-            result.detectedWords[key].push(keyword);
-          }
-        }
-      });
-    });
-
-    return result;
-  }, []);
+  const analyzeText = useCallback(
+    (text: string): MetaprogramAnalysisResult => analisarMetaprogramas(text),
+    [],
+  );
 
   // Save analysis to database
   const saveAnalysis = useCallback(async (
