@@ -6000,7 +6000,7 @@
     "CadencePreferencesCard"
    ],
    "export_default": null,
-   "linhas": 548,
+   "linhas": 546,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useCommunicationPreferences"

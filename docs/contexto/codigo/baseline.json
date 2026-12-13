@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b2d8381ad731e4d6fdcfce5dffc26e2e0942a14b",
+  "commit": "cb45ef3df07f71a3a089646d019f6827185c9926",
   "branch": "main",
-  "data_commit": "2026-12-13T04:58:03-03:00",
+  "data_commit": "2026-12-13T05:40:30-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "cb45ef3",
+    "data": "2026-12-13",
+    "assunto": "fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)"
+   },
    {
     "sha": "b2d8381",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "df754d8",
     "data": "2026-12-13",
     "assunto": "fix(mcp): add_interaction usa colunas reais, resumo separa fechados e create_contact nao duplica (#720)"
-   },
-   {
-    "sha": "5ca10d1",
-    "data": "2026-12-13",
-    "assunto": "fix(copywriting): liga o Historico de Performance pronto na aba que estava vazia (#724)"
    }
   ],
-  "arquivos_mudados_7d": 1290,
+  "arquivos_mudados_7d": 1291,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 177
+    "mudancas": 178
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -254,16 +254,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "e2e/support/auth.ts",
     "mudancas": 8
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4895,
   "arquivos_codigo": 3003,
-  "linhas_codigo": 523263,
+  "linhas_codigo": 523261,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -684,7 +684,7 @@
   },
   "src/components": {
    "arquivos": 1245,
-   "linhas": 178336
+   "linhas": 178334
   },
   "src/config": {
    "arquivos": 1,

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)",
    "fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)",
    "chore(types): elimina os ultimos any do frontend (FRON-125) (#684)",
    "fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)",
-   "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)",
-   "feat(infra): external-data passa a gravar telemetria de queries (SLOs de P95 e 409) (#721)"
+   "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)"
   ]
  },
  "pr_template": null,

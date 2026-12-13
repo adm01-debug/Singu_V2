@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b2d8381ad731e4d6fdcfce5dffc26e2e0942a14b` (2026-12-13T04:58:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb45ef3df07f71a3a089646d019f6827185c9926` (2026-12-13T05:40:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4895 |
 | arquivos_codigo | 3003 |
-| linhas_codigo | 523263 |
+| linhas_codigo | 523261 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -528,8 +528,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35676 nós · 57767 arestas · 3668 comunidades · grafo do commit `b2d8381a`
-- comunidades maiores: Implementado OK (729) (730), ref_hooks (612), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_integrations (490), ref_lib (391), ref_types (377), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (359), react (351), ref_components (325), react-router-dom (314), framer-motion (296)
+- 35676 nós · 57768 arestas · 3662 comunidades · grafo do commit `cb45ef3d`
+- comunidades maiores: Implementado OK (729) (730), ref_hooks (579), 20261207261000_recupera_funcoes_somente_producao.sql (547), sonner (383), ref_lib (371), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (359), framer-motion (346), lucide-react (337), ref_integrations (336), react-router-dom (300), date-fns (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -548,7 +548,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (9)
 - package.json (9)
 - src/pages/ContatoDetalhe.tsx (9)
-- e2e/support/auth.ts (8)
+- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -673,6 +673,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `cb45ef3` fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)
 - 2026-12-13 `b2d8381` fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)
 - 2026-12-13 `33771af` chore(types): elimina os ultimos any do frontend (FRON-125) (#684)
 - 2026-12-13 `6197159` fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)
@@ -687,7 +688,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `0f858c2` fix(assinatura): grava 'rejected'/'cancelled' em vez de 'declined' (#703)
 - 2026-12-13 `fabc540` fix(edge): alerta de limiar de lead score usa tipo aceito e reporta falha de escrita (#704)
 - 2026-12-13 `87e9d6a` fix(edge): webhook de nota grava em contact_notes e runbook usa a tabela real (#705)
-- 2026-12-13 `7dea3ce` fix(analytics): ranking de closing score usa interacoes reais em vez de valores fixos (#706)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

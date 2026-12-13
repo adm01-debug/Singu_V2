@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b2d8381ad731e4d6fdcfce5dffc26e2e0942a14b",
+  "sha": "cb45ef3df07f71a3a089646d019f6827185c9926",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 08:34 UTC",
+  "generated_at": "2026-12-13 09:06 UTC",
   "files_total": 5001,
   "code_files": 4492,
-  "code_lines": 622770
+  "code_lines": 622768
  },
  "version": "1.3.2",
- "facts_hash": "e23d1797fec500e1",
+ "facts_hash": "792b26fe4f51da5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202630,7 +202630,7 @@
   {
    "module": "src/components",
    "files": 1245,
-   "lines": 178336,
+   "lines": 178334,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -413960,7 +413960,7 @@
   },
   "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx": {
    "path": "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx",
-   "lines": 548,
+   "lines": 546,
    "exports": [
     "const CadencePreferencesCard"
    ]
@@ -489071,10 +489071,20 @@
   }
  },
  "git": {
-  "sha": "b2d8381ad731e4d6fdcfce5dffc26e2e0942a14b",
+  "sha": "cb45ef3df07f71a3a089646d019f6827185c9926",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "cb45ef3",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)",
+    "files": [
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+     "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx"
+    ]
+   },
    {
     "sha": "b2d8381",
     "date": "2026-12-13",
@@ -489382,22 +489392,12 @@
      "src/components/ficha-360/ScoreProntidaoCard.tsx",
      "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx"
     ]
-   },
-   {
-    "sha": "cfc34a7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)",
-    "files": [
-     "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
-     "src/pages/interacoes/InteracoesContent.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    4
+    5
    ],
    [
     "docs/RUNBOOK.md",
@@ -489406,6 +489406,10 @@
    [
     "src/app/AppRoutes.tsx",
     2
+   ],
+   [
+    "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx",
+    1
    ],
    [
     "src/lib/marketingInvestimento.test.ts",
@@ -489469,10 +489473,6 @@
    ],
    [
     "src/lib/__tests__/logger.test.ts",
-    1
-   ],
-   [
-    "src/lib/errorLogSink.ts",
     1
    ]
   ]
