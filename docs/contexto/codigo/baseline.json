@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fa7bc83c375d9bfeac3d76ea997f6e1edf59345a",
+  "commit": "ea4fda620e8b474b87e576a88c1d5b2b3f713dde",
   "branch": "main",
-  "data_commit": "2026-12-13T18:30:48-03:00",
+  "data_commit": "2026-12-13T19:08:12-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ea4fda6",
+    "data": "2026-12-13",
+    "assunto": "infra: agenda os crons de homologação de fornecedor/transportadora (#769)"
+   },
    {
     "sha": "fa7bc83",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "d81e326",
     "data": "2026-12-13",
     "assunto": "fix(performance): mostra erro e nova tentativa no painel de coaching (#668)"
-   },
-   {
-    "sha": "747028f",
-    "data": "2026-12-13",
-    "assunto": "feat(revops): permite excluir benchmark salvo na configuracao (#672)"
    }
   ],
-  "arquivos_mudados_7d": 1326,
+  "arquivos_mudados_7d": 1319,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -223,11 +223,11 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -238,20 +238,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
+    "arquivo": "supabase/config.toml",
+    "mudancas": 10
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 8
    },
    {
     "arquivo": "e2e/support/auth.ts",
@@ -272,6 +268,10 @@
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 7
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4926,
+  "arquivos_total": 4927,
   "arquivos_codigo": 3028,
   "linhas_codigo": 529193,
   "rotas": 160,
@@ -322,8 +322,8 @@
   "hooks": 522,
   "edge_functions": 123,
   "tabelas": 589,
-  "migrations": 1282,
-  "cron_jobs": 56,
+  "migrations": 1283,
+  "cron_jobs": 58,
   "testes": 493,
   "workflows": 14,
   "scripts": 351,

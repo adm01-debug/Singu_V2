@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa7bc83c375d9bfeac3d76ea997f6e1edf59345a` (2026-12-13T18:30:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ea4fda620e8b474b87e576a88c1d5b2b3f713dde` (2026-12-13T19:08:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2798), SQL (1495), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2798), SQL (1496), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4926 |
+| arquivos_total | 4927 |
 | arquivos_codigo | 3028 |
 | linhas_codigo | 529193 |
 | rotas | 160 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 522 |
 | edge_functions | 123 |
 | tabelas | 589 |
-| migrations | 1282 |
-| cron_jobs | 56 |
+| migrations | 1283 |
+| cron_jobs | 58 |
 | testes | 493 |
 | workflows | 14 |
 | scripts | 351 |
@@ -458,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `rate-limit-windows-gc` */15 * * * * (20261205190000_rate_limit_persistente.sql)
 - `revalidate-stale-emails` 0 4 * * * (20261111233000_reagenda_rotinas_sql_e_rpc_nurturing.sql)
 - `revalidate-stale-phones` 30 4 * * * (20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03.sql)
+- `singu-carrier-daily-check` 45 4 * * * (20261213223000_agenda_crons_homologacao_parceiros.sql)
 - `singu-carteira-alertas` 40 7 * * * (20261206220200_carteira_alertas_saida_e_primeiro_contato.sql)
 - `singu-carteira-protecoes` 20 7 * * * (20261206210300_carteira_20_protegidas.sql)
 - `singu-carteira-validacao-ic` 30 7 * * * (20261206210500_empresa_nova_vendedor_validacao_ic.sql)
@@ -487,6 +488,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `singu-social-dispatch` */5 * * * * (20261125190000_social_sync_automatico_enqueue_dispatch.sql)
 - `singu-social-enqueue-daily` 0 5 * * * (20261125190000_social_sync_automatico_enqueue_dispatch.sql)
 - `singu-social-requeue-stuck` 25 * * * * (20261125190000_social_sync_automatico_enqueue_dispatch.sql)
+- `singu-supplier-daily-check` 50 4 * * * (20261213223000_agenda_crons_homologacao_parceiros.sql)
 - `smart-notify-automation` 0 */4 * * * → edge smart-notify (20260512105729_9e0ffd45-400f-45c7-b371-7437029a5de3.sql)
 - `vendas-metricas-categoria-diario` 22 3 * * * (20261209174600_vendas_desempenho_e_historico_do_negocio.sql)
 - `zapp-cleanup-expired-media` 0 5 * * * (20260408200316_zapp_history_10_pg_cron_jobs.sql)
@@ -530,7 +532,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35901 nós · 58260 arestas · 3659 comunidades · grafo do commit `fa7bc83c`
+- 35902 nós · 58260 arestas · 3660 comunidades · grafo do commit `ea4fda62`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_components (419), functions/_shared/auth.ts (368), Iniciado e parado no meio (360) (360), ref_types (342), ref_lib (331), ref_hooks (321), framer-motion (314), react (304), useAuth (296), lucide-react (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -542,15 +544,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (20)
 - scripts/automation.config.json (18)
-- docs/qa/security-definer-audit.md (15)
-- tests/rls/security_definer_hardening.sql (14)
+- docs/qa/security-definer-audit.md (14)
+- tests/rls/security_definer_hardening.sql (13)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (11)
 - src/components/layout/MobileSidebarDrawer.tsx (11)
-- tests/rls/functions_authenticated_allowlist.sql (11)
 - supabase/config.toml (10)
+- tests/rls/functions_authenticated_allowlist.sql (10)
 - src/integrations/supabase/types.ts (9)
-- docs/qa/functions-authenticated-allowlist.md (8)
 - e2e/support/auth.ts (8)
+- package-lock.json (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -675,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `ea4fda6` infra: agenda os crons de homologação de fornecedor/transportadora (#769)
 - 2026-12-13 `fa7bc83` feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)
 - 2026-12-13 `b3a3218` fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)
 - 2026-12-13 `98721bd` feat(empresas): card de cobertura de redes sociais (#770)
@@ -689,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `bdf1037` fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)
 - 2026-12-13 `4d89c32` fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)
 - 2026-12-13 `c7c0fe7` fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)
-- 2026-12-13 `4481155` chore: remove o toggle de densidade legado (substituído pelo global) (#715)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

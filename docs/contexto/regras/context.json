@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fa7bc83c375d9bfeac3d76ea997f6e1edf59345a",
+  "sha": "ea4fda620e8b474b87e576a88c1d5b2b3f713dde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 21:54 UTC",
-  "files_total": 5032,
-  "code_files": 4522,
-  "code_lines": 630580
+  "generated_at": "2026-12-13 22:57 UTC",
+  "files_total": 5033,
+  "code_files": 4523,
+  "code_lines": 630599
  },
  "version": "1.3.2",
- "facts_hash": "a3249056cd421be1",
+ "facts_hash": "281b4a761733c12d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".tsx": 1506,
-   ".sql": 1495,
+   ".sql": 1496,
    ".ts": 1292,
    ".mjs": 130,
    ".py": 81,
@@ -120353,6 +120353,7 @@
    "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
    "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
    "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
+   "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
    "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -205454,8 +205455,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1280,
-   "lines": 144313,
+   "files": 1281,
+   "lines": 144332,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -492629,6 +492630,10 @@
    "path": "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
    "lines": 12
   },
+  "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql": {
+   "path": "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
+   "lines": 19
+  },
   "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql": {
    "path": "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
    "lines": 784,
@@ -493594,10 +493599,19 @@
   }
  },
  "git": {
-  "sha": "fa7bc83c375d9bfeac3d76ea997f6e1edf59345a",
+  "sha": "ea4fda620e8b474b87e576a88c1d5b2b3f713dde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "ea4fda6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "infra: agenda os crons de homologação de fornecedor/transportadora (#769)",
+    "files": [
+     "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql"
+    ]
+   },
    {
     "sha": "fa7bc83",
     "date": "2026-12-13",
@@ -493990,16 +494004,6 @@
      "src/pages/PublicSignaturePage.tsx",
      "supabase/functions/submit-signature/index.ts"
     ]
-   },
-   {
-    "sha": "fabc540",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): alerta de limiar de lead score usa tipo aceito e reporta falha de escrita (#704)",
-    "files": [
-     "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
-     "supabase/functions/lead-score-threshold-runner/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494030,6 +494034,10 @@
    [
     "supabase/functions/external-data/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -494077,10 +494085,6 @@
    ],
    [
     "scripts/check-promo-tarefas.mjs",
-    1
-   ],
-   [
-    "src/components/admin/barramento/barramentoUi.ts",
     1
    ]
   ]

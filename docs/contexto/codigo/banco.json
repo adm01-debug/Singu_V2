@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1282,
+ "migrations": 1283,
  "seeds": [],
  "avisos": [
   "400 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -4566,6 +4566,11 @@
    "migration": "20260417120721_823eaa43-3b8a-4ea7-a046-ad763d7c5f03.sql"
   },
   {
+   "nome": "singu-carrier-daily-check",
+   "agenda": "45 4 * * *",
+   "migration": "20261213223000_agenda_crons_homologacao_parceiros.sql"
+  },
+  {
    "nome": "singu-carteira-alertas",
    "agenda": "40 7 * * *",
    "migration": "20261206220200_carteira_alertas_saida_e_primeiro_contato.sql"
@@ -4728,6 +4733,11 @@
    "nome": "singu-social-requeue-stuck",
    "agenda": "25 * * * *",
    "migration": "20261125190000_social_sync_automatico_enqueue_dispatch.sql"
+  },
+  {
+   "nome": "singu-supplier-daily-check",
+   "agenda": "50 4 * * *",
+   "migration": "20261213223000_agenda_crons_homologacao_parceiros.sql"
   },
   {
    "nome": "smart-notify-automation",

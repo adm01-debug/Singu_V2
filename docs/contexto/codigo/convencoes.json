@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "infra: agenda os crons de homologação de fornecedor/transportadora (#769)",
    "feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)",
    "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)",
    "feat(empresas): card de cobertura de redes sociais (#770)",
-   "feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)",
-   "feat: admin vê auditoria de parentes de contato (LGPD) (#768)"
+   "feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)"
   ]
  },
  "pr_template": null,
