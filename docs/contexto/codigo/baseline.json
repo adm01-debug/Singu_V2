@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff42f87f7af93512c37ff2a5e8d3ff8f4b3033cf",
+  "commit": "25d3921944c0121bd6e26daf9532b5ee6015e34c",
   "branch": "main",
-  "data_commit": "2026-12-12T23:42:33-03:00",
+  "data_commit": "2026-12-13T03:25:03Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "25d3921",
+    "data": "2026-12-13",
+    "assunto": "fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)"
+   },
+   {
+    "sha": "062c288",
+    "data": "2026-12-13",
+    "assunto": "fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)"
+   },
    {
     "sha": "ff42f87",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "db0c586",
     "data": "2026-12-11",
     "assunto": "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)"
-   },
-   {
-    "sha": "bdc616f",
-    "data": "2026-12-11",
-    "assunto": "feat(contatos): playbooks sugeridos na ficha do contato (#669)"
-   },
-   {
-    "sha": "77bef61",
-    "data": "2026-12-11",
-    "assunto": "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)"
    }
   ],
-  "arquivos_mudados_7d": 1278,
+  "arquivos_mudados_7d": 1280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -304,19 +304,19 @@
     "commits": 296
    },
    {
-    "autor": "Joaquim Ataides",
+    "autor": "dependabot[bot]",
     "commits": 4
    },
    {
-    "autor": "dependabot[bot]",
-    "commits": 4
+    "autor": "Joaquim Ataides",
+    "commits": 2
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4878,
   "arquivos_codigo": 2986,
-  "linhas_codigo": 521071,
+  "linhas_codigo": 521099,
   "rotas": 156,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -612,7 +612,7 @@
   },
   "scripts/inventario": {
    "arquivos": 12,
-   "linhas": 2460
+   "linhas": 2480
   },
   "scripts/lib": {
    "arquivos": 7,
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1240,
-   "linhas": 178009
+   "linhas": 178010
   },
   "src/config": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 37926
+   "linhas": 37933
   },
   "src/store": {
    "arquivos": 1,

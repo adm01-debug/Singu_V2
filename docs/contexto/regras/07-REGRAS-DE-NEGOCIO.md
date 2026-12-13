@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff42f87f7a` · branch `main` · 2026-12-13 02:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25d3921944` · branch `main` · 2026-12-13 03:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6490,7 +6490,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4760 testes em 420 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4761 testes em 420 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6546,9 +6546,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/orphanTablesRules.test.ts` | 21 | contact_notes · valida tamanho · fixadas primeiro, depois mais recentes · interaction_summaries / neuro_pnl … |
 | `src/types/__tests__/notificacoesDetalhadas.test.ts` | 21 | horários · converte HH:MM e HH:MM:SS para minutos · corta os segundos que o Postgres devolve em colunas time · instanteNoFuso … |
 | `src/types/__tests__/rfm.test.ts` | 21 | determineRFMSegment · classifica R=5 F=5 M=5 como champions · classifica R=4 F=4 M=4 como champions (limiar) · classifica alta frequência+monetário mas recência média como loyal_customers … |
+| `scripts/inventario/gerar-banco.test.mjs` | 20 | extrairInventario: aceita psql, objeto, linhas da API, resposta e envelope do MCP · extrairInventario: entradas degeneradas dão erro claro (nunca TypeError) · contarUsoNoCodigo: conta src e edges, ignora testes, storage.from e rpc; nomes hostis não poluem · versoesDoRepo, edgesNoRepo e edgesExternasCatalogadas leem só o que vale … |
 | `src/data/__tests__/carnegieExtended.test.ts` | 20 | Carnegie Yes-Ladder Templates · has at least 3 templates · all templates have unique IDs · all templates have at least 2 steps … |
 | `scripts/hardening/hardening.test.mjs` | 19 | hardening: checks de catálogo · banco limpo: todos passam, com cabeçalho e linha final padronizados · objetos legítimos que a versão antiga acusava não geram achado · somente leitura: todos rodam com default_transaction_read_only=on … |
-| `scripts/inventario/gerar-banco.test.mjs` | 19 | extrairInventario: aceita psql, objeto, linhas da API, resposta e envelope do MCP · extrairInventario: entradas degeneradas dão erro claro (nunca TypeError) · contarUsoNoCodigo: conta src e edges, ignora testes, storage.from e rpc; nomes hostis não poluem · versoesDoRepo, edgesNoRepo e edgesExternasCatalogadas leem só o que vale … |
 | `src/lib/__tests__/roleAssignment.test.ts` | 19 | isAppRole · aceita os cinco papeis do enum app_role · rejeita papel fora do enum · hasPermissionsMapped … |
 | `src/lib/__tests__/sanitize.test.ts` | 19 | Sanitize Lib · sanitizeHtml · should keep allowed tags · should remove dangerous tags and attributes … |
 | `scripts/inventario/mudou-conteudo.test.mjs` | 18 | PADRAO cobre os cinco arquivos do inventário · carimbos de data e telemetria rolante não contam como mudança · texto dos alertas: porcentagem e horas rolam sem contar; entrar/sair da lista conta · mudança de verdade conta … |

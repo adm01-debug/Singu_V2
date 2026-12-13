@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff42f87f7af93512c37ff2a5e8d3ff8f4b3033cf` (2026-12-12T23:42:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25d3921944c0121bd6e26daf9532b5ee6015e34c` (2026-12-13T03:25:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4878 |
 | arquivos_codigo | 2986 |
-| linhas_codigo | 521071 |
+| linhas_codigo | 521099 |
 | rotas | 156 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -524,8 +524,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35595 nós · 57593 arestas · 3699 comunidades · grafo do commit `ff42f87f`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (476), ref_integrations (474), ref_components (453), functions/_shared/auth.ts (401), ref_lib (375), Iniciado e parado no meio (360) (361), framer-motion (313), react-router-dom (305), date-fns (296), react (275)
+- 35595 nós · 57594 arestas · 3700 comunidades · grafo do commit `25d39219`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (476), ref_integrations (473), ref_components (453), functions/_shared/auth.ts (401), ref_lib (375), Iniciado e parado no meio (360) (361), framer-motion (314), react-router-dom (299), date-fns (297), react (275)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -669,6 +669,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `25d3921` fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)
+- 2026-12-13 `062c288` fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)
 - 2026-12-12 `ff42f87` fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)
 - 2026-12-12 `5ac6f69` fix(rls): allowlist aceita fn_listar_colegas e baseline DEFINER vai a 195 (#747)
 - 2026-12-12 `a9aa7c2` fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)
@@ -682,8 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `b76c255` feat(db): compartilhamento de contato passa a valer e historico le o log vivo (#701)
 - 2026-12-12 `9398c91` fix(time): painel do time soma pelos campos e status reais do negocio (#693)
 - 2026-12-12 `618ab6e` chore(deps): bump the minor-and-patch group across 1 directory with 26 updates (#659)
-- 2026-12-12 `f0f252f` ci(e2e): rodar o e2e de pr so no chromium para nao saturar o pooler (#726)
-- 2026-12-12 `3c0ffc4` fix(ci): gate RLS e guard de indices sobrevivem a pool saturado (#686)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

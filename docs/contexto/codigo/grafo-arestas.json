@@ -12656,6 +12656,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/Cadastro.tsx": [
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",
    "src/pages/cadastro/EmpresaForm.tsx",

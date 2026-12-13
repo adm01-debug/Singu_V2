@@ -1187,7 +1187,7 @@
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
    "descricao": "* Inventario do banco oficial -> inventario/estado/banco.json (fonte de consulta dos agentes).",
-   "linhas": 401,
+   "linhas": 410,
    "env": [
     "INVENTARIO_PERMITIR_OUTRO_PROJETO",
     "INVENTARIO_RAIZ",

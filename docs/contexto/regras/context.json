@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ff42f87f7af93512c37ff2a5e8d3ff8f4b3033cf",
+  "sha": "25d3921944c0121bd6e26daf9532b5ee6015e34c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 02:45 UTC",
+  "generated_at": "2026-12-13 03:30 UTC",
   "files_total": 4984,
   "code_files": 4475,
-  "code_lines": 620641
+  "code_lines": 620669
  },
  "version": "1.3.2",
- "facts_hash": "fc544d0f898e5dd9",
+ "facts_hash": "b31aa9b1c99db024",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202281,7 +202281,7 @@
   {
    "module": "scripts",
    "files": 380,
-   "lines": 65889,
+   "lines": 65909,
    "tables": [
     "__proto__",
     "a",
@@ -202598,7 +202598,7 @@
   {
    "module": "src/components",
    "files": 1240,
-   "lines": 178009,
+   "lines": 178010,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203696,7 +203696,7 @@
   {
    "module": "src/pages",
    "files": 205,
-   "lines": 37926,
+   "lines": 37933,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -279092,6 +279092,10 @@
    {
     "file": "scripts/inventario/gerar-banco.test.mjs",
     "name": "API: erro HTTP, corpo que não é JSON, resposta vazia e porta fechada falham sem gravar e sem vazar corpo nem token"
+   },
+   {
+    "file": "scripts/inventario/gerar-banco.test.mjs",
+    "name": "API: /functions fora do ar desliga a conferência e o inventário segue verde"
    },
    {
     "file": "scripts/inventario/gerar-banco.test.mjs",
@@ -403156,7 +403160,7 @@
   },
   "scripts/inventario/gerar-banco.mjs": {
    "path": "scripts/inventario/gerar-banco.mjs",
-   "lines": 401,
+   "lines": 410,
    "exports": [
     "const PROJETO_OFICIAL",
     "const LIMIARES",
@@ -403220,7 +403224,8 @@
    "rule_comments": [
     "Limite conhecido: `.from(variavel)` nao e resolvido.",
     "Sem prototipo: uma tabela chamada `constructor` ou `__proto__` nao pode cair em Object.prototype.",
-    "ai_gateway_metrics, que tem RLS e a policy ALL de service_role. Sem esta regra o alerta"
+    "ai_gateway_metrics, que tem RLS e a policy ALL de service_role. Sem esta regra o alerta",
+    "ou Management API fora do ar nao pode derrubar o inventario, que ja leu o banco inteiro."
    ],
    "doc": "!/usr/bin/env node",
    "calc_fns": [
@@ -403239,7 +403244,7 @@
   },
   "scripts/inventario/gerar-banco.test.mjs": {
    "path": "scripts/inventario/gerar-banco.test.mjs",
-   "lines": 402,
+   "lines": 413,
    "is_test": true,
    "tables": [
     {
@@ -403302,6 +403307,7 @@
     "CLI no repositório real: --dry-run lê o repo de verdade e não grava nada",
     "API: manda o banco.sql para /database/query/read-only do projeto oficial e lê /functions",
     "API: erro HTTP, corpo que não é JSON, resposta vazia e porta fechada falham sem gravar e sem vazar corpo nem token",
+    "API: /functions fora do ar desliga a conferência e o inventário segue verde",
     "API: outro projeto e SUPABASE_API_URL fora do loopback são recusados antes de qualquer rede"
    ]
   },
@@ -410974,7 +410980,7 @@
   },
   "src/components/command/commandRegistry.ts": {
    "path": "src/components/command/commandRegistry.ts",
-   "lines": 143,
+   "lines": 144,
    "exports": [
     "interface CommandRoute",
     "const COMMAND_ROUTES",
@@ -461871,7 +461877,7 @@
   },
   "src/pages/Cadastro.tsx": {
    "path": "src/pages/Cadastro.tsx",
-   "lines": 85,
+   "lines": 92,
    "exports": [
     "function Cadastro"
    ]
@@ -487859,10 +487865,30 @@
   }
  },
  "git": {
-  "sha": "ff42f87f7af93512c37ff2a5e8d3ff8f4b3033cf",
+  "sha": "25d3921944c0121bd6e26daf9532b5ee6015e34c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "25d3921",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)",
+    "files": [
+     "src/components/command/commandRegistry.ts",
+     "src/pages/Cadastro.tsx"
+    ]
+   },
+   {
+    "sha": "062c288",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)",
+    "files": [
+     "scripts/inventario/gerar-banco.mjs",
+     "scripts/inventario/gerar-banco.test.mjs"
+    ]
+   },
    {
     "sha": "ff42f87",
     "date": "2026-12-12",
@@ -488244,30 +488270,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "7bc106e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: automacao Bitrix manual (rebase de #600) (#656)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/bitrix/cadastro_bitrix_gravacao.py",
-     "scripts/bitrix/cadastro_bitrix_plano.py",
-     "scripts/bitrix/cadastro_bitrix_regras.py",
-     "scripts/bitrix/importar_cadastro_bitrix.py",
-     "scripts/bitrix/test_importar_cadastro_bitrix.py",
-     "supabase/migrations/20261208150200_companies_vinculo_bitrix_cadastro.sql"
-    ]
-   },
-   {
-    "sha": "ff1a2cc",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(conversas): ia nos contatos do WhaTicket sem empresa e gravacao de alta+media (#654)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
@@ -488308,8 +488310,20 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "src/components/command/commandRegistry.ts",
+    1
+   ],
+   [
+    "src/pages/Cadastro.tsx",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-banco.mjs",
+    1
+   ],
+   [
+    "scripts/inventario/gerar-banco.test.mjs",
+    1
    ],
    [
     "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
@@ -488337,18 +488351,6 @@
    ],
    [
     "scripts/orphan-modules-baseline.json",
-    1
-   ],
-   [
-    "src/components/vendas/DesempenhoVendedorPanel.tsx",
-    1
-   ],
-   [
-    "src/components/vendas/NegocioHistoricoPanel.tsx",
-    1
-   ],
-   [
-    "src/components/vendas/__tests__/DesempenhoVendedorPanel.test.tsx",
     1
    ]
   ]

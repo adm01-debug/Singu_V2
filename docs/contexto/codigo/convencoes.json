@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)",
+   "fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)",
    "fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)",
    "fix(rls): allowlist aceita fn_listar_colegas e baseline DEFINER vai a 195 (#747)",
-   "fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)",
-   "fix(barramento): sincronismo de contato não publica evento espúrio (#743)",
-   "fix(rls): busca semântica para de derrubar o gate de RLS (#740)"
+   "fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)"
   ]
  },
  "pr_template": null,
