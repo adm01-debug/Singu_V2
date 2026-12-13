@@ -49,6 +49,7 @@ import {
   DatabaseZap,
   Truck,
   FileBarChart,
+  Inbox,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
@@ -67,6 +68,7 @@ const navItems = [
   { icon: Building2, label: 'Empresas', path: '/empresas', section: 'Principal' },
   { icon: Users, label: 'Contatos', path: '/contatos', section: 'Principal' },
   { icon: Kanban, label: 'Pipeline', path: '/pipeline', section: 'Principal' },
+  { icon: Inbox, label: 'Inbox', path: '/inbox', section: 'Principal' },
   { icon: MessageSquare, label: 'Conversas', path: '/interacoes', section: 'Principal' },
   { icon: Calendar, label: 'Calendário', path: '/calendario', section: 'Principal' },
 
