@@ -1,8 +1,11 @@
-import { supabase } from "@/integrations/supabase/client";
-
 /**
- * Logger centralizado — suprime output em produção no console,
- * mas envia erros para o banco de dados (tabela error_logs).
+ * Logger centralizado — suprime output em produção no console.
+ *
+ * Este módulo é folha do grafo de dependências: não importa ninguém do app.
+ * A gravação em public.error_logs é injetada por `src/lib/errorReporting.ts`
+ * via setErrorSink(). Antes o logger importava o client do Supabase, e como o
+ * client importa resilientFetch, que importa este logger, o ciclo criava TDZ:
+ * `supabase` era lido indefinido e a persistência falhava em silêncio.
  */
 
 const isDev = import.meta.env.DEV;
@@ -43,32 +46,26 @@ export function generateRequestId(): string {
   return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 }
 
-async function persistError(message: string, severity: 'info' | 'warning' | 'error' | 'critical', args: unknown[]) {
-  const userId = _userId;
-  if (!userId) return;
-  if (isPreviewLocal()) return;
-  try {
-    const errorObj = args.find(a => a instanceof Error) as Error | undefined;
-    // Converte para string para garantir compatibilidade com o tipo Json do Supabase
-    const contextStr = JSON.stringify(args.filter(a => !(a instanceof Error)));
+/** Tipo do coletor de erros injetado pelo errorReporting (grava em error_logs). */
+export type ErrorSink = (
+  message: string,
+  severity: 'info' | 'warning' | 'error' | 'critical',
+  args: unknown[]
+) => void | Promise<void>;
 
-    await supabase.from('error_logs').insert([{
-      message,
-      severity,
-      stack: errorObj?.stack || null,
-      url: typeof window !== 'undefined' ? window.location.href : null,
-      user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
-      user_id: userId,
-      context: {
-        rid: _requestId,
-        extra: contextStr,
-        timestamp: new Date().toISOString()
-      }
-    }]);
-  } catch (err) {
-    // Falha silenciosa no logger para evitar loop infinito
-    if (isDev) console.error('[Logger] Falha ao persistir erro no banco:', err);
-  }
+let _errorSink: ErrorSink | null = null;
+
+/**
+ * Registra o destino dos erros. Chamado uma vez no bootstrap
+ * (initGlobalErrorHandlers), que é o único ponto que conhece o client.
+ */
+export function setErrorSink(sink: ErrorSink | null) {
+  _errorSink = sink;
+}
+
+/** Contexto de correlação atual, usado pelo coletor ao montar o registro. */
+export function getLogContext(): { requestId: string | null; userId: string | null } {
+  return { requestId: _requestId, userId: _userId };
 }
 
 function formatArgs(level: string, args: unknown[]): unknown[] {
@@ -85,11 +82,11 @@ function formatArgs(level: string, args: unknown[]): unknown[] {
 export const logger = {
   error: (message: string, ...args: unknown[]) => {
     if (isDev) console.error(...formatArgs('error', [message, ...args]));
-    persistError(message, 'error', args);
+    void _errorSink?.(message, 'error', args);
   },
   critical: (message: string, ...args: unknown[]) => {
     if (isDev) console.error(...formatArgs('critical', [message, ...args]));
-    persistError(message, 'critical', args);
+    void _errorSink?.(message, 'critical', args);
   },
   warn: (message: string, ...args: unknown[]) => {
     if (isDev) console.warn(...formatArgs('warn', [message, ...args]));
