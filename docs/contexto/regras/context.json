@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "25d3921944c0121bd6e26daf9532b5ee6015e34c",
+  "sha": "cfc34a77e60afead11acea37da60f4f315b96ad9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 03:30 UTC",
-  "files_total": 4984,
-  "code_files": 4475,
-  "code_lines": 620669
+  "generated_at": "2026-12-13 03:40 UTC",
+  "files_total": 4986,
+  "code_files": 4477,
+  "code_lines": 620831
  },
  "version": "1.3.2",
- "facts_hash": "b31aa9b1c99db024",
+ "facts_hash": "4cc8949de24bda73",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1490,
-   ".tsx": 1488,
+   ".tsx": 1490,
    ".ts": 1268,
    ".mjs": 130,
    ".py": 81,
@@ -191260,9 +191260,11 @@
     ],
     "rpc_transitive": [
      "has_role",
-     "toggle_favorite"
+     "toggle_favorite",
+     "track_email_click",
+     "track_email_open"
     ],
-    "deps_count": 227
+    "deps_count": 230
    },
    {
     "path": "",
@@ -191918,7 +191920,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 12
+    "deps_count": 16
    },
    {
     "path": "",
@@ -197439,7 +197441,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1240,
+  "components_count": 1241,
   "hooks": [
    {
     "name": "useContacts",
@@ -202597,8 +202599,8 @@
   },
   {
    "module": "src/components",
-   "files": 1240,
-   "lines": 178010,
+   "files": 1241,
+   "lines": 178078,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203695,8 +203697,8 @@
   },
   {
    "module": "src/pages",
-   "files": 205,
-   "lines": 37933,
+   "files": 206,
+   "lines": 38027,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -266062,6 +266064,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/interacoes/InteracoesContent.tsx",
+    "field": "type",
+    "value": "email",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/tarefas/CreateTaskDialog.tsx",
     "field": "status",
     "value": "pending",
@@ -282382,6 +282390,22 @@
     "name": "múltiplos cliques em chips diferentes disparam onChange por clique"
    },
    {
+    "file": "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+    "name": "EmailEngajamentoPopover"
+   },
+   {
+    "file": "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+    "name": "mostra o engajamento já registrado ao abrir"
+   },
+   {
+    "file": "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+    "name": "registra a abertura pela RPC track_email_open"
+   },
+   {
+    "file": "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+    "name": "recusa link sem https e mantém o botão de clique desabilitado"
+   },
+   {
     "file": "src/components/interactions/__tests__/IncrementalLoadStickyBar.test.tsx",
     "name": "IncrementalLoadStickyBar"
    },
@@ -294196,6 +294220,22 @@
    {
     "file": "src/pages/__tests__/AdminCatalogoRpc.render.test.tsx",
     "name": "só habilita execução para função de leitura"
+   },
+   {
+    "file": "src/pages/__tests__/PermissionsPage.render.test.tsx",
+    "name": "PermissionsPage"
+   },
+   {
+    "file": "src/pages/__tests__/PermissionsPage.render.test.tsx",
+    "name": "lista as permissões agrupadas por módulo"
+   },
+   {
+    "file": "src/pages/__tests__/PermissionsPage.render.test.tsx",
+    "name": "mostra estado vazio quando a matriz RBAC não tem permissão"
+   },
+   {
+    "file": "src/pages/__tests__/PermissionsPage.render.test.tsx",
+    "name": "mostra o erro em vez de uma lista vazia silenciosa"
    },
    {
     "file": "src/pages/__tests__/docs-template-edge.test.tsx",
@@ -348370,6 +348410,7 @@
       "compara:src/components/interactions/InteractionCardMemo.tsx",
       "compara:src/hooks/useUnifiedTimeline.ts",
       "compara:src/pages/Nurturing.tsx",
+      "compara:src/pages/interacoes/InteracoesContent.tsx",
       "compara:supabase/functions/nurturing-runner/index.ts",
       "escreve:src/hooks/useNurturingWorkflows.ts",
       "escreve:supabase/functions/_shared/edge-types-contract_test.ts",
@@ -408108,7 +408149,7 @@
   },
   "src/components/admin/AdminSidebar.tsx": {
    "path": "src/components/admin/AdminSidebar.tsx",
-   "lines": 98,
+   "lines": 99,
    "exports": [
     "function AdminSidebar",
     "function AdminMobileNav"
@@ -418988,6 +419029,17 @@
     "click no botão ativo é no-op (idempotência)",
     "alterna nas duas direções: compact → comfortable também funciona",
     "múltiplos cliques em chips diferentes disparam onChange por clique"
+   ]
+  },
+  "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx": {
+   "path": "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "EmailEngajamentoPopover",
+    "mostra o engajamento já registrado ao abrir",
+    "registra a abertura pela RPC track_email_open",
+    "recusa link sem https e mantém o botão de clique desabilitado"
    ]
   },
   "src/components/interactions/__tests__/IncrementalLoadStickyBar.test.tsx": {
@@ -461285,7 +461337,7 @@
   },
   "src/pages/AdminDashboard.tsx": {
    "path": "src/pages/AdminDashboard.tsx",
-   "lines": 312,
+   "lines": 313,
    "exports": [
     "function AdminDashboard"
    ],
@@ -463347,7 +463399,7 @@
   },
   "src/pages/PermissionsPage.tsx": {
    "path": "src/pages/PermissionsPage.tsx",
-   "lines": 61,
+   "lines": 84,
    "exports": [
     "function PermissionsPage"
    ],
@@ -464226,6 +464278,17 @@
     "só habilita execução para função de leitura"
    ]
   },
+  "src/pages/__tests__/PermissionsPage.render.test.tsx": {
+   "path": "src/pages/__tests__/PermissionsPage.render.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "PermissionsPage",
+    "lista as permissões agrupadas por módulo",
+    "mostra estado vazio quando a matriz RBAC não tem permissão",
+    "mostra o erro em vez de uma lista vazia silenciosa"
+   ]
+  },
   "src/pages/__tests__/docs-template-edge.test.tsx": {
    "path": "src/pages/__tests__/docs-template-edge.test.tsx",
    "lines": 21,
@@ -464783,7 +464846,14 @@
   },
   "src/pages/interacoes/InteracoesContent.tsx": {
    "path": "src/pages/interacoes/InteracoesContent.tsx",
-   "lines": 734,
+   "lines": 740,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "email",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
     "(scrollIntoView usa block:'start' apenas no container, não move o caret)."
    ]
@@ -487865,10 +487935,32 @@
   }
  },
  "git": {
-  "sha": "25d3921944c0121bd6e26daf9532b5ee6015e34c",
+  "sha": "cfc34a77e60afead11acea37da60f4f315b96ad9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "cfc34a7",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)",
+    "files": [
+     "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+     "src/pages/interacoes/InteracoesContent.tsx"
+    ]
+   },
+   {
+    "sha": "3577180",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)",
+    "files": [
+     "src/components/admin/AdminSidebar.tsx",
+     "src/pages/AdminDashboard.tsx",
+     "src/pages/PermissionsPage.tsx",
+     "src/pages/__tests__/PermissionsPage.render.test.tsx"
+    ]
+   },
    {
     "sha": "25d3921",
     "date": "2026-12-13",
@@ -488250,26 +488342,6 @@
      "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
      "src/components/crm/consent/ConsentRegisterDialog.tsx"
     ]
-   },
-   {
-    "sha": "e4edc14",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): testes removem o banco junto com o container (#655)",
-    "files": [
-     "scripts/migration/dr/replay-from-empty.sh",
-     "tests/rbac/run.sh"
-    ]
-   },
-   {
-    "sha": "02ade48",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore: atualiza dependencias minor/patch (absorve #629) (#657)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -488278,16 +488350,20 @@
     4
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     "docs/qa/security-definer-audit.md",
     3
    ],
    [
     "tests/rls/security_definer_hardening.sql",
     3
+   ],
+   [
+    "src/components/admin/AdminSidebar.tsx",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "tests/rls/eventos_cadastro_produtor.sql",
@@ -488302,12 +488378,28 @@
     2
    ],
    [
-    "package-lock.json",
+    ".github/workflows/ci.yml",
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
+    1
+   ],
+   [
+    "src/pages/interacoes/InteracoesContent.tsx",
+    1
+   ],
+   [
+    "src/pages/AdminDashboard.tsx",
+    1
+   ],
+   [
+    "src/pages/PermissionsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/PermissionsPage.render.test.tsx",
+    1
    ],
    [
     "src/components/command/commandRegistry.ts",
@@ -488331,26 +488423,6 @@
    ],
    [
     "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212190000_busca_semantica_nao_derruba_o_gate.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
-    1
-   ],
-   [
-    "tests/rls/busca_semantica.sql",
-    1
-   ],
-   [
-    "e2e/support/auth.ts",
-    1
-   ],
-   [
-    "scripts/orphan-modules-baseline.json",
     1
    ]
   ]

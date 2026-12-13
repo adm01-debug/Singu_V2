@@ -13721,12 +13721,15 @@
    "src/hooks/usePerformanceMetrics.ts"
   ],
   "src/pages/PermissionsPage.tsx": [
+   "src/components/feedback/ErrorState.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useIsAdmin.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts"
   ],
   "src/pages/Pipeline.tsx": [
    "src/components/dashboard/DashboardErrorBoundary.tsx",
@@ -14412,6 +14415,7 @@
    "src/components/interactions/ActivityHeatmapChart.tsx",
    "src/components/interactions/AdvancedSearchBar.tsx",
    "src/components/interactions/ChannelShortcutsHelpOverlay.tsx",
+   "src/components/interactions/EmailEngajamentoPopover.tsx",
    "src/components/interactions/IncrementalLoadStickyBar.tsx",
    "src/components/interactions/InfiniteScrollSentinel.tsx",
    "src/components/interactions/InteractionBatchActions.tsx",

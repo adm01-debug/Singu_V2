@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25d3921944c0121bd6e26daf9532b5ee6015e34c",
+  "commit": "cfc34a77e60afead11acea37da60f4f315b96ad9",
   "branch": "main",
-  "data_commit": "2026-12-13T03:25:03Z",
+  "data_commit": "2026-12-13T03:25:13Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfc34a7",
+    "data": "2026-12-13",
+    "assunto": "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)"
+   },
+   {
+    "sha": "3577180",
+    "data": "2026-12-13",
+    "assunto": "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)"
+   },
    {
     "sha": "25d3921",
     "data": "2026-12-13",
@@ -121,181 +131,171 @@
     "sha": "d204b87",
     "data": "2026-12-11",
     "assunto": "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)"
-   },
-   {
-    "sha": "2b18bf5",
-    "data": "2026-12-11",
-    "assunto": "fix(conversation-intel): abre a interacao pela rota existente com ?focus= (#675)"
-   },
-   {
-    "sha": "db0c586",
-    "data": "2026-12-11",
-    "assunto": "chore(vendas): documenta por que a 1a pagina usa countMethod exact (VEND-121) (#671)"
    }
   ],
-  "arquivos_mudados_7d": 1280,
+  "arquivos_mudados_7d": 1283,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
-    "mudancas": 392
+    "mudancas": 198
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 290
+    "mudancas": 176
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 168
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 151
+    "mudancas": 121
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 145
+    "mudancas": 116
    },
    {
-    "pasta": "src/components/interactions",
-    "mudancas": 124
+    "pasta": "src/components/ui",
+    "mudancas": 79
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 117
+    "mudancas": 70
+   },
+   {
+    "pasta": "src/components/interactions",
+    "mudancas": 69
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 110
-   },
-   {
-    "pasta": ".lovable/memory/features",
-    "mudancas": 108
-   },
-   {
-    "pasta": "src/components/analytics",
-    "mudancas": 101
+    "mudancas": 63
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 92
+    "mudancas": 57
+   },
+   {
+    "pasta": "src/components/analytics",
+    "mudancas": 56
    },
    {
     "pasta": "src/components/company-detail",
-    "mudancas": 86
+    "mudancas": 56
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 55
+   },
+   {
+    "pasta": ".lovable/memory/features",
+    "mudancas": 54
+   },
+   {
+    "pasta": "docs/arquivo/functions-prod-only",
+    "mudancas": 45
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 80
-   },
-   {
-    "pasta": ".lovable/memory/migration",
-    "mudancas": 74
-   },
-   {
-    "pasta": "src/components/triggers",
-    "mudancas": 72
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 21
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 19
    },
    {
-    "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 15
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 18
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 14
    },
    {
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 13
+   },
+   {
     "arquivo": "package-lock.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/06_INTEGRACOES.md",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "e2e/support/auth.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/EmpresaDetalhe.tsx",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/Empresas.tsx",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/auth.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 8
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -306,21 +306,17 @@
    {
     "autor": "dependabot[bot]",
     "commits": 4
-   },
-   {
-    "autor": "Joaquim Ataides",
-    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4878,
-  "arquivos_codigo": 2986,
-  "linhas_codigo": 521099,
+  "arquivos_total": 4880,
+  "arquivos_codigo": 2988,
+  "linhas_codigo": 521261,
   "rotas": 156,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 108,
+  "itens_menu": 109,
   "modulos": 177,
   "componentes": 1308,
   "hooks": 521,
@@ -328,7 +324,7 @@
   "tabelas": 588,
   "migrations": 1279,
   "cron_jobs": 55,
-  "testes": 464,
+  "testes": 466,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -687,8 +683,8 @@
    "linhas": 974
   },
   "src/components": {
-   "arquivos": 1240,
-   "linhas": 178010
+   "arquivos": 1241,
+   "linhas": 178078
   },
   "src/config": {
    "arquivos": 1,
@@ -723,8 +719,8 @@
    "linhas": 97
   },
   "src/pages": {
-   "arquivos": 205,
-   "linhas": 37933
+   "arquivos": 206,
+   "linhas": 38027
   },
   "src/store": {
    "arquivos": 1,
@@ -854,7 +850,7 @@
   },
   {
    "arquivo": "src/pages/interacoes/InteracoesContent.tsx",
-   "linhas": 734
+   "linhas": 740
   },
   {
    "arquivo": "src/data/triggersAdvancedData.ts",

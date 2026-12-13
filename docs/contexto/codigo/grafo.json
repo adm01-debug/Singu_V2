@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2525,
- "arestas": 11061,
+ "arestas": 11065,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/lib/errorMessages.ts",
-   "importado_por": 149
+   "importado_por": 150
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 36
+   "importado_por": 37
   },
   {
    "arquivo": "src/components/ui/popover.tsx",

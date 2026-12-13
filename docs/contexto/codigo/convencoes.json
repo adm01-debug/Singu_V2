@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (231)",
+   "co-localizado (__tests__) (233)",
    "co-localizado (*.test) (160)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)",
+   "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)",
    "fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)",
    "fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)",
-   "fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)",
-   "fix(rls): allowlist aceita fn_listar_colegas e baseline DEFINER vai a 195 (#747)",
-   "fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)"
+   "fix(deps): override de serialize-javascript acompanha a dependencia direta (#748)"
   ]
  },
  "pr_template": null,

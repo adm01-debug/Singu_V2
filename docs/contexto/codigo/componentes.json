@@ -1053,7 +1053,7 @@
     "AdminSidebar"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 99,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -9769,7 +9769,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -11890,7 +11890,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -17816,7 +17816,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -19317,7 +19317,7 @@
     "AdminDashboard"
    ],
    "export_default": "AdminDashboard",
-   "linhas": 312,
+   "linhas": 313,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin",
@@ -20901,7 +20901,7 @@
     "InteracoesContent"
    ],
    "export_default": null,
-   "linhas": 734,
+   "linhas": 740,
    "dominio": "pages/interacoes",
    "hooks_locais": [
     "useCompanies",
@@ -21426,7 +21426,7 @@
     "PermissionsPage"
    ],
    "export_default": "PermissionsPage",
-   "linhas": 61,
+   "linhas": 84,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
