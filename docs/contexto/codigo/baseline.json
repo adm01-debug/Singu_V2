@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "04541b3a584f1d337a5ebcaf470c5b0eb75d745e",
+  "commit": "a9aa7c2a1690b9b905c0fcfd4e1663f72fbbc99b",
   "branch": "main",
-  "data_commit": "2026-12-12T20:05:15-03:00",
+  "data_commit": "2026-12-12T22:17:51-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9aa7c2",
+    "data": "2026-12-12",
+    "assunto": "fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)"
+   },
    {
     "sha": "04541b3",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "e4edc14",
     "data": "2026-12-11",
     "assunto": "fix(scripts): testes removem o banco junto com o container (#655)"
-   },
-   {
-    "sha": "02ade48",
-    "data": "2026-12-11",
-    "assunto": "chore: atualiza dependencias minor/patch (absorve #629) (#657)"
    }
   ],
-  "arquivos_mudados_7d": 1277,
+  "arquivos_mudados_7d": 1278,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 298
    },
    {
     "autor": "Joaquim Ataides",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4877,
+  "arquivos_total": 4878,
   "arquivos_codigo": 2986,
   "linhas_codigo": 521071,
   "rotas": 156,
@@ -326,7 +326,7 @@
   "hooks": 521,
   "edge_functions": 122,
   "tabelas": 588,
-  "migrations": 1278,
+  "migrations": 1279,
   "cron_jobs": 55,
   "testes": 464,
   "workflows": 14,

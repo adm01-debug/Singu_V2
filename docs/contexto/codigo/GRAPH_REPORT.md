@@ -1,17 +1,17 @@
-# Graph Report - Singu_V2  (2026-12-12)
+# Graph Report - Singu_V2  (2026-12-13)
 
 ## Corpus Check
-- 4937 files · ~3,851,615 words
+- 4938 files · ~3,851,919 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
 ## Summary
-- 35594 nodes · 57592 edges · 3698 communities (1627 shown, 2071 thin omitted)
+- 35595 nodes · 57592 edges · 3699 communities (1627 shown, 2072 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2065 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `04541b3a`
+- Built from commit: `a9aa7c2a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2956,7 +2956,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3698 total, 2071 thin omitted)
+## Communities (3699 total, 2072 thin omitted)
 
 ### Community 0 - "ref_components"
 Cohesion: 0.01
@@ -9468,8 +9468,8 @@ Nodes (3): idx_deal_items_deal_id, idx_deal_items_product_id, public.deal_items
 
 ## Knowledge Gaps
 - **10504 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+10499 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 18860 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **2071 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 18861 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2072 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -9479,7 +9479,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `withAuth()` connect `functions/_shared/auth.ts` to `useAuth`, `requireCronSecretOrAuth`, `ref_domain`, `validate-access/index.ts`, `C2 — ADRs, Migração, DR, Hardening e Operação: o que foi planejado e não está executado`, `Tabela (só 🟨, ❌ e ❔)`, `Achados`, `🔧 Troubleshooting`, `Linha de base do estado real — Singu_V2`, `error-budget/index.ts`, `Validação da auditoria — o que quebrou quando testei meu próprio trabalho`, `ContatoDetalhe`, `C1 — Documentos de produto, UX, QA, dívida técnica e auditorias × código real`, `withAuthOrServiceRole`, `Planejado, nunca iniciado (263)`, `externalData.ts`, `Achados`, `connection-tester/index.ts`, `E — Camada de dados do front × contratos de backend (SINGU CRM v2)`, `Backend e integrações`?**
   _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Why does `vitest` connect `vitest` to `ref_components`, `ref_types`, `ref_lib`, `HealthAlertsPanel.test.tsx`, `react`, `ref_hooks`, `ref_domain`, `OfferSuggestionsElite.tsx`, `3. Cenários complementares`, `ref_integrations`, `@tanstack/react-query`, `functions/_shared/auth.ts`, `shell-de-rotas.test.ts`, `CampaignDetailDrawer.test.tsx`, `react-router-dom`, `auth-flow.test.ts`, `useCompanyNotesNps.ts`, `useNurturingEnrollments.ts`, `useRiscoChurn.contract.test.tsx`, `package.json`, `ProximaAcaoCTA.tsx`, `useSocialInsights.test.tsx`, `Tabela (só 🟨, ❌ e ❔)`, `company-form-exhaustive.test.tsx`, `ContactCommercialTab.tsx`, `ContactDetailHeader.tsx`, `useSistemaAdmin.ts`, `behavioralAlertStats.ts`, `ContactDataTab.tsx`, `telemetry-data-integrity.test.ts`, `useCompanies`, `useConversationIntel.ts`, `CompanyInsightsTab.tsx`, `@testing-library/react`, `relationshipStages.ts`, `useBIAdvanced.ts`, `company-contracts.test.ts`, `ContatoDetalhe`, `useRapportIntelMutation.ts`, `C1 — Documentos de produto, UX, QA, dívida técnica e auditorias × código real`, `useSalesTasks.ts`, `triggerPlaybook.ts`, `external-data/index.ts`, `useInteractionsRpc.ts`, `withAuthOrServiceRole`, `useImportantDates.ts`, `lint-providers.cjs`, `externalData.ts`, `gen-supabase-types.test.mjs`, `CompanyForm.tsx`, `relatoriosCatalogo.ts`, `useRodizioAcoes.ts`, `agendaDocumentosRegras.ts`, `canonical-delivery-retry-contract.test.tsx`, `useMetasPessoais.ts`, `push.ts`, `useContactDetail.presence.test.tsx`, `MapaEmpresas.tsx`, `carnegieProgressStorytellingQuestions.test.ts`, `useRFMAnalysis.ts`, `carnegieVulnerabilityYesLadderInterest.test.ts`, `useContacts.ts`, `useCarteiraAdmin.ts`, `useReportsAnalytics.ts`, `ConversationAnalysisCard.tsx`, `BiLayoutEditor.tsx`, `AccessibleChart.tsx`, `ComissoesGestaoTable.test.tsx`, `EnrollContactDialog.tsx`, `optimized-image.tsx`, `useKeyboardShortcutsEnhanced.ts`, `IncomingWebhookFormDialog.tsx`, `apply-found-email-validation.test.tsx`, `useRecommendationLog.ts`, `useActivityLogger.ts`, `usePipeline.ts`, `canonical-side-effect-contracts.test.tsx`, `chunkLoadError.ts`, `SentimentChartTooltip.tsx`, `contact-detail-external-retry.test.tsx`, `dealClosing.ts`, `ref_node_fs`, `useCompanyIntelligence.ts`, `useRestoreEntity.test.tsx`, `extractExcerpts.ts`, `useEnrichmentExport.ts`, `SocialMatchDetails.test.tsx`, `useActivityOverview.ts`, `ObjectionExamplesModal.tsx`, `ContactOverviewTab.tsx`, `reportEngine.ts`, `contactBehaviorAudit.test.ts`, `churnAcaoRecomendada.test.ts`, `DataHealthWidget.tsx`, `GlobalCommandBar.rbac.test.tsx`, `carnegieCriticismEmpathy.test.ts`, `carnegieEncouragementFaceSaving.test.ts`, `contact-detail-partial-failures.test.tsx`, `useAdvancedTriggers.ts`, `useBirthdayContacts.test.tsx`, `carnegieIdentityOwnership.test.ts`, `Insights.tsx`, `analyticsData.ts`, `useBarramento.ts`, `orphanTablesRules.test.ts`, `CompanyInteractionsTab.tsx`, `SentimentDistributionChart.tsx`, `canonical-mutation-contracts.test.tsx`, `company-filters-audit.test.ts`, `ref_https`, `relatoriosAgendadosRegras.ts`, `requireCronSecretOrAuth`, `useAlertasPendentes.ts`, `InteractionForm.tsx`, `ForecastConfidencePanel.tsx`, `canonical-related-recovery-contracts.test.tsx`, `voice-system-exhaustive.test.ts`, `errorReporting.ts`, `Achados`, `carteiraLote.test.ts`, `resilientFetch`, `socialPlatform.ts`, `companyQueries.ts`, `useDashboardStats.ts`, `QuickAddButton.tsx`, `automation-runner.ts`, `useCarteiraParada.contract.test.tsx`, `pushNotifications.ts`, `Pipeline.contract.test.tsx`, `useBulkImport.ts`, `ContextualLoader.tsx`, `InfiniteScrollSentinel.tsx`, `useErpData.ts`, `useCompanyQuickActions.ts`, `AdvancedSearchBar.tsx`, `contact-cache-revalidation.test.tsx`, `useGamification.ts`, `WebhookSnippetsSheet`, `chartExport.test.ts`, `ErroDeRegra`, `relationshipKpis.test.ts`, `NavigationStackContext.tsx`, `useTerritories.ts`, `Contatos.tsx`, `useCompanyAgenda.ts`, `SidebarPendingBadge.test.tsx`, `contact-cache-concurrency.test.tsx`, `useCommissions.ts`, `useEmpresasPorScore.ts`, `telemetry-helpers.test.ts`, `useConcentracaoCarteira.ts`, `useOportunidadesCarteira.contract.test.tsx`, `usePendenciasCadastro.contract.test.tsx`, `useRapportSources.test.tsx`, `familyInfo.ts`, `CompanyCommercialTab.tsx`, `useTerritoryAssignments.ts`, `useDedupEngine.ts`, `useDailyKpis.test.tsx`, `qualidadeCadastro.regras.ts`, `graphPath.ts`, `lead-scorer/index.ts`, `FichaParceiroDialog.tsx`, `BundlesTab.tsx`, `useWinLoss.ts`, `support-ticket-insert.contract.test.tsx`, `useVazamentosFunil.contract.test.tsx`, `external-data-telemetry.test.ts`, `searchPrefixes.ts`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
   _10504 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_components` be split into smaller, more focused modules?**

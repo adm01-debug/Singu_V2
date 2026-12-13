@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "04541b3a584f1d337a5ebcaf470c5b0eb75d745e",
+  "sha": "a9aa7c2a1690b9b905c0fcfd4e1663f72fbbc99b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-12 23:22 UTC",
-  "files_total": 4983,
-  "code_files": 4474,
-  "code_lines": 620555
+  "generated_at": "2026-12-13 01:36 UTC",
+  "files_total": 4984,
+  "code_files": 4475,
+  "code_lines": 620613
  },
  "version": "1.3.2",
- "facts_hash": "954e5b5ed45f9839",
+ "facts_hash": "b501bdfe523b1e3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1489,
+   ".sql": 1490,
    ".tsx": 1488,
    ".ts": 1268,
    ".mjs": 130,
@@ -119893,6 +119893,7 @@
    "supabase/migrations/20261212190000_busca_semantica_nao_derruba_o_gate.sql",
    "supabase/migrations/20261212200000_compartilhamento_de_contato_sem_recursao.sql",
    "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
+   "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
   ],
@@ -204377,8 +204378,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1276,
-   "lines": 143292,
+   "files": 1277,
+   "lines": 143350,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -486916,6 +486917,10 @@
    "path": "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
    "lines": 101
   },
+  "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql": {
+   "path": "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
+   "lines": 58
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -487854,10 +487859,19 @@
   }
  },
  "git": {
-  "sha": "04541b3a584f1d337a5ebcaf470c5b0eb75d745e",
+  "sha": "a9aa7c2a1690b9b905c0fcfd4e1663f72fbbc99b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a9aa7c2",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rls): helpers do evento de cadastro deixam de ser RPC pública (#746)",
+    "files": [
+     "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql"
+    ]
+   },
    {
     "sha": "04541b3",
     "date": "2026-12-12",
@@ -488277,16 +488291,6 @@
      "supabase/functions/zapp-messages-sync/mapear.ts",
      "supabase/functions/zapp-messages-sync/mapear_test.ts"
     ]
-   },
-   {
-    "sha": "cc1bd54",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(auth): politica de senha forte nao bloqueia login de conta antiga (#649)",
-    "files": [
-     "src/pages/Auth.tsx",
-     "tests/e2e/navigation.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -488331,6 +488335,10 @@
     2
    ],
    [
+    "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
     1
    ],
@@ -488364,10 +488372,6 @@
    ],
    [
     "src/components/vendas/__tests__/DesempenhoVendedorPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDesempenhoVendas.ts",
     1
    ]
   ]
