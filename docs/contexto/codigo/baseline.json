@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cfc34a77e60afead11acea37da60f4f315b96ad9",
+  "commit": "47e940f0532df54a4a397d59b56fd9f2432e503b",
   "branch": "main",
-  "data_commit": "2026-12-13T03:25:13Z",
+  "data_commit": "2026-12-13T03:49:45Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "47e940f",
+    "data": "2026-12-13",
+    "assunto": "feat(ficha-360): drawer \"Por que esse score?\" lembra se ficou aberto (#753)"
+   },
    {
     "sha": "cfc34a7",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "db8539f",
     "data": "2026-12-12",
     "assunto": "fix(ux): upload de presets de busca acessivel por teclado (#681)"
-   },
-   {
-    "sha": "d204b87",
-    "data": "2026-12-11",
-    "assunto": "fix(crm): calcula taxa de retorno e proporcao em risco com dados reais (#670)"
    }
   ],
-  "arquivos_mudados_7d": 1283,
+  "arquivos_mudados_7d": 1285,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 43
+    "mudancas": 45
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4880,
-  "arquivos_codigo": 2988,
-  "linhas_codigo": 521261,
+  "arquivos_total": 4881,
+  "arquivos_codigo": 2989,
+  "linhas_codigo": 521304,
   "rotas": 156,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 588,
   "migrations": 1279,
   "cron_jobs": 55,
-  "testes": 466,
+  "testes": 467,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 182
@@ -683,8 +683,8 @@
    "linhas": 974
   },
   "src/components": {
-   "arquivos": 1241,
-   "linhas": 178078
+   "arquivos": 1242,
+   "linhas": 178121
   },
   "src/config": {
    "arquivos": 1,

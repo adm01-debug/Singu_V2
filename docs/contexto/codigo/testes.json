@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 466,
+ "total": 467,
  "por_tipo": {
   "contrato": 62,
   "e2e": 12,
   "pytest": 25,
-  "unit": 364
+  "unit": 365
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 233
+   "arquivos": 234
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1178,6 +1178,16 @@
     "src/lib/chunkLoadError.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/components/ficha-360/ScoreProntidaoCard.tsx",
+    "src/domain/leadScoring.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
@@ -4348,6 +4358,7 @@
   "src/components/erp/CompanyErpProposalsWidget.tsx": 1,
   "src/components/feedback/ErrorBoundary.tsx": 1,
   "src/components/ficha-360/ProximaAcaoCTA.tsx": 1,
+  "src/components/ficha-360/ScoreProntidaoCard.tsx": 1,
   "src/components/ficha-360/UltimasInteracoesCard.tsx": 1,
   "src/components/forms/CompanyForm.tsx": 1,
   "src/components/forms/ContactForm.tsx": 1,
@@ -4435,6 +4446,7 @@
   "src/data/triggersAdvancedData.ts": 3,
   "src/data/triggersExtendedData.ts": 2,
   "src/data/vakTemplates.ts": 1,
+  "src/domain/leadScoring.ts": 1,
   "src/domain/relationshipStages.ts": 1,
   "src/domain/relatoriosCatalogo.ts": 2,
   "src/domain/supplierScore.ts": 1,

@@ -10404,9 +10404,11 @@
     "ScoreProntidaoCard"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 265,
    "dominio": "components/ficha-360",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useWhyScoreDrawerPreference"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

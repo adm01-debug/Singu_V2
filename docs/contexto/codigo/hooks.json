@@ -13574,8 +13574,9 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/ficha-360/ScoreProntidaoCard.tsx",
     "src/components/lead-score/LeadScoreBadge.tsx"
    ],
    "coberto_por_testes": 0

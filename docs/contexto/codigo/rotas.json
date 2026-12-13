@@ -10031,6 +10031,7 @@
     "useWeeklyReport",
     "useWeightedForecast",
     "useWhitespaceOpportunities",
+    "useWhyScoreDrawerPreference",
     "useWinLossInsights",
     "useWinLossMetrics",
     "useWinLossReasons",
@@ -10473,6 +10474,7 @@
     "useWeeklyReport",
     "useWeightedForecast",
     "useWhitespaceOpportunities",
+    "useWhyScoreDrawerPreference",
     "useWinLossInsights",
     "useWinLossMetrics",
     "useWinLossReasons",
@@ -10700,7 +10702,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 948
+   "arquivos_puxados": 949
   },
   {
    "protegida": true,

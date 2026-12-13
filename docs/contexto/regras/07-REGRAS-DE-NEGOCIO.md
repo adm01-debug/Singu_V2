@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cfc34a77e6` · branch `main` · 2026-12-13 03:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47e940f053` · branch `main` · 2026-12-13 04:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6490,7 +6490,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (4769 testes em 422 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4773 testes em 423 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6794,7 +6794,7 @@ _nenhum item encontrado_
 | `src/components/carteira/__tests__/PesquisaExistenciaCard.test.tsx` | 4 | PesquisaExistenciaCard · empresa de outro vendedor: só o veredito, com o CNPJ digitado · empresa própria mostra o nome e o link para a ficha; não cadastrada oferece cadastro · erro de validação do banco aparece em português |
 | `src/components/contact-detail/__tests__/LifeEventsTab.test.tsx` | 4 | LifeEventsTab · renders correctly and shows the title · displays the gap checklist tab · displays the audit trail tab |
 | `src/components/crm/NextBestAction.contract.test.tsx` | 4 | Contrato canônico de conclusão de próxima ação · preserva o tipo permitido %s e informa canal e direção · registra %s como nota sem violar a constraint de tipo · não anuncia conclusão quando a gravação da interação falha |
-| … +122 linhas — lista completa em `context.json` | | |
+| … +123 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

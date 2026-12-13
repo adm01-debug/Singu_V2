@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cfc34a77e60afead11acea37da60f4f315b96ad9",
+  "sha": "47e940f0532df54a4a397d59b56fd9f2432e503b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 03:40 UTC",
-  "files_total": 4986,
-  "code_files": 4477,
-  "code_lines": 620831
+  "generated_at": "2026-12-13 04:05 UTC",
+  "files_total": 4987,
+  "code_files": 4478,
+  "code_lines": 620874
  },
  "version": "1.3.2",
- "facts_hash": "4cc8949de24bda73",
+ "facts_hash": "1596f922c08210ef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,8 +274,8 @@
   ],
   "package_manager": "npm",
   "languages": {
+   ".tsx": 1491,
    ".sql": 1490,
-   ".tsx": 1490,
    ".ts": 1268,
    ".mjs": 130,
    ".py": 81,
@@ -190868,7 +190868,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 246
+    "deps_count": 247
    },
    {
     "path": "",
@@ -197441,7 +197441,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1241,
+  "components_count": 1242,
   "hooks": [
    {
     "name": "useContacts",
@@ -202599,8 +202599,8 @@
   },
   {
    "module": "src/components",
-   "files": 1241,
-   "lines": 178078,
+   "files": 1242,
+   "lines": 178121,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -282008,6 +282008,22 @@
    {
     "file": "src/components/ficha-360/ProximaAcaoCTA.contract.test.tsx",
     "name": "uma confirmação atrasada não apaga o rascunho de outro contato"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+    "name": "ScoreProntidaoCard — preferência do WhyScoreDrawer"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+    "name": "reabre o drawer automaticamente quando a preferência está gravada"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+    "name": "não abre o drawer quando não há preferência gravada"
+   },
+   {
+    "file": "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+    "name": "grava a preferência ao abrir e apaga ao fechar"
    },
    {
     "file": "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx",
@@ -417344,7 +417360,7 @@
   },
   "src/components/ficha-360/ScoreProntidaoCard.tsx": {
    "path": "src/components/ficha-360/ScoreProntidaoCard.tsx",
-   "lines": 258,
+   "lines": 265,
    "exports": [
     "const ScoreProntidaoCard"
    ],
@@ -417425,6 +417441,23 @@
    ],
    "temporal": [
     "window.setTimeout(() => setHighlightId(null), 2400);"
+   ]
+  },
+  "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx": {
+   "path": "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'singu-whyscore-open-v1'"
+    }
+   ],
+   "tests": [
+    "ScoreProntidaoCard — preferência do WhyScoreDrawer",
+    "reabre o drawer automaticamente quando a preferência está gravada",
+    "não abre o drawer quando não há preferência gravada",
+    "grava a preferência ao abrir e apaga ao fechar"
    ]
   },
   "src/components/ficha-360/__tests__/UltimasInteracoesCard.erro.test.tsx": {
@@ -487935,10 +487968,20 @@
   }
  },
  "git": {
-  "sha": "cfc34a77e60afead11acea37da60f4f315b96ad9",
+  "sha": "47e940f0532df54a4a397d59b56fd9f2432e503b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "47e940f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(ficha-360): drawer \"Por que esse score?\" lembra se ficou aberto (#753)",
+    "files": [
+     "src/components/ficha-360/ScoreProntidaoCard.tsx",
+     "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx"
+    ]
+   },
    {
     "sha": "cfc34a7",
     "date": "2026-12-13",
@@ -488331,17 +488374,6 @@
      "src/pages/EmpresaDetalhe.tsx",
      "src/pages/tarefas/CreateTaskDialog.tsx"
     ]
-   },
-   {
-    "sha": "5d189ca",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): registra consentimento pela ficha do contato (produtor do log) (#666)",
-    "files": [
-     "src/components/crm/consent/ConsentAuditLog.tsx",
-     "src/components/crm/consent/ConsentRegisterDialog.test.tsx",
-     "src/components/crm/consent/ConsentRegisterDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -488382,6 +488414,14 @@
     2
    ],
    [
+    "src/components/ficha-360/ScoreProntidaoCard.tsx",
+    1
+   ],
+   [
+    "src/components/ficha-360/__tests__/ScoreProntidaoCard.whyPreference.test.tsx",
+    1
+   ],
+   [
     "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
     1
    ],
@@ -488415,14 +488455,6 @@
    ],
    [
     "scripts/inventario/gerar-banco.test.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261213120000_helpers_de_evento_sem_execute_publico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212210000_sincronismo_de_contato_nao_publica_espurio.sql",
     1
    ]
   ]
