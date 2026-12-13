@@ -233,40 +233,32 @@ export function useNLPAutoAnalysis() {
     }
   }, [analyzeInteraction]);
 
-  // Batch analyze all interactions for a contact
+  // Batch analyze all interactions for a contact.
+  // Executado pela edge `nlp-analyzer` (uma chamada), nao no navegador: assim
+  // vale tambem para interacoes importadas por WhatsApp, que nunca passam
+  // pela tela. Mesma analise, uma unica implementacao.
   const analyzeAllContactInteractions = useCallback(async (
     contactId: string
   ): Promise<{ analyzed: number; total: number }> => {
     if (!user) return { analyzed: 0, total: 0 };
 
     try {
-      const { data: interactions, error } = await supabase
-        .from('interactions')
-        .select('id, type, content, transcription')
-        .eq('contact_id', contactId)
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: true })
-        .limit(200);
-
+      const { data, error } = await supabase.functions.invoke('nlp-analyzer', {
+        body: { contact_id: contactId, limite: 200 },
+      });
       if (error) throw error;
-      if (!interactions) return { analyzed: 0, total: 0 };
 
-      const eligible = interactions.filter(i =>
-        shouldAnalyze(i.type ?? '', i.content, i.transcription)
-      );
-      await Promise.all(
-        eligible.map(i =>
-          analyzeInteraction(contactId, i.id, i.content, i.transcription, i.type ?? '')
-        )
-      );
-
-      return { analyzed: eligible.length, total: interactions.length };
+      const resposta = (data ?? {}) as { analisadas?: number; total?: number; falhas?: string[] };
+      if (resposta.falhas && resposta.falhas.length > 0) {
+        logger.error('NLP batch parcial:', { falhas: resposta.falhas.slice(0, 5) });
+      }
+      return { analyzed: resposta.analisadas ?? 0, total: resposta.total ?? 0 };
     } catch (error) {
       const msg = error instanceof Error ? error.message : 'Unknown error';
       logger.error('Error batch analyzing interactions:', { error: msg });
       return { analyzed: 0, total: 0 };
     }
-  }, [user, shouldAnalyze, analyzeInteraction]);
+  }, [user]);
 
   // Get comprehensive NLP profile for a contact
   const getContactNLPProfile = useCallback(async (contactId: string) => {

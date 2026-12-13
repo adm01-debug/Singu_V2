@@ -89,9 +89,9 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
     const { contactId, companyId } = await findContactByPhone(supabase, phoneNumber, userId);
 
     if (contactId && userId) {
-      // direction é NOT NULL e o trigger de normalização roda antes do mapeamento de
-      // initiated_by, então sem este campo a chamada recebida ficaria gravada como 'outbound'.
-      const { error: insertError } = await supabase.from('interactions').insert({
+      // direction e NOT NULL sem default: sem este campo o trigger de
+      // normalizacao gravava a chamada recebida como 'outbound'.
+      const { data: interaction, error: interactionError } = await supabase.from('interactions').insert({
         contact_id: contactId,
         company_id: companyId,
         user_id: userId,
@@ -102,10 +102,20 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
         initiated_by: 'them',
         direction: 'inbound',
         tags: ['evolution-api', 'auto-imported', data?.isVideo ? 'video-call' : 'voice-call'],
-      });
-      if (insertError) {
-        console.error('evolution-webhook: falha ao registrar a chamada', insertError.message);
-        return jsonResponse({ status: 'error', from: phoneNumber, error: insertError.message }, 500);
+      }).select('id').maybeSingle();
+
+      if (interactionError) {
+        console.error('evolution-webhook: falha ao registrar a chamada', interactionError.message);
+        return jsonResponse({ status: 'error', from: phoneNumber, error: interactionError.message }, 500);
+      }
+
+      const content = `Chamada ${data?.isVideo ? 'de v?deo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`;
+      if (interaction?.id && content.length >= 100) {
+        const nlpWork = supabase.functions.invoke('nlp-analyzer', {
+          body: { interaction_id: interaction.id, user_id: userId },
+        }).catch((err: unknown) => console.error('NLP analyzer error:', err));
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (globalThis as any).EdgeRuntime?.waitUntil(nlpWork);
       }
     }
   }
