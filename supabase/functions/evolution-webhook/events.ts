@@ -109,7 +109,7 @@ export async function handleCall(supabase: SupabaseAdminClient, payload: unknown
         return jsonResponse({ status: 'error', from: phoneNumber, error: interactionError.message }, 500);
       }
 
-      const content = `Chamada ${data?.isVideo ? 'de v?deo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`;
+      const content = `Chamada ${data?.isVideo ? 'de vídeo' : 'de voz'} recebida via WhatsApp. Status: ${data?.status || 'recebida'}`;
       if (interaction?.id && content.length >= 100) {
         const nlpWork = supabase.functions.invoke('nlp-analyzer', {
           body: { interaction_id: interaction.id, user_id: userId },
