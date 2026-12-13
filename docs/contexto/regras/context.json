@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "47e940f0532df54a4a397d59b56fd9f2432e503b",
+  "sha": "5c0ac303b90166f753cceb6cfc4dc459a166dcd4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 04:05 UTC",
+  "generated_at": "2026-12-13 06:47 UTC",
   "files_total": 4987,
   "code_files": 4478,
   "code_lines": 620874
@@ -487968,10 +487968,28 @@
   }
  },
  "git": {
-  "sha": "47e940f0532df54a4a397d59b56fd9f2432e503b",
+  "sha": "5c0ac303b90166f753cceb6cfc4dc459a166dcd4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5c0ac30",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)",
+    "files": [
+     "docs/RUNBOOK.md"
+    ]
+   },
+   {
+    "sha": "dabaaae",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): sete itens [alto] marcados como ja implementados (#692)",
+    "files": [
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
+    ]
+   },
    {
     "sha": "47e940f",
     "date": "2026-12-13",
@@ -488352,28 +488370,6 @@
      "docs/RUNBOOK.md",
      "src/hooks/useCompanies.ts"
     ]
-   },
-   {
-    "sha": "bdc616f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(contatos): playbooks sugeridos na ficha do contato (#669)",
-    "files": [
-     "src/pages/ContatoDetalhe.playbooks.test.tsx",
-     "src/pages/ContatoDetalhe.tsx"
-    ]
-   },
-   {
-    "sha": "77bef61",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(empresa): registra interação e cria tarefa pela aba de interações (#667)",
-    "files": [
-     "src/components/company-detail/CompanyInteractionsTab.test.tsx",
-     "src/components/company-detail/CompanyInteractionsTab.tsx",
-     "src/pages/EmpresaDetalhe.tsx",
-     "src/pages/tarefas/CreateTaskDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -488388,6 +488384,10 @@
    [
     "tests/rls/security_definer_hardening.sql",
     3
+   ],
+   [
+    "docs/RUNBOOK.md",
+    2
    ],
    [
     "src/components/admin/AdminSidebar.tsx",
@@ -488412,6 +488412,10 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    1
    ],
    [
     "src/components/ficha-360/ScoreProntidaoCard.tsx",
@@ -488447,14 +488451,6 @@
    ],
    [
     "src/pages/Cadastro.tsx",
-    1
-   ],
-   [
-    "scripts/inventario/gerar-banco.mjs",
-    1
-   ],
-   [
-    "scripts/inventario/gerar-banco.test.mjs",
     1
    ]
   ]

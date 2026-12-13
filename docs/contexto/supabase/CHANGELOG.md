@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 06:48 UTC
+
+- **functions** alterado (15): `public.assert_contact_access(p_contact_id uuid)`, `public.assert_self_user_id(p_user_id uuid)`, `public.empresa_cidade(p_company_id uuid)`, `public.empresa_uf(p_company_id uuid)`, `public.eventos_finalizar(p_evento_id uuid, p_destino text, p_ok boolean, p_erro text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.eventos_reservar_lote(p_limite integer)`, `public.fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)`, `public.generate_daily_digest(p_user_id uuid)`, `public.get_notification_summary(p_user_id uuid)`, `public.has_role_interno(_user_id uuid, _role app_role)`, `public.immutable_unaccent(text)`, `public.run_custom_report(p_report_id uuid)`, `public.suggest_triggers_for_contact(p_contact_id uuid, p_context character varying)`
+
 ## 2026-12-12 16:44 UTC
 
 - **colunas** alterado (24): `_dormant.active_sessions.session_token`, `_dormant.password_reset_requests.token`, `_dormant.user_mfa_settings.totp_secret`, `public.behavioral_profile_regen_queue.claim_token`, `public.csat_surveys.public_token`, `public.deal_rooms.share_token`, `public.document_signatures.signature_token`, `public.document_signatures_public.signature_token`, `public.incoming_webhook_dlq.claim_token`, `public.incoming_webhooks.token`, `public.incoming_webhooks.webhook_secret`, `public.notification_logs.claim_token`, `public.oauth_tokens.access_token`, `public.oauth_tokens.refresh_token`, `public.sequence_email_reservations.token`, `public.sequence_send_log.tracking_token`, `public.uapi_sessions.api_key`, `public.uapi_sessions.api_secret`, `public.uapi_sessions.refresh_token`, `public.uapi_sessions.token`, `public.validation_queue.claim_token`, `public.webhooks.secret`, `zapp_history.runtime_config.is_secret`, `zapp_history.v_runtime_config_safe.is_secret`

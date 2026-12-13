@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47e940f0532df54a4a397d59b56fd9f2432e503b",
+  "commit": "5c0ac303b90166f753cceb6cfc4dc459a166dcd4",
   "branch": "main",
-  "data_commit": "2026-12-13T03:49:45Z",
+  "data_commit": "2026-12-13T03:19:03-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "5c0ac30",
+    "data": "2026-12-13",
+    "assunto": "docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)"
+   },
+   {
+    "sha": "dabaaae",
+    "data": "2026-12-13",
+    "assunto": "docs(auditoria): sete itens [alto] marcados como ja implementados (#692)"
+   },
    {
     "sha": "47e940f",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "720db58",
     "data": "2026-12-12",
     "assunto": "test(e2e): contatos e prefs recuperam a sessao ao cair em /auth em vez de falhar em cascata (#685)"
-   },
-   {
-    "sha": "f6164c5",
-    "data": "2026-12-12",
-    "assunto": "feat(busca): termo da busca global vai para o ?q= da URL, link compartilhavel (FRON-109) (#683)"
-   },
-   {
-    "sha": "db8539f",
-    "data": "2026-12-12",
-    "assunto": "fix(ux): upload de presets de busca acessivel por teclado (#681)"
    }
   ],
-  "arquivos_mudados_7d": 1285,
+  "arquivos_mudados_7d": 1263,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",

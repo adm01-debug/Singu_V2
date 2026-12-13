@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(runbook): kill switch com as colunas e os mecanismos que existem no banco (#731)",
+   "docs(auditoria): sete itens [alto] marcados como ja implementados (#692)",
    "feat(ficha-360): drawer \"Por que esse score?\" lembra se ficou aberto (#753)",
    "feat(interacoes): engajamento de e-mail aparece no card da interação (#752)",
-   "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)",
-   "fix(cadastro): importação de WhatsApp ganha entrada na UI (#750)",
-   "fix(inventario): conferencia de edge functions fora do ar nao derruba o inventario (#749)"
+   "fix(admin): catálogo de permissões ganha entrada e deixa de engolir erro (#751)"
   ]
  },
  "pr_template": null,
