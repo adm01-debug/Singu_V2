@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fb6e603531a18697d4999e76ab5364ad5dbf7c55",
+  "sha": "81a5cd7e7059671ec7f7cbfdb2aa3e25e5f63b62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-13 23:40 UTC",
+  "generated_at": "2026-12-13 23:53 UTC",
   "files_total": 5035,
   "code_files": 4525,
-  "code_lines": 630836
+  "code_lines": 630867
  },
  "version": "1.3.2",
- "facts_hash": "9afff2fea37d53eb",
+ "facts_hash": "3ee3a0a0f182d4ec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205153,7 +205153,7 @@
   {
    "module": "supabase/functions",
    "files": 247,
-   "lines": 38772,
+   "lines": 38803,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -473844,7 +473844,7 @@
   },
   "supabase/functions/_shared/lead-score-cron-contract_test.ts": {
    "path": "supabase/functions/_shared/lead-score-cron-contract_test.ts",
-   "lines": 44
+   "lines": 71
   },
   "supabase/functions/_shared/lead-score-threshold-runner_test.ts": {
    "path": "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
@@ -481150,7 +481150,7 @@
   },
   "supabase/functions/lead-score-cron/index.ts": {
    "path": "supabase/functions/lead-score-cron/index.ts",
-   "lines": 77,
+   "lines": 81,
    "tables": [
     {
      "table": "interactions",
@@ -493625,10 +493625,20 @@
   }
  },
  "git": {
-  "sha": "fb6e603531a18697d4999e76ab5364ad5dbf7c55",
+  "sha": "81a5cd7e7059671ec7f7cbfdb2aa3e25e5f63b62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "81a5cd7",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)",
+    "files": [
+     "supabase/functions/_shared/lead-score-cron-contract_test.ts",
+     "supabase/functions/lead-score-cron/index.ts"
+    ]
+   },
    {
     "sha": "fb6e603",
     "date": "2026-12-13",
@@ -494013,17 +494023,6 @@
      "src/components/revops/__tests__/BenchmarkConfigForm.exclusao.test.tsx",
      "src/hooks/useRevOps.ts"
     ]
-   },
-   {
-    "sha": "cc912ab",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ux): detector de rage click passa a cobrir todas as rotas (#674)",
-    "files": [
-     "src/app/AppRoutes.tsx",
-     "src/app/__tests__/rage-click-global.test.tsx",
-     "src/components/layout/AppLayout.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -494050,6 +494049,14 @@
    [
     "supabase/functions/external-data/index.ts",
     2
+   ],
+   [
+    "supabase/functions/_shared/lead-score-cron-contract_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lead-score-cron/index.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
@@ -494097,14 +494104,6 @@
    ],
    [
     "src/pages/Empresas.novo.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Empresas.tsx",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
     1
    ]
   ]

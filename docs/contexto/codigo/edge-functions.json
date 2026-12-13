@@ -2606,7 +2606,7 @@
    "nome": "lead-score-cron",
    "entrada": "supabase/functions/lead-score-cron/index.ts",
    "arquivos": 1,
-   "linhas": 77,
+   "linhas": 81,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

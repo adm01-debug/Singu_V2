@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb6e603531a18697d4999e76ab5364ad5dbf7c55",
+  "commit": "81a5cd7e7059671ec7f7cbfdb2aa3e25e5f63b62",
   "branch": "main",
-  "data_commit": "2026-12-13T20:24:29-03:00",
+  "data_commit": "2026-12-13T20:24:46-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "81a5cd7",
+    "data": "2026-12-13",
+    "assunto": "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)"
+   },
    {
     "sha": "fb6e603",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "6197159",
     "data": "2026-12-13",
     "assunto": "fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)"
-   },
-   {
-    "sha": "bb920ce",
-    "data": "2026-12-13",
-    "assunto": "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)"
    }
   ],
   "arquivos_mudados_7d": 1322,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4929,
   "arquivos_codigo": 3029,
-  "linhas_codigo": 529363,
+  "linhas_codigo": 529394,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -740,7 +740,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 38772
+   "linhas": 38803
   },
   "tailwind.config.ts": {
    "arquivos": 1,
