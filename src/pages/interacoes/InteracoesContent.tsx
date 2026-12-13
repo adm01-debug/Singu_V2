@@ -36,6 +36,7 @@ import { VALID_PER_PAGE } from '@/hooks/useInteractionsAdvancedFilter';
 import { toast } from 'sonner';
 import { ViewPrefsSummary } from '@/components/interactions/ViewPrefsSummary';
 import { SentimentQuickFilter } from '@/components/interactions/SentimentQuickFilter';
+import { EmailEngajamentoPopover } from '@/components/interactions/EmailEngajamentoPopover';
 import { useInteractionsAdvancedFilter } from '@/hooks/useInteractionsAdvancedFilter';
 import { useCompanies } from '@/hooks/useCompanies';
 import { getChannelCountsCached } from '@/lib/channelCountsCache';
@@ -679,6 +680,11 @@ interface Props {
                         </div>
                         {interaction.content && <p className={`text-sm text-muted-foreground ${isCompact ? 'mb-1.5 line-clamp-1' : 'mb-4 line-clamp-2'}`}>{interaction.content}</p>}
                         {interaction.duration && <div className={`flex items-center gap-1 text-xs text-muted-foreground ${isCompact ? 'mb-1.5' : 'mb-3'}`}><Clock className="w-3 h-3" />Duração: {Math.floor(interaction.duration / 60)} min</div>}
+                        {interaction.type === 'email' && (
+                          <div className={isCompact ? 'mb-1.5' : 'mb-3'}>
+                            <EmailEngajamentoPopover interacaoId={interaction.id} />
+                          </div>
+                        )}
                         {tags.length > 0 && (
                           <div className={`flex flex-wrap gap-1.5 ${isCompact ? 'mb-1.5' : 'mb-4'}`}>
                             {visibleTags.map(tag => <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>)}
