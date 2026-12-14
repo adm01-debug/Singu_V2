@@ -7,6 +7,8 @@ import { Link, useParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Video, LayoutGrid, FileText, BookOpen } from 'lucide-react';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { IntentSignalCard } from '@/components/intent/IntentSignalCard';
+import { CarnegieQuickAccess } from '@/components/carnegie/CarnegieQuickAccess';
+import type { Contact as ContatoDominio } from '@/types';
 import { BitrixSyncButton } from '@/components/bitrix/BitrixSyncButton';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { formatContactName } from '@/lib/formatters';
@@ -347,6 +349,10 @@ const ContatoDetalhe = () => {
                <NeuromarketingTimeline contactId={contact.id} />
                <ContactBehavioralTab contact={contact} interactions={interactions} />
                <NeuroPnlSessionsPanel contactId={contact.id} companyId={contact.company_id} />
+             </DashboardErrorBoundary>
+             <DashboardErrorBoundary sectionName="Princípios de Carnegie">
+               {/* O painel so le contact.behavior (via lib/contact-utils), que a linha do banco tem. */}
+               <CarnegieQuickAccess contact={contact as unknown as ContatoDominio} />
              </DashboardErrorBoundary>
            </TabsContent>
 
