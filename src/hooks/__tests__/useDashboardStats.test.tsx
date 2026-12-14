@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { useDashboardStats } from '@/hooks/useDashboardStats';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -10,6 +10,14 @@ type Interacao = Tables<'interactions'>;
 const contato = (dados: Record<string, unknown>): Contato => dados as unknown as Contato;
 const empresa = (dados: Record<string, unknown>): Empresa => dados as unknown as Empresa;
 const interacao = (dados: Record<string, unknown>): Interacao => dados as unknown as Interacao;
+
+// Quinta-feira ao meio-dia: com "ontem" e "9 dias atras" a semana (que comeca na segunda)
+// so dava certo de quarta a domingo; o teste quebrava toda segunda e terca.
+vi.useFakeTimers({ toFake: ['Date'] });
+vi.setSystemTime(new Date(2026, 5, 11, 12));
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const hoje = new Date();
 const estaSemana = new Date(hoje.getTime() - 24 * 60 * 60 * 1000).toISOString();
