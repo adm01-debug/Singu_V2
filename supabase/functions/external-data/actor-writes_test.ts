@@ -99,3 +99,71 @@ Deno.test('delete de tabela filha sem coluna deleted_at continua físico', async
   }, false, setup);
   assertEquals(metodos, ['DELETE']);
 });
+
+// A-014: dono do registro não é campo de tela. Nas tabelas em que a policy decide
+// (companies) e nas filhas (contact_emails) o update passava com `user_id`,
+// `owner_id` e `created_by` do cliente, então quem editasse um registro acessível
+// podia transferi-lo de dono. O payload agora sai sem essas chaves.
+Deno.test('update de companies descarta user_id e owner_id enviados pelo cliente', async () => {
+  const chamadas: Record<string, unknown>[] = [];
+  await withHandler('external-data', async req => {
+    if (!daTabela(req, 'companies')) return Response.json([]);
+    assertEquals(req.method, 'PATCH');
+    chamadas.push(await req.json());
+    return Response.json([{ id: row, name: 'Empresa Editada' }]);
+  }, async submit => {
+    const res = await submit({
+      action: 'update',
+      table: 'companies',
+      id: row,
+      updates: { name: 'Empresa Editada', user_id: '22222222-2222-4222-8222-222222222222', owner_id: '22222222-2222-4222-8222-222222222222' },
+    }, jwt);
+    assertEquals(res.status, 200, await res.text());
+  }, false, setup);
+  assertEquals(chamadas.length, 1);
+  assertEquals(chamadas[0].name, 'Empresa Editada');
+  assertEquals(chamadas[0].user_id, undefined);
+  assertEquals(chamadas[0].owner_id, undefined);
+});
+
+Deno.test('update de tabela filha descarta created_by enviado pelo cliente', async () => {
+  const chamadas: Record<string, unknown>[] = [];
+  await withHandler('external-data', async req => {
+    const url = new URL(req.url);
+    if (req.method === 'GET') {
+      return Response.json(url.pathname.endsWith('/contacts') ? [{ id: row }] : [{ contact_id: row }]);
+    }
+    if (!daTabela(req, 'contact_emails')) return Response.json([{ id: row }]);
+    chamadas.push(await req.json());
+    return Response.json([{ id: row, email: 'novo@exemplo.com' }]);
+  }, async submit => {
+    const res = await submit({
+      action: 'update',
+      table: 'contact_emails',
+      id: row,
+      updates: { email: 'novo@exemplo.com', created_by: '22222222-2222-4222-8222-222222222222' },
+    }, jwt);
+    assertEquals(res.status, 200, await res.text());
+  }, false, setup);
+  assertEquals(chamadas.length, 1);
+  assertEquals(chamadas[0].email, 'novo@exemplo.com');
+  assertEquals(chamadas[0].created_by, undefined);
+});
+
+Deno.test('update só com chaves de dono é recusado sem tocar no registro', async () => {
+  const metodos: string[] = [];
+  await withHandler('external-data', async req => {
+    metodos.push(req.method);
+    if (req.method === 'GET') return Response.json([{ id: row }]);
+    return Response.json([{ id: row }]);
+  }, async submit => {
+    const res = await submit({
+      action: 'update',
+      table: 'companies',
+      id: row,
+      updates: { user_id: '22222222-2222-4222-8222-222222222222' },
+    }, jwt);
+    assertEquals(res.status, 400, await res.text());
+  }, false, setup);
+  assertEquals(metodos.includes('PATCH'), false);
+});
