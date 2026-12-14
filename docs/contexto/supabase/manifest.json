@@ -56,7 +56,7 @@
       "section": "db_stats"
     }
   ],
-  "gerado_em": "2026-12-14T14:25:02Z",
+  "gerado_em": "2026-12-14T15:37:56Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }
