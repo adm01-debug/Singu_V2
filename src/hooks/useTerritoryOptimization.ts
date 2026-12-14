@@ -67,10 +67,9 @@ export function useTerritoryOptimization() {
         const { data, error } = await supabase.functions.invoke('territory-optimization', {
           body: {},
         });
-        if (error) {
-          logger.warn('[TerritoryOptimization] error:', error);
-          return EMPTY;
-        }
+        // Falha real precisa chegar na tela: devolver EMPTY aqui pintava a
+        // malha como "saudável e vazia" enquanto a análise respondia erro.
+        if (error) throw error;
         if (!data || typeof data !== 'object') return EMPTY;
         return {
           ...EMPTY,
@@ -87,7 +86,7 @@ export function useTerritoryOptimization() {
         };
       } catch (e) {
         logger.warn('[TerritoryOptimization] fetch failed:', e);
-        return EMPTY;
+        throw e;
       }
     },
     staleTime: 10 * 60_000,
