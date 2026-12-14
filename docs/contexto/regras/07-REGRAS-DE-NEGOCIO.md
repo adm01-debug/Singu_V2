@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f7ecb6356` · branch `main` · 2026-12-14 20:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce70082e7e` · branch `main` · 2026-12-14 21:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5547,7 +5547,7 @@ _nenhum item encontrado_
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
-| … +100 linhas — lista completa em `context.json` | | |
+| … +102 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5853,7 +5853,7 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +337 linhas — lista completa em `context.json` | |
+| … +338 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -7351,4 +7351,4 @@ _nenhum item encontrado_
 | * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
 | * Mapa rota -> permissao da matriz RBAC (`permissions` x `role_permissions`). | `src/lib/routePermissions.ts` |
 | de permissao. O parametro `userRoles` segue na assinatura porque o chamador ja o | `src/lib/routePermissions.ts` |
-| … +327 linhas — lista completa em `context.json` | |
+| … +330 linhas — lista completa em `context.json` | |

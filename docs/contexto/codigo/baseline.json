@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f7ecb6356a2fe89bfb474eafdd6b1d06a33f048",
+  "commit": "ce70082e7e8effd763acaadd4d40045716acde07",
   "branch": "main",
-  "data_commit": "2026-12-14T17:23:53-03:00",
+  "data_commit": "2026-12-14T18:05:12-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce70082",
+    "data": "2026-12-14",
+    "assunto": "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)"
+   },
    {
     "sha": "4f7ecb6",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "4572c78",
     "data": "2026-12-14",
     "assunto": "fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)"
-   },
-   {
-    "sha": "924853f",
-    "data": "2026-12-14",
-    "assunto": "feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)"
    }
   ],
   "arquivos_mudados_7d": 1383,
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4928,
   "arquivos_codigo": 3017,
-  "linhas_codigo": 529258,
+  "linhas_codigo": 529305,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39809
+   "linhas": 39856
   },
   "tailwind.config.ts": {
    "arquivos": 1,
