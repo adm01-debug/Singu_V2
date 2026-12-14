@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c41ad846f4ae74af426e7c46029d1106b3661028",
+  "commit": "4f7ecb6356a2fe89bfb474eafdd6b1d06a33f048",
   "branch": "main",
-  "data_commit": "2026-12-14T16:54:39-03:00",
+  "data_commit": "2026-12-14T17:23:53-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f7ecb6",
+    "data": "2026-12-14",
+    "assunto": "fix(automacao): create_insight grava colunas reais de insights (#817)"
+   },
    {
     "sha": "c41ad84",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "924853f",
     "data": "2026-12-14",
     "assunto": "feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)"
-   },
-   {
-    "sha": "bc9f819",
-    "data": "2026-12-14",
-    "assunto": "feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)"
    }
   ],
   "arquivos_mudados_7d": 1383,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 142
+    "mudancas": 144
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -184,11 +184,11 @@
     "mudancas": 54
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 48
+    "pasta": "src/components/ficha-360",
+    "mudancas": 47
    },
    {
-    "pasta": "src/components/ficha-360",
+    "pasta": "src/components/layout",
     "mudancas": 47
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4928,
   "arquivos_codigo": 3017,
-  "linhas_codigo": 529251,
+  "linhas_codigo": 529258,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39802
+   "linhas": 39809
   },
   "tailwind.config.ts": {
    "arquivos": 1,
