@@ -166,8 +166,12 @@ async function sweep(
   const inicioVarredura = Date.now();
   const tick = Math.floor(now.getTime() / SWEEP_TICK_MS);
 
-  for (const userId of userIds) {
+  // A ordem dos usuarios tambem roda com o tick: sem isso a conta maior (24.578
+  // contatos) consumia o orcamento inteiro e as pequenas nunca eram varridas.
+  const inicioUsuario = userIds.length ? tick % userIds.length : 0;
+  for (let k = 0; k < userIds.length; k++) {
     if (esgotouTempo || contactsScanned >= SWEEP_MAX_CONTACTS) break;
+    const userId = userIds[(inicioUsuario + k) % userIds.length];
 
     const { count, error: countError } = await supabase
       .from("contacts")
@@ -178,6 +182,9 @@ async function sweep(
     const total = count ?? 0;
     if (!total) continue;
     usuariosVarridos += 1;
+    // Uma consulta por usuario em vez de uma por contato: era o que mais pesava
+    // no orcamento da invocacao.
+    const followUpVencido = await tarefasVencidas(supabase, userId, now);
 
     // Paginas em ordem circular: cada tick comeca uma pagina depois do
     // anterior, entao a base inteira e coberta ao longo do dia.
@@ -205,7 +212,7 @@ async function sweep(
         const summaries = await runAutomationRules(supabase, {
           contactId: contato.id,
           userId,
-          event: { now, followUpOverdue: await temFollowUpVencido(supabase, contato.id, userId, now) },
+          event: { now, followUpOverdue: followUpVencido.has(contato.id) },
         });
         triggered += summaries.filter((s) => !s.skipped).length;
         skipped += summaries.filter((s) => s.skipped).length;
@@ -227,18 +234,17 @@ async function sweep(
 
 // deno-lint-ignore no-explicit-any
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
-async function temFollowUpVencido(supabase: any, contactId: string, userId: string, now: Date): Promise<boolean> {
+async function tarefasVencidas(supabase: any, userId: string, now: Date): Promise<Set<string>> {
   const { data, error } = await supabase
     .from("tasks")
-    .select("id")
-    .eq("contact_id", contactId)
+    .select("contact_id")
     .eq("user_id", userId)
     .in("status", ["pending", "in_progress"])
     .lt("due_date", now.toISOString().slice(0, 10))
-    .limit(1);
+    .limit(2_000);
   if (error) {
     console.error("follow-up check falhou:", error.message);
-    return false;
+    return new Set();
   }
-  return (data ?? []).length > 0;
+  return new Set((data ?? []).map((t: { contact_id: string | null }) => t.contact_id).filter(Boolean) as string[]);
 }
