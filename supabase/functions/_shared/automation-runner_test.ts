@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- contrato do runner: acoes e gatilhos avaliados com banco falso no mesmo arquivo. */
 import { assertEquals, assert } from "jsr:@std/assert@1";
 import {
   chaveExecucao,
@@ -417,7 +418,7 @@ Deno.test("cadence_overdue busca o passo vencido e dispara", async () => {
     trigger_config: { days_overdue: 3 },
     actions: [{ type: "create_alert", config: { title: "Cadência atrasada" } }],
   };
-  const { db, ops } = fakeDb({
+  const { db } = fakeDb({
     contacts: [contatoBase],
     rules: [regra],
     selects: { cadence_enrollments: [{ next_action_at: "2026-12-01T00:00:00.000Z" }] },
