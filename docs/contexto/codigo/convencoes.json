@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)",
    "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)",
    "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)",
    "fix(meeting-summary): grava meeting_date com a data da interacao (#805)",
-   "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)",
-   "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)"
+   "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)"
   ]
  },
  "pr_template": null,

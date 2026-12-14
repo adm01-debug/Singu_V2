@@ -21790,7 +21790,7 @@
     "TerritoryOptimization"
    ],
    "export_default": "TerritoryOptimization",
-   "linhas": 179,
+   "linhas": 199,
    "dominio": "pages",
    "hooks_locais": [
     "useTerritoryOptimization"

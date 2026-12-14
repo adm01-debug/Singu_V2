@@ -12764,7 +12764,7 @@
    "hooks_exportados": [
     "useTerritoryOptimization"
    ],
-   "linhas": 97,
+   "linhas": 96,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6a288cedb` · branch `main` · 2026-12-14 15:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9df689ce23` · branch `main` · 2026-12-14 15:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5232,6 +5232,7 @@ _nenhum item encontrado_
 | `arr[Math.floor(len * 0.6)] \|\| 0,` | `supabase/functions/rfm-analyzer/index.ts` |
 | `arr[Math.floor(len * 0.8)] \|\| 0` | `supabase/functions/rfm-analyzer/index.ts` |
 | `else if (daysSince >= decayThreshold * 0.75 && relScore >= 70) { shouldAlert = true; }` | `supabase/functions/smart-reminders/index.ts` |
+| `// aceita chamada agregada: pedir sem argumento quebrava 100% das` | `supabase/functions/territory-optimization/index.ts` |
 | `// ─── Health score (0-100) ─── coverage 40% + balance (1-gini) 40% + conversion 20%` | `supabase/functions/territory-optimization/index.ts` |
 | `else if (avgCompanies > 0 && companies < avgCompanies * 0.5 && isAssigned) status = "overserved";` | `supabase/functions/territory-optimization/index.ts` |
 | `return avgCompanies > 0 && c < avgCompanies * 0.5 && (t.assigned_to \|\| assignedTerritoryIds.has(t.id));` | `supabase/functions/territory-optimization/index.ts` |
@@ -6460,7 +6461,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1073 linhas — lista completa em `context.json` | |
+| … +1074 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

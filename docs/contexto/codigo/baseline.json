@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6a288cedb054230a7ab9f7259a140922b34f3fa",
+  "commit": "9df689ce23f58c5b4c7e12f6277ac07c5ee492fd",
   "branch": "main",
-  "data_commit": "2026-12-14T12:14:09-03:00",
+  "data_commit": "2026-12-14T12:42:38-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "9df689c",
+    "data": "2026-12-14",
+    "assunto": "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)"
+   },
    {
     "sha": "b6a288c",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "3226cc3",
     "data": "2026-12-13",
     "assunto": "fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)"
-   },
-   {
-    "sha": "c4a3515",
-    "data": "2026-12-13",
-    "assunto": "feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)"
    }
   ],
-  "arquivos_mudados_7d": 1362,
+  "arquivos_mudados_7d": 1364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -222,15 +222,15 @@
     "mudancas": 17
    },
    {
+    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     "mudancas": 12
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4921,
   "arquivos_codigo": 3010,
-  "linhas_codigo": 527385,
+  "linhas_codigo": 527421,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 673,
-   "linhas": 87878
+   "linhas": 87877
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38710
+   "linhas": 38730
   },
   "src/store": {
    "arquivos": 1,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 38902
+   "linhas": 38919
   },
   "tailwind.config.ts": {
    "arquivos": 1,

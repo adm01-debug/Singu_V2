@@ -4134,7 +4134,7 @@
    "nome": "territory-optimization",
    "entrada": "supabase/functions/territory-optimization/index.ts",
    "arquivos": 1,
-   "linhas": 341,
+   "linhas": 358,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
