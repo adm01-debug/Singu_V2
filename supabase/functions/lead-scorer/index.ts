@@ -30,6 +30,24 @@ interface Rule {
 }
 interface Threshold { grade: string; min_score: number; }
 
+// Pesos das dimensoes salvos em Configuracoes > Lead Score (lead_score_config).
+// Antes o total era sempre a media simples das 4 dimensoes (/4), entao salvar
+// os pesos na tela nao mudava nenhuma nota calculada no servidor.
+interface Weights { engagement: number; fit: number; intent: number; relationship: number; }
+
+const DEFAULT_WEIGHTS: Weights = { engagement: 0.30, fit: 0.20, intent: 0.25, relationship: 0.25 };
+
+function weightedTotal(dim: Record<string, number>, weights: Weights): number {
+  const sum = weights.fit + weights.engagement + weights.intent + weights.relationship;
+  if (!(sum > 0)) return (dim.fit + dim.engagement + dim.intent + dim.relationship) / 4;
+  return (
+    dim.fit * weights.fit +
+    dim.engagement * weights.engagement +
+    dim.intent * weights.intent +
+    dim.relationship * weights.relationship
+  ) / sum;
+}
+
 const DAY_MS = 86_400_000;
 
 function decayFactor(ageDays: number, halfLifeDays: number): number {
@@ -53,12 +71,29 @@ async function ensureDefaults(supabase: ScoringClient, userId: string) {
   }
 }
 
+async function readWeights(supabase: ScoringClient, userId: string): Promise<Weights> {
+  const { data, error } = await supabase
+    .from('lead_score_config')
+    .select('weight_engagement, weight_fit, weight_intent, weight_relationship')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return DEFAULT_WEIGHTS;
+  return {
+    engagement: Number(data.weight_engagement),
+    fit: Number(data.weight_fit),
+    intent: Number(data.weight_intent),
+    relationship: Number(data.weight_relationship),
+  };
+}
+
 async function computeForContact(
   supabase: ScoringClient,
   userId: string,
   contactId: string,
   rules: Rule[],
   thresholds: Threshold[],
+  weights: Weights,
 ) {
   const now = Date.now();
   const since60d = new Date(now - 60 * DAY_MS).toISOString();
@@ -122,7 +157,7 @@ async function computeForContact(
 
   // Cap per dimension at 100
   for (const k of Object.keys(dimScores)) dimScores[k] = Math.round(Math.min(100, Math.max(0, dimScores[k])));
-  const total = Math.round((dimScores.fit + dimScores.engagement + dimScores.intent + dimScores.relationship) / 4);
+  const total = Math.round(weightedTotal(dimScores, weights));
   const grade = gradeFor(total, thresholds);
 
   const prevScore = Number(prev?.total_score ?? 0);
@@ -242,7 +277,7 @@ async function drainQueue(supabase: ScoringClient, userId: string, limit: number
   if (queueError) throw new Error(queueError.message);
   const queueItems = queue ?? [];
   if (queueItems.length === 0) return 0;
-  return runBatch(supabase, userId, queueItems, (rules ?? []) as Rule[], (thresholds ?? []) as Threshold[]);
+  return runBatch(supabase, userId, queueItems, (rules ?? []) as Rule[], (thresholds ?? []) as Threshold[], await readWeights(supabase, userId));
 }
 
 async function processForUser(
@@ -263,9 +298,10 @@ async function processForUser(
 
   const r = (rules ?? []) as Rule[];
   const t = (thresholds ?? []) as Threshold[];
+  const weights = await readWeights(supabase, userId);
 
   if (body.contact_id) {
-    const result = await computeForContact(supabase, userId, body.contact_id, r, t);
+    const result = await computeForContact(supabase, userId, body.contact_id, r, t, weights);
     if (!result) return jsonError('Contato indisponível', 404, req);
     return jsonOk({ ok: true, result }, req);
   }
@@ -285,7 +321,7 @@ async function processForUser(
     return jsonOk({ ok: true, processed: 0, results: [] }, req);
   }
 
-  const processed = await runBatch(supabase, userId, queueItems, r, t);
+  const processed = await runBatch(supabase, userId, queueItems, r, t, weights);
   return jsonOk({ ok: true, processed, results: [] }, req);
 }
 
@@ -295,6 +331,7 @@ async function runBatch(
   queueItems: Array<{ id: string; contact_id: string }>,
   r: Rule[],
   t: Threshold[],
+  weights: Weights,
 ): Promise<number> {
   const batchContactIds = queueItems.map(q => q.contact_id as string);
   const nowMs = Date.now();
@@ -390,7 +427,7 @@ async function runBatch(
       }
 
       for (const k of Object.keys(dimScores)) dimScores[k] = Math.round(Math.min(100, Math.max(0, dimScores[k])));
-      const total = Math.round((dimScores.fit + dimScores.engagement + dimScores.intent + dimScores.relationship) / 4);
+      const total = Math.round(weightedTotal(dimScores, weights));
       const grade = gradeFor(total, t);
       const prevScore = Number(prev?.total_score ?? 0);
       const change = total - prevScore;
