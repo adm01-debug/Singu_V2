@@ -118,7 +118,19 @@ Por favor, gere:
       })
     });
 
-    if (!aiResp.ok) throw new Error("AI Gateway failed");
+    if (!aiResp.ok) {
+      // IA_I-109: antes qualquer falha do gateway virava 500 "Internal server error".
+      // O cliente precisa distinguir crédito esgotado, limite de uso e provedor fora do ar.
+      const corpo = await aiResp.text().catch(() => "");
+      console.error("next-best-action: AI gateway respondeu", aiResp.status, corpo.slice(0, 300));
+      if (aiResp.status === 429) {
+        return jsonError("Limite de requisições de IA excedido. Tente novamente em alguns minutos.", 429, req);
+      }
+      if (aiResp.status === 402) {
+        return jsonError("Créditos de IA insuficientes.", 402, req);
+      }
+      return jsonError("IA indisponível no momento. Tente novamente em alguns minutos.", 503, req);
+    }
 
     const aiJson = await aiResp.json();
     const toolCall = aiJson.choices?.[0]?.message?.tool_calls?.[0];

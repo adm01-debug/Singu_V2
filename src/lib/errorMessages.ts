@@ -47,6 +47,28 @@ const TECHNICAL_PATTERNS = [
 const DEFAULT_FALLBACK = 'Ocorreu um erro inesperado. Tente novamente.';
 
 /**
+ * IA_I-109: erro de IA precisa dizer que é temporário/falta de crédito.
+ * Sem isto, 402/429/503 caíam no genérico "Ocorreu um erro inesperado".
+ *
+ * Aceita tanto o FunctionsHttpError do supabase-js (que carrega a Response em
+ * `context`) quanto qualquer objeto com `status` numérico.
+ */
+export function parseAiError(e: unknown): string {
+  const contexto = (e as { context?: unknown } | null)?.context;
+  const status = contexto instanceof Response
+    ? contexto.status
+    : typeof (e as { status?: unknown } | null)?.status === 'number'
+      ? (e as { status: number }).status
+      : undefined;
+
+  if (status === 402) return 'Os créditos de IA da conta acabaram. Peça ao administrador para recarregar e tente de novo.';
+  if (status === 429) return 'Muitas solicitações de IA em pouco tempo. Tente novamente em alguns minutos.';
+  if (status === 503) return 'A IA está indisponível no momento. Tente novamente em alguns minutos.';
+  if (status !== undefined && status >= 500) return 'A IA falhou ao responder. Tente novamente em alguns minutos.';
+  return parseApiError(e);
+}
+
+/**
  * Converts any thrown value into a safe, user-facing Portuguese error message.
  *
  * @param e     The value caught in a catch/onError handler.

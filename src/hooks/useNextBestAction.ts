@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { parseAiError } from '@/lib/errorMessages';
 import { z } from 'zod';
 import { useRef } from 'react';
 
@@ -109,8 +110,7 @@ export function useNextBestAction(contactId: string | undefined) {
     },
     onError: (err) => {
       logger.error('generate NBA error', err);
-      const msg = err instanceof Error ? err.message : 'Erro ao gerar sugestão';
-      toast.error(msg);
+      toast.error(parseAiError(err));
     },
   });
 

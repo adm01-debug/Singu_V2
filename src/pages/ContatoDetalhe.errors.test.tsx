@@ -19,6 +19,7 @@ vi.mock('@/hooks/useContactDetail', () => ({ useContactDetail: () => state }));
 vi.mock('@/hooks/useRecentlyViewed', () => ({ useRecentlyViewed: () => ({ trackView: state.trackView }) }));
 vi.mock('@/hooks/useLuxIntelligence', () => ({ useLuxIntelligence: () => ({ records: [], latestRecord: null }) }));
 vi.mock('@/hooks/useProactiveIntelligence', () => ({ useProactiveIntelligence: () => ({}) }));
+vi.mock('@/hooks/useCompanies', () => ({ useCompanies: () => ({ companies: [] }) }));
 vi.mock('@/components/layout/AppLayout', () => ({ AppLayout: ({ children }: { children: ReactNode }) => children }));
 vi.mock('@/components/seo/SEOHead', () => ({ SEOHead: () => null }));
 vi.mock('@/components/navigation/PageHeader', () => ({ PageHeader: () => null }));
