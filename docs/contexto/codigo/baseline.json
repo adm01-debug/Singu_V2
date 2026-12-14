@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "81a5cd7e7059671ec7f7cbfdb2aa3e25e5f63b62",
+  "commit": "34efdd01c795503ff880a72621509a2640ace96e",
   "branch": "main",
-  "data_commit": "2026-12-13T20:24:46-03:00",
+  "data_commit": "2026-12-14T00:57:33Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "34efdd0",
+    "data": "2026-12-14",
+    "assunto": "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)"
+   },
    {
     "sha": "81a5cd7",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "33771af",
     "data": "2026-12-13",
     "assunto": "chore(types): elimina os ultimos any do frontend (FRON-125) (#684)"
-   },
-   {
-    "sha": "6197159",
-    "data": "2026-12-13",
-    "assunto": "fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)"
    }
   ],
-  "arquivos_mudados_7d": 1322,
+  "arquivos_mudados_7d": 1318,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "src/components/ui",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "tests/rls/security_definer_hardening.sql",
@@ -242,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
-    "mudancas": 10
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 9
    },
    {
@@ -268,10 +268,6 @@
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
-    "mudancas": 7
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/Empresas.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4929,
   "arquivos_codigo": 3029,
-  "linhas_codigo": 529394,
+  "linhas_codigo": 529402,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -704,7 +704,7 @@
   },
   "src/hooks": {
    "arquivos": 672,
-   "linhas": 87379
+   "linhas": 87387
   },
   "src/integrations": {
    "arquivos": 3,

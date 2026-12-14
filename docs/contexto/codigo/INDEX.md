@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `81a5cd7e7059671ec7f7cbfdb2aa3e25e5f63b62` (2026-12-13T20:24:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34efdd01c795503ff880a72621509a2640ace96e` (2026-12-14T00:57:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4929 |
 | arquivos_codigo | 3029 |
-| linhas_codigo | 529394 |
+| linhas_codigo | 529402 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -533,7 +533,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35914 nós · 58280 arestas · 3622 comunidades · grafo do commit `81a5cd7e`
+- 35914 nós · 58280 arestas · 3622 comunidades · grafo do commit `34efdd01`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (489), ref_components (464), functions/_shared/auth.ts (364), Iniciado e parado no meio (360) (360), ref_types (358), sonner (358), framer-motion (329), ref_lib (327), react (324), date-fns (281)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -545,13 +545,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (20)
 - scripts/automation.config.json (18)
-- docs/qa/security-definer-audit.md (14)
+- docs/qa/security-definer-audit.md (13)
 - tests/rls/security_definer_hardening.sql (13)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (11)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
 - supabase/config.toml (10)
-- tests/rls/functions_authenticated_allowlist.sql (10)
 - src/integrations/supabase/types.ts (9)
+- tests/rls/functions_authenticated_allowlist.sql (9)
 - e2e/support/auth.ts (8)
 - package-lock.json (8)
 
@@ -678,6 +678,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `34efdd0` fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)
 - 2026-12-13 `81a5cd7` fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)
 - 2026-12-13 `fb6e603` fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)
 - 2026-12-13 `3226cc3` fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)
@@ -692,7 +693,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `38a8898` fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)
 - 2026-12-13 `153d53d` feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)
 - 2026-12-13 `9a97e2b` fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)
-- 2026-12-13 `210a743` feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

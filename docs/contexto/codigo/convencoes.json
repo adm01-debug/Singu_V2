@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)",
    "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)",
    "fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)",
    "fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)",
-   "feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)",
-   "infra: agenda os crons de homologação de fornecedor/transportadora (#769)"
+   "feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)"
   ]
  },
  "pr_template": null,

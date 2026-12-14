@@ -2943,7 +2943,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDashboardStats.test.tsx",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 161,
    "testa": [
     "src/hooks/useDashboardStats.ts",
     "src/integrations/supabase/types.ts"
