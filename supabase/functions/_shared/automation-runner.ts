@@ -26,6 +26,66 @@ export interface ExecutionSummary {
   success: boolean;
   outcomes: ActionOutcome[];
   error: string | null;
+  /** true quando a regra casou mas já rodou para este contato dentro da janela. */
+  skipped?: boolean;
+}
+
+/** Janela padrão de recorrência: uma regra não repete a mesma ação no mesmo contato antes disso. */
+export const JANELA_PADRAO_HORAS = 24;
+/** Teto da janela configurável (`trigger_config.cooldown_hours`). */
+export const JANELA_MAXIMA_HORAS = 168;
+
+/**
+ * MARK-002 — janela de recorrência por regra.
+ *
+ * O cron roda a cada 30 min e `no_contact_days` casa todo dia: sem janela a
+ * mesma regra criava tarefa/alerta repetido para o mesmo contato. A regra pode
+ * pedir um intervalo diferente em `trigger_config.cooldown_hours` (ou
+ * `window_hours`); ausente ou inválido cai em 24h, e o teto de 7 dias evita
+ * configurar uma regra que nunca repete.
+ */
+export function janelaDeRecorrenciaHoras(rule: { trigger_config?: unknown }): number {
+  const cfg = (rule.trigger_config ?? {}) as Record<string, unknown>;
+  const bruto = cfg.cooldown_hours ?? cfg.window_hours;
+  const n = typeof bruto === "number" ? bruto : Number(bruto);
+  if (!Number.isFinite(n) || n <= 0) return JANELA_PADRAO_HORAS;
+  return Math.min(Math.round(n), JANELA_MAXIMA_HORAS);
+}
+
+interface LogRecente {
+  rule_id?: unknown;
+  trigger_entity_id?: unknown;
+  executed_at?: unknown;
+}
+
+/** Chave de idempotência do motor: uma regra por contato. */
+export function chaveExecucao(ruleId: string, entityId: string): string {
+  return `${ruleId}|${entityId}`;
+}
+
+/** Maior `executed_at` (em ms) de cada chave regra|entidade. */
+export function ultimaExecucaoPorChave(logs: LogRecente[]): Map<string, number> {
+  const ultimas = new Map<string, number>();
+  for (const log of logs) {
+    if (typeof log.rule_id !== "string" || typeof log.trigger_entity_id !== "string") continue;
+    if (typeof log.executed_at !== "string") continue;
+    const quando = Date.parse(log.executed_at);
+    if (!Number.isFinite(quando)) continue;
+    const chave = chaveExecucao(log.rule_id, log.trigger_entity_id);
+    const anterior = ultimas.get(chave);
+    if (anterior === undefined || quando > anterior) ultimas.set(chave, quando);
+  }
+  return ultimas;
+}
+
+/** true quando a regra já rodou para este contato dentro da janela. */
+export function devePularPorRecorrencia(
+  ultima: number | undefined,
+  agora: Date,
+  janelaHoras: number,
+): boolean {
+  if (ultima === undefined) return false;
+  return agora.getTime() - ultima < janelaHoras * 3_600_000;
 }
 
 const STAGE_LABELS: Record<string, string> = {
@@ -242,6 +302,18 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
       .limit(opts.maxRules ?? 200);
     if (rulesError || !rules?.length) return summaries;
 
+    // MARK-002: uma consulta só com o histórico recente deste contato; a janela
+    // de cada regra é filtrada em memória (cada regra pode ter a sua).
+    const idsRegras = (rules as AutomationRule[]).map((r) => r.id);
+    const maisAntiga = new Date(now.getTime() - JANELA_MAXIMA_HORAS * 3_600_000).toISOString();
+    const { data: logsRecentes, error: logsError } = await db.from("automation_logs")
+      .select("rule_id, trigger_entity_id, executed_at")
+      .eq("user_id", userId)
+      .eq("trigger_entity_id", contactId)
+      .in("rule_id", idsRegras)
+      .gte("executed_at", maisAntiga);
+    const ultimas = logsError ? new Map<string, number>() : ultimaExecucaoPorChave(logsRecentes ?? []);
+
     for (const rule of rules as AutomationRule[]) {
       let matched = false;
       try {
@@ -254,6 +326,15 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
         continue;
       }
       if (!matched) continue;
+
+      const janela = janelaDeRecorrenciaHoras(rule);
+      const ultima = ultimas.get(chaveExecucao(rule.id, contactId));
+      if (devePularPorRecorrencia(ultima, now, janela)) {
+        summaries.push({
+          ruleId: rule.id, ruleName: rule.name, success: true, outcomes: [], error: null, skipped: true,
+        });
+        continue;
+      }
 
       const actions = normalizeActions(rule.actions);
       const outcomes: ActionOutcome[] = [];
