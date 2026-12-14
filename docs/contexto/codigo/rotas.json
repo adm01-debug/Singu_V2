@@ -17654,6 +17654,7 @@
     "useQuotaSettings",
     "useRef",
     "useState",
+    "useSyncPeriodDeals",
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
@@ -17671,11 +17672,13 @@
     "useForecastSnapshots",
     "useForecastSummary",
     "useQuotaSettings",
+    "useSyncPeriodDeals",
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
    "tabelas": [
     "deal_forecasts",
+    "deals",
     "error_logs",
     "forecast_periods",
     "forecast_quota_settings",
@@ -17694,7 +17697,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -17735,6 +17738,7 @@
     "useQuotaSettings",
     "useRef",
     "useState",
+    "useSyncPeriodDeals",
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
@@ -17752,11 +17756,13 @@
     "useForecastSnapshots",
     "useForecastSummary",
     "useQuotaSettings",
+    "useSyncPeriodDeals",
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
    "tabelas": [
     "deal_forecasts",
+    "deals",
     "error_logs",
     "forecast_periods",
     "forecast_quota_settings",
@@ -17776,7 +17782,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,

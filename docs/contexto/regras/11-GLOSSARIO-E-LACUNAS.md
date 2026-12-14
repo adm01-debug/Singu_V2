@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `549ccd0881` · branch `main` · 2026-12-14 17:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a08704201f` · branch `main` · 2026-12-14 18:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
 | `lead_assignments` | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. | 21 colunas | migration |
-| … +700 linhas — lista completa em `context.json` | | | |
+| … +701 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -780,7 +780,9 @@
 | coluna | coluna `recommendations` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `score_trend` usada no código não existe no schema de `churn_risk_scores` |  |
 | coluna | coluna `sentiment_trend` usada no código não existe no schema de `churn_risk_scores` |  |
+| coluna | coluna `closed_at` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `pipeline_stage` usada no código não existe no schema de `deals` |  |
+| coluna | coluna `previsao_fechamento` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `deals` |  |
 | coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
 | coluna | coluna `is_deleted` usada no código não existe no schema de `products` |  |
@@ -919,9 +921,7 @@
 | edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| … +94 linhas — lista completa em `context.json` | | |
+| … +96 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -20345,7 +20345,7 @@
     "Forecasting"
    ],
    "export_default": "Forecasting",
-   "linhas": 117,
+   "linhas": 129,
    "dominio": "pages",
    "hooks_locais": [
     "useAnalyzeForecast",
@@ -20354,7 +20354,8 @@
     "useCurrentPeriod",
     "useForecastPeriods",
     "useForecastSnapshots",
-    "useForecastSummary"
+    "useForecastSummary",
+    "useSyncPeriodDeals"
    ],
    "tabelas": [],
    "edges": [],

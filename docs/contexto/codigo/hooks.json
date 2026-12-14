@@ -7041,13 +7041,15 @@
     "useForecastSnapshots",
     "useForecastSummary",
     "useQuotaSettings",
+    "useSyncPeriodDeals",
     "useUpdateDealForecast",
     "useUpsertQuotaSettings"
    ],
-   "linhas": 268,
+   "linhas": 344,
    "dominio": "hooks",
    "tabelas": [
     "deal_forecasts",
+    "deals",
     "forecast_periods",
     "forecast_quota_settings",
     "forecast_snapshots"

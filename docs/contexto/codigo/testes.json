@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 499,
+ "total": 500,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 395
+  "unit": 396
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 172
+   "arquivos": 173
   },
   {
    "padrao": "outro",
@@ -3854,6 +3854,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/forecastPipeline.test.ts",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "src/lib/forecastPipeline.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/lib/graphPath.test.ts",
    "tipo": "unit",
    "linhas": 46,
@@ -4931,6 +4940,7 @@
   "src/lib/errorReporting.ts": 2,
   "src/lib/externalData.ts": 28,
   "src/lib/familyInfo.ts": 1,
+  "src/lib/forecastPipeline.ts": 1,
   "src/lib/formatters.ts": 1,
   "src/lib/graphPath.ts": 1,
   "src/lib/helloWeb.ts": 1,

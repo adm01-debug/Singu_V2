@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "549ccd0881330658e3e0d0f5a28ac28ea592e42e",
+  "commit": "a08704201faf810a8a668b12e44212fdf87f3e54",
   "branch": "main",
-  "data_commit": "2026-12-14T14:19:04-03:00",
+  "data_commit": "2026-12-14T14:47:48-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a087042",
+    "data": "2026-12-14",
+    "assunto": "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)"
+   },
    {
     "sha": "549ccd0",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "a171abd",
     "data": "2026-12-14",
     "assunto": "docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)"
-   },
-   {
-    "sha": "86a71df",
-    "data": "2026-12-14",
-    "assunto": "feat(contato): painel de Carnegie na aba Comportamental do contato (#784)"
    }
   ],
-  "arquivos_mudados_7d": 1372,
+  "arquivos_mudados_7d": 1376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 182
+    "mudancas": 181
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/components/analytics",
@@ -227,19 +227,15 @@
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
-    "mudancas": 9
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/config.toml",
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4925,
-  "arquivos_codigo": 3014,
-  "linhas_codigo": 528339,
+  "arquivos_total": 4927,
+  "arquivos_codigo": 3016,
+  "linhas_codigo": 528643,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 499,
+  "testes": 500,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -708,15 +708,15 @@
   },
   "src/hooks": {
    "arquivos": 673,
-   "linhas": 87915
+   "linhas": 87991
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70152
   },
   "src/lib": {
-   "arquivos": 150,
-   "linhas": 12581
+   "arquivos": 152,
+   "linhas": 12797
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38730
+   "linhas": 38742
   },
   "src/store": {
    "arquivos": 1,

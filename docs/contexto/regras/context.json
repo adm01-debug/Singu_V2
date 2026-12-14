@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "549ccd0881330658e3e0d0f5a28ac28ea592e42e",
+  "sha": "a08704201faf810a8a668b12e44212fdf87f3e54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 17:41 UTC",
-  "files_total": 5031,
-  "code_files": 4510,
-  "code_lines": 629812
+  "generated_at": "2026-12-14 18:11 UTC",
+  "files_total": 5033,
+  "code_files": 4512,
+  "code_lines": 630116
  },
  "version": "1.3.2",
- "facts_hash": "681f4db903065520",
+ "facts_hash": "644bd89227cf65a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1497,
    ".tsx": 1489,
-   ".ts": 1295,
+   ".ts": 1297,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -191868,6 +191868,7 @@
     "component": "Forecasting",
     "tables_transitive": [
      "deal_forecasts",
+     "deals",
      "error_logs",
      "forecast_periods",
      "forecast_quota_settings",
@@ -191882,7 +191883,7 @@
     "rpc_transitive": [
      "seed_forecast_period"
     ],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -191890,6 +191891,7 @@
     "component": "ForecastingSetup",
     "tables_transitive": [
      "deal_forecasts",
+     "deals",
      "error_logs",
      "forecast_periods",
      "forecast_quota_settings",
@@ -191904,7 +191906,7 @@
     "rpc_transitive": [
      "seed_forecast_period"
     ],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -200506,6 +200508,10 @@
     "file": "src/hooks/useForecasting.ts"
    },
    {
+    "name": "useSyncPeriodDeals",
+    "file": "src/hooks/useForecasting.ts"
+   },
+   {
     "name": "useCreatePeriod",
     "file": "src/hooks/useForecasting.ts"
    },
@@ -204149,7 +204155,7 @@
   {
    "module": "src/hooks",
    "files": 673,
-   "lines": 87915,
+   "lines": 87991,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204609,8 +204615,8 @@
   },
   {
    "module": "src/lib",
-   "files": 150,
-   "lines": 12581,
+   "files": 152,
+   "lines": 12797,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -204656,11 +204662,11 @@
     "familyInfo.ts: FamiliaLegada, parseFamilyInfo, formatFamilyInfo, ParenteResumo, conjugeEFilhos, modeloFamiliaFicha360",
     "ficha360Formatters.ts: periodLabelShort",
     "filterProximosPassos.ts: scorePasso, filterAndSortPassos",
+    "forecastPipeline.ts: CategoriaForecast, NegocioDoPipeline, PeriodoForecast, LinhaDealForecast, categoriaPorProbabilidade, negocioAberto",
     "formatters.ts: toTitleCase, formatContactName, getContactInitials, pluralize, getScoreColor, getRelationshipScoreColor",
     "fuzzyDedup.ts: normalize, digitsOnly, similarity, DedupRecord, DuplicatePair, detectDuplicates",
     "graphPath.ts: GraphPathNode, GraphPathLink, shortestPath, pathLinkKeys",
-    "graphSnapshot.ts: snapshotGraphCanvas",
-    "groupInteractions.ts: GroupMode, GroupableInteraction, LocalTimelineEvent, LocalTimelineGroup, groupInteractions"
+    "graphSnapshot.ts: snapshotGraphCanvas"
    ],
    "docs": [
     "assinaturaDocumento.ts: VEND-024: contrato do envio de documento para assinatura. `document_signatures.document_id` é NOT NULL e o cliente vinha sem ele, então o INSERT falhava e nenhum documento saía. O HTML mesclado passa a ser registrado em `documents` antes da assinatura, e o envio só é dado como feito quando a edge se …",
@@ -204749,6 +204755,8 @@
     "src/lib/ficha360Formatters.ts",
     "src/lib/fileValidation.ts",
     "src/lib/filterProximosPassos.ts",
+    "src/lib/forecastPipeline.test.ts",
+    "src/lib/forecastPipeline.ts",
     "src/lib/formatters.ts",
     "src/lib/fuzzyDedup.ts",
     "src/lib/graphPath.test.ts",
@@ -204773,15 +204781,13 @@
     "src/lib/preserveScroll.ts",
     "src/lib/proactiveIntelligence.ts",
     "src/lib/prontidaoTrendMilestones.ts",
-    "src/lib/prontidaoWeightsHealth.ts",
-    "src/lib/providerGuard.ts",
-    "src/lib/proximoPassoDefaults.ts"
+    "src/lib/prontidaoWeightsHealth.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38730,
+   "lines": 38742,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -207033,6 +207039,10 @@
     ]
    },
    "deal_forecasts": {
+    "upsert": [
+     "src/hooks/useForecasting.ts",
+     "supabase/functions/forecast-analyzer/index.ts"
+    ],
     "select": [
      "src/hooks/useForecasting.ts",
      "supabase/functions/forecast-narrative/index.ts",
@@ -207041,9 +207051,6 @@
     ],
     "update": [
      "src/hooks/useForecasting.ts"
-    ],
-    "upsert": [
-     "supabase/functions/forecast-analyzer/index.ts"
     ]
    },
    "deal_room_activities": {
@@ -207115,6 +207122,7 @@
    "deals": {
     "select": [
      "src/hooks/useCompanyAgenda.ts",
+     "src/hooks/useForecasting.ts",
      "src/hooks/useOportunidades.ts",
      "src/hooks/useReportWidgets.ts",
      "src/hooks/useTeamDashboard.ts",
@@ -210498,11 +210506,16 @@
     "user_id"
    ],
    "deals": [
+    "closed_at",
     "company_id",
+    "contact_id",
     "id",
     "pipeline_stage",
+    "previsao_fechamento",
+    "probabilidade",
     "status",
     "titulo",
+    "updated_at",
     "user_id",
     "valor"
    ],
@@ -216197,7 +216210,15 @@
    },
    {
     "table": "deals",
+    "column": "closed_at"
+   },
+   {
+    "table": "deals",
     "column": "pipeline_stage"
+   },
+   {
+    "table": "deals",
+    "column": "previsao_fechamento"
    },
    {
     "table": "deals",
@@ -220169,6 +220190,11 @@
     "values": "added | removed | changed | equal"
    },
    {
+    "file": "src/lib/forecastPipeline.ts",
+    "name": "CategoriaForecast",
+    "values": "commit | best_case | pipeline"
+   },
+   {
     "file": "src/lib/groupInteractions.ts",
     "name": "GroupMode",
     "values": "by-contact | by-company"
@@ -224046,6 +224072,10 @@
     "msg": "Não autenticado"
    },
    {
+    "file": "src/hooks/useForecasting.ts",
+    "msg": "Período de forecast não encontrado"
+   },
+   {
     "file": "src/hooks/useForms.ts",
     "msg": "Erro ao alterar status de publicação"
    },
@@ -227684,6 +227714,22 @@
    {
     "file": "src/lib/fileValidation.ts",
     "text": "* Validação de magic bytes para garantir a integridade dos arquivos enviados."
+   },
+   {
+    "file": "src/lib/forecastPipeline.ts",
+    "text": "FNC-024: a tela de Forecasting nunca recebia negócio nenhum."
+   },
+   {
+    "file": "src/lib/forecastPipeline.ts",
+    "text": "* Status que significam negócio encerrado — os únicos que saem do forecast. */"
+   },
+   {
+    "file": "src/lib/forecastPipeline.ts",
+    "text": "* Probabilidade do negócio define a categoria, como no padrão de forecast:"
+   },
+   {
+    "file": "src/lib/forecastPipeline.ts",
+    "text": "* Negócio aberto = ainda não ganho nem perdido (status nulo conta como aberto). */"
    },
    {
     "file": "src/lib/logger.ts",
@@ -266399,6 +266445,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/forecastPipeline.ts",
+    "field": "status",
+    "value": "ganho",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/forecastPipeline.ts",
+    "field": "status",
+    "value": "won",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/prontidaoWeightsHealth.ts",
     "field": "status",
     "value": "zero",
@@ -267104,6 +267162,12 @@
     "file": "src/pages/Forecasting.tsx",
     "field": "status",
     "value": "open",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Forecasting.tsx",
+    "field": "status",
+    "value": "closed",
     "kind": "compara"
    },
    {
@@ -295581,6 +295645,34 @@
    {
     "file": "src/lib/externalSearchFilter.limits.test.ts",
     "name": "preserva frases com mais palavras quando a busca composta não foi solicitada"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "Pipeline de vendas no forecast (FNC-024)"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "categoria sai da probabilidade do negócio"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "negócio ganho ou perdido não entra no forecast"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "só entram negócios com previsão de fechamento dentro do período"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "soma o ganho do período pelo fechamento real, ignorando aberto e outro período"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "monta a linha com dono, período e valor do negócio"
+   },
+   {
+    "file": "src/lib/forecastPipeline.test.ts",
+    "name": "valor nulo vira zero e probabilidade fora de 0-100 é limitada"
    },
    {
     "file": "src/lib/graphPath.test.ts",
@@ -353729,6 +353821,7 @@
       "compara:src/hooks/useDealsAtRisk.ts",
       "compara:src/hooks/useReportWidgets.ts",
       "compara:src/lib/dealClosing.ts",
+      "compara:src/lib/forecastPipeline.ts",
       "compara:supabase/functions/mcp-server/index.ts",
       "filtra:src/hooks/useOportunidades.ts"
      ],
@@ -353844,6 +353937,7 @@
       "compara:src/components/forecasting/PeriodSelector.tsx",
       "compara:src/components/reports/widgets/ReportWidgets.tsx",
       "compara:src/hooks/useSupportTickets.ts",
+      "compara:src/pages/Forecasting.tsx",
       "compara:src/pages/Suporte.tsx",
       "escreve:src/hooks/useForecasting.ts"
      ],
@@ -353868,6 +353962,7 @@
       "compara:src/components/oportunidades/ListaOportunidades.tsx",
       "compara:src/components/pipeline/DealDetailDrawer.tsx",
       "compara:src/lib/dealClosing.ts",
+      "compara:src/lib/forecastPipeline.ts",
       "compara:supabase/functions/mcp-server/index.ts",
       "escreve:src/components/pipeline/DealDetailDrawer.tsx"
      ],
@@ -401398,7 +401493,17 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `closed_at` usada no código não existe no schema de `deals`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `pipeline_stage` usada no código não existe no schema de `deals`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `previsao_fechamento` usada no código não existe no schema de `deals`",
     "where": []
    },
    {
@@ -447600,7 +447705,7 @@
   },
   "src/hooks/useForecasting.ts": {
    "path": "src/hooks/useForecasting.ts",
-   "lines": 268,
+   "lines": 344,
    "exports": [
     "type ForecastCategory",
     "interface ForecastPeriod",
@@ -447609,6 +447714,7 @@
     "interface QuotaSettings",
     "function useForecastPeriods",
     "function useCurrentPeriod",
+    "function useSyncPeriodDeals",
     "function useCreatePeriod",
     "function useClosePeriod",
     "function useDealForecasts",
@@ -447628,6 +447734,22 @@
     {
      "table": "forecast_periods",
      "op": "select"
+    },
+    {
+     "table": "forecast_periods",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    },
+    {
+     "table": "deal_forecasts",
+     "op": "upsert"
+    },
+    {
+     "table": "forecast_periods",
+     "op": "update"
     },
     {
      "table": "forecast_periods",
@@ -447667,6 +447789,20 @@
      "status",
      "user_id"
     ],
+    "deals": [
+     "closed_at",
+     "company_id",
+     "contact_id",
+     "id",
+     "pipeline_stage",
+     "previsao_fechamento",
+     "probabilidade",
+     "status",
+     "titulo",
+     "updated_at",
+     "user_id",
+     "valor"
+    ],
     "deal_forecasts": [
      "id",
      "period_id",
@@ -447689,7 +447825,8 @@
    ],
    "errors": [
     "Erro: ${parseApiError(e)}",
-    "Não autenticado"
+    "Não autenticado",
+    "Período de forecast não encontrado"
    ],
    "enums": [
     {
@@ -447727,6 +447864,7 @@
    "hooks": [
     "useForecastPeriods",
     "useCurrentPeriod",
+    "useSyncPeriodDeals",
     "useCreatePeriod",
     "useClosePeriod",
     "useDealForecasts",
@@ -463861,6 +463999,60 @@
     }
    ]
   },
+  "src/lib/forecastPipeline.test.ts": {
+   "path": "src/lib/forecastPipeline.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "Pipeline de vendas no forecast (FNC-024)",
+    "categoria sai da probabilidade do negócio",
+    "negócio ganho ou perdido não entra no forecast",
+    "só entram negócios com previsão de fechamento dentro do período",
+    "soma o ganho do período pelo fechamento real, ignorando aberto e outro período",
+    "monta a linha com dono, período e valor do negócio",
+    "valor nulo vira zero e probabilidade fora de 0-100 é limitada"
+   ]
+  },
+  "src/lib/forecastPipeline.ts": {
+   "path": "src/lib/forecastPipeline.ts",
+   "lines": 131,
+   "exports": [
+    "type CategoriaForecast",
+    "interface NegocioDoPipeline",
+    "interface PeriodoForecast",
+    "interface LinhaDealForecast",
+    "function categoriaPorProbabilidade",
+    "function negocioAberto",
+    "function negociosDoPeriodo",
+    "function somarGanhosDoPeriodo",
+    "function montarForecastsDoPeriodo"
+   ],
+   "enums": [
+    {
+     "name": "CategoriaForecast",
+     "values": "commit | best_case | pipeline"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ganho",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "won",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "FNC-024: a tela de Forecasting nunca recebia negócio nenhum.",
+    "* Status que significam negócio encerrado — os únicos que saem do forecast. */",
+    "* Probabilidade do negócio define a categoria, como no padrão de forecast:",
+    "* Negócio aberto = ainda não ganho nem perdido (status nulo conta como aberto). */"
+   ],
+   "doc": "FNC-024: a tela de Forecasting nunca recebia negócio nenhum. `deal_forecasts` só era gravada pela análise de IA, e a análise de IA só recebia o que já estava em `deal_forecasts` — ciclo fechado: com a tabela vazia a tela ficava vazia para sempre e o botão \"Re-analisar\" desabilitado. Este módulo mont …"
+  },
   "src/lib/formatters.ts": {
    "path": "src/lib/formatters.ts",
    "lines": 246,
@@ -467594,7 +467786,7 @@
   },
   "src/pages/Forecasting.tsx": {
    "path": "src/pages/Forecasting.tsx",
-   "lines": 117,
+   "lines": 129,
    "exports": [
     "function Forecasting"
    ],
@@ -467602,6 +467794,11 @@
     {
      "field": "status",
      "value": "open",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "closed",
      "kind": "compara"
     }
    ]
@@ -493812,10 +494009,22 @@
   }
  },
  "git": {
-  "sha": "549ccd0881330658e3e0d0f5a28ac28ea592e42e",
+  "sha": "a08704201faf810a8a668b12e44212fdf87f3e54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "a087042",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)",
+    "files": [
+     "src/hooks/useForecasting.ts",
+     "src/lib/forecastPipeline.test.ts",
+     "src/lib/forecastPipeline.ts",
+     "src/pages/Forecasting.tsx"
+    ]
+   },
    {
     "sha": "549ccd0",
     "date": "2026-12-14",
@@ -494154,15 +494363,6 @@
     "files": [
      "src/hooks/useMeuDia.ts"
     ]
-   },
-   {
-    "sha": "c4a3515",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)",
-    "files": [
-     "supabase/migrations/20261213185500_cron_relatorios_agendados.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -494173,6 +494373,22 @@
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     2
+   ],
+   [
+    "src/hooks/useForecasting.ts",
+    1
+   ],
+   [
+    "src/lib/forecastPipeline.test.ts",
+    1
+   ],
+   [
+    "src/lib/forecastPipeline.ts",
+    1
+   ],
+   [
+    "src/pages/Forecasting.tsx",
+    1
    ],
    [
     "src/hooks/useAutomationRules.ts",
@@ -494228,22 +494444,6 @@
    ],
    [
     "supabase/functions/external-data/actor-writes_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-data/mutations.ts",
-    1
-   ],
-   [
-    "src/hooks/useTerritoryOptimization.ts",
-    1
-   ],
-   [
-    "src/pages/TerritoryOptimization.tsx",
-    1
-   ],
-   [
-    "supabase/functions/territory-optimization/index.ts",
     1
    ]
   ]

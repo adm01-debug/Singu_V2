@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `549ccd0881` · branch `main` · 2026-12-14 17:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a08704201f` · branch `main` · 2026-12-14 18:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1902,7 +1902,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
+| `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Forecasting.tsx`<br>… +1 |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
 | … +247 linhas — lista completa em `context.json` | | | |
 
@@ -2181,6 +2181,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DealRiskLevel | healthy \| attention \| high | `src/lib/deal-risk-constants.ts` |
 | DealOutcome | won \| lost | `src/lib/dealClosing.ts` |
 | DiffStatus | added \| removed \| changed \| equal | `src/lib/entityDiff.ts` |
+| CategoriaForecast | commit \| best_case \| pipeline | `src/lib/forecastPipeline.ts` |
 | GroupMode | by-contact \| by-company | `src/lib/groupInteractions.ts` |
 | IntelExportFormat | csv \| json \| tsv \| markdown | `src/lib/intelExportUniversal.ts` |
 | INTEL_STORAGE_KEYS | 'intel-bookmarks-v1', 'intel-saved-views-v1', 'intel-density-v1', 'intel-pres-v1', 'intel-snapshots-v1', 'intel-ask-history', 'intel-graph-layout-v1', | `src/lib/intelHealth.ts` |
@@ -2209,8 +2210,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TriggerCategoryTab | all \| urgency \| social_proof \| scarcity \| authority \| reciprocity \| commitment \| liking | `src/lib/tab-utils.ts` |
 | EITabWithHistory | overview \| pillars \| sales \| history | `src/lib/tab-utils.ts` |
 | MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
-| PerfilDisc | D \| I \| S \| C | `src/lib/triggerPlaybook.ts` |
-| … +114 linhas — lista completa em `context.json` | | |
+| … +115 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -6465,7 +6465,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1076 linhas — lista completa em `context.json` | |
+| … +1077 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6509,7 +6509,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5248 testes em 455 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5255 testes em 456 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6746,6 +6746,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/whatsappEEndereco.test.ts` | 7 | validarMensagemWhatsapp · normaliza campos vazios para null e apara o texto · aceita mídia https, contato e id · endereço principal … |
 | `src/hooks/dashboard/__tests__/topCompanies.test.ts` | 7 | calcularTopCompanies (CORE-052) · ordena por interacoes e soma contatos e score por empresa · ignora interacao de contato que nao pertence a nenhuma empresa carregada · ignora contato cuja empresa nao esta na lista carregada … |
 | `src/lib/errorReporting.unload.test.ts` | 7 | Envio final autenticado de erros · inicia o envio em segundo plano sem consultar a sessão nem repetir no fechamento · descarta erros anteriores ao login sem descartar os capturados após autenticar · descarta lote anônimo se o login acontece durante a consulta da sessão … |
+| `src/lib/forecastPipeline.test.ts` | 7 | Pipeline de vendas no forecast (FNC-024) · categoria sai da probabilidade do negócio · negócio ganho ou perdido não entra no forecast · só entram negócios com previsão de fechamento dentro do período … |
 | `src/lib/__tests__/uxSignals.test.ts` | 7 | uxSignals · resume a busca sem expor o termo digitado · reconhece prefixo de escopo conhecido · prefere data-testid e id para identificar o elemento clicado … |
 | `src/lib/insights/__tests__/pickTopPassages.test.ts` | 7 | pickTopPassages · retorna até MAX_TOTAL_CAP itens mesmo com totalCap maior · é determinística: mesma entrada → mesma saída · aplica round-robin entre fontes (distribui antes de aprofundar) … |
 | `src/types/__tests__/relacionamento.test.ts` | 7 | Perfil DISC derivado do placar · para %o devolve primário %s, secundário %s e combinado %s · resolve empate total na ordem D, I, S, C, sem depender da ordem do objeto · só devolve letras que o CHECK de produção aceita … |
@@ -6812,8 +6813,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
-| `src/hooks/__tests__/useFocusTrap.test.tsx` | 5 | useFocusTrap · prende o Tab no ultimo elemento e volta ao primeiro · Shift+Tab no primeiro volta ao ultimo · Escape chama onEscape … |
-| … +155 linhas — lista completa em `context.json` | | |
+| … +156 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7337,6 +7337,10 @@ _nenhum item encontrado_
 | * Erro de validação de regra de negócio: a mensagem já está em português e pode ir direto ao usuário. */ | `src/lib/erroDeRegra.ts` |
 | Patterns that identify internal technical error messages that must not reach users. | `src/lib/errorMessages.ts` |
 | * Validação de magic bytes para garantir a integridade dos arquivos enviados. | `src/lib/fileValidation.ts` |
+| FNC-024: a tela de Forecasting nunca recebia negócio nenhum. | `src/lib/forecastPipeline.ts` |
+| * Status que significam negócio encerrado — os únicos que saem do forecast. */ | `src/lib/forecastPipeline.ts` |
+| * Probabilidade do negócio define a categoria, como no padrão de forecast: | `src/lib/forecastPipeline.ts` |
+| * Negócio aberto = ainda não ganho nem perdido (status nulo conta como aberto). */ | `src/lib/forecastPipeline.ts` |
 | Em prod, persistimos apenas se for aviso importante ou erro | `src/lib/logger.ts` |
 | dá InvalidStateError. Cancela e refaz com a chave atual; a permissão já concedida é mantida (sem novo prompt). | `src/lib/pushNotifications.ts` |
 | * Migra em silêncio quem já tem permissão e uma assinatura criada com outra chave VAPID. Barato: só olha a assinatura local. | `src/lib/pushNotifications.ts` |
@@ -7347,8 +7351,4 @@ _nenhum item encontrado_
 | * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
 | * Mapa rota -> permissao da matriz RBAC (`permissions` x `role_permissions`). | `src/lib/routePermissions.ts` |
 | de permissao. O parametro `userRoles` segue na assinatura porque o chamador ja o | `src/lib/routePermissions.ts` |
-| `@` sozinho: nenhuma busca, apenas as opções de prefixo. | `src/lib/searchPrefixes.ts` |
-| porque `existing` deve ser todos os presets já salvos. | `src/lib/searchPresetTransport.ts` |
-| @param length Comprimento mínimo 32 caracteres | `src/lib/secretRotation.ts` |
-| * Limite total de passagens retornadas. Sempre clampado em [1, MAX_TOTAL_CAP]. */ | `src/lib/insights/pickTopPassages.ts` |
-| … +320 linhas — lista completa em `context.json` | |
+| … +324 linhas — lista completa em `context.json` | |

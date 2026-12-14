@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 219,
+ "total": 220,
  "por_camada": {
   "config": 1,
   "data": 47,
   "domain": 10,
   "integrations": 3,
-  "lib": 97,
+  "lib": 98,
   "python": 56,
   "store": 1,
   "stores": 4
@@ -5039,6 +5039,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/forecastPipeline.ts",
+   "camada": "lib",
+   "exports": [
+    "CategoriaForecast",
+    "LinhaDealForecast",
+    "NegocioDoPipeline",
+    "PeriodoForecast",
+    "categoriaPorProbabilidade",
+    "montarForecastsDoPeriodo",
+    "negocioAberto",
+    "negociosDoPeriodo",
+    "somarGanhosDoPeriodo"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/formatters.ts",
    "camada": "lib",
    "exports": [
@@ -5566,7 +5597,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 217,
+   "usado_por": 218,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
