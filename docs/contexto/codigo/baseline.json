@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "39558d8dbbbe6bd49ec6888b5a7773ce310cd15e",
+  "commit": "968e5c23709d905a03538a992bbba1feb7639969",
   "branch": "main",
-  "data_commit": "2026-12-14T02:57:45Z",
+  "data_commit": "2026-12-14T07:54:34-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "968e5c2",
+    "data": "2026-12-14",
+    "assunto": "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)"
+   },
+   {
+    "sha": "9455e56",
+    "data": "2026-12-14",
+    "assunto": "docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)"
+   },
    {
     "sha": "39558d8",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "4d89c32",
     "data": "2026-12-13",
     "assunto": "fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)"
-   },
-   {
-    "sha": "c7c0fe7",
-    "data": "2026-12-13",
-    "assunto": "fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)"
-   },
-   {
-    "sha": "4481155",
-    "data": "2026-12-13",
-    "assunto": "chore: remove o toggle de densidade legado (substituído pelo global) (#715)"
    }
   ],
-  "arquivos_mudados_7d": 1344,
+  "arquivos_mudados_7d": 1349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4914,
+  "arquivos_total": 4919,
   "arquivos_codigo": 3008,
-  "linhas_codigo": 526934,
+  "linhas_codigo": 527103,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -327,7 +327,7 @@
   "testes": 495,
   "workflows": 14,
   "scripts": 351,
-  "docs_md": 189
+  "docs_md": 193
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 671,
-   "linhas": 87307
+   "linhas": 87361
   },
   "src/integrations": {
    "arquivos": 3,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38582
+   "linhas": 38697
   },
   "src/store": {
    "arquivos": 1,
@@ -857,6 +857,10 @@
    "linhas": 740
   },
   {
+   "arquivo": "src/pages/Parceiros.tsx",
+   "linhas": 702
+  },
+  {
    "arquivo": "src/data/triggersAdvancedData.ts",
    "linhas": 691
   },
@@ -899,10 +903,6 @@
   {
    "arquivo": "src/data/sleightOfMouth.ts",
    "linhas": 612
-  },
-  {
-   "arquivo": "src/data/cognitiveBiasesData.ts",
-   "linhas": 609
   }
  ],
  "qualidade": {
@@ -1230,8 +1230,7 @@
    "scripts/hardening/check-indexes-overlapped.sql",
    "scripts/hardening/check-indexes-unused.sql",
    "scripts/hardening/check-publication-without-pk.sql",
-   "scripts/hardening/check-replication-config.sql",
-   "scripts/hardening/check-security-definer-search-path.sql"
+   "scripts/hardening/check-replication-config.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",

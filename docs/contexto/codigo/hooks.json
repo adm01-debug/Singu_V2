@@ -9796,10 +9796,11 @@
    "hooks_exportados": [
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
+    "useParceiroHistoricoAvaliacoes",
     "useParceiroRanking",
     "useParceiroResumo"
    ],
-   "linhas": 310,
+   "linhas": 364,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

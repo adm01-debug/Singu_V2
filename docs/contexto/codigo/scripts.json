@@ -1155,7 +1155,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/hardening/check-tables-without-pk.sql",

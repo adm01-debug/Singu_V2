@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "39558d8dbbbe6bd49ec6888b5a7773ce310cd15e",
+  "sha": "968e5c23709d905a03538a992bbba1feb7639969",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 02:59 UTC",
-  "files_total": 5020,
+  "generated_at": "2026-12-14 10:59 UTC",
+  "files_total": 5025,
   "code_files": 4504,
-  "code_lines": 628407
+  "code_lines": 628576
  },
  "version": "1.3.2",
- "facts_hash": "9ce7ac2dc0c85672",
+ "facts_hash": "befe903d0816d563",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201338,6 +201338,10 @@
     "file": "src/hooks/useParceiros.ts"
    },
    {
+    "name": "useParceiroHistoricoAvaliacoes",
+    "file": "src/hooks/useParceiros.ts"
+   },
+   {
     "name": "useBuscaParceiros",
     "file": "src/hooks/useParceirosRotinas.ts"
    },
@@ -204121,7 +204125,7 @@
   {
    "module": "src/hooks",
    "files": 671,
-   "lines": 87307,
+   "lines": 87361,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204753,7 +204757,7 @@
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38582,
+   "lines": 38697,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -452206,7 +452210,7 @@
   },
   "src/hooks/useParceiros.ts": {
    "path": "src/hooks/useParceiros.ts",
-   "lines": 310,
+   "lines": 364,
    "exports": [
     "type TipoParceiro",
     "type Percentual",
@@ -452215,6 +452219,7 @@
     "interface ParceiroQualidadeRow",
     "interface ParceiroEstadoRow",
     "interface ParceiroRankingRow",
+    "interface ParceiroHistoricoRow",
     "interface ParceiroFilaRow",
     "const PARCEIRO_CONFIG",
     "function totalDoParceiro",
@@ -452225,7 +452230,8 @@
     "function useParceiroFilaHomologacao",
     "interface ParceiroControleRow",
     "const SITUACOES_HOMOLOGACAO",
-    "function useParceiroControleHomologacao"
+    "function useParceiroControleHomologacao",
+    "function useParceiroHistoricoAvaliacoes"
    ],
    "enums": [
     {
@@ -452267,7 +452273,8 @@
     "useParceiroResumo",
     "useParceiroRanking",
     "useParceiroFilaHomologacao",
-    "useParceiroControleHomologacao"
+    "useParceiroControleHomologacao",
+    "useParceiroHistoricoAvaliacoes"
    ],
    "calc_fns": [
     {
@@ -467954,7 +467961,7 @@
   },
   "src/pages/Parceiros.tsx": {
    "path": "src/pages/Parceiros.tsx",
-   "lines": 587,
+   "lines": 702,
    "exports": [
     "function Parceiros"
    ],
@@ -493275,10 +493282,33 @@
   }
  },
  "git": {
-  "sha": "39558d8dbbbe6bd49ec6888b5a7773ce310cd15e",
+  "sha": "968e5c23709d905a03538a992bbba1feb7639969",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "968e5c2",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)",
+    "files": [
+     "src/hooks/useParceiros.ts",
+     "src/pages/Parceiros.tsx"
+    ]
+   },
+   {
+    "sha": "9455e56",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+     "docs/auditoria/atualizacao-2026-12-14/02_RESOLVIDOS_DESDE_0512.md",
+     "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md",
+     "docs/auditoria/atualizacao-2026-12-14/README.md",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "39558d8",
     "date": "2026-12-13",
@@ -493671,34 +493701,12 @@
      "src/lib/marketingInvestimento.ts",
      "src/pages/MarketingHub.tsx"
     ]
-   },
-   {
-    "sha": "33771af",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(types): elimina os ultimos any do frontend (FRON-125) (#684)",
-    "files": [
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "src/components/dashboard/tabs/OverviewTab.tsx",
-     "src/components/forms/ContactForm.tsx",
-     "src/components/forms/contact-form/ContactFormTabs.tsx",
-     "src/components/forms/contact-form/contactFormSchema.ts"
-    ]
-   },
-   {
-    "sha": "6197159",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): reload da sessao gravada sobrevive ao webkit abortar a navegacao (#688)",
-    "files": [
-     "e2e/support/auth.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    6
+    5
    ],
    [
     "src/hooks/__tests__/useDashboardStats.test.tsx",
@@ -493719,6 +493727,34 @@
    [
     "docs/lacunas/E_contratos_front_backend.md",
     2
+   ],
+   [
+    "src/hooks/useParceiros.ts",
+    1
+   ],
+   [
+    "src/pages/Parceiros.tsx",
+    1
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+    1
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/02_RESOLVIDOS_DESDE_0512.md",
+    1
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md",
+    1
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/README.md",
+    1
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    1
    ],
    [
     "scripts/docs/citacoes-baseline.json",
@@ -493746,34 +493782,6 @@
    ],
    [
     "src/components/crm/behavior/DecisionMakingSubTab.tsx",
-    1
-   ],
-   [
-    "src/components/crm/behavior/InfluencePowerSubTab.tsx",
-    1
-   ],
-   [
-    "src/components/crm/behavior/MotivationsSubTab.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/your-day/FollowUpItem.tsx",
-    1
-   ],
-   [
-    "src/components/docs/TechTooltip.tsx",
-    1
-   ],
-   [
-    "src/components/feedback/ContextualHelp.tsx",
-    1
-   ],
-   [
-    "src/components/feedback/ContextualLoader.tsx",
-    1
-   ],
-   [
-    "src/components/feedback/EmptyStateIllustrations.tsx",
     1
    ]
   ]

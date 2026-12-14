@@ -4077,6 +4077,7 @@
     "useNavigate",
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
+    "useParceiroHistoricoAvaliacoes",
     "useParceiroRanking",
     "useParceiroResumo",
     "useParceirosParaAvaliar",
@@ -4095,6 +4096,7 @@
     "useHomologarParceiro",
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
+    "useParceiroHistoricoAvaliacoes",
     "useParceiroRanking",
     "useParceiroResumo",
     "useParceirosParaAvaliar",
@@ -26493,6 +26495,7 @@
     "useMemo",
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
+    "useParceiroHistoricoAvaliacoes",
     "useParceiroRanking",
     "useParceiroResumo",
     "useQuery",
@@ -26501,6 +26504,7 @@
    "hooks_locais": [
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
+    "useParceiroHistoricoAvaliacoes",
     "useParceiroRanking",
     "useParceiroResumo"
    ],

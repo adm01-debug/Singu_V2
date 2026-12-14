@@ -21107,11 +21107,12 @@
     "Parceiros"
    ],
    "export_default": "Parceiros",
-   "linhas": 587,
+   "linhas": 702,
    "dominio": "pages",
    "hooks_locais": [
     "useParceiroControleHomologacao",
     "useParceiroFilaHomologacao",
+    "useParceiroHistoricoAvaliacoes",
     "useParceiroRanking",
     "useParceiroResumo"
    ],
