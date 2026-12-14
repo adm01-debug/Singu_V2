@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import Insights from './Insights';
 
 const api = vi.hoisted(() => ({ from: vi.fn(), invoke: vi.fn() }));
@@ -19,7 +20,7 @@ vi.mock('@/components/layout/Header', () => ({ Header: () => null }));
 vi.mock('@/components/navigation/SmartBreadcrumbs', () => ({ SmartBreadcrumbs: () => null }));
 vi.mock('@/components/triggers/PortfolioCompatibilityReport', () => ({ PortfolioCompatibilityReport: () => null }));
 vi.mock('@/components/triggers/CompatibilityAlertsList', () => ({ CompatibilityAlertsList: () => null }));
-vi.mock('@/components/carnegie', () => ({ CarnegieDashboard: () => null, CarnegieExtendedLibrary: () => null }));
+vi.mock('@/components/carnegie', () => ({ CarnegieDashboard: () => <div data-testid="carnegie" />, CarnegieExtendedLibrary: () => null }));
 vi.mock('./insights/InsightsContent', () => ({
   InsightsContent: ({ insights }: { insights: Array<{ title: string }> }) => (
     <div data-testid="lista">{insights.map((i) => i.title).join('|')}</div>
@@ -37,12 +38,14 @@ function tabela(linhas: unknown[]) {
   return chain;
 }
 
-function renderizar() {
+function renderizar(url = '/insights') {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={client}>
-      <Insights />
-    </QueryClientProvider>,
+    <MemoryRouter initialEntries={[url]}>
+      <QueryClientProvider client={client}>
+        <Insights />
+      </QueryClientProvider>
+    </MemoryRouter>,
   );
 }
 
@@ -78,5 +81,17 @@ describe('Tela de Insights: geração de IA só sob demanda', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Gerar Novos Insights/ }));
     await waitFor(() => expect(api.invoke).toHaveBeenCalledTimes(1));
     expect(api.invoke.mock.calls[0][0]).toBe('generate-insights');
+  });
+
+  it('abre a aba Carnegie pelo link ?tab=carnegie ("Ver Todos" do painel do contato)', async () => {
+    renderizar('/insights?tab=carnegie');
+    expect(await screen.findByTestId('carnegie')).toBeInTheDocument();
+    expect(screen.queryByTestId('lista')).not.toBeInTheDocument();
+  });
+
+  it('sem ?tab abre a aba Insights IA', async () => {
+    renderizar();
+    expect(await screen.findByTestId('lista')).toBeInTheDocument();
+    expect(screen.queryByTestId('carnegie')).not.toBeInTheDocument();
   });
 });
