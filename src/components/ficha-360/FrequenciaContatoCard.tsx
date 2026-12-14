@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils';
 import type { ContactView360 } from '@/hooks/useContactView360';
 
 interface Intelligence {
-  best_channel?: string;
-  best_time?: string;
+  best_channel?: string | null;
+  best_time?: string | null;
   days_without_contact?: number;
 }
 
