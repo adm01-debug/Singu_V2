@@ -6819,7 +6819,7 @@ Gerado em 2026-12-05 · base `main` 41f8583 · banco de produção `pgxfvjmuubtb
 ### FRON-112 · [baixo] Feature Spotlight (descoberta de funcionalidades)
 - Fontes: FUNCIONALIDADES_SISTEMA.md:375, docs/lacunas/MATRIZ_RECONCILIADA_20261012_SEGURANCA.md:114
 - Status declarado nos docs: CONFLITO: FUNCIONALIDADES diz implementado; MATRIZ FUNC-05 diz abandonado/MORTO
-- Evidência: grep: FeatureSpotlight é importado em src/pages/ContatoDetalhe.tsx:46 e renderizado em :204-218. É o único uso fora do barrel src/components/feedback/index.ts:38. A MATRIZ FUNC-05 ('MORTO') está desatualizada.
+- Evidência: grep: FeatureSpotlight é importado em src/pages/ContatoDetalhe.tsx:46 e renderizado em :204-218. É o único uso fora do barrel src/components/feedback/index.ts:6. A MATRIZ FUNC-05 ('MORTO') está desatualizada.
 
 ### FRON-113 · [baixo] Autosave/rascunho de formulários (useFormDraft)
 - Fontes: FUNCIONALIDADES_SISTEMA.md:375, docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md:437
