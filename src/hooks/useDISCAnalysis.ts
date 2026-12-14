@@ -150,7 +150,7 @@ export function useDISCAnalysis(contactId?: string): UseDISCAnalysisReturn {
           secondary_profile: secondary,
           blend_profile: blend,
           confidence: detection.confidence,
-          analysis_source: 'behavior_tracking',
+          analysis_source: 'interaction',
           detected_keywords: detection.keywords,
           detected_phrases: detection.phrases,
           behavior_indicators: behaviorIndicators,
