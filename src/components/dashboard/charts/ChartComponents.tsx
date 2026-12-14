@@ -1,4 +1,4 @@
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, ChartPie as ChartIcon } from 'lucide-react';
 import type { PeriodComparison } from './ChartDataUtils';
 
 interface CustomTooltipProps {
@@ -47,3 +47,19 @@ export const ComparisonBadge = ({ comparison, label }: { comparison: PeriodCompa
     </div>
   );
 };
+
+/** Contagem simples: usada quando a comparação com o período anterior não tem série histórica. */
+export const CountBadge = ({ value, label }: { value: number; label: string }) => (
+  <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium text-muted-foreground bg-muted">
+    <span className="font-semibold text-foreground">{value}</span>
+    <span>{label}</span>
+  </div>
+);
+
+/** Estado do card quando a base não tem linhas para o período: nada de série inventada. */
+export const EmptyChartState = ({ message, className = 'h-[260px]' }: { message: string; className?: string }) => (
+  <div className={`${className} flex flex-col items-center justify-center gap-2 text-center text-muted-foreground`}>
+    <ChartIcon className="w-6 h-6" aria-hidden="true" />
+    <p className="text-sm">{message}</p>
+  </div>
+);

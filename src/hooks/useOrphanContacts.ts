@@ -2,9 +2,11 @@ import { useQuery } from '@tanstack/react-query';
 import { callExternalRpc } from '@/lib/externalData';
 import { useAuth } from '@/hooks/useAuth';
 
+// get_orphan_contacts devolve (contact_id, nome, created_at).
 interface OrphanContact {
   id?: string;
   contact_id?: string;
+  nome?: string;
   first_name?: string;
   last_name?: string;
   full_name?: string;

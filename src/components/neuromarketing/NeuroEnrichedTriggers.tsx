@@ -8,6 +8,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { 
+  BRAIN_EDUCATION,
+  STIMULUS_EDUCATION,
+  CHEMICAL_EDUCATION,
+} from '@/data/neuroEducation';
+import { 
   Brain,
   Heart,
   AlertTriangle,
@@ -135,6 +140,8 @@ const NeuroEnrichedTriggers = ({ discProfile, showAll = false }: NeuroEnrichedTr
                         <TooltipContent>
                           <p className="font-medium">{BRAIN_SYSTEM_INFO[trigger.neuroMapping.brainSystem].namePt}</p>
                           <p className="text-xs max-w-xs">{BRAIN_SYSTEM_INFO[trigger.neuroMapping.brainSystem].decisionRole}</p>
+                          <p className="text-xs max-w-xs mt-1 text-muted-foreground">{BRAIN_EDUCATION[trigger.neuroMapping.brainSystem].science}</p>
+                          <p className="text-xs max-w-xs mt-1">{BRAIN_EDUCATION[trigger.neuroMapping.brainSystem].salesTip}</p>
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
@@ -153,6 +160,8 @@ const NeuroEnrichedTriggers = ({ discProfile, showAll = false }: NeuroEnrichedTr
                         <TooltipContent>
                           <p className="font-medium">{PRIMAL_STIMULUS_INFO[trigger.neuroMapping.primaryStimulus].namePt}</p>
                           <p className="text-xs max-w-xs">{PRIMAL_STIMULUS_INFO[trigger.neuroMapping.primaryStimulus].descriptionPt}</p>
+                          <p className="text-xs max-w-xs mt-1 text-muted-foreground">{STIMULUS_EDUCATION[trigger.neuroMapping.primaryStimulus].science}</p>
+                          <p className="text-xs max-w-xs mt-1">{STIMULUS_EDUCATION[trigger.neuroMapping.primaryStimulus].example}</p>
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
@@ -171,6 +180,8 @@ const NeuroEnrichedTriggers = ({ discProfile, showAll = false }: NeuroEnrichedTr
                         <TooltipContent>
                           <p className="font-medium">{NEUROCHEMICAL_INFO[trigger.neuroMapping.neurochemical].namePt}</p>
                           <p className="text-xs max-w-xs">{NEUROCHEMICAL_INFO[trigger.neuroMapping.neurochemical].salesApplication}</p>
+                          <p className="text-xs max-w-xs mt-1 text-muted-foreground">{CHEMICAL_EDUCATION[trigger.neuroMapping.neurochemical].function}</p>
+                          <p className="text-xs max-w-xs mt-1">{CHEMICAL_EDUCATION[trigger.neuroMapping.neurochemical].trigger}</p>
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>

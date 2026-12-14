@@ -49,12 +49,16 @@ function KpiCard({
 }
 
 export default function TerritoryOptimization() {
-  const { data, isLoading, isFetching, refetch } = useTerritoryOptimization();
+  const { data, isLoading, isFetching, isError, refetch } = useTerritoryOptimization();
   const qc = useQueryClient();
 
   const handleRefresh = async () => {
     await qc.invalidateQueries({ queryKey: ['territory-optimization'] });
-    await refetch();
+    const result = await refetch();
+    if (result.error) {
+      toast.error('Não foi possível atualizar a análise de territórios');
+      return;
+    }
     toast.success('Análise atualizada');
   };
 
@@ -90,8 +94,24 @@ export default function TerritoryOptimization() {
           </Button>
         </div>
 
-        {/* ─── Loading ─── */}
-        {isLoading || !data ? (
+        {/* ─── Erro ─── */}
+        {isError ? (
+          <Card className="border-destructive/40">
+            <CardContent className="p-6 flex flex-col items-start gap-3">
+              <div className="flex items-center gap-2 font-medium text-destructive">
+                <AlertTriangle className="h-5 w-5" />
+                Não foi possível carregar a análise de territórios
+              </div>
+              <p className="text-sm text-muted-foreground">
+                A análise de otimização respondeu com erro. Tente novamente em instantes.
+              </p>
+              <Button onClick={() => refetch()} variant="outline" size="sm" disabled={isFetching}>
+                <RefreshCw className={`h-4 w-4 mr-1.5 ${isFetching ? 'animate-spin' : ''}`} />
+                Tentar novamente
+              </Button>
+            </CardContent>
+          </Card>
+        ) : isLoading || !data ? (
           <div className="space-y-4">
             <Skeleton className="h-28 w-full" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

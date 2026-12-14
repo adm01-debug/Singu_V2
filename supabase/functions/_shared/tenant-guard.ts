@@ -62,6 +62,20 @@ export function enforceTenantIdentity(value: unknown, userId: string): unknown {
   return root;
 }
 
+/**
+ * Remove as chaves de dono de um payload de update.
+ *
+ * A-014: campos como `user_id`/`owner_id`/`created_by` não são de tela. Nas
+ * rotas em que o payload passa direto (tabelas filhas por relação e as que
+ * deixam a RLS decidir), o cliente conseguia trocar o dono do registro. Aqui
+ * a chave some do update — a linha mantém o dono que já tinha.
+ */
+export function stripTenantIdentity(value: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(value).filter(([key]) => !TENANT_ID_KEYS.has(key)),
+  );
+}
+
 export function getRelationScope(table: string): RelationScope | null {
   return RELATION_SCOPES.get(table) ?? null;
 }
