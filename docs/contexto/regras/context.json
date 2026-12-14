@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be0becd131ed4f9480ab388c95e0d45730c2141d",
+  "sha": "549ccd0881330658e3e0d0f5a28ac28ea592e42e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 16:44 UTC",
+  "generated_at": "2026-12-14 17:41 UTC",
   "files_total": 5031,
   "code_files": 4510,
-  "code_lines": 629597
+  "code_lines": 629812
  },
  "version": "1.3.2",
- "facts_hash": "f1813e6ced5bc206",
+ "facts_hash": "681f4db903065520",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204149,7 +204149,7 @@
   {
    "module": "src/hooks",
    "files": 673,
-   "lines": 87910,
+   "lines": 87915,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -205165,7 +205165,7 @@
   {
    "module": "supabase/functions",
    "files": 248,
-   "lines": 39142,
+   "lines": 39352,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -205324,7 +205324,7 @@
     "aiGatewayBudget.ts: AiBudgetDecision, checkAiGatewayBudget",
     "aiGatewayLogger.ts: AiGatewayStatus, LogAiGatewayCallInput, logAiGatewayCall, withAiGatewayMetrics",
     "auth.ts: timingSafeStringEqual, corsHeaders, scopedCorsHeaders, resolveCors, authenticateRequest, jsonError",
-    "automation-runner.ts: ActionOutcome, ExecutionSummary, runAutomationRules, stageLabel",
+    "automation-runner.ts: ActionOutcome, ExecutionSummary, JANELA_PADRAO_HORAS, JANELA_MAXIMA_HORAS, janelaDeRecorrenciaHoras, chaveExecucao",
     "automation.ts: AutomationCondition, AutomationAction, AutomationRule, ContactSnapshot, AutomationEvent, triggerMatches",
     "best-effort-write.ts: bestEffortWrite",
     "carteira-admin-schema.ts: TIPOS_GRUPO, AcaoSchema, Acao",
@@ -205955,7 +205955,8 @@
    },
    "automation_logs": {
     "select": [
-     "src/hooks/useAutomationRules.ts"
+     "src/hooks/useAutomationRules.ts",
+     "supabase/functions/_shared/automation-runner.ts"
     ],
     "insert": [
      "supabase/functions/_shared/automation-runner.ts"
@@ -223194,7 +223195,7 @@
    },
    {
     "file": "src/hooks/useAutomationRules.ts",
-    "msg": "${evaluated} automação(ões) executada(s), ${failed} com erro."
+    "msg": "${executadas} automação(ões) executada(s), ${failed} com erro."
    },
    {
     "file": "src/hooks/useAutomationRules.ts",
@@ -227041,6 +227042,10 @@
     "text": "A regra é avaliada no backend (`automation-runner`), que aplica as ações,"
    },
    {
+    "file": "src/hooks/useAutomationRules.ts",
+    "text": "MARK-002: a regra casou, mas já rodou para este contato na janela."
+   },
+   {
     "file": "src/hooks/useBarramento.ts",
     "text": "funções já escrevem a mensagem em português para o operador: 'barramento: somente"
    },
@@ -227914,6 +227919,38 @@
    },
    {
     "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "* true quando a regra casou mas já rodou para este contato dentro da janela. */"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "* Janela padrão de recorrência: uma regra não repete a mesma ação no mesmo contato antes disso. */"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "* MARK-002 — janela de recorrência por regra."
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "mesma regra criava tarefa/alerta repetido para o mesmo contato. A regra pode"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "configurar uma regra que nunca repete."
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "* Chave de idempotência do motor: uma regra por contato. */"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "* Maior `executed_at` (em ms) de cada chave regra|entidade. */"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "* true quando a regra já rodou para este contato dentro da janela. */"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
     "text": "o resto da regra continua e o erro fica registrado em `automation_logs`."
    },
    {
@@ -227927,6 +227964,10 @@
    {
     "file": "supabase/functions/_shared/automation-runner.ts",
     "text": "falha de automação não pode derrubar o fluxo que a disparou."
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "text": "de cada regra é filtrada em memória (cada regra pode ter a sua)."
    },
    {
     "file": "supabase/functions/_shared/automation.ts",
@@ -257643,6 +257684,16 @@
     "file": "supabase/functions/_shared/auth.ts",
     "name": "SERVICE_ROLE_SENTINEL",
     "value": "\"__SERVICE_ROLE__\""
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "name": "JANELA_PADRAO_HORAS",
+    "value": "24"
+   },
+   {
+    "file": "supabase/functions/_shared/automation-runner.ts",
+    "name": "JANELA_MAXIMA_HORAS",
+    "value": "168"
    },
    {
     "file": "supabase/functions/_shared/automation.ts",
@@ -436986,7 +437037,7 @@
   },
   "src/hooks/useAutomationRules.ts": {
    "path": "src/hooks/useAutomationRules.ts",
-   "lines": 277,
+   "lines": 282,
    "exports": [
     "type TriggerType",
     "type ActionType",
@@ -437054,7 +437105,7 @@
     "automation-runner"
    ],
    "errors": [
-    "${evaluated} automação(ões) executada(s), ${failed} com erro.",
+    "${executadas} automação(ões) executada(s), ${failed} com erro.",
     ", label: ",
     "Erro ao atualizar: ",
     "Erro ao criar automação: ",
@@ -437073,7 +437124,8 @@
     }
    ],
    "rule_comments": [
-    "A regra é avaliada no backend (`automation-runner`), que aplica as ações,"
+    "A regra é avaliada no backend (`automation-runner`), que aplica as ações,",
+    "MARK-002: a regra casou, mas já rodou para este contato na janela."
    ],
    "hooks": [
     "useAutomationRules"
@@ -472890,10 +472942,16 @@
   },
   "supabase/functions/_shared/automation-runner.ts": {
    "path": "supabase/functions/_shared/automation-runner.ts",
-   "lines": 323,
+   "lines": 404,
    "exports": [
     "interface ActionOutcome",
     "interface ExecutionSummary",
+    "const JANELA_PADRAO_HORAS",
+    "const JANELA_MAXIMA_HORAS",
+    "function janelaDeRecorrenciaHoras",
+    "function chaveExecucao",
+    "function ultimaExecucaoPorChave",
+    "function devePularPorRecorrencia",
     "function runAutomationRules",
     "function stageLabel"
    ],
@@ -472944,6 +473002,10 @@
     },
     {
      "table": "automation_logs",
+     "op": "select"
+    },
+    {
+     "table": "automation_logs",
      "op": "insert"
     },
     {
@@ -472988,6 +473050,12 @@
      "trigger_config",
      "trigger_type",
      "user_id"
+    ],
+    "automation_logs": [
+     "executed_at",
+     "rule_id",
+     "trigger_entity_id",
+     "user_id"
     ]
    },
    "errors": [
@@ -472998,6 +473066,16 @@
     "sequência inativa",
     "sequência não encontrada",
     "tipo de ação não suportado: ${action.type}"
+   ],
+   "params": [
+    {
+     "name": "JANELA_PADRAO_HORAS",
+     "value": "24"
+    },
+    {
+     "name": "JANELA_MAXIMA_HORAS",
+     "value": "168"
+    }
    ],
    "status_values": [
     {
@@ -473073,15 +473151,24 @@
    ],
    "rule_comments": [
     "* Limite por execução para não travar a edge function com base grande. */",
+    "* true quando a regra casou mas já rodou para este contato dentro da janela. */",
+    "* Janela padrão de recorrência: uma regra não repete a mesma ação no mesmo contato antes disso. */",
+    "* MARK-002 — janela de recorrência por regra.",
+    "mesma regra criava tarefa/alerta repetido para o mesmo contato. A regra pode",
+    "configurar uma regra que nunca repete.",
+    "* Chave de idempotência do motor: uma regra por contato. */",
+    "* Maior `executed_at` (em ms) de cada chave regra|entidade. */",
+    "* true quando a regra já rodou para este contato dentro da janela. */",
     "o resto da regra continua e o erro fica registrado em `automation_logs`.",
     "* Escreve em `automation_logs` (toda regra que dispara deixa rastro), atualiza",
     "`execution_count` / `last_executed_at` / `last_error` na regra, e nunca lança:",
-    "falha de automação não pode derrubar o fluxo que a disparou."
+    "falha de automação não pode derrubar o fluxo que a disparou.",
+    "de cada regra é filtrada em memória (cada regra pode ter a sua)."
    ]
   },
   "supabase/functions/_shared/automation-runner_test.ts": {
    "path": "supabase/functions/_shared/automation-runner_test.ts",
-   "lines": 289,
+   "lines": 408,
    "errors": [
     ", config: { title: ",
     "]);\n\n  const updates = ops.filter((o) => o.table === "
@@ -476206,7 +476293,7 @@
   },
   "supabase/functions/automation-runner/index.ts": {
    "path": "supabase/functions/automation-runner/index.ts",
-   "lines": 176,
+   "lines": 186,
    "tables": [
     {
      "table": "contacts",
@@ -493725,10 +493812,22 @@
   }
  },
  "git": {
-  "sha": "be0becd131ed4f9480ab388c95e0d45730c2141d",
+  "sha": "549ccd0881330658e3e0d0f5a28ac28ea592e42e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "549ccd0",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)",
+    "files": [
+     "src/hooks/useAutomationRules.ts",
+     "supabase/functions/_shared/automation-runner.ts",
+     "supabase/functions/_shared/automation-runner_test.ts",
+     "supabase/functions/automation-runner/index.ts"
+    ]
+   },
    {
     "sha": "be0becd",
     "date": "2026-12-14",
@@ -494064,15 +494163,6 @@
     "files": [
      "supabase/migrations/20261213185500_cron_relatorios_agendados.sql"
     ]
-   },
-   {
-    "sha": "ea4fda6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "infra: agenda os crons de homologação de fornecedor/transportadora (#769)",
-    "files": [
-     "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -494083,6 +494173,22 @@
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     2
+   ],
+   [
+    "src/hooks/useAutomationRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/automation-runner.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/automation-runner_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/automation-runner/index.ts",
+    1
    ],
    [
     "src/hooks/useDocumentTemplates.ts",
@@ -494138,22 +494244,6 @@
    ],
    [
     "supabase/functions/territory-optimization/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/evolution-dispatch-contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/objection-handler/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/meeting-summary/index.ts",
-    1
-   ],
-   [
-    "src/hooks/useDISCAnalysis.ts",
     1
    ]
   ]

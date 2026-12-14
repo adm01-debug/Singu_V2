@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be0becd131` · branch `main` · 2026-12-14 16:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `549ccd0881` · branch `main` · 2026-12-14 17:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5547,7 +5547,7 @@ _nenhum item encontrado_
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
-| … +98 linhas — lista completa em `context.json` | | |
+| … +100 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -7176,6 +7176,7 @@ _nenhum item encontrado_
 | * Calcula a atribuicao server-side, pela edge `attribution-calculator` (com tracing e limite proprio). */ | `src/hooks/useAttribution.ts` |
 | o acesso (a EF é passiva e devolve apenas is_new/is_trusted). | `src/hooks/useAuth.tsx` |
 | A regra é avaliada no backend (`automation-runner`), que aplica as ações, | `src/hooks/useAutomationRules.ts` |
+| MARK-002: a regra casou, mas já rodou para este contato na janela. | `src/hooks/useAutomationRules.ts` |
 | funções já escrevem a mensagem em português para o operador: 'barramento: somente | `src/hooks/useBarramento.ts` |
 | admin' (42501) e as recusas de regra (22023). Não há nada a traduzir na UI. | `src/hooks/useBarramento.ts` |
 | * Teto que a própria função aplica (`LIMIT LEAST(GREATEST(...),500)`); espelhado aqui. */ | `src/hooks/useBarramento.ts` |
@@ -7350,5 +7351,4 @@ _nenhum item encontrado_
 | porque `existing` deve ser todos os presets já salvos. | `src/lib/searchPresetTransport.ts` |
 | @param length Comprimento mínimo 32 caracteres | `src/lib/secretRotation.ts` |
 | * Limite total de passagens retornadas. Sempre clampado em [1, MAX_TOTAL_CAP]. */ | `src/lib/insights/pickTopPassages.ts` |
-| * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
-| … +310 linhas — lista completa em `context.json` | |
+| … +320 linhas — lista completa em `context.json` | |

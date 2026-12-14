@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be0becd131ed4f9480ab388c95e0d45730c2141d",
+  "commit": "549ccd0881330658e3e0d0f5a28ac28ea592e42e",
   "branch": "main",
-  "data_commit": "2026-12-14T13:37:24-03:00",
+  "data_commit": "2026-12-14T14:19:04-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "549ccd0",
+    "data": "2026-12-14",
+    "assunto": "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)"
+   },
    {
     "sha": "be0becd",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "86a71df",
     "data": "2026-12-14",
     "assunto": "feat(contato): painel de Carnegie na aba Comportamental do contato (#784)"
-   },
-   {
-    "sha": "34efdd0",
-    "data": "2026-12-14",
-    "assunto": "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)"
    }
   ],
   "arquivos_mudados_7d": 1372,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 136
+    "mudancas": 138
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -176,11 +176,11 @@
     "mudancas": 57
    },
    {
-    "pasta": "src/components/company-detail",
-    "mudancas": 56
+    "pasta": ".lovable/memory/features",
+    "mudancas": 54
    },
    {
-    "pasta": ".lovable/memory/features",
+    "pasta": "src/components/company-detail",
     "mudancas": 54
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4925,
   "arquivos_codigo": 3014,
-  "linhas_codigo": 528124,
+  "linhas_codigo": 528339,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 673,
-   "linhas": 87910
+   "linhas": 87915
   },
   "src/integrations": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39142
+   "linhas": 39352
   },
   "tailwind.config.ts": {
    "arquivos": 1,

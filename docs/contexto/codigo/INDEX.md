@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `be0becd131ed4f9480ab388c95e0d45730c2141d` (2026-12-14T13:37:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `549ccd0881330658e3e0d0f5a28ac28ea592e42e` (2026-12-14T14:19:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4925 |
 | arquivos_codigo | 3014 |
-| linhas_codigo | 528124 |
+| linhas_codigo | 528339 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -532,8 +532,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36223 nós · 58649 arestas · 3720 comunidades · grafo do commit `be0becd1`
-- comunidades maiores: @tanstack/react-query (801), Implementado OK (729) (730), ref_hooks (629), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_types (400), Iniciado e parado no meio (360) (360), ref_lib (327), react (319), framer-motion (315), date-fns (290), Planejado, nunca iniciado (263) (264), 02_tables.sql (259)
+- 36230 nós · 58664 arestas · 3728 comunidades · grafo do commit `549ccd08`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (468), ref_components (457), sonner (401), ref_lib (384), Iniciado e parado no meio (360) (360), framer-motion (336), date-fns (330), react-router-dom (309), ref_npm_supabase (301), react (291)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `549ccd0` feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)
 - 2026-12-14 `be0becd` fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)
 - 2026-12-14 `546906a` fix(analytics): séries dos gráficos calculadas dos dados reais (#808)
 - 2026-12-14 `a8883d3` fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `f43bc20` fix(criterios): card le a fonte que a aba Comportamental grava (#800)
 - 2026-12-14 `dd3eaef` fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)
 - 2026-12-14 `39b9a6e` chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)
-- 2026-12-14 `4572c78` fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

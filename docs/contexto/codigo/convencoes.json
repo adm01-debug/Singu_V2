@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)",
    "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)",
    "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)",
    "fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)",
-   "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)",
-   "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)"
+   "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)"
   ]
  },
  "pr_template": null,
