@@ -140,14 +140,17 @@ async function acaoDeAchado(
       if (!categorias.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
       const title = txt(cfg.title) ?? ruleName;
       const content = txt(cfg.content) ?? `Gerado pela automação "${ruleName}".`;
+      // Colunas reais de `public.insights` (sem `type`/`content`): `description`
+      // carrega o texto e `source` marca a origem para a UI e para auditoria.
       const { error } = await db.from("insights").insert({
         user_id: userId,
         contact_id: contact.id,
         title,
-        type: "automation",
+        description: content,
         category: categoria,
-        content,
         confidence: tipoConfianca(cfg.confidence),
+        actionable: false,
+        source: "automation_rule",
       });
       if (error) throw new Error(error.message);
       break;

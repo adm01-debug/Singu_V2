@@ -507,7 +507,11 @@ Deno.test("create_insight grava insight do contato com defaults válidos", async
   assertEquals(i.contact_id, "c1");
   assertEquals(i.category, "risk");
   assertEquals(i.title, "Cliente esfriando");
-  assertEquals(i.type, "automation");
+  // `public.insights` não tem `type` nem `content`: a origem vai em `source`
+  // e o texto em `description` (colunas conferidas no banco de produção).
+  assertEquals(i.source, "automation_rule");
+  assertEquals(typeof i.description, "string");
+  assertEquals(i.actionable, false);
   assertEquals(i.confidence, null);
 });
 
