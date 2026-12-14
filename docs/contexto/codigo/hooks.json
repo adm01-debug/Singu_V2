@@ -7977,13 +7977,12 @@
     "useToast"
    ],
    "canais_realtime": [],
-   "usado_por": 20,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/analytics/AdvancedAnalyticsTab.tsx",
     "src/components/company-card/CompanyInteractionsModal.tsx",
     "src/components/forms/InteractionForm.tsx",
     "src/components/interactions/InteractionBatchActions.tsx",
-    "src/components/interactions/InteractionCardMemo.tsx",
     "src/components/quick-add/QuickAddButton.tsx",
     "src/hooks/useAccountChurnPrediction.ts",
     "src/hooks/useBestTimeToContact.ts",

@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2517,
- "arestas": 11072,
+ "nos": 2516,
+ "arestas": 11063,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 739
+   "importado_por": 738
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 718
+   "importado_por": 717
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 661
+   "importado_por": 660
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 426
+   "importado_por": 425
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/types/index.ts",
-   "importado_por": 124
+   "importado_por": 123
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -259,7 +259,6 @@
   "docs/arquivo/functions-prod-only/xbz-api-proxy/index.ts",
   "docs/arquivo/functions-prod-only/xbz-unified/index.ts",
   "public/sw-push.js",
-  "src/components/interactions/InteractionCardMemo.tsx",
   "src/components/lead-score/LeadScoreWidget.tsx",
   "src/domain/closingScore.ts",
   "supabase/functions/ask-crm/sql-guard_test.ts",
@@ -307,7 +306,7 @@
   {
    "modulo": "types",
    "depende_de": 0,
-   "importado_por": 30
+   "importado_por": 29
   },
   {
    "modulo": "components/contact-detail",
@@ -370,14 +369,14 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/interactions",
-   "depende_de": 9,
-   "importado_por": 3
-  },
-  {
    "modulo": "components/triggers",
    "depende_de": 7,
    "importado_por": 5
+  },
+  {
+   "modulo": "components/crm",
+   "depende_de": 7,
+   "importado_por": 4
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

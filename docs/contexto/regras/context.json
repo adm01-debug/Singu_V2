@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4572c788d58ee354727204e8d33613dbb342947a",
+  "sha": "39b9a6e092b3f93afe7455bd187c13dffb04ea47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 12:37 UTC",
-  "files_total": 5027,
-  "code_files": 4506,
-  "code_lines": 628653
+  "generated_at": "2026-12-14 13:20 UTC",
+  "files_total": 5026,
+  "code_files": 4505,
+  "code_lines": 628292
  },
  "version": "1.3.2",
- "facts_hash": "c048b09e7271761b",
+ "facts_hash": "5f0ed678d7a6a373",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1497,
-   ".tsx": 1489,
+   ".tsx": 1488,
    ".ts": 1291,
    ".mjs": 130,
    ".py": 81,
@@ -198472,7 +198472,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1229,
+  "components_count": 1228,
   "hooks": [
    {
     "name": "useContacts",
@@ -203580,7 +203580,7 @@
   {
    "module": "src/__tests__",
    "files": 9,
-   "lines": 3072,
+   "lines": 3065,
    "tables": [],
    "exports": [],
    "docs": [
@@ -203655,8 +203655,8 @@
   },
   {
    "module": "src/components",
-   "files": 1229,
-   "lines": 176128,
+   "files": 1228,
+   "lines": 175774,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -260380,12 +260380,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/interactions/InteractionCardMemo.tsx",
-    "field": "type",
-    "value": "email",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/interactions/UnifiedCommunicationHistory.tsx",
     "field": "type",
     "value": "call",
@@ -278646,10 +278640,6 @@
     "line": ": `hsl(var(--intel-accent) / ${0.18 + intensity * 0.7})`;"
    },
    {
-    "file": "src/components/interactions/InteractionCardMemo.tsx",
-    "line": "transition={{ delay: index * 0.02 }}"
-   },
-   {
     "file": "src/components/interactions/TimelineGroupCard.tsx",
     "line": "ao score normalizado (0..1), com mínimo de 8% para visibilidade. */}"
    },
@@ -281522,10 +281512,6 @@
    {
     "file": "src/__tests__/design-system-audit.test.ts",
     "name": "relationship-stage uses bg-muted not bg-gray"
-   },
-   {
-    "file": "src/__tests__/design-system-audit.test.ts",
-    "name": "InteractionCardMemo uses semantic muted tokens"
    },
    {
     "file": "src/__tests__/design-system-audit.test.ts",
@@ -352030,7 +352016,6 @@
      "email": [
       "compara:src/components/dashboard/DashboardCharts.tsx",
       "compara:src/components/dashboard/RecentActivityCard.tsx",
-      "compara:src/components/interactions/InteractionCardMemo.tsx",
       "compara:src/hooks/useUnifiedTimeline.ts",
       "compara:src/pages/Nurturing.tsx",
       "compara:src/pages/interacoes/InteracoesContent.tsx",
@@ -410611,7 +410596,7 @@
   },
   "src/__tests__/design-system-audit.test.ts": {
    "path": "src/__tests__/design-system-audit.test.ts",
-   "lines": 486,
+   "lines": 479,
    "is_test": true,
    "rule_comments": [
     "4. Component Token Usage Validation"
@@ -410642,7 +410627,6 @@
     "FloatingQuickActions uses semantic tokens",
     "QuickAddButton uses semantic color tokens",
     "relationship-stage uses bg-muted not bg-gray",
-    "InteractionCardMemo uses semantic muted tokens",
     "legacy skin theme files are hard deleted",
     "ThemeProvider uses Nexus bootstrap and no legacy storage key",
     "stat-card uses semantic foreground tokens",
@@ -422856,24 +422840,6 @@
    "errors": [
     "Informe a tag a aplicar.",
     "Sessão expirada. Entre novamente."
-   ]
-  },
-  "src/components/interactions/InteractionCardMemo.tsx": {
-   "path": "src/components/interactions/InteractionCardMemo.tsx",
-   "lines": 354,
-   "exports": [
-    "const InteractionCardMemo"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "email",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Componente de Card de Interação otimizado com React.memo Evita re-renders desnecessários em listas grandes",
-   "percents": [
-    "transition={{ delay: index * 0.02 }}"
    ]
   },
   "src/components/interactions/PaginationBar.tsx": {
@@ -493342,10 +493308,22 @@
   }
  },
  "git": {
-  "sha": "4572c788d58ee354727204e8d33613dbb342947a",
+  "sha": "39b9a6e092b3f93afe7455bd187c13dffb04ea47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "39b9a6e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "src/__tests__/design-system-audit.test.ts",
+     "src/components/interactions/InteractionCardMemo.tsx"
+    ]
+   },
    {
     "sha": "4572c78",
     "date": "2026-12-14",
@@ -493743,25 +493721,17 @@
      "src/components/ui/relationship-stage.test.tsx",
      "src/components/ui/relationship-stage.tsx"
     ]
-   },
-   {
-    "sha": "c7c0fe7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: exclusão de contato deixa de apagar a ficha inteira (Desfazer restaura tudo) (#714)",
-    "files": [
-     "src/hooks/__tests__/restore-response-contract.test.tsx",
-     "src/hooks/useRestoreEntity.test.tsx",
-     "src/hooks/useRestoreEntity.ts",
-     "src/pages/EmpresaDetalhe.tsx",
-     "supabase/functions/external-data/actor-writes_test.ts",
-     "supabase/functions/external-data/index.ts",
-     "supabase/functions/external-data/mutations.ts",
-     "supabase/functions/external-data/tables.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
+    2
+   ],
+   [
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+    2
+   ],
    [
     "deno.lock",
     2
@@ -493785,6 +493755,14 @@
    [
     "supabase/functions/evolution-webhook/events.ts",
     2
+   ],
+   [
+    "src/__tests__/design-system-audit.test.ts",
+    1
+   ],
+   [
+    "src/components/interactions/InteractionCardMemo.tsx",
+    1
    ],
    [
     "supabase/functions/lead-scorer/index.ts",
@@ -493824,22 +493802,6 @@
    ],
    [
     "src/components/search/VoiceSearchOverlay.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useFocusTrap.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useFocusTrap.ts",
-    1
-   ],
-   [
-    "src/hooks/useParceiros.ts",
-    1
-   ],
-   [
-    "src/pages/Parceiros.tsx",
     1
    ]
   ]

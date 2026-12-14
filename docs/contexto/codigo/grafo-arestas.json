@@ -6185,17 +6185,6 @@
    "src/hooks/useInteractions.ts",
    "src/integrations/supabase/client.ts"
   ],
-  "src/components/interactions/InteractionCardMemo.tsx": [
-   "src/components/interactions/EmailEngajamentoPopover.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/dropdown-menu.tsx",
-   "src/components/ui/sentiment-indicator.tsx",
-   "src/hooks/useInteractions.ts",
-   "src/lib/utils.ts",
-   "src/types/index.ts"
-  ],
   "src/components/interactions/PaginationBar.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",

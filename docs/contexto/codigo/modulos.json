@@ -7376,13 +7376,13 @@
   },
   {
    "modulo": "components/interactions",
-   "arquivos": 45,
+   "arquivos": 44,
    "testes": 16,
-   "linhas": 11705,
+   "linhas": 11351,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 41,
+   "componentes": 40,
    "hooks_locais": [
     "useActivityHeatmap",
     "useActivityLogger",
@@ -7510,8 +7510,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
-    "lib/insights",
-    "types"
+    "lib/insights"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -20800,7 +20799,6 @@
     "components/disc",
     "components/ficha-360",
     "components/gatilhos",
-    "components/interactions",
     "components/lead-routing",
     "components/neuromarketing",
     "components/nlp",

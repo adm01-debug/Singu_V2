@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4572c788d58ee354727204e8d33613dbb342947a",
+  "commit": "39b9a6e092b3f93afe7455bd187c13dffb04ea47",
   "branch": "main",
-  "data_commit": "2026-12-14T09:24:38-03:00",
+  "data_commit": "2026-12-14T09:54:35-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "39b9a6e",
+    "data": "2026-12-14",
+    "assunto": "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)"
+   },
    {
     "sha": "4572c78",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "153d53d",
     "data": "2026-12-13",
     "assunto": "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)"
-   },
-   {
-    "sha": "9a97e2b",
-    "data": "2026-12-13",
-    "assunto": "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)"
    }
   ],
-  "arquivos_mudados_7d": 1359,
+  "arquivos_mudados_7d": 1347,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/interactions",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/admin",
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4921,
-  "arquivos_codigo": 3010,
-  "linhas_codigo": 527180,
+  "arquivos_total": 4920,
+  "arquivos_codigo": 3009,
+  "linhas_codigo": 526819,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 110,
   "modulos": 176,
-  "componentes": 1294,
+  "componentes": 1293,
   "hooks": 517,
   "edge_functions": 123,
   "tabelas": 589,
@@ -680,15 +680,15 @@
   },
   "src/__tests__": {
    "arquivos": 9,
-   "linhas": 3072
+   "linhas": 3065
   },
   "src/app": {
    "arquivos": 9,
    "linhas": 1009
   },
   "src/components": {
-   "arquivos": 1229,
-   "linhas": 176128
+   "arquivos": 1228,
+   "linhas": 175774
   },
   "src/config": {
    "arquivos": 1,
@@ -1071,7 +1071,6 @@
    "tarefas_processar_evento"
   ],
   "componentes_orfaos": [
-   "src/components/interactions/InteractionCardMemo.tsx",
    "src/components/lead-score/LeadScoreWidget.tsx",
    "supabase/functions/_shared/email-templates/password-migration-reset.tsx"
   ],

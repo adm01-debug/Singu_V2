@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4572c788d58ee354727204e8d33613dbb342947a` (2026-12-14T09:24:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `39b9a6e092b3f93afe7455bd187c13dffb04ea47` (2026-12-14T09:54:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2780), SQL (1497), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2779), SQL (1497), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4921 |
-| arquivos_codigo | 3010 |
-| linhas_codigo | 527180 |
+| arquivos_total | 4920 |
+| arquivos_codigo | 3009 |
+| linhas_codigo | 526819 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 110 |
 | modulos | 176 |
-| componentes | 1294 |
+| componentes | 1293 |
 | hooks | 517 |
 | edge_functions | 123 |
 | tabelas | 589 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (156)
-- componentes: src/components (1101), src/pages (184), src/app (4)
+- componentes: src/components (1100), src/pages (184), src/app (4)
 - hooks: src/hooks (489), src/components (16), src/stores (4)
 - servicos_logica: src/lib (96), src/data (47), scripts/bitrix (17)
 - testes: co-localizado (__tests__) (251), co-localizado (*.test) (171), outro (38)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/intel | 0 | 0 | 34 | 14 | 2 | 4 |
 | components/intelligence | 0 | 0 | 5 | 16 | 3 | 7 |
 | components/intent | 0 | 0 | 5 | 12 | 3 | 4 |
-| components/interactions | 0 | 0 | 45 | 49 | 6 | 17 |
+| components/interactions | 0 | 0 | 44 | 49 | 6 | 17 |
 | components/layout | 0 | 0 | 10 | 407 | 33 | 108 |
 | components/lead-routing | 0 | 0 | 6 | 25 | 1 | 10 |
 | components/lead-scoring | 0 | 0 | 14 | 20 | 2 | 7 |
@@ -523,7 +523,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 4 — ex.: information_schema.columns, information_schema.tables, logs
 - tabelas_com_drift_migration_vs_types: 51 — ex.: abm_whitespace_opportunities, alert_rules, behavioral_profile_regen_queue
 - rpcs_sem_definicao: 7 — ex.: complete_reminder_simples, create_reminder_vinculos, export_companies_csv_filtros
-- componentes_orfaos: 3 — ex.: src/components/interactions/InteractionCardMemo.tsx, src/components/lead-score/LeadScoreWidget.tsx, supabase/functions/_shared/email-templates/password-migration-reset.tsx
+- componentes_orfaos: 2 — ex.: src/components/lead-score/LeadScoreWidget.tsx, supabase/functions/_shared/email-templates/password-migration-reset.tsx
 - componentes_com_nome_duplicado: 146 — ex.: ABM, ABMAccountDetail, ABMCampaigns
 - scripts_orfaos: 7 — ex.: scripts/hardening/check-client-tls.sql, scripts/hardening/check-extensions-hardening.sql, scripts/hardening/check-indexes-duplicated.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, PROD, VITE_APP_VERSION
@@ -531,8 +531,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36164 nós · 58543 arestas · 3758 comunidades · grafo do commit `4572c788`
-- comunidades maiores: @tanstack/react-query (741), Implementado OK (729) (730), ref_hooks (716), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_types (401), functions/_shared/auth.ts (371), Iniciado e parado no meio (360) (360), ref_lib (330), ref_components (318), react-router-dom (306), framer-motion (298), date-fns (283)
+- 36159 nós · 58531 arestas · 3691 comunidades · grafo do commit `39b9a6e0`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), functions/_shared/auth.ts (387), Iniciado e parado no meio (360) (360), ref_types (342), ref_lib (342), lucide-react (340), useAuth (324), ref_hooks (299), framer-motion (299), react-router-dom (279), react (277)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -676,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `39b9a6e` chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)
 - 2026-12-14 `4572c78` fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)
 - 2026-12-14 `924853f` feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)
 - 2026-12-14 `bc9f819` feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)
@@ -690,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `81a5cd7` fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)
 - 2026-12-13 `fb6e603` fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)
 - 2026-12-13 `3226cc3` fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)
-- 2026-12-13 `c4a3515` feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

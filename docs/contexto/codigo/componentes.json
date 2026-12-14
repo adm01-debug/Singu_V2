@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1294,
- "orfaos": 3,
+ "total": 1293,
+ "orfaos": 2,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -11678,7 +11678,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -12013,20 +12013,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/interactions/InteractionCardMemo.tsx",
-   "exports": [
-    "InteractionCardMemo"
-   ],
-   "export_default": "InteractionCardMemo",
-   "linhas": 354,
-   "dominio": "components/interactions",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/interactions/PaginationBar.tsx",
@@ -17292,7 +17278,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 660,
+   "usado_por": 659,
    "orfao": false
   },
   {
@@ -17307,7 +17293,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 717,
+   "usado_por": 716,
    "orfao": false
   },
   {
@@ -17342,7 +17328,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 739,
+   "usado_por": 738,
    "orfao": false
   },
   {
@@ -17525,7 +17511,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -17968,7 +17954,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "orfao": false
   },
   {

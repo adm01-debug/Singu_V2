@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4572c788d5` · branch `main` · 2026-12-14 12:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39b9a6e092` · branch `main` · 2026-12-14 13:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1703,7 +1703,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `disc` | escreve | `src/components/nlp/CommunicationCoherencePanel.tsx`<br>`src/components/nlp/NLPRealtimeCoach.tsx` |
 | `type` | `divider` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
 | `type` | `ebook` | escreve | `src/hooks/useLeadMagnets.ts`<br>`src/pages/MarketingHub.tsx` |
-| `type` | `email` | compara, escreve, filtra | `src/components/contact-detail/ContactEmailThreadsSection.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/interactions/InteractionCardMemo.tsx`<br>`src/hooks/useCampanhasERelatorios.ts`<br>… +7 |
+| `type` | `email` | compara, escreve, filtra | `src/components/contact-detail/ContactEmailThreadsSection.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/hooks/useCampanhasERelatorios.ts`<br>`src/hooks/useNurturingWorkflows.ts`<br>… +6 |
 | `type` | `emotion_content` | escreve | `src/components/nlp/IncongruenceDetector.tsx` |
 | `type` | `empathy` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `enroll_in_sequence` | compara, escreve | `src/components/automation/AutomationTemplates.tsx`<br>`supabase/functions/_shared/automation-runner.ts`<br>`supabase/functions/_shared/automation-runner_test.ts` |
@@ -5090,7 +5090,6 @@ _nenhum item encontrado_
 | `transition={{ delay: idx * 0.1 }}` | `src/components/disc/DISCEvolutionTimeline.tsx` |
 | `transition={{ duration: 0.2, delay: index * 0.05 }}` | `src/components/feedback/NotificationGroup.tsx` |
 | `: `hsl(var(--intel-accent) / ${0.18 + intensity * 0.7})`;` | `src/components/intel/TemporalHeatmap.tsx` |
-| `transition={{ delay: index * 0.02 }}` | `src/components/interactions/InteractionCardMemo.tsx` |
 | `ao score normalizado (0..1), com mínimo de 8% para visibilidade. */}` | `src/components/interactions/TimelineGroupCard.tsx` |
 | `transition={{ duration: 0.15, delay: index * 0.02 }}` | `src/components/keyboard/KeyboardShortcutsCheatsheet.tsx` |
 | `transition={{ duration: 0.2, delay: categoryIndex * 0.05 }}` | `src/components/keyboard/KeyboardShortcutsCheatsheet.tsx` |
@@ -6505,7 +6504,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5228 testes em 452 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5227 testes em 452 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6519,7 +6518,7 @@ _nenhum item encontrado_
 | `src/data/__tests__/carnegieCriticismEmpathy.test.ts` | 65 | CRITICAL_PATTERNS — Data Integrity · has 8 critical language types · each type has required fields · patterns are valid RegExp … |
 | `src/test/telemetry/external-data-telemetry.test.ts` | 65 | Request validation · should reject missing table · should reject empty table · should reject invalid table names … |
 | `src/test/company-form-exhaustive.test.tsx` | 61 | CompanyForm — Rendering · renders create mode with correct title · renders edit mode with correct title · renders all 7 tabs in edit mode … |
-| `src/__tests__/design-system-audit.test.ts` | 60 | Design System Audit - Semantic Token Compliance · text-white usage · bg-gray-* usage · text-black usage … |
+| `src/__tests__/design-system-audit.test.ts` | 59 | Design System Audit - Semantic Token Compliance · text-white usage · bg-gray-* usage · text-black usage … |
 | `src/data/__tests__/carnegieProgressStorytellingQuestions.test.ts` | 59 | PROGRESS_CELEBRATIONS — Data Integrity · has 10 celebration types · each celebration has required fields · has unique IDs … |
 | `src/lib/__tests__/closing-score-logic.test.ts` | 58 | Closing Score: Emotional Scores · all 13 emotional states are mapped · scores are ordered positive → negative · all scores are 0-100 … |
 | `src/test/telemetry/telemetry-data-integrity.test.ts` | 56 | Schema validation · should validate a correct row · should detect missing id · should detect missing operation … |

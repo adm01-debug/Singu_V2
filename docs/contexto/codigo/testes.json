@@ -731,9 +731,9 @@
   {
    "arquivo": "src/__tests__/design-system-audit.test.ts",
    "tipo": "unit",
-   "linhas": 486,
+   "linhas": 479,
    "testa": [],
-   "casos": 43
+   "casos": 42
   },
   {
    "arquivo": "src/__tests__/e2e-regression-suite.test.ts",

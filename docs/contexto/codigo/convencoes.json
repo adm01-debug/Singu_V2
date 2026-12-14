@@ -6,7 +6,7 @@
    "src/pages (156)"
   ],
   "componentes": [
-   "src/components (1101)",
+   "src/components (1100)",
    "src/pages (184)",
    "src/app (4)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1294)"
+  ".tsx (1293)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)",
    "fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)",
    "feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)",
    "feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)",
-   "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)",
-   "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)"
+   "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)"
   ]
  },
  "pr_template": null,
