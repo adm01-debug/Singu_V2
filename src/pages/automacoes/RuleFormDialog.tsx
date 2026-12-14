@@ -61,7 +61,7 @@ export function RuleFormDialog({ open, onOpenChange, onSubmit, initialData }: Ru
   };
 
   const updateAction = (index: number, type: ActionType) => {
-    setActions(prev => prev.map((a, i) => i === index ? { ...a, type } : a));
+    setActions(prev => prev.map((a, i) => i === index ? { ...a, type, config: {} } : a));
   };
 
   const updateActionConfig = (index: number, config: Record<string, unknown>) => {

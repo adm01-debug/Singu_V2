@@ -109,8 +109,19 @@ Deno.serve(async (req) => {
   }
 });
 
-/** Gatilhos que dependem só do relógio e do estado atual do contato. */
-const SWEEP_TRIGGERS = ["no_contact_days", "follow_up_due"];
+/**
+ * Gatilhos que dependem só do relógio e do estado atual do contato (sem evento
+ * externo). Sweep percorre os contatos do usuário e avalia cada regra ativa.
+ */
+const SWEEP_TRIGGERS = [
+  "no_contact_days",
+  "follow_up_due",
+  "cadence_overdue",
+  "interaction_sentiment",
+  "objection_keywords",
+  "health_score_drop",
+  "disc_high_compatibility",
+];
 
 async function sweep(
   // deno-lint-ignore no-explicit-any

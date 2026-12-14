@@ -20,6 +20,18 @@
  *  - sentiment_changed    : sentiment antes diferente do atual e, se
  *                           `trigger_config.to` existir, igual a ele;
  *  - follow_up_due        : existe tarefa pendente vencida.
+ *
+ * MARK-005 — gatilhos que as regras padrão usam e o motor ignorava (caíam no
+ * `default` e nunca disparavam):
+ *  - cadence_overdue      : passo de cadência vencido há >= `days_overdue` dias
+ *                           (`event.cadenceOverdueDays`, de cadence_enrollments);
+ *  - interaction_sentiment: sentimento da última interação == `sentiment`
+ *                           (`event.lastInteraction`);
+ *  - objection_keywords   : texto da última interação contém um de `keywords`;
+ *  - health_score_drop    : queda do health score da empresa >= `threshold`
+ *                           (`event.healthScoreChange`, de customer_health_scores);
+ *  - disc_high_compatibility: perfil DISC do contato com confiança >=
+ *                           `min_score` (`contacts.behavior.discConfidence`).
  */
 
 export interface AutomationCondition {
@@ -53,6 +65,10 @@ export interface ContactSnapshot {
   sentiment: string | null;
   tags: string[] | null;
   last_interaction_at: string | null;
+  /** Perfil DISC declarado em `contacts.behavior` (jsonb). */
+  disc_profile?: string | null;
+  /** Confiança do perfil DISC (0-100), também em `contacts.behavior`. */
+  disc_confidence?: number | null;
 }
 
 export interface AutomationEvent {
@@ -62,6 +78,12 @@ export interface AutomationEvent {
   addedTags?: string[];
   /** Há tarefa pendente vencida para o contato. */
   followUpOverdue?: boolean;
+  /** Dias de atraso do passo de cadência mais vencido (cadence_enrollments). */
+  cadenceOverdueDays?: number | null;
+  /** Última interação registrada (interactions). */
+  lastInteraction?: { sentiment: string | null; content: string | null } | null;
+  /** Variação do health score da empresa: atual - anterior (negativo = queda). */
+  healthScoreChange?: number | null;
   /** Relógio injetável (testes). */
   now?: Date;
 }
@@ -142,6 +164,43 @@ export function triggerMatches(
 
     case "follow_up_due":
       return event.followUpOverdue === true;
+
+    case "cadence_overdue": {
+      const minimo = num(cfg.days_overdue ?? cfg.min_days, 1);
+      const atraso = event.cadenceOverdueDays;
+      return typeof atraso === "number" && Number.isFinite(atraso) && atraso >= minimo;
+    }
+
+    case "interaction_sentiment": {
+      const alvo = str(cfg.sentiment ?? cfg.to);
+      const atual = str(event.lastInteraction?.sentiment);
+      return !!alvo && atual === alvo;
+    }
+
+    case "objection_keywords": {
+      const lista = Array.isArray(cfg.keywords)
+        ? cfg.keywords.map((k) => str(k)).filter((k): k is string => !!k)
+        : [];
+      if (!lista.length) return false;
+      const texto = (event.lastInteraction?.content ?? "").toLowerCase();
+      if (!texto) return false;
+      return lista.some((palavra) => texto.includes(palavra.toLowerCase()));
+    }
+
+    case "health_score_drop": {
+      const limiar = num(cfg.threshold, 0);
+      const variacao = event.healthScoreChange;
+      if (typeof variacao !== "number" || !Number.isFinite(variacao)) return false;
+      return limiar > 0 ? variacao <= -limiar : variacao < 0;
+    }
+
+    case "disc_high_compatibility": {
+      const minimo = num(cfg.min_score, 0);
+      if (!str(contact.disc_profile)) return false;
+      const confianca = contact.disc_confidence;
+      if (typeof confianca !== "number" || !Number.isFinite(confianca)) return false;
+      return confianca >= minimo;
+    }
 
     default:
       return false;

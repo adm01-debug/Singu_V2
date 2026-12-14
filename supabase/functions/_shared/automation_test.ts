@@ -161,6 +161,72 @@ Deno.test("gatilho desconhecido não dispara", () => {
   assertEquals(triggerMatches(regra({ trigger_type: "qualquer" }), contato()), false);
 });
 
+// ---------- MARK-005: gatilhos das regras padrão ----------
+
+Deno.test("cadence_overdue dispara quando o atraso alcança days_overdue", () => {
+  const r = regra({
+    trigger_type: "cadence_overdue",
+    trigger_config: { days_overdue: 3 },
+  });
+  assertEquals(triggerMatches(r, contato(), { cadenceOverdueDays: 3 }), true);
+  assertEquals(triggerMatches(r, contato(), { cadenceOverdueDays: 2.9 }), false);
+  assertEquals(triggerMatches(r, contato(), { cadenceOverdueDays: null }), false);
+  assertEquals(triggerMatches(r, contato(), {}), false);
+});
+
+Deno.test("cadence_overdue sem days_overdue usa 1 dia como mínimo", () => {
+  const r = regra({ trigger_type: "cadence_overdue", trigger_config: {} });
+  assertEquals(triggerMatches(r, contato(), { cadenceOverdueDays: 1 }), true);
+  assertEquals(triggerMatches(r, contato(), { cadenceOverdueDays: 0.5 }), false);
+});
+
+Deno.test("interaction_sentiment compara com o sentimento configurado", () => {
+  const r = regra({
+    trigger_type: "interaction_sentiment",
+    trigger_config: { sentiment: "negative" },
+  });
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: { sentiment: "negative", content: null } }), true);
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: { sentiment: "positive", content: null } }), false);
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: null }), false);
+});
+
+Deno.test("objection_keywords procura qualquer palavra no texto sem diferenciar caixa", () => {
+  const r = regra({
+    trigger_type: "objection_keywords",
+    trigger_config: { keywords: ["mas", "Vou pensar"] },
+  });
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: { sentiment: null, content: "VOU PENSAR melhor" } }), true);
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: { sentiment: null, content: "gostei muito" } }), false);
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: { sentiment: null, content: null } }), false);
+});
+
+Deno.test("objection_keywords sem palavras configuradas não dispara", () => {
+  const r = regra({ trigger_type: "objection_keywords", trigger_config: { keywords: [] } });
+  assertEquals(triggerMatches(r, contato(), { lastInteraction: { sentiment: null, content: "mas" } }), false);
+});
+
+Deno.test("health_score_drop exige queda igual ou maior que o limiar", () => {
+  const r = regra({
+    trigger_type: "health_score_drop",
+    trigger_config: { threshold: 30 },
+  });
+  assertEquals(triggerMatches(r, contato(), { healthScoreChange: -30 }), true);
+  assertEquals(triggerMatches(r, contato(), { healthScoreChange: -29 }), false);
+  assertEquals(triggerMatches(r, contato(), { healthScoreChange: 30 }), false);
+  assertEquals(triggerMatches(r, contato(), { healthScoreChange: null }), false);
+});
+
+Deno.test("disc_high_compatibility exige perfil DISC com confiança mínima", () => {
+  const r = regra({
+    trigger_type: "disc_high_compatibility",
+    trigger_config: { min_score: 80 },
+  });
+  assertEquals(triggerMatches(r, contato({ disc_profile: "D", disc_confidence: 80 }), {}), true);
+  assertEquals(triggerMatches(r, contato({ disc_profile: "D", disc_confidence: 79 }), {}), false);
+  assertEquals(triggerMatches(r, contato({ disc_profile: null, disc_confidence: 95 }), {}), false);
+  assertEquals(triggerMatches(r, contato({ disc_profile: "I", disc_confidence: null }), {}), false);
+});
+
 // ---------- condições ----------
 
 Deno.test("condições vazias passam", () => {

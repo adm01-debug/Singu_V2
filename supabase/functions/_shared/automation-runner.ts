@@ -112,6 +112,14 @@ function delta(value: unknown): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+/** Percentual opcional 0-100 (confidence/probability); ausente ou inválido = null. */
+function tipoConfianca(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return null;
+  return Math.min(100, Math.max(0, Math.round(n)));
+}
+
 /**
  * Aplica uma ação e devolve o que aconteceu. Nunca lança: cada ação é isolada,
  * o resto da regra continua e o erro fica registrado em `automation_logs`.
@@ -255,6 +263,51 @@ async function runAction(
         break;
       }
 
+      case "create_insight": {
+        const categorias = ["opportunity", "risk", "pattern", "suggestion"];
+        const categoria = txt(cfg.category) ?? "suggestion";
+        if (!categorias.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
+        const title = txt(cfg.title) ?? ruleName;
+        const content = txt(cfg.content) ?? `Gerado pela automação "${ruleName}".`;
+        const { error } = await db.from("insights").insert({
+          user_id: userId,
+          contact_id: contact.id,
+          title,
+          type: "automation",
+          category: categoria,
+          content,
+          confidence: tipoConfianca(cfg.confidence),
+        });
+        if (error) throw new Error(error.message);
+        break;
+      }
+
+      case "create_hidden_objection": {
+        const severidades = ["high", "medium", "low"];
+        const severidade = txt(cfg.severity) ?? "medium";
+        if (!severidades.includes(severidade)) throw new Error(`config.severity inválida: ${severidade}`);
+        const objectionType = txt(cfg.objection_type) ?? "nao_dito";
+        // A UI já pode ter registrado esta objeção: não duplicar.
+        const { data: existente, error: existErr } = await db.from("hidden_objections")
+          .select("id")
+          .eq("user_id", userId)
+          .eq("contact_id", contact.id)
+          .eq("objection_type", objectionType)
+          .maybeSingle();
+        if (existErr) throw new Error(existErr.message);
+        if (existente) break;
+        const { error } = await db.from("hidden_objections").insert({
+          user_id: userId,
+          contact_id: contact.id,
+          objection_type: objectionType,
+          indicator: txt(cfg.indicator) ?? `Automação: ${ruleName}`,
+          severity: severidade,
+          probability: tipoConfianca(cfg.probability),
+        });
+        if (error) throw new Error(error.message);
+        break;
+      }
+
       default:
         throw new Error(`tipo de ação não suportado: ${action.type}`);
     }
@@ -262,6 +315,68 @@ async function runAction(
   } catch (error) {
     return { type: action.type, ok: false, error: error instanceof Error ? error.message : String(error) };
   }
+}
+
+/**
+ * MARK-005: estado que os gatilhos novos precisam e que não vem na linha do
+ * contato. Cada consulta só roda quando alguma regra ativa usa o gatilho, para
+ * não custar nada nas avaliações disparadas por interação.
+ */
+async function dadosDosGatilhos(
+  db: Db,
+  contact: ContactSnapshot,
+  companyId: string | null,
+  userId: string,
+  tipos: Set<string>,
+  now: Date,
+): Promise<AutomationEvent> {
+  const extra: AutomationEvent = {};
+
+  if (tipos.has("cadence_overdue")) {
+    // Várias cadências ativas por contato: vale o passo mais vencido.
+    const { data } = await db.from("cadence_enrollments")
+      .select("next_action_at")
+      .eq("user_id", userId)
+      .eq("contact_id", contact.id)
+      .eq("status", "active")
+      .not("next_action_at", "is", null)
+      .order("next_action_at", { ascending: true })
+      .limit(1);
+    const proximo = Array.isArray(data) ? (data[0] as { next_action_at?: string } | undefined)?.next_action_at : null;
+    const ts = proximo ? Date.parse(proximo) : Number.NaN;
+    extra.cadenceOverdueDays = Number.isNaN(ts) ? null : (now.getTime() - ts) / 86_400_000;
+  }
+
+  if (tipos.has("interaction_sentiment") || tipos.has("objection_keywords")) {
+    const { data } = await db.from("interactions")
+      .select("sentiment, content")
+      .eq("user_id", userId)
+      .eq("contact_id", contact.id)
+      .order("created_at", { ascending: false })
+      .limit(1);
+    const ultima = Array.isArray(data) ? data[0] as { sentiment?: string; content?: string } | undefined : undefined;
+    extra.lastInteraction = ultima
+      ? { sentiment: txt(ultima.sentiment), content: txt(ultima.content) }
+      : null;
+  }
+
+  if (tipos.has("health_score_drop") && companyId) {
+    // customer_health_scores não tem contact_id: o score é da empresa.
+    const { data } = await db.from("customer_health_scores")
+      .select("health_score, score_date")
+      .eq("user_id", userId)
+      .eq("company_id", companyId)
+      .order("score_date", { ascending: false })
+      .limit(2);
+    const linhas = Array.isArray(data) ? data as { health_score?: number | null }[] : [];
+    const atual = Number(linhas[0]?.health_score);
+    const anterior = Number(linhas[1]?.health_score);
+    extra.healthScoreChange = linhas.length === 2 && Number.isFinite(atual) && Number.isFinite(anterior)
+      ? atual - anterior
+      : null;
+  }
+
+  return extra;
 }
 
 /**
@@ -279,12 +394,15 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
 
   try {
     const { data: contactRow, error: contactError } = await db.from("contacts")
-      .select("id, user_id, relationship_score, relationship_stage, sentiment, tags, last_interaction_at")
+      .select("id, user_id, relationship_score, relationship_stage, sentiment, tags, last_interaction_at, company_id, behavior")
       .eq("id", contactId)
       .eq("user_id", userId)
       .maybeSingle();
     if (contactError || !contactRow) return summaries;
 
+    const behavior = (contactRow.behavior && typeof contactRow.behavior === "object")
+      ? contactRow.behavior as Record<string, unknown>
+      : {};
     const contact: ContactSnapshot = {
       id: contactRow.id,
       user_id: contactRow.user_id,
@@ -293,6 +411,8 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
       sentiment: contactRow.sentiment ?? null,
       tags: contactRow.tags ?? null,
       last_interaction_at: contactRow.last_interaction_at ?? null,
+      disc_profile: txt(behavior.discProfile ?? behavior.disc),
+      disc_confidence: typeof behavior.discConfidence === "number" ? behavior.discConfidence : null,
     };
 
     const { data: rules, error: rulesError } = await db.from("automation_rules")
@@ -314,10 +434,19 @@ export async function runAutomationRules(db: Db, opts: ExecuteOptions): Promise<
       .gte("executed_at", maisAntiga);
     const ultimas = logsError ? new Map<string, number>() : ultimaExecucaoPorChave(logsRecentes ?? []);
 
+    const tipos = new Set((rules as AutomationRule[]).map((rule) => rule.trigger_type));
+    // Evento do chamador vence: em produção ele não traz estes campos, então o
+    // estado lido do banco prevalece; em teste, o estado é injetado direto.
+    const contexto: AutomationEvent = {
+      ...(await dadosDosGatilhos(db, contact, contactRow.company_id ?? null, userId, tipos, now)),
+      ...event,
+      now,
+    };
+
     for (const rule of rules as AutomationRule[]) {
       let matched = false;
       try {
-        matched = ruleMatches(rule, contact, { ...event, now });
+        matched = ruleMatches(rule, contact, contexto);
       } catch (error) {
         summaries.push({
           ruleId: rule.id, ruleName: rule.name, success: false, outcomes: [],
