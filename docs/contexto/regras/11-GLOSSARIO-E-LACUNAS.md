@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `202b6c1ee5` · branch `main` · 2026-12-14 19:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a87f7abd89` · branch `main` · 2026-12-14 20:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -856,6 +856,7 @@
 | coluna | coluna `check_out_at` usada no código não existe no schema de `visit_checkins` |  |
 | coluna | coluna `visit_type` usada no código não existe no schema de `visit_checkins` |  |
 | coluna | coluna `unique_contacts` usada no código não existe no schema de `whatsapp_kpis` |  |
+| coluna | coluna `user_id` usada no código não existe no schema de `customer_health_scores` |  |
 | coluna | coluna `claim_expires_at` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `claim_token` usada no código não existe no schema de `notification_logs` |  |
 | coluna | coluna `anonymized_at` usada no código não existe no schema de `messages` |  |
@@ -920,8 +921,7 @@
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
-| … +96 linhas — lista completa em `context.json` | | |
+| … +97 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

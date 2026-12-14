@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)",
    "fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)",
    "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)",
    "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)",
-   "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)",
-   "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)"
+   "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)"
   ]
  },
  "pr_template": null,

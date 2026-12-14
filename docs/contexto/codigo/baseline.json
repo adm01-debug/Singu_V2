@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "202b6c1ee52499f390ac63e8e038b3cf9d4bc15d",
+  "commit": "a87f7abd89bbaba948be44333942da879cc37cd0",
   "branch": "main",
-  "data_commit": "2026-12-14T16:15:18-03:00",
+  "data_commit": "2026-12-14T16:54:31-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a87f7ab",
+    "data": "2026-12-14",
+    "assunto": "feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)"
+   },
    {
     "sha": "202b6c1",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "968e5c2",
     "data": "2026-12-14",
     "assunto": "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)"
-   },
-   {
-    "sha": "9455e56",
-    "data": "2026-12-14",
-    "assunto": "docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)"
    }
   ],
-  "arquivos_mudados_7d": 1381,
+  "arquivos_mudados_7d": 1383,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 138
+    "mudancas": 142
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/components/ficha-360",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -207,18 +207,18 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 17
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4928,
   "arquivos_codigo": 3017,
-  "linhas_codigo": 528744,
+  "linhas_codigo": 529250,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1229,
-   "linhas": 176129
+   "linhas": 176184
   },
   "src/config": {
    "arquivos": 1,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 673,
-   "linhas": 87991
+   "linhas": 88005
   },
   "src/integrations": {
    "arquivos": 3,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39364
+   "linhas": 39801
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -911,7 +911,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 56
+  "arquivos_acima_500_linhas": 58
  },
  "todos": [
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `202b6c1ee5` · branch `main` · 2026-12-14 19:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a87f7abd89` · branch `main` · 2026-12-14 20:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1689,6 +1689,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `contract_renewal` | compara | `src/components/dashboard/important-dates/EventCard.tsx` |
 | `type` | `contrast` | escreve | `src/data/carnegieStorytelling.ts` |
 | `type` | `create_alert` | compara, escreve | `src/components/automation/ActionConfigForm.tsx`<br>`src/components/automation/AutomationTemplates.tsx`<br>`src/hooks/cadenciasAutomacoesRegras.ts`<br>`src/pages/automacoes/RuleFormDialog.tsx`<br>`supabase/functions/_shared/automation-runner.ts`<br>… +2 |
+| `type` | `create_hidden_objection` | compara, escreve | `src/components/automation/ActionConfigForm.tsx`<br>`supabase/functions/_shared/automation-runner.ts`<br>`supabase/functions/_shared/automation-runner_test.ts` |
+| `type` | `create_insight` | compara, escreve | `src/components/automation/ActionConfigForm.tsx`<br>`supabase/functions/_shared/automation-runner.ts`<br>`supabase/functions/_shared/automation-runner_test.ts` |
 | `type` | `create_task` | compara, escreve | `src/components/automation/ActionConfigForm.tsx`<br>`src/components/automation/AutomationTemplates.tsx`<br>`src/hooks/cadenciasAutomacoesRegras.ts`<br>`supabase/functions/_shared/automation-runner.ts`<br>`supabase/functions/_shared/automation-runner_test.ts` |
 | `type` | `created` | escreve | `src/hooks/useCompanies.ts`<br>`src/hooks/useContacts.ts`<br>`src/hooks/useInteractions.ts` |
 | `type` | `critical_health` | escreve | `src/hooks/usePortfolioHealth.ts` |
@@ -1902,9 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
-| `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Forecasting.tsx`<br>… +1 |
-| `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +248 linhas — lista completa em `context.json` | | | |
+| … +252 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2032,8 +2032,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PeriodoAtividade | 7d \| 30d \| 90d \| 365d | `src/hooks/useActivityOverview.ts` |
 | BucketAtividade | day \| week \| month | `src/hooks/useActivityOverview.ts` |
 | AttributionModel | first \| last \| linear \| u_shape \| w_shape \| time_decay | `src/hooks/useAttribution.ts` |
-| TriggerType | interaction_created \| contact_stage_changed \| score_changed \| tag_added \| no_contact_days \| sentiment_changed \| follow_up_due | `src/hooks/useAutomationRules.ts` |
-| ActionType | create_alert \| create_task \| update_stage \| add_tag \| send_notification \| update_score \| enroll_in_sequence | `src/hooks/useAutomationRules.ts` |
+| TriggerType | interaction_created \| contact_stage_changed \| score_changed \| tag_added \| no_contact_days \| sentiment_changed \| follow_up_due \| cadence_overdue \| interaction_sentiment \| objection_keywords \| health_score_drop \| disc_high_compatibility | `src/hooks/useAutomationRules.ts` |
+| ActionType | create_alert \| create_task \| update_stage \| add_tag \| send_notification \| update_score \| enroll_in_sequence \| create_insight \| create_hidden_objection | `src/hooks/useAutomationRules.ts` |
 | STATUS_ENTREGA | 'pendente', 'enviando', 'erro', 'entregue', 'morto' | `src/hooks/useBarramento.ts` |
 | AlertType | sentiment_drop \| engagement_drop \| churn_risk \| purchase_overdue \| communication_gap \| relationship_score_drop \| positive_momentum | `src/hooks/useBehaviorAlerts.ts` |
 | AlertSeverity | low \| medium \| high \| critical | `src/hooks/useBehaviorAlerts.ts` |
@@ -6159,7 +6159,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useYourDay.ts` |
 | 5 | `src/hooks/useYourDay.ts` |
 | 50 | `src/hooks/useYourDay.ts` |
-| … +80 linhas — lista completa em `context.json` | |
+| … +82 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6465,7 +6465,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1076 linhas — lista completa em `context.json` | |
+| … +1079 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7351,4 +7351,4 @@ _nenhum item encontrado_
 | * Um admin não pode remover o próprio `admin`: sem ele a tela de papéis fica | `src/lib/roleAssignment.ts` |
 | * Mapa rota -> permissao da matriz RBAC (`permissions` x `role_permissions`). | `src/lib/routePermissions.ts` |
 | de permissao. O parametro `userRoles` segue na assinatura porque o chamador ja o | `src/lib/routePermissions.ts` |
-| … +325 linhas — lista completa em `context.json` | |
+| … +327 linhas — lista completa em `context.json` | |

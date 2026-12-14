@@ -1344,7 +1344,7 @@
    "hooks_exportados": [
     "useAutomationRules"
    ],
-   "linhas": 282,
+   "linhas": 296,
    "dominio": "hooks",
    "tabelas": [
     "automation_logs",
