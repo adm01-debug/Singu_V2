@@ -122,6 +122,69 @@ function tipoConfianca(value: unknown): number | null {
 }
 
 /**
+ * MARK-005: ações que gravam achados derivados da regra no contato. Ficam fora
+ * de `runAction` porque somavam complexidade cognitiva ao switch de ações.
+ */
+async function acaoDeAchado(
+  db: Db,
+  tipo: string,
+  cfg: Record<string, unknown>,
+  contact: ContactSnapshot,
+  userId: string,
+  ruleName: string,
+): Promise<void> {
+  switch (tipo) {
+    case "create_insight": {
+      const categorias = ["opportunity", "risk", "pattern", "suggestion"];
+      const categoria = txt(cfg.category) ?? "suggestion";
+      if (!categorias.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
+      const title = txt(cfg.title) ?? ruleName;
+      const content = txt(cfg.content) ?? `Gerado pela automação "${ruleName}".`;
+      const { error } = await db.from("insights").insert({
+        user_id: userId,
+        contact_id: contact.id,
+        title,
+        type: "automation",
+        category: categoria,
+        content,
+        confidence: tipoConfianca(cfg.confidence),
+      });
+      if (error) throw new Error(error.message);
+      break;
+    }
+
+    case "create_hidden_objection": {
+      const severidades = ["high", "medium", "low"];
+      const severidade = txt(cfg.severity) ?? "medium";
+      if (!severidades.includes(severidade)) throw new Error(`config.severity inválida: ${severidade}`);
+      const objectionType = txt(cfg.objection_type) ?? "nao_dito";
+      // A UI já pode ter registrado esta objeção: não duplicar.
+      const { data: existente, error: existErr } = await db.from("hidden_objections")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("contact_id", contact.id)
+        .eq("objection_type", objectionType)
+        .maybeSingle();
+      if (existErr) throw new Error(existErr.message);
+      if (existente) break;
+      const { error } = await db.from("hidden_objections").insert({
+        user_id: userId,
+        contact_id: contact.id,
+        objection_type: objectionType,
+        indicator: txt(cfg.indicator) ?? `Automação: ${ruleName}`,
+        severity: severidade,
+        probability: tipoConfianca(cfg.probability),
+      });
+      if (error) throw new Error(error.message);
+      break;
+    }
+
+    default:
+      throw new Error(`tipo de ação não suportado: ${tipo}`);
+  }
+}
+
+/**
  * Aplica uma ação e devolve o que aconteceu. Nunca lança: cada ação é isolada,
  * o resto da regra continua e o erro fica registrado em `automation_logs`.
  */
@@ -136,6 +199,12 @@ async function runAction(
   const cfg = action.config ?? {};
   try {
     switch (action.type) {
+      case "create_insight":
+      case "create_hidden_objection": {
+        await acaoDeAchado(db, action.type, action.config ?? {}, contact, userId, ruleName);
+        break;
+      }
+
       case "create_alert": {
         const title = txt(cfg.title) ?? `Automação: ${ruleName}`;
         const { error } = await db.from("alerts").insert({
@@ -259,51 +328,6 @@ async function runAction(
           status: "active",
           current_step: 0,
           metadata: { source: "automation_rule", rule_name: ruleName },
-        });
-        if (error) throw new Error(error.message);
-        break;
-      }
-
-      case "create_insight": {
-        const categorias = ["opportunity", "risk", "pattern", "suggestion"];
-        const categoria = txt(cfg.category) ?? "suggestion";
-        if (!categorias.includes(categoria)) throw new Error(`config.category inválida: ${categoria}`);
-        const title = txt(cfg.title) ?? ruleName;
-        const content = txt(cfg.content) ?? `Gerado pela automação "${ruleName}".`;
-        const { error } = await db.from("insights").insert({
-          user_id: userId,
-          contact_id: contact.id,
-          title,
-          type: "automation",
-          category: categoria,
-          content,
-          confidence: tipoConfianca(cfg.confidence),
-        });
-        if (error) throw new Error(error.message);
-        break;
-      }
-
-      case "create_hidden_objection": {
-        const severidades = ["high", "medium", "low"];
-        const severidade = txt(cfg.severity) ?? "medium";
-        if (!severidades.includes(severidade)) throw new Error(`config.severity inválida: ${severidade}`);
-        const objectionType = txt(cfg.objection_type) ?? "nao_dito";
-        // A UI já pode ter registrado esta objeção: não duplicar.
-        const { data: existente, error: existErr } = await db.from("hidden_objections")
-          .select("id")
-          .eq("user_id", userId)
-          .eq("contact_id", contact.id)
-          .eq("objection_type", objectionType)
-          .maybeSingle();
-        if (existErr) throw new Error(existErr.message);
-        if (existente) break;
-        const { error } = await db.from("hidden_objections").insert({
-          user_id: userId,
-          contact_id: contact.id,
-          objection_type: objectionType,
-          indicator: txt(cfg.indicator) ?? `Automação: ${ruleName}`,
-          severity: severidade,
-          probability: tipoConfianca(cfg.probability),
         });
         if (error) throw new Error(error.message);
         break;
