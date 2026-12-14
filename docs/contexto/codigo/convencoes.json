@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)",
    "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)",
    "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)",
    "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)",
-   "fix(meeting-summary): grava meeting_date com a data da interacao (#805)",
-   "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)"
+   "fix(meeting-summary): grava meeting_date com a data da interacao (#805)"
   ]
  },
  "pr_template": null,

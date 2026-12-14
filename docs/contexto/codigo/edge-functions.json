@@ -1967,7 +1967,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 8,
-   "linhas": 1338,
+   "linhas": 1431,
    "verify_jwt": true,
    "metodos": [
     "GET"

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9df689ce23f58c5b4c7e12f6277ac07c5ee492fd` (2026-12-14T12:42:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a8883d39a8b7559fc41d882f420589161299a929` (2026-12-14T13:10:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4921 |
 | arquivos_codigo | 3010 |
-| linhas_codigo | 527421 |
+| linhas_codigo | 527528 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -531,8 +531,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36188 nós · 58576 arestas · 3716 comunidades · grafo do commit `9df689ce`
-- comunidades maiores: @tanstack/react-query (832), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (541), react (403), ref_components (372), Iniciado e parado no meio (360) (360), useAuth (347), ref_lib (343), framer-motion (342), functions/_shared/auth.ts (332), ref_types (326)
+- 36189 nós · 58580 arestas · 3738 comunidades · grafo do commit `a8883d39`
+- comunidades maiores: ref_hooks (778), Implementado OK (729) (730), @tanstack/react-query (641), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_lib (435), ref_types (382), functions/_shared/auth.ts (368), Iniciado e parado no meio (360) (360), ref_components (329), react-router-dom (306), framer-motion (299), date-fns (292)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -676,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `a8883d3` fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)
 - 2026-12-14 `9df689c` fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)
 - 2026-12-14 `b6a288c` fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)
 - 2026-12-14 `1efd067` fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)
@@ -690,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `4572c78` fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)
 - 2026-12-14 `924853f` feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)
 - 2026-12-14 `bc9f819` feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)
-- 2026-12-14 `11787fe` fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9df689ce23f58c5b4c7e12f6277ac07c5ee492fd",
+  "commit": "a8883d39a8b7559fc41d882f420589161299a929",
   "branch": "main",
-  "data_commit": "2026-12-14T12:42:38-03:00",
+  "data_commit": "2026-12-14T13:10:15-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "a8883d3",
+    "data": "2026-12-14",
+    "assunto": "fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)"
+   },
    {
     "sha": "9df689c",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "fb6e603",
     "data": "2026-12-13",
     "assunto": "fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)"
-   },
-   {
-    "sha": "3226cc3",
-    "data": "2026-12-13",
-    "assunto": "fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)"
    }
   ],
-  "arquivos_mudados_7d": 1364,
+  "arquivos_mudados_7d": 1365,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4921,
   "arquivos_codigo": 3010,
-  "linhas_codigo": 527421,
+  "linhas_codigo": 527528,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 38919
+   "linhas": 39026
   },
   "tailwind.config.ts": {
    "arquivos": 1,
