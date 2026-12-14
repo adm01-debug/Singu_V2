@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, MessageCircle, MicOff } from "lucide-react";
 import type { VoiceAgentPhase } from "@/hooks/useVoiceAgent";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { usePhaseColors } from "./voice/usePhaseColors";
 import { SpectrumWaveform } from "./voice/VoiceVisualEffects";
 import { VoiceOrb } from "./voice/VoiceOrb";
@@ -59,13 +60,7 @@ export const VoiceSearchOverlay = React.forwardRef<HTMLDivElement, VoiceSearchOv
       }
     }, [isOpen]);
 
-    useEffect(() => {
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape" && isOpen) onClose();
-      };
-      document.addEventListener("keydown", handleKeyDown);
-      return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [isOpen, onClose]);
+    const trapRef = useFocusTrap<HTMLDivElement>({ active: isOpen, onEscape: onClose });
 
     const prevPhaseRef = useRef<VoiceAgentPhase>("idle");
     const hasAutoStarted = useRef(false);
@@ -167,6 +162,8 @@ export const VoiceSearchOverlay = React.forwardRef<HTMLDivElement, VoiceSearchOv
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={trapRef}
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
