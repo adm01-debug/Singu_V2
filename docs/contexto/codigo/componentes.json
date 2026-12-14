@@ -20646,7 +20646,7 @@
     "InteracoesContent"
    ],
    "export_default": null,
-   "linhas": 740,
+   "linhas": 753,
    "dominio": "pages/interacoes",
    "hooks_locais": [
     "useCompanies",

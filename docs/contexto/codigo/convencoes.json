@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)",
    "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)",
    "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)",
    "docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)",
-   "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)",
-   "chore(e2e): jornada logada do painel de Carnegie no contato (#787)"
+   "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)"
   ]
  },
  "pr_template": null,

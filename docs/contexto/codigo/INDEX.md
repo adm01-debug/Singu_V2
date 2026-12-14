@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11787fe8e457b18c6668d4ed63fff36eadc9a838` (2026-12-14T08:34:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e` (2026-12-14T08:48:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4920 |
 | arquivos_codigo | 3009 |
-| linhas_codigo | 527108 |
+| linhas_codigo | 527121 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -531,7 +531,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36159 nós · 58531 arestas · 3694 comunidades · grafo do commit `11787fe8`
+- 36159 nós · 58531 arestas · 3694 comunidades · grafo do commit `bc9f819a`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_integrations (522), ref_hooks (506), ref_components (427), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (352), ref_lib (346), ref_types (338), framer-motion (332), react-router-dom (320), date-fns (310)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -676,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `bc9f819` feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)
 - 2026-12-14 `11787fe` fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)
 - 2026-12-14 `968e5c2` feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)
 - 2026-12-14 `9455e56` docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)
@@ -690,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `c4a3515` feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)
 - 2026-12-13 `ea4fda6` infra: agenda os crons de homologação de fornecedor/transportadora (#769)
 - 2026-12-13 `fa7bc83` feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)
-- 2026-12-13 `b3a3218` fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

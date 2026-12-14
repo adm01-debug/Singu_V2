@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "11787fe8e457b18c6668d4ed63fff36eadc9a838",
+  "sha": "bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 11:37 UTC",
+  "generated_at": "2026-12-14 11:56 UTC",
   "files_total": 5026,
   "code_files": 4505,
-  "code_lines": 628581
+  "code_lines": 628594
  },
  "version": "1.3.2",
- "facts_hash": "c0a6f647b458036c",
+ "facts_hash": "48f67d45b870e92e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204753,7 +204753,7 @@
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38697,
+   "lines": 38710,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -469491,7 +469491,7 @@
   },
   "src/pages/interacoes/InteracoesContent.tsx": {
    "path": "src/pages/interacoes/InteracoesContent.tsx",
-   "lines": 740,
+   "lines": 753,
    "status_values": [
     {
      "field": "type",
@@ -493306,10 +493306,19 @@
   }
  },
  "git": {
-  "sha": "11787fe8e457b18c6668d4ed63fff36eadc9a838",
+  "sha": "bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "bc9f819",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)",
+    "files": [
+     "src/pages/interacoes/InteracoesContent.tsx"
+    ]
+   },
    {
     "sha": "11787fe",
     "date": "2026-12-14",
@@ -493718,22 +493727,12 @@
      "src/hooks/useSecretRotation.ts",
      "src/lib/validationSchemas.ts"
     ]
-   },
-   {
-    "sha": "cb45ef3",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)",
-    "files": [
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    5
+    4
    ],
    [
     "src/hooks/__tests__/useDashboardStats.test.tsx",
@@ -493754,6 +493753,10 @@
    [
     "docs/lacunas/E_contratos_front_backend.md",
     2
+   ],
+   [
+    "src/pages/interacoes/InteracoesContent.tsx",
+    1
    ],
    [
     "src/components/intel/IntelTourOverlay.tsx",
@@ -493805,10 +493808,6 @@
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    1
-   ],
-   [
-    "scripts/docs/citacoes-baseline.json",
     1
    ]
   ]

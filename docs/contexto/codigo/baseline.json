@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11787fe8e457b18c6668d4ed63fff36eadc9a838",
+  "commit": "bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e",
   "branch": "main",
-  "data_commit": "2026-12-14T08:34:04-03:00",
+  "data_commit": "2026-12-14T08:48:23-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc9f819",
+    "data": "2026-12-14",
+    "assunto": "feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)"
+   },
    {
     "sha": "11787fe",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "4b0bb05",
     "data": "2026-12-13",
     "assunto": "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)"
-   },
-   {
-    "sha": "bdf1037",
-    "data": "2026-12-13",
-    "assunto": "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)"
    }
   ],
   "arquivos_mudados_7d": 1355,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 136
+    "mudancas": 134
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4920,
   "arquivos_codigo": 3009,
-  "linhas_codigo": 527108,
+  "linhas_codigo": 527121,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38697
+   "linhas": 38710
   },
   "src/store": {
    "arquivos": 1,
@@ -854,7 +854,7 @@
   },
   {
    "arquivo": "src/pages/interacoes/InteracoesContent.tsx",
-   "linhas": 740
+   "linhas": 753
   },
   {
    "arquivo": "src/pages/Parceiros.tsx",
