@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 495,
+ "total": 496,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 391
+  "unit": 392
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 250
+   "arquivos": 251
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2986,6 +2986,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useFocusTrap.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/hooks/useFocusTrap.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useLeadScoring.test.tsx",
    "tipo": "unit",
    "linhas": 317,
@@ -4801,6 +4810,7 @@
   "src/hooks/useEmpresasPorScore.ts": 1,
   "src/hooks/useErpData.ts": 1,
   "src/hooks/useFicha360Filters.ts": 1,
+  "src/hooks/useFocusTrap.ts": 1,
   "src/hooks/useGamification.ts": 1,
   "src/hooks/useGatilhosMedidos.ts": 1,
   "src/hooks/useHistoricoDaEntidade.ts": 1,
@@ -5120,7 +5130,6 @@
    "src/components/companies/CompanyGrouping.tsx",
    "src/components/feedback/AriaLiveRegion.tsx",
    "src/components/feedback/index.ts",
-   "src/components/navigation/NavigationPatterns.tsx",
    "src/components/navigation/PrefetchLink.tsx",
    "src/components/onboarding/OnboardingTour.tsx",
    "src/components/pwa/NotificationAndMisc.tsx",
@@ -5310,7 +5319,6 @@
    "src/hooks/useFicha360PreferencesSync.ts",
    "src/hooks/useFicha360Sort.ts",
    "src/hooks/useFilaIc.ts",
-   "src/hooks/useFocusTrap.ts",
    "src/hooks/useFollowUpApprovals.ts",
    "src/hooks/useForecasting.ts",
    "src/hooks/useFormDraft.ts",

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2516,
- "arestas": 11065,
+ "arestas": 11068,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -262,7 +262,6 @@
   "src/components/interactions/InteractionCardMemo.tsx",
   "src/components/lead-score/LeadScoreWidget.tsx",
   "src/domain/closingScore.ts",
-  "src/hooks/useFocusTrap.ts",
   "supabase/functions/ask-crm/sql-guard_test.ts",
   "supabase/functions/check-health-alerts/health_test.ts",
   "supabase/functions/connection-tester/index_test.ts",

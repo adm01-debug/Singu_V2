@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 518,
+ "total": 517,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -153,28 +153,6 @@
     "src/pages/MarketingFormDetail.tsx",
     "src/pages/Sequencias.tsx",
     "src/pages/Territorios.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/navigation/NavigationPatterns.tsx",
-   "hooks_exportados": [
-    "useFocusTrap"
-   ],
-   "linhas": 414,
-   "dominio": "components/navigation",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useEffect",
-    "useReducedMotion",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/layout/AppLayout.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -6997,7 +6975,7 @@
    "hooks_exportados": [
     "useFocusTrap"
    ],
-   "linhas": 112,
+   "linhas": 115,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -7007,9 +6985,13 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/intel/IntelTourOverlay.tsx",
+    "src/components/intel/KeyboardMapOverlay.tsx",
+    "src/components/search/VoiceSearchOverlay.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFollowUpApprovals.ts",

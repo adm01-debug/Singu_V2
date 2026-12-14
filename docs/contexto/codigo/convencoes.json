@@ -12,7 +12,7 @@
   ],
   "hooks": [
    "src/hooks (489)",
-   "src/components (17)",
+   "src/components (16)",
    "src/stores (4)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (250)",
+   "co-localizado (__tests__) (251)",
    "co-localizado (*.test) (171)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)",
    "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)",
    "docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)",
    "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)",
-   "chore(e2e): jornada logada do painel de Carnegie no contato (#787)",
-   "docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)"
+   "chore(e2e): jornada logada do painel de Carnegie no contato (#787)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "968e5c23709d905a03538a992bbba1feb7639969",
+  "sha": "11787fe8e457b18c6668d4ed63fff36eadc9a838",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 10:59 UTC",
-  "files_total": 5025,
-  "code_files": 4504,
-  "code_lines": 628576
+  "generated_at": "2026-12-14 11:37 UTC",
+  "files_total": 5026,
+  "code_files": 4505,
+  "code_lines": 628581
  },
  "version": "1.3.2",
- "facts_hash": "befe903d0816d563",
+ "facts_hash": "c0a6f647b458036c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1497,
-   ".tsx": 1488,
+   ".tsx": 1489,
    ".ts": 1290,
    ".mjs": 130,
    ".py": 81,
@@ -192159,7 +192159,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -198502,10 +198502,6 @@
     "file": "src/components/feedback/AriaLiveRegion.tsx"
    },
    {
-    "name": "useFocusTrap",
-    "file": "src/components/navigation/NavigationPatterns.tsx"
-   },
-   {
     "name": "usePrefetch",
     "file": "src/components/navigation/PrefetchLink.tsx"
    },
@@ -203659,7 +203655,7 @@
   {
    "module": "src/components",
    "files": 1229,
-   "lines": 176230,
+   "lines": 176182,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204124,8 +204120,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 671,
-   "lines": 87361,
+   "files": 672,
+   "lines": 87414,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -293688,6 +293684,26 @@
    {
     "file": "src/hooks/__tests__/useEmpresasPorScore.contract.test.tsx",
     "name": "propaga erro do RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useFocusTrap.test.tsx",
+    "name": "useFocusTrap"
+   },
+   {
+    "file": "src/hooks/__tests__/useFocusTrap.test.tsx",
+    "name": "prende o Tab no ultimo elemento e volta ao primeiro"
+   },
+   {
+    "file": "src/hooks/__tests__/useFocusTrap.test.tsx",
+    "name": "Shift+Tab no primeiro volta ao ultimo"
+   },
+   {
+    "file": "src/hooks/__tests__/useFocusTrap.test.tsx",
+    "name": "Escape chama onEscape"
+   },
+   {
+    "file": "src/hooks/__tests__/useFocusTrap.test.tsx",
+    "name": "devolve o foco ao elemento anterior quando desativa"
    },
    {
     "file": "src/hooks/__tests__/useLeadScoring.test.tsx",
@@ -422264,14 +422280,14 @@
   },
   "src/components/intel/IntelTourOverlay.tsx": {
    "path": "src/components/intel/IntelTourOverlay.tsx",
-   "lines": 130,
+   "lines": 133,
    "exports": [
     "const IntelTourOverlay"
    ]
   },
   "src/components/intel/KeyboardMapOverlay.tsx": {
    "path": "src/components/intel/KeyboardMapOverlay.tsx",
-   "lines": 118,
+   "lines": 117,
    "exports": [
     "const KeyboardMapOverlay"
    ]
@@ -424718,14 +424734,13 @@
   },
   "src/components/navigation/NavigationPatterns.tsx": {
    "path": "src/components/navigation/NavigationPatterns.tsx",
-   "lines": 414,
+   "lines": 367,
    "exports": [
     "function SmartBreadcrumbs",
     "function AnimatedTabs",
     "function SkipToContent",
     "function AccessibleMotion",
-    "function LiveRegion",
-    "function useFocusTrap"
+    "function LiveRegion"
    ],
    "status_values": [
     {
@@ -424733,9 +424748,6 @@
      "value": "spring",
      "kind": "escreve"
     }
-   ],
-   "hooks": [
-    "useFocusTrap"
    ]
   },
   "src/components/navigation/PageHeader.tsx": {
@@ -427864,7 +427876,7 @@
   },
   "src/components/search/VoiceSearchOverlay.tsx": {
    "path": "src/components/search/VoiceSearchOverlay.tsx",
-   "lines": 396,
+   "lines": 393,
    "exports": [
     "const VoiceSearchOverlay"
    ],
@@ -447182,7 +447194,7 @@
   },
   "src/hooks/useFocusTrap.ts": {
    "path": "src/hooks/useFocusTrap.ts",
-   "lines": 112,
+   "lines": 115,
    "exports": [
     "function useFocusTrap"
    ],
@@ -461646,6 +461658,18 @@
     "envia p_grade quando uma grade e escolhida",
     "valida as linhas de empresa",
     "propaga erro do RPC"
+   ]
+  },
+  "src/hooks/__tests__/useFocusTrap.test.tsx": {
+   "path": "src/hooks/__tests__/useFocusTrap.test.tsx",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "useFocusTrap",
+    "prende o Tab no ultimo elemento e volta ao primeiro",
+    "Shift+Tab no primeiro volta ao ultimo",
+    "Escape chama onEscape",
+    "devolve o foco ao elemento anterior quando desativa"
    ]
   },
   "src/hooks/__tests__/useLeadScoring.test.tsx": {
@@ -493282,10 +493306,24 @@
   }
  },
  "git": {
-  "sha": "968e5c23709d905a03538a992bbba1feb7639969",
+  "sha": "11787fe8e457b18c6668d4ed63fff36eadc9a838",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "11787fe",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)",
+    "files": [
+     "src/components/intel/IntelTourOverlay.tsx",
+     "src/components/intel/KeyboardMapOverlay.tsx",
+     "src/components/navigation/NavigationPatterns.tsx",
+     "src/components/search/VoiceSearchOverlay.tsx",
+     "src/hooks/__tests__/useFocusTrap.test.tsx",
+     "src/hooks/useFocusTrap.ts"
+    ]
+   },
    {
     "sha": "968e5c2",
     "date": "2026-12-14",
@@ -493690,17 +493728,6 @@
      "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
      "src/components/contact-detail/data-tab/CadencePreferencesCard.tsx"
     ]
-   },
-   {
-    "sha": "b2d8381",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)",
-    "files": [
-     "src/lib/marketingInvestimento.test.ts",
-     "src/lib/marketingInvestimento.ts",
-     "src/pages/MarketingHub.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -493727,6 +493754,30 @@
    [
     "docs/lacunas/E_contratos_front_backend.md",
     2
+   ],
+   [
+    "src/components/intel/IntelTourOverlay.tsx",
+    1
+   ],
+   [
+    "src/components/intel/KeyboardMapOverlay.tsx",
+    1
+   ],
+   [
+    "src/components/navigation/NavigationPatterns.tsx",
+    1
+   ],
+   [
+    "src/components/search/VoiceSearchOverlay.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useFocusTrap.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useFocusTrap.ts",
+    1
    ],
    [
     "src/hooks/useParceiros.ts",
@@ -493758,30 +493809,6 @@
    ],
    [
     "scripts/docs/citacoes-baseline.json",
-    1
-   ],
-   [
-    "src/app/composeProviders.tsx",
-    1
-   ],
-   [
-    "src/components/celebrations/index.ts",
-    1
-   ],
-   [
-    "src/components/crm/behavior/BusinessContextSubTab.tsx",
-    1
-   ],
-   [
-    "src/components/crm/behavior/CommunicationSubTab.tsx",
-    1
-   ],
-   [
-    "src/components/crm/behavior/DISCSubTab.tsx",
-    1
-   ],
-   [
-    "src/components/crm/behavior/DecisionMakingSubTab.tsx",
     1
    ]
   ]

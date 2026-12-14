@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `968e5c2370` · branch `main` · 2026-12-14 10:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11787fe8e4` · branch `main` · 2026-12-14 11:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6501,7 +6501,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5223 testes em 451 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5228 testes em 452 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6803,9 +6803,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
+| `src/hooks/__tests__/useFocusTrap.test.tsx` | 5 | useFocusTrap · prende o Tab no ultimo elemento e volta ao primeiro · Shift+Tab no primeiro volta ao ultimo · Escape chama onEscape … |
 | `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
-| `src/lib/externalData.canonical-rpc.test.ts` | 5 | RPC RFM no banco canônico · envia um lote maior que 128 KiB em uma única chamada autenticada ao banco · propaga a recusa do banco sem confirmar persistência · não envia a chave pública como autenticação de usuário … |
-| … +151 linhas — lista completa em `context.json` | | |
+| … +152 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "968e5c23709d905a03538a992bbba1feb7639969",
+  "commit": "11787fe8e457b18c6668d4ed63fff36eadc9a838",
   "branch": "main",
-  "data_commit": "2026-12-14T07:54:34-03:00",
+  "data_commit": "2026-12-14T08:34:04-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "11787fe",
+    "data": "2026-12-14",
+    "assunto": "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)"
+   },
    {
     "sha": "968e5c2",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "bdf1037",
     "data": "2026-12-13",
     "assunto": "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)"
-   },
-   {
-    "sha": "4d89c32",
-    "data": "2026-12-13",
-    "assunto": "fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)"
    }
   ],
-  "arquivos_mudados_7d": 1349,
+  "arquivos_mudados_7d": 1355,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/components/ui",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4919,
-  "arquivos_codigo": 3008,
-  "linhas_codigo": 527103,
+  "arquivos_total": 4920,
+  "arquivos_codigo": 3009,
+  "linhas_codigo": 527108,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 110,
   "modulos": 176,
   "componentes": 1294,
-  "hooks": 518,
+  "hooks": 517,
   "edge_functions": 123,
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 495,
+  "testes": 496,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1229,
-   "linhas": 176230
+   "linhas": 176182
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 671,
-   "linhas": 87361
+   "arquivos": 672,
+   "linhas": 87414
   },
   "src/integrations": {
    "arquivos": 3,

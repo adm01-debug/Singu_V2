@@ -11206,7 +11206,7 @@
     "IntelTourOverlay"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 133,
    "dominio": "components/intel",
    "hooks_locais": [
     "useIntelTour"
@@ -11222,7 +11222,7 @@
     "KeyboardMapOverlay"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 117,
    "dominio": "components/intel",
    "hooks_locais": [
     "useIntelTour"
@@ -13118,10 +13118,9 @@
     "SmartBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 414,
+   "linhas": 367,
    "dominio": "components/navigation",
    "hooks_locais": [
-    "useFocusTrap",
     "useReducedMotion"
    ],
    "tabelas": [],
@@ -15870,7 +15869,7 @@
     "VoiceSearchOverlay"
    ],
    "export_default": null,
-   "linhas": 396,
+   "linhas": 393,
    "dominio": "components/search",
    "hooks_locais": [
     "usePhaseColors"
