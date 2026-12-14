@@ -8,25 +8,28 @@ import { TrendingUp, Activity, PieChart as PieChartIcon, BarChart3 } from 'lucid
 import { AccessibleChart } from '@/components/ui/accessible-chart';
 import {
   type PeriodFilter,
-  getActivityData, getActivityStats, getEvolutionData, getEvolutionStats,
-  getRelationshipData, contactsByRole, getSentimentData, getSentimentStats,
-  getRelationshipStats,
+  getActivityData, getActivityStats,
+  getRelationshipData, contactsByRole, getRelationshipStats, getSentimentData,
+  getRealActivityStats, getRealEvolutionData, getRealSentimentData, getRealRelationshipGroups,
 } from './charts/ChartDataUtils';
 import { startOfDay, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { CustomTooltip, PieTooltip, ComparisonBadge } from './charts/ChartComponents';
+import { CustomTooltip, PieTooltip, ComparisonBadge, CountBadge, EmptyChartState } from './charts/ChartComponents';
 
 export type { PeriodFilter };
 
 export interface ChartContact {
   role?: string | null;
   relationship_score?: number | null;
+  created_at?: string | null;
+  updated_at?: string | null;
   [key: string]: unknown;
 }
 
 export interface ChartInteraction {
   created_at: string | null;
   type?: string | null;
+  sentiment?: string | null;
   [key: string]: unknown;
 }
 
@@ -63,9 +66,12 @@ export const ActivityChart = ({ period, interactions = [] }: ChartProps) => {
     return data;
   }, [period, interactions]);
 
+  // Sem interação na base o card segue no retrato fixo; com dados, o badge
+  // compara o período atual com o anterior usando as linhas carregadas.
   const stats = useMemo(() => {
-    return getActivityStats(period);
-  }, [period]);
+    if (!interactions.length) return getActivityStats(period);
+    return getRealActivityStats(interactions, period);
+  }, [period, interactions]);
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.2 }}>
@@ -110,20 +116,27 @@ export const ActivityChart = ({ period, interactions = [] }: ChartProps) => {
   );
 };
 
-export const RelationshipEvolutionChart = ({ period }: ChartProps) => {
-  const evolutionData = getEvolutionData(period);
-  const stats = getEvolutionStats(period);
+export const RelationshipEvolutionChart = ({ period, contacts = [] }: ChartProps) => {
+  // Serie calculada dos contatos carregados: score e a media do
+  // relationship_score de quem foi atualizado no balde, contatos e a entrada
+  // de contatos novos. Sem isso o card mostrava numeros inventados.
+  const evolution = useMemo(() => getRealEvolutionData(contacts, period), [contacts, period]);
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3 }}>
       <Card className="h-full">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between"><CardTitle className="text-lg font-semibold flex items-center gap-2"><TrendingUp className="w-5 h-5 text-success" />Evolução do Relacionamento</CardTitle></div>
-          <div className="flex flex-wrap gap-2 mt-2"><ComparisonBadge comparison={stats.score} label="score" /><ComparisonBadge comparison={stats.contatos} label="contatos" /></div>
+          {evolution.hasData && (
+            <div className="flex flex-wrap gap-2 mt-2"><ComparisonBadge comparison={evolution.stats.score} label="score" /><ComparisonBadge comparison={evolution.stats.contatos} label="contatos" /></div>
+          )}
         </CardHeader>
         <CardContent>
+          {!evolution.hasData ? (
+            <EmptyChartState message="Sem contatos atualizados no período" />
+          ) : (
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={evolutionData}>
+              <ComposedChart data={evolution.data}>
                 <defs>
                   <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} /><stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} /></linearGradient>
                   <linearGradient id="colorContatos" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--success))" stopOpacity={0.3} /><stop offset="95%" stopColor="hsl(var(--success))" stopOpacity={0} /></linearGradient>
@@ -139,6 +152,7 @@ export const RelationshipEvolutionChart = ({ period }: ChartProps) => {
               </ComposedChart>
             </ResponsiveContainer>
           </div>
+          )}
         </CardContent>
       </Card>
     </motion.div>
@@ -192,23 +206,11 @@ export const ContactDistributionChart = ({ contacts }: { contacts?: ChartContact
 };
 
 export const RelationshipScoreChart = ({ period, contacts }: ChartProps) => {
+  const hasContacts = Boolean(contacts?.length);
   const relationshipData = useMemo(() => {
     if (!contacts?.length) return getRelationshipData(period);
-    
-    const excellent = contacts.filter(c => (c.relationship_score || 0) >= 80).length;
-    const good = contacts.filter(c => (c.relationship_score || 0) >= 60 && (c.relationship_score || 0) < 80).length;
-    const regular = contacts.filter(c => (c.relationship_score || 0) >= 40 && (c.relationship_score || 0) < 60).length;
-    const weak = contacts.filter(c => (c.relationship_score || 0) < 40).length;
-    
-    return [
-      { name: 'Excelente', value: excellent, color: 'hsl(var(--success))' },
-      { name: 'Bom', value: good, color: 'hsl(var(--primary))' },
-      { name: 'Regular', value: regular, color: 'hsl(var(--warning))' },
-      { name: 'Fraco', value: weak, color: 'hsl(var(--destructive))' },
-    ];
+    return getRealRelationshipGroups(contacts);
   }, [contacts, period]);
-
-  const stats = useMemo(() => getRelationshipStats(period), [period]);
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.5 }}>
@@ -216,7 +218,11 @@ export const RelationshipScoreChart = ({ period, contacts }: ChartProps) => {
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between"><CardTitle className="text-lg font-semibold flex items-center gap-2"><BarChart3 className="w-5 h-5 text-warning" />Scores Reais</CardTitle></div>
           <div className="flex flex-wrap gap-2 mt-2">
-            <ComparisonBadge comparison={stats.excellent} label="excelentes" />
+            {/* Sem histórico do score por contato não existe "anterior": com base
+                real o badge mostra a contagem, não uma variação inventada. */}
+            {hasContacts
+              ? <CountBadge value={relationshipData[0].value} label="excelentes" />
+              : <ComparisonBadge comparison={getRelationshipStats(period).excellent} label="excelentes" />}
           </div>
         </CardHeader>
         <CardContent>
@@ -237,18 +243,27 @@ export const RelationshipScoreChart = ({ period, contacts }: ChartProps) => {
   );
 };
 
-export const SentimentChart = ({ period }: ChartProps) => {
-  const sentimentData = getSentimentData(period);
-  const stats = getSentimentStats(period);
-  const comparisonData = sentimentData.map(item => ({ ...item, change: item.value - item.prevValue }));
+export const SentimentChart = ({ period, interactions = [] }: ChartProps) => {
+  // Sentimento vem de interactions.sentiment (56k nulos, 7,4k neutral, 3k
+  // positive na base). A serie anterior era fixa e comparava com um "anterior"
+  // inventado; agora conta o periodo atual e o imediatamente anterior.
+  const real = useMemo(() => getRealSentimentData(interactions, period), [interactions, period]);
+  const comparisonData = real.hasData
+    ? real.data.map(item => ({ ...item, change: item.value - item.prevValue }))
+    : getSentimentData(period).map(item => ({ ...item, change: item.value - item.prevValue }));
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.6 }}>
       <Card className="h-full">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between"><CardTitle className="text-lg font-semibold flex items-center gap-2"><Activity className="w-5 h-5 text-accent" />Análise de Sentimento</CardTitle></div>
-          <div className="flex flex-wrap gap-2 mt-2"><ComparisonBadge comparison={stats.positivo} label="positivo" /><ComparisonBadge comparison={stats.negativo} label="negativo" /></div>
+          {real.hasData && (
+            <div className="flex flex-wrap gap-2 mt-2"><ComparisonBadge comparison={real.stats.positivo} label="positivo" /><ComparisonBadge comparison={real.stats.negativo} label="negativo" /></div>
+          )}
         </CardHeader>
         <CardContent>
+          {!real.hasData ? (
+            <EmptyChartState message="Sem sentimento registrado no período" />
+          ) : (
           <div className="h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={comparisonData} layout="vertical">
@@ -261,6 +276,7 @@ export const SentimentChart = ({ period }: ChartProps) => {
               </BarChart>
             </ResponsiveContainer>
           </div>
+          )}
         </CardContent>
       </Card>
     </motion.div>
