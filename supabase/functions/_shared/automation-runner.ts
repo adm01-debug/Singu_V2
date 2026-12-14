@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- orquestrador do motor de automacao: leitura de contexto e acoes no mesmo arquivo porque a edge e publicada como arquivo unico. */
 import { normalizeActions, ruleMatches, type AutomationAction, type AutomationEvent, type AutomationRule, type ContactSnapshot } from "./automation.ts";
 import { bestEffortWrite } from "./best-effort-write.ts";
 
