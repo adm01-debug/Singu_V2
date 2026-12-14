@@ -93,7 +93,15 @@ Deno.serve(async (req) => {
       mode: "contact",
       evaluated: summaries.length,
       failed: summaries.filter((s) => !s.success).length,
-      rules: summaries.map((s) => ({ ruleId: s.ruleId, ruleName: s.ruleName, success: s.success, error: s.error })),
+      // MARK-002: regras que casaram mas já rodaram na janela de recorrência.
+      skipped: summaries.filter((s) => s.skipped).length,
+      rules: summaries.map((s) => ({
+        ruleId: s.ruleId,
+        ruleName: s.ruleName,
+        success: s.success,
+        error: s.error,
+        skipped: s.skipped ?? false,
+      })),
     }, req);
   } catch (error) {
     console.error("automation-runner error:", error instanceof Error ? error.message : String(error));
@@ -109,7 +117,7 @@ async function sweep(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
   supabase: any,
   requested?: string[],
-): Promise<{ users: number; contacts: number; triggered: number; failed: number }> {
+): Promise<{ users: number; contacts: number; triggered: number; skipped: number; failed: number }> {
   const tipos = (requested?.length ? requested : SWEEP_TRIGGERS)
     .filter((t) => SWEEP_TRIGGERS.includes(t));
 
@@ -123,6 +131,7 @@ async function sweep(
   const userIds = [...new Set((rules ?? []).map((r: { user_id: string }) => r.user_id))] as string[];
   let contactsScanned = 0;
   let triggered = 0;
+  let skipped = 0;
   let failed = 0;
   const now = new Date();
 
@@ -146,7 +155,8 @@ async function sweep(
           userId,
           event: { now, followUpOverdue: await temFollowUpVencido(supabase, contato.id, userId, now) },
         });
-        triggered += summaries.length;
+        triggered += summaries.filter((s) => !s.skipped).length;
+        skipped += summaries.filter((s) => s.skipped).length;
         failed += summaries.filter((s) => !s.success).length;
       }
       if (contatos.length < SWEEP_PAGE) break;
@@ -154,7 +164,7 @@ async function sweep(
     }
   }
 
-  return { users: userIds.length, contacts: contactsScanned, triggered, failed };
+  return { users: userIds.length, contacts: contactsScanned, triggered, skipped, failed };
 }
 
 // deno-lint-ignore no-explicit-any
