@@ -1,6 +1,8 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@std/assert@1": "1.0.19",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:@commitlint/config-conventional@^21.0.1": "21.2.4",
     "npm:@eslint/js@^9.39.5": "9.39.5",
     "npm:@hookform/resolvers@^5.9.2": "5.9.2_ajv@8.20.0_react-hook-form@7.92.0__@types+react@18.3.32__react@18.3.1_zod@4.6.7_@types+react@18.3.32_react@18.3.1",
@@ -71,6 +73,17 @@
     "npm:zod@3.23.8": "3.23.8",
     "npm:zod@^4.6.7": "4.6.7",
     "npm:zustand@^5.1.0": "5.1.0_@types+react@18.3.32_react@18.3.1"
+  },
+  "jsr": {
+    "@std/assert@1.0.19": {
+      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
+      "dependencies": [
+        "jsr:@std/internal"
+      ]
+    },
+    "@std/internal@1.0.14": {
+      "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+    }
   },
   "npm": {
     "@adobe/css-tools@4.5.0": {

@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- contrato do runner: acoes e gatilhos avaliados com banco falso no mesmo arquivo. */
 import { assertEquals, assert } from "jsr:@std/assert@1";
 import {
   chaveExecucao,
@@ -56,6 +57,8 @@ function fakeDb(opts: {
         return api;
       },
       limit: () => api,
+      order: () => api,
+      not: () => api,
       maybeSingle: () => {
         state.single = true;
         return api;
@@ -404,4 +407,148 @@ Deno.test("runAutomationRules nao pula outra regra nem outro contato", async () 
 
   assertEquals(res.map((r) => r.skipped ?? false), [false, false]);
   assertEquals(insere(ops, "alerts").length, 2);
+});
+
+// ---------- MARK-005: gatilhos com estado extra + ações novas ----------
+
+Deno.test("cadence_overdue busca o passo vencido e dispara", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "cadence_overdue",
+    trigger_config: { days_overdue: 3 },
+    actions: [{ type: "create_alert", config: { title: "Cadência atrasada" } }],
+  };
+  const { db } = fakeDb({
+    contacts: [contatoBase],
+    rules: [regra],
+    selects: { cadence_enrollments: [{ next_action_at: "2026-12-01T00:00:00.000Z" }] },
+  });
+  const now = new Date("2026-12-05T12:00:00.000Z");
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1", event: { now } });
+  assertEquals(res.length, 1);
+  assertEquals(res[0].success, true);
+});
+
+Deno.test("cadence_overdue não dispara quando o passo ainda não venceu", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "cadence_overdue",
+    trigger_config: { days_overdue: 3 },
+  };
+  const { db } = fakeDb({
+    contacts: [contatoBase],
+    rules: [regra],
+    selects: { cadence_enrollments: [{ next_action_at: "2026-12-10T00:00:00.000Z" }] },
+  });
+  const now = new Date("2026-12-05T12:00:00.000Z");
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1", event: { now } });
+  assertEquals(res.length, 0);
+});
+
+Deno.test("interaction_sentiment usa o sentimento da última interação", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "interaction_sentiment",
+    trigger_config: { sentiment: "negative" },
+    actions: [{ type: "create_alert", config: { title: "Risco" } }],
+  };
+  const { db } = fakeDb({
+    contacts: [contatoBase],
+    rules: [regra],
+    selects: { interactions: [{ sentiment: "negative", content: "mas está caro" }] },
+  });
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1" });
+  assertEquals(res.length, 1);
+});
+
+Deno.test("health_score_drop compara as duas últimas medições da empresa", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "health_score_drop",
+    trigger_config: { threshold: 30 },
+    actions: [{ type: "create_alert", config: { title: "Queda" } }],
+  };
+  const { db } = fakeDb({
+    contacts: [{ ...contatoBase, company_id: "co1" }],
+    rules: [regra],
+    selects: { customer_health_scores: [{ health_score: 40 }, { health_score: 85 }] },
+  });
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1" });
+  assertEquals(res.length, 1);
+});
+
+Deno.test("disc_high_compatibility lê o perfil DISC de contacts.behavior", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "disc_high_compatibility",
+    trigger_config: { min_score: 80 },
+    actions: [{ type: "create_alert", config: { title: "Perfil forte" } }],
+  };
+  const { db } = fakeDb({
+    contacts: [{ ...contatoBase, behavior: { discProfile: "D", discConfidence: 90 } }],
+    rules: [regra],
+  });
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1" });
+  assertEquals(res.length, 1);
+});
+
+Deno.test("create_insight grava insight do contato com defaults válidos", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "interaction_created",
+    trigger_config: {},
+    actions: [{ type: "create_insight", config: { category: "risk", title: "Cliente esfriando" } }],
+  };
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regra] });
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1" });
+  assertEquals(res[0].success, true);
+  const i = insere(ops, "insights")[0];
+  assertEquals(i.user_id, "u1");
+  assertEquals(i.contact_id, "c1");
+  assertEquals(i.category, "risk");
+  assertEquals(i.title, "Cliente esfriando");
+  assertEquals(i.type, "automation");
+  assertEquals(i.confidence, null);
+});
+
+Deno.test("create_insight rejeita categoria fora do CHECK", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "interaction_created",
+    trigger_config: {},
+    actions: [{ type: "create_insight", config: { category: "invalida" } }],
+  };
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regra] });
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1" });
+  assertEquals(res[0].success, false);
+  assertEquals(insere(ops, "insights").length, 0);
+});
+
+Deno.test("create_hidden_objection grava objeção oculta e não duplica", async () => {
+  const regra = {
+    ...regraAtiva,
+    trigger_type: "interaction_created",
+    trigger_config: {},
+    actions: [{
+      type: "create_hidden_objection",
+      config: { objection_type: "preco", severity: "high", probability: 70 },
+    }],
+  };
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regra] });
+  const res = await runAutomationRules(db, { contactId: "c1", userId: "u1" });
+  assertEquals(res[0].success, true);
+  const o = insere(ops, "hidden_objections")[0];
+  assertEquals(o.objection_type, "preco");
+  assertEquals(o.severity, "high");
+  assertEquals(o.probability, 70);
+  assertEquals(o.contact_id, "c1");
+
+  const dup = fakeDb({
+    contacts: [contatoBase],
+    rules: [{ ...regra, actions: [regra.actions[0]] }],
+    selects: { hidden_objections: [{ id: "h1" }] },
+  });
+  const res2 = await runAutomationRules(dup.db, { contactId: "c1", userId: "u1" });
+  assertEquals(res2[0].success, true);
+  assertEquals(insere(dup.ops, "hidden_objections").length, 0);
 });

@@ -15,7 +15,12 @@ export type TriggerType =
   | 'tag_added'
   | 'no_contact_days'
   | 'sentiment_changed'
-  | 'follow_up_due';
+  | 'follow_up_due'
+  | 'cadence_overdue'
+  | 'interaction_sentiment'
+  | 'objection_keywords'
+  | 'health_score_drop'
+  | 'disc_high_compatibility';
 
 export type ActionType =
   | 'create_alert'
@@ -24,7 +29,9 @@ export type ActionType =
   | 'add_tag'
   | 'send_notification'
   | 'update_score'
-  | 'enroll_in_sequence';
+  | 'enroll_in_sequence'
+  | 'create_insight'
+  | 'create_hidden_objection';
 
 export interface AutomationCondition {
   field: string;
@@ -78,6 +85,11 @@ export const TRIGGER_OPTIONS: { value: TriggerType; label: string; description: 
   { value: 'no_contact_days', label: 'Sem Contato', description: 'Quando X dias se passam sem contato', icon: '⏰' },
   { value: 'sentiment_changed', label: 'Sentimento Mudou', description: 'Quando o sentimento do contato muda', icon: '😊' },
   { value: 'follow_up_due', label: 'Follow-up Devido', description: 'Quando um follow-up está vencido', icon: '📋' },
+  { value: 'cadence_overdue', label: 'Cadência Atrasada', description: 'Quando o passo de cadência vence há X dias (config: days_overdue)', icon: '📅' },
+  { value: 'interaction_sentiment', label: 'Sentimento da Interação', description: 'Quando a última interação tem o sentimento configurado (config: sentiment)', icon: '🎭' },
+  { value: 'objection_keywords', label: 'Palavra de Objeção', description: 'Quando o texto da última interação contém uma palavra-chave (config: keywords)', icon: '🛑' },
+  { value: 'health_score_drop', label: 'Queda de Health Score', description: 'Quando o health score da empresa cai X pontos (config: threshold)', icon: '📉' },
+  { value: 'disc_high_compatibility', label: 'Perfil DISC Forte', description: 'Quando o perfil DISC do contato tem confiança mínima (config: min_score)', icon: '🧠' },
 ];
 
 export const ACTION_OPTIONS: { value: ActionType; label: string; description: string; icon: string }[] = [
@@ -88,6 +100,8 @@ export const ACTION_OPTIONS: { value: ActionType; label: string; description: st
   { value: 'send_notification', label: 'Enviar Notificação', description: 'Envia uma notificação push', icon: '📲' },
   { value: 'update_score', label: 'Atualizar Score', description: 'Modifica o score de relacionamento', icon: '⭐' },
   { value: 'enroll_in_sequence', label: 'Inscrever em Sequência', description: 'Adiciona o contato a uma sequência multi-canal', icon: '📨' },
+  { value: 'create_insight', label: 'Criar Insight', description: 'Registra um insight no contato', icon: '💡' },
+  { value: 'create_hidden_objection', label: 'Registrar Objeção Oculta', description: 'Marca a objeção que o contato não disse', icon: '🕵️' },
 ];
 
 // ===================== HOOK =====================
