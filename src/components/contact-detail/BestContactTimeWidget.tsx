@@ -1,4 +1,4 @@
-import { Clock, Phone, Mail, MessageCircle } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -10,12 +10,6 @@ interface Props {
 }
 
 const DAYS_OF_WEEK = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-
-const CHANNEL_ICONS: Record<string, React.ElementType> = {
-  phone: Phone,
-  email: Mail,
-  whatsapp: MessageCircle,
-};
 
 export function BestContactTimeWidget({ contactId }: Props) {
   const { data, isLoading, error } = useBestContactTime(contactId);
@@ -31,11 +25,11 @@ export function BestContactTimeWidget({ contactId }: Props) {
 
   if (error || !data) return null;
 
-  const dayName = data.day_of_week !== undefined ? DAYS_OF_WEEK[data.day_of_week] : null;
-  const hour = data.hour_of_day !== undefined ? `${String(data.hour_of_day).padStart(2, '0')}:00` : null;
-  const channel = data.suggested_channel;
-  const ChannelIcon = channel ? (CHANNEL_ICONS[channel.toLowerCase()] || MessageCircle) : Clock;
-  const successRate = data.success_rate !== undefined ? Math.round(data.success_rate * 100) : null;
+  const dayName = data.best_day_label
+    ?? (data.best_day !== undefined ? DAYS_OF_WEEK[data.best_day] : null);
+  const hour = data.best_hour !== undefined ? `${String(data.best_hour).padStart(2, '0')}:00` : null;
+  // success_rate chega normalizado da RPC, que devolve percentual (0-100).
+  const successRate = typeof data.success_rate === 'number' ? Math.round(data.success_rate) : null;
 
   return (
     <Card>
@@ -48,17 +42,12 @@ export function BestContactTimeWidget({ contactId }: Props) {
       <CardContent>
         <div className="flex items-center gap-4">
           <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10">
-            <ChannelIcon className="h-6 w-6 text-primary" />
+            <Clock className="h-6 w-6 text-primary" />
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               {dayName && <Badge variant="outline" className="text-xs">{dayName}</Badge>}
               {hour && <Badge variant="outline" className="text-xs tabular-nums">{hour}</Badge>}
-              {channel && (
-                <Badge variant="outline" className="text-xs border-info/40 text-info capitalize">
-                  {channel}
-                </Badge>
-              )}
             </div>
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
               {successRate !== null && (
@@ -68,10 +57,10 @@ export function BestContactTimeWidget({ contactId }: Props) {
                   {successRate}% taxa de sucesso
                 </span>
               )}
-              {data.avg_response_time_minutes !== undefined && (
-                <span>⏱️ ~{data.avg_response_time_minutes}min resposta</span>
-              )}
             </div>
+            {data.recommendation && (
+              <p className="text-xs text-muted-foreground">{data.recommendation}</p>
+            )}
           </div>
         </div>
       </CardContent>

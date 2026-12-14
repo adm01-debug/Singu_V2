@@ -42,7 +42,7 @@ export function OrphanContactsWidget() {
         ) : (
           <div className="space-y-2 max-h-[300px] overflow-y-auto">
             {contacts.map((c, i) => {
-              const name = c.full_name || [c.first_name, c.last_name].filter(Boolean).join(' ') || 'Contato';
+              const name = c.nome || c.full_name || [c.first_name, c.last_name].filter(Boolean).join(' ') || 'Contato';
 
               return (
                 <div key={c.id || c.contact_id || i} className="flex items-center gap-3 p-2 rounded-lg border text-sm">
