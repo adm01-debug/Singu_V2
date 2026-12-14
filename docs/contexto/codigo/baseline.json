@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34efdd01c795503ff880a72621509a2640ace96e",
+  "commit": "86a71df5454a84fdda271b74600c2f75781c21c2",
   "branch": "main",
-  "data_commit": "2026-12-14T00:57:33Z",
+  "data_commit": "2026-12-14T01:20:53Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "86a71df",
+    "data": "2026-12-14",
+    "assunto": "feat(contato): painel de Carnegie na aba Comportamental do contato (#784)"
+   },
    {
     "sha": "34efdd0",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "b2d8381",
     "data": "2026-12-13",
     "assunto": "fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)"
-   },
-   {
-    "sha": "33771af",
-    "data": "2026-12-13",
-    "assunto": "chore(types): elimina os ultimos any do frontend (FRON-125) (#684)"
    }
   ],
-  "arquivos_mudados_7d": 1318,
+  "arquivos_mudados_7d": 1321,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "tests/rls/functions_authenticated_allowlist.sql",
     "mudancas": 9
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4929,
-  "arquivos_codigo": 3029,
-  "linhas_codigo": 529402,
+  "arquivos_total": 4930,
+  "arquivos_codigo": 3030,
+  "linhas_codigo": 529474,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 494,
+  "testes": 495,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 183
@@ -683,8 +683,8 @@
    "linhas": 1033
   },
   "src/components": {
-   "arquivos": 1248,
-   "linhas": 178615
+   "arquivos": 1249,
+   "linhas": 178654
   },
   "src/config": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38549
+   "linhas": 38582
   },
   "src/store": {
    "arquivos": 1,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34efdd01c795503ff880a72621509a2640ace96e` (2026-12-14T00:57:33Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `86a71df5454a84fdda271b74600c2f75781c21c2` (2026-12-14T01:20:53Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2799), SQL (1497), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2800), SQL (1497), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4929 |
-| arquivos_codigo | 3029 |
-| linhas_codigo | 529402 |
+| arquivos_total | 4930 |
+| arquivos_codigo | 3030 |
+| linhas_codigo | 529474 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 589 |
 | migrations | 1284 |
 | cron_jobs | 59 |
-| testes | 494 |
+| testes | 495 |
 | workflows | 14 |
 | scripts | 351 |
 | docs_md | 183 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1117), src/pages (184), src/app (4)
 - hooks: src/hooks (490), src/components (19), src/stores (5)
 - servicos_logica: src/lib (96), src/data (46), scripts/bitrix (17)
-- testes: co-localizado (__tests__) (250), co-localizado (*.test) (171), outro (38)
+- testes: co-localizado (__tests__) (251), co-localizado (*.test) (171), outro (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/bitrix (17), scripts/conversas (16)
@@ -533,8 +533,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35914 nós · 58280 arestas · 3622 comunidades · grafo do commit `34efdd01`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (489), ref_components (464), functions/_shared/auth.ts (364), Iniciado e parado no meio (360) (360), ref_types (358), sonner (358), framer-motion (329), ref_lib (327), react (324), date-fns (281)
+- 35917 nós · 58291 arestas · 3648 comunidades · grafo do commit `86a71df5`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), lucide-react (380), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (356), ref_lib (353), ref_types (347), framer-motion (307), react-router-dom (281), date-fns (274), react (273), ref_hooks (267)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -551,9 +551,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/MobileSidebarDrawer.tsx (10)
 - supabase/config.toml (10)
 - src/integrations/supabase/types.ts (9)
+- src/pages/ContatoDetalhe.tsx (9)
 - tests/rls/functions_authenticated_allowlist.sql (9)
 - e2e/support/auth.ts (8)
-- package-lock.json (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -678,6 +678,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `86a71df` feat(contato): painel de Carnegie na aba Comportamental do contato (#784)
 - 2026-12-14 `34efdd0` fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)
 - 2026-12-13 `81a5cd7` fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)
 - 2026-12-13 `fb6e603` fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)
@@ -692,7 +693,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `bf1e388` fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)
 - 2026-12-13 `38a8898` fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)
 - 2026-12-13 `153d53d` feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)
-- 2026-12-13 `9a97e2b` fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

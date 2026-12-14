@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 494,
+ "total": 495,
  "por_tipo": {
   "contrato": 63,
   "e2e": 12,
   "pytest": 25,
-  "unit": 391
+  "unit": 392
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 250
+   "arquivos": 251
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -906,6 +906,16 @@
     "src/hooks/useEmailCampaigns.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/carnegie/CarnegieQuickAccess.tsx",
+    "src/types/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/carnegie/__tests__/MessageReviewPanel.test.tsx",
@@ -4007,11 +4017,11 @@
   {
    "arquivo": "src/pages/Insights.contract.test.tsx",
    "tipo": "contrato",
-   "linhas": 83,
+   "linhas": 98,
    "testa": [
     "src/pages/Insights.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/pages/mapa/companyQueries.contract.test.ts",
@@ -4577,6 +4587,7 @@
   "src/components/auth/RequirePermission.tsx": 1,
   "src/components/bi/BiLayoutEditor.tsx": 1,
   "src/components/campaigns/CampaignDetailDrawer.tsx": 1,
+  "src/components/carnegie/CarnegieQuickAccess.tsx": 1,
   "src/components/carnegie/MessageReviewPanel.tsx": 1,
   "src/components/carteira/PesquisaExistenciaCard.tsx": 1,
   "src/components/charts/AccessibleChart.tsx": 1,
@@ -4932,7 +4943,7 @@
   "src/types/discVendedor.ts": 1,
   "src/types/gatilhos.ts": 3,
   "src/types/historicoEntidade.ts": 1,
-  "src/types/index.ts": 4,
+  "src/types/index.ts": 5,
   "src/types/notificacoesDetalhadas.ts": 1,
   "src/types/rapport.ts": 1,
   "src/types/relacionamento.ts": 2,

@@ -12841,6 +12841,7 @@
   "src/pages/ContatoDetalhe.tsx": [
    "src/components/ai/AIEmailComposerTrigger.tsx",
    "src/components/bitrix/BitrixSyncButton.tsx",
+   "src/components/carnegie/CarnegieQuickAccess.tsx",
    "src/components/contact-detail/ContactEmailThreadsSection.tsx",
    "src/components/contact-detail/ContactTimelineWidget.tsx",
    "src/components/contact-detail/MeetingMode.tsx",
@@ -12881,7 +12882,8 @@
    "src/hooks/useLuxIntelligence.ts",
    "src/hooks/useProactiveIntelligence.ts",
    "src/hooks/useRecentlyViewed.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/types/index.ts"
   ],
   "src/pages/Contatos.tsx": [
    "src/components/celebrations/MiniCelebration.tsx",

@@ -3191,7 +3191,7 @@
   {
    "modulo": "components/carnegie",
    "arquivos": 14,
-   "testes": 1,
+   "testes": 2,
    "linhas": 3229,
    "itens_menu": [],
    "telas": [],
@@ -17415,7 +17415,7 @@
    "modulo": "pages",
    "arquivos": 147,
    "testes": 11,
-   "linhas": 29657,
+   "linhas": 29675,
    "itens_menu": [
     "ABM",
     "Ações do rodízio",

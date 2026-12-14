@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34efdd01c795503ff880a72621509a2640ace96e",
+  "sha": "86a71df5454a84fdda271b74600c2f75781c21c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 01:15 UTC",
-  "files_total": 5035,
-  "code_files": 4525,
-  "code_lines": 630875
+  "generated_at": "2026-12-14 01:44 UTC",
+  "files_total": 5036,
+  "code_files": 4526,
+  "code_lines": 630947
  },
  "version": "1.3.2",
- "facts_hash": "49c9df513c01a8b5",
+ "facts_hash": "e19e3e345c3556d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,7 +274,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".tsx": 1507,
+   ".tsx": 1508,
    ".sql": 1497,
    ".ts": 1292,
    ".mjs": 130,
@@ -191008,7 +191008,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 337
+    "deps_count": 356
    },
    {
     "path": "",
@@ -191124,7 +191124,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 337
+    "deps_count": 356
    },
    {
     "path": "",
@@ -193851,7 +193851,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 517
+    "deps_count": 535
    },
    {
     "path": "/survey/:token",
@@ -198471,7 +198471,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1248,
+  "components_count": 1249,
   "hooks": [
    {
     "name": "useContacts",
@@ -203667,8 +203667,8 @@
   },
   {
    "module": "src/components",
-   "files": 1248,
-   "lines": 178615,
+   "files": 1249,
+   "lines": 178654,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204766,7 +204766,7 @@
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38549,
+   "lines": 38582,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
@@ -283150,6 +283150,18 @@
     "name": "handles zero recipients without dividing by zero"
    },
    {
+    "file": "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+    "name": "CarnegieQuickAccess na página do contato"
+   },
+   {
+    "file": "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+    "name": "mostra o perfil DISC lido de behavior e os 5 atalhos"
+   },
+   {
+    "file": "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+    "name": "sem análise ainda, orienta a começar por Calor Humano"
+   },
+   {
     "file": "src/components/carnegie/__tests__/MessageReviewPanel.test.tsx",
     "name": "MessageReviewPanel"
    },
@@ -297036,6 +297048,14 @@
    {
     "file": "src/pages/Insights.contract.test.tsx",
     "name": "chama generate-insights uma vez quando o usuário clica no botão"
+   },
+   {
+    "file": "src/pages/Insights.contract.test.tsx",
+    "name": "abre a aba Carnegie pelo link ?tab=carnegie ("
+   },
+   {
+    "file": "src/pages/Insights.contract.test.tsx",
+    "name": "sem ?tab abre a aba Insights IA"
    },
    {
     "file": "src/pages/MapaEmpresas.batch.test.tsx",
@@ -414858,6 +414878,16 @@
    "lines": 18,
    "doc": "============================================== CARNEGIE COMPONENTS - BARREL EXPORT =============================================="
   },
+  "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx": {
+   "path": "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "CarnegieQuickAccess na página do contato",
+    "mostra o perfil DISC lido de behavior e os 5 atalhos",
+    "sem análise ainda, orienta a começar por Calor Humano"
+   ]
+  },
   "src/components/carnegie/__tests__/MessageReviewPanel.test.tsx": {
    "path": "src/components/carnegie/__tests__/MessageReviewPanel.test.tsx",
    "lines": 34,
@@ -467125,7 +467155,7 @@
   },
   "src/pages/ContatoDetalhe.tsx": {
    "path": "src/pages/ContatoDetalhe.tsx",
-   "lines": 448,
+   "lines": 454,
    "exports": [
     "default ContatoDetalhe"
    ],
@@ -467639,18 +467669,20 @@
   },
   "src/pages/Insights.contract.test.tsx": {
    "path": "src/pages/Insights.contract.test.tsx",
-   "lines": 83,
+   "lines": 98,
    "is_test": true,
    "tests": [
     "Tela de Insights: geração de IA só sob demanda",
     "não chama generate-insights ao abrir a tela (antes queimava LLM por pageview)",
     "mostra os insights já persistidos sem gerar nada",
-    "chama generate-insights uma vez quando o usuário clica no botão"
+    "chama generate-insights uma vez quando o usuário clica no botão",
+    "abre a aba Carnegie pelo link ?tab=carnegie (",
+    "sem ?tab abre a aba Insights IA"
    ]
   },
   "src/pages/Insights.tsx": {
    "path": "src/pages/Insights.tsx",
-   "lines": 201,
+   "lines": 213,
    "exports": [
     "default Insights"
    ],
@@ -493625,10 +493657,22 @@
   }
  },
  "git": {
-  "sha": "34efdd01c795503ff880a72621509a2640ace96e",
+  "sha": "86a71df5454a84fdda271b74600c2f75781c21c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "86a71df",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(contato): painel de Carnegie na aba Comportamental do contato (#784)",
+    "files": [
+     "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+     "src/pages/ContatoDetalhe.tsx",
+     "src/pages/Insights.contract.test.tsx",
+     "src/pages/Insights.tsx"
+    ]
+   },
    {
     "sha": "34efdd0",
     "date": "2026-12-13",
@@ -494011,16 +494055,6 @@
      "src/lib/errorReporting.unload.test.ts",
      "src/lib/logger.ts"
     ]
-   },
-   {
-    "sha": "d81e326",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(performance): mostra erro e nova tentativa no painel de coaching (#668)",
-    "files": [
-     "src/components/performance/SellerCoachingPanel.test.tsx",
-     "src/components/performance/SellerCoachingPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -494051,6 +494085,22 @@
    [
     "supabase/functions/external-data/index.ts",
     2
+   ],
+   [
+    "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+    1
+   ],
+   [
+    "src/pages/ContatoDetalhe.tsx",
+    1
+   ],
+   [
+    "src/pages/Insights.contract.test.tsx",
+    1
+   ],
+   [
+    "src/pages/Insights.tsx",
+    1
    ],
    [
     "supabase/functions/_shared/lead-score-cron-contract_test.ts",
@@ -494086,22 +494136,6 @@
    ],
    [
     "supabase/functions/whatsapp-import/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/whatsapp-import/nlp_trigger_test.ts",
-    1
-   ],
-   [
-    "src/components/companies/SocialMediaCoverageCard.tsx",
-    1
-   ],
-   [
-    "src/hooks/useSocialMediaStats.ts",
-    1
-   ],
-   [
-    "src/pages/Empresas.errors.test.tsx",
     1
    ]
   ]

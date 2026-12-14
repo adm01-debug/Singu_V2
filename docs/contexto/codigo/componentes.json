@@ -3361,7 +3361,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -20127,7 +20127,7 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 448,
+   "linhas": 454,
    "dominio": "pages",
    "hooks_locais": [
     "useContactDetail",
@@ -20797,7 +20797,7 @@
     "Insights"
    ],
    "export_default": "Insights",
-   "linhas": 201,
+   "linhas": 213,
    "dominio": "pages",
    "hooks_locais": [
     "useAccessibleToast",
