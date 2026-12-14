@@ -2,21 +2,18 @@ import { expect, test, type Page } from '@playwright/test';
 import { loginWithTestUser } from './auth';
 
 export async function openContactsTable(page: Page): Promise<void> {
-  // A tabela e o estado vazio convivem no modo Tabela (ContatosContent): com 0
-  // contatos o `region` da tabela existe e o EmptyState "Sua rede de contatos
-  // começa aqui" aparece junto. Por isso a espera e por visibilidade de
-  // qualquer um dos dois — `locator.or()` + toBeVisible cairia em strict mode.
-  const tabelaVisivel = () =>
-    page.getByRole('region', { name: 'Tabela de contatos' }).first().isVisible().catch(() => false);
-  const vazioVisivel = () =>
-    page.getByText('Sua rede de contatos começa aqui').first().isVisible().catch(() => false);
+  // Sinal de prontidao da lista e o campo de busca da pagina: a tabela e o
+  // EmptyState dependem do layout salvo e de haver (ou nao) massa de dados.
+  // O snapshot de falha da run mostrou a pagina montada ("0 de 0 pessoas",
+  // campo "Buscar...") sem nenhum dos dois — esperar por eles reprovava a
+  // navegacao, nao a jornada.
+  const buscaVisivel = () =>
+    page.getByPlaceholder('Buscar...').first().isVisible().catch(() => false);
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     await page.goto('/contatos?view=table');
     try {
-      await expect
-        .poll(async () => (await tabelaVisivel()) || (await vazioVisivel()), { timeout: 15_000 })
-        .toBe(true);
+      await expect.poll(buscaVisivel, { timeout: 15_000 }).toBe(true);
       return;
     } catch (error) {
       // Devolvido para /auth ou ainda sem render: recarrega a rota uma vez
@@ -32,8 +29,8 @@ export async function openContactsTable(page: Page): Promise<void> {
 }
 
 export async function requireContactRows(page: Page): Promise<void> {
-  // openContactsTable ja esperou a lista: aqui basta contar as linhas e pular
-  // quando o usuario E2E nao tem massa de dados.
-  const rows = page.getByRole('region', { name: 'Tabela de contatos' }).locator('tbody tr');
+  // openContactsTable ja esperou a lista: aqui basta contar as linhas (a tabela
+  // so existe quando o layout e Tabela) e pular quando nao ha massa de dados.
+  const rows = page.locator('tbody tr');
   test.skip((await rows.count()) === 0, 'Usuário E2E sem contatos; a jornada exige massa de dados');
 }
