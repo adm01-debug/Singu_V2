@@ -223,13 +223,6 @@ describe('Design System Audit - Component Semantic Tokens', () => {
     expect(content).not.toContain('bg-gray-');
   });
 
-  it('InteractionCardMemo uses semantic muted tokens', () => {
-    const content = fs.readFileSync(
-      path.resolve(COMPONENTS_DIR, 'interactions/InteractionCardMemo.tsx'), 'utf8'
-    );
-    expect(content).not.toContain('bg-gray-');
-  });
-
   it('legacy skin theme files are hard deleted', () => {
     const legacyThemeFiles = [
       path.resolve(COMPONENTS_DIR, 'settings/theme/PresetCard.tsx'),

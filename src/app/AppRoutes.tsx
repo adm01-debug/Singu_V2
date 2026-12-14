@@ -5,6 +5,7 @@ import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { RequirePermission } from '@/components/auth/RequirePermission';
 import { RequireAnyRole } from '@/components/auth/RequireAnyRole';
 import { PageLoadingFallback } from '@/components/feedback/PageLoadingFallback';
+import { useRageClickDetector } from '@/hooks/useRageClickDetector';
 import { useWebVitals } from '@/hooks/useWebVitals';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useCircuitBreakerHandler } from '@/hooks/useCircuitBreakerHandler';
@@ -69,6 +70,10 @@ const AppShell = () => (
 );
 
 export const AppRoutes = () => {
+  // FRON-223: o detector de rage click estava preso ao AppLayout, que não é shell
+  // global (admin, /whatsapp e páginas públicas não passam por ele). Uma única
+  // chamada aqui cobre todas as rotas; AppLayout não chama mais o hook.
+  useRageClickDetector();
   useWebVitals();
   useViewTransitions();
   useOnlineStatus({
@@ -167,7 +172,11 @@ export const AppRoutes = () => {
         <Route path="/deal-rooms" element={<Protected><P.DealRoomsPage /></Protected>} />
         <Route path="/deal-rooms/:id" element={<Protected><P.DealRoomDetailPage /></Protected>} />
         <Route path="/playbooks" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybooksPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/new" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookFormPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/battle-cards/new" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardFormPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/battle-cards/:id/edit" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardFormPage /></RequirePermission></Protected>} />
         <Route path="/playbooks/battle-cards/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.BattleCardDetailPage /></RequirePermission></Protected>} />
+        <Route path="/playbooks/:id/edit" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookFormPage /></RequirePermission></Protected>} />
         <Route path="/playbooks/:id" element={<Protected><RequirePermission permission="view_playbooks"><P.PlaybookDetailPage /></RequirePermission></Protected>} />
         <Route path="/tarefas" element={<Protected><P.Tarefas /></Protected>} />
         <Route path="/minha-carteira" element={<Protected><P.MinhaCarteira /></Protected>} />
@@ -199,6 +208,7 @@ export const AppRoutes = () => {
         <Route path="/parceiros-rotinas" element={<Admin><P.ParceirosRotinas /></Admin>} />
         <Route path="/rodizio-acoes" element={<Admin><P.RodizioAcoes /></Admin>} />
         <Route path="/admin/catalogo-rpc" element={<Admin><P.AdminCatalogoRpc /></Admin>} />
+        <Route path="/admin/barramento" element={<Admin><P.AdminBarramento /></Admin>} />
         <Route path="/admin/email-diagnostics" element={<Admin><P.AdminEmailDiagnostics /></Admin>} />
         <Route path="/admin/voice-diagnostics" element={<Admin><P.AdminVoiceDiagnostics /></Admin>} />
         <Route path="/admin/lux-config" element={<Admin><P.AdminLuxConfig /></Admin>} />

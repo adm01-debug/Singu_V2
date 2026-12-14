@@ -41,8 +41,11 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
     return Array.from(
       containerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)
     ).filter(el => {
-      // Filter out hidden elements
-      return el.offsetParent !== null && !el.hasAttribute('aria-hidden');
+      // `offsetParent` é null tanto para elemento escondido quanto para o que
+      // tem `position: fixed` — os overlays daqui são fixed, então a checagem
+      // por estilo é a que separa escondido de visível.
+      const style = window.getComputedStyle(el);
+      return style.visibility !== 'hidden' && style.display !== 'none' && !el.hasAttribute('aria-hidden');
     });
   }, []);
 

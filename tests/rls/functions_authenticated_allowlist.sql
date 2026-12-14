@@ -87,6 +87,21 @@ INSERT INTO _definer_auth(sig) VALUES
 INSERT INTO _definer_auth(sig) VALUES
   ('fn_empresa_reprovada_ic(p_company_id uuid)'),
   ('fn_contato_de_empresa_reprovada_ic(p_contact_id uuid)');
+-- Compartilhamento de contato (20261212200000): a policy de `user_contacts_link` parou de ler
+-- `contacts` por EXISTs e passou a perguntar por esta funcao, que so responde sim/nao se o contato e
+-- do auth.uid() do chamador. Ler `contacts` de dentro da policy fechava o ciclo de policies que
+-- estourava a profundidade ("infinite recursion") em toda gravacao de dado pessoal.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_sou_dono_do_contato(p_contact_id uuid)');
+-- Escolher o colega com quem compartilhar (20261209173000_habilita_compartilhamento_de_contato):
+-- `fn_listar_colegas()` e DEFINER de proposito. A policy de `profiles` so deixa o usuario comum ver
+-- a propria linha; abrir SELECT em `profiles` para authenticated exporia todas as colunas do GRANT,
+-- `email` incluso, porque RLS e por linha e nao por coluna. A funcao devolve APENAS id e nome dos
+-- ativos, nunca o proprio chamador, nao recebe argumento e tem search_path fixo. Chamada pelo
+-- frontend em src/hooks/useCompartilharContato.ts, entao authenticated precisa de EXECUTE; anon foi
+-- revogado na propria migration (REVOKE ALL ... FROM PUBLIC) e e testado acima.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_listar_colegas()');
 -- Chave PIX do fornecedor (RB-015, migration 20261207015300): RPCs da ficha que checam auth.uid() e
 -- o papel (compras/financeiro) por dentro, e o helper de RLS que só responde sobre o próprio chamador.
 INSERT INTO _definer_auth(sig) VALUES
@@ -95,6 +110,47 @@ INSERT INTO _definer_auth(sig) VALUES
   ('chave_pix_registrar_gravacao(p_pix_id uuid, p_plataforma text, p_realizada_em timestamp with time zone, p_gravacao_url text, p_gravacao_arquivo text)'),
   ('chave_pix_validar(p_pix_id uuid)'),
   ('chave_pix_bloquear(p_pix_id uuid, p_motivo text)');
+-- Painel do barramento (20261209123000_barramento_painel_rpc): RPCs admin com
+-- has_role_interno(auth.uid(),'admin') na primeira linha (SECURITY DEFINER, mas só
+-- servem o painel de operação; revogadas de anon). O reenfileirar do painel passou a
+-- eventos_painel_reenfileirar em 20261213231500: o kit 0.15.5 usa eventos_reenfileirar para o RPC
+-- de service_role, que authenticated NÃO executa.
+INSERT INTO _definer_auth(sig) VALUES
+  ('eventos_painel_resumo()'),
+  ('eventos_painel_destinos()'),
+  ('eventos_painel_fila(p_status text, p_limite integer)'),
+  ('eventos_painel_entrada(p_pendentes boolean, p_limite integer)'),
+  ('eventos_painel_reenfileirar(p_evento_id uuid, p_destino text)'),
+  ('eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)'),
+  ('eventos_destino_ativar(p_nome text, p_ativo boolean)');
+
+-- Desempenho do vendedor (migration 20261209174600): as 8 tabelas do SalesPro saíram do schema
+-- `_dormant` e a escrita delas não passa por `authenticated` (só SELECT). Estas RPCs checam
+-- auth.uid() e a ponte salespeople.auth_user_id por dentro; fn_vendas_meu_vendedor é o helper que
+-- as policies usam, então authenticated precisa de EXECUTE. As funções de gatilho
+-- (fn_sales_historico_estagio, fn_sales_desfecho_e_xp, fn_sales_activities_xp, fn_achievements_xp),
+-- o motor de XP (fn_xp_conceder) e os ajudantes de curva ficam fora de propósito: foram revogados
+-- de public/anon/authenticated e rodam só como dono.
+INSERT INTO _definer_auth(sig) VALUES
+  ('fn_vendas_meu_vendedor()'),
+  ('fn_vendas_desempenho_painel()'),
+  ('fn_vendas_definir_metas_atividade(p_calls integer, p_emails integer, p_meetings integer, p_linkedin integer, p_whatsapp integer)'),
+  ('fn_vendas_definir_preferencias(p_sound_enabled boolean, p_sound_volume numeric, p_celebration_sound text, p_notification_sound text)'),
+  ('fn_vendas_registrar_desfecho(p_sale uuid, p_outcome text, p_reason text, p_notes text)'),
+  ('fn_vendas_registrar_pergunta(p_sale uuid, p_question text)'),
+  ('fn_vendas_responder_pergunta(p_id uuid, p_response text)'),
+  ('fn_vendas_metricas_categoria_recalcular(p_data date)');
+-- Busca semântica (20261212190000_busca_semantica_nao_derruba_o_gate): as três saíram de INVOKER
+-- para DEFINER porque a avaliação das policies de `contacts` estourava o limite de profundidade
+-- dentro da consulta ("infinite recursion detected in policy"). A fronteira continua no usuário:
+-- p_user_id só vale se for auth.uid() (service_role segue passando) e o filtro user_id = p_user_id
+-- fica na consulta, então nem authenticated nem service_role leem carteira de outro. O que importa
+-- aqui é: anon não executa (testado acima) e o teste de isolamento de busca_semantica.sql prova que
+-- passar o p_user_id do dono não devolve linha dele.
+INSERT INTO _definer_auth(sig) VALUES
+  ('search_contacts_semantic(p_user_id uuid, p_query text, p_limit integer, p_min_similarity real)'),
+  ('search_companies_semantic(p_user_id uuid, p_query text, p_limit integer, p_min_similarity real)'),
+  ('search_interactions_semantic(p_user_id uuid, p_query text, p_limit integer, p_min_similarity real)');
 -- Retenção LGPD fica FORA da allowlist de propósito: apply_retention_policies(p_dry_run boolean)
 -- é destrutiva e roda por cron; 20261203120500 a revogou de anon/authenticated e só o
 -- service_role executa. Se alguém conceder EXECUTE a authenticated, este teste falha.

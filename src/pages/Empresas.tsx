@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { CompanyForm } from '@/components/forms/CompanyForm';
 import { PipelineSummaryCard } from '@/components/companies/PipelineSummaryCard';
+import { SocialMediaCoverageCard } from '@/components/companies/SocialMediaCoverageCard';
 import { CompaniesExportButton } from '@/components/companies/CompaniesExportButton';
 import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBoundary';
 import { useCompanies, type Company } from '@/hooks/useCompanies';
@@ -252,9 +253,12 @@ const Empresas = () => {
         <Button asChild variant="outline" size="sm"><Link to="/empresas/lixeira"><Trash2 className="mr-1 h-4 w-4" />Excluídas</Link></Button>
       </div>
 
-      <div className="px-4 md:px-6 mb-3">
+      <div className="px-4 md:px-6 mb-3 grid gap-3 md:grid-cols-2">
         <DashboardErrorBoundary sectionName="Resumo da base">
           <PipelineSummaryCard />
+        </DashboardErrorBoundary>
+        <DashboardErrorBoundary sectionName="Cobertura de redes sociais">
+          <SocialMediaCoverageCard />
         </DashboardErrorBoundary>
       </div>
 

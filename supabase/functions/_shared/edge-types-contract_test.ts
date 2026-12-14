@@ -30,6 +30,9 @@ Deno.test("Evolution preserva autenticação e ingestão mesmo quando log best-e
   await withEvolutionHandler(req => {
     const table = new URL(req.url).pathname.split("/").pop()!;
     if (req.method === "GET" && table === "contacts") return Response.json([{ id: contact, user_id: owner, company_id: null }]);
+    // #718/EDGE-053: o handler sonda whatsapp_messages antes de gravar para nao duplicar
+    // no retry da Evolution. A sonda e leitura, nao escrita.
+    if (req.method === "GET" && table === "whatsapp_messages") return Response.json([]);
     writes.push(table);
     if (table === "whatsapp_messages") return Response.json({ id: "message-1" });
     if (table === "whatsapp_ingestion_logs") return denied();

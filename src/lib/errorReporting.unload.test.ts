@@ -6,6 +6,8 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { auth: { getSessio
 vi.mock('@/lib/logger', () => ({
   logger: { group: vi.fn(), error: vi.fn(), groupEnd: vi.fn() },
   isPreviewLocal: () => false,
+  // O bootstrap registra o coletor de error_logs no logger (logger e folha do grafo).
+  setErrorSink: vi.fn(),
 }));
 
 beforeEach(() => {

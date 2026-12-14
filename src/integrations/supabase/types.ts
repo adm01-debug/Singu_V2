@@ -15105,38 +15105,83 @@ export type Database = {
       }
       contact_sensitive_personal_data: {
         Row: {
+          cnh_categoria: string | null
+          cnh_numero: string | null
+          cnh_validade: string | null
           contact_id: string
           created_at: string
+          documentos_consentimento_em: string | null
+          documentos_consentimento_evidencia: string | null
+          documentos_consentimento_forma: string | null
           observacoes: string | null
           religiao: string | null
           religiao_consentimento_em: string | null
           religiao_consentimento_evidencia: string | null
           religiao_consentimento_forma: string | null
           religiao_origem: string | null
+          rg_numero: string | null
+          rg_orgao_emissor: string | null
+          rg_uf: string | null
+          saude_alergias: string[]
+          saude_consentimento_em: string | null
+          saude_consentimento_evidencia: string | null
+          saude_consentimento_forma: string | null
+          saude_observacoes: string | null
+          saude_restricoes_alimentares: string[]
           updated_at: string
           user_id: string
         }
         Insert: {
+          cnh_categoria?: string | null
+          cnh_numero?: string | null
+          cnh_validade?: string | null
           contact_id: string
           created_at?: string
+          documentos_consentimento_em?: string | null
+          documentos_consentimento_evidencia?: string | null
+          documentos_consentimento_forma?: string | null
           observacoes?: string | null
           religiao?: string | null
           religiao_consentimento_em?: string | null
           religiao_consentimento_evidencia?: string | null
           religiao_consentimento_forma?: string | null
           religiao_origem?: string | null
+          rg_numero?: string | null
+          rg_orgao_emissor?: string | null
+          rg_uf?: string | null
+          saude_alergias?: string[]
+          saude_consentimento_em?: string | null
+          saude_consentimento_evidencia?: string | null
+          saude_consentimento_forma?: string | null
+          saude_observacoes?: string | null
+          saude_restricoes_alimentares?: string[]
           updated_at?: string
           user_id: string
         }
         Update: {
+          cnh_categoria?: string | null
+          cnh_numero?: string | null
+          cnh_validade?: string | null
           contact_id?: string
           created_at?: string
+          documentos_consentimento_em?: string | null
+          documentos_consentimento_evidencia?: string | null
+          documentos_consentimento_forma?: string | null
           observacoes?: string | null
           religiao?: string | null
           religiao_consentimento_em?: string | null
           religiao_consentimento_evidencia?: string | null
           religiao_consentimento_forma?: string | null
           religiao_origem?: string | null
+          rg_numero?: string | null
+          rg_orgao_emissor?: string | null
+          rg_uf?: string | null
+          saude_alergias?: string[]
+          saude_consentimento_em?: string | null
+          saude_consentimento_evidencia?: string | null
+          saude_consentimento_forma?: string | null
+          saude_observacoes?: string | null
+          saude_restricoes_alimentares?: string[]
           updated_at?: string
           user_id?: string
         }
@@ -15599,6 +15644,7 @@ export type Database = {
           assigned_by_id: number | null
           assinatura_contato: string | null
           avatar_url: string | null
+          bebidas_preferidas: string[]
           behavior: Json | null
           birthday: string | null
           bitrix_contact_id: number | null
@@ -15635,11 +15681,16 @@ export type Database = {
           metaprogram_profile: Json | null
           most_frequent_objection: string | null
           motivation_direction: string | null
+          naturalidade_cidade: string | null
+          naturalidade_uf: string | null
           nome_tratamento: string | null
           notes: string | null
           objection_patterns: Json | null
           personal_notes: string | null
+          pets: Json
           phone: string | null
+          presente_preferencia: string | null
+          presentes_recebidos: string[]
           reference_frame: string | null
           relationship_score: number | null
           relationship_stage: string | null
@@ -15648,9 +15699,12 @@ export type Database = {
           search_vector: unknown
           sentiment: string | null
           sexo: string | null
+          signo: string | null
           source: Database["public"]["Enums"]["data_source"] | null
           tags: string[] | null
           tags_array: string[] | null
+          tem_filhos: boolean | null
+          time_futebol: string | null
           twitter: string | null
           updated_at: string | null
           user_id: string
@@ -15666,6 +15720,7 @@ export type Database = {
           assigned_by_id?: number | null
           assinatura_contato?: string | null
           avatar_url?: string | null
+          bebidas_preferidas?: string[]
           behavior?: Json | null
           birthday?: string | null
           bitrix_contact_id?: number | null
@@ -15702,11 +15757,16 @@ export type Database = {
           metaprogram_profile?: Json | null
           most_frequent_objection?: string | null
           motivation_direction?: string | null
+          naturalidade_cidade?: string | null
+          naturalidade_uf?: string | null
           nome_tratamento?: string | null
           notes?: string | null
           objection_patterns?: Json | null
           personal_notes?: string | null
+          pets?: Json
           phone?: string | null
+          presente_preferencia?: string | null
+          presentes_recebidos?: string[]
           reference_frame?: string | null
           relationship_score?: number | null
           relationship_stage?: string | null
@@ -15715,9 +15775,12 @@ export type Database = {
           search_vector?: unknown
           sentiment?: string | null
           sexo?: string | null
+          signo?: string | null
           source?: Database["public"]["Enums"]["data_source"] | null
           tags?: string[] | null
           tags_array?: string[] | null
+          tem_filhos?: boolean | null
+          time_futebol?: string | null
           twitter?: string | null
           updated_at?: string | null
           user_id: string
@@ -15733,6 +15796,7 @@ export type Database = {
           assigned_by_id?: number | null
           assinatura_contato?: string | null
           avatar_url?: string | null
+          bebidas_preferidas?: string[]
           behavior?: Json | null
           birthday?: string | null
           bitrix_contact_id?: number | null
@@ -15769,11 +15833,16 @@ export type Database = {
           metaprogram_profile?: Json | null
           most_frequent_objection?: string | null
           motivation_direction?: string | null
+          naturalidade_cidade?: string | null
+          naturalidade_uf?: string | null
           nome_tratamento?: string | null
           notes?: string | null
           objection_patterns?: Json | null
           personal_notes?: string | null
+          pets?: Json
           phone?: string | null
+          presente_preferencia?: string | null
+          presentes_recebidos?: string[]
           reference_frame?: string | null
           relationship_score?: number | null
           relationship_stage?: string | null
@@ -15782,9 +15851,12 @@ export type Database = {
           search_vector?: unknown
           sentiment?: string | null
           sexo?: string | null
+          signo?: string | null
           source?: Database["public"]["Enums"]["data_source"] | null
           tags?: string[] | null
           tags_array?: string[] | null
+          tem_filhos?: boolean | null
+          time_futebol?: string | null
           twitter?: string | null
           updated_at?: string | null
           user_id?: string
@@ -62825,6 +62897,77 @@ export type Database = {
         }[]
       }
       evaluate_mql: { Args: { _contact_id: string }; Returns: Json }
+      eventos_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
+      eventos_painel_destinos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ativo: boolean
+          criado_em: string
+          entregues: number
+          max_tentativas: number
+          mortos: number
+          nome: string
+          pendentes: number
+          segredo_env: string
+          tipos: string[]
+          ultima_entrega_em: string | null
+          ultimo_erro: string | null
+          url: string
+        }[]
+      }
+      eventos_painel_entrada: {
+        Args: { p_limite?: number; p_pendentes?: boolean }
+        Returns: {
+          evento_id: string
+          ocorrido_em: string
+          origem: string
+          processado_em: string | null
+          recebido_em: string
+          tipo: string
+        }[]
+      }
+      eventos_painel_fila: {
+        Args: { p_limite?: number; p_status?: string }
+        Returns: {
+          destino: string
+          entregue_em: string | null
+          evento_id: string
+          ocorrido_em: string
+          origem: string
+          proxima_tentativa_em: string
+          reservado_em: string | null
+          status: string
+          tentativas: number
+          tipo: string
+          ultimo_erro: string | null
+        }[]
+      }
+      eventos_painel_reenfileirar: {
+        Args: { p_destino: string; p_evento_id: string }
+        Returns: string
+      }
+      eventos_painel_resumo: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      eventos_reenfileirar: {
+        Args: { p_destino?: string; p_evento_id: string }
+        Returns: number
+      }
       exec_sql: { Args: { query: string }; Returns: Json[] }
       execute_automation_v2: {
         Args: {

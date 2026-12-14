@@ -1,7 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { History, TrendingUp, TrendingDown, Minus, Star, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { MENTAL_TRIGGERS } from '@/types/triggers';
 import { ProfileMetrics, DISC_CONFIG } from './types';
@@ -23,7 +22,12 @@ export function ProfileCard({ metrics, isExpanded, onToggle }: {
 
   return (
     <motion.div layout className={cn('border rounded-xl overflow-hidden transition-shadow', isExpanded && 'shadow-md')}>
-      <div className={cn('p-4 cursor-pointer hover:bg-muted/30 transition-colors', config.bgColor)} onClick={onToggle}>
+      <button
+        type="button"
+        className={cn('w-full p-4 text-left cursor-pointer hover:bg-muted/30 transition-colors', config.bgColor)}
+        onClick={onToggle}
+        aria-expanded={isExpanded}
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className={cn('w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold bg-background border-2', config.color)}>
@@ -44,12 +48,12 @@ export function ProfileCard({ metrics, isExpanded, onToggle }: {
               </div>
               <p className="text-xs text-muted-foreground">Taxa de sucesso</p>
             </div>
-            <Button variant="ghost" size="icon" aria-label="Subir" className="h-8 w-8">
+            <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground">
               {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            </Button>
+            </span>
           </div>
         </div>
-      </div>
+      </button>
 
       <AnimatePresence>
         {isExpanded && (

@@ -353,7 +353,7 @@ Deno.serve(async (req) => {
     company: "companies",
     deal: "deals",
     interaction: "interactions",
-    note: "notes",
+    note: "contact_notes",
   };
   const targetTable = tableMap[webhook.target_entity];
 

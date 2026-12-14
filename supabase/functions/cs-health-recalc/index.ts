@@ -1,11 +1,12 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { scopedCorsHeaders, requireCronSecretOrAuth, jsonError, jsonOk } from "../_shared/auth.ts";
+import { scopedCorsHeaders, jsonError, jsonOk } from "../_shared/auth.ts";
+import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: scopedCorsHeaders(req) });
 
   // Cron (x-cron-secret) ou usuário autenticado usando o botão de recálculo.
-  const guard = await requireCronSecretOrAuth(req);
+  const guard = await requireCronSecretOrAdmin(req);
   if (guard instanceof Response) return guard;
 
   try {

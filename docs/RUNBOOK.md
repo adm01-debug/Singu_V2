@@ -32,9 +32,10 @@
 └──────────────────────────────────────────────────────────────┘
 
 ┌─ KILL SWITCHES (sem deploy) ─────────────────────────────────┐
-│ UPDATE connection_configs SET is_active=false                │
-│   WHERE provider IN ('lux','evolution','firecrawl',          │
-│                      'enrichlayer');                         │
+│ Modulo com flag: UPDATE feature_flags SET enabled=false      │
+│   WHERE name='deal_rooms';                                   │
+│ Conexao externa: /admin/conexoes → desativar o cartao        │
+│   (grava connection_configs.is_active=false por nome)        │
 │ Voice AI: invalidar ELEVENLABS_API_KEY em Cloud→Secrets      │
 └──────────────────────────────────────────────────────────────┘
 
@@ -259,16 +260,19 @@ Mensagens-chave: `request_received`, `concurrent_edit_detected`, `upstream_gatew
 
 ```sql
 -- Top 10 queries mais lentas (24h)
-SELECT operation, table_name, duration_ms, occurred_at
+SELECT operation, table_name, duration_ms, created_at
 FROM query_telemetry
-WHERE occurred_at > now() - interval '24 hours'
+WHERE created_at > now() - interval '24 hours'
 ORDER BY duration_ms DESC LIMIT 10;
 
 -- Conflitos 409 por hora
-SELECT date_trunc('hour', occurred_at) AS hour, COUNT(*) AS conflicts
+SELECT date_trunc('hour', created_at) AS hour, COUNT(*) AS conflicts
 FROM query_telemetry
-WHERE error_code = '409' AND occurred_at > now() - interval '24 hours'
+WHERE severity = 'error' AND error_message LIKE '%409%' AND created_at > now() - interval '24 hours'
 GROUP BY 1 ORDER BY 1 DESC;
+
+-- Amostragem: só 10% dos selects bem-sucedidos entram (QUERY_TELEMETRY_SAMPLE_RATE);
+-- erro e lentidão (> 5s) são gravados sempre. Para contar volume real, multiplique por 10.
 
 -- Alertas ativos
 SELECT type, priority, COUNT(*) FROM alerts
@@ -376,23 +380,46 @@ Health: `whatsapp: degraded/down`. Reconectar instância em `/admin/conexoes/wha
 
 ## 🎚️ Feature Flags & Kill Switches
 
-Para desabilitar módulos sem deploy, alterar `connection_configs.is_active = false`:
+Nenhum kill switch exige deploy — os dois mecanismos abaixo são os que existem de fato no banco.
+
+### Módulos com flag (`feature_flags`)
+
+Tabela `public.feature_flags` (`name` texto PK, `enabled` boolean, `roles` text[]) — schema em
+`supabase/migrations/20260420163323_5af39c4d-bd55-4bd4-963f-2b48aadf5e64.sql:30`, consumo em
+`src/hooks/useFeatureFlag.ts`. Hoje existe **uma** flag em uso (`deal_rooms`); `roles` vazio vale
+para todos.
 
 ```sql
--- Desabilitar Lux Intelligence
-UPDATE connection_configs SET is_active = false WHERE provider = 'lux';
+-- Desabilitar os Deal Rooms para toda a base
+UPDATE feature_flags SET enabled = false WHERE name = 'deal_rooms';
 
--- Desabilitar WhatsApp sync
-UPDATE connection_configs SET is_active = false WHERE provider = 'evolution';
-
--- Desabilitar Voice AI (UI esconde módulo se ELEVENLABS_API_KEY ausente)
--- Remover/invalidar secret em Lovable Cloud → Secrets
-
--- Desabilitar enriquecimento Firecrawl/EnrichLayer
-UPDATE connection_configs SET is_active = false WHERE provider IN ('firecrawl','enrichlayer');
+-- Reabilitar
+UPDATE feature_flags SET enabled = true  WHERE name = 'deal_rooms';
 ```
 
-Frontend lê `useConnectionConfigs()` e oculta CTAs de módulos inativos. Hooks chamam `external-data` com fallback gracioso.
+### Conexões externas (`connection_configs`)
+
+`public.connection_configs` é cadastro de admin, por conexão: colunas `name`, `connection_type`
+(`supabase_external`, `bitrix24`, `n8n`, `mcp_claude`, `custom`), `is_active` e `config` jsonb —
+`supabase/migrations/20260420115057_db3a83d8-00a2-415e-9126-17ba7ba6c80d.sql:2`. **Não existe coluna
+`provider`**: identificar a conexão pelo `name` que aparece em `/admin/conexoes`.
+
+```sql
+-- Ver as conexões e o estado atual
+SELECT id, name, connection_type, is_active FROM connection_configs ORDER BY name;
+
+-- Desligar uma conexão específica (use o name da lista acima)
+UPDATE connection_configs SET is_active = false WHERE name = 'Evolution API';
+```
+
+O caminho normal é a tela `/admin/conexoes`, que grava o mesmo `is_active` (o hook
+`useConnections` faz a mutation) e evita erro de digitação sob pressão.
+
+### Voice AI
+
+Não existe flag: o módulo depende de `ELEVENLABS_API_KEY`. Revogar/remover o secret em
+Lovable Cloud → Secrets; a UI esconde o módulo quando a chave está ausente.
+
 
 ---
 
@@ -466,13 +493,14 @@ SLO de disponibilidade = **99.5%** → **3.6h de downtime permitido por mês** (
 - Query semanal:
 
 ```sql
--- Minutos não-healthy nos últimos 30 dias (agregação manual via logs)
+-- Minutos não-healthy nos últimos 30 dias (agregação por snapshot)
+-- Cada snapshot representa 5 minutos (cadencia do cron system-health-snapshot-5min).
 SELECT
-  date_trunc('day', occurred_at) AS dia,
-  SUM(CASE WHEN status = 'unhealthy' THEN duration_minutes ELSE 0 END) AS unhealthy_min,
-  SUM(CASE WHEN status = 'degraded' THEN duration_minutes ELSE 0 END) AS degraded_min
-FROM health_check_history
-WHERE occurred_at > now() - interval '30 days'
+  date_trunc('day', timestamp) AS dia,
+  COUNT(*) FILTER (WHERE status = 'unhealthy') * 5 AS unhealthy_min,
+  COUNT(*) FILTER (WHERE status = 'degraded') * 5 AS degraded_min
+FROM public.system_health_snapshots
+WHERE timestamp > now() - interval '30 days'
 GROUP BY 1 ORDER BY 1 DESC;
 ```
 

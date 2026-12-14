@@ -124,9 +124,15 @@ export function useMeuDiaAcoes() {
         if (v.error) throw new Error(v.error.message);
         return;
       }
-      const r = await supabase.rpc('create_smart_reminder', {
-        p_user_id: user.id, p_title: i.titulo.trim(), p_remind_at: paraIsoLocal(i.quando) as string,
-        p_description: i.descricao.trim() || undefined, p_priority: i.prioridade, p_reminder_type: 'follow_up',
+      // `create_smart_reminder` grava em smart_reminders, tabela que ninguém lê: o
+      // lembrete criado não aparecia na lista nem no painel de notificações.
+      const r = await supabase.from('reminders').insert({
+        user_id: user.id,
+        title: i.titulo.trim(),
+        reminder_date: paraIsoLocal(i.quando) as string,
+        priority: i.prioridade,
+        reminder_type: 'follow_up',
+        notes: i.descricao.trim() || null,
       });
       if (r.error) throw new Error(r.error.message);
     },

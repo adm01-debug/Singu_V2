@@ -2,6 +2,43 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 
+export interface DealRow {
+  user_id: string;
+  valor: number | null;
+  status: string | null;
+}
+
+/**
+ * Vocabulário real de `public.deals.status`, lido da constraint `deals_status_check`:
+ * aberto | negociando | proposta | ganho | perdido | arquivado.
+ *
+ * Não confundir com o enum `deal_status` (aberto|ganho|perdido|cancelado|suspenso):
+ * esse pertence a `_dormant.deals`, outra geração do modelo de negócio — vazia,
+ * arquivada e sem escritor. `suspenso` e `cancelado` não existem na tabela viva.
+ */
+export const STATUS_EM_JOGO = ['aberto', 'negociando', 'proposta'] as const;
+export const STATUS_GANHO = 'ganho';
+export const STATUS_ENCERRADO = ['perdido', 'arquivado'] as const;
+
+/** Negócio ainda em jogo: conta no pipeline. */
+export function emAberto(d: Pick<DealRow, 'status'>): boolean {
+  return (STATUS_EM_JOGO as readonly string[]).includes(d.status ?? '');
+}
+
+/** Negócio fechado com sucesso. */
+export function ganho(d: Pick<DealRow, 'status'>): boolean {
+  return d.status === STATUS_GANHO;
+}
+
+/** Negócio fora do jogo: não entra nem no pipeline nem no ganho. */
+export function encerrado(d: Pick<DealRow, 'status'>): boolean {
+  return (STATUS_ENCERRADO as readonly string[]).includes(d.status ?? '');
+}
+
+export function somarValor(lista: ReadonlyArray<Pick<DealRow, 'valor'>>): number {
+  return lista.reduce((soma, d) => soma + (Number(d.valor) || 0), 0);
+}
+
 export interface TeamMemberStats {
   id: string;
   name: string;
@@ -50,8 +87,11 @@ export function useTeamDashboard() {
       const [{ data: allContacts }, { data: allInteractions }, { data: allDeals }] = await Promise.all([
         uids.length > 0 ? supabase.from('contacts').select('user_id').in('user_id', uids).limit(50000) : Promise.resolve({ data: [] }),
         uids.length > 0 ? supabase.from('interactions').select('user_id').in('user_id', uids).gte('created_at', monthAgo.toISOString()).limit(50000) : Promise.resolve({ data: [] }),
-        // 'deals' is a planned table not yet in the generated types — cast is intentional until migration runs
-        uids.length > 0 ? supabase.from('deals' as never).select('user_id, value, stage').in('user_id', uids).limit(5000) : Promise.resolve({ data: [] }),
+        // public.deals existe e está nos tipos gerados: as colunas são `valor` e `status`
+        // (text, com CHECK em aberto|negociando|proposta|ganho|perdido|arquivado). O `as never`
+        // antigo apagava a checagem de tipo e a query pedia `value, stage`, que não existem — o
+        // PostgREST devolvia 400 e o painel do time mostrava 0 negócios e R$ 0 para todo mundo.
+        uids.length > 0 ? supabase.from('deals').select('user_id, valor, status').in('user_id', uids).limit(5000) : Promise.resolve({ data: [] }),
       ]);
 
       const contactCountMap = new Map<string, number>();
@@ -60,9 +100,8 @@ export function useTeamDashboard() {
       const interactionCountMap = new Map<string, number>();
       for (const r of allInteractions || []) interactionCountMap.set(r.user_id ?? '', (interactionCountMap.get(r.user_id ?? '') || 0) + 1);
 
-      type DealRow = { user_id: string; value: number; stage: string };
       const dealsByUid = new Map<string, DealRow[]>();
-      for (const d of (allDeals as DealRow[] || [])) {
+      for (const d of (allDeals as DealRow[] | null) ?? []) {
         const list = dealsByUid.get(d.user_id) || [];
         list.push(d);
         dealsByUid.set(d.user_id, list);
@@ -80,8 +119,8 @@ export function useTeamDashboard() {
           contacts_count: contactCountMap.get(uid) || 0,
           interactions_this_month: interactionCountMap.get(uid) || 0,
           deals_count: dealList.length,
-          pipeline_value: dealList.reduce((s, d) => s + (Number(d.value) || 0), 0),
-          won_deals_value: dealList.filter(d => d.stage === 'won').reduce((s, d) => s + (Number(d.value) || 0), 0),
+          pipeline_value: somarValor(dealList.filter(emAberto)),
+          won_deals_value: somarValor(dealList.filter(ganho)),
           is_on_vacation: isOnVacation,
         };
       });

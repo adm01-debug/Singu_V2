@@ -31,7 +31,7 @@ export interface DocumentSignature {
   signer_email: string;
   rendered_html: string;
   merge_data: Record<string, string>;
-  status: 'pending' | 'viewed' | 'signed' | 'declined' | 'expired';
+  status: 'pending' | 'viewed' | 'signed' | 'declined' | 'rejected' | 'cancelled' | 'expired';
   signature_token: string;
   signature_typed: string | null;
   viewed_at: string | null;
@@ -222,7 +222,7 @@ export function useDocumentSignatures() {
       if (!user) throw new Error('Não autenticado');
       const { error } = await supabase
         .from('document_signatures')
-        .update({ status: 'declined', declined_at: new Date().toISOString(), declined_reason: 'Cancelado pelo remetente' } as TablesUpdate<'document_signatures'>)
+        .update({ status: 'cancelled', declined_at: new Date().toISOString(), declined_reason: 'Cancelado pelo remetente' } as TablesUpdate<'document_signatures'>)
         .eq('user_id', user.id)
         .eq('id', id);
       if (error) throw error;
@@ -239,7 +239,9 @@ export function useDocumentSignatures() {
     pending: signatures.filter((s) => s.status === 'pending').length,
     viewed: signatures.filter((s) => s.status === 'viewed').length,
     signed: signatures.filter((s) => s.status === 'signed').length,
-    declined: signatures.filter((s) => s.status === 'declined').length,
+    // 'declined' e o valor legado (bloqueado pelo CHECK de producao); 'rejected'/'cancelled'
+    // sao o que o banco aceita hoje.
+    declined: signatures.filter((s) => s.status === 'declined' || s.status === 'rejected' || s.status === 'cancelled').length,
     signedRate:
       signatures.length === 0
         ? 0

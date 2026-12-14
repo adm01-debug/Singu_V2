@@ -1,5 +1,4 @@
 import { ReactNode, useMemo, useState, useEffect, lazy, Suspense } from 'react';
-import { useRageClickDetector } from '@/hooks/useRageClickDetector';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Command, Settings, LogOut, Mic } from 'lucide-react';
 import { AppSidebar } from './AppSidebar';
@@ -63,7 +62,6 @@ function getBreadcrumbs(pathname: string, pageTitle: string): { label: string; p
 }
 
 function AppLayoutInner({ children, title }: AppLayoutProps) {
-  useRageClickDetector();
   useAiGatewayCriticalToast();
   const { isOpen, setIsOpen } = useGlobalSearch();
   const [cmdBarOpen, setCmdBarOpen] = useState(false);

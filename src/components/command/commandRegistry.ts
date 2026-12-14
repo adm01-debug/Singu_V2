@@ -10,7 +10,7 @@ import {
   MapPin, Globe, MapPinned, Target, Radar, Gauge, Sparkles, TrendingUp,
   Brain, LineChart, Heart, Briefcase, CheckSquare, ListFilter, Trophy,
   Factory, History, Layers, ShieldCheck, MessageSquareCheck, BadgeDollarSign,
-  ArrowRightLeft, Copy, Package, Bell, Shield, Settings, UserPlus, Bot,
+  ArrowRightLeft, Copy, Package, Bell, Shield, Settings, UserPlus, Bot, Upload,
 } from 'lucide-react';
 
 export interface CommandRoute {
@@ -77,6 +77,7 @@ export const COMMAND_ROUTES: CommandRoute[] = [
   { id: 'r-suporte', label: 'Suporte', url: '/suporte', icon: LifeBuoy, section: 'Comunicação' },
   { id: 'r-nps', label: 'NPS & Satisfação', url: '/nps', icon: Star, section: 'Comunicação' },
   { id: 'r-whatsapp', label: 'WhatsApp', url: '/whatsapp', icon: MessageSquare, section: 'Comunicação' },
+  { id: 'r-whatsapp-import', label: 'Importar do WhatsApp', url: '/whatsapp/importar', icon: Upload, section: 'Comunicação', keywords: ['importar', 'whatsapp', 'mensagens', 'audio', 'áudio', 'transcricao', 'transcrição'] },
   { id: 'r-aprovacoes', label: 'Aprovações de Follow-up', url: '/aprovacoes-follow-up', icon: MessageSquareCheck, section: 'Comunicação' },
   { id: 'r-assistente', label: 'Assistente IA', url: '/assistente', icon: Bot, section: 'Comunicação' },
   { id: 'r-cadastro', label: 'Cadastro', url: '/cadastro', icon: UserPlus, section: 'CRM' },

@@ -369,7 +369,6 @@ test('API: erro HTTP, corpo que não é JSON, resposta vazia e porta fechada fal
     [{ consulta: () => [401, 'nao autorizado'] }, /HTTP 401/],
     [{ consulta: () => [200, '<html>'] }, /nao devolveu JSON/],
     [{ consulta: () => [200, []] }, /sem as chaves/],
-    [{ funcoes: () => [503, {}] }, /Management API \/functions respondeu HTTP 503/],
     [{ funcoes: () => [200, { message: 'x' }] }, /a lista de edge functions publicadas/],
   ];
   casos.push([null, /^ERRO: /]); // porta sem ninguém ouvindo
@@ -382,6 +381,18 @@ test('API: erro HTTP, corpo que não é JSON, resposta vazia e porta fechada fal
     assert.doesNotMatch(r.out + r.err, new RegExp(`${TOKEN}|falhou com`));
     assert.equal(existsSync(saida), false);
   }
+});
+
+test('API: /functions fora do ar desliga a conferência e o inventário segue verde', async (t) => {
+  const raiz = repoFalso(t);
+  const m = await api(t, { funcoes: () => [503, { message: `caiu com Bearer ${TOKEN}` }] });
+  const { saida } = entrada(t, '');
+  const r = await cli(['--saida', saida], { INVENTARIO_RAIZ: raiz, SUPABASE_ACCESS_TOKEN: TOKEN, SUPABASE_API_URL: m.url });
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.err, /::warning::conferencia deployada x versionada desligada: Management API \/functions respondeu HTTP 503/);
+  assert.match(r.out, /no repo \(publicadas nao consultadas\)/);
+  assert.equal(JSON.parse(readFileSync(saida, 'utf8')).edge_functions.publicadas, null);
+  assert.doesNotMatch(r.out + r.err, new RegExp(`${TOKEN}|caiu com`));
 });
 
 test('API: outro projeto e SUPABASE_API_URL fora do loopback são recusados antes de qualquer rede', async (t) => {

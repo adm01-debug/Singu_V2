@@ -28,6 +28,33 @@ Deno.test("lead-score-cron drena a fila depois de enfileirar", async () => {
   });
 });
 
+// F/MEM-F16: uma interacao sem dono (user_id nulo) abortava o INSERT da fila inteira
+// por violacao de NOT NULL, o cron respondia 500 e o score nunca era recalculado.
+Deno.test("lead-score-cron ignora interacao sem dono em vez de derrubar a varredura", async () => {
+  const enfileirados: unknown[] = [];
+  await withHandler("lead-score-cron", async req => {
+    const url = new URL(req.url);
+    const tabela = url.pathname.split("/").pop()!;
+    if (url.pathname.endsWith("/lead-scorer")) return Response.json({ ok: true, processed: 1 });
+    if (req.method === "GET" && tabela === "interactions") {
+      return Response.json([
+        { contact_id: contact, user_id: null },
+        { contact_id: contact, user_id: owner },
+      ]);
+    }
+    if (req.method === "POST" && tabela === "lead_score_recompute_queue") {
+      enfileirados.push(...await req.json());
+      return new Response(null, { status: 201 });
+    }
+    return new Response(null, { status: 204 });
+  }, async submit => {
+    const response = await submit({}, { "x-cron-secret": "cron-teste" });
+    assertEquals(response.status, 200);
+    assertEquals(await response.json(), { ok: true, enqueued: 1, processed: 1 });
+    assertEquals(enfileirados, [{ user_id: owner, contact_id: contact, reason: "cron_daily" }]);
+  });
+});
+
 Deno.test("lead-score-cron nao chama o lead-scorer quando nao ha nada a enfileirar", async () => {
   const operacoes: string[] = [];
   await withHandler("lead-score-cron", req => {

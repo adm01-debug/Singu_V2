@@ -55,6 +55,20 @@ export interface ParceiroRankingRow {
   [coluna: string]: unknown;
 }
 
+export interface ParceiroHistoricoRow {
+  fornecedor?: string | null;
+  transportadora?: string | null;
+  data_avaliacao: string | null;
+  referencia: string | null;
+  nota_geral: number | null;
+  comentario: string | null;
+  avaliador: string | null;
+  departamento_avaliador: string | null;
+  evaluation_id: string | null;
+  created_at: string | null;
+  [coluna: string]: unknown;
+}
+
 export interface ParceiroFilaRow {
   fornecedor?: string | null;
   transportadora?: string | null;
@@ -73,6 +87,8 @@ interface ParceiroConfig {
   /** Colunas que carregam o nome do parceiro (a view usa um nome por tipo). */
   camposNome: string[];
   camposBusca: string[];
+  /** Histórico de avaliações: busca por nome do parceiro + referência (não tem CNPJ). */
+  camposBuscaHistorico: string[];
   campoTotal: string;
   scores: Array<{ coluna: string; label: string; peso?: number }>;
   views: {
@@ -82,6 +98,7 @@ interface ParceiroConfig {
     ranking: string;
     fila: string;
     controle: string;
+    historico: string;
   };
   qualificadores: string[];
 }
@@ -97,6 +114,7 @@ export const PARCEIRO_CONFIG: Record<TipoParceiro, ParceiroConfig> = {
     singular: 'fornecedor',
     camposNome: ['fornecedor', 'razao_social'],
     camposBusca: ['fornecedor', 'cnpj'],
+    camposBuscaHistorico: ['fornecedor', 'referencia'],
     campoTotal: 'total_fornecedores',
     /**
      * DD-137: a nota do fornecedor e a media ponderada destes 5 componentes.
@@ -118,6 +136,7 @@ export const PARCEIRO_CONFIG: Record<TipoParceiro, ParceiroConfig> = {
       ranking: 'vw_supplier_ranking',
       fila: 'vw_supplier_homologation_queue',
       controle: 'vw_supplier_homologation_control',
+      historico: 'vw_supplier_evaluations_history',
     },
     qualificadores: ['Excelente', 'Bom', 'Regular', 'Insuficiente', 'Crítico'],
   },
@@ -126,6 +145,7 @@ export const PARCEIRO_CONFIG: Record<TipoParceiro, ParceiroConfig> = {
     singular: 'transportadora',
     camposNome: ['transportadora', 'razao_social'],
     camposBusca: ['transportadora', 'cnpj'],
+    camposBuscaHistorico: ['transportadora', 'referencia'],
     campoTotal: 'total_transportadoras',
     scores: [
       { coluna: 'score_pontualidade', label: 'Pontualidade' },
@@ -141,6 +161,7 @@ export const PARCEIRO_CONFIG: Record<TipoParceiro, ParceiroConfig> = {
       ranking: 'vw_carrier_ranking',
       fila: 'vw_carrier_homologation_queue',
       controle: 'vw_carrier_homologation_control',
+      historico: 'vw_carrier_evaluations_history',
     },
     qualificadores: ['Excelente', 'Bom', 'Regular', 'Insuficiente', 'Crítico'],
   },
@@ -296,6 +317,38 @@ export function useParceiroControleHomologacao(
         order: [
           { column: 'dias_para_vencer', ascending: true },
           { column: 'cnpj', ascending: true },
+        ],
+        range: { from, to: from + PARCEIROS_PAGE_SIZE - 1 },
+        countMethod: 'exact',
+        auditAccess: false,
+      });
+      if (error) throw error;
+      return { rows: data ?? [], total: count ?? 0 };
+    },
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+  });
+}
+
+/** Histórico de avaliações individuais (comentário, referência, avaliador), mais recente primeiro. */
+export function useParceiroHistoricoAvaliacoes(
+  tipo: TipoParceiro,
+  params: { page: number; search: string },
+) {
+  const config = PARCEIRO_CONFIG[tipo];
+  const from = params.page * PARCEIROS_PAGE_SIZE;
+  return useQuery({
+    queryKey: ['parceiro-historico', tipo, params.page, params.search],
+    queryFn: async () => {
+      const { data, count, error } = await queryExternalData<ParceiroHistoricoRow>({
+        table: config.views.historico,
+        select: '*',
+        search: params.search.trim()
+          ? { term: params.search.trim(), columns: config.camposBuscaHistorico, matchAllTerms: true }
+          : undefined,
+        order: [
+          { column: 'data_avaliacao', ascending: false },
+          { column: 'created_at', ascending: false },
         ],
         range: { from, to: from + PARCEIROS_PAGE_SIZE - 1 },
         countMethod: 'exact',

@@ -19,6 +19,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { Neurochemical } from '@/types/neuromarketing';
 import { NEUROCHEMICAL_INFO } from '@/data/neuromarketingData';
+import { ChemicalTooltip } from './NeuroTooltipSystem';
 import { cn } from '@/lib/utils';
 
 interface NeurochemicalInfluenceMapProps {
@@ -242,7 +243,9 @@ const NeurochemicalInfluenceMap = ({
                 >
                   {data.icon}
                 </div>
-                <p className="text-sm font-medium">{info.namePt}</p>
+                <ChemicalTooltip chemical={data.chemical}>
+                  <p className="text-sm font-medium">{info.namePt}</p>
+                </ChemicalTooltip>
                 <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
                   {data.bestFor}
                 </p>

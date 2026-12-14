@@ -16,7 +16,7 @@ type Signature = {
   signer_name: string;
   signer_email: string;
   rendered_html: string;
-  status: 'pending' | 'viewed' | 'signed' | 'declined' | 'expired';
+  status: 'pending' | 'viewed' | 'signed' | 'declined' | 'rejected' | 'cancelled' | 'expired';
   viewed_at: string | null;
   signed_at: string | null;
   declined_at: string | null;
@@ -91,7 +91,7 @@ export default function PublicSignaturePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? 'Erro');
       toast.success(action === 'sign' ? 'Documento assinado!' : 'Documento recusado');
-      setSignature((prev) => (prev ? { ...prev, status: action === 'sign' ? 'signed' : 'declined' } : prev));
+      setSignature((prev) => (prev ? { ...prev, status: action === 'sign' ? 'signed' : 'rejected' } : prev));
     } catch (e) {
       if (e instanceof Error && e.name === 'AbortError') return;
       toast.error(parseApiError(e));
@@ -124,7 +124,7 @@ export default function PublicSignaturePage() {
     );
   }
 
-  const isFinal = ['signed', 'declined', 'expired'].includes(signature.status);
+  const isFinal = ['signed', 'declined', 'rejected', 'cancelled', 'expired'].includes(signature.status);
 
   return (
     <div className="min-h-screen bg-muted/30 py-8 px-4">
@@ -219,7 +219,7 @@ export default function PublicSignaturePage() {
                   )}
                 </>
               )}
-              {signature.status === 'declined' && (
+              {['declined', 'rejected', 'cancelled'].includes(signature.status) && (
                 <>
                   <XCircle className="h-12 w-12 text-destructive mx-auto mb-2" />
                   <p className="font-medium">Documento recusado</p>
@@ -245,6 +245,8 @@ function StatusBadge({ status }: { status: Signature['status'] }) {
     viewed: { label: 'Visualizado', variant: 'default' as const },
     signed: { label: 'Assinado', variant: 'default' as const },
     declined: { label: 'Recusado', variant: 'destructive' as const },
+    rejected: { label: 'Recusado', variant: 'destructive' as const },
+    cancelled: { label: 'Cancelado', variant: 'outline' as const },
     expired: { label: 'Expirado', variant: 'outline' as const },
   }[status];
   return <Badge variant={cfg.variant}>{cfg.label}</Badge>;

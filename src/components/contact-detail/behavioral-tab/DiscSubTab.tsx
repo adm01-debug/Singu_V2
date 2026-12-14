@@ -15,6 +15,7 @@ import type { ContactBehavior } from '@/hooks/useContactBehavior';
    DISCTemplateLibrary 
  } from '@/components/disc';
  import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AvaliacaoDiscCard } from '@/components/contact-detail/relacionamento/AvaliacaoDiscCard';
 
 interface Props {
   contactId: string;
@@ -109,6 +110,12 @@ export function DiscSubTab({ contactId }: Props) {
          </Card>
        </div>
  
+       <AvaliacaoDiscCard
+         contactId={contactId}
+         discDoComportamento={formData.disc_primary ?? behavior?.disc_primary ?? null}
+         onSincronizarComportamento={(dados) => updateBehavior(dados)}
+       />
+
        <Tabs defaultValue="timeline" className="w-full">
          <TabsList className="grid w-full grid-cols-2">
            <TabsTrigger value="timeline">Evolução Comportamental</TabsTrigger>

@@ -10,7 +10,7 @@ Inputs do usuário precisam ser validados tanto no frontend (UX) quanto no backe
 
 ## Decisão
 
-1. **Frontend:** `src/lib/validationSchemas.ts` com schemas Zod reutilizáveis para formulários (via `@hookform/resolvers/zod`)
+1. **Frontend:** `src/domain/validationSchemas.ts` com schemas Zod reutilizáveis para formulários (via `@hookform/resolvers/zod`); o re-export `lib/validationSchemas.ts` foi removido (PR #717)
 2. **Backend:** Edge Functions usam Zod para validar payloads antes de processar, retornando erros estruturados com `fieldErrors`
 3. **Filter Guard:** Funções como `external-data` sanitizam filtros automaticamente, ignorando objetos/arrays malformados (exceto operador `in`)
 4. **UUID Guard:** Validação de UUID em inputs que referenciam entidades do banco

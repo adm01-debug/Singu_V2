@@ -117,7 +117,7 @@ Classificação das rodadas de hardening: **(a)** script ou guard escrito e nunc
 
 ## ADR-010 — Validação Zod em dupla camada
 
-**OK verificados: 1.** Frontend usa `src/lib/validationSchemas.ts`.
+**OK verificados: 1.** Frontend usa `domain/validationSchemas.ts` (o re-export `lib/validationSchemas.ts` foi removido na PR #717).
 
 | ID | Decisão/mecanismo planejado | Origem (doc:linha) | Status HEAD | Evidência atual (arquivo:linha) | O que falta (concreto) | Impacto no negócio (1 linha) | Esforço |
 |---|---|---|---|---|---|---|---|

@@ -84,6 +84,7 @@ export const MarketingMagnetDetail = lazy(() => import("@/pages/MarketingMagnetD
 export const PublicForm = lazy(() => import("@/pages/PublicForm"));
 export const PublicLeadMagnet = lazy(() => import("@/pages/PublicLeadMagnet"));
 
+export const AdminBarramento = lazy(() => import("@/pages/AdminBarramento"));
 export const AdminTelemetria = lazy(() => import("@/pages/AdminTelemetria"));
 export const AdminSchemaDrift = lazy(() => import("@/pages/AdminSchemaDrift"));
 export const AdminCatalogoRpc = lazy(() => import("@/pages/AdminCatalogoRpc"));
@@ -165,7 +166,9 @@ export const DealRoomDetailPage = lazy(() => import("@/pages/DealRoomDetail"));
 export const PublicDealRoomPage = lazy(() => import("@/pages/PublicDealRoom"));
 export const PlaybooksPage = lazy(() => import("@/pages/Playbooks"));
 export const PlaybookDetailPage = lazy(() => import("@/pages/PlaybookDetail"));
+export const PlaybookFormPage = lazy(() => import("@/pages/PlaybookForm"));
 export const BattleCardDetailPage = lazy(() => import("@/pages/BattleCardDetail"));
+export const BattleCardFormPage = lazy(() => import("@/pages/BattleCardForm"));
 export const CustomerSuccessPage = lazy(() => import("@/pages/CustomerSuccess"));
 export const CustomerSuccessAccountPage = lazy(() => import("@/pages/CustomerSuccessAccount"));
 export const Intelligence = lazy(() => import("@/pages/Intelligence"));

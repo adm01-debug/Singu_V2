@@ -49,6 +49,8 @@ import {
   DatabaseZap,
   Truck,
   FileBarChart,
+  Inbox,
+  GitMerge,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
@@ -67,6 +69,7 @@ const navItems = [
   { icon: Building2, label: 'Empresas', path: '/empresas', section: 'Principal' },
   { icon: Users, label: 'Contatos', path: '/contatos', section: 'Principal' },
   { icon: Kanban, label: 'Pipeline', path: '/pipeline', section: 'Principal' },
+  { icon: Inbox, label: 'Inbox', path: '/inbox', section: 'Principal' },
   { icon: MessageSquare, label: 'Conversas', path: '/interacoes', section: 'Principal' },
   { icon: Calendar, label: 'Calendário', path: '/calendario', section: 'Principal' },
 
@@ -100,6 +103,7 @@ const navItems = [
   { icon: BellRing, label: 'Central de notificações', path: '/central-notificacoes', section: 'Operacional' },
   { icon: Layers, label: 'Carteira em lote', path: '/carteira-lote', section: 'Operacional' },
   { icon: DatabaseZap, label: 'Qualidade do cadastro', path: '/qualidade-cadastro', section: 'Operacional' },
+  { icon: GitMerge, label: 'Deduplicação', path: '/deduplicacao', section: 'Operacional' },
   { icon: Truck, label: 'Avaliação de parceiros', path: '/avaliacao-parceiros', section: 'Operacional' },
   { icon: Target, label: 'ABM', path: '/abm', section: 'Operacional' },
   { icon: Gauge, label: 'Lead Scoring', path: '/lead-scoring', section: 'Operacional' },

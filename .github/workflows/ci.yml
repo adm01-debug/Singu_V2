@@ -111,7 +111,7 @@ jobs:
         run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1 --allow-run --allow-env=HOME supabase/functions/_shared/sequence-contract_test.ts
 
       - name: Validar utilitários compartilhados e heurísticas de notificação
-        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET supabase/functions/_shared/auth_test.ts supabase/functions/_shared/best-effort-write_test.ts supabase/functions/_shared/email-verify_test.ts supabase/functions/_shared/fetch-utils_test.ts supabase/functions/_shared/lead-score-threshold-runner_test.ts supabase/functions/_shared/notification-delivery_test.ts supabase/functions/_shared/pagination_test.ts supabase/functions/_shared/push_test.ts supabase/functions/_shared/rate-limit_test.ts supabase/functions/_shared/validate_test.ts supabase/functions/_shared/version-guard_test.ts supabase/functions/_shared/webhook-signature_test.ts supabase/functions/external-data/cloudflare-fallback_test.ts supabase/functions/smart-notify/notification_state_test.ts supabase/functions/smart-notify/provider_config_test.ts supabase/functions/_shared/validation-lease-contract_test.ts supabase/functions/_shared/queue-claim.test.ts supabase/functions/process-webhook-dlq/dlq-destino_test.ts supabase/functions/_shared/automation_test.ts supabase/functions/_shared/automation-runner_test.ts supabase/functions/_shared/ai-gateway-budget_test.ts supabase/functions/_shared/lead-score-cron-contract_test.ts supabase/functions/send-sms-campaign/recipients_test.ts supabase/functions/validate-access/politica_test.ts supabase/functions/check-health-alerts/health_test.ts supabase/functions/_shared/admin-guard_test.ts supabase/functions/_shared/carteira-admin-schema_test.ts supabase/functions/_shared/sistema-admin-schema_test.ts
+        run: deno test --no-lock --node-modules-dir=none --allow-net=127.0.0.1,0.0.0.0 --allow-run --allow-read --allow-env=HOME,SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,CRON_SECRET supabase/functions/_shared/auth_test.ts supabase/functions/_shared/best-effort-write_test.ts supabase/functions/_shared/email-verify_test.ts supabase/functions/_shared/fetch-utils_test.ts supabase/functions/_shared/lead-score-threshold-runner_test.ts supabase/functions/_shared/notification-delivery_test.ts supabase/functions/_shared/pagination_test.ts supabase/functions/_shared/push_test.ts supabase/functions/_shared/rate-limit_test.ts supabase/functions/_shared/validate_test.ts supabase/functions/_shared/version-guard_test.ts supabase/functions/_shared/webhook-signature_test.ts supabase/functions/external-data/cloudflare-fallback_test.ts supabase/functions/smart-notify/notification_state_test.ts supabase/functions/smart-notify/provider_config_test.ts supabase/functions/_shared/validation-lease-contract_test.ts supabase/functions/_shared/queue-claim.test.ts supabase/functions/process-webhook-dlq/dlq-destino_test.ts supabase/functions/_shared/automation_test.ts supabase/functions/_shared/automation-runner_test.ts supabase/functions/_shared/ai-gateway-budget_test.ts supabase/functions/_shared/lead-score-cron-contract_test.ts supabase/functions/send-sms-campaign/recipients_test.ts supabase/functions/validate-access/politica_test.ts supabase/functions/check-health-alerts/health_test.ts supabase/functions/_shared/admin-guard_test.ts supabase/functions/_shared/carteira-admin-schema_test.ts supabase/functions/_shared/sistema-admin-schema_test.ts supabase/functions/whatsapp-import/nlp_trigger_test.ts
 
       - name: Verificar tipos do processador de sequências
         run: deno check --no-lock --node-modules-dir=none supabase/functions/sequence-processor/index.ts
@@ -148,7 +148,24 @@ jobs:
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
-        run: psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/invalid-indexes-guard.sql
+        # Com varios runs de PR em paralelo o pooler de producao recusa conexao por 15s
+        # (`ECHECKOUTTIMEOUT: unable to check out connection from the pool`) e o guard
+        # derrubava o job inteiro, antes do typecheck e dos testes, em PRs que nem tocavam
+        # no banco. Retentativa curta: o guard e leitura, repetir e inocuo.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/invalid-indexes-guard.sql 2>&1 | tee /tmp/guard.out; then
+              exit 0
+            fi
+            # So repete quando o motivo foi o pooler; indice invalido de verdade falha na hora.
+            if [ "$attempt" -lt 5 ] && grep -qE 'ECHECKOUTTIMEOUT|unable to check out connection|could not connect|server closed the connection' /tmp/guard.out; then
+              echo "::warning::guard sem conexao (pool do banco) — retentativa $((attempt + 1))"
+              sleep 10
+            else
+              exit 1
+            fi
+          done
+          exit 1
 
       - name: Typecheck
         # tsc --noEmit de src/ (1819 arquivos) sob "strict": true (ligado na #230)
@@ -185,8 +202,19 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Playwright E2E Tests
+        # A suite roda contra o Supabase de PRODUCAO. Com ~57 PRs abertas, cada run
+        # disparava 98 testes (3 navegadores) no mesmo gateway: o /auth/v1/token
+        # devolvia 504, o pooler recusava conexao (ECHECKOUTTIMEOUT) e a suite caia
+        # vermelha em PRs que nem tocavam no front — travando o merge de todos.
+        # PR: so o e2e-chromium (fluxos de fumaça em e2e/). O projeto
+        # regression-chromium (tests/) fica fora do PR porque 3 specs de
+        # tests/e2e (contacts 16/43/56 e navigation 42/83) esperam render de
+        # tabela e logout e passam de 30s quando o pooler esta dividido com
+        # outros jobs -- vermelho de PR que nao toca no front.
+        # Push na main: matriz completa (4 projetos), que e a rede de prova.
+        # Ver docs/auditoria/infra-20261212/CI-E2E.md.
         if: ${{ github.event_name != 'pull_request' || !endsWith(github.event.pull_request.user.login, '[bot]') }}
-        run: npx playwright test
+        run: ${{ github.event_name == 'pull_request' && 'npx playwright test --project=e2e-chromium' || 'npx playwright test' }}
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}

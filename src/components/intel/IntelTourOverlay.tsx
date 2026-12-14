@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useIntelTour } from '@/hooks/useIntelTour';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { ChevronRight, X } from 'lucide-react';
 
 interface TourStep {
@@ -38,11 +39,11 @@ const STEPS: TourStep[] = [
 export const IntelTourOverlay = () => {
   const { open, complete, setOpen } = useIntelTour();
   const [step, setStep] = useState(0);
+  const trapRef = useFocusTrap<HTMLDivElement>({ active: open, onEscape: () => setOpen(false) });
 
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpen(false); }
       if (e.key === 'ArrowRight') setStep((s) => Math.min(s + 1, STEPS.length - 1));
       if (e.key === 'ArrowLeft') setStep((s) => Math.max(s - 1, 0));
     };
@@ -63,6 +64,8 @@ export const IntelTourOverlay = () => {
       onClick={() => setOpen(false)}
     >
       <div
+        ref={trapRef}
+        tabIndex={-1}
         className="intel-card intel-corner-frame max-w-md w-full p-4 bg-[hsl(var(--intel-surface-1))]"
         onClick={(e) => e.stopPropagation()}
       >

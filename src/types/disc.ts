@@ -25,7 +25,9 @@ export interface DISCFullProfile {
 }
 
 // Analysis source tracking
-export type DISCAnalysisSource = 'manual' | 'ai_analysis' | 'questionnaire' | 'behavior_tracking';
+// Espelha o CHECK chk_disc_source de disc_analysis_history: a origem que o banco recusa
+// (era 'ai_analysis' e 'behavior_tracking') fazia a análise falhar ao gravar.
+export type DISCAnalysisSource = 'manual' | 'ai' | 'interaction';
 
 // Complete DISC Analysis Record (matches DB schema)
 export interface DISCAnalysisRecord {
