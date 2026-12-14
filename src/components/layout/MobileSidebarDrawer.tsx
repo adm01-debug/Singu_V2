@@ -50,6 +50,7 @@ import {
   Truck,
   FileBarChart,
   Inbox,
+  GitMerge,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
@@ -102,6 +103,7 @@ const navItems = [
   { icon: BellRing, label: 'Central de notificações', path: '/central-notificacoes', section: 'Operacional' },
   { icon: Layers, label: 'Carteira em lote', path: '/carteira-lote', section: 'Operacional' },
   { icon: DatabaseZap, label: 'Qualidade do cadastro', path: '/qualidade-cadastro', section: 'Operacional' },
+  { icon: GitMerge, label: 'Deduplicação', path: '/deduplicacao', section: 'Operacional' },
   { icon: Truck, label: 'Avaliação de parceiros', path: '/avaliacao-parceiros', section: 'Operacional' },
   { icon: Target, label: 'ABM', path: '/abm', section: 'Operacional' },
   { icon: Gauge, label: 'Lead Scoring', path: '/lead-scoring', section: 'Operacional' },
