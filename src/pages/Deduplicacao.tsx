@@ -94,7 +94,7 @@ function DedupTab({ entity }: { entity: DedupEntity }) {
                 Motor de Detecção · {entity === 'contacts' ? 'Contatos' : 'Empresas'}
               </CardTitle>
               <CardDescription className="text-xs">
-                Fuzzy matching client-side por nome, email, telefone e CNPJ/CPF
+                Grupos de mesmo CNPJ/email apontados pelo servidor + matching difuso por nome, email, telefone e CNPJ/CPF em até 2.000 registros da carteira
               </CardDescription>
             </div>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
