@@ -190,6 +190,9 @@ Responda APENAS com JSON válido no formato:
         {
           interaction_id,
           user_id: user.id,
+          // meeting_date é NOT NULL sem default: sem ele o upsert respondia 500
+          // e nenhum resumo de reunião era salvo.
+          meeting_date: interaction.created_at ?? new Date().toISOString(),
           summary: parsed.summary || "",
           key_decisions: parsed.key_decisions || [],
           action_items: parsed.action_items || [],
