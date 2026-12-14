@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89809120055b2fdacbf6a55f843ad6873d9bcdc7",
+  "commit": "bcec897c4ba9bda56563a1e16c3e59ca8118949b",
   "branch": "main",
-  "data_commit": "2026-12-14T10:46:17-03:00",
+  "data_commit": "2026-12-14T11:31:22-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "bcec897",
+    "data": "2026-12-14",
+    "assunto": "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)"
+   },
    {
     "sha": "8980912",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "b3a3218",
     "data": "2026-12-13",
     "assunto": "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)"
-   },
-   {
-    "sha": "98721bd",
-    "data": "2026-12-13",
-    "assunto": "feat(empresas): card de cobertura de redes sociais (#770)"
    }
   ],
-  "arquivos_mudados_7d": 1360,
+  "arquivos_mudados_7d": 1362,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4921,
   "arquivos_codigo": 3010,
-  "linhas_codigo": 527321,
+  "linhas_codigo": 527323,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -740,7 +740,7 @@
   },
   "src/types": {
    "arquivos": 34,
-   "linhas": 7861
+   "linhas": 7863
   },
   "supabase/functions": {
    "arquivos": 247,

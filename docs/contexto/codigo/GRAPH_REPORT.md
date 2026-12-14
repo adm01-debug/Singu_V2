@@ -1,7 +1,7 @@
 # Graph Report - Singu_V2  (2026-12-14)
 
 ## Corpus Check
-- 4980 files · ~4,078,300 words
+- 4980 files · ~4,078,322 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .example 3, .toml 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `89809120`
+- Built from commit: `bcec897c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

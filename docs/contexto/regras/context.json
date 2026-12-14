@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "89809120055b2fdacbf6a55f843ad6873d9bcdc7",
+  "sha": "bcec897c4ba9bda56563a1e16c3e59ca8118949b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 14:21 UTC",
+  "generated_at": "2026-12-14 14:44 UTC",
   "files_total": 5027,
   "code_files": 4506,
-  "code_lines": 628794
+  "code_lines": 628796
  },
  "version": "1.3.2",
- "facts_hash": "915f51e3aa437237",
+ "facts_hash": "0d6374bb567a10b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205040,7 +205040,7 @@
   {
    "module": "src/types",
    "files": 34,
-   "lines": 7861,
+   "lines": 7863,
    "tables": [],
    "exports": [
     "behavior.ts: BehaviorJson, isBehaviorJson, getBehavior, getDISCProfile, getVAKPrimary, getVAKSecondary",
@@ -220394,7 +220394,7 @@
    {
     "file": "src/types/disc.ts",
     "name": "DISCAnalysisSource",
-    "values": "manual | ai_analysis | questionnaire | behavior_tracking"
+    "values": "manual | ai | interaction"
    },
    {
     "file": "src/types/discVendedor.ts",
@@ -470968,7 +470968,7 @@
   },
   "src/types/disc.ts": {
    "path": "src/types/disc.ts",
-   "lines": 186,
+   "lines": 188,
    "exports": [
     "interface DISCScores",
     "interface DISCFullProfile",
@@ -470985,7 +470985,7 @@
    "enums": [
     {
      "name": "DISCAnalysisSource",
-     "values": "manual | ai_analysis | questionnaire | behavior_tracking"
+     "values": "manual | ai | interaction"
     }
    ],
    "doc": "============================================== DISC TYPES - Enterprise Level Type Definitions =============================================="
@@ -493356,10 +493356,21 @@
   }
  },
  "git": {
-  "sha": "89809120055b2fdacbf6a55f843ad6873d9bcdc7",
+  "sha": "bcec897c4ba9bda56563a1e16c3e59ca8118949b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "bcec897",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)",
+    "files": [
+     "src/hooks/useDISCAnalysis.ts",
+     "src/types/disc.ts",
+     "supabase/functions/disc-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "8980912",
     "date": "2026-12-14",
@@ -493739,25 +493750,6 @@
      "supabase/functions/_shared/edge-types-contract_test.ts",
      "supabase/functions/intent-tracker/index.ts"
     ]
-   },
-   {
-    "sha": "153d53d",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)",
-    "files": [
-     ".env.example",
-     "scripts/orphan-modules-baseline.json",
-     "src/components/contact-card/ContactCardWithContext.tsx",
-     "src/components/contact-detail/ContactDetailHeader.hello.test.tsx",
-     "src/components/contact-detail/ContactDetailHeader.tsx",
-     "src/components/contact-detail/MeetingMode.tsx",
-     "src/components/contact-detail/data-tab/PhonesCard.tsx",
-     "src/components/contact-detail/data-tab/RelativesCard.tsx",
-     "src/components/context-menu/QuickActionsMenu.tsx",
-     "src/lib/__tests__/helloWeb.test.ts",
-     "src/lib/helloWeb.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -493772,6 +493764,18 @@
    [
     "src/hooks/__tests__/useDashboardStats.test.tsx",
     2
+   ],
+   [
+    "src/hooks/useDISCAnalysis.ts",
+    1
+   ],
+   [
+    "src/types/disc.ts",
+    1
+   ],
+   [
+    "supabase/functions/disc-analyzer/index.ts",
+    1
    ],
    [
     "src/components/contact-detail/ContactIntelligenceWidget.tsx",
@@ -493827,18 +493831,6 @@
    ],
    [
     "src/hooks/useBestContactTime.ts",
-    1
-   ],
-   [
-    "src/hooks/useOrphanContacts.ts",
-    1
-   ],
-   [
-    "src/__tests__/design-system-audit.test.ts",
-    1
-   ],
-   [
-    "src/components/interactions/InteractionCardMemo.tsx",
     1
    ]
   ]
