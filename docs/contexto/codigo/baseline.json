@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a08704201faf810a8a668b12e44212fdf87f3e54",
+  "commit": "7d650ce394b21abb3c5695beeff7a9a057895eec",
   "branch": "main",
-  "data_commit": "2026-12-14T14:47:48-03:00",
+  "data_commit": "2026-12-14T15:33:41-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "7d650ce",
+    "data": "2026-12-14",
+    "assunto": "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)"
+   },
    {
     "sha": "a087042",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "e6ffc17",
     "data": "2026-12-14",
     "assunto": "chore(e2e): jornada logada do painel de Carnegie no contato (#787)"
-   },
-   {
-    "sha": "a171abd",
-    "data": "2026-12-14",
-    "assunto": "docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)"
    }
   ],
   "arquivos_mudados_7d": 1376,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 54
+    "mudancas": 52
    },
    {
     "pasta": "src/components/ficha-360",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -230,12 +230,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 11
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/config.toml",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
+    "arquivo": "e2e/support/contacts.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4927,
   "arquivos_codigo": 3016,
-  "linhas_codigo": 528643,
+  "linhas_codigo": 528650,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -360,7 +360,7 @@
   },
   "e2e/support": {
    "arquivos": 2,
-   "linhas": 231
+   "linhas": 238
   },
   "eslint.config.js": {
    "arquivos": 1,

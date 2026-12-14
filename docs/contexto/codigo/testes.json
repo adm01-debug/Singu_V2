@@ -80,7 +80,7 @@
   {
    "arquivo": "e2e/support/contacts.ts",
    "tipo": "e2e",
-   "linhas": 30,
+   "linhas": 37,
    "testa": [],
    "casos": 1
   },
