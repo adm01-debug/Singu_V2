@@ -49,6 +49,10 @@ import { MeetingMode } from '@/components/contact-detail/MeetingMode';
 import { ValidateAllButton } from '@/components/enrichment/ValidateAllButton';
 import { PeopleIntelTimeline } from '@/components/enrichment/PeopleIntelTimeline';
 import { ContactEmailThreadsSection } from '@/components/contact-detail/ContactEmailThreadsSection';
+import { ContactForm } from '@/components/forms/ContactForm';
+import { ResponsiveDialog, ResponsiveDialogContent } from '@/components/ui/responsive-dialog';
+import { useCompanies } from '@/hooks/useCompanies';
+import type { Contact } from '@/hooks/useContacts';
 import { BehavioralInsightsCard } from '@/components/contacts/BehavioralInsightsCard';
 import { FeatureSpotlight } from '@/components/feedback/FeatureSpotlight';
    import { SentimentTrendChart } from '@/components/contact-detail/SentimentTrendChart';
@@ -91,7 +95,7 @@ const ContactDetailSkeleton = () => (
 
 const ContatoDetalhe = () => {
   const { id } = useParams();
-  const { contact, company, interactions, insights, alerts, loading, error, refetch } = useContactDetail(id);
+  const { contact, company, interactions, insights, alerts, loading, error, refetch, updateContact } = useContactDetail(id);
   const { trackView } = useRecentlyViewed();
    const { 
      records: luxRecords, 
@@ -104,6 +108,25 @@ const ContatoDetalhe = () => {
   const proactiveIntelligence = useProactiveIntelligence(contact, interactions);
   const [meetingMode, setMeetingMode] = useState(false);
   const [playbooksOpen, setPlaybooksOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [isSavingContact, setIsSavingContact] = useState(false);
+  // A lista de empresas so e carregada quando o formulario abre.
+  const { companies } = useCompanies({ enabled: editOpen });
+
+  // A linha do banco devolve tags/interesses/hobbies nulos; o formulario tipa
+  // esses campos como lista.
+  const formContact = contact
+    ? ({ ...contact, tags: contact.tags ?? [], interests: contact.interests ?? [], hobbies: contact.hobbies ?? [] } as Contact)
+    : null;
+
+  const handleUpdateContact = async (data: Record<string, unknown>) => {
+    setIsSavingContact(true);
+    const updated = await updateContact(data as Parameters<typeof updateContact>[0]);
+    setIsSavingContact(false);
+    if (!updated) return false;
+    setEditOpen(false);
+    return true;
+  };
 
   useEffect(() => {
     if (contact && id) {
@@ -220,7 +243,20 @@ const ContatoDetalhe = () => {
           contact={contact}
           company={company}
           interactionCount={interactions.length}
+          onEdit={() => setEditOpen(true)}
         />
+
+        <ResponsiveDialog open={editOpen} onOpenChange={setEditOpen}>
+          <ResponsiveDialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <ContactForm
+              contact={formContact}
+              companies={companies}
+              onSubmit={handleUpdateContact}
+              onCancel={() => setEditOpen(false)}
+              isSubmitting={isSavingContact}
+            />
+          </ResponsiveDialogContent>
+        </ResponsiveDialog>
 
         {playbooksOpen && (
           <PlaybookSuggestionDrawer
