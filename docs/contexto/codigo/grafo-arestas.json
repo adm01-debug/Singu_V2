@@ -2083,10 +2083,6 @@
   "src/components/celebrations/MiniCelebration.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/celebrations/index.ts": [
-   "src/components/celebrations/CelebrationProvider.tsx",
-   "src/components/celebrations/MiniCelebration.tsx"
-  ],
   "src/components/charts/AccessibleChart.tsx": [
    "src/lib/utils.ts"
   ],
@@ -4125,57 +4121,6 @@
    "src/hooks/useContactBehavior.ts",
    "src/hooks/useNLPAnalysisValidation.ts"
   ],
-  "src/components/crm/behavior/BusinessContextSubTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
-  "src/components/crm/behavior/CommunicationSubTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/slider.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
-  "src/components/crm/behavior/DISCSubTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/slider.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
-  "src/components/crm/behavior/DecisionMakingSubTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/checkbox.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
-  "src/components/crm/behavior/InfluencePowerSubTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/slider.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
-  "src/components/crm/behavior/MotivationsSubTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/useContactBehavior.ts"
-  ],
   "src/components/crm/behavior/NeuromarketingTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -4873,12 +4818,6 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useWeeklySummary.ts"
   ],
-  "src/components/dashboard/your-day/FollowUpItem.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/optimized-avatar.tsx",
-   "src/lib/formatters.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/data-export/AdvancedDataExporter.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
@@ -5046,10 +4985,6 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/docs/TechTooltip.tsx": [
-   "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/docs/VersionBadge.tsx": [
    "src/components/ui/badge.tsx"
   ],
@@ -5214,19 +5149,6 @@
    "src/hooks/useAuth.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/feedback/ContextualHelp.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/popover.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/feedback/ContextualLoader.tsx": [
-   "src/lib/utils.ts",
-   "src/lib/ux-messages.ts"
-  ],
-  "src/components/feedback/EmptyStateIllustrations.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/feedback/ErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -5246,9 +5168,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/feedback/GlobalSyncIndicator.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/feedback/LoadingStates.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/feedback/NotificationGroup.tsx": [
@@ -5274,20 +5193,12 @@
    "src/hooks/useSlowQueryDetector.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/feedback/ToastSystem.tsx": [
-   "src/lib/ux-messages.ts"
-  ],
   "src/components/feedback/index.ts": [
    "src/components/feedback/AriaLiveRegion.tsx",
-   "src/components/feedback/ContextualHelp.tsx",
-   "src/components/feedback/ContextualLoader.tsx",
-   "src/components/feedback/EmptyStateIllustrations.tsx",
    "src/components/feedback/ErrorBoundary.tsx",
    "src/components/feedback/ErrorState.tsx",
    "src/components/feedback/FeatureSpotlight.tsx",
-   "src/components/feedback/LoadingStates.tsx",
-   "src/components/feedback/NotificationGroup.tsx",
-   "src/components/feedback/ToastSystem.tsx"
+   "src/components/feedback/NotificationGroup.tsx"
   ],
   "src/components/ficha-360/AgendarReuniaoForm.tsx": [
    "src/components/ui/button.tsx",
@@ -5908,9 +5819,6 @@
    "src/hooks/useReducedMotion.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/hoc/withProviderCheck.tsx": [
-   "src/lib/logger.ts"
-  ],
   "src/components/import/BulkImportDialog.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6220,10 +6128,6 @@
    "src/components/ui/calendar.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/separator.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/interactions/DensityChips.tsx": [
-   "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/interactions/DirecaoQuickFilter.tsx": [
@@ -6948,21 +6852,9 @@
   "src/components/micro-interactions/MorphingNumber.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/micro-interactions/NumberTicker.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/micro-interactions/StatusIndicators.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/micro-interactions/SuccessCheckmark.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/micro-interactions/index.ts": [
    "src/components/micro-interactions/AnimatedCounter.tsx",
-   "src/components/micro-interactions/MorphingNumber.tsx",
-   "src/components/micro-interactions/NumberTicker.tsx",
-   "src/components/micro-interactions/StatusIndicators.tsx",
-   "src/components/micro-interactions/SuccessCheckmark.tsx"
+   "src/components/micro-interactions/MorphingNumber.tsx"
   ],
   "src/components/modelos-webhooks/ModelosInteracaoPanel.tsx": [
    "src/components/modelos-webhooks/NovoModeloDialog.tsx",

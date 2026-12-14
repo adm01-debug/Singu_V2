@@ -2938,7 +2938,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -3802,7 +3801,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -4673,7 +4672,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -5537,7 +5535,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -6162,7 +6160,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -7026,7 +7023,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -7240,7 +7237,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -8104,7 +8100,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -8402,7 +8398,6 @@
     "useHistoricoRapport",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useInactivityAlerts",
     "useIndustryAnalysis",
     "useInfiniteQuery",
@@ -9546,7 +9541,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1207
+   "arquivos_puxados": 1199
   },
   {
    "protegida": true,
@@ -9783,7 +9778,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteList",
     "useInfiniteQuery",
@@ -10701,7 +10695,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 955
+   "arquivos_puxados": 947
   },
   {
    "protegida": true,
@@ -11330,8 +11324,7 @@
     "useQueryClient",
     "useReducedMotion",
     "useRef",
-    "useState",
-    "useToast"
+    "useState"
    ],
    "hooks_locais": [
     "useAriaLiveRegion",
@@ -11342,8 +11335,7 @@
     "useFeatureDiscovery",
     "useMergeRecords",
     "useMotionSafe",
-    "useReducedMotion",
-    "useToast"
+    "useReducedMotion"
    ],
    "tabelas": [
     "activities",
@@ -11364,7 +11356,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -11577,7 +11569,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -12441,7 +12432,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 879
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -12870,7 +12861,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -13734,7 +13724,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -13950,7 +13940,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInsightFeedback",
@@ -14827,7 +14816,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 886
+   "arquivos_puxados": 878
   },
   {
    "protegida": true,
@@ -15084,7 +15073,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -16096,7 +16084,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 982
+   "arquivos_puxados": 974
   },
   {
    "protegida": true,
@@ -16311,7 +16299,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -17179,7 +17166,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 870
   },
   {
    "protegida": true,
@@ -18002,7 +17989,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -18872,7 +18858,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 880
+   "arquivos_puxados": 872
   },
   {
    "protegida": true,
@@ -19312,7 +19298,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -20176,7 +20161,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -20391,7 +20376,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -21258,7 +21242,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 878
+   "arquivos_puxados": 870
   },
   {
    "protegida": true,
@@ -21854,7 +21838,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -22718,7 +22701,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -23399,8 +23382,7 @@
     "useQueryClient",
     "useReducedMotion",
     "useRef",
-    "useState",
-    "useToast"
+    "useState"
    ],
    "hooks_locais": [
     "useAriaLiveRegion",
@@ -23412,8 +23394,7 @@
     "useFormSubmissions",
     "useForms",
     "useMotionSafe",
-    "useReducedMotion",
-    "useToast"
+    "useReducedMotion"
    ],
    "tabelas": [
     "error_logs",
@@ -23430,7 +23411,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -23525,7 +23506,6 @@
     "useReducedMotion",
     "useRef",
     "useState",
-    "useToast",
     "useUserBadges",
     "useUserGoals"
    ],
@@ -23541,7 +23521,6 @@
     "useMotionSafe",
     "useQuotaStatus",
     "useReducedMotion",
-    "useToast",
     "useUserBadges",
     "useUserGoals"
    ],
@@ -23560,7 +23539,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -24053,7 +24032,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -24917,7 +24895,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -25132,7 +25110,6 @@
     "useHistoricoMeuPerfilDisc",
     "useId",
     "useImperativeHandle",
-    "useInView",
     "useIndustryAnalysis",
     "useInfiniteQuery",
     "useInstantKpis",
@@ -25996,7 +25973,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 868
   },
   {
    "protegida": true,
@@ -28367,8 +28344,7 @@
     "useSequenceProcessor",
     "useSequenceSendLogs",
     "useSequences",
-    "useState",
-    "useToast"
+    "useState"
    ],
    "hooks_locais": [
     "useAriaLiveRegion",
@@ -28385,8 +28361,7 @@
     "useSequencePausedEmails",
     "useSequenceProcessor",
     "useSequenceSendLogs",
-    "useSequences",
-    "useToast"
+    "useSequences"
    ],
    "tabelas": [
     "activities",
@@ -28411,7 +28386,7 @@
     "group",
     "status"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 48
   },
   {
    "protegida": false,
@@ -28854,7 +28829,6 @@
     "useTerritoryAssigneeCounts",
     "useTerritoryAssignees",
     "useTerritoryAssignmentActions",
-    "useToast",
     "useUpdateTerritory"
    ],
    "hooks_locais": [
@@ -28874,7 +28848,6 @@
     "useTerritoryAssigneeCounts",
     "useTerritoryAssignees",
     "useTerritoryAssignmentActions",
-    "useToast",
     "useUpdateTerritory"
    ],
    "tabelas": [
@@ -28898,7 +28871,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,

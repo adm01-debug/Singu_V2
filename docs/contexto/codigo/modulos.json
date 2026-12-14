@@ -33,9 +33,9 @@
   },
   {
    "modulo": "app",
-   "arquivos": 6,
+   "arquivos": 5,
    "testes": 0,
-   "linhas": 723,
+   "linhas": 699,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3407,9 +3407,9 @@
   },
   {
    "modulo": "components/celebrations",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 617,
+   "linhas": 614,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3420,8 +3420,6 @@
    ],
    "hooks_definidos": [
     "useCelebration",
-    "useCelebration",
-    "useMiniCelebration",
     "useMiniCelebration"
    ],
    "edges": [],
@@ -4921,13 +4919,13 @@
   },
   {
    "modulo": "components/crm",
-   "arquivos": 36,
+   "arquivos": 30,
    "testes": 5,
-   "linhas": 6419,
+   "linhas": 5889,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 36,
+   "componentes": 30,
    "hooks_locais": [
     "useAuth",
     "useContactBehavior",
@@ -5261,13 +5259,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 48,
+   "arquivos": 47,
    "testes": 2,
-   "linhas": 7574,
+   "linhas": 7491,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 47,
+   "componentes": 46,
    "hooks_locais": [
     "useAIApprovals",
     "useAccountPlan",
@@ -5748,13 +5746,13 @@
   },
   {
    "modulo": "components/docs",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 134,
+   "linhas": 83,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -6299,13 +6297,13 @@
   },
   {
    "modulo": "components/feedback",
-   "arquivos": 16,
+   "arquivos": 11,
    "testes": 1,
-   "linhas": 2493,
+   "linhas": 1473,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 14,
+   "componentes": 10,
    "hooks_locais": [
     "useAriaLiveRegion",
     "useAuth",
@@ -6315,14 +6313,11 @@
     "useIsAdmin",
     "useMotionSafe",
     "useReducedMotion",
-    "useSlowQueryDetector",
-    "useToast"
+    "useSlowQueryDetector"
    ],
    "hooks_definidos": [
     "useAriaLiveRegion",
-    "useAriaLiveRegion",
-    "useToast",
-    "useToast"
+    "useAriaLiveRegion"
    ],
    "edges": [
     "validate-access"
@@ -6444,7 +6439,6 @@
     "useReportInfiniteScrollProgress",
     "useSimulationStore",
     "useSnoozeReminder",
-    "useToast",
     "useUnifiedCommunicationHistory",
     "useUpdateTask",
     "useWhyScoreDrawerPreference"
@@ -6783,7 +6777,6 @@
     "useMotionSafe",
     "useQuotaStatus",
     "useReducedMotion",
-    "useToast",
     "useUserBadges",
     "useUserGoals"
    ],
@@ -6986,39 +6979,6 @@
     "framer-motion",
     "lucide-react"
    ]
-  },
-  {
-   "modulo": "components/hoc",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 60,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 0,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [
-    "DEV",
-    "PROD"
-   ],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [],
-   "depende_de_modulos": [
-    "lib"
-   ],
-   "pacotes_externos": []
   },
   {
    "modulo": "components/import",
@@ -7415,13 +7375,13 @@
   },
   {
    "modulo": "components/interactions",
-   "arquivos": 46,
-   "testes": 17,
-   "linhas": 11769,
+   "arquivos": 45,
+   "testes": 16,
+   "linhas": 11705,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 42,
+   "componentes": 41,
    "hooks_locais": [
     "useActivityHeatmap",
     "useActivityLogger",
@@ -8831,13 +8791,13 @@
   },
   {
    "modulo": "components/micro-interactions",
-   "arquivos": 6,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 975,
+   "linhas": 434,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -13396,9 +13356,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 508,
+   "arquivos": 507,
    "testes": 30,
-   "linhas": 69839,
+   "linhas": 69759,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14498,7 +14458,6 @@
     "useBulkImport",
     "useBulkRevalidate",
     "useBulkRevalidatePreview",
-    "useBulkSelection",
     "useBusinessAlerts",
     "useCadenceEnrollments",
     "useAgendarTarefaAutomatica",
@@ -17193,7 +17152,6 @@
     "components/forms",
     "components/gamification",
     "components/help",
-    "components/hoc",
     "components/import",
     "components/inline-edit",
     "components/insights",
@@ -20732,9 +20690,9 @@
   },
   {
    "modulo": "stores",
-   "arquivos": 5,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 302,
+   "linhas": 262,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -20747,8 +20705,7 @@
     "useProntidaoTargetStore",
     "useEffectiveProntidaoWeights",
     "useProntidaoWeightsStore",
-    "useSimulationStore",
-    "useUIStore"
+    "useSimulationStore"
    ],
    "edges": [],
    "tabelas": [],

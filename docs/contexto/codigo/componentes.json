@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1310,
- "orfaos": 12,
+ "total": 1294,
+ "orfaos": 3,
  "nomes_duplicados": {
   "ABM": [
    "src/app/lazyPages.tsx",
@@ -128,10 +128,6 @@
    "src/app/lazyPages.tsx",
    "src/pages/BibliotecaRelatorios.tsx"
   ],
-  "BusinessContextSubTab": [
-   "src/components/contact-detail/behavioral-tab/BusinessContextSubTab.tsx",
-   "src/components/crm/behavior/BusinessContextSubTab.tsx"
-  ],
   "Cadastro": [
    "src/app/lazyPages.tsx",
    "src/pages/Cadastro.tsx"
@@ -176,10 +172,6 @@
    "src/app/lazyPages.tsx",
    "src/pages/Comissoes.tsx"
   ],
-  "CommunicationSubTab": [
-   "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
-   "src/components/crm/behavior/CommunicationSubTab.tsx"
-  ],
   "CompanyProfileAnalytics": [
    "src/app/lazyPages.tsx",
    "src/pages/CompanyProfileAnalytics.tsx"
@@ -215,10 +207,6 @@
   "CustomTooltip": [
    "src/components/analytics/AnalyticsShared.tsx",
    "src/components/dashboard/charts/ChartComponents.tsx"
-  ],
-  "DecisionMakingSubTab": [
-   "src/components/contact-detail/behavioral-tab/DecisionMakingSubTab.tsx",
-   "src/components/crm/behavior/DecisionMakingSubTab.tsx"
   ],
   "Deduplicacao": [
    "src/app/lazyPages.tsx",
@@ -375,10 +363,6 @@
   "ModelosWebhooks": [
    "src/app/lazyPages.tsx",
    "src/pages/ModelosWebhooks.tsx"
-  ],
-  "MotivationsSubTab": [
-   "src/components/contact-detail/behavioral-tab/MotivationsSubTab.tsx",
-   "src/components/crm/behavior/MotivationsSubTab.tsx"
   ],
   "NLPAnalytics": [
    "src/app/lazyPages.tsx",
@@ -563,10 +547,6 @@
   "StatusBadge": [
    "src/components/lux/LuxSharedComponents.tsx",
    "src/components/ui/badge.tsx"
-  ],
-  "StatusDot": [
-   "src/components/company-card/company-card-parts/CompanyCardHelpers.tsx",
-   "src/components/micro-interactions/StatusIndicators.tsx"
   ],
   "StatusPage": [
    "src/app/lazyPages.tsx",
@@ -3809,7 +3789,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -3826,7 +3806,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7428,102 +7408,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/crm/behavior/BusinessContextSubTab.tsx",
-   "exports": [
-    "BusinessContextSubTab"
-   ],
-   "export_default": null,
-   "linhas": 79,
-   "dominio": "components/crm",
-   "hooks_locais": [
-    "useContactBehavior"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/crm/behavior/CommunicationSubTab.tsx",
-   "exports": [
-    "CommunicationSubTab"
-   ],
-   "export_default": null,
-   "linhas": 92,
-   "dominio": "components/crm",
-   "hooks_locais": [
-    "useContactBehavior"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/crm/behavior/DecisionMakingSubTab.tsx",
-   "exports": [
-    "DecisionMakingSubTab"
-   ],
-   "export_default": null,
-   "linhas": 79,
-   "dominio": "components/crm",
-   "hooks_locais": [
-    "useContactBehavior"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/crm/behavior/DISCSubTab.tsx",
-   "exports": [
-    "DISCSubTab"
-   ],
-   "export_default": null,
-   "linhas": 128,
-   "dominio": "components/crm",
-   "hooks_locais": [
-    "useContactBehavior"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/crm/behavior/InfluencePowerSubTab.tsx",
-   "exports": [
-    "InfluencePowerSubTab"
-   ],
-   "export_default": null,
-   "linhas": 73,
-   "dominio": "components/crm",
-   "hooks_locais": [
-    "useContactBehavior"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/crm/behavior/MotivationsSubTab.tsx",
-   "exports": [
-    "MotivationsSubTab"
-   ],
-   "export_default": null,
-   "linhas": 79,
-   "dominio": "components/crm",
-   "hooks_locais": [
-    "useContactBehavior"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/crm/behavior/NeuromarketingTimeline.tsx",
    "exports": [
     "NeuromarketingTimeline"
@@ -8988,20 +8872,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/dashboard/your-day/FollowUpItem.tsx",
-   "exports": [
-    "FollowUpItem"
-   ],
-   "export_default": null,
-   "linhas": 83,
-   "dominio": "components/dashboard",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/dashboard/YourDaySection.tsx",
    "exports": [
     "YourDaySection"
@@ -9312,20 +9182,6 @@
    "edges": [],
    "usado_por": 2,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/docs/TechTooltip.tsx",
-   "exports": [
-    "TechTooltip"
-   ],
-   "export_default": null,
-   "linhas": 51,
-   "dominio": "components/docs",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/docs/VersionBadge.tsx",
@@ -9710,59 +9566,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/feedback/ContextualHelp.tsx",
-   "exports": [
-    "ContextualHelp",
-    "FeatureHighlight",
-    "InlineHelp"
-   ],
-   "export_default": "ContextualHelp",
-   "linhas": 216,
-   "dominio": "components/feedback",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/feedback/ContextualLoader.tsx",
-   "exports": [
-    "ContextualLoader",
-    "OverlayLoader",
-    "PageLoader",
-    "SkeletonLoader"
-   ],
-   "export_default": null,
-   "linhas": 216,
-   "dominio": "components/feedback",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/feedback/EmptyStateIllustrations.tsx",
-   "exports": [
-    "AnalyticsIllustration",
-    "CompaniesIllustration",
-    "ContactsIllustration",
-    "Illustrations",
-    "InteractionsIllustration",
-    "NoDataIllustration",
-    "SearchIllustration"
-   ],
-   "export_default": null,
-   "linhas": 90,
-   "dominio": "components/feedback",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/feedback/ErrorBoundary.tsx",
    "exports": [
     "ErrorBoundary",
@@ -9817,29 +9620,6 @@
    ],
    "export_default": "GlobalSyncIndicator",
    "linhas": 30,
-   "dominio": "components/feedback",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/feedback/LoadingStates.tsx",
-   "exports": [
-    "AIProcessingLoader",
-    "ButtonLoader",
-    "CircularProgress",
-    "DataLoadingState",
-    "DotsLoader",
-    "FullPageLoader",
-    "InlineLoader",
-    "PulseLoader",
-    "ShimmerBlock",
-    "Spinner"
-   ],
-   "export_default": null,
-   "linhas": 301,
    "dominio": "components/feedback",
    "hooks_locais": [],
    "tabelas": [],
@@ -11869,21 +11649,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/interactions/DensityChips.tsx",
-   "exports": [
-    "DensityChips",
-    "DensityMode"
-   ],
-   "export_default": null,
-   "linhas": 64,
-   "dominio": "components/interactions",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/interactions/DirecaoQuickFilter.tsx",
    "exports": [
     "DirecaoQuickFilter",
@@ -13241,54 +13006,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 4,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/micro-interactions/NumberTicker.tsx",
-   "exports": [
-    "NumberTicker"
-   ],
-   "export_default": "NumberTicker",
-   "linhas": 72,
-   "dominio": "components/micro-interactions",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/micro-interactions/StatusIndicators.tsx",
-   "exports": [
-    "ConnectionStatus",
-    "LiveIndicator",
-    "PulsingDot",
-    "StatusDot"
-   ],
-   "export_default": null,
-   "linhas": 173,
-   "dominio": "components/micro-interactions",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/micro-interactions/SuccessCheckmark.tsx",
-   "exports": [
-    "ErrorXMark",
-    "LoadingDots",
-    "ProgressRing",
-    "SuccessCheckmark"
-   ],
-   "export_default": "SuccessCheckmark",
-   "linhas": 293,
-   "dominio": "components/micro-interactions",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
    "orfao": false
   },
   {
@@ -17576,7 +17293,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 661,
+   "usado_por": 660,
    "orfao": false
   },
   {
@@ -17591,7 +17308,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 724,
+   "usado_por": 717,
    "orfao": false
   },
   {
@@ -17626,7 +17343,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 745,
+   "usado_por": 739,
    "orfao": false
   },
   {
@@ -17640,7 +17357,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -17891,7 +17608,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 319,
+   "usado_por": 314,
    "orfao": false
   },
   {
@@ -17933,7 +17650,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 252,
    "orfao": false
   },
   {
@@ -18008,7 +17725,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -18039,7 +17756,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -18238,7 +17955,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 218,
    "orfao": false
   },
   {
@@ -18412,7 +18129,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -18572,7 +18289,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 152,
    "orfao": false
   },
   {
@@ -18625,7 +18342,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 78,
    "orfao": false
   },
   {

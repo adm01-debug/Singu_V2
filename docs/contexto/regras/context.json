@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e6ffc17c5eac0e64cd7271a360a5a3d7cc5a6bb7",
+  "sha": "39558d8dbbbe6bd49ec6888b5a7773ce310cd15e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 02:23 UTC",
-  "files_total": 5043,
-  "code_files": 4527,
-  "code_lines": 630975
+  "generated_at": "2026-12-14 02:59 UTC",
+  "files_total": 5020,
+  "code_files": 4504,
+  "code_lines": 628407
  },
  "version": "1.3.2",
- "facts_hash": "e23c8aa3adcbdd53",
+ "facts_hash": "9ce7ac2dc0c85672",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".tsx": 1508,
    ".sql": 1497,
-   ".ts": 1293,
+   ".tsx": 1488,
+   ".ts": 1290,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -190385,7 +190385,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 307
+    "deps_count": 304
    },
    {
     "path": "",
@@ -190654,7 +190654,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 141
+    "deps_count": 138
    },
    {
     "path": "",
@@ -190839,7 +190839,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 136
+    "deps_count": 133
    },
    {
     "path": "",
@@ -190892,7 +190892,7 @@
      "log_audit",
      "toggle_favorite"
     ],
-    "deps_count": 198
+    "deps_count": 195
    },
    {
     "path": "",
@@ -191162,7 +191162,7 @@
      "has_role",
      "restore_company"
     ],
-    "deps_count": 204
+    "deps_count": 199
    },
    {
     "path": "",
@@ -191347,7 +191347,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 33
    },
    {
     "path": "",
@@ -191387,7 +191387,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 127
+    "deps_count": 124
    },
    {
     "path": "",
@@ -191529,7 +191529,7 @@
      "upsert_company_address_por_id",
      "vincular_empresa_grupo"
     ],
-    "deps_count": 281
+    "deps_count": 278
    },
    {
     "path": "",
@@ -191652,7 +191652,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 226
+    "deps_count": 223
    },
    {
     "path": "",
@@ -191694,7 +191694,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 127
+    "deps_count": 124
    },
    {
     "path": "",
@@ -191841,7 +191841,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 250
+    "deps_count": 242
    },
    {
     "path": "",
@@ -191943,7 +191943,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 131
+    "deps_count": 128
    },
    {
     "path": "",
@@ -192099,7 +192099,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 193
+    "deps_count": 190
    },
    {
     "path": "",
@@ -192139,7 +192139,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 128
+    "deps_count": 125
    },
    {
     "path": "",
@@ -192239,7 +192239,7 @@
      "track_email_click",
      "track_email_open"
     ],
-    "deps_count": 231
+    "deps_count": 223
    },
    {
     "path": "",
@@ -192397,7 +192397,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 33
    },
    {
     "path": "",
@@ -192577,7 +192577,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 199
+    "deps_count": 196
    },
    {
     "path": "",
@@ -192654,7 +192654,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 146
+    "deps_count": 143
    },
    {
     "path": "",
@@ -193409,7 +193409,7 @@
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 54
+    "deps_count": 47
    },
    {
     "path": "",
@@ -193507,7 +193507,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 47
+    "deps_count": 41
    },
    {
     "path": "",
@@ -193690,7 +193690,7 @@
      "restore_company",
      "toggle_favorite"
     ],
-    "deps_count": 231
+    "deps_count": 223
    },
    {
     "path": "/contatos/:id",
@@ -193851,7 +193851,7 @@
      "toggle_favorite",
      "validate_behavioral_consistency"
     ],
-    "deps_count": 535
+    "deps_count": 532
    },
    {
     "path": "/survey/:token",
@@ -198471,7 +198471,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1249,
+  "components_count": 1229,
   "hooks": [
    {
     "name": "useContacts",
@@ -198500,10 +198500,6 @@
    {
     "name": "useAriaLiveRegion",
     "file": "src/components/feedback/AriaLiveRegion.tsx"
-   },
-   {
-    "name": "useToast",
-    "file": "src/components/feedback/ToastSystem.tsx"
    },
    {
     "name": "useFocusTrap",
@@ -198932,10 +198928,6 @@
    {
     "name": "useBulkRevalidate",
     "file": "src/hooks/useBulkRevalidate.ts"
-   },
-   {
-    "name": "useBulkSelection",
-    "file": "src/hooks/useBulkSelection.ts"
    },
    {
     "name": "useBusinessAlerts",
@@ -202656,10 +202648,6 @@
    {
     "name": "useSimulationStore",
     "file": "src/stores/useSimulationStore.ts"
-   },
-   {
-    "name": "useUIStore",
-    "file": "src/stores/useUIStore.ts"
    }
   ],
   "middleware_matchers": [],
@@ -203623,14 +203611,13 @@
   },
   {
    "module": "src/app",
-   "files": 10,
-   "lines": 1033,
+   "files": 9,
+   "lines": 1009,
    "tables": [],
    "exports": [
     "AppChrome.tsx: DeferredAppChrome",
     "AppProviders.tsx: AppProviders",
     "AppRoutes.tsx: AppRoutes",
-    "composeProviders.tsx: ProviderEntry, composeProviders",
     "lazyPages.tsx: AdminObservability, Analytics, Empresas, EmpresasLixeira, GruposEconomicos, Cadastro",
     "queryClient.ts: queryClient"
    ],
@@ -203657,7 +203644,6 @@
     "src/app/AppChrome.tsx",
     "src/app/AppProviders.tsx",
     "src/app/AppRoutes.tsx",
-    "src/app/composeProviders.tsx",
     "src/app/lazyPages.tsx",
     "src/app/queryClient.ts",
     "src/app/__tests__/rage-click-global.test.tsx",
@@ -203668,8 +203654,8 @@
   },
   {
    "module": "src/components",
-   "files": 1249,
-   "lines": 178654,
+   "files": 1229,
+   "lines": 176230,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204134,8 +204120,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 672,
-   "lines": 87387,
+   "files": 671,
+   "lines": 87307,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204555,7 +204541,6 @@
     "src/hooks/useBulkImport.test.ts",
     "src/hooks/useBulkImport.ts",
     "src/hooks/useBulkRevalidate.ts",
-    "src/hooks/useBulkSelection.ts",
     "src/hooks/useBusinessAlerts.ts",
     "src/hooks/useCRMAlerts.ts",
     "src/hooks/useCSATSurveys.contract.test.tsx",
@@ -204565,7 +204550,8 @@
     "src/hooks/useCalcularChurn.ts",
     "src/hooks/useCalcularClosingScore.ts",
     "src/hooks/useCampaignRecipients.ts",
-    "src/hooks/useCampanhasERelatorios.ts"
+    "src/hooks/useCampanhasERelatorios.ts",
+    "src/hooks/useCannedResponses.ts"
    ]
   },
   {
@@ -204983,22 +204969,20 @@
   },
   {
    "module": "src/stores",
-   "files": 5,
-   "lines": 302,
+   "files": 4,
+   "lines": 262,
    "tables": [],
    "exports": [
     "useCustomSimulationPresetsStore.ts: CustomSimulationPreset, useCustomSimulationPresetsStore",
     "useProntidaoTargetStore.ts: useProntidaoTargetStore, PRONTIDAO_TARGET_DEFAULT",
     "useProntidaoWeightsStore.ts: useProntidaoWeightsStore, useEffectiveProntidaoWeights",
-    "useSimulationStore.ts: SimulationSentiment, SimulationOverrides, EMPTY_OVERRIDES, useSimulationStore",
-    "useUIStore.ts: useUIStore"
+    "useSimulationStore.ts: SimulationSentiment, SimulationOverrides, EMPTY_OVERRIDES, useSimulationStore"
    ],
    "docs": [
     "useCustomSimulationPresetsStore.ts: Presets customizados do Modo de Testes — persistidos em localStorage (sobrevivem entre sessões, ao contrário dos overrides em sessionStorage). Não trafega rede; tudo client-side, escopado ao navegador do usuário.",
     "useProntidaoTargetStore.ts: Meta (linha-alvo) global do Score de Prontidão. Persistida em localStorage, vale para todas as fichas. Valor 0 desabilita a meta visualmente.",
     "useProntidaoWeightsStore.ts: Pesos do Score de Prontidão. - `defaultWeights`: padrão global persistido em localStorage (vale para todas as fichas). - `sessionOverride`: ajuste efêmero para um único `contactId` (não persistido; some ao recarregar/trocar contato).",
-    "useSimulationStore.ts: Modo de testes da Ficha 360 — armazena overrides client-side em sessionStorage. Não persiste entre sessões nem afeta dados reais.",
-    "useUIStore.ts: Nexus Agents Studio — UI Store (Zustand) Global UI state: sidebar, modals, preferences."
+    "useSimulationStore.ts: Modo de testes da Ficha 360 — armazena overrides client-side em sessionStorage. Não persiste entre sessões nem afeta dados reais."
    ],
    "deps": [
     "zustand"
@@ -205010,8 +204994,7 @@
     "src/stores/useCustomSimulationPresetsStore.ts",
     "src/stores/useProntidaoTargetStore.ts",
     "src/stores/useProntidaoWeightsStore.ts",
-    "src/stores/useSimulationStore.ts",
-    "src/stores/useUIStore.ts"
+    "src/stores/useSimulationStore.ts"
    ]
   },
   {
@@ -212641,7 +212624,6 @@
     "src/app/AppRoutes.tsx",
     "src/components/admin/RequireAdmin.tsx",
     "src/components/feedback/ProviderErrorBoundary.tsx",
-    "src/components/hoc/withProviderCheck.tsx",
     "src/hooks/useAuth.tsx",
     "src/hooks/useEasterEggs.ts",
     "src/hooks/useIntelTelemetry.ts",
@@ -219020,11 +219002,6 @@
     "file": "src/components/intelligence/WhyScoreDrawer.tsx",
     "name": "ExplanationFeedbackValue",
     "values": "makes_sense | does_not_make_sense"
-   },
-   {
-    "file": "src/components/interactions/DensityChips.tsx",
-    "name": "DensityMode",
-    "values": "comfortable | compact"
    },
    {
     "file": "src/components/interactions/DirecaoQuickFilter.tsx",
@@ -260099,24 +260076,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/feedback/LoadingStates.tsx",
-    "field": "status",
-    "value": "idle",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/feedback/LoadingStates.tsx",
-    "field": "status",
-    "value": "loading",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/feedback/LoadingStates.tsx",
-    "field": "status",
-    "value": "error",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/ficha-360/DadosPessoaisCard.tsx",
     "field": "type",
     "value": "hobby",
@@ -260652,30 +260611,6 @@
    },
    {
     "file": "src/components/micro-interactions/AnimatedCounter.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/micro-interactions/StatusIndicators.tsx",
-    "field": "status",
-    "value": "online",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/micro-interactions/StatusIndicators.tsx",
-    "field": "status",
-    "value": "online",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/micro-interactions/SuccessCheckmark.tsx",
-    "field": "type",
-    "value": "spring",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/micro-interactions/SuccessCheckmark.tsx",
     "field": "type",
     "value": "spring",
     "kind": "escreve"
@@ -276179,10 +276114,6 @@
     "line": "const daysSince = followUpDate ? Math.floor((Date.now() - followUpDate.getTime()) / (1000 * 60 * 60 * 24)) : 0;"
    },
    {
-    "file": "src/components/dashboard/your-day/FollowUpItem.tsx",
-    "line": "const daysSince = Math.floor((Date.now() - followUpDate.getTime()) / (1000 * 60 * 60 * 24));"
-   },
-   {
     "file": "src/components/data-export/AdvancedDataExporter.tsx",
     "line": "setTimeout(() => { setExportComplete(false); setOpen(false); }, 2000);"
    },
@@ -278685,10 +278616,6 @@
     "line": "transition={{ duration: 0.2, delay: idx * 0.05 }}"
    },
    {
-    "file": "src/components/dashboard/your-day/FollowUpItem.tsx",
-    "line": "transition={{ duration: 0.2, delay: index * 0.05 }}"
-   },
-   {
     "file": "src/components/disc/DISCCompatibilityAlerts.tsx",
     "line": "transition={{ delay: idx * 0.05 }}"
    },
@@ -278699,14 +278626,6 @@
    {
     "file": "src/components/disc/DISCEvolutionTimeline.tsx",
     "line": "transition={{ delay: idx * 0.1 }}"
-   },
-   {
-    "file": "src/components/feedback/LoadingStates.tsx",
-    "line": "delay: i * 0.15,"
-   },
-   {
-    "file": "src/components/feedback/LoadingStates.tsx",
-    "line": "delay: i * 0.4,"
    },
    {
     "file": "src/components/feedback/NotificationGroup.tsx",
@@ -278743,10 +278662,6 @@
    {
     "file": "src/components/lux/LuxSharedComponents.tsx",
     "line": "transition={{ delay: index * 0.05 }}"
-   },
-   {
-    "file": "src/components/micro-interactions/SuccessCheckmark.tsx",
-    "line": "delay: i * 0.1,"
    },
    {
     "file": "src/components/navigation/RouteProgressBar.tsx",
@@ -284001,38 +283916,6 @@
    {
     "file": "src/components/interactions/__tests__/DateRangePopover.shortcut.test.tsx",
     "name": "NÃO afeta outros filtros: chama applyDateRange (não setFilter de canais/q/sort)"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "DensityChips"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "renderiza dois botões com aria-pressed correto (comfortable ativo)"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "renderiza com aria-pressed refletindo compact quando ativo"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "expõe role="
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "click no botão inativo dispara onChange uma vez com o novo valor"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "click no botão ativo é no-op (idempotência)"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "alterna nas duas direções: compact → comfortable também funciona"
-   },
-   {
-    "file": "src/components/interactions/__tests__/DensityChips.test.tsx",
-    "name": "múltiplos cliques em chips diferentes disparam onChange por clique"
    },
    {
     "file": "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx",
@@ -352000,7 +351883,6 @@
       "escreve:src/components/layout/MobileBottomNav.tsx",
       "escreve:src/components/layout/MobileSidebarDrawer.tsx",
       "escreve:src/components/micro-interactions/AnimatedCounter.tsx",
-      "escreve:src/components/micro-interactions/SuccessCheckmark.tsx",
       "escreve:src/components/navigation/NavigationPatterns.tsx",
       "escreve:src/components/neuromarketing/NeuroScore.tsx",
       "escreve:src/components/onboarding/steps/CompletionStep.tsx",
@@ -353383,7 +353265,6 @@
      "error": [
       "compara:src/components/admin/conexoes/ConnectionCard.tsx",
       "compara:src/components/carteira/PesquisaExistenciaCard.tsx",
-      "compara:src/components/feedback/LoadingStates.tsx",
       "compara:src/components/intel/IntelHealthPanel.tsx",
       "compara:src/components/lux/LuxIntelligencePanel.tsx",
       "compara:src/hooks/carteiraLoteRegras.ts",
@@ -353661,13 +353542,6 @@
       "compara:supabase/functions/process-behavioral-regen-queue/index.ts",
       "compara:supabase/functions/sequence-processor/index.ts"
      ],
-     "idle": [
-      "compara:src/hooks/useSlowQueryDetector.ts",
-      "escreve:src/components/feedback/LoadingStates.tsx"
-     ],
-     "loading": [
-      "compara:src/components/feedback/LoadingStates.tsx"
-     ],
      "zero": [
       "compara:src/components/ficha-360/ProntidaoWeightsEditor.tsx",
       "compara:src/components/settings/ProntidaoDefaultsSection.tsx",
@@ -353705,11 +353579,6 @@
      "APROVADO": [
       "compara:src/components/lead-routing/tabs/RoutingRulesTab.tsx"
      ],
-     "online": [
-      "compara:src/components/micro-interactions/StatusIndicators.tsx",
-      "compara:src/components/pwa/NetworkComponents.tsx",
-      "escreve:src/components/micro-interactions/StatusIndicators.tsx"
-     ],
      "used": [
       "compara:src/components/nlp/SleightOfMouthPanel.tsx",
       "escreve:src/components/nlp/SleightOfMouthPanel.tsx"
@@ -353731,6 +353600,9 @@
      ],
      "on_hold": [
       "compara:src/components/oportunidades/ListaOportunidades.tsx"
+     ],
+     "online": [
+      "compara:src/components/pwa/NetworkComponents.tsx"
      ],
      "offline": [
       "compara:src/components/pwa/NetworkComponents.tsx"
@@ -353839,6 +353711,9 @@
       "filtra:src/hooks/useSequences.ts"
      ],
      "fetching": [
+      "compara:src/hooks/useSlowQueryDetector.ts"
+     ],
+     "idle": [
       "compara:src/hooks/useSlowQueryDetector.ts"
      ],
      "delivered": [
@@ -400353,22 +400228,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/feedback/LoadingStates.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `online` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/micro-interactions/StatusIndicators.tsx",
-     "compara:src/components/pwa/NetworkComponents.tsx",
-     "escreve:src/components/micro-interactions/StatusIndicators.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `used` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/nlp/SleightOfMouthPanel.tsx",
@@ -400380,6 +400239,13 @@
     "msg": "valor `reativado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/oportunidades/CicloClienteCard.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `online` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/pwa/NetworkComponents.tsx"
     ]
    },
    {
@@ -412164,14 +412030,6 @@
     "Protected"
    ]
   },
-  "src/app/composeProviders.tsx": {
-   "path": "src/app/composeProviders.tsx",
-   "lines": 24,
-   "exports": [
-    "type ProviderEntry",
-    "function composeProviders"
-   ]
-  },
   "src/app/lazyPages.tsx": {
    "path": "src/app/lazyPages.tsx",
    "lines": 215,
@@ -415277,10 +415135,6 @@
    "hooks": [
     "useMiniCelebration"
    ]
-  },
-  "src/components/celebrations/index.ts": {
-   "path": "src/components/celebrations/index.ts",
-   "lines": 3
   },
   "src/components/charts/AccessibleChart.tsx": {
    "path": "src/components/charts/AccessibleChart.tsx",
@@ -418668,48 +418522,6 @@
     " className="
    ]
   },
-  "src/components/crm/behavior/BusinessContextSubTab.tsx": {
-   "path": "src/components/crm/behavior/BusinessContextSubTab.tsx",
-   "lines": 79,
-   "exports": [
-    "const BusinessContextSubTab"
-   ]
-  },
-  "src/components/crm/behavior/CommunicationSubTab.tsx": {
-   "path": "src/components/crm/behavior/CommunicationSubTab.tsx",
-   "lines": 92,
-   "exports": [
-    "const CommunicationSubTab"
-   ]
-  },
-  "src/components/crm/behavior/DISCSubTab.tsx": {
-   "path": "src/components/crm/behavior/DISCSubTab.tsx",
-   "lines": 128,
-   "exports": [
-    "const DISCSubTab"
-   ]
-  },
-  "src/components/crm/behavior/DecisionMakingSubTab.tsx": {
-   "path": "src/components/crm/behavior/DecisionMakingSubTab.tsx",
-   "lines": 79,
-   "exports": [
-    "const DecisionMakingSubTab"
-   ]
-  },
-  "src/components/crm/behavior/InfluencePowerSubTab.tsx": {
-   "path": "src/components/crm/behavior/InfluencePowerSubTab.tsx",
-   "lines": 73,
-   "exports": [
-    "const InfluencePowerSubTab"
-   ]
-  },
-  "src/components/crm/behavior/MotivationsSubTab.tsx": {
-   "path": "src/components/crm/behavior/MotivationsSubTab.tsx",
-   "lines": 79,
-   "exports": [
-    "const MotivationsSubTab"
-   ]
-  },
   "src/components/crm/behavior/NeuromarketingTimeline.tsx": {
    "path": "src/components/crm/behavior/NeuromarketingTimeline.tsx",
    "lines": 281,
@@ -420287,19 +420099,6 @@
     }
    ]
   },
-  "src/components/dashboard/your-day/FollowUpItem.tsx": {
-   "path": "src/components/dashboard/your-day/FollowUpItem.tsx",
-   "lines": 83,
-   "exports": [
-    "function FollowUpItem"
-   ],
-   "temporal": [
-    "const daysSince = Math.floor((Date.now() - followUpDate.getTime()) / (1000 * 60 * 60 * 24));"
-   ],
-   "percents": [
-    "transition={{ duration: 0.2, delay: index * 0.05 }}"
-   ]
-  },
   "src/components/data-export/AdvancedDataExporter.tsx": {
    "path": "src/components/data-export/AdvancedDataExporter.tsx",
    "lines": 167,
@@ -420571,13 +420370,6 @@
    ],
    "temporal": [
     "setTimeout(() => setCopied(false), 2000);"
-   ]
-  },
-  "src/components/docs/TechTooltip.tsx": {
-   "path": "src/components/docs/TechTooltip.tsx",
-   "lines": 51,
-   "exports": [
-    "function TechTooltip"
    ]
   },
   "src/components/docs/VersionBadge.tsx": {
@@ -421032,38 +420824,6 @@
     "useAriaLiveRegion"
    ]
   },
-  "src/components/feedback/ContextualHelp.tsx": {
-   "path": "src/components/feedback/ContextualHelp.tsx",
-   "lines": 216,
-   "exports": [
-    "function ContextualHelp",
-    "function InlineHelp",
-    "function FeatureHighlight"
-   ]
-  },
-  "src/components/feedback/ContextualLoader.tsx": {
-   "path": "src/components/feedback/ContextualLoader.tsx",
-   "lines": 216,
-   "exports": [
-    "function ContextualLoader",
-    "function PageLoader",
-    "function OverlayLoader",
-    "function SkeletonLoader"
-   ]
-  },
-  "src/components/feedback/EmptyStateIllustrations.tsx": {
-   "path": "src/components/feedback/EmptyStateIllustrations.tsx",
-   "lines": 90,
-   "exports": [
-    "function ContactsIllustration",
-    "function SearchIllustration",
-    "function CompaniesIllustration",
-    "function InteractionsIllustration",
-    "function AnalyticsIllustration",
-    "function NoDataIllustration",
-    "const Illustrations"
-   ]
-  },
   "src/components/feedback/ErrorBoundary.chunk.test.tsx": {
    "path": "src/components/feedback/ErrorBoundary.chunk.test.tsx",
    "lines": 99,
@@ -421180,43 +420940,6 @@
     "Não bloqueia UI, apenas comunica atividade."
    ]
   },
-  "src/components/feedback/LoadingStates.tsx": {
-   "path": "src/components/feedback/LoadingStates.tsx",
-   "lines": 301,
-   "exports": [
-    "function Spinner",
-    "function DotsLoader",
-    "function PulseLoader",
-    "function CircularProgress",
-    "function FullPageLoader",
-    "function InlineLoader",
-    "function ShimmerBlock",
-    "function ButtonLoader",
-    "function AIProcessingLoader",
-    "function DataLoadingState"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "idle",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "loading",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "error",
-     "kind": "compara"
-    }
-   ],
-   "percents": [
-    "delay: i * 0.15,",
-    "delay: i * 0.4,"
-   ]
-  },
   "src/components/feedback/NotificationGroup.tsx": {
    "path": "src/components/feedback/NotificationGroup.tsx",
    "lines": 295,
@@ -421267,21 +420990,10 @@
     "Algumas operações estão mais lentas que o normal"
    ]
   },
-  "src/components/feedback/ToastSystem.tsx": {
-   "path": "src/components/feedback/ToastSystem.tsx",
-   "lines": 165,
-   "exports": [
-    "const toast",
-    "function useToast"
-   ],
-   "hooks": [
-    "useToast"
-   ]
-  },
   "src/components/feedback/index.ts": {
    "path": "src/components/feedback/index.ts",
-   "lines": 45,
-   "doc": "Contextual Loader exports"
+   "lines": 13,
+   "doc": "Error states with retry"
   },
   "src/components/ficha-360/AgendarReuniaoForm.tsx": {
    "path": "src/components/ficha-360/AgendarReuniaoForm.tsx",
@@ -422266,17 +421978,6 @@
     "function ContextualHelpTooltip"
    ]
   },
-  "src/components/hoc/withProviderCheck.tsx": {
-   "path": "src/components/hoc/withProviderCheck.tsx",
-   "lines": 60,
-   "exports": [
-    "function registerProviderContext",
-    "function withProviderCheck"
-   ],
-   "env": [
-    "DEV"
-   ]
-  },
   "src/components/import/BulkImportDialog.tsx": {
    "path": "src/components/import/BulkImportDialog.tsx",
    "lines": 225,
@@ -423017,20 +422718,6 @@
     "{ key: 'lastMonth', label: 'Mês passado', build: (n) => { const prev = subMonths(n, 1); return { de: startOfMonth(prev), ate: endOfMonth(prev) }; } },"
    ]
   },
-  "src/components/interactions/DensityChips.tsx": {
-   "path": "src/components/interactions/DensityChips.tsx",
-   "lines": 64,
-   "exports": [
-    "type DensityMode",
-    "const DensityChips"
-   ],
-   "enums": [
-    {
-     "name": "DensityMode",
-     "values": "comfortable | compact"
-    }
-   ]
-  },
   "src/components/interactions/DirecaoQuickFilter.tsx": {
    "path": "src/components/interactions/DirecaoQuickFilter.tsx",
    "lines": 43,
@@ -423399,21 +423086,6 @@
     "ignora Alt+D em <textarea> e contenteditable",
     "NÃO dispara com modificadores extras (Ctrl/Meta/Shift)",
     "NÃO afeta outros filtros: chama applyDateRange (não setFilter de canais/q/sort)"
-   ]
-  },
-  "src/components/interactions/__tests__/DensityChips.test.tsx": {
-   "path": "src/components/interactions/__tests__/DensityChips.test.tsx",
-   "lines": 72,
-   "is_test": true,
-   "tests": [
-    "DensityChips",
-    "renderiza dois botões com aria-pressed correto (comfortable ativo)",
-    "renderiza com aria-pressed refletindo compact quando ativo",
-    "expõe role=",
-    "click no botão inativo dispara onChange uma vez com o novo valor",
-    "click no botão ativo é no-op (idempotência)",
-    "alterna nas duas direções: compact → comfortable também funciona",
-    "múltiplos cliques em chips diferentes disparam onChange por clique"
    ]
   },
   "src/components/interactions/__tests__/EmailEngajamentoPopover.test.tsx": {
@@ -424919,63 +424591,9 @@
     }
    ]
   },
-  "src/components/micro-interactions/NumberTicker.tsx": {
-   "path": "src/components/micro-interactions/NumberTicker.tsx",
-   "lines": 72,
-   "exports": [
-    "function NumberTicker"
-   ]
-  },
-  "src/components/micro-interactions/StatusIndicators.tsx": {
-   "path": "src/components/micro-interactions/StatusIndicators.tsx",
-   "lines": 173,
-   "exports": [
-    "function PulsingDot",
-    "function StatusDot",
-    "function LiveIndicator",
-    "function ConnectionStatus"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "online",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "online",
-     "kind": "compara"
-    }
-   ]
-  },
-  "src/components/micro-interactions/SuccessCheckmark.tsx": {
-   "path": "src/components/micro-interactions/SuccessCheckmark.tsx",
-   "lines": 293,
-   "exports": [
-    "function SuccessCheckmark",
-    "function ErrorXMark",
-    "function LoadingDots",
-    "function ProgressRing"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "spring",
-     "kind": "escreve"
-    }
-   ],
-   "percents": [
-    "delay: i * 0.1,"
-   ]
-  },
   "src/components/micro-interactions/index.ts": {
    "path": "src/components/micro-interactions/index.ts",
-   "lines": 6
+   "lines": 3
   },
   "src/components/modelos-webhooks/ModelosInteracaoPanel.tsx": {
    "path": "src/components/modelos-webhooks/ModelosInteracaoPanel.tsx",
@@ -438107,16 +437725,6 @@
    ],
    "side_effects": [
     "invoke("
-   ]
-  },
-  "src/hooks/useBulkSelection.ts": {
-   "path": "src/hooks/useBulkSelection.ts",
-   "lines": 80,
-   "exports": [
-    "function useBulkSelection"
-   ],
-   "hooks": [
-    "useBulkSelection"
    ]
   },
   "src/hooks/useBusinessAlerts.ts": {
@@ -470308,17 +469916,6 @@
     "useSimulationStore"
    ]
   },
-  "src/stores/useUIStore.ts": {
-   "path": "src/stores/useUIStore.ts",
-   "lines": 40,
-   "exports": [
-    "const useUIStore"
-   ],
-   "doc": "Nexus Agents Studio — UI Store (Zustand) Global UI state: sidebar, modals, preferences.",
-   "hooks": [
-    "useUIStore"
-   ]
-  },
   "src/test/company-filters-audit.test.ts": {
    "path": "src/test/company-filters-audit.test.ts",
    "lines": 640,
@@ -493678,10 +493275,45 @@
   }
  },
  "git": {
-  "sha": "e6ffc17c5eac0e64cd7271a360a5a3d7cc5a6bb7",
+  "sha": "39558d8dbbbe6bd49ec6888b5a7773ce310cd15e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "39558d8",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)",
+    "files": [
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+     "scripts/docs/citacoes-baseline.json",
+     "src/app/composeProviders.tsx",
+     "src/components/celebrations/index.ts",
+     "src/components/crm/behavior/BusinessContextSubTab.tsx",
+     "src/components/crm/behavior/CommunicationSubTab.tsx",
+     "src/components/crm/behavior/DISCSubTab.tsx",
+     "src/components/crm/behavior/DecisionMakingSubTab.tsx",
+     "src/components/crm/behavior/InfluencePowerSubTab.tsx",
+     "src/components/crm/behavior/MotivationsSubTab.tsx",
+     "src/components/dashboard/your-day/FollowUpItem.tsx",
+     "src/components/docs/TechTooltip.tsx",
+     "src/components/feedback/ContextualHelp.tsx",
+     "src/components/feedback/ContextualLoader.tsx",
+     "src/components/feedback/EmptyStateIllustrations.tsx",
+     "src/components/feedback/LoadingStates.tsx",
+     "src/components/feedback/ToastSystem.tsx",
+     "src/components/feedback/index.ts",
+     "src/components/hoc/withProviderCheck.tsx",
+     "src/components/interactions/DensityChips.tsx",
+     "src/components/interactions/__tests__/DensityChips.test.tsx",
+     "src/components/micro-interactions/NumberTicker.tsx",
+     "src/components/micro-interactions/StatusIndicators.tsx",
+     "src/components/micro-interactions/SuccessCheckmark.tsx",
+     "src/components/micro-interactions/index.ts",
+     "src/hooks/useBulkSelection.ts",
+     "src/stores/useUIStore.ts"
+    ]
+   },
    {
     "sha": "e6ffc17",
     "date": "2026-12-13",
@@ -494061,21 +493693,12 @@
     "files": [
      "e2e/support/auth.ts"
     ]
-   },
-   {
-    "sha": "bb920ce",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(crm): falha silenciosa da analise DISC ao registrar interacao (IA_I-060) (#690)",
-    "files": [
-     "src/hooks/useInteractions.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    5
+    6
    ],
    [
     "src/hooks/__tests__/useDashboardStats.test.tsx",
@@ -494098,59 +493721,59 @@
     2
    ],
    [
-    "e2e/contato-carnegie.spec.ts",
+    "scripts/docs/citacoes-baseline.json",
     1
    ],
    [
-    "docs/auditoria/conclusao-sistema-20261205/00_LEIA_PRIMEIRO.md",
+    "src/app/composeProviders.tsx",
     1
    ],
    [
-    "docs/auditoria/conclusao-sistema-20261205/01_PLANO_DE_CONCLUSAO.md",
+    "src/components/celebrations/index.ts",
     1
    ],
    [
-    "docs/auditoria/conclusao-sistema-20261205/02_ACHADOS_NOVOS_VARREDURAS.md",
+    "src/components/crm/behavior/BusinessContextSubTab.tsx",
     1
    ],
    [
-    "docs/auditoria/conclusao-sistema-20261205/03_FONTES_NAO_COBERTAS.md",
+    "src/components/crm/behavior/CommunicationSubTab.tsx",
     1
    ],
    [
-    "docs/auditoria/conclusao-sistema-20261205/04_CORRECOES_E_RECLASSIFICACOES.md",
+    "src/components/crm/behavior/DISCSubTab.tsx",
     1
    ],
    [
-    "docs/auditoria/conclusao-sistema-20261205/05_DECISOES_DO_DONO.md",
+    "src/components/crm/behavior/DecisionMakingSubTab.tsx",
     1
    ],
    [
-    "src/components/carnegie/__tests__/CarnegieQuickAccess.test.tsx",
+    "src/components/crm/behavior/InfluencePowerSubTab.tsx",
     1
    ],
    [
-    "src/pages/ContatoDetalhe.tsx",
+    "src/components/crm/behavior/MotivationsSubTab.tsx",
     1
    ],
    [
-    "src/pages/Insights.contract.test.tsx",
+    "src/components/dashboard/your-day/FollowUpItem.tsx",
     1
    ],
    [
-    "src/pages/Insights.tsx",
+    "src/components/docs/TechTooltip.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/lead-score-cron-contract_test.ts",
+    "src/components/feedback/ContextualHelp.tsx",
     1
    ],
    [
-    "supabase/functions/lead-score-cron/index.ts",
+    "src/components/feedback/ContextualLoader.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useClosingScoreAlerts.contract.test.tsx",
+    "src/components/feedback/EmptyStateIllustrations.tsx",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 522,
+ "total": 518,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -50,31 +50,13 @@
     "useReducedMotion"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/app/AppProviders.tsx",
-    "src/components/celebrations/index.ts",
     "src/components/onboarding/steps/CompletionStep.tsx",
     "src/components/smart-reminders/SmartRemindersPanel.tsx",
     "src/pages/Calendario.tsx"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/celebrations/index.ts",
-   "hooks_exportados": [
-    "useCelebration",
-    "useMiniCelebration"
-   ],
-   "linhas": 3,
-   "dominio": "components/celebrations",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -92,9 +74,8 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/celebrations/index.ts",
     "src/pages/Contatos.tsx",
     "src/pages/Interacoes.tsx"
    ],
@@ -149,10 +130,9 @@
   {
    "arquivo": "src/components/feedback/index.ts",
    "hooks_exportados": [
-    "useAriaLiveRegion",
-    "useToast"
+    "useAriaLiveRegion"
    ],
-   "linhas": 45,
+   "linhas": 13,
    "dominio": "components/feedback",
    "tabelas": [],
    "rpcs": [],
@@ -173,26 +153,6 @@
     "src/pages/MarketingFormDetail.tsx",
     "src/pages/Sequencias.tsx",
     "src/pages/Territorios.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/feedback/ToastSystem.tsx",
-   "hooks_exportados": [
-    "useToast"
-   ],
-   "linhas": 165,
-   "dominio": "components/feedback",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/feedback/index.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -1887,26 +1847,6 @@
    "usado_por_arquivos": [
     "src/components/enrichment/BulkRevalidateCard.tsx"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/useBulkSelection.ts",
-   "hooks_exportados": [
-    "useBulkSelection"
-   ],
-   "linhas": 80,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useMemo",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -3799,7 +3739,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 19,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/contact-detail/behavioral-tab/BusinessContextSubTab.tsx",
     "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
@@ -3813,13 +3753,7 @@
     "src/components/contact-detail/behavioral-tab/PersonalitySubTab.tsx",
     "src/components/contact-detail/behavioral-tab/RapportStrategySubTab.tsx",
     "src/components/contact-detail/behavioral-tab/VakSubTab.tsx",
-    "src/components/crm/behavior/BehavioralAuditSubTab.tsx",
-    "src/components/crm/behavior/BusinessContextSubTab.tsx",
-    "src/components/crm/behavior/CommunicationSubTab.tsx",
-    "src/components/crm/behavior/DISCSubTab.tsx",
-    "src/components/crm/behavior/DecisionMakingSubTab.tsx",
-    "src/components/crm/behavior/InfluencePowerSubTab.tsx",
-    "src/components/crm/behavior/MotivationsSubTab.tsx"
+    "src/components/crm/behavior/BehavioralAuditSubTab.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -13959,22 +13893,6 @@
     "src/pages/Ficha360.tsx",
     "src/stores/useCustomSimulationPresetsStore.ts"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/stores/useUIStore.ts",
-   "hooks_exportados": [
-    "useUIStore"
-   ],
-   "linhas": 40,
-   "dominio": "stores",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   }
  ]

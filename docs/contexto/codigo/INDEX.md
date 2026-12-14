@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6ffc17c5eac0e64cd7271a360a5a3d7cc5a6bb7` (2026-12-14T01:53:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `39558d8dbbbe6bd49ec6888b5a7773ce310cd15e` (2026-12-14T02:57:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2801), SQL (1497), Markdown (189), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2778), SQL (1497), Markdown (189), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,42 +34,42 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4937 |
-| arquivos_codigo | 3031 |
-| linhas_codigo | 529502 |
+| arquivos_total | 4914 |
+| arquivos_codigo | 3008 |
+| linhas_codigo | 526934 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
 | itens_menu | 110 |
-| modulos | 177 |
-| componentes | 1310 |
-| hooks | 522 |
+| modulos | 176 |
+| componentes | 1294 |
+| hooks | 518 |
 | edge_functions | 123 |
 | tabelas | 589 |
 | migrations | 1284 |
 | cron_jobs | 59 |
-| testes | 496 |
+| testes | 495 |
 | workflows | 14 |
 | scripts | 351 |
 | docs_md | 189 |
 
 ## Onde ficam as coisas
 - telas: src/pages (156)
-- componentes: src/components (1117), src/pages (184), src/app (4)
-- hooks: src/hooks (490), src/components (19), src/stores (5)
+- componentes: src/components (1101), src/pages (184), src/app (4)
+- hooks: src/hooks (489), src/components (17), src/stores (4)
 - servicos_logica: src/lib (96), src/data (46), scripts/bitrix (17)
-- testes: co-localizado (__tests__) (251), co-localizado (*.test) (171), outro (38)
+- testes: co-localizado (__tests__) (250), co-localizado (*.test) (171), outro (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/bitrix (17), scripts/conversas (16)
 - docs: docs (44), (raiz) (17)
-- nomenclatura: {"componentes":"PascalCase (95%)","hooks":"use + PascalCase","servicos":"camelCase (72%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (72%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 6 | 1026 | 78 | 298 |
+| app | 0 | 0 | 5 | 1026 | 78 | 298 |
 | components/abm | 0 | 0 | 9 | 20 | 3 | 6 |
 | components/admin | 0 | 0 | 59 | 56 | 16 | 21 |
 | components/agenda-documentos | 0 | 0 | 7 | 33 | 1 | 13 |
@@ -84,27 +84,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/contact-detail | 0 | 0 | 137 | 204 | 19 | 86 |
 | components/contacts | 0 | 0 | 10 | 16 | 3 | 10 |
 | components/conversation-intel | 0 | 0 | 11 | 14 | 3 | 5 |
-| components/crm | 0 | 0 | 36 | 19 | 2 | 38 |
+| components/crm | 0 | 0 | 30 | 19 | 2 | 38 |
 | components/customer-success | 0 | 0 | 14 | 20 | 1 | 6 |
-| components/dashboard | 0 | 0 | 48 | 130 | 8 | 40 |
+| components/dashboard | 0 | 0 | 47 | 130 | 8 | 40 |
 | components/deal-rooms | 0 | 0 | 9 | 23 | 4 | 8 |
 | components/disc | 0 | 0 | 9 | 6 | 1 | 5 |
 | components/enrichment | 0 | 0 | 12 | 26 | 5 | 15 |
-| components/feedback | 0 | 0 | 16 | 10 | 1 | 1 |
-| components/ficha-360 | 0 | 0 | 36 | 58 | 5 | 16 |
+| components/feedback | 0 | 0 | 11 | 9 | 1 | 1 |
+| components/ficha-360 | 0 | 0 | 36 | 57 | 5 | 16 |
 | components/forecasting | 0 | 0 | 9 | 15 | 3 | 5 |
 | components/forms | 0 | 0 | 18 | 24 | 5 | 11 |
-| components/gamification | 0 | 0 | 5 | 14 | 2 | 2 |
+| components/gamification | 0 | 0 | 5 | 13 | 2 | 2 |
 | components/intel | 0 | 0 | 34 | 14 | 2 | 4 |
 | components/intelligence | 0 | 0 | 5 | 16 | 3 | 7 |
 | components/intent | 0 | 0 | 5 | 12 | 3 | 4 |
-| components/interactions | 0 | 0 | 46 | 49 | 6 | 17 |
+| components/interactions | 0 | 0 | 45 | 49 | 6 | 17 |
 | components/layout | 0 | 0 | 10 | 408 | 33 | 108 |
 | components/lead-routing | 0 | 0 | 6 | 25 | 1 | 10 |
 | components/lead-scoring | 0 | 0 | 14 | 20 | 2 | 7 |
 | components/lux | 0 | 0 | 6 | 4 | 2 | 3 |
 | components/marketing | 0 | 0 | 5 | 16 | 1 | 7 |
-| components/micro-interactions | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/modelos-webhooks | 0 | 0 | 5 | 11 | 1 | 5 |
 | components/navigation | 0 | 0 | 12 | 408 | 33 | 108 |
 | components/neuromarketing | 0 | 0 | 17 | 1 | 0 | 0 |
@@ -129,7 +128,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/win-loss | 0 | 0 | 8 | 18 | 3 | 5 |
 | data | 0 | 0 | 46 | 6 | 1 | 6 |
 | domain | 0 | 0 | 10 | 1 | 1 | 1 |
-| hooks | 0 | 0 | 508 | 996 | 61 | 272 |
+| hooks | 0 | 0 | 507 | 996 | 61 | 272 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
 | lib | 0 | 0 | 91 | 26 | 4 | 13 |
 | pages | 96 | 149 | 147 | 1007 | 76 | 294 |
@@ -137,7 +136,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/cadastro | 0 | 0 | 6 | 8 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
 | pages/mapa | 0 | 0 | 5 | 6 | 2 | 4 |
-| stores | 0 | 0 | 5 | 1 | 0 | 0 |
 | types | 0 | 0 | 28 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -510,7 +508,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
 ## Permissões / papéis
-- papéis no código: alert (66), user (43), system (36), status (35), group (21), button (13), img (7), contact (6), region (5), admin (4), assistant (4), decision_maker (4), dialog (4), main (3), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), closer (2), combobox (2), inteligencia_comercial (2), manager (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), sdr (2), service_role (2), a (1), anon (1), b (1), banner (1), branch (1), champion (1), figure (1), legado (1), link (1), list (1), menu (1), presentation (1), progressbar (1), roles (1), salesperson (1), search (1), tab (1), tablist (1)
+- papéis no código: alert (66), user (43), system (36), status (35), group (19), button (13), img (7), contact (6), region (5), admin (4), assistant (4), decision_maker (4), dialog (4), main (3), meter (3), navigation (3), radio (3), radiogroup (3), authenticated (2), closer (2), combobox (2), inteligencia_comercial (2), manager (2), menuitem (2), menuitemcheckbox (2), note (2), owner (2), sdr (2), service_role (2), a (1), anon (1), b (1), banner (1), branch (1), champion (1), figure (1), legado (1), link (1), list (1), menu (1), presentation (1), progressbar (1), roles (1), salesperson (1), search (1), tab (1), tablist (1)
 - enums de papel: salesperson_role: sdr|closer|hybrid; app_role: admin|manager|salesperson|moderator|user|inteligencia_comercial|compras|financeiro; entity_relationship_role: buyer|manager|owner|decision_maker|influencer|user|sponsor|partner|supplier|subsidiary|parent|employee_of|other; contact_role: decisor|comprador|financeiro|operacional|marketing|ti|juridico|recepcao|outros
 - guards: src/app/lazyPages.tsx, src/components/auth/MFAGuard.tsx, src/hooks/useAuth.tsx · rotas protegidas: 148 · públicas: /*, /auth, /design-system, /dr/:token, /f/:slug, /lm/:slug, /lp/:slug, /reset-password, /signature/:token, /sso/callback, /status, /survey/:token
 - feature flags: deal_rooms
@@ -525,16 +523,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 4 — ex.: information_schema.columns, information_schema.tables, logs
 - tabelas_com_drift_migration_vs_types: 51 — ex.: abm_whitespace_opportunities, alert_rules, behavioral_profile_regen_queue
 - rpcs_sem_definicao: 7 — ex.: complete_reminder_simples, create_reminder_vinculos, export_companies_csv_filtros
-- componentes_orfaos: 12 — ex.: src/components/crm/behavior/BusinessContextSubTab.tsx, src/components/crm/behavior/CommunicationSubTab.tsx, src/components/crm/behavior/DecisionMakingSubTab.tsx
-- componentes_com_nome_duplicado: 151 — ex.: ABM, ABMAccountDetail, ABMCampaigns
+- componentes_orfaos: 3 — ex.: src/components/interactions/InteractionCardMemo.tsx, src/components/lead-score/LeadScoreWidget.tsx, supabase/functions/_shared/email-templates/password-migration-reset.tsx
+- componentes_com_nome_duplicado: 146 — ex.: ABM, ABMAccountDetail, ABMCampaigns
 - scripts_orfaos: 8 — ex.: scripts/hardening/check-client-tls.sql, scripts/hardening/check-extensions-hardening.sql, scripts/hardening/check-indexes-duplicated.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, PROD, VITE_APP_VERSION
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36241 nós · 58709 arestas · 3716 comunidades · grafo do commit `e6ffc17c`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (522), ref_components (403), ref_lib (379), Iniciado e parado no meio (360) (360), ref_types (355), functions/_shared/auth.ts (343), react (320), date-fns (318), react-router-dom (290), framer-motion (289)
+- 36125 nós · 58488 arestas · 3677 comunidades · grafo do commit `39558d8d`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_components (389), ref_lib (375), ref_types (370), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (332), react (313), framer-motion (290), lucide-react (287), react-router-dom (278), useAuth (271)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -544,10 +542,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/AppSidebar.tsx (21)
 - .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (20)
-- scripts/automation.config.json (18)
+- scripts/automation.config.json (17)
 - docs/qa/security-definer-audit.md (13)
 - tests/rls/security_definer_hardening.sql (13)
-- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (11)
+- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (12)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
 - supabase/config.toml (10)
 - src/integrations/supabase/types.ts (9)
@@ -678,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `39558d8` chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)
 - 2026-12-14 `e6ffc17` chore(e2e): jornada logada do painel de Carnegie no contato (#787)
 - 2026-12-14 `a171abd` docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)
 - 2026-12-14 `86a71df` feat(contato): painel de Carnegie na aba Comportamental do contato (#784)
@@ -692,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `98721bd` feat(empresas): card de cobertura de redes sociais (#770)
 - 2026-12-13 `55f7a95` feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)
 - 2026-12-13 `402a58c` feat: admin vê auditoria de parentes de contato (LGPD) (#768)
-- 2026-12-13 `bf1e388` fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

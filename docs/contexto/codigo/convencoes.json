@@ -6,14 +6,14 @@
    "src/pages (156)"
   ],
   "componentes": [
-   "src/components (1117)",
+   "src/components (1101)",
    "src/pages (184)",
    "src/app (4)"
   ],
   "hooks": [
-   "src/hooks (490)",
-   "src/components (19)",
-   "src/stores (5)"
+   "src/hooks (489)",
+   "src/components (17)",
+   "src/stores (4)"
   ],
   "servicos_logica": [
    "src/lib (96)",
@@ -21,7 +21,7 @@
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (251)",
+   "co-localizado (__tests__) (250)",
    "co-localizado (*.test) (171)",
    "outro (38)"
   ],
@@ -38,15 +38,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (95%)",
+  "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (72%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
- "barrels_index": 9,
+ "barrels_index": 8,
  "extensao_componentes": [
-  ".tsx (1310)"
+  ".tsx (1294)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)",
    "chore(e2e): jornada logada do painel de Carnegie no contato (#787)",
    "docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)",
    "feat(contato): painel de Carnegie na aba Comportamental do contato (#784)",
-   "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)",
-   "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)"
+   "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)"
   ]
  },
  "pr_template": null,

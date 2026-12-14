@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 218,
+ "total": 217,
  "por_camada": {
   "config": 1,
   "data": 46,
@@ -10,7 +10,7 @@
   "lib": 96,
   "python": 56,
   "store": 1,
-  "stores": 5
+  "stores": 4
  },
  "arquivos": [
   {
@@ -5009,7 +5009,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/companies",
     "components/company-card",
@@ -5514,7 +5514,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 217,
+   "usado_por": 216,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -5527,7 +5527,6 @@
     "components/feedback",
     "components/ficha-360",
     "components/forms",
-    "components/hoc",
     "components/layout",
     "components/lead-routing",
     "components/nlp",
@@ -6655,7 +6654,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 436,
+   "usado_por": 426,
    "usado_por_modulos": [
     "components/abm",
     "components/admin",
@@ -6768,7 +6767,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 1,
    "usado_por_modulos": [
     "components/feedback"
    ],
@@ -6995,29 +6994,6 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
-  },
-  {
-   "arquivo": "src/stores/useUIStore.ts",
-   "camada": "stores",
-   "exports": [
-    "useUIStore"
-   ],
-   "export_default": null,
-   "linhas": 40,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "zustand"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
   }
  ]
 }

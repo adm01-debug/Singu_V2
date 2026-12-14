@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6ffc17c5eac0e64cd7271a360a5a3d7cc5a6bb7",
+  "commit": "39558d8dbbbe6bd49ec6888b5a7773ce310cd15e",
   "branch": "main",
-  "data_commit": "2026-12-14T01:53:50Z",
+  "data_commit": "2026-12-14T02:57:45Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "39558d8",
+    "data": "2026-12-14",
+    "assunto": "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)"
+   },
    {
     "sha": "e6ffc17",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "4481155",
     "data": "2026-12-13",
     "assunto": "chore: remove o toggle de densidade legado (substituído pelo global) (#715)"
-   },
-   {
-    "sha": "de253d2",
-    "data": "2026-12-13",
-    "assunto": "chore: remove shim de validationSchemas e o secret PROXYCURL sem uso (#717)"
    }
   ],
-  "arquivos_mudados_7d": 1320,
+  "arquivos_mudados_7d": 1344,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -156,20 +156,20 @@
     "mudancas": 82
    },
    {
+    "pasta": "src/components/interactions",
+    "mudancas": 71
+   },
+   {
     "pasta": "src/components/admin",
     "mudancas": 70
    },
    {
-    "pasta": "src/components/interactions",
-    "mudancas": 69
+    "pasta": "src/components/crm",
+    "mudancas": 63
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 61
-   },
-   {
-    "pasta": "src/components/crm",
-    "mudancas": 57
+    "mudancas": 62
    },
    {
     "pasta": "src/components/analytics",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4937,
-  "arquivos_codigo": 3031,
-  "linhas_codigo": 529502,
+  "arquivos_total": 4914,
+  "arquivos_codigo": 3008,
+  "linhas_codigo": 526934,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
   "itens_menu": 110,
-  "modulos": 177,
-  "componentes": 1310,
-  "hooks": 522,
+  "modulos": 176,
+  "componentes": 1294,
+  "hooks": 518,
   "edge_functions": 123,
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 496,
+  "testes": 495,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 189
@@ -683,12 +683,12 @@
    "linhas": 3072
   },
   "src/app": {
-   "arquivos": 10,
-   "linhas": 1033
+   "arquivos": 9,
+   "linhas": 1009
   },
   "src/components": {
-   "arquivos": 1249,
-   "linhas": 178654
+   "arquivos": 1229,
+   "linhas": 176230
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 672,
-   "linhas": 87387
+   "arquivos": 671,
+   "linhas": 87307
   },
   "src/integrations": {
    "arquivos": 3,
@@ -731,8 +731,8 @@
    "linhas": 16
   },
   "src/stores": {
-   "arquivos": 5,
-   "linhas": 302
+   "arquivos": 4,
+   "linhas": 262
   },
   "src/test": {
    "arquivos": 9,
@@ -1071,15 +1071,6 @@
    "tarefas_processar_evento"
   ],
   "componentes_orfaos": [
-   "src/components/crm/behavior/BusinessContextSubTab.tsx",
-   "src/components/crm/behavior/CommunicationSubTab.tsx",
-   "src/components/crm/behavior/DecisionMakingSubTab.tsx",
-   "src/components/crm/behavior/DISCSubTab.tsx",
-   "src/components/crm/behavior/InfluencePowerSubTab.tsx",
-   "src/components/crm/behavior/MotivationsSubTab.tsx",
-   "src/components/dashboard/your-day/FollowUpItem.tsx",
-   "src/components/docs/TechTooltip.tsx",
-   "src/components/interactions/DensityChips.tsx",
    "src/components/interactions/InteractionCardMemo.tsx",
    "src/components/lead-score/LeadScoreWidget.tsx",
    "supabase/functions/_shared/email-templates/password-migration-reset.tsx"
@@ -1116,7 +1107,6 @@
    "AvaliacaoParceiros",
    "BIAvancado",
    "BibliotecaRelatorios",
-   "BusinessContextSubTab",
    "Cadastro",
    "CadenciasAutomacoes",
    "Calendario",
@@ -1128,7 +1118,6 @@
    "Clientes",
    "CollapsibleSection",
    "Comissoes",
-   "CommunicationSubTab",
    "CompanyProfileAnalytics",
    "ComparisonBadge",
    "Configuracoes",
@@ -1138,7 +1127,6 @@
    "CreateAccountDialog",
    "CustomReports",
    "CustomTooltip",
-   "DecisionMakingSubTab",
    "Deduplicacao",
    "DesignSystem",
    "DocsPage",
@@ -1178,7 +1166,6 @@
    "MeuDia",
    "MinhaCarteira",
    "ModelosWebhooks",
-   "MotivationsSubTab",
    "NLPAnalytics",
    "NPS",
    "Network",
@@ -1224,7 +1211,6 @@
    "StakeholderCard",
    "StatCard",
    "StatusBadge",
-   "StatusDot",
    "StatusPage",
    "Suporte",
    "Tarefas",

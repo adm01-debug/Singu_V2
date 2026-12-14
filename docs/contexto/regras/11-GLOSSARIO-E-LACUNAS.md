@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6ffc17c5e` · branch `main` · 2026-12-14 02:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39558d8dbb` · branch `main` · 2026-12-14 02:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `landing_page_submissions` | SINGU: Submissões capturadas via landing pages com UTMs, geolocalização e anti-spam scoring. | 11 colunas | migration |
 | `landing_pages` | SINGU: Landing pages (rota pública /lp/:slug) com builder visual, captura de leads e UTMs. Mem: features/landing-pages-module. | 26 colunas | migration |
 | `lead_assignments` | SINGU: Histórico completo de atribuições de leads. Cada atribuição (automática via regra, manual, ou handoff SDR→Closer) gera um registro com SLA tracking, status e motivo de rejeição se aplicável. Append-only via convenção. | 21 colunas | migration |
-| … +701 linhas — lista completa em `context.json` | | | |
+| … +700 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -629,10 +629,9 @@
 | status | valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/crm/copywriting/PerformanceHistory.tsx`<br>`escreve:src/components/crm/copywriting/PerformanceHistory.tsx` |
 | status | valor `answered` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/csat/CSATPanel.tsx`<br>`compara:src/hooks/useCSATSurveys.ts`<br>`compara:src/hooks/useNpsSurveys.ts`<br>`compara:src/pages/NPS.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/enrichment/ValidateAllButton.tsx`<br>`compara:src/hooks/useMarkObjectionHandled.ts`<br>`compara:supabase/functions/process-behavioral-regen-queue/index.ts`<br>`compara:supabase/functions/sequence-processor/index.ts` |
-| status | valor `loading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/feedback/LoadingStates.tsx` |
-| status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/micro-interactions/StatusIndicators.tsx`<br>`compara:src/components/pwa/NetworkComponents.tsx`<br>`escreve:src/components/micro-interactions/StatusIndicators.tsx` |
 | status | valor `used` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/nlp/SleightOfMouthPanel.tsx`<br>`escreve:src/components/nlp/SleightOfMouthPanel.tsx` |
 | status | valor `reativado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/oportunidades/CicloClienteCard.tsx` |
+| status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pwa/NetworkComponents.tsx` |
 | status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pwa/NetworkComponents.tsx` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/use2FA.ts` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useContactCadence.ts` |
@@ -921,7 +920,8 @@
 | edge | edge function `orphan-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `other` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `runtime-fn` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
-| … +95 linhas — lista completa em `context.json` | | |
+| edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| … +94 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

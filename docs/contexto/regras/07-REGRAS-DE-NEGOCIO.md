@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6ffc17c5e` · branch `main` · 2026-12-14 02:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39558d8dbb` · branch `main` · 2026-12-14 02:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1831,7 +1831,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `social` | compara, escreve | `src/components/nlp/CopywritingSalesTools.tsx`<br>`src/data/copywritingData.ts` |
 | `type` | `soft` | compara, escreve | `src/components/nlp/CopywritingSalesTools.tsx`<br>`src/data/copywritingData.ts` |
 | `type` | `spacer` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
-| `type` | `spring` | escreve | `src/components/bulk-actions/BulkActionsBar.tsx`<br>`src/components/celebrations/CelebrationProvider.tsx`<br>`src/components/celebrations/MiniCelebration.tsx`<br>`src/components/dashboard/YourDaySection.tsx`<br>`src/components/data-export/AdvancedDataExporter.tsx`<br>… +19 |
+| `type` | `spring` | escreve | `src/components/bulk-actions/BulkActionsBar.tsx`<br>`src/components/celebrations/CelebrationProvider.tsx`<br>`src/components/celebrations/MiniCelebration.tsx`<br>`src/components/dashboard/YourDaySection.tsx`<br>`src/components/data-export/AdvancedDataExporter.tsx`<br>… +18 |
 | `type` | `stakeholder_alert` | escreve | `src/hooks/useNotifications.ts`<br>`src/hooks/useStakeholderAlerts.ts` |
 | `type` | `stated_actual` | escreve | `src/components/nlp/IncongruenceDetector.tsx` |
 | `type` | `step_completed` | escreve | `src/data/carnegieProgressCelebration.ts` |
@@ -1904,7 +1904,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
 | `status` | `closed_lost` | compara | `supabase/functions/abm-account-scorer/index.ts` |
-| … +248 linhas — lista completa em `context.json` | | | |
+| … +247 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1956,7 +1956,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | WhyScoreDirection | positive \| negative \| neutral | `src/components/intelligence/WhyScoreDrawer.tsx` |
 | ScoreBand | low \| mid \| high | `src/components/intelligence/WhyScoreDrawer.tsx` |
 | ExplanationFeedbackValue | makes_sense \| does_not_make_sense | `src/components/intelligence/WhyScoreDrawer.tsx` |
-| DensityMode | comfortable \| compact | `src/components/interactions/DensityChips.tsx` |
 | DirecaoValue | all \| inbound \| outbound | `src/components/interactions/DirecaoQuickFilter.tsx` |
 | ViewMode | list \| by-contact \| by-company | `src/components/interactions/ViewModeChips.tsx` |
 | EvolutionDirection | up \| stable \| down | `src/components/interactions/insights/EvolutionStatsCard.tsx` |
@@ -2210,7 +2209,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TriggerCategoryTab | all \| urgency \| social_proof \| scarcity \| authority \| reciprocity \| commitment \| liking | `src/lib/tab-utils.ts` |
 | EITabWithHistory | overview \| pillars \| sales \| history | `src/lib/tab-utils.ts` |
 | MetaprogramFocusType | motivation \| reference \| working | `src/lib/tab-utils.ts` |
-| … +115 linhas — lista completa em `context.json` | | |
+| PerfilDisc | D \| I \| S \| C | `src/lib/triggerPlaybook.ts` |
+| … +114 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -5081,12 +5081,9 @@ _nenhum item encontrado_
 | `transition={{ duration: 0.4, delay: 0.3 + index * 0.05 }}` | `src/components/dashboard/RelationshipStatsPanel.tsx` |
 | `transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}` | `src/components/dashboard/RelationshipStatsPanel.tsx` |
 | `transition={{ duration: 0.2, delay: idx * 0.05 }}` | `src/components/dashboard/YourDaySection.tsx` |
-| `transition={{ duration: 0.2, delay: index * 0.05 }}` | `src/components/dashboard/your-day/FollowUpItem.tsx` |
 | `transition={{ delay: idx * 0.05 }}` | `src/components/disc/DISCCompatibilityAlerts.tsx` |
 | `transition={{ delay: idx * 0.1 }}` | `src/components/disc/DISCConversionMetrics.tsx` |
 | `transition={{ delay: idx * 0.1 }}` | `src/components/disc/DISCEvolutionTimeline.tsx` |
-| `delay: i * 0.15,` | `src/components/feedback/LoadingStates.tsx` |
-| `delay: i * 0.4,` | `src/components/feedback/LoadingStates.tsx` |
 | `transition={{ duration: 0.2, delay: index * 0.05 }}` | `src/components/feedback/NotificationGroup.tsx` |
 | `: `hsl(var(--intel-accent) / ${0.18 + intensity * 0.7})`;` | `src/components/intel/TemporalHeatmap.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/interactions/InteractionCardMemo.tsx` |
@@ -5096,7 +5093,6 @@ _nenhum item encontrado_
 | `transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}` | `src/components/lux/LuxButton.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/lux/LuxHistoryTimeline.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/lux/LuxSharedComponents.tsx` |
-| `delay: i * 0.1,` | `src/components/micro-interactions/SuccessCheckmark.tsx` |
 | `// Data is loading — slow asymptotic progress to 85%` | `src/components/navigation/RouteProgressBar.tsx` |
 | `const next = prev + (85 - prev) * 0.08;` | `src/components/navigation/RouteProgressBar.tsx` |
 | `setProgress(20); // Instant jump to 20% on route change` | `src/components/navigation/RouteProgressBar.tsx` |
@@ -5605,7 +5601,6 @@ _nenhum item encontrado_
 | `follow_up_date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), // Tomorrow` | `src/components/dashboard/StrategicNextStepsCard.tsx` |
 | `const timer = setTimeout(() => setVisible(false), 5000);` | `src/components/dashboard/WelcomeGreetingPopup.tsx` |
 | `const daysSince = followUpDate ? Math.floor((Date.now() - followUpDate.getTime()) / (1000 * 60 * 60 * 24)) : 0;` | `src/components/dashboard/YourDaySection.tsx` |
-| `const daysSince = Math.floor((Date.now() - followUpDate.getTime()) / (1000 * 60 * 60 * 24));` | `src/components/dashboard/your-day/FollowUpItem.tsx` |
 | `setTimeout(() => { setExportComplete(false); setOpen(false); }, 2000);` | `src/components/data-export/AdvancedDataExporter.tsx` |
 | `setTimeout(() => setCopiedId(null), 2000);` | `src/components/disc/DISCTemplateLibrary.tsx` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/components/docs/CodeExample.tsx` |
@@ -5849,7 +5844,8 @@ _nenhum item encontrado_
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useLeadScoring.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useLeadScoring.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
-| … +338 linhas — lista completa em `context.json` | |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useLeadsFullView.ts` |
+| … +337 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6505,7 +6501,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5231 testes em 452 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5223 testes em 451 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6694,7 +6690,6 @@ _nenhum item encontrado_
 | `src/components/ficha-360/ProximaAcaoCTA.contract.test.tsx` | 8 | Registro da próxima ação com contrato de contato · registra %s no contato, sem inventar empresa · não anuncia sucesso sem a confirmação correta: %j · preserva o resumo quando o banco rejeita a gravação … |
 | `src/components/import/__tests__/BulkImportDialog.progresso.test.tsx` | 8 | Progresso e cancelamento no diálogo de importação · mostra quantos registros já entraram e oferece parar · não oferece importar de novo nem remover o arquivo durante a gravação · o resultado diz que foi interrompido em vez de posar de concluído … |
 | `src/components/interactions/__tests__/DateRangePopover.shortcut.test.tsx` | 8 | DateRangePopover · atalho Alt+D · chama applyDateRange(undefined, undefined) quando há datas aplicadas · aceita Alt+D em maiúsculas (case-insensitive) · é no-op silencioso quando não há datas aplicadas … |
-| `src/components/interactions/__tests__/DensityChips.test.tsx` | 8 | DensityChips · renderiza dois botões com aria-pressed correto (comfortable ativo) · renderiza com aria-pressed refletindo compact quando ativo · expõe role= … |
 | `src/components/triggers/advanced-triggers/__tests__/BundlesTab.test.tsx` | 8 | BundlesTab · abre no roteiro de objeção de preço, com abertura, passos e fechamento · não mostra a taxa de sucesso fixa do arquivo de dados · oferece as 8 situações e troca o roteiro ao escolher outra … |
 | `src/data/__tests__/carnegieAppreciation.test.ts` | 8 | Carnegie Appreciation Templates · has at least 3 appreciation types · Type %s · has name … |
 | `src/data/__tests__/copywritingData.test.ts` | 8 | FAB Templates Integrity · has at least 3 FAB templates · all templates have unique IDs · all templates have required fields … |
@@ -6809,7 +6804,8 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
 | `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
-| … +152 linhas — lista completa em `context.json` | | |
+| `src/lib/externalData.canonical-rpc.test.ts` | 5 | RPC RFM no banco canônico · envia um lote maior que 128 KiB em uma única chamada autenticada ao banco · propaga a recusa do banco sem confirmar persistência · não envia a chave pública como autenticação de usuário … |
+| … +151 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
