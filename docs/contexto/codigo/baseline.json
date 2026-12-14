@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "39b9a6e092b3f93afe7455bd187c13dffb04ea47",
+  "commit": "720c8053079d571468b3be57c2862241ce80772c",
   "branch": "main",
-  "data_commit": "2026-12-14T09:54:35-03:00",
+  "data_commit": "2026-12-14T10:17:56-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "720c805",
+    "data": "2026-12-14",
+    "assunto": "fix(deduplicacao): varredura cobre a base inteira via grupos do servidor (#802)"
+   },
+   {
+    "sha": "f43bc20",
+    "data": "2026-12-14",
+    "assunto": "fix(criterios): card le a fonte que a aba Comportamental grava (#800)"
+   },
+   {
+    "sha": "dd3eaef",
+    "data": "2026-12-14",
+    "assunto": "fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)"
+   },
    {
     "sha": "39b9a6e",
     "data": "2026-12-14",
@@ -116,24 +131,9 @@
     "sha": "402a58c",
     "data": "2026-12-13",
     "assunto": "feat: admin vê auditoria de parentes de contato (LGPD) (#768)"
-   },
-   {
-    "sha": "bf1e388",
-    "data": "2026-12-13",
-    "assunto": "fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)"
-   },
-   {
-    "sha": "38a8898",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)"
-   },
-   {
-    "sha": "153d53d",
-    "data": "2026-12-13",
-    "assunto": "feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)"
    }
   ],
-  "arquivos_mudados_7d": 1347,
+  "arquivos_mudados_7d": 1357,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 180
+    "mudancas": 181
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 131
+    "mudancas": 133
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/components/dashboard",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/analytics",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "src/components/company-detail",
@@ -185,14 +185,14 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 53
-   },
-   {
-    "pasta": "docs/arquivo/functions-prod-only",
-    "mudancas": 45
+    "mudancas": 52
    },
    {
     "pasta": "src/components/ficha-360",
+    "mudancas": 46
+   },
+   {
+    "pasta": "docs/arquivo/functions-prod-only",
     "mudancas": 45
    }
   ],
@@ -294,8 +294,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/generate-offer-suggestions/index.ts",
-    "mudancas": 7
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4920,
-  "arquivos_codigo": 3009,
-  "linhas_codigo": 526819,
+  "arquivos_total": 4921,
+  "arquivos_codigo": 3010,
+  "linhas_codigo": 527016,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 496,
+  "testes": 497,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1228,
-   "linhas": 175774
+   "linhas": 175733
   },
   "src/config": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 1936
   },
   "src/hooks": {
-   "arquivos": 672,
-   "linhas": 87414
+   "arquivos": 673,
+   "linhas": 87652
   },
   "src/integrations": {
    "arquivos": 3,

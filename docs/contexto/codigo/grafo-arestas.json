@@ -4145,8 +4145,7 @@
   "src/components/crm/commercial/DecisionCriteriaElite.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx",
-   "src/integrations/supabase/client.ts",
+   "src/hooks/useContactBehavior.ts",
    "src/lib/utils.ts"
   ],
   "src/components/crm/commercial/OfferSuggestionsElite.tsx": [
@@ -10596,7 +10595,8 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/fuzzyDedup.ts"
+   "src/lib/fuzzyDedup.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useDesempenhoVendas.ts": [
    "src/hooks/useAuth.tsx",

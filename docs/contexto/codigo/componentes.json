@@ -5256,7 +5256,7 @@
     "BestContactTimeWidget"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 70,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useBestContactTime"
@@ -7529,12 +7529,12 @@
     "DecisionCriteriaElite"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 136,
    "dominio": "components/crm",
-   "hooks_locais": [],
-   "tabelas": [
-    "decision_criteria"
+   "hooks_locais": [
+    "useContactBehavior"
    ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -10075,7 +10075,7 @@
     "ProximaAcaoCTA"
    ],
    "export_default": "ProximaAcaoCTA",
-   "linhas": 340,
+   "linhas": 328,
    "dominio": "components/ficha-360",
    "hooks_locais": [
     "useBestContactTime",
@@ -17770,7 +17770,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 118,
+   "usado_por": 117,
    "orfao": false
   },
   {

@@ -9305,7 +9305,6 @@
     "custom_field_values",
     "custom_fields",
     "customer_health_scores",
-    "decision_criteria",
     "disc_analysis_history",
     "disc_communication_logs",
     "document_signatures",
@@ -11335,7 +11334,10 @@
     "contacts",
     "error_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "find_duplicate_companies_v2",
+    "find_duplicate_contacts"
+   ],
    "edges": [
     "external-data",
     "validate-access"

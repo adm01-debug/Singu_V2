@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "39b9a6e092b3f93afe7455bd187c13dffb04ea47",
+  "sha": "720c8053079d571468b3be57c2862241ce80772c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 13:20 UTC",
-  "files_total": 5026,
-  "code_files": 4505,
-  "code_lines": 628292
+  "generated_at": "2026-12-14 14:16 UTC",
+  "files_total": 5027,
+  "code_files": 4506,
+  "code_lines": 628489
  },
  "version": "1.3.2",
- "facts_hash": "5f0ed678d7a6a373",
+ "facts_hash": "32d54525c2e7f460",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -275,7 +275,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1497,
-   ".tsx": 1488,
+   ".tsx": 1489,
    ".ts": 1291,
    ".mjs": 130,
    ".py": 81,
@@ -190929,7 +190929,6 @@
      "csat_surveys",
      "custom_field_values",
      "custom_fields",
-     "decision_criteria",
      "disc_analysis_history",
      "documents",
      "email_finder_results",
@@ -191045,7 +191044,6 @@
      "csat_surveys",
      "custom_field_values",
      "custom_fields",
-     "decision_criteria",
      "disc_analysis_history",
      "documents",
      "email_finder_results",
@@ -191346,7 +191344,10 @@
      "detect-new-device",
      "validate-access"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "find_duplicate_companies_v2",
+     "find_duplicate_contacts"
+    ],
     "deps_count": 33
    },
    {
@@ -193741,7 +193742,6 @@
      "csat_surveys",
      "custom_field_values",
      "custom_fields",
-     "decision_criteria",
      "disc_analysis_history",
      "disc_communication_logs",
      "documents",
@@ -203656,7 +203656,7 @@
   {
    "module": "src/components",
    "files": 1228,
-   "lines": 175774,
+   "lines": 175733,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203677,7 +203677,6 @@
     "crm_metric_overrides",
     "crm_objection_intelligence",
     "crm_relationship_audit_logs",
-    "decision_criteria",
     "disc_analysis_history",
     "emotional_states_history",
     "eq_analysis_history",
@@ -204122,8 +204121,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 672,
-   "lines": 87414,
+   "files": 673,
+   "lines": 87652,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -207093,11 +207092,6 @@
     ],
     "update": [
      "supabase/functions/mcp-server/index.ts"
-    ]
-   },
-   "decision_criteria": {
-    "select": [
-     "src/components/crm/commercial/DecisionCriteriaElite.tsx"
     ]
    },
    "device_login_notifications": {
@@ -210472,18 +210466,6 @@
     "user_id",
     "valor"
    ],
-   "decision_criteria": [
-    "contact_id",
-    "created_at",
-    "criteria_type",
-    "detected_from",
-    "how_to_address",
-    "id",
-    "name",
-    "priority",
-    "updated_at",
-    "user_id"
-   ],
    "disc_analysis_history": [
     "analysis_notes",
     "analysis_source",
@@ -213850,6 +213832,12 @@
    "export_full_backup": [
     "src/hooks/exportacoesCatalogo.ts"
    ],
+   "find_duplicate_companies_v2": [
+    "src/hooks/useDedupEngine.ts"
+   ],
+   "find_duplicate_contacts": [
+    "src/hooks/useDedupEngine.ts"
+   ],
    "fixture_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -215624,6 +215612,7 @@
    "deal_outcomes",
    "deal_stage_history",
    "deal_velocity_analysis",
+   "decision_criteria",
    "demand_forecasts",
    "digest_history",
    "digital_signatures",
@@ -227140,6 +227129,10 @@
    {
     "file": "src/hooks/useDealRooms.ts",
     "text": "\").eq(\"room_id\", roomId!).order(\"created_at\", { ascending: false }).limit(100);"
+   },
+   {
+    "file": "src/hooks/useDedupEngine.ts",
+    "text": "* Tamanho do lote de `.in('id', ...)`: lote grande demais estoura o limite de URL do PostgREST. */"
    },
    {
     "file": "src/hooks/useEmailCampaigns.ts",
@@ -256833,6 +256826,21 @@
     "file": "src/hooks/useDealVelocity.ts",
     "name": "MS_PER_DAY",
     "value": "1000"
+   },
+   {
+    "file": "src/hooks/useDedupEngine.ts",
+    "name": "SAMPLE_LIMIT",
+    "value": "2000"
+   },
+   {
+    "file": "src/hooks/useDedupEngine.ts",
+    "name": "ID_BATCH",
+    "value": "100"
+   },
+   {
+    "file": "src/hooks/useDedupEngine.ts",
+    "name": "COMPANY_DEDUP_COLUMNS",
+    "value": "'id, nome_crm, cnpj'"
    },
    {
     "file": "src/hooks/useDesempenhoVendas.ts",
@@ -291142,6 +291150,22 @@
     "name": "não ignora falha no lote seguinte nem retorna relações incompletas"
    },
    {
+    "file": "src/hooks/__tests__/dedup-relations.contract.test.ts",
+    "name": "Cobertura do servidor"
+   },
+   {
+    "file": "src/hooks/__tests__/dedup-relations.contract.test.ts",
+    "name": "inclui contatos que o servidor aponta como duplicados fora da amostra"
+   },
+   {
+    "file": "src/hooks/__tests__/dedup-relations.contract.test.ts",
+    "name": "inclui empresas agrupadas por CNPJ no servidor e mantém as relações"
+   },
+   {
+    "file": "src/hooks/__tests__/dedup-relations.contract.test.ts",
+    "name": "degrada para a amostra quando a RPC de duplicados falha"
+   },
+   {
     "file": "src/hooks/__tests__/emailEngajamento.test.ts",
     "name": "lerEngajamento"
    },
@@ -293428,6 +293452,18 @@
    {
     "file": "src/hooks/__tests__/useBarramento.contract.test.tsx",
     "name": "toda chave do painel começa com "
+   },
+   {
+    "file": "src/hooks/__tests__/useBestContactTime.test.tsx",
+    "name": "useBestContactTime"
+   },
+   {
+    "file": "src/hooks/__tests__/useBestContactTime.test.tsx",
+    "name": "traduz as chaves reais da RPC para o contrato que as telas consomem"
+   },
+   {
+    "file": "src/hooks/__tests__/useBestContactTime.test.tsx",
+    "name": "devolve null quando a RPC vem vazia"
    },
    {
     "file": "src/hooks/__tests__/useBirthdayContacts.test.tsx",
@@ -348187,10 +348223,6 @@
     "limit": "50"
    },
    {
-    "file": "src/components/crm/commercial/DecisionCriteriaElite.tsx",
-    "limit": "50"
-   },
-   {
     "file": "src/components/crm/commercial/OfferSuggestionsElite.tsx",
     "limit": "50"
    },
@@ -348617,10 +348649,6 @@
    {
     "file": "src/hooks/useDealSlipRisk.ts",
     "limit": "20"
-   },
-   {
-    "file": "src/hooks/useDedupEngine.ts",
-    "limit": "2000"
    },
    {
     "file": "src/hooks/useDedupEngine.ts",
@@ -415983,7 +416011,7 @@
   },
   "src/components/contact-detail/BestContactTimeWidget.tsx": {
    "path": "src/components/contact-detail/BestContactTimeWidget.tsx",
-   "lines": 81,
+   "lines": 70,
    "exports": [
     "function BestContactTimeWidget"
    ]
@@ -418650,35 +418678,12 @@
   },
   "src/components/crm/commercial/DecisionCriteriaElite.tsx": {
    "path": "src/components/crm/commercial/DecisionCriteriaElite.tsx",
-   "lines": 154,
+   "lines": 136,
    "exports": [
     "function DecisionCriteriaElite"
    ],
-   "tables": [
-    {
-     "table": "decision_criteria",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "decision_criteria": [
-     "contact_id",
-     "created_at",
-     "criteria_type",
-     "detected_from",
-     "how_to_address",
-     "id",
-     "name",
-     "priority",
-     "updated_at",
-     "user_id"
-    ]
-   },
    "percents": [
     "transition={{ delay: index * 0.1 }}"
-   ],
-   "pagination": [
-    "50"
    ]
   },
   "src/components/crm/commercial/OfferSuggestionsElite.test.tsx": {
@@ -421315,7 +421320,7 @@
   },
   "src/components/ficha-360/ProximaAcaoCTA.tsx": {
    "path": "src/components/ficha-360/ProximaAcaoCTA.tsx",
-   "lines": 340,
+   "lines": 328,
    "exports": [
     "const ProximaAcaoCTA"
    ],
@@ -437468,7 +437473,7 @@
   },
   "src/hooks/useBestContactTime.ts": {
    "path": "src/hooks/useBestContactTime.ts",
-   "lines": 29,
+   "lines": 47,
    "exports": [
     "function useBestContactTime"
    ],
@@ -444712,7 +444717,7 @@
   },
   "src/hooks/useDedupEngine.ts": {
    "path": "src/hooks/useDedupEngine.ts",
-   "lines": 121,
+   "lines": 220,
    "exports": [
     "type DedupEntity",
     "function fetchCompanyDedupRelations",
@@ -444729,6 +444734,14 @@
     },
     {
      "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "companies",
      "op": "select"
     },
     {
@@ -444750,24 +444763,20 @@
      "numero"
     ],
     "contacts": [
-     "company_id",
      "deleted_at",
-     "email",
-     "first_name",
      "id",
-     "last_name",
-     "phone",
-     "user_id",
-     "whatsapp"
+     "user_id"
     ],
     "companies": [
-     "cnpj",
      "deleted_at",
      "id",
-     "nome_crm",
      "user_id"
     ]
    },
+   "rpc": [
+    "find_duplicate_companies_v2",
+    "find_duplicate_contacts"
+   ],
    "errors": [
     "A paginação dos emails não avançou.",
     "A paginação dos telefones não avançou.",
@@ -444780,6 +444789,23 @@
      "values": "contacts | companies"
     }
    ],
+   "params": [
+    {
+     "name": "SAMPLE_LIMIT",
+     "value": "2000"
+    },
+    {
+     "name": "ID_BATCH",
+     "value": "100"
+    },
+    {
+     "name": "COMPANY_DEDUP_COLUMNS",
+     "value": "'id, nome_crm, cnpj'"
+    }
+   ],
+   "rule_comments": [
+    "* Tamanho do lote de `.in('id', ...)`: lote grande demais estoura o limite de URL do PostgREST. */"
+   ],
    "hooks": [
     "useDedupEngine"
    ],
@@ -444787,7 +444813,6 @@
     "staleTime: 5 * 60 * 1000,"
    ],
    "pagination": [
-    "2000",
     "500"
    ]
   },
@@ -452185,7 +452210,7 @@
   },
   "src/hooks/useOrphanContacts.ts": {
    "path": "src/hooks/useOrphanContacts.ts",
-   "lines": 33,
+   "lines": 35,
    "exports": [
     "function useOrphanContacts"
    ],
@@ -460547,14 +460572,18 @@
   },
   "src/hooks/__tests__/dedup-relations.contract.test.ts": {
    "path": "src/hooks/__tests__/dedup-relations.contract.test.ts",
-   "lines": 66,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "Origem da deduplicação",
     "exclui registros arquivados da consulta de %s",
     "Relações da deduplicação",
     "divide IDs em lotes, pagina relações e encontra o primário após a primeira página",
-    "não ignora falha no lote seguinte nem retorna relações incompletas"
+    "não ignora falha no lote seguinte nem retorna relações incompletas",
+    "Cobertura do servidor",
+    "inclui contatos que o servidor aponta como duplicados fora da amostra",
+    "inclui empresas agrupadas por CNPJ no servidor e mantém as relações",
+    "degrada para a amostra quando a RPC de duplicados falha"
    ]
   },
   "src/hooks/__tests__/emailEngajamento.test.ts": {
@@ -461497,6 +461526,16 @@
     "a regra de negócio recusada pela função vira erro na mutação",
     "useBarramento — cache",
     "toda chave do painel começa com "
+   ]
+  },
+  "src/hooks/__tests__/useBestContactTime.test.tsx": {
+   "path": "src/hooks/__tests__/useBestContactTime.test.tsx",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "useBestContactTime",
+    "traduz as chaves reais da RPC para o contrato que as telas consomem",
+    "devolve null quando a RPC vem vazia"
    ]
   },
   "src/hooks/__tests__/useBirthdayContacts.test.tsx": {
@@ -493308,10 +493347,44 @@
   }
  },
  "git": {
-  "sha": "39b9a6e092b3f93afe7455bd187c13dffb04ea47",
+  "sha": "720c8053079d571468b3be57c2862241ce80772c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "720c805",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(deduplicacao): varredura cobre a base inteira via grupos do servidor (#802)",
+    "files": [
+     "src/hooks/__tests__/dedup-relations.contract.test.ts",
+     "src/hooks/useDedupEngine.ts",
+     "src/pages/Deduplicacao.tsx"
+    ]
+   },
+   {
+    "sha": "f43bc20",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(criterios): card le a fonte que a aba Comportamental grava (#800)",
+    "files": [
+     "src/components/crm/commercial/DecisionCriteriaElite.tsx"
+    ]
+   },
+   {
+    "sha": "dd3eaef",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)",
+    "files": [
+     "src/components/analytics/OrphanContactsWidget.tsx",
+     "src/components/contact-detail/BestContactTimeWidget.tsx",
+     "src/components/ficha-360/ProximaAcaoCTA.tsx",
+     "src/hooks/__tests__/useBestContactTime.test.tsx",
+     "src/hooks/useBestContactTime.ts",
+     "src/hooks/useOrphanContacts.ts"
+    ]
+   },
    {
     "sha": "39b9a6e",
     "date": "2026-12-14",
@@ -493684,43 +493757,6 @@
      "supabase/functions/evolution-webhook/messages.ts",
      "supabase/functions/nlp-analyzer/index.ts"
     ]
-   },
-   {
-    "sha": "4b0bb05",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)",
-    "files": [
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "docs/lacunas/E_contratos_front_backend.md",
-     "docs/lacunas/MATRIZ_RECONCILIADA_20261012_CONTRATOS.md",
-     "src/domain/dealState.ts"
-    ]
-   },
-   {
-    "sha": "bdf1037",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(revops): falha ao gravar snapshot deixa de responder 200 (#673)",
-    "files": [
-     "deno.lock",
-     "supabase/functions/revops-snapshot-builder/index.ts"
-    ]
-   },
-   {
-    "sha": "4d89c32",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ux): etapas, cartoes e datas importantes viram botoes acessiveis (#682)",
-    "files": [
-     "src/__tests__/e2e-regression-suite.test.ts",
-     "src/components/dashboard/ImportantDatesCalendar.tsx",
-     "src/components/triggers/template-history/ProfileCard.test.tsx",
-     "src/components/triggers/template-history/ProfileCard.tsx",
-     "src/components/triggers/template-history/TemplateByProfileView.tsx",
-     "src/components/ui/relationship-stage.test.tsx",
-     "src/components/ui/relationship-stage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -493730,14 +493766,6 @@
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-    2
-   ],
-   [
-    "deno.lock",
-    2
-   ],
-   [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     2
    ],
    [
@@ -493757,6 +493785,46 @@
     2
    ],
    [
+    "src/hooks/__tests__/dedup-relations.contract.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useDedupEngine.ts",
+    1
+   ],
+   [
+    "src/pages/Deduplicacao.tsx",
+    1
+   ],
+   [
+    "src/components/crm/commercial/DecisionCriteriaElite.tsx",
+    1
+   ],
+   [
+    "src/components/analytics/OrphanContactsWidget.tsx",
+    1
+   ],
+   [
+    "src/components/contact-detail/BestContactTimeWidget.tsx",
+    1
+   ],
+   [
+    "src/components/ficha-360/ProximaAcaoCTA.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useBestContactTime.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useBestContactTime.ts",
+    1
+   ],
+   [
+    "src/hooks/useOrphanContacts.ts",
+    1
+   ],
+   [
     "src/__tests__/design-system-audit.test.ts",
     1
    ],
@@ -493765,43 +493833,11 @@
     1
    ],
    [
+    "deno.lock",
+    1
+   ],
+   [
     "supabase/functions/lead-scorer/index.ts",
-    1
-   ],
-   [
-    "src/components/neuromarketing/NeuroEnrichedTriggers.tsx",
-    1
-   ],
-   [
-    "src/components/neuromarketing/NeuroTooltipSystem.tsx",
-    1
-   ],
-   [
-    "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx",
-    1
-   ],
-   [
-    "src/data/neuroEducation.ts",
-    1
-   ],
-   [
-    "src/pages/interacoes/InteracoesContent.tsx",
-    1
-   ],
-   [
-    "src/components/intel/IntelTourOverlay.tsx",
-    1
-   ],
-   [
-    "src/components/intel/KeyboardMapOverlay.tsx",
-    1
-   ],
-   [
-    "src/components/navigation/NavigationPatterns.tsx",
-    1
-   ],
-   [
-    "src/components/search/VoiceSearchOverlay.tsx",
     1
    ]
   ]

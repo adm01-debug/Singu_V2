@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 496,
+ "total": 497,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 392
+  "unit": 393
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 251
+   "arquivos": 252
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2445,11 +2445,11 @@
   {
    "arquivo": "src/hooks/__tests__/dedup-relations.contract.test.ts",
    "tipo": "contrato",
-   "linhas": 66,
+   "linhas": 139,
    "testa": [
     "src/hooks/useDedupEngine.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/emailEngajamento.test.ts",
@@ -2884,6 +2884,15 @@
     "src/lib/erroDeRegra.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useBestContactTime.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/hooks/useBestContactTime.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useBirthdayContacts.test.tsx",
@@ -4758,6 +4767,7 @@
   "src/hooks/useBIAdvanced.ts": 1,
   "src/hooks/useBarramento.ts": 1,
   "src/hooks/useBehavioralProfilesList.ts": 2,
+  "src/hooks/useBestContactTime.ts": 1,
   "src/hooks/useBirthdayContacts.ts": 1,
   "src/hooks/useBulkImport.ts": 2,
   "src/hooks/useCSATSurveys.ts": 2,
@@ -5169,7 +5179,6 @@
    "src/hooks/useBehavioralProfile.ts",
    "src/hooks/useBehavioralProfileVersions.ts",
    "src/hooks/useBestClosingMoments.ts",
-   "src/hooks/useBestContactTime.ts",
    "src/hooks/useBestTimeHeatmap.ts",
    "src/hooks/useBestTimeToContact.ts",
    "src/hooks/useBibliotecaRelatorios.ts",

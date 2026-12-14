@@ -1625,7 +1625,7 @@
    "hooks_exportados": [
     "useBestContactTime"
    ],
-   "linhas": 29,
+   "linhas": 47,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1640,7 +1640,7 @@
     "src/components/ficha-360/ProximaAcaoCTA.tsx",
     "src/pages/Ficha360.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBestTimeHeatmap.ts",
@@ -3717,7 +3717,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/contact-detail/behavioral-tab/BusinessContextSubTab.tsx",
     "src/components/contact-detail/behavioral-tab/CommunicationSubTab.tsx",
@@ -3731,7 +3731,8 @@
     "src/components/contact-detail/behavioral-tab/PersonalitySubTab.tsx",
     "src/components/contact-detail/behavioral-tab/RapportStrategySubTab.tsx",
     "src/components/contact-detail/behavioral-tab/VakSubTab.tsx",
-    "src/components/crm/behavior/BehavioralAuditSubTab.tsx"
+    "src/components/crm/behavior/BehavioralAuditSubTab.tsx",
+    "src/components/crm/commercial/DecisionCriteriaElite.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -5244,7 +5245,7 @@
    "hooks_exportados": [
     "useDedupEngine"
    ],
-   "linhas": 121,
+   "linhas": 220,
    "dominio": "hooks",
    "tabelas": [
     "companies",
@@ -5252,7 +5253,10 @@
     "company_phones",
     "contacts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "find_duplicate_companies_v2",
+    "find_duplicate_contacts"
+   ],
    "edges": [],
    "hooks_internos": [
     "useAuth",
@@ -9722,7 +9726,7 @@
    "hooks_exportados": [
     "useOrphanContacts"
    ],
-   "linhas": 33,
+   "linhas": 35,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

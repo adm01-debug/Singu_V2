@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39b9a6e092` · branch `main` · 2026-12-14 13:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `720c805307` · branch `main` · 2026-12-14 14:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5399,6 +5399,9 @@ _nenhum item encontrado_
 | `TABLE` | `'dashboard_layouts'` | `src/hooks/useDashboardLayout.ts` |
 | `AVG_CYCLE_DAYS` | `60` | `src/hooks/useDealForecastConfidence.ts` |
 | `MS_PER_DAY` | `1000` | `src/hooks/useDealVelocity.ts` |
+| `SAMPLE_LIMIT` | `2000` | `src/hooks/useDedupEngine.ts` |
+| `ID_BATCH` | `100` | `src/hooks/useDedupEngine.ts` |
+| `COMPANY_DEDUP_COLUMNS` | `'id, nome_crm, cnpj'` | `src/hooks/useDedupEngine.ts` |
 | `CHAVE_PAINEL` | `'vendas-desempenho-painel'` | `src/hooks/useDesempenhoVendas.ts` |
 | `CHAVE_EXTRATO` | `'vendas-desempenho-extrato'` | `src/hooks/useDesempenhoVendas.ts` |
 | `CHAVE_ESTAGIOS` | `'vendas-negocio-estagios'` | `src/hooks/useDesempenhoVendas.ts` |
@@ -5539,10 +5542,7 @@ _nenhum item encontrado_
 | `PAST_TOLERANCE_MS` | `60` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `CHANNEL_NOTE_MAX` | `200` | `src/pages/tarefas/CreateTaskDialog.tsx` |
 | `DEFAULT_TARGET` | `70` | `src/stores/useProntidaoTargetStore.ts` |
-| `SCORE_MINIMO` | `0` | `src/types/discVendedor.ts` |
-| `SCORE_MAXIMO` | `100` | `src/types/discVendedor.ts` |
-| `INTENSIDADE_MINIMA` | `1` | `src/types/gatilhos.ts` |
-| … +95 linhas — lista completa em `context.json` | | |
+| … +98 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5886,7 +5886,6 @@ _nenhum item encontrado_
 | 200 | `src/components/crm/behavior/NeuromarketingTimeline.tsx` |
 | 24 | `src/components/crm/behavior/PredictiveRoadmap.tsx` |
 | 50 | `src/components/crm/commercial/ClientValuesElite.tsx` |
-| 50 | `src/components/crm/commercial/DecisionCriteriaElite.tsx` |
 | 50 | `src/components/crm/commercial/OfferSuggestionsElite.tsx` |
 | 100 | `src/components/crm/commercial/PurchaseHistoryElite.tsx` |
 | 500 | `src/components/crm/consent/ConsentAuditLog.tsx` |
@@ -5994,7 +5993,6 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useDealRooms.ts` |
 | 50 | `src/hooks/useDealRooms.ts` |
 | 20 | `src/hooks/useDealSlipRisk.ts` |
-| 2000 | `src/hooks/useDedupEngine.ts` |
 | 500 | `src/hooks/useDedupEngine.ts` |
 | 200 | `src/hooks/useDocumentTemplates.ts` |
 | 100 | `src/hooks/useDocuments.ts` |
@@ -6154,7 +6152,9 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useWinLoss.ts` |
 | 100 | `src/hooks/useYourDay.ts` |
 | 200 | `src/hooks/useYourDay.ts` |
-| … +81 linhas — lista completa em `context.json` | |
+| 5 | `src/hooks/useYourDay.ts` |
+| 50 | `src/hooks/useYourDay.ts` |
+| … +79 linhas — lista completa em `context.json` | |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6504,7 +6504,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5227 testes em 452 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5234 testes em 453 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6674,6 +6674,7 @@ _nenhum item encontrado_
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
 | `src/data/__tests__/exporterConfigs.test.ts` | 9 | exporterConfigs — empresas · não pede nenhuma coluna escalar que não existe em companies · tira email, telefone, cidade e estado das tabelas relacionais · não repete a mesma relação na expressão de select … |
 | `src/hooks/__tests__/consoleDados.test.ts` | 9 | console de dados — regras · só aceita tabela da lista liberada · valida identificadores, linhas e início · valida uuid … |
+| `src/hooks/__tests__/dedup-relations.contract.test.ts` | 9 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
 | `src/hooks/__tests__/useCarteiraParada.contract.test.tsx` | 9 | useCarteiraParada · chama get_inactive_companies com dias e limite · aceita empresa inativa sem receita, sem data e sem prioridade · chama get_stale_companies com dias e limite … |
 | `src/hooks/__tests__/vendasLegado.test.ts` | 9 | clientes avulsos · valida nome, e-mail, telefone e valor · monta a linha com vazio virando null e vírgula decimal · exige motivo de exclusão … |
 | `src/lib/externalData.circuit-isolation.test.ts` | 9 | Isolamento dos circuitos canônico e externo · não abre o circuito de atividades por erro HTTP %i · compartilha a pausa entre tabelas e RPCs externas por falha de %s · preserva a pausa de HTTP %i nos circuitos externo e canônico … |
@@ -6800,7 +6801,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/canonical-geo-contracts.test.tsx` | 5 | Geolocalização limita URLs, pagina endereços e preserva o escopo · não perde empresas depois do limite de mil registros do PostgREST · carrega três lotes e prefere o primário mesmo depois da primeira página · conta contatos além do limite padrão sem omitir vínculos na métrica … |
 | `src/hooks/__tests__/cityWhitelist.test.ts` | 5 | lista de cidades permitidas · país precisa de 2 letras · cidade entre 2 e 120 caracteres · duplicidade ignora acento e caixa … |
 | `src/hooks/__tests__/companyNotesNps.test.ts` | 5 | notas rápidas e NPS da empresa · nota: 3 a 2000 caracteres · NPS: inteiro de 0 a 10 (o banco não valida) · categorias seguem a regra do banco (9+ promotor, 7–8 neutro, até 6 detrator) … |
-| `src/hooks/__tests__/dedup-relations.contract.test.ts` | 5 | Origem da deduplicação · exclui registros arquivados da consulta de %s · Relações da deduplicação · divide IDs em lotes, pagina relações e encontra o primário após a primeira página … |
 | `src/hooks/__tests__/janelaDeIntervalo.test.ts` | 5 | janelaDeIntervalo (REV-041) · usa bucket diario em intervalo curto, semanal no medio e mensal no longo · aceita as datas invertidas sem devolver janela negativa · o deslocamento 1 devolve o intervalo anterior de mesmo tamanho, encostado no inicio … |
 | `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
@@ -6808,7 +6808,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
 | `src/hooks/__tests__/useFocusTrap.test.tsx` | 5 | useFocusTrap · prende o Tab no ultimo elemento e volta ao primeiro · Shift+Tab no primeiro volta ao ultimo · Escape chama onEscape … |
 | `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
-| … +152 linhas — lista completa em `context.json` | | |
+| … +153 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7207,6 +7207,7 @@ _nenhum item encontrado_
 | ').eq('user_id', user.id).order('analyzed_at', { ascending: false }).limit(10), | `src/hooks/useDISCAnalysis.ts` |
 | Must have at least 2 vowels to be a real name | `src/hooks/useDashboardStats.ts` |
 | ").eq("room_id", roomId!).order("created_at", { ascending: false }).limit(100); | `src/hooks/useDealRooms.ts` |
+| * Tamanho do lote de `.in('id', ...)`: lote grande demais estoura o limite de URL do PostgREST. */ | `src/hooks/useDedupEngine.ts` |
 | preparar destinatários não comprova envio e não deve alterar status/sent_at da campanha. | `src/hooks/useEmailCampaigns.ts` |
 | * Regra de negócio: empresa excluída fica recuperável por 90 dias; depois disso o aviso muda de tom. */ | `src/hooks/useEmpresasExcluidas.ts` |
 | * Empresas com score minimo, opcionalmente filtradas por grade. */ | `src/hooks/useEmpresasPorScore.ts` |
@@ -7344,5 +7345,4 @@ _nenhum item encontrado_
 | * Limite total de passagens retornadas. Sempre clampado em [1, MAX_TOTAL_CAP]. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Limite máximo absoluto de passagens retornadas (requisito: até 5). */ | `src/lib/insights/pickTopPassages.ts` |
-| 1024 * 1024) { accessibleToast.error('A imagem deve ter no maximo 2 MB'); return; } | `src/pages/Configuracoes.tsx` |
-| … +308 linhas — lista completa em `context.json` | |
+| … +309 linhas — lista completa em `context.json` | |
