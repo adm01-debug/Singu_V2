@@ -1,0 +1,120 @@
+diff --git a/src/hooks/useTerritoryOptimization.ts b/src/hooks/useTerritoryOptimization.ts
+index b6eee49c4..d7e9af75f 100644
+--- a/src/hooks/useTerritoryOptimization.ts
++++ b/src/hooks/useTerritoryOptimization.ts
+@@ -67,10 +67,9 @@ export function useTerritoryOptimization() {
+         const { data, error } = await supabase.functions.invoke('territory-optimization', {
+           body: {},
+         });
+-        if (error) {
+-          logger.warn('[TerritoryOptimization] error:', error);
+-          return EMPTY;
+-        }
++        // Falha real precisa chegar na tela: devolver EMPTY aqui pintava a
++        // malha como "saudável e vazia" enquanto a análise respondia erro.
++        if (error) throw error;
+         if (!data || typeof data !== 'object') return EMPTY;
+         return {
+           ...EMPTY,
+@@ -87,7 +86,7 @@ export function useTerritoryOptimization() {
+         };
+       } catch (e) {
+         logger.warn('[TerritoryOptimization] fetch failed:', e);
+-        return EMPTY;
++        throw e;
+       }
+     },
+     staleTime: 10 * 60_000,
+diff --git a/src/pages/TerritoryOptimization.tsx b/src/pages/TerritoryOptimization.tsx
+index 2c3583cb2..24d0d91f4 100644
+--- a/src/pages/TerritoryOptimization.tsx
++++ b/src/pages/TerritoryOptimization.tsx
+@@ -49,12 +49,16 @@ function KpiCard({
+ }
+ 
+ export default function TerritoryOptimization() {
+-  const { data, isLoading, isFetching, refetch } = useTerritoryOptimization();
++  const { data, isLoading, isFetching, isError, refetch } = useTerritoryOptimization();
+   const qc = useQueryClient();
+ 
+   const handleRefresh = async () => {
+     await qc.invalidateQueries({ queryKey: ['territory-optimization'] });
+-    await refetch();
++    const result = await refetch();
++    if (result.error) {
++      toast.error('Não foi possível atualizar a análise de territórios');
++      return;
++    }
+     toast.success('Análise atualizada');
+   };
+ 
+@@ -90,8 +94,24 @@ export default function TerritoryOptimization() {
+           </Button>
+         </div>
+ 
+-        {/* ─── Loading ─── */}
+-        {isLoading || !data ? (
++        {/* ─── Erro ─── */}
++        {isError ? (
++          <Card className="border-destructive/40">
++            <CardContent className="p-6 flex flex-col items-start gap-3">
++              <div className="flex items-center gap-2 font-medium text-destructive">
++                <AlertTriangle className="h-5 w-5" />
++                Não foi possível carregar a análise de territórios
++              </div>
++              <p className="text-sm text-muted-foreground">
++                A análise de otimização respondeu com erro. Tente novamente em instantes.
++              </p>
++              <Button onClick={() => refetch()} variant="outline" size="sm" disabled={isFetching}>
++                <RefreshCw className={`h-4 w-4 mr-1.5 ${isFetching ? 'animate-spin' : ''}`} />
++                Tentar novamente
++              </Button>
++            </CardContent>
++          </Card>
++        ) : isLoading || !data ? (
+           <div className="space-y-4">
+             <Skeleton className="h-28 w-full" />
+             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+diff --git a/supabase/functions/territory-optimization/index.ts b/supabase/functions/territory-optimization/index.ts
+index de24b62ba..e0e5f0828 100644
+--- a/supabase/functions/territory-optimization/index.ts
++++ b/supabase/functions/territory-optimization/index.ts
+@@ -227,15 +227,32 @@ Deno.serve(async (req) => {
+ 
+     if (externalUrl && externalKey) {
+       const externalDb = createClient(externalUrl, externalKey);
+-      const [tRes, pRes] = await Promise.all([
+-        externalDb.rpc("get_territories", {}),
+-        externalDb.rpc("get_territory_performance", {}),
+-      ]);
++      const tRes = await externalDb.rpc("get_territories", {});
+       // F/F62: falha de RPC externa não pode virar lista vazia (mascara erro real)
+       if (tRes.error) throw tRes.error;
+-      if (pRes.error) throw pRes.error;
+       territories = Array.isArray(tRes.data) ? (tRes.data as TerritoryRow[]) : [];
+-      performance = Array.isArray(pRes.data) ? (pRes.data as TerritoryPerformanceRow[]) : [];
++
++      // A RPC de performance responde por território (`p_territory_id`) e não
++      // aceita chamada agregada: pedir sem argumento quebrava 100% das
++      // execuções. Tenta a agregada primeiro (bancos que ainda a aceitam) e,
++      // se recusar, busca um território por vez.
++      const aggregate = await externalDb.rpc("get_territory_performance", {});
++      if (!aggregate.error) {
++        performance = Array.isArray(aggregate.data)
++          ? (aggregate.data as TerritoryPerformanceRow[])
++          : [];
++      } else if (territories.length) {
++        const perTerritory = await Promise.all(
++          territories.map((t) =>
++            externalDb.rpc("get_territory_performance", { p_territory_id: t.id }),
++          ),
++        );
++        const failed = perTerritory.filter((res) => res.error);
++        if (failed.length === perTerritory.length) throw failed[0].error;
++        performance = perTerritory.flatMap((res) =>
++          Array.isArray(res.data) ? (res.data as TerritoryPerformanceRow[]) : [],
++        );
++      }
+     }
+ 
+     const { data: teamMembers } = await teamMembersPromise;
