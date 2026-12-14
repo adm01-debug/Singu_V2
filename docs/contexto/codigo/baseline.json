@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "86a71df5454a84fdda271b74600c2f75781c21c2",
+  "commit": "e6ffc17c5eac0e64cd7271a360a5a3d7cc5a6bb7",
   "branch": "main",
-  "data_commit": "2026-12-14T01:20:53Z",
+  "data_commit": "2026-12-14T01:53:50Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6ffc17",
+    "data": "2026-12-14",
+    "assunto": "chore(e2e): jornada logada do painel de Carnegie no contato (#787)"
+   },
+   {
+    "sha": "a171abd",
+    "data": "2026-12-14",
+    "assunto": "docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)"
+   },
    {
     "sha": "86a71df",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "de253d2",
     "data": "2026-12-13",
     "assunto": "chore: remove shim de validationSchemas e o secret PROXYCURL sem uso (#717)"
-   },
-   {
-    "sha": "cb45ef3",
-    "data": "2026-12-13",
-    "assunto": "fix(preferencias): expoe os horarios do contato no formulario e revalida achados (#754)"
-   },
-   {
-    "sha": "b2d8381",
-    "data": "2026-12-13",
-    "assunto": "fix(marketing): investimento e ROI usam dados reais do painel de ROI por canal (#676)"
    }
   ],
-  "arquivos_mudados_7d": 1321,
+  "arquivos_mudados_7d": 1320,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4930,
-  "arquivos_codigo": 3030,
-  "linhas_codigo": 529474,
+  "arquivos_total": 4937,
+  "arquivos_codigo": 3031,
+  "linhas_codigo": 529502,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,10 +324,10 @@
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 495,
+  "testes": 496,
   "workflows": 14,
   "scripts": 351,
-  "docs_md": 183
+  "docs_md": 189
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -341,6 +341,10 @@
   "e2e/contacts-rapport.spec.ts": {
    "arquivos": 1,
    "linhas": 76
+  },
+  "e2e/contato-carnegie.spec.ts": {
+   "arquivos": 1,
+   "linhas": 28
   },
   "e2e/gap-modules-smoke.spec.ts": {
    "arquivos": 1,

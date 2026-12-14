@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 495,
+ "total": 496,
  "por_tipo": {
   "contrato": 63,
-  "e2e": 12,
+  "e2e": 13,
   "pytest": 25,
   "unit": 392
  },
@@ -31,7 +31,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 6
+   "arquivos": 7
   }
  ],
  "arquivos": [
@@ -41,6 +41,13 @@
    "linhas": 76,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "e2e/contato-carnegie.spec.ts",
+   "tipo": "e2e",
+   "linhas": 28,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "e2e/gap-modules-smoke.spec.ts",

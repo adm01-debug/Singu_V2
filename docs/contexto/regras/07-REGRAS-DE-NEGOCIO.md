@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86a71df545` · branch `main` · 2026-12-14 01:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6ffc17c5e` · branch `main` · 2026-12-14 02:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6505,7 +6505,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5229 testes em 451 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5231 testes em 452 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6809,7 +6809,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
 | `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
-| … +151 linhas — lista completa em `context.json` | | |
+| … +152 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

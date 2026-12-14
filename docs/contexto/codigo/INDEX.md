@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `86a71df5454a84fdda271b74600c2f75781c21c2` (2026-12-14T01:20:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6ffc17c5eac0e64cd7271a360a5a3d7cc5a6bb7` (2026-12-14T01:53:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2800), SQL (1497), Markdown (183), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2801), SQL (1497), Markdown (189), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4930 |
-| arquivos_codigo | 3030 |
-| linhas_codigo | 529474 |
+| arquivos_total | 4937 |
+| arquivos_codigo | 3031 |
+| linhas_codigo | 529502 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -48,10 +48,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 589 |
 | migrations | 1284 |
 | cron_jobs | 59 |
-| testes | 495 |
+| testes | 496 |
 | workflows | 14 |
 | scripts | 351 |
-| docs_md | 183 |
+| docs_md | 189 |
 
 ## Onde ficam as coisas
 - telas: src/pages (156)
@@ -533,8 +533,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 35917 nós · 58291 arestas · 3648 comunidades · grafo do commit `86a71df5`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), lucide-react (380), Iniciado e parado no meio (360) (360), functions/_shared/auth.ts (356), ref_lib (353), ref_types (347), framer-motion (307), react-router-dom (281), date-fns (274), react (273), ref_hooks (267)
+- 36241 nós · 58709 arestas · 3716 comunidades · grafo do commit `e6ffc17c`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (522), ref_components (403), ref_lib (379), Iniciado e parado no meio (360) (360), ref_types (355), functions/_shared/auth.ts (343), react (320), date-fns (318), react-router-dom (290), framer-motion (289)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -674,10 +674,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/postmortem-template.md` — Post-Mortem — {Título do Incidente} (96 linhas)
 - `docs/prod-readiness.md` — Prod Readiness ? Singu_V2 (327 linhas)
 - `docs/ux_improvement_strategy.md` (73 linhas)
-- subpastas de docs/: docs/adr (26), docs/auditoria (21), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1)
+- subpastas de docs/: docs/auditoria (27), docs/adr (26), docs/lacunas (17), docs/estado (13), docs/qa (8), docs/agentes (5), docs/contexto (3), docs/dr (2), docs/dr-drills (2), docs/incidents (2), docs/runbooks (2), docs/arquivo (1), docs/ci (1), docs/pendencias (1), docs/perf (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `e6ffc17` chore(e2e): jornada logada do painel de Carnegie no contato (#787)
+- 2026-12-14 `a171abd` docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)
 - 2026-12-14 `86a71df` feat(contato): painel de Carnegie na aba Comportamental do contato (#784)
 - 2026-12-14 `34efdd0` fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)
 - 2026-12-13 `81a5cd7` fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)
@@ -691,8 +693,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `55f7a95` feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)
 - 2026-12-13 `402a58c` feat: admin vê auditoria de parentes de contato (LGPD) (#768)
 - 2026-12-13 `bf1e388` fix(banco): interação do Zapp acha o contato sem o nono dígito (#763)
-- 2026-12-13 `38a8898` fix(ci): destrava a main — CORS do pixel, contrato do webhook Evolution e typecheck (#760)
-- 2026-12-13 `153d53d` feat(singu): telefone do contato abre a central Hello (rebuild da #700) (#758)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(e2e): jornada logada do painel de Carnegie no contato (#787)",
+   "docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)",
    "feat(contato): painel de Carnegie na aba Comportamental do contato (#784)",
    "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)",
-   "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)",
-   "fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)",
-   "fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)"
+   "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)"
   ]
  },
  "pr_template": null,

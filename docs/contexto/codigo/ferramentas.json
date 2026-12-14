@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2800)",
+   "TypeScript (2801)",
    "SQL (1497)",
-   "Markdown (183)",
+   "Markdown (189)",
    "Shell (151)",
    "JavaScript (150)",
    "Python (81)",
@@ -905,12 +905,12 @@
  ],
  "docs_em_subpastas": [
   {
-   "pasta": "docs/adr",
-   "arquivos_md": 26
+   "pasta": "docs/auditoria",
+   "arquivos_md": 27
   },
   {
-   "pasta": "docs/auditoria",
-   "arquivos_md": 21
+   "pasta": "docs/adr",
+   "arquivos_md": 26
   },
   {
    "pasta": "docs/lacunas",
