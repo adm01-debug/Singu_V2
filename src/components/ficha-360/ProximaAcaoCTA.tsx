@@ -13,7 +13,6 @@ import {
   Copy,
   ChevronDown,
   ChevronUp,
-  AlertTriangle,
   X,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -195,11 +194,6 @@ function ContactProximaAcaoCTA({ contactId, contactName }: Props) {
   const channel = channelMeta[nextAction.channel] ?? { label: nextAction.channel, Icon: Mail };
   const urgency = urgencyMeta[nextAction.urgency] ?? urgencyMeta.medium;
   const ChannelIcon = channel.Icon;
-  const suggestedChannel = bestTime?.suggested_channel;
-  const channelMismatch =
-    suggestedChannel && suggestedChannel !== nextAction.channel
-      ? channelMeta[suggestedChannel]?.label ?? suggestedChannel
-      : null;
 
   return (
     <Card variant="outlined">
@@ -232,12 +226,6 @@ function ContactProximaAcaoCTA({ contactId, contactName }: Props) {
               {typeof bestTime?.success_rate === 'number' && (
                 <p className="text-xs text-muted-foreground mt-0.5">
                   Taxa de resposta histórica: {Math.round(bestTime.success_rate)}%
-                </p>
-              )}
-              {channelMismatch && (
-                <p className="text-xs text-warning mt-1 flex items-center gap-1">
-                  <AlertTriangle className="w-3 h-3" />
-                  Canal sugerido pelo histórico: {channelMismatch}
                 </p>
               )}
             </div>

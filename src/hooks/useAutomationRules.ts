@@ -246,15 +246,20 @@ export function useAutomationRules() {
       if (error) throw error;
       const failed = Number((data as { failed?: number } | null)?.failed ?? 0);
       const evaluated = Number((data as { evaluated?: number } | null)?.evaluated ?? 0);
+      const skipped = Number((data as { skipped?: number } | null)?.skipped ?? 0);
+      const executadas = Math.max(0, evaluated - skipped);
       if (failed > 0) {
-        toast.warning(`${evaluated} automação(ões) executada(s), ${failed} com erro.`);
-      } else if (evaluated > 0) {
-        toast.success(`${evaluated} automação(ões) executada(s).`);
+        toast.warning(`${executadas} automação(ões) executada(s), ${failed} com erro.`);
+      } else if (executadas > 0) {
+        toast.success(`${executadas} automação(ões) executada(s).`);
+      } else if (skipped > 0) {
+        // MARK-002: a regra casou, mas já rodou para este contato na janela.
+        toast.info(`${skipped} automação(ões) não repetida(s): já rodaram nas últimas horas.`);
       } else {
         toast.info('Nenhuma automação disparou para este contato.');
       }
       await fetchRules();
-      return data as { evaluated?: number; failed?: number } | null;
+      return data as { evaluated?: number; failed?: number; skipped?: number } | null;
     } catch (e: unknown) {
       toast.error('Erro ao executar automações: ' + parseApiError(e));
       return null;

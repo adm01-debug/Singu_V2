@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Keyboard, X, PlayCircle } from 'lucide-react';
 import { useIntelTour } from '@/hooks/useIntelTour';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface Shortcut {
   keys: string[];
@@ -29,6 +30,7 @@ const SHORTCUTS: Shortcut[] = [
 export const KeyboardMapOverlay = () => {
   const [open, setOpen] = useState(false);
   const { reopen: reopenTour } = useIntelTour();
+  const trapRef = useFocusTrap<HTMLDivElement>({ active: open, onEscape: () => setOpen(false) });
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -39,11 +41,6 @@ export const KeyboardMapOverlay = () => {
       if (!open && !isInput && (e.key === '?' || (e.key === '/' && e.shiftKey))) {
         e.preventDefault();
         setOpen(true);
-        return;
-      }
-      if (open && e.key === 'Escape') {
-        e.preventDefault();
-        setOpen(false);
       }
     };
     window.addEventListener('keydown', handler);
@@ -61,6 +58,8 @@ export const KeyboardMapOverlay = () => {
       onClick={() => setOpen(false)}
     >
       <div
+        ref={trapRef}
+        tabIndex={-1}
         className="intel-card intel-corner-frame max-w-md w-full p-4 bg-[hsl(var(--intel-surface-1))]"
         onClick={(e) => e.stopPropagation()}
       >

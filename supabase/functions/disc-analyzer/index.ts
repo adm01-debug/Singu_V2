@@ -247,7 +247,7 @@ Deno.serve(async (req) => {
           stress_primary: analysisResult.stressPrimary,
           stress_secondary: analysisResult.stressSecondary,
           confidence: analysisResult.confidence,
-          analysis_source: "ai_analysis",
+          analysis_source: "ai",
           detected_keywords: [],
           detected_phrases: [],
           behavior_indicators: analysisResult.behaviorIndicators,

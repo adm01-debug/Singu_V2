@@ -45,6 +45,7 @@ const ENTITY_LABELS: Record<string, string> = {
   interactions: 'Interações',
   alerts: 'Alertas',
   automation_rules: 'Automações',
+  contact_relatives: 'Parentes de Contato',
 };
 
 const PERIOD_OPTIONS = [
@@ -120,7 +121,33 @@ export default function AdminAuditTrail() {
         created_at: row.created_at ?? '',
       }));
 
-      return [...auditEntries, ...syncEntries].sort((a, b) =>
+      // contact_relatives_audit: trigger próprio (LGPD — dados de parentes). Visível para
+      // admin via policy dedicada; não vive em audit_log, por isso entra como fonte à parte.
+      let relativesQuery = supabase
+        .from('contact_relatives_audit')
+        .select('id, relative_id, change_type, old_data, new_data, user_id, changed_at')
+        .order('changed_at', { ascending: false })
+        .limit(400);
+      if (actionFilter !== 'all' && actionFilter !== 'EXTERNAL_SYNC') {
+        relativesQuery = relativesQuery.eq('change_type', actionFilter);
+      }
+      if (periodFilter !== 'all') {
+        relativesQuery = relativesQuery.gte('changed_at', subDays(new Date(), Number(periodFilter)).toISOString());
+      }
+      const { data: relativesData } = await relativesQuery;
+
+      const relativesEntries: AuditEntry[] = (relativesData || []).map((row) => ({
+        id: `relative-${row.id}`,
+        entity_type: 'contact_relatives',
+        entity_id: row.relative_id ?? '',
+        action: row.change_type,
+        old_data: row.old_data as Record<string, unknown> | null,
+        new_data: row.new_data as Record<string, unknown> | null,
+        user_id: row.user_id ?? '',
+        created_at: row.changed_at ?? '',
+      }));
+
+      return [...auditEntries, ...syncEntries, ...relativesEntries].sort((a, b) =>
         b.created_at.localeCompare(a.created_at),
       );
     },

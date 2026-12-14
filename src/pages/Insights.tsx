@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { SEOHead } from '@/components/seo/SEOHead';
@@ -41,8 +42,19 @@ interface AIInsight {
   confidence: number; actionable: boolean; contact_id?: string; priority: string;
 }
 
+const ABAS = ['insights', 'compatibility', 'carnegie', 'carteira-parada'] as const;
+
 const Insights = () => {
   usePageTitle('Insights');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const abaParam = searchParams.get('tab');
+  const abaAtiva = ABAS.find((a) => a === abaParam) ?? 'insights';
+  const trocarAba = (aba: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (aba === 'insights') next.delete('tab');
+    else next.set('tab', aba);
+    setSearchParams(next, { replace: true });
+  };
   const { user } = useAuth();
   const accessibleToast = useAccessibleToast();
   const queryClient = useQueryClient();
@@ -157,7 +169,7 @@ const Insights = () => {
       <Header title="Insights com IA" subtitle="Análise inteligente dos seus relacionamentos e interações" hideBack />
       <div className="p-6 space-y-6">
         <SmartBreadcrumbs />
-        <Tabs defaultValue="insights" className="space-y-6">
+        <Tabs value={abaAtiva} onValueChange={trocarAba} className="space-y-6">
           <div className="flex items-center justify-between">
             <TabsList>
               <TabsTrigger value="insights" className="gap-2"><Sparkles className="w-4 h-4" />Insights IA</TabsTrigger>

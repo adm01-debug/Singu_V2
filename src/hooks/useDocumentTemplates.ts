@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import type { TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { parseApiError } from '@/lib/errorMessages';
+import { envioConfirmado, montarPayloadEnvio } from '@/lib/assinaturaDocumento';
 
 export interface DocumentTemplate {
   id: string;
@@ -186,33 +187,65 @@ export function useDocumentSignatures() {
       const expires_at = input.expires_in_days
         ? new Date(Date.now() + input.expires_in_days * 86_400_000).toISOString()
         : null;
+      const signatureId = crypto.randomUUID();
+      const documentId = crypto.randomUUID();
+      const signatureToken = `${crypto.randomUUID().replace(/-/g, '')}${crypto.randomUUID().replace(/-/g, '')}`;
+      const base = montarPayloadEnvio({
+        userId: user.id,
+        signatureId,
+        signatureToken,
+        origem: window.location.origin,
+        signerName: input.signer_name,
+        signerEmail: input.signer_email,
+        renderedHtml: input.rendered_html,
+        mergeData: input.merge_data,
+        templateId: input.template_id ?? null,
+        contactId: input.contact_id ?? null,
+        companyId: input.company_id ?? null,
+        expiresAt: expires_at,
+        documentId,
+      });
+      const { data: documento, error: erroDocumento } = await supabase
+        .from('documents')
+        .insert(base.documento)
+        .select('id')
+        .maybeSingle();
+      if (erroDocumento) throw erroDocumento;
+      if (!documento?.id) throw new Error('Falha ao registrar o documento');
       const [{ data, error }, { data: tpl }] = await Promise.all([
-        supabase.from('document_signatures').insert({
-          user_id: user.id,
-          template_id: input.template_id ?? null,
-          contact_id: input.contact_id ?? null,
-          company_id: input.company_id ?? null,
-          signer_name: input.signer_name,
-          signer_email: input.signer_email,
-          rendered_html: input.rendered_html,
-          merge_data: input.merge_data,
-          expires_at,
-        } as TablesInsert<'document_signatures'>).select().maybeSingle(),
+        supabase.from('document_signatures').insert(base.assinatura).select().maybeSingle(),
         input.template_id
           ? supabase.from('document_templates').select('usage_count').eq('id', input.template_id).maybeSingle()
           : Promise.resolve({ data: null, error: null }),
       ]);
-      if (error) throw error;
+      if (error) {
+        // Sem assinatura o documento registrado acima não serve para nada.
+        void (async () => { try { await supabase.from('documents').delete().eq('id', documentId).eq('user_id', user.id); } catch (e) { logger.error('document cleanup failed:', e); } })();
+        throw error;
+      }
       if (!data) throw new Error("Falha ao registrar assinatura");
       if (tpl && input.template_id) {
         const templateId = input.template_id;
         void (async () => { try { await supabase.from('document_templates').update({ usage_count: (tpl.usage_count ?? 0) + 1 }).eq('user_id', user.id).eq('id', templateId); } catch (e) { logger.error('template usage_count update failed:', e); } })();
       }
-      return data as unknown as DocumentSignature;
+      // VEND-024: o toast só pode dizer "enviado" quando o provedor confirmou.
+      const { data: entrega } = await supabase.functions.invoke('send-signature-email', {
+        body: { signatureId },
+      });
+      qc.invalidateQueries({ queryKey: ['documents'], exact: false });
+      return {
+        signature: data as unknown as DocumentSignature,
+        link: base.link,
+        emailSent: envioConfirmado(entrega as { ok?: boolean } | null),
+      };
     },
-    onSuccess: () => {
+    onSuccess: (resultado) => {
       qc.invalidateQueries({ queryKey: ['document_signatures'] });
-      toast.success('Documento enviado para assinatura');
+      if (resultado.emailSent) {
+        toast.success(`Documento enviado para ${resultado.signature.signer_email}`);
+      } else {
+        toast.warning('Link de assinatura gerado, mas o e-mail não saiu. Copie o link na lista e envie ao signatário.');
+      }
     },
     onError: (e: Error) => toast.error(parseApiError(e)),
   });

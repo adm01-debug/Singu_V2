@@ -4,6 +4,7 @@ import {
   LayoutDashboard, Building2, Users, MessageSquare, Lightbulb, Settings,
   Zap, LogOut, CalendarDays, Bell, ChevronDown, BarChart3, Share2,
   PackagePlus, ListChecks, RefreshCw, FileDown, FolderKanban, Shuffle, CalendarCheck, Wrench, Handshake, FileText, BellRing, DatabaseZap, FileBarChart, Workflow, MapPin, PanelLeftClose, PanelLeft, Kanban, Trophy, CheckSquare, Globe, ListFilter, BrainCircuit, LifeBuoy, BookOpen, Copy, Shield, Star, Target, Gauge, Brain, Megaphone, Activity, Sparkles, UserPlus, History, Bot, KeyRound, ShieldCheck, FileWarning, MessageSquareCheck, Layers, Database, Truck, CalendarClock, Building, Factory, BadgeDollarSign, Briefcase, ClipboardCheck, Inbox,
+  GitMerge,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -87,6 +88,7 @@ const navSections = [
       { title: "Central de notificações", url: "/central-notificacoes", icon: BellRing },
       { title: "Carteira em lote", url: "/carteira-lote", icon: Layers },
       { title: "Qualidade do cadastro", url: "/qualidade-cadastro", icon: DatabaseZap },
+      { title: "Deduplicação", url: "/deduplicacao", icon: GitMerge },
       { title: "Avaliação de parceiros", url: "/avaliacao-parceiros", icon: Truck },
       { title: "Otimização de territórios", url: "/territory-optimization", icon: MapPin },
       { title: "Rodízio", url: "/rodizio", icon: Users },

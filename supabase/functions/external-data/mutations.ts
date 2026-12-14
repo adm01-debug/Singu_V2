@@ -1,5 +1,5 @@
 import { jsonError, jsonOk } from "../_shared/auth.ts";
-import { enforceTenantIdentity, getRelationScope } from "../_shared/tenant-guard.ts";
+import { enforceTenantIdentity, getRelationScope, stripTenantIdentity } from "../_shared/tenant-guard.ts";
 import { assertVersionMatch } from "../_shared/version-guard.ts";
 import { databaseWriteError } from "../_shared/write-error.ts";
 import type { tracedLogger } from "../_shared/tracing.ts";
@@ -34,12 +34,17 @@ async function insertRecord(context: MutationContext): Promise<Response> {
       return jsonError('Forbidden', 403, req);
     }
   }
-  const safeRecord = isSvc || relationScope
+  // Tabela filha: o vínculo com o pai já foi checado, mas o dono do registro
+  // também é decidido no servidor (A-014) — `created_by`/`user_id` vindos do
+  // cliente viram o próprio usuário autenticado.
+  const safeRecord = isSvc
     ? (record as Record<string, unknown>)
-    : {
-        ...(enforceTenantIdentity(record, userId) as Record<string, unknown>),
-        user_id: userId,
-      };
+    : relationScope
+      ? (enforceTenantIdentity(record, userId) as Record<string, unknown>)
+      : {
+          ...(enforceTenantIdentity(record, userId) as Record<string, unknown>),
+          user_id: userId,
+        };
   const { data, error } = await client.from(table).insert(safeRecord).select().single();
   if (error) return databaseWriteError(error, req);
   await logAudit(userId, table, 'insert', 'success', { id: (data as { id?: string } | null)?.id ?? null });
@@ -78,9 +83,21 @@ async function updateRecord(context: MutationContext): Promise<Response> {
   // qualquer uma; a policy FOR ALL decide. Injetar/filtrar user_id aqui reescreveria
   // o dono da linha e esconderia as 53 mil linhas herdadas.
   const rlsDecide = USER_RLS_READ_ONLY_TABLES.has(table);
+  // A-014: dono do registro não é campo de tela. Nos ramos em que o payload
+  // passava direto, um update conseguia trocar `user_id`/`owner_id`/`created_by`
+  // de um registro acessível. Fora do service role a chave é descartada, então
+  // a linha mantém o dono atual (inclusive as herdadas, com dono nulo).
   const safeUpdates = (
-    isSvc || relationScope || rlsDecide ? updates : enforceTenantIdentity(updates, userId)
+    isSvc
+      ? updates
+      : relationScope || rlsDecide
+        ? stripTenantIdentity(updates as Record<string, unknown>)
+        : enforceTenantIdentity(updates, userId)
   ) as Record<string, unknown>;
+  if (!isSvc && Object.keys(safeUpdates).length === 0) {
+    await logAudit(userId, table, 'update', 'denied', { id, reason: 'only_tenant_fields' });
+    return jsonError('Nenhum campo editável no update', 400, req);
+  }
   let q = client.from(table).update(safeUpdates).eq('id', id);
   if (!isSvc && !relationScope && !rlsDecide) q = q.eq('user_id', userId);
   if (relationScope && authorizedRelationId) {
@@ -124,8 +141,16 @@ async function updateRecordWithVersion(context: MutationContext): Promise<Respon
   }
   const rlsDecide = USER_RLS_READ_ONLY_TABLES.has(table);
   const safeUpdates = (
-    isSvc || relationScope || rlsDecide ? updates : enforceTenantIdentity(updates, userId)
+    isSvc
+      ? updates
+      : relationScope || rlsDecide
+        ? stripTenantIdentity(updates as Record<string, unknown>)
+        : enforceTenantIdentity(updates, userId)
   ) as Record<string, unknown>;
+  if (!isSvc && Object.keys(safeUpdates).length === 0) {
+    await logAudit(userId, table, 'update', 'denied', { id, version, reason: 'only_tenant_fields' });
+    return jsonError('Nenhum campo editável no update', 400, req);
+  }
   let q = client.from(table).update(safeUpdates).eq('id', id).eq('version', version);
   if (!isSvc && !relationScope && !rlsDecide) q = q.eq('user_id', userId);
   if (relationScope && authorizedRelationId) {

@@ -3,6 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useAuth } from './useAuth';
 import { parseApiError } from '@/lib/errorMessages';
+import { logger } from '@/lib/logger';
+import { montarForecastsDoPeriodo, somarGanhosDoPeriodo, type NegocioDoPipeline, type PeriodoForecast } from '@/lib/forecastPipeline';
 
 export type ForecastCategory = "commit" | "best_case" | "pipeline" | "omitted";
 
@@ -97,20 +99,94 @@ export function useCurrentPeriod(type: "month" | "quarter" = "month") {
   });
 }
 
+// FNC-024: negócios do pipeline viram linhas de deal_forecasts.
+// Sem isto a tela de Forecasting fica vazia para sempre: deal_forecasts só era
+// gravada pela análise de IA, que por sua vez só recebia o que já estava lá.
+export function useSyncPeriodDeals() {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (periodId: string) => {
+      if (!user) throw new Error("Não autenticado");
+      const { data: periodo, error: erroPeriodo } = await supabase
+        .from("forecast_periods")
+        .select("id, period_start, period_end")
+        .eq("id", periodId)
+        .eq("user_id", user.id)
+        .maybeSingle<PeriodoForecast>();
+      if (erroPeriodo) throw erroPeriodo;
+      if (!periodo) throw new Error("Período de forecast não encontrado");
+
+      const { data: negocios, error: erroNegocios } = await supabase
+        .from("deals")
+        .select("id, titulo, valor, status, pipeline_stage, probabilidade, previsao_fechamento, contact_id, company_id, updated_at, closed_at")
+        .eq("user_id", user.id)
+        .gte("previsao_fechamento", periodo.period_start)
+        .lte("previsao_fechamento", periodo.period_end);
+      if (erroNegocios) throw erroNegocios;
+
+      const linhas = montarForecastsDoPeriodo({
+        userId: user.id,
+        periodo,
+        negocios: (negocios ?? []) as NegocioDoPipeline[],
+      });
+      if (linhas.length === 0) return 0;
+
+      // O índice único é (deal_id, period_id): reexecutar atualiza em vez de duplicar.
+      const { error: erroUpsert } = await supabase
+        .from("deal_forecasts")
+        .upsert(linhas, { onConflict: "deal_id,period_id" });
+      if (erroUpsert) throw erroUpsert;
+
+      // actual_won_amount não era escrito por ninguém: attainment e gap ficavam zerados.
+      const ganhos = somarGanhosDoPeriodo((negocios ?? []) as NegocioDoPipeline[], periodo);
+      const { error: erroGanhos } = await supabase
+        .from("forecast_periods")
+        .update({ actual_won_amount: ganhos, updated_at: new Date().toISOString() })
+        .eq("id", periodo.id)
+        .eq("user_id", user.id);
+      if (erroGanhos) throw erroGanhos;
+
+      return linhas.length;
+    },
+    onSuccess: (total) => {
+      qc.invalidateQueries({ queryKey: ["deal-forecasts"] });
+      qc.invalidateQueries({ queryKey: ["forecast-snapshots"] });
+      toast.success(
+        total > 0
+          ? `${total} ${total === 1 ? "negócio carregado" : "negócios carregados"} no período`
+          : "Nenhum negócio aberto com previsão de fechamento neste período",
+      );
+    },
+    onError: (e: Error) => toast.error(parseApiError(e)),
+  });
+}
+
 export function useCreatePeriod() {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const syncDeals = useSyncPeriodDeals();
   return useMutation({
     mutationFn: async (type: "month" | "quarter") => {
       if (!user) throw new Error("Não autenticado");
       const { data, error } = await supabase.rpc("seed_forecast_period", { _user_id: user.id, _type: type });
       if (error) throw error;
-      return data as string;
+      const periodId = data as string;
+      // O período nasce já com os negócios do pipeline; se o pipeline estiver
+      // vazio isso não é erro, só não há o que carregar.
+      try {
+        await syncDeals.mutateAsync(periodId);
+      } catch (e) {
+        logger.error("falha ao carregar negócios do pipeline no período:", e);
+      }
+      return periodId;
     },
-    onSuccess: () => {
+    onSuccess: (periodId) => {
       qc.invalidateQueries({ queryKey: ["forecast-periods"] });
       qc.invalidateQueries({ queryKey: ["forecast-current-period"] });
+      qc.invalidateQueries({ queryKey: ["deal-forecasts"] });
       toast.success("Período criado");
+      return periodId;
     },
     onError: (e: Error) => toast.error(parseApiError(e)),
   });

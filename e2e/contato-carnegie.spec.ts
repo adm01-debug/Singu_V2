@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test';
+import { loginWithTestUser, requireTestCredentials } from './support/auth';
+import { openContactsTable, requireContactRows } from './support/contacts';
+
+// Jornada só de leitura: o painel de Carnegie da aba Comportamental do contato
+// (PR #784) e o atalho "Ver Todos" que abre a aba Carnegie de /insights.
+test.describe('Contato: painel de Princípios de Carnegie', () => {
+  test.beforeEach(async ({ page }) => {
+    requireTestCredentials();
+    await loginWithTestUser(page);
+    await openContactsTable(page);
+  });
+
+  test('aparece na aba Comportamental e o "Ver Todos" abre a aba Carnegie', async ({ page }) => {
+    await requireContactRows(page);
+    await page.locator('tbody tr').first().getByRole('link').first().click();
+    await expect(page).toHaveURL(/\/contatos\/[0-9a-f-]{36}/);
+
+    await page.getByRole('tab', { name: 'Comportamental' }).click();
+    await expect(page.getByText('Princípios de Carnegie', { exact: true })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Calor Humano').first()).toBeVisible();
+
+    await page.getByRole('link', { name: /Ver Todos/ }).click();
+    await expect(page).toHaveURL(/\/insights\?tab=carnegie/);
+    await expect(page.getByRole('tab', { name: 'Carnegie' })).toHaveAttribute('aria-selected', 'true');
+  });
+});
