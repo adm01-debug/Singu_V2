@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `924853f8b87195da605165276722226e2f7eb86b` (2026-12-14T09:15:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4572c788d58ee354727204e8d33613dbb342947a` (2026-12-14T09:24:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4921 |
 | arquivos_codigo | 3010 |
-| linhas_codigo | 527143 |
+| linhas_codigo | 527180 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -388,7 +388,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `intent-tracker` (verify_jwt=false) — tabelas: contacts, intent_signals, intent_tracking_pixels; chamada por 0 arquivo(s) do front
 - `lead-score-cron` (verify_jwt=false) — tabelas: interactions, lead_score_recompute_queue; chamada por 0 arquivo(s) do front, por SQL/cron
 - `lead-score-threshold-runner` — tabelas: alerts, contacts, lead_score_threshold_automations, lead_score_threshold_log, tasks; chamada por 0 arquivo(s) do front
-- `lead-scorer` — tabelas: contacts, intent_signals, interactions, lead_score_recompute_queue, lead_score_rules, lead_score_thresholds, lead_scores; chamada por 1 arquivo(s) do front
+- `lead-scorer` — tabelas: contacts, intent_signals, interactions, lead_score_config, lead_score_recompute_queue, lead_score_rules, lead_score_thresholds, lead_scores; chamada por 1 arquivo(s) do front
 - `lux-trigger` — tabelas: lux_intelligence, lux_webhook_config; chamada por 1 arquivo(s) do front
 - `lux-webhook` (verify_jwt=false) — tabelas: contacts, lux_intelligence; chamada por 0 arquivo(s) do front
 - `mcp-server` (verify_jwt=false) — tabelas: companies, connection_configs, contacts, deals, intent_scores, interactions, mcp_tool_calls; chamada por 0 arquivo(s) do front
@@ -531,8 +531,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36160 nós · 58535 arestas · 3676 comunidades · grafo do commit `924853f8`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_hooks (503), ref_integrations (483), ref_components (448), Iniciado e parado no meio (360) (360), ref_lib (342), ref_types (325), framer-motion (304), react-router-dom (290), react (283), date-fns (275)
+- 36164 nós · 58543 arestas · 3758 comunidades · grafo do commit `4572c788`
+- comunidades maiores: @tanstack/react-query (741), Implementado OK (729) (730), ref_hooks (716), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_types (401), functions/_shared/auth.ts (371), Iniciado e parado no meio (360) (360), ref_lib (330), ref_components (318), react-router-dom (306), framer-motion (298), date-fns (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -676,6 +676,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `4572c78` fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)
 - 2026-12-14 `924853f` feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)
 - 2026-12-14 `bc9f819` feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)
 - 2026-12-14 `11787fe` fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)
@@ -690,7 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `fb6e603` fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)
 - 2026-12-13 `3226cc3` fix(meu-dia): lembrete sem empresa passa a gravar em reminders (#777)
 - 2026-12-13 `c4a3515` feat(relatorios): agenda cron diario da edge relatorios-agendados (#773)
-- 2026-12-13 `ea4fda6` infra: agenda os crons de homologação de fornecedor/transportadora (#769)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "924853f8b87195da605165276722226e2f7eb86b",
+  "commit": "4572c788d58ee354727204e8d33613dbb342947a",
   "branch": "main",
-  "data_commit": "2026-12-14T09:15:19-03:00",
+  "data_commit": "2026-12-14T09:24:38-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "4572c78",
+    "data": "2026-12-14",
+    "assunto": "fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)"
+   },
    {
     "sha": "924853f",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "9a97e2b",
     "data": "2026-12-13",
     "assunto": "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)"
-   },
-   {
-    "sha": "210a743",
-    "data": "2026-12-13",
-    "assunto": "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)"
    }
   ],
   "arquivos_mudados_7d": 1359,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4921,
   "arquivos_codigo": 3010,
-  "linhas_codigo": 527143,
+  "linhas_codigo": 527180,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 38803
+   "linhas": 38840
   },
   "tailwind.config.ts": {
    "arquivos": 1,

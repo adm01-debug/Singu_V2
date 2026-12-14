@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `924853f8b8` · branch `main` · 2026-12-14 12:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4572c788d5` · branch `main` · 2026-12-14 12:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5000,7 +5000,11 @@ _nenhum item encontrado_
   ```
   switch (a.trigger_type) { case 'grade_reached': if (!a.grade_target || !p.to_grade) return false; return p.to_grade === a.grade_target && p.from_grade !== a.grade_target; case 'grade_dropped': if (!a.grade_target || !p.to_grade) return false; return ( (GRADE_RANK[p.to_grade] ?? -1) < (GRADE_RANK[a.grade_target] ?? -1) && (GRADE_RANK[p.from_grade ?? ''] ?? -1) >= (GRADE_RANK[a.grade_target] ?? -1) ); case 'score_above': if (a.score_target == null) return false; return p.to_score >= a.score_target …
   ```
-- **computeForContact(supabase: ScoringClient, userId: string, contactId: string, rules: Rule[], thresholds: Threshold[],)** — `supabase/functions/lead-scorer/index.ts`
+- **weightedTotal(dim: Record<string, number>, weights: Weights)** — `supabase/functions/lead-scorer/index.ts`
+  ```
+  const sum = weights.fit + weights.engagement + weights.intent + weights.relationship; if (sum <= 0) return (dim.fit + dim.engagement + dim.intent + dim.relationship) / 4; return ( dim.fit * weights.fit + dim.engagement * weights.engagement + dim.intent * weights.intent + dim.relationship * weights.relationship ) / sum;
+  ```
+- **computeForContact(supabase: ScoringClient, userId: string, contactId: string, rules: Rule[], thresholds: Threshold[], weights: Weights,)** — `supabase/functions/lead-scorer/index.ts`
   ```
   const now = Date.now(); const since60d = new Date(now - 60 * DAY_MS).toISOString(); const ruleMap = new Map(rules.filter(r => r.active).map(r => [`${r.dimension}:${r.signal_key}`, r])); const dimScores: Record<string, number> = { fit: 0, engagement: 0, intent: 0, relationship: 0 }; // Parallelize all 4 independent reads const reads = await Promise.all([ supabase.from('contacts') .select('id, email, phone, role_title, company_id, relationship_score') .eq('id', contactId).eq('user_id', userId).may …
   ```

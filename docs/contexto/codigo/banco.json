@@ -51678,7 +51678,9 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "lead-scorer"
+   ],
    "triggers": [
     "update_lead_score_config_updated_at"
    ],
