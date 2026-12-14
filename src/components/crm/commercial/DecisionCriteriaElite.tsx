@@ -10,12 +10,10 @@ import {
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 
 
 import { motion } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useContactBehavior } from '@/hooks/useContactBehavior';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -33,23 +31,21 @@ const CRITERIA_ICONS: Record<string, typeof Target> = {
   default: Target
 };
 
+// A tela que grava os criterios e a aba Comportamental > Decisao
+// (`DecisionMakingSubTab`), que escreve em `contact_decision_making`. A tabela
+// `decision_criteria`, que este card lia antes, nao tem escritor no sistema:
+// por isso o card ficava eternamente em "Critérios não detectados".
 export function DecisionCriteriaElite({ contactId }: Props) {
-  const { data: criteria, isLoading } = useQuery({
-    queryKey: ['decision-criteria-elite', contactId],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('decision_criteria')
-        .select('id, contact_id, created_at, criteria_type, detected_from, how_to_address, name, priority, updated_at, user_id')
-        .eq('contact_id', contactId)
-        .order('priority', { ascending: false })
-        .limit(50);
-      
-      if (error) throw error;
-      return data;
-    },
-    staleTime: 5 * 60_000,
-    refetchOnWindowFocus: false,
-  });
+  const { decision, isLoading } = useContactBehavior(contactId);
+  const criteria = (decision?.decision_criteria ?? [])
+    .map((name, index) => ({
+      id: `${index}-${name}`,
+      name,
+      criteria_type: 'default',
+      how_to_address: null as string | null,
+      priority: 5,
+    }))
+    .reverse();
 
   if (isLoading) {
     return <div className="h-48 flex items-center justify-center animate-pulse bg-muted/20 rounded-xl" />;
@@ -60,8 +56,8 @@ export function DecisionCriteriaElite({ contactId }: Props) {
       <Card className="border-dashed">
         <CardContent className="py-8 text-center">
           <Target className="h-8 w-8 text-muted-foreground/30 mx-auto mb-2" />
-          <p className="text-sm font-medium">Critérios não detectados</p>
-          <p className="text-xs text-muted-foreground">A análise de conversas revelará o que é vital para o fechamento.</p>
+          <p className="text-sm font-medium">Critérios não informados</p>
+          <p className="text-xs text-muted-foreground">Cadastre na aba Comportamental › Decisão, no campo de critérios, para ver a prioridade aqui.</p>
         </CardContent>
       </Card>
     );
@@ -76,7 +72,7 @@ export function DecisionCriteriaElite({ contactId }: Props) {
           </div>
           <div>
             <h3 className="text-sm font-bold">Critérios de Decisão</h3>
-            <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Algoritmo de Priorização</p>
+            <p className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Prioridade na decisão</p>
           </div>
         </div>
         <BrainCircuit className="h-4 w-4 text-primary/40" />
@@ -85,7 +81,9 @@ export function DecisionCriteriaElite({ contactId }: Props) {
       <div className="grid gap-3">
         {criteria.map((item, index) => {
           const Icon = CRITERIA_ICONS[item.criteria_type.toLowerCase()] || CRITERIA_ICONS.default;
-          const priorityLevel = (item.priority || 1) * 10; // Assuming priority is 1-10
+          // A origem (aba Comportamental) guarda uma lista de criterios sem peso;
+          // o que existe de real e a ordem em que foram cadastrados.
+          const rank = index + 1;
 
           return (
             <motion.div
@@ -99,8 +97,8 @@ export function DecisionCriteriaElite({ contactId }: Props) {
                   <div className="flex items-start gap-4">
                     <div className={cn(
                       "p-2.5 rounded-xl transition-colors",
-                      priorityLevel > 70 ? "bg-red-500/10 text-red-600" :
-                      priorityLevel > 40 ? "bg-orange-500/10 text-orange-600" :
+                      rank === 1 ? "bg-red-500/10 text-red-600" :
+                      rank === 2 ? "bg-orange-500/10 text-orange-600" :
                       "bg-blue-500/10 text-blue-600"
                     )}>
                       <Icon className="h-5 w-5" />
@@ -110,24 +108,8 @@ export function DecisionCriteriaElite({ contactId }: Props) {
                       <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold">{item.name}</h4>
                         <Badge variant="outline" className="text-[9px] uppercase tracking-tighter h-4">
-                          {item.criteria_type}
+                          Prioridade #{rank}
                         </Badge>
-                      </div>
-
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-[10px]">
-                          <span className="text-muted-foreground">Relevância na Decisão</span>
-                          <span className="font-bold">{priorityLevel}%</span>
-                        </div>
-                        <Progress 
-                          value={priorityLevel} 
-                          className={cn(
-                            "h-1.5",
-                            priorityLevel > 70 ? "[&>div]:bg-red-500" :
-                            priorityLevel > 40 ? "[&>div]:bg-orange-500" :
-                            "[&>div]:bg-blue-500"
-                          )} 
-                        />
                       </div>
 
                       {item.how_to_address && (
