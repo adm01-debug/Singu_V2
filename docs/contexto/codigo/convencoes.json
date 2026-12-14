@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)",
    "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)",
    "fix(meeting-summary): grava meeting_date com a data da interacao (#805)",
    "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)",
-   "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)",
-   "feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)"
+   "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)"
   ]
  },
  "pr_template": null,
