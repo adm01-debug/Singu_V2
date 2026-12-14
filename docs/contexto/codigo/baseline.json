@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "720c8053079d571468b3be57c2862241ce80772c",
+  "commit": "89809120055b2fdacbf6a55f843ad6873d9bcdc7",
   "branch": "main",
-  "data_commit": "2026-12-14T10:17:56-03:00",
+  "data_commit": "2026-12-14T10:46:17-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8980912",
+    "data": "2026-12-14",
+    "assunto": "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)"
+   },
+   {
+    "sha": "464de61",
+    "data": "2026-12-14",
+    "assunto": "feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)"
+   },
    {
     "sha": "720c805",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "98721bd",
     "data": "2026-12-13",
     "assunto": "feat(empresas): card de cobertura de redes sociais (#770)"
-   },
-   {
-    "sha": "55f7a95",
-    "data": "2026-12-13",
-    "assunto": "feat(barramento): Singu entrega a chave PIX ao Finance (kit 0.15.5 + despachante) [DDL] (#765)"
-   },
-   {
-    "sha": "402a58c",
-    "data": "2026-12-13",
-    "assunto": "feat: admin vê auditoria de parentes de contato (LGPD) (#768)"
    }
   ],
-  "arquivos_mudados_7d": 1357,
+  "arquivos_mudados_7d": 1360,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contact-detail",
-    "mudancas": 181
+    "mudancas": 182
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 52
+    "mudancas": 54
    },
    {
     "pasta": "src/components/ficha-360",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "docs/arquivo/functions-prod-only",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -235,11 +235,7 @@
    },
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/migration/functions/deploy-all.sh",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/routePermissions.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/migration/functions/deploy-all.sh",
     "mudancas": 6
    }
   ],
@@ -312,11 +312,11 @@
  "contagens": {
   "arquivos_total": 4921,
   "arquivos_codigo": 3010,
-  "linhas_codigo": 527016,
+  "linhas_codigo": 527321,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 110,
+  "itens_menu": 111,
   "modulos": 176,
   "componentes": 1293,
   "hooks": 517,
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1228,
-   "linhas": 175733
+   "linhas": 175812
   },
   "src/config": {
    "arquivos": 1,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 673,
-   "linhas": 87652
+   "linhas": 87878
   },
   "src/integrations": {
    "arquivos": 3,

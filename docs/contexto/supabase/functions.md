@@ -12,8 +12,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 |---|---|
 | código do repo | coleta atual |
 | cron | coleta atual |
-| triggers | coleta atual |
-| views | coleta atual |
+| triggers | coleta anterior |
+| views | coleta anterior |
 | outras funções | coleta atual |
 
 | função | args | retorno | linguagem | tipo | trigger fn | security definer | volatilidade | config | EXECUTE (roles API) | código | cron | triggers | banco | comentário |
@@ -354,8 +354,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | [public.find_duplicate_companies](functions/public/find_duplicate_companies__12ae32cb1ec02d01.sql) |  | `TABLE(cnpj text, cnt bigint, ids uuid[])` | sql | function |  | não | stable | search_path=public | authenticated, service_role | supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql |  |  |  |  |
 | [public.find_duplicate_companies_by_cnpj](functions/public/find_duplicate_companies_by_cnpj__12ae32cb1ec02d01.sql) |  | `integer` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | — |  |  |  |  |
 | [public.find_duplicate_companies_json](functions/public/find_duplicate_companies_json__392a67ea4728569f.sql) | `p_limit integer` | `jsonb` | plpgsql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  | Encontra empresas duplicadas por CNPJ ou razão social |
-| [public.find_duplicate_companies_v2](functions/public/find_duplicate_companies_v2__12ae32cb1ec02d01.sql) |  | `TABLE(cnpj text, count bigint, company_ids uuid[])` | plpgsql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  |  |
-| [public.find_duplicate_contacts](functions/public/find_duplicate_contacts__12ae32cb1ec02d01.sql) |  | `TABLE(email text, cnt bigint, ids uuid[])` | sql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  |  |
+| [public.find_duplicate_companies_v2](functions/public/find_duplicate_companies_v2__12ae32cb1ec02d01.sql) |  | `TABLE(cnpj text, count bigint, company_ids uuid[])` | plpgsql | function |  | não | stable | search_path=public | authenticated, service_role | src/hooks/useDedupEngine.ts |  |  |  |  |
+| [public.find_duplicate_contacts](functions/public/find_duplicate_contacts__12ae32cb1ec02d01.sql) |  | `TABLE(email text, cnt bigint, ids uuid[])` | sql | function |  | não | stable | search_path=public | authenticated, service_role | src/hooks/useDedupEngine.ts |  |  |  |  |
 | [public.find_duplicate_emails](functions/public/find_duplicate_emails__392a67ea4728569f.sql) | `p_limit integer` | `TABLE(email text, quantidade bigint, empresas jsonb)` | plpgsql | function |  | não | stable | search_path=public, pg_catalog | authenticated, service_role | supabase/migrations/20261206142000_resolve_overloads_ambiguos.sql |  |  |  | Encontra emails duplicados |
 | [public.find_duplicate_emails_contatos](functions/public/find_duplicate_emails_contatos__12ae32cb1ec02d01.sql) |  | `TABLE(email text, count bigint, contact_ids uuid[])` | sql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  |  |
 | [public.find_invalid_cnpjs](functions/public/find_invalid_cnpjs__12ae32cb1ec02d01.sql) |  | `TABLE(company_id uuid, name text, cnpj text, issue text)` | sql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  |  |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `720c8053079d571468b3be57c2862241ce80772c` (2026-12-14T10:17:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89809120055b2fdacbf6a55f843ad6873d9bcdc7` (2026-12-14T10:46:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,11 +36,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4921 |
 | arquivos_codigo | 3010 |
-| linhas_codigo | 527016 |
+| linhas_codigo | 527321 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
-| itens_menu | 110 |
+| itens_menu | 111 |
 | modulos | 176 |
 | componentes | 1293 |
 | hooks | 517 |
@@ -131,7 +131,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 507 | 997 | 61 | 272 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
 | lib | 0 | 0 | 91 | 26 | 4 | 13 |
-| pages | 96 | 149 | 147 | 1007 | 76 | 293 |
+| pages | 97 | 149 | 147 | 1007 | 76 | 293 |
 | pages/admin | 7 | 8 | 8 | 21 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 6 | 8 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -531,25 +531,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36171 nós · 58554 arestas · 3685 comunidades · grafo do commit `720c8053`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (535), ref_integrations (438), vitest (413), useAuth (396), ref_lib (390), functions/_shared/auth.ts (371), Iniciado e parado no meio (360) (360), ref_types (349), react (314), ref_hooks (286), framer-motion (283)
+- 36187 nós · 58575 arestas · 3701 comunidades · grafo do commit `89809120`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_hooks (495), ref_components (489), sonner (386), ref_lib (376), Iniciado e parado no meio (360) (360), framer-motion (353), functions/_shared/auth.ts (348), ref_integrations (335), react (319), react-router-dom (316)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/app/AppRoutes.tsx (25)
 - supabase/functions/external-data/tables.ts (23)
-- src/components/layout/AppSidebar.tsx (21)
+- src/components/layout/AppSidebar.tsx (22)
 - .github/workflows/ci.yml (20)
 - src/app/lazyPages.tsx (20)
 - scripts/automation.config.json (17)
 - docs/qa/security-definer-audit.md (13)
 - tests/rls/security_definer_hardening.sql (13)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (12)
-- src/components/layout/MobileSidebarDrawer.tsx (10)
-- supabase/config.toml (10)
+- src/components/layout/MobileSidebarDrawer.tsx (11)
 - src/integrations/supabase/types.ts (9)
 - src/pages/ContatoDetalhe.tsx (9)
+- supabase/config.toml (9)
 - tests/rls/functions_authenticated_allowlist.sql (9)
 - e2e/support/auth.ts (8)
 
@@ -676,6 +676,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `8980912` fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)
+- 2026-12-14 `464de61` feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)
 - 2026-12-14 `720c805` fix(deduplicacao): varredura cobre a base inteira via grupos do servidor (#802)
 - 2026-12-14 `f43bc20` fix(criterios): card le a fonte que a aba Comportamental grava (#800)
 - 2026-12-14 `dd3eaef` fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)
@@ -689,8 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `39558d8` chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)
 - 2026-12-14 `e6ffc17` chore(e2e): jornada logada do painel de Carnegie no contato (#787)
 - 2026-12-14 `a171abd` docs: plano de conclusão do sistema por módulo (rascunho de 05/12, parcial) (#785)
-- 2026-12-14 `86a71df` feat(contato): painel de Carnegie na aba Comportamental do contato (#784)
-- 2026-12-14 `34efdd0` fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

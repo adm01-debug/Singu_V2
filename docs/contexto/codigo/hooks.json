@@ -3915,7 +3915,7 @@
    "hooks_exportados": [
     "useContactIntelligence"
    ],
-   "linhas": 44,
+   "linhas": 270,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

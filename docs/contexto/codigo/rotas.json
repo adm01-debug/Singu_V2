@@ -5,7 +5,7 @@
   "urls": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
-  "itens_menu": 110,
+  "itens_menu": 111,
   "lazy": 262
  },
  "urls": [
@@ -29639,6 +29639,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
    "resolve_para": "src/pages/Index.tsx"
+  },
+  {
+   "rotulo": "Deduplicação",
+   "destino": "/deduplicacao",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/MobileSidebarDrawer.tsx",
+   "resolve_para": "src/pages/Deduplicacao.tsx"
   },
   {
    "rotulo": "Documentação",

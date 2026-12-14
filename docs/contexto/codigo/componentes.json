@@ -5824,7 +5824,7 @@
     "ContactIntelligenceWidget"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 186,
    "dominio": "components/contact-detail",
    "hooks_locais": [
     "useContactIntelligence"
@@ -12232,7 +12232,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 389,
+   "linhas": 391,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -12298,7 +12298,7 @@
     "MobileSidebarDrawer"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 274,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",

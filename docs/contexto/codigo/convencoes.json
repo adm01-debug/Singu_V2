@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)",
+   "feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)",
    "fix(deduplicacao): varredura cobre a base inteira via grupos do servidor (#802)",
    "fix(criterios): card le a fonte que a aba Comportamental grava (#800)",
-   "fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)",
-   "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)",
-   "fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)"
+   "fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)"
   ]
  },
  "pr_template": null,

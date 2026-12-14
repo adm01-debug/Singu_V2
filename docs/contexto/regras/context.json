@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "720c8053079d571468b3be57c2862241ce80772c",
+  "sha": "89809120055b2fdacbf6a55f843ad6873d9bcdc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 14:16 UTC",
+  "generated_at": "2026-12-14 14:21 UTC",
   "files_total": 5027,
   "code_files": 4506,
-  "code_lines": 628489
+  "code_lines": 628794
  },
  "version": "1.3.2",
- "facts_hash": "32d54525c2e7f460",
+ "facts_hash": "915f51e3aa437237",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203656,7 +203656,7 @@
   {
    "module": "src/components",
    "files": 1228,
-   "lines": 175733,
+   "lines": 175812,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204122,7 +204122,7 @@
   {
    "module": "src/hooks",
    "files": 673,
-   "lines": 87652,
+   "lines": 87878,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -416367,7 +416367,7 @@
   },
   "src/components/contact-detail/ContactIntelligenceWidget.tsx": {
    "path": "src/components/contact-detail/ContactIntelligenceWidget.tsx",
-   "lines": 111,
+   "lines": 186,
    "exports": [
     "function ContactIntelligenceWidget"
    ]
@@ -423726,7 +423726,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 389,
+   "lines": 391,
    "exports": [
     "const AppSidebar"
    ],
@@ -423791,7 +423791,7 @@
   },
   "src/components/layout/MobileSidebarDrawer.tsx": {
    "path": "src/components/layout/MobileSidebarDrawer.tsx",
-   "lines": 272,
+   "lines": 274,
    "exports": [
     "function MobileSidebarDrawer"
    ],
@@ -442001,9 +442001,18 @@
   },
   "src/hooks/useContactIntelligence.ts": {
    "path": "src/hooks/useContactIntelligence.ts",
-   "lines": 44,
+   "lines": 270,
    "exports": [
+    "interface DiscSnapshot",
+    "interface EqSnapshot",
+    "interface BiasSnapshot",
+    "interface MetaprogramSnapshot",
+    "interface EmotionalSnapshot",
+    "interface HiddenObjectionSnapshot",
+    "interface InsightSnapshot",
+    "interface ValueSnapshot",
     "interface ContactIntelligence",
+    "function normalizeContactIntelligence",
     "function useContactIntelligence"
    ],
    "hooks": [
@@ -493347,10 +493356,31 @@
   }
  },
  "git": {
-  "sha": "720c8053079d571468b3be57c2862241ce80772c",
+  "sha": "89809120055b2fdacbf6a55f843ad6873d9bcdc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "8980912",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)",
+    "files": [
+     "src/components/contact-detail/ContactIntelligenceWidget.tsx",
+     "src/components/ficha-360/FrequenciaContatoCard.tsx",
+     "src/hooks/useContactIntelligence.ts"
+    ]
+   },
+   {
+    "sha": "464de61",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)",
+    "files": [
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/MobileSidebarDrawer.tsx"
+    ]
+   },
    {
     "sha": "720c805",
     "date": "2026-12-14",
@@ -493728,35 +493758,6 @@
      "src/lib/__tests__/helloWeb.test.ts",
      "src/lib/helloWeb.ts"
     ]
-   },
-   {
-    "sha": "9a97e2b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(evolution-webhook): corrige encoding de 'video' no conteudo da chamada (#757)",
-    "files": [
-     "supabase/functions/evolution-webhook/events.ts"
-    ]
-   },
-   {
-    "sha": "210a743",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)",
-    "files": [
-     "scripts/orphan-modules-baseline.json",
-     "src/components/contact-detail/ContactInteractionsTab.tsx",
-     "src/data/nlpAdvancedData.ts",
-     "src/hooks/useEmotionalStates.ts",
-     "src/hooks/useMetaprogramAnalysis.ts",
-     "src/hooks/useNLPAutoAnalysis.ts",
-     "src/hooks/useVAKAnalysis.ts",
-     "src/lib/__tests__/nlpPerfilContract.test.ts",
-     "supabase/functions/_shared/nlp/perfil-nlp.ts",
-     "supabase/functions/evolution-webhook/events.ts",
-     "supabase/functions/evolution-webhook/messages.ts",
-     "supabase/functions/nlp-analyzer/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -493773,16 +493774,24 @@
     2
    ],
    [
-    "src/data/nlpAdvancedData.ts",
-    2
+    "src/components/contact-detail/ContactIntelligenceWidget.tsx",
+    1
    ],
    [
-    "scripts/orphan-modules-baseline.json",
-    2
+    "src/components/ficha-360/FrequenciaContatoCard.tsx",
+    1
    ],
    [
-    "supabase/functions/evolution-webhook/events.ts",
-    2
+    "src/hooks/useContactIntelligence.ts",
+    1
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    1
+   ],
+   [
+    "src/components/layout/MobileSidebarDrawer.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/dedup-relations.contract.test.ts",
@@ -493830,14 +493839,6 @@
    ],
    [
     "src/components/interactions/InteractionCardMemo.tsx",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "supabase/functions/lead-scorer/index.ts",
     1
    ]
   ]
