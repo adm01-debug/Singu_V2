@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bcec897c4ba9bda56563a1e16c3e59ca8118949b",
+  "commit": "1efd0679e3dd25b65281538934f9b80324ca3752",
   "branch": "main",
-  "data_commit": "2026-12-14T11:31:22-03:00",
+  "data_commit": "2026-12-14T11:31:30-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "1efd067",
+    "data": "2026-12-14",
+    "assunto": "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)"
+   },
+   {
+    "sha": "7af1309",
+    "data": "2026-12-14",
+    "assunto": "fix(meeting-summary): grava meeting_date com a data da interacao (#805)"
+   },
    {
     "sha": "bcec897",
     "data": "2026-12-14",
@@ -121,16 +131,6 @@
     "sha": "ea4fda6",
     "data": "2026-12-13",
     "assunto": "infra: agenda os crons de homologação de fornecedor/transportadora (#769)"
-   },
-   {
-    "sha": "fa7bc83",
-    "data": "2026-12-13",
-    "assunto": "feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)"
-   },
-   {
-    "sha": "b3a3218",
-    "data": "2026-12-13",
-    "assunto": "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)"
    }
   ],
   "arquivos_mudados_7d": 1362,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4921,
   "arquivos_codigo": 3010,
-  "linhas_codigo": 527323,
+  "linhas_codigo": 527358,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 247,
-   "linhas": 38840
+   "linhas": 38875
   },
   "tailwind.config.ts": {
    "arquivos": 1,

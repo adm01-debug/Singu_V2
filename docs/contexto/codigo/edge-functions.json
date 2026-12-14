@@ -2834,7 +2834,7 @@
    "nome": "meeting-summary",
    "entrada": "supabase/functions/meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 235,
+   "linhas": 238,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3064,13 +3064,15 @@
    "nome": "objection-handler",
    "entrada": "supabase/functions/objection-handler/index.ts",
    "arquivos": 1,
-   "linhas": 152,
+   "linhas": 184,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "contact_behavior",
     "contact_objection_scripts",
+    "contact_personality",
     "contacts",
     "crm_objection_intelligence"
    ],

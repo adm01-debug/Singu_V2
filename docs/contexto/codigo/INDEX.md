@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bcec897c4ba9bda56563a1e16c3e59ca8118949b` (2026-12-14T11:31:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1efd0679e3dd25b65281538934f9b80324ca3752` (2026-12-14T11:31:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4921 |
 | arquivos_codigo | 3010 |
-| linhas_codigo | 527323 |
+| linhas_codigo | 527358 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -398,7 +398,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `nlp-analyzer` — tabelas: companies, contacts, emotional_states_history, interactions, metaprogram_analysis, vak_analysis_history; chamada por 2 arquivo(s) do front
 - `nurturing-runner` (verify_jwt=false) — tabelas: contact_phones, contacts, interactions, nurturing_executions, nurturing_workflows, tasks; chamada por 1 arquivo(s) do front, por SQL/cron
 - `objection-context-summary` — tabelas: interactions; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `objection-handler` — tabelas: contact_objection_scripts, contacts, crm_objection_intelligence; chamada por 1 arquivo(s) do front
+- `objection-handler` — tabelas: contact_behavior, contact_objection_scripts, contact_personality, contacts, crm_objection_intelligence; chamada por 1 arquivo(s) do front
 - `phone-validator` — tabelas: phone_validations; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `playbook-generator` — tabelas: sales_playbooks; chamada por 1 arquivo(s) do front
 - `playbook-recommender` — tabelas: battle_cards, sales_playbooks; chamada por 1 arquivo(s) do front
@@ -531,7 +531,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36187 nós · 58575 arestas · 3701 comunidades · grafo do commit `bcec897c`
+- 36187 nós · 58575 arestas · 3701 comunidades · grafo do commit `1efd0679`
 - comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), ref_hooks (495), ref_components (489), sonner (386), ref_lib (376), Iniciado e parado no meio (360) (360), framer-motion (353), functions/_shared/auth.ts (348), ref_integrations (335), react (319), react-router-dom (316)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -676,6 +676,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `1efd067` fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)
+- 2026-12-14 `7af1309` fix(meeting-summary): grava meeting_date com a data da interacao (#805)
 - 2026-12-14 `bcec897` fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)
 - 2026-12-14 `8980912` fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)
 - 2026-12-14 `464de61` feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)
@@ -689,8 +691,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `11787fe` fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)
 - 2026-12-14 `968e5c2` feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)
 - 2026-12-14 `9455e56` docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)
-- 2026-12-14 `39558d8` chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)
-- 2026-12-14 `e6ffc17` chore(e2e): jornada logada do painel de Carnegie no contato (#787)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
