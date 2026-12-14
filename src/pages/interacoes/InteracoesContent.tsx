@@ -3,7 +3,7 @@ import { DashboardErrorBoundary } from '@/components/dashboard/DashboardErrorBou
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MessageSquare, Phone, Mail, Users, Edit, Calendar, MoreVertical,
-  Video, FileText, Clock, AlertCircle, Plus, X,
+  Video, FileText, Clock, AlertCircle, Plus, X, Zap, Lightbulb, Activity, Building2,
 } from 'lucide-react';
 import { InteractionsListSkeleton } from '@/components/skeletons/PageSkeletons';
 import { EmptyState, SearchEmptyState } from '@/components/ui/empty-state';
@@ -636,6 +636,8 @@ interface Props {
                   const contact = contactMap.get(interaction.contact_id ?? '');
                   const Icon = interactionIcons[interaction.type ?? 'note'] || MessageSquare;
                   const tags = interaction.tags ?? [];
+                  const insights = (Array.isArray(interaction.key_insights) ? interaction.key_insights : []) as string[];
+                  const emotionAnalysis = (interaction as { emotion_analysis?: unknown }).emotion_analysis;
                   const visibleTags = isCompact ? tags.slice(0, 3) : tags;
                   const extraTags = isCompact ? Math.max(0, tags.length - 3) : 0;
                   const delayCap = isCompact ? 0.15 : 0.3;
@@ -667,6 +669,7 @@ interface Props {
                               <SentimentIndicator sentiment={(interaction.sentiment as SentimentType) || 'neutral'} size="sm" />
                               {interaction.follow_up_required && <Badge variant="outline" className="text-xs text-warning border-warning bg-warning/10"><AlertCircle className="w-3 h-3 mr-1" />Follow-up</Badge>}
                               {interaction.initiated_by === 'them' && <Badge variant="secondary" className="text-xs">Recebido</Badge>}
+                              {interaction.company_name && <Badge variant="outline" className="text-xs gap-1"><Building2 className="w-3 h-3" />{interaction.company_name}</Badge>}
                             </div>
                             <h3 className="font-semibold text-foreground">{interaction.title}</h3>
                           </div>
@@ -680,6 +683,16 @@ interface Props {
                         </div>
                         {interaction.content && <p className={`text-sm text-muted-foreground ${isCompact ? 'mb-1.5 line-clamp-1' : 'mb-4 line-clamp-2'}`}>{interaction.content}</p>}
                         {interaction.duration && <div className={`flex items-center gap-1 text-xs text-muted-foreground ${isCompact ? 'mb-1.5' : 'mb-3'}`}><Clock className="w-3 h-3" />Duração: {Math.floor(interaction.duration / 60)} min</div>}
+                        {interaction.response_time ? <div className={`flex items-center gap-1 text-xs text-warning ${isCompact ? 'mb-1.5' : 'mb-3'}`}><Zap className="w-3 h-3" />Resposta em {interaction.response_time} min</div> : null}
+                        {!isCompact && insights.length > 0 && (
+                          <div className="flex items-start gap-1.5 mb-3">
+                            <Lightbulb className="w-3 h-3 mt-0.5 shrink-0 text-warning" />
+                            <span className="text-xs italic text-muted-foreground line-clamp-2">{insights.join(' · ')}</span>
+                          </div>
+                        )}
+                        {!isCompact && Boolean(emotionAnalysis) && (
+                          <div className="flex items-center gap-1 text-xs text-secondary mb-3"><Activity className="w-3 h-3" />Análise emocional disponível</div>
+                        )}
                         {interaction.type === 'email' && (
                           <div className={isCompact ? 'mb-1.5' : 'mb-3'}>
                             <EmailEngajamentoPopover interacaoId={interaction.id} />
