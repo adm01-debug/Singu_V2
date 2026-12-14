@@ -22,8 +22,16 @@ import { runAutomationRules } from "../_shared/automation-runner.ts";
  */
 
 const limiter = rateLimit({ windowMs: 60_000, max: 30 });
-const SWEEP_PAGE = 500;
-const SWEEP_MAX_CONTACTS = 5_000;
+const SWEEP_PAGE = 250;
+// Teto por invocacao. Com 5.000 o loop estourava o limite de recursos da edge
+// function (HTTP 546 WORKER_RESOURCE_LIMIT) na conta maior (24.578 contatos).
+const SWEEP_MAX_CONTACTS = 500;
+// A varredura precisa terminar antes do limite da plataforma: para no teto de
+// tempo e retorna o que ja avaliou, em vez de morrer no meio e perder tudo.
+const SWEEP_BUDGET_MS = 40_000;
+// Deve casar com o cron `singu-edge-automation-runner` (a cada 30 min): o tick
+// define a pagina inicial da varredura, sem tabela de estado.
+const SWEEP_TICK_MS = 30 * 60 * 1000;
 
 interface Body {
   contact_id?: string;
@@ -128,7 +136,15 @@ async function sweep(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- cliente Supabase sem generico <Database>
   supabase: any,
   requested?: string[],
-): Promise<{ users: number; contacts: number; triggered: number; skipped: number; failed: number }> {
+): Promise<{
+  users: number;
+  usuarios_varridos: number;
+  contacts: number;
+  triggered: number;
+  skipped: number;
+  failed: number;
+  esgotou_tempo: boolean;
+}> {
   const tipos = (requested?.length ? requested : SWEEP_TRIGGERS)
     .filter((t) => SWEEP_TRIGGERS.includes(t));
 
@@ -144,11 +160,32 @@ async function sweep(
   let triggered = 0;
   let skipped = 0;
   let failed = 0;
+  let usuariosVarridos = 0;
+  let esgotouTempo = false;
   const now = new Date();
+  const inicioVarredura = Date.now();
+  const tick = Math.floor(now.getTime() / SWEEP_TICK_MS);
 
   for (const userId of userIds) {
-    let from = 0;
-    while (contactsScanned < SWEEP_MAX_CONTACTS) {
+    if (esgotouTempo || contactsScanned >= SWEEP_MAX_CONTACTS) break;
+
+    const { count, error: countError } = await supabase
+      .from("contacts")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .is("deleted_at", null);
+    if (countError) throw countError;
+    const total = count ?? 0;
+    if (!total) continue;
+    usuariosVarridos += 1;
+
+    // Paginas em ordem circular: cada tick comeca uma pagina depois do
+    // anterior, entao a base inteira e coberta ao longo do dia.
+    const paginas = Math.ceil(total / SWEEP_PAGE);
+    for (let i = 0; i < paginas; i++) {
+      if (esgotouTempo || contactsScanned >= SWEEP_MAX_CONTACTS) break;
+      const pagina = (tick + i) % paginas;
+      const from = pagina * SWEEP_PAGE;
       const { data: contatos, error: contatosError } = await supabase
         .from("contacts")
         .select("id")
@@ -160,6 +197,10 @@ async function sweep(
       if (!contatos?.length) break;
 
       for (const contato of contatos as { id: string }[]) {
+        if (Date.now() - inicioVarredura > SWEEP_BUDGET_MS) {
+          esgotouTempo = true;
+          break;
+        }
         contactsScanned += 1;
         const summaries = await runAutomationRules(supabase, {
           contactId: contato.id,
@@ -170,12 +211,18 @@ async function sweep(
         skipped += summaries.filter((s) => s.skipped).length;
         failed += summaries.filter((s) => !s.success).length;
       }
-      if (contatos.length < SWEEP_PAGE) break;
-      from += SWEEP_PAGE;
     }
   }
 
-  return { users: userIds.length, contacts: contactsScanned, triggered, skipped, failed };
+  return {
+    users: userIds.length,
+    usuarios_varridos: usuariosVarridos,
+    contacts: contactsScanned,
+    triggered,
+    skipped,
+    failed,
+    esgotou_tempo: esgotouTempo,
+  };
 }
 
 // deno-lint-ignore no-explicit-any
