@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8883d39a8b7559fc41d882f420589161299a929",
+  "commit": "be0becd131ed4f9480ab388c95e0d45730c2141d",
   "branch": "main",
-  "data_commit": "2026-12-14T13:10:15-03:00",
+  "data_commit": "2026-12-14T13:37:24-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "be0becd",
+    "data": "2026-12-14",
+    "assunto": "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)"
+   },
+   {
+    "sha": "546906a",
+    "data": "2026-12-14",
+    "assunto": "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)"
+   },
    {
     "sha": "a8883d3",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "34efdd0",
     "data": "2026-12-14",
     "assunto": "fix(teste): useDashboardStats deixa de quebrar toda segunda e terça (#786)"
-   },
-   {
-    "sha": "81a5cd7",
-    "data": "2026-12-13",
-    "assunto": "fix(lead-score): cron ignora interação sem dono e volta a recalcular o score (#781)"
-   },
-   {
-    "sha": "fb6e603",
-    "data": "2026-12-13",
-    "assunto": "fix(closing score): lista de alertas le a fonte viva e mostra deixa de ser sempre vazia (#780)"
    }
   ],
-  "arquivos_mudados_7d": 1365,
+  "arquivos_mudados_7d": 1372,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -164,11 +164,11 @@
     "mudancas": 70
    },
    {
-    "pasta": "src/components/crm",
-    "mudancas": 64
+    "pasta": "src/components/dashboard",
+    "mudancas": 66
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/crm",
     "mudancas": 62
    },
    {
@@ -238,10 +238,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "scripts/orphan-modules-baseline.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4921,
-  "arquivos_codigo": 3010,
-  "linhas_codigo": 527528,
+  "arquivos_total": 4925,
+  "arquivos_codigo": 3014,
+  "linhas_codigo": 528124,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -320,11 +320,11 @@
   "modulos": 176,
   "componentes": 1293,
   "hooks": 517,
-  "edge_functions": 123,
+  "edge_functions": 124,
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 497,
+  "testes": 499,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -687,8 +687,8 @@
    "linhas": 1009
   },
   "src/components": {
-   "arquivos": 1228,
-   "linhas": 175812
+   "arquivos": 1229,
+   "linhas": 176129
   },
   "src/config": {
    "arquivos": 1,
@@ -708,15 +708,15 @@
   },
   "src/hooks": {
    "arquivos": 673,
-   "linhas": 87877
+   "linhas": 87910
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70152
   },
   "src/lib": {
-   "arquivos": 148,
-   "linhas": 12451
+   "arquivos": 150,
+   "linhas": 12581
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -743,8 +743,8 @@
    "linhas": 7863
   },
   "supabase/functions": {
-   "arquivos": 247,
-   "linhas": 39026
+   "arquivos": 248,
+   "linhas": 39142
   },
   "tailwind.config.ts": {
    "arquivos": 1,

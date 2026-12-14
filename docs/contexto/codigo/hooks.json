@@ -5548,14 +5548,17 @@
     "useDocumentSignatures",
     "useDocumentTemplates"
    ],
-   "linhas": 253,
+   "linhas": 286,
    "dominio": "hooks",
    "tabelas": [
     "document_signatures",
-    "document_templates"
+    "document_templates",
+    "documents"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "send-signature-email"
+   ],
    "hooks_internos": [
     "useAuth",
     "useMutation",

@@ -10620,6 +10620,7 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/assinaturaDocumento.ts",
    "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
   ],
@@ -12024,6 +12025,9 @@
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/types.ts",
    "src/lib/resilientFetch.ts"
+  ],
+  "src/lib/assinaturaDocumento.ts": [
+   "src/integrations/supabase/types.ts"
   ],
   "src/lib/carnegieMessageReview.ts": [
    "src/data/carnegieCriticismDetector.ts",
@@ -15167,6 +15171,10 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/push.ts",
    "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/validate.ts"
+  ],
+  "supabase/functions/send-signature-email/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/validate.ts"
   ],
   "supabase/functions/send-sms-campaign/index.ts": [

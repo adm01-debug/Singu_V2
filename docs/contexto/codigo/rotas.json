@@ -3628,6 +3628,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -3752,6 +3753,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -3799,7 +3801,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -5362,6 +5364,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -5486,6 +5489,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -5533,7 +5537,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -6848,6 +6852,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -6972,6 +6977,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -7019,7 +7025,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -7923,6 +7929,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -8047,6 +8054,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -8094,7 +8102,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -9481,6 +9489,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "social-events-detector",
@@ -9532,7 +9541,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 1201
+   "arquivos_puxados": 1202
   },
   {
    "protegida": true,
@@ -10504,6 +10513,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_anchors",
@@ -10634,6 +10644,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "social-profile-scraper",
@@ -10684,7 +10695,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 949
+   "arquivos_puxados": 950
   },
   {
    "protegida": true,
@@ -12251,6 +12262,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -12375,6 +12387,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -12422,7 +12435,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 873
+   "arquivos_puxados": 874
   },
   {
    "protegida": true,
@@ -12469,10 +12482,12 @@
    "tabelas": [
     "document_signatures",
     "document_templates",
+    "documents",
     "error_logs"
    ],
    "rpcs": [],
    "edges": [
+    "send-signature-email",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -12480,7 +12495,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -13541,6 +13556,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -13665,6 +13681,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -13712,7 +13729,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -14630,6 +14647,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -14755,6 +14773,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -14802,7 +14821,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 880
+   "arquivos_puxados": 881
   },
   {
    "protegida": true,
@@ -16020,6 +16039,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -16068,7 +16088,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 976
+   "arquivos_puxados": 977
   },
   {
    "protegida": true,
@@ -16976,6 +16996,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -17101,6 +17122,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -17148,7 +17170,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -18665,6 +18687,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -18791,6 +18814,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -18838,7 +18862,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 874
+   "arquivos_puxados": 875
   },
   {
    "protegida": true,
@@ -19968,6 +19992,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -20092,6 +20117,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -20139,7 +20165,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -21047,6 +21073,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -21171,6 +21198,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -21218,7 +21246,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 872
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -22504,6 +22532,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -22628,6 +22657,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -22675,7 +22705,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -24696,6 +24726,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -24820,6 +24851,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -24867,7 +24899,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,
@@ -25772,6 +25804,7 @@
     "disc_analysis_history",
     "document_signatures",
     "document_templates",
+    "documents",
     "email_finder_results",
     "email_verifications",
     "emotional_states_history",
@@ -25896,6 +25929,7 @@
     "playbook-generator",
     "playbook-recommender",
     "semantic-search",
+    "send-signature-email",
     "sequence-processor",
     "smart-notify",
     "system-health",
@@ -25943,7 +25977,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 870
+   "arquivos_puxados": 871
   },
   {
    "protegida": true,

@@ -16,13 +16,13 @@
    "src/stores (4)"
   ],
   "servicos_logica": [
-   "src/lib (96)",
+   "src/lib (97)",
    "src/data (47)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (252)",
-   "co-localizado (*.test) (171)",
+   "co-localizado (__tests__) (253)",
+   "co-localizado (*.test) (172)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -40,7 +40,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (94%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (72%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (91%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)",
+   "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)",
    "fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)",
    "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)",
-   "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)",
-   "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)",
-   "fix(meeting-summary): grava meeting_date com a data da interacao (#805)"
+   "fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)"
   ]
  },
  "pr_template": null,

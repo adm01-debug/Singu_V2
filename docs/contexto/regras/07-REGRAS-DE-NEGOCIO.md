@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8883d39a8` · branch `main` · 2026-12-14 16:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be0becd131` · branch `main` · 2026-12-14 16:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1662,7 +1662,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `brain_shift` | escreve | `src/components/neuromarketing/NeuroAlerts.tsx` |
 | `type` | `breakthrough` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `button` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
-| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/interactions/UnifiedCommunicationHistory.tsx`<br>… +6 |
+| `type` | `call` | compara, escreve, filtra | `src/components/company-detail/timeline/UnifiedTimelineSection.tsx`<br>`src/components/contact-detail/ContactInteractionsTab.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>… +7 |
 | `type` | `caring` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `celebration` | compara | `public/sw-push.js` |
 | `type` | `challenge_overcome` | escreve | `src/data/carnegieProgressCelebration.ts` |
@@ -1703,7 +1703,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `disc` | escreve | `src/components/nlp/CommunicationCoherencePanel.tsx`<br>`src/components/nlp/NLPRealtimeCoach.tsx` |
 | `type` | `divider` | compara, escreve | `src/components/email-builder/EmailBuilder.tsx`<br>`src/components/email-builder/types.ts`<br>`src/lib/emailBuilderRenderer.ts`<br>`src/pages/PublicLandingPage.tsx` |
 | `type` | `ebook` | escreve | `src/hooks/useLeadMagnets.ts`<br>`src/pages/MarketingHub.tsx` |
-| `type` | `email` | compara, escreve, filtra | `src/components/contact-detail/ContactEmailThreadsSection.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/hooks/useCampanhasERelatorios.ts`<br>`src/hooks/useNurturingWorkflows.ts`<br>… +6 |
+| `type` | `email` | compara, escreve, filtra | `src/components/contact-detail/ContactEmailThreadsSection.tsx`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>`src/hooks/useCampanhasERelatorios.ts`<br>… +7 |
 | `type` | `emotion_content` | escreve | `src/components/nlp/IncongruenceDetector.tsx` |
 | `type` | `empathy` | compara | `src/hooks/useCarnegieAnalysis.ts` |
 | `type` | `enroll_in_sequence` | compara, escreve | `src/components/automation/AutomationTemplates.tsx`<br>`supabase/functions/_shared/automation-runner.ts`<br>`supabase/functions/_shared/automation-runner_test.ts` |
@@ -1761,7 +1761,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `life_event` | escreve | `src/components/contact-detail/RelationshipTimeline.tsx`<br>`supabase/functions/check-notifications/index.ts`<br>`supabase/functions/client-notifications/index.ts` |
 | `type` | `listen_more` | compara, escreve | `src/data/carnegieTalkRatio.ts` |
 | `type` | `match_stimulus` | compara, escreve | `src/components/neuromarketing/NeuroTrainingMode.tsx`<br>`src/data/neuroTrainingQuestions.ts` |
-| `type` | `meeting` | compara, escreve | `public/sw-push.js`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useUnifiedTimeline.ts` |
+| `type` | `meeting` | compara, escreve | `public/sw-push.js`<br>`src/components/dashboard/DashboardCharts.tsx`<br>`src/components/dashboard/RecentActivityCard.tsx`<br>`src/components/dashboard/charts/ChartDataUtils.ts`<br>`src/hooks/useDashboardStats.ts`<br>… +1 |
 | `type` | `meeting_reminder` | compara | `public/sw-push.js` |
 | `type` | `memory_reference` | escreve | `src/data/carnegieGenuineInterest.ts` |
 | `type` | `message` | compara, escreve | `src/components/crm/CadenceRulesConfig.tsx`<br>`src/components/dashboard/StrategicNextStepsCard.tsx`<br>`src/hooks/useDashboardStats.ts` |
@@ -1837,7 +1837,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `step_completed` | escreve | `src/data/carnegieProgressCelebration.ts` |
 | `type` | `stimulus` | compara, escreve | `src/components/neuromarketing/NeuroABTracker.tsx`<br>`src/components/neuromarketing/NeuroTooltipSystem.tsx` |
 | `type` | `strategic` | compara | `src/components/neuromarketing/PainClaimGainBuilder.tsx` |
-| `type` | `string` | compara, escreve | `src/pages/CRMRelationshipAuditPage.tsx`<br>`supabase/functions/_shared/automation.ts`<br>`supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/abm-account-scorer/index.ts`<br>… +49 |
+| `type` | `string` | compara, escreve | `src/pages/CRMRelationshipAuditPage.tsx`<br>`supabase/functions/_shared/automation.ts`<br>`supabase/functions/_shared/validate.ts`<br>`supabase/functions/_shared/validate_test.ts`<br>`supabase/functions/abm-account-scorer/index.ts`<br>… +50 |
 | `type` | `subtle` | compara | `src/hooks/useSuccessCelebration.ts` |
 | `type` | `support` | compara, escreve | `src/data/carnegieEmpathyTemplates.ts`<br>`src/hooks/useCoalitionDetection.ts` |
 | `type` | `supporter` | compara | `src/components/analytics/churn/ChurnHelpers.tsx` |
@@ -1899,7 +1899,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bloqueada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
 | `status` | `bounced` | compara | `supabase/functions/sequence-processor/index.ts` |
 | `status` | `cadastrada` | compara | `src/components/company-detail/pix/SupplierPixKeysCard.tsx` |
-| `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts` |
+| `status` | `cancelled` | compara, escreve | `src/components/company-detail/CompanyCommercialTab.tsx`<br>`src/components/vendas/SalesTasksPanel.tsx`<br>`src/hooks/useDocumentTemplates.ts`<br>`src/hooks/useSalesTasks.ts`<br>`supabase/functions/send-signature-email/index.ts` |
 | `status` | `changed` | compara | `src/components/admin/RpcPlanDiffDialog.tsx`<br>`src/components/intel/MetadataDiffPanel.tsx`<br>`src/components/search/PresetFiltersDiff.tsx`<br>`src/lib/rpcPlanDiff.ts` |
 | `status` | `clicked` | compara, escreve | `src/hooks/useSmartNotifications.ts` |
 | `status` | `closed` | compara, escreve | `src/components/forecasting/PeriodSelector.tsx`<br>`src/components/reports/widgets/ReportWidgets.tsx`<br>`src/hooks/useForecasting.ts`<br>`src/hooks/useSupportTickets.ts`<br>`src/pages/Suporte.tsx` |
@@ -3551,6 +3551,10 @@ _nenhum item encontrado_
 - **calcChange(current: number, previous: number)** — `src/components/dashboard/charts/ChartDataUtils.ts`
   ```
   const change = previous === 0 ? 0 : Math.round(((current - previous) / previous) * 100); return { current, previous, change, changeType: change > 0 ? 'positive' : change < 0 ? 'negative' : 'neutral' };
+  ```
+- **averageScore(contacts: ChartContactLike[], window: Window)** — `src/components/dashboard/charts/ChartDataUtils.ts`
+  ```
+  let sum = 0; let count = 0; for (const contact of contacts) { if (!inWindow(contact.updated_at, window)) continue; const score = contact.relationship_score; if (typeof score !== 'number') continue; sum += score; count += 1; } return count ? Math.round(sum / count) : null;
   ```
 - **formatCurrency(v: number)** — `src/components/dashboard/widgets/DailySummaryWidget.tsx`
   ```
@@ -6461,7 +6465,7 @@ _nenhum item encontrado_
 | Erro ao enviar feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao remover feedback | `src/components/contacts/InsightFeedbackControls.tsx` |
 | Erro ao salvar observação | `src/components/contacts/InsightFeedbackControls.tsx` |
-| … +1074 linhas — lista completa em `context.json` | |
+| … +1076 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6505,7 +6509,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5234 testes em 453 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5248 testes em 455 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6672,6 +6676,7 @@ _nenhum item encontrado_
 | `scripts/check-jwt-parity.test.mjs` | 9 | listas iguais passam (exit 0) · funcao publica no config sem estar no deploy reprova · funcao publica no deploy sem estar no config reprova · verify_jwt = true no config nao entra na lista de publicas … |
 | `scripts/ci/render-workflow-docs.test.mjs` | 9 | extrairDocs le os quatro campos e para na primeira linha que nao e comentario · extrairNaoEBug preserva aspas no meio da descricao · desencapar tira so o par de aspas que envolve todo o texto · nomeDe usa o name: do YAML e cai no nome do arquivo quando nao tem … |
 | `scripts/docs/verificar-citacoes.test.mjs` | 9 | extrairCitacoes pega caminho, linha e range, e nao casa texto solto · extrairCitacoes nao repete a mesma citacao dentro do mesmo documento · listarDocs pega os .md da raiz e de docs/, e ignora gerado e dependencia · conferir separa arquivo inexistente de linha fora do arquivo … |
+| `src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts` | 9 | getRealSentimentData · não inventa série quando não há interação no período · conta positivo, neutro e negativo na janela atual e na anterior · getRealEvolutionData … |
 | `src/components/interactions/__tests__/PaginationBar.test.tsx` | 9 | PaginationBar · não renderiza quando total <= perPage · não renderiza quando total === 0 · botão Anterior desabilitado em page=1 … |
 | `src/data/__tests__/exporterConfigs.test.ts` | 9 | exporterConfigs — empresas · não pede nenhuma coluna escalar que não existe em companies · tira email, telefone, cidade e estado das tabelas relacionais · não repete a mesma relação na expressão de select … |
 | `src/hooks/__tests__/consoleDados.test.ts` | 9 | console de dados — regras · só aceita tabela da lista liberada · valida identificadores, linhas e início · valida uuid … |
@@ -6808,8 +6813,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
 | `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
 | `src/hooks/__tests__/useFocusTrap.test.tsx` | 5 | useFocusTrap · prende o Tab no ultimo elemento e volta ao primeiro · Shift+Tab no primeiro volta ao ultimo · Escape chama onEscape … |
-| `src/lib/errorReporting.auth.test.ts` | 5 | Relatórios de erros autenticados · envia o JWT e atribui os erros ao usuário da sessão · não tenta gravar com a chave pública quando não há sessão · nao grava quando o build de producao roda em localhost (preview do E2E) … |
-| … +153 linhas — lista completa em `context.json` | | |
+| … +155 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6887,6 +6891,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useConversationalSearch.ts` |
 | `invoke(` | `src/hooks/useDISCAutoAnalysis.ts` |
 | `invoke(` | `src/hooks/useDealRooms.ts` |
+| `invoke(` | `src/hooks/useDocumentTemplates.ts` |
 | `invoke(` | `src/hooks/useEdgeFunctionActions.ts` |
 | `invoke(` | `src/hooks/useEmailPipelineHealth.ts` |
 | `invoke(` | `src/hooks/useEmailRefine.ts` |
@@ -7084,6 +7089,7 @@ _nenhum item encontrado_
 | é a regra que as quatro funções consomem. | `src/components/contact-detail/relacionamento/AvaliacaoDiscCard.tsx` |
 | reações", "Pergunte sobre o dia", objeções Preço/Prazo/Aprovação) — o aviso abaixo explica | `src/components/contact-detail/relacionamento/BriefingPreContatoCard.tsx` |
 | Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas | `src/components/crm/consent/ConsentRegisterDialog.tsx` |
+| existindo apenas como retrato de uma base sem nenhuma linha (tela nova). | `src/components/dashboard/charts/ChartDataUtils.ts` |
 | 3c. Business Alerts + Strategic Accounts */} | `src/components/dashboard/tabs/OverviewTab.tsx` |
 | * Escolhe uma ou várias empresas por nome (maximo = 1 troca a escolha; acima disso acumula sem repetir). */ | `src/components/exportacoes/SeletorEmpresasExport.tsx` |
 | nao deve inundar error_logs nem mostrar "algo deu errado" ao usuario. | `src/components/feedback/ErrorBoundary.tsx` |
@@ -7345,5 +7351,4 @@ _nenhum item encontrado_
 | @param length Comprimento mínimo 32 caracteres | `src/lib/secretRotation.ts` |
 | * Limite total de passagens retornadas. Sempre clampado em [1, MAX_TOTAL_CAP]. */ | `src/lib/insights/pickTopPassages.ts` |
 | * Máximo de passagens por fonte antes do round-robin. */ | `src/lib/insights/pickTopPassages.ts` |
-| * Limite máximo absoluto de passagens retornadas (requisito: até 5). */ | `src/lib/insights/pickTopPassages.ts` |
-| … +309 linhas — lista completa em `context.json` | |
+| … +310 linhas — lista completa em `context.json` | |

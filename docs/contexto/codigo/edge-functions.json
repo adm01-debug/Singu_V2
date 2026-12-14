@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 123,
+ "total": 124,
  "verify_jwt_false": [
   "auto-rebatch-behavioral",
   "auto-regen-behavioral-profiles",
@@ -3485,6 +3485,39 @@
     "check-notifications",
     "template-success-notifications"
    ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-signature-email",
+   "entrada": "supabase/functions/send-signature-email/index.ts",
+   "arquivos": 1,
+   "linhas": 116,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "document_signatures"
+   ],
+   "rpcs": [],
+   "env": [
+    "APP_PUBLIC_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "singu-v2.vercel.app"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "validate.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDocumentTemplates.ts"
+   ],
+   "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0

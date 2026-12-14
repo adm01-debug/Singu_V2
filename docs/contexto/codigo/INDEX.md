@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a8883d39a8b7559fc41d882f420589161299a929` (2026-12-14T13:10:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `be0becd131ed4f9480ab388c95e0d45730c2141d` (2026-12-14T13:37:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2780), SQL (1497), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2784), SQL (1497), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4921 |
-| arquivos_codigo | 3010 |
-| linhas_codigo | 527528 |
+| arquivos_total | 4925 |
+| arquivos_codigo | 3014 |
+| linhas_codigo | 528124 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -44,11 +44,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 176 |
 | componentes | 1293 |
 | hooks | 517 |
-| edge_functions | 123 |
+| edge_functions | 124 |
 | tabelas | 589 |
 | migrations | 1284 |
 | cron_jobs | 59 |
-| testes | 497 |
+| testes | 499 |
 | workflows | 14 |
 | scripts | 351 |
 | docs_md | 193 |
@@ -57,19 +57,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (156)
 - componentes: src/components (1100), src/pages (184), src/app (4)
 - hooks: src/hooks (489), src/components (16), src/stores (4)
-- servicos_logica: src/lib (96), src/data (47), scripts/bitrix (17)
-- testes: co-localizado (__tests__) (252), co-localizado (*.test) (171), outro (38)
+- servicos_logica: src/lib (97), src/data (47), scripts/bitrix (17)
+- testes: co-localizado (__tests__) (253), co-localizado (*.test) (172), outro (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/migration (179), scripts/bitrix (17), scripts/conversas (16)
 - docs: docs (44), (raiz) (17)
-- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (72%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
+- nomenclatura: {"componentes":"PascalCase (94%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| app | 0 | 0 | 5 | 1026 | 78 | 297 |
+| app | 0 | 0 | 5 | 1026 | 79 | 297 |
 | components/abm | 0 | 0 | 9 | 20 | 3 | 6 |
 | components/admin | 0 | 0 | 59 | 56 | 16 | 21 |
 | components/agenda-documentos | 0 | 0 | 7 | 33 | 1 | 13 |
@@ -99,13 +99,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/intelligence | 0 | 0 | 5 | 16 | 3 | 7 |
 | components/intent | 0 | 0 | 5 | 12 | 3 | 4 |
 | components/interactions | 0 | 0 | 44 | 49 | 6 | 17 |
-| components/layout | 0 | 0 | 10 | 407 | 33 | 108 |
+| components/layout | 0 | 0 | 10 | 407 | 34 | 109 |
 | components/lead-routing | 0 | 0 | 6 | 25 | 1 | 10 |
 | components/lead-scoring | 0 | 0 | 14 | 20 | 2 | 7 |
 | components/lux | 0 | 0 | 6 | 4 | 2 | 3 |
 | components/marketing | 0 | 0 | 5 | 16 | 1 | 7 |
 | components/modelos-webhooks | 0 | 0 | 5 | 11 | 1 | 5 |
-| components/navigation | 0 | 0 | 12 | 407 | 33 | 108 |
+| components/navigation | 0 | 0 | 12 | 407 | 34 | 109 |
 | components/neuromarketing | 0 | 0 | 17 | 1 | 0 | 0 |
 | components/nlp | 0 | 0 | 34 | 13 | 3 | 10 |
 | components/notificacoes-eventos | 0 | 0 | 8 | 13 | 1 | 5 |
@@ -128,10 +128,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/win-loss | 0 | 0 | 8 | 18 | 3 | 5 |
 | data | 0 | 0 | 47 | 6 | 1 | 6 |
 | domain | 0 | 0 | 10 | 1 | 1 | 1 |
-| hooks | 0 | 0 | 507 | 997 | 61 | 272 |
+| hooks | 0 | 0 | 507 | 997 | 62 | 272 |
 | hooks/voice | 0 | 0 | 9 | 2 | 0 | 0 |
-| lib | 0 | 0 | 91 | 26 | 4 | 13 |
-| pages | 97 | 149 | 147 | 1007 | 76 | 293 |
+| lib | 0 | 0 | 92 | 26 | 4 | 13 |
+| pages | 97 | 149 | 147 | 1007 | 77 | 293 |
 | pages/admin | 7 | 8 | 8 | 21 | 3 | 11 |
 | pages/cadastro | 0 | 0 | 6 | 8 | 2 | 3 |
 | pages/crm | 1 | 1 | 1 | 0 | 0 | 0 |
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `rfm-analyzer` — tabelas: contacts, interactions, purchase_history; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `semantic-search` — tabelas: semantic_search_cache; chamada por 1 arquivo(s) do front
 - `send-push-notification` — tabelas: notifications, push_subscriptions; chamada por 0 arquivo(s) do front
+- `send-signature-email` — tabelas: document_signatures; chamada por 1 arquivo(s) do front
 - `send-sms-campaign` (verify_jwt=false) — tabelas: contacts, sms_campaign_recipients, sms_campaigns, sms_opt_outs; chamada por 1 arquivo(s) do front
 - `send-survey` (verify_jwt=false) — tabelas: contacts, csat_surveys, whatsapp_instances; chamada por 0 arquivo(s) do front
 - `send-transactional-email` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -503,7 +504,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Supabase, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, x.com, x.supabase.co, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, singu-v2.vercel.app, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
+- hosts mais citados: ai.gateway.lovable.dev, singu-v2.vercel.app, x.com, x.supabase.co, api.elevenlabs.io, canonical.supabase.co, example.test, api-inference.huggingface.co, exemplo.com, wa.me, example.invalid, test.supabase.co, api.exemplo.com, api.firecrawl.dev, api.lovable.dev
 - webhooks recebidos: auto-rebatch-behavioral, auto-regen-behavioral-profiles, automation-runner, bitrix-outbound, bitrix24-webhook, check-health-alerts, check-notifications, client-notifications, coop003-executor, coop004-pacs-report, cs-health-recalc, deal-room-buyer-view, dual-write-proxy, eventos-despachante, eventos-inbox, evolution-bitrix-connector, evolution-webhook, forecast-snapshot-cron, form-submit-handler, generate-behavioral-profile, get-signature, incoming-webhook, intent-pixel-snippet, intent-tracker, lead-score-cron, lux-webhook, mcp-server, mql-evaluator, nurturing-runner, process-behavioral-regen-queue, process-webhook-dlq, relatorios-agendados, retry-behavioral-profile, revops-snapshot-builder, send-sms-campaign, send-survey, sequence-processor, sequence-track, smart-notify, social-events-detector, submit-signature, sync-product-catalog, sync-social-interests, template-success-notifications, validation-queue-worker, weekly-digest, zapp-messages-sync
 - env de integração (só nomes): BITRIX_APPLICATION_TOKEN, BITRIX_CLIENT_ID, BITRIX_CLIENT_SECRET, BITRIX_WEBHOOK_URL, CRON_SECRET, DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, ENRICHLAYER_API_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_BITRIX_CONNECTOR_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_WEBHOOK_SECRET, FIRECRAWL_API_KEY, LOVABLE_API_KEY, LUX_WEBHOOK_SECRET, N8N_LUX_WEBHOOK_URL, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, RESEND_FROM, TWILIO_API_KEY
 
@@ -531,8 +532,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36189 nós · 58580 arestas · 3738 comunidades · grafo do commit `a8883d39`
-- comunidades maiores: ref_hooks (778), Implementado OK (729) (730), @tanstack/react-query (641), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_lib (435), ref_types (382), functions/_shared/auth.ts (368), Iniciado e parado no meio (360) (360), ref_components (329), react-router-dom (306), framer-motion (299), date-fns (292)
+- 36223 nós · 58649 arestas · 3720 comunidades · grafo do commit `be0becd1`
+- comunidades maiores: @tanstack/react-query (801), Implementado OK (729) (730), ref_hooks (629), 20261207261000_recupera_funcoes_somente_producao.sql (547), ref_types (400), Iniciado e parado no meio (360) (360), ref_lib (327), react (319), framer-motion (315), date-fns (290), Planejado, nunca iniciado (263) (264), 02_tables.sql (259)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -547,11 +548,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/security-definer-audit.md (12)
 - tests/rls/security_definer_hardening.sql (12)
 - src/components/layout/MobileSidebarDrawer.tsx (11)
-- src/integrations/supabase/types.ts (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (9)
 - tests/rls/functions_authenticated_allowlist.sql (9)
 - e2e/support/auth.ts (8)
+- package-lock.json (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -676,6 +677,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `be0becd` fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)
+- 2026-12-14 `546906a` fix(analytics): séries dos gráficos calculadas dos dados reais (#808)
 - 2026-12-14 `a8883d3` fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)
 - 2026-12-14 `9df689c` fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)
 - 2026-12-14 `b6a288c` fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)
@@ -689,8 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `dd3eaef` fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)
 - 2026-12-14 `39b9a6e` chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)
 - 2026-12-14 `4572c78` fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)
-- 2026-12-14 `924853f` feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)
-- 2026-12-14 `bc9f819` feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

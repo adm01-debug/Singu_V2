@@ -8189,11 +8189,13 @@
    "arquivo": "src/components/dashboard/charts/ChartComponents.tsx",
    "exports": [
     "ComparisonBadge",
+    "CountBadge",
     "CustomTooltip",
+    "EmptyChartState",
     "PieTooltip"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 66,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -8230,7 +8232,7 @@
     "SentimentChart"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 285,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],

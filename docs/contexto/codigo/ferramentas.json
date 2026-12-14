@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2780)",
+   "TypeScript (2784)",
    "SQL (1497)",
    "Markdown (193)",
    "Shell (151)",
@@ -1136,6 +1136,10 @@
     "arquivos": 36
    },
    {
+    "host": "singu-v2.vercel.app",
+    "arquivos": 7
+   },
+   {
     "host": "x.com",
     "arquivos": 7
    },
@@ -1161,10 +1165,6 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 5
-   },
-   {
-    "host": "singu-v2.vercel.app",
     "arquivos": 5
    },
    {
@@ -1225,6 +1225,10 @@
    },
    {
     "host": "api.resend.com",
+    "arquivos": 2
+   },
+   {
+    "host": "app.exemplo.com",
     "arquivos": 2
    },
    {
@@ -1325,10 +1329,6 @@
    },
    {
     "host": "api.pwnedpasswords.com",
-    "arquivos": 1
-   },
-   {
-    "host": "app.exemplo.com",
     "arquivos": 1
    },
    {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a8883d39a8b7559fc41d882f420589161299a929",
+  "sha": "be0becd131ed4f9480ab388c95e0d45730c2141d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 16:35 UTC",
-  "files_total": 5027,
-  "code_files": 4506,
-  "code_lines": 629001
+  "generated_at": "2026-12-14 16:44 UTC",
+  "files_total": 5031,
+  "code_files": 4510,
+  "code_lines": 629597
  },
  "version": "1.3.2",
- "facts_hash": "841e2d84c15ca2bf",
+ "facts_hash": "f1813e6ced5bc206",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1497,
    ".tsx": 1489,
-   ".ts": 1291,
+   ".ts": 1295,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -191413,14 +191413,16 @@
     "tables_transitive": [
      "document_signatures",
      "document_templates",
+     "documents",
      "error_logs"
     ],
     "invokes_transitive": [
      "detect-new-device",
+     "send-signature-email",
      "validate-access"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -196260,6 +196262,29 @@
     "idempotency": false
    },
    {
+    "name": "send-signature-email",
+    "file": "supabase/functions/send-signature-email/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "document_signatures"
+    ],
+    "env": [
+     "APP_PUBLIC_URL",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "VEND-024: envio do documento para assinatura. O que faltava: useDocumentTemplates.ts só fazia INSERT em document_signatures e avisava \"Documento enviado para assinatura\" sem nenhum envio. O signatário não recebia nada e o remetente achava que o documento havia saído. Esta function entrega o link púb …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "send-sms-campaign",
     "file": "supabase/functions/send-sms-campaign/index.ts",
     "methods": [
@@ -198474,7 +198499,7 @@
     "file": ".github/workflows/rls-exposure-guard.yml"
    }
   ],
-  "components_count": 1228,
+  "components_count": 1229,
   "hooks": [
    {
     "name": "useContacts",
@@ -203657,8 +203682,8 @@
   },
   {
    "module": "src/components",
-   "files": 1228,
-   "lines": 175812,
+   "files": 1229,
+   "lines": 176129,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -204124,7 +204149,7 @@
   {
    "module": "src/hooks",
    "files": 673,
-   "lines": 87877,
+   "lines": 87910,
    "tables": [
     "abm_account_plans",
     "abm_accounts",
@@ -204584,8 +204609,8 @@
   },
   {
    "module": "src/lib",
-   "files": 148,
-   "lines": 12451,
+   "files": 150,
+   "lines": 12581,
    "tables": [
     "activities",
     "crm_relationship_audit_logs",
@@ -204596,6 +204621,7 @@
     "vak_analysis_history"
    ],
    "exports": [
+    "assinaturaDocumento.ts: EntradaEnvioAssinatura, PayloadEnvioAssinatura, linkAssinatura, montarPayloadEnvio, envioConfirmado",
     "baixarArquivo.ts: baixarArquivo",
     "behavioralAlertStats.ts: AlertRowLike, AlertStats, computeAlertStats, formatMtta",
     "brazilianStates.ts: BRAZILIAN_STATES, BrazilianUF, getRegion",
@@ -204634,16 +204660,15 @@
     "fuzzyDedup.ts: normalize, digitsOnly, similarity, DedupRecord, DuplicatePair, detectDuplicates",
     "graphPath.ts: GraphPathNode, GraphPathLink, shortestPath, pathLinkKeys",
     "graphSnapshot.ts: snapshotGraphCanvas",
-    "groupInteractions.ts: GroupMode, GroupableInteraction, LocalTimelineEvent, LocalTimelineGroup, groupInteractions",
-    "haptics.ts: hapticLight, hapticMedium, hapticHeavy, hapticSuccess, hapticWarning"
+    "groupInteractions.ts: GroupMode, GroupableInteraction, LocalTimelineEvent, LocalTimelineGroup, groupInteractions"
    ],
    "docs": [
+    "assinaturaDocumento.ts: VEND-024: contrato do envio de documento para assinatura. `document_signatures.document_id` é NOT NULL e o cliente vinha sem ele, então o INSERT falhava e nenhum documento saía. O HTML mesclado passa a ser registrado em `documents` antes da assinatura, e o envio só é dado como feito quando a edge se …",
     "baixarArquivo.ts: Dispara o download de um texto como arquivo no navegador.",
     "carnegieMessageReview.ts: Revisor de mensagem pelos principios de Carnegie. Junta os nove detectores de texto de `src/data/carnegie*` (critica, ordens, empatia, encorajamento, interesse genuino, autoria, narrativa, escada do sim e desejos) em um unico laudo. Funcao pura: recebe o texto e devolve so o que foi encontrado nele. …",
     "carteiraRpc.ts: Chamada das RPCs da carteira (PRs #557 e desta: pesquisa de existência, selos, \"Minha carteira\", proteções, fila da Inteligência Comercial e alertas). Elas ainda não estão nos tipos gerados (`@/integrations/supabase/types`), então o cast fica isolado aqui, como em `rodizioRpc.ts`; cada hook valida o …",
     "carteiraTextos.ts: Textos da carteira (selos, contagem de saída, vereditos da pesquisa e erros das RPCs). Funções puras: a regra do texto fica testável sem montar componente.",
-    "celebrate.ts: Celebrações sutis para marcos do CRM (deal fechado, meta batida, NPS alto, etc.) Implementação CSS-only (sem dependências externas) + integração com sonner.",
-    "chartExport.ts: Exporta o grafico (Recharts/qualquer SVG) contido no container como PNG. Serializa o <svg> atual — o arquivo sai com os mesmos filtros/dados da tela."
+    "celebrate.ts: Celebrações sutis para marcos do CRM (deal fechado, meta batida, NPS alto, etc.) Implementação CSS-only (sem dependências externas) + integração com sonner."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -204671,6 +204696,8 @@
     "supabase/functions"
    ],
    "file_list": [
+    "src/lib/assinaturaDocumento.test.ts",
+    "src/lib/assinaturaDocumento.ts",
     "src/lib/baixarArquivo.ts",
     "src/lib/behavioralAlertStats.ts",
     "src/lib/brazilianStates.ts",
@@ -204748,9 +204775,7 @@
     "src/lib/prontidaoTrendMilestones.ts",
     "src/lib/prontidaoWeightsHealth.ts",
     "src/lib/providerGuard.ts",
-    "src/lib/proximoPassoDefaults.ts",
-    "src/lib/pushNotifications.sw.test.ts",
-    "src/lib/pushNotifications.ts"
+    "src/lib/proximoPassoDefaults.ts"
    ]
   },
   {
@@ -205139,8 +205164,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 247,
-   "lines": 39026,
+   "files": 248,
+   "lines": 39142,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -207138,6 +207163,7 @@
     "select": [
      "src/hooks/useDocumentTemplates.ts",
      "supabase/functions/get-signature/index.ts",
+     "supabase/functions/send-signature-email/index.ts",
      "supabase/functions/submit-signature/index.ts"
     ],
     "insert": [
@@ -207146,6 +207172,7 @@
     "update": [
      "src/hooks/useDocumentTemplates.ts",
      "supabase/functions/get-signature/index.ts",
+     "supabase/functions/send-signature-email/index.ts",
      "supabase/functions/submit-signature/index.ts"
     ]
    },
@@ -207171,12 +207198,15 @@
    "documents": {
     "select": [
      "src/hooks/useAgendaDocumentos.ts",
+     "src/hooks/useDocumentTemplates.ts",
      "src/hooks/useDocuments.ts"
     ],
     "insert": [
+     "src/hooks/useDocumentTemplates.ts",
      "src/hooks/useDocuments.ts"
     ],
     "delete": [
+     "src/hooks/useDocumentTemplates.ts",
      "src/hooks/useDocuments.ts"
     ]
    },
@@ -210517,6 +210547,7 @@
     "id",
     "merge_data",
     "rendered_html",
+    "sent_at",
     "signature_token",
     "signature_typed",
     "signed_at",
@@ -212471,6 +212502,7 @@
     "scripts/regras_negocio/generate.py"
    ],
    "APP_PUBLIC_URL": [
+    "supabase/functions/send-signature-email/index.ts",
     "supabase/functions/send-survey/index.ts"
    ],
    "AUT03_ISOLATED": [
@@ -213216,6 +213248,7 @@
     "supabase/functions/revops-snapshot-builder/index.ts",
     "supabase/functions/rfm-analyzer/index.ts",
     "supabase/functions/send-push-notification/index.ts",
+    "supabase/functions/send-signature-email/index.ts",
     "supabase/functions/send-sms-campaign/index.ts",
     "supabase/functions/send-survey/index.ts",
     "supabase/functions/sequence-processor/index.ts",
@@ -213371,6 +213404,7 @@
     "supabase/functions/rfm-analyzer/index.ts",
     "supabase/functions/semantic-search/index.ts",
     "supabase/functions/send-push-notification/index.ts",
+    "supabase/functions/send-signature-email/index.ts",
     "supabase/functions/send-sms-campaign/index.ts",
     "supabase/functions/send-survey/index.ts",
     "supabase/functions/send-transactional-email/index.ts",
@@ -214615,6 +214649,9 @@
    ],
    "send-push-notification": [
     "supabase/functions/check-health-alerts/index.ts"
+   ],
+   "send-signature-email": [
+    "src/hooks/useDocumentTemplates.ts"
    ],
    "send-sms-campaign": [
     "src/hooks/useSmsCampaigns.ts"
@@ -223821,6 +223858,14 @@
    },
    {
     "file": "src/hooks/useDocumentTemplates.ts",
+    "msg": "Falha ao registrar o documento"
+   },
+   {
+    "file": "src/hooks/useDocumentTemplates.ts",
+    "msg": "Link de assinatura gerado, mas o e-mail não saiu. Copie o link na lista e envie ao signatário."
+   },
+   {
+    "file": "src/hooks/useDocumentTemplates.ts",
     "msg": "Não autenticado"
    },
    {
@@ -226646,6 +226691,10 @@
    {
     "file": "src/components/crm/consent/ConsentRegisterDialog.tsx",
     "text": "Cada registro é um fato imutável: revogar não apaga o autorizado anterior, apenas"
+   },
+   {
+    "file": "src/components/dashboard/charts/ChartDataUtils.ts",
+    "text": "existindo apenas como retrato de uma base sem nenhuma linha (tela nova)."
    },
    {
     "file": "src/components/dashboard/tabs/OverviewTab.tsx",
@@ -259657,6 +259706,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/dashboard/charts/ChartDataUtils.ts",
+    "field": "type",
+    "value": "email",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/dashboard/charts/ChartDataUtils.ts",
+    "field": "type",
+    "value": "meeting",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/dashboard/charts/ChartDataUtils.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/dashboard/important-dates/EventCard.tsx",
     "field": "type",
     "value": "birthday",
@@ -272119,6 +272186,30 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/send-signature-email/index.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-signature-email/index.ts",
+    "field": "status",
+    "value": "signed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/send-signature-email/index.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/send-signature-email/index.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/send-sms-campaign/index.ts",
     "field": "type",
     "value": "string",
@@ -273685,6 +273776,12 @@
     "name": "calcChange",
     "params": "current: number, previous: number",
     "body": "const change = previous === 0 ? 0 : Math.round(((current - previous) / previous) * 100); return { current, previous, change, changeType: change > 0 ? 'positive' : change < 0 ? 'negative' : 'neutral' };"
+   },
+   {
+    "file": "src/components/dashboard/charts/ChartDataUtils.ts",
+    "name": "averageScore",
+    "params": "contacts: ChartContactLike[], window: Window",
+    "body": "let sum = 0; let count = 0; for (const contact of contacts) { if (!inWindow(contact.updated_at, window)) continue; const score = contact.relationship_score; if (typeof score !== 'number') continue; sum += score; count += 1; } return count ? Math.round(sum / count) : null;"
    },
    {
     "file": "src/components/dashboard/widgets/DailySummaryWidget.tsx",
@@ -283481,6 +283578,42 @@
    {
     "file": "src/components/dashboard/__tests__/HealthAlertsPanel.test.tsx",
     "name": "navega para a ficha quando o alerta tem contato"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "getRealSentimentData"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "não inventa série quando não há interação no período"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "conta positivo, neutro e negativo na janela atual e na anterior"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "getRealEvolutionData"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "sem contatos na janela não há série para desenhar"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "média de score por balde vem de updated_at e contagem vem de created_at"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "90d usa meses de calendário para o rótulo e para a contagem"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "getRealRelationshipGroups"
+   },
+   {
+    "file": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    "name": "classifica nas faixas de score e trata score ausente como fraco"
    },
    {
     "file": "src/components/dashboard/widgets/PendingFollowupsWidget.contract.test.tsx",
@@ -295031,6 +295164,26 @@
     "name": "accepts text at exactly 5000 chars"
    },
    {
+    "file": "src/lib/assinaturaDocumento.test.ts",
+    "name": "Envio de documento para assinatura (VEND-024)"
+   },
+   {
+    "file": "src/lib/assinaturaDocumento.test.ts",
+    "name": "grava document_id, que é NOT NULL no banco e vinha nulo do cliente"
+   },
+   {
+    "file": "src/lib/assinaturaDocumento.test.ts",
+    "name": "registra o HTML mesclado em documents antes da assinatura"
+   },
+   {
+    "file": "src/lib/assinaturaDocumento.test.ts",
+    "name": "aponta documento e e-mail para o link público /signature/:token"
+   },
+   {
+    "file": "src/lib/assinaturaDocumento.test.ts",
+    "name": "linkAssinatura não duplica barra e aceita origem sem barra"
+   },
+   {
     "file": "src/lib/chunkLoadError.test.ts",
     "name": "recarregarUmaVezPorChunk"
    },
@@ -300452,6 +300605,10 @@
    },
    {
     "file": "src/hooks/useDealRooms.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useDocumentTemplates.ts",
     "call": "invoke("
    },
    {
@@ -351829,6 +351986,7 @@
       "compara:public/sw-push.js",
       "compara:src/components/dashboard/DashboardCharts.tsx",
       "compara:src/components/dashboard/RecentActivityCard.tsx",
+      "compara:src/components/dashboard/charts/ChartDataUtils.ts",
       "compara:src/hooks/useDashboardStats.ts",
       "compara:src/hooks/useUnifiedTimeline.ts",
       "escreve:src/hooks/useUnifiedTimeline.ts"
@@ -351966,6 +352124,7 @@
       "compara:src/components/contact-detail/ContactInteractionsTab.tsx",
       "compara:src/components/dashboard/DashboardCharts.tsx",
       "compara:src/components/dashboard/RecentActivityCard.tsx",
+      "compara:src/components/dashboard/charts/ChartDataUtils.ts",
       "compara:src/components/interactions/UnifiedCommunicationHistory.tsx",
       "compara:src/hooks/useDashboardStats.ts",
       "compara:src/hooks/useUnifiedTimeline.ts",
@@ -352065,6 +352224,7 @@
      "email": [
       "compara:src/components/dashboard/DashboardCharts.tsx",
       "compara:src/components/dashboard/RecentActivityCard.tsx",
+      "compara:src/components/dashboard/charts/ChartDataUtils.ts",
       "compara:src/hooks/useUnifiedTimeline.ts",
       "compara:src/pages/Nurturing.tsx",
       "compara:src/pages/interacoes/InteracoesContent.tsx",
@@ -352939,6 +353099,7 @@
       "escreve:supabase/functions/revops-snapshot-builder/index.ts",
       "escreve:supabase/functions/semantic-search/index.ts",
       "escreve:supabase/functions/send-push-notification/index.ts",
+      "escreve:supabase/functions/send-signature-email/index.ts",
       "escreve:supabase/functions/send-sms-campaign/index.ts",
       "escreve:supabase/functions/send-survey/index.ts",
       "escreve:supabase/functions/send-transactional-email/index.ts",
@@ -353459,6 +353620,7 @@
       "compara:src/components/vendas/SalesTasksPanel.tsx",
       "compara:src/hooks/useDocumentTemplates.ts",
       "compara:src/hooks/useSalesTasks.ts",
+      "compara:supabase/functions/send-signature-email/index.ts",
       "escreve:src/hooks/useDocumentTemplates.ts"
      ],
      "ativo": [
@@ -353503,6 +353665,7 @@
       "compara:src/hooks/useMarkObjectionHandled.ts",
       "compara:supabase/functions/_shared/notification-delivery_test.ts",
       "compara:supabase/functions/check-health-alerts/index.ts",
+      "compara:supabase/functions/send-signature-email/index.ts",
       "compara:supabase/functions/validation-queue-worker/index.ts",
       "escreve:src/components/contact-detail/LifeEventsTab.tsx",
       "escreve:src/components/crm/commercial/OfferSuggestionsElite.tsx",
@@ -353731,6 +353894,7 @@
      "signed": [
       "compara:src/hooks/useDocumentTemplates.ts",
       "compara:src/pages/PublicSignaturePage.tsx",
+      "compara:supabase/functions/send-signature-email/index.ts",
       "compara:supabase/functions/submit-signature/index.ts",
       "escreve:supabase/functions/submit-signature/index.ts"
      ],
@@ -363561,6 +363725,7 @@
    "supabase/functions/revops-snapshot-builder/index.ts",
    "supabase/functions/rfm-analyzer/index.ts",
    "supabase/functions/send-push-notification/index.ts",
+   "supabase/functions/send-signature-email/index.ts",
    "supabase/functions/send-sms-campaign/index.ts",
    "supabase/functions/send-survey/index.ts",
    "supabase/functions/sequence-processor/index.ts",
@@ -419484,7 +419649,7 @@
   },
   "src/components/dashboard/DashboardCharts.tsx": {
    "path": "src/components/dashboard/DashboardCharts.tsx",
-   "lines": 269,
+   "lines": 285,
    "exports": [
     "interface ChartContact",
     "interface ChartInteraction",
@@ -419818,16 +419983,18 @@
   },
   "src/components/dashboard/charts/ChartComponents.tsx": {
    "path": "src/components/dashboard/charts/ChartComponents.tsx",
-   "lines": 50,
+   "lines": 66,
    "exports": [
     "const CustomTooltip",
     "const PieTooltip",
-    "const ComparisonBadge"
+    "const ComparisonBadge",
+    "const CountBadge",
+    "const EmptyChartState"
    ]
   },
   "src/components/dashboard/charts/ChartDataUtils.ts": {
    "path": "src/components/dashboard/charts/ChartDataUtils.ts",
-   "lines": 93,
+   "lines": 283,
    "exports": [
     "type PeriodFilter",
     "interface PeriodComparison",
@@ -419840,7 +420007,16 @@
     "const getRelationshipStats",
     "const contactsByRole",
     "const getSentimentData",
-    "const getSentimentStats"
+    "const getSentimentStats",
+    "interface ChartContactLike",
+    "interface ChartInteractionLike",
+    "const periodWindows",
+    "const getRealActivityStats",
+    "interface EvolutionPoint",
+    "const getRealEvolutionData",
+    "interface SentimentPoint",
+    "const getRealSentimentData",
+    "const getRealRelationshipGroups"
    ],
    "enums": [
     {
@@ -419848,12 +420024,53 @@
      "values": "7d | 30d | 90d"
     }
    ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "email",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "meeting",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "existindo apenas como retrato de uma base sem nenhuma linha (tela nova)."
+   ],
    "calc_fns": [
     {
      "name": "calcChange",
      "params": "current: number, previous: number",
      "body": "const change = previous === 0 ? 0 : Math.round(((current - previous) / previous) * 100); return { current, previous, change, changeType: change > 0 ? 'positive' : change < 0 ? 'negative' : 'neutral' };"
+    },
+    {
+     "name": "averageScore",
+     "params": "contacts: ChartContactLike[], window: Window",
+     "body": "let sum = 0; let count = 0; for (const contact of contacts) { if (!inWindow(contact.updated_at, window)) continue; const score = contact.relationship_score; if (typeof score !== 'number') continue; sum += score; count += 1; } return count ? Math.round(sum / count) : null;"
     }
+   ]
+  },
+  "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts": {
+   "path": "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "getRealSentimentData",
+    "não inventa série quando não há interação no período",
+    "conta positivo, neutro e negativo na janela atual e na anterior",
+    "getRealEvolutionData",
+    "sem contatos na janela não há série para desenhar",
+    "média de score por balde vem de updated_at e contagem vem de created_at",
+    "90d usa meses de calendário para o rótulo e para a contagem",
+    "getRealRelationshipGroups",
+    "classifica nas faixas de score e trata score ausente como fraco"
    ]
   },
   "src/components/dashboard/important-dates/EventCard.tsx": {
@@ -444988,7 +445205,7 @@
   },
   "src/hooks/useDocumentTemplates.ts": {
    "path": "src/hooks/useDocumentTemplates.ts",
-   "lines": 253,
+   "lines": 286,
    "exports": [
     "interface DocumentTemplate",
     "interface DocumentSignature",
@@ -445019,12 +445236,20 @@
      "op": "select"
     },
     {
+     "table": "documents",
+     "op": "insert,select"
+    },
+    {
      "table": "document_signatures",
      "op": "insert,select"
     },
     {
      "table": "document_templates",
      "op": "select"
+    },
+    {
+     "table": "documents",
+     "op": "delete"
     },
     {
      "table": "document_templates",
@@ -445069,10 +445294,19 @@
      "updated_at",
      "user_id",
      "viewed_at"
+    ],
+    "documents": [
+     "id",
+     "user_id"
     ]
    },
+   "invokes": [
+    "send-signature-email"
+   ],
    "errors": [
     "Falha ao registrar assinatura",
+    "Falha ao registrar o documento",
+    "Link de assinatura gerado, mas o e-mail não saiu. Copie o link na lista e envie ao signatário.",
     "Não autenticado"
    ],
    "status_values": [
@@ -445125,6 +445359,9 @@
    "hooks": [
     "useDocumentTemplates",
     "useDocumentSignatures"
+   ],
+   "side_effects": [
+    "invoke("
    ],
    "pagination": [
     "200"
@@ -462546,6 +462783,30 @@
     "VITE_SUPABASE_URL"
    ],
    "doc": "This file is automatically generated. Do not edit it directly."
+  },
+  "src/lib/assinaturaDocumento.test.ts": {
+   "path": "src/lib/assinaturaDocumento.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "Envio de documento para assinatura (VEND-024)",
+    "grava document_id, que é NOT NULL no banco e vinha nulo do cliente",
+    "registra o HTML mesclado em documents antes da assinatura",
+    "aponta documento e e-mail para o link público /signature/:token",
+    "linkAssinatura não duplica barra e aceita origem sem barra"
+   ]
+  },
+  "src/lib/assinaturaDocumento.ts": {
+   "path": "src/lib/assinaturaDocumento.ts",
+   "lines": 77,
+   "exports": [
+    "interface EntradaEnvioAssinatura",
+    "interface PayloadEnvioAssinatura",
+    "function linkAssinatura",
+    "function montarPayloadEnvio",
+    "function envioConfirmado"
+   ],
+   "doc": "VEND-024: contrato do envio de documento para assinatura. `document_signatures.document_id` é NOT NULL e o cliente vinha sem ele, então o INSERT falhava e nenhum documento saía. O HTML mesclado passa a ser registrado em `documents` antes da assinatura, e o envio só é dado como feito quando a edge se …"
   },
   "src/lib/baixarArquivo.ts": {
    "path": "src/lib/baixarArquivo.ts",
@@ -483171,6 +483432,64 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/send-signature-email/index.ts": {
+   "path": "supabase/functions/send-signature-email/index.ts",
+   "lines": 116,
+   "exports": [
+    "function montarMensagemAssinatura"
+   ],
+   "tables": [
+    {
+     "table": "document_signatures",
+     "op": "select"
+    },
+    {
+     "table": "document_signatures",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "document_signatures": [
+     "expires_at",
+     "id",
+     "sent_at",
+     "signature_token",
+     "signer_email",
+     "signer_name",
+     "status",
+     "user_id"
+    ]
+   },
+   "env": [
+    "APP_PUBLIC_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "signed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    }
+   ],
+   "doc": "VEND-024: envio do documento para assinatura. O que faltava: useDocumentTemplates.ts só fazia INSERT em document_signatures e avisava \"Documento enviado para assinatura\" sem nenhum envio. O signatário não recebia nada e o remetente achava que o documento havia saído. Esta function entrega o link púb …",
+   "uses_service_role": true
+  },
   "supabase/functions/send-sms-campaign/index.ts": {
    "path": "supabase/functions/send-sms-campaign/index.ts",
    "lines": 269,
@@ -493406,10 +493725,34 @@
   }
  },
  "git": {
-  "sha": "a8883d39a8b7559fc41d882f420589161299a929",
+  "sha": "be0becd131ed4f9480ab388c95e0d45730c2141d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "be0becd",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)",
+    "files": [
+     "src/hooks/useDocumentTemplates.ts",
+     "src/lib/assinaturaDocumento.test.ts",
+     "src/lib/assinaturaDocumento.ts",
+     "supabase/functions/send-signature-email/index.ts"
+    ]
+   },
+   {
+    "sha": "546906a",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)",
+    "files": [
+     "src/components/dashboard/DashboardCharts.tsx",
+     "src/components/dashboard/charts/ChartComponents.tsx",
+     "src/components/dashboard/charts/ChartDataUtils.ts",
+     "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts"
+    ]
+   },
    {
     "sha": "a8883d3",
     "date": "2026-12-14",
@@ -493730,26 +494073,6 @@
     "files": [
      "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql"
     ]
-   },
-   {
-    "sha": "fa7bc83",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(edge): import de WhatsApp dispara a analise de PNL do contato (#764)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/whatsapp-import/index.ts",
-     "supabase/functions/whatsapp-import/nlp_trigger_test.ts"
-    ]
-   },
-   {
-    "sha": "b3a3218",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(nlp): resolve import que impedia o deploy da edge nlp-analyzer (#772)",
-    "files": [
-     "src/data/nlpAdvancedData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -493760,6 +494083,38 @@
    [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     2
+   ],
+   [
+    "src/hooks/useDocumentTemplates.ts",
+    1
+   ],
+   [
+    "src/lib/assinaturaDocumento.test.ts",
+    1
+   ],
+   [
+    "src/lib/assinaturaDocumento.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-signature-email/index.ts",
+    1
+   ],
+   [
+    "src/components/dashboard/DashboardCharts.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/charts/ChartComponents.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/charts/ChartDataUtils.ts",
+    1
+   ],
+   [
+    "src/components/dashboard/charts/__tests__/ChartDataUtils.real.test.ts",
+    1
    ],
    [
     "supabase/functions/_shared/tenant-guard.ts",
@@ -493799,38 +494154,6 @@
    ],
    [
     "src/hooks/useDISCAnalysis.ts",
-    1
-   ],
-   [
-    "src/types/disc.ts",
-    1
-   ],
-   [
-    "supabase/functions/disc-analyzer/index.ts",
-    1
-   ],
-   [
-    "src/components/contact-detail/ContactIntelligenceWidget.tsx",
-    1
-   ],
-   [
-    "src/components/ficha-360/FrequenciaContatoCard.tsx",
-    1
-   ],
-   [
-    "src/hooks/useContactIntelligence.ts",
-    1
-   ],
-   [
-    "src/components/layout/AppSidebar.tsx",
-    1
-   ],
-   [
-    "src/components/layout/MobileSidebarDrawer.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/dedup-relations.contract.test.ts",
     1
    ]
   ]
