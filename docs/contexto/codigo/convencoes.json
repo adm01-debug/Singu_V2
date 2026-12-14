@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps): bump the minor-and-patch group with 5 updates (#797)",
+   "fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)",
    "feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)",
    "fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)",
-   "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)",
-   "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)",
-   "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)"
+   "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)"
   ]
  },
  "pr_template": null,

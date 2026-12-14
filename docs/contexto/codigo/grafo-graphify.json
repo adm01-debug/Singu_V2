@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "a87f7abd89bbaba948be44333942da879cc37cd0",
+ "commit_do_grafo": "c41ad846f4ae74af426e7c46029d1106b3661028",
  "grafo_atual": true,
  "nos": 36250,
- "arestas": 58705,
+ "arestas": 58707,
  "comunidades_total": 3746,
  "relacoes": {
   "calls": 5123,
@@ -15,8 +15,8 @@
   "contains": 25568,
   "defines": 483,
   "dynamic_import": 347,
-  "imports": 4002,
-  "imports_from": 12229,
+  "imports": 4003,
+  "imports_from": 12230,
   "indexes": 1979,
   "indirect_call": 365,
   "inherits": 38,
@@ -29,7 +29,7 @@
   "uses": 22
  },
  "origem": {
-  "EXTRACTED": 56551,
+  "EXTRACTED": 56553,
   "INFERRED": 2154
  },
  "comunidades": [
@@ -1640,18 +1640,18 @@
    "comunidade": "zod"
   },
   {
+   "id": "supabase_functions_shared_fetch_utils",
+   "rotulo": "fetch-utils.ts",
+   "arquivo": "supabase/functions/_shared/fetch-utils.ts",
+   "grau": 76,
+   "comunidade": "functions/_shared/auth.ts"
+  },
+  {
    "id": "scripts_regras_negocio_generate",
    "rotulo": "generate.py",
    "arquivo": "scripts/regras_negocio/generate.py",
    "grau": 75,
    "comunidade": "generate.py"
-  },
-  {
-   "id": "supabase_functions_shared_fetch_utils",
-   "rotulo": "fetch-utils.ts",
-   "arquivo": "supabase/functions/_shared/fetch-utils.ts",
-   "grau": 75,
-   "comunidade": "functions/_shared/auth.ts"
   }
  ],
  "mais_chamados": [

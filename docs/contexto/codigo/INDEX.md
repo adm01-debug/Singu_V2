@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a87f7abd89bbaba948be44333942da879cc37cd0` (2026-12-14T16:54:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c41ad846f4ae74af426e7c46029d1106b3661028` (2026-12-14T16:54:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4928 |
 | arquivos_codigo | 3017 |
-| linhas_codigo | 529250 |
+| linhas_codigo | 529251 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -532,27 +532,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36250 nós · 58705 arestas · 3746 comunidades · grafo do commit `a87f7abd`
+- 36250 nós · 58707 arestas · 3746 comunidades · grafo do commit `c41ad846`
 - comunidades maiores: @tanstack/react-query (790), Implementado OK (729) (730), ref_hooks (598), 20261207261000_recupera_funcoes_somente_producao.sql (547), functions/_shared/auth.ts (362), ref_types (360), Iniciado e parado no meio (360) (360), react (353), ref_lib (330), framer-motion (309), date-fns (287), ref_components (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/app/AppRoutes.tsx (22)
 - .github/workflows/ci.yml (20)
-- src/components/layout/AppSidebar.tsx (19)
-- supabase/functions/external-data/tables.ts (19)
+- src/app/AppRoutes.tsx (20)
 - scripts/automation.config.json (17)
-- src/app/lazyPages.tsx (17)
+- src/components/layout/AppSidebar.tsx (17)
+- supabase/functions/external-data/tables.ts (17)
+- src/app/lazyPages.tsx (15)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (12)
 - docs/qa/security-definer-audit.md (11)
 - tests/rls/security_definer_hardening.sql (11)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
+- package-lock.json (9)
+- package.json (9)
 - src/pages/ContatoDetalhe.tsx (9)
 - supabase/config.toml (9)
 - tests/rls/functions_authenticated_allowlist.sql (9)
-- e2e/support/auth.ts (8)
-- package-lock.json (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -677,6 +677,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `c41ad84` chore(deps): bump the minor-and-patch group with 5 updates (#797)
+- 2026-12-14 `da75a79` fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)
 - 2026-12-14 `a87f7ab` feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)
 - 2026-12-14 `202b6c1` fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)
 - 2026-12-14 `0e10f07` feat(contato): botao Editar na ficha abre o formulario de edicao (#798)
@@ -690,8 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `b6a288c` fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)
 - 2026-12-14 `1efd067` fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)
 - 2026-12-14 `7af1309` fix(meeting-summary): grava meeting_date com a data da interacao (#805)
-- 2026-12-14 `bcec897` fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)
-- 2026-12-14 `8980912` fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

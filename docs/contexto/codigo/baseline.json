@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a87f7abd89bbaba948be44333942da879cc37cd0",
+  "commit": "c41ad846f4ae74af426e7c46029d1106b3661028",
   "branch": "main",
-  "data_commit": "2026-12-14T16:54:31-03:00",
+  "data_commit": "2026-12-14T16:54:39-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "c41ad84",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): bump the minor-and-patch group with 5 updates (#797)"
+   },
+   {
+    "sha": "da75a79",
+    "data": "2026-12-14",
+    "assunto": "fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)"
+   },
    {
     "sha": "a87f7ab",
     "data": "2026-12-14",
@@ -121,16 +131,6 @@
     "sha": "bc9f819",
     "data": "2026-12-14",
     "assunto": "feat(interacoes): card mostra tempo de resposta, insights, analise emocional e empresa (#793)"
-   },
-   {
-    "sha": "11787fe",
-    "data": "2026-12-14",
-    "assunto": "fix(a11y): overlays proprios prendem o foco e useFocusTrap ganha consumidor (#792)"
-   },
-   {
-    "sha": "968e5c2",
-    "data": "2026-12-14",
-    "assunto": "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)"
    }
   ],
   "arquivos_mudados_7d": 1383,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 50
+    "mudancas": 48
    },
    {
     "pasta": "src/components/ficha-360",
@@ -198,28 +198,28 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 22
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 19
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 17
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -238,6 +238,14 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
@@ -251,14 +259,6 @@
    },
    {
     "arquivo": "e2e/support/auth.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 297
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4928,
   "arquivos_codigo": 3017,
-  "linhas_codigo": 529250,
+  "linhas_codigo": 529251,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39801
+   "linhas": 39802
   },
   "tailwind.config.ts": {
    "arquivos": 1,
