@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { useForecastPeriods, useCurrentPeriod, useCreatePeriod, useForecastSummary, useForecastSnapshots, useAnalyzeForecast, useClosePeriod } from "@/hooks/useForecasting";
+import { useForecastPeriods, useCurrentPeriod, useCreatePeriod, useForecastSummary, useForecastSnapshots, useAnalyzeForecast, useClosePeriod, useSyncPeriodDeals } from "@/hooks/useForecasting";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,7 +11,7 @@ import { CategoryColumn } from "@/components/forecasting/CategoryColumn";
 import { AccuracyChart } from "@/components/forecasting/AccuracyChart";
 import { RiskDealsTable } from "@/components/forecasting/RiskDealsTable";
 import { ForecastNarrativeCard } from "@/components/forecasting/ForecastNarrativeCard";
-import { Settings, Plus, Sparkles, TrendingUp, Target, AlertTriangle, DollarSign, Loader2, Lock } from "lucide-react";
+import { Settings, Plus, Sparkles, TrendingUp, Target, AlertTriangle, DollarSign, Loader2, Lock, RefreshCw } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
 export default function Forecasting() {
@@ -19,6 +19,7 @@ export default function Forecasting() {
   const { data: currentMonth } = useCurrentPeriod("month");
   const createPeriod = useCreatePeriod();
   const analyze = useAnalyzeForecast();
+  const syncDeals = useSyncPeriodDeals();
   const closePeriod = useClosePeriod();
 
   const [selected, setSelected] = useState<string | undefined>(undefined);
@@ -89,12 +90,23 @@ export default function Forecasting() {
             <QuotaProgressBar commit={summary.commit} won={Number(summary.period?.actual_won_amount ?? 0)} quota={summary.quota} />
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <div className="text-sm text-muted-foreground">{summary.deals.length} deals no período</div>
-            <Button onClick={() => analyze.mutate({ periodId, deals: summary.deals.map(d => ({ deal_id: d.deal_id, deal_name: d.deal_name ?? undefined, amount: Number(d.forecasted_amount), expected_close_date: d.forecasted_close_date ?? undefined, stage: d.stage ?? undefined, last_activity_at: d.last_activity_at ?? undefined, contact_id: d.contact_id ?? undefined, company_id: d.company_id ?? undefined })) })} disabled={analyze.isPending || summary.deals.length === 0}>
-              {analyze.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              Re-analisar com IA
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                onClick={() => syncDeals.mutate(periodId!)}
+                disabled={syncDeals.isPending || selectedPeriod?.status === "closed"}
+                title="Traz os negócios abertos com previsão de fechamento neste período para o forecast"
+              >
+                {syncDeals.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                Carregar negócios do pipeline
+              </Button>
+              <Button onClick={() => analyze.mutate({ periodId, deals: summary.deals.map(d => ({ deal_id: d.deal_id, deal_name: d.deal_name ?? undefined, amount: Number(d.forecasted_amount), expected_close_date: d.forecasted_close_date ?? undefined, stage: d.stage ?? undefined, last_activity_at: d.last_activity_at ?? undefined, contact_id: d.contact_id ?? undefined, company_id: d.company_id ?? undefined })) })} disabled={analyze.isPending || summary.deals.length === 0}>
+                {analyze.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                Re-analisar com IA
+              </Button>
+            </div>
           </div>
 
           <Tabs defaultValue="categories">
