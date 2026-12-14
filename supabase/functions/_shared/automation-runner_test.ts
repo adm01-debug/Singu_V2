@@ -1,5 +1,10 @@
 import { assertEquals, assert } from "jsr:@std/assert@1";
-import { runAutomationRules } from "./automation-runner.ts";
+import {
+  chaveExecucao,
+  janelaDeRecorrenciaHoras,
+  runAutomationRules,
+  ultimaExecucaoPorChave,
+} from "./automation-runner.ts";
 
 /**
  * Cliente Supabase falso: implementa só o subconjunto usado pelo runner.
@@ -11,6 +16,7 @@ interface Op {
   payload?: Record<string, unknown>;
   filters: [string, unknown][];
   inList?: [string, unknown[]];
+  gte?: [string, unknown];
   single?: boolean;
 }
 
@@ -18,6 +24,7 @@ function fakeDb(opts: {
   contacts: Record<string, unknown>[];
   rules: Record<string, unknown>[];
   selects?: Record<string, unknown>;
+  logs?: Record<string, unknown>[];
 }) {
   const ops: Op[] = [];
   const selects = opts.selects ?? {};
@@ -42,6 +49,10 @@ function fakeDb(opts: {
       },
       in: (col: string, vals: unknown[]) => {
         state.inList = [col, vals];
+        return api;
+      },
+      gte: (col: string, val: unknown) => {
+        state.gte = [col, val];
         return api;
       },
       limit: () => api,
@@ -71,6 +82,9 @@ function fakeDb(opts: {
         return { data: selects.automation_rules_contador ?? { execution_count: 0 }, error: null };
       }
       return { data: opts.rules, error: null };
+    }
+    if (state.table === "automation_logs") {
+      return { data: opts.logs ?? [], error: null };
     }
     return { data: selects[state.table] ?? null, error: null };
   }
@@ -286,4 +300,108 @@ Deno.test("create_task usa due_date de hoje + due_days", async () => {
   const now = new Date("2026-12-05T12:00:00.000Z");
   await runAutomationRules(db, { contactId: "c1", userId: "u1", event: { now } });
   assertEquals(insere(ops, "tasks")[0].due_date, "2026-12-08");
+});
+// ---------------------------------------------------------------- MARK-002
+
+Deno.test("janelaDeRecorrenciaHoras: padrao 24h, configurada e teto de 7 dias", () => {
+  assertEquals(janelaDeRecorrenciaHoras({}), 24);
+  assertEquals(janelaDeRecorrenciaHoras({ trigger_config: null }), 24);
+  assertEquals(janelaDeRecorrenciaHoras({ trigger_config: { cooldown_hours: 6 } }), 6);
+  assertEquals(janelaDeRecorrenciaHoras({ trigger_config: { window_hours: 2 } }), 2);
+  assertEquals(janelaDeRecorrenciaHoras({ trigger_config: { cooldown_hours: 999 } }), 168);
+  assertEquals(janelaDeRecorrenciaHoras({ trigger_config: { cooldown_hours: 0 } }), 24);
+  assertEquals(janelaDeRecorrenciaHoras({ trigger_config: { cooldown_hours: "abc" } }), 24);
+});
+
+Deno.test("ultimaExecucaoPorChave ignora linha incompleta e fica com a mais recente", () => {
+  const ultimas = ultimaExecucaoPorChave([
+    { rule_id: "r1", trigger_entity_id: "c1", executed_at: "2026-12-14T10:00:00.000Z" },
+    { rule_id: "r1", trigger_entity_id: "c1", executed_at: "2026-12-14T11:00:00.000Z" },
+    { rule_id: "r1", trigger_entity_id: null, executed_at: "2026-12-14T11:30:00.000Z" },
+    { rule_id: "r2", trigger_entity_id: "c1", executed_at: "sem data" },
+  ]);
+  assertEquals(ultimas.get(chaveExecucao("r1", "c1")), Date.parse("2026-12-14T11:00:00.000Z"));
+  assertEquals(ultimas.size, 1);
+});
+
+Deno.test("runAutomationRules pula regra ja executada para o contato dentro da janela", async () => {
+  const now = new Date("2026-12-14T12:00:00.000Z");
+  const logs = [{
+    rule_id: "r1",
+    trigger_entity_id: "c1",
+    executed_at: "2026-12-14T11:00:00.000Z",
+  }];
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regraAtiva], logs });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { now, previous: { relationship_score: 20 } },
+  });
+
+  assertEquals(res.length, 1);
+  assertEquals(res[0].skipped, true);
+  assertEquals(res[0].outcomes.length, 0);
+  assertEquals(insere(ops, "alerts").length, 0);
+  assertEquals(insere(ops, "automation_logs").length, 0);
+  assertEquals(ops.filter((o) => o.table === "automation_rules" && o.kind === "update").length, 0);
+});
+
+Deno.test("runAutomationRules executa de novo quando o log e mais antigo que a janela", async () => {
+  const now = new Date("2026-12-14T12:00:00.000Z");
+  const logs = [{
+    rule_id: "r1",
+    trigger_entity_id: "c1",
+    executed_at: "2026-12-12T11:00:00.000Z",
+  }];
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regraAtiva], logs });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { now, previous: { relationship_score: 20 } },
+  });
+
+  assertEquals(res[0].skipped, undefined);
+  assertEquals(insere(ops, "alerts").length, 1);
+});
+
+Deno.test("runAutomationRules respeita cooldown_hours menor que a janela padrao", async () => {
+  const now = new Date("2026-12-14T12:00:00.000Z");
+  const regra = { ...regraAtiva, trigger_config: { direction: "increase", threshold: 10, cooldown_hours: 1 } };
+  const logs = [{
+    rule_id: "r1",
+    trigger_entity_id: "c1",
+    executed_at: "2026-12-14T10:00:00.000Z",
+  }];
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regra], logs });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { now, previous: { relationship_score: 20 } },
+  });
+
+  assertEquals(res[0].skipped, undefined);
+  assertEquals(insere(ops, "alerts").length, 1);
+});
+
+Deno.test("runAutomationRules nao pula outra regra nem outro contato", async () => {
+  const now = new Date("2026-12-14T12:00:00.000Z");
+  const outra = { ...regraAtiva, id: "r2", name: "Outra" };
+  const logs = [{
+    rule_id: "r1",
+    trigger_entity_id: "c2",
+    executed_at: "2026-12-14T11:00:00.000Z",
+  }];
+  const { db, ops } = fakeDb({ contacts: [contatoBase], rules: [regraAtiva, outra], logs });
+
+  const res = await runAutomationRules(db, {
+    contactId: "c1",
+    userId: "u1",
+    event: { now, previous: { relationship_score: 20 } },
+  });
+
+  assertEquals(res.map((r) => r.skipped ?? false), [false, false]);
+  assertEquals(insere(ops, "alerts").length, 2);
 });
