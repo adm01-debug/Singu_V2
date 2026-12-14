@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e",
+  "commit": "924853f8b87195da605165276722226e2f7eb86b",
   "branch": "main",
-  "data_commit": "2026-12-14T08:48:23-03:00",
+  "data_commit": "2026-12-14T09:15:19-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "924853f",
+    "data": "2026-12-14",
+    "assunto": "feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)"
+   },
    {
     "sha": "bc9f819",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "210a743",
     "data": "2026-12-13",
     "assunto": "feat(nlp): analisador NLP server-side, contrato de perfil e baseline de orfaos (#756)"
-   },
-   {
-    "sha": "4b0bb05",
-    "data": "2026-12-13",
-    "assunto": "chore(singu): remove dealState.ts orfao e atualiza docs (rebuild de #716) (#755)"
    }
   ],
-  "arquivos_mudados_7d": 1355,
+  "arquivos_mudados_7d": 1359,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4920,
-  "arquivos_codigo": 3009,
-  "linhas_codigo": 527121,
+  "arquivos_total": 4921,
+  "arquivos_codigo": 3010,
+  "linhas_codigo": 527143,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -688,7 +688,7 @@
   },
   "src/components": {
    "arquivos": 1229,
-   "linhas": 176182
+   "linhas": 176128
   },
   "src/config": {
    "arquivos": 1,
@@ -699,8 +699,8 @@
    "linhas": 470
   },
   "src/data": {
-   "arquivos": 76,
-   "linhas": 22227
+   "arquivos": 77,
+   "linhas": 22303
   },
   "src/domain": {
    "arquivos": 15,

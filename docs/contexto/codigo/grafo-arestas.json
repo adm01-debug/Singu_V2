@@ -7038,6 +7038,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/data/neuroEducation.ts",
    "src/hooks/useNeuromarketing.ts",
    "src/types/neuromarketing.ts",
    "src/types/triggers.ts"
@@ -7099,6 +7100,7 @@
   "src/components/neuromarketing/NeuroTooltipSystem.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/data/neuroEducation.ts",
    "src/data/neuromarketingData.ts",
    "src/lib/utils.ts",
    "src/types/neuromarketing.ts"
@@ -7114,6 +7116,7 @@
    "src/types/neuromarketing.ts"
   ],
   "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx": [
+   "src/components/neuromarketing/NeuroTooltipSystem.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/data/neuromarketingData.ts",
@@ -9608,6 +9611,9 @@
   ],
   "src/data/metaprogramTemplates.ts": [
    "src/types/metaprograms.ts"
+  ],
+  "src/data/neuroEducation.ts": [
+   "src/types/neuromarketing.ts"
   ],
   "src/data/neuroObjectionData.ts": [
    "src/types/neuromarketing.ts"

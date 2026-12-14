@@ -13363,7 +13363,7 @@
     "NeurochemicalInfluenceMap"
    ],
    "export_default": "NeurochemicalInfluenceMap",
-   "linhas": 379,
+   "linhas": 382,
    "dominio": "components/neuromarketing",
    "hooks_locais": [],
    "tabelas": [],
@@ -13409,7 +13409,7 @@
     "NeuroEnrichedTriggers"
    ],
    "export_default": "NeuroEnrichedTriggers",
-   "linhas": 203,
+   "linhas": 214,
    "dominio": "components/neuromarketing",
    "hooks_locais": [
     "useNeuromarketing"
@@ -13523,12 +13523,12 @@
     "StimulusTooltip"
    ],
    "export_default": "NeuroTooltip",
-   "linhas": 291,
+   "linhas": 223,
    "dominio": "components/neuromarketing",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {

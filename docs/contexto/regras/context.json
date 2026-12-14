@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e",
+  "sha": "924853f8b87195da605165276722226e2f7eb86b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 11:56 UTC",
-  "files_total": 5026,
-  "code_files": 4505,
-  "code_lines": 628594
+  "generated_at": "2026-12-14 12:21 UTC",
+  "files_total": 5027,
+  "code_files": 4506,
+  "code_lines": 628616
  },
  "version": "1.3.2",
- "facts_hash": "48f67d45b870e92e",
+ "facts_hash": "8674c8bce5c192b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1497,
    ".tsx": 1489,
-   ".ts": 1290,
+   ".ts": 1291,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -190385,7 +190385,7 @@
      "has_role",
      "toggle_favorite"
     ],
-    "deps_count": 304
+    "deps_count": 305
    },
    {
     "path": "",
@@ -203655,7 +203655,7 @@
   {
    "module": "src/components",
    "files": 1229,
-   "lines": 176182,
+   "lines": 176128,
    "tables": [
     "audit_log",
     "brain_dominance_analysis",
@@ -203923,8 +203923,8 @@
   },
   {
    "module": "src/data",
-   "files": 76,
-   "lines": 22227,
+   "files": 77,
+   "lines": 22303,
    "tables": [],
    "exports": [
     "analyticsData.ts: PeriodComparison, calcChange, periodOptions, getSentimentColors, PontoEvolucao, toRelationshipEvolution",
@@ -203955,6 +203955,7 @@
     "emotionalIntelligenceData.ts: EQ_PILLAR_INFO, EQ_KEYWORDS, EQ_LEVEL_INFO, EQ_SALES_STRATEGIES, getEQLevel, generatePillarInsights",
     "exporterConfigs.ts: EntityType, ColumnConfig, entityConfigs, extractColumnValue, buildSelectExpression",
     "metaprogramTemplates.ts: MetaprogramTemplate, METAPROGRAM_TEMPLATES, getAdaptedMessage, combineTemplateMessage",
+    "neuroEducation.ts: BRAIN_EDUCATION, STIMULUS_EDUCATION, CHEMICAL_EDUCATION",
     "neuroObjectionData.ts: ObjectionTemplate, OBJECTION_TEMPLATES",
     "neuroScriptSections.ts: ScriptSection, generateScriptSections",
     "neuroTrainingQuestions.ts: TrainingQuestion, TRAINING_QUESTIONS",
@@ -203965,8 +203966,7 @@
     "persuasionTemplates.ts: DISC_TRIGGER_PRIORITY, STAGE_TRIGGER_PRIORITY, PERSUASION_TEMPLATES",
     "sleightOfMouth.ts: SleightOfMouthPattern, SleightPattern, SleightTemplate, SLEIGHT_OF_MOUTH_PATTERNS, SLEIGHT_TEMPLATES, getTemplatesByPattern",
     "stateElicitationData.ts: EmotionalStateData, EMOTIONAL_STATES_DATA",
-    "triggerBundles.ts: TriggerBundle, TRIGGER_BUNDLES, getBundleByScenario, getBundlesForProfile, getBundleById, getRecommendedBundle",
-    "triggerConflictsMatrix.ts: COMPLETE_TRIGGER_CONFLICTS, COMPLETE_TRIGGER_SYNERGIES, getConflictsForTrigger, getSynergiesForTrigger, checkConflict, checkSynergy"
+    "triggerBundles.ts: TriggerBundle, TRIGGER_BUNDLES, getBundleByScenario, getBundlesForProfile, getBundleById, getRecommendedBundle"
    ],
    "docs": [
     "carnegieAppreciation.ts: ============================================== APPRECIATION TRACKER - DATA \"Give honest and sincere appreciation\" - Dale Carnegie ==============================================",
@@ -204013,6 +204013,7 @@
     "src/data/emotionalIntelligenceData.ts",
     "src/data/exporterConfigs.ts",
     "src/data/metaprogramTemplates.ts",
+    "src/data/neuroEducation.ts",
     "src/data/neuroObjectionData.ts",
     "src/data/neuroScriptSections.ts",
     "src/data/neuroTrainingQuestions.ts",
@@ -425091,7 +425092,7 @@
   },
   "src/components/neuromarketing/NeuroEnrichedTriggers.tsx": {
    "path": "src/components/neuromarketing/NeuroEnrichedTriggers.tsx",
-   "lines": 203,
+   "lines": 214,
    "exports": [
     "default NeuroEnrichedTriggers"
    ],
@@ -425185,7 +425186,7 @@
   },
   "src/components/neuromarketing/NeuroTooltipSystem.tsx": {
    "path": "src/components/neuromarketing/NeuroTooltipSystem.tsx",
-   "lines": 291,
+   "lines": 223,
    "exports": [
     "const BrainTooltip",
     "const StimulusTooltip",
@@ -425243,7 +425244,7 @@
   },
   "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx": {
    "path": "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx",
-   "lines": 379,
+   "lines": 382,
    "exports": [
     "default NeurochemicalInfluenceMap"
    ],
@@ -431631,6 +431632,16 @@
     "function combineTemplateMessage"
    ],
    "doc": "Metaprogram-adapted templates for persuasion"
+  },
+  "src/data/neuroEducation.ts": {
+   "path": "src/data/neuroEducation.ts",
+   "lines": 76,
+   "exports": [
+    "const BRAIN_EDUCATION",
+    "const STIMULUS_EDUCATION",
+    "const CHEMICAL_EDUCATION"
+   ],
+   "doc": "============================================== NEURO EDUCATION - texto educativo por conceito Usado pelos tooltips de neuromarketing. =============================================="
   },
   "src/data/neuroObjectionData.ts": {
    "path": "src/data/neuroObjectionData.ts",
@@ -493306,10 +493317,22 @@
   }
  },
  "git": {
-  "sha": "bc9f819a8a8a9df1fe4968f0827fe4f728be6c8e",
+  "sha": "924853f8b87195da605165276722226e2f7eb86b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "924853f",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)",
+    "files": [
+     "src/components/neuromarketing/NeuroEnrichedTriggers.tsx",
+     "src/components/neuromarketing/NeuroTooltipSystem.tsx",
+     "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx",
+     "src/data/neuroEducation.ts"
+    ]
+   },
    {
     "sha": "bc9f819",
     "date": "2026-12-14",
@@ -493713,26 +493736,12 @@
      "src/contexts/DensityContext.tsx",
      "src/hooks/useTableDensity.ts"
     ]
-   },
-   {
-    "sha": "de253d2",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore: remove shim de validationSchemas e o secret PROXYCURL sem uso (#717)",
-    "files": [
-     "docs/adr/010-zod-validation-strategy.md",
-     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-     "docs/lacunas/C2_adrs_migracao_dr_operacao.md",
-     "docs/lacunas/E_contratos_front_backend.md",
-     "src/hooks/useSecretRotation.ts",
-     "src/lib/validationSchemas.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    4
+    3
    ],
    [
     "src/hooks/__tests__/useDashboardStats.test.tsx",
@@ -493751,8 +493760,20 @@
     2
    ],
    [
-    "docs/lacunas/E_contratos_front_backend.md",
-    2
+    "src/components/neuromarketing/NeuroEnrichedTriggers.tsx",
+    1
+   ],
+   [
+    "src/components/neuromarketing/NeuroTooltipSystem.tsx",
+    1
+   ],
+   [
+    "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx",
+    1
+   ],
+   [
+    "src/data/neuroEducation.ts",
+    1
    ],
    [
     "src/pages/interacoes/InteracoesContent.tsx",
@@ -493796,18 +493817,6 @@
    ],
    [
     "docs/auditoria/atualizacao-2026-12-14/02_RESOLVIDOS_DESDE_0512.md",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/03_DEPENDEM_DO_DONO.md",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/README.md",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     1
    ]
   ]
