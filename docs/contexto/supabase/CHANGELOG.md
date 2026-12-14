@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 17:38 UTC
+
+- **functions** alterado (1): `public.get_territory_performance(p_territory_id uuid)`
+
 ## 2026-12-14 14:25 UTC
 
 - **functions** alterado (2): `public.find_duplicate_companies_v2()`, `public.find_duplicate_contacts()`
