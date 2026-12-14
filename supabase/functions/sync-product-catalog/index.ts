@@ -10,6 +10,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { scopedCorsHeaders, guardBody, jsonError, jsonOk } from "../_shared/auth.ts";
 import { requireCronSecretOrAdmin } from "../_shared/admin-guard.ts";
 import { validate } from "../_shared/validate.ts";
+import { fetchAPI } from "../_shared/fetch-utils.ts";
 
 const ERP_PAGE_SIZE = 500;
 const UPSERT_CHUNK_SIZE = 200;
@@ -153,7 +154,7 @@ Deno.serve(async (req) => {
         `limit=${ERP_PAGE_SIZE}`,
         `offset=${offset}`,
       ].join('&');
-      const response = await fetch(`${erpUrl}/rest/v1/products?${query}`, {
+      const response = await fetchAPI(`${erpUrl}/rest/v1/products?${query}`, {
         headers: {
           apikey: erpKey,
           Authorization: `Bearer ${erpKey}`,
