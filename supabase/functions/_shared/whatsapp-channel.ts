@@ -31,7 +31,9 @@ export function parseProviderBase(raw: string | undefined): string | null {
     const parsed = new URL(raw);
     if (!["http:", "https:"].includes(parsed.protocol)) return null;
     if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
-    return raw.replace(/\/+$/, "");
+    let base = raw;
+    while (base.endsWith("/")) base = base.slice(0, -1);
+    return base;
   } catch {
     return null;
   }
