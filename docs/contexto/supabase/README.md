@@ -103,3 +103,6 @@ Seções reaproveitadas da coleta anterior: `columns`, `constraints`, `indexes`,
 | policies | canceling statement due to lock timeout |
 | realtime | canceling statement due to lock timeout |
 | lints | canceling statement due to lock timeout |
+| table_stats | canceling statement due to lock timeout |
+| index_stats | canceling statement due to lock timeout |
+| db_stats | canceling statement due to lock timeout |

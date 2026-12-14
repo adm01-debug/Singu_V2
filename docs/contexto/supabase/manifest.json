@@ -42,9 +42,21 @@
     {
       "error": "canceling statement due to lock timeout",
       "section": "lints"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "table_stats"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "index_stats"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "db_stats"
     }
   ],
-  "gerado_em": "2026-12-14T19:15:10Z",
+  "gerado_em": "2026-12-14T20:22:45Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }
