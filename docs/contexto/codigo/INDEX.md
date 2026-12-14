@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce70082e7e8effd763acaadd4d40045716acde07` (2026-12-14T18:05:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8b7aab62df874a4e9784068544762d5ef7361e7f` (2026-12-14T18:37:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4928 |
 | arquivos_codigo | 3017 |
-| linhas_codigo | 529305 |
+| linhas_codigo | 529311 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -532,18 +532,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36250 nós · 58707 arestas · 3746 comunidades · grafo do commit `ce70082e`
+- 36250 nós · 58707 arestas · 3746 comunidades · grafo do commit `8b7aab62`
 - comunidades maiores: @tanstack/react-query (790), Implementado OK (729) (730), ref_hooks (598), 20261207261000_recupera_funcoes_somente_producao.sql (547), functions/_shared/auth.ts (362), ref_types (360), Iniciado e parado no meio (360) (360), react (353), ref_lib (330), framer-motion (309), date-fns (287), ref_components (283)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/ci.yml (20)
-- src/app/AppRoutes.tsx (19)
+- src/app/AppRoutes.tsx (18)
 - scripts/automation.config.json (17)
-- src/components/layout/AppSidebar.tsx (16)
-- supabase/functions/external-data/tables.ts (15)
-- src/app/lazyPages.tsx (14)
+- src/components/layout/AppSidebar.tsx (15)
+- supabase/functions/external-data/tables.ts (14)
+- src/app/lazyPages.tsx (13)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (12)
 - docs/qa/security-definer-audit.md (11)
 - tests/rls/security_definer_hardening.sql (11)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `8b7aab6` fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)
 - 2026-12-14 `ce70082` fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)
 - 2026-12-14 `4f7ecb6` fix(automacao): create_insight grava colunas reais de insights (#817)
 - 2026-12-14 `c41ad84` chore(deps): bump the minor-and-patch group with 5 updates (#797)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `546906a` fix(analytics): séries dos gráficos calculadas dos dados reais (#808)
 - 2026-12-14 `a8883d3` fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)
 - 2026-12-14 `9df689c` fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)
-- 2026-12-14 `b6a288c` fix(teste): contrato do webhook Evolution isola chamadas de infra e corrige filtro de avatar (#807)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -532,7 +532,7 @@
    "nome": "automation-runner",
    "entrada": "supabase/functions/automation-runner/index.ts",
    "arquivos": 1,
-   "linhas": 244,
+   "linhas": 250,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [

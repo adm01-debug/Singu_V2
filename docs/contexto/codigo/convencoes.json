@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)",
    "fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)",
    "fix(automacao): create_insight grava colunas reais de insights (#817)",
    "chore(deps): bump the minor-and-patch group with 5 updates (#797)",
-   "fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)",
-   "feat(automacao): avaliar gatilhos das regras padrão e criar insight/objeção (MARK-005) (#816)"
+   "fix(sync-product-catalog): requisicao ao ERP passa a ter timeout de 30s (#761)"
   ]
  },
  "pr_template": null,

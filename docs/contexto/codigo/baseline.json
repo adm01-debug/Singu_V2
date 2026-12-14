@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce70082e7e8effd763acaadd4d40045716acde07",
+  "commit": "8b7aab62df874a4e9784068544762d5ef7361e7f",
   "branch": "main",
-  "data_commit": "2026-12-14T18:05:12-03:00",
+  "data_commit": "2026-12-14T18:37:57-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "8b7aab6",
+    "data": "2026-12-14",
+    "assunto": "fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)"
+   },
    {
     "sha": "ce70082",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "39b9a6e",
     "data": "2026-12-14",
     "assunto": "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)"
-   },
-   {
-    "sha": "4572c78",
-    "data": "2026-12-14",
-    "assunto": "fix(lead-score): scorer aplica os pesos salvos em lead_score_config (#794)"
    }
   ],
   "arquivos_mudados_7d": 1383,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "docs/arquivo/functions-prod-only",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 15
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4928,
   "arquivos_codigo": 3017,
-  "linhas_codigo": 529305,
+  "linhas_codigo": 529311,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39856
+   "linhas": 39862
   },
   "tailwind.config.ts": {
    "arquivos": 1,
