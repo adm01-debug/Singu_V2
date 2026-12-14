@@ -39,7 +39,7 @@ const DEFAULT_WEIGHTS: Weights = { engagement: 0.30, fit: 0.20, intent: 0.25, re
 
 function weightedTotal(dim: Record<string, number>, weights: Weights): number {
   const sum = weights.fit + weights.engagement + weights.intent + weights.relationship;
-  if (!(sum > 0)) return (dim.fit + dim.engagement + dim.intent + dim.relationship) / 4;
+  if (sum <= 0) return (dim.fit + dim.engagement + dim.intent + dim.relationship) / 4;
   return (
     dim.fit * weights.fit +
     dim.engagement * weights.engagement +
