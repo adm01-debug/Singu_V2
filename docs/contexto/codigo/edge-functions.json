@@ -2906,7 +2906,7 @@
    "nome": "next-best-action",
    "entrada": "supabase/functions/next-best-action/index.ts",
    "arquivos": 1,
-   "linhas": 164,
+   "linhas": 176,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [

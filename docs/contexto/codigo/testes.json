@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 500,
+ "total": 501,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 396
+  "unit": 397
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 173
+   "arquivos": 174
   },
   {
    "padrao": "outro",
@@ -3899,6 +3899,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/parseAiError.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "src/lib/errorMessages.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/pushNotifications.sw.test.ts",
    "tipo": "unit",
    "linhas": 59,
@@ -4009,7 +4018,7 @@
   {
    "arquivo": "src/pages/ContatoDetalhe.errors.test.tsx",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 115,
    "testa": [
     "src/hooks/useContactDetail.ts",
     "src/hooks/useContacts.ts",
@@ -4937,6 +4946,7 @@
   "src/lib/dealClosing.ts": 1,
   "src/lib/erroDeRegra.ts": 7,
   "src/lib/errorLogSink.ts": 1,
+  "src/lib/errorMessages.ts": 1,
   "src/lib/errorReporting.ts": 2,
   "src/lib/externalData.ts": 28,
   "src/lib/familyInfo.ts": 1,

@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (253)",
-   "co-localizado (*.test) (173)",
+   "co-localizado (*.test) (174)",
    "outro (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)",
+   "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)",
    "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)",
    "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)",
-   "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)",
-   "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)",
-   "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)"
+   "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7d650ce394b21abb3c5695beeff7a9a057895eec",
+  "commit": "202b6c1ee52499f390ac63e8e038b3cf9d4bc15d",
   "branch": "main",
-  "data_commit": "2026-12-14T15:33:41-03:00",
+  "data_commit": "2026-12-14T16:15:18-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "202b6c1",
+    "data": "2026-12-14",
+    "assunto": "fix(ia): next-best-action devolve 402/429/503 e hooks mostram IA indisponivel (IA_I-109) (#813)"
+   },
+   {
+    "sha": "0e10f07",
+    "data": "2026-12-14",
+    "assunto": "feat(contato): botao Editar na ficha abre o formulario de edicao (#798)"
+   },
    {
     "sha": "7d650ce",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "9455e56",
     "data": "2026-12-14",
     "assunto": "docs: auditoria atualizada em 14/12 — 1.086 itens reverificados (#789)"
-   },
-   {
-    "sha": "39558d8",
-    "data": "2026-12-14",
-    "assunto": "chore: remove 22 módulos órfãos já substituídos por versões vivas (#788)"
-   },
-   {
-    "sha": "e6ffc17",
-    "data": "2026-12-14",
-    "assunto": "chore(e2e): jornada logada do painel de Carnegie no contato (#787)"
    }
   ],
-  "arquivos_mudados_7d": 1376,
+  "arquivos_mudados_7d": 1381,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "pasta": "src/components/ficha-360",
@@ -199,23 +199,23 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 24
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 21
+    "mudancas": 23
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 20
+   },
+   {
     "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -236,6 +236,10 @@
    {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/ContatoDetalhe.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4927,
-  "arquivos_codigo": 3016,
-  "linhas_codigo": 528650,
+  "arquivos_total": 4928,
+  "arquivos_codigo": 3017,
+  "linhas_codigo": 528744,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 589,
   "migrations": 1284,
   "cron_jobs": 59,
-  "testes": 500,
+  "testes": 501,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -715,8 +715,8 @@
    "linhas": 70152
   },
   "src/lib": {
-   "arquivos": 152,
-   "linhas": 12797
+   "arquivos": 153,
+   "linhas": 12842
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38742
+   "linhas": 38779
   },
   "src/store": {
    "arquivos": 1,
@@ -744,7 +744,7 @@
   },
   "supabase/functions": {
    "arquivos": 248,
-   "linhas": 39352
+   "linhas": 39364
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -4769,10 +4769,11 @@
    "arquivo": "src/lib/errorMessages.ts",
    "camada": "lib",
    "exports": [
+    "parseAiError",
     "parseApiError"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 119,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4781,7 +4782,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 150,
+   "usado_por": 151,
    "usado_por_modulos": [
     "components/admin",
     "components/bitrix",
@@ -4816,7 +4817,7 @@
     "pages/admin",
     "pages/cadastro"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

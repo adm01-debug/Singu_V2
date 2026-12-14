@@ -2957,7 +2957,7 @@
     "useToast"
    ],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/analytics/AdvancedAnalyticsTab.tsx",
     "src/components/companies/CompaniesInlineMap.tsx",
@@ -2974,6 +2974,7 @@
     "src/hooks/useAccountChurnPrediction.ts",
     "src/hooks/useBulkImport.ts",
     "src/hooks/usePerformanceMetrics.ts",
+    "src/pages/ContatoDetalhe.tsx",
     "src/pages/Contatos.tsx",
     "src/pages/EmpresaDetalhe.tsx",
     "src/pages/Empresas.tsx",
@@ -4122,7 +4123,7 @@
     "useToast"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/ai/AIEmailComposer.tsx",
     "src/components/analytics/AdvancedAnalyticsTab.tsx",
@@ -4145,6 +4146,7 @@
     "src/hooks/useContactDetail.ts",
     "src/hooks/usePerformanceMetrics.ts",
     "src/hooks/useRFMAnalysis.ts",
+    "src/pages/ContatoDetalhe.tsx",
     "src/pages/Contatos.tsx",
     "src/pages/EmpresaDetalhe.tsx",
     "src/pages/Empresas.tsx",

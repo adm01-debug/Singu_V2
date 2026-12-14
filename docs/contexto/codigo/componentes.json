@@ -10642,7 +10642,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -17868,7 +17868,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -19831,9 +19831,10 @@
     "ContatoDetalhe"
    ],
    "export_default": "ContatoDetalhe",
-   "linhas": 454,
+   "linhas": 490,
    "dominio": "pages",
    "hooks_locais": [
+    "useCompanies",
     "useContactDetail",
     "useLuxIntelligence",
     "useProactiveIntelligence",

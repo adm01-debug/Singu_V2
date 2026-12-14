@@ -11256,6 +11256,7 @@
   "src/hooks/useNextBestAction.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/errorMessages.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useNlpFeedback.ts": [
@@ -12759,6 +12760,7 @@
    "src/components/enrichment/ValidateAllButton.tsx",
    "src/components/favorites/FavoriteToggleButton.tsx",
    "src/components/feedback/FeatureSpotlight.tsx",
+   "src/components/forms/ContactForm.tsx",
    "src/components/intent/IntentSignalCard.tsx",
    "src/components/interactions/UnifiedCommunicationHistory.tsx",
    "src/components/layout/AppLayout.tsx",
@@ -12771,10 +12773,13 @@
    "src/components/seo/SEOHead.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/responsive-dialog.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/visits/VisitCheckinPanel.tsx",
+   "src/hooks/useCompanies.ts",
    "src/hooks/useContactDetail.ts",
+   "src/hooks/useContacts.ts",
    "src/hooks/useLuxIntelligence.ts",
    "src/hooks/useProactiveIntelligence.ts",
    "src/hooks/useRecentlyViewed.ts",
