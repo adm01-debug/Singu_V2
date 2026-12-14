@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { sendTrackedNotification } from "../_shared/notification-delivery.ts";
 import { scopedCorsHeaders, jsonError, jsonOk, requireCronSecretOrAuth } from "../_shared/auth.ts";
-import { fetchAPI } from "../_shared/fetch-utils.ts";
+import { whatsappProviderFromEnv } from "../_shared/whatsapp-channel.ts";
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
 Deno.serve(async (req) => {
@@ -16,25 +16,14 @@ Deno.serve(async (req) => {
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
   );
 
-  // Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete
-  const evolutionUrl = Deno.env.get('EVOLUTION_API_URL');
-  const evolutionKey = Deno.env.get('EVOLUTION_API_KEY');
-  let whatsappBaseUrl: string | null = null;
-  if (evolutionUrl && evolutionKey) {
-    try {
-      const providerUrl = new URL(evolutionUrl);
-      if (['http:', 'https:'].includes(providerUrl.protocol) && !providerUrl.username && !providerUrl.password && !providerUrl.search && !providerUrl.hash) {
-        whatsappBaseUrl = evolutionUrl.replace(/\/$/, '');
-      }
-    } catch {
-      whatsappBaseUrl = null;
-    }
-  }
-  if (!whatsappBaseUrl) {
+  // Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete.
+  // Zapp Web V2 e o canal dos avisos aos colaboradores; o Evolution so permanece
+  // enquanto o secret do Zapp nao estiver publicado (ver _shared/whatsapp-channel.ts).
+  const whatsappProvider = whatsappProviderFromEnv();
+  if (!whatsappProvider) {
     console.error('smart-notify: provedor de WhatsApp ausente ou invalido; nada foi reservado.');
     return jsonError('Provedor de WhatsApp nao configurado', 502, req);
   }
-  const evolutionInstance = Deno.env.get('EVOLUTION_INSTANCE_NAME') || 'main';
 
 
   try {
@@ -197,11 +186,7 @@ Deno.serve(async (req) => {
                 try {
                   const delivery = await sendTrackedNotification(supabaseClient, {
                     reminder_id: reminderId, contact_id: action.contact_id, user_id: user.id, channel: 'whatsapp',
-                  }, () => fetchAPI(`${whatsappBaseUrl}/message/sendText/${encodeURIComponent(evolutionInstance)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'apikey': evolutionKey! },
-                    body: JSON.stringify({ number: telefone.replace(/\D/g, ''), text: message }),
-                  }));
+                  }, () => whatsappProvider.send(telefone, message));
                   if (delivery === 'sent') {
                     stats.notificationsSent++;
                   } else {
