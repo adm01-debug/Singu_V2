@@ -149,4 +149,8 @@ SET extra_where = 'ultima-interacao-preservada'
 WHERE table_name = 'interactions'
   AND COALESCE(extra_where, '') = '';
 
+-- ─────────────── Grants ───────────────
+-- Sem chamador de app nem cron: EXECUTE revogado de anon e authenticated.
+-- Produção já está assim (has_function_privilege = false para os dois, 2026-12-15).
+REVOKE EXECUTE ON FUNCTION public.apply_retention_policies(boolean) FROM anon;
 COMMIT;
