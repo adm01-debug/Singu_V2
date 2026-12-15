@@ -75,8 +75,8 @@ const Empresas = () => {
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [deletingCompany, setDeletingCompany] = useState<Company | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectionMode, setSelectionMode] = useState(false);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const selecao = useBulkSelection<Company['id']>();
+  const { selectionMode, selectedIds } = selecao;
   const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>(() => { try { const f = searchParams.get('filters'); return f ? JSON.parse(decodeURIComponent(f)) : {}; } catch { return {}; } });
   const [sortBy, setSortBy] = useState(() => searchParams.get('sort') || 'updated_at');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>(() => (searchParams.get('order') as 'asc' | 'desc') || 'desc');
@@ -204,18 +204,16 @@ const Empresas = () => {
   };
 
   const handleSelect = (id: string, selected: boolean) => {
-    if (id === '__clear__') { setSelectedIds(new Set()); return; }
-    setSelectedIds(prev => {
-      const next = new Set(prev);
-      if (selected) { next.add(id); } else { next.delete(id); }
-      return next;
-    });
+    if (id === '__clear__') { selecao.clear(); return; }
+    selecao.set(id, selected);
   };
-  const handleSelectAll = () => { setSelectedIds(selectedIds.size === filteredAndSortedCompanies.length ? new Set() : new Set(filteredAndSortedCompanies.map(c => c.id))); };
+  const handleSelectAll = () => {
+    const todos = filteredAndSortedCompanies.map(c => c.id);
+    selecao.selectAll(todos, todos.every(id => selectedIds.has(id)));
+  };
   const handleBulkDelete = async (ids: string[]) => {
     await Promise.all(ids.map(id => deleteCompany(id)));
-    setSelectedIds(new Set());
-    setSelectionMode(false);
+    selecao.exitMode();
     const plural = ids.length > 1 ? 's' : '';
     toast.success(`${ids.length} empresa${plural} excluída${plural}`);
   };
@@ -227,7 +225,7 @@ const Empresas = () => {
       if (currentTags.includes(tag)) return Promise.resolve();
       return updateCompany(id, { tags: [...currentTags, tag] });
     }));
-    setSelectedIds(new Set());
+    selecao.clear();
     toast.success(`Tag "${tag}" adicionada a ${ids.length} empresa${ids.length > 1 ? 's' : ''}`);
   };
 
@@ -279,7 +277,7 @@ const Empresas = () => {
         sortBy={sortBy} sortOrder={sortOrder} onSortChange={(sb, so) => { setSortBy(sb); setSortOrder(so); setMultiSort([{ column: sb, order: so }]); }}
         multiSort={multiSort} onMultiSortChange={setMultiSort}
         dynamicFilters={dynamicFilters} selectionMode={selectionMode} selectedIds={selectedIds}
-        onToggleSelectionMode={() => { setSelectionMode(!selectionMode); if (selectionMode) setSelectedIds(new Set()); }}
+        onToggleSelectionMode={selecao.toggleMode}
         onSelect={handleSelect} onSelectAll={handleSelectAll} onBulkDelete={handleBulkDelete} onBulkAddTag={handleBulkAddTag}
         onSetEditingCompany={setEditingCompany} onSetDeletingCompany={setDeletingCompany} onSetIsFormOpen={setIsFormOpen}
         updateCompany={updateCompany} companyMetrics={companyMetrics} selectedIndex={selectedIndex} triggerSearch={triggerSearch}
