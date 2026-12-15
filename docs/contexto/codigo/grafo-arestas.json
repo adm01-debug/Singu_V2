@@ -14542,6 +14542,9 @@
   "supabase/functions/_shared/insert-payload_test.ts": [
    "supabase/functions/_shared/best-effort-write.ts"
   ],
+  "supabase/functions/_shared/integration-flags_test.ts": [
+   "supabase/functions/_shared/integration-flags.ts"
+  ],
   "supabase/functions/_shared/lead-score-cron-contract_test.ts": [
    "supabase/functions/_shared/edge-test-harness.ts"
   ],
@@ -14763,6 +14766,9 @@
    "supabase/functions/_shared/tracing.ts",
    "supabase/functions/check-health-alerts/health.ts"
   ],
+  "supabase/functions/check-health-alerts/notificacao_test.ts": [
+   "supabase/functions/_shared/edge-test-harness.ts"
+  ],
   "supabase/functions/check-notifications/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
@@ -14909,6 +14915,7 @@
   "supabase/functions/enrichlayer-linkedin/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/error-budget/index.ts": [
@@ -14983,6 +14990,7 @@
   "supabase/functions/firecrawl-scrape/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/forecast-analyzer/index.ts": [

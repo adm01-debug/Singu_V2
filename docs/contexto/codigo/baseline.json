@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b2f3eb8943d881b2f98fe0d4d03bf4c5e920340b",
+  "commit": "41b1418c0d138c61ef540ebca033bf3ce3e44a79",
   "branch": "main",
-  "data_commit": "2026-12-15T03:39:20Z",
+  "data_commit": "2026-12-15T06:00:19Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "41b1418",
+    "data": "2026-12-15",
+    "assunto": "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)"
+   },
    {
     "sha": "b2f3eb8",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "464de61",
     "data": "2026-12-14",
     "assunto": "feat(navegacao): deduplicação ganha entrada no menu lateral e no drawer mobile (#801)"
-   },
-   {
-    "sha": "720c805",
-    "data": "2026-12-14",
-    "assunto": "fix(deduplicacao): varredura cobre a base inteira via grupos do servidor (#802)"
    }
   ],
-  "arquivos_mudados_7d": 1388,
+  "arquivos_mudados_7d": 1391,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 148
+    "mudancas": 150
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 44
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -207,14 +207,14 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 13
+    "mudancas": 15
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 12
    },
    {
@@ -222,19 +222,19 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
    },
    {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 10
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
+    "arquivo": "deno.lock",
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/support/contacts.ts",
+    "arquivo": "docs/RUNBOOK.md",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4932,
-  "arquivos_codigo": 3020,
-  "linhas_codigo": 529616,
+  "arquivos_total": 4935,
+  "arquivos_codigo": 3023,
+  "linhas_codigo": 529928,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -743,8 +743,8 @@
    "linhas": 7863
   },
   "supabase/functions": {
-   "arquivos": 250,
-   "linhas": 40094
+   "arquivos": 253,
+   "linhas": 40406
   },
   "tailwind.config.ts": {
    "arquivos": 1,

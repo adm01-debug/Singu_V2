@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2521,
- "arestas": 11077,
+ "nos": 2524,
+ "arestas": 11081,
  "hubs": [
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -263,6 +263,7 @@
   "src/domain/closingScore.ts",
   "supabase/functions/ask-crm/sql-guard_test.ts",
   "supabase/functions/check-health-alerts/health_test.ts",
+  "supabase/functions/check-health-alerts/notificacao_test.ts",
   "supabase/functions/connection-tester/index_test.ts",
   "supabase/functions/external-data/actor-writes_test.ts",
   "supabase/functions/external-data/cloudflare-fallback_test.ts",

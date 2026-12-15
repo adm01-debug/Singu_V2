@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b2f3eb8943d881b2f98fe0d4d03bf4c5e920340b",
+  "sha": "41b1418c0d138c61ef540ebca033bf3ce3e44a79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 03:46 UTC",
-  "files_total": 5038,
-  "code_files": 4517,
-  "code_lines": 631117
+  "generated_at": "2026-12-15 06:09 UTC",
+  "files_total": 5041,
+  "code_files": 4520,
+  "code_lines": 631429
  },
  "version": "1.3.2",
- "facts_hash": "ee5fe429562fdd62",
+ "facts_hash": "c20c12199549e4ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1498,
    ".tsx": 1489,
-   ".ts": 1301,
+   ".ts": 1304,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -194289,7 +194289,8 @@
      "contacts",
      "health_alert_settings",
      "health_alerts",
-     "interactions"
+     "interactions",
+     "notifications"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -195025,6 +195026,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "feature_flags",
      "social_profiles"
     ],
     "env": [
@@ -195269,7 +195271,9 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "feature_flags"
+    ],
     "env": [
      "FIRECRAWL_API_KEY"
     ],
@@ -205188,8 +205192,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 250,
-   "lines": 40094,
+   "files": 253,
+   "lines": 40406,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -205358,6 +205362,7 @@
     "edge-test-harness.ts: withHandler, withEvolutionHandler",
     "email-verify.ts: verifyEmail",
     "fetch-utils.ts: AI_TIMEOUT_MS, SCRAPE_TIMEOUT_MS, API_TIMEOUT_MS, HEALTH_TIMEOUT_MS, fetchWithTimeout, fetchAI",
+    "integration-flags.ts: FLAG_PREFIX, integrationEnabled",
     "lead-score-contract.ts: StoredLeadGrade, DisplayLeadGrade, storedLeadGrade, displayLeadGrade, scorePayloads, LeadScorePersistence",
     "notification-delivery.ts: sendTrackedNotification",
     "pagination.ts: fetchAllPages",
@@ -205384,8 +205389,7 @@
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
     "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
-    "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda",
-    "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados"
+    "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda"
    ],
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
@@ -205442,6 +205446,8 @@
     "supabase/functions/_shared/fetch-utils.ts",
     "supabase/functions/_shared/fetch-utils_test.ts",
     "supabase/functions/_shared/insert-payload_test.ts",
+    "supabase/functions/_shared/integration-flags.ts",
+    "supabase/functions/_shared/integration-flags_test.ts",
     "supabase/functions/_shared/lead-score-contract.ts",
     "supabase/functions/_shared/lead-score-cron-contract_test.ts",
     "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
@@ -205490,9 +205496,7 @@
     "supabase/functions/_shared/promo-tarefas/api.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
-    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts"
+    "supabase/functions/_shared/promo-tarefas/banco.ts"
    ]
   },
   {
@@ -207398,6 +207402,7 @@
     ],
     "select": [
      "src/hooks/useFeatureFlag.ts",
+     "supabase/functions/_shared/integration-flags.ts",
      "supabase/functions/dual-write-proxy/index.ts"
     ],
     "update": [
@@ -207523,7 +207528,8 @@
      "supabase/functions/check-health-alerts/index.ts"
     ],
     "update": [
-     "src/hooks/useHealthAlerts.ts"
+     "src/hooks/useHealthAlerts.ts",
+     "supabase/functions/check-health-alerts/index.ts"
     ],
     "insert": [
      "supabase/functions/check-health-alerts/index.ts"
@@ -208156,6 +208162,9 @@
      "supabase/functions/_shared/automation-runner.ts",
      "supabase/functions/send-push-notification/index.ts",
      "supabase/functions/social-events-detector/index.ts"
+    ],
+    "ref": [
+     "supabase/functions/check-health-alerts/index.ts"
     ]
    },
    "nps_surveys": {
@@ -213207,6 +213216,7 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/_shared/fetch-utils.ts",
+    "supabase/functions/_shared/integration-flags.ts",
     "supabase/functions/_shared/query-telemetry.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/rate-limit_test.ts",
@@ -213352,6 +213362,7 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/_shared/fetch-utils.ts",
+    "supabase/functions/_shared/integration-flags.ts",
     "supabase/functions/_shared/query-telemetry.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/rate-limit_test.ts",
@@ -228139,6 +228150,14 @@
     "text": "* Convenience wrapper for third-party REST API calls (30 s deadline). */"
    },
    {
+    "file": "supabase/functions/_shared/integration-flags.ts",
+    "text": "* Fail-open de proposito: flag ausente, tabela sem permissao ou erro de leitura mantem a"
+   },
+   {
+    "file": "supabase/functions/_shared/integration-flags.ts",
+    "text": "integracao ligada. Uma falha de banco nao pode derrubar ingestao nem enriquecimento —"
+   },
+   {
     "file": "supabase/functions/_shared/push_test.ts",
     "text": "e classificação da entrega (o que pode apagar a assinatura e o que não pode)."
    },
@@ -228317,6 +228336,10 @@
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
     "text": "* Depois que o usuário dispensa um alerta, o mesmo alerta só volta após este prazo. */"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "text": "(contato sem interacao, fora de limiar, ja avisado) estourava o limite de complexidade do lint."
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
@@ -269550,9 +269573,69 @@
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_interacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_aviso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "aviso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_interacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_aviso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_aviso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "aviso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
     "field": "type",
     "value": "health_alert",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "type",
+    "value": "health_alert",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_interacao",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/index.ts",
+    "field": "tipo",
+    "value": "sem_aviso",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
@@ -301314,6 +301397,14 @@
    },
    {
     "file": "supabase/functions/check-health-alerts/index.ts",
+    "call": "notify_on_warning"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/notificacao_test.ts",
+    "call": "notify_on_critical"
+   },
+   {
+    "file": "supabase/functions/check-health-alerts/notificacao_test.ts",
     "call": "notify_on_warning"
    },
    {
@@ -354673,7 +354764,8 @@
      ],
      "aviso": [
       "compara:src/hooks/useRodizioAcoes.ts",
-      "escreve:src/hooks/useRodizioAcoes.ts"
+      "escreve:src/hooks/useRodizioAcoes.ts",
+      "escreve:supabase/functions/check-health-alerts/index.ts"
      ],
      "erro": [
       "escreve:src/hooks/useRodizioAcoes.ts"
@@ -354710,6 +354802,14 @@
      ],
      "tipo_invalido": [
       "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
+     ],
+     "sem_interacao": [
+      "compara:supabase/functions/check-health-alerts/index.ts",
+      "escreve:supabase/functions/check-health-alerts/index.ts"
+     ],
+     "sem_aviso": [
+      "compara:supabase/functions/check-health-alerts/index.ts",
+      "escreve:supabase/functions/check-health-alerts/index.ts"
      ]
     },
     "last_status": {
@@ -364039,6 +364139,7 @@
    "supabase/functions/_shared/edge-test-harness.ts",
    "supabase/functions/_shared/evolution-ownership-contract_test.ts",
    "supabase/functions/_shared/fetch-utils.ts",
+   "supabase/functions/_shared/integration-flags.ts",
    "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
@@ -364065,6 +364166,7 @@
    "supabase/functions/bulk-revalidate/index.ts",
    "supabase/functions/carteira-admin/index.ts",
    "supabase/functions/check-health-alerts/index.ts",
+   "supabase/functions/check-health-alerts/notificacao_test.ts",
    "supabase/functions/check-notifications/index.ts",
    "supabase/functions/clear-must-reset-flag/index.ts",
    "supabase/functions/client-notifications/index.ts",
@@ -474535,6 +474637,39 @@
     "log quebrado"
    ]
   },
+  "supabase/functions/_shared/integration-flags.ts": {
+   "path": "supabase/functions/_shared/integration-flags.ts",
+   "lines": 61,
+   "exports": [
+    "const FLAG_PREFIX",
+    "function integrationEnabled"
+   ],
+   "tables": [
+    {
+     "table": "feature_flags",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "feature_flags": [
+     "enabled",
+     "name"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "* Fail-open de proposito: flag ausente, tabela sem permissao ou erro de leitura mantem a",
+    "integracao ligada. Uma falha de banco nao pode derrubar ingestao nem enriquecimento —"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/integration-flags_test.ts": {
+   "path": "supabase/functions/_shared/integration-flags_test.ts",
+   "lines": 40
+  },
   "supabase/functions/_shared/lead-score-contract.ts": {
    "path": "supabase/functions/_shared/lead-score-contract.ts",
    "lines": 69,
@@ -477278,7 +477413,7 @@
   },
   "supabase/functions/check-health-alerts/health.ts": {
    "path": "supabase/functions/check-health-alerts/health.ts",
-   "lines": 140,
+   "lines": 142,
    "exports": [
     "interface ContactRow",
     "interface InteractionRow",
@@ -477351,7 +477486,7 @@
   },
   "supabase/functions/check-health-alerts/index.ts": {
    "path": "supabase/functions/check-health-alerts/index.ts",
-   "lines": 290,
+   "lines": 397,
    "tables": [
     {
      "table": "health_alerts",
@@ -477360,6 +477495,14 @@
     {
      "table": "health_alerts",
      "op": "insert"
+    },
+    {
+     "table": "health_alerts",
+     "op": "select"
+    },
+    {
+     "table": "health_alerts",
+     "op": "update"
     },
     {
      "table": "health_alert_settings",
@@ -477376,9 +477519,21 @@
     {
      "table": "health_alerts",
      "op": "select"
+    },
+    {
+     "table": "notifications",
+     "op": "ref"
     }
    ],
    "table_cols": {
+    "health_alerts": [
+     "alert_type",
+     "contact_id",
+     "dismissed",
+     "id",
+     "notified_via",
+     "user_id"
+    ],
     "contacts": [
      "deleted_at",
      "first_name",
@@ -477392,11 +477547,6 @@
     "interactions": [
      "contact_id",
      "created_at",
-     "user_id"
-    ],
-    "health_alerts": [
-     "alert_type",
-     "contact_id",
      "user_id"
     ]
    },
@@ -477426,9 +477576,59 @@
    ],
    "status_values": [
     {
+     "field": "tipo",
+     "value": "sem_interacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_aviso",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "aviso",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_interacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_aviso",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_aviso",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "aviso",
+     "kind": "escreve"
+    },
+    {
      "field": "type",
      "value": "health_alert",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "health_alert",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_interacao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "sem_aviso",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -477438,6 +477638,7 @@
    ],
    "rule_comments": [
     "* Depois que o usuário dispensa um alerta, o mesmo alerta só volta após este prazo. */",
+    "(contato sem interacao, fora de limiar, ja avisado) estourava o limite de complexidade do lint.",
     "Tudo paginado: o PostgREST devolve no máximo 1.000 linhas por consulta. Antes, contatos,"
    ],
    "temporal": [
@@ -477448,6 +477649,15 @@
    ],
    "side_effects": [
     "invoke(",
+    "notify_on_critical",
+    "notify_on_warning"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/check-health-alerts/notificacao_test.ts": {
+   "path": "supabase/functions/check-health-alerts/notificacao_test.ts",
+   "lines": 88,
+   "side_effects": [
     "notify_on_critical",
     "notify_on_warning"
    ],
@@ -479613,7 +479823,7 @@
   },
   "supabase/functions/enrichlayer-linkedin/index.ts": {
    "path": "supabase/functions/enrichlayer-linkedin/index.ts",
-   "lines": 181,
+   "lines": 188,
    "tables": [
     {
      "table": "social_profiles",
@@ -480693,7 +480903,7 @@
   },
   "supabase/functions/firecrawl-scrape/index.ts": {
    "path": "supabase/functions/firecrawl-scrape/index.ts",
-   "lines": 71,
+   "lines": 78,
    "env": [
     "FIRECRAWL_API_KEY"
    ],
@@ -494516,10 +494726,29 @@
   }
  },
  "git": {
-  "sha": "b2f3eb8943d881b2f98fe0d4d03bf4c5e920340b",
+  "sha": "41b1418c0d138c61ef540ebca033bf3ce3e44a79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "41b1418",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "deno.lock",
+     "docs/RUNBOOK.md",
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+     "supabase/functions/_shared/integration-flags.ts",
+     "supabase/functions/_shared/integration-flags_test.ts",
+     "supabase/functions/check-health-alerts/health.ts",
+     "supabase/functions/check-health-alerts/index.ts",
+     "supabase/functions/check-health-alerts/notificacao_test.ts",
+     "supabase/functions/enrichlayer-linkedin/index.ts",
+     "supabase/functions/firecrawl-scrape/index.ts"
+    ]
+   },
    {
     "sha": "b2f3eb8",
     "date": "2026-12-15",
@@ -494837,18 +495066,6 @@
      "deno.lock",
      "supabase/functions/lead-scorer/index.ts"
     ]
-   },
-   {
-    "sha": "924853f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(neuromarketing): texto educativo dos tooltips chega as telas (#795)",
-    "files": [
-     "src/components/neuromarketing/NeuroEnrichedTriggers.tsx",
-     "src/components/neuromarketing/NeuroTooltipSystem.tsx",
-     "src/components/neuromarketing/NeurochemicalInfluenceMap.tsx",
-     "src/data/neuroEducation.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -494857,12 +495074,20 @@
     4
    ],
    [
+    "deno.lock",
+    3
+   ],
+   [
     "supabase/functions/_shared/automation-runner.ts",
     3
    ],
    [
     "supabase/functions/_shared/automation-runner_test.ts",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "supabase/functions/_shared/whatsapp-channel.ts",
@@ -494877,12 +495102,44 @@
     2
    ],
    [
-    "deno.lock",
+    "src/hooks/useAutomationRules.ts",
     2
    ],
    [
-    "src/hooks/useAutomationRules.ts",
-    2
+    "docs/RUNBOOK.md",
+    1
+   ],
+   [
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/integration-flags.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/integration-flags_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-health-alerts/health.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-health-alerts/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-health-alerts/notificacao_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/enrichlayer-linkedin/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/firecrawl-scrape/index.ts",
+    1
    ],
    [
     "src/hooks/__tests__/weightedForecast.test.ts",
@@ -494890,46 +495147,6 @@
    ],
    [
     "src/hooks/usePipeline.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261212120000_forecast_exclui_status_pt.sql",
-    1
-   ],
-   [
-    "supabase/functions/smart-notify/notification_state_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/smart-notify/provider_config_test.ts",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "package-lock.json",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "supabase/functions/sync-product-catalog/index.ts",
-    1
-   ],
-   [
-    "src/components/automation/ActionConfigForm.tsx",
-    1
-   ],
-   [
-    "src/pages/automacoes/RuleFormDialog.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/automation.ts",
     1
    ]
   ]

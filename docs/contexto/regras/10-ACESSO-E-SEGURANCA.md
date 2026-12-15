@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2f3eb8943` · branch `main` · 2026-12-15 03:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41b1418c0d` · branch `main` · 2026-12-15 06:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 565 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 567 arquivo(s)
 
 - `docs/arquivo/functions-prod-only/agent-card-generator/index.ts`
 - `docs/arquivo/functions-prod-only/bigquery-cnpj-proxy/index.ts`
@@ -413,6 +413,7 @@
 - `supabase/functions/_shared/edge-test-harness.ts`
 - `supabase/functions/_shared/evolution-ownership-contract_test.ts`
 - `supabase/functions/_shared/fetch-utils.ts`
+- `supabase/functions/_shared/integration-flags.ts`
 - `supabase/functions/_shared/lead-score-threshold-runner_test.ts`
 - `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts`
 - `supabase/functions/_shared/promo-tarefas/eventos.ts`
@@ -439,6 +440,7 @@
 - `supabase/functions/bulk-revalidate/index.ts`
 - `supabase/functions/carteira-admin/index.ts`
 - `supabase/functions/check-health-alerts/index.ts`
+- `supabase/functions/check-health-alerts/notificacao_test.ts`
 - `supabase/functions/check-notifications/index.ts`
 - `supabase/functions/clear-must-reset-flag/index.ts`
 - `supabase/functions/client-notifications/index.ts`
@@ -470,9 +472,7 @@
 - `supabase/functions/evolution-bitrix-connector/index.ts`
 - `supabase/functions/evolution-webhook/helpers.ts`
 - `supabase/functions/evolution-webhook/index.ts`
-- `supabase/functions/external-data/actor-writes_test.ts`
-- `supabase/functions/external-data/audit.ts`
-- … +415 (lista completa em `context.json`)
+- … +417 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

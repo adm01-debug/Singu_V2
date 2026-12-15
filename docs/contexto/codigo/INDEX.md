@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b2f3eb8943d881b2f98fe0d4d03bf4c5e920340b` (2026-12-15T03:39:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41b1418c0d138c61ef540ebca033bf3ce3e44a79` (2026-12-15T06:00:19Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2790), SQL (1498), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2793), SQL (1498), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4932 |
-| arquivos_codigo | 3020 |
-| linhas_codigo | 529616 |
+| arquivos_total | 4935 |
+| arquivos_codigo | 3023 |
+| linhas_codigo | 529928 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `bitrix24-webhook` (verify_jwt=false) — tabelas: contacts, interactions; chamada por 0 arquivo(s) do front
 - `bulk-revalidate` — tabelas: contacts, validation_queue; chamada por 1 arquivo(s) do front
 - `carteira-admin` — tabelas: -; chamada por 1 arquivo(s) do front
-- `check-health-alerts` (verify_jwt=false) — tabelas: contacts, health_alert_settings, health_alerts, interactions; chamada por 1 arquivo(s) do front, por SQL/cron
+- `check-health-alerts` (verify_jwt=false) — tabelas: contacts, health_alert_settings, health_alerts, interactions, notifications; chamada por 1 arquivo(s) do front, por SQL/cron
 - `check-notifications` (verify_jwt=false) — tabelas: contact_relatives, contacts, insights, interactions, life_events; chamada por 0 arquivo(s) do front, por SQL/cron
 - `clear-must-reset-flag` — tabelas: migration_password_reset_log; chamada por 1 arquivo(s) do front
 - `client-notifications` (verify_jwt=false) — tabelas: alerts, contacts, interactions, life_events, purchase_history; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -532,22 +532,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36267 nós · 58741 arestas · 3705 comunidades · grafo do commit `b2f3eb89`
-- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (531), ref_components (443), sonner (426), ref_lib (396), Iniciado e parado no meio (360) (360), framer-motion (337), functions/_shared/auth.ts (336), react (320), ref_hooks (319), useAuth (308), react-router-dom (291)
+- 36277 nós · 58764 arestas · 3740 comunidades · grafo do commit `41b1418c`
+- comunidades maiores: @tanstack/react-query (1037), ref_hooks (891), Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (532), ref_components (410), framer-motion (385), functions/_shared/auth.ts (365), ref_lib (362), Iniciado e parado no meio (360) (360), ref_types (324), date-fns (294), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (21)
+- .github/workflows/ci.yml (22)
 - scripts/automation.config.json (17)
-- src/app/AppRoutes.tsx (16)
-- src/components/layout/AppSidebar.tsx (13)
-- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (12)
+- src/app/AppRoutes.tsx (15)
+- docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (13)
+- src/components/layout/AppSidebar.tsx (12)
 - docs/qa/security-definer-audit.md (11)
-- src/app/lazyPages.tsx (11)
-- supabase/functions/external-data/tables.ts (11)
 - tests/rls/security_definer_hardening.sql (11)
+- src/app/lazyPages.tsx (10)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
+- supabase/functions/external-data/tables.ts (10)
 - package-lock.json (9)
 - package.json (9)
 - src/pages/ContatoDetalhe.tsx (9)
@@ -661,7 +661,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PR3_CLOSED_REFERENCE.md` — PR #3 — Fechado como referência histórica (28 linhas)
 - `docs/PRODUCT_DESIGN_STRATEGY_ANALYSIS_V6.md` — 🎨 ANÁLISE DE PRODUCT DESIGN STRATEGY - RelateIQ CRM (883 linhas)
 - `docs/QA_ANALYSIS_REPORT.md` — 📋 Relatório de Análise QA - RelateIQ (377 linhas)
-- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (722 linhas)
+- `docs/RUNBOOK.md` — SINGU CRM — Runbook Operacional (730 linhas)
 - `docs/SECURITY.md` — SINGU CRM — Política de Segurança (83 linhas)
 - `docs/SIGNING_KEY_ROTATION.md` — Signing Key Rotation Runbook (79 linhas)
 - `docs/SYSTEM_EXCELLENCE_10_10.md` — 🏆 SINGU CRM — Estado de Excelência Técnica 10/10 (41 linhas)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `41b1418` feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)
 - 2026-12-15 `b2f3eb8` fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)
 - 2026-12-14 `c284b8b` fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)
 - 2026-12-14 `12ed3df` feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `7d650ce` fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)
 - 2026-12-14 `a087042` fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)
 - 2026-12-14 `549ccd0` feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)
-- 2026-12-14 `be0becd` fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

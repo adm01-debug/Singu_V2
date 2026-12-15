@@ -83,6 +83,8 @@
   "supabase/functions/_shared/fetch-utils.ts",
   "supabase/functions/_shared/fetch-utils_test.ts",
   "supabase/functions/_shared/insert-payload_test.ts",
+  "supabase/functions/_shared/integration-flags.ts",
+  "supabase/functions/_shared/integration-flags_test.ts",
   "supabase/functions/_shared/lead-score-contract.ts",
   "supabase/functions/_shared/lead-score-cron-contract_test.ts",
   "supabase/functions/_shared/lead-score-threshold-runner_test.ts",
@@ -691,17 +693,21 @@
   {
    "nome": "check-health-alerts",
    "entrada": "supabase/functions/check-health-alerts/index.ts",
-   "arquivos": 3,
-   "linhas": 500,
+   "arquivos": 4,
+   "linhas": 697,
    "verify_jwt": false,
    "metodos": [
-    "OPTIONS"
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST"
    ],
    "tabelas": [
     "contacts",
     "health_alert_settings",
     "health_alerts",
-    "interactions"
+    "interactions",
+    "notifications"
    ],
    "rpcs": [],
    "env": [
@@ -715,6 +721,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "edge-test-harness.ts",
     "pagination.ts",
     "resend.ts",
     "tracing.ts"
@@ -1722,7 +1729,7 @@
    "nome": "enrichlayer-linkedin",
    "entrada": "supabase/functions/enrichlayer-linkedin/index.ts",
    "arquivos": 1,
-   "linhas": 181,
+   "linhas": 188,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1744,6 +1751,7 @@
    "usa_shared": [
     "auth.ts",
     "fetch-utils.ts",
+    "integration-flags.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [
@@ -2058,7 +2066,7 @@
    "nome": "firecrawl-scrape",
    "entrada": "supabase/functions/firecrawl-scrape/index.ts",
    "arquivos": 1,
-   "linhas": 71,
+   "linhas": 78,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2076,6 +2084,7 @@
    "usa_shared": [
     "auth.ts",
     "fetch-utils.ts",
+    "integration-flags.ts",
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [],
