@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: admin passa a ler toda a telemetria de consulta (#833)",
    "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)",
    "chore: inventario do estado real [auto] (#837)",
    "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)",
-   "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)",
-   "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)"
+   "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)"
   ]
  },
  "pr_template": null,

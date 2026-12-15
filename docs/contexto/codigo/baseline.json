@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f0c56dd76807970eaa8c707f7329c136fcc23a79",
+  "commit": "071982afd8fb684a1e381c459925530fced3bae9",
   "branch": "main",
-  "data_commit": "2026-12-15T07:15:06-03:00",
+  "data_commit": "2026-12-15T08:30:26-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "071982a",
+    "data": "2026-12-15",
+    "assunto": "fix: admin passa a ler toda a telemetria de consulta (#833)"
+   },
    {
     "sha": "f0c56dd",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "7af1309",
     "data": "2026-12-14",
     "assunto": "fix(meeting-summary): grava meeting_date com a data da interacao (#805)"
-   },
-   {
-    "sha": "bcec897",
-    "data": "2026-12-14",
-    "assunto": "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)"
    }
   ],
-  "arquivos_mudados_7d": 1394,
+  "arquivos_mudados_7d": 1396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -192,8 +192,8 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 41
+    "pasta": "src/components/triggers",
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,19 +211,19 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "arquivo": "tests/rls/security_definer_hardening.sql",
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
-    "mudancas": 11
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "package-lock.json",
@@ -234,23 +234,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 9
    },
    {
@@ -266,8 +254,24 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/RUNBOOK.md",
+    "mudancas": 7
    },
    {
     "arquivo": "e2e/gap-modules-smoke.spec.ts",
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/lib/routePermissions.ts",
     "mudancas": 7
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/RUNBOOK.md",
+    "arquivo": "docs/qa/functions-authenticated-allowlist.md",
     "mudancas": 6
    }
   ],
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4935,
+  "arquivos_total": 4937,
   "arquivos_codigo": 3023,
   "linhas_codigo": 529928,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 517,
   "edge_functions": 124,
   "tabelas": 589,
-  "migrations": 1285,
+  "migrations": 1286,
   "cron_jobs": 59,
   "testes": 502,
   "workflows": 14,

@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "f0c56dd76807970eaa8c707f7329c136fcc23a79",
+ "commit_do_grafo": "071982afd8fb684a1e381c459925530fced3bae9",
  "grafo_atual": true,
- "nos": 36277,
- "arestas": 58764,
- "comunidades_total": 3740,
+ "nos": 36279,
+ "arestas": 58765,
+ "comunidades_total": 3742,
  "relacoes": {
   "calls": 5134,
   "cites": 10,
@@ -24,13 +24,13 @@
   "rationale_for": 340,
   "re_exports": 277,
   "reads_from": 3655,
-  "references": 3071,
+  "references": 3072,
   "triggers": 617,
   "uses": 22
  },
  "origem": {
   "EXTRACTED": 56611,
-  "INFERRED": 2153
+  "INFERRED": 2154
  },
  "comunidades": [
   {
@@ -7164,6 +7164,7 @@
   "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql": "20261213221000_admin_ve_auditoria_de_parentes.sql",
   "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql": "20261213223000_agenda_crons_homologacao_parceiros.sql",
   "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql": "20261213231500_barramento_kit_0155_despachante.sql",
+  "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql": "20261215030000_telemetria_admin_le_todos.sql",
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": "modelo_chaves_mestras.sql",
   "supabase/promo-tarefas/promo_eventos_modelo.sql": "promo_eventos_modelo.sql",
   "supabase/promo-tarefas/promo_tarefas_modelo.sql": "promo_tarefas_modelo.sql",
@@ -7274,6 +7275,7 @@
   "tests/rls/sequence_relation.sql": "sequence_relation.sql",
   "tests/rls/sequence_write_fences.sql": "sequence_write_fences.sql",
   "tests/rls/signup_profile_contract.sql": "signup_profile_contract.sql",
+  "tests/rls/telemetria_admin_le_todos.sql": "telemetria_admin_le_todos.sql",
   "tests/rls/territories_owner_scope.sql": "territories_owner_scope.sql",
   "tests/rls/user_roles_own_row.sql": "user_roles_own_row.sql",
   "tests/rls/validation_delivery_atomic.sql": "validation_delivery_atomic.sql",

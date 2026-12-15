@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2793)",
-   "SQL (1498)",
+   "SQL (1500)",
    "Markdown (193)",
    "Shell (151)",
    "JavaScript (150)",
@@ -845,7 +845,7 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "SINGU CRM — Runbook Operacional",
-   "linhas": 730
+   "linhas": 737
   },
   {
    "arquivo": "docs/SECURITY.md",
