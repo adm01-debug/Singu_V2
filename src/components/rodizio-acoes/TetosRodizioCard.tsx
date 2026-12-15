@@ -132,7 +132,7 @@ export function TetosRodizioCard() {
         </div>
 
         <p className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Lock className="h-3 w-3" /> Só coordenador comercial, gestor ou administrador altera estes números.
+          <Lock className="h-3 w-3" /> Só administrador, gestor, coordenador ou diretoria altera estes números.
           Os demais veem os valores e não conseguem gravar.
         </p>
       </CardContent>
