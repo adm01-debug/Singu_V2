@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
-import { carregarEntradasAuditoria, type AuditEntry } from '@/lib/admin-audit-trail';
+import { carregarEntradasAuditoria } from '@/lib/admin-audit-trail';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate } from 'react-router-dom';
 import { useIsAdmin } from '@/hooks/useIsAdmin';
-import { supabase } from '@/integrations/supabase/client';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { AuditDiffViewer } from '@/components/admin/AuditDiffViewer';
 import { AuditAnalyticsPanel } from '@/components/admin/AuditAnalyticsPanel';
@@ -18,7 +17,7 @@ import {
   FileText, Download, Search, ChevronDown, Clock, Plus, Pencil, Trash2,
   Filter, RefreshCw
 } from 'lucide-react';
-import { formatDistanceToNow, format, subDays } from 'date-fns';
+import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 
