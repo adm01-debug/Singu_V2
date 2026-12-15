@@ -3,10 +3,10 @@
   "fonte": "scripts/inventario/gerar-edge-tabela.mjs (le supabase/functions/<funcao>/**/*.ts, sem teste, seguindo _shared/ uma vez)",
   "limites": "leitura estatica: nome de tabela em variavel nao constante, concatenacao e SQL cru ficam de fora; alcance nao prova execucao",
   "resumo": {
-    "funcoes": 110,
-    "funcoes_sem_tabela": 5,
-    "tabelas_distintas": 133,
-    "rpcs_distintas": 25
+    "funcoes": 124,
+    "funcoes_sem_tabela": 9,
+    "tabelas_distintas": 152,
+    "rpcs_distintas": 37
   },
   "funcoes": {
     "abm-account-scorer": {
@@ -23,7 +23,9 @@
         "deals",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -42,7 +44,9 @@
         "abm_whitespace_opportunities",
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -62,7 +66,9 @@
         "companies",
         "contacts"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -76,7 +82,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -91,7 +99,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -105,13 +115,16 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "ask-crm": {
-      "arquivos": 1,
+      "arquivos": 2,
       "compartilhados": [
+        "supabase/functions/_shared/aiGatewayBudget.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/rate-limit.ts",
@@ -122,7 +135,9 @@
         "user_roles"
       ],
       "rpcs": [
-        "execute_readonly_query"
+        "check_ai_gateway_budget",
+        "execute_readonly_query",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -137,7 +152,8 @@
       ],
       "tabelas": [],
       "rpcs": [
-        "compute_attribution"
+        "compute_attribution",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -153,23 +169,27 @@
       "tabelas": [
         "audit_log"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "auto-rebatch-behavioral": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts"
       ],
       "tabelas": [
         "ai_gateway_metrics",
         "behavioral_insight_feedback",
-        "contact_analytical_profiles",
-        "cron_secrets"
+        "contact_analytical_profiles"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
       "invoca_edges": [
         "generate-behavioral-profile"
@@ -178,6 +198,7 @@
     "auto-regen-behavioral-profiles": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts"
       ],
@@ -187,12 +208,57 @@
         "system_alerts"
       ],
       "rpcs": [
-        "claim_behavioral_profile_sla_batch"
+        "claim_behavioral_profile_sla_batch",
+        "has_role"
       ],
       "buckets": [],
       "invoca_edges": [
         "generate-behavioral-profile"
       ]
+    },
+    "automation-runner": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/automation-runner.ts",
+        "supabase/functions/_shared/rate-limit.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "alerts",
+        "automation_logs",
+        "automation_rules",
+        "cadence_enrollments",
+        "contacts",
+        "customer_health_scores",
+        "hidden_objections",
+        "insights",
+        "interactions",
+        "notifications",
+        "sequence_enrollments",
+        "sequences",
+        "tasks"
+      ],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "bitrix-outbound": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "ai_gateway_metrics",
+        "sync_log"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": []
     },
     "bitrix24-webhook": {
       "arquivos": 1,
@@ -205,7 +271,9 @@
         "contacts",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -219,21 +287,42 @@
         "contacts",
         "validation_queue"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "carteira-admin": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/carteira-admin-schema.ts",
+        "supabase/functions/_shared/rate-limit.ts"
+      ],
+      "tabelas": [],
+      "rpcs": [
+        "has_role",
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "check-health-alerts": {
-      "arquivos": 1,
+      "arquivos": 2,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/pagination.ts",
+        "supabase/functions/_shared/resend.ts",
         "supabase/functions/_shared/tracing.ts"
       ],
       "tabelas": [
         "contacts",
         "health_alert_settings",
         "health_alerts",
-        "interactions"
+        "interactions",
+        "notifications"
       ],
       "rpcs": [],
       "buckets": [],
@@ -289,6 +378,24 @@
       "buckets": [],
       "invoca_edges": []
     },
+    "comissoes-gestao": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/rate-limit.ts"
+      ],
+      "tabelas": [
+        "commissions",
+        "deals",
+        "profiles",
+        "user_roles"
+      ],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
     "connection-anomaly-detector": {
       "arquivos": 1,
       "compartilhados": [
@@ -303,7 +410,9 @@
         "incoming_webhook_logs",
         "incoming_webhooks"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -318,7 +427,8 @@
         "connection_configs"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -336,7 +446,9 @@
         "connection_configs",
         "connection_test_logs"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -355,7 +467,9 @@
         "reframing_analysis",
         "suggested_life_events"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -371,7 +485,9 @@
         "ai_gateway_metrics",
         "conversation_analyses"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -386,6 +502,32 @@
       "tabelas": [
         "ai_gateway_metrics",
         "conversational_search_cache"
+      ],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "coop003-executor": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts"
+      ],
+      "tabelas": [],
+      "rpcs": [
+        "coop003_exec"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "coop004-pacs-report": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts"
+      ],
+      "tabelas": [
+        "companies"
       ],
       "rpcs": [],
       "buckets": [],
@@ -404,7 +546,8 @@
         "crm_automation_logs"
       ],
       "rpcs": [
-        "calculate_relationship_metrics_for_contact"
+        "calculate_relationship_metrics_for_contact",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -412,6 +555,7 @@
     "cs-health-recalc": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
@@ -419,7 +563,9 @@
         "cs_accounts",
         "cs_health_signals"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -432,6 +578,7 @@
       ],
       "tabelas": [],
       "rpcs": [
+        "rate_limit_hit",
         "record_buyer_view"
       ],
       "buckets": [],
@@ -451,7 +598,9 @@
         "deal_room_stakeholders",
         "deal_rooms"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -465,7 +614,9 @@
       "tabelas": [
         "deal_rooms"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -480,7 +631,9 @@
         "ai_gateway_metrics",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -497,7 +650,9 @@
         "contacts",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -512,7 +667,9 @@
         "device_login_notifications",
         "user_known_devices"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -530,7 +687,9 @@
         "disc_analysis_history",
         "disc_communication_logs"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -539,7 +698,9 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "feature_flags"
+      ],
       "rpcs": [],
       "buckets": [],
       "invoca_edges": []
@@ -554,7 +715,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -569,7 +732,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -584,7 +749,9 @@
       "tabelas": [
         "email_finder_results"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -598,7 +765,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": [
         "external-data"
@@ -616,7 +785,9 @@
         "email_thread_summaries",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -633,7 +804,8 @@
         "email_verifications"
       ],
       "rpcs": [
-        "complete_validation_queue_item"
+        "complete_validation_queue_item",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -647,7 +819,9 @@
       "tabelas": [
         "contacts"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -656,13 +830,17 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/integration-flags.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
         "ai_gateway_metrics",
+        "feature_flags",
         "social_profiles"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -676,7 +854,39 @@
         "system_alerts",
         "system_health_snapshots"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "eventos-despachante": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/promo-tarefas/eventos.ts"
+      ],
+      "tabelas": [],
+      "rpcs": [
+        "eventos_finalizar",
+        "eventos_receber",
+        "eventos_reservar_lote"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "eventos-inbox": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+        "supabase/functions/_shared/promo-tarefas/envelope.ts",
+        "supabase/functions/_shared/promo-tarefas/eventos.ts"
+      ],
+      "tabelas": [],
+      "rpcs": [
+        "eventos_finalizar",
+        "eventos_receber",
+        "eventos_reservar_lote"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -691,7 +901,8 @@
         "ai_gateway_metrics"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -721,11 +932,14 @@
         "whatsapp_instances",
         "whatsapp_messages"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": [
         "crm-automation-monitor",
         "disc-analyzer",
+        "nlp-analyzer",
         "social-behavior-analyzer",
         "voice-to-text"
       ]
@@ -735,6 +949,7 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/query-telemetry.ts",
         "supabase/functions/_shared/rate-limit.ts",
         "supabase/functions/_shared/search-filter.ts",
         "supabase/functions/_shared/select-projection.ts",
@@ -745,10 +960,13 @@
       ],
       "tabelas": [
         "ai_gateway_metrics",
-        "external_data_audit_log"
+        "external_data_audit_log",
+        "query_telemetry"
       ],
       "rpcs": [
-        "has_role"
+        "has_role",
+        "rate_limit_hit",
+        "soft_delete_company"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -765,7 +983,9 @@
         "ai_gateway_metrics",
         "ficha360_conversation_summaries"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -774,12 +994,16 @@
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
+        "supabase/functions/_shared/integration-flags.ts",
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [
-        "ai_gateway_metrics"
+        "ai_gateway_metrics",
+        "feature_flags"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -796,7 +1020,9 @@
         "deal_forecasts",
         "forecast_quota_settings"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -813,13 +1039,16 @@
         "deal_forecasts",
         "forecast_periods"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "forecast-snapshot-cron": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
@@ -827,7 +1056,9 @@
         "forecast_periods",
         "forecast_snapshots"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -839,6 +1070,7 @@
       ],
       "tabelas": [],
       "rpcs": [
+        "rate_limit_hit",
         "submit_public_form"
       ],
       "buckets": [],
@@ -861,6 +1093,7 @@
         "whatsapp_messages"
       ],
       "rpcs": [
+        "rate_limit_hit",
         "save_behavioral_profile_if_fresh"
       ],
       "buckets": [],
@@ -878,7 +1111,9 @@
         "ai_gateway_metrics",
         "insights"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -899,7 +1134,9 @@
         "social_behavior_analysis",
         "social_insights"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -915,7 +1152,9 @@
         "document_signatures",
         "document_views"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -929,7 +1168,9 @@
         "companies",
         "profiles"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -948,7 +1189,9 @@
         "incoming_webhook_logs",
         "profiles"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -968,7 +1211,8 @@
       ],
       "rpcs": [
         "has_role",
-        "increment_webhook_quota"
+        "increment_webhook_quota",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -984,7 +1228,9 @@
         "intent_scores",
         "intent_signals"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -995,7 +1241,9 @@
         "supabase/functions/_shared/rate-limit.ts"
       ],
       "tabelas": [],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": [
         "intent-tracker"
@@ -1013,28 +1261,36 @@
         "intent_signals",
         "intent_tracking_pixels"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "lead-score-cron": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts"
       ],
       "tabelas": [
         "interactions",
         "lead_score_recompute_queue"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
-      "invoca_edges": []
+      "invoca_edges": [
+        "lead-scorer"
+      ]
     },
     "lead-score-threshold-runner": {
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/rate-limit.ts",
+        "supabase/functions/_shared/safe-http.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
@@ -1045,7 +1301,8 @@
         "tasks"
       ],
       "rpcs": [
-        "enroll_lead_score_contact"
+        "enroll_lead_score_contact",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1062,6 +1319,7 @@
         "contacts",
         "intent_signals",
         "interactions",
+        "lead_score_config",
         "lead_score_recompute_queue",
         "lead_score_rules",
         "lead_score_thresholds",
@@ -1069,6 +1327,7 @@
       ],
       "rpcs": [
         "persist_lead_score_results",
+        "rate_limit_hit",
         "seed_lead_score_defaults"
       ],
       "buckets": [],
@@ -1080,13 +1339,16 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/rate-limit.ts"
+        "supabase/functions/_shared/rate-limit.ts",
+        "supabase/functions/_shared/safe-http.ts"
       ],
       "tabelas": [
         "lux_intelligence",
         "lux_webhook_config"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": [
         "lux-webhook"
@@ -1103,7 +1365,9 @@
         "contacts",
         "lux_intelligence"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1119,10 +1383,13 @@
         "connection_configs",
         "contacts",
         "deals",
+        "intent_scores",
         "interactions",
         "mcp_tool_calls"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1139,7 +1406,9 @@
         "interactions",
         "meeting_summaries"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1177,17 +1446,43 @@
         "neuro_behavioral_history",
         "whatsapp_messages"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "nlp-analyzer": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/nlp/perfil-nlp.ts",
+        "supabase/functions/_shared/rate-limit.ts"
+      ],
+      "tabelas": [
+        "companies",
+        "contacts",
+        "emotional_states_history",
+        "interactions",
+        "metaprogram_analysis",
+        "vak_analysis_history"
+      ],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "nurturing-runner": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/best-effort-write.ts"
+        "supabase/functions/_shared/best-effort-write.ts",
+        "supabase/functions/_shared/queue-claim.ts"
       ],
       "tabelas": [
+        "contact_phones",
         "contacts",
         "interactions",
         "nurturing_executions",
@@ -1195,6 +1490,7 @@
         "tasks"
       ],
       "rpcs": [
+        "has_role",
         "increment_workflow_completed"
       ],
       "buckets": [],
@@ -1213,7 +1509,9 @@
         "ai_gateway_metrics",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1227,11 +1525,15 @@
       ],
       "tabelas": [
         "ai_gateway_metrics",
+        "contact_behavior",
         "contact_objection_scripts",
+        "contact_personality",
         "contacts",
         "crm_objection_intelligence"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1247,7 +1549,8 @@
         "phone_validations"
       ],
       "rpcs": [
-        "complete_validation_queue_item"
+        "complete_validation_queue_item",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1263,7 +1566,9 @@
         "ai_gateway_metrics",
         "sales_playbooks"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1277,7 +1582,9 @@
         "battle_cards",
         "sales_playbooks"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1300,8 +1607,9 @@
       ]
     },
     "process-webhook-dlq": {
-      "arquivos": 1,
+      "arquivos": 2,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/validate.ts"
       ],
@@ -1309,7 +1617,25 @@
         "incoming_webhook_dlq",
         "incoming_webhooks"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "claim_webhook_dlq_batch",
+        "has_role"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "relatorios-agendados": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/tracing.ts"
+      ],
+      "tabelas": [
+        "custom_reports"
+      ],
+      "rpcs": [
+        "run_custom_report"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1327,7 +1653,8 @@
       ],
       "rpcs": [
         "claim_behavioral_profile_retry",
-        "has_role"
+        "has_role",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": [
@@ -1337,6 +1664,7 @@
     "revops-snapshot-builder": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/pagination.ts",
         "supabase/functions/_shared/validate.ts"
@@ -1348,7 +1676,9 @@
         "revops_alerts",
         "revops_snapshots"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1364,7 +1694,8 @@
         "purchase_history"
       ],
       "rpcs": [
-        "persist_rfm_analysis"
+        "persist_rfm_analysis",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1381,7 +1712,9 @@
         "ai_gateway_metrics",
         "semantic_search_cache"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1394,14 +1727,32 @@
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "notifications",
         "push_subscriptions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
-    "send-sms-campaign": {
+    "send-signature-email": {
       "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "document_signatures"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": [
+        "send-transactional-email"
+      ]
+    },
+    "send-sms-campaign": {
+      "arquivos": 2,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/fetch-utils.ts",
@@ -1417,6 +1768,24 @@
       "rpcs": [],
       "buckets": [],
       "invoca_edges": []
+    },
+    "send-survey": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/validate.ts"
+      ],
+      "tabelas": [
+        "contacts",
+        "csat_surveys",
+        "whatsapp_instances"
+      ],
+      "rpcs": [],
+      "buckets": [],
+      "invoca_edges": [
+        "evolution-api",
+        "send-transactional-email"
+      ]
     },
     "send-transactional-email": {
       "arquivos": 1,
@@ -1437,7 +1806,8 @@
     "sequence-processor": {
       "arquivos": 1,
       "compartilhados": [
-        "supabase/functions/_shared/auth.ts"
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/queue-claim.ts"
       ],
       "tabelas": [
         "contacts",
@@ -1468,7 +1838,25 @@
         "sequence_events",
         "sequence_send_log"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
+      "buckets": [],
+      "invoca_edges": []
+    },
+    "sistema-admin": {
+      "arquivos": 1,
+      "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
+        "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/rate-limit.ts",
+        "supabase/functions/_shared/sistema-admin-schema.ts"
+      ],
+      "tabelas": [],
+      "rpcs": [
+        "has_role",
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1476,15 +1864,15 @@
       "arquivos": 1,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
-        "supabase/functions/_shared/fetch-utils.ts",
-        "supabase/functions/_shared/notification-delivery.ts"
+        "supabase/functions/_shared/notification-delivery.ts",
+        "supabase/functions/_shared/whatsapp-channel.ts"
       ],
       "tabelas": [
-        "ai_gateway_metrics",
         "contact_automation_settings",
         "contact_next_actions",
         "notification_logs",
-        "profiles"
+        "profiles",
+        "user_roles"
       ],
       "rpcs": [],
       "buckets": [],
@@ -1506,7 +1894,9 @@
         "interactions",
         "life_events"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1526,7 +1916,9 @@
         "social_behavior_analysis",
         "social_profiles"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1562,7 +1954,9 @@
         "social_scraping_schedule",
         "suggested_rapport_intel"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1576,7 +1970,9 @@
       "tabelas": [
         "document_signatures"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1593,20 +1989,27 @@
         "contacts",
         "interactions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
     "sync-product-catalog": {
       "arquivos": 1,
       "compartilhados": [
+        "supabase/functions/_shared/admin-guard.ts",
         "supabase/functions/_shared/auth.ts",
+        "supabase/functions/_shared/fetch-utils.ts",
         "supabase/functions/_shared/validate.ts"
       ],
       "tabelas": [
+        "ai_gateway_metrics",
         "products"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "has_role"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1638,11 +2041,16 @@
       "tabelas": [
         "alerts",
         "companies",
+        "connection_configs",
+        "connection_test_logs",
         "email_logs",
+        "incoming_webhook_logs",
         "profiles",
         "system_health_snapshots"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1681,13 +2089,14 @@
       ],
       "rpcs": [
         "get_territories",
-        "get_territory_performance"
+        "get_territory_performance",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
     },
     "validate-access": {
-      "arquivos": 1,
+      "arquivos": 2,
       "compartilhados": [
         "supabase/functions/_shared/auth.ts",
         "supabase/functions/_shared/best-effort-write.ts",
@@ -1699,7 +2108,9 @@
         "geo_allowed_countries",
         "ip_whitelist"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1715,7 +2126,8 @@
         "validation_queue"
       ],
       "rpcs": [
-        "claim_validation_batch"
+        "claim_validation_batch",
+        "rate_limit_hit"
       ],
       "buckets": [],
       "invoca_edges": []
@@ -1732,6 +2144,7 @@
         "ai_gateway_metrics"
       ],
       "rpcs": [
+        "rate_limit_hit",
         "search_products_semantic"
       ],
       "buckets": [],
@@ -1748,7 +2161,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1762,7 +2177,9 @@
       "tabelas": [
         "ai_gateway_metrics"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1779,7 +2196,9 @@
         "interactions",
         "whatsapp_messages"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1798,7 +2217,9 @@
         "weekly_report_settings",
         "weekly_reports"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1815,9 +2236,13 @@
         "whatsapp_messages",
         "whatsapp_transcriptions"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
-      "invoca_edges": []
+      "invoca_edges": [
+        "nlp-analyzer"
+      ]
     },
     "win-loss-analyzer": {
       "arquivos": 1,
@@ -1833,7 +2258,9 @@
         "win_loss_insights",
         "win_loss_records"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
     },
@@ -1846,9 +2273,31 @@
       "tabelas": [
         "win_loss_records"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "rate_limit_hit"
+      ],
       "buckets": [],
       "invoca_edges": []
+    },
+    "zapp-messages-sync": {
+      "arquivos": 2,
+      "compartilhados": [
+        "supabase/functions/_shared/auth.ts"
+      ],
+      "tabelas": [
+        "contacts",
+        "messages",
+        "whatsapp_sync_cursor"
+      ],
+      "rpcs": [
+        "ingest_zapp_whatsapp_messages",
+        "zapp_disc_concluir",
+        "zapp_disc_pendentes"
+      ],
+      "buckets": [],
+      "invoca_edges": [
+        "disc-analyzer"
+      ]
     }
   },
   "por_tabela": {
@@ -1884,6 +2333,7 @@
       "ask-crm",
       "auto-rebatch-behavioral",
       "auto-regen-behavioral-profiles",
+      "bitrix-outbound",
       "check-notifications",
       "connection-anomaly-detector",
       "conversation-analyzer",
@@ -1915,12 +2365,12 @@
       "semantic-search",
       "send-sms-campaign",
       "send-transactional-email",
-      "smart-notify",
       "smart-reminders",
       "social-behavior-analyzer",
       "social-events-detector",
       "social-profile-scraper",
       "suggest-next-action",
+      "sync-product-catalog",
       "template-success-notifications",
       "territory-optimization",
       "validation-queue-worker",
@@ -1931,6 +2381,7 @@
       "win-loss-analyzer"
     ],
     "alerts": [
+      "automation-runner",
       "client-notifications",
       "cs-health-recalc",
       "health-aggregate",
@@ -1940,6 +2391,12 @@
     ],
     "audit_log": [
       "audit-analytics"
+    ],
+    "automation_logs": [
+      "automation-runner"
+    ],
+    "automation_rules": [
+      "automation-runner"
     ],
     "battle_cards": [
       "playbook-recommender"
@@ -1953,17 +2410,25 @@
       "process-behavioral-regen-queue",
       "retry-behavioral-profile"
     ],
+    "cadence_enrollments": [
+      "automation-runner"
+    ],
     "call_logs": [
       "generate-behavioral-profile"
     ],
     "churn_risk_scores": [
       "detect-churn-risk"
     ],
+    "commissions": [
+      "comissoes-gestao"
+    ],
     "companies": [
       "ai-assistant",
+      "coop004-pacs-report",
       "health",
       "health-aggregate",
       "mcp-server",
+      "nlp-analyzer",
       "system-health",
       "whatsapp-import"
     ],
@@ -1974,11 +2439,13 @@
       "connection-introspect",
       "connection-tester",
       "health-aggregate",
-      "mcp-server"
+      "mcp-server",
+      "system-health"
     ],
     "connection_test_logs": [
       "connection-tester",
-      "health-aggregate"
+      "health-aggregate",
+      "system-health"
     ],
     "connector_log": [
       "evolution-bitrix-connector"
@@ -1993,6 +2460,9 @@
       "smart-notify",
       "smart-reminders"
     ],
+    "contact_behavior": [
+      "objection-handler"
+    ],
     "contact_next_actions": [
       "next-best-action",
       "smart-notify",
@@ -2000,6 +2470,12 @@
     ],
     "contact_objection_scripts": [
       "objection-handler"
+    ],
+    "contact_personality": [
+      "objection-handler"
+    ],
+    "contact_phones": [
+      "nurturing-runner"
     ],
     "contact_predictive_roadmap": [
       "suggest-next-action"
@@ -2009,6 +2485,7 @@
     ],
     "contacts": [
       "ai-assistant",
+      "automation-runner",
       "bitrix24-webhook",
       "bulk-revalidate",
       "check-health-alerts",
@@ -2028,12 +2505,14 @@
       "lux-webhook",
       "mcp-server",
       "next-best-action",
+      "nlp-analyzer",
       "nurturing-runner",
       "objection-handler",
       "phone-validator",
       "revops-snapshot-builder",
       "rfm-analyzer",
       "send-sms-campaign",
+      "send-survey",
       "sequence-processor",
       "smart-reminders",
       "social-behavior-analyzer",
@@ -2041,7 +2520,8 @@
       "sync-social-interests",
       "template-success-notifications",
       "weekly-digest",
-      "whatsapp-import"
+      "whatsapp-import",
+      "zapp-messages-sync"
     ],
     "conversation_analyses": [
       "conversation-analyzer",
@@ -2059,14 +2539,20 @@
     "crm_objection_intelligence": [
       "objection-handler"
     ],
-    "cron_secrets": [
-      "auto-rebatch-behavioral"
-    ],
     "cs_accounts": [
       "cs-health-recalc"
     ],
     "cs_health_signals": [
       "cs-health-recalc"
+    ],
+    "csat_surveys": [
+      "send-survey"
+    ],
+    "custom_reports": [
+      "relatorios-agendados"
+    ],
+    "customer_health_scores": [
+      "automation-runner"
     ],
     "deal_forecasts": [
       "forecast-analyzer",
@@ -2086,6 +2572,7 @@
     ],
     "deals": [
       "abm-account-scorer",
+      "comissoes-gestao",
       "mcp-server"
     ],
     "device_login_notifications": [
@@ -2099,6 +2586,7 @@
     ],
     "document_signatures": [
       "get-signature",
+      "send-signature-email",
       "submit-signature"
     ],
     "document_views": [
@@ -2117,11 +2605,19 @@
     "email_verifications": [
       "email-verifier"
     ],
+    "emotional_states_history": [
+      "nlp-analyzer"
+    ],
     "external_data_audit_log": [
       "external-data"
     ],
     "favorite_templates": [
       "template-success-notifications"
+    ],
+    "feature_flags": [
+      "dual-write-proxy",
+      "enrichlayer-linkedin",
+      "firecrawl-scrape"
     ],
     "ficha360_conversation_summaries": [
       "ficha360-conversation-summary"
@@ -2145,6 +2641,9 @@
     "health_alerts": [
       "check-health-alerts"
     ],
+    "hidden_objections": [
+      "automation-runner"
+    ],
     "incoming_webhook_dlq": [
       "incoming-webhook",
       "process-webhook-dlq"
@@ -2152,7 +2651,8 @@
     "incoming_webhook_logs": [
       "connection-anomaly-detector",
       "health-aggregate",
-      "incoming-webhook"
+      "incoming-webhook",
+      "system-health"
     ],
     "incoming_webhook_nonces": [
       "incoming-webhook"
@@ -2163,11 +2663,13 @@
       "process-webhook-dlq"
     ],
     "insights": [
+      "automation-runner",
       "check-notifications",
       "generate-insights"
     ],
     "intent_scores": [
-      "intent-aggregator"
+      "intent-aggregator",
+      "mcp-server"
     ],
     "intent_signals": [
       "intent-aggregator",
@@ -2179,6 +2681,7 @@
     ],
     "interactions": [
       "abm-account-scorer",
+      "automation-runner",
       "bitrix24-webhook",
       "check-health-alerts",
       "check-notifications",
@@ -2195,6 +2698,7 @@
       "mcp-server",
       "meeting-summary",
       "next-best-action",
+      "nlp-analyzer",
       "nurturing-runner",
       "objection-context-summary",
       "rfm-analyzer",
@@ -2207,6 +2711,9 @@
     ],
     "ip_whitelist": [
       "validate-access"
+    ],
+    "lead_score_config": [
+      "lead-scorer"
     ],
     "lead_score_recompute_queue": [
       "lead-score-cron",
@@ -2246,6 +2753,12 @@
     "meeting_summaries": [
       "meeting-summary"
     ],
+    "messages": [
+      "zapp-messages-sync"
+    ],
+    "metaprogram_analysis": [
+      "nlp-analyzer"
+    ],
     "migration_password_reset_log": [
       "clear-must-reset-flag"
     ],
@@ -2263,6 +2776,9 @@
       "smart-notify"
     ],
     "notifications": [
+      "automation-runner",
+      "check-health-alerts",
+      "send-push-notification",
       "social-events-detector"
     ],
     "nurturing_executions": [
@@ -2285,6 +2801,7 @@
       "sync-product-catalog"
     ],
     "profiles": [
+      "comissoes-gestao",
       "health",
       "health-aggregate",
       "smart-notify",
@@ -2303,6 +2820,9 @@
     "push_subscriptions": [
       "send-push-notification",
       "template-success-notifications"
+    ],
+    "query_telemetry": [
+      "external-data"
     ],
     "reframing_analysis": [
       "conversation-analyzer"
@@ -2327,6 +2847,7 @@
       "sequence-processor"
     ],
     "sequence_enrollments": [
+      "automation-runner",
       "sequence-processor"
     ],
     "sequence_events": [
@@ -2341,6 +2862,7 @@
       "sequence-processor"
     ],
     "sequences": [
+      "automation-runner",
       "sequence-processor"
     ],
     "sms_campaign_recipients": [
@@ -2383,6 +2905,9 @@
     "suggested_rapport_intel": [
       "social-profile-scraper"
     ],
+    "sync_log": [
+      "bitrix-outbound"
+    ],
     "system_alerts": [
       "auto-regen-behavioral-profiles",
       "error-budget"
@@ -2392,6 +2917,7 @@
       "system-health"
     ],
     "tasks": [
+      "automation-runner",
       "lead-score-threshold-runner",
       "nurturing-runner"
     ],
@@ -2402,7 +2928,12 @@
       "detect-new-device"
     ],
     "user_roles": [
-      "ask-crm"
+      "ask-crm",
+      "comissoes-gestao",
+      "smart-notify"
+    ],
+    "vak_analysis_history": [
+      "nlp-analyzer"
     ],
     "validation_queue": [
       "bulk-revalidate",
@@ -2419,7 +2950,8 @@
       "whatsapp-import"
     ],
     "whatsapp_instances": [
-      "evolution-webhook"
+      "evolution-webhook",
+      "send-survey"
     ],
     "whatsapp_messages": [
       "evolution-webhook",
@@ -2427,6 +2959,9 @@
       "next-best-action",
       "voice-to-text",
       "whatsapp-import"
+    ],
+    "whatsapp_sync_cursor": [
+      "zapp-messages-sync"
     ],
     "whatsapp_transcriptions": [
       "whatsapp-import"
@@ -2443,6 +2978,9 @@
     "calculate_relationship_metrics_for_contact": [
       "crm-automation-monitor"
     ],
+    "check_ai_gateway_budget": [
+      "ask-crm"
+    ],
     "claim_behavioral_profile_retry": [
       "retry-behavioral-profile"
     ],
@@ -2455,6 +2993,9 @@
     "claim_validation_batch": [
       "validation-queue-worker"
     ],
+    "claim_webhook_dlq_batch": [
+      "process-webhook-dlq"
+    ],
     "complete_sequence_email_delivery": [
       "sequence-processor"
     ],
@@ -2465,11 +3006,26 @@
     "compute_attribution": [
       "attribution-calculator"
     ],
+    "coop003_exec": [
+      "coop003-executor"
+    ],
     "enroll_lead_score_contact": [
       "lead-score-threshold-runner"
     ],
     "evaluate_mql": [
       "mql-evaluator"
+    ],
+    "eventos_finalizar": [
+      "eventos-despachante",
+      "eventos-inbox"
+    ],
+    "eventos_receber": [
+      "eventos-despachante",
+      "eventos-inbox"
+    ],
+    "eventos_reservar_lote": [
+      "eventos-despachante",
+      "eventos-inbox"
     ],
     "execute_readonly_query": [
       "ask-crm"
@@ -2481,11 +3037,22 @@
       "territory-optimization"
     ],
     "has_role": [
+      "auto-rebatch-behavioral",
+      "auto-regen-behavioral-profiles",
+      "carteira-admin",
       "connection-introspect",
+      "cs-health-recalc",
       "evolution-api",
       "external-data",
+      "forecast-snapshot-cron",
       "incoming-webhook",
-      "retry-behavioral-profile"
+      "lead-score-cron",
+      "nurturing-runner",
+      "process-webhook-dlq",
+      "retry-behavioral-profile",
+      "revops-snapshot-builder",
+      "sistema-admin",
+      "sync-product-catalog"
     ],
     "increment_webhook_quota": [
       "incoming-webhook"
@@ -2493,11 +3060,107 @@
     "increment_workflow_completed": [
       "nurturing-runner"
     ],
+    "ingest_zapp_whatsapp_messages": [
+      "zapp-messages-sync"
+    ],
     "persist_lead_score_results": [
       "lead-scorer"
     ],
     "persist_rfm_analysis": [
       "rfm-analyzer"
+    ],
+    "rate_limit_hit": [
+      "abm-account-scorer",
+      "abm-whitespace-analyzer",
+      "ai-assistant",
+      "ai-email-refine",
+      "ai-suggest-mapping",
+      "ai-writing-assistant",
+      "ask-crm",
+      "attribution-calculator",
+      "audit-analytics",
+      "automation-runner",
+      "bitrix24-webhook",
+      "bulk-revalidate",
+      "carteira-admin",
+      "comissoes-gestao",
+      "connection-anomaly-detector",
+      "connection-introspect",
+      "connection-tester",
+      "conversation-analyzer",
+      "conversation-coaching-digest",
+      "conversational-search",
+      "crm-automation-monitor",
+      "deal-room-buyer-view",
+      "deal-room-health",
+      "deal-room-share",
+      "demand-forecast",
+      "detect-churn-risk",
+      "detect-new-device",
+      "disc-analyzer",
+      "elevenlabs-scribe-token",
+      "elevenlabs-tts",
+      "email-finder",
+      "email-pipeline-health",
+      "email-thread-summary",
+      "email-verifier",
+      "enrich-contacts",
+      "enrichlayer-linkedin",
+      "error-budget",
+      "evolution-api",
+      "evolution-webhook",
+      "external-data",
+      "ficha360-conversation-summary",
+      "firecrawl-scrape",
+      "forecast-analyzer",
+      "forecast-narrative",
+      "form-submit-handler",
+      "generate-behavioral-profile",
+      "generate-insights",
+      "generate-offer-suggestions",
+      "get-signature",
+      "health",
+      "health-aggregate",
+      "incoming-webhook",
+      "intent-aggregator",
+      "intent-pixel-snippet",
+      "intent-tracker",
+      "lead-score-threshold-runner",
+      "lead-scorer",
+      "lux-trigger",
+      "lux-webhook",
+      "mcp-server",
+      "meeting-summary",
+      "next-best-action",
+      "nlp-analyzer",
+      "objection-context-summary",
+      "objection-handler",
+      "phone-validator",
+      "playbook-generator",
+      "playbook-recommender",
+      "retry-behavioral-profile",
+      "rfm-analyzer",
+      "semantic-search",
+      "send-push-notification",
+      "sequence-track",
+      "sistema-admin",
+      "smart-reminders",
+      "social-behavior-analyzer",
+      "social-profile-scraper",
+      "submit-signature",
+      "suggest-next-action",
+      "system-health",
+      "territory-optimization",
+      "validate-access",
+      "validation-queue-worker",
+      "visual-search",
+      "voice-agent",
+      "voice-ai-health",
+      "voice-to-text",
+      "weekly-digest",
+      "whatsapp-import",
+      "win-loss-analyzer",
+      "win-loss-record-deal"
     ],
     "record_buyer_view": [
       "deal-room-buyer-view"
@@ -2508,6 +3171,9 @@
     "reserve_sequence_email_send": [
       "sequence-processor"
     ],
+    "run_custom_report": [
+      "relatorios-agendados"
+    ],
     "save_behavioral_profile_if_fresh": [
       "generate-behavioral-profile"
     ],
@@ -2517,8 +3183,17 @@
     "seed_lead_score_defaults": [
       "lead-scorer"
     ],
+    "soft_delete_company": [
+      "external-data"
+    ],
     "submit_public_form": [
       "form-submit-handler"
+    ],
+    "zapp_disc_concluir": [
+      "zapp-messages-sync"
+    ],
+    "zapp_disc_pendentes": [
+      "zapp-messages-sync"
     ]
   }
 }
