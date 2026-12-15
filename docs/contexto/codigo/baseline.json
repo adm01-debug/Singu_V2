@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "071982afd8fb684a1e381c459925530fced3bae9",
+  "commit": "13f976cb4f167b153778e56e22710b220c1fe0b2",
   "branch": "main",
-  "data_commit": "2026-12-15T08:30:26-03:00",
+  "data_commit": "2026-12-15T08:30:29-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "13f976c",
+    "data": "2026-12-15",
+    "assunto": "chore(deps): bump supabase/setup-cli from 1 to 3 (#790)"
+   },
    {
     "sha": "071982a",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "1efd067",
     "data": "2026-12-14",
     "assunto": "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)"
-   },
-   {
-    "sha": "7af1309",
-    "data": "2026-12-14",
-    "assunto": "fix(meeting-summary): grava meeting_date com a data da interacao (#805)"
    }
   ],
-  "arquivos_mudados_7d": 1396,
+  "arquivos_mudados_7d": 1397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 297
+    "commits": 296
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },

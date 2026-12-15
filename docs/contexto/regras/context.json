@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "071982afd8fb684a1e381c459925530fced3bae9",
+  "sha": "13f976cb4f167b153778e56e22710b220c1fe0b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 11:33 UTC",
+  "generated_at": "2026-12-15 11:35 UTC",
   "files_total": 5043,
   "code_files": 4522,
   "code_lines": 631543
@@ -494757,10 +494757,19 @@
   }
  },
  "git": {
-  "sha": "071982afd8fb684a1e381c459925530fced3bae9",
+  "sha": "13f976cb4f167b153778e56e22710b220c1fe0b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "13f976c",
+    "date": "2026-12-15",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump supabase/setup-cli from 1 to 3 (#790)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
    {
     "sha": "071982a",
     "date": "2026-12-15",
@@ -495085,15 +495094,6 @@
      "src/hooks/useDedupEngine.ts",
      "src/pages/Deduplicacao.tsx"
     ]
-   },
-   {
-    "sha": "f43bc20",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(criterios): card le a fonte que a aba Comportamental grava (#800)",
-    "files": [
-     "src/components/crm/commercial/DecisionCriteriaElite.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -495142,6 +495142,10 @@
     2
    ],
    [
+    ".github/workflows/deploy-edge-functions.yml",
+    1
+   ],
+   [
     "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql",
     1
    ],
@@ -495171,10 +495175,6 @@
    ],
    [
     "supabase/functions/_shared/integration-flags.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/integration-flags_test.ts",
     1
    ]
   ]
