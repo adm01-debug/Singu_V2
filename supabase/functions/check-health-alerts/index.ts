@@ -90,6 +90,66 @@ async function marcarCanal(
   }
 }
 
+type ContatoAvaliado =
+  | { tipo: 'sem_interacao' }
+  | { tipo: 'sem_aviso' }
+  | {
+      tipo: 'aviso';
+      alertType: AlertType;
+      nome: string;
+      aviso: Aviso;
+      linha: Record<string, unknown>;
+    };
+
+/**
+ * Decide o alerta de um contato. Fica fora de `Deno.serve` porque a soma das condicoes
+ * (contato sem interacao, fora de limiar, ja avisado) estourava o limite de complexidade do lint.
+ * `blockedKeys` e compartilhado e recebe a chave do alerta assim que ele e decidido: e o que
+ * impede dois alertas iguais na mesma execucao.
+ */
+function avaliarContato(
+  contact: ContactRow,
+  statsDoUsuario: ReturnType<typeof summarizeInteractions>,
+  userSettings: HealthAlertSettings,
+  blockedKeys: Set<string>,
+  now: number,
+): ContatoAvaliado {
+  const healthScore = calculateHealthScore(contact, statsDoUsuario.get(contact.id), now);
+  if (!healthScore) return { tipo: 'sem_interacao' };
+
+  const alertType = decideAlertType(healthScore.score, userSettings);
+  if (!alertType) return { tipo: 'sem_aviso' };
+
+  const key = alertKey(contact.id, userSettings.user_id, alertType);
+  if (blockedKeys.has(key)) return { tipo: 'sem_aviso' };
+  blockedKeys.add(key);
+
+  const dias = healthScore.factors.lastInteractionDays;
+  const alertTitle = alertType === 'critical'
+    ? `⚠️ Saúde Crítica: ${healthScore.contactName}`
+    : `⚡ Atenção: ${healthScore.contactName}`;
+  const alertDescription = alertType === 'critical'
+    ? `O cliente ${healthScore.contactName} está com saúde crítica (${healthScore.score}%). Último contato há ${dias} ${dias === 1 ? 'dia' : 'dias'}.`
+    : `O cliente ${healthScore.contactName} precisa de atenção (${healthScore.score}%). Considere entrar em contato em breve.`;
+
+  return {
+    tipo: 'aviso',
+    alertType,
+    nome: healthScore.contactName,
+    aviso: { alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName, alertType },
+    linha: {
+      user_id: userSettings.user_id,
+      contact_id: contact.id,
+      alert_type: alertType,
+      health_score: healthScore.score,
+      title: alertTitle,
+      description: alertDescription,
+      factors: healthScore.factors,
+      notified_via: []
+    },
+  };
+}
+
 Deno.serve(async (req) => {
   const traceId = extractTraceId(req);
   const log = tracedLogger(traceId, "check-health-alerts");
@@ -206,38 +266,15 @@ Deno.serve(async (req) => {
       const avisos: Aviso[] = [];
 
       for (const contact of contactsDoUsuario) {
-        const healthScore = calculateHealthScore(contact, stats.get(contact.id), now);
-        if (!healthScore) { semInteracao++; continue; }
+        const avaliado = avaliarContato(contact, stats, userSettings, blockedKeys, now);
+        if (avaliado.tipo === 'sem_interacao') { semInteracao++; continue; }
+        if (avaliado.tipo === 'sem_aviso') continue;
 
-        const alertType = decideAlertType(healthScore.score, userSettings);
-        if (!alertType) continue;
-
-        const key = alertKey(contact.id, userSettings.user_id, alertType);
-        if (blockedKeys.has(key)) continue;
-        blockedKeys.add(key);
-
-        const dias = healthScore.factors.lastInteractionDays;
-        const alertTitle = alertType === 'critical'
-          ? `⚠️ Saúde Crítica: ${healthScore.contactName}`
-          : `⚡ Atenção: ${healthScore.contactName}`;
-        const alertDescription = alertType === 'critical'
-          ? `O cliente ${healthScore.contactName} está com saúde crítica (${healthScore.score}%). Último contato há ${dias} ${dias === 1 ? 'dia' : 'dias'}.`
-          : `O cliente ${healthScore.contactName} precisa de atenção (${healthScore.score}%). Considere entrar em contato em breve.`;
-
-        newAlertRows.push({
-          user_id: userSettings.user_id,
-          contact_id: contact.id,
-          alert_type: alertType,
-          health_score: healthScore.score,
-          title: alertTitle,
-          description: alertDescription,
-          factors: healthScore.factors,
-          notified_via: []
-        });
-        alertsCreated.push(healthScore.contactName);
-        avisos.push({ alertKey: key, title: alertTitle, body: alertDescription, contactId: contact.id, contactName: healthScore.contactName, alertType });
-        const chaveTipo = `${userSettings.user_id}:${alertType}`;
-        const grupo = contatosPorTipo.get(chaveTipo) ?? { userId: userSettings.user_id, alertType, contactIds: [] };
+        newAlertRows.push(avaliado.linha);
+        alertsCreated.push(avaliado.nome);
+        avisos.push(avaliado.aviso);
+        const chaveTipo = `${userSettings.user_id}:${avaliado.alertType}`;
+        const grupo = contatosPorTipo.get(chaveTipo) ?? { userId: userSettings.user_id, alertType: avaliado.alertType, contactIds: [] };
         grupo.contactIds.push(contact.id);
         contatosPorTipo.set(chaveTipo, grupo);
       }
