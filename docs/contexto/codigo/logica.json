@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 221,
+ "total": 222,
  "por_camada": {
   "config": 1,
   "data": 47,
   "domain": 10,
   "integrations": 3,
-  "lib": 99,
+  "lib": 100,
   "python": 56,
   "store": 1,
   "stores": 4
@@ -4007,6 +4007,36 @@
     "pages/relatorio"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/admin-audit-trail.ts",
+   "camada": "lib",
+   "exports": [
+    "AuditEntry",
+    "carregarEntradasAuditoria"
+   ],
+   "export_default": null,
+   "linhas": 141,
+   "tabelas": [
+    "audit_log",
+    "contact_relatives_audit",
+    "sync_log"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

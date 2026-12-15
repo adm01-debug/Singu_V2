@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47d0cb7e0003db61155dea630b576f015ff693a0",
+  "commit": "52264dbe72a6d97d5591200c3a2da955f425c282",
   "branch": "main",
-  "data_commit": "2026-12-15T17:49:54-03:00",
+  "data_commit": "2026-12-15T18:07:42-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "52264db",
+    "data": "2026-12-15",
+    "assunto": "feat(admin): auditoria de cadência e interações visível ao admin (#856)"
+   },
    {
     "sha": "47d0cb7",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "549ccd0",
     "data": "2026-12-14",
     "assunto": "feat(automacoes): trava de recorrencia por regra e contato (MARK-002) (#815)"
-   },
-   {
-    "sha": "be0becd",
-    "data": "2026-12-14",
-    "assunto": "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)"
    }
   ],
-  "arquivos_mudados_7d": 909,
+  "arquivos_mudados_7d": 912,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
@@ -222,15 +222,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 9
    },
    {
     "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "e2e/interacoes-prefs-back-button.spec.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4944,
-  "arquivos_codigo": 3029,
-  "linhas_codigo": 530212,
+  "arquivos_total": 4947,
+  "arquivos_codigo": 3030,
+  "linhas_codigo": 530260,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 517,
   "edge_functions": 124,
   "tabelas": 589,
-  "migrations": 1287,
+  "migrations": 1288,
   "cron_jobs": 59,
   "testes": 503,
   "workflows": 14,
@@ -715,8 +715,8 @@
    "linhas": 70152
   },
   "src/lib": {
-   "arquivos": 155,
-   "linhas": 12977
+   "arquivos": 156,
+   "linhas": 13118
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -724,7 +724,7 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 38779
+   "linhas": 38686
   },
   "src/store": {
    "arquivos": 1,

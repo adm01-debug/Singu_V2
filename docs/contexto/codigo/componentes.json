@@ -18890,16 +18890,12 @@
     "AdminAuditTrail"
    ],
    "export_default": "AdminAuditTrail",
-   "linhas": 400,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useIsAdmin"
    ],
-   "tabelas": [
-    "audit_log",
-    "contact_relatives_audit",
-    "sync_log"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

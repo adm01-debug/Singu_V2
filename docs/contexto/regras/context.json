@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "47d0cb7e0003db61155dea630b576f015ff693a0",
+  "sha": "52264dbe72a6d97d5591200c3a2da955f425c282",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 20:51 UTC",
-  "files_total": 5050,
-  "code_files": 4529,
-  "code_lines": 631950
+  "generated_at": "2026-12-15 21:12 UTC",
+  "files_total": 5053,
+  "code_files": 4532,
+  "code_lines": 632138
  },
  "version": "1.3.2",
- "facts_hash": "dd87b2b3917c05d3",
+ "facts_hash": "846cd7570ceafcdc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -274,9 +274,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1501,
+   ".sql": 1503,
    ".tsx": 1489,
-   ".ts": 1310,
+   ".ts": 1311,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -74399,6 +74399,26 @@
     "src": "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql"
    },
    {
+    "name": "contact_cadence_audit_select_admin",
+    "table": "contact_cadence_audit",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql"
+   },
+   {
+    "name": "interactions_audit_select_admin",
+    "table": "interactions_audit",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql"
+   },
+   {
     "name": "Admins can view any telemetry",
     "table": "query_telemetry",
     "cmd": "SELECT",
@@ -120379,6 +120399,7 @@
    "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql",
    "supabase/migrations/20261213223000_agenda_crons_homologacao_parceiros.sql",
    "supabase/migrations/20261213231500_barramento_kit_0155_despachante.sql",
+   "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql",
    "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -190016,7 +190037,10 @@
     "file": "src/pages/AdminAuditTrail.tsx",
     "component": "AdminAuditTrail",
     "tables_transitive": [
-     "error_logs"
+     "audit_log",
+     "contact_relatives_audit",
+     "error_logs",
+     "sync_log"
     ],
     "invokes_transitive": [
      "audit-analytics",
@@ -190026,7 +190050,7 @@
     "rpc_transitive": [
      "has_role"
     ],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -204666,18 +204690,22 @@
   },
   {
    "module": "src/lib",
-   "files": 155,
-   "lines": 12977,
+   "files": 156,
+   "lines": 13118,
    "tables": [
     "activities",
+    "audit_log",
+    "contact_relatives_audit",
     "crm_relationship_audit_logs",
     "error_logs",
     "metaprogram_analysis",
     "push_subscriptions",
     "score_history",
+    "sync_log",
     "vak_analysis_history"
    ],
    "exports": [
+    "admin-audit-trail.ts: AuditEntry, carregarEntradasAuditoria",
     "assinaturaDocumento.ts: EntradaEnvioAssinatura, PayloadEnvioAssinatura, linkAssinatura, montarPayloadEnvio, envioConfirmado",
     "baixarArquivo.ts: baixarArquivo",
     "behavioralAlertStats.ts: AlertRowLike, AlertStats, computeAlertStats, formatMtta",
@@ -204716,8 +204744,7 @@
     "forecastPipeline.ts: CategoriaForecast, NegocioDoPipeline, PeriodoForecast, LinhaDealForecast, categoriaPorProbabilidade, negocioAberto",
     "formatters.ts: toTitleCase, formatContactName, getContactInitials, pluralize, getScoreColor, getRelationshipScoreColor",
     "fuzzyDedup.ts: normalize, digitsOnly, similarity, DedupRecord, DuplicatePair, detectDuplicates",
-    "graphPath.ts: GraphPathNode, GraphPathLink, shortestPath, pathLinkKeys",
-    "graphSnapshot.ts: snapshotGraphCanvas"
+    "graphPath.ts: GraphPathNode, GraphPathLink, shortestPath, pathLinkKeys"
    ],
    "docs": [
     "assinaturaDocumento.ts: VEND-024: contrato do envio de documento para assinatura. `document_signatures.document_id` é NOT NULL e o cliente vinha sem ele, então o INSERT falhava e nenhum documento saía. O HTML mesclado passa a ser registrado em `documents` antes da assinatura, e o envio só é dado como feito quando a edge se …",
@@ -204753,6 +204780,7 @@
     "supabase/functions"
    ],
    "file_list": [
+    "src/lib/admin-audit-trail.ts",
     "src/lib/assinaturaDocumento.test.ts",
     "src/lib/assinaturaDocumento.ts",
     "src/lib/baixarArquivo.ts",
@@ -204831,25 +204859,22 @@
     "src/lib/navigationLabels.ts",
     "src/lib/parseAiError.test.ts",
     "src/lib/preserveScroll.ts",
-    "src/lib/proactiveIntelligence.ts",
-    "src/lib/prontidaoTrendMilestones.ts"
+    "src/lib/proactiveIntelligence.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 38779,
+   "lines": 38686,
    "tables": [
     "ai_recommendation_audit_logs_v2",
     "alerts",
-    "audit_log",
     "behavioral_insight_feedback",
     "behavioral_profile_regen_queue",
     "companies",
     "company_addresses",
     "connection_configs",
     "connection_test_logs",
-    "contact_relatives_audit",
     "contact_report_overrides",
     "contacts",
     "customer_health_scores",
@@ -204870,7 +204895,6 @@
     "role_permissions",
     "slow_queries_audit",
     "social_consent_audit",
-    "sync_log",
     "system_health_snapshots",
     "user_roles"
    ],
@@ -205528,8 +205552,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1285,
-   "lines": 144577,
+   "files": 1286,
+   "lines": 144591,
    "tables": [
     "audit_log",
     "migration_password_reset_log",
@@ -205654,8 +205678,8 @@
   },
   {
    "module": "tests",
-   "files": 107,
-   "lines": 9544,
+   "files": 108,
+   "lines": 9670,
    "tables": [],
    "exports": [
     "ask-crm.js: options, function",
@@ -205738,6 +205762,7 @@
     "tests/rls/company_email_upsert_contract.sql",
     "tests/rls/company_regime_tributario.sql",
     "tests/rls/contact-relation-concurrency.mjs",
+    "tests/rls/contact_cadence_audit_interactions_audit_admin.sql",
     "tests/rls/contact_relations_owner_scope.sql",
     "tests/rls/contact_relatives_audit_admin.sql",
     "tests/rls/contato_dados_pessoais.sql",
@@ -205766,8 +205791,7 @@
     "tests/rls/prepare-sql.node-test.mjs",
     "tests/rls/psychographic_matrix.sql",
     "tests/rls/public_endpoints_least_privilege.sql",
-    "tests/rls/rate_limit_windows_interna.sql",
-    "tests/rls/report_payload_contracts.sql"
+    "tests/rls/rate_limit_windows_interna.sql"
    ]
   }
  ],
@@ -206001,7 +206025,7 @@
     "select": [
      "src/components/admin/AdminQuickActions.tsx",
      "src/hooks/useContactTagsHistory.ts",
-     "src/pages/AdminAuditTrail.tsx",
+     "src/lib/admin-audit-trail.ts",
      "supabase/functions/audit-analytics/index.ts"
     ],
     "insert": [
@@ -206665,7 +206689,7 @@
    },
    "contact_relatives_audit": {
     "select": [
-     "src/pages/AdminAuditTrail.tsx"
+     "src/lib/admin-audit-trail.ts"
     ]
    },
    "contact_report_overrides": {
@@ -208957,7 +208981,7 @@
    },
    "sync_log": {
     "select": [
-     "src/pages/AdminAuditTrail.tsx"
+     "src/lib/admin-audit-trail.ts"
     ],
     "insert": [
      "supabase/functions/bitrix-outbound/index.ts"
@@ -214959,6 +214983,10 @@
    },
    {
     "file": "src/hooks/useRealtimeNotifications.ts",
+    "count": 1
+   },
+   {
+    "file": "src/lib/admin-audit-trail.ts",
     "count": 1
    },
    {
@@ -318082,6 +318110,26 @@
     "src": "supabase/migrations/20261213221000_admin_ve_auditoria_de_parentes.sql"
    },
    {
+    "name": "contact_cadence_audit_select_admin",
+    "table": "contact_cadence_audit",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql"
+   },
+   {
+    "name": "interactions_audit_select_admin",
+    "table": "interactions_audit",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql"
+   },
+   {
     "name": "Admins can view any telemetry",
     "table": "query_telemetry",
     "cmd": "SELECT",
@@ -350040,12 +350088,12 @@
     "limit": "100"
    },
    {
-    "file": "src/lib/contactBehaviorAudit.ts",
-    "limit": "500"
+    "file": "src/lib/admin-audit-trail.ts",
+    "limit": "400"
    },
    {
-    "file": "src/pages/AdminAuditTrail.tsx",
-    "limit": "400"
+    "file": "src/lib/contactBehaviorAudit.ts",
+    "limit": "500"
    },
    {
     "file": "src/pages/AdminConexoesLogs.tsx",
@@ -357310,7 +357358,8 @@
    "contact_cadence_audit": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)"
+     "public: ((select auth.uid()) = user_id)",
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -359706,7 +359755,8 @@
    "interactions_audit": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((select auth.uid()) = user_id)"
+     "public: ((select auth.uid()) = user_id)",
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -403062,6 +403112,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/useRealtimeNotifications.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/lib/admin-audit-trail.ts"
     ]
    },
    {
@@ -463495,6 +463552,66 @@
    ],
    "doc": "This file is automatically generated. Do not edit it directly."
   },
+  "src/lib/admin-audit-trail.ts": {
+   "path": "src/lib/admin-audit-trail.ts",
+   "lines": 141,
+   "exports": [
+    "type AuditEntry",
+    "function carregarEntradasAuditoria"
+   ],
+   "tables": [
+    {
+     "table": "audit_log",
+     "op": "select"
+    },
+    {
+     "table": "sync_log",
+     "op": "select"
+    },
+    {
+     "table": "contact_relatives_audit",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "audit_log": [
+     "action",
+     "created_at",
+     "entity_id",
+     "entity_type",
+     "id",
+     "new_data",
+     "old_data",
+     "user_id"
+    ],
+    "sync_log": [
+     "created_at",
+     "direction",
+     "entity_id",
+     "error_message",
+     "id",
+     "records_created",
+     "records_failed",
+     "records_processed",
+     "records_updated",
+     "status",
+     "sync_type"
+    ],
+    "contact_relatives_audit": [
+     "change_type",
+     "changed_at",
+     "id",
+     "new_data",
+     "old_data",
+     "relative_id",
+     "user_id"
+    ]
+   },
+   "dyn_from": 1,
+   "pagination": [
+    "400"
+   ]
+  },
   "src/lib/assinaturaDocumento.test.ts": {
    "path": "src/lib/assinaturaDocumento.test.ts",
    "lines": 53,
@@ -466882,60 +466999,9 @@
   },
   "src/pages/AdminAuditTrail.tsx": {
    "path": "src/pages/AdminAuditTrail.tsx",
-   "lines": 400,
+   "lines": 307,
    "exports": [
     "function AdminAuditTrail"
-   ],
-   "tables": [
-    {
-     "table": "audit_log",
-     "op": "select"
-    },
-    {
-     "table": "sync_log",
-     "op": "select"
-    },
-    {
-     "table": "contact_relatives_audit",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "audit_log": [
-     "action",
-     "created_at",
-     "entity_id",
-     "entity_type",
-     "id",
-     "new_data",
-     "old_data",
-     "user_id"
-    ],
-    "sync_log": [
-     "created_at",
-     "direction",
-     "entity_id",
-     "error_message",
-     "id",
-     "records_created",
-     "records_failed",
-     "records_processed",
-     "records_updated",
-     "status",
-     "sync_type"
-    ],
-    "contact_relatives_audit": [
-     "change_type",
-     "changed_at",
-     "id",
-     "new_data",
-     "old_data",
-     "relative_id",
-     "user_id"
-    ]
-   },
-   "pagination": [
-    "400"
    ]
   },
   "src/pages/AdminAutomacoes.tsx": {
@@ -493923,6 +493989,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql": {
+   "path": "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql",
+   "lines": 14
+  },
   "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql": {
    "path": "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql",
    "lines": 27
@@ -494473,6 +494543,11 @@
    "doc": "Executar somente em clone local descartável: AUT03_ISOLATED=1 PGDATABASE=aut03_... node este-arquivo.",
    "uses_service_role": true
   },
+  "tests/rls/contact_cadence_audit_interactions_audit_admin.sql": {
+   "path": "tests/rls/contact_cadence_audit_interactions_audit_admin.sql",
+   "lines": 126,
+   "is_test": true
+  },
   "tests/rls/contact_relations_owner_scope.sql": {
    "path": "tests/rls/contact_relations_owner_scope.sql",
    "lines": 183,
@@ -494887,10 +494962,22 @@
   }
  },
  "git": {
-  "sha": "47d0cb7e0003db61155dea630b576f015ff693a0",
+  "sha": "52264dbe72a6d97d5591200c3a2da955f425c282",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "52264db",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(admin): auditoria de cadência e interações visível ao admin (#856)",
+    "files": [
+     "src/lib/admin-audit-trail.ts",
+     "src/pages/AdminAuditTrail.tsx",
+     "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql",
+     "tests/rls/contact_cadence_audit_interactions_audit_admin.sql"
+    ]
+   },
    {
     "sha": "47d0cb7",
     "date": "2026-12-15",
@@ -495226,15 +495313,6 @@
     "files": [
      "supabase/functions/_shared/evolution-dispatch-contract_test.ts"
     ]
-   },
-   {
-    "sha": "1efd067",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(objection-handler): perfil comportamental em consulta separada e insert sem user_id (#804)",
-    "files": [
-     "supabase/functions/objection-handler/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -495253,10 +495331,6 @@
    [
     "supabase/functions/_shared/automation-runner_test.ts",
     3
-   ],
-   [
-    "supabase/functions/objection-handler/index.ts",
-    2
    ],
    [
     "docs/RUNBOOK.md",
@@ -495287,6 +495361,22 @@
     2
    ],
    [
+    "src/lib/admin-audit-trail.ts",
+    1
+   ],
+   [
+    "src/pages/AdminAuditTrail.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261214021000_admin_ve_auditoria_cadencia_interacoes.sql",
+    1
+   ],
+   [
+    "tests/rls/contact_cadence_audit_interactions_audit_admin.sql",
+    1
+   ],
+   [
     "src/hooks/useUnifiedHistory.ts",
     1
    ],
@@ -495304,18 +495394,6 @@
    ],
    [
     "supabase/migrations/20261212090000_normaliza_caminhos_de_arquivo.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-tool-json.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-tool-json_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/demand-forecast/index.ts",
     1
    ]
   ]

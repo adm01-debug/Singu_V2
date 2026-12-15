@@ -16,7 +16,7 @@
    "src/stores (4)"
   ],
   "servicos_logica": [
-   "src/lib (99)",
+   "src/lib (100)",
    "src/data (47)",
    "scripts/bitrix (17)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(admin): auditoria de cadência e interações visível ao admin (#856)",
    "feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)",
    "feat(ia): tipagem no parse de json de ferramenta (#849)",
    "ci: serializa os workflows que escrevem ou varrem a producao (#862)",
-   "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)",
-   "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)"
+   "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)"
   ]
  },
  "pr_template": null,

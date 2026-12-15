@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1287,
+ "migrations": 1288,
  "seeds": [],
  "avisos": [
   "402 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -23794,6 +23794,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "contact_cadence_audit_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "Users can view their own cadence audit",
      "comando": "select",
@@ -48873,6 +48879,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "interactions_audit_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "Users can view their own interactions audit",
      "comando": "select",

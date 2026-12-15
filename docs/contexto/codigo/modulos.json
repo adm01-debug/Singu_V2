@@ -17028,9 +17028,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 94,
+   "arquivos": 95,
    "testes": 27,
-   "linhas": 8500,
+   "linhas": 8641,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17075,7 +17075,9 @@
    ],
    "tabelas": [
     "activities",
+    "audit_log",
     "companies",
+    "contact_relatives_audit",
     "contacts",
     "crm_relationship_audit_logs",
     "emotional_states_history",
@@ -17085,6 +17087,7 @@
     "proximo_passo_feedback",
     "push_subscriptions",
     "score_history",
+    "sync_log",
     "user_ui_preferences",
     "vak_analysis_history"
    ],
@@ -17111,11 +17114,14 @@
     ],
     "tabelas": [
      "activities",
+     "audit_log",
+     "contact_relatives_audit",
      "crm_relationship_audit_logs",
      "error_logs",
      "metaprogram_analysis",
      "push_subscriptions",
      "score_history",
+     "sync_log",
      "vak_analysis_history"
     ],
     "rpcs": []
@@ -17386,7 +17392,7 @@
    "modulo": "pages",
    "arquivos": 147,
    "testes": 11,
-   "linhas": 29858,
+   "linhas": 29765,
    "itens_menu": [
     "ABM",
     "Ações do rodízio",
@@ -19324,12 +19330,10 @@
     "tabelas": [
      "ai_recommendation_audit_logs_v2",
      "alerts",
-     "audit_log",
      "companies",
      "company_addresses",
      "connection_configs",
      "connection_test_logs",
-     "contact_relatives_audit",
      "contact_report_overrides",
      "contacts",
      "disc_analysis_history",
@@ -19347,7 +19351,6 @@
      "query_telemetry",
      "role_permissions",
      "social_consent_audit",
-     "sync_log",
      "user_roles"
     ],
     "rpcs": [
