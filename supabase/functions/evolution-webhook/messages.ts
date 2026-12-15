@@ -47,6 +47,33 @@ function extractMessageContent(data: ReturnType<typeof requireMessageData>): { m
   return { messageType, messageContent: messageContent.slice(0, 100_000) };
 }
 
+// SEGU-077: pedido de descadastro pelo próprio contato vira fato no log LGPD.
+// Só mensagem recebida e só quando o termo é exatamente a palavra-chave.
+async function registrarOptOut(
+  supabase: SupabaseAdminClient,
+  dados: {
+    isFromMe: boolean | null | undefined; contactId: string | null; userId: string | null;
+    messageType: string; messageContent: string; instance: string; phoneNumber: string | undefined;
+  },
+): Promise<void> {
+  const { isFromMe, contactId, userId, messageType, messageContent, instance, phoneNumber } = dados;
+  if (isFromMe || !contactId || !userId || messageType !== 'text') return;
+  const optOutKeyword = detectOptOutKeyword(messageContent);
+  if (!optOutKeyword) return;
+  await bestEffortWrite(
+    supabase.from('crm_consent_audit_logs').insert(
+      buildOptOutConsentRow({
+        userId,
+        contactId,
+        keyword: optOutKeyword,
+        instance,
+        phone: phoneNumber ?? null,
+      }) as never,
+    ),
+    'consent opt-out insert error:',
+  );
+}
+
 export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload: unknown, instance: string, ownerId: string) {
   const data = requireMessageData(payload);
   const phoneNumber = data.key?.remoteJid?.replace('@s.whatsapp.net', '').replace('@g.us', '');
@@ -72,25 +99,7 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
   // Busca contato local, depois externo; cria se necessário
   const { contactId, userId, companyId, source } = await findContactByPhone(supabase, phoneNumber || '', ownerId);
 
-  // SEGU-077: pedido de descadastro pelo próprio contato vira fato no log LGPD.
-  // Só mensagem recebida e só quando o termo é exatamente a palavra-chave.
-  if (!isFromMe && contactId && userId && messageType === 'text') {
-    const optOutKeyword = detectOptOutKeyword(messageContent);
-    if (optOutKeyword) {
-      await bestEffortWrite(
-        supabase.from('crm_consent_audit_logs').insert(
-          buildOptOutConsentRow({
-            userId,
-            contactId,
-            keyword: optOutKeyword,
-            instance,
-            phone: phoneNumber ?? null,
-          }) as never,
-        ),
-        'consent opt-out insert error:',
-      );
-    }
-  }
+  await registrarOptOut(supabase, { isFromMe, contactId, userId, messageType, messageContent, instance, phoneNumber });
 
   // Ingestião de mensagens, vínculo com empresa e tratamento de áudio
   let dbMessageId: string | null = null;
