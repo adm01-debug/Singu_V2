@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f70ad7388ee54e389c0cb3c557c47f93d25c25d8",
+  "commit": "ec7eb58f82683600d3ed8a50978827cd9e1f120a",
   "branch": "main",
-  "data_commit": "2026-12-15T18:15:22-03:00",
+  "data_commit": "2026-12-15T19:31:36-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec7eb58",
+    "data": "2026-12-15",
+    "assunto": "fix(db): whatsapp_phone_key volta a ser executavel por authenticated (#867)"
+   },
    {
     "sha": "f70ad73",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "7d650ce",
     "data": "2026-12-14",
     "assunto": "fix(e2e): jornada de contatos nao reprova quando a tabela esta vazia (#814)"
-   },
-   {
-    "sha": "a087042",
-    "data": "2026-12-14",
-    "assunto": "fix(forecast): carregar negocios do pipeline e gravar ganho real no periodo (FNC-024) (#812)"
    }
   ],
-  "arquivos_mudados_7d": 914,
+  "arquivos_mudados_7d": 915,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4949,
+  "arquivos_total": 4950,
   "arquivos_codigo": 3032,
   "linhas_codigo": 530463,
   "rotas": 160,
@@ -322,7 +322,7 @@
   "hooks": 517,
   "edge_functions": 124,
   "tabelas": 589,
-  "migrations": 1288,
+  "migrations": 1289,
   "cron_jobs": 59,
   "testes": 503,
   "workflows": 14,
