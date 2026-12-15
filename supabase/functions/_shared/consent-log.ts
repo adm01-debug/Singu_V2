@@ -83,7 +83,10 @@ export function buildOptOutConsentRow(input: OptOutConsentInput): ConsentAuditRo
 }
 
 type ConsentWriter = {
-  from: (table: string) => { insert: (row: unknown) => PromiseLike<{ error: unknown }> };
+  // O parametro e `never` porque o cliente Supabase (SupabaseClient) tipa `insert` com o
+  // registro do banco; receber `unknown` aqui reprovaria o proprio cliente na atribuicao.
+  // Quem chama continua obrigado a passar um objeto tipado.
+  from: (table: string) => { insert: (row: never) => PromiseLike<{ error: unknown }> };
 };
 
 /**

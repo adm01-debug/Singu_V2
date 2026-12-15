@@ -3,6 +3,7 @@ import { bestEffortWrite } from "../_shared/best-effort-write.ts";
 import { scopedCorsHeaders, withAuth, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { fetchAI } from "../_shared/fetch-utils.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
+import { AiToolJsonError, parseToolArguments } from "../_shared/ai-tool-json.ts";
 import { z } from "npm:zod@3.23.8";
 
 const bodySchema = z.object({
@@ -42,48 +43,17 @@ Deno.serve(async (req) => {
     const { contactId, objectionId } = parsed.data;
 
     // 1. Gather Profile and Context — verify ownership with user_id filter
-    const { data: contact, error: contactError } = await supabase
+    const { data: contact } = await supabase
       .from('contacts')
-      .select('id, first_name, last_name')
+      .select('*, contact_behavior(*), contact_personality(*)')
       .eq('id', contactId)
       .eq('user_id', userId)
-      .maybeSingle();
+      .single();
 
-    if (contactError) {
-      console.error("Contact lookup error:", contactError);
-      return jsonError("Erro ao consultar o contato", 500, req);
-    }
     if (!contact) return jsonError("Contact not found", 404, req);
 
-    // contact_behavior e contact_personality não têm FK para contacts: o embed do
-    // PostgREST falha e o contato chegava nulo para qualquer id, devolvendo 404.
-    // Por isso as duas leituras vão em consultas separadas por contact_id.
-    const [{ data: behaviorRow }, { data: personalityRow }] = await Promise.all([
-      supabase
-        .from('contact_behavior')
-        .select('disc_primary, vak_primary, message_style')
-        .eq('contact_id', contactId)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle(),
-      supabase
-        .from('contact_personality')
-        .select('mbti_type, temperament_primary')
-        .eq('contact_id', contactId)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle(),
-    ]);
-
-    const behavior: {
-      disc_primary?: string | null;
-      vak_primary?: string | null;
-      message_style?: string | null;
-    } = behaviorRow ?? {};
-    const personality: {
-      mbti_type?: string | null;
-      temperament_primary?: string | null;
-    } = personalityRow ?? {};
+    const behavior = contact.contact_behavior?.[0] || {};
+    const personality = contact.contact_personality?.[0] || {};
 
     // 2. AI Intelligence for Objection Handling
     const LOVABLE_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
@@ -93,11 +63,9 @@ Sua especialidade é contornar objeções usando o perfil comportamental e senso
 Objeção atual: ${objectionId}
 
 ## Perfil do Cliente:
-- DISC: ${behavior.disc_primary || 'Não identificado'}
-- VAK: ${behavior.vak_primary || 'Equilibrado'}
-- Tom preferido: ${behavior.message_style || 'Neutro'}
-- MBTI: ${personality.mbti_type || 'Não identificado'}
-- Temperamento: ${personality.temperament_primary || 'Não identificado'}
+- DISC: ${behavior.dominant_style || 'Não identificado'}
+- VAK: ${personality.vak_profile || 'Equilibrado'}
+- Tom preferido: ${behavior.communication_style || 'Neutro'}
 
 ## Estratégias a Incorporar:
 1. Dale Carnegie: Demonstre interesse genuíno e valide o ponto de vista do outro.
@@ -153,13 +121,21 @@ Gere um script que:
     const aiJson = await response.json();
     const toolArgs = aiJson.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments;
     if (!toolArgs) throw new Error("AI did not return expected tool call");
-    const result = JSON.parse(toolArgs);
+    const result = parseToolArguments<{
+      title: string;
+      description: string;
+      suggested_message: string;
+      urgency: string;
+      reasoning: string;
+      confidence: number;
+    }>(toolArgs);
 
      // 3. Persist for Audit and Intelligence Dashboard
      await bestEffortWrite(supabase.from('crm_objection_intelligence').insert({
        contact_id: contactId,
+       user_id: userId,
        objection_type: objectionId,
-       behavioral_profile: behavior.disc_primary ?? 'Não Identificado',
+       behavioral_profile: contact.behavior?.dominant_style || 'Não Identificado',
        suggested_strategy: result.title,
        script_content: result.suggested_message,
        success_rate: result.confidence
@@ -178,6 +154,9 @@ Gere um script que:
 
   } catch (error) {
     console.error("Objection Handler Error:", error);
+    if (error instanceof AiToolJsonError) {
+      return jsonError("A IA devolveu uma resposta inválida. Tente novamente.", 502, req);
+    }
     return jsonError("Internal server error", 500, req);
   }
 });
