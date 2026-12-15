@@ -3,13 +3,13 @@
 # temporaria com psql, node e sleep falsos no PATH e roda o run.sh de verdade.
 #
 # O que esta sendo provado, e por que importa:
-#   1. banco fora        → para no PRIMEIRO arquivo depois de 3 tentativas, em vez de
-#                          gastar 3 tentativas em cada um dos arquivos restantes sobre
-#                          um pool ja esgotado (foi assim que o gate virou a causa).
-#   2. falha de RLS      → NAO retenta e NAO para antes: todos os arquivos rodam, e a
-#                          falha nunca e mascarada como indisponibilidade.
-#   3. infra que recupera→ volta ao normal e o gate passa.
-#   4. espera crescente  → 5s e depois 15s, nao 5s fixo.
+#   1. banco fora        -> esgota as 3 tentativas da matriz e para, dizendo que e
+#                          indisponibilidade, em vez de gastar tentativas por arquivo
+#                          sobre um pool ja esgotado (foi assim que o gate virou causa).
+#   2. falha de RLS      -> NAO retenta e NAO e mascarada como indisponibilidade: cada
+#                          fixture com erro entra em Falhas.
+#   3. infra que recupera-> volta ao normal e o gate passa.
+#   4. espera crescente  -> 5s e depois 15s, nao 5s fixo, e nada depois da ultima.
 set -uo pipefail
 
 ORIGEM="$(cd "$(dirname "$0")" && pwd)"
@@ -40,15 +40,25 @@ EOF
 printf '%s\n' "\$1" >> "$RAIZ/esperas"
 EOF
 
-  # psql falso: responde as duas consultas de ledger e delega o resto ao cenario.
+  # psql falso, em tres papeis:
+  #   -c <consulta>  -> leituras de ledger (responde o minimo que o run.sh espera)
+  #   -f <arquivo>   -> execucao da matriz (conta a tentativa e chama o cenario)
+  #   so -X -q -At   -> sessao que segura o advisory lock do gate (drena o stdin)
   cat > "$RAIZ/bin/psql" <<EOF
 #!/usr/bin/env bash
 for a in "\$@"; do
   case "\$a" in
-    *'max(version)'*)                 echo '20250101000000'; exit 0 ;;
-    *'SELECT version FROM'*)          echo '20261011125900'; exit 0 ;;
+    *max\(version\)*) echo '20250101000000'; exit 0 ;;
+    *'SELECT version FROM'*) echo '20261011125900'; exit 0 ;;
   esac
 done
+tem_arquivo=0
+for a in "\$@"; do [ "\$a" = '-f' ] && tem_arquivo=1; done
+if [ "\$tem_arquivo" = 0 ]; then
+  echo 'GATE_LOCK_ACQUIRED'
+  cat > /dev/null
+  exit 0
+fi
 echo x >> "$RAIZ/execucoes"
 exec bash "$RAIZ/cenario"
 EOF
@@ -71,41 +81,46 @@ nao_contem() { # <rotulo> <padrao>
   if grep -qF -- "$2" "$RAIZ/saida"; then echo "❌ $1: nao devia conter [$2]"; FALHAS=$((FALHAS + 1)); else echo "✅ $1"; fi
 }
 
-echo '— 1. banco fora: para no primeiro arquivo, nao percorre os quatro'
+echo '— 1. banco fora: esgota as tentativas da matriz e para dizendo o que e'
 monta
 cat > "$RAIZ/cenario" <<'EOF'
 echo 'FATAL: (ECHECKOUTTIMEOUT) unable to check out connection from the pool' >&2
 exit 2
 EOF
 verifica 'sai com 1'                         1   "$(roda)"
-verifica '3 execucoes de psql, nao 12'       3   "$(execucoes)"
+verifica '3 tentativas da matriz'            3   "$(execucoes)"
 contem   'diz que e indisponibilidade'       '::error::Banco indisponivel'
-contem   'diz quantos ficaram sem rodar'     '3 arquivo(s) sem rodar'
 nao_contem 'nao fala de falha de RLS'        'Falhas:'
 verifica 'espera crescente 5 e 15'           "5
 15" "$(cat "$RAIZ/esperas")"
 
-echo '— 2. falha de RLS: sem retentativa e sem parada antecipada'
+echo '— 2. falha de RLS: sem retentativa e sem mascara de indisponibilidade'
 monta
 cat > "$RAIZ/cenario" <<'EOF'
-echo 'ERROR:  permission denied for table contacts' >&2
-exit 1
+printf 'GATE_FIXTURE_INICIO a.sql\nbody_a.sql:5: ERROR:  permission denied for table contacts\n'
+printf 'GATE_FIXTURE_INICIO b.sql\nGATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
+exit 0
 EOF
 verifica 'sai com 1'                         1   "$(roda)"
-verifica 'uma execucao por arquivo'          4   "$(execucoes)"
+verifica 'uma tentativa so, sem retry'       1   "$(execucoes)"
 verifica 'nao esperou nada'                  ''  "$(cat "$RAIZ/esperas")"
-contem   'reporta as falhas de RLS'          'Falhas:'
+contem   'reporta a falha de RLS'            'Falhas: a.sql'
 nao_contem 'nao chama de indisponibilidade'  '::error::Banco indisponivel'
 
 echo '— 3. infra que recupera na segunda tentativa: gate passa'
 monta
-cat > "$RAIZ/cenario" <<EOF
-n=\$(cat "$RAIZ/n" 2>/dev/null || echo 0); n=\$((n + 1)); echo "\$n" > "$RAIZ/n"
-if [ "\$n" = 1 ]; then echo 'FATAL: (ECHECKOUTTIMEOUT) unable to check out connection from the pool' >&2; exit 2; fi
+cat > "$RAIZ/cenario" <<'EOF'
+n=$(cat execucoes_tentativa 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > execucoes_tentativa
+if [ "$n" = 1 ]; then
+  echo 'FATAL: (ECHECKOUTTIMEOUT) unable to check out connection from the pool' >&2
+  exit 2
+fi
+printf 'GATE_FIXTURE_INICIO a.sql\nGATE_FIXTURE_INICIO b.sql\n'
+printf 'GATE_FIXTURE_INICIO c.sql\nGATE_FIXTURE_INICIO d.sql\n'
 exit 0
 EOF
 verifica 'sai com 0'                         0   "$(roda)"
-verifica '1 falha + 4 sucessos = 5'          5   "$(execucoes)"
+verifica 'duas tentativas da matriz'         2   "$(execucoes)"
 contem   'resumo com os quatro OK'           'Resumo: 4 OK'
 nao_contem 'sem parada antecipada'           '::error::Banco indisponivel'
 
