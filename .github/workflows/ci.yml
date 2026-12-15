@@ -256,7 +256,7 @@ jobs:
           PGUSER: ${{ secrets.PGUSER }}
           PGPASSWORD: ${{ secrets.PGPASSWORD }}
           PGDATABASE: ${{ secrets.PGDATABASE }}
-        run: psql -v ON_ERROR_STOP=1 -f scripts/migration/verify/rls-coverage.sql
+        run: bash scripts/migration/verify/psql-com-retry.sh -v ON_ERROR_STOP=1 -f scripts/migration/verify/rls-coverage.sql
 
       - name: Check bundle size budget
         run: node scripts/check-bundle-size.mjs
