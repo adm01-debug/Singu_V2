@@ -177,3 +177,14 @@ BEGIN
 END;
 $function$
 ;
+
+-- ─────────────── Grants ───────────────
+-- Produção já tem anon fechado nestas cinco (verificado com has_function_privilege em
+-- 2026-12-15); reproduzido aqui porque o gate de allowlist (tests/rls) roda as
+-- migrations pendentes numa transação limpa, onde o EXECUTE default de PUBLIC vale.
+REVOKE EXECUTE ON FUNCTION public.complete_reminder_simples(uuid) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.create_reminder_vinculos(uuid, text, timestamp with time zone, uuid, uuid, uuid) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.export_companies_csv_filtros(jsonb) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.export_contacts_csv_por_empresa(uuid) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.get_daily_summary_vendedor(integer) FROM anon;
+GRANT EXECUTE ON FUNCTION public.get_daily_summary_vendedor(integer) TO authenticated;

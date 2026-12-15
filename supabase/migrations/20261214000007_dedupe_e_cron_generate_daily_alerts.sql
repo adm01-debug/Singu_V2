@@ -102,3 +102,8 @@ SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'singu-generate-dail
 SELECT cron.schedule('singu-generate-daily-alerts-crm', '30 7 * * *', $c$
   SELECT public.generate_daily_alerts();
 $c$);
+
+-- ─────────────── Grants ───────────────
+-- Sem chamador de app nem cron: EXECUTE revogado de anon e authenticated.
+-- Produção já está assim (has_function_privilege = false para os dois, 2026-12-15).
+REVOKE EXECUTE ON FUNCTION public.generate_daily_alerts() FROM anon;
