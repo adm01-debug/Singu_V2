@@ -1,5 +1,4 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { handleCorsAndMethod, withAuth, requireCronCaller, jsonError, jsonOk, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { extractTraceId, tracedLogger } from "../_shared/tracing.ts";
@@ -37,7 +36,7 @@ function calcInfluenceScore(committeeSize: number, hasChampion: boolean, hasDeci
   return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));
 }
 
-type Supa = SupabaseClient<any, any, any>;
+type Supa = ReturnType<typeof createClient>;
 
 interface ContaPontuada {
   id: string;
