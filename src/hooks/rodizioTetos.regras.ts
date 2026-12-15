@@ -14,7 +14,7 @@ export interface TetoRodizio {
   updatedAt: string | null;
 }
 
-export interface RespostaTeto { status?: unknown; code?: unknown; message?: unknown; valor?: unknown; valor_anterior?: unknown }
+export interface RespostaTeto { status?: unknown; code?: unknown; message?: unknown; chave?: unknown; valor?: unknown; valor_anterior?: unknown }
 
 const ROTULOS: Record<string, { titulo: string; explicacao: string; padrao: number }> = {
   [CHAVE_POR_CLOSER]: {

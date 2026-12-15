@@ -38203,6 +38203,36 @@ export type Database = {
           },
         ]
       }
+      rodizio_teto_historico: {
+        Row: {
+          alterado_em: string
+          alterado_por: string | null
+          alterado_por_nome: string | null
+          chave: string
+          id: number
+          valor_anterior: string | null
+          valor_novo: string
+        }
+        Insert: {
+          alterado_em?: string
+          alterado_por?: string | null
+          alterado_por_nome?: string | null
+          chave: string
+          id?: number
+          valor_anterior?: string | null
+          valor_novo: string
+        }
+        Update: {
+          alterado_em?: string
+          alterado_por?: string | null
+          alterado_por_nome?: string | null
+          chave?: string
+          id?: number
+          valor_anterior?: string | null
+          valor_novo?: string
+        }
+        Relationships: []
+      }
       rodizio_execucoes: {
         Row: {
           distribuicao: Json | null
