@@ -1,98 +1,116 @@
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { normalizeWhatsAppNumber, parseProviderBase, whatsappProviderFromEnv } from "./whatsapp-channel.ts";
+import { assertEquals, assertStrictEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import {
+  normalizeWhatsAppNumber,
+  parseProviderBase,
+  whatsappProviderFromEnv,
+  zappConfigFromEnv,
+  zappSendBody,
+} from "./whatsapp-channel.ts";
 
-/** Env falso: so devolve o que o teste configurou. */
-function envFrom(values: Record<string, string>) {
-  return (name: string) => values[name];
+const SEGREDO = "0123456789abcdef0123456789abcdef";
+const URL_ZAPP = "https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/external-send-message";
+
+function envDe(pares: Record<string, string>) {
+  return (nome: string) => pares[nome];
 }
 
-interface Capturada {
-  url: string;
-  init: RequestInit;
-}
+Deno.test("parseProviderBase aceita https e remove barra final", () => {
+  assertEquals(parseProviderBase(`${URL_ZAPP}/`), URL_ZAPP);
+  assertEquals(parseProviderBase(URL_ZAPP), URL_ZAPP);
+});
 
-async function comFetchFalso<T>(fn: (capturadas: Capturada[]) => Promise<T>): Promise<T> {
+Deno.test("parseProviderBase recusa http, credencial, query e hash", () => {
+  // eslint-disable-next-line sonarjs/no-clear-text-protocols -- entrada invalida de proposito: http e recusado
+  assertEquals(parseProviderBase("http://zapp.teste/funcao"), null);
+  assertEquals(parseProviderBase("https://user:senha@zapp.teste/funcao"), null);
+  assertEquals(parseProviderBase("https://zapp.teste/funcao?token=1"), null);
+  assertEquals(parseProviderBase("https://zapp.teste/funcao#x"), null);
+  assertEquals(parseProviderBase(undefined), null);
+});
+
+Deno.test("normalizeWhatsAppNumber poe o pais em numero nacional", () => {
+  assertEquals(normalizeWhatsAppNumber("64 98445-0900"), "5564984450900");
+  assertEquals(normalizeWhatsAppNumber("64984450900"), "5564984450900");
+  assertEquals(normalizeWhatsAppNumber("+55 (64) 98445-0900"), "5564984450900");
+  assertEquals(normalizeWhatsAppNumber("120363040012621461@g.us"), "120363040012621461@g.us");
+});
+
+Deno.test("zappSendBody manda colaborador por recipients", () => {
+  const corpo = zappSendBody("64984450900", "Ola", "req-1");
+  assertEquals(corpo, {
+    action: "send",
+    project: "singu",
+    text: "Ola",
+    request_id: "req-1",
+    audience: "collaborator",
+    recipients: [{ phone: "5564984450900" }],
+  });
+});
+
+Deno.test("zappSendBody manda grupo por group_jids", () => {
+  const corpo = zappSendBody("120363040012621461@g.us", "Ola equipe", "req-2");
+  assertEquals(corpo, {
+    action: "send",
+    project: "singu",
+    text: "Ola equipe",
+    request_id: "req-2",
+    audience: "group",
+    group_jids: ["120363040012621461@g.us"],
+  });
+});
+
+Deno.test("zappConfigFromEnv le ZAPP_MENSAGENS_* e o alias do arquivo de credenciais", () => {
+  const principal = zappConfigFromEnv(envDe({ ZAPP_MENSAGENS_URL: URL_ZAPP, ZAPP_MENSAGENS_SECRET: SEGREDO }));
+  assertEquals(principal, { url: URL_ZAPP, secret: SEGREDO });
+
+  const alias = zappConfigFromEnv(envDe({ ZAPP_ENVIO_URL: `${URL_ZAPP}/`, EXTERNAL_SEND_SECRET: SEGREDO }));
+  assertEquals(alias, { url: URL_ZAPP, secret: SEGREDO });
+});
+
+Deno.test("zappConfigFromEnv exige url https e segredo longo", () => {
+  // eslint-disable-next-line sonarjs/no-clear-text-protocols -- entrada invalida de proposito: http e recusado
+  assertEquals(zappConfigFromEnv(envDe({ ZAPP_MENSAGENS_URL: "http://zapp.teste/f", ZAPP_MENSAGENS_SECRET: SEGREDO })), null);
+  assertEquals(zappConfigFromEnv(envDe({ ZAPP_MENSAGENS_URL: URL_ZAPP, ZAPP_MENSAGENS_SECRET: "curto" })), null);
+  assertEquals(zappConfigFromEnv(envDe({ ZAPP_MENSAGENS_URL: URL_ZAPP })), null);
+});
+
+Deno.test("sem configuracao nao existe provedor", () => {
+  assertStrictEquals(whatsappProviderFromEnv(envDe({})), null);
+});
+
+Deno.test("provedor manda no contrato da porta do Zapp", async () => {
   const original = globalThis.fetch;
-  const capturadas: Capturada[] = [];
-  globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
-    capturadas.push({ url: String(input), init: init ?? {} });
-    return Promise.resolve(new Response(JSON.stringify({ message_id: "z-1" }), {
-      status: 202, headers: { "Content-Type": "application/json" },
-    }));
+  const chamadas: Array<{ url: string; init: RequestInit }> = [];
+  globalThis.fetch = ((entrada: string | URL | Request, init?: RequestInit) => {
+    chamadas.push({ url: String(entrada), init: init ?? {} });
+    return Promise.resolve(Response.json({ delivered: 1, duplicate: 0, failed: 0, results: [] }));
   }) as typeof fetch;
+
   try {
-    return await fn(capturadas);
+    const provedor = whatsappProviderFromEnv(envDe({ ZAPP_MENSAGENS_URL: URL_ZAPP, ZAPP_MENSAGENS_SECRET: SEGREDO }));
+    if (provedor === null) throw new Error("provedor deveria existir");
+    assertEquals(provedor.name, "zapp");
+
+    const resposta = await provedor.send("64984450900", "Ola colaborador");
+    assertEquals(resposta.status, 200);
+    assertEquals(chamadas.length, 1);
+
+    const { url, init } = chamadas[0];
+    assertEquals(url, URL_ZAPP);
+    assertEquals(init.method, "POST");
+
+    const cabecalhos = init.headers as Record<string, string>;
+    assertEquals(cabecalhos["x-cron-secret"], SEGREDO);
+    assertStrictEquals(Object.keys(cabecalhos).some((nome) => nome.toLowerCase() === "authorization"), false);
+
+    const corpo = JSON.parse(String(init.body));
+    assertEquals(corpo.action, "send");
+    assertEquals(corpo.project, "singu");
+    assertEquals(corpo.text, "Ola colaborador");
+    assertEquals(corpo.audience, "collaborator");
+    assertEquals(corpo.recipients, [{ phone: "5564984450900" }]);
+    assertEquals(typeof corpo.request_id, "string");
   } finally {
     globalThis.fetch = original;
   }
-}
-
-Deno.test("canal: Zapp e o escolhido quando URL e chave do Zapp existem", async () => {
-  const provider = whatsappProviderFromEnv(envFrom({
-    ZAPP_API_URL: "https://zapp.example.test/functions/v1/integration-messages",
-    ZAPP_API_KEY: "zapp-key",
-    EVOLUTION_API_URL: "https://evolution.example.test",
-    EVOLUTION_API_KEY: "evo-key",
-  }));
-  assertEquals(provider?.name, "zapp");
-
-  await comFetchFalso(async (capturadas) => {
-    const response = await provider!.send("(11) 99999-9999", "Bom dia");
-    assertEquals(response.status, 202);
-    assertEquals(capturadas.length, 1);
-    assertEquals(capturadas[0].url, "https://zapp.example.test/functions/v1/integration-messages/messages/send-text");
-    const headers = capturadas[0].init.headers as Record<string, string>;
-    assertEquals(headers.Authorization, "Bearer zapp-key");
-    assertEquals(JSON.parse(String(capturadas[0].init.body)), { number: "5511999999999", text: "Bom dia" });
-  });
-});
-
-Deno.test("canal: sem o secret do Zapp o envio continua pelo Evolution (nada de aviso perdido)", async () => {
-  const provider = whatsappProviderFromEnv(envFrom({
-    EVOLUTION_API_URL: "https://evolution.example.test/",
-    EVOLUTION_API_KEY: "evo-key",
-    EVOLUTION_INSTANCE_NAME: "PRINCIPAL",
-  }));
-  assertEquals(provider?.name, "evolution");
-
-  await comFetchFalso(async (capturadas) => {
-    await provider!.send("5511999999999", "Bom dia");
-    assertEquals(capturadas[0].url, "https://evolution.example.test/message/sendText/PRINCIPAL");
-    const headers = capturadas[0].init.headers as Record<string, string>;
-    assertEquals(headers.apikey, "evo-key");
-    assertEquals(JSON.parse(String(capturadas[0].init.body)), { number: "5511999999999", text: "Bom dia" });
-  });
-});
-
-Deno.test("canal: configuracao invalida nao vira provedor", async () => {
-  assertEquals(whatsappProviderFromEnv(envFrom({})), null);
-  assertEquals(whatsappProviderFromEnv(envFrom({ ZAPP_API_URL: "https://zapp.example.test" })), null);
-  assertEquals(whatsappProviderFromEnv(envFrom({
-    ZAPP_API_URL: "https://usuario:senha@zapp.example.test",
-    ZAPP_API_KEY: "zapp-key",
-  })), null);
-  assertEquals(whatsappProviderFromEnv(envFrom({
-    ZAPP_API_URL: "https://zapp.example.test?token=teste",
-    ZAPP_API_KEY: "zapp-key",
-  })), null);
-  assertEquals(whatsappProviderFromEnv(envFrom({
-    ZAPP_API_URL: "file:///arquivo",
-    ZAPP_API_KEY: "zapp-key",
-  })), null);
-});
-
-Deno.test("canal: numero nacional ganha 55 e o que ja tem pais passa intacto", () => {
-  assertEquals(normalizeWhatsAppNumber("(11) 99999-9999"), "5511999999999");
-  assertEquals(normalizeWhatsAppNumber("11 9999-9999"), "551199999999");
-  assertEquals(normalizeWhatsAppNumber("+55 (11) 99999-9999"), "5511999999999");
-  assertEquals(normalizeWhatsAppNumber("5511999999999"), "5511999999999");
-  assertEquals(normalizeWhatsAppNumber("120363021234567890@g.us"), "120363021234567890@g.us");
-  assertEquals(normalizeWhatsAppNumber(""), "");
-});
-
-Deno.test("canal: base valida perde a barra final e recusa credencial embutida", () => {
-  assertEquals(parseProviderBase("https://zap.example.test///"), "https://zap.example.test");
-  assertEquals(parseProviderBase("https://u:p@zap.example.test"), null);
-  assertEquals(parseProviderBase("ftp://zap.example.test"), null);
-  assertEquals(parseProviderBase(undefined), null);
 });

@@ -12,13 +12,13 @@ Deno.test("configuração inválida não reserva o lembrete e permite enviar ap�
   const environment: Record<string, string> = {
     SUPABASE_URL: "https://supabase.example.test",
     SUPABASE_SERVICE_ROLE_KEY: "service-test",
-    CRON_SECRET: "cron-test",
-    EVOLUTION_API_KEY: "provider-test",
-    EVOLUTION_API_URL: "endereco-invalido",
+    CRON_SECRET: "cron-test", ZAPP_MENSAGENS_URL: "endereco-invalido",
+    ZAPP_MENSAGENS_SECRET: "0123456789abcdef0123456789abcdef",
   };
   let handler: Handler | undefined;
   let claims = 0;
   let sends = 0;
+  let envio: { url: string; init?: RequestInit } | undefined;
   Object.defineProperty(Deno, "serve", { configurable: true, value: (callback: Handler) => { handler = callback; } });
   Object.defineProperty(Deno.env, "get", { configurable: true, value: (name: string) => environment[name] });
   console.error = () => {};
@@ -26,6 +26,7 @@ Deno.test("configuração inválida não reserva o lembrete e permite enviar ap�
     const url = new URL(input instanceof Request ? input.url : String(input));
     if (url.hostname === "provider.example.test") {
       sends++;
+      envio = { url: url.href, init: options };
       return Promise.resolve(new Response("{}"));
     }
     if (url.pathname.endsWith("/notification_logs") && options?.method === "POST") {
@@ -59,15 +60,24 @@ Deno.test("configuração inválida não reserva o lembrete e permite enviar ap�
     if (!handler) throw new Error("Handler não registrado");
     const invoke = () => handler!(new Request("https://function.example.test", { headers: { "x-cron-secret": "cron-test" } }));
     for (const invalid of ["endereco-invalido", "file:///arquivo", "https://usuario:senha@provider.example.test", "https://provider.example.test?token=teste"]) {
-      environment.EVOLUTION_API_URL = invalid;
+      environment.ZAPP_MENSAGENS_URL = invalid;
       assertEquals((await invoke()).status, 502);
     }
     assertEquals(claims, 0);
     assertEquals(sends, 0);
-    environment.EVOLUTION_API_URL = "https://provider.example.test";
+    // Segredo curto e recusado pela porta do Zapp: falhar aqui evita 401 silencioso.
+    environment.ZAPP_MENSAGENS_URL = "https://provider.example.test";
+    environment.ZAPP_MENSAGENS_SECRET = "curto";
+    assertEquals((await invoke()).status, 502);
+    assertEquals(claims, 0);
+    environment.ZAPP_MENSAGENS_SECRET = "0123456789abcdef0123456789abcdef";
     assertEquals((await invoke()).status, 200);
     assertEquals(claims, 1);
     assertEquals(sends, 1);
+    if (!envio) throw new Error("Envio ao Zapp nao foi feito");
+    assertEquals(new URL(envio.url).origin, "https://provider.example.test");
+    assertEquals((envio.init?.headers as Record<string, string>)["x-cron-secret"], "0123456789abcdef0123456789abcdef");
+    assertEquals(JSON.parse(String(envio.init?.body)).project, "singu");
   } finally {
     globalThis.fetch = originalFetch;
     console.error = originalError;

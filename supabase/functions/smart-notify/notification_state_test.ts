@@ -13,7 +13,8 @@ Deno.test("reservas ativas ficam em processamento e órfãs exigem reconciliaç�
   const contact = "22222222-2222-4222-8222-222222222222";
   const environment: Record<string, string> = {
     SUPABASE_URL: "https://supabase.example.test", SUPABASE_SERVICE_ROLE_KEY: "service-test",
-    CRON_SECRET: "cron-test", EVOLUTION_API_KEY: "provider-test", EVOLUTION_API_URL: "https://provider.example.test",
+    CRON_SECRET: "cron-test", ZAPP_MENSAGENS_URL: "https://provider.example.test",
+    ZAPP_MENSAGENS_SECRET: "0123456789abcdef0123456789abcdef",
   };
   let handler: Handler | undefined;
   let state = "pending";
