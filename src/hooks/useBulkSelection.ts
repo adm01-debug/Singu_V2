@@ -70,6 +70,7 @@ export function useBulkSelection<TId extends string = string>(initial?: TId[]) {
   const count = selectedIds.size;
 
   return {
+    selectedIds,
     ids,
     count,
     selectionMode,

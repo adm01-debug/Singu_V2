@@ -32,6 +32,7 @@ import { SavedViewsBar } from '@/components/views/SavedViewsBar';
 import { useSavedViews } from '@/hooks/useSavedViews';
 import { useActionToast } from '@/hooks/useActionToast';
 import { useRestoreEntity } from '@/hooks/useRestoreEntity';
+import { useBulkSelection } from '@/hooks/useBulkSelection';
 import { ErrorState } from '@/components/feedback/ErrorState';
 
 interface EmpresasViewState {
