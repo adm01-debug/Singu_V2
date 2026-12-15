@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)",
    "chore: inventario do estado real [auto] (#837)",
    "feat: resgata kill switch real das integracoes e alerta de saude no sino (#823)",
    "fix(vendas): forecast do pipeline deixa de contar negocio ganho como aberto (#824)",
-   "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)",
-   "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)"
+   "fix(avisos): canal do Zapp consome a porta real de producao (external-send-message) (#821)"
   ]
  },
  "pr_template": null,

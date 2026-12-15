@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb21fa64e1824e0f31916b55bd1d30a397b8bf22",
+  "commit": "f0c56dd76807970eaa8c707f7329c136fcc23a79",
   "branch": "main",
-  "data_commit": "2026-12-15T08:16:49Z",
+  "data_commit": "2026-12-15T07:15:06-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "f0c56dd",
+    "data": "2026-12-15",
+    "assunto": "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)"
+   },
    {
     "sha": "eb21fa6",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "bcec897",
     "data": "2026-12-14",
     "assunto": "fix(disc): rotulos de origem aceitos pelo CHECK de disc_analysis_history (#806)"
-   },
-   {
-    "sha": "8980912",
-    "data": "2026-12-14",
-    "assunto": "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)"
    }
   ],
   "arquivos_mudados_7d": 1394,
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 43
+    "mudancas": 41
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,36 +206,24 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 15
-   },
-   {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 12
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/qa/security-definer-audit.md",
     "mudancas": 11
    },
    {
-    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/external-data/tables.ts",
-    "mudancas": 10
+    "arquivo": "tests/rls/security_definer_hardening.sql",
+    "mudancas": 11
    },
    {
     "arquivo": "package-lock.json",
@@ -246,11 +234,23 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/app/lazyPages.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebarDrawer.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/ContatoDetalhe.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 9
    },
    {

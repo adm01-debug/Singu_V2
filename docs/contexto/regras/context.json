@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "eb21fa64e1824e0f31916b55bd1d30a397b8bf22",
+  "sha": "f0c56dd76807970eaa8c707f7329c136fcc23a79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 08:32 UTC",
+  "generated_at": "2026-12-15 11:14 UTC",
   "files_total": 5041,
   "code_files": 4520,
   "code_lines": 631429
@@ -494726,10 +494726,19 @@
   }
  },
  "git": {
-  "sha": "eb21fa64e1824e0f31916b55bd1d30a397b8bf22",
+  "sha": "f0c56dd76807970eaa8c707f7329c136fcc23a79",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "f0c56dd",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)",
+    "files": [
+     "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md"
+    ]
+   },
    {
     "sha": "eb21fa6",
     "date": "2026-12-15",
@@ -495057,18 +495066,6 @@
      "src/hooks/useBestContactTime.ts",
      "src/hooks/useOrphanContacts.ts"
     ]
-   },
-   {
-    "sha": "39b9a6e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/01_ITENS_ABERTOS_POR_AREA.md",
-     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
-     "src/__tests__/design-system-audit.test.ts",
-     "src/components/interactions/InteractionCardMemo.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -495083,6 +495080,10 @@
    [
     "supabase/functions/_shared/automation-runner_test.ts",
     3
+   ],
+   [
+    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -495130,10 +495131,6 @@
    ],
    [
     "docs/RUNBOOK.md",
-    1
-   ],
-   [
-    "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
     1
    ],
    [
