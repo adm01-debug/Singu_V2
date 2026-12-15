@@ -65,6 +65,11 @@ BEGIN
 END;
 $function$;
 
+-- Função de trigger não é RPC: sem o REVOKE ela nasce com EXECUTE para PUBLIC
+-- (inclui anon) e o fixture functions_authenticated_allowlist do gate de RLS
+-- recusa o bloco inteiro.
+REVOKE ALL ON FUNCTION public.rodizio_teto_historico_so_acrescimo() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS trg_rodizio_teto_historico_append_only ON public.rodizio_teto_historico;
 CREATE TRIGGER trg_rodizio_teto_historico_append_only
   BEFORE UPDATE OR DELETE ON public.rodizio_teto_historico
