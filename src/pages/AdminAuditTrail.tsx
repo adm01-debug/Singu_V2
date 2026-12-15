@@ -17,9 +17,20 @@ import {
   FileText, Download, Search, ChevronDown, Clock, Plus, Pencil, Trash2,
   Filter, RefreshCw
 } from 'lucide-react';
-import { formatDistanceToNow, format } from 'date-fns';
+import { formatDistanceToNow, format, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
+
+type AuditEntry = {
+  id: string;
+  entity_type: string;
+  entity_id: string;
+  action: string;
+  old_data: Record<string, unknown> | null;
+  new_data: Record<string, unknown> | null;
+  user_id: string;
+  created_at: string;
+};
 
 const ACTION_CONFIG: Record<string, { label: string; icon: React.ElementType; color: string }> = {
   INSERT: { label: 'Criação', icon: Plus, color: 'text-success' },
