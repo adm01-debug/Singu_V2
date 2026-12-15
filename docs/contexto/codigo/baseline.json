@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e165c9ed867ccfd798c9b024ea5e18cc792a09b",
+  "commit": "5300479b1f96c7a529db153f139c6fff36ed667e",
   "branch": "main",
-  "data_commit": "2026-12-15T13:25:51-03:00",
+  "data_commit": "2026-12-15T19:10:44Z",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "5300479",
+    "data": "2026-12-15",
+    "assunto": "ci: serializa os workflows que escrevem ou varrem a producao (#862)"
+   },
    {
     "sha": "3e165c9",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "a8883d3",
     "data": "2026-12-14",
     "assunto": "fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)"
-   },
-   {
-    "sha": "9df689c",
-    "data": "2026-12-14",
-    "assunto": "fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)"
    }
   ],
-  "arquivos_mudados_7d": 898,
+  "arquivos_mudados_7d": 897,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/crm",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": "src/components/analytics",

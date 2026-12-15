@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3e165c9ed867ccfd798c9b024ea5e18cc792a09b",
+  "sha": "5300479b1f96c7a529db153f139c6fff36ed667e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-15 16:40 UTC",
+  "generated_at": "2026-12-15 19:26 UTC",
   "files_total": 5043,
   "code_files": 4522,
   "code_lines": 631640
@@ -494764,10 +494764,22 @@
   }
  },
  "git": {
-  "sha": "3e165c9ed867ccfd798c9b024ea5e18cc792a09b",
+  "sha": "5300479b1f96c7a529db153f139c6fff36ed667e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "5300479",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "ci: serializa os workflows que escrevem ou varrem a producao (#862)",
+    "files": [
+     ".github/workflows/fix-jwt-proxies-externas.yml",
+     ".github/workflows/monitoring-lint.yml",
+     ".github/workflows/restore-drill.yml",
+     ".github/workflows/rls-exposure-guard.yml"
+    ]
+   },
    {
     "sha": "3e165c9",
     "date": "2026-12-15",
@@ -495090,17 +495102,6 @@
      "src/types/disc.ts",
      "supabase/functions/disc-analyzer/index.ts"
     ]
-   },
-   {
-    "sha": "8980912",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ficha-360): contrato de get_contact_intelligence alinhado à RPC (#803)",
-    "files": [
-     "src/components/contact-detail/ContactIntelligenceWidget.tsx",
-     "src/components/ficha-360/FrequenciaContatoCard.tsx",
-     "src/hooks/useContactIntelligence.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -495149,6 +495150,22 @@
     2
    ],
    [
+    ".github/workflows/fix-jwt-proxies-externas.yml",
+    1
+   ],
+   [
+    ".github/workflows/monitoring-lint.yml",
+    1
+   ],
+   [
+    ".github/workflows/restore-drill.yml",
+    1
+   ],
+   [
+    ".github/workflows/rls-exposure-guard.yml",
+    1
+   ],
+   [
     "supabase/functions/_shared/auth_test.ts",
     1
    ],
@@ -495166,22 +495183,6 @@
    ],
    [
     "tests/rls/run.sh",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edge-functions.yml",
-    1
-   ],
-   [
-    "supabase/migrations/20261215030000_telemetria_admin_le_todos.sql",
-    1
-   ],
-   [
-    "tests/rls/telemetria_admin_le_todos.sql",
-    1
-   ],
-   [
-    "inventario/estado/banco.json",
     1
    ]
   ]

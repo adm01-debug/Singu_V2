@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "ci: serializa os workflows que escrevem ou varrem a producao (#862)",
    "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)",
    "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)",
    "chore(deps): bump supabase/setup-cli from 1 to 3 (#790)",
-   "fix: admin passa a ler toda a telemetria de consulta (#833)",
-   "docs(auditoria): reaponta citacoes do banco.json no relatorio docs-x-realidade (#842)"
+   "fix: admin passa a ler toda a telemetria de consulta (#833)"
   ]
  },
  "pr_template": null,
