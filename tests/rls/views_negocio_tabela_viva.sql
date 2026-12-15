@@ -127,6 +127,16 @@ DECLARE
   v_pond_com numeric; v_pond_sem numeric;
   v_prev_com numeric; v_prev_sem numeric;
 BEGIN
+  -- deals.user_id referencia public.profiles(id). As fixtures rodam dentro da
+  -- transação revertida, com `authenticated` já exercitando RLS nos testes
+  -- anteriores; sem esta garantia o INSERT abaixo reprova por FK.
+  RESET ROLE;
+  INSERT INTO public.profiles (id, email, full_name, is_active)
+  VALUES (v_owner, v_owner::text || '@fixture.local', 'QA view negocio dono', true),
+         (v_other, v_other::text || '@fixture.local', 'QA view negocio outro', true)
+  ON CONFLICT (id) DO NOTHING;
+  SET LOCAL ROLE authenticated;
+
   -- a etapa vem da própria tabela, não de nome fixo: o teste não depende do seed
   SELECT ps.id, ps.nome, ps.cor, ps.pipeline_id, p.nome AS pipeline_nome
     INTO v_stage
