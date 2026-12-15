@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2787)",
+   "TypeScript (2789)",
    "SQL (1497)",
    "Markdown (193)",
    "Shell (151)",
@@ -1384,6 +1384,10 @@
     "arquivos": 1
    },
    {
+    "host": "evolution.example.test",
+    "arquivos": 1
+   },
+   {
     "host": "example.supabase.co",
     "arquivos": 1
    },
@@ -1597,6 +1601,14 @@
    },
    {
     "host": "xyz.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "zap.example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "zapp.example.test",
     "arquivos": 1
    }
   ],

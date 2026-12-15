@@ -140,6 +140,8 @@
   "supabase/functions/_shared/webhook-signature.ts",
   "supabase/functions/_shared/webhook-signature_test.ts",
   "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+  "supabase/functions/_shared/whatsapp-channel.ts",
+  "supabase/functions/_shared/whatsapp-channel_test.ts",
   "supabase/functions/_shared/write-error.ts",
   "supabase/functions/_shared/write-error_test.ts"
  ],
@@ -3736,7 +3738,7 @@
    "nome": "smart-notify",
    "entrada": "supabase/functions/smart-notify/index.ts",
    "arquivos": 3,
-   "linhas": 455,
+   "linhas": 440,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3750,9 +3752,6 @@
    ],
    "rpcs": [],
    "env": [
-    "EVOLUTION_API_KEY",
-    "EVOLUTION_API_URL",
-    "EVOLUTION_INSTANCE_NAME",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -3766,8 +3765,8 @@
    ],
    "usa_shared": [
     "auth.ts",
-    "fetch-utils.ts",
-    "notification-delivery.ts"
+    "notification-delivery.ts",
+    "whatsapp-channel.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useSmartNotifications.ts"
@@ -4604,5 +4603,7 @@
    "testes": 0
   }
  ],
- "chamadas_sem_pasta": []
+ "chamadas_sem_pasta": [
+  "integration-messages"
+ ]
 }

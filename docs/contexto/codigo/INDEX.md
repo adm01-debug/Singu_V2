@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8b7aab62df874a4e9784068544762d5ef7361e7f` (2026-12-14T18:37:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `12ed3dfa44cd18b3b70b5a0e2c94088145b5b118` (2026-12-14T21:41:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2787), SQL (1497), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
+- linguagens: TypeScript (2789), SQL (1497), Markdown (193), Shell (151), JavaScript (150), Python (81), JSON (26), YAML (20)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4928 |
-| arquivos_codigo | 3017 |
-| linhas_codigo | 529311 |
+| arquivos_total | 4930 |
+| arquivos_codigo | 3019 |
+| linhas_codigo | 529486 |
 | rotas | 160 |
 | rotas_http_backend | 10 |
 | vistas_por_id | 0 |
@@ -519,7 +519,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_ambiguos: 0
 - menu_sem_destino: 6 — ex.: 1º Contato -> primeiro_contato, Fechamento -> fechamento, Negociação -> negociacao
 - edges_orfas: 13 — ex.: attribution-calculator, detect-new-device, email-verifier
-- edges_chamadas_sem_pasta: 0
+- edges_chamadas_sem_pasta: 1 — ex.: integration-messages
 - tabelas_sem_rls: 8 — ex.: audit_log_default, calendar_events, campaign_members
 - tabelas_usadas_sem_definicao: 4 — ex.: information_schema.columns, information_schema.tables, logs
 - tabelas_com_drift_migration_vs_types: 51 — ex.: abm_whitespace_opportunities, alert_rules, behavioral_profile_regen_queue
@@ -532,19 +532,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 13 — ex.: scripts/ai-context/gerar.unit.mjs:40, scripts/ai-context/gerar.unit.mjs:41, scripts/ai-context/gerar.unit.mjs:42
 
 ## Grafo de código (graphify)
-- 36250 nós · 58707 arestas · 3746 comunidades · grafo do commit `8b7aab62`
-- comunidades maiores: @tanstack/react-query (790), Implementado OK (729) (730), ref_hooks (598), 20261207261000_recupera_funcoes_somente_producao.sql (547), functions/_shared/auth.ts (362), ref_types (360), Iniciado e parado no meio (360) (360), react (353), ref_lib (330), framer-motion (309), date-fns (287), ref_components (283)
+- 36261 nós · 58726 arestas · 3756 comunidades · grafo do commit `12ed3dfa`
+- comunidades maiores: Implementado OK (729) (730), 20261207261000_recupera_funcoes_somente_producao.sql (545), functions/_shared/auth.ts (436), lucide-react (419), sonner (378), ref_lib (367), Iniciado e parado no meio (360) (360), framer-motion (309), date-fns (305), react (288), react-router-dom (275), Planejado, nunca iniciado (263) (264)
 - símbolos mais chamados: useAuth() (src/hooks/useAuth.tsx), q() (scripts/supabase_snapshot/snapshot.py), jsonError() (supabase/functions/_shared/auth.ts), mig_die() (scripts/migration/_lib.sh), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation/common.mjs), ErroDeRegra (src/hooks/carteiraLoteRegras.ts), MaintenanceError (scripts/maintenance/common.mjs), fail() (scripts/graphify-local/common.mjs), mig_help() (scripts/migration/_lib.sh), mig_load_env() (scripts/migration/_lib.sh)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/ci.yml (20)
-- src/app/AppRoutes.tsx (18)
+- .github/workflows/ci.yml (21)
 - scripts/automation.config.json (17)
-- src/components/layout/AppSidebar.tsx (15)
-- supabase/functions/external-data/tables.ts (14)
-- src/app/lazyPages.tsx (13)
+- src/app/AppRoutes.tsx (17)
+- src/components/layout/AppSidebar.tsx (14)
+- supabase/functions/external-data/tables.ts (13)
 - docs/auditoria/docs-x-realidade-20261205/RELATORIO.md (12)
+- src/app/lazyPages.tsx (12)
 - docs/qa/security-definer-audit.md (11)
 - tests/rls/security_definer_hardening.sql (11)
 - src/components/layout/MobileSidebarDrawer.tsx (10)
@@ -677,6 +677,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `12ed3df` feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)
 - 2026-12-14 `8b7aab6` fix(automacao): varredura roda pelos usuarios e faz uma consulta de tarefas por usuario (#819)
 - 2026-12-14 `ce70082` fix(automacao): varredura cabe em uma invocacao e cobre a base por rotacao (#818)
 - 2026-12-14 `4f7ecb6` fix(automacao): create_insight grava colunas reais de insights (#817)
@@ -691,7 +692,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `be0becd` fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)
 - 2026-12-14 `546906a` fix(analytics): séries dos gráficos calculadas dos dados reais (#808)
 - 2026-12-14 `a8883d3` fix(seguranca): update do external-data não troca o dono do registro (A-014) (#810)
-- 2026-12-14 `9df689c` fix(territory-optimization): chamar performance por território e mostrar erro real na tela (#809)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

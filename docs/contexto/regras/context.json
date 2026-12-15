@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8b7aab62df874a4e9784068544762d5ef7361e7f",
+  "sha": "12ed3dfa44cd18b3b70b5a0e2c94088145b5b118",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
-  "generated_at": "2026-12-14 21:55 UTC",
-  "files_total": 5034,
-  "code_files": 4513,
-  "code_lines": 630784
+  "generated_at": "2026-12-15 00:53 UTC",
+  "files_total": 5036,
+  "code_files": 4515,
+  "code_lines": 630959
  },
  "version": "1.3.2",
- "facts_hash": "4b58ce02cc45c1a9",
+ "facts_hash": "993819940a6e37c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   "languages": {
    ".sql": 1497,
    ".tsx": 1489,
-   ".ts": 1298,
+   ".ts": 1300,
    ".mjs": 130,
    ".py": 81,
    ".js": 18,
@@ -196475,9 +196475,6 @@
      "user_roles"
     ],
     "env": [
-     "EVOLUTION_API_KEY",
-     "EVOLUTION_API_URL",
-     "EVOLUTION_INSTANCE_NAME",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -205174,8 +205171,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 248,
-   "lines": 39862,
+   "files": 250,
+   "lines": 40037,
    "tables": [
     "abm_accounts",
     "abm_buying_committee",
@@ -205362,6 +205359,7 @@
     "validation-owner.ts: resolveValidationOwner",
     "version-guard.ts: VersionGuardOptions, assertVersionMatch",
     "webhook-signature.ts: isValidIdempotencyKey, verifyWebhookHmac, verifyStripeSignature, verifyGithubSignature, NativeSignatureProvider, detectSignatureProvider",
+    "whatsapp-channel.ts: WhatsAppProvider, parseProviderBase, normalizeWhatsAppNumber, whatsappProviderFromEnv",
     "write-error.ts: databaseWriteError",
     "password-migration-reset.tsx: PasswordMigrationResetEmail",
     "perfil-nlp.ts: TAMANHO_MINIMO_TEXTO, TIPOS_ANALISAVEIS, textoElegivel, normalizarTexto, analisarVAK, EixoMetaprograma",
@@ -205370,8 +205368,7 @@
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
     "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
     "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda",
-    "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados",
-    "contratos.gerado.ts: EventoRegistrado, Registro, REGISTRO, ESQUEMAS"
+    "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados"
    ],
    "docs": [
     "abm-scoring.ts: F/F01 — dimensões do score de conta, sem I/O, para que o resultado seja reproduzível a partir da mesma entrada (mesmas entradas → mesmo total).",
@@ -205467,6 +205464,8 @@
     "supabase/functions/_shared/webhook-signature.ts",
     "supabase/functions/_shared/webhook-signature_test.ts",
     "supabase/functions/_shared/weekly-digest-delivery-contract_test.ts",
+    "supabase/functions/_shared/whatsapp-channel.ts",
+    "supabase/functions/_shared/whatsapp-channel_test.ts",
     "supabase/functions/_shared/write-error.ts",
     "supabase/functions/_shared/write-error_test.ts",
     "supabase/functions/_shared/email-templates/password-migration-reset.tsx",
@@ -205476,9 +205475,7 @@
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/promo-tarefas/banco.ts",
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
-    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts"
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts"
    ]
   },
   {
@@ -212750,7 +212747,6 @@
     "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/health-aggregate/index.ts",
     "supabase/functions/nurturing-runner/index.ts",
-    "supabase/functions/smart-notify/index.ts",
     "supabase/functions/system-health/index.ts"
    ],
    "EVOLUTION_API_URL": [
@@ -212758,7 +212754,6 @@
     "supabase/functions/evolution-bitrix-connector/index.ts",
     "supabase/functions/health-aggregate/index.ts",
     "supabase/functions/nurturing-runner/index.ts",
-    "supabase/functions/smart-notify/index.ts",
     "supabase/functions/system-health/index.ts"
    ],
    "EVOLUTION_BITRIX_CONNECTOR_URL": [
@@ -212766,8 +212761,7 @@
    ],
    "EVOLUTION_INSTANCE_NAME": [
     "supabase/functions/evolution-bitrix-connector/index.ts",
-    "supabase/functions/nurturing-runner/index.ts",
-    "supabase/functions/smart-notify/index.ts"
+    "supabase/functions/nurturing-runner/index.ts"
    ],
    "EVOLUTION_WEBHOOK_SECRET": [
     "supabase/functions/evolution-bitrix-connector/index.ts"
@@ -228481,7 +228475,7 @@
    },
    {
     "file": "supabase/functions/smart-notify/index.ts",
-    "text": "Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete"
+    "text": "Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete."
    },
    {
     "file": "supabase/functions/smart-notify/index.ts",
@@ -475474,6 +475468,20 @@
     "sendEmail"
    ]
   },
+  "supabase/functions/_shared/whatsapp-channel.ts": {
+   "path": "supabase/functions/_shared/whatsapp-channel.ts",
+   "lines": 91,
+   "exports": [
+    "interface WhatsAppProvider",
+    "function parseProviderBase",
+    "function normalizeWhatsAppNumber",
+    "function whatsappProviderFromEnv"
+   ]
+  },
+  "supabase/functions/_shared/whatsapp-channel_test.ts": {
+   "path": "supabase/functions/_shared/whatsapp-channel_test.ts",
+   "lines": 99
+  },
   "supabase/functions/_shared/write-error.ts": {
    "path": "supabase/functions/_shared/write-error.ts",
    "lines": 13,
@@ -484775,7 +484783,7 @@
   },
   "supabase/functions/smart-notify/index.ts": {
    "path": "supabase/functions/smart-notify/index.ts",
-   "lines": 241,
+   "lines": 226,
    "tables": [
     {
      "table": "notification_logs",
@@ -484842,9 +484850,6 @@
     ]
    },
    "env": [
-    "EVOLUTION_API_KEY",
-    "EVOLUTION_API_URL",
-    "EVOLUTION_INSTANCE_NAME",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -484885,7 +484890,7 @@
     }
    ],
    "rule_comments": [
-    "Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete",
+    "Validado antes de qualquer reserva: configuracao invalida nao pode queimar o lembrete.",
     "resolvemos, por papel configurado, quem realmente deve receber o aviso de atraso.",
     "Sem os papeis o escalonamento cai no responsavel; nao pode derrubar os lembretes."
    ],
@@ -494386,10 +494391,22 @@
   }
  },
  "git": {
-  "sha": "8b7aab62df874a4e9784068544762d5ef7361e7f",
+  "sha": "12ed3dfa44cd18b3b70b5a0e2c94088145b5b118",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "commits": [
+   {
+    "sha": "12ed3df",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/whatsapp-channel.ts",
+     "supabase/functions/_shared/whatsapp-channel_test.ts",
+     "supabase/functions/smart-notify/index.ts"
+    ]
+   },
    {
     "sha": "8b7aab6",
     "date": "2026-12-14",
@@ -494706,16 +494723,6 @@
      "src/hooks/__tests__/useFocusTrap.test.tsx",
      "src/hooks/useFocusTrap.ts"
     ]
-   },
-   {
-    "sha": "968e5c2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(parceiros): histórico de avaliações de fornecedores e transportadoras (#767)",
-    "files": [
-     "src/hooks/useParceiros.ts",
-     "src/pages/Parceiros.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -494738,6 +494745,22 @@
    [
     "src/hooks/useAutomationRules.ts",
     2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/whatsapp-channel.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/whatsapp-channel_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/smart-notify/index.ts",
+    1
    ],
    [
     "package-lock.json",
@@ -494781,22 +494804,6 @@
    ],
    [
     "src/lib/errorMessages.ts",
-    1
-   ],
-   [
-    "src/lib/parseAiError.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/next-best-action/index.ts",
-    1
-   ],
-   [
-    "src/pages/ContatoDetalhe.errors.test.tsx",
-    1
-   ],
-   [
-    "src/pages/ContatoDetalhe.tsx",
     1
    ]
   ]

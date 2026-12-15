@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b7aab62df874a4e9784068544762d5ef7361e7f",
+  "commit": "12ed3dfa44cd18b3b70b5a0e2c94088145b5b118",
   "branch": "main",
-  "data_commit": "2026-12-14T18:37:57-03:00",
+  "data_commit": "2026-12-14T21:41:20-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "12ed3df",
+    "data": "2026-12-14",
+    "assunto": "feat(avisos): lembrete a colaborador sai pelo canal do Zapp e cai no Evolution so em transicao (#820)"
+   },
    {
     "sha": "8b7aab6",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "dd3eaef",
     "data": "2026-12-14",
     "assunto": "fix(hooks): melhor horario e contatos orfaos leem as chaves reais das RPCs (#799)"
-   },
-   {
-    "sha": "39b9a6e",
-    "data": "2026-12-14",
-    "assunto": "chore(interacoes): remove InteractionCardMemo, absorvido pelo card da lista (#796)"
    }
   ],
-  "arquivos_mudados_7d": 1383,
+  "arquivos_mudados_7d": 1385,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 144
+    "mudancas": 146
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -188,41 +188,41 @@
     "mudancas": 47
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 46
+    "pasta": "docs/arquivo/functions-prod-only",
+    "mudancas": 45
    },
    {
-    "pasta": "docs/arquivo/functions-prod-only",
+    "pasta": "src/components/layout",
     "mudancas": 45
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "src/app/AppRoutes.tsx",
-    "mudancas": 18
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 15
+    "arquivo": "src/app/AppRoutes.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "supabase/functions/external-data/tables.ts",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/app/lazyPages.tsx",
+    "arquivo": "supabase/functions/external-data/tables.ts",
     "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria/docs-x-realidade-20261205/RELATORIO.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/app/lazyPages.tsx",
     "mudancas": 12
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4928,
-  "arquivos_codigo": 3017,
-  "linhas_codigo": 529311,
+  "arquivos_total": 4930,
+  "arquivos_codigo": 3019,
+  "linhas_codigo": 529486,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -743,8 +743,8 @@
    "linhas": 7863
   },
   "supabase/functions": {
-   "arquivos": 248,
-   "linhas": 39862
+   "arquivos": 250,
+   "linhas": 40037
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -991,7 +991,9 @@
    "suggest-next-action",
    "whatsapp-import"
   ],
-  "edges_chamadas_sem_pasta": [],
+  "edges_chamadas_sem_pasta": [
+   "integration-messages"
+  ],
   "tabelas_sem_rls": [
    "audit_log_default",
    "calendar_events",
