@@ -3375,7 +3375,28 @@
       "manual": ["node", "scripts/check-promo-tarefas.mjs"],
       "triggers": ["manual"],
       "reason": "Copia vendor do promo-tarefas (vendor-sync); roda direto no ci.yml e na suite check-promo-tarefas.unit.mjs, fora do motor de automacao"
-    }  ],
+    },
+    {
+      "id": "legacy-320665ad879f803f",
+      "kind": "legacy",
+      "files": [
+        "scripts/migration/verify/psql-com-retry.sh"
+      ],
+      "manual": ["bash", "scripts/migration/verify/psql-com-retry.sh"],
+      "triggers": ["manual"],
+      "reason": "Wrapper de psql que repete SOMENTE falha de infraestrutura do pooler/REST (ECHECKOUTTIMEOUT, PGRST002, connection refused); erro de SQL ou de guarda interrompe na hora para nao mascarar divergencia real. Usado pelos gates que consultam o banco de producao. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-9eb330e2997e6548",
+      "kind": "legacy",
+      "files": [
+        "scripts/migration/verify/psql-com-retry_test.sh"
+      ],
+      "manual": ["bash", "scripts/migration/verify/psql-com-retry_test.sh"],
+      "triggers": ["manual"],
+      "reason": "Prova o psql-com-retry com psql falso no PATH: infra instavel que recupera passa, erro de guarda e erro de SQL nao sao repetidos, infra fora esgota as tentativas. Roda sem banco. O dispatcher nao executa esta operacao."
+    }
+  ],
   "ci": [
     {
       "file": ".github/workflows/automation-local.yml",
