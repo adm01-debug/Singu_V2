@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callExternalRpc, queryExternalData, updateExternalData } from '@/lib/externalData';
-import { montarPayloadDeFechamento, type DealOutcome } from '@/lib/dealClosing';
+import { montarPayloadDeFechamento, colunaDeFechamento, type DealOutcome } from '@/lib/dealClosing';
 import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
@@ -138,22 +138,50 @@ export function usePipelineSummary() {
   });
 }
 
+/** Nome de estágio usado quando o negócio ainda não tem `pipeline_stage`. */
+const ESTAGIO_SEM_NOME = 'lead';
+
+/**
+ * Forecast ponderado dos negócios ABERTOS do usuário.
+ *
+ * Vem da lista de deals (mesma fonte do Kanban) em vez da RPC `get_weighted_forecast`:
+ * a versão publicada da RPC filtrava `status NOT IN ('won','lost')`, ou seja, status
+ * legado em inglês — com `deals_status_check` em português ('ganho'/'perdido') nenhum
+ * negócio casava e fechar um negócio AUMENTAVA o forecast. O banco é corrigido em
+ * 20261212120000_forecast_exclui_status_pt.sql; aqui a conta é a mesma do SQL
+ * (ponderado = Σ valor × probabilidade / 100) e não depende do deploy da migration.
+ */
 export function useWeightedForecast() {
   const { user } = useAuth();
+  const { data: deals } = useDealsPipeline();
   return useQuery({
-    queryKey: ['weighted-forecast', user?.id],
-    enabled: !!user,
-    queryFn: async () => {
-      if (!user) throw new Error('Not authenticated');
-      const { data, error } = await callExternalRpc<WeightedForecast[]>(
-        'get_weighted_forecast',
-        { p_user_id: user.id }
-      );
-      if (error) throw error;
-      return data || [];
-    },
+    // A chave só muda quando os deals mudam: chavear pelo resultado agregado
+    // recriaria a query a cada render.
+    queryKey: ['weighted-forecast', user?.id, deals?.length ?? 0, deals?.[0]?.id ?? ''],
+    enabled: !!user && !!deals,
+    queryFn: () => summarizeForecast(deals ?? []),
     staleTime: 10 * 60 * 1000,
   });
+}
+
+/** Agrupa por estágio só os negócios abertos (fechados ficam fora do forecast). */
+export function summarizeForecast(deals: PipelineDeal[]): WeightedForecast[] {
+  const porEstagio = new Map<string, WeightedForecast>();
+  for (const deal of deals) {
+    if (colunaDeFechamento(deal.status)) continue;
+    const stage = deal.pipeline_stage || ESTAGIO_SEM_NOME;
+    const atual = porEstagio.get(stage) ?? { stage, count: 0, total_value: 0, probability: 0, weighted_value: 0 };
+    const valor = deal.valor || 0;
+    const probabilidade = deal.probabilidade || 0;
+    atual.count += 1;
+    atual.total_value += valor;
+    atual.probability += probabilidade;
+    atual.weighted_value += (valor * probabilidade) / 100;
+    porEstagio.set(stage, atual);
+  }
+  return [...porEstagio.values()]
+    .map(item => ({ ...item, probability: item.count > 0 ? item.probability / item.count : 0 }))
+    .sort((a, b) => a.stage.localeCompare(b.stage));
 }
 
 export function useStageVelocity() {
