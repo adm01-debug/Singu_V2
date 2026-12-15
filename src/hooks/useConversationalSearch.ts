@@ -142,10 +142,8 @@ async function executeFilters(
   }
 
   if (entity === 'deals') {
-    // Negócio não é devolvido como linha aqui: a UI mostra link para o Pipeline com os
-    // filtros aplicados. (O "banco externo" de queryExternalData é este mesmo projeto —
-    // a edge external-data exige EXTERNAL_SUPABASE_URL = SUPABASE_URL —, então
-    // vw_deals_full é local e lê public.deals desde a 20261209183100.)
+    // Deals vivem em banco externo (vw_deals_full). Devolvemos interpretação
+    // sem rows aqui — UI mostra link para o Pipeline com filtros aplicados.
     return [];
   }
 
