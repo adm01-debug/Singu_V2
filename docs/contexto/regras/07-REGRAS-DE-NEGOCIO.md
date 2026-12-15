@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae587080a4` · branch `main` · 2026-12-15 20:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47d0cb7e00` · branch `main` · 2026-12-15 20:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6509,7 +6509,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261204120000_rbac_has_role_nao_expoe_papeis.sql` |
 | `admin` | `supabase/migrations/20261206153000_users_select_autenticado.sql` |
 
-## K. Testes como especificação (5264 testes em 458 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5273 testes em 459 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6686,6 +6686,7 @@ _nenhum item encontrado_
 | `src/lib/externalData.circuit-isolation.test.ts` | 9 | Isolamento dos circuitos canônico e externo · não abre o circuito de atividades por erro HTTP %i · compartilha a pausa entre tabelas e RPCs externas por falha de %s · preserva a pausa de HTTP %i nos circuitos externo e canônico … |
 | `src/lib/graphPath.test.ts` | 9 | shortestPath · encontra o caminho passando por arestas reais, nos dois sentidos · prefere o caminho mais curto · devolve null para entidade desconectada em vez de inventar ligacao … |
 | `src/lib/__tests__/behavioralAlertStats.test.ts` | 9 | computeAlertStats · retorna zeros quando não há alertas · separa reais de simulações e conta críticos · calcula MTTA médio apenas de alertas reais reconhecidos … |
+| `src/lib/__tests__/storageUrls.test.ts` | 9 | caminhoNoBucket · extrai o caminho de uma URL assinada do bucket certo · extrai o caminho de uma URL publica · recusa URL de outro bucket e link externo … |
 | `src/lib/insights/__tests__/extractExcerpts.test.ts` | 9 | extractExcerpts · retorna excerto único quando há 1 keyword e 1 match · ordena por relevância (densidade desc) respeitando maxPerSource · escapa caracteres regex em keywords … |
 | `tests/e2e/hubs-smoke.spec.ts` | 9 | Hubs — smoke E2E (Rodada 50/10) · /abm redireciona anônimo para /auth · /abm/campanhas redireciona anônimo para /auth · /intent redireciona anônimo para /auth … |
 | `tests/e2e/navigation.spec.ts` | 9 | Autenticação e Navegação E2E · deve redirecionar usuário não autenticado para /auth · deve alternar entre Login e Cadastro no formulário · deve validar campos obrigatórios no login … |
@@ -6812,8 +6813,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/marketingRoi.test.ts` | 5 | ROI de marketing · canal e período obrigatórios, fim não antes do início · valores não negativos e clientes não superam leads · canais suportados … |
 | `src/hooks/__tests__/neuroPnlSessions.test.ts` | 5 | sessões de PNL · técnica obrigatória · estado emocional antes e depois são informados juntos · técnicas catalogadas … |
 | `src/hooks/__tests__/nlpFeedback.test.ts` | 5 | feedback da IA (NLP) · tipo de análise obrigatório · detecção errada exige o valor correto · tipos de análise catalogados … |
-| `src/hooks/__tests__/nurturingEnrollments.test.ts` | 5 | inscrições em nutrição · ativa pausa, cancela ou conclui · pausada volta a ativa ou cancela; não conclui direto · estados finais não voltam … |
-| … +158 linhas — lista completa em `context.json` | | |
+| … +159 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

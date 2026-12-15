@@ -12973,7 +12973,7 @@
    "hooks_exportados": [
     "useUnifiedHistory"
    ],
-   "linhas": 176,
+   "linhas": 179,
    "dominio": "hooks",
    "tabelas": [
     "call_logs",
@@ -13478,7 +13478,7 @@
     "useImportWhatsAppMessages",
     "useWhatsAppMessages"
    ],
-   "linhas": 153,
+   "linhas": 155,
    "dominio": "hooks",
    "tabelas": [
     "whatsapp_messages",

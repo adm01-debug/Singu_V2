@@ -11878,7 +11878,8 @@
   "src/hooks/useUnifiedHistory.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/storageUrls.ts"
   ],
   "src/hooks/useUnifiedNotifications.ts": [
    "src/hooks/useAuth.tsx",
@@ -11967,7 +11968,8 @@
   "src/hooks/useWhatsAppImport.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/errorMessages.ts"
+   "src/lib/errorMessages.ts",
+   "src/lib/storageUrls.ts"
   ],
   "src/hooks/useWhatsappMessages.ts": [
    "src/lib/externalData.ts"
@@ -12129,6 +12131,9 @@
    "src/lib/logger.ts"
   ],
   "src/lib/rodizioRpc.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/lib/storageUrls.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/lib/suggestPresetName.ts": [

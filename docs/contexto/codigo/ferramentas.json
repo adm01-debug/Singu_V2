@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2797)",
-   "SQL (1500)",
+   "TypeScript (2799)",
+   "SQL (1501)",
    "Markdown (193)",
    "Shell (151)",
    "JavaScript (150)",
@@ -1176,6 +1176,10 @@
     "arquivos": 4
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 4
+   },
+   {
     "host": "test.supabase.co",
     "arquivos": 4
    },
@@ -1200,10 +1204,6 @@
     "arquivos": 3
    },
    {
-    "host": "exemplo.invalid",
-    "arquivos": 3
-   },
-   {
     "host": "fcm.googleapis.com",
     "arquivos": 3
    },
@@ -1217,6 +1217,10 @@
    },
    {
     "host": "linkedin.com",
+    "arquivos": 3
+   },
+   {
+    "host": "projeto.supabase.co",
     "arquivos": 3
    },
    {
@@ -1265,10 +1269,6 @@
    },
    {
     "host": "openrouter.ai",
-    "arquivos": 2
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 2
    },
    {

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 502,
+ "total": 503,
  "por_tipo": {
   "contrato": 63,
   "e2e": 13,
   "pytest": 25,
-  "unit": 398
+  "unit": 399
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 254
+   "arquivos": 255
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3681,6 +3681,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/storageUrls.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/lib/storageUrls.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/__tests__/triggerPlaybook.test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -4983,6 +4992,7 @@
   "src/lib/searchPresetTransport.ts": 1,
   "src/lib/searchUrlSync.ts": 1,
   "src/lib/socialPlatform.ts": 1,
+  "src/lib/storageUrls.ts": 1,
   "src/lib/systemHealth.ts": 1,
   "src/lib/triggerPlaybook.ts": 1,
   "src/lib/uxSignals.ts": 1,

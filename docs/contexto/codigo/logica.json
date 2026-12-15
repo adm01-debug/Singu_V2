@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 220,
+ "total": 221,
  "por_camada": {
   "config": 1,
   "data": 47,
   "domain": 10,
   "integrations": 3,
-  "lib": 98,
+  "lib": 99,
   "python": 56,
   "store": 1,
   "stores": 4
@@ -3917,7 +3917,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 431,
+   "usado_por": 432,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -6531,6 +6531,32 @@
     "pages/interacoes"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/storageUrls.ts",
+   "camada": "lib",
+   "exports": [
+    "TTL_URL_ASSINADA",
+    "assinarUrls",
+    "caminhoNoBucket",
+    "urlCurta"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

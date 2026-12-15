@@ -16,12 +16,12 @@
    "src/stores (4)"
   ],
   "servicos_logica": [
-   "src/lib (98)",
+   "src/lib (99)",
    "src/data (47)",
    "scripts/bitrix (17)"
   ],
   "testes": [
-   "co-localizado (__tests__) (254)",
+   "co-localizado (__tests__) (255)",
    "co-localizado (*.test) (174)",
    "outro (38)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)",
    "feat(ia): tipagem no parse de json de ferramenta (#849)",
    "ci: serializa os workflows que escrevem ou varrem a producao (#862)",
    "fix(testes): cobre recusa de token inválido nas rotinas agendadas (#854)",
-   "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)",
-   "chore(deps): bump supabase/setup-cli from 1 to 3 (#790)"
+   "fix(ci): retry do gate reconhece o lock do DD-137 (causa do vermelho em 9 PRs) (#845)"
   ]
  },
  "pr_template": null,

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1286,
+ "migrations": 1287,
  "seeds": [],
  "avisos": [
   "402 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1805,6 +1805,7 @@
   "soft_delete_company",
   "soft_delete_contact",
   "staging_wpp_updated_at",
+  "storage_object_path",
   "submit_public_csat_survey",
   "submit_public_form",
   "suggest_email_template",

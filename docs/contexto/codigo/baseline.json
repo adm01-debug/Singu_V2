@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae587080a4547faf1b6ab96cb3d898fd6657e077",
+  "commit": "47d0cb7e0003db61155dea630b576f015ff693a0",
   "branch": "main",
-  "data_commit": "2026-12-15T16:53:32-03:00",
+  "data_commit": "2026-12-15T17:49:54-03:00",
   "remote": "https://github.com/adm01-debug/Singu_V2",
   "ultimos_commits": [
+   {
+    "sha": "47d0cb7",
+    "data": "2026-12-15",
+    "assunto": "feat(storage): link de arquivo privado passa a valer 5 min em vez de 1 ano (#861)"
+   },
    {
     "sha": "ae58708",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "be0becd",
     "data": "2026-12-14",
     "assunto": "fix(assinatura): enviar documento de verdade e gravar document_id (VEND-024) (#811)"
-   },
-   {
-    "sha": "546906a",
-    "data": "2026-12-14",
-    "assunto": "fix(analytics): séries dos gráficos calculadas dos dados reais (#808)"
    }
   ],
-  "arquivos_mudados_7d": 904,
+  "arquivos_mudados_7d": 909,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "scripts/migration/verify",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4941,
-  "arquivos_codigo": 3027,
-  "linhas_codigo": 530072,
+  "arquivos_total": 4944,
+  "arquivos_codigo": 3029,
+  "linhas_codigo": 530212,
   "rotas": 160,
   "rotas_http_backend": 10,
   "vistas_por_id": 0,
@@ -322,9 +322,9 @@
   "hooks": 517,
   "edge_functions": 124,
   "tabelas": 589,
-  "migrations": 1286,
+  "migrations": 1287,
   "cron_jobs": 59,
-  "testes": 502,
+  "testes": 503,
   "workflows": 14,
   "scripts": 351,
   "docs_md": 193
@@ -708,15 +708,15 @@
   },
   "src/hooks": {
    "arquivos": 674,
-   "linhas": 88078
+   "linhas": 88083
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 70152
   },
   "src/lib": {
-   "arquivos": 153,
-   "linhas": 12842
+   "arquivos": 155,
+   "linhas": 12977
   },
   "src/main.tsx": {
    "arquivos": 1,
