@@ -72,7 +72,7 @@ export function interpretarRespostaTeto(resposta: unknown): { chave: string; val
       valorAnterior: typeof r.valor_anterior === 'string' ? lerTeto(r.chave, r.valor_anterior) : null,
     };
   }
-  if (r.code === 'SEM_PERMISSAO') throw new Error('Só coordenador comercial, gestor ou administrador altera o teto do rodízio.');
+  if (r.code === 'SEM_PERMISSAO') throw new Error('Só administrador, gestor, coordenador ou diretoria altera o teto do rodízio.');
   if (r.code === 'VALOR_INVALIDO') throw new Error(`O teto precisa ser um número inteiro entre ${TETO_MIN} e ${TETO_MAX}.`);
   if (r.code === 'CHAVE_INVALIDA' || r.code === 'CHAVE_AUSENTE') throw new Error('Teto desconhecido — atualize a página e tente de novo.');
   throw new Error(typeof r.message === 'string' && r.message ? r.message : 'Resposta inesperada do banco. Tente de novo.');
