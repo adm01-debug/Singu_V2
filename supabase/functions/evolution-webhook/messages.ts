@@ -1,5 +1,4 @@
 import { bestEffortWrite } from "../_shared/best-effort-write.ts";
-import { registrarOptOutDoWhatsApp } from "../_shared/consent-log.ts";
 import { jsonResponse, findContactByPhone, type SupabaseAdminClient } from "./helpers.ts";
 import { readEventData, requireMessageData, requireMessageKey, messageUpdateData, sendMessageData } from "./payload.ts";
 
@@ -71,18 +70,6 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
 
   // Busca contato local, depois externo; cria se necessário
   const { contactId, userId, companyId, source } = await findContactByPhone(supabase, phoneNumber || '', ownerId);
-
-  // SEGU-077: pedido de descadastro pelo proprio contato vira fato no log LGPD.
-  // So mensagem recebida e so quando o termo e exatamente a palavra-chave.
-  if (!isFromMe && contactId && userId && messageType === 'text') {
-    await registrarOptOutDoWhatsApp(supabase, {
-      text: messageContent,
-      userId,
-      contactId,
-      instance,
-      phone: phoneNumber ?? null,
-    });
-  }
 
   // Ingestião de mensagens, vínculo com empresa e tratamento de áudio
   let dbMessageId: string | null = null;

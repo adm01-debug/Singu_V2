@@ -3,7 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { parseApiError } from '@/lib/errorMessages';
-import { assinarUrls, urlCurta } from '@/lib/storageUrls';
 import { z } from 'zod';
 
 export type WhatsAppMessageType = 'text' | 'audio' | 'image' | 'video' | 'document' | 'sticker';
@@ -125,7 +124,6 @@ export function useWhatsAppMessages({ contactId, companyId, limit = 100 }: Filte
           .in('whatsapp_message_id', messageIds)
         : { data: [], error: null };
       if (transcriptionError) throw transcriptionError;
-      const links = await assinarUrls('whatsapp-audio', (data ?? []).map(message => message.media_url));
       return (data ?? []).map((message): WhatsAppMessageRow => {
         const metadata = z.object({
           duration_seconds: z.number().nonnegative().nullable().optional(),
@@ -140,7 +138,7 @@ export function useWhatsAppMessages({ contactId, companyId, limit = 100 }: Filte
           company_id: message.company_id,
           message_type: message.message_type,
           content: message.content,
-          media_url: message.media_url ? urlCurta(links, message.media_url) : null,
+          media_url: message.media_url,
           from_me: message.from_me,
           sender_name: message.sender_name,
           timestamp: message.timestamp,
