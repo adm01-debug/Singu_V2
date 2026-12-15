@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { buildOptOutConsentRow, detectOptOutKeyword, normalizeOptOutText } from "./consent-log.ts";
+import { buildOptOutConsentRow, detectOptOutKeyword, normalizeOptOutText, registrarOptOutDoWhatsApp } from "./consent-log.ts";
 
 Deno.test("normaliza acento, caixa e pontuacao", () => {
   assertEquals(normalizeOptOutText("  NÃO  quero! "), "nao quero");
@@ -37,4 +37,34 @@ Deno.test("linha de revogacao reflete o schema e o vocabulario do log", () => {
   assertEquals(row.ip_address, null);
   assertEquals(row.metadata.palavra_chave, "parar");
   assertEquals(row.metadata.instancia, "main");
+});
+
+Deno.test("registra revogacao apenas quando a mensagem e termo de descadastro", async () => {
+  const linhas: unknown[] = [];
+  const fake = {
+    from: (tabela: string) => ({
+      insert: (row: unknown) => {
+        linhas.push({ tabela, row });
+        return Promise.resolve({ error: null });
+      },
+    }),
+  };
+
+  const pedido = await registrarOptOutDoWhatsApp(fake, {
+    text: "SAIR",
+    userId: "u1",
+    contactId: "c1",
+    phone: "5511999999999",
+  });
+  assertEquals(pedido, "sair");
+  assertEquals(linhas.length, 1);
+  assertEquals((linhas[0] as { tabela: string }).tabela, "crm_consent_audit_logs");
+
+  const ignorado = await registrarOptOutDoWhatsApp(fake, {
+    text: "nao quero sair do grupo agora",
+    userId: "u1",
+    contactId: "c1",
+  });
+  assertEquals(ignorado, null);
+  assertEquals(linhas.length, 1);
 });
