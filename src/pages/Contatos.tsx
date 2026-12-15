@@ -29,6 +29,7 @@ import { SavedViewsBar } from '@/components/views/SavedViewsBar';
 import { useSavedViews } from '@/hooks/useSavedViews';
 import { useActionToast } from '@/hooks/useActionToast';
 import { useRestoreEntity } from '@/hooks/useRestoreEntity';
+import { useBulkSelection } from '@/hooks/useBulkSelection';
 import { ErrorState, InlineError } from '@/components/feedback';
 import { parseApiError } from '@/lib/errorMessages';
 
@@ -153,8 +154,8 @@ const Contatos = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const accessibleToast = useAccessibleToast();
-  const [selectionMode, setSelectionMode] = useState(false);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const selecao = useBulkSelection<Contact['id']>();
+  const { selectionMode, selectedIds } = selecao;
   const celebration = useMiniCelebration();
   const { celebrate } = useSuccessCelebration();
   const { destructive } = useActionToast();
@@ -266,20 +267,18 @@ const Contatos = () => {
   };
 
   const handleSelect = (id: string, selected: boolean) => {
-    if (id === '__clear__') { setSelectedIds(new Set()); return; }
-    setSelectedIds(prev => {
-      const next = new Set(prev);
-      if (selected) { next.add(id); } else { next.delete(id); }
-      return next;
-    });
+    if (id === '__clear__') { selecao.clear(); return; }
+    selecao.set(id, selected);
   };
 
-  const handleSelectAll = () => { setSelectedIds(selectedIds.size === filteredAndSortedContacts.length ? new Set() : new Set(filteredAndSortedContacts.map(c => c.id))); };
+  const handleSelectAll = () => {
+    const todos = filteredAndSortedContacts.map(c => c.id);
+    selecao.selectAll(todos, todos.every(id => selectedIds.has(id)));
+  };
 
   const handleBulkDelete = async (ids: string[]) => {
     await Promise.all(ids.map(id => deleteContact(id)));
-    setSelectedIds(new Set());
-    setSelectionMode(false);
+    selecao.exitMode();
     const plural = ids.length > 1 ? 's' : '';
     accessibleToast.success(`${ids.length} contato${plural} excluído${plural}`);
   };
@@ -291,12 +290,12 @@ const Contatos = () => {
       if (currentTags.includes(tag)) return Promise.resolve();
       return updateContact(id, { tags: [...currentTags, tag] });
     }));
-    setSelectedIds(new Set());
+    selecao.clear();
     accessibleToast.success(`Tag "${tag}" adicionada a ${ids.length} contato${ids.length > 1 ? 's' : ''}`);
   };
   const handleBulkUpdateStage = async (ids: string[], stage: Contact['relationship_stage']) => {
     await Promise.all(ids.map(id => updateContact(id, { relationship_stage: stage })));
-    setSelectedIds(new Set());
+    selecao.clear();
     accessibleToast.success(`Estágio atualizado para ${ids.length} contato${ids.length > 1 ? 's' : ''}`);
   };
 
@@ -350,7 +349,7 @@ const Contatos = () => {
           multiSort={multiSort} onMultiSortChange={setMultiSort}
           filterConfigs={dynamicFilterConfigs} sortOptions={sortOptions}
           selectionMode={selectionMode} selectedIds={selectedIds}
-          onToggleSelectionMode={() => { setSelectionMode(!selectionMode); if (selectionMode) setSelectedIds(new Set()); }}
+          onToggleSelectionMode={selecao.toggleMode}
           onSelect={handleSelect} onSelectAll={handleSelectAll}
           onBulkDelete={handleBulkDelete} onBulkAddTag={handleBulkAddTag}
           onBulkUpdateStage={handleBulkUpdateStage}
