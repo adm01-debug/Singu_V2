@@ -45,8 +45,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 |---|---|
 | código do repo | coleta atual |
 | cron | coleta atual |
-| triggers | coleta atual |
-| views | coleta atual |
+| triggers | coleta anterior |
+| views | coleta anterior |
 | outras funções | coleta atual |
 
 
@@ -88,3 +88,21 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | `manifest.json` | data UTC da coleta concluída, erros e seções reaproveitadas; usado pelo índice de contexto |
 | `CHANGELOG.md` | diff semântico a cada mudança |
 | `errors.md` | seções que falharam na última coleta |
+
+## ⚠️ Problemas na última coleta
+
+Seções reaproveitadas da coleta anterior: `columns`, `constraints`, `indexes`, `views`, `triggers`, `policies`, `realtime`, `lints`.
+
+| seção | erro |
+|---|---|
+| columns | canceling statement due to lock timeout |
+| constraints | canceling statement due to lock timeout |
+| indexes | canceling statement due to lock timeout |
+| views | canceling statement due to lock timeout |
+| triggers | canceling statement due to lock timeout |
+| policies | canceling statement due to lock timeout |
+| realtime | canceling statement due to lock timeout |
+| lints | canceling statement due to lock timeout |
+| table_stats | canceling statement due to lock timeout |
+| index_stats | canceling statement due to lock timeout |
+| db_stats | canceling statement due to lock timeout |

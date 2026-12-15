@@ -2,7 +2,16 @@
   "api": {
     "enabled": false
   },
-  "carried": [],
+  "carried": [
+    "columns",
+    "constraints",
+    "indexes",
+    "views",
+    "triggers",
+    "policies",
+    "realtime",
+    "lints"
+  ],
   "db": {
     "columns": [
       {
@@ -246014,9 +246023,13 @@
             {
               "file": "supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.ingest_zapp_whatsapp_messages",
@@ -343661,6 +343674,51 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "columns"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "constraints"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "indexes"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "views"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "triggers"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "policies"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "realtime"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "lints"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "table_stats"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "index_stats"
+    },
+    {
+      "error": "canceling statement due to lock timeout",
+      "section": "db_stats"
+    }
+  ],
   "format_version": 2
 }

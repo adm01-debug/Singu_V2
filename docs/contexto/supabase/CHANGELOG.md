@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 23:16 UTC
+
+- **functions** alterado (1): `public.whatsapp_phone_key(p_phone text)`
+
 ## 2026-12-15 22:19 UTC
 
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`

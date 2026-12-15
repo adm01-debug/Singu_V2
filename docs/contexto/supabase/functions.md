@@ -12,8 +12,8 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 |---|---|
 | código do repo | coleta atual |
 | cron | coleta atual |
-| triggers | coleta atual |
-| views | coleta atual |
+| triggers | coleta anterior |
+| views | coleta anterior |
 | outras funções | coleta atual |
 
 | função | args | retorno | linguagem | tipo | trigger fn | security definer | volatilidade | config | EXECUTE (roles API) | código | cron | triggers | banco | comentário |
@@ -1495,7 +1495,7 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | [public.validate_workflow_conditions](functions/public/validate_workflow_conditions__7714ba60a4fb879f.sql) | `p_conditions jsonb, p_entity_type text, p_entity_id uuid` | `jsonb` | plpgsql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  | Valida conjunto de condições de workflow contra entidade |
 | [public.vincular_empresa_grupo](functions/public/vincular_empresa_grupo__9123f62e05d810d6.sql) | `p_company_id uuid, p_grupo_id uuid` | `jsonb` | plpgsql | function |  | não | volatile | search_path=public | authenticated, service_role | src/hooks/useCompanyStructure.ts |  |  |  |  |
 | [public.vincular_sdr_closer](functions/public/vincular_sdr_closer__3970a6c7176eb65b.sql) | `p_sdr_id integer, p_sdr_nome text, p_closer_id integer, p_closer_nome text` | `jsonb` | plpgsql | function |  | não | volatile | search_path=public, pg_catalog | authenticated, service_role | — |  |  |  |  |
-| [public.whatsapp_phone_key](functions/public/whatsapp_phone_key__3250813184c64a68.sql) | `p_phone text` | `text` | sql | function |  | não | immutable | search_path=public, pg_temp | service_role | supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql, supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql |  |  | public.ingest_zapp_whatsapp_messages, public.sync_interaction_from_zapp |  |
+| [public.whatsapp_phone_key](functions/public/whatsapp_phone_key__3250813184c64a68.sql) | `p_phone text` | `text` | sql | function |  | não | immutable | search_path=public, pg_temp | service_role | supabase/migrations/20261207090000_historico_whatsapp_zapp_web.sql, supabase/migrations/20261213190000_interacao_zapp_casa_telefone_sem_nono_digito.sql, supabase/migrations/20261216190000_whatsapp_phone_key_volta_ao_authenticated.sql |  |  | public.ingest_zapp_whatsapp_messages, public.sync_interaction_from_zapp |  |
 | [public.widget_activity](functions/public/widget_activity__12ae32cb1ec02d01.sql) |  | `jsonb` | plpgsql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  | Widget de atividade |
 | [public.widget_alerts](functions/public/widget_alerts__12ae32cb1ec02d01.sql) |  | `jsonb` | plpgsql | function |  | não | stable | search_path=public | authenticated, service_role | — |  |  |  | Widget de alertas |
 | [public.widget_quick_counts](functions/public/widget_quick_counts__12ae32cb1ec02d01.sql) |  | `jsonb` | plpgsql | function |  | não | stable | search_path=public | service_role | — |  |  |  | Widget de contagem rápida |
