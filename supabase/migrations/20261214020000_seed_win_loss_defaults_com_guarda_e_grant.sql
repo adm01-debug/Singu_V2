@@ -1,17 +1,20 @@
--- VEND-012: o botao "configurar motivos padrao" (src/hooks/useWinLoss.ts:235, useSeedReasons) recebia
--- 42501 permission denied. seed_win_loss_defaults(uuid) e SECURITY DEFINER, checa auth.uid() por dentro
--- e foi revogada de anon/authenticated em 20260924143556:100 e 20260723103825:72 sem substituto.
-
+-- Botao "Configurar motivos padrao" em /win-loss/setup (ReasonsEditor -> useSeedReasons,
+-- src/hooks/useWinLoss.ts:236) falha com 42501: EXECUTE foi revogado de authenticated
+-- em 20260723103825 e nunca reconcedido. Estado em producao: win_loss_reasons com 0
+-- linhas, /win-loss sem catalogo de motivos e o usuario obrigado a digitar os 18.
+--
+-- A funcao e SECURITY DEFINER e recebia _user_id sem conferir contra auth.uid(): com o
+-- grant ela escreveria motivos na conta de qualquer usuario. A guarda abaixo e o que
+-- autoriza o grant.
 CREATE OR REPLACE FUNCTION public.seed_win_loss_defaults(_user_id uuid)
-RETURNS void
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO 'public'
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
 AS $function$
 BEGIN
-  -- A lista e do proprio usuario: sem esta checagem o DEFINER deixaria gravar motivo na conta alheia.
   IF _user_id IS DISTINCT FROM auth.uid() THEN
-    RAISE EXCEPTION 'seed_win_loss_defaults: _user_id (%) nao corresponde ao usuario autenticado', _user_id
+    RAISE EXCEPTION 'seed_win_loss_defaults: _user_id precisa ser o usuario autenticado'
       USING ERRCODE = '42501';
   END IF;
 
@@ -41,14 +44,5 @@ BEGIN
 END;
 $function$;
 
--- Replay em banco vazio nao tem os papeis do Supabase: `GRANT ... TO anon` so existe em producao.
-DO $bloco$
-BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-    REVOKE ALL ON FUNCTION public.seed_win_loss_defaults(uuid) FROM anon;
-  END IF;
-  REVOKE ALL ON FUNCTION public.seed_win_loss_defaults(uuid) FROM PUBLIC;
-END;
-$bloco$;
-
+REVOKE ALL ON FUNCTION public.seed_win_loss_defaults(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.seed_win_loss_defaults(uuid) TO authenticated;
