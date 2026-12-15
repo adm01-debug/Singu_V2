@@ -113,27 +113,21 @@ export default function AdminAuditTrail() {
       // contact_cadence_audit e interactions_audit são tabelas de auditoria dedicadas
       // (não passam pelo trigger genérico de audit_log), só visíveis ao admin via
       // policy própria — mescladas aqui no mesmo shape de AuditEntry.
-      let cadenceQuery = supabase
-        .from('contact_cadence_audit')
-        .select('id, contact_id, operation, old_data, new_data, user_id, created_at')
-        .order('created_at', { ascending: false })
-        .limit(400);
-      if (periodFilter !== 'all') {
-        cadenceQuery = cadenceQuery.gte('created_at', subDays(new Date(), Number(periodFilter)).toISOString());
-      }
-      const { data: cadenceData } = await cadenceQuery;
-      const cadenceEntries = toAuditEntries('cadence', cadenceData, 'contact_cadence_audit');
+      const desdePeriodo = periodFilter !== 'all'
+        ? subDays(new Date(), Number(periodFilter)).toISOString()
+        : null;
+      const consultaAuditoria = async (tabela: 'contact_cadence_audit' | 'interactions_audit') => {
+        let q = supabase
+          .from(tabela)
+          .select('id, contact_id, operation, old_data, new_data, user_id, created_at')
+          .order('created_at', { ascending: false })
+          .limit(400);
+        if (desdePeriodo) q = q.gte('created_at', desdePeriodo);
+        return (await q).data;
+      };
 
-      let interactionsAuditQuery = supabase
-        .from('interactions_audit')
-        .select('id, contact_id, operation, old_data, new_data, user_id, created_at')
-        .order('created_at', { ascending: false })
-        .limit(400);
-      if (periodFilter !== 'all') {
-        interactionsAuditQuery = interactionsAuditQuery.gte('created_at', subDays(new Date(), Number(periodFilter)).toISOString());
-      }
-      const { data: interactionsAuditData } = await interactionsAuditQuery;
-      const interactionsAuditEntries = toAuditEntries('interactions-audit', interactionsAuditData, 'interactions_audit');
+      const cadenceEntries = toAuditEntries('cadence', await consultaAuditoria('contact_cadence_audit'), 'contact_cadence_audit');
+      const interactionsAuditEntries = toAuditEntries('interactions-audit', await consultaAuditoria('interactions_audit'), 'interactions_audit');
 
       // Sincronizações externas vêm de sync_log, mapeadas para o mesmo formato.
       let syncQuery = supabase
