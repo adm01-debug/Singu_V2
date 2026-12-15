@@ -37,7 +37,7 @@ function calcInfluenceScore(committeeSize: number, hasChampion: boolean, hasDeci
   return Math.min(25, sizePts + (hasChampion ? 8 : 0) + (hasDecisionMaker ? 7 : 0));
 }
 
-type Supa = SupabaseClient<any, any, any>;
+type Supa = SupabaseClient;
 
 interface ContaPontuada {
   id: string;
