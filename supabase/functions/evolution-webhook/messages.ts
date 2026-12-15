@@ -75,21 +75,13 @@ export async function handleMessageUpsert(supabase: SupabaseAdminClient, payload
   // SEGU-077: pedido de descadastro pelo proprio contato vira fato no log LGPD.
   // So mensagem recebida e so quando o termo e exatamente a palavra-chave.
   if (!isFromMe && contactId && userId && messageType === 'text') {
-    const optOutKeyword = detectOptOutKeyword(messageContent);
-    if (optOutKeyword) {
-      await bestEffortWrite(
-        supabase.from('crm_consent_audit_logs').insert(
-          buildOptOutConsentRow({
-            userId,
-            contactId,
-            keyword: optOutKeyword,
-            instance,
-            phone: phoneNumber ?? null,
-          }) as never,
-        ),
-        'consent opt-out insert error:',
-      );
-    }
+    await registrarOptOutDoWhatsApp(supabase, {
+      text: messageContent,
+      userId,
+      contactId,
+      instance,
+      phone: phoneNumber ?? null,
+    });
   }
 
   // Ingestião de mensagens, vínculo com empresa e tratamento de áudio

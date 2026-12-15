@@ -9,6 +9,8 @@
  * autorização anterior.
  */
 
+import { bestEffortWrite } from "./best-effort-write.ts";
+
 /** Termos que revogam a comunicação por WhatsApp. Comparação é exata: "não quero
  * perder a promoção" não pode virar revogação por acidente. */
 const OPT_OUT_KEYWORDS = [
@@ -78,4 +80,36 @@ export function buildOptOutConsentRow(input: OptOutConsentInput): ConsentAuditRo
       origem: "mensagem_recebida",
     },
   };
+}
+
+type ConsentWriter = {
+  from: (table: string) => { insert: (row: unknown) => PromiseLike<{ error: unknown }> };
+};
+
+/**
+ * Grava a revogação disparada por mensagem recebida, se houver.
+ *
+ * Concentra detecção e escrita para que o handler do webhook não carregue mais
+ * um ramo condicional (a função já batia no limite de complexidade cognitiva do
+ * lint). Devolve a palavra-chave registrada, ou null.
+ */
+export async function registrarOptOutDoWhatsApp(
+  supabase: ConsentWriter,
+  input: { text: string | null | undefined; userId: string; contactId: string; instance?: string | null; phone?: string | null },
+): Promise<string | null> {
+  const keyword = detectOptOutKeyword(input.text);
+  if (!keyword) return null;
+  await bestEffortWrite(
+    supabase.from("crm_consent_audit_logs").insert(
+      buildOptOutConsentRow({
+        userId: input.userId,
+        contactId: input.contactId,
+        keyword,
+        instance: input.instance,
+        phone: input.phone,
+      }) as never,
+    ),
+    "consent opt-out insert error:",
+  );
+  return keyword;
 }
