@@ -66,7 +66,7 @@ jobs:
         run: bash scripts/migration/verify/tests/run-all.sh
       - name: Guardar o relatório da suíte
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: verify-suite-report
           path: scripts/migration/verify/tests/out/
