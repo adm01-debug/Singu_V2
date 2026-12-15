@@ -50,6 +50,23 @@ const ENTITY_LABELS: Record<string, string> = {
   contact_relatives: 'Parentes de Contato',
 };
 
+function toAuditEntries(
+  prefix: string,
+  rows: Array<{ id: string; contact_id: string | null; operation: string; old_data: unknown; new_data: unknown; user_id: string | null; created_at: string | null }> | null,
+  entityType: string,
+): AuditEntry[] {
+  return (rows || []).map((row) => ({
+    id: `${prefix}-${row.id}`,
+    entity_type: entityType,
+    entity_id: row.contact_id ?? '',
+    action: row.operation,
+    old_data: row.old_data as Record<string, unknown> | null,
+    new_data: row.new_data as Record<string, unknown> | null,
+    user_id: row.user_id ?? '',
+    created_at: row.created_at ?? '',
+  }));
+}
+
 const PERIOD_OPTIONS = [
   { value: '1', label: 'Último dia' },
   { value: '7', label: 'Últimos 7 dias' },
@@ -105,16 +122,7 @@ export default function AdminAuditTrail() {
         cadenceQuery = cadenceQuery.gte('created_at', subDays(new Date(), Number(periodFilter)).toISOString());
       }
       const { data: cadenceData } = await cadenceQuery;
-      const cadenceEntries: AuditEntry[] = (cadenceData || []).map((row) => ({
-        id: `cadence-${row.id}`,
-        entity_type: 'contact_cadence_audit',
-        entity_id: row.contact_id ?? '',
-        action: row.operation,
-        old_data: row.old_data as Record<string, unknown> | null,
-        new_data: row.new_data as Record<string, unknown> | null,
-        user_id: row.user_id ?? '',
-        created_at: row.created_at ?? '',
-      }));
+      const cadenceEntries = toAuditEntries('cadence', cadenceData, 'contact_cadence_audit');
 
       let interactionsAuditQuery = supabase
         .from('interactions_audit')
@@ -125,16 +133,7 @@ export default function AdminAuditTrail() {
         interactionsAuditQuery = interactionsAuditQuery.gte('created_at', subDays(new Date(), Number(periodFilter)).toISOString());
       }
       const { data: interactionsAuditData } = await interactionsAuditQuery;
-      const interactionsAuditEntries: AuditEntry[] = (interactionsAuditData || []).map((row) => ({
-        id: `interactions-audit-${row.id}`,
-        entity_type: 'interactions_audit',
-        entity_id: row.contact_id ?? '',
-        action: row.operation,
-        old_data: row.old_data as Record<string, unknown> | null,
-        new_data: row.new_data as Record<string, unknown> | null,
-        user_id: row.user_id ?? '',
-        created_at: row.created_at ?? '',
-      }));
+      const interactionsAuditEntries = toAuditEntries('interactions-audit', interactionsAuditData, 'interactions_audit');
 
       // Sincronizações externas vêm de sync_log, mapeadas para o mesmo formato.
       let syncQuery = supabase
