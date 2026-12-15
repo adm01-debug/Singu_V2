@@ -49,8 +49,7 @@ INSERT INTO _definer_auth(sig) VALUES
   ('move_deal_atomic(p_deal_id uuid, p_new_stage text, p_new_probability integer)'),
   ('publish_mtta_sla_breach_alert(_mtta_minutes integer, _sla_minutes integer)'),
   ('seed_conversation_topics(_user_id uuid)'),
-  ('seed_forecast_period(_user_id uuid, _type text)'),
-  ('seed_win_loss_defaults(_user_id uuid)');
+  ('seed_forecast_period(_user_id uuid, _type text)');
 INSERT INTO _definer_auth(sig) VALUES
   ('confirm_sequence_manual_step(p_enrollment_id uuid, p_step_id uuid, p_note text)'),
   ('get_ai_gateway_health(_hours integer)'),
@@ -65,10 +64,6 @@ INSERT INTO _definer_auth(sig) VALUES
 -- checam auth.uid()/papel por dentro e helpers de RLS que só devolvem dado do próprio chamador.
 INSERT INTO _definer_auth(sig) VALUES
   ('rodizio_definir_liberado(p_liberado boolean)'),
-  -- Tetos ajustáveis (migration 20261216090000): helper de autorização e RPC de escrita,
-  -- as duas checam auth.uid()/papel internamente e revogam PUBLIC e anon.
-  ('fn_rodizio_teto_pode_alterar(uuid)'),
-  ('rodizio_teto_definir(text,integer)'),
   ('fn_usuario_app_id()'),
   ('carteira_proteger(p_customer_id uuid)'),
   ('carteira_desproteger(p_customer_id uuid)'),
