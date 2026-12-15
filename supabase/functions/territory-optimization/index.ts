@@ -227,15 +227,32 @@ Deno.serve(async (req) => {
 
     if (externalUrl && externalKey) {
       const externalDb = createClient(externalUrl, externalKey);
-      const [tRes, pRes] = await Promise.all([
-        externalDb.rpc("get_territories", {}),
-        externalDb.rpc("get_territory_performance", {}),
-      ]);
+      const tRes = await externalDb.rpc("get_territories", {});
       // F/F62: falha de RPC externa não pode virar lista vazia (mascara erro real)
       if (tRes.error) throw tRes.error;
-      if (pRes.error) throw pRes.error;
       territories = Array.isArray(tRes.data) ? (tRes.data as TerritoryRow[]) : [];
-      performance = Array.isArray(pRes.data) ? (pRes.data as TerritoryPerformanceRow[]) : [];
+
+      // A RPC de performance responde por território (`p_territory_id`) e não
+      // aceita chamada agregada: pedir sem argumento quebrava 100% das
+      // execuções. Tenta a agregada primeiro (bancos que ainda a aceitam) e,
+      // se recusar, busca um território por vez.
+      const aggregate = await externalDb.rpc("get_territory_performance", {});
+      if (!aggregate.error) {
+        performance = Array.isArray(aggregate.data)
+          ? (aggregate.data as TerritoryPerformanceRow[])
+          : [];
+      } else if (territories.length) {
+        const perTerritory = await Promise.all(
+          territories.map((t) =>
+            externalDb.rpc("get_territory_performance", { p_territory_id: t.id }),
+          ),
+        );
+        const failed = perTerritory.filter((res) => res.error);
+        if (failed.length === perTerritory.length) throw failed[0].error;
+        performance = perTerritory.flatMap((res) =>
+          Array.isArray(res.data) ? (res.data as TerritoryPerformanceRow[]) : [],
+        );
+      }
     }
 
     const { data: teamMembers } = await teamMembersPromise;
