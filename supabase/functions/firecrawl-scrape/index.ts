@@ -1,3 +1,4 @@
+import { integrationEnabled } from "../_shared/integration-flags.ts";
 import { withAuth, jsonError, jsonOk, scopedCorsHeaders, guardBody } from "../_shared/auth.ts";
 import { rateLimit } from "../_shared/rate-limit.ts";
 import { fetchScrape } from "../_shared/fetch-utils.ts";
@@ -26,6 +27,12 @@ Deno.serve(async (req) => {
   // ── Auth guard ──
   const authResult = await withAuth(req);
   if (authResult instanceof Response) return authResult;
+
+  // Kill switch: `/admin/feature-flags` com `integration.firecrawl` = false desliga o
+  // scraping sem deploy. Flag ausente mantem ligada (fail-open).
+  if (!(await integrationEnabled("firecrawl"))) {
+    return jsonError("Scraping desligado por feature flag", 503, req);
+  }
 
   try {
     const { body: rawBody, error: bodyError } = await guardBody(req);
